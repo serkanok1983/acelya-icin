@@ -1012,8 +1012,11 @@
       ],
     ],
     (g, t) => {
+      g.line(400,78,400,290,"#476372",2);
+      let total = 0;
       for (let i = 0; i < 2; i++) {
         let x = 230 + i * 340;
+        g.text(x,42,i ? "Bora" : "Ada",24,ivory,"center");
         person(g, x, 159, i ? clay : stone, 1.3);
         const cost = i && !g.choice ? 2 : 1;
         const n = 4 / cost;
@@ -1028,13 +1031,14 @@
           }
           if (step >= 1) {
             g.rect(dst - 15, 231, 30, 30, "#7faea7", ivory, 1);
+            g.text(dst,253,String(j+1),19,black,"center");
             count++;
           }
         }
-        label(g, x, 291, count + " geçiş");
+        total += count;
+        label(g, x, 291, count + " geçiş  ·  " + (4 - count * cost) + " pul kaldı");
       }
-      if (g.choice) cap(g, "Her iki kişi için dört geçiş");
-      else cap(g, "Dört pul → dört geçiş      Dört pul → iki geçiş");
+      cap(g,"Toplam "+total+" geçiş  ·  Başlangıçta kişi başına dört pul");
     },
   );
   scenes["hukuk-felsefesi"].choices = {

@@ -12,19 +12,19 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
       "description": "Kural A’ya, dağıtım listesi B’ye ulaştı. Ünlem henüz masaya teslim edilmedi. Üçüncü görevi kimin üstlendiğini dilekçenin sonunda göreceksin."
     }
   },
-  "predict": "Kuralı sarı belge, dağıtımı damla, itirazı ünlem gösteriyor. Damlayla ünlemi aynı masada mı göreceksin? Hangi iki belgeyi ayırmak istersin?",
+  "predict": "Tek kuruldan ayrı görevlere geçtiğinde damla ile ünlemden hangisi başka bir masaya ulaşacak?",
   "transfer": {
-    "prompt": "Bir ada halkı fırtına sırasında limanın yönetimini tek bir kurula bırakıyor. Fırtına geçince kurulun aynı yetkileri süresiz kullanması gerektiği sonucunu çıkarabilir misin?",
-    "answer": "Kararların hızlanması kurulun o sırada ne işe yaradığını açıklayabilir. Locke’un yaklaşımından bakarsan halkın kurula hangi amaçla ve hangi sınırlar içinde yetki verdiğini de sorarsın. Geçici bir yetkinin süresiz kullanılması ayrıca gerekçe ister."
+    "prompt": "Okul takımının seçmelerine itiraz ettin. İtirazını seçmelere katılmayan iki öğretmen kabul etti. Yönergeye göre antrenör öğretmenlerin önerisini dikkate alıp almamakta serbest. Hangi sorun çözüldü, hangisi açık kaldı? Kararın etkisini değiştirecek bir cümle yaz.",
+    "answer": "İtirazı ilk seçimi yapan kişiler incelemiyor. Ancak antrenörün seçimi gözden geçirmesi gerekmiyor. Yönergeye “İtiraz kabul edilirse antrenör puanları yeniden inceler ve kararının gerekçesini öğrenciye bildirir” yazardım. Yeniden inceleme zorunlu olurdu. Takıma gireceğim hâlâ kesin olmazdı."
   },
   "slug": "toplum-sozlesmesi-ve-siyaset-felsefesi",
   "title": "Toplum Sözleşmesi ve Siyaset Felsefesi",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Bir sulama kararını üç masada izle. Ortak bir kuralın neden istendiğini ve o kuralı uygulayanların yetkisini kimin denetleyebildiğini araştır.",
+  "tagline": "Listede bahçen yok. İtirazını listeyi hazırlayanlar mı inceleyecek? Sulama sırasını kimin belirlediğini ve bu yetkiyi kimin denetlediğini araştır.",
   "hook": "Sulama listesinde bahçeni bulamadın. İtiraz dilekçen listeyi hazırlayan kişinin önüne mi dönecek? Üç belgenin izini sür, sonra kasabanın görev dağılımını değiştir.",
-  "bigIdea": "Bir kurala neden ihtiyaç duyduğunu açıklamak, yetkiyi kime ve hangi sınırlar içinde vereceğini belirlemeye yetmez. Kasabanın su kararında güveni, rızayı, ortak çıkarı ve itirazın nasıl incelendiğini ayrı ayrı tart.",
+  "bigIdea": "Sulama sırasına uymanın bir nedeni, başkasının da senin sırana uyacağına güvenmendir. Peki başkasına ne zaman su vereceğini söyleme hakkını bir kurula kim verdi? Toplum sözleşmesi kuramları, insanların ortak bir yönetime hangi gerekçelerle bağlanabileceklerini araştırır.",
   "story": [
     "Çeşmenin başında sıradasın. Önündeki komşu kendi bahçesini sulamak için suyu açık bırakmış. Akşam olduğunda sıra sana gelmiyor. Her ev bir sonraki komşunun suyu vaktinde kapatacağına güvenebilse çizelge işleyebilir. Peki hiç tanımadığın yüzlerce komşuyla bu güveni nasıl kurarsın?",
     "Kasaba bir kurul seçiyor. Artık herkes hangi akşam sulama yapacağını biliyor. Bir gün çizelgenin arkasında beş bahçenin her akşam su alabileceğini görüyorsun. Biraz önce sana güven veren düzen şimdi yeni bir soru doğuruyor. Bu beş bahçeyi kim, hangi gerekçeyle seçti?",
@@ -32,28 +32,32 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
   ],
   "core": [
     {
-      "heading": "Machiavelli ile kararın nasıl yürüdüğüne bak",
-      "body": "Bir yöneticinin su sırasını duyurmasıyla kasabanın o sıraya uyması arasında ne var? Bir yanda kararı uygulayacak görevliler, öte yanda yöneticinin kaybetmek istemediği destekçiler. Machiavelli’nin iktidarın nasıl elde tutulduğuna ilişkin sorularıyla kararın uygulanma koşullarını incele. Kuralların cumhuriyet içinde nasıl sürdürüldüğü de ayrı bir araştırma konusu."
+      "heading": "Vanayı ilk kim kapatacak?",
+      "body": "İki komşu da sırayla sulamak istiyor. Ama sen vanayı bugün kapatırsan komşunun yarın suyu sana bırakacağından emin değilsin. O da aynı kaygıyı taşıyor. Hobbes’a göre ikinizi de bağlayan bir güç, anlaşmayı bozmanın bedelini değiştirerek sözünü tutmayı daha güvenli kılabilir.",
+      "more": "Sözleşmeyi kim kiminle yapıyor?",
+      "further": "Hobbes’un bir devletin anlaşmayla kuruluşunu anlattığı örnekte bireyler birbirleriyle sözleşir, bir kişiyi ya da meclisi kendileri adına hareket etmeye yetkili kılarlar. Burada sorduğumuz soru kasaba arşivinde imzalı bir sözleşme bulunup bulunmadığından daha geniş. İnsanlar niçin böyle bir yetki versin?"
     },
     {
-      "heading": "Hobbes ile sıradakinin kaygısını duy",
-      "body": "Bugün vanayı kapatırsan yarın sıra sana geldiğinde başkasının da onu kapatacağına nasıl güveneceksin? Ortak bir gücün kuralları uygulayabilmesi, başkalarının sözünü tutmayacağı kaygısını azaltabilir. Hobbes’un ortak egemeni yetkilendirme düşüncesini böyle bir güven sorunundan hareketle tartışabilirsin."
+      "heading": "Bir kararın işlemesi ona uymayı haklı kılar mı?",
+      "body": "Kasaba kurula sulama saatlerini belirleme yetkisi verdi. Kurul şimdi su vermek için kendisine ait dükkândan alışveriş yapılmasını şart koşuyor. Herkes bu koşula boyun eğse bile yetkinin sınırı tartışılır. Locke için yönetim, rızaya dayanır ve insanların yaşamını, özgürlüğünü, mülkiyetini korumakla yükümlüdür.",
+      "more": "Machiavelli hangi soruyla başlardı?",
+      "further": "Dükkânı destekleyenler su kapaklarını da kontrol ediyorsa kurulun bu kararı nasıl sürdürebildiğini açıklayabiliriz. Machiavelli’nin iktidarın elde tutulmasına ilişkin soruları, kararın arkasındaki güç ilişkilerini görünür kılar. Karara uymanın neden bir yükümlülük sayılacağı ise meşruiyet sorusudur."
     },
     {
-      "heading": "Locke ile verilen yetkiyi izle",
-      "body": "Kasaba kurula su sırasını düzenleme görevi verdi. Kurul, elindeki bahçe listesini bambaşka bir amaçla kullanmaya kalkarsa ne değişir? Locke’un sınırlı yönetim düşüncesi, yönetenlerin hangi hakları korumak üzere yetkilendirildiğini ve bu güvene sadık kalıp kalmadığını sordurur."
+      "heading": "Sırayı herkes için mi istiyorsun?",
+      "body": "Yukarı mahalle kalabalık. Çoğunluğu sayesinde her akşam ilk sırayı alabilir. Peki su azaldığında herkesin bahçesini en az bir kez sulayabilmesini sağlayacak kural ne olurdu? Rousseau’nun <strong>genel irade</strong> kavramı, yurttaşların ortak yararı gözeterek karar vermesine dikkat çeker.",
+      "more": "Oy sayısını neden öğrenelim?",
+      "further": "Oylar karara verilen desteği gösterir. Aynı çoğunluk kimi zaman kendi ayrıcalığını, kimi zaman herkesi koruyan bir kuralı destekleyebilir. Hangisinin ağır bastığını anlamak için önerinin kimlere, hangi koşullarda uygulandığını da oku."
     },
     {
-      "heading": "Rousseau ile oyların arkasındaki amacı sor",
-      "body": "Şimdiki listede adını henüz görmediğini düşün. Her akşam sulama hakkı hangi ölçüte göre dağıtılsın isterdin? Rousseau’nun genel irade kavramı, kararın ortak çıkara yönelip yönelmediği sorusunu açar. Oy sayısı bize desteği gösterir. Kuralın kimin yararını gözettiğini ayrıca tartışmalısın."
-    },
-    {
-      "heading": "Montesquieu ile üç masayı sınamaya al",
-      "body": "Üç ayrı masada üç ayrı kişi otursa bile biri ötekilere sonucun ne olması gerektiğini söyleyebiliyorsa bağımsızlık sorusu sürer. Montesquieu’nün yetkilerin bir elde toplanmasını sınırlama düşüncesini burada küçük bir örnekle sınayabilirsin. Üç masa, bir kurumun gerçekte nasıl çalıştığını göstermek için başlangıçtır."
+      "heading": "Üç masa neyi değiştirir?",
+      "body": "Kuralı yazmak, kuralı bir bahçeye uygulamak ve uygulamaya yönelik itirazı karara bağlamak üç ayrı iş. Montesquieu, yasama, yürütme ve yargı yetkileri aynı elde toplandığında özgürlüğün nasıl tehlikeye girdiğini sorar. Masalar bu soruyu küçük ölçekte düşünmek için bir benzetme.",
+      "more": "C masası gerçekten bağımsız mı?",
+      "further": "Ayrı bir masa kurmak ilk adım. Listeyi hazırlayanlar itiraz kuruluna talimat verebiliyorsa denetim zayıflayabilir. Tersine, kimsenin talimat vermediği bir kurul yalnızca görüş bildirebiliyorsa kararının etkisi sınırlı kalabilir. Bağımsızlık ile kararın bağlayıcılığını ayrı ayrı araştır."
     }
   ],
   "lab": {
-    "intro": "<a href=\"#gorevler\">İtirazı inceleyecek masayı seç.</a> İki görev aynı yerde toplandığında ortaya çıkan soruyu yaz. Ardından <a href=\"#su-karari-atolyesi\">su kararının kayıtlarını</a> açmak için ilk yorumunu kaydet. Karar ekiyle tutanaktan hangisi hangi soruna ışık tutuyor?",
+    "intro": "<a href=\"#gorevler\">Masaların görevlerini değiştir.</a> Ardından <a href=\"#argumanlar\">bir düşünür seç</a> ve <a href=\"#su-karari-atolyesi\">su kararındaki oylamayı</a> onun sorusuyla yorumla. Yorumunu kaydettikten sonra hangi belgenin fikrini etkilediğini belirt.",
     "experiments": [
       {
         "title": "Hobbes ve ortak güvenlik",
@@ -93,14 +97,14 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
     }
   ],
   "worked": {
-    "title": "İki görev ayrıldı, üçüncüsü nerede?",
-    "prompt": "Kuralı A masası koyuyor. Listeyi B hazırlıyor. Bir komşu itiraz ettiğinde B yeniden karar veriyor. İtirazı C’ye aktarmak, ortak kuralı uygulama gücünü ortadan kaldırır mı?",
+    "title": "İtirazın yolu değişti, suyun sırası değişti mi?",
+    "prompt": "A kuralı koyuyor. B hem dağıtım listesini hazırlıyor hem de itirazları inceliyor. Bugünden itibaren itirazlar C’ye gidecek. Bu haberden ne çıkarabilirsin?",
     "steps": [
-      "İlk görev dizisini yaz. A → B → B. İlk kararı veren B, kendi kararına gelen itirazı da inceliyor.",
-      "Yalnızca son harfi değiştir. A → B → C. B hâlâ çizelgeyi uyguluyor. Yeni görevi alan C, bir itiraz üzerine ilk kararı inceliyor.",
-      "Hobbes’un sorusuyla ortak kuralı kimin uyguladığını, Montesquieu’nün sorusuyla bu uygulamanın nasıl denetlendiğini ayrı ayrı açıkla."
+      "Üç işi sırayla izle. A → B → B düzeninde adını listeye almayan kurul, bu kararı gözden geçiren kurulun ta kendisi.",
+      "Son görev el değiştirsin. A → B → C düzeninde liste yine B’nin elinde. C artık dilekçeni alıyor.",
+      "İki çizelgeyi karşılaştır. B’nin suyu dağıtma görevi sürdü. C’de kimlerin oturduğu ve itirazı haklı bulduklarında ne yapabilecekleri çizelgede yazmıyor."
     ],
-    "result": "Kuralı uygulama görevi B’de kaldı. İtirazın gittiği yer değişti. Bu değişikliğin ne kadar etkili olduğunu anlamak için C’nin yetkilerini ve B ile ilişkisinin sınırlarını öğrenmek gerekir."
+    "result": "İtiraz ayrı bir masaya gidiyor. C’nin kararı B’yi bağlasa bile B listeyi yeniden inceleyip aynı sonuca varabilir. Adının listeye ekleneceğini söylemek için henüz erken."
   },
   "misconceptions": [
     {
@@ -146,34 +150,34 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
   },
   "quiz": [
     {
-      "question": "Komşular çizelgeyi adil buluyor ama başkaları kurala uymazsa su alamayacaklarından korkuyorlar. Önce hangi soruna bakarsın?",
+      "question": "B listeleri hazırlıyor. C, B’yi listeyi yeniden incelemeye zorlayabiliyor. Bu bilgilerden hangisini çıkarabilirsin?",
       "options": [
-        "Sıraya uyulacağına ilişkin güven",
-        "İtirazı alan kurulun atanma süresi",
-        "İlk öneriyi kaç kişinin desteklediği"
-      ],
-      "answer": 0,
-      "explanation": "Kaygı, karşılıklı sözlerin yerine getirilip getirilmeyeceğiyle ilgili. Ortak uygulama gücü bu noktada önem kazanır."
-    },
-    {
-      "question": "Kurul, sulama için toplanan parayı yetki verilmemiş bir işte kullanıyor. Locke’un yaklaşımıyla ilk hangi belgeyi istersin?",
-      "options": [
-        "Kurul üyelerinin toplantı takvimini",
-        "Kurula hangi görevlerin verildiğini belirten kararı",
-        "Son oylamada kullanılan oy sayısını"
-      ],
-      "answer": 1,
-      "explanation": "Verilen güvenin sınırını incelemek için önce kurulun hangi amaçla yetkilendirildiğini bilmelisin."
-    },
-    {
-      "question": "B masası hem listeyi yapıyor hem itirazları inceliyor. Görevlerin dağılımını hangi değişiklik etkiler?",
-      "options": [
-        "B masasının bütün tutanaklarını yayımlamak",
-        "B masasının başvuru süresini uzatmak",
-        "İnceleme yetkisini B’den bağımsız bir heyete vermek"
+        "C üyelerini B’den bağımsız bir kurul seçiyor.",
+        "C’nin itirazı haklı bulması listeyi değiştirmeye yeter.",
+        "C’nin geri gönderdiği liste için B tekrar karar vermeli."
       ],
       "answer": 2,
-      "explanation": "Tutanaklar görünürlüğü, başvuru süresi erişimi değiştirebilir. Son seçenek, itiraz hakkında karar verme yetkisini başka bir organa taşır."
+      "explanation": "Geri gönderme yetkisi ilk kararı yeniden ele aldırır. Üyeleri kimin seçtiği ve ikinci kararın ne olacağı hâlâ açık."
+    },
+    {
+      "question": "Yukarı mahalle her akşam ilk sırayı alıyor. Rousseau’nun genel irade sorusuna en çok hangi bilgi yardımcı olur?",
+      "options": [
+        "Kuralın su kıtlığında bütün mahalleleri nasıl etkilediği",
+        "Kurulun oyları hangi sırayla saydığı",
+        "Sırayı bozanlara hangi görevlinin uyarı verdiği"
+      ],
+      "answer": 0,
+      "explanation": "Kıtlıkta kimin susuz kaldığına bakmak, kararın herkesin ortak yararını mı yoksa bir mahallenin ayrıcalığını mı gözettiğini sınamaya yardım eder."
+    },
+    {
+      "question": "Kurul kaçak sulamayı bitirdi. Şimdi de kendisini eleştirenlerin suyunu kesiyor. Hangi yorum iki ayrı soruyu birlikte ele alıyor?",
+      "options": [
+        "Suyun kesilmesi kurula daha geniş yetki verildiğini gösterir.",
+        "Kurul sözleri uygulatabiliyor. Eleştiriyi cezalandırma yetkisini ayrıca sorgulamak gerekir.",
+        "Kaçak sulama bittiğine göre yurttaşlar yeni uygulamaya da rıza göstermiştir."
+      ],
+      "answer": 1,
+      "explanation": "Kurulun uygulama gücü ilk olayı açıklar. Yetkinin hangi amaçla verildiğini ve hakları koruyup korumadığını sormadan ikinci uygulamayı haklı sayamayız."
     }
   ],
   "next": [
@@ -215,5 +219,12 @@ window.ACELYA_DIGEST["toplum-sozlesmesi-ve-siyaset-felsefesi"] = {
       "note": "Özgürlük ve yetkilerin dengelenmesi."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İtirazın, adını listeden silen kişiye mi gidiyor?",
+    "intro": "Bu akşam bahçeni sulama sırası sendeydi. Listede adın yok. Elindeki dilekçeyle belediyeye gidiyorsun. Önünde üç masa var. Hangisinde oturanlar kendi kararlarını yeniden gözden geçirmek zorunda kalabilir?",
+    "lens": "Sarı belge kuralı, damla sulama listesini, ünlem itirazını gösteriyor. Önce damlanın durduğu masayı bul. Ünlem oraya mı gidiyor?",
+    "practice": "Listeyi hazırlayanlarla itirazı inceleyenleri ayır",
+    "takeaway": "Çizelgeye herkesin uyması, çizelgeyi yapanların yetkisini haklı çıkarmaya yetmez. Denetimi değerlendirirken itirazını kimin incelediğini ve o incelemenin neyi değiştirebildiğini birlikte göster."
+  }
 };

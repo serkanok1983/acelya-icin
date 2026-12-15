@@ -157,9 +157,9 @@
     [
       [
         "Teklif",
-        "Öğretim dosyasında 210 imza toplanıyor. İmza sayısı, teklifin kimlerce sunulduğunu kayda geçiriyor.",
+        "Teklifte 210 imza var. Bu sayı teklifin sunulmasıyla ilgili. Oylamada kaç kişinin kabul diyeceğini henüz bilmiyorsun.",
       ],
-      ["Oylama", "İlk oylamadaki 385 kabul oyu başka bir işlemin sonucudur. İmza ve oy aynı sayım değildir."],
+      ["Oylama", "Kabul oyu 385. Bu sayı 360 ile 400 arasında. Dosyada halkoylamasına ilişkin hangi kaydı ararsın?"],
       [
         "İz",
         "Teklif, oylama ve izleyen işlemler için ayrı belge gerekir. Bir belgenin bulunması bütün sürecin tamamlandığını kanıtlamaz.",
@@ -199,7 +199,18 @@
             "center",
           );
       }
-      cap(g, "Teklif  •  Oylama  •  Yayımlanma");
+      const stage = Math.min(2, Math.floor(3*t));
+      for (let i=0; i<3; i++) {
+        const x = 169 + 235*i, ready = 3*t > i+.82 && (i<2 || g.choice);
+        g.circle(x,54,19,ready ? "#236f6c" : deep,i===stage ? p : "#507782",2);
+        word(g,x,61,ready ? "✓" : String(i+1),21);
+        if (i < 2) {
+          g.line(x+24,54,x+211,54,"#40596a",3);
+          g.line(x+24,54,x+24+187*g.phase(t*3,i,i+1),54,p,3);
+        }
+      }
+      cap(g, t < .61 ? "Teklif için imza  ·  Kabul için oy" : t < .94 ? "360  <  385  <  400" :
+        g.choice ? "Yayım kaydı var  ·  Halkoylaması sonucu nerede?" : "Oy sayısı belli  ·  Sonraki işlem belirsiz");
     },
   );
   scenes["anayasa-hukuku-ve-temel-haklar"].choices = {
@@ -515,9 +526,18 @@
         "#637f86",
         2,
       );
-      slip(g, 180 + 402 * a, 197 - 78 * Math.sin(a * Math.PI));
-      if (t > 0.53)
-        slip(g, 584 - (g.choice ? 0 : 302 * b), 233 + (g.choice ? 0 : 34 * Math.sin(b * Math.PI)));
+      const proposal = [180 + 402*a,197 - 78*Math.sin(a*Math.PI)];
+      slip(g,...proposal);
+      g.circle(proposal[0]+48,proposal[1]+3,12,"#20665e",paper,1);
+      word(g,proposal[0]+48,proposal[1]+9,"1",16);
+      if (t > 0.53) {
+        const progress = g.choice ? 0 : b;
+        const answer = [584-302*progress,233+34*Math.sin(progress*Math.PI)];
+        slip(g,...answer);
+        g.circle(answer[0]+4,answer[1]+29,12,"#8a402b",paper,1);
+        word(g,answer[0]+4,answer[1]+35,"2",16);
+        word(g,400,211,progress ? "A’ya ulaştı mı?" : "Gönderim bekleniyor",21);
+      }
       word(g, 153, 292, "A");
       word(g, 647, 292, "B");
       cap(g, t < 0.5 ? "Önerinin yolculuğu" : g.choice || t < 0.68 ? "Cevap B’de bekliyor" : "Cevap yolda · ulaşma saati bilinmiyor");
@@ -554,6 +574,11 @@
     (g, t) => {
       g.rect(61, 101, 680, 195, "#345b67");
       waves(g, t, 226);
+      for (let i=0; i<3; i++) {
+        const y = 222 + i*26;
+        g.line(411,y,411,y+16,paper,2);
+        g.circle(411,y,6,"#ffb077",deep,1);
+      }
       for (let i = 0; i < 9; i++) g.line(411, 107 + i * 20, 411, 116 + i * 20, p, 2);
       let x = 160 + (g.choice ? 169 * g.phase(t, 0, 0.67) : 453 * t);
       g.path(
@@ -571,12 +596,17 @@
       g.rect(x - 11, 184, 31, 22, paper);
       g.rect(x - 43, 202, 9, 23, clay);
       const bow = x + 58;
-      const side = bow > 411 ? clay : sea;
+      const side = bow > 411 ? "#ffac87" : "#84e3d7";
+      g.line(218,267,bow,267,side,3);
+      for (let k=218; k<=bow; k+=32) g.circle(k,267,3,paper);
+      g.circle(bow,267,6,side);
+      word(g,205,79,"Konum",23);
+      word(g,605,79,"Niyet  ?",23);
       g.line(bow, 151, 411, 151, side, 4);
       g.line(bow, 151, bow, 205, side, 2);
       g.circle(bow, 151, 6, p);
       word(g, 411, 79, "Sınır");
-      cap(g, bow > 411 ? "Pruva sınırı geçti" : bow < 411 ? "Pruva sınırın solunda" : "Pruva sınırda");
+      cap(g, bow > 411 ? "Teknenin burnu sınırı geçti" : bow < 411 ? "Teknenin burnu henüz sınırı geçmedi" : "Teknenin burnu sınırda");
     },
   );
   scenes["ceza-hukukunun-genel-ilkeleri"].choices = {
@@ -767,8 +797,9 @@
       g.line(scan, 164, scan, 328, "#b7ddec", 2);
       g.circle(scan, 164, 4, paper);
       g.circle(scan, 328, 4, paper);
-      g.text(213, 371, "Her sırada  " + filled + " / 7", 23, paper, "center");
-      g.text(592, 371, "Salonda  " + (2*filled) + " / 14 kişi", 23, teal, "center");
+      g.text(151, 371, "Her sırada  " + filled + " / 7", 22, paper, "center");
+      g.text(405, 371, "Salonda  " + (2*filled) + " / 14", 22, teal, "center");
+      g.text(652, 371, "Destek  ?", 22, gold, "center");
     },
     ["Tek çevreye duyuru", "İki çevreye duyuru"],
     [
@@ -815,7 +846,9 @@
       g.circle(639 + 90 * Math.cos(angle), 181 + 90 * Math.sin(angle), 12, g.colors.gold);
       word(g, 639, 193, days + " gün", 35);
       word(g, 639, 316, (start + days) + " Temmuz", 23);
-      cap(g, days < 7 ? "Başlangıçtan ilk haftaya" : days < 14 ? "Bir hafta geçti" : "İki hafta  •  14 gün");
+      const week = start + 7;
+      cap(g, start+" Temmuz   →   "+(days>=7 ? week+" Temmuz" : "?")+"   →   "+
+        (days>=14 ? (week+7)+" Temmuz" : "?")+"     ·     "+(g.choice ? "Çarşamba" : "Salı"));
     },
   );
   scenes["hukuka-giris"].choices = {
@@ -881,6 +914,8 @@
         g.text(476,inkY+7,String(i+1),20,"#745549","center");
         if (moored) {
           arrivals++;
+          if (!stamped) g.rect(568,inkY-24,193,47,"#f0cc83");
+          else if (v<1.87) g.rect(398,inkY-24,365,47,exempt?"#f1d0bb":"#c6dfcf");
           const f=g.phase(v,.60,.70);
           g.line(363,y,363+84*f,y+(inkY-y)*f,"#668e93",2);
           g.circle(363+84*f,y+(inkY-y)*f,15,color,charcoal,1);
@@ -1255,15 +1290,16 @@
         const y = 105 + i * 90;
         const fill = g.phase(t,i * 0.08,0.22 + i * 0.08);
         if (i === winner && show) g.rect(48,y-36,show*700,72,"#ffce8012",p,2);
-        word(g,108,y+6, (i+1)+". plan",20);
+        word(g,108,y+6, "ABC"[i]+" planı",20);
         [a,b].forEach((n,k) => {
           const x = 187 + (k && g.choice ? a * 13 * join : 0);
           const Y = y + (k ? 14 : -14) * (1 - join);
           g.ctx.save();
-          if (k && !g.choice) g.ctx.globalAlpha = 1 - 0.93 * join;
+          if (k && !g.choice) g.ctx.globalAlpha = 1 - join;
           for (let j=0; j<n; j++) {
             const w = Math.max(0,Math.min(1,n*fill-j));
             if (w) g.rect(x + j*13,Y-9,11*w,18,k ? clay : sea);
+            if (k===0 && j===9 && w===1) g.rect(x+j*13-2,Y-12,15,24,null,paper,2);
           }
           g.ctx.restore();
         });
@@ -1273,15 +1309,15 @@
         const x = 187 + scores[winner]*13;
         g.line(x,70,x,70+show*259,p,2);
       }
-      cap(g,t < 0.43 ? "Turkuaz ve kiremit  ·  iki mahalle" : t < 0.9 ? "Hangi satır daha uzun?" :
-        (winner+1)+". plan  ·  "+scores[winner]+" kişilik yer");
+      cap(g,t < 0.43 ? "Kıyı ve Yaka  ·  Çerçeve Kıyı’daki 10. yeri gösterir" : t < 0.9 ? "Hangi satır daha uzun?" :
+        "ABC"[winner]+" planı  ·  "+scores[winner]+(g.choice?" kişilik toplam yer":" kişilik en küçük pay"));
     },
   );
   scenes["modern-siyaset-kurami"].choices = {
     label: "Düzenin seçim ölçütü",
     options: ["En düşük payı yükselt", "Toplam payı yükselt"],
     results: [
-      "En düşük bireysel payın en büyük olduğu (10, 20) düzeni seçilir.",
+      "B planında Kıyı’ya 10, Yaka’ya 20 yer düşüyor. Diğer planlarda en küçük pay 8 ve 5. Kıyı’da onuncu sıradaki öğrenci yalnız B planında içeri girebiliyor.",
       "Üçüncü plan 35 kişiye yer sağlıyor. Bu planda mahallelerden birine yalnızca 5 kişilik yer düşüyor.",
     ],
     captions: [
@@ -1450,7 +1486,12 @@
       g.line(400, 95, 400, 267, "#48606e", 2);
       shelf(g, 166, 245, 210);
       g.ctx.save();
-      g.ctx.translate(g.choice ? -281 * g.phase(t, 0.46, 0.96) : 0, 0);
+      const walk = g.choice ? g.phase(t, 0.46, 0.96) : 0;
+      g.ctx.translate(-335 * walk, -4*Math.abs(Math.sin(walk*6*Math.PI)));
+      if (g.choice) {
+        g.ctx.translate(1102,0);
+        g.ctx.scale(-1,1);
+      }
       g.path(
         [
           [487, 222],
@@ -1474,11 +1515,15 @@
         true,
       );
       g.line(492, 171, 469, 199, sand, 4);
+      g.circle(593,120,3,deep);
+      g.path([[569,108],[568,95],[580,108]],p,2,sand,true);
       g.ctx.restore();
       shelf(g, 420, 245, 211);
+      g.text(185,333,t < .45 ? "Ödeme sürüyor" : "Ödedi",20,t < .45 ? paper : g.colors.teal,"center");
+      g.text(616,333,walk === 1 ? "Teslim etti" : "Teslim bekleniyor",20,walk === 1 ? g.colors.teal : paper,"center");
       cap(
         g,
-        t < 0.45 ? "Ödeme · 2.000 sestertius" : g.choice ? "Bedel satıcıda · atın hareketini izle" : "Bedel el değiştirdi  •  at henüz teslim edilmedi",
+        t < 0.45 ? "Ödeme · 2.000 sestertius" : walk === 1 ? "Bedel satıcıda  ·  At alıcıda" : g.choice ? "Bedel satıcıda · atın hareketini izle" : "Bedel satıcıda  ·  At da satıcıda",
       );
     },
   );
@@ -1575,38 +1620,48 @@
       ["Anlam", "İki kişi aynı dakikada gelse bile bunu niçin yaptıklarını saatten anlayamazsın. Gerekçelerini öğrenmek istiyorsan her birine ayrıca sor."],
       [
         "İlişki",
-        "Üstteki çizgiler yalnız gözlemcinin birlikte geldiğini gördüğü çiftleri bağlıyor. Saat ve çift bilgisi farklı soruları yanıtlıyor.",
+        "Sarı çizgiler, gözlemcinin yan yana yürürken gördüğü çiftleri bağlıyor. Bu gözlem kimin kimi beklediğini gösteriyor mu?",
       ],
     ],
     (g, t) => {
-      disk(g, 179, 167, 57, (50 + (t - 0.5) / 0.12) / 60);
-      let xs = [354, 454, 553, 643];
-      xs.forEach((x, i) => {
-        let d = g.phase(t, (g.choice ? i : i % 2) * 0.12, 0.5 + (g.choice ? i : i % 2) * 0.12);
-        person(g, x, 267 - 67 * d, i % 2 ? clay : sea, 1.1);
-        word(g, x, 305, d === 1 ? "09:5" + (g.choice ? i : i % 2) : "…", 18);
+      const minute = Math.min(g.choice ? 53 : 51, 50+(t-.5)/.12);
+      const hour = 2*Math.PI*((9+minute/60)/12-.25);
+      disk(g,128,179,77,minute/60);
+      g.line(128,179,128+40*Math.cos(hour),179+40*Math.sin(hour),charcoal,6);
+      g.circle(128,179,5,charcoal);
+      word(g,128,303,"09."+Math.floor(minute+1e-7),28);
+      word(g,128,63,"Kapı saati",23);
+      const names = ["Ela","Can","Duru","Efe"];
+      const slots = g.choice ? [0,1,2,3] : [0,0,1,1];
+      const xs = [306,420,578,692];
+      const links = [g.phase(t,.51,.69),g.phase(t,.71,.89)];
+      const pairs = g.choice ? 0 : links.filter(v=>v===1).length;
+      word(g,497,63,"Birlikte geldiği gözlenen çift sayısı  "+pairs,22);
+      xs.forEach((x,i) => {
+        const slot = slots[i], arrived = t >= .5+.12*slot;
+        const step = g.phase(t,slot*.12,.5+slot*.12);
+        const color = i < 2 ? "#8cd8cb" : "#ffc181";
+        g.rect(x-50,97,100,226,arrived?"#1e3b48":"#142735",arrived?color:"#3d5664",2);
+        word(g,x,132,names[i],22);
+        person(g,x,250-step*35,arrived?color:"#627887",1.3);
+        word(g,x,297,arrived ? "09.5"+slot : "…",23);
       });
-      if (!g.choice) {
-        for (let i = 0; i < 2; i++) {
-          const from = xs[i], to = xs[i+2], y = 108 + 20 * i;
-          const k = g.phase(t,0.5 + i * 0.12,0.81 + i * 0.12);
-          if (k) {
-            g.line(from, y, from + k * (to-from), y, i ? clay : sea, 4);
-            g.circle(from, y, 5, p);
-            g.circle(from + k * (to-from), y, 5, p);
-          }
-        }
-      }
-      word(g, 490, 60, "Birlikte gelen çift  " + (g.choice ? 0 : Number(t >= 0.81) + Number(t >= 0.93)), 21);
-      cap(g, "Geliş saati kaydedildi. Gerekçeyi nereden öğrenebilirsin?");
+      if (!g.choice) links.forEach((progress,i)=>{
+        if (!progress) return;
+        const x = xs[i*2]+12, end = x+90*progress;
+        g.line(x,239,end,239,p,4);
+        g.circle(x,239,5,p);
+        g.circle(end,239,5,p);
+      });
+      cap(g, t<.5 ? "Saat 10.00’da toplantı başlıyor" : "Kimin neden erken geldiğini nasıl öğrenirsin?");
     },
   );
   scenes["sosyolojinin-kuruculari"].choices = {
     label: "Toplantıya geliş biçimi",
     options: ["İkili eşleşmeler", "Tek tek geliş"],
     results: [
-      "İki çiftin birlikte gelişini gösteren bağlantılar gözleniyor.",
-      "Bireysel saat kayıtları korunur. Bu toplantıdan birlikte gelindiği veya bunun gerekçesi çıkarılamaz.",
+      "Ela ile Can 09.50’de, Duru ile Efe 09.51’de geldi. Gözlemci iki çifti de yan yana yürürken gördü. Erken gelme gerekçelerini henüz bilmiyoruz.",
+      "09.50’den 09.53’e kadar dört ayrı geliş kaydı var. Kapıda kimse yan yana görünmedi. Daha önce yolda karşılaşıp karşılaşmadıklarını buradan öğrenemeyiz.",
     ],
     captions: [
       null,
@@ -1793,9 +1848,12 @@
           g.circle(xx,yy+5,2.7,deep);
         }
       }
-      g.rect(35,346,730,3,"#394553");
-      g.rect(35,346,730*t,3,colors[Math.min(2,Math.floor(t*3))]);
-      g.text(400,381,record.length ? "Teslim sırası    "+record.join("    →    ") : "İlk belge yola çıkıyor",22,paper,"center");
+      for (let i=0; i<3; i++) {
+        const left=positions[i]-108;
+        g.rect(left,342,216,5,"#394553");
+        g.rect(left,342,216*g.phase(t*3,i,i+1),5,colors[i]);
+        g.text(positions[i],381,record[i] ? roles[i]+" → "+record[i] : t*3>i ? "Yolda" : "Bekliyor",20,paper,"center");
+      }
     },
     ["Tek kurul", "Ayrı görevler"],
     [
@@ -1882,7 +1940,7 @@
       const colors = ["#8cd8cb","#efa586","#8dbfff","#f2ce85"];
       const elapsed = 10*t;
       let start = 0;
-      g.line(68,301,732,301,"#395562",12);
+      g.rect(68,280,664,42,"#29404e");
       times.forEach((n,i) => {
         const x = 151 + 166*i, color = colors[i];
         const minutes = Math.max(0, Math.min(n, elapsed-start));
@@ -1893,14 +1951,16 @@
         if (minutes > 0) {
           g.path(Array.from({length:51},(_,j)=>arc(j*minutes/50)),color,7);
           g.circle(...arc(minutes),6,paper);
-          g.line(68+start*66.4,301,68+(start+minutes)*66.4,301,color,12);
+          g.rect(68+start*66.4,280,minutes*66.4,42,color);
+          for(let k=0;k<4 && k+.7<=minutes;k++)
+            g.text(68+(start+k+.5)*66.4,309,"ABCD"[i],23,"#132333","center");
         }
         person(g,x,179,minutes>0?color:"#536773",1.3);
         word(g,x,253,minutes===0?"—":minutes===n?n+" dk":"Konuşuyor",21);
         start+=n;
       });
-      for(let j=0;j<=10;j++) g.line(68+j*66.4,290,68+j*66.4,312,paper,1.6);
-      g.circle(68+elapsed*66.4,301,8,paper);
+      for(let j=0;j<=10;j++) g.line(68+j*66.4,280,68+j*66.4,322,deep,2);
+      g.line(68+elapsed*66.4,274,68+elapsed*66.4,328,paper,4);
       cap(g,t<1 ? "Geçen süre  "+Math.floor(Math.round(60*elapsed)/60)+" dk "+Math.round(60*elapsed)%60+" sn" :
         "En uzun ve en kısa konuşma arasındaki fark  "+(Math.max(...times)-Math.min(...times))+" dk");
     },

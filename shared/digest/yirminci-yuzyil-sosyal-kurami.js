@@ -10,33 +10,37 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 50,
-  "tagline": "Aynı toplantı nasıl hem yüz yüze etkileşim hem kurum hem iletişim dizisi olabilir? Altı sosyal kuramcının gözlem birimlerini karşılaştır.",
+  "tagline": "Dört öğrenci on dakikayı nasıl paylaşıyor? Sunucuyu değiştir, iki toplantıyı karşılaştır ve kimin önerisinin karara girdiğini araştır.",
   "hook": "Toplantı tutanağında dört öğrencinin de birer kez konuştuğu yazıyor. Söz hakkının eşit dağıldığını söyleyebilir misin? On dakikalık kaydı açıp en kısa konuşmayla en uzun konuşmayı karşılaştır.",
-  "bigIdea": "Bir konuşmayı söz sırasıyla, bir başkasını süreyle ölçersen aynı toplantıdan farklı sonuçlar çıkarabilirsin. Düzenli bir eşitsizlikten söz edebilmek için başka toplantılara da bakmak, bu düzenin nasıl sürdüğünü anlamak için sözün nasıl verildiğini incelemek gerekir.",
+  "bigIdea": "Bir tutanakta “A, B, C ve D konuştu” yazıyor. <strong>Rol</strong> kimin ne yapmasının beklendiğini, <strong>süre</strong> kimin kaç dakika kullandığını anlatır. Peki A’nın tek cümlesi gündemi değiştirdiyse bunu nerede görebilirsin?",
   "story": [
-    "Parsons Social System’de (1951) rol ve normları toplumun işleyişiyle ilişkilendirdi. Merton Social Theory and Social Structure’da (1949) amaçlanan sonuçlarla tanınmayan sonuçları ayırdı ve orta ölçekli kuramı savundu. Goffman gündelik karşılaşmaların örgütlenmesini ele aldı. Gündelik Yaşamda Benliğin Sunumu’nun genişletilmiş Amerikan baskısı 1959’da yayımlandı.",
-    "Bourdieu Ayrım’da (1979) beğenilerin edinilmesi ile sınıfsal kaynaklar ve tanınma arasındaki ilişkileri araştırdı. Giddens’ın Toplumun Kuruluşu (1984), eylem ile yapıyı birbirini üreten bir ilişki içinde düşünür. Luhmann aynı yıl yayımlanan Sosyal Sistemler’de iletişimin yeni iletişimlere bağlanmasını ve sistemin çevresiyle kurduğu ayrımı ele aldı."
+    "A ilk dakikada “Etkinliği cumartesi yapalım” dedi. B üç dakika boyunca hafta sonu kapıların kilitli olduğunu anlattı. C, görevliyle konuşmayı üstlendi. D dört dakika boyunca maliyeti hesapladı. Toplantı bittiğinde yalnızca D’nin hesabı tahtada kalmıştı.",
+    "Ertesi gün gelen duyuruda “Cumartesi buluşuyoruz” yazıyordu. En kısa konuşan A’nın önerisi ilanda duruyor. Peki C görevliyle konuşmasa o duyuru yine gelir miydi? Bir karara katkının izini sürerken kronometrenin yanına konuşma dökümünü koy."
   ],
   "core": [
     {
-      "heading": "Parsons ve roller",
-      "body": "Bir düzenin sürmesi, farklı kişilerin rolleri ve karşılıklı beklentileri arasındaki ilişkiyle açıklanabilir. Toplantı başkanının söz sırası vermesi ve üyelerin buna göre davranması, bir kişi değişse de tekrar edebilen bir rol düzenidir."
+      "heading": "Parsons ile boş sandalyeye bak",
+      "body": "Sunucu son anda gelemedi. Yerine oturan öğrenciye herkes söz almak için el kaldırıyor. Bir <strong>rol</strong>, onu üstlenen kişiden ne beklendiğini ve karşısındakilerin nasıl davranacağını birbirine bağlar. Aynı beklentinin yeni kişiye de yönelmesi önemli bir ipucudur."
     },
     {
-      "heading": "Merton ve açık–örtük işlev",
-      "body": "Bir uygulamanın amaçlanıp tanınan sonuçları ile tanınmayan ve amaçlanmayan işlevleri ayrılabilir. Toplantının açıklanan amacı gündemi karara bağlamaktır. Düzenli karşılaşmaların yeni işbirliklerine zemin oluşturması ayrıca gözlenebilir."
+      "heading": "Merton ile beklenmeyen sonucu ara",
+      "body": "Toplantı sonunda görevler dağıtıldı. Düzenleyicilerin amaçladığı ve farkında olduğu bu sonuç, ekip için <strong>açık işlev</strong> görüyor. Provalarda kurulan arkadaşlıklar da yeni üyelerin kulüpte kalmasına yardımcı olabilir.",
+      "more": "Her sürpriz örtük işlev midir?",
+      "further": "Önce sonucun kim için ne işe yaradığını göster. Yeni üyelerin kalması grup açısından bir katkıysa, ayrıca bu katkının amaçlanıp amaçlanmadığını ve grubun onu provalarla ilişkilendirip ilişkilendirmediğini araştır. Örtük işlevde bu katkı hem amaçlanmamış hem fark edilmemiştir."
     },
     {
-      "heading": "Goffman ve benliğin sunumu",
-      "body": "İnsanlar farklı izleyici ve durumlar önünde kendi izlenimlerini farklı biçimlerde yönetebilir. Bir öğrenci resmî söz alırken ayrıntılı konuşur, arkadaşlarıyla hazırlıkta başka bir dil kullanır. İki durumun izleyicisi ve beklenen davranışı farklıdır."
+      "heading": "Goffman ve Bourdieu ile iki ayrı soru",
+      "body": "D, arkadaşlarına “Yetişmez bu iş” diyor. Velilerin önünde ise takvimi açıp “İki prova daha gerekiyor” diye konuşuyor. Goffman’ın <strong>benlik sunumu</strong> fikrini denerken izleyiciyi ve sahneyi kaydet. İki cümle arasındaki fark tek başına aldatma kanıtı sayılmaz.",
+      "more": "Hangi konuşma biçimi değer görüyor?",
+      "further": "Bu kez Bourdieu’nün sorusuyla salona dön. A ve B aynı öneriyi yapıyor. Toplantıyı yöneten kişi, yalnızca “gündem maddesi” diye sunulan biçimi kayda geçiriyor. Bu dili evde ya da eski bir kurulda öğrenmek, burada tanındığı ölçüde <strong>kültürel sermaye</strong> olarak işe yarayabilir. Başka oturumlarda da bu ayrım yapılıyor mu?"
     },
     {
-      "heading": "Bourdieu ve kültürel sermaye",
-      "body": "Bazı dil ve davranış biçimleri belirli ortamlarda değerli kaynak olarak tanınabilir. Toplantı diline daha önce aşina olan öğrenciler kendi görüşlerini daha rahat sunabilir. Bu aşinalığa nerede erişildiği bağımsız bir sorudur."
+      "heading": "Giddens ile sıranın nasıl sürdüğünü izle",
+      "body": "El kaldırdığında konuşma fırsatı buluyorsun. Sen ve arkadaşların her seferinde el kaldırıp sıranızı beklediğinizde bu kuralı bir sonraki toplantıya da taşıyorsunuz. <strong>Yapılaşma</strong> fikri kuralın eylemi nasıl mümkün kıldığını ve eylemle nasıl yeniden üretildiğini birlikte düşünmeye çağırır."
     },
     {
-      "heading": "Giddens ve yapılaşma",
-      "body": "Kurallar ve kaynaklar eylemi mümkün kılar ve tekrarlanan eylemlerle yeniden oluşturulur. Üyeler mevcut söz alma sırasını kullanır. Her toplantıda uygulamayı tekrar ettiklerinde aynı sıranın devamına katkıda bulunur."
+      "heading": "Luhmann ile bir cümlenin peşine düş",
+      "body": "“Cumartesi buluşalım” önerisi üzerine “Salon açık mı?” diye soruldu. İtiraz da bir önceki iletişime bağlandı. Luhmann’ın yaklaşımıyla konuşmacıların sürelerinden, bir iletişimin bir sonrakine nasıl zemin hazırladığına geçtin. Sonraki tutanakta bu soruya ne oldu?"
     }
   ],
   "lab": {
@@ -58,11 +62,12 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
       {
         "title": "Giddens ve yapılaşma",
         "predict": "Söz sırası kuralı davranışı etkilerken davranış kuralı nasıl sürdürür?",
-        "do": "Argüman haritasında “Giddens ve yapılaşma” seç. Bir toplantıda kuralın sağladığı olanakla sonraki tekrarını ayrı yaz.",
-        "observe": "Kural bu eylemi koordine eder ve aynı eylem kuralın uygulanmasını yeniden kurar.",
-        "explain": "Yapılaşma iki yönlü ilişkiyi aynı süreç içinde inceler."
+        "do": "Argüman haritasında Giddens’ı seç. Söz isteyen bir üyenin elini kaldırdığı, sunucunun da ona döndüğü anı yaz. Ertesi hafta yeni bir üye ne yapar?",
+        "observe": "Sunucu kaldırılan ele dönünce başkaları da sıranın nasıl alındığını görür.",
+        "explain": "El kaldırma kuralı söz istemeyi kolaylaştırır. Her oturumda el kaldırana söz verilmesi bu kuralı sürdürür."
       }
-    ]
+    ],
+    "intro": "Sunumu A’ya verdiğinde süreleri de değiştirmek zorunda kaldın mı? <a href=\"#argumanlar\">Argüman haritasında</a> bu iki değişimi açıklamak için hangi ek kayda ihtiyaç duyduğunu araştır."
   },
   "wow": [
     {
@@ -79,13 +84,14 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
     }
   ],
   "worked": {
-    "title": "Söz sırasıyla iki araştırma",
-    "prompt": "Söz hakkı eşit ve bazı öğrenciler düzenli biçimde daha uzun konuşuyor. Bourdieu ile Giddens’ın hangi farklı kayıtları kullanacağını düşün.",
+    "title": "D neden dört dakika konuştu?",
+    "prompt": "İlk oturumda A bir, B üç, C iki, D dört dakika konuştu. D aynı zamanda sunucuydu. İkinci oturumda hangi kayıt iki açıklamayı ayırmana yardım eder?",
     "steps": [
-      "Konuşma dilinde aşinalık ve önceki deneyim gibi kaynakları kaydet.",
-      "Söz alma kuralının her hafta nasıl uygulandığını ve hangi istisnaların tekrar ettiğini incele."
+      "İlk kayıtta kişi ile görev üst üste geliyor. Belki D ayrıntıya girmeyi seviyor. Belki de sunucu, her öneriyi özetlemek zorunda.",
+      "İkinci kez aynı türde bir gündemle toplan. Sunumu A üstlensin. B ile C’nin toplam beş dakikasını koru. A ve D’ye yine beş dakika kalıyor.",
+      "Dört dakika A’ya geçerse sunucunun yaptığı işe bak. D’de kalırsa D’nin farklı görevlerde de ne kadar konuştuğunu araştır."
     ],
-    "result": "Önce aynı söz hakkını alan öğrencilerin hangi konuşma tarzlarının öğretmen tarafından tanındığını kaydet. Ardından söz sırasının haftalar içinde nasıl tekrarlandığını izle. Böylece kültürel aşinalığın etkisini ve sınıfın bir kuralı her oturumda nasıl yeniden ürettiğini ayrı kayıtlarla tartışabilirsin."
+    "result": "Sunucuyu değiştirince iki açıklama farklı tahminler veriyor. Tek bir karşılaştırma neden hakkında kesin hüküm verdirmez. İkinci toplantıda özet gerektiren kaç öneri sunulduğunu da kaydet."
   },
   "misconceptions": [
     {
@@ -135,34 +141,34 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
   },
   "quiz": [
     {
-      "question": "Toplantının amacı ilan edilmiş, yeni dostluklar daha sonra ortaya çıkmış. İlk ayrım hangisi?",
+      "question": "Başkan konuyu dört dakika anlattı. Bir üye on saniyede bir değişiklik önerdi. Değişikliğin kararı etkileyip etkilemediğini nasıl araştırırsın?",
       "options": [
-        "Takvim ile salon",
-        "Amaçlanan ve amaçlanmayan sonuç",
-        "Kişi adı ve soyadı"
+        "Başkanın söz alma sırasına bakarım.",
+        "Taslağı, öneriyi ve kabul edilen metni karşılaştırırım.",
+        "İkisinin toplam süresini ölçerim."
       ],
       "answer": 1,
-      "explanation": "Merton, amaç ve tanınma ile gözlenen sonuçların birbirinden ayrılmasını önerir."
+      "explanation": "Öneriden önceki ve sonraki metinle görüşme kaydını birlikte okuyunca hangi sözün kararda iz bıraktığını araştırabilirsin."
     },
     {
-      "question": "Bir norm hem eylemi kolaylaştırıp hem tekrar edilen eylemle sürüyorsa hangi kavram uygundur?",
+      "question": "Yeni sunucudan da kapanış özeti istendi. Bu gözlem hangi yorumu en doğrudan destekler?",
       "options": [
-        "Yapılaşma",
-        "Rastgele örneklem",
-        "Soyut değişim oranı"
+        "Özet beklentisi görevi devralana geçti.",
+        "Eski sunucu özet işinden hoşlanmıyordu.",
+        "İki sunucu da aynı süreyi kullanacak."
       ],
       "answer": 0,
-      "explanation": "Giddens kuralları eylemin hem aracı hem yeniden üretilen sonucu olarak ele alır."
+      "explanation": "Beklentinin yeni kişiye yöneldiğini gözledin. Sunucuların tercihlerini ya da kullanacakları süreyi henüz bilmiyorsun."
     },
     {
-      "question": "Bir teklifin hangi iletiye dönüşerek karara bağlandığı hangi birime işaret eder?",
+      "question": "Aynı öneri hangi koşulda kültürel sermaye açısından özellikle ilginç bir örnek olur?",
       "options": [
-        "Kişisel tercih listesi",
-        "Bireysel çalışma süresi",
-        "İletişim dizisine"
+        "İki kez oylanırsa",
+        "Konuşmanın son dakikasında gelirse",
+        "Kurulun alışık olduğu terimlerle sunulunca kayda girerse"
       ],
       "answer": 2,
-      "explanation": "Luhmann’ın merceği iletişimlerin birbirine nasıl bağlandığını izler."
+      "explanation": "Kurulun belirli bir söyleyiş biçimini tanıması, o dili önceden öğrenen kişiye avantaj sağlayabilir. Bunu sınamak için benzer önerilerin nasıl karşılandığını da incele."
     }
   ],
   "next": [
@@ -204,5 +210,24 @@ window.ACELYA_DIGEST["yirminci-yuzyil-sosyal-kurami"] = {
       "note": "Yapılaşma teorisinin kitap tanımı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "1, 3, 2, 4 dakika": {
+      "at": 600,
+      "question": "Altı dakikayı ilk üç kişi kullandı. Geriye kalan tek kişi kalan sürenin tamamını kullanırsa en kısa konuşmadan kaç dakika fazla konuşur?",
+      "description": "A bir, B üç, C iki dakika kullandı. D için dört dakika kaldı. A’nın bir dakikasıyla aradaki fark üç dakika olacak."
+    },
+    "2, 3, 3, 2 dakika": {
+      "at": 600,
+      "question": "Altıncı dakika bitti. Alttaki şeritte C’nin tek kutusu var. C’nin sözünü bitirdiğini nasıl sınarsın?",
+      "description": "A iki, B üç dakika konuştu. C’nin halkası henüz bir çeyrek tur dolu ve altında “Konuşuyor” yazıyor. Bir sonraki kutunun harfini izle."
+    }
+  },
+  "reading": {
+    "question": "Herkes bir kez konuştu. Peki kimin sözü daha çok yer tuttu?",
+    "intro": "Dört öğrenci on dakikada bir etkinlik planlıyor. Yoklamada her ismin yanında tek çizgi var. Sen tutanağa, konuşmaların ne kadar sürdüğünü de ekle.",
+    "lens": "Her halkanın çeyreği bir dakika. Alttaki şeritte en uzun ve en kısa parçayı bul. Süreleri değiştirince kimlerin sırası aynı kalıyor?",
+    "practice": "Sunucu değişince süre kime kalıyor?",
+    "takeaway": "Sıra sayısı, konuşma süresi ve karara etki ayrı ayrı ölçülür. Görev değişince sürenin kimi izlediği bir ipucudur. Etkiyi araştırmak için önerinin sonraki konuşmalarda ve kararda nasıl yer bulduğuna bak."
+  }
 };

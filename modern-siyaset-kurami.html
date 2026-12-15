@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Modern Siyaset Kuramı</title>
-  <meta name="description" content="Kamusal eylem, özgürlük, hak sahipliği ve bakım nasıl farklı adalet soruları doğurur? Dokuz düşünürün ölçütlerini bir örnek üzerinden sınamayı dene.">
+  <meta name="description" content="Bir mahalleye beş, diğerine otuz yer düştü. Çalışma salonunun dağıtım planını değiştir, ardından kimin söz alabildiğine ve kimin dışarıda kaldığına bak.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,8 +16,54 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Modern Siyaset Kuramı</h1>
-      <p>Kamusal eylem, özgürlük, hak sahipliği ve bakım nasıl farklı adalet soruları doğurur? Dokuz düşünürün ölçütlerini bir örnek üzerinden sınamayı dene.</p>
+      <p>Bir mahalleye beş, diğerine otuz yer düştü. Çalışma salonunun dağıtım planını değiştir, ardından kimin söz alabildiğine ve kimin dışarıda kaldığına bak.</p>
     </header>
+    <section class="field-study" data-after-concepts id="calisma-saatleri" aria-labelledby="saat-baslik">
+      <h3 id="saat-baslik">Kaç yer aktarınca sıralama değişir?</h3>
+      <p>Her kutu çalışma salonunda bir kişiye bir saatlik yer ayırıyor. C planında Yaka’dan Kıyı’ya yer aktar. Kıyı’nın payı hangi adımda B planındaki 10 yere ulaşır, hangisinde onu geçer?</p>
+      <svg viewBox="0 0 350 206" aria-hidden="true">
+        <defs>
+          <pattern id="saat-kutu" patternUnits="userSpaceOnUse" width="8" height="24">
+            <path d="M7 0 V24" stroke="#102032" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect x="40" y="14" width="14" height="14" rx="3" fill="#81e6d9"/>
+        <text x="80" y="27">Kıyı</text>
+        <rect x="128" y="14" width="14" height="14" rx="3" fill="#ffb087"/>
+        <text x="168" y="27">Yaka</text>
+        <text x="291" y="27">Toplam</text>
+        <rect x="6" width="338" y="95" height="41" rx="9" fill="#24405a" id="saat-vurgu"/>
+        <g transform="translate(0 49)">
+          <text x="20" y="18">A</text>
+          <rect x="40" width="64" height="24" fill="#81e6d9"/>
+          <rect x="104" width="64" height="24" fill="#ffb087"/>
+          <rect x="40" width="128" height="24" fill="url(#saat-kutu)"/>
+          <text x="182" y="18">16</text>
+        </g>
+        <g transform="translate(0 103)">
+          <text x="20" y="18">B</text>
+          <rect x="40" width="80" height="24" fill="#81e6d9"/>
+          <rect x="120" width="160" height="24" fill="#ffb087"/>
+          <rect x="40" width="240" height="24" fill="url(#saat-kutu)"/>
+          <text x="294" y="18">30</text>
+        </g>
+        <g transform="translate(0 157)">
+          <text x="20" y="18">C</text>
+          <rect x="40" width="280" height="24" fill="#ffb087"/>
+          <rect id="kiyi-payi" x="40" width="40" height="24" fill="#81e6d9"/>
+          <rect x="40" width="280" height="24" fill="url(#saat-kutu)"/>
+          <text x="334" y="18">35</text>
+        </g>
+        <path d="M119 94 V191" stroke="#fff" stroke-dasharray="4 3" stroke-width="2"/>
+        <circle id="pay-noktasi" cx="79" cy="169" r="5" fill="#102032" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <div class="field-row">
+        <label for="saat-aktar">Aktarılan yer sayısı <b id="aktarim" aria-hidden="true">0</b></label>
+        <input type="range" id="saat-aktar" min="0" max="10" step="1" value="0">
+      </div>
+      <output id="pay-sonuc" for="saat-aktar" aria-live="polite"></output>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
@@ -27,7 +73,7 @@
 
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Kurgusal ortak çalışma ve bakım merkezini ele al. Fiilî katılımı, dış müdahaleyi, dağıtımı, edinim tarihini ve tanınmayı ayrı kartlarda değerlendir.</p>
+      <p>Aynı çalışma salonuna bu kez bir düşünürün sorusuyla bak. Önce savı ve gerekçeyi oku. İtirazı açınca savunmak istediğin nokta değişiyor mu?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -49,14 +95,14 @@
         <div class="lesson-output">
           <dl class="lesson-metrics history-claims" aria-live="polite">
             <div><dt>Metin ve bağlam</dt><dd data-result>İnsanlık Durumu (1958) · Çoğulluk</dd></div>
-            <div><dt>Sav</dt><dd data-result>Kamusal alan, farklı kişilerin konuşarak ve birlikte eyleyerek görünür olabildiği bir ilişkidir.</dd></div>
-            <div><dt>Gerekçe</dt><dd data-result>Merkezin kararlarına daha önce dışarıda kalan kişiler yeni bir öneriyle katıldığında, toplantının anlamı yalnız hizmeti yönetmekten daha geniş olabilir.</dd></div>
+            <div><dt>Sav</dt><dd data-result>Farklı insanların birbirleriyle konuşup birlikte yeni bir işe girişmeleri kamusal bir alan yaratabilir.</dd></div>
+            <div><dt>Gerekçe</dt><dd data-result>Öğrenciler ilanı okuyup dağılsaydı salonun programını öğrenmiş olacaklardı. Bir araya gelip yeni saatler önerdiklerinde ise ortak yaşamlarını biçimlendiren bir karara katılıyorlar.</dd></div>
           </dl>
           <details class="history-objection">
             <summary>İtiraz ve olası yanıt</summary>
             <dl class="lesson-metrics history-claims" aria-live="polite">
               <div><dt>İtiraz</dt><dd data-result>Eylemin kamusal değerine vurgu, bakım ve geçim sorunlarını kenara iter mi?</dd></div>
-              <div><dt>Olası yanıt</dt><dd data-result>Kimin kamusal alana çıkabildiği ve bu olanağı hangi görünmeyen emeğin desteklediği ayrıca sorgulanabilir.</dd></div>
+              <div><dt>Olası yanıt</dt><dd data-result>Toplantıya katılan bir öğrencinin küçük kardeşine o sırada kim bakıyor? Kamusal eylemi anlamak için onu mümkün kılan ve çoğu zaman görünmeyen emeği de hesaba katmak gerekir.</dd></div>
             </dl>
           </details>
         </div>
@@ -73,13 +119,13 @@
       <h3>Başlangıç durumu</h3>
       <p>Rawls’ın cehalet peçesi düşünce deneyi, toplumsal konumlarını bilmeyen tarafların adalet ilkelerini nasıl seçeceğini sorar. Taraflar toplum hakkında genel bilgilere sahiptir. Soru belirli bir kişinin gelirini gizli tutmakla sınırlı değildir. Kurumlar için hangi ilkelere tarafsız koşullarda razı olunabileceğini sınar.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Üç düzenin en düşük payları 8, 10 ve 5 ise diğer öncelikli koşullar eşitken fark ilkesi hangi seçeneği öne çıkarır?</summary><p>En düşük payı 10 olan ikinci düzen, bu koşullarda en az avantajlıların konumuna göre öne çıkar.</p></details>
-      <details class="lesson-question"><summary>Aynı paylar birinde gönüllü takasla, ötekinde el koymayla oluştuysa hangi ek kanıt önemlidir?</summary><p>Nozick’in hak sahipliği anlayışı, son durumun hangi işlemlerle oluştuğuna da bakar.</p></details>
-      <details class="lesson-question"><summary>Herkese aynı giriş hakkı var. Bakım yükü bazı kişilerin gelmesini engelliyorsa hangi ayrım gerekir?</summary><p>Okin ve Young’ın soruları, biçimsel kuralların arkasındaki uygulama ve kaynak koşullarını incelemeyi gerektirir.</p></details>
+      <details class="lesson-question"><summary>Kıyı’nın payı B ve C’de aynıysa toplam farkı hangi mahallede görürsün?</summary><p>B’de Yaka’ya 20, C’de 25 yer kalır. Beş kişilik farkın tamamı Yaka’ya gider. Yalnızca en küçük paya bakarsan bu farkı göremezsin.</p></details>
+      <details class="lesson-question"><summary>Bir salonu mahalleliye gönüllü olarak devretmekle o salona el koymak kapasiteyi değiştirmiyor. Nozick neye bakardı?</summary><p>Önce salonun kime hangi yolla geçtiğine bakardım. Bugünkü sahibinin devretmeye hakkı var mıydı? Geçmişte bir haksızlık olduysa nasıl giderildi? Bunları koltukları sayarak öğrenemem.</p></details>
+      <details class="lesson-question"><summary>Toplantıya katılma hakkı herkeste var. Bakım verenlerin hiçbiri gelmediyse hangi iki bilgiyi ararsın?</summary><p>Toplantı saatiyle bakım saatlerinin çakışıp çakışmadığına ve saati kimin belirlediğine bakarım. İlki Okin’in ev içi iş bölümüne, ikincisi Young’ın kararlara katılma imkânına ilişkin sorularıyla bağlantılı.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="toplum-sozlesmesi-ve-siyaset-felsefesi.html">Erken modern rıza, meşruiyet ve kurum sorularını karşılaştır</a></li>
@@ -87,6 +133,8 @@
         <li><a href="hukuk-felsefesi.html">Adalet ve hukuk otoritesinin başka tartışmalarını izle</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/arendt/">Stanford Encyclopedia of Philosophy, Hannah Arendt</a></li>
@@ -112,66 +160,66 @@
       const argumentsByKey = {
         "arendt": [
           "İnsanlık Durumu (1958) · Çoğulluk",
-          "Kamusal alan, farklı kişilerin konuşarak ve birlikte eyleyerek görünür olabildiği bir ilişkidir.",
-          "Merkezin kararlarına daha önce dışarıda kalan kişiler yeni bir öneriyle katıldığında, toplantının anlamı yalnız hizmeti yönetmekten daha geniş olabilir.",
+          "Farklı insanların birbirleriyle konuşup birlikte yeni bir işe girişmeleri kamusal bir alan yaratabilir.",
+          "Öğrenciler ilanı okuyup dağılsaydı salonun programını öğrenmiş olacaklardı. Bir araya gelip yeni saatler önerdiklerinde ise ortak yaşamlarını biçimlendiren bir karara katılıyorlar.",
           "Eylemin kamusal değerine vurgu, bakım ve geçim sorunlarını kenara iter mi?",
-          "Kimin kamusal alana çıkabildiği ve bu olanağı hangi görünmeyen emeğin desteklediği ayrıca sorgulanabilir."
+          "Toplantıya katılan bir öğrencinin küçük kardeşine o sırada kim bakıyor? Kamusal eylemi anlamak için onu mümkün kılan ve çoğu zaman görünmeyen emeği de hesaba katmak gerekir."
         ],
         "schmitt": [
           "Siyasal Kavramı · 1932 baskısı",
-          "Schmitt, siyasetin ayırt edici yoğunluğunu bir kolektif dost ve düşman ayrımı olasılığıyla ilişkilendirir.",
-          "Bir tartışmada üyelik ve dışarıda bırakma, hizmetin nasıl verileceği sorusunu aşan bir siyasi sınır hâline gelebilir.",
+          "Schmitt, siyasal karşıtlığın en keskin biçimini grupların birbirini dost veya düşman olarak görmesinde arar.",
+          "İki mahallenin aynı saatleri istemesi bu ayrım için yeterli olmaz. Bir topluluk diğerini kendi varlığına tehdit sayarsa çatışmanın niteliği değişir.",
           "Bu çerçeve işbirliği, çoğulluk ve meşru muhalefet için alanı daraltır mı?",
-          "Ayrımı bir çatışma teşhisi olarak araştırırken kurumların çoğul görüşü nasıl koruduğu ayrı bir soru olarak kalır."
+          "Bir grubun diğerini nasıl düşman saydığını açıklamak o dışlamayı onaylamayı gerektirmez. Her iki mahallenin de görüşlerini güvenle dile getirebileceği kurumları ayrıca düşün."
         ],
         "berlin": [
           "İki Özgürlük Kavramı (1958)",
           "Özgürlüğü değerlendirirken dış müdahalenin kapsamı ve kişinin kendi yaşamına yön verebilmesi ayrı sorular doğurur.",
-          "Merkeze girmeyi kimse engellemeyebilir. Buna rağmen kişi çalışma düzeni üzerine etkili karar veremeyebilir. İki sorun aynı ölçüyle giderilmez.",
+          "Salona girmene kimse engel olmuyor. Fakat istemediğin bir çalışma programını uygulamaya zorlanıyorsan kendi hayatına ne ölçüde yön verebildiğin sorusu açık kalıyor.",
           "Birini özgürleştirmek adına onun yerine karar vermek özgürlük iddiasını boşa çıkarabilir mi?",
           "Berlin, özerklik gerekçesiyle zorlamanın nasıl meşrulaştırılabildiğine dikkat çeker. Müdahalenin dayanağı ayrıca sorgulanır."
         ],
         "rawls": [
-          "Bir Adalet Teorisi (1971) · Adalet olarak hakkaniyet",
+          "Bir Adalet Teorisi (1971) · Hakkaniyet olarak adalet",
           "Temel özgürlükler ve adil fırsat eşitliği sağlandıktan sonra, toplumsal ve ekonomik eşitsizlikler en az avantajlıların konumuna etkisiyle sınanır.",
-          "Kurgusal üç düzenin kaynak çiftleri (8, 8), (10, 20) ve (5, 30) olsun. İlk iki koşul eşit ve bütün seçenekler uygulanabilirken en düşük payı en yüksek olan ikinci düzendir.",
+          "Aktarımdan önce Kıyı ile Yaka’ya ayrılan yerleri hatırla. Üç planın küçük payları 8, 10 ve 5. Öncelikli koşulları eşit tuttuğumuz bu örnekte B planı en az yer alan mahalleye en fazla yeri veriyor.",
           "İki sayı insanların bütün haklarını veya ihtiyaçlarını gösterebilir mi?",
-          "Bu örnek yalnız bir karşılaştırma yapar. Hakların önceliği, uygun temel mallar ölçüsü ve kurumların bütün etkileri ayrıca araştırılır."
+          "Bir okulun salonundan yararlanma süresi tek bir hizmeti ölçer. Toplumun temel kurumlarını değerlendirirken haklara, fırsatlara, gelire ve diğer temel değerlere de bakmak gerekir."
         ],
         "nozick": [
           "Anarşi, Devlet ve Ütopya (1974)",
-          "Bir dağılımı değerlendirirken elde etme ve devirlerin hangi koşullarda gerçekleştiği önemlidir.",
-          "Aynı kaynak çifti gönüllü bir takasla veya el koymayla oluşabilir. Hak sahipliği kuramı geçmiş işlemleri birbirinden ayırır.",
+          "Bugün kimin neye hakkı olduğunu anlamak için kaynakların nasıl edinildiğini ve el değiştirdiğini incelemek gerekir.",
+          "Bir okul katını gönüllü olarak devredebilir. Kurul aynı kata zorla el de koyabilir. İki durumda da salona aynı sayıda kişi sığar ama kurulun o katı kullanma hakkı farklı biçimde sorgulanır.",
           "Başlangıçtaki haksızlıklar bilinmiyorsa hangi telafi uygulanır?",
           "Nozick, haksız edinimlerin düzeltilmesini çerçeveye ekler. Geçmişi bilme ve telafinin kapsamı ayrı tartışmalardır."
         ],
         "taylor": [
           "The Politics of Recognition (1992)",
-          "Siyasi eşitlik, farklı kimliklerin kamusal kurumlarda nasıl tanındığı sorusuna açılabilir.",
-          "Merkez herkese aynı kayıt formunu verebilir. Dil veya tanımlama biçimi, bazı kişilerin kendi adlarına konuşabilmesini etkileyebilir.",
+          "Bir kurumun insanlara eşit değer vermesi, onların farklı kimliklerini nasıl tanıdığıyla da ilgilidir.",
+          "Formda adını kendi dilinde yazmana izin verilmiyorsa herkesin aynı formu doldurması yaşadığın sorunu çözmüyor.",
           "Farkı tanımak kişiyi tek bir gruba ait sabit kimliğe indirger mi?",
-          "Tanınma, kişilerin kendi tanımlarını ve grup içindeki ayrımları hesaba katmalıdır. Biçimsel eşitlik ve farklı etkiler birlikte incelenir."
+          "Öğrenciye kendisini nasıl tanımlamak istediğini sor. Aynı mahalledeki bütün öğrencilerin tek bir dili veya aynı kimliği benimsediğini varsayma."
         ],
         "macintyre": [
           "Erdem Peşinde (1981)",
-          "Bir pratiğin içsel iyileri, o pratiğe katılarak öğrenilen niteliklerle ilişkilidir.",
-          "Merkezde ortak marangozluk öğrenmek, yalnız ödül toplamakla ölçülemeyen bir ustalık ve karşılıklı paylaşıma dayanabilir.",
+          "Bir uğraşın kendine özgü değerlerini, o uğraşı başkalarıyla birlikte öğrenip uygularken tanırız.",
+          "Tartışma yarışmasında bir ödül kazanabilirsin. Karşındakinin gerekçesini önce en güçlü biçimiyle kurup sonra eleştirmeyi öğrenmek ise tartışmanın kendi içinde kazanılan bir ustalıktır.",
           "Bir pratiğin geleneği, yeni katılanların eleştirel katkısına alan açıyor mu?",
-          "Pratiğin standartlarının kimlerce tartışıldığı ve geleneğin kendi içinden nasıl değişebildiği ayrıca araştırılır."
+          "Gruba yeni katılan bir öğrenci tartışma kurallarının yalnız hızlı konuşanları ödüllendirdiğini fark edebilir. Diğerleriyle birlikte daha iyi bir tartışma ölçütü önerebilir."
         ],
         "okin": [
           "Justice, Gender, and the Family (1989)",
           "Ev içi bakım emeğinin dağılımı, kişilerin kamusal olanaklara erişimini etkilediği için adaletin konusudur.",
-          "Merkez hafta içi yalnız belli saatlerde açıksa bakım sorumluluğu bulunanların fiilî kullanım koşulları farklı olabilir.",
+          "Toplantılar yalnız akşam yapılırsa evde kardeşine bakan öğrenci salona gelemeyebilir. Aynı hak tanınsa bile evdeki iş bölümü bu hakkı kullanabilenleri değiştirir.",
           "Adalet ölçütü aile içi ilişkilerin özel niteliğini dikkate alabilir mi?",
           "Kişilerin görüşleri, bakım yükü ve seçenekleri birlikte incelenebilir. Özel alan ayrımı bu ilişkilerin kamusal sonuçlarını ortadan kaldırmaz."
         ],
         "young": [
           "Justice and the Politics of Difference (1990)",
           "Siyasi adalet kaynakların yanında karar yetkisi, katılım ve kurumsal dışlanma biçimlerini de kapsar.",
-          "Merkezin kaynakları eşit paylaşılabilirken başvuru ve karar kuralları bazı kişilerin görüşlerini sistematik biçimde dışarıda bırakabilir.",
+          "Salon iki mahalleye eşit yer ayırıyor. Yalnız Yaka sakinleri toplantıya öneri sunabiliyorsa Kıyı’nın görüşleri karara nasıl yansıyacak?",
           "Bütün eşitsizlikleri tek bir kurumsal nedene bağlamak açıklamayı daraltır mı?",
-          "Farklı dışlanma biçimleri için ayrı kayıtlar gerekir. Dağıtım ve katılımın ilişkisi karşılaştırmalı olarak sınanabilir."
+          "Yerlerin dağılımını çizelgeden, söz hakkını toplantı kurallarından izle. Önerilerin hangilerinin karara dönüştüğünü öğrenmek için tutanaklara da bak."
         ]
       };
 
@@ -195,6 +243,30 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("calisma-saatleri");
+      const miktar = panel.querySelector("#saat-aktar");
+      function karsilastir() {
+        const kiyi = 5 + miktar.valueAsNumber;
+        panel.querySelector("#aktarim").textContent = miktar.value;
+        panel.querySelector("#kiyi-payi").setAttribute("width", kiyi * 8);
+        panel.querySelector("#pay-noktasi").setAttribute("cx", 39 + kiyi * 8);
+        const vurgu = panel.querySelector("#saat-vurgu");
+        vurgu.setAttribute("y", kiyi > 10 ? 149 : 95);
+        vurgu.setAttribute("height", kiyi === 10 ? 95 : 41);
+        const paylar = "Kıyı ile Yaka’nın payları " + kiyi + " ve " + (35 - kiyi) + ". Toplam hâlâ 35. ";
+        const sonuc = kiyi < 10
+          ? "B planında Kıyı’ya " + (10 - kiyi) + " yer daha düşüyor. En küçük payı yükseltmek için B önde."
+          : kiyi === 10
+            ? "B ve C’nin en küçük payları eşit. Toplamda C, B’den 5 yer fazla sunuyor."
+            : "C planı artık hem en küçük payda hem toplamda önde. Kıyı’nın payı B’dekini " + (kiyi - 10) + " yer geçti.";
+        panel.querySelector("#pay-sonuc").textContent = paylar + sonuc;
+      }
+      miktar.addEventListener("input", karsilastir);
+      karsilastir();
+    })();
   </script>
 </body>
 </html>

@@ -22,9 +22,9 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.",
+  "tagline": "Kütüphane altıda kapansın mı? İki sokağa giden davetleri izle, eksik oyların sonucu nasıl değiştirdiğini hesapla ve bir itirazın izini sür.",
   "hook": "Salonda sekiz boş koltuk gördün. “Mahalleli kütüphaneyle ilgilenmiyor” diye bir haber yazar mısın? Önce zarfların hangi sokağa gittiğini kontrol et.",
-  "bigIdea": "Bir toplantının kapısı açık olabilir. Haberi kimin aldığını, kimin gelebildiğini, kimin konuştuğunu ve hangi sözlerin yanıt bulduğunu ayrı ayrı araştır. Eleştirel kuram, bir sonuca nasıl ulaştığımızı ve soruyu kimin hangi koşullarda sorabildiğini de incelemeye çağırır.",
+  "bigIdea": "Bir toplantıda iki ayrı kapı var. İlki, toplantıdan haberdar olup içeri girebilmek. İkincisi, bir öneriye itiraz ettiğinde gerekçenin ciddiye alınması. <strong>Eleştirel kuram</strong> bu kapıların kimlere açık olduğunu sorgulamamıza, <strong>Habermas</strong> ise içeride iddiaların nasıl tartışıldığını incelememize yardım eder.",
   "story": [
     "“Kütüphane altıda kapansın mı?” Çınar Sokağı’nda oturan altı komşu, toplantıdan bir gün önce bu başlığı taşıyan birer zarf aldı. Altısı da geldi. Toplantının ardından mahalle gazetesi salondaki herkesin yeni saatlerden memnun olduğunu yazdı. Kıyı Sokağı’nda yaşayan sekiz komşu için toplantının ilk haberi ertesi sabah okudukları bu yazıydı.",
     "Gazetenin sayımı doğru bile olabilir. Salona girenlere tek tek sorduysan o altı kişinin görüşünü öğrenmişsindir. Fakat araştırmayı kütüphaneden yararlanan herkesin görüşü diye duyurursan davet listesini de savunman gerekir. Horkheimer’ın eleştirel kuramına açılan sorulardan biri tam burada karşına çıkıyor. Araştırmanın koşulları, kimleri duyabildiğimizi nasıl belirledi?",
@@ -45,7 +45,9 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
     },
     {
       "heading": "Yanıt ne zaman tartışılabilir?",
-      "body": "“Çalışanların son otobüse yetişmesi gerekiyor” cümlesi bir gerekçe sunar. Bir komşu otobüs saatini gösterebilir, bir başkası vardiya önerebilir. Habermas’la birlikte sorulabilecek soru, kararın dayanaklarını kimlerin eleştirebildiği ve bu eleştirinin nasıl karşılandığıdır. Sonunda herkesin aynı görüşte olması gerekmez."
+      "body": "“Çalışanların son otobüse yetişmesi gerekiyor” cümlesi bir gerekçe sunar. Bir komşu otobüs saatini gösterebilir, bir başkası vardiya önerebilir. Habermas’la birlikte sorulabilecek soru, kararın dayanaklarını kimlerin eleştirebildiği ve bu eleştirinin nasıl karşılandığıdır. Sonunda herkesin aynı görüşte olması gerekmez.",
+      "more": "Yanıt vermekle tartışmaya açmak arasında ne fark var?",
+      "further": "“Bütçe yetmiyor” diyen başkan bir gerekçe sundu. Komşular gider çizelgesini isteyebiliyor mu? Başka bir vardiya önerirlerse kurul hesabı yeniden yapacak mı? Bunları araştırırsan gerekçenin gerçekten sınanıp sınanamadığını anlayabilirsin."
     }
   ],
   "lab": {
@@ -162,14 +164,14 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
       "explanation": "İkinci dizi, haberi alan kişiden itirazına karşılık bulabilen kişiye kadar süreci izler."
     },
     {
-      "question": "Yalnız altı katılımcıya memnuniyet soruldu. On dört kişilik mahallenin görüşünü açıklamadan önce en önemli soru hangisi?",
+      "question": "Altı onay var. Kıyı’dan iki kişi de hayır dedi. Kalan altı kişinin görüşü bilinmiyor. Hangi başlık eldeki bilgiyle çelişir?",
       "options": [
-        "Katılımcılara kaç soru soruldu?",
-        "Altı kişinin hepsi aynı saatte mi geldi?",
-        "Diğer sekiz kişiye duyuru ulaştı mı, onlar ne düşünüyor?"
+        "Mahallede desteğin yarıyı geçmesi hâlâ mümkün",
+        "Çoğunluğun desteği henüz kesinleşmedi",
+        "On dört komşunun tamamı öneriyi destekliyor"
       ],
       "answer": 2,
-      "explanation": "İlk iki soru anketin ayrıntılarıyla ilgili. Üçüncüsü anketin kimi dışarıda bıraktığını araştırıyor."
+      "explanation": "İki hayır oyu tam desteği eler. En az altı, en çok on iki kişi destek veriyor olabilir. Çoğunluk için sekiz evet gerekir."
     }
   ],
   "next": [
@@ -201,5 +203,12 @@ window.ACELYA_DIGEST["frankfurt-okulu-ve-habermas"] = {
       "note": "Kamusallık, iletişimsel eylem ve tartışmanın ölçütleri."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Altı kişi evet dedi. Mahalle de evet mi dedi?",
+    "intro": "Kütüphanenin yeni kapanış saati oylanıyor. Salondaki herkes kabul etti. Sen mahalle gazetesinin editörüsün. Haberin başlığını atmadan önce davet listesini aç.",
+    "lens": "Zarfların ulaştığı sokakları ve dolan koltukları izle. On dört kişi de gelse bir itirazın nasıl karşılandığını hangi kayıttan öğrenirsin?",
+    "practice": "Haberin başlığını yeni yanıtlarla sına",
+    "takeaway": "Davet listesi kime ulaşıldığını, oylar kimin destek verdiğini, tutanak ise bir itirazın nasıl ele alındığını gösterebilir. Her iddiayı onu sınamaya uygun kayıtla eşleştir."
+  }
 };

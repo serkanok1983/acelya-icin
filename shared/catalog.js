@@ -300,7 +300,7 @@ window.ACELYA_CATALOG = {
   },
   "anayasa-hukuku-ve-temel-haklar": {
     "title": "Anayasa Hukuku: Değişiklik, Sınırlama, Ölçülülük",
-    "tagline": "Bir anayasa değişikliği 372 oyla mı yürürlüğe girer, 400 oyla mı? Bir hak hangi adımda sınırlanamaz hâle gelir? m. 175 yolunu yürüt, m. 13 testini kurgusal olaylara uygula, bir işin hangi mahkemeye gittiğini bul.",
+    "tagline": "Meclisteki bir oy halkoylamasının zorunlu olup olmadığını değiştirebilir. İmza, kabul ve yürürlük aşamalarını ayır. Hakları sınırlayan bir kuralı daha hafif bir önlemle karşılaştır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -3433,7 +3433,7 @@ window.ACELYA_CATALOG = {
   },
   "frankfurt-okulu-ve-habermas": {
     "title": "Frankfurt Okulu ve Habermas",
-    "tagline": "Aynı salon için iki davet listesi hazırla. Habermas’ın kamusal alan tartışmasını boş koltuklar, söz alan komşular ve bir itirazın kaydı üzerinden izle.",
+    "tagline": "Kütüphane altıda kapansın mı? İki sokağa giden davetleri izle, eksik oyların sonucu nasıl değiştirdiğini hesapla ve bir itirazın izini sür.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -4124,7 +4124,7 @@ window.ACELYA_CATALOG = {
   },
   "hukuka-giris": {
     "title": "Hukuka Giriş: Norm, Kaynak, Yorum",
-    "tagline": "Parka araçla girmek yasaksa ambulans girebilir mi? Hukuk kuralını ayır, kaynağını bul, çatışan iki normdan hangisinin uygulanacağını çöz ve bir kuralı dört yöntemle yorumla.",
+    "tagline": "Aynı gün başlayan iki süre neden farklı günlerde biter? İki dosyada kuralı, istisnayı ve sonucu birbirine bağla.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise",
     "minutes": 40,
@@ -4169,7 +4169,7 @@ window.ACELYA_CATALOG = {
   },
   "ibn-haldun-ve-tarih-felsefesi": {
     "title": "İbn Haldun ve Tarih Felsefesi",
-    "tagline": "Gemi sayısıyla tahsilat sayısını ayrı tut. Bir liman haberini İbn Haldun’un sorularıyla incele, sonra şehirden uygarlığa geçerken kanıtının ne kadarını taşıyabildiğini sına.",
+    "tagline": "Limanın makbuzları yarıya düştü. Gemiler de mi azaldı? İbn Haldun’un haberleri nasıl sınadığını düşün, sonra bir vergi kaydının izini sür.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -6546,7 +6546,7 @@ window.ACELYA_CATALOG = {
   },
   "modern-siyaset-kurami": {
     "title": "Modern Siyaset Kuramı",
-    "tagline": "Kamusal eylem, özgürlük, hak sahipliği ve bakım nasıl farklı adalet soruları doğurur? Dokuz düşünürün ölçütlerini bir örnek üzerinden sınamayı dene.",
+    "tagline": "Bir mahalleye beş, diğerine otuz yer düştü. Çalışma salonunun dağıtım planını değiştir, ardından kimin söz alabildiğine ve kimin dışarıda kaldığına bak.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 55,
@@ -8014,8 +8014,8 @@ window.ACELYA_CATALOG = {
     }
   },
   "roma-hukuku": {
-    "title": "Roma Hukuku: Taş Kaybolur, Kural Kalır",
-    "tagline": "Bir ipotek, bir kira sözleşmesi, bir miras davası: üçünün de iskeleti Roma'da kuruldu. Kanun kitabı değil, bin yıl boyunca dava dava biriken bir düşünme yönteminin hikâyesi.",
+    "title": "Roma Hukuku",
+    "tagline": "Atın bedeli ödendi. Alıcı atı da teslim aldı mı? Klasik Roma’da bir satış üzerinden anlaşmayı, borcu, teslimi ve mülkiyeti ayır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8740,7 +8740,7 @@ window.ACELYA_CATALOG = {
   },
   "sosyolojinin-kuruculari": {
     "title": "Sosyolojinin Kurucuları",
-    "tagline": "Bir okul kulübü neden aynı kuralları izler? Comte, Durkheim, Weber, Simmel ve Tönnies ile veri birimini ve açıklama düzeyini değiştir.",
+    "tagline": "İki giriş kaydında aynı saat yazıyor. Gözlemcinin notunu ve öğrencilerin sözlerini aç. Bir alışkanlığı, bir kuralı ve bir ilişkiyi nasıl ayırt edersin?",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -9257,7 +9257,7 @@ window.ACELYA_CATALOG = {
   },
   "toplum-sozlesmesi-ve-siyaset-felsefesi": {
     "title": "Toplum Sözleşmesi ve Siyaset Felsefesi",
-    "tagline": "Bir sulama kararını üç masada izle. Ortak bir kuralın neden istendiğini ve o kuralı uygulayanların yetkisini kimin denetleyebildiğini araştır.",
+    "tagline": "Listede bahçen yok. İtirazını listeyi hazırlayanlar mı inceleyecek? Sulama sırasını kimin belirlediğini ve bu yetkiyi kimin denetlediğini araştır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -9935,7 +9935,7 @@ window.ACELYA_CATALOG = {
   },
   "yirminci-yuzyil-sosyal-kurami": {
     "title": "20. Yüzyıl Sosyal Kuramı",
-    "tagline": "Aynı toplantı nasıl hem yüz yüze etkileşim hem kurum hem iletişim dizisi olabilir? Altı sosyal kuramcının gözlem birimlerini karşılaştır.",
+    "tagline": "Dört öğrenci on dakikayı nasıl paylaşıyor? Sunucuyu değiştir, iki toplantıyı karşılaştır ve kimin önerisinin karara girdiğini araştır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 50,

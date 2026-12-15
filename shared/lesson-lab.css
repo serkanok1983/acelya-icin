@@ -145,7 +145,7 @@ body.app-page .lesson-data th, body.app-page .lesson-data td {
 }
 
 /* Çözümlü örneğin hemen altındaki küçük deneyler. */
-.lesson .field-study {
+.app-content .field-study {
   margin: .65rem auto 1.5rem;
   max-width: 47rem;
   line-height: 1.55;
@@ -154,8 +154,8 @@ body.app-page .lesson-data th, body.app-page .lesson-data td {
   background: var(--bg-card);
   border-radius: var(--radius);
 }
-.lesson .field-study h3 { font-size: 1.2rem; margin: 0; }
-.lesson .field-study p { margin: .45rem 0 .85rem; }
+.app-content .field-study h3 { font-size: 1.2rem; margin: 0; }
+.app-content .field-study p { margin: .45rem 0 .85rem; }
 .field-study svg { display: block; width: 100%; max-width: 32rem; margin: auto; border-radius: 12px; background: #102032; fill: #f3f8ff; font: 600 15px system-ui, sans-serif; text-anchor: middle; }
 .field-study label { display: flex; gap: .5rem; align-items: center; line-height: 1.35; min-height: 44px; cursor: pointer; }
 .field-study input { accent-color: var(--accent); margin: 0; }

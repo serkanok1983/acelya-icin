@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>20. Yüzyıl Sosyal Kuramı</title>
-  <meta name="description" content="Aynı toplantı nasıl hem yüz yüze etkileşim hem kurum hem iletişim dizisi olabilir? Altı sosyal kuramcının gözlem birimlerini karşılaştır.">
+  <meta name="description" content="Dört öğrenci on dakikayı nasıl paylaşıyor? Sunucuyu değiştir, iki toplantıyı karşılaştır ve kimin önerisinin karara girdiğini araştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,8 +16,22 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>20. Yüzyıl Sosyal Kuramı</h1>
-      <p>Aynı toplantı nasıl hem yüz yüze etkileşim hem kurum hem iletişim dizisi olabilir? Altı sosyal kuramcının gözlem birimlerini karşılaştır.</p>
+      <p>Dört öğrenci on dakikayı nasıl paylaşıyor? Sunucuyu değiştir, iki toplantıyı karşılaştır ve kimin önerisinin karara girdiğini araştır.</p>
     </header>
+    <section class="field-study" id="ikinci-oturum" data-after-concepts aria-labelledby="sure-baslik">
+      <h3 id="sure-baslik">Dört dakika kiminle kaldı?</h3>
+      <p>İlk oturumda D hem sunucu hem de en uzun konuşan kişi. İkinci oturumda önce sunucuyu, ardından konuşma sürelerini değiştir. Hangi durumda iki açıklamayı ayırabiliyorsun?</p>
+      <svg viewBox="0 0 340 189" aria-hidden="true">
+        <text x="170" y="24">1. oturum · D sunuyor</text>
+        <g id="ilk-sure" transform="translate(20 35)"></g>
+        <text id="ikinci-sunucu" x="170" y="100"></text>
+        <g id="son-sure" transform="translate(20 111)"></g>
+        <text x="170" y="173" fill="#c0cedd">Her bölme bir dakika</text>
+      </svg>
+      <label><input id="sunucu-degis" type="checkbox"> İkinci oturumu A sunsun</label>
+      <label><input id="sure-degis" type="checkbox"> A ile D’nin süreleri yer değiştirsin</label>
+      <output id="sure-yorum" for="sunucu-degis sure-degis" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
@@ -68,19 +82,21 @@
       <h3>Eğilim, yapılaşma ve iletişim</h3>
       <p>Bourdieu Ayrım’da (1979) beğenilerin edinilmesi ile sınıfsal kaynaklar ve tanınma arasındaki ilişkileri araştırdı. Giddens’ın Toplumun Kuruluşu (1984), eylem ile yapıyı birbirini üreten bir ilişki içinde düşünür. Luhmann aynı yıl yayımlanan Sosyal Sistemler’de iletişimin yeni iletişimlere bağlanmasını ve sistemin çevresiyle kurduğu ayrımı ele aldı.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Toplantının amacı ilan edilmiş, yeni dostluklar daha sonra ortaya çıkmış. İlk ayrım hangisi?</summary><p>Merton, amaç ve tanınma ile gözlenen sonuçların birbirinden ayrılmasını önerir.</p></details>
       <details class="lesson-question"><summary>Bir norm hem eylemi kolaylaştırıp hem tekrar edilen eylemle sürüyorsa hangi kavram uygundur?</summary><p>Giddens kuralları eylemin hem aracı hem yeniden üretilen sonucu olarak ele alır.</p></details>
       <details class="lesson-question"><summary>Bir teklifin hangi iletiye dönüşerek karara bağlandığı hangi birime işaret eder?</summary><p>Luhmann’ın merceği iletişimlerin birbirine nasıl bağlandığını izler.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="sosyolojinin-kuruculari.html">Rol, kural ve anlam sorularının erken biçimlerine dön</a></li>
         <li><a href="antropoloji-kuramlari.html">Gündelik etkileşimi alan araştırmasında nasıl gözleyebileceğine bak</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://books.google.co.uk/books?id=4Is6AAAAMAAJ">Talcott Parsons, The Social System (1951)</a></li>
@@ -163,6 +179,37 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+  </script>
+  <script>
+    (() => {
+      const find = id => document.getElementById(id);
+      function strip(id, minutes) {
+        const colors = ["#8cd8cb", "#efa586", "#8dbfff", "#f2ce85"];
+        let x = 0;
+        find(id).innerHTML = minutes.map((n, i) => {
+          const section = '<g transform="translate(' + x + ' 0)"><rect width="' + (n * 30 - 2) + '" height="36" rx="4" fill="' + colors[i] + '"/>' +
+            Array.from({length:n}, (_, j) => '<text x="' + (14 + j * 30) + '" y="24" fill="#102032">' + "ABCD"[i] + '</text>').join("") + '</g>';
+          x += n * 30;
+          return section;
+        }).join("");
+      }
+      function compare() {
+        const swapRole = find("sunucu-degis").checked;
+        const swapTime = find("sure-degis").checked;
+        const role = swapRole ? "A sunuyor" : "D sunuyor";
+        find("ikinci-sunucu").textContent = "2. oturum · " + role;
+        strip("son-sure", swapTime ? [4, 3, 2, 1] : [1, 3, 2, 4]);
+        const finding = swapRole
+          ? swapTime ? "Dört dakika yeni sunucu A’ya geçti. Sürenin görevle birlikte değiştiği görüşü güçlendi. İki sunucu da aynı işi mi yaptı?"
+                     : "D artık sunmuyor ama yine dört dakika konuştu. Süre aynı kişide kaldı. D’nin gündemdeki işi neydi?"
+          : swapTime ? "En uzun konuşma bu kez A’nın. İki açıklama da bu kaydı öngörmedi. Gündemde ne değişti?"
+                     : "D iki kez de hem sunucu hem en uzun konuşan kişi. İki açıklama da kayda uyuyor.";
+        find("sure-yorum").textContent = role + ". " + (swapTime ? "A 4, D 1 dakika. " : "A 1, D 4 dakika. ") + finding;
+      }
+      strip("ilk-sure", [1, 3, 2, 4]);
+      find("ikinci-oturum").addEventListener("change", compare);
+      compare();
+    })();
   </script>
 </body>
 </html>

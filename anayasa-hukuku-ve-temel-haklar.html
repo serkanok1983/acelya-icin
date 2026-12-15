@@ -54,18 +54,43 @@ body.app-page .ah-table tr.is-ref td,body.app-page .ah-table tr.is-ref th{backgr
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ah-grid.tl>aside{order:-1}.ah-intro,.ah-grid,.ah-cards,.ah-cards.c3{grid-template-columns:1fr}.ah-panel{padding:14px}.ah-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.ah-pairs{grid-template-columns:1fr 1fr}.ah-hk .ah-field{grid-template-columns:1fr}
 body.app-page table.ah-table.stack thead{display:none}body.app-page table.ah-table.stack tr{display:block;border-bottom:1px solid var(--border)}body.app-page table.ah-table.stack th,body.app-page table.ah-table.stack td{display:block;border:0!important;padding:5px 11px}body.app-page table.ah-table.stack tbody th{padding-top:10px}body.app-page table.ah-table.stack td::before{content:attr(data-label)': ';color:var(--text-muted);font-size:.78rem}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
-</head><body class="app-page" data-page="anayasa-hukuku-ve-temel-haklar"><main class="app-content"><h1>Anayasa Hukuku ve Temel Haklar</h1><p class="hint">Anayasa, devlet iktidarını kuran ve sınırlayan temel hukuk metnidir. Bu sayfada anayasanın nasıl değiştirildiğini adım adım dener, Türk anayasa tarihini zaman çizelgesinde gezer, organların birbirini nasıl denetlediğini görür, kurgusal olaylarda temel hakların sınırlanmasını sınar ve bir işin Anayasa Mahkemesine ya da AİHM’e gidip gidemeyeceğini bulursun.</p>
+</head><body class="app-page" data-page="anayasa-hukuku-ve-temel-haklar"><main class="app-content"><h1>Anayasa Hukuku ve Temel Haklar</h1>
 
-<section class="ah-intro" aria-label="Bu sayfanın temel fikirleri"><article><h2>Sınırlı iktidar</h2><p>Anayasacılık, iktidarın kaynağını ve sınırlarını yazılı kurallara bağlama düşüncesidir: kimin hangi yetkiyi, hangi usulle ve hangi haklara dokunmadan kullanacağı önceden belirlenir. Anayasa Mahkemesi bu sınırların bekçilerinden biridir.</p></article><article><h2>Alan nasıl bilir?</h2><p>Anayasa hukukçusu metinden başlar (madde, fıkra, değişiklik tarihi), sonra mahkeme kararlarına (içtihat) ve öğretiye (hukukçuların yorumları) bakar. Aynı madde farklı yorumlanabilir; bu yüzden bu sayfa tartışmalı noktaları görüşler olarak verir, karara bağlamaz.</p></article><article><h2>Bağlantılar</h2><p>Hukukun kökleri için <a href="roma-hukuku.html">Roma Hukuku</a>, adalet sezgileri ve cehalet peçesi için <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a>, devletler arası düzen için <a href="uluslararasi-iliskiler.html">Uluslararası İlişkiler</a>. Bu sayfa kamu hukukunun temelini kurar.</p></article></section>
+<section id="kabul-esigi" class="field-study" data-after-concepts aria-labelledby="oy-baslik">
+  <h3 id="oy-baslik">Bir oy neyi değiştirebilir?</h3>
+  <p>Kurgusal teklif 210 imzayla verildi. İki görüşme yapıldı, oylama gizli ve Cumhurbaşkanı kanunu geri göndermiyor. 359’dan 360’a, sonra 399’dan 400’e geç. Hangi geçişte teklif kabul ediliyor?</p>
+  <svg viewBox="0 0 320 179" aria-hidden="true">
+    <defs>
+      <pattern id="oy-sira" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.7" fill="#415673"/></pattern>
+      <pattern id="oy-kabul" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.7" fill="#74eed4"/></pattern>
+    </defs>
+    <text x="160" y="20" id="oy-sayim">385 kabul oyu</text>
+    <rect x="14" y="35" width="210" height="140" fill="url(#oy-sira)"/>
+    <path id="oy-dolu" fill="url(#oy-kabul)"/>
+    <path d="M140 28V175M154 28V175" stroke="#ffdc91" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <g font-size="14" fill="#ffdc91">
+      <path d="M140 31H272V45M154 171V177H272V160" stroke="#ffdc91" fill="none"/>
+      <text x="272" y="62">360</text><text x="272" y="80" fill="#e6edfb">kabul</text>
+      <text x="272" y="134">400</text><text x="272" y="152" fill="#e6edfb">tercih</text>
+    </g>
+  </svg>
+  <div class="field-row">
+    <label for="kabul-oyu">Kabul oyu <span id="kabul-sayi" aria-hidden="true">385</span></label>
+    <input type="range" min="350" max="410" value="385" step="1" id="kabul-oyu">
+  </div>
+  <output id="oy-yorumu" for="kabul-oyu"></output>
+  <p>Her sütun 20 üyeyi gösteriyor. 600 noktanın içinden kabul oylarını soldan sağa sayıyoruz. Aşağıdaki örneklerde bir de Cumhurbaşkanının kanunu Meclise geri gönderdiği durumu incele.</p>
+</section>
 <p class="ah-calm" id="calmNote"><b>Bu sayfa hukuki danışmanlık değildir; somut bir durum için bir avukata ya da baro adli yardım bürosuna başvurun.</b> Mevzuat değişir: madde metinleri 13 Kasım 2026’da mevzuat.gov.tr’den indirilen metne dayanır; güncel metni her zaman kendin denetle. Bütün “olay”lar bu sayfa için uydurulmuştur (kurgusal olay); gerçek davalardaki sonuç ayrıntılara ve mahkemelerin yorumuna bağlıdır. Siyasi olaylar tarihleri ve kaynaklarıyla aktarılır, değerlendirilmez.</p>
 
 <div class="ah-tabs" role="tablist" aria-label="Anayasa hukuku bölümleri"><button type="button" class="app-btn-ghost" id="tab-anayasa" role="tab" aria-controls="panel-anayasa" aria-selected="true" tabindex="0">01 · Anayasa ve değişikliği</button><button type="button" class="app-btn-ghost" id="tab-tarih" role="tab" aria-controls="panel-tarih" aria-selected="false" tabindex="-1">02 · Anayasa tarihi</button><button type="button" class="app-btn-ghost" id="tab-sistem" role="tab" aria-controls="panel-sistem" aria-selected="false" tabindex="-1">03 · Sistemler ve kuvvetler</button><button type="button" class="app-btn-ghost" id="tab-haklar" role="tab" aria-controls="panel-haklar" aria-selected="false" tabindex="-1">04 · Temel haklar</button><button type="button" class="app-btn-ghost" id="tab-yargi" role="tab" aria-controls="panel-yargi" aria-selected="false" tabindex="-1">05 · Anayasa yargısı</button><button type="button" class="app-btn-ghost" id="tab-alistirma" role="tab" aria-controls="panel-alistirma" aria-selected="false" tabindex="-1">06 · Yanılgılar ve alıştırma</button></div>
 
 <!-- 01 -->
 <section id="panel-anayasa" role="tabpanel" aria-labelledby="tab-anayasa">
-<div class="ah-row"><button type="button" class="app-btn-ghost" id="anayasaReset">Bu sekmeyi sıfırla</button></div>
+<div class="ah-row"><button type="button" class="app-btn-ghost" id="anayasaReset">Bu bölümü sıfırla</button></div>
 <div class="ah-sec"><h2>Anayasa nedir?</h2>
 <div class="ah-cards c3"><div class="ah-card"><h3>İki anlam</h3><p><b>Maddi anlamda</b> anayasa, devletin organlarını ve temel hakları düzenleyen bütün kurallardır; nerede yazıldıklarına bakılmaz. <b>Şekli anlamda</b> anayasa ise “Anayasa” adını taşıyan ve özel bir usulle değiştirilen metindir.</p></div>
 <div class="ah-card"><h3>Normlar sıradüzeni</h3><p>Anayasa en üstteki iç hukuk normudur: m. 11 “Kanunlar Anayasaya aykırı olamaz” der. Altında kanunlar, Cumhurbaşkanlığı kararnameleri ve yönetmelikler gelir. Usulüne göre yürürlüğe konulmuş milletlerarası andlaşmalar kanun hükmündedir; temel haklara ilişkin olanlar kanunla çatışırsa andlaşma esas alınır (m. 90).</p></div>
@@ -105,7 +130,7 @@ body.app-page table.ah-table.stack thead{display:none}body.app-page table.ah-tab
 
 <!-- 02 -->
 <section id="panel-tarih" role="tabpanel" aria-labelledby="tab-tarih" hidden>
-<div class="ah-row"><button type="button" class="app-btn-ghost" id="tarihReset">Bu sekmeyi sıfırla</button></div>
+<div class="ah-row"><button type="button" class="app-btn-ghost" id="tarihReset">Bu bölümü sıfırla</button></div>
 <div class="ah-sec"><h2>Sened-i İttifak’tan 2017’ye</h2>
 <p>Her olay yalnız tarihi ve açılan bir kaynakla verilir; değerlendirme yapılmaz. Bir noktaya ya da listedeki bir satıra dokun; ayrıntı ve kaynak sağda görünür. Osmanlı belgeleri (1808, 1839) şekli anlamda anayasa değildir; anayasa tarihi anlatılarında ilk anayasal belgeler ya da öncüller olarak anılır.</p>
 <div class="ah-two"><div class="ah-field"><label for="tlKind">Olay türü</label><select id="tlKind"><option value="hepsi">Hepsi</option></select></div><div class="ah-field"><label for="tlEra">Dönem</label><select id="tlEra"><option value="hepsi">Hepsi</option></select></div></div>
@@ -123,7 +148,7 @@ body.app-page table.ah-table.stack thead{display:none}body.app-page table.ah-tab
 
 <!-- 03 -->
 <section id="panel-sistem" role="tabpanel" aria-labelledby="tab-sistem" hidden>
-<div class="ah-row"><button type="button" class="app-btn-ghost" id="sistemReset">Bu sekmeyi sıfırla</button></div>
+<div class="ah-row"><button type="button" class="app-btn-ghost" id="sistemReset">Bu bölümü sıfırla</button></div>
 <div class="ah-sec"><h2>Hükümet sistemleri: üç soru</h2>
 <p>Ders kitapları hükümet sistemlerini çoğu zaman üç soruyla ayırır: yürütmenin başı halk tarafından mı seçilir, yürütme meclisin güvensizlik oyuyla düşürülebilir mi, yürütme ikiye (devlet başkanı ve hükümet) bölünmüş mü? Bu bir modeldir: gerçek anayasalar ideal tiplere tam oturmayabilir. Seçenekleri işaretle ya da bir ülke yükle.</p>
 <div class="ah-grid"><div class="ah-panel"><h3>Özellikler</h3>
@@ -143,7 +168,7 @@ body.app-page table.ah-table.stack thead{display:none}body.app-page table.ah-tab
 
 <!-- 04 -->
 <section id="panel-haklar" role="tabpanel" aria-labelledby="tab-haklar" hidden>
-<div class="ah-row"><button type="button" class="app-btn-ghost" id="haklarReset">Bu sekmeyi sıfırla</button></div>
+<div class="ah-row"><button type="button" class="app-btn-ghost" id="haklarReset">Bu bölümü sıfırla</button></div>
 <div class="ah-sec"><h2>Hakların bölümleri</h2>
 <p>Anayasanın İkinci Kısmı temel hakları üç bölümde düzenler: kişinin hakları ve ödevleri (m. 17–40), sosyal ve ekonomik haklar ve ödevler (m. 41–65), siyasi haklar ve ödevler (m. 66–74). Öğretide başka bir sınıflandırma da yaygındır: devletin karışmamasını isteyen <b>negatif statü</b> hakları, devletten edim isteyen <b>pozitif statü</b> hakları ve yönetime katılmayı sağlayan <b>aktif statü</b> hakları. İki sınıflandırma çoğu zaman örtüşür, her zaman değil.</p>
 <div class="ah-grid"><div class="ah-panel"><h3>Hangi bölümde?</h3><div class="ah-hk" id="hkList"></div>
@@ -168,7 +193,7 @@ body.app-page table.ah-table.stack thead{display:none}body.app-page table.ah-tab
 
 <!-- 05 -->
 <section id="panel-yargi" role="tabpanel" aria-labelledby="tab-yargi" hidden>
-<div class="ah-row"><button type="button" class="app-btn-ghost" id="yargiReset">Bu sekmeyi sıfırla</button></div>
+<div class="ah-row"><button type="button" class="app-btn-ghost" id="yargiReset">Bu bölümü sıfırla</button></div>
 <div class="ah-sec"><h2>Üç kapı</h2>
 <div class="ah-cards c3"><div class="ah-card"><h3>Norm denetimi</h3><p><b>İptal davası</b> (soyut): Cumhurbaşkanı, en fazla üyeye sahip iki parti grubu ya da en az 120 milletvekili, yayımdan sonra 60 gün içinde (m. 150–151). <b>İtiraz yolu</b> (somut): bir davada uygulanacak kuralı mahkeme Anayasa Mahkemesine götürür; karar beş ay içinde (m. 152). İptal kararları geriye yürümez (m. 153).</p></div>
 <div class="ah-card"><h3>Bireysel başvuru</h3><p>2010 değişikliğiyle geldi; Mahkeme 23 Eylül 2012’den sonra kesinleşen işlem ve kararlara karşı başvuruları inceler. Anayasa ile AİHS’in ortak koruma alanındaki bir hakkın kamu gücünce ihlali; olağan yollar tüketildikten sonra 30 gün içinde. “Kanun yolunda gözetilmesi gereken hususlarda inceleme yapılamaz” (m. 148).</p></div>
@@ -184,7 +209,7 @@ body.app-page table.ah-table.stack thead{display:none}body.app-page table.ah-tab
 
 <!-- 06 -->
 <section id="panel-alistirma" role="tabpanel" aria-labelledby="tab-alistirma" hidden>
-<div class="ah-row"><button type="button" class="app-btn-ghost" id="alistirmaReset">Bu sekmeyi sıfırla</button></div>
+<div class="ah-row"><button type="button" class="app-btn-ghost" id="alistirmaReset">Bu bölümü sıfırla</button></div>
 <div class="ah-sec"><h2>Sık yanılgılar</h2><p>Her biri yaygın bir cümle. “Neden yanlış?” düğmesi metindeki dayanağı gösterir.</p><div id="mkList"></div></div>
 <div class="ah-sec"><h2>Alıştırma</h2>
 <div class="ah-grid"><div class="ah-panel">
@@ -200,15 +225,15 @@ body.app-page table.ah-table.stack thead{display:none}body.app-page table.ah-tab
 <p class="ah-note ah-muted">Alıştırmalar metnin sözünü ve sayfanın kurduğu adımları sınar. Gerçek davalarda sonuç ayrıntılara ve mahkemelerin yorumuna bağlıdır.</p></aside></div></div>
 </section>
 
-<section class="ah-next" aria-labelledby="nextH"><h2 id="nextH">Bundan sonra</h2>
+<section class="ah-next" data-reading-next aria-labelledby="nextH"><h2 id="nextH">Bundan sonra</h2>
 <p>Bu sayfa Hukukçu yolunun “Kamu hukuku” basamağındadır. Bağlantılı sayfalar:</p>
 <ul><li><a href="uluslararasi-iliskiler.html">Uluslararası İlişkiler</a>: devletler arası işbirliği ve güç modelleri; insan hakları sözleşmelerinin arka planındaki devletler sistemi.</li><li><a href="roma-hukuku.html">Roma Hukuku</a>: kıta Avrupası hukukunun kökleri; kamu hukuku ile özel hukuk ayrımının ilk biçimi.</li><li><a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a>: cehalet peçesi ve adalet sezgileri; anayasa yapımının felsefi sorusu.</li><li><a href="oyun-kurami.html">Oyun Kuramı</a>: kuralların teşvikleri; denge ve işbirliği.</li></ul>
 <p>Öteki hukuk sayfaları: <a href="hukuka-giris.html">Hukuka Giriş</a> · <a href="ceza-hukukunun-genel-ilkeleri.html">Ceza Hukukunun Genel İlkeleri</a> · <a href="borclar-ve-sozlesme-hukuku.html">Borçlar ve Sözleşme Hukuku</a> · <a href="hukuk-felsefesi.html">Hukuk Felsefesi</a>.</p>
 <p>Hukuk fakültesinde bu konu birinci yılın “Anayasa Hukuku” derslerinde (genel esaslar, Türk anayasa hukuku) sürer; temel haklar ileride “İnsan Hakları Hukuku”, idarenin yargısal denetimi “İdare Hukuku” ve “İdari Yargılama Hukuku” derslerinde derinleşir. Kamu yönetimi ve siyaset bilimi bölümlerinde de anayasa hukuku temel derstir.</p></section>
 
-<details class="ah-sources"><summary>Kaynaklar, metin notları ve sayı biçimi</summary><div id="srcList"></div>
+<details class="ah-sources" data-reading-sources><summary>Kaynaklar, metin notları ve sayı biçimi</summary><div id="srcList"></div>
 <p>Alıntılar on beş sözcüğü aşmaz ve tırnak içindedir; geri kalan her şey özetlenerek aktarılmıştır. Madde metinleri 13 Kasım 2026’da mevzuat.gov.tr’den indirilen sürümdür (Anayasa metninde işlenmiş son değişiklik 21/1/2017 tarihli ve 6771 sayılı Kanun); mevzuat değişebilir, güncel metni denetle. Anayasa Mahkemesi kararı Kararlar Dergisi’nden aktarılmıştır. Tarih olayları için Vikipedi maddeleri açılmıştır; madde içinde çelişen tarih varsa metinde belirtilmiştir. Bütün “kurgusal olay”lar, kişiler (A, B, C…) ve sayılar bu sayfa için uydurulmuştur; gerçek bir kişi, kurum ya da dava hakkında yargı taşımaz.</p>
-<p>Sayı biçimi: binlik ayırıcı 10 000’den itibaren ince boşluk, ondalık ayırıcı virgül, yüzde işareti sayıdan önce (%52). Yıllar ayırıcısız yazılır (1987). Madde göndermeleri “m. 13/2” biçimindedir (madde 13, fıkra 2). R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
+<p>Sayı biçimi: binlik ayırıcı 10 000’den itibaren ince boşluk, ondalık ayırıcı virgül, yüzde işareti sayıdan önce (%52). Yıllar ayırıcısız yazılır (1987). Madde göndermeleri “m. 13/2” biçimindedir (madde 13, fıkra 2). R tuşu, bir form denetiminin içinde değilken etkin bölümü sıfırlar.</p></details>
 </main><script>
 /* KERNEL-BEGIN */
 const AnayasaLab=(()=>{'use strict';
@@ -699,7 +724,16 @@ $('tlLegend').innerHTML=Object.entries(K.KINDS).map(([k,v])=>`<li><i class="ah-s
 $('tlList').addEventListener('click',e=>{const b=e.target.closest('button[data-tl]');if(!b)return;tlSel=b.dataset.tl;tlRender();$('tl-'+tlSel)?.focus({preventScroll:true});if(innerWidth<=760)$('tlDetail').scrollIntoView({block:'nearest',behavior:'smooth'});});
 $('tlAxis').addEventListener('click',e=>{const g=e.target.closest('g[data-tl]');if(!g)return;tlSel=g.dataset.tl;tlRender();});
 $('amRef').addEventListener('change',amTable);
-if(window.ResizeObserver)new ResizeObserver(()=>{if(active==='tarih')tlAxis(tlItems());}).observe($('tlAxis'));
+if (window.ResizeObserver) {
+  const axis = $('tlAxis');
+  new ResizeObserver(() => {
+    requestAnimationFrame(() => {
+      if (active !== 'tarih') return;
+      const width = Math.round(axis.getBoundingClientRect().width);
+      if (width && axis.viewBox.baseVal.width !== Math.max(320, width)) tlAxis(tlItems());
+    });
+  }).observe(axis);
+}
 /* 3 */
 $('sysPresets').innerHTML=K.SYSTEMS.map(s=>`<button type="button" class="app-btn-ghost" id="sysP-${s.id}" aria-pressed="false">${esc(s.t.split(' (')[0])}</button>`).join('');
 K.SYSTEMS.forEach(s=>$('sysP-'+s.id).onclick=()=>sysLoad(s.id));['sysHalk','sysSorumlu','sysIkili'].forEach(id=>$(id).addEventListener('change',sysUpdate));
@@ -728,4 +762,24 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
 /* başlangıç */
 resetAnayasa();resetTarih();resetSistem();resetHaklar();resetYargi();resetPr();tab('anayasa');
 })();
-</script></body></html>
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const votes = get("kabul-oyu");
+  function count() {
+    const n = votes.valueAsNumber, x = 14 + Math.floor(n / 20) * 7;
+    votes.setAttribute("aria-valuetext", n + " kabul oyu");
+    get("kabul-sayi").textContent = n;
+    get("oy-sayim").textContent = n + " kabul oyu";
+    get("oy-dolu").setAttribute("d", `M14 35H${x}V175H14ZM${x} 35h7v${n % 20 * 7}h-7Z`);
+    const reason = n < 360 ? `Kabul için ${360 - n} oy daha gerekiyor. Teklif kabul edilmediği için halkoylaması aşamasına geçilmez.`
+      : n < 400 ? `Teklif kabul edildi. Oy sayısı 400’ün altında ve iade yok. Bu nedenle halkoylaması zorunlu. Kanun, halkoyuna sunulmak üzere yayımlanır.`
+      : "Teklif üçte iki çoğunluğa ulaştı. Artık halkoylaması isteğe bağlı. Cumhurbaşkanı kanunu halkoyuna sunabilir. Sunmazsa kanun Resmî Gazete’de yayımlanır.";
+    get("oy-yorumu").textContent = n + " oy. " + reason;
+  }
+  votes.addEventListener("input", count);
+  count();
+})();
+</script>
+</body></html>
