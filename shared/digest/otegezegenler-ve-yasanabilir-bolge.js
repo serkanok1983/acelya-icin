@@ -25,207 +25,195 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
   },
   hook:
     "Yıldızın parlaklığı düzenli aralıklarla %1 azalıyor. Önünden geçen karanlık gezegenin yarıçapını iki katına çıkarsan ışık kaybı da iki katına mı çıkar? Önce gezegen yıldızın kenarındayken, sonra tam ortasındayken gölgede kalan alanı düşün.",
-  bigIdea:
-    "Geçişte ölçülen büyüklük <strong>ışık kaybı</strong>. Yıldız diski eşit parlaklıktaysa kayıp, örtülen alanın payına eşittir. Buradan yarıçap oranına ulaşabilirsin. Radyal hız yönteminde ise yıldızın tayf çizgilerindeki kayma ölçülür. Bu ölçüm gezegenin kütlesi hakkında bilgi verir.",
+  bigIdea: "Bir geçişte <strong>ışık kaybı</strong> sana örtülen alanın payını verir. Bunun için yıldızın her noktasının aynı parlaklıkta olduğunu ve gezegenin ışığı geçirmediğini varsayıyoruz. Dairenin alanı yarıçapın karesiyle büyüdüğü için ışık kaybından yarıçap oranına dönerken karekök alırsın.",
   story: [
-    "On dokuzuncu yüzyılın sonunda astronomlar Güneş çevresindeki gezegenlerin yörünge mekaniğini neredeyse tamamlamış, ancak yıldızların etrafında dönen başka dünyalar olup olmadığını yalnızca spekülasyonla tartışıyordu. İlk somut arayışlardan biri, yıldızın radyal hızındaki periyodik değişimi ölçmekti: gezegen yıldızı hafifçe çektiğinden ortak kütle merkezi etrafında yıldız da küçük bir yörünge yapar ve bu hareket Doppler kayması olarak spektrum çizgilerine yansır. 1950'lerde Otto Struve, bir gezegen diskini yıldızın önünden geçerken ışık akısının azalacağını öngördü; fakat o dönemdeki detektörler Dünya büyüklüğündeki geçişleri görmek için yeterince hassas değildi. Radyal hız yöntemi de önce yıldızın kendi granülasyonu ve aktivitesinin ürettiği gürültüyle savaşmak zorundaydı.",
-        "1995’te Michel Mayor ve Didier Queloz, 51 Pegasi yıldızının tayf çizgilerinin birkaç günlük aralıklarla ileri geri kaydığını ölçtü. Bu hareket, yıldızla yakınındaki büyük bir gezegenin ortak kütle merkezleri çevresinde dolanmasıyla açıklanabiliyordu. Yıldızın bize doğru ve bizden uzağa hareketini izleyen bu ölçüme <strong>radyal hız</strong> denir. Şimdi başka bir yıldızı izlediğini düşün. Gezegen, bakış doğrultuna göre yıldız diskinin önünden geçiyorsa tayfın yanında parlaklık kaydını da kullanabilirsin. O kayıtta arayacağın iz, tekrar tekrar beliren sığ bir çukurdur.",
-    "Geçiş yönteminin pratik zaferi yirmi birinci yüzyılın uzay görevleriyle geldi. NASA'nın Kepler gözlemevi 2009–2018 arasında tek bir görüş alanında yüz binlerce yıldızın fotometrisini izleyerek binden fazla onaylı ötegezegeni ve binlerce adayı katalogladı; Dünya büyüklüğünde geçiş derinlikleri onlarca <strong>ppm</strong> (milyonda bir) mertebesinde ölçüldü. Kepler'in ardından görevi sürdüren TESS (Transiting Exoplanet Survey Satellite) tüm gökyüzünü tarayarak yıldıza yakın dünyalar için geçiş olasılığını artırırken, ESA'nın Cheops uydusu bilinen sistemlerde geçiş derinliklerini yüksek kesinlikle yeniden ölçerek gezegen yarıçaplarını iyileştirir. Geçiş gözlemi yalnızca yörünge düzlemi göz hattına yeterince yakınsa çalışır; ama başarılı bir geçiş hem gezegen yarıçapını hem de (radyal hızla birleştirildiğinde) ortalama yoğunluğu verir.",
-    "Bir gezegenin 'yaşanabilir' sayılıp sayılmaması ise ısı dengesiyle başlar. 1950'lerde habitable zone (yaşanabilir bölge) kavramı, yıldız çevresinde yüzeyde sıvı suyun uzun süre kalabileceği yörünge aralığı olarak tartışıldı; güncel öğretim modellerinde Kopparapu ve işbirlikçilerinin hesapları Güneş benzeri yıldızlar için iç ve dış sınırları yaklaşık 0,95–1,37 AU civarına yerleştirir (atmosfer, sera gazı ve jeoloji bu basit ısı aralığının ötesinde ek koşullar getirir). Denge sıcaklığı T<sub>eq</sub>, yıldızın yansımayı hesaba katan parlaklığı L, gezegenin Bond albedosu A ve yörünge mesafesi a ile belirlenir; Güneş'ten 1 AU'da Dünya benzeri albedo ile 255 K civarı beklenir. Ötegezegen araştırmaları artık yalnızca 'var mı' sorusunun ötesinde, hangi yörüngede hangi sıcaklık profilinin çıktığını sayılarla tartışıyor."
+    "Bir yıldızın parlaklığına her gece tek bir kez baksan kısa süren bir geçişi kaçırabilirsin. Bir gece boyunca sık sık ölçüm yaparsan bu kez de çukurun tekrarlanıp tekrarlanmadığını bilemezsin. İki soruyu birlikte yanıtlamak için sık ve uzun süreli kayıt gerekir.",
+    "1995’te Michel Mayor ve Didier Queloz, 51 Pegasi yıldızının tayf çizgilerinin birkaç günlük aralıklarla ileri geri kaydığını ölçtü. Bu hareket, yıldızla yakınındaki büyük bir gezegenin ortak kütle merkezleri çevresinde dolanmasıyla açıklanabiliyordu. Yıldızın bize doğru ve bizden uzağa hareketini izleyen bu ölçüme <strong>radyal hız</strong> denir. Şimdi başka bir yıldızı izlediğini düşün. Gezegen, bakış doğrultuna göre yıldız diskinin önünden geçiyorsa tayfın yanında parlaklık kaydını da kullanabilirsin. O kayıtta arayacağın iz, tekrar tekrar beliren sığ bir çukurdur.",
+    "Kepler ve TESS gibi uzay teleskopları çok sayıda yıldızın parlaklığını izler. Aynı aralıklarla tekrarlanan bir kararma, aday seçmenin ilk adımlarından biridir. Yakınında birbirini örten bir yıldız çifti de benzer bir iz bırakabilir. Adayın gerçekten bir gezegen olup olmadığını anlamak için ışığın nereden geldiğini kontrol etmek gerekir.",
+    "Doğrulanmış bir gezegenin yarıçapını ve kütlesini bildiğinde bu iki ölçümü birleştirerek ortalama yoğunluğunu tahmin edebilirsin. Aynı büyüklükte iki gezegenin kütleleri çok farklıysa iç yapılarını da aynı malzemelerle açıklamak zorlaşır."
   ],
   core: [
     {
-      heading: "Geçiş derinliği ve yarıçap oranı",
-      body:
-        "Geçişten önce 100 birim ışık alıyorsun. Gezegen diskinin yalnız bir bölümü yıldızın önündeyken kayıp yavaş yavaş büyür. Gezegen tümüyle içeri girdiğinde πR<sub>p</sub>² kadar alan kapanır. Bu alanı yıldızın πR<sub>★</sub>² alanına böl. İki π sadeleşince geriye yarıçap oranının karesi kalır. Oran 0,2 ise kayıp 0,04 ve kalan ışık 96 birimdir. Gezegen hareketini sürdürse de örtülen alan değişmediği için grafikte <strong>düz bir dip</strong> görürsün. Gerçek bir yıldızın kenarı merkezinden daha sönük olabilir. O zaman taban eğilebilir.",
-      formula: "δ = (R<sub>p</sub> / R<sub>★</sub>)²",
-      formulaNote:
-        "Geçiş derinliği (ppm) = δ × 10⁶. R<sub>☉</sub> = 6,957×10⁸ m, R<sub>⊕</sub> = 6,371×10⁶ m; Jüpiter ölçeği R<sub>p</sub> ≈ 11,21 R<sub>⊕</sub> kullanılır."
+      "heading": "Çukurun dibi neden düz?",
+      "body": "Gezegen yıldızın kenarını geçerken giderek daha fazla alan kapatır. Tamamı yıldızın önüne geldiğinde hareket sürer ama örtülen alan bir süre sabit kalır. Bu sıradaki ışık kaybına <strong>geçiş derinliği</strong> deriz. Yarıçap oranı 0,2 ise kayıp 0,2 × 0,2 = 0,04, yani %4 olur.",
+      "more": "Alan oranını milyonda birle yaz",
+      "further": "Küçük gezegenin alanı πR<sub>p</sub>², yıldızın görünen alanı πR<sub>★</sub>². Biri diğerine bölündüğünde π sadeleşir. δ ile gösterdiğimiz ışık kaybı çok küçükse bir milyonla çarpar, milyonda kaç birim kayıp olduğunu ppm ile yazarız. Örneğin %1 kayıp 10.000 ppm eder.",
+      "advancedFormula": true,
+      "formula": "δ = (R<sub>p</sub> / R<sub>★</sub>)²",
+      "formulaNote": "Yıldızın kenarı daha sönükse veya gezegen diskin yalnızca kenarını sıyırıyorsa ışık eğrisinin biçimi değişir."
     },
     {
-      heading: "Radyal hız genliği ve minimum kütle",
-      body:
-        "İki cisimli sistemde yıldız ve gezegen ortak kütle merkezi etrafında dairesel yörünge yapar. Yıldızın bize doğru hız bileşeni yörünge periyodu P boyunca sinüzoidal salınır; dairesel yörüngede genlik K, gezegen kütlesi M<sub>p</sub>, yıldız kütlesi M<sub>★</sub>, periyot ve yörünge düzlemine göre eğim i ile bağlanır. Küçük M<sub>p</sub> ≪ M<sub>★</sub> yaklaşımında Kepler üçüncü yasası yarı büyük eksen a ile P'yi ilişkilendirir. Önemli bir sınırlılık: radyal hız yalnızca M<sub>p</sub> sin i ölçer; yörünge düzlemi göz hattına dikse (i ≈ 0°) salınım görünmez. Geçiş gözlemi sin i için alt sınır verir.",
-      formula: "K ∝ (M<sub>p</sub> sin i) / (M<sub>★</sub> + M<sub>p</sub>)<sup>2/3</sup> · P<sup>−1/3</sup>",
-      formulaNote:
-        "Tam ifade G = 6,67430×10⁻¹¹ m³ kg⁻¹ s⁻² ile birlikte kullanılır. Sayfada M<sub>★</sub> = 1 M<sub>☉</sub>, M<sub>p</sub> = 1 M<sub>⊕</sub>, P = 365 gün, i = 90° varsayılanında K ≈ 0,089 m/s okunur."
+      "heading": "Yıldızın hareketi kütleyi nasıl ele verir?",
+      "body": "Gezegen de yıldızı çeker. İkisi ortak kütle merkezi çevresinde dolanırken yıldız bize yaklaşıp uzaklaşabilir. Bu <strong>radyal hızı</strong> tayf çizgilerindeki kaymadan ölçeriz. Yörüngeyi üstten görüyorsak yıldızın hareketi bakış doğrultumuza çok az yansır.",
+      "more": "Eğim neden önemli?",
+      "further": "Yörünge düzlemi gökyüzü düzlemiyle i açısı yapar. Dairesel bir yörüngeyi kenardan görürken i = 90° olur. Üstten bakınca i = 0° ve hızın görüş doğrultusundaki bileşeni sıfırdır. Gezegen yıldızdan çok daha hafifken, yıldız kütlesi ve dönem biliniyorsa hız genliği K bize M<sub>p</sub> sin i değerini verir. Eğim bilinmiyorsa bu değer yaklaşık bir alt sınırdır.",
+      "advancedFormula": true,
+      "formula": "K = (2πG/P)<sup>1/3</sup> M<sub>p</sub> sin i / (M<sub>★</sub> + M<sub>p</sub>)<sup>2/3</sup>",
+      "formulaNote": "P dolanma süresi, G kütleçekim sabiti, M<sub>★</sub> ve M<sub>p</sub> yıldız ile gezegenin kütleleridir."
     },
     {
-      heading: "Denge sıcaklığı T<sub>eq</sub>",
-      body:
-        "Gezegen yıldızı uzaktan ısıtır; yansıtılan güç albedo A ile, emilen güç Stefan–Boltzmann yasası σT<sub>eq</sub>⁴ ile dengelenir. Küresel geometride yıldızın görünen diski 4πa² uzaklığında ve gezegen tam gün yüzüne L(1−A)/4 yayar; denge için T<sub>eq</sub> = [L(1−A)/(16πσa²)]<sup>1/4</sup> elde edilir. L ve a birimleri SI'ye çevrildiğinde T<sub>eq</sub> kelvin cinsinden çıkar; mesafe a artıkça T<sub>eq</sub> ∝ a<sup>−1/2</sup> düşer, parlaklık L artıkça T<sub>eq</sub> ∝ L<sup>1/4</sup> yükselir. Sayfadaki sera faktörü ε yalnızca öğretim amaçlı T<sub>eff</sub> = T<sub>eq</sub>(1+ε) basitleştirmesidir.",
-      formula: "T<sub>eq</sub> = [L(1 − A) / (16πσa²)]<sup>1/4</sup>",
-      formulaNote:
-        "L<sub>☉</sub> = 3,828×10²⁶ W, AU = 1,495978707×10¹¹ m, σ = 5,670374419×10⁻⁸ W m⁻² K⁻⁴. A = 0,3, a = 1 AU, L = 1 L<sub>☉</sub> için T<sub>eq</sub> ≈ 254,6 K (−18,6 °C)."
+      "heading": "Gezegen ne kadar ısınır?",
+      "body": "Yıldızdan gelen enerjinin bir bölümünü gezegen yansıtır. Bu paya <strong>albedo</strong> denir. Kalan enerjiyi soğurur. Uzaya yaydığı güç, soğurduğu güce eşit olduğunda bir denge kurulur. Aynı yıldızın çevresinde daha uzak ya da daha yansıtıcı bir gezegenin denge sıcaklığı daha düşüktür.",
+      "more": "Sıcaklık formülündeki 16 nereden gelir?",
+      "further": "Yıldızın yaydığı güç L, a uzaklığında 4πa² alana dağılır. Gezegen bu akıyı πR² kesitiyle yakalar, yansıyan A payı çıkarılınca L(1 − A)R²/(4a²) güç soğurur. Isıyı her yere eşit dağıtan ve kara cisim gibi ışıyan bir küre 4πR²σT⁴ güç yayar. İki ifadeyi eşitlediğinde R² sadeleşir. İki ayrı 4 çarpanı paydada 16 olur.",
+      "advancedFormula": true,
+      "formula": "T<sub>eq</sub> = [L(1 − A)/(16πσa²)]<sup>1/4</sup>",
+      "formulaNote": "σ Stefan–Boltzmann sabitidir. Güneş’ten Dünya kadar uzakta, A = 0,30 için yaklaşık 255 kelvin bulursun."
     },
     {
-      heading: "Yaşanabilir kuşak (öğretim bandı)",
-      body:
-        "Yaşanabilir kuşak, sıvı suyun gezegen yüzeyinde uzun süre kalabileceği yörünge aralığının kabataslak sınırlarıdır; gerçek habitabilite atmosfer basıncı, sera etkisi, manyetik alan ve jeolojik aktiviteye de bağlıdır. Sayfa Güneş benzeri yıldız (L = 1 L<sub>☉</sub>) için Kopparapu tarzı öğretim bandını a<sub>iç</sub> = 0,95 AU ve a<sub>dış</sub> = 1,37 AU olarak işaretler; yıldız parlaklığı değişince kuşak √L ile ölçeklenir. L = 2 L<sub>☉</sub> için iç sınır ≈ 0,95√2 AU'ya kayar. Bu bant T<sub>eq</sub> eğrisi üzerinde bir aralık seçmekten ibarettir; 'Dünya kopyası' garantisi vermez.",
-      formula: "a<sub>HZ</sub> ∝ √L  (öğretim: 0,95–1,37 AU @ L = 1 L<sub>☉</sub>)",
-      formulaNote:
-        "a = 1 AU, L = 1, A = 0,3 varsayılanında tablo 'YKa: Evet (öğretim bandı)' okur; S/S<sub>⊕</sub> = 1 ve T<sub>eq</sub> ≈ 254,6 K."
+      "heading": "Nerede sıvı su arardın?",
+      "body": "Yaşanabilir kuşak, uygun bir atmosferle yüzeyde sıvı suyun uzun süre kalabileceği yörüngeleri tarif eder. Laboratuvarda Güneş benzeri bir yıldız için 0,95–1,37 astronomik birimlik örnek bir aralık kullandık. Bir astronomik birim (AU), yaklaşık Dünya ile Güneş arasındaki uzaklıktır. Kuşaktaki bir gezegende su bulunduğunu söylemek için ayrıca gözlem gerekir.",
+      "more": "Yıldız daha fazla ışık verirse",
+      "further": "Birim alana gelen güç uzaklığın karesiyle ters orantılı. Yıldızın gücü iki katına çıkarsa aynı ışınımı almak için uzaklığı √2 ile çarpman gerekir. Modelde kuşağın iki sınırı da bu ölçüde genişler. Gerçek sınırlar yıldızın tayfına ve atmosferin bileşimine de bağlıdır."
     }
   ],
   lab: {
-    intro:
-      "<a href='#gecis-derinligi-atolyesi'>Güneş benzeri yıldızda Dünya ve Jüpiter geçiş derinlikleri</a> atölyesinde iki tahminini kaydet, ardından karşılaştırma düğmeleriyle laboratuvara geç. Sayfa üç etkileşimli bölümden oluşur: <strong>Geçiş derinliği ve yarıçap</strong> bölümünde Yıldız yarıçapı R<sub>★</sub> ve Gezegen yarıçapı R<sub>p</sub> sürgüleriyle δ, ppm ve ışık eğrisindeki çukuru okursun; <strong>Radyal hız genliği</strong> bölümünde kütle, periyot ve yörünge eğimi i ile K ve M<sub>p</sub> sin i ölçersin; <strong>Denge sıcaklığı ve yaşanabilir kuşak</strong> bölümünde parlaklık L, Bond albedosu A, yörünge mesafesi a ve sera faktörü ε ile T<sub>eq</sub> ve öğretim yaşanabilir bandını izlersin.",
-    experiments: [
+    "intro": "Önce <a href='#gecis-derinligi-atolyesi'>Dünya ve Jüpiter için tahminini kaydet</a>. Sonra ışık eğrisini, hız ölçümünü ve ısı hesabını sırayla dene. Hangi ölçümün hangi özelliğe ilişkin kanıt verdiğini not et.",
+    "experiments": [
       {
-        title: "Dünya ölçeğinde geçiş: onlarca ppm",
-        predict: "Dünya’nın yarıçapı Güneş’inkinin yaklaşık yüzde biri. Dünya önünden geçerken kayıp yüz binde bir mi, on binde bir mi, yüzde bir mi olur?",
-        do: "Geçiş derinliği ve yarıçap bölümünde Başlangıç değerleri düğmesine bas; Yıldız yarıçapını 1 R<sub>☉</sub>, Gezegen yarıçapını 1 R<sub>⊕</sub> bırak ve Veri tablosunu aç.",
-        observe: "Okumalarda geçiş derinliği % 0,0084, Derinlik (ppm) 83,9 ppm ve R<sub>p</sub>/R<sub>★</sub> 0,00916 görünür. Tabloda Dünya ölçeği satırı aynı ppm sırasını, Jüpiter ölçeği satırı ise yaklaşık %1 / ~10 000 ppm bandını gösterir.",
-        explain: "0,00916 × 0,00916 ≈ 0,0000839. Yüzle çarparsan %0,00839, bir milyonla çarparsan 83,9 ppm bulursun. Bu kadar küçük bir azalmayı görmek için parlaklık ölçeğini ne kadar büyütmek gerekir?"
+        "title": "Dünya ölçeğinde geçiş: onlarca ppm",
+        "predict": "Dünya’nın yarıçapı Güneş’inkinin yaklaşık yüzde biri. Dünya önünden geçerken kayıp yüz binde bir mi, on binde bir mi, yüzde bir mi olur?",
+        "do": "Geçiş derinliği ve yarıçap bölümünde Başlangıç değerleri düğmesine bas; Yıldız yarıçapını 1 R<sub>☉</sub>, Gezegen yarıçapını 1 R<sub>⊕</sub> bırak ve Veri tablosunu aç.",
+        "observe": "Okumalarda geçiş derinliği % 0,0084, Derinlik (ppm) 83,9 ppm ve R<sub>p</sub>/R<sub>★</sub> 0,00916 görünür. Tabloda Dünya ölçeği satırı aynı ppm sırasını, Jüpiter ölçeği satırı ise yaklaşık %1 / ~10 000 ppm bandını gösterir.",
+        "explain": "0,00916 × 0,00916 ≈ 0,0000839. Yüzle çarparsan %0,00839, bir milyonla çarparsan 83,9 ppm bulursun. Bu kadar küçük bir azalmayı görmek için parlaklık ölçeğini ne kadar büyütmek gerekir?"
       },
       {
-        title: "Jüpiter ölçeğine geçince derinlik sıçrar",
-        predict: "Aynı yıldızda gezegen yarıçapını Jüpiter ölçeğine (≈11,2 R<sub>⊕</sub>) çektiğinde ppm derinliği Dünya değerinin yaklaşık kaç katına çıkar?",
-        do: "Gezegen yarıçapı R<sub>p</sub> sürgüsünü 11,21 R<sub>⊕</sub> civarına (Jüpiter ölçeği) getir veya atölyedeki 'Jüpiter ölçeğini laboratuvarda aç' düğmesine bas.",
-        observe: "Derinlik yaklaşık % 1,05, ppm okuması 10,5 × 10³ ppm (≈10 000 ppm sırası) ve R<sub>p</sub>/R<sub>★</sub> ≈ 0,102 görünür. Dünya satırındaki 83,9 ppm ile karşılaştırıldığında artış yüzlerce katlıdır.",
-        explain: "Derinlik yarıçapın karesiyle ölçeklendiğinden yarıçap oranı on kat büyüdüğünde δ yaklaşık yüz kat artar; Jüpiter diski Güneş önünde gözle görülür yüzde 1 mertebesinde bir çukur açar."
+        "title": "Jüpiter ölçeğine geçince derinlik sıçrar",
+        "predict": "Aynı yıldızda gezegen yarıçapını Jüpiter ölçeğine (≈11,2 R<sub>⊕</sub>) çektiğinde ppm derinliği Dünya değerinin yaklaşık kaç katına çıkar?",
+        "do": "Gezegen yarıçapı R<sub>p</sub> sürgüsünü 11,21 R<sub>⊕</sub> civarına (Jüpiter ölçeği) getir veya atölyedeki 'Jüpiter ölçeğini laboratuvarda aç' düğmesine bas.",
+        "observe": "Jüpiter ölçeğinde ışık kaybı yaklaşık %1,05, yani milyonda yaklaşık 10.500 birim. Dünya ölçeğinde bu kayıp yalnızca 83,9 ppm.",
+        "explain": "Aynı yıldızda iki derinliğin oranı 11,21² ≈ 126. Bir gezegeni on bir kat büyüttüğünde bıraktığı iz bu yüzden yüz kattan fazla derinleşir."
       },
       {
-        title: "Dünya kütlesi, bir yıllık yörünge: K ≈ 9 cm/s",
-        predict: "M<sub>★</sub> = 1 M<sub>☉</sub>, M<sub>p</sub> = 1 M<sub>⊕</sub>, P = 365 gün ve i = 90° ayarında radyal hız genliği santimetre/saniye mi, metre/saniye mi mertebesindedir?",
-        do: "Radyal hız genliği bölümünde Başlangıç değerlerine dön; periyot 365 gün, eğim 90° iken kartları ve radyal hız eğrisini oku. Ardından Yörünge eğimi i sürgüsünü 45° ve 0° değerlerine getir.",
-        observe: "i = 90° iken K = 0,089 m/s (yaklaşım satırı da 0,089 m/s), M<sub>p</sub> sin i = 1,00 M<sub>⊕</sub> ve yarı büyük eksen a ≈ 1,00 AU okunur. i = 45° yapıldığında K ≈ 0,063 m/s'ye düşer; i = 0° iken salınım pratikte sıfıra iner.",
-        explain: "K, M<sub>p</sub> sin i ile doğru orantılıdır ve uzun periyot küçültür; bir Güneş yılındaki Dünya benzeri gezegenin yıldız üzerindeki itkisi bu yüzden on santimetre/saniye mertebesinde kalır. Düşük i açılarında yörünge düzlemi göz hattına dikleştiğinden bileşen sin i ile kaybolur."
+        "title": "Dünya kütlesi, bir yıllık yörünge: K ≈ 9 cm/s",
+        "predict": "M<sub>★</sub> = 1 M<sub>☉</sub>, M<sub>p</sub> = 1 M<sub>⊕</sub>, P = 365 gün ve i = 90° ayarında radyal hız genliği santimetre/saniye mi, metre/saniye mi mertebesindedir?",
+        "do": "Radyal hız genliği bölümünde Başlangıç değerlerine dön; periyot 365 gün, eğim 90° iken kartları ve radyal hız eğrisini oku. Ardından Yörünge eğimi i sürgüsünü 45° ve 0° değerlerine getir.",
+        "observe": "i = 90° iken K = 0,089 m/s (yaklaşım satırı da 0,089 m/s), M<sub>p</sub> sin i = 1,00 M<sub>⊕</sub> ve yarı büyük eksen a ≈ 1,00 AU okunur. i = 45° yapıldığında K ≈ 0,063 m/s'ye düşer; i = 0° iken salınım pratikte sıfıra iner.",
+        "explain": "Yörüngeyi üstten gördüğünde yıldız gökyüzü düzleminde hareket eder. Görüş doğrultundaki hız bileşeni kaybolsa da hareket sürer."
       },
       {
-        title: "1 AU'da denge sıcaklığı ve yaşanabilir kuşak",
-        predict: "L = 1 L<sub>☉</sub>, A = 0,3, a = 1 AU ve sera faktörü ε = 0 iken T<sub>eq</sub> kaç kelvin ve gezegen öğretim yaşanabilir kuşağında mı?",
-        do: "Denge sıcaklığı bölümünde varsayılan sürgüleri koru; ardından Bond albedosu A'yı 0,8'e çekip tekrar T<sub>eq</sub> oku. Sonra mesafeyi a = 2 AU yap.",
-        observe: "Varsayılanda T<sub>eq</sub> = 254,6 K (−18,6 °C), S/S<sub>⊕</sub> = 1 ve Yaşanabilir kuşak 'Evet (öğretim bandı)' görünür. A = 0,8 iken T<sub>eq</sub> ≈ 186,1 K'ye iner; a = 2 AU'da (A = 0,3) T<sub>eq</sub> ≈ 180,0 K olur ve kuşak dışına çıkma olasılığı artar.",
-        explain: "T<sub>eq</sub> ∝ (1−A)<sup>1/4</sup> ve ∝ a<sup>−1/2</sup> ölçeklenir; daha yansıtıcı veya daha uzak yörüngeler soğutur. Kopparapu tarzı 0,95–1,37 AU bandı L = 1 için 1 AU'yu kapsar, fakat gerçek yaşam koşulları atmosferi bu basit ısı tablosunun ötesinde belirler."
+        "title": "1 AU'da denge sıcaklığı ve yaşanabilir kuşak",
+        "predict": "L = 1 L<sub>☉</sub>, A = 0,3, a = 1 AU ve sera faktörü ε = 0 iken T<sub>eq</sub> kaç kelvin ve gezegen öğretim yaşanabilir kuşağında mı?",
+        "do": "Denge sıcaklığı bölümünde başlangıç değerlerini oku. Albedoyu 0,8 yap. Sonra 0,3’e döndürüp uzaklığı 2 AU’ya çıkar.",
+        "observe": "İlk sıcaklık yaklaşık 255 K. Albedo 0,8 iken yaklaşık 186 K’ye iner. Albedo yeniden 0,3 ve uzaklık 2 AU olunca yaklaşık 180 K okursun. Son konum örnek kuşağın dışında kalır.",
+        "explain": "İlk değişiklikte daha fazla ışık yansıdı. İkincisinde birim alana ulaşan ışık dörtte bire indi. İki durumda da soğurulan güç azaldı."
       }
     ]
   },
   wow: [
     {
-      title: "Nobel ödülüyle taçlanan 51 Pegasi b",
-      body:
-        "1995'te 51 Pegasi etrafında bulunan 'sıcak Jüpiter', Güneş-benzeri bir yıldızın dört günlük yörüngede Jüpiter kütlesine yakın bir gezegen barındırdığını gösteren ilk güvenilir ötegezegen kanıtlarından biriydi. Michel Mayor ve Didier Queloz bu keşifle 2019 Nobel Fizik Ödülü'nü paylaştı; ödül özeti ötegezegenlerin evrendeki yeri ile kozmolojik arka planı aynı çatı altında anlatır."
+      "title": "Nobel ödülüyle taçlanan 51 Pegasi b",
+      "body": "1995'te 51 Pegasi etrafında bulunan 'sıcak Jüpiter', Güneş-benzeri bir yıldızın dört günlük yörüngede Jüpiter kütlesine yakın bir gezegen barındırdığını gösteren ilk güvenilir ötegezegen kanıtlarından biriydi. Michel Mayor ve Didier Queloz bu keşifle 2019 Nobel Fizik Ödülü'nü paylaştı; ödül özeti ötegezegenlerin evrendeki yeri ile kozmolojik arka planı aynı çatı altında anlatır."
     },
     {
-      title: "Kepler'in ppm avı",
-      body:
-        "NASA Kepler görevi tek bir görüş alanında çok sayıda yıldızın fotometrisini izleyerek Dünya büyüklüğünde geçişleri onlarca ppm hassasiyetle ayırt etti. Bu sayfadaki Dünya modeli R<sub>★</sub> = 1 R<sub>☉</sub>, R<sub>p</sub> = 1 R<sub>⊕</sub> için aynı sırayı verir: δ ≈ % 0,0084, yani 83,9 ppm."
+      "title": "Kepler'in ppm avı",
+      "body": "NASA Kepler görevi tek bir görüş alanında çok sayıda yıldızın fotometrisini izleyerek Dünya büyüklüğünde geçişleri onlarca ppm hassasiyetle ayırt etti. Bu sayfadaki Dünya modeli R<sub>★</sub> = 1 R<sub>☉</sub>, R<sub>p</sub> = 1 R<sub>⊕</sub> için aynı sırayı verir: δ ≈ % 0,0084, yani 83,9 ppm."
     },
     {
-      title: "Yaşanabilir kuşak bir ısı aralığıdır, adres değil",
-      body:
-        "Güneş benzeri yıldız için öğretim bandı 0,95–1,37 AU olarak çizilir; 1 AU ve A = 0,3 ile T<sub>eq</sub> ≈ 254,6 K çıkar ve tablo 'Evet (öğretim bandı)' der. Venüs ve Mars aynı Güneş'e bağlı olsalar da atmosferleri bu basit dengeyi bozar; ötegezegenlerde de aynı uyarı geçerlidir."
+      "title": "Dünya neden bir buz topu değil?",
+      "body": "Yansıtıcılığı 0,30 aldığında Dünya için 255 K, yaklaşık −18 °C bulursun. Bu sayı uzaya yayılan gücü anlatır. Atmosferin kızılötesi ışınımı soğurup yeniden yayması, ortalama yüzey sıcaklığının daha yüksek olmasına olanak verir."
     }
   ],
   worked: {
-    title: "Dünya geçişi, radyal hız ve 1 AU denge sıcaklığı",
-    prompt:
-      "Güneş benzeri yıldız (R<sub>★</sub> = R<sub>☉</sub> = 6,957×10⁸ m) önünden R<sub>p</sub> = R<sub>⊕</sub> = 6,371×10⁶ m yarıçaplı, M<sub>p</sub> = 1 M<sub>⊕</sub> = 5,97237×10²⁴ kg kütleli bir gezegen merkezi geçiş yapıyor. a) Geçiş derinliği δ ve ppm değerini hesapla. b) M<sub>★</sub> = 1 M<sub>☉</sub>, P = 365,25 gün, i = 90°, G = 6,67430×10⁻¹¹ m³ kg⁻¹ s⁻² ile radyal hız genliği K'yi bul. c) L = 1 L<sub>☉</sub> = 3,828×10²⁶ W, A = 0,3, a = 1 AU = 1,495978707×10¹¹ m, σ = 5,670374419×10⁻⁸ W m⁻² K⁻⁴ için T<sub>eq</sub> hesapla.",
-    steps: [
-      "Yarıçap oranı: R<sub>p</sub>/R<sub>★</sub> = (6,371×10⁶ m) / (6,957×10⁸ m) ≈ 9,158×10<sup>−3</sup>. Geçiş derinliği δ = (9,158×10<sup>−3</sup>)² ≈ 8,386×10<sup>−5</sup> = % 0,008386; ppm = δ × 10⁶ ≈ 83,9 ppm (sayfada % 0,0084 ve 83,9 ppm).",
-      "Periyot P = 365,25 gün = 3,15576×10⁷ s. Kepler faktörü (2πG/P)<sup>1/3</sup> ile M<sub>p</sub> sin i = 1 M<sub>⊕</sub>, M<sub>★</sub> = 1 M<sub>☉</sub> için K ≈ 0,089 m/s (yaklaşık 8,9 cm/s). Yarı büyük eksen üçüncü yasadan a ≈ 1,00 AU çıkar.",
-      "Denge gücü: emilen güç 4πR<sub>p</sub>²σT<sub>eq</sub>⁴, gelen güç L(1−A)/4 (tam gün yüzü). T<sub>eq</sub> = [L(1−A)/(16πσa²)]<sup>1/4</sup> = [3,828×10²⁶ × 0,7 / (16π × 5,670×10⁻⁸ × (1,496×10¹¹)²)]<sup>1/4</sup> ≈ 254,6 K.",
-      "Sıcaklığı Celsius'a çevir: 254,6 K − 273,15 ≈ −18,6 °C. Kopparapu öğretim bandında a = 1 AU (L = 1) içeride kalır; S/S<sub>⊕</sub> = L/a² = 1."
+    "title": "Bir kararmadan kilometreye",
+    "prompt": "Bir yıldızın parlaklığı tam geçişte 10.000 birimden 9.900 birime iniyor. Yıldızın yarıçapı 600.000 km. Yüzeyi eşit parlaklıktaysa gezegenin yarıçapını bul.",
+    "steps": [
+      "Kalan ışık ile eksilen ışığı ayır. Teleskoba 10.000 − 9.900 = 100 birim daha az ışık geldi.",
+      "İlk değere böl. 100/10.000 = 0,01. Yıldızın görünen alanının %1’i örtülüyor.",
+      "Karekök al. 0,1 × 0,1 = 0,01 olduğundan gezegenin yarıçapı yıldızın yarıçapının onda biri.",
+      "Oranı uzunluğa çevir. 600.000 km × 0,1 = 60.000 km."
     ],
-    result:
-      "Bu geçişte yıldızın parlaklığı yaklaşık milyonda 84 azalır. Yıldızın radyal hızındaki değişimin genliği yaklaşık 0,089 m/s’dir. İki ölçüm farklı özelliklere duyarlıdır. İlki yarıçap oranını, ikincisi yörünge bilgisiyle birlikte kütleyi sınırlar. 255 K’lik denge sıcaklığından gezegenin atmosferini veya yaşama ev sahipliği yapıp yapmadığını çıkaramazsın."
+    "result": "Gezegenin yarıçapı 60.000 km. Yıldızın boyunu bilmeseydin üçüncü adımda dururdun. O durumda söyleyebileceğin şey iki yarıçapın oranı olurdu."
   },
   misconceptions: [
     {
-      myth: "Geçiş derinliği gezegen yarıçapıyla doğru orantılıdır.",
-      truth:
-        "Kapanan disk alanı yarıçapın karesiyle büyüdüğünden δ = (R<sub>p</sub>/R<sub>★</sub>)² ile ölçeklenir. Yarıçapı iki katına çıkarmak derinliği dört katına çıkarır; Jüpiter ölçeğine geçiş Dünya'dan yüzlerce kat daha derin bir çukur üretir."
+      "myth": "Geçiş derinliği gezegen yarıçapıyla doğru orantılıdır.",
+      "truth": "Alan, yarıçapın karesiyle büyür. Yarıçapı iki katına çıkarmak derinliği dört katına çıkarır. Aynı yıldızda Jüpiter ölçeğindeki geçişin derinliği Dünya ölçeğindekinin yaklaşık 126 katıdır."
     },
     {
-      myth: "Radyal hız ölçümü gezegenin gerçek kütlesini doğrudan verir.",
-      truth:
-        "Salınım genliği yalnızca M<sub>p</sub> sin i bileşenini ölçer; yörünge düzleminin gökyüzü düzlemine eğimi bilinmezse kütle alt sınırı kalır. Geçiş gözlemi sin i için alt sınır sağlar; iki yöntem birleşince ortalama yoğunluk çıkarılabilir."
+      "myth": "Radyal hız ölçümü gezegenin gerçek kütlesini doğrudan verir.",
+      "truth": "Salınım genliği yalnızca M<sub>p</sub> sin i bileşenini ölçer; yörünge düzleminin gökyüzü düzlemine eğimi bilinmezse kütle alt sınırı kalır. Geçiş gözlemi sin i için alt sınır sağlar; iki yöntem birleşince ortalama yoğunluk çıkarılabilir."
     },
     {
-      myth: "Yaşanabilir kuşakta olan her gezegen mutlaka yaşam barındırır.",
-      truth:
-        "Kuşak yalnızca yörünge ısı dengesinin sıvı suya elverişli olabileceği aralığı kabaca çizer. Atmosfer basıncı, sera gazı, manyetik alan, jeolojik aktivite ve geçmiş bombardıman aynı T<sub>eq</sub> için bile çok farklı sonuçlar üretebilir; Venüs ve Mars bunun Güneş sistemindeki uyarısıdır."
+      "myth": "Yaşanabilir kuşakta olan her gezegen mutlaka yaşam barındırır.",
+      "truth": "Kuşak, gözlem için aday seçmeye yardım eder. Yüzey basıncı ve atmosferin bileşimi bilinmeden sıvı suyun kalıcı olup olmayacağını hesaplayamayız."
     }
   ],
   glossary: [
     {
-      term: "Ötegezegen (exoplanet)",
-      definition: "Güneş Sistemi dışında, başka bir yıldızın etrafında yörünge yapan gök cismi."
+      "term": "Ötegezegen (exoplanet)",
+      "definition": "Güneş Sistemi’nin dışında bulunan gezegen."
     },
     {
-      term: "Geçiş derinliği (δ)",
-      definition: "Gezegen yıldız diskini kapattığında göreli parlaklık kaybı; δ = (R<sub>p</sub>/R<sub>★</sub>)², çoğu zaman ppm ile ifade edilir."
+      "term": "Geçiş derinliği (δ)",
+      "definition": "Geçiş sırasında yıldızdan alınan ışıktaki oransal azalma. Tam geçişte düzgün parlaklıktaki disk için yarıçap oranının karesidir."
     },
     {
-      term: "Radyal hız genliği (K)",
-      definition: "Yıldızın gözlemciye göre hızının yörünge periyodu boyunca salınımının tepe değeri; birimi genelde m/s."
+      "term": "Radyal hız genliği (K)",
+      "definition": "Yıldızın gözlemciye göre hızının yörünge periyodu boyunca salınımının tepe değeri; birimi genelde m/s."
     },
     {
-      term: "M<sub>p</sub> sin i",
-      definition: "Radyal hız yönteminin ölçebildiği minimum kütle; gerçek kütle yörünge eğimi i bilinmeden tam olarak çıkarılamaz."
+      "term": "M<sub>p</sub> sin i",
+      "definition": "Radyal hız yönteminin ölçebildiği minimum kütle; gerçek kütle yörünge eğimi i bilinmeden tam olarak çıkarılamaz."
     },
     {
-      term: "Denge sıcaklığı (T<sub>eq</sub>)",
-      definition: "Gezegenin absorbe ettiği yıldız ışınımı ile yaydığı termal ışınımın dengelendiği kabuk sıcaklığı; albedo ve mesafeye bağlıdır."
+      "term": "Denge sıcaklığı (T<sub>eq</sub>)",
+      "definition": "Yıldızdan soğurulan gücü dengelemek için gezegenin kara cisim gibi ışıması gereken sıcaklık."
     },
     {
-      term: "Bond albedosu (A)",
-      definition: "Gezegenin aldığı toplam güneş ışınımının yansıyan kısmının oranı; arttıkça T<sub>eq</sub> düşer."
+      "term": "Bond albedosu (A)",
+      "definition": "Gezegenin aldığı toplam güneş ışınımının yansıyan kısmının oranı; arttıkça T<sub>eq</sub> düşer."
     },
     {
-      term: "Yaşanabilir kuşak (habitable zone)",
-      definition: "Yıldız çevresinde yüzeyde sıvı suyun uzun süre kalabileceği yörünge aralığının kabataslak sınırları; sayfada L = 1 için 0,95–1,37 AU öğretim bandı."
+      "term": "Yaşanabilir kuşak (habitable zone)",
+      "definition": "Yıldız çevresinde yüzeyde sıvı suyun uzun süre kalabileceği yörünge aralığının kabataslak sınırları; sayfada L = 1 için 0,95–1,37 AU öğretim bandı."
     }
   ],
   bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "Lisans <strong>Astrofizik</strong> ve <strong>Gezegen Bilimi</strong> derslerinde radyal hız genliği Kepler yasaları ve ikili kütle merkezi hareketinden türetilir: yıldızın hızı v<sub>★</sub> = (M<sub>p</sub>/M<sub>★</sub>)v<sub>p</sub> ve dairesel yörüngede K = (2πG/P)<sup>1/3</sup> (M<sub>p</sub> sin i)/(M<sub>★</sub>+M<sub>p</sub>)<sup>2/3</sup> tam ifadesi sayfadaki yaklaşımın genelleşmesidir. Geçiş fotometrisinde ise limb darkening ve kısmi geçişler Mandel–Agol veya gökada yıldız parlaklığı profiliyle modellenir; Kepler analiz yazılımları bu çukurları Bayesian ters çözümle yarıçap, periyot ve impact parametresine dönüştürür.",
-      "Denge sıcaklığı atmosfer modellerinin başlangıç sınır koşuludur. Lisans düzeyinde <strong>Gezegen Atmosferleri</strong> dersinde radyatif aktarım denklemi (iki akımlı yaklaşım) T<sub>eq</sub>'nin ötesinde basınç–sıcaklık profili çıkarır; yaşanabilir kuşak hesapları Kopparapu (2013) gibi çalışmalarda bulut geri beslemesi ve farklı spektral tipler için iç/dış sınırlar yeniden kalibre edilir. Ötegezegen spektrumlarından atmosfer bileşimi (H<sub>2</sub>O, CO<sub>2</sub>, CH<sub>4</sub>) çıkarmak <strong>Geçiş spektroskopisi</strong> ve <strong>Doppler spektroskopisi</strong> tekniklerinin birleşimidir."
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "<strong>Geçiş fotometrisinde</strong> gezegenin yıldızın merkezine ne kadar yaklaştığını bulmak için çukurun yalnız derinliğine bakmazsın. Giriş ve çıkış süreleri, yıldızın kenarındaki kararma ve toplam süre birlikte değerlendirilir. Farklı geçiş yollarının hangi ölçümlerde ayırt edilebildiğini sınayabilirsin.",
+      "<strong>Geçiş tayfölçümünde</strong> aynı olayı farklı dalga boylarında incelersin. Atmosferdeki bir gaz bazı dalga boylarını daha çok soğuruyorsa gezegen o dalga boylarında biraz daha büyük görünebilir. Bu küçük değişimi yorumlarken yıldızın yüzeyindeki lekeleri de hesaba katman gerekir."
     ],
-    topics: [
+    "topics": [
       "İkili sistemde kütle merkezi ve radyal hız eğrisi",
       "Kepler yasaları ve yarı büyük eksen",
       "Mandel–Agol geçiş modeli",
       "Kopparapu yaşanabilir kuşak sınırları",
       "Geçiş ve emisyon spektroskopisi",
-      "Bayesian ötegezegen öznitelik çıkarımı"
+      "Ölçüm belirsizliği ve model seçimi"
     ]
   },
   quiz: [
     {
-      question: "Aynı yıldızda gezegen yarıçapı Dünya'dan Jüpiter ölçeğine (yarıçap oranı yaklaşık 11 kat) çıkarıldığında geçiş derinliği δ yaklaşık nasıl değişir?",
-      options: [
-        "Yaklaşık 11 kat artar",
-        "Yaklaşık 121 kat artar",
-        "Değişmez; derinlik yalnızca yörünge eğimine bağlıdır",
-        "Yaklaşık √11 kat artar"
+      "question": "Parlaklık 400 birimden 384 birime iniyor. Tam geçişte, düzgün parlaklıktaki bir yıldız için yarıçap oranı kaçtır?",
+      "options": [
+        "0,04",
+        "0,96",
+        "0,20"
       ],
-      answer: 1,
-      explanation: "δ = (R<sub>p</sub>/R<sub>★</sub>)² olduğundan yarıçap oranı 11 kat büyüdüğünde derinlik 11² ≈ 121 kat artar; sayfada Dünya ~84 ppm iken Jüpiter ~10 000 ppm sırasına çıkar."
+      "answer": 2,
+      "explanation": "Kayıp 16 birim. 16/400 = 0,04 alan payının karekökü 0,20 olur."
     },
     {
-      question: "Radyal hız gözleminde M<sub>★</sub> = 1 M<sub>☉</sub>, M<sub>p</sub> = 1 M<sub>⊕</sub>, P = 365 gün sabitken yörünge eğimi i = 90°'den i = 30°'ye düşürülürse K nasıl değişir?",
-      options: [
-        "Aynı kalır; K yalnızca kütleye bağlıdır",
-        "Yarıya iner",
-        "sin 30° = 0,5 ile çarpılır ve yaklaşık yarıya iner",
-        "Üçte bire iner çünkü periyot kısalır"
+      "question": "Dairesel yörüngenin eğimini 90°’den 30°’ye indiriyorsun. Diğer değerler sabit. Yıldızın radyal hız genliği nasıl değişir?",
+      "options": [
+        "Yarıya iner.",
+        "İki katına çıkar.",
+        "Aynı kalır."
       ],
-      answer: 2,
-      explanation: "K ∝ sin i olduğundan i = 30° iken salınım genliği i = 90° değerinin sin 30° / sin 90° = 0,5 katı olur. K ≈ 0,089 m/s iken beklenen değer ≈ 0,045 m/s civarıdır."
+      "answer": 0,
+      "explanation": "Genlik sin i ile orantılıdır. sin 90° = 1 ve sin 30° = 0,5. Yıldızın hızının artık daha küçük bir bölümünü görüş doğrultusunda ölçersin."
     },
     {
-      question: "L = 1 L<sub>☉</sub> ve A = 0,3 sabitken yörünge mesafesi a = 1 AU'dan a = 4 AU'ya çıkarılırsa T<sub>eq</sub> yaklaşık nasıl ölçeklenir?",
-      options: [
-        "4 kat azalır (T ∝ 1/a)",
-        "2 kat azalır (T ∝ 1/√a)",
-        "16 kat azalır (T ∝ 1/a²)",
-        "Değişmez; T<sub>eq</sub> yalnızca albedoya bağlıdır"
+      "question": "Aynı yıldızın çevresinde aynı uzaklıktaki iki gezegenden biri gelen ışığın %30’unu, diğeri %60’ını yansıtıyor. Modelde hangi sonucu çıkarabilirsin?",
+      "options": [
+        "İlkinin yüzeyinde su var.",
+        "İkincinin denge sıcaklığı daha düşük.",
+        "İkincinin kütlesi daha düşük."
       ],
-      answer: 1,
-      explanation: "T<sub>eq</sub> ∝ a<sup>−1/2</sup> bağıntısından mesafe 4 kat artınca sıcaklık √4 = 2 kat düşer. 254,6 K'den yaklaşık 180 K civarına inmek, a = 2 AU deneyindeki okumayla uyumludur."
+      "answer": 1,
+      "explanation": "İkinci gezegen gelen enerjinin %40’ını, ilki %70’ini soğuruyor. Bu oranlar tek başına kütleyi ya da suyun varlığını göstermez."
     }
   ],
   reasoning: [
@@ -258,25 +246,37 @@ window.ACELYA_DIGEST["otegezegenler-ve-yasanabilir-bolge"] = {
   ],
   sources: [
     {
-      title: "NASA Science · Ötegezegen Kaynakları",
-      url: "https://science.nasa.gov/exoplanets/resources/",
-      note: "Geçiş ve radyal hız yöntemlerine giriş, görev özetleri (İngilizce)."
+      "title": "NASA Science · Ötegezegen Kaynakları",
+      "url": "https://science.nasa.gov/exoplanets/resources/",
+      "note": "Geçiş ve radyal hız yöntemlerine giriş, görev özetleri (İngilizce)."
     },
     {
-      title: "NASA · Kepler Uzay Gözlemevi",
-      url: "https://www.nasa.gov/mission_pages/kepler/main/index.html",
-      note: "Transit fotometrisiyle binlerce ötegezegen adayı ve onaylı keşif (İngilizce)."
+      "title": "NASA · Kepler Uzay Gözlemevi",
+      "url": "https://www.nasa.gov/mission_pages/kepler/main/index.html",
+      "note": "Transit fotometrisiyle binlerce ötegezegen adayı ve onaylı keşif (İngilizce)."
     },
     {
-      title: "ESA · Cheops ötegezegen görevi",
-      url: "https://www.esa.int/Science_Exploration/Space_Science/Cheops",
-      note: "Bilinen geçişli sistemlerde yüksek kesinlikli radyus ölçümleri (İngilizce)."
+      "title": "ESA · Cheops ötegezegen görevi",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Cheops",
+      "note": "Geçiş gözlemlerinden gezegen yarıçapını hassas biçimde ölçmeye yönelik görev."
     },
     {
-      title: "Nobel Ödülü 2019 · Ötegezegen keşfi",
-      url: "https://www.nobelprize.org/prizes/physics/2019/popular-information/",
-      note: "Mayor, Queloz ve Peebles; 51 Pegasi b keşfinin bağlamı (İngilizce)."
+      "title": "Nobel Ödülü 2019 · Ötegezegen keşfi",
+      "url": "https://www.nobelprize.org/prizes/physics/2019/popular-information/",
+      "note": "Mayor, Queloz ve Peebles; 51 Pegasi b keşfinin bağlamı (İngilizce)."
+    },
+    {
+      "title": "NASA · What’s a transit?",
+      "url": "https://science.nasa.gov/exoplanets/whats-a-transit/",
+      "note": "Gezegen yörüngesiyle ışık eğrisini ilişkilendiren örnekler."
     }
   ],
+  reading: {
+    "question": "Bir yıldızın ışığı %1 azalınca gezegeni ölçebilir misin?",
+    "intro": "Gezegenin kendisini seçemiyorsun. Ama yıldızın önünden her geçişinde teleskobuna ulaşan ışık azalıyor. Gölge, yıldızın görünen yüzünün ne kadarını örtüyor? Gezegenin boyunu bulmak için bu payı nasıl kullanırsın?",
+    "lens": "Soldaki gezegen tümüyle yıldızın önüne girdiğinde sağdaki çizginin yüksekliğini oku. Gezegen ilerlerken çizginin neden bir süre yatay kaldığını düşün.",
+    "practice": "Yıldızı ve gezegeni ayrı ayrı büyüt",
+    "takeaway": "Işık %1 azaldıysa düzgün parlaklıktaki yıldızın görünen alanının yüzde biri kapandı. Tam geçişte gezegenin yarıçapı yıldızınkinin onda biridir. Boyunu kilometreyle söylemek için yıldızın yarıçapını da bilmen gerekir."
+  },
   revision: "Aralık 2026"
 };

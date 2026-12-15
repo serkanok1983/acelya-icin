@@ -10,7 +10,7 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 23,
-  "tagline": "Bir duvarın küçük bir yarıktan ne kadar ses geçirdiğini hesapla. Açıklığı küçülttüğünde kapalı kısmın payını da hesaba kat.",
+  "tagline": "Kapının altındaki küçücük yarıktan ne kadar ses geçer? Camı büyütüp ısı kaybını ölç, lambayı uzaklaştırıp sayfaya düşen ışığı karşılaştır.",
   "moments": {
     "%1": {
       "at": 400,
@@ -24,26 +24,35 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
     }
   },
   "hook": "Müzik odasının kapısı kapanınca bile koridorda prova duyuluyor. Kapının altında, bölme alanının yalnızca binde biri kadar bir yarık var. Duvardan mı daha çok ses geçer, bu dar yarıktan mı? Bir metrekareye gelen ses gücünden ne kadarının öbür tarafa ulaştığını bulman gerekiyor.",
-  "bigIdea": "Her metrekareye aynı ses gücü geliyorsa her yolun katkısı, <strong>alan payı ile geçirdiği oranın çarpımıdır</strong>. Animasyonda 30 dB’lik duvar binde birini, deneyde 40 dB’lik bölme on binde birini geçirir. Aynı yarığın bu iki düzende neden farklı paya sahip olduğunu araştır.",
+  "bigIdea": "Önce bir metrekarenin ne kadar ilettiğini bul. Sonra bu değeri kaç metrekarenin o yolla enerji ilettiğiyle çarp. <strong>İki katkı eşitlendiğinde alanların eşit olması gerekmez.</strong>",
   "story": [
     "Pencereli bir duvarda iki hesap yapabilirsin. Önce camın bir metrekaresinden, ardından dolu duvarın bir metrekaresinden geçen ısıyı bul. Daha küçük yüzeyden daha çok ısı geçmesi mümkündür. Şimdi aynı düşünceyi odanın kapısına taşı. Ses için de iki ayrı yol var. Dar yarık karşısına gelen sesin neredeyse tümünü, büyük yüzey ise küçük bir kesrini geçirebilir.",
     "Sıra ışığa geldiğinde başka bir soru sorarsın. Aynı masa lambasını iki kat yükseğe kaldırırsan kitap sayfasına ne kadar ışık düşer? Burada ışığın hangi alana yayıldığını ve sayfaya hangi açıyla geldiğini düşünmek gerekir. Bir odada ısıyı, ışığı ve sesi incelerken ilk iş, ölçtüğün büyüklükle o büyüklüğün dağıldığı alanı eşleştirmektir."
   ],
   "core": [
     {
-      "heading": "Isıl geçirgenlik",
-      "body": "Cephede pencereye ayrılan her metrekare, duvardan bir metrekare eksiltir. İç ve dış sıcaklık farkını sabit tut. Her bölümün alanını kendi ısıl geçirgenliği U ve sıcaklık farkıyla çarptığında o bölümün kaybettiği gücü watt cinsinden bulursun. Örneğin 20 K farkta U = 0,35 W/(m²·K) olan bir metrekare duvar 7 W kaybeder. Aynı yerde U = 1,40 olan bir metrekare pencere 28 W kaybeder. Net artış 28 − 7 = 21 W’tır.",
-      "formula": "P = ∑ U<sub>i</sub>A<sub>i</sub>ΔT"
+      "heading": "Kapının altından ne kadarı geçer?",
+      "body": "Her metrekareye aynı ses gücü gelsin. 30 desibel (dB) azaltım sağlayan duvar bunun binde birini iletir. 1.000 eş parçadan biri açıksa o aralıktan 1 birim, kalan 999 parçadan 999 × 0,001 = 0,999 birim geçer. Dar aralık toplamın yarısından biraz fazlasını taşır.",
+      "more": "Gelen gücün payı ile geçen gücün payı",
+      "further": "Yarığın alan payına f diyelim. Bu kez f = 0,01 olsun. Gelen gücün 0,99 × 0,001 + 0,01 = 0,01099 kadarı karşıya geçer. Bunun 0,01’i yarıktan gelir. Dolayısıyla karşıya geçen gücün yaklaşık %91’ini yarık taşır. 40 dB azaltımlı bir duvarda kapalı bölümün birim alan başına katkısı onda bire iner.",
+      "formula": "τ<sub>toplam</sub> = (1 − f) τ<sub>duvar</sub> + f<br>R<sub>toplam</sub> = −10 log₁₀(τ<sub>toplam</sub>)",
+      "formulaNote": "τ, geçen gücün gelen güce oranıdır. Önce bu oranları alan paylarıyla çarpıp topla, sonra desibele çevir.",
+      "advancedFormula": true
     },
     {
-      "heading": "Yüzeyde aydınlık",
-      "body": "Noktasal kaynağın aynı doğrultuya gönderdiği ışık, uzaklık iki katına çıkınca dört kat alana yayılır. Bu yüzden birim alana düşen akı dörtte bire iner. Şimdi uzaklığı koruyup kitabı eğ. Yüzeyin dik doğrultusuyla kaynağa bakan doğru arasındaki açı θ ise, ışığı karşılayan izdüşüm alanı cos θ ile küçülür. Örneğin 60° eğimde dik gelişteki aydınlığın yarısını ölçersin. Burada diğer ışık kaynakları ve yansımalar ihmal ediliyor.",
-      "formula": "E = I cos θ / d²"
+      "heading": "Bir metrekaresini camla değiştir",
+      "body": "Isıl geçirgenlik U, birim sıcaklık farkında bir metrekareden kaç watt geçtiğini söyler. Sıcaklık farkı 20 dereceyken U değeri 0,35 W/(m²·K) olan duvardan metrekare başına 7 W geçer. U değeri dört kat büyük bir pencere aynı yerde 28 W geçirir.",
+      "formula": "Güç = alan × U × sıcaklık farkı",
+      "formulaNote": "Her yüzeyin gücünü ayrı bulup topla. Eklediğin her metrekare pencere, duvar alanını bir metrekare azaltır."
     },
     {
-      "heading": "Birleşik ses yalıtımı",
-      "body": "Ses azaltımı R desibel ise güç iletim oranı τ = 10<sup>−R/10</sup>. Animasyondaki 30 dB duvar için τ = 0,001. Yarık toplam alanın %1’ini kaplarsa kapalı bölümün payı 0,99’a iner. Duvar 0,99 × 0,001 kadar, tam geçirgen yarık 0,01 × 1 kadar güç iletir. Toplam 0,01099, yani gelen gücün %1,099’udur. Bu değer, yarığın geçen güç içindeki payından farklıdır. İkinci soruda 0,01’i 0,01099’a bölersin. Model her yere eşit ses gücü geldiğini ve başka iletim yolu olmadığını varsayar.",
-      "formula": "τ<sub>toplam</sub> = (1 − f) τ<sub>duvar</sub> + f<br>R<sub>toplam</sub> = −10 log₁₀(τ<sub>toplam</sub>)"
+      "heading": "Kitabı lambadan uzaklaştır",
+      "body": "Bir nokta kaynağın aynı açıyla yaydığı ışık, iki kat uzakta dört kat alana dağılır. Dik tuttuğun sayfanın birim alanına düşen ışık dörtte bire iner. Sayfayı eğdiğinde ışığa dönük alan da küçülür.",
+      "more": "Uzaklık ve açıyı birlikte hesaba kat",
+      "further": "Kaynağın ışık şiddeti I, uzaklık d olsun. Kaynak doğrultusuyla yüzeye dik doğru arasındaki açı θ ise 60°’de aydınlık dik geliştekinin yarısı olur. Modelde başka kaynak veya yansıma yoktur.",
+      "formula": "E = I cos θ / d²",
+      "formulaNote": "I kandela, d metre cinsindense aydınlık düzeyi E lüks (lx) cinsindendir.",
+      "advancedFormula": true
     }
   ],
   "lab": {
@@ -98,11 +107,11 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
     "title": "Pencerenin ve duvarın katkısı",
     "prompt": "İçerisi dışarıdan 20 K daha sıcak. 20 m² cephenin 5 m²’si pencere. Isıl geçirgenlik pencere için 1,40, duvar için 0,35 W/(m²·K). Her iki yüzeyin ısı kaybını hesapla. Cephenin dörtte birini kaplayan pencere toplam kaybın ne kadarına yol açıyor?",
     "steps": [
-      "15 m² duvar × 0,35 × 20 K = 105 W.",
-      "5 m² pencere × 1,40 × 20 K = 140 W.",
-      "İki yol aynı sıcaklık farkında çalışır. Güçler eklenir."
+      "Pencerenin kapladığı alanı çıkar. Dolu duvar 20 − 5 = 15 m².",
+      "Duvarın ısı kaybı 15 × 0,35 × 20 = 105 W. Camınki 5 × 1,40 × 20 = 140 W.",
+      "Kayıpları topla. Pencerenin payını bulmak için 140’ı toplam kayıp olan 245’e böl."
     ],
-    "result": "Pencere 5 × 1,40 × 20 = 140 W, duvar ise 15 × 0,35 × 20 = 105 W geçirir. Toplam 245 W’tır. Pencere cephenin yalnız dörtte birini kapladığı hâlde ısı geçişinin yaklaşık %57’si oradan olur. Bunun nedeni bir metrekare pencerenin aynı sıcaklık farkında bir metrekare duvarın dört katı güç geçirmesidir."
+    "result": "Pencere alanın %25’ini kaplıyor ve kaybın yaklaşık %57’sinden sorumlu. Camın her metrekaresi duvarın dört metrekaresi kadar ısı geçiriyor."
   },
   "misconceptions": [
     {
@@ -110,8 +119,8 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
       "truth": "Kamaşma, kontrast ve dağılım da görsel konforu etkiler."
     },
     {
-      "myth": "İki bölge aynı alandaysa dB'lerinin ortalamasını alabiliriz.",
-      "truth": "Önce her bölgeyi güç geçiş oranına çevirin. Alan ağırlıklı toplamdan dB bulunur."
+      "myth": "Eşit alanlı iki bölümün ses azaltımlarını toplayıp ikiye bölebilirim.",
+      "truth": "Desibel logaritmik bir ölçü. Her bölümün güç iletim oranını bul, oranların ortalamasını desibele çevir."
     }
   ],
   "glossary": [
@@ -148,34 +157,34 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
   },
   "quiz": [
     {
-      "question": "20 K farkta 5 m² ve U = 1,40 için kayıp kaç watt?",
+      "question": "Bu cephede 1 m² duvarın yerine 1 m² pencere açarsan toplam ısı kaybı nasıl değişir?",
       "options": [
-        "14",
-        "140",
-        "1400"
+        "28 W artar.",
+        "21 W artar.",
+        "7 W azalır."
       ],
       "answer": 1,
-      "explanation": "Alanı, U değerini ve sıcaklık farkını çarpın."
+      "explanation": "Yeni pencerenin 28 W katkısından kaldırılan duvarın 7 W katkısını çıkar."
     },
     {
-      "question": "Dik gelen ışıkta uzaklık üç kata çıkarsa aydınlık nedir?",
+      "question": "Dik duran sayfada 120 lx ölçtün. Noktasal lambayı aynı doğrultuda iki kat uzağa götürürsen ne ölçersin?",
       "options": [
-        "Üçte bir",
-        "Altıda bir",
-        "Dokuzda bir"
+        "60 lx",
+        "480 lx",
+        "30 lx"
       ],
       "answer": 2,
-      "explanation": "Aydınlık uzaklığın karesinin tersiyle ölçeklenir."
+      "explanation": "Aynı ışık dört kat alana yayılır. 120’yi dörde böl."
     },
     {
-      "question": "Akustik açıklıkta birleştirilen büyüklük nedir?",
+      "question": "Açıklık aynı kaldı. Kapalı bölümün ses azaltımı 30 dB’den 40 dB’ye çıktı. Gelen güç aynıysa yarıktan geçen gücün toplam geçen güç içindeki payı ne olur?",
       "options": [
-        "Güç oranı",
-        "Desibel sayısı",
-        "Frekans değeri"
+        "Artar.",
+        "Azalır.",
+        "Sabit kalır."
       ],
       "answer": 0,
-      "explanation": "Doğrusal güç oranları alanla ağırlıklandırılır. Sonuç daha sonra dB'ye çevrilir."
+      "explanation": "Yarıktan aynı miktarda ses gücü geçiyor. Duvarın katkısı azalınca yarıktan geçen miktarın toplam içindeki payı büyür."
     }
   ],
   "next": [
@@ -207,5 +216,12 @@ window.ACELYA_DIGEST["yapi-fizigi"] = {
       "note": "Logaritmik güç ve şiddet ölçeği."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İncecik bir kapı aralığı koca bir duvardan daha çok ses geçirebilir mi?",
+    "intro": "Prova odasının kapısı kapalı ama müziği koridordan duyuyorsun. Duvar, üzerine gelen ses gücünün binde birini geçiriyor. Bu modelde kapı aralığı kendisine gelen gücün tamamını geçiriyor. İki yolun alanlarını da bilmen gerekiyor.",
+    "lens": "Açıklık büyürken iki şeridi karşılaştır. Hangi anda yarığın payı duvarın payını geçiyor? Çizimde yarık daha kolay görülsün diye büyütüldü.",
+    "practice": "Aynı soruyu şimdi pencere için çöz",
+    "takeaway": "Küçük bir açıklıktan büyük bir duvara göre daha çok ses geçebilir. Her yoldan geçen gücü bulmak için alanla o yolun birim alan başına katkısını birlikte düşün. Aynı yöntem pencereyle duvarın ısı kaybını karşılaştırırken de işe yarar."
+  }
 };

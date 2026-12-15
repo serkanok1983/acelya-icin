@@ -48,6 +48,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 3. tur · Fizik, yer bilimleri ve yapı deneyleri
 
+**Tamamlandı · 15 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#fizik-yer-bilimleri-ve-yapı-turu) ile birlikte 44 ders hazır. Kalan 38 turda 456 ders var.
+
 1. [Dönme Dinamiği ve Açısal Momentum: Yuvarlanma ve Korunum](https://serkanok1983.github.io/acelya-icin/donme-dinamigi-ve-acisal-momentum.html)
 2. [Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe](https://serkanok1983.github.io/acelya-icin/kirinim-ve-cozunurluk.html)
 3. [Elektromanyetik İndüksiyon: Değişen Akının Doğurduğu Akım](https://serkanok1983.github.io/acelya-icin/elektromanyetik-induksiyon.html)

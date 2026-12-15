@@ -101,9 +101,8 @@
     }));
   }
 
-  function mount(models) {
-    const canvases = new Map();
-    const redraw = () => canvases.forEach((chart, canvas) => draw(canvas, chart));
+  function observeDrawing(redraw, ...targets) {
+    if (!targets.length) return;
     // Ders bölümleri taşınırken gözlemcinin ölçtüğü tuvali aynı turda boyutlandırma.
     let frame;
     const resize = new ResizeObserver(() => {
@@ -113,12 +112,24 @@
         redraw();
       });
     });
+    // Açılışta ders akışı laboratuvarı taşır. WebKit geçici boyutları izlememeli.
+    const watchSize = () => requestAnimationFrame(() => {
+      for (const canvas of targets) resize.observe(canvas);
+    });
+    if (document.readyState === "complete") watchSize();
+    else window.addEventListener("load", watchSize, { once: true });
+  }
+
+  function mount(models) {
+    const canvases = new Map();
+    const redraw = () => canvases.forEach((chart, canvas) => draw(canvas, chart));
     new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     for (const [id, view] of Object.entries(models)) {
       const panel = document.getElementById(id);
       const form = panel.querySelector("form");
-      const canvas = panel.querySelector("canvas");
+      // Özel çizimleri (ör. karbon depoları) genel grafik yeniden boyarken silme.
+      const canvas = panel.querySelector("canvas:not([data-custom-drawing])");
       const table = panel.querySelector("table");
       const readouts = panel.querySelectorAll("[data-result]");
       const settings = panel.querySelectorAll("[data-setting]");
@@ -145,14 +156,8 @@
       refresh();
     }
 
-    // Açılışta ders akışı laboratuvarı taşır. WebKit geçici boyutları izlememeli.
-    if (!canvases.size) return;
-    const watchSize = () => requestAnimationFrame(() => {
-      for (const canvas of canvases.keys()) resize.observe(canvas);
-    });
-    if (document.readyState === "complete") watchSize();
-    else window.addEventListener("load", watchSize, { once: true });
+    observeDrawing(redraw, ...canvases.keys());
   }
 
-  window.AcelyaLessonLab = Object.freeze({ format, mount });
+  window.AcelyaLessonLab = Object.freeze({ format, mount, observeDrawing });
 })();

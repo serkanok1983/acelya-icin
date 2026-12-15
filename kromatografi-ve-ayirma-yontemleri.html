@@ -42,6 +42,40 @@
       <h1>Kromatografi ve Ayırma Yöntemleri: Tutunma, Seçicilik ve Çözünürlük</h1>
       <p>İki lekenin merkezlerini ve genişliklerini ölç. Sonra aynı karşılaştırmayı kolon çıkışındaki iki tepe için yap. Aralarındaki uzaklık artınca onları ayırt etmek her zaman kolaylaşır mı?</p>
     </header>
+    <section class="field-study" id="pik-araligi" data-after-concepts aria-labelledby="pik-araligi-baslik">
+      <h3 id="pik-araligi-baslik">İki bileşen ne zaman tek tepe gibi görünür?</h3>
+      <p>İlk madde 4. dakikada en güçlü sinyali veriyor. İki merkezin arasını 1,5 dakikaya getir. Piklerin alanlarını koruyarak tabanlarını genişlet. Dedektörün gördüğü beyaz eğrinin ortasında ne değişti?</p>
+      <svg viewBox="0 0 320 218" aria-hidden="true">
+        <g font-size="14" text-anchor="start" fill="#edf4ff">
+          <text x="15" y="22" fill="#6ee8d2">1. bileşen</text>
+          <text x="111" y="22" fill="#ffcd76">2. bileşen</text>
+          <text x="305" y="22" text-anchor="end">Toplam</text>
+          <path d="M20 145H300 M76 35V145 M132 35V145 M188 35V145 M244 35V145" stroke="#456077"/>
+          <path id="pik-bir" stroke="#6ee8d2" fill="#6ee8d233" stroke-width="2" stroke-dasharray="5 3"/>
+          <path id="pik-iki" stroke="#ffcd76" fill="#ffcd7633" stroke-width="2" stroke-dasharray="3 2"/>
+          <path id="pik-toplam" stroke="#fff" fill="none" stroke-width="2.5"/>
+          <path id="pik-ilk-taban" stroke="#6ee8d2" stroke-width="3"/>
+          <path id="pik-son-taban" stroke="#ffcd76" stroke-width="3"/>
+          <g text-anchor="middle">
+            <text x="20" y="166">0</text><text x="76" y="166">2</text><text x="132" y="166">4</text>
+            <text x="188" y="166">6</text><text x="244" y="166">8</text><text x="300" y="166">10</text>
+            <text x="160" y="189">Süre (dk)</text>
+            <text y="209" x="160" id="pik-olcu" fill="#f7dd9a" font-weight="600"/>
+          </g>
+        </g>
+      </svg>
+      <div class="field-row">
+        <label for="pik-fark">Merkezler arası süre <span id="pik-ara" aria-hidden="true"></span></label>
+        <input type="range" id="pik-fark" min="0" max="3" step="0.25" value="1">
+      </div>
+      <div class="field-row">
+        <label for="pik-genislik">Taban genişliği <span id="pik-en" aria-hidden="true"></span></label>
+        <input type="range" id="pik-genislik" min="1" max="3" step="0.25" value="2">
+      </div>
+      <output id="pik-sonuc" for="pik-fark pik-genislik"></output>
+      <p>Alttaki iki çizgi eşit taban genişliklerini gösterir. İki merkezin arasını sıfıra indir. Yalnız genişliği azaltarak yeniden iki tepe görebiliyor musun?</p>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#tlc">İnce tabaka (TLC) ve R<sub>f</sub></a>
       <a href="#kromatogram">Kolon elüsyonu ve plaka sayısı</a>
@@ -51,8 +85,8 @@
     </nav>
 
     <section id="tlc" class="lesson-lab" aria-labelledby="tlc-title">
-      <h2 id="tlc-title">İnce Tabaka Kromatografisi (TLC) ve Dağılma Dengesi (R<sub>f</sub> ve k)</h2>
-      <p>Polar silika jel tabakası üzerinde üç farklı polaritedeki bileşeni yürütün. Hareketli fazın polaritesi p arttıkça çözücü silika yüzeyindeki tutunma noktaları için analitle yarışır; tutunma faktörü k<sub>i</sub> düşer ve gecikme faktörü R<sub>f,i</sub> = 1 / (1 + k<sub>i</sub>) büyür.</p>
+      <h2 id="tlc-title">İnce tabaka kromatografisinde üç leke</h2>
+      <p>Bu kez kâğıt yerine silika jel kaplı bir plaka ve farklı bir karışım kullanıyorsun. A, B ve C üç ayrı madde. Çözücünün polaritesini artırdığında bu modelde çözücü, maddelerin silika yüzeyine tutunmasını zorlaştırır. Hangi ayarda iki leke birbirine fazla yaklaşıyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -95,8 +129,8 @@
     </section>
 
     <section id="kromatogram" class="lesson-lab" aria-labelledby="kromatogram-title">
-      <h2 id="kromatogram-title">Kolon Elüsyonu, Alıkonma Süresi ve Teorik Plaka Sayısı (N)</h2>
-      <p>Tutulmayan çözücü molekülleri kolonu t<sub>M</sub> ölü süresinde geçer; tutunma faktörü k olan bileşen ise t<sub>R</sub> = t<sub>M</sub>(1 + k) anında çıkar. Teorik plaka sayısı N arttıkça Gauss piki daralır (σ<sub>t</sub> = t<sub>R</sub> / √N, taban genişliği W = 4σ<sub>t</sub>) ve toplam dedektör sinyalindeki vadi taban çizgisine iner.</p>
+      <h2 id="kromatogram-title">Kolon çıkışında pikler nasıl yayılır?</h2>
+      <p>Tutunmayan bir madde kolondan ölü süre adı verilen t<sub>M</sub> süresinde çıkar. Bir bileşen ne kadar çok tutunursa çıkışı o kadar gecikir. Önce tutunmayı değiştir. Sonra başlangıç değerlerine dönüp yalnız teorik plaka sayısını değiştir. Hangi ayar merkezleri hareket ettirdi?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -147,8 +181,8 @@
     </section>
 
     <section id="purnell" class="lesson-lab" aria-labelledby="purnell-title">
-      <h2 id="purnell-title">Purnell Çözünürlük Denklemi — Neden Yalnız Kolonu Uzatmak Yetmez?</h2>
-      <p>Purnell denklemi çözünürlüğü üç bağımsız çarpana ayırır: R<sub>s</sub> = (√N / 4) · ((α − 1) / α) · (k<sub>2</sub> / (1 + k<sub>2</sub>)). Sabit akış hızında kolonu uzatmak N ile analiz süresini doğrusal büyütürken çözünürlüğü yalnız √N oranında artırır; seçicilik α = 1,00 ise hiçbir kolon uzunluğu pikleri ayıramaz.</p>
+      <h2 id="purnell-title">Purnell denklemiyle kolonları karşılaştır</h2>
+      <p>Burada N’yi artırınca kolon da uzuyor. Önce seçiciliği 1,00 yap. Kolon uzadığında süre ve çözünürlük nasıl değişiyor? Ardından 1,15 ile dene. Parantez içindeki “tam” değer iki pikin genişliğini ayrı ayrı hesaba katıyor.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -195,7 +229,7 @@
     </section>
 
     <section class="workshop-response" id="kolon-cozunurluk-atolyesi" data-lesson-workshop aria-labelledby="kolon-cozunurluk-baslik">
-      <h2 id="kolon-cozunurluk-baslik">Kolonu iki kat uzatmak R<sub>s</sub> = 1,50 tam ayrımına yeter mi?</h2>
+      <h2 id="kolon-cozunurluk-baslik">İki kat uzun kolon Purnell hesabında 1,50 hedefine ulaşır mı?</h2>
       <p>Laboratuvarda 15,0 cm uzunluğunda bir kolonda (N = 625 teorik plaka, ölü süre t<sub>M</sub> = 1,00 dk) iki bileşen k<sub>1</sub> = 3,2 ve α = 1,25 (dolayısıyla k<sub>2</sub> = 4,0) ile yürüyor. Purnell denklemine göre başlangıç çözünürlüğü tam R<sub>s</sub> = 1,00 ve ikinci pikin çıkış süresi t<sub>R2</sub> = 5,00 dk; yani iki pik taban çizgisinde henüz tam ayrılmıyor (hedef R<sub>s</sub> ≥ 1,50).</p>
       <form>
         <label for="atolye-boy">Akış hızını ve faz kimyasını değiştirmeden kolon uzunluğunu ve plaka sayısını 2 katına (30,0 cm, N = 1250) çıkarırsan R<sub>s</sub> ne olur?</label>
@@ -225,17 +259,17 @@
       </div>
     </section>
 
-    <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
+    <details class="lesson-explanation lesson-question">
+      <summary>Pik genişliğini ve Purnell yaklaşımını türet</summary>
       <h3>Dağılma dengesinden göç hızına: k ve R<sub>f</sub></h3>
-      <p>Mikhail Tsvet’in 1900’lerin başında yaprak pigmentlerini kalsiyum karbonat kolonunda renkli bantlara ayırmasından ve Archer Martin ile Richard Synge’in 1952 Nobel Kimya Ödülü’nü getiren dağılma kromatografisi kuramından beri temel ilke aynıdır: her analit sabit faz (S) ile hareketli faz (M) arasında termodinamik bir denge kurar. Tutunma faktörü k = n<sub>S</sub> / n<sub>M</sub>, molekülün sabit fazda geçirdiği sürenin hareketli fazdaki süreye oranıdır. Düzlemsel kromatografide (TLC) gecikme faktörü R<sub>f</sub> = z / Z<sub>f</sub> = 1 / (1 + k), analitin herhangi bir anda hareketli fazda bulunan kesrini verir ve her zaman 0 &lt; R<sub>f</sub> &lt; 1 aralığındadır.</p>
-      <h3>Teorik plaka modeli ve neden pikler yayılır?</h3>
-      <p>Martin ve Synge kolonu art arda dizilmiş N adet mikroskobik denge basamağı (teorik plaka, H = L / N) olarak modelledi. Binom dağılımının sürekli sınırında N büyüdükçe elüsyon profili merkezi t<sub>R</sub> = t<sub>M</sub>(1 + k) ve standart sapması σ<sub>t</sub> = t<sub>R</sub> / √N olan bir Gauss eğrisine yakınsar. Dikkat edilirse taban genişliği W = 4t<sub>R</sub> / √N kolonda kalma süresiyle doğru orantılıdır: kolondan geç çıkan pikler daha geniş yayılır ve aynı madde miktarı için daha alçak tepe verir.</p>
+      <p>Sabit fazdaki madde miktarı n<sub>S</sub>, hareketli fazdaki n<sub>M</sub> olsun. Tutunma faktörü k = n<sub>S</sub> / n<sub>M</sub>. Denge hızla kuruluyorsa bir molekül zamanının ortalama n<sub>M</sub> / (n<sub>S</sub> + n<sub>M</sub>) kadarını hareketli fazda geçirir. Pay ve paydayı n<sub>M</sub> ile böldüğünde ideal modelde R<sub>f</sub> = 1 / (1 + k) bulursun.</p>
+      <h3>Bir pikin taban genişliğini nereden ölçeriz?</h3>
+      <p>Kolonu N denge basamağıyla temsil edelim. Gauss modelinde alıkonma süresi t<sub>R</sub> = t<sub>M</sub>(1 + k), zamanın standart sapması σ = t<sub>R</sub> / √N olur. Bir Gauss eğrisi taban çizgisine ancak sonsuzda yaklaşır. Genişliği ölçmek için iki büküm noktasından teğet çiz. Bunlar tabanı merkezden 2σ sağda ve 2σ solda keser. Dolayısıyla W = 4σ.</p>
       <h3>Purnell denklemi: verimlilik, seçicilik ve tutunma</h3>
-      <p>İki komşu Gauss pikinin tam çözünürlüğü R<sub>s</sub> = 2(t<sub>R2</sub> − t<sub>R1</sub>) / (W<sub>1</sub> + W<sub>2</sub>) olarak tanımlanır. Komşu piklerde W<sub>1</sub> ≈ W<sub>2</sub> yaklaşıklığı yapıldığında John H. Purnell’in üç çarpanlı denklemi elde edilir. Tutunma faktörü k<sub>2</sub> çok büyüdüğünde k<sub>2</sub> / (1 + k<sub>2</sub>) terimi 1’e doygunlaşır ve analiz süresini gereksiz uzatır (uygulamada genellikle 1 ≤ k ≤ 10 hedeflenir). Kolon verimliliği N karekök yasasına takılırken seçicilik α = k<sub>2</sub> / k<sub>1</sub> doğrudan fazlar arası serbest enerji farkından (ΔΔG°) beslenir; bu yüzden zor ayrımlarda kolonu uzatmak yerine çözücü bileşimini, pH’ı veya sabit faz kimyasını (örneğin enantiyomerler için kiral sabit fazı) değiştirmek en güçlü kaldıraçtır.</p>
-    </section>
+      <p>Geç çıkan pikin genişliğini W₂ ile göster. İki genişliğin ortalaması yerine W₂ kullanırsan R<sub>s</sub> ≈ (t₂ − t₁) / W₂ olur. Burada t₂ − t₁ = t<sub>M</sub>(k₂ − k₁) ve W₂ = 4t<sub>M</sub>(1 + k₂) / √N. Ortak süre sadeleşir. k₂ − k₁ farkını k₂(α − 1) / α olarak yazınca Purnell bağıntısını elde edersin. İki genişlik farklıysa bu yaklaşım, ortalama genişliğe göre daha küçük bir çözünürlük verir.</p>
+    </details>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Bir TLC plakasında çözücü cephesi 8,0 cm ilerlediğinde leke 2,0 cm yükseldiyse R<sub>f</sub> ve k kaçtır?</summary>
@@ -251,7 +285,7 @@
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="cozeltiler-ve-koligatif-ozellikler.html">Çözeltiler ve Koligatif Özellikler</a></li>
@@ -260,6 +294,8 @@
         <li><a href="organik-kimya-ve-izomeri.html">Organik Kimya ve İzomeri</a></li>
         <li><a href="onsart.html#temel-kimya">Önşart · Temel Kimya Dizisi</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.nobelprize.org/prizes/chemistry/1952/summary/">NobelPrize.org · 1952 Kimya Ödülü (A. J. P. Martin ve R. L. M. Synge, dağılma kromatografisi)</a></li>
@@ -500,6 +536,40 @@
     const { mount } = window.AcelyaLessonLab;
     const model = window.LessonModel;
 
+    {
+      const panel = document.getElementById("pik-araligi");
+      const byId = id => panel.querySelector("#" + id);
+      const gap = byId("pik-fark"), width = byId("pik-genislik");
+      function draw() {
+        const dt = gap.valueAsNumber, w = width.valueAsNumber;
+        const rs = dt / w;
+        const curve = [[], [], []];
+        for (let x = 0; x <= 280; x++) {
+          const a = model.gaussianPeak(x / 28, 4, w / 4);
+          const b = model.gaussianPeak(x / 28, 4 + dt, w / 4);
+          [a, b, a + b].forEach((v, i) => curve[i].push((x + 20) + " " + (141 - 33 * v).toFixed(2)));
+        }
+        ["pik-bir", "pik-iki", "pik-toplam"].forEach((key, i) => {
+          byId(key).setAttribute("d", "M" + curve[i].join("L"));
+        });
+        byId("pik-ilk-taban").setAttribute("d", "M" + (132 - 14 * w) + " 145h" + 28 * w);
+        byId("pik-son-taban").setAttribute("d", "M" + (132 + 28 * dt - 14 * w) + " 150h" + 28 * w);
+        byId("pik-ara").textContent = trFixed(dt) + " dk";
+        byId("pik-en").textContent = trFixed(w) + " dk";
+        gap.setAttribute("aria-valuetext", trFixed(dt) + " dakika");
+        width.setAttribute("aria-valuetext", trFixed(w) + " dakika");
+        byId("pik-olcu").textContent = "Merkezler · 4 ve " + trFixed(4 + dt) + " dk";
+        const note = dt === 0 ? "İki madde aynı anda çıkıyor. Toplam sinyal tek tepe veriyor." :
+          rs <= .5 ? "İki bileşenin toplamında tek tepe seçiliyor." :
+          rs < 1.5 ? "İki tepe arasında bir çukur var. Piklerin kuyrukları hâlâ belirgin biçimde örtüşüyor." :
+          "Ortadaki sinyal tabana çok yakın. İki tepe belirgin biçimde ayrıldı.";
+        byId("pik-sonuc").textContent = "Çözünürlük " + trFixed(dt) + " / " + trFixed(w) + " = " + trFixed(rs) + ". " + note;
+      }
+      panel.addEventListener("input", draw);
+      draw();
+    }
+
+
     function trFixed(value, digits = 2) {
       const clean = Math.abs(value) < 0.5 * 10 ** (-digits) ? 0 : value;
       return new Intl.NumberFormat("tr", {
@@ -689,7 +759,7 @@
       }
     }
 
-    new ResizeObserver(drawTlcPlate).observe(tlcPlateCanvas);
+    window.AcelyaLessonLab.observeDrawing(drawTlcPlate, tlcPlateCanvas);
     new MutationObserver(drawTlcPlate).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],

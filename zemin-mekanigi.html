@@ -19,6 +19,54 @@
       <h1>Zemin Mekaniği: Gerilme, Oturma, Taşıma Gücü</h1>
       <p>Aynı kalınlıktaki iki kil tabakasını karşılaştır. Alttan su çıkışına izin verince ek basınç nerede en geç azalıyor? Sonra oturmanın zamana göre nasıl değiştiğine bak.</p>
     </header>
+    <section class="field-study" id="yuk-paylari" data-after-concepts aria-labelledby="yuk-paylari-baslik">
+      <h3 id="yuk-paylari-baslik">Suyun bıraktığı yük nereye gidiyor?</h3>
+      <p>4 m kalınlığındaki doygun kile bir anda 40 kPa ek yük veriliyor. Takvimi 60. güne getir. Ardından alt yüzü de aç. Yük aynı kaldığı hâlde tanelerin payı nasıl değişti?</p>
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <defs>
+          <pattern id="yuk-kil" width="24" height="18" patternUnits="userSpaceOnUse">
+            <rect width="24" height="18" fill="#235778"/>
+            <ellipse cx="6" cy="4" rx="8" ry="3" fill="#dfaa74"/>
+            <ellipse cx="16" cy="14" rx="7" ry="3" fill="#eab77c"/>
+          </pattern>
+          <pattern id="yuk-taban" width="8" height="8" patternUnits="userSpaceOnUse">
+            <path d="M0 8L8 0" stroke="#9fa8b6" stroke-width="3"/>
+          </pattern>
+          <path id="yuk-ok" d="M0 0V-19M-5 -14L0 -20L5 -14" fill="none" stroke="#77deff" stroke-width="2.5"/>
+        </defs>
+        <g font-size="14" fill="#edf4ff">
+          <text x="75" y="23" text-anchor="middle">4 m kil</text>
+          <text x="226" y="23" text-anchor="middle">Ek yük · 40 kPa</text>
+          <g id="yuk-kesit">
+            <rect x="16" y="61" width="118" height="94" fill="url(#yuk-kil)"/>
+            <path d="M16 60H134" stroke="#6ce7de" stroke-width="5" stroke-dasharray="6 3"/>
+            <use href="#yuk-ok" x="35" y="55"/><use href="#yuk-ok" x="75" y="55"/><use href="#yuk-ok" x="115" y="55"/>
+          </g>
+          <rect id="yuk-kapali" x="16" y="156" width="118" height="12" fill="url(#yuk-taban)"/>
+          <g id="yuk-acik" transform="translate(0 218) scale(1 -1)">
+            <path d="M16 60H134" stroke="#6ce7de" stroke-width="5" stroke-dasharray="6 3"/>
+            <use href="#yuk-ok" x="35" y="55"/><use href="#yuk-ok" x="75" y="55"/><use href="#yuk-ok" x="115" y="55"/>
+          </g>
+          <rect x="157" y="47" width="24" height="120" fill="#54c8f6"/>
+          <rect id="yuk-tane" x="157" width="24" fill="#efb678"/>
+          <g text-anchor="middle">
+            <text x="247" y="67">Gözenek suyu</text>
+            <text x="247" y="90" id="yuk-su-basinc" fill="#77deff" font-size="17"/>
+            <text x="247" y="130">Tane iskeleti</text>
+            <text x="247" y="153" id="yuk-etkin" fill="#ffd093" font-size="17"/>
+            <text x="226" y="188" id="yuk-oturma"/>
+          </g>
+        </g>
+      </svg>
+      <div class="field-row">
+        <label for="yuk-gun">Yüklemeden sonra <span id="yuk-tarih" aria-hidden="true"></span></label>
+        <input type="range" id="yuk-gun" min="0" max="240" step="5" value="30">
+      </div>
+      <label for="yuk-alt"><input type="checkbox" id="yuk-alt">Alt yüzü de drenaja aç</label>
+      <output id="yuk-sonuc" for="yuk-gun yuk-alt"></output>
+      <p>Oklar suyun çıkabildiği yüzleri gösteriyor. Kesitte oturma daha iyi görünsün diye büyütüldü. Sayılar tüm tabakanın ortalaması. Tek bir noktadaki basıncı bulmak için derinliği de bilmelisin.</p>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#gerilme">Yeraltı suyu ve etkin gerilme</a>
       <a href="#oturma">Drenaj yolu ve oturma süresi</a>
@@ -166,17 +214,17 @@
       <p class="lesson-limit">Yüzeyde şerit temel, merkezî düşey yük, homojen kil ve φᵤ = 0. Prandtl düzlem şekil değiştirme çözümünde Nᶜ = 2 + π. Bu oran saha güvenliği veya yönetmelik değerlendirmesi yerine kullanılamaz.</p>
     </section>
 
-    <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
+    <details class="lesson-explanation lesson-question">
+      <summary>Oturma ve göçme hesaplarının sınırlarını karşılaştır</summary>
       <h3>Basıncı hangi bileşen taşır?</h3>
       <p>Toplam düşey gerilme, seçili noktanın üzerindeki birim hacim ağırlıklarının derinlik boyunca toplamıdır. Doygun ortamda σ′ = σ − u ilişkisi tane iskeletindeki etkin gerilmeyi verir. Yeraltı suyu durağansa u, su seviyesinin altında γ<sub>w</sub> ile su derinliğinin çarpımıdır.</p>
       <h3>Oturma miktarı ve hızı</h3>
       <p>Yük hızla uygulanınca doygun düşük geçirgenlikli zeminde boşluk suyu basıncı artar. Su dışarı çıkınca etkin gerilme yükselir ve iskelet sıkışır. Boyutsuz süre Tᵥ = cᵥt/H<sub>d</sub>² olduğundan drenaj yolu yarıya inince aynı konsolidasyon derecesine dörtte bir sürede ulaşılır.</p>
       <h3>Oturma ve göçme ayrı sınır durumlardır</h3>
       <p>Bir temel göçmeden de eğilebilir. İki ucun farklı miktarlarda oturması, örneğin bir kapının sıkışmasına yol açabilir. Arazi araştırması, numune kalitesi, su seviyesi, yükleme hızı ve temel geometrisi değerlendirmeyi değiştirir.</p>
-    </section>
+    </details>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Su seviyesi inceleme noktasının altındaysa u kaçtır?</summary>
@@ -187,13 +235,15 @@
         <p>Drenaj yolu iki katına çıkar. Süre yolun karesiyle orantılı olduğu için dört katına çıkar.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="mukavemet.html">Mukavemet</a></li>
         <li><a href="depremler-ve-sismik-dalgalar.html">Depremler ve Sismik Dalgalar</a></li>
         <li><a href="yapi-fizigi.html">Yapı Fiziği</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.fhwa.dot.gov/engineering/geotech/pubs/010943.pdf">FHWA · Yüzeysel temeller, taşıma gücü ve oturma</a></li>
@@ -248,6 +298,33 @@
 
     const { format: f, mount } = window.AcelyaLessonLab;
     const model = window.LessonModel;
+
+    {
+      const panel = document.getElementById("yuk-paylari");
+      const byId = id => panel.querySelector("#" + id);
+      const day = byId("yuk-gun");
+      function draw() {
+        const both = byId("yuk-alt").checked;
+        const { fraction, settlement } = model.consolidation(40, day.valueAsNumber, both ? 2 : 1);
+        const extra = 40 * fraction;
+        const water = f(40 - extra) + " kPa", grains = f(extra) + " kPa";
+        byId("yuk-tarih").textContent = day.value + " gün";
+        day.setAttribute("aria-valuetext", day.value + " gün");
+        byId("yuk-kesit").setAttribute("transform", "translate(0 155) scale(1 " + (1 - .18 * fraction) + ") translate(0 -155)");
+        byId("yuk-kapali").style.display = both ? "none" : "";
+        byId("yuk-acik").style.display = both ? "" : "none";
+        byId("yuk-tane").setAttribute("height", 120 * fraction);
+        byId("yuk-tane").setAttribute("y", 167 - 120 * fraction);
+        byId("yuk-su-basinc").textContent = water;
+        byId("yuk-etkin").textContent = grains;
+        byId("yuk-oturma").textContent = f(settlement, 1) + " mm oturma";
+        byId("yuk-sonuc").textContent = "Sudaki ek basınç " + water + ", tanelerdeki artış " + grains +
+          ". Oturma " + f(settlement, 1) + " mm. En uzun drenaj yolu " + (both ? "2 m." : "4 m.");
+      }
+      panel.addEventListener("input", draw);
+      draw();
+    }
+
     mount({
 
       gerilme({ depth, water }) {

@@ -2222,7 +2222,7 @@ window.ACELYA_CATALOG = {
   },
   "donme-dinamigi-ve-acisal-momentum": {
     "title": "Dönme Dinamiği ve Açısal Momentum: Yuvarlanma ve Korunum",
-    "tagline": "Aynı kütle bir diskin ortasında veya çemberinin kenarında toplanabilir. Bu farkın yuvarlanma hızına etkisini ölç. Ardından birbirine kenetlenen disklerin açısal momentumunu ve kinetik enerjisini karşılaştır.",
+    "tagline": "İki ağırlığı merkeze çekerek dönüş hızını değiştir. Ardından yokuşta bir halka ile silindiri yarıştır ve iki disk kenetlenince enerjinin izini sür.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2232,7 +2232,7 @@ window.ACELYA_CATALOG = {
       "Açısal momentum (L)",
       "Kaymadan yuvarlanma",
       "İç mekanik iş",
-      "Azaltılmış kütle (μred)",
+      "İndirgenmiş eylemsizlik momenti",
       "Paralel eksen teoremi"
     ],
     "workshop": {
@@ -2589,7 +2589,7 @@ window.ACELYA_CATALOG = {
   },
   "elektromanyetik-induksiyon": {
     "title": "Elektromanyetik İndüksiyon: Değişen Akının Doğurduğu Akım",
-    "tagline": "Mıknatıs bobinin en yakınında, ibre sıfırda. Mıknatısı geri çektiğinde ne değişiyor? Akı eğrisinin eğiminden akımın yönünü oku.",
+    "tagline": "Mıknatıs bobine en yakın konumdayken ibre neden sıfırda? Akının değişimini izle. Aynı yükün daha kısa sürede geçmesi için nelerin değiştiğini ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3065,7 +3065,7 @@ window.ACELYA_CATALOG = {
   },
   "faz-diyagramlari-ve-hal-degisimleri": {
     "title": "Faz Diyagramları: Gizli Isıdan Üçlü Noktaya",
-    "tagline": "Buz erirken ve su kaynarken termometre neden yerinde sayar, kuru buz neden hiç ıslatmadan kaybolur? Gizli ısı platolarını, basınca bağlı kaynama noktasını ve üçlü noktanın koyduğu sınırı birlikte inceleyin.",
+    "tagline": "Buz erirken termometre duruyor. Aktarılan enerjiyi say, kalan buzu ölç. Ardından faz haritasında kuru buzun neden sıvılaşmadan gaza geçtiğini araştır.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -3092,7 +3092,7 @@ window.ACELYA_CATALOG = {
           "label": "Tamamen erime ile tamamen kaynama süreleri",
           "options": {
             "yakin": "İki hâl değişimi yaklaşık aynı süre sürer",
-            "kaynama-uzun": "Kaynama platosu erime platosunun 6 kattan fazlası kadar sürer",
+            "kaynama-uzun": "Kaynama süresi erime süresinin altı katını aşar",
             "erime-uzun": "Katı örgüyü kırmak zor olduğu için erime daha uzun sürer"
           }
         },
@@ -4467,7 +4467,7 @@ window.ACELYA_CATALOG = {
   },
   "isi-transferi": {
     "title": "Isının İzlediği Yollar",
-    "tagline": "Bir duvarın tam ortasında 15 °C ölçüyorsun. İki yüzü 30 ve 10 °C ise neden 20 °C okumadın? Termometreyi gezdir, sonra yalıtım kalınlığını değiştir.",
+    "tagline": "Duvarın iki yüzü 30 ve 10 °C. Ortası neden her zaman 20 °C olmaz? İki levhayı ters çevir, termometreyi gezdir ve ısının izlediği yolu bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5013,7 +5013,7 @@ window.ACELYA_CATALOG = {
   },
   "kent-planlama": {
     "title": "Bir Şehirde Kim Nereye Ulaşır?",
-    "tagline": "Nehir okul yolunu nerede uzatıyor? Geçidin yerini değiştir, yürüdüğün yolu ölç. Bir köprünün hangi mahalleye kaç dakika kazandırdığını hesapla.",
+    "tagline": "Yeni bir köprü okul yolunu 12 dakika kısaltıyor. Neden bazı saatlerde okula yetişen kişi sayısı aynı kalıyor? Köprüyü aç, kapının kapanış saatini değiştir.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 22,
@@ -5144,7 +5144,7 @@ window.ACELYA_CATALOG = {
   },
   "kirinim-ve-cozunurluk": {
     "title": "Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe",
-    "tagline": "Dar bir yarıktan geçen ışık düzgün çizgide gitmez; ekranda (sin β/β)² deseni açılır. Aynı dalga mantığı teleskop gözbebeğinde iki yıldızı, mikroskop objektifinde iki noktayı ayırt edip edemeyeceğinizi söyler.",
+    "tagline": "İki yıldızın tek bir lekeye dönüştüğünü gör. Ayna çapıyla lekeleri ayır, ardından aynı dalga etkisini bir yarıkta ve mikroskopta araştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -5553,7 +5553,7 @@ window.ACELYA_CATALOG = {
   },
   "kromatografi-ve-ayirma-yontemleri": {
     "title": "Kromatografi: Tutunma, Seçicilik ve Piklerin Yarışı",
-    "tagline": "Tek bir leke üç renge ayrılıyor. Çözücüyü değiştir, sarı lekenin yolunu ölç ve öteki iki lekenin neden birbirine yaklaştığını incele.",
+    "tagline": "Bir damla mürekkepteki üç boyayı izle. İki lekenin merkezini ölç, sonra kolon çıkışında iki maddenin nasıl tek tepe gibi görünebildiğini dene.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -5568,7 +5568,7 @@ window.ACELYA_CATALOG = {
     ],
     "workshop": {
       "anchor": "kolon-cozunurluk-atolyesi",
-      "title": "Kolonu iki kat uzatmak Rs = 1,50 tam ayrımına yeter mi?",
+      "title": "İki kat uzun kolon Purnell hesabında 1,50 hedefine ulaşır mı?",
       "summary": "Kolonu iki kat uzatmanın çözünürlüğü R_s = 1,50 tam ayrımına yetip yetmeyeceğini tahmin et ve plaka sayısı–çözünürlük ilişkisini ölç.",
       "concepts": [
         "Çözünürlük",
@@ -9717,7 +9717,7 @@ window.ACELYA_CATALOG = {
   },
   "yapi-fizigi": {
     "title": "Bir Binada Isı, Işık, Ses",
-    "tagline": "Bir duvarın küçük bir yarıktan ne kadar ses geçirdiğini hesapla. Açıklığı küçülttüğünde kapalı kısmın payını da hesaba kat.",
+    "tagline": "Kapının altındaki küçücük yarıktan ne kadar ses geçer? Camı büyütüp ısı kaybını ölç, lambayı uzaklaştırıp sayfaya düşen ışığı karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 23,
@@ -10054,7 +10054,7 @@ window.ACELYA_CATALOG = {
   },
   "zemin-mekanigi": {
     "title": "Suyun ve Tanelerin Taşıdığı Yük",
-    "tagline": "Dört metrelik bir kil tabakasında suyun taşıdığı ek yükü izle. İkinci bir çıkış açınca 240 günlük oturmanın kaç günde gerçekleştiğini bul.",
+    "tagline": "Dört metrelik bir kil tabakasında suyun ve tanelerin taşıdığı yükü izle. İkinci bir çıkış açınca 240 gün süren oturmanın kaç günde gerçekleştiğini bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 28,

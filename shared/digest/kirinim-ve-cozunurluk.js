@@ -1,253 +1,270 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kirinim-ve-cozunurluk"] = {
-  "predict": "Açıklık büyüdükçe iki ışık lekesinin arasında nasıl bir çukur oluşur?",
+  "predict": "Açıklık en büyük değerine ulaştığında iki yıldızın ışık izleri arasında nasıl bir çukur görmeyi bekliyorsun?",
   "transfer": {
-    "prompt": "Aynı dalga boyunda çalışan iki ideal teleskoptan birinin ayna çapı diğerinin iki katı. Uzak bir çift yıldızı ayırt etmek için hangisini seçersin?",
-    "answer": "Büyük ayna bu gözlem için daha elverişlidir. Dairesel açıklıkta kırınımın belirlediği en küçük ayırma açısı, çap ikiye katlanınca yarıya iner. Atmosferdeki çalkantı bu kazancı gözlem sırasında sınırlayabilir."
+    "prompt": "İki gözlemevi aynı yıldız çiftini inceliyor. Biri 40 mm çaplı aynayla 600 nm ışıkta, öteki 30 mm çaplı aynayla 450 nm ışıkta çalışıyor. Hava ve mercek kusurlarını ihmal edersen hangi gözlemevinin Rayleigh sınırı daha küçük?",
+    "answer": "İki gözlemevinde de dalga boyunun çapa oranı aynı. Birimleri metreye çevirince 600 × 10⁻⁹ / 0,040 ve 450 × 10⁻⁹ / 0,030 işlemleri 0,000015 verir. İkisinin sınırı da yaklaşık 0,0000183 radyan. Büyük aynanın sağladığı avantajı daha uzun dalga boyu dengeliyor."
   },
-  slug: "kirinim-ve-cozunurluk",
-  title: "Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe",
-  field: "Fizik",
-  level: "Lise–Lisans",
-  minutes: 32,
-  tagline:
-    "Dar bir yarıktan geçen ışık düzgün çizgide gitmez; ekranda (sin β/β)² deseni açılır. Aynı dalga mantığı teleskop gözbebeğinde iki yıldızı, mikroskop objektifinde iki noktayı ayırt edip edemeyeceğinizi söyler.",
-  hook:
-    "Gökte birbirine yakın iki yıldızın ışığı teleskopta üst üste düşebilir. Yıldızlar aynı yerde dururken yalnızca açıklığı büyütürsen aralarında karanlık bir aralık belirir mi? Bir deneme boyunca yıldızların açısal uzaklığını sabit tut. İkinci denemede daha yakın bir çifti aynı açıklıklarda gözle.",
-  bigIdea:
-    "Nokta biçimindeki bir ışık kaynağı bile sonlu bir açıklıktan geçince bir bölgeye yayılır. <strong>Kırınım</strong> yüzünden iki yakın kaynağın izleri örtüşebilir. Açıklık büyüdükçe her bir izin ana tepesi daralır. Aynı uzaklıktaki iki tepeyi ayrı ayrı görmek kolaylaşır.",
-  story: [
-    "17. yüzyılda Francesco Grimaldi, parlak bir nesnenin gölgesinin beklenenden geniş ve kenarlarında renkli çizgiler taşıdığını gözlemiş ve latince <em>diffractionem</em> (kırınım) demişti; ışığın düz çizgide gitmek zorunda olmadığını ilk kez açıkça söyleyen bu gözlemdir. Isaac Newton dalganın kenarda kırıldığını kabul eder ama ışığı tanecik sayar; dalga kuramı Fresnel ve Young ile güçlenince açıklıktan geçen ışığın yön dağılımını hesaplamak zorunlu hâle gelir. Joseph von Fraunhofer, 19. yüzyılın başında tek yarıktaki karanlık çizgileri ölçülebilir kılmış; bugünün ders kitaplarındaki (sin β/β)² ifadesi bu uzak alan (Fraunhofer) limitinin özetidir.",
-    "Teleskopta sorun dairesel gözbebeği veya aynadır. George Biddell Airy, 1835'te dairesel açıklığın merkez diski ve halkalarını Bessel fonksiyonlarıyla tarif etti; bu profil bugün hâlâ «Airy diski» diye anılır. Lord Rayleigh 1879'da iki eş parlak noktanın «çözülmüş» sayılması için birinin tepe noktasının ötekinin ilk dip noktasına denk gelmesi gerektiğini önerdi; dairesel açıklıkta bu koşul θ<sub>min</sub> = 1,22 λ/D verir ve teleskop optiğinin temel ölçütlerinden biri oldu.",
-    "Mikroskopta ölçek küçülür ama ilke aynıdır. Ernst Abbe, 1873'te Jena'daki Carl Zeiss ile çalışırken görüntünün yalnızca mercek kusuru değil, dalga boyu ve objektifin sayısal açıklığı (NA) ile sınırlı olduğunu gösterdi. Abbe'nin öğretim sınırı d<sub>min</sub> = λ/(2 NA), ayrık uzaysal frekans bandını tanımlar; teleskoptaki 0,61 λ/NA ifadesi aynı hikâyede ikinci bir karşılaştırma satırıdır. Süper çözünürlük, yapılandırılmış ışık ve elektron mikroskopları bu öğretim üst sınırını aşabilir; sayfa bilinçli olarak klasik Fraunhofer ve ideal açıklık varsayımında kalır.",
+  "slug": "kirinim-ve-cozunurluk",
+  "title": "Kırınım ve Çözünürlük: Tek Yarık, Rayleigh ve Abbe",
+  "field": "Fizik",
+  "level": "Lise–Lisans",
+  "minutes": 32,
+  "tagline": "İki yıldızın tek bir lekeye dönüştüğünü gör. Ayna çapıyla lekeleri ayır, ardından aynı dalga etkisini bir yarıkta ve mikroskopta araştır.",
+  "hook": "Aynı yıldız çiftine bakan iki gözlemciden biri tek bir ışık lekesi görüyor, öteki iki yıldızı seçebiliyor. Aynayı değiştirseler sonuç da değişir mi?",
+  "bigIdea": "Işığın açıklığın farklı noktalarından geçen parçaları bazı yönlerde birbirini güçlendirir, bazı yönlerde söndürür. Bu yayılmaya <strong>kırınım</strong> diyoruz. Bir noktanın lekesi ne kadar dar olursa komşu bir noktayı ayırt etmek o kadar kolaylaşır.",
+  "story": [
+    "Bir fotoğrafın üzerinde yan yana iki küçük yansıma olduğunu düşün. Yakınlaştırınca her biri birkaç piksele yayılır. Ayrıntıyı kaybetmeden fotoğrafı büyütmen için iki yansımanın ilk kayıtta birbirinden ayırt edilebilmesi gerekir.",
+    "Şimdi kayıt anına dön. Bir noktanın görüntüsünü daraltmanın iki yolu var. Işığı toplayan açıklığı genişletebilir veya daha kısa dalga boyunda gözlem yapabilirsin. Önceden kaydettiğin görüntüyü büyütmek bu iki işlemin yerini tutmaz."
   ],
-  core: [
+  "core": [
     {
-      heading: "Tek yarık: β, sinc ve ilk minimum",
-      body:
-        "Monokromatik düz dalga dar bir yarıktan geçince ekrandaki normalize yoğunluk <strong>I/I₀ = (sin β/β)²</strong> biçimindedir; burada <strong>β = π a sinθ/λ</strong> ve a yarık genişliğidir. β = 0'da limit sin β/β → 1, merkez tepe tam parlaklıktadır. İlk sıfır sin β = 0'dan gelir; β = π iken <strong>a sinθ = λ</strong>, yani <strong>sinθ = λ/a</strong>. Küçük açılarda θ ≈ sinθ; ekran L uzaktaysa ilk minimum tek tarafta <strong>y ≈ L tanθ</strong> konumuna düşer ve merkez lobun genişliği 2y olur. Varsayılanda λ = 550 nm, a = 50 µm, L = 1,5 m için sinθ = 0,011, θ ≈ 11 mrad, y = 16,5 mm ve 2y = 33 mm okunur. Yarık genişledikçe sinθ küçülür: desen içeri daralır. Dalga boyu büyürse sinθ büyür: desen genişler.",
-      formula: "I/I₀ = (sin β/β)²,  β = πa sinθ/λ  ·  ilk minimum: sinθ = λ/a",
-      formulaNote: "Fraunhofer (uzak alan); düzlemsel ekran ve küçük açı yaklaşımı. Geniş açılarda tam ifade tanθ kullanır.",
+      "heading": "Tek yıldızın çevresindeki karanlık halka",
+      "body": "Dairesel aynada bir yıldızın görüntüsünün ortası parlaktır. İlk karanlık halkaya kadar uzanan bu bölgeye <strong>Airy diski</strong> denir. Dalga boyu λ uzadıkça disk genişler, aynanın çapı D büyüdükçe daralır.",
+      "more": "Halkanın açısı nasıl bulunur?",
+      "further": "Merkezden ilk karanlık halkaya kadar olan küçük açıyı radyan cinsinden yaklaşık 1,22 λ/D verir. Katsayı, açıklığın dairesel olmasından gelir. Bir radyan yaklaşık 206 265 yay saniyesidir. Çift yıldızın küçük aralığını yay saniyesi (″) ile ifade etmek kullanışlıdır.",
+      "formula": "θ ≈ 1,22 λ / D",
+      "formulaNote": "Oran almadan önce λ ve D için aynı uzunluk birimini kullan.",
+      "advancedFormula": true
     },
     {
-      heading: "Girişimden ayrım: tek açıklık, çift yarık değil",
-      body:
-        "Young'un çift yarığında iki koherent kaynak yol farkıyla <strong>bindirme</strong> üretir; ardışık aydınlık aralığı Δy = λL/d ile ölçülür. Tek yarıkta ise tek bir açıklığın kenarları Huygens kaynakları gibi davranır ve desen kırınım integralinden çıkar; merkez lobun genişliği λ/a ile belirlenir, L yalnızca ölçeği ekrana taşır. Çift yarık deseninin üstüne (sin β/β)² zarfı oturur; bu sayfada zarfın kendisi konudur. λ ve a aynı olsa bile çift yarıkta saçak aralığı d'ye, tek yarıkta merkez genişliği a'ya bağlıdır. İki deneyi yan yana kurmak, bindirmenin periyodik saçakları ile tek yarığın geniş merkez lobunu karıştırmayı önler.",
-      formula: "Çift yarık: Δy = λL/d  ·  Tek yarık: sinθ₁ = λ/a",
-      formulaNote: "Komşu sayfa <a href='klasik-girisim.html'>Young'un Çift Yarık Deneyi: Işığın Girişimi</a> bindirmeyi; burada tek açıklık kırınımı modellenir.",
+      "heading": "İki görüntüyü karşılaştır",
+      "body": "<strong>Rayleigh ölçütünde</strong> eş parlaklıktaki iki bağımsız noktanın ayırt edilme sınırı, birinin merkezinin ötekinin ilk karanlık halkasına gelmesidir. İki merkezin açısal uzaklığı bu değere eşit ya da daha büyükse ölçüt sağlanır.",
+      "more": "Eğriyi nasıl okumalı?",
+      "further": "Her yıldız için ayrı bir şiddet eğrisi çiz ve aynı açıdaki değerleri topla. Yıldızlar birbirinden bağımsız olduğu için kararlı bir faz ilişkisi yoktur. Ölçtüğün toplam şiddet, iki kaynağın ayrı ayrı ürettiği şiddetlerin toplamıdır."
     },
     {
-      heading: "Dairesel açıklık ve Rayleigh ölçütü",
-      body:
-        "Gözbebeği veya dairesel ayna Fraunhofer düzeninde <strong>I ∝ [2J₁(z)/z]²</strong> profiline sahiptir; z = πD sinθ/λ, D açıklık çapıdır. Merkez disk dışındaki enerji zayıf halkalara gider; ilk karanlık halkanın açısı yaklaşık <strong>θ<sub>min</sub> = 1,22 λ/D</strong> açısındadır. İki özdeş nokta kaynağının açısal aralığı α, Rayleigh tanımına göre çözülmüş kabul edilirken α ≥ θ<sub>min</sub> olmalıdır. Sayfada D = 20 mm, λ = 550 nm için θ<sub>min</sub> ≈ 6,92 yay saniyesi, α = 10″ seçildiğinde durum «Çözülmüş» ve oran α/θ<sub>min</sub> ≈ 1,45 çıkar. Açıklığı iki katına çıkarmak θ<sub>min</sub>'i yarıya indirir; kırmızıya kayan λ ise θ<sub>min</sub>'i büyütür ve çözünürlük kötüleşir.",
-      formula: "θ<sub>min</sub> = 1,22 λ/D  ·  çözülmüş: α ≥ θ<sub>min</sub>",
-      formulaNote: "İki eş parlaklıklı nokta kaynağı varsayımı; kesit yalnız θ düzleminde gösterilir.",
+      "heading": "Daireyi bir yarıkla değiştir",
+      "body": "Genişliği a olan uzun, dar bir yarığı tek renkli ışıkla aydınlat. Uzakta merkezde aydınlık bir şerit, iki yanında karanlık çizgiler belirir. Yarığı daralttığında merkez şeridi genişler.",
+      "more": "Bir karanlık çizgiden ötekine",
+      "further": "Merkezden ilk karanlık çizgiye açıyı θ, ekran uzaklığını L ile göster. Düz ekrandaki tek taraflı mesafe y = L tan θ olur. Küçük açılarda y ≈ Lλ/a yazabilirsin. Ortadaki şeridin iki yanını da sayarsan genişlik 2y olur.",
+      "formula": "sin θ = λ/a   ·   β = πa sin θ/λ   ·   I/I₀ = (sin β/β)²",
+      "formulaNote": "Uzak alan deseninde I₀ merkezdeki ışık şiddetidir. İlk sıfır β = π değerinde görülür. Merkezde β sıfıra yaklaşırken oran 1’e yaklaşır.",
+      "advancedFormula": true
     },
     {
-      heading: "Abbe sınırı ve Rayleigh okuması",
-      body:
-        "Mikroskop objektifinin <strong>sayısal açıklığı</strong> NA, kırılma ve giriş açısını birleştirir. Abbe öğretim biçimi <strong>d<sub>min</sub> = λ/(2 NA)</strong> ayrık uzaysal frekans bandının üst sınırını verir; karşılaştırma satırı <strong>d<sub>R</sub> = 0,61 λ/NA</strong> dairesel açıklık Rayleigh okumasıyla aynı ailede durur (0,61/0,5 ≈ 1,22 ilişkisi). NA = 0,65 ve λ = 550 nm'de d<sub>min</sub> ≈ 423,1 nm, d<sub>R</sub> ≈ 516,2 nm okunur. İki nokta aralığı d = 350 nm seçildiğinde d < d<sub>min</sub> olduğundan durum «Abbe altında (d < d<sub>min</sub>)» yazar. NA iki katına çıkınca d<sub>min</sub> yarıya iner; daha mavi ışık da kısa λ ile sınırı aşağı çeker. Süper çözünürlük teknikleri bu klasik bandı bilinçli olarak aşmayı hedefler.",
-      formula: "d<sub>min</sub> = λ/(2 NA)  ·  d<sub>R</sub> = 0,61 λ/NA",
-      formulaNote: "Transmisyon ışık mikroskobu, tek λ, ideal objektif. Model Gauss benzeri çift tepe profili kullanır.",
-    },
-    {
-      heading: "Modelin sınırları",
-      body:
-        "Üç laboratuvar da monokromatik Fraunhofer varsayımında çalışır: kaynak sonsuz uzakta ya da linse odaklandı, yarık kenarları keskin ve sonsuz ince, atmosfer ve dedektör gürültüsü yok. Tek yarık grafiği I/I₀ eğrisi verir; Rayleigh ve Abbe bölümleri öğretim eğrileriyle durum satırı okur. Abbe ifadesi eksenel uzaysal frekans bandını sınırlar; faz kontrastı, yapılandırılmış aydınlatma ve STED gibi yöntemler sayfanın kapsamı dışındadır. Çift yarık girişimi ve kırınımın çarpımı bu sayfada ayrı bir sekme değildir; tam desen için komşu girişim sayfasına bakılır.",
-      formula: "Fraunhofer: düz dalga + uzak ekran  ·  Abbe: d ≥ λ/(2 NA) ayırt edilebilir",
-      formulaNote: "Başlangıç değerleri düğmesi her laboratuvarı varsayılana döndürür.",
-    },
+      "heading": "Mikroskopta hangi ayrıntıyı arıyorsun?",
+      "body": "Objektifin ışık topladığı açı ve ortamın kırılma indisi, <strong>sayısal açıklığı</strong> (NA) belirler. Daha büyük NA, daha ince ayrıntıları seçmeyi sağlar. Tekrarlanan bir çizgi desenini çözmekle iki noktayı ayırmak farklı ölçütler gerektirir.",
+      "more": "Abbe ve Rayleigh değerlerini yan yana oku",
+      "further": "NA = n sin u bağıntısında n ortamın kırılma indisi, u ışık konisinin yarı açısıdır. İdeal mikroskopta uygun aydınlatmayla ayırt edilebilen çizgi deseninin en küçük periyodu için Abbe sınırını, bağımsız iki nokta için Rayleigh ölçütünü kullan.",
+      "formula": "d<sub>Abbe</sub> = λ/(2 NA)   ·   d<sub>Rayleigh</sub> ≈ 0,61 λ/NA",
+      "formulaNote": "Burada uzunluklar görüntü düzlemine paralel yönde ve örnek üzerinde ölçülür.",
+      "advancedFormula": true
+    }
   ],
-  lab: {
-    intro:
-      "<a href='#kirinim-minimum-atolyesi'>λ = 550 nm ve a = 50 µm yarıkta ilk minimum nerede?</a> sorusunu atölyede tahmin edip modelle karşılaştırabilirsin. Sayfada üç laboratuvar ve bir atölye vardır: <a href='#tek-yarik'>Tek yarık Fraunhofer</a> bölümünde Dalga boyu λ, Yarık genişliği a ve Ekran uzaklığı L kaydırıcılarıyla sinθ, θ, y ve 2y okunur; turkuaz eğri I/I₀, dikey kesik çizgiler ilk minimumlarda. <a href='#rayleigh'>Rayleigh ölçütü</a> bölümünde Açıklık çapı D, λ ve Nokta ayrımı α ile θ<sub>min</sub>, çözünürlük durumu ve α/θ<sub>min</sub> oranı ölçülür. <a href='#abbe'>Abbe mikroskop sınırı</a> bölümünde NA, λ ve İki nokta aralığı d ile Abbe d<sub>min</sub>, Rayleigh d<sub>R</sub> ve Abbe'ye göre çözünürlük kartları güncellenir. Her bölümde <strong>Başlangıç değerleri</strong> varsayılanlara döner; <strong>Veri tablosu</strong> örnek satırları açar.",
-    experiments: [
+  "lab": {
+    "intro": "<a href='#cift-yildiz'>Yıldız çiftinde</a> gördüğün etkiyi dar bir yarıkta ve mikroskopta ara. Her denemede önce karşılaştıracağın iki büyüklüğün birimlerini kontrol et.",
+    "experiments": [
       {
-        title: "İlk minimum: λ/a oranını ekrana taşımak",
-        predict:
-          "Varsayılan ayar (λ = 550 nm, a = 50 µm, L = 1,5 m) için sinθ = λ/a kaç olmalı? a'yı 100 µm'ye çıkarırsan sinθ ve ekrandaki y yarıya iner mi? λ'yı 440 nm'e indirirsen 2y nasıl değişir?",
-        do: "<a href='#tek-yarik'>Tek yarık</a> bölümünde Başlangıç değerleri'ne bas; İlk minimum sinθ, Açısal konum θ, İlk minimum y ve Merkez saçağı 2y kartlarını oku. Yarık genişliği a'yı 100 µm yap, sonra λ'yı 440 nm'e getir; her seferinde dört kartı ve grafiğin ilk minimum çizgilerini izle.",
-        observe:
-          "Varsayılanda sinθ = 0,011, θ = 11 mrad, y = 16,5 mm, 2y = 33 mm. a = 100 µm'de sinθ = 0,0055, θ ≈ 5,5 mrad, y ≈ 8,25 mm, 2y ≈ 16,5 mm: tam yarı. λ = 440 nm'de sinθ = 0,0088, 2y ≈ 26,4 mm.",
-        explain:
-          "sinθ = λ/a doğrudan boyut oranıdır; L yalnızca aynı açıyı milimetreye çevirir. Geniş yarık kırınımı daraltır çünkü kenarlar birbirine yaklaşır; kısa dalga boyu deseni genişletir. Atölyedeki doğru seçenek sinθ = 0,011 ve θ ≈ 11 mrad'dır; β = π koşulu ile a sinθ = λ aynı sonucu verir.",
+        "title": "Ekran uzaklaşırsa",
+        "predict": "Yarık aynı kalırken ekranı iki kat uzağa taşırsan hangi büyüklük sabit kalır, ilk karanlık çizginin açısı mı yoksa merkezden uzaklığı mı?",
+        "do": "<a href='#tek-yarik'>Tek yarık</a> bölümünde başlangıç değerleriyle başla. Ekran uzaklığını 1,5 m’den 3 m’ye getir.",
+        "observe": "Açı yaklaşık 11 mrad olarak kalır. İlk karanlık çizgi merkezden 16,5 mm uzaktayken 33 mm uzağa gider. Merkez şeridinin genişliği de yaklaşık 33 mm’den 66 mm’ye çıkar.",
+        "explain": "Yarık genişliği ve dalga boyu açıyı belirler. Ekran uzaklığı bu açının düzlemde kaç milimetreye karşılık geldiğini değiştirir."
       },
       {
-        title: "Rayleigh: α ile θ_min'i kıyaslamak",
-        predict:
-          "D = 20 mm ve λ = 550 nm için θ_min = 1,22 λ/D'yi yay saniyesine çevir. α = 10″ ile durum «Çözülmüş» mü? α'yı 5″ yapınca oran ve durum ne olur?",
-        do: "<a href='#rayleigh'>Rayleigh</a> bölümünde Başlangıç değerleri'ne bas; θ_min ve α kartlarını, Durum satırını ve α/θ_min oranını not et. Nokta ayrımı α'yı 5,0″, ardından 15,0″ yap.",
-        observe:
-          "Varsayılanda θ_min = 6,92 arcsn, α = 10 arcsn, Durum «Çözülmüş», oran 1,45. α = 5″'de durum «Çözülmemiş», oran ≈ 0,72. α = 15″'de yine çözülmüş, oran ≈ 2,17.",
-        explain:
-          "Rayleigh ölçütü bir karar kuralıdır: α ≥ θ_min olduğunda iki Airy tepesi birbirine yeterince yakın değildir. Oran α/θ_min > 1 çözülmüş tarafını gösterir. D'yi küçültmek veya λ'yı büyütmek θ_min'i büyütür; aynı α ile çözünürlük kötüleşir.",
+        "title": "Yıldızların rengini değiştir",
+        "predict": "Aynı çapta 10″ aralığı ayırabilen bir teleskop 7″ aralıkta kırmızı ışıkla da yeterli olacak mı?",
+        "do": "<a href='#rayleigh'>Rayleigh deneyinde</a> çapı 20 mm ve aralığı 7″ seç. Dalga boyunu 550 nm’den 700 nm’ye getir.",
+        "observe": "Sınır yaklaşık 6,92″ iken 8,81″ olur. Aynı çift önce ölçütü karşılarken ikinci denemede sınırın altında kalır.",
+        "explain": "Uzun dalga boyu ilk karanlık halkanın açısını büyütür. Yıldızların açısal aralığı değişmese de parlak diskler daha çok örtüşür."
       },
       {
-        title: "Abbe altında iki nokta",
-        predict:
-          "NA = 0,65 ve λ = 550 nm için d_min = λ/(2 NA) ve d_R = 0,61 λ/NA kaç nanometre? d = 350 nm seçildiğinde Abbe durumu ne yazar?",
-        do: "<a href='#abbe'>Abbe</a> bölümünde Başlangıç değerleri'ne bas. d_min Abbe, Rayleigh d_R ve Abbe'ye göre çözünürlük kartlarını oku. İki nokta aralığı d'yi 500 nm, sonra 400 nm yap; turuncu profil ile mor kesikli referansları karşılaştır.",
-        observe:
-          "Varsayılanda d_min = 423,1 nm, d_R = 516,2 nm, d = 350 nm, durum «Abbe altında (d < d_min)». d = 500 nm'de d ≥ d_min ve ayırt edilebilir tarafına geçilir. d = 400 nm hâlâ Abbe altındadır.",
-        explain:
-          "Abbe sınırı d_min ile ölçülür; d_R daha gevşek bir karşılaştırma satırıdır. 350 nm aralık, 423,1 nm eşiğinin altında kaldığı için model çözülmemiş der. NA artınca d_min küçülür; yeşil lazerden kırmızıya kaymak λ ile sınırı yukarı iter.",
+        "title": "Aralığı 350 nm olan iki nokta",
+        "predict": "550 nm ışıkta, sayısal açıklığı 0,65’ten 1,30’a çıkarırsan iki noktayı ayırt etmek kolaylaşır mı?",
+        "do": "<a href='#abbe'>Mikroskopta</a> aralığı 350 nm’de tut. NA değerini değiştirirken iki eşiği ve şiddet eğrisini birlikte izle.",
+        "observe": "Abbe sınırı yaklaşık 423,1 nm’den 211,5 nm’ye, Rayleigh sınırı 516,2 nm’den 258,1 nm’ye iner. 350 nm aralık ikinci denemede iki sınırı da aşar.",
+        "explain": "Sayısal açıklık arttığında her bir noktanın görüntüsü daralır. 1’den büyük NA değeri için objektif ile örnek arasında kırılma indisi yeterince yüksek bir ortam gerekir."
       },
       {
-        title: "Atölye tahmini ve laboratuvara köprü",
-        predict:
-          "550 nm ve 50 µm için λ/a = 0,011. Seçenekler arasında sinθ = 0,11 (ondalık kayması) ile sinθ = 0,011'i ayırt edebilir misin? Doğru cevap seçildiğinde geri bildirim ne der?",
-        do: "<a href='#kirinim-minimum-atolyesi'>Atölye</a> bölümünde «sinθ = 0,011 ve θ ≈ 11 mrad» seçeneğini işaretle; β = π ve sinθ = λ/a gerekçeni yaz ve gönder. Karşılaştırma sonrası «Tek yarık laboratuvarını atölye değerlerinde aç» düğmesine bas.",
-        observe:
-          "Doğru seçenekte model ölçümü sinθ = 0,011, θ = 11,00 mrad ve y = 16,50 mm (tek taraf) bildirir. Düğme <a href='#tek-yarik'>tek yarık</a> kaydırıcılarını 550 nm, 50 µm ve 1,5 m'ye ayarlar ve veri tablosunu açar.",
-        explain:
-          "Hata çoğu zaman bir onluk basamak kaymasıdır: 0,011 ile 0,11 arasında tam bir sıra fark vardır. Laboratuvara geçmek, formülü kaydırmadan sayısal doğrulama sağlar; gerekçe alanı β = π'de (sin β/β)²'nin sıfıra indiğini hatırlatmalıdır.",
-      },
-    ],
+        "title": "Mikrometreyle nanometreyi buluştur",
+        "predict": "Yarığın genişliği 50 mikrometre, ışığın dalga boyu 550 nanometre. İlk karanlık çizginin açısını hangi oran verir?",
+        "do": "<a href='#kirinim-minimum-atolyesi'>Atölyeye</a> ilk tahminini ve birim dönüşümünü yaz. Ardından atölye değerlerini laboratuvarda aç.",
+        "observe": "50 µm, 50 000 nm eder. sin θ = 550 / 50 000 = 0,011 bulunur. Açı yaklaşık 11 mrad.",
+        "explain": "Tek yarığın ilk minimumu için β = π gerekir. Buradan a sin θ = λ çıkar. Dairesel açıklığın 1,22 katsayısı bu hesapta kullanılmaz."
+      }
+    ]
   },
-  wow: [
+  "wow": [
     {
-      title: "Haberleşmenin en ince çizgisi",
-      body:
-        "Tek bir optik yarıktaki ilk minimum açısı yalnızca λ/a'dır; bu yüzden lazer holografisi ve yüksek lümen projeksiyonunda difrakif optik elemanlar binlerce mikrometrelik yarığı tek camda üretir. Aynı (sin β/β)² fiziği, ışığın yönünü cetvelle kontrol etmeyi ucuzlaştırmıştır; Fraunhofer düzeninde ekrandaki milimetre, kaynaktaki nanometre ile doğrudan bağlıdır.",
+      "title": "Bir ışık demetinin karanlık bıraktığı yer",
+      "body": "Bir açıklıktan geçen ışık, bazı yönlerde kendi kendini söndürebilir. Birinci minimumdaki yolu ikiye bölüp eşleri karşılaştırırsan yarım dalga farkını görebilirsin."
     },
     {
-      title: "Hubble ve «Airy»",
-      body:
-        "Uzay teleskoplarının «bulanıklığı» çoğu zaman atmosferden önce dairesel aynanın Airy diskinden gelir. James Webb Uzay Teleskobu'nun 6,5 m aynası bile 2 μm'de θ<sub>min</sub> ≈ 1,22 λ/D ölçeğinde çalışır; iki yakın kaynağı ayırmak için aralığın bu açısal bandın üstünde olması gerekir. Rayleigh ölçütü, astronomide hâlâ ilk tartışma satırıdır.",
+      "title": "Bir ekran büyürken açı aynı kalır",
+      "body": "Uzak alan koşulları sağlandığında ekranı iki kat uzağa taşırsan iki karanlık çizgi arasındaki uzaklık iki katına çıkar. Bu, yıldızları ayırt etme gücünü artırmaz."
     },
     {
-      title: "Abbe'nin mikroskop devrimi",
-      body:
-        "Ernst Abbe, mikroskobun çözünürlüğünün sonsuz olmadığını kanıtlamadan önce lensler «ne kadar parlak ve düzgün» sorusuyla üretiliyordu. NA ve λ ile d<sub>min</sub> = λ/(2 NA) formülü, biyolojide hücreyi gören ışığın neden 200 nm mertebesinde durduğunu açıkladı ve elektron mikroskobunun aranmasına zemin hazırladı.",
-    },
+      "title": "Sıvı ne işe yarar?",
+      "body": "Aynı ışık konisi için kırılma indisi arttıkça sayısal açıklık büyür. Uygun objektifle birlikte kullanılan daldırma sıvısı daha küçük aralıkları seçmeye yardım eder."
+    }
   ],
-  worked: {
-    title: "Tek yarıkta ilk karanlık çizgiyi bulmak",
-    prompt:
-      "Monokromatik ışık (λ = 550 nm) genişliği a = 50 µm olan tek yarıktan geçiyor; Fraunhofer düzeninde ekran L = 1,5 m uzakta. (a) İlk minimum için sinθ ve θ (mrad) değerlerini bul. (b) İlk karanlık çizginin merkezden uzaklığı y ve merkez lob genişliği 2y kaç milimetre? (c) Aynı λ ile yarık iki katına (100 µm) çıkarsa y nasıl değişir?",
-    steps: [
-      "İlk minimum: a sinθ = λ, sinθ = λ/a = (550 × 10⁻⁹ m)/(50 × 10⁻⁶ m) = 1,1 × 10⁻² = 0,011. Küçük açıda θ ≈ sinθ = 0,011 rad = 11 mrad.",
-      "Konum: y = L tanθ ≈ Lθ = 1,5 m × 0,011 = 0,0165 m = 16,5 mm (tek taraf). Merkez lob 2y = 33,0 mm.",
-      "a = 100 µm'de sinθ yarıya iner (0,0055); aynı L için y ≈ 8,25 mm ve 2y ≈ 16,5 mm. Geniş yarık daha dar desen verir.",
-      "Sayfada λ = 550 nm, a = 50 µm, L = 1,5 m seçildiğinde kartlar sinθ = 0,011, θ = 11 mrad, y = 16,5 mm ve 2y = 33 mm okur; atölye geri bildirimi aynı sayıları verir.",
+  "worked": {
+    "title": "Bir ayna, bir çift yıldız",
+    "prompt": "Ayna çapı 20 mm, gözlenen ışığın dalga boyu 550 nm. Merkezleri 10 yay saniyesi aralıklı iki eş parlaklıkta yıldız Rayleigh ölçütüne göre ayrılır mı?",
+    "steps": [
+      "Çapı ve dalga boyunu metreyle yaz. 20 mm = 0,020 m ve 550 nm = 0,00000055 m.",
+      "İlk karanlık halkanın açısını bul. 1,22 × 0,00000055 / 0,020 = 0,00003355 radyan.",
+      "Yıldızların aralığı ile aynı birime geç. 0,00003355 × 206 265 ≈ 6,92 yay saniyesi.",
+      "10″, 6,92″ değerinden büyük. Aralık, sınırın yaklaşık 1,45 katı."
     ],
-    result:
-      "Ekranın merkezinden ilk karanlık noktaya uzaklık 16,5 mm’dir. Ortadaki aydınlık şerit iki karanlık nokta arasında uzandığı için genişliği 33 mm olur. Yarık genişliği iki katına çıkarıldığında bu küçük açılı düzende uzaklık yaklaşık 8,25 mm’ye, şerit genişliği 16,5 mm’ye iner.",
+    "result": "İdeal koşullarda iki yıldız Rayleigh ölçütünü karşılar. Bir sonraki yıldız çifti daha yakın. Onları da ayırabilmek için ne kadar büyük bir ayna gerekir?"
   },
-  misconceptions: [
+  "misconceptions": [
     {
-      myth: "Tek yarıktaki koyu çizgiler, çift yarıktaki karanlık saçaklarla aynı mekanizmadan gelir.",
-      truth:
-        "Çift yarıkta iki kaynak yol farkıyla söndürür; aralık Δy = λL/d'dir. Tek yarıkta ise tek açıklığın kırınımı (sin β/β)² ile dağılım oluşur; ilk minimum sinθ = λ/a ile belirlenir ve d parametresi yoktur. Aynı λ ve L olsa bile iki düzenek farklı formül taşır; komşu girişim sayfası bindirmeyi, bu sayfa tek açıklığı modeller.",
+      "myth": "Tek bir yarıkta girişim olamaz.",
+      "truth": "Yarığın farklı bölgelerinden gelen dalgalar da girişim yapar. Çift yarık deneyinde iki yarığın merkezleri arasındaki uzaklık ayrıca saçakların aralığını belirler."
     },
     {
-      myth: "Yarığı daraltırsan kırınım deseni genişler.",
-      truth:
-        "Tam tersi: dar yarıkta sinθ = λ/a büyür, merkez lob ekranda dışa yayılır. Geniş yarık sinθ'yi küçültür ve 2y'yi daraltır. Karışıklık bazen çift yarıkta d arttıkça saçakların sıklaşmasıyla gelir; tek yarıkta kontrol parametresi a'dır.",
+      "myth": "Yarığı daraltırsam ekrandaki aydınlık şerit de daralır.",
+      "truth": "Uzak alanda sin θ = λ/a. Yarık daraldığında ilk karanlık çizgi merkezden uzaklaşır."
     },
     {
-      myth: "Abbe d_min ile Rayleigh d_R aynı şeydir; hangisini yazarsan yaz olur.",
-      truth:
-        "Sayfa ikisini yan yana verir: d_min = λ/(2 NA) öğretim bandı, d_R = 0,61 λ/NA dairesel açıklık okumasıdır. Varsayılanda 423,1 nm ile 516,2 nm farklıdır; durum kartı Abbe d_min'e göre «Abbe altında» der. Mikroskopta hangi ölçütün kullanıldığını okumak gerekir.",
-    },
+      "myth": "Abbe sınırını aşınca iki nokta mutlaka Rayleigh ölçütünü de karşılar.",
+      "truth": "Çizgi deseninin periyodu için λ/(2 NA) ile iki bağımsız nokta için 0,61 λ/NA aynı sayı değildir. Ölçütü gözlemine göre seç."
+    }
   ],
-  glossary: [
-    { term: "Kırınım", definition: "Dalganın engel veya açıklık kenarında bükülüp yön dağılımına girmesi; tek yarıkta (sin β/β)² deseni." },
-    { term: "Fraunhofer kırınımı", definition: "Kaynağın uzak olduğu (veya odak düzleminde ölçülen) uzak alan kırınımı; sinθ ≈ tanθ yaklaşımı geçerlidir." },
-    { term: "β (beta)", definition: "Tek yarıkta β = πa sinθ/λ; yoğunluk (sin β/β)² ile verilir, ilk minimum β = π'de." },
-    { term: "Airy diski", definition: "Dairesel açıklıktan gelen ışığın [2J₁(z)/z]² yoğunluk profili; merkez disk enerjinin çoğunu taşır." },
-    { term: "Rayleigh ölçütü", definition: "İki eş kaynağın çözülmüş sayılması için α ≥ θ_min koşulu; dairesel açıklıkta θ_min = 1,22 λ/D." },
-    { term: "Sayısal açıklık (NA)", definition: "Mikroskop objektifinin açı ve kırılmayla tanımlanan açıklığı; Abbe sınırında d_min = λ/(2 NA)." },
-    { term: "Abbe sınırı", definition: "Klasik mikroskopta ayırt edilebilir mesafenin λ ve NA ile sınırlı olduğu öğretim üst sınırı." },
+  "glossary": [
+    {
+      "term": "Kırınım",
+      "definition": "Dalganın bir açıklıktan geçerken ya da engelin çevresinden yayılırken sergilediği yön dağılımı."
+    },
+    {
+      "term": "Fraunhofer kırınımı",
+      "definition": "Uzak alanda veya uygun bir merceğin odak düzleminde gözlenen kırınım deseni."
+    },
+    {
+      "term": "β (beta)",
+      "definition": "Tek yarıkta yönü ve yarık genişliğini dalga boyuyla ilişkilendiren boyutsuz değişken. β = πa sin θ/λ."
+    },
+    {
+      "term": "Airy diski",
+      "definition": "İdeal dairesel açıklıkta bir noktanın görüntüsünün ilk karanlık halkayla çevrili aydınlık merkezi."
+    },
+    {
+      "term": "Rayleigh ölçütü",
+      "definition": "Bir noktanın merkezi diğerinin ilk karanlık halkasına geldiğinde ayırma sınırını tanımlayan kural."
+    },
+    {
+      "term": "Sayısal açıklık (NA)",
+      "definition": "Kırılma indisi n ile objektifin topladığı ışık konisinin yarı açısının sinüsünün çarpımı."
+    },
+    {
+      "term": "Abbe sınırı",
+      "definition": "Klasik bir mikroskopta uygun aydınlatmayla ayırt edilebilen en küçük yanal desen periyodu için λ/(2 NA) değeri."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "<strong>Fizik II / Dalgalar ve Optik</strong> dersinde kırınım integralinden Fraunhofer deseni çıkar: ekrandaki alan, açıklık fonksiyonunun Fourier dönüşümünün karesidir. Tek yarık dikdörtgen açıklık → sinc katsayısı; dairesel açıklık → Bessel profili. Çözünürlük, bu dönüşümün ana lob genişliği ile ilişkilidir: dar ana lob uzaysal frekanslarda geniş bant demektir. Mikroskopta Abbe, objektifin aktardığı uzaysal frekans koniğini NA ile sınırlar; süper çözünürlük bu koniyi genişletmeyi veya yapay taşıyıcı frekanslar eklemeyi hedefler.",
-      "Rayleigh ölçütü ile Abbe sınırı aynı «dalga sınırı» hikâyesinin iki ölçeğidir: açısal (teleskop) ve uzamsal (mikroskop). <strong>Fourier optiği</strong> ve konvolüsyon kuramı iki noktanın görüntüsünü tek diskin yayılması olarak yazar; çözünürlük analizi bu yayılmanın ne zaman iki tepe ayırt etmeye yetmediğini sorar. Elektron mikroskobunda λ çok küçüldüğü için Abbe sınırı nanometreye iner; foton enerjisi ve örnek hasarı başka tavanlar getirir.",
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Uzak alandaki dalganın karmaşık genliği, açıklıktaki alanın Fourier dönüşümüyle ilişkilidir. Şiddeti bulmak için bu genliğin mutlak değerinin karesini alırsın. Dikdörtgen yarıkta sin β/β, dairesel açıklıkta bir Bessel fonksiyonu ortaya çıkar.",
+      "Bir çift yıldızın eğrisini oluşturmak için tek yıldızın şiddet desenini iki ayrı konuma kaydırıp topladın. Bu işlem, birbirinden bağımsız birçok noktayla kurulan bir görüntünün nasıl oluştuğuna da ışık tutar."
     ],
-    topics: [
-      "Fizik II / Dalgalar ve Optik",
+    "topics": [
       "Fourier optiği",
-      "Fraunhofer kırınımı",
-      "Bessel fonksiyonları ve Airy diski",
-      "Mikroskop çözünürlük kuramı",
-      "Süper çözünürlük (özet)",
-    ],
+      "Nokta yayılım fonksiyonu",
+      "Bessel fonksiyonları"
+    ]
   },
-  quiz: [
+  "quiz": [
     {
-      question:
-        "Tek yarıkta varsayılan ayar (λ = 550 nm, a = 50 µm, L = 1,5 m): yarık genişliği a iki katına çıkarılırsa 2y nasıl değişir?",
-      options: [
-        "İki katına çıkar; dar yarık daha çok kırınım yapar",
-        "Değişmez; yalnızca çift yarıkta d etkilidir",
-        "Yarıya iner; sinθ = λ/a küçülür",
-        "Dört katına çıkar; L de artmalıdır",
+      "question": "Uzak alanda yarık genişliği ve ekran uzaklığı aynı anda iki katına çıkıyor. Dalga boyu sabit ve açılar küçük. Merkez şeridinin genişliği yaklaşık nasıl değişir?",
+      "options": [
+        "Yarıya iner.",
+        "İki katına çıkar.",
+        "Aynı kalır."
       ],
-      answer: 2,
-      explanation:
-        "İlk minimum sinθ = λ/a'dan gelir. a iki katına çıkınca sinθ yarıya iner; küçük açıda y ≈ Lθ de yarıya iner ve 2y ≈ 16,5 mm olur. L ve λ sabitken bu yalnızca a'ya bağlıdır.",
+      "answer": 2,
+      "explanation": "2y ≈ 2Lλ/a bağıntısında L ve a aynı oranda değişir. Açı küçülse bile ekrandaki genişlik yaklaşık aynı kalır."
     },
     {
-      question:
-        "Rayleigh bölümünde D = 20 mm, λ = 550 nm. Dalga boyu 700 nm'e çıkarılırsa θ_min ve aynı α = 10″ ile çözünürlük durumu nasıl değişir?",
-      options: [
-        "θ_min küçülür, daha kolay çözülür",
-        "θ_min değişmez, yalnızca Abbe etkilenir",
-        "θ_min büyür, aynı α ile çözünürlük kötüleşebilir",
-        "θ_min sıfır olur",
+      "question": "Bir yıldız çiftinin aralığı 8″. Mevcut teleskobun Rayleigh sınırı 12″. Aynı dalga boyunda çapı iki katına çıkarırsan ne olur?",
+      "options": [
+        "Sınır 6″ olur, iki yıldız ayrılır.",
+        "Sınır 24″ olur, yıldızlar birleşir.",
+        "Sınır 12″ kalır, yalnız parlaklık değişir."
       ],
-      answer: 2,
-      explanation:
-        "θ_min = 1,22 λ/D λ ile doğru orantılıdır. Kırmızıya kayınca θ_min büyür; α = 10″ sabit kalırsa α/θ_min oranı düşer ve çözülmemiş tarafa yaklaşılabilir.",
+      "answer": 0,
+      "explanation": "Sınır çapla ters orantılıdır. 8″ aralık yeni 6″ sınırından büyüktür."
     },
     {
-      question:
-        "Abbe bölümünde λ ve d sabitken NA 0,65'ten 1,30'a çıkarılırsa d_min ve d = 350 nm için durum ne olur?",
-      options: [
-        "d_min iki katına çıkar, yine Abbe altında",
-        "d_min yarıya iner, ayırt edilebilir olabilir",
-        "d_min değişmez, yalnızca Rayleigh d_R değişir",
-        "d_min sıfıra iner",
+      "question": "Mikroskopta Abbe sınırı 400 nm, Rayleigh sınırı 488 nm. Aralığı 450 nm olan iki bağımsız nokta için hangi yorum doğrudur?",
+      "options": [
+        "İki sınır da aşılır.",
+        "Noktalar Rayleigh ölçütünü karşılamaz.",
+        "450 nm, Abbe sınırının altında kalır."
       ],
-      answer: 1,
-      explanation:
-        "d_min = λ/(2 NA) NA ile ters orantılıdır. NA iki katına çıkınca d_min ≈ 211,5 nm olur; 350 nm artık d_min üstünde kalır ve model ayırt edilebilir tarafına geçer.",
-    },
+      "answer": 1,
+      "explanation": "450 nm, 400 ile 488 arasındadır. İki noktanın aralığını 488 nm ile karşılaştırmak gerekir."
+    }
   ],
-  next: [
-    { href: "klasik-girisim.html", title: "Young'un Çift Yarık Deneyi: Işığın Girişimi", why: "Bindirme saçakları Δy = λL/d ile ölçülür; tek yarık kırınımı ile karıştırmamak için çift kaynak desenini yan yana kur." },
-    { href: "optik-yansima-kirilma.html", title: "Işığın Yansıması ve Kırılması: Snell, Fresnel ve Tam İç Yansıma", why: "Mikroskopta NA kırılma ve giriş açısından gelir; Snell ve Fresnel sınırda yön ile payı birlikte belirler." },
-    { href: "elektromanyetik-dalgalar-ve-polarizasyon.html", title: "Elektromanyetik Dalgalar ve Polarizasyon: Malus, Brewster, Dalga Plakaları", why: "Kırınımdaki λ ve açısal ölçek, EM dalganın dalga boyu ve polarizasyon düzlemiyle aynı optik düzenekte okunur." },
-    { href: "mercek-isinlari.html", title: "İnce Mercekler: Işın Diyagramı ve Görüntü Oluşumu", why: "Fraunhofer düzeni çoğu zaman bir mercekle uzak alana taşınır; odak düzlemi ve görüntü mesafesi kırınım okumasını tamamlar." },
+  "next": [
+    {
+      "href": "klasik-girisim.html",
+      "title": "Young'un Çift Yarık Deneyi: Işığın Girişimi",
+      "why": "Bir yarığa ikincisini ekle ve aydınlık saçakların aralığını izle."
+    },
+    {
+      "href": "optik-yansima-kirilma.html",
+      "title": "Işığın Yansıması ve Kırılması: Snell, Fresnel ve Tam İç Yansıma",
+      "why": "Sayısal açıklıkta ortamın rolünü kırılma üzerinden incele."
+    },
+    {
+      "href": "elektromanyetik-dalgalar-ve-polarizasyon.html",
+      "title": "Elektromanyetik Dalgalar ve Polarizasyon: Malus, Brewster, Dalga Plakaları",
+      "why": "Işığın dalga oluşunu bu kez kutuplanma üzerinden gözle."
+    },
+    {
+      "href": "mercek-isinlari.html",
+      "title": "İnce Mercekler: Işın Diyagramı ve Görüntü Oluşumu",
+      "why": "Işın çiziminde tek noktaya odaklanan ışığın gerçek görüntüsüyle bağlantı kur."
+    }
   ],
-  sources: [
+  "sources": [
     {
-      title: "OpenStax · University Physics Vol. 3",
-      url: "https://openstax.org/details/books/university-physics-volume-3",
-      note: "Optik ve Modern Fizik (İngilizce, açık ders kitabı); 4. bölümde tek yarık (sin β/β)², çift yarık kırınımı, ızgaralar ve çözünürlük. Bölüm sayfası bağlantısı yerine kitap özeti: eski /pages/4-3-diffraction adresi artık açılmıyor.",
+      "title": "OpenStax · 4.5 Circular Apertures and Resolution",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution",
+      "note": "Dairesel açıklıkta kırınım ve Rayleigh ölçütünün görsel açıklaması."
     },
     {
-      title: "Feynman Lectures · Vol. I, Ch. 30: Diffraction",
-      url: "https://www.feynmanlectures.caltech.edu/I_30.html",
-      note: "Kırınım integralinin fikri ve açıklıktan yayılan dalganın yön dağılımı; girişim bölümünün devamı (İngilizce).",
+      "title": "Feynman Lectures · Vol. I, Ch. 30: Diffraction",
+      "url": "https://www.feynmanlectures.caltech.edu/I_30.html",
+      "note": "Kırınım integralinin fikri ve açıklıktan yayılan dalganın yön dağılımı; girişim bölümünün devamı (İngilizce)."
     },
     {
-      title: "Wikipedia · Rayleigh criterion",
-      url: "https://en.wikipedia.org/wiki/Rayleigh_criterion",
-      note: "İki noktanın çözünürlük tanımı ve 1,22 λ/D ölçeği (İngilizce).",
+      "title": "Wikipedia · Rayleigh criterion",
+      "url": "https://en.wikipedia.org/wiki/Rayleigh_criterion",
+      "note": "İki noktanın çözünürlük tanımı ve 1,22 λ/D ölçeği (İngilizce)."
     },
     {
-      title: "Wikipedia · Abbe diffraction limit",
-      url: "https://en.wikipedia.org/wiki/Abbe_diffraction_limit",
-      note: "d_min = λ/(2 NA) ve mikroskop çözünürlük tarihi (İngilizce).",
+      "title": "Wikipedia · Abbe diffraction limit",
+      "url": "https://en.wikipedia.org/wiki/Abbe_diffraction_limit",
+      "note": "d_min = λ/(2 NA) ve mikroskop çözünürlük tarihi (İngilizce)."
     },
     {
-      title: "MIT OCW · 8.03 Physics III: Vibrations and Waves",
-      url: "https://ocw.mit.edu/courses/8-03-physics-iii-vibrations-and-waves-fall-2004/pages/lecture-notes/",
-      note: "Dalga optiği ve kırınım notları; Fraunhofer düzeni (İngilizce).",
-    },
+      "title": "MIT OCW · 8.03 Physics III: Vibrations and Waves",
+      "url": "https://ocw.mit.edu/courses/8-03-physics-iii-vibrations-and-waves-fall-2004/pages/lecture-notes/",
+      "note": "Dalga optiği ve kırınım notları; Fraunhofer düzeni (İngilizce)."
+    }
   ],
-  revision: "Aralık 2026",
+  "revision": "Aralık 2026",
+  "moments": {
+    "Daha geniş": {
+      "at": 500,
+      "question": "Beyaz işaretin iki yanında turkuaz eğri yükseliyor mu? Işık şeridinde bunun karşılığı nerede?",
+      "description": "Beyaz noktada bir çukur var. Işık şeridinde iki parlak bölgenin arasında daha sönük bir aralık görülüyor."
+    },
+    "Daha yakın": {
+      "at": 500,
+      "question": "İki ince eğrinin tepe noktaları ayrı. Toplam ışığı gösteren turkuaz eğride kaç ana tepe seçebiliyorsun?",
+      "description": "İki kaynak aynı açıklıkta daha fazla örtüşüyor. Beyaz işaret ortadaki tek ana tepenin üstünde. Işık şeridinde araya karanlık bir çizgi girmiyor."
+    }
+  },
+  "reading": {
+    "question": "Gökte iki yıldız varken neden tek bir leke görebilirsin?",
+    "intro": "Bir yıldızın ışığı teleskopta küçük bir diske yayılır. Yanındaki yıldızın ışığı da öyle. Diskler üst üste geldiğinde iki kaynağı seçmek zorlaşır. Bu kez yıldızlar yerinde kalsın, yalnızca teleskobun açıklığı değişsin.",
+    "lens": "Açıklık büyürken ışık lekelerinin tam ortasına bak. Alttaki eğride bir tepe mi görüyorsun, aralarında çukur olan iki tepe mi?",
+    "practice": "Yıldız çiftini ayıracak açıklığı bul",
+    "takeaway": "İki yıldızı ayırmak için önce her birinin ışığının ne kadar yayıldığına bak. Dalga boyu aynıyken daha geniş bir açıklık daha dar bir leke verir. Bir çözünürlük değeri okurken hangi ölçütün, hangi görüntü için kullanıldığını da sor."
+  }
 };

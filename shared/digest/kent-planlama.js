@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kent-planlama"] = {
-  predict: "Ev ile okul arasında doğuya doğru 524 birim var. Seçtiğin köprü için kuzeye ve güneye kaç birim eklersin? Yürüyüşün toplam uzunluğu ne olur?",
-  transfer: {
+  "predict": "Ev ile okul arasında doğuya doğru 524 birim var. Seçtiğin köprü için kuzeye ve güneye kaç birim eklersin? Yürüyüşün toplam uzunluğu ne olur?",
+  "transfer": {
     "prompt": "Kütüphaneye yürüyüş 900 metre. Yeni bir geçit yolu 720 metreye indiriyor. Dakikada 75 metre yürüyen biri için on dakikalık erişim nasıl değişir? Geçitte bir dakika beklerse sonucun değişir mi?",
     "answer": "Eski yol 900/75 = 12 dakika. Yeni yol 720/75 = 9,6 dakika, yani 9 dakika 36 saniye. Bekleme yoksa yetişir. Bir dakika beklerse 10 dakika 36 saniye gerekir ve yine eşiğin dışında kalır."
   },
@@ -10,8 +10,8 @@ window.ACELYA_DIGEST["kent-planlama"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 22,
-  tagline: "Nehir okul yolunu nerede uzatıyor? Geçidin yerini değiştir, yürüdüğün yolu ölç. Bir köprünün hangi mahalleye kaç dakika kazandırdığını hesapla.",
-  moments: {
+  "tagline": "Yeni bir köprü okul yolunu 12 dakika kısaltıyor. Neden bazı saatlerde okula yetişen kişi sayısı aynı kalıyor? Köprüyü aç, kapının kapanış saatini değiştir.",
+  "moments": {
     "Mevcut köprü": {
       "at": 500,
       "question": "Köprünün ortasında 262 birim doğudasın. Cetvel neden 430 birim gösteriyor? Karşı kıyıda hangi renkli parçayı bir kez daha ekleyeceksin?",
@@ -23,29 +23,33 @@ window.ACELYA_DIGEST["kent-planlama"] = {
       "description": "Öğrenci yeni köprünün ortasında, evle okulun hizasında. Şeritte 262 birim sarı var. Kuzey ve güney toplamı sıfır."
     }
   },
-  hook: "Sabah pencereyi açtığında okulun bahçesini görebiliyorsun. Zil çalmadan yetişmek içinse önce okuldan uzaklaşman gerekiyor. Aranızdaki nehrin tek köprüsü kuzeyde. Yeni bir köprüye yer seçsen onu nereye koyardın?",
-  bigIdea: "Haritada iki noktanın arasını ölçmek yakınlığı gösterir. <strong>Erişilebilirlik</strong> için bir adım daha gerekir. Hangi yollar açık, onları kimler kullanabiliyor ve hedefe varmak için ne kadar zaman var? Aynı köprü bir mahallenin yürüyüşünü kısaltırken ötekinin yolunu hiç değiştirmeyebilir.",
-  story: [
+  "hook": "Sabah pencereyi açtığında okulun bahçesini görebiliyorsun. Zil çalmadan yetişmek içinse önce okuldan uzaklaşman gerekiyor. Aranızdaki nehrin tek köprüsü kuzeyde. Yeni bir köprüye yer seçsen onu nereye koyardın?",
+  "bigIdea": "Haritada iki noktanın arasını ölçmek yakınlığı gösterir. <strong>Erişilebilirlik</strong> için bir adım daha gerekir. Hangi yollar açık, onları kimler kullanabiliyor ve hedefe varmak için ne kadar zaman var? Aynı köprü bir mahallenin yürüyüşünü kısaltırken ötekinin yolunu hiç değiştirmeyebilir.",
+  "story": [
     "Okulun önüne kadar yürüyüp geldiğinde başladığın yerle aynı hizadasın. Kuzeye doğru çıktığın 168 birimle güneye yürüdüğün 168 birim, son konumunu hesaplarken birbirini götürür. Oysa yürüdüğün yolu hesaplarken ikisini de sayarsın. Çizimde göğüs hizanda bir adım sayacı taşısaydın, dönüşte sayılar geriye gitmezdi.",
     "Şimdi bir şehir plancısının masasındasın. Bir velinin “Yeni köprüyle on iki dakika kazandık” dediğini duyuyorsun. Bir raporda ise okula on sekiz dakikada erişenlerin sayısının değişmediği yazıyor. İkisi de doğru olabilir. Bu kez iki mahallenin yürüyüş sürelerini ayrı ayrı kaydedip raporun nerede sınır çizdiğine bak."
   ],
-  core: [
+  "core": [
     {
       "heading": "Evden okula giden yolu parçalara ayır",
-      "body": "Kavşakları birer noktayla, geçilebilen sokakları birer çizgiyle göster. Bu noktalara <strong>düğüm</strong>, bağlantılara <strong>kenar</strong> denir. Çizimdeki sarı parçalar 177 + 170 + 177 = 524 birim. Kuzey köprüsüne çıkış ve dönüş iki mavi parça daha ekler. Yeni geçit açıldığında aynı üç sarı parçayı kesintisiz yürürsün. Ölçü birimi olarak dakika seçersen her bağlantı için orada harcanan süreyi toplarsın.",
+      "body": "Haritadaki kavşaklar birer <strong>düğüm</strong>, geçilebilen sokaklar birer <strong>kenar</strong> olsun. Sarı parçaları topladığında doğuya doğru 177 + 170 + 177 = 524 birim ilerlersin. Kuzeydeki köprüye çıkmak ve geri dönmek iki mavi parça daha ekler.",
       "formula": "Eski yol = 524 + 168 + 168 = 860 birim",
-      "formulaNote": "Çizimdeki uzunlukların birimiyle atölyedeki dakika değerleri ayrı örneklere aittir."
+      "formulaNote": "Çizimdeki uzunlukların birimiyle atölyedeki dakika değerleri ayrı örneklere aittir.",
+      "more": "Aynı hizaya dönünce iki yol neden birbirini götürmez?",
+      "further": "Kuzeye 168 birim gidip güneye 168 birim dönünce başlangıçtaki hizana gelirsin. Kuzey yönündeki net yer değiştirmen sıfır. Ayakkabın ise bu sırada 336 birim yol aldı. Şimdi her sokağa uzunluğu yerine yürüme süresini yaz. Bir rotanın süresini de aynı biçimde parçaları toplayarak bulursun."
     },
     {
-      "heading": "Köprüden kim geçer?",
-      "body": "Atölyede iki mahalle var. Batı’dan meydana yürümek 6, Doğu’dan meydana yürümek 12 dakika sürüyor. Meydandan okulun kapısına kadar 5 dakika daha ekle. Şimdi Doğu’dan okula doğrudan 5 dakikada varan bir yaya köprüsü aç. Batı’dan yola çıkan biri için yeni köprüye ulaşmak zaten meydandan geçmeyi gerektiriyor. En kısa yolunu değiştirmesine gerek var mı?"
+      "heading": "Aynı okul, iki başlangıç noktası",
+      "body": "Şimdi ayrı bir mahalle haritasına geç. Batı’dan meydana 6, Doğu’dan meydana 12 dakika yürü. Meydandan okula 5 dakika daha ekle. Doğu’dan okula doğrudan 5 dakikalık bir köprü açıldığında kısa yol oradan başlar. Batı’dan köprüye ulaşmak içinse önce meydandan geçmen gerekir."
     },
     {
       "heading": "Sınırı bir dakika oynat",
-      "body": "Planlamacı “en çok 11 dakika” diyorsa 11 dakikada varanlar da sayılır. <strong>Süre eşiği</strong> 10 dakikaya çekilirse 11 dakikada varanların hepsi bir anda hesabın dışında kalır. Bu yüzden bir erişim raporuna bakarken önce süreyi ve hangi mahallede kaç kişinin yaşadığını sor. İki mahalleden birinin kapsama girmesi her zaman nüfusun yarısının kapsandığı anlamına gelmez."
+      "body": "Okula varmak için tanınan süreye <strong>eşik</strong> diyelim. Eşik 11 dakikaysa tam 11 dakikada gelenleri de say. Mahallelerin nüfusları farklı olduğundan zamanında varanların sayısını bulurken her mahallede yaşayan kişi sayısını kullan.",
+      "more": "Kimleri aynı kabul ettik?",
+      "further": "Her mahallede herkesin aynı noktadan aynı hızla yola çıktığını varsaydık. Daha yavaş yürüyen bir öğrenci ya da asansör bekleyen biri bu sürede yetişemeyebilir. Böyle bir durumda her grup için varış süresini yeniden ölçmeden sonuçları herkese genelleyemeyiz."
     }
   ],
-  lab: {
+  "lab": {
     "intro": "<a href='#kopru-esigi-atolyesi'>Köprünün kazancı hangi eşikte görünür?</a> Doğu’dan okula iki yolu da dene. Sonra aynı değişikliği önce 12, sonra 18 dakika içinde okula varabilenlerin gözünden değerlendir.",
     "experiments": [
       {
@@ -71,7 +75,7 @@ window.ACELYA_DIGEST["kent-planlama"] = {
       }
     ]
   },
-  wow: [
+  "wow": [
     {
       "title": "Aynı köprüye iki ayrı karne",
       "body": "Sınır 12 dakikaysa yeni köprü Doğu’dan 400 kişiyi hesaba katar. Sınır 18 dakikaysa o kişiler eskiden de yetişiyordu. İki raporda da Doğu’nun kazancı 12 dakikadır."
@@ -85,7 +89,7 @@ window.ACELYA_DIGEST["kent-planlama"] = {
       "body": "Okula ulaşmak kayıt olup ders almakla aynı ölçüm değildir. Hizmet kapasitesi ayrıca hesaba katılır."
     }
   ],
-  reasoning: [
+  "reasoning": [
     {
       "title": "İki harita, iki kullanıcı",
       "example": "Nehir üzerindeki yeni geçidin iki ucunda da merdiven var. Bir mahalle sakini geçitten yürüyerek okula 5 dakikada varıyor. Tekerlekli sandalye kullanan komşusu ise 17 dakikalık eski güzergâhı kullanabiliyor.",
@@ -93,7 +97,7 @@ window.ACELYA_DIGEST["kent-planlama"] = {
       "model": "Köprüyü herkese açık saymak merdiveni kullanamayan kişinin yolunu kısa gösterir. Önce her kullanıcı için geçebildiği bağlantıları işaretlerim. Rampasız köprüyü ikinci ağdan çıkarınca süre 17 dakikaya yükselir. İki süreyi birlikte yayımlamak farkı görünür kılar."
     }
   ],
-  worked: {
+  "worked": {
     "title": "Kapı bir dakika erken kapansa",
     "prompt": "Batı’da 600, Doğu’da 400 kişi yaşıyor. Yeni köprü açık. 08.00’de evinden çıkanların kaçı 08.11’de kapanan okul kapısına yetişebilir? Kapının tam kapanış anında varanları da say. Ardından kapanışı 08.10’a çek.",
     "steps": [
@@ -147,37 +151,37 @@ window.ACELYA_DIGEST["kent-planlama"] = {
   },
   "quiz": [
     {
-      "question": "Köprü hangi büyüklüğü doğrudan değiştirir?",
+      "question": "Yeni köprü açıldığında Doğu’dan okula yürüyüş 17 dakikadan 5 dakikaya indi. 18 dakikalık eşikte Doğu’da okula erişenlerin oranı ne oldu?",
       "options": [
-        "Kuş uçuşu mesafe",
-        "Ağdaki bağlantı",
-        "Mahalle nüfusu"
+        "%0’dan %100’e çıktı.",
+        "%100’de kaldı.",
+        "%40’ta kaldı."
       ],
       "answer": 1,
-      "explanation": "Öğretim modelinde bir kenar eklenir. Konumlar ve nüfus sabit kalır."
+      "explanation": "Doğu’nun 400 sakini de her iki yoldan 18 dakika içinde varabiliyor. Hepsi 12 dakika kazandı."
     },
     {
-      "question": "Sabit bir ağda süre eşiği artarsa erişen nüfus nasıl değişir?",
+      "question": "Batı’da 600 kişi 11 dakikada, Doğu’da 400 kişi 5 dakikada varıyor. İki mahalleye 10 dakika verirsen nüfusun yüzde kaçı yetişir?",
       "options": [
-        "Azalır",
-        "Kesin iki katına çıkar",
-        "Aynı kalır ya da artar"
+        "%60",
+        "%50",
+        "%40"
       ],
       "answer": 2,
-      "explanation": "Daha önce erişebilenler erişmeye devam eder. Bazıları yeni sınıra dahil olabilir."
+      "explanation": "Yalnızca Doğu yetişiyor. 400 kişiyi toplam 1.000 kişiye böl."
     },
     {
-      "question": "Erişim eşiğinde iki mahalleden yalnız 400 kişilik olan erişiyorsa toplam 1000 kişinin ne kadarı erişir?",
+      "question": "Köprü açıkken Doğu’dan gelenler yola çıkmadan 3 dakika bekliyor. Batı’dan kimse beklemiyor. Hangi eşikte iki mahalle de yetişir?",
       "options": [
-        "% 40",
-        "% 50",
-        "% 60"
+        "11 dakika",
+        "8 dakika",
+        "10 dakika"
       ],
       "answer": 0,
-      "explanation": "Mahalle sayısını değil, erişen mahalledeki nüfusu toplam nüfusa bölün."
+      "explanation": "Doğu’nun süresi 5 + 3 = 8 dakika. Batı hâlâ 11 dakikaya ihtiyaç duyuyor. Tam 11 dakikada gelenler de sayılıyor."
     }
   ],
-  next: [
+  "next": [
     {
       "href": "demografi-ve-nufus.html",
       "title": "Demografi: Doğurganlık, Yaşam Tablosu, Nüfus Piramidi ve Projeksiyon",
@@ -201,5 +205,12 @@ window.ACELYA_DIGEST["kent-planlama"] = {
       "note": "Planlama ölçeği, kamusal katılım ve kapsayıcılık."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir köprü yolu kısalttığı hâlde okula yetişenlerin sayısı nasıl aynı kalır?",
+    "intro": "Okula giden iki yolu karşılaştır. Önce evle okulun arasını düz bir çizgiyle birleştir. Sonra yürüyebildiğin sokakları izle. Nehrin kıyısına geldiğinde köprünün yeri, hangi saatte varacağını belirleyebilir.",
+    "lens": "Öğrenci köprünün ortasına geldiğinde dur. Alttaki cetvelde doğuya ve kuzeye yürüdüğü parçaları bul. İki yolda da aynı kalan uzunluk hangisi?",
+    "practice": "Kapının kapanış saatini sen belirle",
+    "takeaway": "Köprü Doğu’dan yürüyüşü 17 dakikadan 5 dakikaya indirdi. 18 dakika tanırsan herkes eski yoldan da yetişiyordu. Bir ulaşım kararını değerlendirirken kimin kaç dakika kazandığını ve hangi saatte kimlerin yetişebildiğini birlikte göster."
+  }
 };

@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**15 Aralık 2026 · 32/500 ders tamamlandı.** Sekiz pilotun ardından 12 psikoloji ve 12 felsefe dersini yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada fizik, yer bilimleri ve yapı deneyleri var. Kalan 468 ders 39 tura ayrıldı.
+**15 Aralık 2026 · 44/500 ders tamamlandı.** Sekiz pilotun ardından psikoloji, felsefe ve doğa bilimleriyle ilgili üç turda 36 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada hukuk, siyaset ve sosyal kuram var. Kalan 456 ders 38 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -61,6 +61,27 @@ Bir görüntüden hangi sonuca varabilirsin? Bir karşı örnek bulunca hangi id
 
 390 × 844 piksel Chromium görünümünde, aşağıdaki yöntemle `337102f` ile bu turu karşılaştırdık. **12 dersin ortalamasında** ana fikir başlığı 6,5 ekran yüksekliğinden 1,6’ya, çözümlü örnek 11,3’ten 3,5’e geldi. En büyük değişim Düşünürler Dizini’nde görüldü. İlk örneğe ulaşmak için artık bütün listeyi geçmek gerekmiyor. Bu sayılar sayfa yerleşimini ölçüyor.
 
+## Fizik, yer bilimleri ve yapı turu
+
+Önce tek bir ölçüm yap. Sonra bir koşulu değiştir ve gözlemlerini karşılaştır. Örneğin bir gezegenin yıldızın önünden geçişi sırasında ışığın ne kadar azaldığını ölçebilirsin. Gezegeni tek başına büyütmekle yıldızı da aynı oranda büyütmek neden farklı sonuç verir? Aynı ölçümün birden fazla açıklaması olabileceğini ikinci denemede araştır.
+
+| Alıştırma | Öğrenci ne yapıyor? | Hangi soruyu yanıtlıyor? |
+|---|---|---|
+| [Dönme dinamiği](https://serkanok1983.github.io/acelya-icin/donme-dinamigi-ve-acisal-momentum.html#agirlik-kollari) | İki ağırlığı merkeze yaklaştırıyor, sonra dönen tablanın eylemsizliğini de hesaba katıyor. | Yarıçap yarıya indiğinde açısal hız hangi koşulda dört katına çıkar? |
+| [Kırınım ve çözünürlük](https://serkanok1983.github.io/acelya-icin/kirinim-ve-cozunurluk.html#cift-yildiz) | Teleskobun ayna çapını değiştiriyor. | Yedi yay saniyesi aralıklı iki yıldızı ayıran en küçük çap kaç milimetre? |
+| [Elektromanyetik indüksiyon](https://serkanok1983.github.io/acelya-icin/elektromanyetik-induksiyon.html#aki-darbesi) | Çerçevenin geçiş süresini ve yönünü değiştiriyor. | Akım iki katına çıktığında geçen yükün büyüklüğü nasıl aynı kalır? |
+| [Karbon döngüsü](https://serkanok1983.github.io/acelya-icin/karbon-dongusu-ve-rezervuarlar.html#orman-siniri) | Yaprakla yere inen ve solunumla havaya çıkan karbonu ayırıyor. | Hangi hareket ormanın toplam karbonunu azaltır? |
+| [Kozmoloji](https://serkanok1983.github.io/acelya-icin/kozmoloji-ve-evrenin-genislemesi.html#cizgi-cifti) | İki tayf çizgisine aynı oranı veya aynı farkı uyguluyor. | İlk çizgi aynı yerdeyken ikinci çizgi neyi açığa çıkarır? |
+| [Ötegezegenler](https://serkanok1983.github.io/acelya-icin/otegezegenler-ve-yasanabilir-bolge.html#iki-yildiz) | Önce yıldızı, ardından gezegeni büyütüyor. | Aynı ışık kaybını farklı büyüklükteki gezegenler oluşturabilir mi? |
+| [Faz değişimleri](https://serkanok1983.github.io/acelya-icin/faz-diyagramlari-ve-hal-degisimleri.html#buz-saati) | Isıtma süresini ve gücü seçiyor. | Kırk saniye sonunda buz kaldı mı? Sıcaklık ne zaman yükselmeye başladı? |
+| [Kromatografi](https://serkanok1983.github.io/acelya-icin/kromatografi-ve-ayirma-yontemleri.html#pik-araligi) | İki sinyalin merkez aralığını ve taban genişliğini değiştiriyor. | Aynı iki merkez hangi durumda tek tepe gibi görünür? |
+| [Zemin mekaniği](https://serkanok1983.github.io/acelya-icin/zemin-mekanigi.html#yuk-paylari) | Günü belirleyip kilin ikinci yüzünü drenaja açıyor. | Yük sabitken suyun ve tanelerin payı neden değişiyor? |
+| [Isı transferi](https://serkanok1983.github.io/acelya-icin/isi-transferi.html#ters-duvar) | İki levhayı ters çevirip termometreyi duvarın içinde gezdiriyor. | Ortadaki sıcaklık değişince ısı akısına ne oldu? |
+| [Yapı fiziği](https://serkanok1983.github.io/acelya-icin/yapi-fizigi.html#cam-payi) | Yirmi metrekarelik cephede duvarın bir bölümünü pencereye dönüştürüyor. | Camla duvardan geçen güçler hangi alanlarda eşitlenir? |
+| [Kent planlama](https://serkanok1983.github.io/acelya-icin/kent-planlama.html#okul-kapisi) | Köprüyü açıyor ve okulun kapanış saatini değiştiriyor. | Yol kısaldığı hâlde neden bazen aynı sayıda kişi yetişiyor? |
+
+390 × 844 piksel Chromium görünümünde `34d7a62` ile bu turu karşılaştırdık. 12 dersin ortalamasında ana fikir başlığı 9,75 ekran yüksekliğinden 1,70’e, çözümlü örnek 18,61’den 3,39’a geldi. Tamamlama düğmesi sınamadan sonra olduğu için ortalama 9,81 yerine 16,28 ekran aşağıda. Beş bölüm bağlantısı ile doğrudan istenen adıma gidilebiliyor. Ölçüm yöntemi aşağıda.
+
 ## Her ders için çalışma biçimi
 
 1. **Son sorudan geriye doğru oku.** Öğrencinin yeni bir durumda ne yapmasını beklediğini bir cümleyle yaz. Her sınama için gereken açıklamayı, gösterimi ve alıştırmayı işaretle. Öğretilmemiş bir ayrıntı soruluyorsa örnek ekle veya soruyu düzelt.
@@ -109,3 +130,4 @@ Her görev için yardımsız yaptı, yardımla yaptı veya tamamlayamadı seçen
 - Tarayıcıda sesli okuma sırasını denetleyen test, sesi taklit eder. Türkçe telaffuzu ayrıca dinle. WebKit denemesi ile fiziksel iPhone’da ana ekran simgesinden açılışı ayrı kaydet.
 - Yayından sonra `node scripts/check-ders-akisi.mjs --live --webkit` ile 390 piksel genişlikte asıl ders bağlantılarını, alıştırmaları ve deftere dönüşü denetle.
 - Felsefe turunda `node scripts/check-g-u7.mjs --browser`, `node scripts/check-g-u8.mjs --browser` ve `node scripts/check-g-felsefenin-dogasi.mjs --browser` ile dizin filtrelerini, sav seçimini ve önceki atölyeleri de sına.
+- Üçüncü turdaki ilk sekiz ders için `node scripts/check-g-<ders>.mjs --browser`, son dört ders için `node scripts/check-g-u5.mjs --browser` çalıştır. Yıldızdan büyük gezegen, çok dar kırınım lekesi ve pencereyle duvarın eşit ısı kaybettiği alan gibi özel durumları da akış testinde denetle.

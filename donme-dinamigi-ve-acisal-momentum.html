@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dönme Dinamiği ve Açısal Momentum: Eylemsizlik, Yuvarlanma ve Korunum</title>
-  <meta name="description" content="Kütlenin dönme eksenine göre dağılımı hareketi nasıl belirler? Eğik düzlemde kaymadan yuvarlanma yarışını, dış tork sıfırken açısal momentumun korunumunu ve eş eksenli disklerin kenetlenmesini üç laboratuvarda inceleyin.">
+  <meta name="description" content="İki ağırlığı merkeze çekerek dönüş hızını değiştir. Ardından yokuşta bir halka ile silindiri yarıştır ve iki disk kenetlenince enerjinin izini sür.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -45,6 +45,15 @@
     }
   </style>
   <script src="shared/app.js"></script>
+  <style>
+    #agirlik-kollari svg { display:block; width:100%; max-width:29rem; height:auto; margin:.8rem auto; background:#0d2030; border-radius:1rem; }
+    #agirlik-kollari label { display:flex; align-items:center; gap:.5rem; font-weight:600; line-height:1.4; }
+    #agirlik-kollari label span { margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    #agirlik-kollari input[type="range"] { display:block; width:100%; min-height:44px; margin:0; touch-action:pan-y; }
+    #agirlik-kollari label:has(input) { min-height:44px; cursor:pointer; }
+    #agirlik-kollari input[type="checkbox"] { min-width:1.25rem; height:1.25rem; }
+    #agirlik-kollari output { display:block; margin:.5rem 0; line-height:1.6; font-variant-numeric:tabular-nums; }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -53,8 +62,47 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Dönme Dinamiği ve Açısal Momentum: Eylemsizlik, Yuvarlanma ve Korunum</h1>
-      <p>Öteleme hareketinde yalnız toplam kütle önemliyken dönme hareketinde kütlenin eksenden ne kadar uzağa yayıldığı belirleyicidir. Eğik düzlemde kaymadan yuvarlanmayı, dış tork sıfırken kollarını toplayan dönen sistemdeki iç işi ve eş eksenli iki diskin kenetlenmesini üç ayrı deneyle inceleyin.</p>
+      <p>Bir patencinin kollarını toplamasıyla bir halkanın yokuş aşağı yuvarlanmasını birbirine bağlayan şey, kütlenin dönme eksenine göre nasıl dağıldığıdır.</p>
     </header>
+    <section class="lesson-explanation" id="agirlik-kollari" data-after-concepts aria-labelledby="agirlik-kollari-baslik">
+      <h3 id="agirlik-kollari-baslik">Dönen tabla da hesaba katılırsa</h3>
+      <p>Birer kilogramlık iki ağırlık başlangıçta merkeze birer metre uzakta. Her iki denemeye de 1 rad/s ile başla. Uzaklığı yarıya indir, ardından tablanın eylemsizliğini ekle. Sağdaki çizimde altın renkli ağırlık bir saniyede yine aynı açıyı tarıyor mu?</p>
+      <svg viewBox="0 0 320 170" aria-hidden="true">
+        <defs>
+          <radialGradient id="disk-rengi"><stop stop-color="#295675"/><stop offset="1" stop-color="#14354d"/></radialGradient>
+          <g id="kol-olcegi">
+            <circle r="63" fill="url(#disk-rengi)" stroke="#40738c"/>
+            <circle r="55" fill="none" stroke="#85b1c4" stroke-width="4" stroke-dasharray="1 7.64"/>
+            <path d="M0 0V-54" stroke="#daeefa" stroke-dasharray="3 3"/>
+          </g>
+          <g id="kol-ucu"><circle r="6" fill="#ffbe69" stroke="#ffecbb"/><circle cx="-1" cy="-2" r="2" fill="#fff3d4"/></g>
+        </defs>
+        <g fill="#dff8fc" font-size="15" text-anchor="middle"><text x="81" y="23">Önce</text><text x="239" y="23">Sonra</text></g>
+        <g transform="translate(81 97)">
+          <use href="#kol-olcegi"/>
+          <path d="M0 -48A48 48 0 0 1 40.391 -25.935" fill="none" stroke="#ffbe69" stroke-width="3"/>
+          <g transform="rotate(57.296)">
+            <path d="M0 -48V48" stroke="#a1cbd9" stroke-width="3"/>
+            <use href="#kol-ucu" y="-48"/><circle cy="48" r="6" fill="#6be8dc"/>
+          </g>
+          <circle r="4" fill="#f4fafd"/>
+        </g>
+        <g transform="translate(239 97)">
+          <use href="#kol-olcegi"/>
+          <path id="kol-iz" fill="none" stroke="#ffbe69" stroke-width="3"/>
+          <g id="kol-donus">
+            <path id="kol-ray" stroke="#a1cbd9" stroke-width="3"/>
+            <use href="#kol-ucu" id="kol-altin"/><circle id="kol-mavi" r="6" fill="#6be8dc"/>
+          </g>
+          <circle r="4" fill="#f4fafd"/>
+        </g>
+      </svg>
+      <label for="kol-uzaklik">Son uzaklık <span id="kol-olcu"></span></label>
+      <input id="kol-uzaklik" type="range" min="50" max="100" step="5" value="100">
+      <label for="kol-tabla"><input id="kol-tabla" type="checkbox"> Tablanın katkısını ekle (2 kg·m²)</label>
+      <output id="kol-sonuc" for="kol-uzaklik kol-tabla"></output>
+      <p>Her çizimde altın renkli ağırlık en üstten yola çıkıyor. Yay, ayar sabitlendikten sonraki bir saniyelik hareketi gösteriyor. Tablayı eklediğinde deneyi baştan kurmuş oluyorsun.</p>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#yuvarlanma">Kaymadan yuvarlanma yarışı</a>
       <a href="#korunum">Açısal momentumun korunumu</a>
@@ -64,7 +112,7 @@
 
     <section id="yuvarlanma" class="lesson-lab" aria-labelledby="yuvarlanma-title">
       <h2 id="yuvarlanma-title">Eğik düzlemde kaymadan yuvarlanma yarışı</h2>
-      <p>Durgunluktan serbest bırakılan cisimler aynı yükseklikten iner; ancak şekil katsayısı c = I/(mR²) büyüdükçe potansiyel enerjinin daha büyük bir payı dönmeye gider. Kütle m ve yarıçap R sürgülerini oynatarak ivme ile varış süresinin değişip değişmediğini sınayın.</p>
+      <p>Dört cismi aynı yükseklikten bırak. Önce küreyle halkanın konumlarını karşılaştır. Sonra kütleyi değiştir. Varış süresine ve enerji çubuklarına aynı şey mi oluyor? Blok sürtünmesiz kayıyor, diğer üç cisim kaymadan yuvarlanıyor.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls" id="yuvarlanma-form">
           <div>
@@ -169,7 +217,7 @@
 
     <section id="korunum" class="lesson-lab" aria-labelledby="korunum-title">
       <h2 id="korunum-title">Dış tork sıfırken açısal momentumun korunumu</h2>
-      <p>Sürtünmesiz yataklar üzerinde dönen bir taburedeki gözlemci veya buz patencisi, elindeki ağırlıkları merkeze yaklaştırıp uzaklaştırarak eylemsizlik momentini I₁ değerinden I₂ değerine değiştirir. Merkeze yönelik çekme kuvveti dönme ekseninden geçtiği için dış tork sıfırdır; L sabit kalırken dönme kinetik enerjisinin neden değiştiğini inceleyin.</p>
+      <p>Patencinin başlangıç ve son eylemsizlik momentlerini doğrudan seç. Kollarını toplaması ile açmasını karşılaştırırken <strong>L</strong> ve enerji değerlerini izle. Bu deneye dışarıdan döndürücü bir etki uygulanmıyor.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls" id="korunum-form">
           <div>
@@ -228,7 +276,7 @@
 
     <section id="kenetlenme" class="lesson-lab" aria-labelledby="kenetlenme-title">
       <h2 id="kenetlenme-title">Eş eksenli iki diskin kenetlenmesi (açısal çarpışma)</h2>
-      <p>Aynı mil üzerinde serbestçe dönen üst disk (I₁, ω₁), alt diskin (I₂, ω₂) üzerine bırakılıyor. Yüzeyler arasındaki kinetik sürtünme bir iç tork çifti oluşturur (τ₁ = −τ₂): toplam açısal momentum korunurken bağıl kayma bitene kadar mekanik enerjinin bir bölümü ısıya dönüşür. Zıt yönlü dönüş için ω₂ değerini negatif seçin.</p>
+      <p>Aynı mil üzerindeki iki diski birbirine dokundur. Sürtünen yüzeyler ortak bir hıza ulaşana kadar birbirine zıt torklar uyguluyor. Üst diskin yönünü koruyup yalnız alt diskin dönüşünü ters çevir. Ne kadar enerji ısıya dönüşüyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls" id="kenetlenme-form">
           <div>
@@ -292,18 +340,18 @@
 
     <section class="lesson-explanation">
       <h2>Modeli okumak</h2>
-      <h3>Eylemsizlik momenti: kütle kadar eksene uzaklık da belirleyicidir</h3>
-      <p>Sabit bir eksen etrafında dönen katı cisimde her m<sub>i</sub> kütle parçacığı v<sub>i</sub> = ω r<sub>i</sub> süratiyle çember çizer. Toplam dönme kinetik enerjisi K<sub>dön</sub> = ½ (∑ m<sub>i</sub> r<sub>i</sub>²) ω² biçiminde yazıldığında parantez içindeki I = ∑ m<sub>i</sub> r<sub>i</sub>² (sürekli cisimlerde I = ∫ r² dm) büyüklüğü <strong>eylemsizlik momenti</strong> olarak ortaya çıkar. Eşit kütleli ve eşit dış yarıçaplı bir halka (I = mR²), silindir (I = ½mR²) ve kürede (I = ⅖mR²) kütlenin eksene yakınlığı farklı olduğu için açısal ivmeye karşı gösterilen direnç de farklıdır. Dönme ekseni kütle merkezinden d kadar paralel kaydırıldığında ise paralel eksen teoremi uyarınca I = I<sub>km</sub> + md² kadar büyür.</p>
-      <h3>Kaymadan yuvarlanma ve statik sürtünmenin rolü</h3>
-      <p>Tekerlek ya da küre eğik düzlemde kaymadan yuvarlanırken kütle merkezinin ötelemesi ile dönme birbirine v = ωR ve a = αR bağıntılarıyla kilitlenir. Kütle merkezi boyunca m g sin θ − f<sub>s</sub> = m a ve kütle merkezine göre f<sub>s</sub> R = I α = c m R² (a/R) denklemleri birlikte çözüldüğünde f<sub>s</sub> = c m a ve a = g sin θ / (1 + c) bulunur; kütle m ile yarıçap R her iki terimde de sadeleşir. Temas noktasının yüzeye göre anlık hızı v<sub>temas</sub> = v − ωR = 0 olduğundan statik sürtünme mekanik iş yapmaz; enerjiyi ısıya çevirmek yerine doğrusal hareketin bir bölümünü dönmeye yönlendirir. Eğim artıp gereken f<sub>s</sub> değeri μ<sub>s</sub> m g cos θ sınırını aştığında (tan θ &gt; ((1 + c)/c) μ<sub>s</sub>) cisim kaymaya başlar ve kinetik sürtünme mekanik enerjiyi azaltır.</p>
-      <h3>Açısal momentum korunurken kinetik enerji neden değişebilir?</h3>
-      <p>Net dış tork sıfır olduğunda dL/dt = Στ<sub>dış</sub> = 0 denklemi toplam açısal momentumun L = Iω sabit kaldığını söyler; ancak mekanik enerjinin K = L²/(2I) ifadesindeki I paydada yer alır. Dönen patenci kollarını içeri çekerken merkezcil ivmeyi aşacak radyal bir iç kuvvet uygular: bu kuvvet dönme ekseninden geçtiği için tork üretmez, fakat kütleler içeri doğru dr kadar yol aldığından pozitif iç mekanik iş yapar (W<sub>iç</sub> = K₂ − K₁ &gt; 0). Tersine, eş eksenli iki diskin kenetlenmesinde yüzeyler arasındaki sürtünme torkları eşit ve zıt yönlü olduğu için toplam L korunur; ancak bağıl kayma süresince sürtünme negatif iç iş yaparak ΔK = −½ (I₁I₂/(I₁ + I₂))(ω₁ − ω₂)² kadar mekanik enerjiyi ısıya dönüştürür. Genel üç boyutlu harekette açısal momentum L = <strong>I</strong>ω tensör bağıntısıyla tanımlanır; buradaki üç model de tek bir sabit asal eksen etrafındaki dönmeyle sınırlıdır.</p>
+      <h3>Yarışta temas noktası neden önemli?</h3>
+      <p>Sabit zeminde kaymadan yuvarlanan tekerleğin yere değen noktası o anda durur. Statik sürtünme dönmeyi sağlayan torku üretir, fakat temas noktasına güç aktarmaz. Gerekli sürtünme sağlanamazsa deneydeki süreler geçerli olmaz.</p>
+      <h3>İki farklı deneyde aynı harf</h3>
+      <p>Yarışın ayarındaki L, rampanın metre cinsinden uzunluğu. Patenci ve disk deneylerinde ise L, birimi kg·m²/s olan açısal momentum. Bir bağıntıyı kullanmadan önce birimleri oku.</p>
+      <h3>Disklerin ortak hızını bul</h3>
+      <p>Her diskin eylemsizlik momentini kendi işaretli açısal hızıyla çarp. Çarpımların toplamını iki eylemsizlik momentinin toplamına böl. Daha yavaş olan diskin eylemsizlik momenti yeterince büyükse son dönüş yönünü o belirleyebilir.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
-        <summary>İçi dolu kürenin hem kütlesini hem yarıçapını iki katına çıkarırsanız eğik düzlemdeki varış süresi nasıl değişir?</summary>
+        <summary>İçi dolu kürenin hem kütlesini hem yarıçapını iki katına çıkarırsan eğik düzlemdeki varış süresi nasıl değişir?</summary>
         <p>Eylemsizlik momenti I = (2/5)mR² sekiz katına çıkar; ancak hem tork denkleminde hem öteleme denkleminde m ve R sadeleştiği için a = g sin θ / (1 + 2/5) ivmesi ve t = √(2L/a) varış süresi hiç değişmez. Yalnız alt uçtaki toplam kinetik enerji m g L sin θ kütleyle orantılı olarak iki katına çıkar.</p>
       </details>
       <details class="lesson-question">
@@ -316,19 +364,22 @@
       </details>
       <details class="lesson-question">
         <summary>Zıt yönlerde dönen iki disk kenetlendiğinde ikisi birden durabilir mi? Durursa açısal momentum nereye gider?</summary>
-        <p>Evet: I₁ω₁ + I₂ω₂ = 0 olacak biçimde (örneğin I₁ = 2 kg·m², ω₁ = +6 rad/s ve I₂ = 3 kg·m², ω₂ = −4 rad/s) seçilirse ω<sub>son</sub> = 0 olur. Açısal momentum işaretli bir büyüklük olduğu için başlangıçtaki toplam da zaten sıfırdır; korunum bozulmaz, başlangıçtaki toplam kinetik enerjinin tamamı sürtünmeyle ısıya dönüşür.</p>
+        <p>Evet. I₁ω₁ + I₂ω₂ = 0 olacak biçimde (örneğin I₁ = 2 kg·m², ω₁ = +6 rad/s ve I₂ = 3 kg·m², ω₂ = −4 rad/s) seçilirse ω<sub>son</sub> = 0 olur. Açısal momentum işaretli bir büyüklük olduğu için başlangıçtaki toplam da zaten sıfırdır; korunum bozulmaz, başlangıçtaki toplam kinetik enerjinin tamamı sürtünmeyle ısıya dönüşür.</p>
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
-        <li><a href="tork-denge.html">Tork ve Denge</a> sayfasında kuvvet kolunu, kütle merkezini ve Στ = 0 statik denge sınırlarını incele.</li>
-        <li><a href="dairesel-hareket.html">Dairesel Hareket</a> sayfasında merkezcil ivmeyi ve dönen referans çerçevesini karşılaştır.</li>
-        <li><a href="is-enerji.html">İş ve Enerji</a> sayfasında mekanik enerjinin korunumu ile sürtünme işinin enerji bütçesine etkisini sına.</li>
+        <li><a href="tork-denge.html">Tork ve Denge</a></li>
+        <li><a href="dairesel-hareket.html">Dairesel Hareket</a></li>
+        <li><a href="is-enerji.html">İş ve Enerji</a></li>
         <li><a href="kepler-yasalari.html">Kepler Yasaları</a> sayfasında merkezî kütleçekim kuvveti altında açısal momentum korunumunun eşit alanlar yasasını nasıl doğurduğunu gör.</li>
         <li><a href="onsart.html#temel-fizik">Temel Fizik önşart dizisi</a> üzerinden tüm mekanik basamaklarını sırayla takip et.</li>
       </ul>
+    </section>
+
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion">OpenStax · University Physics Vol. 1, 11.1 Rolling Motion</a></li>
@@ -1665,10 +1716,7 @@
         drawSkaterCanvas();
         drawClutchCanvas();
       };
-      const ro = new ResizeObserver(redrawAll);
-      ro.observe(rollCanvas);
-      ro.observe(skateCanvas);
-      ro.observe(clutchCanvas);
+      window.AcelyaLessonLab.observeDrawing(redrawAll, rollCanvas, skateCanvas, clutchCanvas);
       new MutationObserver(redrawAll).observe(document.documentElement, {
         attributes: true,
         attributeFilter: ["data-theme"],
@@ -1677,6 +1725,34 @@
       refreshRolling();
       refreshSkater();
       refreshClutch();
+    })();
+  </script>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const radius = byId("kol-uzaklik");
+      const disk = byId("kol-tabla");
+      const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 3});
+      function draw() {
+        const r = radius.valueAsNumber / 100;
+        const i = disk.checked ? 2 : 0;
+        const initial = 2 + i;
+        const final = 2 * r * r + i;
+        const speed = initial / final;
+        const d = r * 48;
+        const end = [d * Math.sin(speed), -d * Math.cos(speed)];
+        byId("kol-iz").setAttribute("d", `M0 ${-d} A${d} ${d} 0 ${speed > Math.PI ? 1 : 0} 1 ${end.join(" ")}`);
+        byId("kol-donus").setAttribute("transform", `rotate(${speed * 180 / Math.PI})`);
+        byId("kol-ray").setAttribute("d", `M0 ${-d}V${d}`);
+        byId("kol-altin").setAttribute("y", -d);
+        byId("kol-mavi").setAttribute("cy", d);
+        byId("kol-olcu").textContent = radius.value + " cm";
+        byId("kol-sonuc").textContent = `İlk I = ${fmt(initial)} kg·m², son I = ${fmt(final)} kg·m². L = ${fmt(initial)} kg·m²/s sabit. Son açısal hız ${fmt(speed)} rad/s. ` +
+          (r === 1 ? "İki yay eşit." : disk.checked ? "Tablanın sabit katkısı hızdaki artışı sınırlıyor." : "Yalnız iki ağırlığın katkısı var. Hız, uzaklığın karesiyle ters orantılı.");
+      }
+      radius.addEventListener("input", draw);
+      disk.addEventListener("change", draw);
+      draw();
     })();
   </script>
 </body>

@@ -11,9 +11,19 @@
   <script src="shared/app.js"></script>
   <style>
     .kd-stock-note { font-size: .8rem; color: var(--text-muted); margin: 0 0 8px; }
-    body.app-page canvas.kd-diagram { display: block; width: 100%; height: auto; aspect-ratio: 1.85; border: 0; border-radius: 8px; background: var(--bg-card); }
+    body.app-page canvas.kd-diagram { display: block; min-height:250px; width: 100%; height: auto; aspect-ratio: 1.85; border: 0; border-radius: 8px; background: var(--bg-card); }
     @media (max-width: 760px) {
       body.app-page canvas.kd-diagram { aspect-ratio: 1.1; }
+    }
+  </style>
+  <style>
+    #orman-siniri svg { display:block; width:min(100%, 30rem); margin:1rem auto; border-radius:12px; text-anchor:start; }
+    #orman-siniri label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0 .5rem; }
+    #orman-siniri input { width:100%; min-height:44px; margin:0; touch-action:pan-y; }
+    #orman-siniri b { font-variant-numeric:tabular-nums; }
+    @media (prefers-reduced-motion:no-preference) {
+      #orman-yapraklar use { transition:transform .65s ease, fill .5s; }
+      #orman-gaz circle { transition:transform .6s ease-out, opacity .3s; }
     }
   </style>
 <script defer src="shared/visual/player.js"></script>
@@ -26,6 +36,36 @@
       <h1>Karbon Döngüsü: Rezervuar, Akı ve Kalma Süresi</h1>
       <p>Bir karbon atomunu izledin. Şimdi havada, okyanusta, karada ve fosil yakıtlarda ne kadar karbon bulunduğunu ve her yıl ne kadarının yer değiştirdiğini bir modelde dene. Atmosferde biriken karbondioksitin enerji dengesine etkisini <a href="iklim-ve-sera-etkisi.html">İklim ve Sera Etkisi</a> dersinde inceleyebilirsin.</p>
     </header>
+    <section class="field-study" data-after-concepts id="orman-siniri" aria-labelledby="orman-baslik">
+      <h3 id="orman-baslik">Yaprak düştü. Orman karbon kaybetti mi?</h3>
+      <p>Ağaçlarda 80 ton, toprakta ve yerdeki yapraklarda 20 ton karbon var. Önce yalnız yaprakları dök. Sonra ayrıştırıcıların solunumuyla havaya karbon ver. Hangi geçiş kesikli sınırı aşıyor?</p>
+      <svg viewBox="0 0 320 174" role="img" aria-label="Kesikli sınır ağaçlarla toprağı birlikte çevreliyor. Her sarı yaprak ve havaya yükselen her nokta bir ton karbonu temsil ediyor.">
+        <defs>
+          <linearGradient id="orman-gok" x2="0" y2="1"><stop stop-color="#182b46"/><stop offset="1" stop-color="#34605a"/></linearGradient>
+          <path id="orman-yaprak" d="M0 6 Q-11 0 0 -8 Q11 0 0 6 M0 7V-3" stroke="#112833" stroke-width=".8"/>
+        </defs>
+        <rect width="320" height="174" fill="url(#orman-gok)"/>
+        <circle cx="285" cy="34" r="16" fill="#fce5aa"/>
+        <path d="M0 114 Q64 74 160 114 T320 110 V174 H0Z" fill="#183c3d"/>
+        <path d="M12 122 H238 V163 H12Z" fill="#67412e"/>
+        <path d="M12 122 H238" stroke="#b6d980" stroke-width="3"/>
+        <g fill="#245554" stroke="#67baa0"><circle cx="61" cy="78" r="32"/><circle cx="116" cy="63" r="32"/><circle cx="177" cy="80" r="30"/></g>
+        <path d="M61 122 V81 L44 68 M61 96 L78 77 M116 122 V65 L100 53 M116 86 L138 64 M177 122 V82 L162 69 M177 96 L194 77" stroke="#e1ab82" fill="none" stroke-width="4"/>
+        <rect x="12" y="23" width="226" height="140" fill="none" stroke="#f3f4e9" stroke-width="1.4" stroke-dasharray="5 4" rx="4"/>
+        <g id="orman-yapraklar"></g>
+        <path d="M198 147 H267 Q282 147 282 132 V86 M274 94 L282 86 L290 94" stroke="#e2b873" fill="none" stroke-width="2"/>
+        <g id="orman-gaz" fill="#ffda89"></g>
+        <g fill="#fff" font-size="14"><text x="14" y="16">Orman</text><text x="264" y="68">Hava</text>
+          <text x="24" y="154" id="orman-toplam"></text>
+        </g>
+      </svg>
+      <label for="yaprak-karbon">Yaprakla yere inen karbon <b id="inmis-karbon"></b></label>
+      <input type="range" id="yaprak-karbon" min="0" max="8" value="0">
+      <label for="havaya-karbon">Yerden havaya giden karbon <b id="cikmis-karbon"></b></label>
+      <input type="range" id="havaya-karbon" min="0" max="4" value="0">
+      <output id="orman-sonuc" role="status"></output>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#rezervuar">Rezervuarlar ve bir yıllık adım</a>
       <a href="#kalma">Kalma süresi</a>
@@ -37,7 +77,7 @@
     <section id="rezervuar" class="lesson-lab" aria-labelledby="rezervuar-title">
       <h2 id="rezervuar-title">Rezervuarlar ve bir yıllık adım</h2>
       <p>Atmosfer (A), yüzey okyanusu (O), karadaki canlılar ve toprak (B) ile fosil yakıtlar (F) birer depo. Önce okyanusla kara, havadan aldıkları kadar karbonu geri versin. Fosil yakıt tüketimiyle havaya karbon eklediğinde hangi iki deponun miktarı değişir?</p>
-      <p class="kd-stock-note">Öğretim stokları (GtC): A₀ = 870, O₀ = 900, B₀ = 2 500, F₀ = 1 000.</p>
+      <p class="kd-stock-note">Bir yıla şu stoklarla başlıyoruz (GtC). A₀ = 870, O₀ = 900, B₀ = 2 500, F₀ = 1 000.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -60,12 +100,12 @@
         <div class="lesson-output">
           <dl class="lesson-metrics" aria-live="polite">
             <div><dt>Bir yılda ΔA (model)</dt><dd data-result>—</dd></div>
-            <div><dt>Kuram: E, alım kapalı</dt><dd data-result>—</dd></div>
+            <div><dt>Yıllık fosil salımı</dt><dd data-result>—</dd></div>
             <div><dt>Stoklar (yıl sonu)</dt><dd data-result>—</dd></div>
           </dl>
           <figure>
-            <canvas class="kd-diagram" id="rez-canvas" role="img" aria-label="Dört rezervuar kutusu ve aralarındaki karbon akıları; kutularda GtC stokları"></canvas>
-            <figcaption>Turuncu: atmosfer; mavi: yüzey okyanusu; yeşil: kara; gri: fosil dilimi. Ok kalınlığı E ile orantılıdır; f<sub>ao</sub> ve f<sub>ab</sub> çift yönlü gösterilir (varsayılanlarda net sıfır). Sayılar öğretim büyüklükleridir.</figcaption>
+            <canvas class="kd-diagram" id="rez-canvas" data-custom-drawing role="img" aria-label="Dört rezervuar kutusu ve aralarındaki karbon akıları; kutularda GtC stokları"></canvas>
+            <figcaption>İki yönlü geçişlerde birbirine zıt iki ok görürsün. Fosil deposundan atmosfere yalnız bir ok gider. Sıfırdan büyük bir salım seçip hangi iki kutunun değiştiğine bak.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -80,7 +120,7 @@
     </section>
 
     <section id="kalma" class="lesson-lab" aria-labelledby="kalma-title">
-      <h2 id="kalma-title">Kalma süresi (rezervuarda kalma)</h2>
+      <h2 id="kalma-title">Bir atomun ortalama kalma süresi</h2>
       <p>Bir depodaki ortalama kalma süresini (τ) bulmak için stoku, birim zamanda çıkan toplam miktara böl. Atmosfer için okyanusa ve karaya giden akıları toplaman gerekir.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
@@ -90,12 +130,12 @@
             <input type="range" name="A" id="kal-atm" min="400" max="1200" step="1" value="870">
           </div>
           <div>
-            <label for="kal-fao">f<sub>ao</sub> (çıkış payı)</label>
+            <label for="kal-fao">Okyanusa geçiş f<sub>ao</sub></label>
             <span data-setting="fao" data-unit="GtC/yıl" aria-hidden="true"></span>
             <input type="range" name="fao" id="kal-fao" min="10" max="200" step="1" value="80">
           </div>
           <div>
-            <label for="kal-fab">f<sub>ab</sub> (çıkış payı)</label>
+            <label for="kal-fab">Karaya geçiş f<sub>ab</sub></label>
             <span data-setting="fab" data-unit="GtC/yıl" aria-hidden="true"></span>
             <input type="range" name="fab" id="kal-fab" min="10" max="200" step="1" value="120">
           </div>
@@ -109,7 +149,7 @@
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>Turuncu: A = 870 GtC ve f<sub>ao</sub>+f<sub>ab</sub> = 200 GtC/yıl iken τ. Mor: aynı A, çıkış akısı iki katı (τ yarıya iner).</figcaption>
+            <figcaption>Soldaki nokta seçtiğin çıkış hızındaki ortalama süreyi gösteriyor. Sağdaki noktada aynı stok için çıkış iki katına çıktı.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -153,7 +193,7 @@
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>Turuncu: atmosfer stoku; mavi: okyanus; yeşil: kara. Yatay eksen yıl; başlangıç öğretim stoklarından doğrusal birikim.</figcaption>
+            <figcaption>Yıllar ilerledikçe depolardaki toplamları izle. En büyük stok her zaman en hızlı artan mı? Tablodaki değişimleri karşılaştır.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -164,12 +204,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">α sabit ve emisyon sabit varsayılır; geri bildirimler, okyanus asitlenmesi ve bölgesel farklar yoktur. Sayılar politika veya güncel emisyon raporu değildir.</p>
+      <p class="lesson-limit">Burada yalnızca üç alıcı depoyu izliyoruz. Onlara dışarıdan her yıl aynı miktarda karbon eklediğini varsay. Gerçekte salım da havada kalan pay da yıldan yıla değişebilir.</p>
     </section>
 
     <section class="workshop-response" id="kalma-suresi-atolyesi" data-lesson-workshop aria-labelledby="kalma-atolye-baslik">
       <h2 id="kalma-atolye-baslik">Atmosferde kalma süresi: 4 yıl mı, 40 yıl mı?</h2>
-      <p>Öğretim değerleri: atmosferde 870 GtC karbon; yıllık çıkış akısı (f<sub>ao</sub> + f<sub>ab</sub>) 200 GtC/yıl. Ortalama kalma süresi τ = A / çıkış hangi büyüklük sırasındadır?</p>
+      <p>Atmosferdeki 870 GtC’lik stoktan yılda 200 GtC çıkıyor. Stoku bu çıkış hızına bölersen hangi süreye daha yakın bir değer bulursun?</p>
       <form>
         <label for="atolye-tau">τ için en yakın tahmin</label>
         <select id="atolye-tau" name="tau" data-answer-label="Kalma süresi tahminin" required>
@@ -186,28 +226,26 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
-      <h3>Stok ve akı</h3>
-      <p>Rezervuarlardaki karbon kütlesi stoktur (GtC). Akılar (GtC/yıl) stokları birbirine bağlar. Fosil rezervuarından atmosfere giden emisyon, bu sayfada okuyucunun seçtiği E ile temsil edilir; geri kalanı model dışında bırakılır.</p>
-      <h3>Kalma süresi</h3>
-      <p>τ = stok / çıkış, o rezervuardaki karbonun ortalama ne kadar süre kaldığının basit ölçüsüdür. Çıkış akısı iki katına çıkarsa τ yarıya iner (stok sabitken).</p>
-      <h3>Havadaki kalım</h3>
-      <p>Aynı dönem için atmosferdeki net artışı toplam salıma böldüğünde α değerini bulursun. Burada α sabit, kalan miktar da kara ile okyanus arasında eşit dağılıyor.</p>
+      <h2>Üç hesabı birbirine bağla</h2>
+      <p>İlk deneyde kara ile okyanus, aldıkları karbonu geri veriyor. Fosil yakıtlardan salınan karbonun tamamı havada kalıyor. Son deneyde aynı durumu elde etmek için kalım oranını hangi değere getirmen gerekir?</p>
+      <details class="lesson-question"><summary>İki hesabı karşılaştır</summary>
+        <p>Yıllık salımı iki deneyde de 5 GtC, son deneyde süreyi bir yıl ve kalım oranını 1 seç. Atmosfer iki hesapta da 5 GtC kazanır. Şimdi kalım oranını 0,4 yap. Havada 2 GtC birikirken kalan 3 GtC kara ile okyanus arasında paylaşılır.</p>
+      </details>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>E = 0 ve dengeli değişim akılarında stoklar neden değişmez?</summary>
-        <p>Her çift yönlü akıda okyanus veya karadan atmosfere giden miktar, atmosferden gidenle eşleştirilir; net akı sıfırdır.</p>
+        <p>Okyanus ve kara havadan aldıkları kadarını geri veriyor. Başka bir kaynaktan giriş olmayınca değişim sıfır oluyor.</p>
       </details>
       <details class="lesson-question">
         <summary>α = 0,45, E = 10 GtC/yıl, T = 10 yıl için ΔA kaçtır?</summary>
-        <p>ΔA = 0,45 × 10 × 10 = 45 GtC (öğretim aritmetiği).</p>
+        <p>On yılda 100 GtC salındı. Bunun %45’i, yani 45 GtC havada birikti.</p>
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="iklim-ve-sera-etkisi.html">İklim ve Sera Etkisi</a></li>
@@ -215,10 +253,12 @@
         <li><a href="okyanus-ve-gelgitler.html">Okyanus ve Gelgitler</a></li>
         <li><a href="fotosentez-solunum.html">Fotosentez ve Solunum</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://en.wikipedia.org/wiki/Carbon_cycle">Wikipedia · Carbon cycle</a> — rezervuarlar, atmosfer–okyanus değişimi ve havadaki kalım kavramları (sayılar öğretim ölçeğinde).</li>
-        <li><a href="https://earthobservatory.nasa.gov/features/CarbonCycle">NASA Earth Observatory · Carbon Cycle</a> — küresel karbon akılarının öğretim diyagramı.</li>
+        <li><a href="https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/">NASA Earth Observatory · Carbon Cycle</a> — küresel karbon akılarının öğretim diyagramı.</li>
         <li><a href="https://science.nasa.gov/earth/earth-observatory/">NASA Science · Earth Observatory</a> — Dünya sistemi ve karbon döngüsü bağlamı.</li>
       </ul>
     </section>
@@ -369,10 +409,10 @@
       ctx.fillRect(0, 0, width, height);
 
       const boxes = [
-        { key: "A", label: "Atmosfer A", x: 0.12, y: 0.12, w: 0.32, h: 0.32, fill: "--accent-warm", stock: step.end.A },
-        { key: "O", label: "Yüzey okyanusu O", x: 0.56, y: 0.08, w: 0.32, h: 0.28, fill: "--accent", stock: step.end.O },
-        { key: "B", label: "Kara B", x: 0.56, y: 0.48, w: 0.32, h: 0.32, fill: "--accent-2", stock: step.end.B },
-        { key: "F", label: "Fosil F", x: 0.12, y: 0.56, w: 0.32, h: 0.28, fill: "--text-muted", stock: step.end.F },
+        { key: "A", label: "Atmosfer A", x: 0.03, y: 0.07, w: 0.37, h: 0.32, fill: "--accent-warm", stock: step.end.A },
+        { key: "O", label: "Yüzey okyanusu O", x: 0.6, y: 0.07, w: 0.37, h: 0.32, fill: "--accent", stock: step.end.O },
+        { key: "B", label: "Kara B", x: 0.6, y: 0.55, w: 0.37, h: 0.32, fill: "--accent-2", stock: step.end.B },
+        { key: "F", label: "Fosil F", x: 0.03, y: 0.55, w: 0.37, h: 0.32, fill: "--text-muted", stock: step.end.F },
       ];
 
       const px = (frac) => frac * width;
@@ -411,18 +451,23 @@
 
       const eWidth = 1.5 + Math.min(8, step.delta.A * 0.4);
       if (step.delta.A > 0) {
-        arrow(R.F.cx, R.F.y, R.A.cx, R.A.y + R.A.h, eWidth);
+        arrow(px(.06), R.F.y, px(.06), R.A.y + R.A.h, eWidth);
         ctx.fillStyle = color("--text-muted");
         ctx.font = "11px system-ui";
         ctx.textAlign = "center";
-        ctx.fillText(`E = ${fmt(step.delta.A, 1)} GtC/yıl`, (R.F.cx + R.A.cx) / 2, (R.F.y + R.A.y + R.A.h) / 2);
+        ctx.fillText(`E = ${fmt(step.delta.A, 1)} GtC/yıl`, px(.26), py(.47) + 4, px(.32));
       }
 
-      const fluxW = 1 + (step.fao + step.fab) / 80;
-      arrow(R.A.x + R.A.w, R.A.cy - 10, R.O.x, R.O.cy, fluxW * 0.8);
-      arrow(R.O.x, R.O.cy + 10, R.A.x + R.A.w, R.A.cy + 10, fluxW * 0.8);
-      arrow(R.A.x + R.A.w, R.A.cy + 28, R.B.x, R.B.cy - 8, fluxW * 0.8);
-      arrow(R.B.x, R.B.cy + 8, R.A.x + R.A.w, R.A.cy + 36, fluxW * 0.8);
+      if (step.fao > 0) {
+        const w = 1 + step.fao / 50;
+        arrow(px(.4), py(.19), px(.6), py(.19), w);
+        arrow(px(.6), py(.27), px(.4), py(.27), w);
+      }
+      if (step.fab > 0) {
+        const w = 1 + step.fab / 50;
+        arrow(px(.4), py(.32), px(.6), py(.61), w);
+        arrow(px(.6), py(.71), px(.4), py(.39), w);
+      }
 
       ctx.font = "12px system-ui";
       boxes.forEach((b) => {
@@ -436,9 +481,10 @@
         ctx.strokeRect(r.x, r.y, r.w, r.h);
         ctx.fillStyle = color("--text");
         ctx.textAlign = "center";
+        ctx.font = "12px system-ui";
         ctx.fillText(b.label, r.cx, r.y + 18, r.w - 8);
         ctx.font = "bold 13px system-ui";
-        ctx.fillText(`${fmt(b.stock, 1)} GtC`, r.cx, r.cy + 4);
+        ctx.fillText(`${fmt(b.stock, 1)} GtC`, r.cx, r.cy + 4, r.w - 8);
         ctx.font = "11px system-ui";
         ctx.fillStyle = color("--text-muted");
         const d = step.delta[b.key];
@@ -449,18 +495,15 @@
       ctx.fillStyle = color("--text-muted");
       ctx.textAlign = "left";
       ctx.font = "11px system-ui";
-      ctx.fillText(`fao = ${fmt(step.fao, 0)} · fab = ${fmt(step.fab, 0)} GtC/yıl (çift yönlü)`, 8, height - 8);
+      ctx.fillText(`fao = ${fmt(step.fao, 0)} · fab = ${fmt(step.fab, 0)} GtC/yıl (çift yönlü)`, 8, height - 8, width - 16);
     }
 
-    function refreshRez(inputs) {
-      const step = model.oneYearStep({ E: +inputs.E, fao: +inputs.fao, fab: +inputs.fab });
-      drawRezervuar(rezCanvas, step);
+    function refreshRez() {
+      const { E, fao, fab } = Object.fromEntries(new FormData(document.querySelector("#rezervuar form")));
+      drawRezervuar(rezCanvas, model.oneYearStep({ E: +E, fao: +fao, fab: +fab }));
     }
-
-    new ResizeObserver(() => {
-      const form = document.querySelector("#rezervuar form");
-      refreshRez(Object.fromEntries(new FormData(form)));
-    }).observe(rezCanvas);
+    window.AcelyaLessonLab.observeDrawing(refreshRez, rezCanvas);
+    new MutationObserver(refreshRez).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     mount({
       rezervuar(inputs) {
@@ -470,13 +513,8 @@
           readouts: [
             `${fmt(step.delta.A, 1)} GtC`,
             `${fmt(step.theoryDA, 1)} GtC`,
-            `A ${fmt(step.end.A, 0)}, O ${fmt(step.end.O, 0)}, B ${fmt(step.end.B, 0)}, F ${fmt(step.end.F, 0)} GtC`,
+            `A ${fmt(step.end.A, 1)}, O ${fmt(step.end.O, 1)}, B ${fmt(step.end.B, 1)}, F ${fmt(step.end.F, 1)} GtC`,
           ],
-          chart: {
-            labels: ["Baş", "Son"],
-            axis: "Atmosfer A (GtC)",
-            series: [{ values: [step.start.A0, step.end.A] }],
-          },
           rows: [
             ["Atmosfer A", `${fmt(step.start.A0)} GtC`, `${fmt(step.end.A)} GtC`, `${fmt(step.delta.A, 1)} GtC`],
             ["Okyanus O", `${fmt(step.start.O0)} GtC`, `${fmt(step.end.O)} GtC`, `${fmt(step.delta.O, 1)} GtC`],
@@ -505,7 +543,7 @@
             ],
           },
           rows: [
-            ["Varsayılan çıkış", `${fmt(r.outflow)} GtC/yıl`, `${fmt(r.tau, 2)} yıl`],
+            ["Seçili çıkış", `${fmt(r.outflow)} GtC/yıl`, `${fmt(r.tau, 2)} yıl`],
             ["Çıkış iki katı", `${fmt(2 * r.outflow)} GtC/yıl`, `${fmt(tauHalf, 2)} yıl`],
           ],
         };
@@ -539,11 +577,6 @@
       },
     });
 
-    document.querySelector("#rezervuar form").addEventListener("input", (ev) => {
-      const inputs = Object.fromEntries(new FormData(ev.currentTarget));
-      refreshRez(inputs);
-    });
-
     const workshop = document.getElementById("kalma-suresi-atolyesi");
     const refTau = model.residenceTime(model.STOCKS.A0, 80, 120).tau;
     window.AcelyaWorkshopResponse.mount(workshop, {
@@ -561,6 +594,39 @@
         ];
       },
     });
+  </script>
+  <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      const leaves = [[44,65],[78,75],[100,50],[138,62],[162,67],[194,75],[64,54],[117,40]];
+      const onTree = get("orman-yapraklar");
+      onTree.innerHTML = leaves.map(() => '<use href="#orman-yaprak"/>').join("");
+      const gas = get("orman-gaz");
+      gas.innerHTML = '<circle r="4"/>'.repeat(4);
+      const fall = get("yaprak-karbon"), release = get("havaya-karbon");
+      function balance() {
+        const a = Number(fall.value), b = Number(release.value);
+        for (const [input, label] of [[fall,"inmis-karbon"],[release,"cikmis-karbon"]]) {
+          get(label).textContent = input.value + " ton";
+          input.setAttribute("aria-valuetext", input.value + " ton");
+        }
+        leaves.forEach(([x,y], i) => {
+          const node = onTree.children[i];
+          node.style.transform = i < a ? `translate(${26+27*i}px,130px) rotate(65deg)` : `translate(${x}px,${y}px)`;
+          node.style.fill = i < a ? "#ffce65" : "#aff5b4";
+        });
+        Array.from(gas.children).forEach((dot,i) => {
+          dot.style.opacity = i < b ? 1 : 0;
+          dot.style.transform = i < b ? `translate(282px,${96+12*i}px)` : "translate(210px,147px)";
+        });
+        get("orman-toplam").textContent = "Ormanda " + (100-b) + " ton";
+        get("orman-sonuc").textContent = `Ağaçlarda ${80-a} ton, yerde ${20+a-b} ton, ormanda toplam ${100-b} ton karbon var. ` +
+          (b ? "Sınırın dışına çıkan " + b + " tonu da sayınca toplam yine 100 ton." :
+            a ? "Yaprakların yeri değişti. Bütün ormanı sayarken bu geçişi toplamdan çıkarma." : "Kesikli sınırın içinde başlangıçta 100 ton var.");
+      }
+      get("orman-siniri").addEventListener("input",balance);
+      balance();
+    })();
   </script>
 </body>
 </html>

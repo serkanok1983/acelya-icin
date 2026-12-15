@@ -35,6 +35,16 @@
       color: var(--text-muted);
     }
   </style>
+  <style>
+    #cizgi-cifti svg { display:block; width:min(100%, 32rem); margin:1rem auto; border-radius:12px; text-anchor:start; }
+    #cizgi-cifti label { display:flex; align-items:center; gap:.65rem; min-height:44px; }
+    #tayf-artis { display:block; width:100%; min-height:44px; margin:0; touch-action:pan-y; }
+    #sabit-fark { width:1.2rem; height:1.2rem; flex-shrink:0; }
+    #tayf-yuzde { margin-inline-start:auto; }
+    @media (prefers-reduced-motion:no-preference) {
+      #cizgi-cifti .iz { transition:transform .22s ease; }
+    }
+  </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -43,8 +53,44 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Kozmoloji ve Evrenin Genişlemesi: Kırmızıya Kayma ve Arka Plan</h1>
-      <p>Uzak gökadaların tayf çizgileri neden sabit bir nanometre farkıyla değil, aynı <code>(1 + z)</code> çarpanıyla kayar? Uzayın ölçek çarpanını tayf çizgilerinden, kozmik mikrodalga arka plan sıcaklığından ve gökada dönme eğrilerinden okuyun.</p>
+      <p>Bir gökadanın tayfındaki çizgiler birlikte kayarken dalga boyları arasındaki oranlar korunur. Bu desenle uzak gökadaların ışığını incele. Sonra bir gökadanın içinde gözlediğin harekete odaklan.</p>
     </header>
+    <section class="lesson-explanation" id="cizgi-cifti" data-after-concepts aria-labelledby="cizgi-baslik">
+      <h3 id="cizgi-baslik">İki çizgiyi aynı anda yakala</h3>
+      <p>Laboratuvarda 400 ve 600 nm’de iki çizgi ölçtün. Gökadadaki karşılıklarını kesikli işaretler gösteriyor. İlk çizgiyi hedefine getir. İkinci çizgi iki hesapta da hedefte kalıyor mu?</p>
+      <svg viewBox="0 0 320 166" role="img" aria-label="Dalga boyu soldan sağa büyüyor. Laboratuvar çizgileri üstte, hesapladığın yerler altta. Gözlenen değerler 480 ve 720 nanometre.">
+        <defs>
+          <linearGradient id="tayf-renk">
+            <stop stop-color="#8967d6"/><stop offset=".23" stop-color="#65aeff"/>
+            <stop offset=".42" stop-color="#62ecaf"/><stop offset=".58" stop-color="#ffe477"/>
+            <stop offset=".76" stop-color="#fc9261"/><stop offset="1" stop-color="#da5c67"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="166" fill="#0c192a"/>
+        <g fill="#f7faff" font-size="14">
+          <text x="16" y="20">Laboratuvar</text>
+          <text x="16" y="76">Hesabım</text>
+          <text x="16" y="154">Kesikli çizgi = gözlem</text>
+          <text x="302" y="154" text-anchor="end">nm</text>
+        </g>
+        <g fill="url(#tayf-renk)"><rect x="16" y="29" width="288" height="24" rx="3"/><rect x="16" y="85" width="288" height="24" rx="3"/></g>
+        <g stroke="#0c192a" stroke-width="4"><path d="M34 29V53 M178 29V53"/></g>
+        <g stroke="#fff" stroke-dasharray="3 3" stroke-width="2"><path d="M91.6 22V114 M264.4 22V114"/></g>
+        <g fill="#f6f7fc" font-size="13" text-anchor="middle">
+          <text x="34" y="131">400</text><text x="91.6" y="131">480</text>
+          <text x="178" y="131">600</text><text x="264.4" y="131">720</text>
+        </g>
+        <g stroke="#09121e" stroke-width="4">
+          <path id="iz-kisa" class="iz" d="M34 85V109"/>
+          <path id="iz-uzun" class="iz" d="M178 85V109"/>
+        </g>
+      </svg>
+      <label for="tayf-artis">İlk çizgideki artış <b id="tayf-yuzde"></b></label>
+      <input id="tayf-artis" type="range" min="0" max="25" value="5">
+      <label for="sabit-fark"><input id="sabit-fark" type="checkbox">İkisine de aynı nanometre farkını ekle</label>
+      <output id="cizgi-sonuc" role="status"></output>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#kirmiziya-kayma">Kırmızıya kayma ve Hubble–Lemaître</a>
       <a href="#arka-plan">Kozmik arka plan (CMB)</a>
@@ -55,7 +101,7 @@
 
     <section id="kirmiziya-kayma" class="lesson-lab" aria-labelledby="kirmiziya-kayma-title">
       <h2 id="kirmiziya-kayma-title">Tayf çizgilerinin kırmızıya kayması ve Hubble–Lemaître yasası</h2>
-      <p>Gökada uzaklığını ve Hubble sabitini seçin. Dört standart soğurma çizgisinin (Ca II K, Hβ, Na D ve Hα) her birinde dalga boyu farkı Δλ değişirken <code>Δλ / λ₀ = z</code> oranının nasıl sabit kaldığını karşılaştırın.</p>
+      <p>Gökada uzaklığını iki katına çıkar. Her çizginin kaç nanometre kaydığını ve bu kaymanın ilk dalga boyuna oranını tablodan oku.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -68,7 +114,7 @@
             <span data-setting="h0" data-unit="km/(s·Mpc)" aria-hidden="true"></span>
             <input type="range" name="h0" id="kayma-h0" min="65" max="75" step="0.1" value="70">
           </div>
-          <p class="control-note">Hubble gerilimi notu: Erken evren Planck CMB analizi H₀ ≈ 67,4 km/(s·Mpc), yerel Sefe değişenleri ve Tip Ia süpernova uzaklık merdiveni ise H₀ ≈ 73,0 km/(s·Mpc) verir; farkın kaynağı güncel bir araştırma konusudur.</p>
+          <p class="control-note">Hubble sabiti için 67,4 ve 73 değerlerini karşılaştır. İlki erken evrenin arka plan ışımasına dayanan bir modelden, ikincisi yakın evrende uzaklık ölçümlerinden gelen iki örnek tahmindir.</p>
           <button type="reset" class="app-btn-ghost">Başlangıç değerleri</button>
         </form>
         <div class="lesson-output">
@@ -95,12 +141,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Model sınırı: Doğrusal v = H₀d ve z ≈ v / c bağıntıları (c = 299 792,458 km/s) düşük kırmızıya kayma (z ≪ 1) yaklaşımıdır; büyük z değerlerinde genel görelilik ve uzay-zaman genişleme integrali kullanılır. Buna karşılık λ<sub>gözlenen</sub> = λ₀(1 + z) = λ₀ / a ilişkisi her kozmik z değerinde tamdır.</p>
+      <p class="lesson-limit">Küçük z değerlerinde uzaklığı yaklaşık olarak d ≈ cz/H₀ ile kestiriyoruz. Bu kestirimi erken evrene kadar götüremezsin. Dalga boyu oranı 1 + z ise büyük kaymalarda da geçerli.</p>
     </section>
 
     <section id="arka-plan" class="lesson-lab" aria-labelledby="arka-plan-title">
       <h2 id="arka-plan-title">Kozmik mikrodalga arka plan ışıması (CMB) ve ölçek çarpanı</h2>
-      <p>Bugün T₀ = 2,7255 K kara cisim tayfıyla ölçülen kozmik mikrodalga arka planını geçmiş bir kırmızıya kayma z dönemine sarın. Işınım enerji yoğunluğunun <code>(1 + z)⁴</code>, madde yoğunluğunun ise <code>(1 + z)³</code> ile nasıl farklı ölçeklendiğini inceleyin.</p>
+      <p>Önce bugünü, sonra evrenin bugünkü ölçeğinin yarısında olduğu dönemi seç. Sıcaklık iki katına çıktığında ışınım ile madde yoğunluklarının her biri bugünkü değerinin kaç katı oldu?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -141,12 +187,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Sabitler: Bugünkü CMB sıcaklığı T₀ = 2,7255 K (COBE/FIRAS), Wien sabiti b = 2,897771955 × 10⁶ nm·K. Etkileşimsiz serbest yayılım (son saçılma yüzeyi z ≈ 1090 sonrası) varsayılır; erken evrende nötrino katkıları ve yeniden iyonlaşma saçılmaları ayrıntı düzeyindedir.</p>
+      <p class="lesson-limit">Bugünkü sıcaklık T₀ = 2,7255 K. Dalga boyuna göre çizilen tayfın tepe noktasını bulmak için Wien sabitini (2,897771955 × 10⁶ nm·K) sıcaklığa böl.</p>
     </section>
 
     <section id="donme-egrisi" class="lesson-lab" aria-labelledby="donme-egrisi-title">
       <h2 id="donme-egrisi-title">Gökada dönme eğrileri — görünür disk ve karanlık madde halesi</h2>
-      <p>Sarmal bir gökadanın merkezinden dışa doğru gidildikçe yıldız ve gaz diskinin kütlesi doyuma ulaşır. Yalnız görünür maddenin verdiği Kepler düşüşü ile sözde-eşsıcaklıklı karanlık madde halesi eklendiğinde oluşan düz dönme eğrisini yan yana karşılaştırın.</p>
+      <p>Merkezden uzaklığı artır. Yalnızca görünür kütleyi hesaba kattığında dış bölgelerde hız ne oluyor? Sonra karanlık madde halesinin katkısını ekle ve iki eğriyi karşılaştır.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -170,7 +216,7 @@
           </dl>
           <figure>
             <canvas aria-hidden="true"></canvas>
-            <figcaption>Turkuaz eğri toplam yörünge hızını v<sub>toplam</sub>(r), mor kesikli eğri yalnız görünür şişkinlik ve diskin hızını v<sub>görünür</sub>(r) gösterir. Hale ölçeğini 0 yaptığınızda iki eğri çakışır.</figcaption>
+            <figcaption>Turkuaz eğri toplam yörünge hızını v<sub>toplam</sub>(r), mor kesikli eğri yalnız görünür şişkinlik ve diskin hızını v<sub>görünür</sub>(r) gösterir. Hale ölçeğini sıfıra getirdiğinde iki eğri çakışır.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Veri tablosu</summary>
@@ -181,12 +227,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Küresel eşdeğer merkezcil denge modeli: v(r) = √(G M(r) / r). Öğretim parametreleri: şişkinlik M<sub>b</sub> = 1,0 × 10¹⁰ M<sub>☉</sub> (a<sub>b</sub> = 0,7 kpc), üstel disk M<sub>d</sub> = 5,0 × 10¹⁰ M<sub>☉</sub> (R<sub>d</sub> = 3,0 kpc), hale M<sub>h0</sub> = 1,0 × 10¹⁰ M<sub>☉</sub>/kpc (r<sub>c</sub> = 4,0 kpc). Düz dönme eğrileri, kütleçekimsel mercekleme ve CMB anizotropileriyle birlikte karanlık madde varsayımının temel gözlemsel dayanaklarındandır; değiştirilmiş kütleçekimi önerileri de ayrıca araştırılmaktadır.</p>
+      <p class="lesson-limit">Modelde her yarıçapın içinde kalan kütleyi küresel dağılmış sayıyoruz. Parlak merkez 10 milyar, disk 50 milyar Güneş kütlesi taşıyor. Dış bölgelerde yüksek kalan hızlar görünmeyen bir kütle dağılımına işaret ediyor. Bu ölçüm tek başına o maddenin bileşimini vermez.</p>
     </section>
 
     <section class="workshop-response" id="tayf-kaymasi-atolyesi" data-lesson-workshop aria-labelledby="tayf-kaymasi-baslik">
       <h2 id="tayf-kaymasi-baslik">Aynı gökada tayfında Hα çizgisi ve o dönemin arka plan sıcaklığı ne olur?</h2>
-      <p>Uzak bir gökadanın tayfında, laboratuvar dalga boyu 400,0 nm olan bir referans çizgisi 440,0 nm değerinde gözleniyor (Δλ = +40,0 nm, yani z = 0,10). Aynı gökadanın tayfında durgun dalga boyu 656,28 nm olan hidrojen Hα çizgisi nerede gözlenir ve bu ışığın salındığı anda kozmik mikrodalga arka plan sıcaklığı (bugün T₀ = 2,7255 K) nasıldı?</p>
+      <p>Laboratuvarda 400 nm’de gördüğün çizgi gökadanın tayfında 440 nm’de. Kaymanın tamamını kozmik genişlemeye bağla. Hidrojenin Hα çizgisini nerede ararsın? Işık yola çıktığında sıcaklığı bugünkü 2,7255 K ile karşılaştır.</p>
       <form>
         <label for="atolye-cizgi">Aynı gökada tayfında 656,28 nm hidrojen Hα çizgisi nerede gözlenir?</label>
         <select id="atolye-cizgi" name="cizgi" data-answer-label="656,28 nm hidrojen çizgisinin gözlenen yeri" required>
@@ -218,14 +264,14 @@
     <section class="lesson-explanation">
       <h2>Modeli okumak</h2>
       <h3>Kozmik kırmızıya kayma ve ölçek çarpanı</h3>
-      <p>Işık uzak bir gökadadan bize ulaşana dek uzayın ölçek çarpanı <code>a(t)</code> değerinden bugünkü <code>a₀ = 1</code> değerine büyür. Her fotonun dalga boyu aynı <code>1 / a = 1 + z</code> oranında gerildiği için tayftaki bütün çizgiler eşit bir nanometre farkıyla değil, eşit <code>Δλ / λ₀ = z</code> kesriyle kayar. Yerel evrende (<code>z ≪ 1</code>) bu kayma Hubble–Lemaître bağıntısıyla <code>v = H₀d ≈ cz</code> olarak okunur.</p>
+      <p>Gökada ışık yaydığı sırada ölçek çarpanı a = 0,8 olsun. Bugünkü ölçeği 1 seçersen gözlediğin dalga boyu ilk değerin 1/0,8 = 1,25 katıdır. Bu oranı 400 nm’ye uygula. Animasyondaki hangi koşulu elde ettin?</p>
       <h3>Soğuyan arka plan ışıması ve enerji yoğunluğu</h3>
-      <p>Yaklaşık 380 000 yaşındaki evrende (<code>z ≈ 1090</code>, <code>T ≈ 2974 K</code>) elektronlarla protonlar nötr hidrojen oluşturduğunda fotonlar serbest kaldı. Evren genişledikçe birim eş-hareketli hacimdeki foton sayısı <code>(1 + z)³</code> ile seyrelirken her fotonun enerjisi <code>hc / λ</code> da ayrıca <code>(1 + z)</code> çarpanıyla azaldı. Bu nedenle ışınım enerji yoğunluğu <code>(1 + z)⁴</code>, durgun kütleli maddenin yoğunluğu ise <code>(1 + z)³</code> ile ölçeklenir; kara cisim tayfı biçimini koruyarak <code>T(z) = T₀(1 + z)</code> sıcaklığına soğur.</p>
+      <p>Evrenin yaşı yaklaşık 380.000 yıla ulaştığında serbest elektronların çoğu atomların yapısına katıldı. Işık daha seyrek saçılmaya başladı. Bugün ölçtüğümüz mikrodalga arka planı bu dönemin izini taşır. Genişleme sırasında aynı fotonlar daha büyük bir hacme dağıldı ve her biri enerji kaybetti.</p>
       <h3>Dönme eğrileri ve görünmeyen kütle</h3>
-      <p>Dairesel yörüngede <code>v² / r = G M(r) / r²</code> dengesi geçerlidir. Gökadanın parlak yıldız ve gaz diskinin dışında <code>M(r)</code> neredeyse sabit kalsaydı yörünge hızının <code>v ∝ 1 / √r</code> biçiminde düşmesi gerekirdi. Yirmi bir santimetre hidrojen ve optik çizgi ölçümlerinde hızın dış yarıçaplarda düz kalması, görünür diski saran geniş bir karanlık madde halesinin güçlü bir kanıtı sayılır.</p>
+      <p>Tayf çizgilerindeki kaymayı gökada boyunca ölçtüğünde dönüşü de görebilirsin. Dıştaki gazın 21 santimetrelik hidrojen çizgisi, parlak diskten daha uzaktaki yörünge hızlarına ilişkin bilgi verir.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Bir gökada tayfında Ca II K (393,37 nm) çizgisi 39,34 nm kaymışsa Hα (656,28 nm) çizgisi neden 39,34 nm kaymaz?</summary>
@@ -241,7 +287,7 @@
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="doppler-etkisi.html">Doppler Etkisi</a></li>
@@ -249,6 +295,8 @@
         <li><a href="yildiz-yasam-dongusu.html">Yıldız Yaşam Döngüsü</a></li>
         <li><a href="gorelilik-uzayzaman.html">Özel Görelilik: Uzay-Zaman Diyagramı</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/">NASA Science · Hubble Sabiti ve Hubble Gerilimi</a></li>
@@ -707,6 +755,29 @@
         }
       });
     }
+  </script>
+  <script>
+    (() => {
+      const element = id => document.getElementById(id);
+      function compareLines() {
+        const slider = element("tayf-artis");
+        const percent = Number(slider.value);
+        const add = element("sabit-fark").checked;
+        const short = 4 * percent, long = add ? short : 6 * percent;
+        slider.setAttribute("aria-valuetext", "yüzde " + percent);
+        element("tayf-yuzde").textContent = "%" + percent;
+        for (const [id, offset] of [["iz-kisa", short],["iz-uzun",long]]) {
+          element(id).style.transform = "translateX(" + (offset * .72) + "px)";
+        }
+        element("cizgi-sonuc").textContent = `İlk çizgi ${400+short} nm, ikincisi ${600+long} nm. ` +
+          (percent === 20 ? (add ? "İlk çizgi hedefte. İkincisi gözlemden 40 nm kısa kaldı. 80 nm, 600 nm’nin yaklaşık %13,3’ü." :
+            "İkisi de hedefte. İlkine 80 nm, ikincisine 120 nm eklendi. İkisi de %20 uzadı.") :
+            (add ? `İki çizgiye de ${short} nm ekledin. ` : `İki dalga boyunu da %${percent} artırdın. `) +
+            (percent < 20 ? "İlk çizgi hâlâ hedefin solunda." : "İlk çizgi hedefi geçti."));
+      }
+      element("cizgi-cifti").addEventListener("input",compareLines);
+      compareLines();
+    })();
   </script>
 </body>
 </html>

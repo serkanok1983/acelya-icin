@@ -280,7 +280,7 @@ if (process.argv.includes("--browser")) {
       await page.locator("#hiz button[type='reset']").click();
       await page.locator("#yasam button[type='reset']").click();
 
-      await page.locator('a[href="#gecis-derinligi-atolyesi"]').first().click();
+      await page.locator('.lesson-nav a[href="#gecis-derinligi-atolyesi"]').click();
 
       const trial = page.locator("#gecis-derinligi-atolyesi");
       const wForm = trial.locator("form");

@@ -466,7 +466,7 @@
     "İki eş kütle merkeze çekilirken geride eşit zaman aralıklarıyla iz bırakıyor. Sağdaki şeritlerde yarıçapı ve açısal hızı başlangıç değerleriyle karşılaştır.",
     [
       ["Kütleyi uzağa koy", "İki kütleyi merkeze bağlayan çubuklar aynı uzunlukta. Başlangıçta birim zamandaki dönüş açısını ölçü al. Şeritlerdeki kesikli çizgiler ilk değerleri gösteriyor."],
-      ["İçeri çek", "Merkezden art arda iki iz noktasına doğru birer çizgi çektiğini düşün. Aralarındaki açı büyüdükçe aynı sürede daha fazla dönüyorsun. Platforma dışarıdan tork uygulanmıyor."],
+      ["İçeri çek", "Sarı dilim son zaman aralığında taranan açıyı gösterir. Başlangıçtaki kesikli yarıçapla karşılaştır. Ağırlıkları merkeze doğru çekiyoruz. Dışarıdan tork uygulanmıyor."],
       [
         "Son turu izle",
         "Kütlelerin eksene uzaklığı yarıya inince eylemsizlik momenti dörtte bire düşer. Açısal momentum korunduğu için açısal hız dört katına çıkar. Bu hesapta platformun kendi eylemsizliğini ihmal ettik.",
@@ -495,6 +495,14 @@
           angle = tau * 0.8 * s / v;
         return [x + side * 117 * v * Math.cos(angle), y + side * 117 * v * Math.sin(angle)];
       };
+      // Eşit sürede taranan açıyı sabit yarıçaplı bir yayla karşılaştır.
+      const last = Math.max(0, t - 1 / 26);
+      const start = tau * .8 * last / (1 - reduction * last);
+      const ray = theta => [x + 123 * Math.cos(theta), y + 123 * Math.sin(theta)];
+      p.path([[x, y], ...seq(17).map(i => ray(mix(start, a, i / 16)))], null, 0, "#ffce622e");
+      p.dash(x, y, ...ray(start), sun);
+      p.arc(x, y, 123, start, a, sun, 4);
+      p.text(x, 366, "Son aralık   " + fmt((a - start) * 360 / tau, 1) + "°", 22, sun);
       for (const side of [-1, 1]) {
         const color = side > 0 ? sun : sea;
         p.trace((s) => position(s, side), 0, t, color + "80", 2, 100);
@@ -514,6 +522,7 @@
         p.box(410, Y + 24, 77 * ratio, 22, color);
         p.dash(487, Y + 13, 487, Y + 61, white);
       }
+      p.text(563, 345, "Açısal momentum  × 1", 22, sea);
     },
     {
       label: "Kütlelerin son yarıçapı",

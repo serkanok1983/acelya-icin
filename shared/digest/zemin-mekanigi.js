@@ -1,49 +1,59 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["zemin-mekanigi"] = {
-  moments: {
+  "moments": {
     "Yalnız üst yüz": {
-      at: 250,
-      question: "60. günde tabana yakın mavi alan neden yüzeydekinden daha geniş?",
-      description: "Alttaki taralı sınır su geçirmiyor. En uzun yol 4 m. Ek basınç tabanda daha yüksek kaldı. Tabakanın oturması yaklaşık 24,7 mm.",
+      "at": 250,
+      "question": "60. günde tabana yakın mavi alan neden yüzeydekinden daha geniş?",
+      "description": "Alttaki taralı sınır su geçirmiyor. En uzun yol 4 m. Ek basınç tabanda daha yüksek kaldı. Tabakanın oturması yaklaşık 24,7 mm."
     },
     "İki yüz": {
-      at: 250,
-      question: "Ek basınç neden ortada en yüksek? 60. gündeki oturmayı tek çıkışla hangi gün görebilirsin?",
-      description: "Ortadan iki yüze de 2 m var. 60. gündeki 49,1 mm oturmaya tek çıkışlı örnek dört kat sürede, 240. günde ulaşıyor.",
-    },
+      "at": 250,
+      "question": "Ek basınç neden ortada en yüksek? 60. gündeki oturmayı tek çıkışla hangi gün görebilirsin?",
+      "description": "Ortadan iki yüze de 2 m var. 60. gündeki 49,1 mm oturmaya tek çıkışlı örnek dört kat sürede, 240. günde ulaşıyor."
+    }
   },
-  predict: "Dört metrelik kilde en yakın çıkışa en uzak nokta nerede? Seçtiğin düzende oradan hangi yüze kaç metre yol var?",
-  transfer: {
-    prompt: "İki kil örneğinde de toplam gerilme 90 kPa. Gözenek suyu basıncı ilkinde 35 kPa, ikincisinde 15 kPa. Hangi örnekte taneler birbirine daha fazla yük aktarır?",
-    answer: "Toplam gerilmeden su basıncını çıkarınca ilk örnekte 55 kPa, ikincide 75 kPa kalır. İkinci örneğin tane iskeleti 20 kPa daha fazla gerilme taşır. Yalnızca dış yükü ölçseydik bu farkı göremezdik.",
+  "predict": "Dört metrelik kilde en yakın çıkışa en uzak nokta nerede? Seçtiğin düzende oradan hangi yüze kaç metre yol var?",
+  "transfer": {
+    "prompt": "Bir kil örneğine yük ekledikten sonra toplam gerilme 120 kPa’da sabit kaldı. Su basıncı önce 65 kPa, bir süre sonra 45 kPa ölçüldü. Yeni bir dış yük gelmediği hâlde oturmanın sürmesini iki ölçümle açıkla.",
+    "answer": "İlk anda tanelerin taşıdığı gerilme 120 − 65 = 55 kPa. Daha sonra 120 − 45 = 75 kPa. Su basıncı 20 kPa azalırken tanelere aktarılan pay 20 kPa büyüdü. Bu değişim tanelerin birbirine yaklaşmasını ve tabakanın incelmesini açıklıyor."
   },
   "slug": "zemin-mekanigi",
   "title": "Suyun ve Tanelerin Taşıdığı Yük",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 28,
-  "tagline": "Dört metrelik bir kil tabakasında suyun taşıdığı ek yükü izle. İkinci bir çıkış açınca 240 günlük oturmanın kaç günde gerçekleştiğini bul.",
+  "tagline": "Dört metrelik bir kil tabakasında suyun ve tanelerin taşıdığı yükü izle. İkinci bir çıkış açınca 240 gün süren oturmanın kaç günde gerçekleştiğini bul.",
   "hook": "Yan yana iki kil örneğine aynı yükü koydun. Biri 60 günde, diğeri 240 günde aynı miktarda oturdu. Kil aynı, kalınlık aynı. Yalnızca birinin altındaki tabakayı değiştirerek bu farkı nasıl açıklarsın?",
-  "bigIdea": "Doygun kile bir anda yük eklediğinde, ilk anda suyun üstlendiği ek yük zamanla tane iskeletine geçer. Çıkışa giden en uzun yolu kısaltınca bu aktarım hızlanır. Aynı kil ve aynı yük için modelin öngördüğü son oturma korunur.",
+  "bigIdea": "Gözenekleri suyla dolu bir kilde su hemen dışarı çıkamaz. Yeni yükü başlangıçta büyük ölçüde su karşılar. Su yavaş yavaş dışarı aktıkça ek basınç azalır, taneler daha çok yük taşır ve tabaka incelir. Bu sürece <strong>konsolidasyon</strong> denir.",
   "story": [
     "Bir süngeri suda sıkıp bıraktığında gözeneklerden çıkan suyu görürsün. Kilde gözenekler çok daha küçük, suyun aralarından geçişi çok daha yavaştır. Üste yeni bir yük geldiğinde suyun hepsi bir anda kaçamaz. Gözeneklerdeki basınç yükselir. Zamanla bu ek basınç azaldıkça taneler daha çok yük taşır ve birbirine yaklaşır.",
     "Bir yapının iki köşesine birer işaret koyup aynı sabit noktadan yüksekliklerini ölçtüğünü düşün. İki işaret de 8 mm alçaldıysa aralarındaki yükseklik farkı değişmez. Biri 2 mm, öteki 14 mm alçaldığında ortalama yine 8 mm. Bu kez aralarına 12 mm fark girdi. Oturmanın ortalaması, yapının nasıl eğildiğini tek başına söyleyemez."
   ],
   "core": [
     {
-      "heading": "Etkin gerilme",
-      "body": "Tabakaların birim hacim ağırlıklarını derinlikle çarpıp toplayınca düşey toplam gerilme bulunur. Su tablası altında hidrostatik basınç derinlikle artar. Etkin gerilme toplamdan boşluk suyu basıncı çıkarılarak hesaplanır.",
-      "formula": "σ′ = σ − u"
+      "heading": "Aynı yükün iki payı",
+      "body": "Bir metrekareye düşen bir kilonewtonluk kuvvet 1 kilopaskal (kPa) gerilme oluşturur. Toplam gerilmeden gözeneklerdeki su basıncını çıkarırsan taneler arasında aktarılan payı, yani <strong>etkin gerilmeyi</strong> bulursun. Örneğin toplam 90 kPa ve su basıncı 35 kPa ise tanelerin payı 55 kPa’dır.",
+      "more": "Derinlikten basınca",
+      "further": "Durgun yeraltı suyunun üst sınırına su tablası denir. Su tablası yüzeyden 2 m aşağıda olsun. Yüzeyden 6 m derindeki bir noktaya bakalım. Üstteki zeminin birim hacim ağırlığı 18 kN/m³, alttakinin 20 kN/m³ ise toplam gerilme 2 × 18 + 4 × 20 = 116 kPa. Suyun payı yalnızca su tablasının altındaki 4 metreden gelir. 4 × 9,81 = 39,24 kPa. Tanelerin payı 76,76 kPa.",
+      "formula": "σ′ = σ − u",
+      "formulaNote": "σ′ etkin gerilme, σ toplam gerilme, u atmosfere göre su basıncıdır. Bu modelde su tablasının üstündeki emme etkisini ihmal ediyoruz.",
+      "advancedFormula": true
     },
     {
-      "heading": "İkinci çıkış neden süreyi dörtte bire indiriyor?",
-      "body": "En yakın çıkışa en uzak nokta, tek yüz açıkken tabanda, iki yüz açıkken ortada kalır. Drenaj yolu böylece 4 m’den 2 m’ye iner. İki durumda aynı oranda oturma için boyutsuz sürenin aynı olması gerekir. Tabaka ve yük aynıysa karşılaştırman gereken sayılar 240/4² ile 60/2² olur. İkisi de 15. Aynı kil için bu sayıları aynı konsolidasyon katsayısıyla çarptığında aynı boyutsuz süreyi bulursun.",
-      "formula": "T<sub>v</sub> = c<sub>v</sub>t/H<sub>d</sub>²"
+      "heading": "En uzun yolu bul",
+      "body": "Kilin her noktasından en yakın açık yüze bir yol çiz. Bu yolların en uzununa drenaj yolu diyoruz. Bir yüz açıksa en uzakta taban kalır. İki yüz açıksa en uzun yol ortadan başlar. Aynı oranda oturma için gereken süre, aynı kilde bu uzunluğun karesiyle değişir.",
+      "more": "Aynı oturma oranını veren süreleri karşılaştır",
+      "further": "Boyutsuz zaman katsayısı Tᵥ aynıysa modelde nihai oturmanın aynı oranına ulaşılır. Bu kilin konsolidasyon katsayısı cᵥ = 0,02 m²/gün. H<sub>d</sub> drenaj yolu, t yüklemeden beri geçen süredir. 4 m ve 240 gün için 0,02 × 240 / 16 = 0,30. İkinci çıkışla 2 m ve 60 gün için de 0,30 bulursun.",
+      "formula": "T<sub>v</sub> = c<sub>v</sub> t / H<sub>d</sub>²",
+      "advancedFormula": true
     },
     {
-      "heading": "İdeal taşıma gücü",
-      "body": "Yüzeydeki şerit temel için kısa süreli doygun kil davranışını sabit drenajsız kayma dayanımıyla idealize ediyoruz. Uygulanan basınç birim boydaki yükün genişliğe bölümüdür. Göçme hesabı farklı oturma koşullarını kapsamaz.",
-      "formula": "q<sub>göçme</sub> = (π + 2)s<sub>u</sub>"
+      "heading": "Oturma ile göçmeyi ayır",
+      "body": "Bir temel, altındaki zemin kaymadan da zamanla alçalabilir. Bu alçalma oturmadır. Zeminin yükü taşıyamayıp kayması ise başka bir sorundur. Aynı kuvvet daha geniş bir alana yayılırsa birim alana düşen yük azalır.",
+      "more": "Şerit temelin sınırları",
+      "further": "Yüzeyde, çok uzun bir şerit temelin bir metresini düşün. Her metreye 150 kN kuvvet geliyorsa 1,5 m genişlikte ortalama basınç 150 / 1,5 = 100 kPa’dır. Doygun kilin kısa süreli ideal modelinde göçme basıncını drenajsız kayma dayanımı sᵤ belirler. Bu hesap arazi koşullarını veya oturmayı değerlendirmeye yetmez.",
+      "formula": "q<sub>göçme</sub> = (π + 2) s<sub>u</sub>",
+      "advancedFormula": true
     }
   ],
   "lab": {
@@ -53,8 +63,8 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
         "title": "İnceleme noktası suyun altında",
         "predict": "Su seviyesi yüzeye çıkarsa 6 m'deki etkin gerilme artar mı?",
         "do": "İnceleme noktasını 6 m derinlikte tut. Su tablasını 2 m derinlikten yüzeye getir. İki durumda da önce gözenek suyu basıncını oku, sonra toplam gerilmeden çıkararak etkin gerilmeyi kontrol et.",
-        "observe": "Etkin gerilme 76,76 kPa'dan 61,14 kPa'ya düşer. Toplam gerilme 116'dan 120 kPa'ya çıkar.",
-        "explain": "Doygun ağırlıktaki küçük artıştan daha büyük bir boşluk suyu basıncı artışı var."
+        "observe": "Etkin gerilme 76,76 kPa’dan 61,14 kPa düzeyine iner. Toplam gerilme ise 116 kPa’dan 120 kPa düzeyine çıkar.",
+        "explain": "Su basıncı 19,62 kPa artarken toplam gerilme yalnızca 4 kPa artıyor. Aradaki 15,62 kPa fark tanelerin taşıdığı paydan eksiliyor."
       },
       {
         "title": "Drenaj süresi",
@@ -67,7 +77,7 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
         "title": "Temelin alanı",
         "predict": "Yük sabitken temel genişliği ikiye katlanırsa hangi değer yarıya iner?",
         "do": "Metre başına yükü 150 kN/m’de tut. Temel genişliğini önce 1,5 m, sonra 3 m seç.",
-        "observe": "Uygulanan net basınç 100'den 50 kPa'ya iner. İdeal göçme basıncı değişmez.",
+        "observe": "Uygulanan basınç önce 100 kPa, sonra 50 kPa. İdeal göçme basıncı ise aynı kalır.",
         "explain": "Daha geniş alanda aynı kuvvet taşınır. Seçilen φᵤ = 0 modelinde göçme basıncı yalnız dayanımla belirlenir."
       }
     ]
@@ -87,14 +97,14 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
     }
   ],
   "worked": {
-    "title": "6 metrede gerilme bölüşümü",
-    "prompt": "Altı metre derinlikte taneler ne kadar yük taşıyor? Su tablası yüzeyden 2 m aşağıda. Üst tabakanın birim hacim ağırlığı 18 kN/m³, alttaki doygun tabakanınki 20 kN/m³. Önce bir metrekarelik tabana düşen toplam yükü, ardından suyun payını bul.",
+    "title": "Aynı miktarda oturmak kaç gün sürer?",
+    "prompt": "4 m’lik bir kil örneğinde yalnız üst yüz açık. 40 kPa’lık ek yükün ardından 240. günde yaklaşık 49 mm oturma ölçtün. Aynı kilde, aynı yük altında iki yüz de başlangıçtan açık olsaydı bu miktarı ne zaman görürdün?",
     "steps": [
-      "İlk 2 m su tablasının üstünde. Bir metrekarelik taban üzerinde 2 m³ zemin var. Ağırlığı 2 × 18 = 36 kN. Bu, tabanda 36 kPa gerilme oluşturur.",
-      "Alttaki 4 m doygun. Bu bölümün katkısı 4 × 20 = 80 kPa. Toplam 116 kPa. Doygun ağırlığa gözeneklerdeki su zaten dâhil.",
-      "Suyun basıncını hesaplarken yalnız su tablasının altındaki 4 m’yi kullan. u = 4 × 9,81 = 39,24 kPa. Tanelerin payını bulmak için bu değeri 116 kPa’dan çıkar."
+      "Yalnız üst yüz açıkken tabandaki suyun yolu 4 m. İki yüz açıksa en uzun yol tabakanın ortasından en yakın yüze 2 m.",
+      "Yeni yolu eski yola böl. 2 / 4 = 1/2. Aynı oranda oturma için gereken sürenin çarpanı bu sayının karesidir. (1/2)² = 1/4.",
+      "240 günü dörde bölünce 60 gün bulursun. Yük ve kil aynı olduğundan nihai oturma iki örnekte de 80 mm. Dolayısıyla aynı oran aynı milimetreye karşılık gelir."
     ],
-    "result": "6 m derinlikte toplam düşey gerilme 116 kPa’dır. İncelenen nokta su tablasının 4 m altında olduğundan gözenek suyu basıncı 39,24 kPa çıkar. Tanelerin iskeletine aktarılan etkin gerilme 76,76 kPa’dır. Bu iki katkıyı topladığında yeniden toplam gerilmeyi bulmalısın."
+    "result": "İki yüz açıkken 60. günde yaklaşık 49 mm oturma görürsün. Bu ölçüm henüz son oturma değildir. Su basıncının ne kadarı sönmüş, ek yükün ne kadarı tanelere geçmiş olabilir?"
   },
   "misconceptions": [
     {
@@ -140,46 +150,46 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
   },
   "quiz": [
     {
-      "question": "Su tablasının üzerinde bu modelde boşluk suyu basıncı nedir?",
+      "question": "Doygun kilin üzerindeki toplam gerilme 5 kPa artıyor. Aynı noktada su basıncı 12 kPa artarsa tanelerin taşıdığı pay nasıl değişir?",
       "options": [
-        "0 kPa",
-        "20 kPa",
-        "Derinlik × 9,81"
+        "7 kPa azalır.",
+        "17 kPa artar.",
+        "5 kPa artar."
       ],
       "answer": 0,
-      "explanation": "Üst bölgedeki kapiler emme öğretim modelinin dışında."
+      "explanation": "Değişimleri de birbirinden çıkarabilirsin. 5 − 12 = −7 kPa. Su basıncı toplam gerilmeden daha hızlı arttı."
     },
     {
-      "question": "Aynı konsolidasyon derecesi için drenaj yolu ikilenirse süre ne olur?",
+      "question": "Aynı kilde en uzun drenaj yolu 3 m iken belirli bir oturma oranına 90 günde ulaşılıyor. Bu yol 1 m olursa aynı orana kaç günde ulaşılır?",
       "options": [
-        "Yarıya iner",
-        "Dört katına çıkar",
-        "Sabit kalır"
+        "30 günde",
+        "10 günde",
+        "90 günde"
       ],
       "answer": 1,
-      "explanation": "Süre drenaj yolu uzunluğunun karesiyle orantılı."
+      "explanation": "Yol üçte bire inince süre (1/3)² = 1/9 katına düşer. 90 / 9 = 10 gün."
     },
     {
-      "question": "150 kN/m yük 3 m genişliğe yayılırsa net basınç nedir?",
+      "question": "Bir şerit temelin her metresi 180 kN yük taşıyor. Genişliği 1,5 m’den 3 m’ye çıkardın. Bu bilgilerle hangi sonuca ulaşabilirsin?",
       "options": [
-        "450 kPa",
-        "150 kPa",
-        "50 kPa"
+        "Oturma tamamen durur.",
+        "Kilin kayma dayanımı ikiye katlanır.",
+        "Ortalama basınç 120 kPa’dan 60 kPa düzeyine iner."
       ],
       "answer": 2,
-      "explanation": "Metre başına yükü genişliğe böl. Bir kN/m², bir kPa eder."
+      "explanation": "Bir metrelik bölümde alan 1,5 m²’den 3 m²’ye çıkar. 180 / 3 = 60 kPa olur. Sağlamlık ve oturma için ayrıca zeminin özelliklerini bilmelisin."
     }
   ],
   "next": [
     {
       "href": "mukavemet.html",
       "title": "Mukavemet: Gerilme, Sehim ve Burkulma",
-      "why": "Gerilme ve şekil değiştirmeyi elde ettiğiniz kuvvetlerle ilişkilendirin."
+      "why": "Gerilmeyi ve şekil değiştirmeyi bir kiriş üzerinde karşılaştır."
     },
     {
       "href": "depremler-ve-sismik-dalgalar.html",
       "title": "Depremler ve Sismik Dalgalar: P ve S, Merkez Üssü, Büyüklük ve Gutenberg–Richter",
-      "why": "Dalgaların yayılımını ve yer etkilerini başka bir modelle inceleyin."
+      "why": "Dalgaların yayılma hızından yerin iç yapısına ilişkin ne öğrenebileceğini araştır."
     }
   ],
   "sources": [
@@ -194,5 +204,12 @@ window.ACELYA_DIGEST["zemin-mekanigi"] = {
       "note": "Yerinde toplam ve etkin gerilmeler, bölüm 11."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Aynı kil yük altında neden bazen daha çabuk oturur?",
+    "intro": "İki örneğin kalınlığı da dört metre. İkisinin de gözenekleri suyla dolu. Üstlerine bir anda aynı yükü koydun. İlkinde su yalnız üstten çıkabiliyor, ikincisinde alttan da çıkabiliyor. Hangi örnek daha erken sıkışır?",
+    "lens": "Mavi bölgeyi yukarıdan aşağıya izle. Yükleme yüzünden oluşan fazladan su basıncı en son nerede azalıyor? İkinci çıkışı açınca bu yer değişiyor mu?",
+    "takeaway": "Alttan da su çıkınca en uzun yol yarıya indi. Bu yüzden tek yüzle 240 günde gördüğün oturmaya iki yüzle 60 günde ulaştın. Aynı kil ve aynı ek yük için iki düzenin sonunda yaklaşacağı oturma ise aynı.",
+    "practice": "Kilde geçen zamanı değiştir, ek yükü paylaştır"
+  }
 };

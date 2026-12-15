@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 2).flat()];
+const lessons = [...pilots, ...groups.slice(0, 3).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -222,6 +222,93 @@ const clicks = async (page, slug) => {
       assert.match(await text("#saat-sonucu"), /18\.00/);
       assert.match(await text("#saat-sonucu"), /ikisi de/);
       break;
+    case "donme-dinamigi-ve-acisal-momentum":
+      await range("#kol-uzaklik", 50);
+      assert.match(await text("#kol-sonuc"), /4 rad\/s/);
+      await el("#kol-tabla").check();
+      assert.match(await text("#kol-sonuc"), /1,6 rad\/s/);
+      break;
+    case "kirinim-ve-cozunurluk":
+      await range("#ayna-capi", 20);
+      assert.match(await text("#ayna-sonuc"), /6,92″.*ayırt edilir/);
+      await range("#ayna-capi", 10);
+      assert.match(await text("#ayna-sonuc"), /13,84″.*ayırt edilemez/);
+      assert.deepEqual(await page.evaluate(() => {
+        const m = window.LessonModel;
+        return [m.rayleighCriterion(200, 400, 30).peakIntensity(0) < 0.001,
+          m.abbeMicroscope(1.3, 550, 350).pairProfile(0) < m.abbeMicroscope(.65, 550, 350).pairProfile(0)];
+      }), [true, true]);
+      break;
+    case "elektromanyetik-induksiyon":
+      await range("#gecis-suresi", 75);
+      assert.match(await text("#darbe-sonuc"), /−0,20 A.*15 mC/);
+      await el("#darbe-cikis").check();
+      assert.match(await text("#darbe-sonuc"), /\+0,20 A.*15 mC/);
+      break;
+    case "karbon-dongusu-ve-rezervuarlar":
+      await range("#yaprak-karbon", 6);
+      await range("#havaya-karbon", 2);
+      assert.match(await text("#orman-sonuc"), /74 ton.*24 ton.*98 ton/);
+      break;
+    case "kozmoloji-ve-evrenin-genislemesi":
+      await range("#tayf-artis", 20);
+      assert.match(await text("#cizgi-sonuc"), /480 nm.*720 nm/);
+      await el("#sabit-fark").check();
+      assert.match(await text("#cizgi-sonuc"), /480 nm.*680 nm/);
+      break;
+    case "otegezegenler-ve-yasanabilir-bolge":
+      await el("#buyuk-yildiz").check();
+      assert.match(await text("#golge-sonuc"), /%0,25.*%99,75/);
+      await el("#buyuk-gezegen").check();
+      assert.match(await text("#golge-sonuc"), /%1\b.*%99/);
+      await range("#gecis-rstar", .1);
+      await range("#gecis-rplanet", 15);
+      assert.equal(await el("#gecis [data-result]").first().textContent(), "% 100");
+      break;
+    case "faz-diyagramlari-ve-hal-degisimleri":
+      await range("#buz-sure", 40);
+      assert.match(await text("#buz-sonuc"), /20 kJ.*59,96 g.*0 °C/);
+      await el("#buz-guclu").check();
+      assert.match(await text("#buz-sonuc"), /40 kJ.*100 g.*15,88 °C/);
+      break;
+    case "kromatografi-ve-ayirma-yontemleri":
+      await range("#pik-fark", 1.5);
+      await range("#pik-genislik", 1);
+      assert.match(await text("#pik-sonuc"), /1,50/);
+      await range("#pik-genislik", 2);
+      assert.match(await text("#pik-sonuc"), /0,75/);
+      break;
+    case "zemin-mekanigi":
+      await range("#yuk-gun", 60);
+      assert.match(await text("#yuk-sonuc"), /24,7 mm/);
+      await el("#yuk-alt").check();
+      assert.match(await text("#yuk-sonuc"), /49,1 mm/);
+      await range("#yuk-gun", 0);
+      assert.match(await text("#yuk-sonuc"), /0 mm/);
+      break;
+    case "isi-transferi":
+      assert.match(await text("#duvar-okuma"), /15 °C.*5 W\/m²/);
+      await el("#cevir-duvar").check();
+      assert.match(await text("#duvar-okuma"), /25 °C.*5 W\/m²/);
+      await range("#olcum-yeri", 75);
+      assert.match(await text("#duvar-okuma"), /17,5 °C.*25 °C/);
+      break;
+    case "yapi-fizigi":
+      await range("#cam-adet", 4);
+      assert.match(await text("#cam-sonuc"), /112 W.*112 W.*224 W.*eşit/);
+      assert.equal(await el('#cam-kareler use[href="#cam-kare"]').count(), 4);
+      await el("#cam-adet").press("ArrowRight");
+      assert.match(await text("#cam-sonuc"), /140 W.*105 W.*245 W/);
+      break;
+    case "kent-planlama":
+      assert.match(await text("#kapi-sonuc"), /600 kişi.*17 dakika/);
+      await el("#gecit-acik").check();
+      assert.match(await text("#kapi-sonuc"), /1000 kişi.*5 dakika/);
+      await range("#kapanis", 10);
+      assert.match(await text("#kapi-sonuc"), /400 kişi.*%40/);
+      await range("#kapanis", 11);
+      assert.match(await text("#kapi-sonuc"), /1000 kişi.*%100/);
+      break;
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -321,7 +408,7 @@ try {
         assert.equal(spoken[2][0], "tr-TR");
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         await clicks(page, slug);
-        if (groups[1].includes(slug)) {
+        if (groups[1].includes(slug) || groups[2].includes(slug)) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];
