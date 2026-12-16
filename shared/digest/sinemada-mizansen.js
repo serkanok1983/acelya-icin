@@ -3,91 +3,96 @@ window.ACELYA_DIGEST["sinemada-mizansen"] = {
   "slug": "sinemada-mizansen",
   "predict": "Oyuncu yerinde kalırken dikkatin ilk olarak hangi ayrıntıya yönelecek?",
   "transfer": {
-    "prompt": "Bir aile sofrasında bir kişi ayakta servis yapıyor, diğerleri oturuyor. Aynı geniş planda servis işini sırayla herkese dağıtırsan sahnenin anlamı nasıl değişebilir?",
-    "answer": "İlk düzende bir kişinin sürekli ayakta kalması sofradaki görev ayrımını görünür kılar. İkinci düzende herkesin yer değiştirmesi paylaşma duygusunu güçlendirebilir. Kameraya dokunmadan kişiler arasındaki ilişkiyi hareketle yeniden kurarsın."
+    "prompt": "Bir lokantada masanın başındaki sandalyeyi boş bırak. İçeriye kimse girmeden, bir çekimde o kişiyi beklediklerini, diğerinde yemeğe onsuz başladıklarını düşündürmek istiyorsun. İki ayrı sahne düzeni yaz.",
+    "answer": "İlkinde boş sandalyenin önüne temiz bir tabak koyar, oturanların bakışını girişe çeviririm. İkincisinde tabakları yarı dolu bırakır, sandalyenin üstüne paltoları yığarım. Aynı sandalye birinde beklenen kişiye, ötekinde eşyaya yer açar. Kimin gelmediğini söylemek için bir ayrıntı daha gerekir."
   },
   "title": "Sinemada Mizansen",
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Özgün bir mekân taslağında kadrajı, ışığı, renkleri, dekoru, kostümü ve oyuncunun konumunu değiştirerek dikkatin nasıl yöneldiğini izle.",
+  "tagline": "Işığı yüz ile kapı eşiği arasında gezdir. Oyuncuyu iki adım yürüt, sonra kadrajı daralt. Bir odada seyircinin dikkatini nasıl yönlendirirsin?",
   "hook": "Bir odada bir oyuncu, kapalı bir kapı ve aralarında geniş bir boşluk var. Işık yüze düştüğünde kim bekliyor diye sorabilirsin. Aynı ışık kapıya çevrildiğinde sahnede ne olmasını beklersin?",
-  "bigIdea": "Mizansen, mekânı, oyuncunun duruşunu, ışığı ve kostümü bir araya getirerek dikkati yönlendirir. Işığın nerede toplandığını tarif edebilirsin. Bunun sahneye nasıl bir anlam kattığını ise gördüğün ayrıntılara dayanarak yorumlarsın.",
+  "bigIdea": "<strong>Mizansen</strong> kameranın önündeki düzeni kurma işidir. Bir kapının yerini, oyuncunun duruşunu, kostümünü ve ışığın yönünü birlikte düşün. <strong>Kadraj</strong> bu düzenin seyirciye göstereceğin bölümünü seçer. Birini sabit tutup ötekini değiştirdiğinde her seçimin etkisini daha iyi görebilirsin.",
   "story": [
-    "Dekor, kostüm, ışık ve oyuncu yerleşimi çekimden önce ve çekim sırasında düzenlenebilir. Kadrajın ölçeği ve bakış konumu bunların ne kadarını seçtiğimizi belirler. Aynı setten çekilen geniş, orta ve yakın planlar, seyirciye mekân hakkında farklı bilgi payları verir.",
-    "Işık yönü ve karşıtlık bir yüzeyi başka yüzeylerden ayırabilir. Renk ilişkisi, koyu-açık derecesi veya tekrar edilen bir nesnenin yeriyle birlikte çalışır. Bu örnekteki düz renkli şema dikkatin dağılımını tartıştırır. Mercek, pozlama veya gerçek cilt tonunun fiziksel simülasyonu değildir.",
-    "Bloklamada oyuncu yalnız bir noktada durmaz. Bakışı, gövde yönü, giriş ve çıkışları sahneye biçim verir. Kapıya yürüyen oyuncunun sağda sona ermesi öteki kenarda yeni bir boşluk yaratabilir. Karşılaştırmada, dikkati bir nesneye taşıyan en az iki işareti göster."
+    "Oyuncunun ilk provada kapıya sırtını dönmesini iste. Kapı kadrajın sağında, oyuncu solda. Seyirci ikisini de görüyor. Kapıdaki ışığı bir anlığına kes. İsimsiz bir gölge geçtiğini ilk kim fark edebilir? Oyuncunun henüz dönmemesi bekleyişini nasıl etkiler?",
+    "İkinci prova için ışığı eski hâline getir. Bir bavulu kapının hemen önüne bırak. Bu kez oyuncu kapıya dönsün. Az önce geçip giden gölgeyi aradığın yerde şimdi kalıcı bir nesne var. Bavula hiç dokunmadan gidecek gibi görünen biri nasıl durur?",
+    "Son provada aynı anı bir kez odanın köşesinden, bir kez de bavulun üstünden izle. İkinci açıda kolu indiren eli daha yakından görürken kapının ardını kaybedebilirsin. İki görüntüden hangisinde oyuncunun kararını, hangisinde önündeki yolu izlemek istedin?"
   ],
   "core": [
     {
-      "heading": "Geniş kadraj",
-      "body": "Kişi, kapı ve zemin bir arada görünür. Seyirci bir sonraki hareketin izleyeceği mesafeyi öngörebilir. Geniş ölçek konum ilişkisini öne çıkarır. Kişiye ait küçük bir ifade geri çekilirken çevrenin işe katılması daha görünür olur."
+      "heading": "Bir odayı üç işaretle çiz",
+      "body": "Bir kâğıda oyuncunun durduğu noktayı, kapıyı ve oyuncunun baktığı yönü çiz. Şimdi kişiyi kapıya iki adım yaklaştır. Aradaki boşluk daralırken geride kalan alan genişliyor. Oyuncunun nerede durup nasıl hareket edeceğini düzenlemeye <strong>bloklama</strong> denir."
     },
     {
-      "heading": "Yakın kadraj",
-      "body": "Oyuncu büyür, çevre daralır. Yaklaşmada kapıya göre mesafeyi tahmin etmek daha zor olur. Yakın plan bir tepki veya jesti öne çıkarabilir. Önceki geniş planla bağlantısı kurulduğunda tek başına görünmeyen kapı akılda kalabilir."
+      "heading": "Aynı yerde iki ışık",
+      "body": "Yüz aydınlıktayken küçük bir tereddüdü okumaya çalışabilirsin. Eşik parladığında içeriden birinin çıkmasını bekleyebilirsin. İki çekimde de oyuncu yerinde duruyor. Dikkatini başka yere taşıyan bir işaret, aydınlık alanın çevresiyle kurduğu karşıtlık.",
+      "more": "Eşiğe bakmak zorunda mıyız?",
+      "further": "Oyuncunun bakışını izleyen biri ilk çekimde de kapıya yönelebilir. Dikkati yönlendiren ipuçlarını görmek için görüntüye bakarız. Farklı seyircilerin ilk nereye baktığını öğrenmek için onların gözlemlerine de ihtiyacımız var."
     },
     {
-      "heading": "Yan ışık ve gölge",
-      "body": "Işıklı ve koyu bölgeler kadraj içinde ayrı alanlar oluşturur. Kapının çizgisi ve oyuncunun görünürlüğü aynı ölçüde etkilenmez. Yönlü ışık konturu belirginleştirir veya bir bölgeyi gizleyebilir. Seyirci duruşa veya saklı kalan yüz bilgisine daha çok dikkat edebilir."
+      "heading": "Çerçeve daraldığında",
+      "body": "Geniş planda oyuncunun yüzü küçük, eşiğe kadar uzanan döşeme görünür. Yüzün çevresindeki alanı kırpıp büyüttüğünde kaşın çizgisini seçmek kolaylaşır. Aynı anda eşiği kaybedebilirsin. Bu denemede oyuncu da kamera da yerinde kaldı.",
+      "more": "Kamerayı yaklaştırsak?",
+      "further": "Kırpmada aynı görüntünün bir parçasını büyütüyoruz. Kamerayı gerçekten taşıdığımızda ise bakış noktası değişir. Öndeki yüzün arkadaki kapıya göre ne kadar büyük göründüğü de değişebilir."
     },
     {
-      "heading": "Renk ilişkisi",
-      "body": "Oyuncu çevredeki soğuk tonlara karşı daha görünür olur. Kapı ve duvar arasındaki ayrım ise azalır. Renk, nesneleri gruplama ve dikkati ayırma aracı olabilir. Bir önceki sahnede kullanılan sıcak tonlarla ilişki kurarsan tekrarın işlevi de değişir."
+      "heading": "Kostüm kime benzesin?",
+      "body": "Turuncu bir paltoyu önce mavi duvar, sonra aynı turuncuya yakın bir kapı önünde düşün. Rengin çevresinden ne kadar ayrıldığı değişti. Şimdi kapıya aynı renkte ikinci bir palto as. Bu kez tekrar eden renk iki nesne arasında nasıl bir bağ düşündürüyor?"
     },
     {
-      "heading": "Set ve dekor",
-      "body": "Kapı artık bir geçit kadar bir görsel engel gibi çalışır. Ön taraf ile kapının arkası arasında belirgin bir bilgi farkı kalır. Dekor, kimin hangi yere erişebildiğini gösterebilir. Kapı, ışık ve mekânın boyutu bir kişinin hareket olanaklarını etkiler."
+      "heading": "Görmediğin alanı sahneye kat",
+      "body": "Yakın planda oyuncu sağa bakarken bir kilit sesi duyduk. Önceden odanın tamamını gördüysek sesin nereden geldiğini tahmin edebiliriz. Yalnızca yüzle başladıysak sesin kaynağını bulmak için yeni bir ipucu ararız. <strong>Kadraj dışı</strong> böylece hikâyenin parçası olabilir."
     }
   ],
   "lab": {
+    "intro": "<a href=\"#atolye\">Yedi sahne düzeninden</a> önce geniş kadrajı seç. Denemeler boyunca kapıyı yeniden bulmak için hangi ayrıntıya başvurduğunu düşün.",
     "experiments": [
       {
         "title": "Geniş kadraj",
-        "predict": "Kapı ve oyuncu aynı geniş planda görünürse oyuncunun bir sonraki hareketi hakkında hangi uzaklığı tahmin edebilirsin?",
-        "do": "Atölyede ‘Geniş kadraj’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Kişi, kapı ve zemin bir arada görünür. Seyirci bir sonraki hareketin izleyeceği mesafeyi öngörebilir.",
-        "explain": "Geniş ölçek konum ilişkisini öne çıkarır. Kişiye ait küçük bir ifade geri çekilirken çevrenin işe katılması daha görünür olur. Geniş plan bir mekânı bütünüyle açıklamak zorunda değildir. Kadraj dışında kalan giriş ve kişiler anlatıda önem kazanabilir."
+        "predict": "Oyuncu kapıya giderse en çok hangi boşluk değişir?",
+        "do": "Geniş kadrajda oyuncunun iki yanında kalan alanı karşılaştır. Oyuncu hareketini seçip karşılaştırmayı tekrarla.",
+        "observe": "Oyuncu sağa ilerlediğinde solunda kalan alan genişliyor.",
+        "explain": "Oyuncunun bakmadığı bu yeni boşluğa bir ses eklersen izleyici arkadan birinin gelmesini bekleyebilir."
       },
       {
         "title": "Yakın kadraj",
-        "predict": "Kamera oyuncuya yaklaşırken kapı kadrajda daha az yer tutarsa yüzündeki tepkiyi ve kapıya uzaklığını okuman nasıl değişir?",
-        "do": "Atölyede ‘Yakın kadraj’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Oyuncu büyür, çevre daralır. Yaklaşmada kapıya göre mesafeyi tahmin etmek daha zor olur.",
-        "explain": "Yakın plan bir tepki veya jesti öne çıkarabilir. Önceki geniş planla bağlantısı kurulduğunda tek başına görünmeyen kapı akılda kalabilir. Yakın plan her zaman içtenlik belirtmez. Kimin baktığı, mercek ve kesme bağlamı yakınlığın işlevini değiştirir."
+        "predict": "Bir kapıya bakıldığını kapıyı görmeden de anlayabilir misin?",
+        "do": "İlk düzeni hatırla. Yakın kadraja geç. Görüntüde kalan ayrıntılarla biraz önce gördüklerini ayrı ayrı say.",
+        "observe": "Çerçevede kişiye ayrılan alan arttı. Önceki plandan odanın sağında bir kapı olduğunu hatırlıyorsun.",
+        "explain": "Seyirci bir mekân bilgisini planlar arasında taşıyabilir. İlk görüntüyü hiç görmeyen biri hangi yönü bilirdi?"
       },
       {
         "title": "Yan ışık ve gölge",
-        "predict": "Işığı yandan verdiğinde kapının kenarıyla oyuncunun yüzü arasındaki hangi ayrıntı bakışını önce çekebilir?",
-        "do": "Atölyede ‘Yan ışık ve gölge’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Işıklı ve koyu bölgeler kadraj içinde ayrı alanlar oluşturur. Kapının çizgisi ve oyuncunun görünürlüğü aynı ölçüde etkilenmez.",
-        "explain": "Yönlü ışık konturu belirginleştirir veya bir bölgeyi gizleyebilir. Seyirci duruşa veya saklı kalan yüz bilgisine daha çok dikkat edebilir. Işığı duyguyla eşleştiren evrensel bir sözlük bulunmaz. Aynı gölge bir filmde korunma, başka bir filmde gizlenme olarak okunabilir."
+        "predict": "Kapının çizgisini en iyi hangi bölümde seçebilirsin?",
+        "do": "Yan ışığı seç. Kapının iki kenarına bak. Kostüm seçimine geçip gövdeyle zemin arasındaki farkı karşılaştır.",
+        "observe": "Yüzeyin bir bölümü karardığında komşu bölgeyle karşıtlığı değişiyor. Giysinin açıklığı da gövdenin seçilmesini etkiliyor.",
+        "explain": "Işığın yönünü ve giysinin tonunu ayrı ayrı tarif edersen dikkatini çeken ayrıntıyı bir başkasına gösterebilirsin."
       }
     ]
   },
   "wow": [
     {
-      "title": "Geniş kadraj",
-      "body": "Geniş ölçek konum ilişkisini öne çıkarır. Kişiye ait küçük bir ifade geri çekilirken çevrenin işe katılması daha görünür olur. Geniş plan bir mekânı bütünüyle açıklamak zorunda değildir. Kadraj dışında kalan giriş ve kişiler anlatıda önem kazanabilir."
+      "title": "İz bırakan boşluk",
+      "body": "Bir an için kapıyı gözünle kapat. Oyuncunun bakış yönü hâlâ orada bir şey aramana yol açıyor mu? Sahnenin bir bölümü eksilince bakışın işini fark edebilirsin."
     },
     {
-      "title": "Yakın kadraj",
-      "body": "Yakın plan bir tepki veya jesti öne çıkarabilir. Önceki geniş planla bağlantısı kurulduğunda tek başına görünmeyen kapı akılda kalabilir. Yakın plan her zaman içtenlik belirtmez. Kimin baktığı, mercek ve kesme bağlamı yakınlığın işlevini değiştirir."
+      "title": "Bir renkten iki kişi",
+      "body": "Kapıdaki paltoyla oyuncunun paltosunu aynı renkte yap. Bir üniforma mı görüyorsun, yoksa aileden biri mi bekleniyor? Aradaki bağı sınamak için ikinci bir ayrıntı seç."
     },
     {
-      "title": "Yan ışık ve gölge",
-      "body": "Yönlü ışık konturu belirginleştirir veya bir bölgeyi gizleyebilir. Seyirci duruşa veya saklı kalan yüz bilgisine daha çok dikkat edebilir. Işığı duyguyla eşleştiren evrensel bir sözlük bulunmaz. Aynı gölge bir filmde korunma, başka bir filmde gizlenme olarak okunabilir."
+      "title": "Aynı oda, başka bir giriş",
+      "body": "Kapıdan birinin gelmesini beklerken oyuncunun arkasındaki pencere açılsın. Geniş planla yakın plan arasında seçim yap. Seyircinin pencereyi oyuncudan önce görmesini istiyorsan hangisi işine yarar?"
     }
   ],
   "worked": {
-    "title": "Geniş kadraj",
-    "prompt": "Oyuncu kadrajın solunda, kapı sağda. İkisi ve aralarındaki boşluk aynı planda görünüyor. Oyuncunun yüzüne yaklaşılırsa hangi ayrıntı belirginleşir, oyuncu ile kapı hakkında hangi bilgi kadrajın dışında kalabilir?",
+    "title": "İki çekimde aynı kapı",
+    "prompt": "İlk görüntüde oyuncu ve kapı arasında üç döşeme tahtası görünüyor. İkincisinde oyuncunun yüzü çerçeveyi doldurmuş, kapı kaybolmuş. Oyuncunun kapıya yaklaştığını söyleyebilir miyiz?",
     "steps": [
-      "Geniş kadrajı kabaca çiz. Oyuncuyu sola, kapıyı sağa yerleştir. Aynı çizimde yalnızca yüzü içine alan küçük bir çerçeve çizince oyuncunun kapıya uzaklığını hâlâ gösterebiliyor musun?",
-      "Kişi, kapı ve zemin bir arada görünür. Seyirci bir sonraki hareketin izleyeceği mesafeyi öngörebilir.",
-      "Geniş plan bir mekânı bütünüyle açıklamak zorunda değildir. Kadraj dışında kalan giriş ve kişiler anlatıda önem kazanabilir."
+      "İlk görüntüdeki karşılaştırma işaretlerini say. Oyuncunun ayaklarını, tahtaları ve eşiği birlikte görüyoruz.",
+      "İkinci görüntüde yüzün büyüdüğünü biliyoruz. Ayaklar ve eşik görünmediği için aradaki tahtaları tekrar sayamıyoruz.",
+      "Oyuncuyu ilk yerinde tutarak yalnız yüzünü çevreleyen bölümü büyüttüğünü düşün. Aynı son görüntüyü böyle de elde edebilirsin."
     ],
-    "result": "Geniş planda oyuncuyu, kapıyı ve aradaki boşluğu birlikte görürüz. Oyuncu ilerlerse ne kadar yol alacağını kestirebiliriz. Yüzüne yaklaşan bir plan mimiklerini daha okunur kılabilir, fakat kapının kadraj dışında kalması mesafeyi değerlendirmemizi güçleştirir."
+    "result": "Yüzün büyümesi hareketi kanıtlamıyor. Aynı açıdan çekilmiş yeni bir geniş planda ayaklarla eşik arasındaki tahtaları yeniden sayarım. Mesafe azaldıysa oyuncunun yaklaştığı yorumum güçlenir."
   },
   "misconceptions": [
     {
@@ -135,34 +140,34 @@ window.ACELYA_DIGEST["sinemada-mizansen"] = {
   },
   "quiz": [
     {
-      "question": "Geniş plandan yakın plana geçince ne doğrudan değişir?",
+      "question": "Yüzün çevresini kırpıp büyüttük. Oyuncu yerinde kaldı. Hangi bilgi eksilmiş olabilir?",
       "options": [
-        "Sahnenin çekildiği ülke",
-        "Kişinin ve çevresinin görüntüde kapladığı alan",
-        "Zaman çizelgesinin tamamı"
+        "Oyuncunun baktığı yönün sağ mı sol mu olduğu",
+        "Ayakları ile kapı arasında kaç tahta bulunduğu",
+        "Oyuncunun kaşını kaldırıp kaldırmadığı"
       ],
       "answer": 1,
-      "explanation": "Kadraj ölçeği, seçilen konu ile görünür çevre arasındaki oranı değiştirir."
+      "explanation": "Döşeme çerçevenin dışında kalınca mesafeyi gösteren işaretler kaybolur."
     },
     {
-      "question": "Bloklama neyi düzenler?",
+      "question": "Yalnız bloklamayı değiştirmek istiyorsun. Hangi yönergeyi verirsin?",
       "options": [
-        "Oyuncuların durduğu ve hareket ettiği yerleri",
-        "Film dosyasının çözünürlüğünü",
-        "Projenin yapımcı listesini"
+        "Oyuncu eşikte durup geriye dönsün.",
+        "Eşiğin altındaki ışığı azaltalım.",
+        "Kapı kolunun çevresini kırpalım."
       ],
       "answer": 0,
-      "explanation": "Oyuncu ve nesnelerin konumu, bakış ve hareket yönü ile birlikte düzenlenir."
+      "explanation": "Bloklama oyuncunun konumunu, hareketini ve yönünü düzenler. Diğer seçimler ışıkla kadrajı değiştirir."
     },
     {
-      "question": "Renk için hangi yorum daha sınanabilir?",
+      "question": "Turuncu paltonun görünürlüğüne çevrenin etkisini nasıl sınarsın?",
       "options": [
-        "Bütün filmlerde aynı renk aynı duygudur.",
-        "Rengin hiçbir görsel işlevi yoktur.",
-        "Sıcak kostüm soğuk duvardan ayrışır ve ilk bakışı çekebilir."
+        "Kamerayı oyuncuya yaklaştırıp paltosunu da değiştiririm.",
+        "Oyuncuyu karanlık kapının önünde yürütürüm.",
+        "Paltoyu, ışığı ve konumu koruyup yalnız duvarın rengini değiştiririm."
       ],
       "answer": 2,
-      "explanation": "Renkler arasında görülebilen bağ açıkça belirtilir. Başka renk ve ton koşullarıyla karşılaştırılabilir."
+      "explanation": "Aynı paltoyu aynı yerde iki farklı arka planla karşılaştırarak çevredeki rengin katkısını tartışabilirsin."
     }
   ],
   "reasoning": [
@@ -207,5 +212,24 @@ window.ACELYA_DIGEST["sinemada-mizansen"] = {
       "note": "Klasik anlatıda amaç, nedensellik ve mekân sürekliliğine ilişkin yazarın açıklaması."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Yüze ışık": {
+      "at": 840,
+      "question": "Kapıyı görmeye devam edebiliyor musun? Oyuncunun yüzünü seçmeni kolaylaştıran ne?",
+      "description": "Işık soldaki oyuncunun yüzü çevresinde toplanmış. Sağdaki kapı gölgede kalıyor."
+    },
+    "Kapıya ışık": {
+      "at": 840,
+      "question": "Oyuncu ilk yerinde. Eşikteki aydınlık, sahnenin devamıyla ilgili nasıl bir beklenti doğuruyor?",
+      "description": "Işık sağa kaymış. Kapının altından zemine aydınlık bir şerit yayılıyor. Oyuncunun yüzü gölgede kalıyor."
+    }
+  },
+  "reading": {
+    "question": "Boş bir kapı nasıl başrole geçer?",
+    "intro": "Bir odada kapıya bakan biri var. Kimse içeri girmiyor. İlk çekimi izlerken kendine hangi soruyu sorduğunu aklında tut. İkinci çekimde yalnızca ışığın düştüğü yer değişecek.",
+    "lens": "Oyuncunun ayaklarına ve kapının eşiğine bak. Aralarındaki mesafe değişiyor mu? Son karede gözün nereye gidiyor?",
+    "practice": "Odada hareketi ve çerçeveyi yönet",
+    "takeaway": "Oyuncunun sahnedeki yeri, onu çevreleyen ışık ve kameranın gösterdiği alan birbirinden bağımsız değişebilir. Bir sahneyi yorumlarken önce hangi seçimin dikkati nereye yöneltebileceğini göster. Ardından sende doğan beklentiyi anlat."
+  }
 };

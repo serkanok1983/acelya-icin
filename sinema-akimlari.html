@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sinema Akımları</title>
-  <meta name="description" content="Sovyet montajından Yeni Dalga’ya, Yeşilçam’dan Dogme 95’e bir sahnenin biçim ve üretim kararlarını dokuz örnek üzerinden karşılaştır.">
+  <meta name="description" content="Gişede sıra ilerlemiyor. Kesme ritmini hızlandır, peronun sütunlarını eğ. Aynı bekleyişten yola çıkıp dokuz sinema örneğini karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
@@ -16,10 +16,72 @@
   <main class="app-content lesson cinema-lesson">
     <header class="lesson-intro">
       <h1>Sinema Akımları</h1>
-      <p>Sovyet montajından Yeni Dalga’ya, Yeşilçam’dan Dogme 95’e bir sahnenin biçim ve üretim kararlarını dokuz örnek üzerinden karşılaştır.</p>
+      <p>Gişede sıra ilerlemiyor. Kesme ritmini hızlandır, peronun sütunlarını eğ. Aynı bekleyişten yola çıkıp dokuz sinema örneğini karşılaştır.</p>
     </header>
+    <section class="field-study" id="peron-dekoru" data-after-concepts aria-labelledby="peron-baslik">
+      <h3 id="peron-baslik">Bir dekor bekleyişi anlatabilir mi?</h3>
+      <p>Yolcuyu ve kamerayı yerinde tut. Önce iki sütunu içeri doğru eğ. Sonra gölgeyi uzat. Peronun hangi çizgileri sana yolcunun nasıl hissettiğini düşündürüyor?</p>
+      <svg viewBox="0 0 340 193" aria-hidden="true">
+        <defs>
+          <linearGradient id="peron-gun" x2="0" y2="1">
+            <stop stop-color="#4e597f"/><stop offset=".7" stop-color="#ffa672"/><stop offset="1" stop-color="#ffe29b"/>
+          </linearGradient>
+          <pattern id="peron-kent" width="64" height="48" patternUnits="userSpaceOnUse">
+            <path d="M0 29V6H13V17H17V12H38V24H44V3H59V29Z" fill="#433455"/>
+            <path d="M3 12h7m13 6h6m18-8h8" stroke="#ffc991" stroke-width="3"/>
+          </pattern>
+        </defs>
+        <path d="M0 0H340V126H0Z" fill="url(#peron-gun)"/>
+        <circle cx="243" cy="88" r="30" fill="#ffeeb3"/>
+        <path d="M0 96H340V125H0Z" fill="url(#peron-kent)"/>
+        <path d="M0 123H340V193H0Z" fill="#765162"/>
+        <path d="M0 123H340M0 135H340M0 154H340M0 186H340M113 123L0 193M143 123L87 193M197 123L253 193M227 123L340 193" stroke="#bb7d76" fill="none"/>
+        <path id="peron-sol" fill="#24253e" stroke="#34253c" stroke-width="2"/>
+        <path id="peron-sag" fill="#24253e" stroke="#34253c" stroke-width="2"/>
+        <path d="M0 0H340V31H0ZM0 34H340V39H0Z" fill="#17192e"/>
+        <path d="M170 0V12" stroke="#d6a270" stroke-width="3"/>
+        <circle cx="170" cy="33" r="19" fill="#ffeab1" stroke="#533844" stroke-width="4"/>
+        <path d="M170 18V33L181 39" fill="none" stroke="#392535" stroke-width="3"/>
+        <path id="peron-golge" fill="#141229" opacity=".82"/>
+        <ellipse cx="170" cy="154" rx="28" ry="5" fill="#141229" opacity=".7"/>
+        <path d="M163 130L162 153H155M175 130L177 153H184" stroke="#15152c" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <rect x="182" y="125" width="19" height="24" rx="3" fill="#9c4c32" stroke="#2d2237" stroke-width="2"/>
+        <path d="M187 125v-5h9v5M189 127v20" stroke="#f1b975" stroke-width="2" fill="none"/>
+        <path d="M158 96Q171 91 180 96L185 135H153Z" fill="#eeac50" stroke="#392538" stroke-width="2"/>
+        <path d="M177 101L189 119" stroke="#c87e35" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="169" cy="84" r="11" fill="#ffcca0"/>
+        <path d="M157 85Q156 69 172 72L182 80L166 81L164 90Z" fill="#221d31"/>
+        <circle cx="175" cy="84" r="1.5" fill="#211a32"/>
+      </svg>
+      <label for="peron-egim">Sütunların eğimi</label>
+      <input type="range" min="0" max="6" value="0" id="peron-egim" aria-describedby="peron-yorum">
+      <label><input type="checkbox" id="peron-uzat"> Sütunun gölgesini yolcuya kadar uzat</label>
+      <output id="peron-yorum" for="peron-egim peron-uzat" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function stage() {
+          const shift = Number(get("peron-egim").value) * 12;
+          const long = get("peron-uzat").checked;
+          const x = long ? 184 : 81;
+          get("peron-sol").setAttribute("d", "M28 162L" + (28 + shift) + " 20h27L57 162Z");
+          get("peron-sag").setAttribute("d", "M312 162L" + (312 - shift) + " 20h-27L283 162Z");
+          get("peron-golge").setAttribute("d", "M28 162L" + x + " 149l11 4L57 162Z");
+          const space = shift
+            ? "Sütunların tepeleri birbirine yaklaştı. Zeminde yolcunun kullanabileceği alan hâlâ aynı."
+            : "Dik sütunlar saatin iki yanında, birbirine paralel.";
+          const light = long
+            ? " Soldan uzanan gölge yolcunun ayağına değiyor. Bu görüntüyü kaygıyla ilişkilendirirsen hangi ayrıntıya dayanırsın?"
+            : " Gölge kısa. Yolcunun ayağıyla gölgenin ucu arasında aydınlık bir şerit var.";
+          get("peron-yorum").textContent = space + light;
+        }
+        get("peron-dekoru").addEventListener("input", stage);
+        stage();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Atölye</a>
+      <a href="#atolye">Dokuz peron taslağı</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
@@ -72,19 +134,21 @@
       <h3>Ulusal sinema ve tarihsel bağlam</h3>
       <p>Japon ve Türkiye sinemalarının kendi endüstri, tür, estetik ve seyir koşulları vardır. Yeşilçam’ı üretim, dağıtım ve salon ağı üzerinden de incele. Dogme’nin bildiri koşullarıyla başka filmlerde görülen benzer üslup kararları arasında tarihsel bir ilişki kurmak için kaynak gerekir.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bir planın tekeri, sonraki planın kaşeyi göstermesi hangi yöntemi sınamaya elverişli?</summary><p>Ayrı görüntülerin sıralanışı hız ve beklemeyi karşı karşıya getirebilir.</p></details>
       <details class="lesson-question"><summary>Dogme bağlantısı kurmak için hangi bilgi daha değerlidir?</summary><p>Elde kamera dışında mekân ve ses gibi çalışma koşulları da incelenir.</p></details>
       <details class="lesson-question"><summary>Bir akımı doğrulamak için hangi inceleme daha sağlam?</summary><p>Tek bir teknik birçok yerde kullanılabilir. Biçim ve yapım bağlamı birlikte daha güçlü dayanak sağlar.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="film-kuramlari.html">Sahneye bakan farklı kuramların hangi kanıtı aradığını karşılaştır.</a></li>
         <li><a href="sinemada-mizansen.html">Set, ışık, renk ve oyuncu konumunu kendi sahne taslağında değiştir.</a></li>
         <li><a href="film-cozumleme-atolyesi.html">Arşiv filmlerinde planları ve yoruma dayanak olan ayrıntıları bul.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://davidbordwell.net/essays/classical.php">David Bordwell, Classical Hollywood Cinema</a> · Klasik anlatıda amaç, nedensellik ve mekân sürekliliğine ilişkin yazarın açıklaması.</li>
@@ -153,7 +217,7 @@
         ],
         "readouts": [
           "İlk iki görüntü arasında aynı hareketin bir bölümü atlanır. Bakışın ve zamanın kesintisi seyirci tarafından fark edilebilir.",
-          "Yeni Dalga’nın kimi örnekleri yerleşik süreklilik kurallarını görünür biçimde esnetir. Sokak çekimi ve ekonomik ekiplerin sağladığı hareket alanı da biçime katılır.",
+          "Yeni Dalga’nın kimi örnekleri yerleşik süreklilik kurallarını görünür biçimde esnetir. Sokakta küçük ekiplerle çalışmanın sağladığı hareket alanı da biçime katılır.",
           "Godard, Truffaut, Varda ve başka yönetmenler aynı yöntemi izlemez. Bir yönetmene ve filme özgü denemeyi akımın bütününe genelleme."
         ]
       },

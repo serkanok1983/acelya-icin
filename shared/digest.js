@@ -428,6 +428,8 @@
       const own = evidence.querySelector("blockquote");
       const link = evidence.querySelector("a.digest-note-link");
       link.href = "defterim.html#" + slug + "-" + card.id;
+      const prompt = transfer ? d.transfer.prompt : textOf(exp.predict);
+      let previousLink;
       let last = "";
       function display(text, persisted) {
         own.textContent = text;
@@ -437,7 +439,16 @@
         if (transfer) evidence.querySelector("summary").textContent = text ? "Yanıtın ve gerekçe" : "Gerekçeyi gör";
       }
       function refresh() {
-        const note = notes.read(slug, card.id);
+        const saved = notes.read(slug, card.id);
+        const changed = saved?.prompt && saved.prompt !== prompt;
+        const note = changed ? null : saved;
+        if (changed && !previousLink) {
+          previousLink = document.createElement("a");
+          previousLink.href = link.href;
+          previousLink.textContent = "Önceki soruyu ve yanıtımı defterde aç";
+          form.after(previousLink);
+        }
+        if (previousLink) previousLink.hidden = !changed;
         if (input.value === last) input.value = note?.answer || "";
         last = note?.answer || "";
         display(last, Boolean(note));
@@ -457,14 +468,15 @@
           return;
         }
         const note = transfer ? {
-          title: "Yeni örnek", prompt: d.transfer.prompt, answer,
+          title: "Yeni örnek", prompt, answer,
           observation: "", explanation: d.transfer.answer
-        } : { title: textOf(exp.title), prompt: textOf(exp.predict), answer,
+        } : { title: textOf(exp.title), prompt, answer,
           observation: textOf(exp.observe), explanation: textOf(exp.explain) };
         let persisted = false;
         try {
           notes.save(slug, card.id, note);
           persisted = true;
+          if (previousLink) previousLink.hidden = true;
           status.textContent = transfer ? "Yanıtın bu tarayıcıdaki defterine kaydedildi." : "Tahminin bu tarayıcıdaki defterine kaydedildi.";
         } catch { status.textContent = "Tarayıcı kayda izin vermedi. Yanıtını bu sayfada karşılaştırabilirsin."; }
         last = input.value = answer;
@@ -548,7 +560,7 @@
         if (same) return;
         const lines = [...block.querySelectorAll(nodes)].filter(node => !node.hidden);
         if (!lines.length) return;
-        const session = active = { button, label };
+        const session = active = { button, label: button.textContent };
         button.setAttribute("aria-pressed", "true");
         button.textContent = "Durdur";
         status.textContent = "";
@@ -576,20 +588,22 @@
     }
     bind(".reading-theory", "Ana fikri dinle", ".digest-idea p");
     bind("#defter-kavramlar", "Kavramları dinle", "h4, .digest-body p", firstButton.cloneNode());
-    bind("#defter-ornek", "Soruyu dinle", ".digest-prompt, li:not([hidden]), .digest-result:not([hidden])", firstButton.cloneNode());
+    // Örnekteki etkileşimli şeklin kendi listesi, çözüm adımlarına dahil değil.
+    const openSteps = ".digest-steps li:not([hidden])";
+    bind("#defter-ornek", "Soruyu dinle", ".digest-prompt, " + openSteps + ", .digest-result:not([hidden])", firstButton.cloneNode());
     const worked = root.querySelector("#defter-ornek");
     worked?.addEventListener("click", event => {
       if (!event.target.closest("[data-next-step], [data-all-steps]")) return;
       const audio = worked.querySelector(".digest-section-head button");
       if (active?.button === audio) stop();
-      audio.textContent = worked.querySelector("li:not([hidden])") ? "Soruyu ve açık adımları dinle" : "Soruyu dinle";
+      audio.textContent = worked.querySelector(openSteps) ? "Soruyu ve açık adımları dinle" : "Soruyu dinle";
     });
     bind("#defter-hikaye.digest-section", "Öyküyü dinle", ".digest-story p", firstButton.cloneNode());
     root.querySelector(".reading-more")?.addEventListener("toggle", event => {
       if (!event.currentTarget.open && event.currentTarget.contains(active?.button)) stop();
     });
     document.addEventListener("click", event => {
-      if (event.target.closest("[data-listen], [data-phrasing], #bell-play, #gorsel-anlatim")) stop();
+      if (event.target.closest("[data-listen], [data-phrasing], #bell-play, #gorsel-anlatim, #vurus-dinle, #sinema-ses, #ritim-cal, #cam-dinle")) stop();
     }, true);
     window.addEventListener("pagehide", stop);
   }

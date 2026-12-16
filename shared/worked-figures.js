@@ -50,7 +50,7 @@
     };
   }
   function film() {
-    const shots = [["17.40", "Bakıcı anahtarı masaya bırakır."], ["18.00", "Görevli anahtarı cebine koyar."], ["18.20", "Yolcu boş kutuyu görür."]];
+    const shots = [["17.40", "Bakıcı anahtarı masadaki kutuya bırakır."], ["18.00", "Görevli anahtarı kutudan alıp cebine koyar."], ["18.20", "Yolcu boş kutuyu görür."]];
     return {
       title: "Seyirci anahtarın yerini hangi planda öğrenir?",
       control: choice("Gösterim sırası", [["olay", "Olay sırası"], ["kutu", "Önce boş kutu"]]),

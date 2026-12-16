@@ -1,58 +1,76 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
   "slug": "sinema-dili-ve-kurgu",
-  "predict": "Kamera iki kare arasında 40° ilerleyen bir tekeri kaydediyor. Çubuklardan birini boyadığında hangi hareketi izlemek kolaylaşır?",
+  "predict": "Sağdaki tekerin ilk karesinde tepede duran çubuğu seç. İkinci kare geldiğinde onu nerede arayacaksın? Hangi işarete güvenirsin?",
   "transfer": {
-    "prompt": "Bir dans gösterisinin dört planı 8, 6, 4 ve 2 saniye sürüyor. Kurgucu aynı dört planı 2, 4, 6 ve 8 saniye sırasıyla dizdi. Ortalama plan süresine bakarak iki kurguyu ayırabilir misin?",
-    "answer": "İki dizide de 20 saniyeyi dört plana bölersen 5 saniye bulursun. İlk kesmenin ne zaman geldiğine ve ardışık sürelerin artıp azaldığına bak. İlk dizide kesmeler sıklaşır, ikincisinde seyrekleşir."
+    "prompt": "Bir dansçı elini başının üstüne kaldırıyor. Geniş planın sonunda eli göz hizasında. Yakın planın başında eli yine omuz hizasında. Bu geçişte bir geri dönüş hissedersen hangi iki kareyi kontrol edersin? Başka bir kurgu amacın olsaydı bu tekrarı korur muydun?",
+    "answer": "İlk planın son karesiyle yakın planın ilkini yan yana koyarım. Elin yükselişini kesintisiz göstermek istiyorsam yakın çekimde göz hizasını yeni geçtiği anı ararım. Zor bir hareketi vurgulamak içinse elin omuzdan başlayışını ikinci kez gösterebilirim. Bu kez tekrarın neye dikkat çektiğini açıklarım."
   },
   "title": "Sinema Dili ve Kurgu: Kareden Montaja",
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "İleri dönen tekerin neden geri gidebildiğini kare kare izle. Aynı sahneyi iki kamerayla çek, kesme yerlerini değiştir ve ritmin nasıl değiştiğini ölç.",
+  "tagline": "İleri dönen teker neden geriye gidiyor gibi görünür? Bir çubuğu işaretle, iki kameranın çekimlerini birleştir ve kesmede kaybolan kareyi bul.",
   "hook": "Bir bisikletin ön tekerini yakın planda görüyorsun. Bisiklet sağa gidiyor, çubuklarsa geriye akıyor gibi. Arkadaşın filmi tersten oynattığını söylüyor. Tek bir çubuğa renkli bir bant takarak bu iddiayı nasıl sınarsın?",
-  "bigIdea": "İki kare arasında ne olduğunu görüntülerin arasındaki ipuçlarından çıkarırsın. Bir tekerde tek bir işaret, konuşan iki kişide bakış yönü, kurguda bir planın süresi kurduğun bağı değiştirebilir.",
+  "bigIdea": "Filmde tek bir durağan görüntüye <strong>kare</strong> denir. Peş peşe gösterilen karelerde hangi noktanın nereye gittiğini gözün eşleştirir. Benzer çubuklar bu eşleştirmeyi zorlaştırır. Kurgu yaparken de seyircinin bir çekimden ötekine hangi izi taşıyacağına sen karar verirsin.",
   "story": [
-    "İlk karede tam yukarı bakan çubuğun ucuna bir nokta koy. İkinci karede noktanın iki yanında da birer çubuk görüyorsun. Soldaki yalnızca 5° uzakta. Sağdaki 40° ileride. Hangisi başta seçtiğin çubuk? Sekizi de aynı görünüyorsa iki yanıtla da aynı görüntüyü kurabilirsin.",
+    "Bir kâğıda sekiz eş aralıklı çubuğu olan bir teker çiz. Üstüne ince bir kâğıt koyup tekeri kopyala. Kopyayı göbeğinden tutup 40° sağa çevir. İlk çizimde tam yukarıyı gösteren çubuğun iki yanındaki yeni izleri bul. Biri 5° solda, diğeri 40° sağda. Hangisi aynı çubuk?",
     "Şimdi bir çubuğa renkli bant tak. Yeniden çektiğinde bant saat yönünde ilerliyor. Demek ki noktanın az gerisindeki çubuk, önceki karede bir solda duran komşuydu. Çekim sırasında tekerin hızını hiç değiştirmedin. Yalnızca hangi parçayı izlediğini belli eden bir işaret ekledin.",
     "Kurgu masasında da bir eşleştirme sorunu var. Bir kişi bakışını sağa çeviriyor. Sonraki planda bir çocuk sola bakıyor. İki kişiyi hiç aynı planda görmesen de birbirlerine baktıklarını düşünebilirsin. Kamerayı konuşma çizgisinin öbür tarafına al. İki bakış aynı yöne dönerse mekânı nasıl kurarsın?",
-    "Kesmenin ne yapması gerektiği konusunda da okullar ayrıldı. Sergey Eisenstein'a göre anlam bağımsız planların <em>çarpışmasından</em> doğar; Vsevolod Pudovkin'e göre planlar birbirinin üzerine eklenerek birikir. Dziga Vertov 1922'deki bildirisinden başlayarak kamerayı bir göz olarak gördü; Eisenstein onun yöntemini ideolojiden yoksun buldu, Vertov da Eisenstein'ın kurmaca devrimlerini kurgusuz eylemin ağırlığından yoksun saydı. André Bazin ise uzun planları ve derin netliği, kurgunun parçalamadığı bir dünya için savundu. Sinemanın kendi tarihi de kaynaklar arasında tartışmalıdır; Türkiye'deki başlangıç bunun iyi bir örneğidir. 14 Kasım 1914'te Fuat Bey'in (Uzkınay) Ayastefanos'taki Rus abidesinin yıkılışını çektiği anlatılan film, 1996'dan beri Türk Sineması Günü olarak anılır; Türkçe Vikipedi filmin hiçbir kopyasının bulunamadığını yazarken İngilizce Wikipedia onu \"günümüze ulaşan en eski film\" diye anar. İlk sesli Türk filmi için de kaynaklar ayrılır: Türkçe Vikipedi, ilk gösterimi 2 Aralık 1931'de yapılan <em>İstanbul Sokaklarında</em>'yı ilk sesli Türk filmi sayar ve <em>Bir Millet Uyanıyor</em>'u 1932'de Türkiye'de seslendirilen ilk Türkçe sesli yapım olarak anar; İngilizce Wikipedia ise ilk sesli filmin 1931'de gösterilen <em>Bir Millet Uyanıyor</em> olduğunu yazar. İki filmi de Muhsin Ertuğrul yönetti."
+    "Bir iskelede yolcunun saatine baktığını düşün. İkinci planda boş bir bank gösterirsen birini beklediğini, kalkan bir vapur gösterirsen geç kaldığını düşünebilirim. Kamerayı hiç kesmeden iskelede tutarsan saat, bank ve vapur arasında kendi bağlantımı kurmak için zamanım olur. Hangi kurguda hangi ayrıntıdan vazgeçtin?"
   ],
   "core": [
     {
-      "heading": "Kamera ne zaman görür, projektör ne zaman ışık verir?",
-      "body": "Saniyede 24 kare çeken bir kamera yeni görüntüyü yaklaşık 41,7 milisaniyede bir kaydeder. 180° açıklıklı döner bir obtüratör ışığı bunun yarısı boyunca geçirir. Projektör aynı kareyi iki kez aydınlatırsa saniyede 48 ışık çakması sayarsın. Tekerin ara konumlarından yeni bir örnek elde etmiş olmazsın.",
-      "formula": "Δt = 1 / f<sub>kare</sub>;  t<sub>poz</sub> = (θ / 360°) / f<sub>kare</sub>;  f<sub>çakma</sub> = f<sub>kare</sub> × kanat",
-      "formulaNote": "θ obtüratörün açıklık açısıdır. Kare hızı bir saniyedeki yeni kareleri, kanat sayısı bu modelde her karenin kaç kez aydınlatıldığını belirler."
+      "heading": "İki görüntü arasında ne var?",
+      "body": "Kamera saniyede 24 kare kaydederse iki çekim anı arasında yaklaşık 42 milisaniye geçer. Teker bu arada dönmeye devam eder. Projektörde aynı kareyi iki kez göstermek ışığın titreşimini azaltabilir. Aradaki dönüşün kaydını elde etmek için yeni bir kare çekmen gerekir.",
+      "more": "Pozlama süresi nasıl hesaplanır?",
+      "further": "Kareler arasındaki süre 1/24 saniyedir. Kameranın ışığı kesip açan parçasına obtüratör denir. Açıklığı 180° ise her kare bu sürenin yarısında, yaklaşık 1/48 saniyede ışık alır. Hızlı bir hareket o sürede iz bırakabilir.",
+      "advancedFormula": true,
+      "formula": "Kare aralığı = 1 / kare hızı<br>Poz süresi = kare aralığı × açıklık açısı / 360°",
+      "formulaNote": "24 kare/s hızında her kareyi iki kez aydınlatmak saniyede 48 ışık çakması verir."
     },
     {
-      "heading": "Aynı kareyi veren iki dönüş",
-      "body": "Sekiz özdeş çubuğun arasındaki açı 360°/8 = 45°. İki kare arasında +40° dönen tekerle −5° dönen teker aynı çubuk desenini verir. En yakın çubukları eşleştiren model −5° sonucunu seçer. Bu olaya zamansal örnekleme yanılgısı denir. Çubuğa eklediğin işaret, desenin her 45°’de bir aynen yinelenmesini engeller.",
-      "formula": "adım = 360° · n<sub>tur</sub> / f<sub>kare</sub>;  görünen = adım − (360°/k) · yuvarla(adım · k / 360°)",
-      "formulaNote": "k çubuk sayısı, n saniyedeki tur sayısıdır. Bu hesap anlık, net kareleri varsayar. Uzun pozlamada oluşan hareket bulanıklığı ve başka görsel ipuçları algıyı etkileyebilir."
+      "heading": "En yakın çubuk aynı çubuk mu?",
+      "body": "Sekiz çubuk tekeri sekiz eşit parçaya böler. Bir çubuktan komşusuna 45° var. Teker sağa dönerken soldaki komşu tepeye yaklaşır. Onu bir önceki karede tepede olan çubuk sanabilirsin. Tek bir çubuğu boya. Şimdi hangi izi izleyeceğin belli.",
+      "more": "Teker hangi hızda duruyormuş gibi görünür?",
+      "further": "Her kare arasında tam bir çubuk aralığı kadar, yani 45° dönerse her çubuk komşusunun yerini alır. İşaretsiz desen aynı kalır. Bu örnekleme yanılgısını saniyede 24 kare ve 3 turla deneyebilirsin.",
+      "advancedFormula": true,
+      "formula": "Kare başına dönüş = 360° × saniyedeki tur sayısı / kare hızı",
+      "formulaNote": "En yakın izi bulmak için bu açıdan çubuk aralığının en yakın tam katını çıkar. İki iz eşit uzaklıktaysa tek başına bu yöntem bir yön seçemez."
     },
     {
-      "heading": "Plan, mercek ve netlik",
-      "body": "Plan ölçeği, kişinin çerçevenin ne kadarını kapladığıdır; aynı ölçeği kamerayı yaklaştırarak da, daha uzun bir mercek takarak da elde edersin. Fark arka plandadır: perspektifi mercek değil, kameranın konumu belirler. Uzun mercekle aynı kadrajı korumak için kamerayı geri çekersin; arka plan kişiye göre büyür, \"sıkışmış\" görünür. <strong>Netlik alanı</strong> f-sayısı N ve kabul edilen bulanıklık dairesi c ile büyür, uzaklığın karesiyle genişler, odak uzaklığının karesiyle daralır. Yaklaşık formül ilginç bir sonuç verir: kadraj sabitse (s ∝ f) netlik derinliği neredeyse değişmez; değişen, uzaktaki arka planın ne kadar bulanık olduğudur.",
-      "formula": "α = 2·arctan(d / 2f);  H = f² / (N·c) + f;  derinlik ≈ 2·N·c·s² / f²",
-      "formulaNote": "d algılayıcı genişliği (sayfada öğretim değeri 36 mm), c = 0,025 mm. Yaklaşık derinlik s, hiperfokal uzaklık H'den çok küçükken geçerlidir."
+      "heading": "Bir hareketi iki kamerayla sürdürmek",
+      "body": "Geniş planda bisikletliyi, yakın planda yalnız tekeri görüyorsun. Tek kameradan kesintisiz gelen kare dizisine <strong>plan</strong> diyoruz. Bir plandan öbürüne doğrudan geçmek bir <strong>kesme</strong>. Geçişte bandın açısı ve dönüş yönü, iki planı tek bir hareket gibi okumana yardım eder.",
+      "more": "Kadrajı koruyup kamerayı geri çekersen ne değişir?",
+      "further": [
+        "Oyuncu 4 m, arkasındaki ağaç 19 m uzakta olsun. Oyuncuya 50 mm mercekle f/2,8’de netle. Keskin saydığın en büyük bulanıklık dairesi 0,025 mm ise netlik aralığı yaklaşık 3,60–4,50 m olur. Ağaç için bu dairenin çapı 0,178 mm’dir. Diyaframı f/8’e kıssan bile 0,062 mm ile hâlâ sınırı aşar.",
+        "Şimdi yeniden f/2,8’i seç. Oyuncudan 8 m uzağa çekilip aynı kadrajı 100 mm mercekle kur. Netlik derinliği 0,90 m’den yaklaşık 0,89 m’ye iner. Ağaç artık kameradan 23 m uzakta. Oyuncuya göre daha büyük görünür ve bulanıklık dairesi 0,295 mm’ye çıkar. Perspektifi değiştiren, kameranın yeni konumudur."
+      ],
+      "advancedFormula": true,
+      "formula": "Görüş açısı = 2 arctan(d / 2f)<br>H = f² / (N × c) + f<br>Yaklaşık netlik derinliği = 2Nc × (s / f)²",
+      "formulaNote": "Ölçüleri mm cinsinden yaz. d algılayıcının genişliği, f odak uzaklığı, N diyafram sayısı, c bulanıklık sınırı, s odaklandığın uzaklıktır. Yaklaşım, s odak uzaklığından çok büyük ve hiperfokal uzaklık H’den çok küçükken işe yarar."
     },
     {
-      "heading": "İki bakışı aynı mekânda tutmak",
-      "body": "İki oyuncuyu birleştiren doğruya eylem çizgisi denir. İki kamerayı aynı tarafta tutmak genellikle karşılıklı bakışların yönünü korur. Çizgiyi geçersen sağ ile sol yer değiştirebilir. Geçişi kesintisiz bir kamera hareketiyle göstermek seyircinin yeni yönü kavramasına yardım edebilir. Aynı kişiye çok benzer açı ve ölçekteki iki plan arasında kesersen de görüntü sıçramış gibi görünebilir. 30° önerisi bu ikinci soruna yöneliktir.",
+      "heading": "Bakışlar nerede buluşuyor?",
+      "body": "İki oyuncuyu birleştiren hayalî doğru <strong>eylem çizgisidir</strong>. Kameralar aynı taraftayken karşılıklı konuşan kişilerin biri sağa, diğeri sola bakar. İkinci kamerayı öteki tarafa taşırsan iki kişi aynı yöne bakıyor gibi görünebilir.",
+      "more": "180° ile 30° hangi iki soruyu yanıtlar?",
+      "further": "180° kuralı yönü izlemene yardım eder. Çizgiyi aşacaksan kameranın geçişini kesintisiz gösterebilirsin. 30° önerisi ise benzer ölçekteki iki çekimde aynı kişiyi neredeyse aynı açıyla gösterdiğinde karşılaşabileceğin sıçrama hissiyle ilgilidir. Bu hissi bilerek de yaratabilirsin.",
+      "advancedFormula": true,
       "formula": "taraf = işaret[(B − A) × (K − A)]",
-      "formulaNote": "Kamera 1 ve Kamera 2 için işaretler aynıysa 180° kuralı korunur; biri sıfıra yakınsa kamera çizginin üzerindedir."
+      "formulaNote": "A ve B iki oyuncunun, K kameranın tepeden görünüşteki konumlarıdır. İki kamerada işaret aynıysa ikisi de çizginin aynı tarafındadır. Sıfır, çizginin üzerini gösterir."
     },
     {
-      "heading": "Aynı ortalama, iki ayrı ritim",
-      "body": "Üç planın süreleri 6, 4 ve 2 saniye olsun. Bir de bunları ters sırada izle. İki dizinin ortalaması da ortancası da 4 saniye. Sürelerin dağılımı bile aynı. İlkinde kesmeler sıklaşıyor, ikincisinde seyirci her yeni planda daha uzun kalıyor. Süreleri ölçtükten sonra plandan plana nasıl değiştiklerini zaman çizgisinde izle.",
-      "formula": "OPS = T / n;  dakikada kesme = (n − 1) / T · 60;  DK = σ / ortalama",
-      "formulaNote": "T saniye cinsinden toplam süre, n plan sayısı, σ plan sürelerinin standart sapması."
+      "heading": "Kesme ne zaman geliyor?",
+      "body": "İskeledeki saati 6 saniye, bankı 4 saniye, uzaklaşan vapuru 2 saniye göster. Şimdi aynı görüntülere sırayla 2, 4 ve 6 saniye ver. İkisinde de ortalama plan süresi 4 saniye. Peki hangi kurguda saati incelemeye, hangisinde vapurun gidişini izlemeye daha çok vaktin var?",
+      "more": "Ortalama plan süresi nasıl okunur?",
+      "further": "Toplam 12 saniyeyi üç plana böl. İki kesmenin nerede olduğunu bulmak içinse süreleri sırayla topla. İlk dizide kesmeler 6. ve 10. saniyede, ikincisinde 2. ve 6. saniyede gelir. Planlar arası geçiş sürelerini burada sıfır kabul ediyoruz.",
+      "advancedFormula": true,
+      "formula": "Ortalama plan süresi = T / n<br>Dakikada kesme sayısı = 60 × (n − 1) / T",
+      "formulaNote": "T toplam süreyi saniye olarak, n plan sayısını gösterir. Yan yana n planı birleştirmek için n − 1 kesme gerekir."
     }
   ],
   "lab": {
-    "intro": "Önce tekerin hareketini tek bir kare aralığında incele. Ardından kadrajı koruyarak kamerayı geri çek ve karşılıklı konuşmada kameraların yerini değiştir. Son olarak kurgu masasında eşit uzunluktaki bir diziyi farklı ritimlerle kes.",
+    "intro": "Önce <a href=\"#kesme-seridi\">iki plan arasındaki geçişi kur</a>. Ardından tekerin hızını, kameranın konumunu ve planların süresini ayrı ayrı değiştir. Hangi seçim gözündeki hareketi değiştirdi?",
     "experiments": [
       {
         "title": "Teker neden durur, neden geri döner?",
@@ -63,24 +81,26 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
       },
       {
         "title": "Aynı kadraj, iki kat uzun mercek",
-        "predict": "Kişiyi kadrajda aynı boyda tutup merceği 50 mm'den 100 mm'ye çıkarırsan netlik alanının derinliği ne olur? Arka plandaki ağaç?",
-        "do": "02 sekmesinde <strong>Sıfırla</strong>'ya bas, <strong>Kadrajı koru</strong> kutusunu işaretle ve <strong>Odak uzaklığı (mercek)</strong> kaydırıcısını 100 mm'ye getir.",
-        "observe": "Kamera 4,0 m'den 8,0 m'ye çekilir; <strong>Plan ölçeği</strong> yine \"Amerikan plan\". Yatay görüş açısı 39,6°'den 20,4°'ye iner. <strong>Netlik alanı</strong> 3,60 m – 4,50 m'den 7,58 m – 8,47 m'ye kayar: derinlik 0,90 m'den 0,89 m'ye. Ama 15 m gerideki ağacın bulanıklığı 0,178 mm'den 0,295 mm'ye çıkar (c'nin 7,1 katından 11,8 katına).",
-        "explain": "Derinlik yaklaşık 2Ncs²/f² ile verilir; s ile f birlikte iki katına çıkınca oran değişmez. Arka planın bulanıklığı ise odak uzaklığıyla büyür. \"Tele mercek arka planı eritir\" sözünün doğru kısmı budur; \"netliği daraltır\" kısmı, kadraj korunduğunda pek doğru değildir."
+        "predict": "Oyuncuyu aynı boyda tutarak 50 mm’den 100 mm’ye geç. Arka plandaki ağaç oyuncuya göre nasıl görünecek?",
+        "do": "Kadraj, plan, mercek deneyini sıfırla. <strong>Kadrajı koru</strong> seçeneğini açıp odak uzaklığını 100 mm’ye çıkar.",
+        "observe": "Kamera 4 m’den 8 m’ye çekilir. Görüş açısı 39,6°’den 20,4°’ye daralır. Ağaç büyür. Netlik derinliği 0,90 m’den 0,89 m’ye iner.",
+        "explain": "Oyuncuya olan mesafe iki katına çıktı. Ağaca olan mesafeyse 19 m’den 23 m’ye çıktı. Aralarındaki oran değiştiği için ağacın kapladığı alan da değişir."
       },
       {
-        "title": "Çizgiyi aşmak, 30°'nin altında kesmek",
-        "predict": "Kamera 2'yi eylem çizgisinin öbür yanına taşırsan A ile B ekranda nerede olur? İki kamera aynı hedefe yalnız 20° farkla bakarsa kesme nasıl görünür?",
-        "do": "03 sekmesinde sırayla <strong>Karşılıklı çekim</strong>, <strong>Çizgiyi aş</strong> ve <strong>30°'den az</strong> düğmelerine bas. Sonuncusunda Kamera 2'nin <strong>Yön</strong> kaydırıcısını 295°'ye getir.",
-        "observe": "Karşılıklı çekimde <strong>180° kuralı</strong> \"Korunuyor\", bakış \"Uyumlu\", açı 140,0°. Çizgiyi aşınca \"Çizgi aşıldı\"; Çekim 2'de A, B'nin sağındadır ve bakış uyumu \"Bozuluyor\". 30°'den az: <strong>30° kuralı</strong> \"Atlama kesmesi riski\" (açı 20,0°, uzaklık oranı 1,00). 295°'de \"Sorun yok\", 35,0°.",
-        "explain": "Kuralın tek değişkeni kameranın çizginin hangi yanında olduğudur: aynı yanda kalan her kesme sol-sağ düzenini korur. 30° kuralı ise başka bir şeyi korur: iki plan birbirinden yeterince farklı olmalı ki kesme bir sıçrama değil, bilinçli bir bakış değişikliği gibi okunsun."
+        "id": "deney-cizgiyi-asmak-30-nin-altinda-kesmek",
+        "title": "Bir çizginin iki yanı",
+        "predict": "İkinci kamerayı eylem çizgisinin öbür yanına taşıyınca konuşan iki kişinin bakış yönleri nasıl değişecek?",
+        "do": "Süreklilik ve 180° deneyinde <strong>Karşılıklı çekim</strong> ile <strong>Çizgiyi aş</strong> seçeneklerini dene. Sonra 30°’den az seçeneğinde ikinci kameranın yönünü 295° yap.",
+        "observe": "Çizgiyi aşınca ikinci çekimde A, B’nin sağına geçer. Son denemede iki kamera arasındaki açı 20°’den 35°’ye çıkar.",
+        "explain": "İlk değişiklik kişilerin ekrandaki yönünü etkiler. İkincisinde aynı kişiyi birbirine çok benzeyen açılardan görmenin yarattığı sıçramayı araştırıyorsun."
       },
       {
-        "title": "Aynı OPS, iki ayrı tempo",
-        "predict": "60 saniyelik, 12 planlık bir dizide planlar giderek kısalırsa ortalama plan süresi değişir mi? Hangi okuma farkı yakalar?",
-        "do": "04 sekmesinde kurgu masasında <strong>Sıfırla</strong>'ya bas, sonra <strong>Ritim</strong> menüsünden \"Hızlanan\"ı, ardından \"Metrik 4 : 3\"ü seç.",
-        "observe": "Üç durumda da <strong>Ortalama plan süresi (OPS)</strong> 5,000 s ve dakikada kesme 11,0. Hızlanan dizide ortanca 4,292 s, en kısa / en uzun 1,75 / 10,50 s, değişkenlik katsayısı 0,545, tempo \"Hızlanıyor\" (ilk yarı 7,26 s · ikinci yarı 2,74 s). Metrikte 4,29 / 5,71 s, katsayı 0,142, \"Dengeli\".",
-        "explain": "OPS yalnız T/n'dir; planların nasıl dağıldığını bilmez. Ritmi ortanca, değişkenlik katsayısı ve iki yarının karşılaştırması anlatır. Filmleri tek bir OPS sayısıyla sıralamak bu yüzden yalnız kaba bir ölçüdür."
+        "id": "deney-ayni-ops-iki-ayri-tempo",
+        "title": "Bir dakikayı on iki plana böl",
+        "predict": "Toplam süreyi ve plan sayısını koruyarak kesmeleri sona doğru sıklaştırabilir misin?",
+        "do": "Montaj ve ritim deneyinde kurgu masasını sıfırla. <strong>Ritim</strong> menüsündeki Hızlanan ve Metrik 4 : 3 seçeneklerini karşılaştır.",
+        "observe": "İki dizide de ortalama 5 saniye. Hızlanan dizinin ilk yarısında bir plan ortalama 7,26 saniye, ikinci yarısında yalnızca 2,74 saniye sürer.",
+        "explain": "On iki planın toplamı 60 saniye kaldığı sürece ortalama değişmez. Kesmelerin nerede yoğunlaştığını bulmak için zaman çizgisindeki aralıklara bak."
       }
     ]
   },
@@ -90,30 +110,28 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
       "body": "İlk konumu da sayarsan 40°’lik dokuz adımda tam turu kaydetmek için on kare gerekir. İlk ve son kareyi tek başına karşılaştırdığında boyalı çubuk bile aynı yere dönmüştür."
     },
     {
-      "title": "Kimsenin görmediği ünlü deney",
-      "body": "Kuleşov etkisi sinema kitaplarının en çok anılan deneyidir, ama ne filmi ne de bir fotoğrafı bilinir; böyle bir kurgu filminin hiç yapılıp yapılmadığı bile belirsizdir. Pudovkin 1929'da seyircinin oyunculuğu övdüğünü, oysa yüzün üç durumda da tamamen aynı olduğunu yazdı. Bir efsane, sonradan yapılan deneylerle kısmen doğrulandı."
+      "title": "Yüz aynı, beklediğin yanıt farklı",
+      "body": "Aynı yüzü önce bir çorba kâsesinden, sonra boş bir sandalyeden sonra göster. İlkinde açlık, ikincisinde özlem düşünürsen bu ayrımı yüzün hangi çizgisinden çıkardığını sor. İki görüntüyü üst üste koyduğunda yüzde hiçbir şey değişmediğini görebilirsin."
     },
     {
-      "title": "Bulunamamış bir filmin günü",
-      "body": "Türkiye'de 14 Kasım, 1996'dan beri Türk Sineması Günü olarak kutlanır: Fuat Bey'in 1914'te Ayastefanos'taki Rus abidesinin yıkılışını çektiği anlatılan günün yıldönümü. Türkçe Vikipedi'ye göre filmin hiçbir kopyası bulunamadı; tanıklıklar 1941'deki bir taşınmadan 1959'daki bir depo yangınına kadar birbirini tutmayan akıbetler anlatır."
+      "title": "İki saniyeyi nereden alırdın?",
+      "body": "İki plan arasında bir saniyeyi aktarmak için 24 kare/s hızında 24 görüntünün yerini yeni görüntüler alır. Saati iki saniye daha uzun göstermek istersen ve toplam süre sabitse başka planlardan toplam 48 kare çıkarman gerekir."
     }
   ],
   "worked": {
-    "title": "Oyuncu netken arkadaki ağaç ne kadar bulanık?",
-    "prompt": "Oyuncu kameradan 4 m, ağaç oyuncudan 15 m uzakta ve daha geride. 50 mm merceği f/2,8 diyaframda oyuncuya odakla. Kabul ettiğin bulanıklık dairesi 0,025 mm. Ağacın da net sayılması için diyaframı f/8’e getirmek yeter mi?",
+    "title": "Bir çubuk sağa, desen sola",
+    "prompt": "İlk karede tam tepede bir çubuk var. Sekiz çubuklu teker saat yönünde 40° dönüyor. İkinci karede tepeye en yakın çubuk nereden geldi?",
     "steps": [
-      "Önce bütün uzunlukları milimetreye çevir. Netlediğin uzaklık s = 4000 mm, ağacın uzaklığı x = 19 000 mm. Hiperfokal uzaklık H = 50² / (2,8 × 0,025) + 50 ≈ 35 764 mm.",
-      "Yakın sınır: s(H − f)/(H + s − 2f) = 4000 × 35 714 / (35 764 + 4000 − 100) ≈ 3602 mm. Uzak sınır: s(H − f)/(H − s) = 4000 × 35 714 / (35 764 − 4000) ≈ 4497 mm. Netlik alanı 3,60 m ile 4,50 m arası, derinliği yaklaşık 0,90 m.",
-      "Yaklaşık formülle sına: 2·N·c·s²/f² = 2 × 2,8 × 0,025 mm × (4000 mm)² / (50 mm)² = 896 mm. s = 4 m, H ≈ 36 m'den çok küçük olduğu için yaklaşım tutar.",
-      "Ağaç x = 19 m'de: b = f²·|x − s| / (N·x·(s − f)) = 2500 × 15 000 / (2,8 × 19 000 × 3950) ≈ 0,178 mm. Bu, c'nin 7,1 katıdır: ağaç bulanık görünür.",
-      "Sayfada dene: 02 sekmesi varsayılanda <strong>Netlik alanı</strong> \"3,60 m – 4,50 m\", altında \"derinlik 0,90 m; hiperfokal 35,76 m\", ağaç için \"0,178 mm\" gösterir. <strong>Diyafram</strong>ı f/8 yap: 3,04 m – 5,85 m (derinlik 2,81 m), ağaç 0,062 mm. N 2,86 kat büyüdü, derinlik 3,1 kat; aradaki fark, s'nin H = 12,55 m'ye artık o kadar küçük olmamasıdır."
+      "Tepedeki çubuğa A, solundaki komşusuna B diyelim. Aralarında 360° ÷ 8 = 45° var. Tepeyi 0° alırsan B’nin başlangıç açısı −45° olur.",
+      "İki açıya da 40° ekle. A artık sağda, +40°’de. B ise −45° + 40° = −5°’de. Tepeye en yakın iz B’nin.",
+      "A’yı sarı bantla işaretlediğini düşün. İlk karede tepedeki bandı ikinci karede 40° sağda bulursun. Tek başına desene baksaydın 5° sola kaydığını da söyleyebilirdin."
     ],
-    "result": "4,0 m’ye odaklanan 50 mm mercekte kabul edilen netlik aralığı 3,60–4,50 m’dir. Kameraya 19 m uzaklıktaki ağacın bulanıklık dairesi 0,178 mm, yani seçilen 0,025 mm eşiğinin yaklaşık yedi katıdır. f/8’e geçildiğinde daire 0,062 mm’ye küçülse de bu örnekte ağaç hâlâ eşiğin dışındadır."
+    "result": "En yakın çubuğu izlersen komşuya geçersin. Bandı izlersen aynı parçayı bulursun. Şimdi bu izi iki ayrı çekimi birbirine bağlamak için kullan."
   },
   "misconceptions": [
     {
       "myth": "Sinemadaki hareketi retinanın her kareyi bir an tutması, yani görüntü kalıcılığı açıklar.",
-      "truth": "Kalıcılık olsa olsa görüntünün kesintisiz göründüğünü açıklar, hareket ettiğini açıklamaz. Wertheimer 1912'de iki ışık arasında hiçbir ara görüntü yokken hareket görüldüğünü gösterdi. Psikologlar ve fizyologlar kalıcılık açıklamasını büyük ölçüde bıraktı; görünür hareketin nasıl kurulduğu ise hâlâ araştırılıyor."
+      "truth": "Bir ışık izinin kısa süre kalması, ayrı konumlardaki iki ışığı neden hareket eden tek bir nokta gibi görebildiğini tek başına açıklamaz. İlk deneyde iki ışık arasındaki süreyi değiştir. İki ayrı yanıp sönme ile hareket hissini hangi aralıkta ayırt ediyorsun?"
     },
     {
       "myth": "Her kareyi iki kez aydınlatırsam tekerin kayıp ara konumlarını geri getiririm.",
@@ -121,11 +139,11 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
     },
     {
       "myth": "Tele mercek perspektifi sıkıştırır.",
-      "truth": "Perspektifi kameranın konumu belirler. Tele mercekle aynı kadrajı korumak için geri çekilirsin; arka planı büyüten bu uzaklıktır. Aynı yerden çekilmiş geniş açılı bir resmin ortasını kırpsan aynı perspektifi elde edersin."
+      "truth": "Aynı yerden çekilen geniş açılı bir fotoğrafın ortasını kırp. Görüş alanını daralttın, nesnelerin birbirlerine göre boyları aynı kaldı. Kamerayı geri çekip kadrajı daha uzun bir mercekle koruduğunda ise perspektif değişir."
     },
     {
-      "myth": "Kuleşov etkisi ya kesin kanıtlanmıştır ya da çürütülmüştür.",
-      "truth": "İkisi de değil. Özgün deneyin belgeleri yoktur; Prince ve Hensley (1992) etkiyi bulamadı, Mobbs ve arkadaşları (2006) ile Barratt ve arkadaşları (2016) buldu, Calbi ve arkadaşları (2017) yalnız korku bağlamında anlamlı bir etki gördü. Sonuçlar tasarıma bağlıdır; etki vardır ama efsanedeki kadar büyük ve tek anlamlı değildir."
+      "myth": "Aynı yüzün arkasına aynı planı eklersem her seyirci aynı duyguyu okur.",
+      "truth": "Komşu plan bir ipucu verir. İki izleyiciden önce yüzü betimlemelerini, sonra duyguya bir ad vermelerini iste. Hangi sözcükleri ortak kullandılar, yorumları nerede ayrıldı?"
     }
   ],
   "glossary": [
@@ -165,8 +183,8 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Bu sayfanın ilk iki sekmesi aslında mühendislik dersleridir. Geri dönen teker, <strong>Sinyaller ve Sistemler</strong> ile <strong>Sayısal Sinyal İşleme</strong> derslerinin Nyquist–Shannon örnekleme kuramına girer: kare hızı örnekleme frekansıdır, kollar arasındaki açı ise sinyalin periyodu. Netlik alanı ve görüş açısı <strong>Optik</strong> ve fotoğraf tekniği derslerinde ince mercek denkleminden türetilir. Plan süresi dağılımları ise bir <strong>istatistik</strong> problemidir: sağa çarpık dağılımlar, log-normal modeller, ortanca ile ortalamanın farkı.",
-      "Sinema ve televizyon bölümlerinde aynı konular başka bir dille, film dil bilgisi, kurgu kuramı ve film çözümlemesi olarak okunur. Orada Eisenstein, Pudovkin, Vertov ve Bazin birer okul olarak, Bordwell ve Carroll'un bilişselci film kuramı ise izleyicinin anlamı nasıl kurduğunu soran bir yaklaşım olarak karşına çıkar. <strong>Bilişsel psikoloji</strong> ve görsel algı dersleri görünür hareketi ve Kuleşov tipi bağlam etkilerini deneyle sınar; kurgu kurallarının ne kadarının algıdan, ne kadarının alışkanlıktan geldiği bugün de açık bir sorudur. Kamu malı hesabı ise <strong>fikrî mülkiyet hukuku</strong>nun en basit kapısıdır."
+      "Bir çubuğun açısını kaydetmekle sekiz özdeş çubuğun oluşturduğu deseni kaydetmek arasındaki farkı <strong>örnekleme kuramı</strong> ile inceleyebilirsin. Çubuk bir tur atarken işaretsiz desen sekiz kez yinelenir. Kameranın saniyede kaç kez ölçüm yaptığı, birbirinden ayıramadığın hareketleri belirler.",
+      "<strong>Film çözümlemesinde</strong> seçtiğin bir dakikanın kesme anlarını listele. Her planın süresini bul, ardından aynı planları ters sıraya koy. Ortalama ve ortanca korunur. Hangi bakışın hangi nesneyle eşleştiğini ve bekleme duygusunun nasıl değiştiğini sürelerin yanına yaz."
     ],
     "topics": [
       "Örnekleme kuramı ve örtüşme",
@@ -192,26 +210,26 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
       "explanation": "Bir kol aralığı 60° olur. Her kare arasında 60° ilerlemek için 24 × 60° = 1440° yani saniyede 4 tur gerekir."
     },
     {
-      "question": "Kişiyi kadrajda aynı boyda tutup merceği 50 mm'den 100 mm'ye çıkarıyorsun; kamera 4 m'den 8 m'ye çekiliyor, diyafram f/2,8 kalıyor. Hangisi olur?",
+      "question": "Karşılıklı konuşan iki kişinin yakın planlarında ikisi de sağa bakıyor. Hangi çizim bunun olası nedenini sınamana yardım eder?",
       "options": [
-        "Netlik derinliği yarıya iner, arka plan aynı kalır",
-        "Netlik derinliği neredeyse aynı kalır, uzak arka plan daha büyük ve daha bulanık görünür",
-        "Netlik derinliği iki katına çıkar",
-        "Yalnız görüş açısı daralır, başka hiçbir şey değişmez"
+        "Planların sürelerini gösteren bir şerit",
+        "İki oyuncuyu ve iki kamerayı tepeden gösteren bir kroki",
+        "Oyuncuların yüzlerindeki gölgeler",
+        "Tekerin iki karedeki konumu"
       ],
       "answer": 1,
-      "explanation": "Derinlik yaklaşık 2Ncs²/f² ile ölçeklenir; s ve f birlikte iki katına çıkınca değişmez (sayfada 0,90 m'den 0,89 m'ye). Arka plan ise kamera uzaklaştığı için kişiye göre büyür ve bulanıklığı 0,178 mm'den 0,295 mm'ye çıkar."
+      "explanation": "Krokide iki oyuncuyu birleştir. Kameralar çizginin farklı yanlarındaysa bakışlar aynı yöne dönmüş olabilir. Oyuncuların gerçekten nereye baktığını da kontrol et."
     },
     {
-      "question": "1925'te yayımlanmış bir filmin yönetmeni 1948'de, senaryo ortağı 1974'te öldü. Sayfanın uyguladığı sadeleştirilmiş FSEK kuralına göre film Türkiye'de hangi yılın başında kamu malı olur?",
+      "question": "Bir top sabit hızla her karede 12 cm ilerliyor. İki kamera aynı yönden eşzamanlı çekim yapıyor. Kesmede top 36 cm ilerlemişse kaç ara kareyi dışarıda bıraktın?",
       "options": [
-        "2019",
-        "2021",
-        "2045",
-        "2026"
+        "Hiçbirini",
+        "Bir kareyi",
+        "İki kareyi",
+        "Üç kareyi"
       ],
       "answer": 2,
-      "explanation": "Sinema eserinde yönetmen ve senaryo yazarı birlikte eser sahibidir; koruma son sağ kalanın ölümünü izleyen yılın başından itibaren 70 yıl sürer: 1974 + 71 = 2045. ABD kuralı ise yayımdan sonra 95 yılı sayar: film 2021 başında orada serbest kaldı. Potemkin Zırhlısı'nın durumu tam budur; sayfada bu yüzden bağlantısı verilmez, yalnız anlatılır."
+      "explanation": "36 ÷ 12 = 3 aralık var. İlk konumdan sonraki 12 ve 24 cm işaretlerini atlayıp 36 cm’deki görüntüye geçtin."
     }
   ],
   "next": [
@@ -275,5 +293,12 @@ window.ACELYA_DIGEST["sinema-dili-ve-kurgu"] = {
       "question": "İkinci karede halkalı çubukla kesik kırmızı iz arasında ne kadar açı var ve hangi yönde?",
       "description": "Halkalı çubuk ilk karedeki tepe konumundan saat yönünde 40° ilerledi. En yakın eski iz başka bir çubuğa ait."
     }
+  },
+  "reading": {
+    "question": "Bisiklet ilerlerken tekeri nasıl geri döner?",
+    "intro": "Pedala basıyorsun. Arkadaşın seni filme çekiyor. Kayıtta tekerin çubukları sanki geriye doğru akıyor. Bir kareyi dondur. Sonraki karede aynı çubuğu nasıl tanırsın?",
+    "lens": "Solda hareketi kesintisiz, sağda kameranın kaydettiği anları görüyorsun. Önce sağdaki tekerin tepesine bak. Sonra bir çubuğu boyayıp ikinci kareyi yeniden incele.",
+    "practice": "İki çekimi hareketin ortasında birleştir",
+    "takeaway": "İki kareyi karşılaştırırken önce aynı parçayı izlediğinden emin ol. Sonra iki kare arasında geçen süreye bak. Çekim sıklığı, seçtiğin kesme anı ve kamera açısı, hareketi nasıl okuduğunu birlikte belirler."
   }
 };

@@ -6,11 +6,21 @@
     scenes[slug] = { title, lead, steps: chapters.map(([title, text]) => ({ title, text })), draw };
     if (options) scenes[slug].choices = { label: "Prova", options, results };
   }
+  function wash(g, top, bottom, from, to) {
+    const tint = g.ctx.createLinearGradient(0, top, 0, bottom);
+    tint.addColorStop(0, from);
+    tint.addColorStop(1, to);
+    return tint;
+  }
   function actor(g, x, y, s, c, facing = 1, reach = 0) {
     const ctx = g.ctx;
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s * facing, s);
+    ctx.beginPath();
+    ctx.ellipse(-5, 0, 24, 3, 0, 0, 2 * Math.PI);
+    ctx.fillStyle = "#07162550";
+    ctx.fill();
     g.path(
       [
         [-16, 0],
@@ -25,7 +35,13 @@
       c,
       true,
     );
+    g.path([[-12,-50], [-4,-60], [9,-58], [12,-47], [-1,-52]], null, 0, "#f5e8cb", true);
+    g.path([[-16,0],[-12,-50],[-6,-40],[0,0]], null, 0, "#10344242", true);
+    g.line(7,-48,12,-2,"#29374950",1.4);
+    for (let i=0; i<3; i++) g.circle(8+i,-43+i*13,1.2,"#fff1ba");
     g.circle(1, -74, 13, "#edbc91");
+    g.path([[11,-80],[17,-71],[13,-70],[11,-65],[7,-66]], null, 0, "#edbc91", true);
+    g.line(10,-67,13,-67,"#96564a",1.2);
     g.path(
       [
         [-12, -77],
@@ -39,7 +55,10 @@
       "#322e38",
       true,
     );
-    g.line(-7, -36, 3 + 23 * reach, -25 - 12 * reach, "#edbc91", 5);
+    g.circle(-8,-73,3.5,"#d69775");
+    g.line(-7,-41,-4+9*reach,-27-5*reach,"#091f3660",10);
+    g.line(-4+9*reach,-27-5*reach,3+23*reach,-25-12*reach,"#edbc91",6);
+    g.line(5,-80,10,-81,"#513232",1);
     g.circle(8, -76, 1.8, "#263240");
     ctx.restore();
   }
@@ -57,30 +76,39 @@
       "#97684c",
       true,
     );
-    g.circle(x + w * (0.87 - 0.76 * open), y + h * 0.55, 3, g.colors.gold);
+    if (!open) {
+      for (const d of [.08,.62]) {
+        g.rect(x+w*.13, y+h*d, w*.74, h*(d < .6 ? .38 : .28), "#845740", "#ca8f5c", 3);
+      }
+      g.line(x+w*.85,y+h*.55,x+w*.73,y+h*.55,"#ffe1a3",5);
+    }
+    g.circle(x + w * (0.87 - 0.76 * open), y + h * 0.55, 5, g.colors.gold,"#483536",1.6);
   }
   function clock(g, x, y, r) {
+    g.circle(x+3, y+5, r+5, "#141c2a70");
     g.circle(x, y, r, g.colors.paper, "#6b634f", 4);
+    g.circle(x,y,r*.92,null,"#bc8f5d",2);
     for (let i = 0; i < 12; i++) {
       let a = (i * Math.PI) / 6;
       g.line(
-        x + (r - 5) * Math.sin(a),
-        y - (r - 5) * Math.cos(a),
-        x + (r - 2) * Math.sin(a),
-        y - (r - 2) * Math.cos(a),
+        x + r*.79 * Math.sin(a),
+        y - r*.79 * Math.cos(a),
+        x + r*.88 * Math.sin(a),
+        y - r*.88 * Math.cos(a),
         "#394754",
-        1.6,
+        i % 3 ? 1.8 : 3,
       );
     }
     g.path(
       [
-        [x - r * 0.37, y + r * 0.1],
+        [x - r * 0.47, y + r * 0.26],
         [x, y],
-        [x + r * 0.14, y - r * 0.7],
+        [x + r * 0.15, y - r * 0.71],
       ],
       "#26323d",
-      3,
+      Math.max(2,r*.044),
     );
+    g.circle(x,y,r*.05,"#a24a45");
   }
   function envelope(g, x, y, w) {
     g.rect(x, y, w, w * 0.61, "#efcf9d", "#463e37");
@@ -101,8 +129,13 @@
   }
   function pier(g, t, people = true) {
     const { teal } = g.colors;
-    g.rect(0, 0, 800, 250, "#31495d");
-    g.circle(638, 89, 42, "#e0b782");
+    g.rect(0, 0, 800, 250, wash(g, 20, 210, "#383f68", "#f3a171"));
+    for (const r of [76,57,42]) g.circle(638,89,r,r===42?"#ffdfa0":"#ffc58324");
+    for (let i=0; i<5; i++) {
+      const x = 310 + i*27 + t*33, y = 103 - 8*i + 7*Math.sin(t*5+i);
+      const flap = Math.cos(i+t*20)*5;
+      g.path([[x-8,y+flap],[x,y],[x+8,y+flap]],"#3c3d55",2);
+    }
     [
       [0, 108],
       [130, 86],
@@ -125,7 +158,12 @@
           true,
         );
     });
-    g.rect(0, 217, 800, 83, "#416d79");
+    g.rect(0, 217, 800, 83, wash(g,217,294,"#579397","#25465c"));
+    for (let i=0; i<13; i++) {
+      const x=638+22*Math.sin(i*52+t*5), y=219+i*6;
+      const length=8+17*(1+Math.cos(i*13+t*6));
+      g.line(x-length,y,x+length,y,"#ffdc8e80",2);
+    }
     for (let i = 0; i < 27; i++) {
       let x = ((i * 83 + t * 11) % 820) - 15;
       g.line(x, 229 + (i % 5) * 12, x + 16 + (i % 4) * 3, 229 + (i % 5) * 12, "#79a7a7", 1.4);
@@ -144,6 +182,8 @@
       true,
     );
     g.rect(bx + 31, 186, 83, 22, "#dfbd93");
+    for(let i=0;i<6;i++) g.rect(bx+36+i*12,191,8,8,"#214058");
+    g.line(bx+30,184,bx+116,184,"#fef1bc",3);
     g.rect(bx + 71, 176, 13, 12, "#a16c55");
     g.rect(0, 294, 800, 64, "#71534a");
     g.line(0, 291, 800, 291, "#d8b28c", 5);
@@ -160,10 +200,18 @@
         );
   }
   function room(g) {
-    g.rect(0, 0, 800, 278, "#35485d");
-    g.rect(0, 278, 800, 82, "#54463f");
+    g.rect(0, 0, 800, 278, wash(g,23,278,"#192a42","#4b5b70"));
+    g.rect(0, 278, 800, 82, wash(g,278,342,"#795943","#3d3842"));
+    g.line(0,272,800,272,"#1a2b3d",9);
     for (let i = 0; i < 11; i++) g.line(400 + (i - 5) * 58, 279, 400 + (i - 5) * 101, 359, "#766255");
-    g.rect(43, 55, 135, 124, "#a3babc", "#716352", 6);
+    g.path([[43,179],[178,179],[552,342],[232,342]],null,0,"#ffd2991a",true);
+    g.rect(43, 55, 135, 124, wash(g,55,178,"#648eab","#ffd5a0"), "#716352", 6);
+    g.circle(147,133,19,"#fff2b2");
+    for (let i=0;i<6;i++) {
+      const y = 147-14*Math.sin(i*12);
+      g.rect(46+i*21,y,20,177-y,"#374d62");
+      g.rect(51+i*21,y+7,6,6,"#e7bd76");
+    }
     g.line(111, 55, 111, 178, "#716352", 4);
     g.line(44, 113, 178, 113, "#716352", 4);
   }
@@ -174,7 +222,7 @@
       g.rect(i * 38 + 5, 6, 18, 9, "#647078");
       g.rect(i * 38 + 5, 345, 18, 8, "#647078");
     }
-    g.text(400, 384, label, 19, g.colors.paper, "center");
+    g.text(400, 385, label, 22, g.colors.paper, "center");
   }
   function wheel(g, x, y, r, a) {
     g.circle(x, y, r, null, "#e2b57c", 5);
@@ -203,7 +251,7 @@
         tint.addColorStop(0, "#315062");
         tint.addColorStop(1, "#101e29");
         g.rect(x - 176, 23, 352, 318, tint);
-        g.text(x, 54, camera ? "Kamera · " + (sample + 1) + ". kare" : "Kesintisiz dönüş", 20, paper, "center");
+        g.text(x, 48, camera ? "Kamera · " + (sample + 1) + ". kare" : "Kesintisiz dönüş", 20, paper, "center");
         g.circle(x, 179, 107, "#172935", "#667785", 2);
         g.circle(x, 179, 98, "#0b1926", "#b08356", 8);
         g.circle(x, 179, 102, null, "#eed3a0");
@@ -238,7 +286,20 @@
         }
         for (const [r, color] of [[21,"#71432a"],[17,gold],[11,"#101e29"],[5,paper]])
           g.circle(x, 179, r, color);
-        g.text(x, 322, camera ? (sample ? (marked ? "Boyalı çubuk  +40°" : "En yakın iz  −5°") : "İlk poz") : "Her kare aralığında  +40°", 18, marked && camera ? coral : paper, "center");
+        // Yayın başlangıcı önceki karedeki izdir. İki koşulda da aynı çubuklar dönüyor.
+        if (camera && sample) {
+          const a = -Math.PI / 2 + (sample - 1) * (marked ? angle : -Math.PI/36);
+          const b = a + (marked ? angle : -Math.PI/36);
+          const color = marked ? coral : teal;
+          c.beginPath();
+          c.arc(x,179,119,a,b,!marked);
+          c.strokeStyle = color;
+          c.lineWidth = 5;
+          c.stroke();
+          g.circle(x+119*Math.cos(a),179+119*Math.sin(a),4,"#132537",paper);
+          g.circle(x+119*Math.cos(b),179+119*Math.sin(b),5,color);
+        }
+        g.text(x, 326, camera ? (sample ? (marked ? "Boyalı çubuk  +40°" : "En yakın iz  −5°") : "İlk poz") : "Her kare aralığında  +40°", 21, marked && camera ? coral : paper, "center");
       }
       g.line(400, 52, 400, 322, "#466274", 1);
       film(g, marked ? "Halkalı işaret tek bir çubuğa bağlı" : "Kesik çizgiler önceki kareyi gösteriyor");
@@ -294,8 +355,16 @@
       g.rect(0, 23, edge, 319, "#081219dc");
       g.rect(800 - edge, 23, edge, 319, "#081219dc");
       g.rect(edge, 26, 800 - 2 * edge, 312, null, g.colors.gold, 3);
-      g.rect(263, 52, 274, 45, "#142735dc");
+      g.rect(263, 52, 274, 45, "#142735ed");
       g.text(400, 82, "Kadrajda sayılan  " + visible.length, 23, g.colors.paper, "center");
+      if (seenTo >= people[9]) {
+        for (let j=0; j<10; j++) {
+          const inside = visible.includes(people[j]);
+          const x=292+24*j;
+          g.circle(x,321,7,inside ? g.colors.gold : "#102032",inside ? "#182838" : "#94a1b3");
+          if (!inside) g.line(x-5,326,x+5,316,"#94a1b3",2);
+        }
+      }
       film(g, t < 0.57 ? "Çekim anı sabit    •    İlk sayım" :
         (g.choice ? "Dar kadraj" : "Geniş kadraj") + "    •    Aynı iskele, aynı an");
     },
@@ -343,7 +412,10 @@
         if (!i) {
           door(g, 470, 74, 108, 204);
           actor(g, 274 + 13 * local, 296, 2.3, g.colors.teal, 1, 0.4 * local);
-        } else insert(400, 178, 0.74 + 0.38 * local);
+        } else {
+          g.rect(0, 23, 800, 319, "#14223866");
+          insert(400, 178, 0.74 + 0.38 * local);
+        }
       }
       film(
         g,
@@ -521,6 +593,11 @@
       g.line(410, 303, 410, 335, paper, 3);
       g.line(110, 319, seal, 319, gold, 4);
       g.circle(seal, 319, 8, "#d45c4e", paper);
+      g.ctx.save();
+      g.ctx.setLineDash([4,5]);
+      g.line(seal,height+14,seal,308,"#ffdeaa",2);
+      g.ctx.restore();
+      if (decide>0 && depart<1) g.circle(seal,height,17+4*Math.sin(decide*Math.PI),null,gold,2);
       film(g, t < 0.43 ? "Kurye zarfı vapura yetiştirmeye çalışıyor." : t < 0.69 ? "Kapı kapanıyor." :
         give ? "Zarfı yolcuya uzatıyor." : "Zarfı kendine çekiyor.");
     },
@@ -557,8 +634,8 @@
       const i = g.choice ? Math.min(3, Math.floor(t * 4)) : 0;
       if (i === 0 || i === 3) {
         // Sabit kamera, hareketli vagon. Gişenin ve kuyruğun koordinatları değişmez.
-        g.rect(0, 23, 800, 319, "#25394c");
-        g.rect(0, 68, 800, 153, "#567782");
+        g.rect(0, 23, 800, 319, wash(g,23,236,"#192a3c","#504558"));
+        g.rect(0, 68, 800, 153, wash(g,68,217,"#6e9c9b","#275268"));
         const travel = 852 * t;
         for (let j = -8; j < 8; j++) {
           const x = 123 * j + travel;
@@ -567,19 +644,21 @@
           g.line(x + 51, 84, x + 51, 166, "#bfa587", 3);
         }
         g.rect(0, 182, 800, 9, "#d99568");
-        g.rect(0, 245, 800, 97, "#705647");
+        g.rect(0, 245, 800, 97, wash(g,245,342,"#967253","#493c42"));
         for (let j = 0; j < 8; j++) g.line(94 + j * 102, 245, 40 + j * 122, 344, "#433d41", 2);
         g.rect(635, 43, 141, 253, "#724b3b", "#bf9878", 4);
         g.rect(649, 91, 113, 100, "#233041");
         g.text(706, 74, "GİŞE", 21, g.colors.paper, "center");
         g.rect(626, 192, 157, 11, "#bf9878");
         g.line(526, 296, 597, 296, g.colors.gold, 6);
+        for(const x of [526,597]) g.line(x,287,x,302,g.colors.gold,4);
         for (let j = 0; j < 6; j++)
           actor(g, 146 + j * 83, 291, 1.22 + (j % 3) * 0.09, j % 2 ? g.colors.coral : g.colors.teal);
       } else if (i === 1) {
-        g.rect(0, 23, 800, 319, "#25394c");
+        g.rect(0, 23, 800, 319, wash(g,23,295,"#344e63","#162438"));
         g.rect(0, 290, 800, 18, "#968776");
         const a = (t - 0.25) * Math.PI * 8;
+        for (const side of [-1,1]) wheel(g,400+side*295,169,119,a);
         wheel(g, 400, 169, 119, a);
         const x = 400 + 65 * Math.cos(a), y = 169 + 65 * Math.sin(a);
         g.line(x, y, 795, 169, "#b87557", 16);
@@ -587,8 +666,10 @@
       } else {
         const press = Math.sin(g.phase(t, 0.5, 0.75) * Math.PI);
         const y = 65 + 94 * press;
-        g.rect(0, 23, 800, 319, "#724b3b");
+        g.rect(0, 23, 800, 319, wash(g,23,308,"#2f2635","#955d47"));
         g.rect(221, 221, 358, 85, g.colors.paper);
+        g.text(260,269,"01",25,"#7f4b39","center");
+        for(let j=0;j<10;j++)g.line(482+7*j,241,482+7*j,285,"#634335",j%3+1);
         for (let j = 0; j < 9; j++) g.line(291, 225 + 9 * j, 291, 229 + 9 * j, "#87503a", 2);
         if (t >= 0.625) {
           g.rect(349, 234, 102, 48, null, "#ac4838", 3);
@@ -639,12 +720,19 @@
       g.rect(295, 184, 112, 46, "#503a36", "#e6ba81", 3);
       g.rect(295, 214, 112, 16, "#95684c", "#b98f68");
       if (i < 2) {
-        const move = g.phase(u, 0.1, 0.86);
+        const move = g.phase(u, 0.1, 0.84);
         const pull = i ? move : 1 - move;
-        actor(g, 443 + 59 * pull, 274, 1.5, i ? g.colors.teal : g.colors.gold, -1, 1.35);
-        const kx = 336 + 105 * pull, ky = 199 - 30 * Math.sin(pull * Math.PI);
-        g.line(392 + 59 * pull, 212, kx + 8, ky, "#edbc91", 6);
-        key(g, kx, ky, 1.1);
+        const who = 423 + 79 * pull;
+        actor(g, who, 274, 1.5, i ? g.colors.teal : g.colors.gold, -1, 1.4*(1-pull));
+        const kx = 336 + 158 * pull, ky = 199 - 36 * Math.sin(pull * Math.PI) + 26 * pull;
+        g.line(who-5-48*(1-pull),236-22*(1-pull),kx+8,ky,"#edbc91",7);
+        g.ctx.save();
+        g.ctx.translate(kx,ky);
+        g.ctx.rotate(pull * Math.PI / 2);
+        key(g,0,0,1.12);
+        g.ctx.restore();
+        g.path([[who-24,238],[who+7,238],[who+4,261],[who-18,261]],"#ebd396",2,i?"#2b615e":"#996548",true);
+        if (i && u>.84) g.circle(kx,ky,16,null,g.colors.gold,2);
       } else {
         actor(g, 509 - 53 * u, 284, 1.6, g.colors.coral, -1, 0.7 + 0.7 * u);
         const angle = g.phase(u, 0.08, 0.7) * 0.94;
@@ -654,7 +742,7 @@
         g,
         [
           "17.40  •  Bakıcı anahtarı kutuya bırakıyor",
-          "18.00  •  Görevli anahtarı kutudan alıyor",
+          u>.84 ? "18.00  •  Anahtar görevlinin cebinde" : "18.00  •  Görevli anahtarı kutudan alıyor",
           "18.20  •  Kutuyu açan yolcu",
         ][i],
       );
@@ -690,9 +778,11 @@
     ],
     (g, t) => {
       room(g);
+      g.rect(42,54,137,126,"#18304baf");
       door(g, 529, 65, 115, 212);
       actor(g, 230, 288, 1.65, "#a68573");
       const p = g.phase(t, 0.02, 0.93), u = p * p * (3 - 2 * p);
+      g.path([[210,289],[244,289],[238-120*u,341],[134-120*u,341]], null,0,"#12233480",true);
       const x = 400 + u * (g.choice ? 180 : -167);
       const y = 126 + u * (g.choice ? 123 : 40);
       const radius = 244 - u * (g.choice ? 110 : 143);
@@ -747,7 +837,7 @@
       g.rect(0, 22, 800, 305, "#294451");
       for (let i = 0; i < 16; i++) g.line(45*i, 22, 45*i, 327, "#233c49", 2);
       g.rect(526, 23, 206, 302, "#996950", "#172731", 12);
-      g.rect(542, 30, 175, 297, "#ffd392");
+      g.rect(542, 30, 175, 297, wash(g,30,327,"#ed9867","#ffe9aa"));
       g.path([[542,30],[717,30],[717,327],[120,327]], null, 0, "#ffcd8533", true);
       for (let i = 0; i < 5; i++) g.line(545, 215 + i*20, 715, 215 + i*20, "#efbb79", 5);
       clock(g, 420, 80, 30);
@@ -844,6 +934,18 @@
       g.path(wave, gold, 2.5);
       if (t >= turn) g.circle(x(turn), 321, 8, teal);
       const delay = Math.max(...peaks.map(p => pulse(t, p, 0.036)));
+      if (delay>.03) {
+        g.ctx.save();
+        g.ctx.globalAlpha=delay;
+        for(const r of [35,48]) {
+          g.ctx.beginPath();
+          g.ctx.arc(574,135,r,.78,2.36);
+          g.ctx.strokeStyle=gold;
+          g.ctx.lineWidth=3;
+          g.ctx.stroke();
+        }
+        g.ctx.restore();
+      }
       g.circle(x(t), 286, 4 + 10 * delay, null, gold, 2);
       g.line(x(t), 234, x(t), 337, paper, 2);
       film(g, t < hits[1] ? "İlk vuruşta el ve ses aynı hizada." :

@@ -1,94 +1,98 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
   "slug": "sinemada-kurgu-ve-zaman",
-  "predict": "Kutuyu boş gördüğünde anahtarın kim tarafından alındığını zaten biliyor olacak mısın?",
+  "predict": "Yolcu kapağı kaldırdığı anda anahtarı en son kimin tuttuğunu söyleyebilecek misin? Hangi görüntüyü daha önce görmen gerekir?",
   "transfer": {
-    "prompt": "Filmin başında bir koşucunun yarışı terk ettiğini görüyoruz. Sonlara doğru aynı anı tribünden izleyince koşucunun düşen arkadaşına yöneldiğini fark ediyoruz. Kurgu ilk yorumunu nasıl değiştirdi?",
-    "answer": "İlk planda koşucunun pistten ayrılışını vazgeçme olarak okuyabilirsin. İkinci anlatım aynı anı daha geniş bir bakışla tekrarlar. Arkadaşını görünce önceki davranışa yeni bir gerekçe bulursun."
+    "prompt": "Koşucuyu pistten ayrılırken görüyoruz. Son planda aynı anı tribünden izliyoruz. Bu kez pistin kenarında yerde yatan bir arkadaşını da görüyoruz. İlk yorumun nasıl değişebilir?",
+    "answer": "İlkinde yarışı bıraktığını düşündüm. Geniş açıdan aynı ayrılışı izleyince arkadaşına yardım etmeye koştuğunu da düşünebilirim. İki kez pistten ayrıldığını söylemeden önce hareketin başlangıcını ve tribündeki kişilerin tepkilerini eşleştiririm."
   },
   "title": "Sinemada Kurgu ve Zaman",
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Kronolojik ve paralel kurguyu, geri dönüşü, elipsi, yinelemeyi ve süreyi aynı olayın alternatif plan sıraları üzerinde karşılaştır.",
-  "hook": "Yolcu masadaki kutuyu açıyor. Anahtar yok. Az önce birinin anahtarı oradan aldığını gördüysen başka, sahneyle ilk kez karşılaşıyorsan başka bir soru sorarsın. Bu farkı üç planı yeniden sıralayarak sınayalım.",
-  "bigIdea": "Kurgu, olay dünyasında gerçekleşme zamanı ile seyircinin bilgiyi alma zamanını birbirinden ayırabilir.",
+  "tagline": "Yolcu boş bir kutu buldu. O anda sen ondan fazla ne biliyorsun? Üç planın yerini değiştir, sonra iki ayrı yerdeki saatleri karşılaştır.",
+  "hook": "Kurgucu sana üç parça film uzatıyor. Parçaların üzerindeki saatleri değiştiremezsin. Yalnızca sıralarını değiştirebilirsin. Bir yolcunun bilmediği şeyi seyirciye ne zaman göstereceksin?",
+  "bigIdea": "Bir plandaki saat <strong>olay zamanını</strong> gösterir. O planı filmin başında mı, sonunda mı gördüğün ise <strong>anlatma sırasına</strong> bağlıdır. Kurgu masasında saati 18.00’de duran görüntüyü sona taşıdığında görevlinin davranışı aynı kalır. Seyircinin boş kutuya bakarken bildikleri değişir.",
   "story": [
-    "Önce olay dünyasında neyin ne zaman gerçekleştiğini kur. Ardından filmde verilen gösterim sırasını yaz. Geri dönüş kronolojik sırayı değiştirir. Elips, bir süreyi veya eylemi atlar. Tekrar ise hareketin bir başka bakışla ya da aynı biçimde yeniden sunulmasına izin verir.",
-    "Paralel kurgu iki veya daha çok çizgiyi sırayla izletir. Çizgiler, olay dünyasında aynı anda geçebilir, farklı zamanlarda olabilir veya tematik olarak karşılaşabilir. Bu farkı anlamak için saat, mekân, ortak olay ve ses bağlarının hangi planlarda verildiğini karşılaştır.",
-    "Planın gösterim süresiyle olayın süresi ayrı ölçülerdir. Kurgu, bir uzun bekleyişi birkaç planda özetleyebilir veya bir saniyeyi birden fazla açıya yayabilir. Aynı kesmeler, seyircinin bilgisiyle karakterin bilgisi arasına bir fark koyarak merak veya gerilim üretebilir."
+    "Bir pencerenin önünde durmuş yolcuyu izliyorsun. Kutuyu açıyor, elini cebine götürüyor, arkasına bakıyor. İlk izleyişte onunla birlikte etrafı tarıyorsun. Şimdi bu üç hareketin başına, kapı görevlisinin kutudan anahtarı aldığı beş saniyeyi ekle.",
+    "İkinci izleyişte elin cebe gitmesini beklerken koridora bakabilirsin. Görevli henüz uzaklaşmamışsa yolcu ona yetişebilir. Yolcunun bir sonraki davranışına ilişkin bu beklentinin doğması için kurgucu yüz ifadesinde tek kareyi bile değiştirmedi.",
+    "Bu kez görevlinin olduğu planı ikiye ayır. Kutuyu açışını başta, avucundaki anahtarı sonda göster. Seyirci bir kişiden kuşkulanabilir ama elin ne aldığını ancak sonradan görür. Kurguda bir planın nerede bittiği de öteki planın nereye yerleştiği kadar söz sahibidir."
   ],
   "core": [
     {
-      "heading": "Kronolojik anlatı",
-      "body": "Olaylar gerçekleşme sırasıyla gösterilir. Seyirci anahtarın yerini yolcudan önce bilir. Kronolojik dizim, bir hareketin sonrakine nasıl koşul sağladığını izlemeyi kolaylaştırır. Yolcunun bilmediği bir şeyi bilmek de gerilim üretebilir."
+      "heading": "Önce ne oldu, önce ne gördün?",
+      "body": "17.40, 18.00, 18.20. Saatler ilerliyorsa bu üç plan <strong>kronolojik</strong> sırada. Önce 18.20’yi gösterip 17.40’a geçersen bir <strong>geri dönüş</strong> kurarsın. Seyirci, sonucu öğrendikten sonra nedenini aramaya başlar.",
+      "more": "Geri dönüş kimin anısı?",
+      "further": "Yolcu, bakıcının anahtarı bıraktığını görmemiş olabilir. Filmin geçmişi göstermesi, yolcunun o ânı hatırladığını kanıtlamaz. Bir bakış, bir anlatıcı sesi veya kişinin o sırada orada olduğunu gösteren başka bir plan ara."
     },
     {
-      "heading": "Paralel kurgu",
-      "body": "İki eylem çizgisi aralarında gidip gelen kesmelerle sunulur. Bu alıştırmada saat yazıları eşzamanlılığı açık eder. Bir çizginin sonucu diğerine bağlanıyorsa seyirci karşılaşma veya gecikme bekler. Paralel bağ bazen zamansal değil, karşılaştırmalı ve tematik olabilir."
+      "heading": "Kırk dakika bir kesmeye sığar",
+      "body": "Dolu kutudan doğrudan boş kutuya geçtiğinde kırk dakika atlanır. Bu boşluğa <strong>elips</strong> denir. Anahtarın artık orada olmadığını görürsün. Kim aldı, nereye götürdü? Bunu gösterecek planı kurgu dışında bıraktın."
     },
     {
-      "heading": "Elips ve boşluk",
-      "body": "Aradaki zaman ve anahtarın taşınması gösterilmez. Son durumdan bir şeyin değiştiğini çıkarırız. Elips olay zamanını kısaltır ya da bir nedeni daha sonra öğrenilecek biçimde bırakır. Aynı atlama bu iki işlevi birlikte taşıyabilir."
+      "heading": "İki yerde aynı anda mı?",
+      "body": "Bir kurye köprüden geçiyor. Bir görevli iskele kapısını kapatıyor. Yeniden kuryeye dönüyoruz. İki eylem arasında gidip gelen bu <strong>paralel kurgu</strong> bir yarış duygusu uyandırabilir. Saatler uyuşmazsa bu yorumu gözden geçir.",
+      "more": "Ya arada otuz yıl varsa?",
+      "further": "Eski bir vapura binenlerle bugün aynı iskelede bekleyenleri sırayla gösterebilirsin. Aynı basamağa uzanan ayaklar iki dönemin ulaşım alışkanlıklarını karşılaştırmana yardım eder."
     },
     {
-      "heading": "Geri dönüş",
-      "body": "Önce daha geç bir olay, ardından daha erken bir olay gösterilir. Bir mekân ve nesne tekrarı dönüşleri birbirine bağlar. Geri dönüş, bir neden ya da önceki bilgiyi seyirciye daha geç ulaştırabilir. Burada anahtarın ilk yeri bulunur, kimin taşıdığı açık kalır."
+      "heading": "Bir hareket kaç kez oldu?",
+      "body": "Anahtar kutuya düşerken önce eli, sonra aynı düşüşü camdaki yansımadan izlediğini düşün. Bir kez gerçekleşen eylemi iki kez gösterdin. Bu <strong>yineleme</strong>, ilk bakışta kaçırdığın bir ayrıntıyı fark ettirebilir."
     },
     {
-      "heading": "Yineleme ve bakış",
-      "body": "Aynı eylem dünyada bir kez, anlatıda iki kez görünür. İkinci bakış daha önce gizli bir kişiyi açar. Tekrar bir olayın nasıl algılandığını veya nasıl yeniden yorumlandığını gösterebilir. Değişen şey olayın kendisi kadar seyircinin pozisyonu da olabilir."
+      "heading": "Kesmeyi biraz geciktir",
+      "body": "El çekilince planı bitir. Sonra aynı görüntüyü üç saniye daha sürdür. Gözüne çarpan ilk şey ne oldu? Bu ek <strong>süre</strong>, arka plandaki bir gölgeye bakman ya da kapıdan ses gelmesini beklemen için zaman bırakır."
     }
   ],
   "lab": {
-    "intro": "<a href='#iki-plan-sirasi'>Anahtarı seyirci ne zaman bulur?</a>",
+    "intro": "Kuryenin iki planında saatleri denedikten sonra <a href=\"#iki-plan-sirasi\">boş kutu için iki ayrı seyirci sorusu yaz</a>. Aşağıdaki denemelerde her defasında tek bir kurgu kararını değiştir.",
     "experiments": [
       {
         "title": "Kronolojik anlatı",
-        "predict": "Anahtarın bırakıldığı anı yolcunun gelişinden önce görürsen seyirci olarak yolcudan fazla ne bilirsin?",
-        "do": "Atölyede ‘Kronolojik anlatı’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Olaylar gerçekleşme sırasıyla gösterilir. Seyirci anahtarın yerini yolcudan önce bilir.",
-        "explain": "Kronolojik dizim, bir hareketin sonrakine nasıl koşul sağladığını izlemeyi kolaylaştırır. Yolcunun bilmediği bir şeyi bilmek de gerilim üretebilir. Kronolojik olmak anlatının eksiksiz olduğu anlamına gelmez. Geçen yirmi dakikanın önemli bölümleri atlanabilir."
+        "predict": "Kutu açılmadan önce yolcuya ne söylemek isterdin?",
+        "do": "Kurgu biçimlerinden kronolojik anlatıyı aç. Son plandan önce dur ve yolcuya bir cümlelik uyarı yaz.",
+        "observe": "17.40’taki planda anahtar görünür. Onu kime sorabileceğini 18.00’deki plan düşündürür.",
+        "explain": "“Görevliye sor” diyebilirim. “Anahtar hâlâ cebinde” diyebilmek için sonraki yirmi dakikada ne yaptığını da bilmem gerekir."
       },
       {
         "title": "Paralel kurgu",
-        "predict": "İki ayrı eylem arasında gidip gelen kesmeler onların aynı anda gerçekleştiğini düşündürse bunu hangi ayrıntıyla sınarsın?",
-        "do": "Atölyede ‘Paralel kurgu’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "İki eylem çizgisi aralarında gidip gelen kesmelerle sunulur. Bu alıştırmada saat yazıları eşzamanlılığı açık eder.",
-        "explain": "Bir çizginin sonucu diğerine bağlanıyorsa seyirci karşılaşma veya gecikme bekler. Paralel bağ bazen zamansal değil, karşılaştırmalı ve tematik olabilir. Yalnız art arda kesilmiş iki farklı yer, aynı anda geçtiklerini ispatlamaz. Saat, ortak ses veya eylem gibi bağlayıcı kanıt bul."
+        "predict": "Saatleri saklarsan iki kişinin buluşma olasılığını neye dayandırırsın?",
+        "do": "Paralel kurguyu seç. Saatlerin üstünü kapatıp içerideki ve dışarıdaki eylemleri sırayla oku. Sonra saatleri aç.",
+        "observe": "İlk iki planda da saat 18.00. Üçüncü plandaki 18.05, yolcunun kapıya ne zaman ulaştığını bildiriyor.",
+        "explain": "Ortak saat iki eylemi aynı dakikaya yerleştiriyor. Saniyeler görünmediğinden o dakika içinde kimin önce harekete geçtiğini belirleyemem."
       },
       {
         "title": "Elips ve boşluk",
-        "predict": "Kesmeden sonra yolcu kutuyu boş bulursa anahtara ne olduğunu tahmin edersin? Bu çıkarımı sınamak için hangi eksik anı görmek isterdin?",
-        "do": "Atölyede ‘Elips ve boşluk’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Aradaki zaman ve anahtarın taşınması gösterilmez. Son durumdan bir şeyin değiştiğini çıkarırız.",
-        "explain": "Elips olay zamanını kısaltır ya da bir nedeni daha sonra öğrenilecek biçimde bırakır. Aynı atlama bu iki işlevi birlikte taşıyabilir. Asıl olayın atlandığını anlamak için öncesi ve sonrasında yeterli iz gerekir. Hangi bilginin saklı kaldığını açıkça belirt."
+        "predict": "Anahtarın kayboluşunu hangi iki görüntü arasında ararsın?",
+        "do": "Elipsi aç. İki görüntünün arasına, görevlinin yer almadığı başka bir açıklama ekle.",
+        "observe": "Dolu kutu ve boş kutu var. Aradaki kırk dakika boyunca anahtarı izleyemiyorsun.",
+        "explain": "Bakıcı geri gelip anahtarı kendisi almış da olabilir. Bu sürümde görevliyle ilgili bilgi öteki kurgudan aklımda kalmıştı."
       }
     ]
   },
   "wow": [
     {
-      "title": "Kronolojik anlatı",
-      "body": "Kronolojik dizim, bir hareketin sonrakine nasıl koşul sağladığını izlemeyi kolaylaştırır. Yolcunun bilmediği bir şeyi bilmek de gerilim üretebilir. Kronolojik olmak anlatının eksiksiz olduğu anlamına gelmez. Geçen yirmi dakikanın önemli bölümleri atlanabilir."
+      "title": "Kesmeyi bir sesle gizle",
+      "body": "Kapı gıcırtısını görüntü değiştikten sonra sürdür. Ses, iki ayrı saatteki görüntünün kesintisiz bir an gibi algılanmasına yol açabilir."
     },
     {
-      "title": "Paralel kurgu",
-      "body": "Bir çizginin sonucu diğerine bağlanıyorsa seyirci karşılaşma veya gecikme bekler. Paralel bağ bazen zamansal değil, karşılaştırmalı ve tematik olabilir. Yalnız art arda kesilmiş iki farklı yer, aynı anda geçtiklerini ispatlamaz. Saat, ortak ses veya eylem gibi bağlayıcı kanıt bul."
+      "title": "Bekleme payı",
+      "body": "El çekildikten sonra kutuyu üç saniye daha göster. Uzakta bir ayak sesi başlarsa aynı üç saniyede artık neyi bekliyorsun?"
     },
     {
-      "title": "Elips ve boşluk",
-      "body": "Elips olay zamanını kısaltır ya da bir nedeni daha sonra öğrenilecek biçimde bırakır. Aynı atlama bu iki işlevi birlikte taşıyabilir. Asıl olayın atlandığını anlamak için öncesi ve sonrasında yeterli iz gerekir. Hangi bilginin saklı kaldığını açıkça belirt."
+      "title": "Bir ayrıntıyla geçmişe dön",
+      "body": "İkinci bir izlemede kutunun içindeki çizik gözüne çarpabilir. Aynı çiziği iki farklı saatteki görüntüde bulmak, aynı kutuya baktığın yorumunu güçlendirir."
     }
   ],
   "worked": {
-    "title": "Kronolojik anlatı",
-    "prompt": "17.40’ta bakıcı anahtarı masadaki kutuya bırakıyor. 18.00’de kapı görevlisi anahtarı kutudan alıyor. Yolcu 18.20’de kutunun boş olduğunu görüyor. Sahneleri bu sırayla izleyen seyirci yolcudan önce ne biliyor?",
+    "title": "Yolcudan ne kadar öndesin?",
+    "prompt": "17.40’ta bakıcı anahtarı masadaki kutuya bırakıyor. 18.00’de görevli anahtarı kutudan alıp cebine koyuyor. 18.20’de yolcu kutuyu açıyor. Boş kutu göründüğü anda seyirci hangi kurguda daha çok şey biliyor?",
     "steps": [
-      "18.00’de görüntüyü durdurduğunu düşün. Anahtarı en son kimin elinde gördün? Yolcu 18.20’de boş kutuya baktığında senin gördüğün bu hareketten haberi var mı?",
-      "Olaylar gerçekleşme sırasıyla gösterilir. Seyirci anahtarın yerini yolcudan önce bilir.",
-      "Kronolojik olmak anlatının eksiksiz olduğu anlamına gelmez. Geçen yirmi dakikanın önemli bölümleri atlanabilir."
+      "Olay sırasını seç. 18.20 planına geldiğinde 17.40 ve 18.00 planlarını gördün. Görevlinin elini sen izledin, yolcu o sırada orada yoktu.",
+      "“Önce boş kutu” seçeneğine geç. Yalnızca ilk planı oku. Kutu boş. Anahtarın orada daha önce bulunup bulunmadığı bile henüz görünmedi.",
+      "Şimdi kalan iki planı oku. Görevli anahtarı iki kurguda da 18.00’de alıyor. Seyirci bu hareketi birinde ikinci, ötekinde üçüncü sırada görüyor."
     ],
-    "result": "17.40’ta bakıcının anahtarı bıraktığını, 18.00’de görevlinin aldığını görürüz. Bu yüzden yolcu 18.20’de boş kutuyu bulduğunda onun henüz öğrenmediği bir olayı biz biliyoruz. Aynı sahneyi boş kutuyla başlatmak, bu önbilgiyi bir soruya dönüştürürdü."
+    "result": "Saat sırasıyla izlersem yolcuya “Görevliye sor!” diyebilirim. Boş kutuyla başlarsam o anda benim de sorum var. “Burada ne olmalıydı?” İki sürüm bittiğinde aynı üç olayı öğrendim."
   },
   "misconceptions": [
     {
@@ -136,34 +140,34 @@ window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
   },
   "quiz": [
     {
-      "question": "Bir hatıradan söz etmeden erken bir eylem geç gösterilebilir mi?",
+      "question": "Film 18.20’deki yolcudan 17.40’taki bakıcıya geçti. Hangisi görüntü sırasından çıkarılabilir?",
       "options": [
-        "Evet, geri dönüş bir karakterin anısıyla sınırlı değildir.",
-        "Sadece diyaloğu olan filmlerde.",
-        "Hayır, kurgu zamanı her zaman kronolojiktir."
+        "Film daha önceki bir olaya döndü.",
+        "Yolcu o ânı hatırlıyor.",
+        "İki olay aynı anda yaşandı."
       ],
       "answer": 0,
-      "explanation": "Geri dönüş gösterilme sırasıyla ilgilidir. Anının kime ait olduğu ayrı bir bilgidir."
+      "explanation": "Saat öncesine döndük. Bu görüntünün kimin belleğine ait olduğunu belirlemek için kişiye bağlı başka bir işaret gerekir."
     },
     {
-      "question": "Kutunun içindekinin alındığı an gösterilmeden kutu boşsa hangi araç var?",
+      "question": "Dolu kutudan kırk dakika sonraki boş kutuya geçiliyor. Aradaki sürenin atlanmasına ne denir?",
       "options": [
-        "Renk düzeni",
+        "Yineleme",
         "Elips",
-        "Dekor değişimi"
+        "Geri dönüş"
       ],
       "answer": 1,
-      "explanation": "Olay dünyasında bir eylem olmuş olmalı, fakat o süre anlatıda gösterilmemiştir."
+      "explanation": "Saat ilerledi. Atlanan kırk dakikada anahtarı kimin aldığını görmedik."
     },
     {
-      "question": "Bir sahnede iki kişiye sırayla kesilmesi neyi tek başına kurmaz?",
+      "question": "Bir koşucu ile kapanan kapıyı sırayla izliyoruz. Yarışın gerçekten aynı dakikada geçtiğini hangi ipucu en iyi destekler?",
       "options": [
-        "İki farklı bakış olduğunu",
-        "İzleyicinin iki görüntü gördüğünü",
-        "Eylemlerin eşzamanlı gerçekleştiğini"
+        "Kapı ile ayakkabıların benzer rengi",
+        "İki planın eşit sürmesi",
+        "Aynı güne ait iki kayıtta eşlenmiş saatlerin aynı dakikayı göstermesi"
       ],
       "answer": 2,
-      "explanation": "Eşzamanlılık yorumuna, ortak zaman ve olay ipuçları ayrıca destek verir."
+      "explanation": "Eşlenmiş saatler olayları ortak bir zaman çizgisine yerleştirir. Planların uzunluğu ise ekranda ne kadar kaldıklarını gösterir."
     }
   ],
   "reasoning": [
@@ -208,5 +212,24 @@ window.ACELYA_DIGEST["sinemada-kurgu-ve-zaman"] = {
       "note": "Edwin S. Porter’ın 1903 tarihli filminin arşiv kaydı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Boş kutu ilk planda görünürse neyi merak edersin?",
+    "intro": "Bir bakıcı anahtarı kutuya bırakıyor. Bir görevli onu alıyor. Yolcu kutuyu açıyor. Her kesintisiz görüntüye bir plan diyelim. Bu üç planı hangi sırayla gösterirsen göster, kutuyu açan kişi aynı boşlukla karşılaşacak.",
+    "lens": "Yolcu kapağı kaldırdığında dur. O ana kadar gördüğün elleri say. Daha sonra öğrendiğin bir bilgiyi önceki bir plana taşıyor olabilir misin?",
+    "practice": "İki planı aynı saate getir",
+    "takeaway": "Önce olayların ne zaman yaşandığını, sonra hangi anda ne öğrendiğini yaz. Kurgu bir nedeni saklayabilir, geçmişe dönebilir ya da iki yerdeki insanları zamana karşı yarıştırabilir. Her seferinde bu yorumu taşıyan kesmeyi göster."
+  },
+  "moments": {
+    "Olay sırası": {
+      "at": 650,
+      "question": "Yolcu henüz görünmedi. Anahtarı en son nerede gördün? Şimdi yolcuya ne söylemek isterdin?",
+      "description": "Saat 18.00. Görevli anahtarı kutudan çıkarmış. Sıradaki planın saati 18.20."
+    },
+    "Boş kutuyla başla": {
+      "at": 300,
+      "question": "Kapağı açık kutuyu görüyorsun. Şu ana kadar izlediğin görüntü, anahtarı kimin aldığını söylemeye yeter mi?",
+      "description": "İlk planda saat 18.20. Yolcu açık kutuya bakıyor. 17.40 ve 18.00 planları henüz başlamadı."
+    }
+  }
 };

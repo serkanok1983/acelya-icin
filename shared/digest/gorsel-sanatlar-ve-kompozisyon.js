@@ -1,201 +1,284 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gorsel-sanatlar-ve-kompozisyon"] = {
-  slug: "gorsel-sanatlar-ve-kompozisyon",
-  predict: "Kare uzaklaştıkça denge işareti kareye mi yoksa daireye mi daha yakın duracak?",
-  transfer: {
-    prompt: "Bir afişin solunda küçük ama parlak, sağında geniş ama soluk bir leke var. İkisi merkezden eşit uzaklıkta. Afişin dengeli görüneceğini söyleyebilir misin?",
-    answer: "İki lekenin görsel ağırlıkları eşitse merkez çevresindeki etkileri dengelenir. Alan ve karşıtlık ise ağırlığı farklı yönlerde etkileyebilir. Birinin parlaklığını azaltıp denge algının hangi yana kaydığına bakabilirsin."
+  "slug": "gorsel-sanatlar-ve-kompozisyon",
+  "predict": "Kareyi sağa kaydırırsan artı işareti aynı miktarda mı ilerler? Kareyle daire arasında hangisine yakın kalır?",
+  "transfer": {
+    "prompt": "Bir tiyatro afişinde oyuncunun yüzü soldan %30, oyun adı %70 uzaklıkta. İkisine de aynı ağırlığı verdin. Sonra başlığın harflerini beyaza boyadın. Denge işaretinin ve ilk bakışının nerede olmasını beklersin? Bunu bir arkadaşınla nasıl sınarsın?",
+    "answer": "Eşit ağırlıklarla ortalama %50. Harfleri beyaza boyamak, ağırlığı ben değiştirene kadar hesabı etkilemez. Koyu bir fonda beyaz başlığı daha erken görebilirim. Afişin iki sürümünü iki arkadaşıma ayrı ayrı gösterip ilk okudukları ya da gördükleri şeyi sorarım. Başlık öne çıkıyorsa ona daha büyük ağırlık vermeyi denerim."
   },
-  title: "Görsel Sanatlar ve Kompozisyon: Işık, Bakış ve Geometri",
-  field: "Sanat ve Müzik",
-  level: "Lise–Lisans",
-  minutes: 32,
-  tagline:
-    "Tuvalde nereye baktığını, ışığın formu nasıl okuttuğunu ve çizgilerin gözü nereye taşıdığını ölçmek için üç öğretim göstergesi kullan: ağırlık merkezi, Lambert gölge modeli ve bakış hizası.",
-  hook:
-    "İki biçimden biri gözüne daha ağır geliyor. Bu biçimi çerçevenin sağına doğru kaydırırsan resmin denge noktası nerede kalır?",
-  bigIdea: "Bir resme baktığında gözün önce nereye gider? Görsel ağırlığın dağılımı, aydınlık ve karanlık bölgeler arasındaki fark, bakışlar ve yönlendirici çizgiler bu soruyu üç ayrı açıdan incelemene yardım eder.",
-  story: [
-    "Çerçeveyi üç eş parçaya bölen ızgaranın fotoğraf ve resim derslerinde standart bir çizim aracı olduğu uzun süredir bilinir; İngilizce kaynaklarda <em>rule of thirds</em> adıyla anılan düzen, geçmişte baskı ve kamera tercihlerine kadar uzanan anlatımlarla anılır, ancak sayfa hiçbir tabloyu kopyalamaz, yalnızca geometrik kavşakları çizer. Klasik çizim eğitimi ise ışığı bir hacim aracı olarak öğretir: John Ruskin'in 1857 tarihli <em>The Elements of Drawing</em> metni, gölgenin formu nasıl okuttuğunu adım adım anlatır; Project Gutenberg'de açık olarak yayımlanır ve sayfadaki Lambert öğretim modeli bu geleneğin sayısallaştırılmış bir kesitidir.",
-    "Rönesans atölyelerinde <strong>chiaroscuro</strong> (ışık–gölge kontrastı) kütlenin okunurluğunu artırmak için kullanıldı; müzeler bugün aynı terimi koleksiyonlarında arama anahtarı olarak sunar. Buradaki küre ve blok formları tam fiziksel render değil, yalnızca tek ana ışık, dolgu ve ortam bileşenlerinden oluşan bir öğretim hesabıdır: I = Iₐ + Iₖ max(0, n·L<sub>k</sub>) + (Iₖ·r) max(0, n·L<sub>f</sub>).",
-    "Üçüncü katman bakış yönüdür. Portredeki göz teması, sinemada kurgu sürekliliği ve reklam kadrajında ok yönleri aynı geometrik soruya bağlanır: izleyicinin bakışı konuyla ne kadar hizalanır ve çizgiler ne kadar uzun bir yol çizer? Sayfa tek bir izleyici varsayar; kültürel okuma farkları ölçülmez.",
+  "title": "Görsel Sanatlar ve Kompozisyon: Işık, Bakış ve Geometri",
+  "field": "Sanat ve Müzik",
+  "level": "Lise–Lisans",
+  "minutes": 32,
+  "tagline": "Deniz fenerini yak. Gözünle fark ettiğin değişimi hesaba nasıl katarsın? Işığa bir ağırlık verip tekneyi kaydırarak dengeyi yeniden kur.",
+  "hook": "Akşam vakti bir koy resmine bakıyorsun. Teknenin yelkeni hâlâ aydınlık. Karşı kıyıdaki feneri yakarsan gözün ilk nereye gider?",
+  "bigIdea": "Kadrajın ortasını cetvelle bulabilirsin. <strong>Görsel ağırlık</strong> içinse bir seçim yaparsın. Hangi öğenin dikkati daha çok çektiğini düşünüyor, ona ne kadar pay veriyorsun? Artı işareti bu seçimin sonucunu gösteriyor. İlk bakışının nereye gittiğini ayrıca gözlemle.",
+  "story": [
+    "Koyun iki resmini yan yana koy. Fenerin karanlık olduğu resimde teknenin beyaz yelkeni gökyüzünden ayrılıyor. Öteki resimde kulenin tepesinden çıkan ışık suya kadar uzanıyor. Yelkenin yeri ve büyüklüğü aynı. Şimdi iki resmi de birer saniye görüp kapattığını hayal et. Hangisinden aklında daha çok ayrıntı kaldı?",
+    "Bir ressamın gözünden ikinci kez bak. Yelkenin kıvrımını göstermek için beyazın yanına soluk bir gri koy. Uzaktan bakınca ikisini tek bir leke gibi görebilirsin. Aynı griyi giderek koyulaştır. Yelkenin kenarında bir gölge, ortasında bir şişkinlik belirmeye başlar. Hacim duygusunu hangi açık ve koyu alanlar birlikte kurdu?",
+    "Şimdi tekneye bir yolcu ekle. Yolcu önce fenere, sonra çerçevenin dışına baksın. İlkinde iki öğeyi bakışla birleştirdin. İkincisinde seyirciyi görünmeyen bir şeyi düşünmeye çağırdın. İki sahneye de aynı sayısal ağırlıkları verseydin bu farkı hangi cümleyle anlatırdın?"
   ],
-  core: [
+  "core": [
     {
-      heading: "Ağırlıklı centroid: çerçevedeki görsel ağırlık merkezi",
-      body:
-        "Her konu işaretçisi bir konum (xᵢ, yᵢ) ve pozitif bir öğretim ağırlığı wᵢ taşır. Centroid C = (Σ wᵢ xᵢ / Σ wᵢ, Σ wᵢ yᵢ / Σ wᵢ) tüm «ağır» noktaların kaydığı yerdir; konu sayısı kaydırıcısı veya tuvalde sürükleme bu koordinatları değiştirir. Varsayılanda iki konu (ağırlıklar 2 ve 3) centroidi (448; 222) px civarına taşır; çerçeve merkezi (320; 240) px'tir.",
-      formula: "C = (Σ wᵢ xᵢ / Σ wᵢ, Σ wᵢ yᵢ / Σ wᵢ)",
-      formulaNote: "Piksel uzunluğu W, H ile ölçülür. Ağırlık wᵢ birimdir, renk veya anlam taşımaz.",
+      "heading": "İki nokta arasında dengeyi bul",
+      "body": "Bir çubuğun iki ucuna farklı sayıda eş pul astığını düşün. Çubuğu dengede tutmak için parmağını ağır uca yaklaştırırsın. Resimde de her öğeye bir ağırlık verir, konumların <strong>ağırlıklı ortalamasını</strong> bir işaretle gösterirsin.",
+      "more": "Bir öğe 10 birim giderse işaret ne kadar ilerler?",
+      "further": "Dairenin payı beşte iki, karenin payı beşte üç. Yalnızca kareyi 10 birim sağa kaydırırsan işaret 6 birim gider. İki ağırlığı da ikiye katlarsan paylar değişmez.",
+      "advancedFormula": true,
+      "formula": "x = (w₁x₁ + w₂x₂) / (w₁ + w₂)",
+      "formulaNote": "w ağırlığı, x yatay konumu gösterir. Düşey konumu da aynı yolla hesaplarsın."
     },
     {
-      heading: "Denge skoru: merkeze mi, üçler kavşağına mı yakınsın?",
-      body:
-        "dₘ centroid ile çerçeve ortası arasındaki uzaklık, d₃ centroid ile dört üçler kavşağından en yakını arasındaki uzaklıktır. Öğretim göstergesi (1/d₃) / ((1/dₘ) + (1/d₃)) değerini verir; 1'e yakınsa centroid kavşaklara göre merkeze göre daha yakındır. Bu skor klasik kompozisyon dersinin yerine geçmez; kaydırıcıyı oynayınca nasıl tepki verdiğini görürsün.",
-      formula: "denge (öğretim) = (1/d₃) / ((1/dₘ) + (1/d₃))",
-      formulaNote: "Varsayılan W = 640 px, H = 480 px ile dₘ ≈ 129,3 px, d₃ ≈ 65,3 px, skor ≈ 0,664.",
+      "heading": "Ortayı ve üçler kavşağını ayır",
+      "body": "Kadrajı yatay ve düşey yönde üçer eşit parçaya ayır. İç çizgilerin kesiştiği dört noktaya <strong>kavşak</strong> diyelim. Yolcuyu sağdaki kavşağa koyarsan solunda geniş bir boşluk kalır. Yolcu oraya bakarsa o boşluğu nasıl okursun?",
+      "more": "Kavşağa yakınlık puanı neyi karşılaştırır?",
+      "further": "Denge işaretinden çerçevenin ortasına uzaklığı ve en yakın kavşağa uzaklığı ölç. İşaret ortadaysa puan 0, kavşaktaysa 1 olur. İki uzaklık eşitse 0,5 bulursun. Konuların kendisi kavşaklarda olsa da ortak ağırlık merkezleri ortada kalabilir.",
+      "advancedFormula": true,
+      "formula": "Puan = dₘ / (dₘ + d₃)",
+      "formulaNote": "dₘ çerçeve ortasına, d₃ en yakın kavşağa uzaklıktır."
     },
     {
-      heading: "Lambert öğretim modeli ve kontrast oranı",
-      body:
-        "Kürede yüzey normale <span class=hat>n</span> birim kürede hesaplanır; blokta yalnızca ön yüz aydınlanır. Kontrast oranı örnek ızgarasında parlaklığın en büyük değerinin en küçüğe bölümüdür; aydınlık payı eşik Iₐ + 0,15·Iₖ üstündeki piksel yüzdesidir. Varsayılan kürede kontrast ≈ 8,58, aydınlık pay ≈ %97,9, ortalama parlaklık ≈ 0,517.",
-      formula: "I = Iₐ + Iₖ max(0, <span class=hat>n</span>·<span class=hat>L</span><sub>k</sub>) + (Iₖ·r) max(0, <span class=hat>n</span>·<span class=hat>L</span><sub>f</sub>)",
-      formulaNote: "θ, normale ile ışık yönü arasındaki açıdır. Renk, yumuşak gölge kenarı ve çoklu yansıma yoktur.",
+      "heading": "Işığın yönü hacmi nasıl gösterir?",
+      "body": "Bir portakalı pencerenin önünde çevir. Pencereye dönük yüz açık, öteki yan daha koyu görünür. Gölge tarafına beyaz bir kâğıt yaklaştırınca oraya da ışık yansır. Bu ikinci katkıyı atölyede <strong>dolgu ışığıyla</strong> deneyeceksin.",
+      "more": "Lambert modeli hangi açıyı kullanır?",
+      "further": "Yüzeye dik bir ok çiz. Işık bu oka yakın bir doğrultudan geliyorsa yüzey daha çok aydınlanır. Kürede ok her noktada farklı yöne bakar. Bloğun düz ön yüzünde hep aynı yöndedir. Bu modelde yansıtıcı bir parlamayı ya da gölgenin başka bir nesneye düşüşünü hesaplamıyoruz.",
+      "advancedFormula": true,
+      "formula": "I = Iₐ + Iₖ max(0, cos θₖ) + I<sub>f</sub> max(0, cos θ<sub>f</sub>)",
+      "formulaNote": "Ortam, ana ışık ve dolgu katkılarını topla. θ yüzeyin dik doğrultusu ile ışığın geldiği yön arasındaki açıdır."
     },
     {
-      heading: "Rehberlik gücü: hizalanma ile hat uzunluğu",
-      body:
-        "Bakış vektörü (başlangıç→hedef) ile (başlangıç→konu) yönleri arasındaki açı Δα'dır. Yönlendirici kırık çizginin toplam uzunluğu L, referans L_ref = çerçeve köşegeni/2 ile karşılaştırılır. Öğretim skoru 0,55·cos(Δα) + 0,45·min(1, L/L_ref) ile sınırlanır; varsayılanda rehberlik ≈ 0,869, hizalanma ≈ 1,4°, çizgi uzunluğu ≈ 283,3 px.",
-      formula: "rehberlik (öğretim) = 0,55·cos(Δα) + 0,45·min(1, L/L_ref)",
-      formulaNote: "cos(Δα) negatifse sıfıra kırpılır. Bakış sahnesi sabit 640×480 px ölçeğinde çizilir.",
-    },
-    {
-      heading: "Atölye: denge + yatay simetri",
-      body:
-        "Kayıtlı atölye tek ağır konuyu x ≈ 0,78W'de başlatır ve üç müdahaleyi karşılaştırır: sola kaydırma, karşı ağırlık, kırpma. Model skoru 0,45·denge + 0,55·yatay simetri verir; kırpma seçeneği aynı ağırlık dağılımında kaldığı için 0,78 ile çarpılır. Çekirdekte en yüksek skor konuyu sol üçte bir kavşağına taşımaktır.",
-      formula: "atölye = min(1, 0,45·denge + 0,55·(1 − |x<sub>c</sub>−W/2|/(W/2)))",
-      formulaNote: "x<sub>c</sub> centroidin yatay koordinatıdır. Bu birleşik skor da öğretim amaçlıdır.",
-    },
+      "heading": "Bir çizgi nereye çağırıyor?",
+      "body": "Yelkenin kenarını gözünle yukarı doğru izle. Hayalinde çizgiyi uzatınca fenere varıyor musun? Resimdeki bir kişinin bakışı da iki öğeyi böyle bağlayabilir. Atölyede okun yönünü ve yolun uzunluğunu ayrı ayrı değiştireceksin.",
+      "more": "Kıvrımlı yol niçin daha yüksek puan alabiliyor?",
+      "further": "Model açının katkısıyla çizginin uzunluğunu birleştiriyor. Bir çizgiye kıvrım ekleyince uçları aynı kaldığı hâlde yol uzar. Bu, puanı yükseltebilir. Peki kişinin gözü aynı yolu izliyor mu? Bunu anlamak için ayrıca gözlem gerekir.",
+      "advancedFormula": true,
+      "formula": "0,55 × max(0, cos Δα) + 0,45 × min(1, L / L₀)",
+      "formulaNote": "Δα bakışla konu arasındaki açı, L çizgi uzunluğu, L₀ çerçeve köşegeninin yarısıdır."
+    }
   ],
-  lab: {
-    intro:
-      "<a href='#kompozisyon-denge-atolyesi'>Kompozisyon denge atölyesinde</a> tahminini kaydet ve model skorlarıyla karşılaştır. Laboratuvar üç sekmedir: <strong>01 · Üçler kuralı</strong>, <strong>02 · Işık ve gölge</strong>, <strong>03 · Bakış ve çizgiler</strong>; her sekmede <strong>Sıfırla</strong> vardır ve odak sekmedeyken R tuşu varsayılanlara döndürür. Ok/Home/End sekmeler arasında gezer. Üçler sekmesinde konuları tuvalde sürükleyebilirsin (<code>AcelyaTouch.guard</code>). Kartlardaki denge skoru, kontrast oranı ve rehberlik gücü öğretim göstergeleridir; sayılar ondalık virgülle yazılır.",
-    experiments: [
+  "lab": {
+    "intro": "Tekneyle fenerde kurduğun dengeyi bir portreye taşı. <a href=\"#kompozisyon-denge-atolyesi\">Portredeki yüz için seçimini kaydet</a>. Aşağıdaki deneylerde puanı değiştiren her ayarı ayrı ayrı incele.",
+    "experiments": [
       {
-        title: "Ağırlık merkezi sağa yığılınca denge skoru ne olur?",
-        predict: "Varsayılan iki konu yerleşiminde denge skoru (öğretim) 0,5 civarında mı, yoksa merkeze göre daha yüksek bir değerde mi?",
-        do: "01 · Üçler kuralı sekmesinde varsayılanı oku (W = 640 px, H = 480 px, iki konu). Sonra konu 2'nin yatay ve dikey kaydırıcılarını 0,50'ye getir (merkez). Ardından <strong>Kavşaklara oturt</strong> düğmesine basıp yeniden oku.",
-        observe:
-          "Varsayılanda denge skoru ≈ 0,664, merkeze uzaklık ≈ 129,3 px, en yakın kavşak mesafesi ≈ 65,3 px, konulardan en küçük kavşak mesafesi ≈ 2,7 px. Konu 2 merkezdeyken skor ≈ 0,408, merkeze uzaklık ≈ 54,4 px. Kavşaklara oturt sonrası skor ≈ 0,200, merkeze uzaklık ≈ 26,7 px; durum metni orta veya düşük skor uyarısına döner.",
-        explain:
-          "Ağır konu (w = 3) sağa çekildiğinde centroid merkeze göre kavşaklardan uzaklaşabilir; skor düşer. Kavşaklara oturt konuları kavşaklara yaslar ama centroid ikisinin ağırlıklı ortası olduğundan kavşak dışında kalır; bu yüzden skor her zaman 1 olmaz. Skor, merkeze yakınlık ile kavşak yakınlığının göreli yarışını ölçer.",
+        "title": "İki kavşakta duran konular",
+        "predict": "İki konuyu ayrı kavşaklara taşırsan ortak ağırlık merkezi de bir kavşağa yaklaşır mı?",
+        "do": "Üçler kuralında ilk ayarlara dön. İkinci konunun iki konumunu da 0,50 yap. Sonra “Kavşaklara oturt” düğmesine bas. Turuncu işaretin ve iki dairenin yerlerini ayrı ayrı izle.",
+        "observe": "Başlangıçta ağırlık merkezi yatayda 448, düşeyde yaklaşık 222 pikselde. Ortaya uzaklığı 129,3, en yakın kavşağa uzaklığı 65,3 piksel. Puan 0,664. İkinci konuyu ortalayınca puan 0,408’e, iki konuyu karşılıklı kavşaklara alınca yaklaşık 0,20’ye düşüyor.",
+        "explain": "İlk puanı 129,3 / (129,3 + 65,3) ile denetle. Son yerleşimde daireler karşılıklı köşelere yakın. Turuncu işaret ikisinin arasında, çerçevenin ortasına çok daha yakın kalıyor.",
+        "id": "deney-agirlik-merkezi-saga-yigilinca-denge-skoru-ne-olur"
       },
       {
-        title: "Dolgu oranı kontrastı nasıl yumuşatır?",
-        predict: "Dolgu oranı If/Ik sıfıra inince kontrast oranı artar mı, azalır mı?",
-        do: "02 · Işık ve gölge sekmesinde varsayılan küreyi oku (ana açı 315°, Ik = 0,85, dolgu 0,35, ortam 0,08). <strong>Dolgu oranı</strong> kaydırıcısını 0'a indir; sonra form menüsünden <strong>Yüz blok</strong> seç.",
-        observe:
-          "Varsayılan kürede kontrast oranı ≈ 8,58 (max/min kartında), aydınlık pay ≈ %97,9, ortalama parlaklık ≈ 0,517. Dolgu 0 iken kontrast ≈ 11,62. Blok formunda kontrast ≈ 1,00 ve aydınlık pay %100; yalnız ön yüz örneklenir.",
-        explain:
-          "Dolgu zayıf ışık yönünden gelen ikinci bileşendir; kaldırınca gölge tarafı koyulaşır ve max/min oranı büyür. Blokta yan yüzler modele dahil değil; tek düzlemde kontrast öğretim olarak çöker. Tarihsel atölyelerde dolgu, chiaroscuro'yu okunur tutmak için kullanılır.",
+        "title": "Dolgu ışığını kapat",
+        "predict": "Işığı sabit tutup yalnızca dolguyu kapatırsan kürenin en açık ve en koyu noktaları arasındaki fark nasıl değişir?",
+        "do": "Işık ve gölgede küreyi seç. Dolgu oranını 0,35’ten sıfıra indir. Ardından bloğun ön yüzüne geç. En yüksek ve en düşük parlaklığı karşılaştır.",
+        "observe": "Kürede en koyu örnek 0,108’den 0,080’e düşüyor. En parlak örnek yaklaşık 0,930 kalıyor. Karşıtlık oranı 8,58’den 11,62’ye çıkıyor. Düz yüzde oran 1.",
+        "explain": "Parlaklığın en büyük değerini en küçüğüne böldük. Dolguyu kaldırınca gölge koyulaştı. Düz yüzde ışığın geliş açısı her noktada aynı olduğu için örnekler eşit çıktı.",
+        "id": "deney-dolgu-orani-kontrasti-nasil-yumusatir"
       },
       {
-        title: "Mükemmel hizalanma her zaman en yüksek rehberlik değil mi?",
-        predict: "<strong>Bakışı konuya hizala</strong> düğmesine basınca rehberlik gücü (öğretim) artar mı?",
-        do: "03 · Bakış ve çizgiler sekmesinde varsayılanı oku. <strong>Bakışı konuya hizala</strong>'ya bas. Ardından kırık çizgi bükümünü −0,40'a getir.",
-        observe:
-          "Varsayılanda rehberlik ≈ 0,869, hizalanma ≈ 1,4°, çizgi uzunluğu ≈ 283,3 px. Hizalama sonrası hizalanma ≈ 0°, rehberlik ≈ 0,833, bakış uzunluğu kısalır (≈ 224,0 px). Büküm −0,40'ta çizgi uzunluğu ≈ 463,1 px'ye çıkar ve rehberlik 1,000'e yaklaşır (üst sınıra çarpar).",
-        explain:
-          "Skor hem cos(Δα) hem hat uzunluğunu tartar. Hizala açıyı sıfırlar ama hedef noktasını konu doğrultusuna çekerek bakışı kısaltabilir; uzunluk payı düşerse toplam skor azalabilir. Büküm uzunluğu artırınca ikinci terim baskınlaşır. Bu, çizgi kompozisyonunun yalnızca «doğru açı» değil mesafe meselesi olduğunu gösterir.",
+        "title": "Bakışı hizala, sonra çizgiyi bük",
+        "predict": "Ok konuya daha iyi yöneldiğinde puan neden düşebilir?",
+        "do": "Bakış ve çizgilerde “Bakışı konuya hizala” düğmesine bas. Önce açıya, sonra çizginin uzunluğuna bak. Bükümü −0,40 yapıp aynı iki sayıyı yeniden oku.",
+        "observe": "Açı yaklaşık 1,4°’den 0,1°’ye iniyor. Çizgi de 283 pikselden 249 piksele kısalıyor. Puan 0,869’dan 0,830’a düşüyor. Bükümü değiştirince çizgi 443 piksele uzuyor ve puan 1’e yaklaşıyor.",
+        "explain": "Başlangıçta yön zaten konuya çok yakın. Hizalamanın küçük kazancını çizginin kısalması aşıyor. Bükümle çizgi yarım köşegeni, yani 400 pikseli geçince uzunluk payı en yüksek değerine ulaşıyor.",
+        "id": "deney-mukemmel-hizalanma-her-zaman-en-yuksek-rehberlik-degil-mi"
       },
       {
-        title: "Atölyede hangi müdahale modeli kazanır?",
-        predict: "Sağa yığılmış tek konuda kırpma mı, sola kaydırma mı daha yüksek atölye skoru verir?",
-        do: "<a href='#kompozisyon-denge-atolyesi'>Kompozisyon denge atölyesinde</a> «Ana konuyu sola kaydır» seçeneğini işaretle, kısa bir gerekçe yaz ve gönder. Karşılaştırma tablosunda üç müdahalenin skorlarını oku; ardından «Üçler kuralı laboratuvarını aç» ile centroidi canlı izle.",
-        observe:
-          "Modelde hareket skoru en yüksektir (≈ 0,817), karşı ağırlık ≈ 0,587, kırpma cezalı ≈ 0,422. Başlangıç senaryosunda centroid x ≈ 0,78W ve denge skoru ≈ 0,664 okunur. Doğru seçim «Ana konuyu sola kaydır» ile örtüşür.",
-        explain:
-          "Sola kaydırma centroidi sol üçte bir kavşağına yaklaştırır; hem denge hem yatay simetri artar. Karşı ağırlık dengeyi kısmen düzeltir ama simetri tam olmaz. Kırpma kadrajı daraltır; modelde ağırlık dağılımı değişmediği için skor 0,78 ile çarpılır.",
-      },
+        "title": "Ağırlık merkezini ortaya mı, kavşağa mı taşımalı?",
+        "predict": "Yüzü sol üst kavşağa taşımak mı, solda ikinci bir odak oluşturmak mı puanı daha çok yükseltir?",
+        "do": "Kompozisyon denge atölyesinde bir müdahale seç. Hangi uzaklığın azalacağını yaz ve kaydet. Her seçeneğin birleşik puanını oku.",
+        "observe": "Kavşağa taşıma 0,817, karşı ağırlık 0,587, kırpma 0,422 puan getiriyor. Karşı ağırlıkta ortak konum yatayda %48’e geliyor.",
+        "explain": "Kavşağa taşıma ilk ölçüden tam pay alır. İkinci ölçü, yani yatayda ortaya yakınlık da yaklaşık üçte iki olur. Toplam 0,45 × 1 + 0,55 × 2/3 ≈ 0,817. Kırpmada kullanılan indirim modelin bir varsayımı. Gerçek bir fotoğrafı kestiğinde konumları yeni çerçevede yeniden ölçmen gerekir.",
+        "id": "deney-atolyede-hangi-mudahale-modeli-kazanir"
+      }
+    ]
+  },
+  "wow": [
+    {
+      "title": "Ortada hiç kimse yok",
+      "body": "İki kişi çerçevenin zıt uçlarındayken ağırlık merkezi aralarındaki boş duvara düşebilir. İkisi de duvara bakıyorsa o boşluk sahnenin asıl konusu olabilir."
+    },
+    {
+      "title": "Küre mi, disk mi?",
+      "body": "Bir madeni paranın düz yüzüyle mat bir topun dış çizgileri aynı daire olabilir. Topta açık tondan koyuya geçişi tek renge boyarsan hangisinin öne çıktığını anlamak zorlaşır."
+    },
+    {
+      "title": "Aynı puan, başka kadraj",
+      "body": "Çerçevenin enini ve boyunu bütün konumlarla birlikte ikiye katla. İki uzaklık da iki katına çıkar. Puanı veren bölümde ölçekler birbirini götürür. Yalnız eni uzatırsan bunu bekleyemezsin."
+    }
+  ],
+  "worked": {
+    "title": "Tekne koyun neresinde durmalı?",
+    "prompt": "Tekne soldan %20, fener %70 uzaklıkta. Tekneye 2, fenere 3 birim ağırlık ver. Fenerin ağırlığı 4 olursa denge noktasını yine ortada tutmak için tekne nereye gitmeli?",
+    "steps": [
+      "Önce ortayı işaretle. Çerçeve 100 birim enindeyse ortası 50’de. Tekne ortanın 30 birim solunda, fener 20 birim sağında.",
+      "Teknenin soldaki etkisi 2 × 30 = 60. Fenerin sağdaki etkisi 3 × 20 = 60. İki etki dengede. Ağırlıklı ortalamayla da (2 × 20 + 3 × 70) / 5 = 50 bulursun.",
+      "Fenerin ağırlığını 4 yap. Sağdaki etki 4 × 20 = 80 oldu. Tekne aynı yerde kalırsa ortalama (2 × 20 + 4 × 70) / 6 ≈ 53,3 olur.",
+      "Solu dengelemek için 2 × uzaklık = 80 olmalı. Tekne ortanın 40 birim soluna gider. Sol kenardan ölçünce 50 − 40 = 10 kalır."
     ],
+    "result": "Tekneyi %20’den %10’a taşı. Modelde denge noktası yeniden tam ortada. Şimdi kendi gözünle dene. Fenerin ışığı iki biçimin birbirine göre ağırlığını sence ne kadar değiştirdi?"
   },
-  wow: [
+  "misconceptions": [
     {
-      title: "Dört kavşak, sonsuz kadraj",
-      body:
-        "Üçler ızgarası çerçeveyi dört güçlü kavşak noktasında birleştirir; sayfa centroidin bu dördüne olan en kısa mesafesini piksel olarak gösterir. En geniş çerçevede (900×480 px) aynı normalize konumlar daha büyük piksel uzaklıkları üretir; skor ölçeğe duyarlıdır.",
+      "myth": "Ağırlık merkezi gözümün ilk gittiği yerdir.",
+      "truth": "Model yalnız işaretlediğin öğelerin yerleriyle verdiğin ağırlıkları kullanır. Gözün parlak bir kenara giderken işaret boşlukta durabilir."
     },
     {
-      title: "Dolgu, gölgeyi okutur",
-      body:
-        "Aynı ana ışıkta dolgu oranını sıfırlamak kontrast oranını yaklaşık 8,58'den 11,62'ye yükseltir; bu, atölyede gölgeyi tamamen yutmak yerine okunaklı bırakma pratiğinin sayısal bir karikatürüdür.",
+      "myth": "Yüksek karşıtlık her ayrıntıyı belirginleştirir.",
+      "truth": "Karşıtlık oranı iki uç değeri karşılaştırıyor. Karanlıkta birbirine yakın iki ayrıntı bu oran büyüdüğünde de seçilemeyebilir."
     },
     {
-      title: "Bakış neredeyse tam hizalı",
-      body:
-        "Varsayılan sahnede bakış ile konu yönü arasında yalnızca ≈ 1,4° fark vardır; yine de rehberlik 1,000 değil, çünkü formül hat uzunluğunu da 0,45 ağırlıkla katkıya katar.",
-    },
+      "myth": "İki kavşağa koyduğum iki nesne tam puan alır.",
+      "truth": "Puan tek tek nesnelerin kavşağa uzaklığını ölçmüyor. İkisinin ortak merkezini bulup kavşağa ne kadar yakın olduğunu soruyor."
+    }
   ],
-  worked: {
-    title: "İki konulu kadrajda denge skorunu el ile denetle",
-    prompt:
-      "W = 640 px, H = 480 px çerçevede konu 1: (0,67W, 0,33H, w = 2), konu 2: (0,72W, 0,55H, w = 3). Ağırlıklı centroid koordinatlarını, merkeze ve en yakın üçler kavşağına uzaklıkları ve denge skorunu (öğretim) hesapla. Sonucu sayfadaki kartlarla karşılaştır.",
-    steps: [
-      "Piksel konumları: (428,8; 158,4) ve (460,8; 264,0). Centroid: x = (2·428,8 + 3·460,8)/5 = 448,0 px, y = (2·158,4 + 3·264,0)/5 = 221,8 px.",
-      "Merkez (320; 240). dₘ = √(128² + 18,2²) ≈ 129,3 px.",
-      "Kavşaklar (213,3; 160), (426,7; 160), (213,3; 320), (426,7; 320). En küçük mesafe (426,7; 160)'a: d₃ ≈ √(21,3² + 61,8²) ≈ 65,3 px.",
-      "1/dₘ ≈ 0,00773, 1/d₃ ≈ 0,01531. Denge = 0,01531/(0,00773 + 0,01531) ≈ 0,664.",
-      "Üçler kuralı sekmesinde varsayılan yerleşimi aç. Ağırlık merkeziyle sağ üst kesişim arasındaki mesafeyi önce gözünle kestir, sonra 65,3 piksellik okumayla karşılaştır. Bu uzaklık 129,3 piksellik merkez uzaklığından küçük olduğu için modelin puanı 0,5’in üstündedir.",
+  "glossary": [
+    {
+      "term": "Üçler kuralı",
+      "definition": "Kadrajı yatayda ve düşeyde üçer eşit bölüme ayıran yerleşim önerisi."
+    },
+    {
+      "term": "Ağırlık merkezi (centroid)",
+      "definition": "Öğelerin konumlarını ağırlıklarıyla çarparak topladıktan sonra toplam ağırlığa bölerek bulduğun nokta."
+    },
+    {
+      "term": "Kavşağa yakınlık puanı",
+      "definition": "Ağırlık merkezinin çerçevenin ortasına ve en yakın kavşağa uzaklıklarından elde edilen puan."
+    },
+    {
+      "term": "Chiaroscuro",
+      "definition": "Açık ve koyu tonları karşı karşıya getirerek hacim ya da vurgu oluşturan ışık ve gölge kullanımı."
+    },
+    {
+      "term": "Lambert yansıması",
+      "definition": "Mat bir yüzeyin bir kaynaktan aldığı ışığın geliş açısının kosinüsüne göre değiştiği model."
+    },
+    {
+      "term": "Yönlendirme puanı",
+      "definition": "Bakışın yönünü ve çizginin uzunluğunu birlikte değerlendiren örnek ölçüt."
+    },
+    {
+      "term": "Bakış hattı",
+      "definition": "Bir kişinin baktığı yöne doğru uzandığını düşündüğümüz çizgi."
+    }
+  ],
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Bir ressamın koyu ve açık lekelerden kurduğu dengeyi istatistikteki <strong>ağırlıklı ortalama</strong> ile sınayabilirsin. Deniz fenerini ayrı bir öğe saymakla kule ve ışığı iki farklı yere yerleştirmek aynı sonucu verir mi? Fotoğrafta ilk bakışın düştüğü yerleri ölçüp iki modelin tahminleriyle karşılaştır.",
+      "Bilgisayar grafiklerinde mat bir yüzeyi aydınlatmak için ışık yönüyle yüzeyin dik doğrultusunu birer birim vektörle gösterirsin. İki vektörün skaler çarpımı aralarındaki açının kosinüsüdür. Kürenin her noktasına aynı hesabı uygularsan hacim duygusunun nereden geldiğini görebilirsin."
     ],
-    result:
-      "Ağırlık merkezi yaklaşık (448,0; 221,8) pikseldir. En yakın üçler kesişimine 65,3, çerçevenin merkezine 129,3 piksel uzaklıktadır. Dolayısıyla yerleşim sağ üst kesişime daha yakındır. 0,664 puanı bu iki uzaklığın modeldeki karşılaştırmasıdır. Resmin estetik niteliğini tek sayıyla belirlemez.",
+    "topics": [
+      "Ağırlıklı ortalama",
+      "Uzayda mesafe ve norm",
+      "Difüz aydınlatma modeli",
+      "Kontrast ölçümü",
+      "Vektör hizası ve skaler çarpım",
+      "Kompozisyon metrikleri"
+    ]
   },
-  misconceptions: [
+  "quiz": [
     {
-      myth: "Üçler kuralı her resimde centroidi tam kavşağa oturtmalıdır.",
-      truth:
-        "Sayfadaki denge skoru yalnızca centroid ile merkez ve kavşaklar arasındaki uzaklık yarışını ölçer. Birden çok konu ve farklı ağırlıklar centroidi kavşak dışında bırakabilir; Kavşaklara oturt düğmesi bile skoru 0,200 gibi düşük bir değere indirebilir.",
+      "question": "Bir resimde ağaç soldan %20, pencere %80 uzaklıkta. Ağaç 2, pencere 1 birim ağırlığında. Denge noktası soldan ne kadar uzakta?",
+      "options": [
+        "%20",
+        "%30",
+        "%40",
+        "%50"
+      ],
+      "answer": 2,
+      "explanation": "Ağırlıklı ortalama (2 × 20 + 1 × 80) / 3 = 40. Nokta daha ağır olan ağaca yakın."
     },
     {
-      myth: "Kontrast oranı ne kadar yüksekse kompozisyon o kadar iyidir.",
-      truth:
-        "Kontrast burada max/min parlaklık oranıdır; dolgu sıfırlandığında artar ama gölge okunabilirliği azalabilir. Blok formunda kontrast 1,00'a düşer çünkü model tek yüz örnekler. Öğretim göstergesi sanat kurallarının yerine geçmez.",
+      "question": "Bir kürede dolgu ışığını kaldırınca en parlak nokta aynı kalıyor, en koyu nokta biraz daha kararıyor. Karşıtlık oranı ne olur?",
+      "options": [
+        "Büyür",
+        "Küçülür",
+        "Aynı kalır",
+        "Yarıya iner"
+      ],
+      "answer": 0,
+      "explanation": "Oran, en büyük parlaklığın en küçüğe bölümüdür. Pay sabitken pozitif payda küçülürse oran büyür."
     },
     {
-      myth: "Bakış çizgisi konuya baktıysa rehberlik gücü otomatik olarak 1'dir.",
-      truth:
-        "Rehberlik 0,55·cos(Δα) + 0,45·min(1, L/L_ref) ile sınırlanır. Hizalanma 0° olsa bile kısa bakış veya kısa yönlendirici hat skoru düşürür; uzun kırık çizgi skoru yükseltebilir.",
-    },
+      "question": "Yolun iki ucunu sabit tutarak düz bir çizgiyi büktün. Bu deneyde hangi ölçü kesinlikle değişir?",
+      "options": [
+        "Yüzün sağ kenara uzaklığı",
+        "Okun yönü",
+        "Çizginin uzunluğu",
+        "Kadrajın eni"
+      ],
+      "answer": 2,
+      "explanation": "İki farklı noktayı birleştiren düz çizgi en kısa yoldur. Kıvrım eklemek yolu uzatır. Okun iki ucu sabit kaldığı için yönü korunur."
+    }
   ],
-  glossary: [
-    { term: "Üçler kuralı", definition: "Çerçeveyi üç eş parçaya bölen ızgara; kavşaklar güçlü yerleşim adayları olarak çizilir." },
-    { term: "Ağırlıklı centroid", definition: "Konu konumlarının görsel ağırlıklarla alınmış ortalaması; çerçevedeki ağırlık merkezi." },
-    { term: "Denge skoru (öğretim)", definition: "Centroidin merkeze ve en yakın üçler kavşağına uzaklıklarından türetilen 0…1 arası öğretim göstergesi." },
-    { term: "Chiaroscuro", definition: "Işık ve gölge kontrastıyla hacim okutan resim geleneği; sayfada Lambert toplamıyla modellenir." },
-    { term: "Lambert yansıması", definition: "Yüzey parlaklığının normale ile ışık yönü arasındaki açının kosinüsüyle orantılı olduğu öğretim modeli." },
-    { term: "Rehberlik gücü (öğretim)", definition: "Bakış hizası ile yönlendirici çizgi uzunluğunun birleşik öğretim skoru." },
-    { term: "Bakış hattı", definition: "İzleyici konumundan hedefe giden yön; konu ile arasındaki açı hizalanma kartında derece olarak okunur." },
+  "next": [
+    {
+      "href": "perspektif-ve-simetri.html",
+      "title": "Perspektif ve Simetri: Kaçış Noktaları, Duvar Kâğıdı Grupları ve Girih",
+      "why": "Avludaki bir karoyu iki uzaklıktan incele. Bir fotoğrafta uzunluklar değişirken hangi çizgilerin aynı noktaya yöneldiğini bul."
+    },
+    {
+      "href": "renk-teorisi.html",
+      "title": "Renk: Kod, Işık ve Karışım",
+      "why": "Bir rengi ışıklarla karıştırmakla ekrandaki kodları ortalamayı karşılaştır."
+    },
+    {
+      "href": "muzik-kurami-ve-akort.html",
+      "title": "Müzik Kuramı ve Akort: Harmonikler, Komalar ve Makam Perdeleri",
+      "why": "İki sesin birlikte nasıl duyulduğunu frekans oranlarıyla incele."
+    },
+    {
+      "href": "sinema-dili-ve-kurgu.html",
+      "title": "Sinema Dili ve Kurgu: Kare Hızı, Kadraj, 180° Kuralı ve Montaj",
+      "why": "Karakterin baktığı yöne bir sonraki planda ne yerleştireceğine karar ver."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "<strong>Lineer cebir</strong> ve <strong>istatistik</strong>te ağırlıklı ortalama vektörün koordinatları, sayfadaki centroidin aynısıdır; Σ wᵢ büyüdükçe yeni konular merkezi daha az kaydırır. Uzaklık oranları ise optimizasyonda sık kullanılan ters uzaklık (1/d) ağırlıklarının sezgisel bir örneğidir.",
-      "<strong>Bilgisayar grafikleri</strong> derslerinde Lambert ve çoklu ışık tam render pipeline'ına girer; buradaki model yalnızca difüz bileşenin tek ışıkla kesitidir. <strong>Görsel algı</strong> ve <strong>sinematografi</strong>nde bakış yönü, kadraj ve montaj sürekliliği aynı geometrik dilin devamıdır; sayfa tek izleyici varsayımını açıkça sınırlar.",
-    ],
-    topics: ["Ağırlıklı ortalama", "Uzayda mesafe ve norm", "Difüz aydınlatma modeli", "Kontrast ölçümü", "Vektör hizası ve skaler çarpım", "Kompozisyon metrikleri"],
+  "sources": [
+    {
+      "title": "Met Museum · composition",
+      "url": "https://www.metmuseum.org/art/collection/search?q=composition+painting",
+      "note": "Bir resimde iki odak seçip dengeyi incelemek için koleksiyonda gezin."
+    },
+    {
+      "title": "Smithsonian · arts spotlight",
+      "url": "https://www.si.edu/spotlight/arts",
+      "note": "Görsel sanatlar koleksiyonlarında farklı kompozisyonlar ara."
+    },
+    {
+      "title": "Wikipedia · Rule of thirds",
+      "url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
+      "note": "Fotoğraf ve resimde üçler kuralının kullanımına ilişkin örnekler."
+    },
+    {
+      "title": "Wikipedia · Chiaroscuro",
+      "url": "https://en.wikipedia.org/wiki/Chiaroscuro",
+      "note": "Işık ve gölgeyle hacim oluşturma üzerine örnekler."
+    },
+    {
+      "title": "Project Gutenberg · Ruskin, The Elements of Drawing",
+      "url": "https://www.gutenberg.org/ebooks/16500",
+      "note": "Açık ve koyu tonlarla çizim çalışmaları için İngilizce metin."
+    }
+  ],
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir ışık yanınca resmin dengesi değişir mi?",
+    "intro": "Bir koy düşün. Solda beyaz bir yelken, sağda bir deniz feneri var. Hangisi gözünü daha çok çekiyor? Önce iki basit biçime farklı ağırlıklar verip denge noktasını bulalım.",
+    "lens": "Daireye iki, kareye üç birim ağırlık verdik. Kare sağa kayarken artı işaretinin hangi biçime yakın kaldığını izle. Sonra kılavuzları açıp yerinden oynamayan çizgileri bul.",
+    "practice": "Koydaki iki odağı dengele",
+    "takeaway": "Önce gözünü çeken ayrıntıyı tarif et. Ardından modelde o ayrıntıyı hangi ağırlıkla temsil ettiğini söyle. Işığı, konumu ve bakış yönünü birer birer değiştirirsen yorumunu hangi gözleme dayandırdığını gösterebilirsin."
   },
-  quiz: [
-    {
-      question: "Varsayılan iki konulu 640×480 çerçevede denge skoru (öğretim) yaklaşık kaçtır?",
-      options: ["0,200", "0,408", "0,664", "0,981"],
-      answer: 2,
-      explanation: "Centroid sağa yığılıdır; d₃ ve dₘ oranı ≈ 0,664 verir. 0,408 merkeze çekilmiş konu 2 için, 0,200 Kavşaklara oturt sonrası, 0,981 tek konu varsayılanı içindir.",
+  "moments": {
+    "Yalnız çizim": {
+      "at": 500,
+      "question": "Kare ile daire arasındaki çizgiyi artı işareti iki eşit parçaya mı bölüyor?",
+      "description": "Artı işareti aradaki çizginin kareye yakın tarafında. Karenin üç birimlik ağırlığı, dairenin iki birimlik ağırlığından fazla."
     },
-    {
-      question: "Küre formunda dolgu oranını 0,35'ten 0'a indirince kontrast oranı yaklaşık nasıl değişir?",
-      options: ["8,6'dan 11,6'ya yükselir", "8,6'dan 4,2'ye düşer", "Değişmez", "1,0'a iner"],
-      answer: 0,
-      explanation: "Dolgu gölgeyi aydınlatır; kaldırılınca min parlaklık düşer ve max/min büyür. 1,0 yalnızca blok formunda görülür.",
-    },
-    {
-      question: "Kompozisyon denge atölyesinde model hangi müdahaleyi en yüksek skorla seçer?",
-      options: ["Sağdan kırp", "Solda karşı ağırlık", "Ana konuyu sola kaydır", "Hiçbiri; hepsi eşit"],
-      answer: 2,
-      explanation: "workshopBalance sol üçte bir kavşağına taşımayı en yüksek skorlar; kırpma 0,78 çarpanı ile cezalandırılır.",
-    },
-  ],
-  next: [
-    { href: "perspektif-ve-simetri.html", title: "Perspektif ve Simetri: Kaçış Noktaları, Duvar Kâğıdı Grupları ve Girih", why: "Kadrajı derinliğe bağla: kaçış noktalarını ölç, anamorfizi düzelt, 17 duvar kâğıdı grubundan desen üret ve girih çokgenlerini dene." },
-    { href: "renk-teorisi.html", title: "Renk: Kod, Işık ve Karışım", why: "Kompozisyona renk ağırlığı eklemek için kod–ışık ayrımını, iki karışım hesabını ve luminans eşiğini kur." },
-    { href: "muzik-kurami-ve-akort.html", title: "Müzik Kuramı ve Akort: Harmonikler, Komalar ve Makam Perdeleri", why: "Sanat ve Müzik alanında başka bir duyusal düzen: oranlar, perde ve zamanın ölçülmesi." },
-    { href: "sinema-dili-ve-kurgu.html", title: "Sinema Dili ve Kurgu: Kare Hızı, Kadraj, 180° Kuralı ve Montaj", why: "Bakış hattı ve kadrajı hareketli görüntüde süreklilik ve montaj kurallarıyla genişlet." },
-  ],
-  sources: [
-    { title: "Met Museum · composition", url: "https://www.metmuseum.org/art/collection/search?q=composition+painting", note: "Kompozisyon terimiyle koleksiyon araması; sayfada görüntü gömülmez (İngilizce arayüz)." },
-    { title: "Smithsonian · arts spotlight", url: "https://www.si.edu/spotlight/arts", note: "Smithsonian sanat koleksiyonlarına giriş; dış bağlantı yalnızca referans." },
-    { title: "Wikipedia · Rule of thirds", url: "https://en.wikipedia.org/wiki/Rule_of_thirds", note: "Üçler kuralının tanımı ve fotoğraf/resim bağlamı (İngilizce)." },
-    { title: "Wikipedia · Chiaroscuro", url: "https://en.wikipedia.org/wiki/Chiaroscuro", note: "Işık–gölge geleneğinin genel tarih özeti (İngilizce)." },
-    { title: "Project Gutenberg · Ruskin, The Elements of Drawing", url: "https://www.gutenberg.org/ebooks/16500", note: "1857 çizim öğretimi metni; açık erişim, alıntı yapılmadan bağlantı verilir." },
-  ],
-  revision: "Aralık 2026",
+    "Kılavuzları göster": {
+      "at": 500,
+      "question": "Kare yatayda tam ortaya geldi. Denge işareti de çerçevenin ortasında mı?",
+      "description": "Daire sağ üst kavşağın yakınında. Kare ortaya gelse de dairenin etkisiyle denge noktası sağ yarıda kalıyor."
+    }
+  }
 };

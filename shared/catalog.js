@@ -1016,7 +1016,7 @@ window.ACELYA_CATALOG = {
   },
   "belgesel-ve-deneysel-sinema": {
     "title": "Belgesel ve Deneysel Sinema",
-    "tagline": "Bir iskelenin nasıl anlatıldığına bakarak belgeselde gözlem, tanıklık, açıklama ve temsil etiğini, deneysel sinemada ritim ve biçimi incele.",
+    "tagline": "Bir fotoğraftaki on kişiden altısı nasıl kaybolur? Kadrajı daralt, vapur planlarının çekim günlerini araştır ve belgeselin dış sesini yeniden yaz.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3246,7 +3246,7 @@ window.ACELYA_CATALOG = {
   },
   "film-kuramlari": {
     "title": "Film Kuramları",
-    "tagline": "Eisenstein, Arnheim, Bazin, Kracauer, auteur kuramı, Metz, Mulvey ve Bordwell ile aynı sahneye farklı açıklamalar getir.",
+    "tagline": "Görevli kapıya bakıyor. Ardından bir saat ya da boş bir sandalye geliyor. Aynı bakışı sekiz kuramla incele, kuşbakışı çizimle yorumunu sına.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -3734,17 +3734,17 @@ window.ACELYA_CATALOG = {
   },
   "gorsel-sanatlar-ve-kompozisyon": {
     "title": "Görsel Sanatlar ve Kompozisyon: Işık, Bakış ve Geometri",
-    "tagline": "Tuvalde nereye baktığını, ışığın formu nasıl okuttuğunu ve çizgilerin gözü nereye taşıdığını ölçmek için üç öğretim göstergesi kullan: ağırlık merkezi, Lambert gölge modeli ve bakış hizası.",
+    "tagline": "Deniz fenerini yak. Gözünle fark ettiğin değişimi hesaba nasıl katarsın? Işığa bir ağırlık verip tekneyi kaydırarak dengeyi yeniden kur.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 32,
     "glossary": [
       "Üçler kuralı",
-      "Ağırlıklı centroid",
-      "Denge skoru (öğretim)",
+      "Ağırlık merkezi (centroid)",
+      "Kavşağa yakınlık puanı",
       "Chiaroscuro",
       "Lambert yansıması",
-      "Rehberlik gücü (öğretim)",
+      "Yönlendirme puanı",
       "Bakış hattı"
     ],
     "workshop": {
@@ -3760,9 +3760,9 @@ window.ACELYA_CATALOG = {
         "secim": {
           "label": "Denge müdahalen",
           "options": {
-            "move": "Ana konuyu sola kaydır",
-            "counter": "Solda ikincil ağırlık (karşı denge) ekle",
-            "crop": "Sağdan kırp; kadrajı daralt"
+            "move": "Ana konuyu sol üst kavşağa taşı",
+            "counter": "Soldan %18, yukarıdan %50’ye bir konu ekle",
+            "crop": "Kadrajı sağdan kırp"
           }
         },
         "gerekce": {
@@ -6480,7 +6480,7 @@ window.ACELYA_CATALOG = {
   },
   "mimarlik-tarihi-ve-yapi": {
     "title": "Mimarlık Tarihi ve Yapı: Taşı Ayakta Tutan Biçim",
-    "tagline": "Bir zinciri ters çevirerek kemerin yük yolunu araştır. Ardından kubbe kesitleri ve bir tapınak cephesi üzerinden ölçünün hangi iddiayı desteklediğini sına.",
+    "tagline": "Bir zinciri ters çevir, ardından taş köprünün kemerini alçalt. Yükün iki ayağa nasıl aktarıldığını izle. Kubbede hangi kuvveti tek kesitte göremezsin?",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7366,7 +7366,7 @@ window.ACELYA_CATALOG = {
   },
   "perspektif-ve-simetri": {
     "title": "Perspektif ve Simetri: Ressamın Geometrisi",
-    "tagline": "Bir tren yolunda eşit aralıkların resimde nasıl daraldığını ölç. Kaçış noktalarıyla bakış yerini bul, döşemede hangi simetrilerin korunduğunu araştır.",
+    "tagline": "Aynı çiniyi avlunun iki ucunda ölç. Göz hizasından ve tepeden bakınca hangi uzunluklar, hangi simetriler korunuyor?",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8235,7 +8235,7 @@ window.ACELYA_CATALOG = {
   },
   "senaryo-ve-dramaturji": {
     "title": "Senaryo ve Dramaturji",
-    "tagline": "Kurye kapıyı geçemiyor. Mühürlü zarfı uzatması ya da geri çekmesi, öyküde kimin harekete geçebileceğini nasıl değiştiriyor?",
+    "tagline": "Kurye son vapura binemiyor. Zarfı elinde tutarsa öykü nasıl sürer? İskeleden güverteye geçerken hangi eylemi seyircinin tamamlayacağını seç.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8427,7 +8427,7 @@ window.ACELYA_CATALOG = {
   },
   "sinema-akimlari": {
     "title": "Sinema Akımları",
-    "tagline": "Sovyet montajından Yeni Dalga’ya, Yeşilçam’dan Dogme 95’e bir sahnenin biçim ve üretim kararlarını dokuz örnek üzerinden karşılaştır.",
+    "tagline": "Gişede sıra ilerlemiyor. Kesme ritmini hızlandır, peronun sütunlarını eğ. Aynı bekleyişten yola çıkıp dokuz sinema örneğini karşılaştır.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -8442,7 +8442,7 @@ window.ACELYA_CATALOG = {
   },
   "sinema-dili-ve-kurgu": {
     "title": "Sinema Dili ve Kurgu: Kareden Montaja",
-    "tagline": "İleri dönen tekerin neden geri gidebildiğini kare kare izle. Aynı sahneyi iki kamerayla çek, kesme yerlerini değiştir ve ritmin nasıl değiştiğini ölç.",
+    "tagline": "İleri dönen teker neden geriye gidiyor gibi görünür? Bir çubuğu işaretle, iki kameranın çekimlerini birleştir ve kesmede kaybolan kareyi bul.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8459,7 +8459,7 @@ window.ACELYA_CATALOG = {
   },
   "sinemada-kurgu-ve-zaman": {
     "title": "Sinemada Kurgu ve Zaman",
-    "tagline": "Kronolojik ve paralel kurguyu, geri dönüşü, elipsi, yinelemeyi ve süreyi aynı olayın alternatif plan sıraları üzerinde karşılaştır.",
+    "tagline": "Yolcu boş bir kutu buldu. O anda sen ondan fazla ne biliyorsun? Üç planın yerini değiştir, sonra iki ayrı yerdeki saatleri karşılaştır.",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8492,7 +8492,7 @@ window.ACELYA_CATALOG = {
   },
   "sinemada-mizansen": {
     "title": "Sinemada Mizansen",
-    "tagline": "Özgün bir mekân taslağında kadrajı, ışığı, renkleri, dekoru, kostümü ve oyuncunun konumunu değiştirerek dikkatin nasıl yöneldiğini izle.",
+    "tagline": "Işığı yüz ile kapı eşiği arasında gezdir. Oyuncuyu iki adım yürüt, sonra kadrajı daralt. Bir odada seyircinin dikkatini nasıl yönlendirirsin?",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8507,7 +8507,7 @@ window.ACELYA_CATALOG = {
   },
   "sinemada-oyunculuk-yontemleri": {
     "title": "Sinemada Oyunculuk Yöntemleri",
-    "tagline": "“Ben beklerim.” İki provada aynı sözü, zarfı ve kapı eşiğini izle. Bir oyuncunun yaptığını, amacını ve rolü nasıl hazırladığını ayrı ayrı tartış.",
+    "tagline": "Bir replik, bir zarf, iki prova. Oyuncunun el hareketini değiştir, sonra yakın çekimi kare kare ilerlet. Sence oyuncu ne istiyor?",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8521,7 +8521,7 @@ window.ACELYA_CATALOG = {
   },
   "sinemada-ses-ve-film-muzigi": {
     "title": "Sinemada Ses ve Film Müziği",
-    "tagline": "Kapıdaki ikinci vuruşu görüntüden ayır. Sesin zamanını kaydırmak, dinleyicinin neden döndüğüne ilişkin yorumunu değiştiriyor mu?",
+    "tagline": "Kapıya iki kez vur. İkinci sesi yedi kare geciktirip bakışın ne zaman döndüğünü izle. Üç nota ekle. Müziği karakter de duyuyor mu?",
     "field": "Sinema",
     "level": "Lise–Lisans",
     "minutes": 35,

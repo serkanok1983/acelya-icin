@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Belgesel ve Deneysel Sinema</title>
-  <meta name="description" content="Bir iskelenin nasıl anlatıldığına bakarak belgeselde gözlem, tanıklık, açıklama ve temsil etiğini, deneysel sinemada ritim ve biçimi incele.">
+  <meta name="description" content="Bir fotoğraftaki on kişiden altısı nasıl kaybolur? Kadrajı daralt, vapur planlarının çekim günlerini araştır ve belgeselin dış sesini yeniden yaz.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
@@ -17,9 +17,81 @@
   <main class="app-content lesson cinema-lesson">
     <header class="lesson-intro">
       <h1>Belgesel ve Deneysel Sinema</h1>
-      <p>Bir iskelenin nasıl anlatıldığına bakarak belgeselde gözlem, tanıklık, açıklama ve temsil etiğini, deneysel sinemada ritim ve biçimi incele.</p>
+      <p>Bir fotoğraftaki on kişiden altısı nasıl kaybolur? Kadrajı daralt, vapur planlarının çekim günlerini araştır ve belgeselin dış sesini yeniden yaz.</p>
     </header>
+    <section class="field-study" id="uc-vapur" data-after-concepts aria-labelledby="vapur-baslik">
+      <h3 id="vapur-baslik">Üç görüntü, kaç sefer?</h3>
+      <p>Dış ses “Üç sabah üst üste ilk vapur sekizde yanaştı” diyor. Önce üç görüntüyü karşılaştır. Sonra bu kurmaca örneğin çekim notlarını aç. Aynı haftaya ait kaç ayrı çekim buldun?</p>
+      <svg viewBox="0 0 360 186" aria-hidden="true">
+        <defs>
+          <linearGradient id="vapur-gok" x2="0" y2="1">
+            <stop stop-color="#47628d"/><stop offset="1" stop-color="#efb091"/>
+          </linearGradient>
+          <g id="vapur-kare">
+            <rect width="108" height="67" fill="url(#vapur-gok)"/>
+            <circle cx="31" cy="43" r="18" fill="#ffe8af"/>
+            <path d="M0 55L15 49L38 60L60 52L78 55L97 42L108 48V70H0Z" fill="#596480"/>
+            <rect y="66" width="108" height="42" fill="#266680"/>
+            <path d="M14 80H43M24 89H39M16 98H34" stroke="#ebae7d" stroke-width="2"/>
+            <path d="M10 58H89L77 78H22Z" fill="#273043"/>
+            <path d="M21 44H76V60H21ZM30 35H64V44H30Z" fill="#ffedcb"/>
+            <path d="M24 50H73M33 40H61" stroke="#2b465e" stroke-width="5" stroke-dasharray="6 4"/>
+            <path d="M41 35V23H52V35Z" fill="#92393f"/>
+            <path d="M41 24H52" stroke="#302f40" stroke-width="4"/>
+            <path d="M89 57H108V70H89ZM91 70H98V95H91Z" fill="#4d3e44"/>
+            <path d="M10 85H25M51 95H74M68 83H85" stroke="#99d6e3" stroke-width="2"/>
+          </g>
+          <path id="vapur-marti" d="M-10 0Q-4 -4 0 2Q4 -4 10 0" fill="none" stroke="#203149" stroke-width="2"/>
+        </defs>
+        <use href="#vapur-kare" x="10" y="9"/>
+        <use href="#vapur-kare" x="126" y="9"/>
+        <use href="#vapur-kare" x="242" y="9"/>
+        <use href="#vapur-marti" x="89" y="32"/>
+        <use href="#vapur-marti" id="ikinci-marti" x="205" y="32"/>
+        <use href="#vapur-marti" id="ucuncu-marti" x="321" y="32"/>
+        <g fill="#ffe3ac">
+          <text x="64" y="138" id="vapur-a"></text>
+          <text x="180" y="138" id="vapur-b"></text>
+          <text x="296" y="138" id="vapur-c"></text>
+        </g>
+        <g fill="#84e3d6">
+          <text x="64" y="162" id="vapur-d"></text>
+          <text x="180" y="162" id="vapur-e"></text>
+          <text x="296" y="162" id="vapur-f"></text>
+        </g>
+      </svg>
+      <label><input type="checkbox" id="vapur-kunye">Kayıt numarası ve çekim gününü göster</label>
+      <label><input type="checkbox" id="vapur-farkli">Son iki planı başka sabahlardan al</label>
+      <output id="vapur-yorum" for="vapur-kunye vapur-farkli" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function edit() {
+          const notes = get("vapur-kunye").checked;
+          const replace = get("vapur-farkli").checked;
+          const days = ["Pazartesi", "Salı", "Çarşamba"];
+          const ids = ["Kayıt 08", "Kayıt 17", "Kayıt 21"];
+          for (let i = 0; i < 3; i++) {
+            const source = replace ? i : 0;
+            get("vapur-" + "abc"[i]).textContent = notes ? ids[source] : "Plan " + (i + 1);
+            get("vapur-" + "def"[i]).textContent = notes ? days[source] : "?";
+          }
+          get("ikinci-marti").setAttribute("x", replace ? 152 : 205);
+          get("ucuncu-marti").setAttribute("y", replace ? 49 : 32);
+          get("vapur-yorum").textContent = !notes
+            ? (replace ? "Martının konumu değişti. Aynı sabah birkaç saniye arayla çekilen görüntülerde de bu olabilir mi?"
+              : "Üç planda martı bile aynı noktada. Bu benzerliği fark ettin. Peki kaç ayrı sabahın kaydı var?")
+            : replace
+            ? "Pazartesi, salı, çarşamba. Üç ayrı sabahı görüyoruz. Notlarda saat yok. “Sekizde” ve “ilk vapur” sözlerini sınamak için hangi yanaşma kayıtlarını isterdin?"
+            : "Pazartesiye ait 08 numaralı tek kayıt üç kez kullanıldı. 08, kayıt numarası. Çekim saatini bilmiyoruz. Tekrarın verdiği düzen duygusuyla kayda geçmiş sefer sayısını ayır.";
+        }
+        get("uc-vapur").addEventListener("change", edit);
+        edit();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
+      <a href="#bos-iskele-atolyesi">Boş iskeleyi yorumla</a>
       <a href="#atolye">İskele planları</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
@@ -63,8 +135,8 @@
           <figure class="cinema-storyboard">
             <ol class="cinema-shots" id="plan-dizisi" aria-label="Örneğin izleme sırası" tabindex="-1">
               <li>Geniş plan · İskeleye çok kişi gelir.</li>
-              <li>Ekran yazısı · Bir yılın geçiş sayısı kayıt defterinden alınır.</li>
-              <li>Dış ses · Belirtilen yıllar arasındaki farkı yorumlar.</li>
+              <li>Ekran yazısı · Bu yılın geçiş sayısı turnike kaydından alınır.</li>
+              <li>Dış ses · Bir önceki yıla göre geçişlerin arttığını söyler.</li>
             </ol>
             <figcaption>Bu ders için hazırlanmış özgün sahne taslağı</figcaption>
           </figure>
@@ -81,23 +153,25 @@
       <h3>Kipler ve karışımlar</h3>
       <p>Bill Nichols açıklayıcı, gözlemci, katılımcı, düşünümsel, şiirsel ve performatif kipleri belgeselde öne çıkan farklı ilişkiler olarak inceler. Bir film birkaç kipi bir araya getirebilir. Sınıflandırma, filmin hangi iddiayı nasıl sunduğunu ve filmcinin konumunu sormaya yardım eder.</p>
       <h3>Kanıt, bağlam ve temsil</h3>
-      <p>Kayıt görüntüsünün yeri ve zamanı, çekim sırasında bulunan kişiler, tanıklığın koşulları ve kurguda yapılan seçimler belgesel yorumunu etkiler. Bir görüntüyü açıklayan söz, görüntünün kendi kaydıyla aynı kanıt değildir. Yeniden canlandırmanın kaynak ve statüsünü belirtmek seyircinin çıkarımı için önemlidir.</p>
+      <p>Bir kaptan yıllar önce sis yüzünden dönmek zorunda kaldığını anlatıyor. O güne ait görüntü yok. Bugün aynı rotayı sisli bir sabah yeniden çeksen seyirci bunu eski seferin kaydı sanabilir. Çekim tarihini, anlatının kaynağını ve bunun bir canlandırma olduğunu nasıl belirtirdin?</p>
       <h3>Deneysel biçim</h3>
       <p>Deneysel sinemada tekrar, üst üste bindirme ve ses ile görüntünün ayrılması film algısını incelemeye açabilir. Hans Richter’in Rhythmus 23 çalışmasında soyut şekillerin büyüklüğü, yönü ve tekrarı görsel ritmi kurar. Kurmaca, belgesel ve deneysel biçimlerin kesiştiği örnekler bulunur. Önemli ayrım, biçimin nasıl kurulduğu ile tarihsel dünyaya dair hangi savın yapıldığı arasındadır.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bir çekime dış sesin eklediği savı sınamak için neye bakarsın?</summary><p>Görüntü ve açıklamanın aynı bağlamı temsil ettiğini kaynak bilgisiyle sınayabilirsin.</p></details>
-      <details class="lesson-question"><summary>Film aynı sahne için kullanılmamış görüntüyü de gösteriyorsa hangi soruyu açıyor?</summary><p>Görüntü seçimi işin parçası haline gelir ve seyirci ilk yorumunu tekrar değerlendirebilir.</p></details>
+      <details class="lesson-question"><summary>Film aynı sahne için kullanılmamış görüntüyü de gösteriyorsa hangi soruyu açıyor?</summary><p>Görüntü seçimi işin parçası hâline gelir ve seyirci ilk yorumunu tekrar değerlendirebilir.</p></details>
       <details class="lesson-question"><summary>Tahta ve su görüntüsü şekil ve hareketle birleştirilince hangi bağ öne çıkar?</summary><p>Eşleşen biçimler bir sıra ve ritim kurar. Tarihsel bir sayısal sav ayrı kanıt gerektirir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="film-kuramlari.html">Kayıt, biçim ve seyirci üzerine ayrı kuramsal dayanakları izle.</a></li>
         <li><a href="sinemada-kurgu-ve-zaman.html">Yan yana görüntülerin zaman ve anlam ilişkilerini karşılaştır.</a></li>
         <li><a href="film-cozumleme-atolyesi.html">Arşiv filmlerinde planları ve yoruma dayanak olan ayrıntıları bul.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://iupress.org/9780253070166/introduction-to-documentary-fourth-edition/">Bill Nichols ve Jaimie Baron, Introduction to Documentary</a> · Belgeselin kiplerini ve tarihselliğini tartışan kaynak.</li>
@@ -112,8 +186,8 @@
       "aciklayici": {
         "shots": [
           "Geniş plan · İskeleye çok kişi gelir.",
-          "Ekran yazısı · Bir yılın geçiş sayısı kayıt defterinden alınır.",
-          "Dış ses · Belirtilen yıllar arasındaki farkı yorumlar."
+          "Ekran yazısı · Bu yılın geçiş sayısı turnike kaydından alınır.",
+          "Dış ses · Bir önceki yıla göre geçişlerin arttığını söyler."
         ],
         "readouts": [
           "Kalabalık görüntüsü, sayısal kayıt ve dış ses üç ayrı dayanak türü sunar. Ekran yazısı bir tarih aralığı tanımlar.",

@@ -71,6 +71,7 @@
   button.addEventListener("click", play);
   window.addEventListener("pagehide", stop);
   window.AcelyaCinemaAudio = Object.freeze({
+    stop,
     select(next) {
       if (next === choice) return;
       stop();

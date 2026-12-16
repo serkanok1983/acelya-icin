@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Perspektif ve Simetri: Kaçış Noktaları, Duvar Kâğıdı Grupları ve Girih</title>
-<meta name="description" content="Bir tren yolunda eşit aralıkların resimde nasıl daraldığını ölç. Kaçış noktalarıyla bakış yerini bul, döşemede hangi simetrilerin korunduğunu araştır.">
+<meta name="description" content="Aynı çiniyi avlunun iki ucunda ölç. Göz hizasından ve tepeden bakınca hangi uzunluklar, hangi simetriler korunuyor?">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -87,7 +88,85 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="perspektif-ve-simetri">
 <main class="app-content">
 <h1>Perspektif ve Simetri</h1>
-<p class="hint">İki paralel ray uzaklaştıkça yaklaşır gibi görünüyor. Raylara dik traversler neden aynı noktaya yönelmiyor? Bu iki doğrultudan yola çıkarak zeminin resimde nasıl değiştiğini ve bir döşemenin hangi simetrileri taşıdığını araştır.</p>
+
+<div class="lesson-intro"><p>Aynı çiniyi avlunun iki ucunda ölç. Göz hizasından ve tepeden bakınca hangi uzunluklar, hangi simetriler korunuyor?</p></div>
+
+<section class="field-study" id="avlu-karolari" data-after-concepts aria-labelledby="avlu-baslik">
+  <h3 id="avlu-baslik">Aynı adım desenin her yerinde işe yarar mı?</h3>
+  <p>Avluya dört sıra karo döşenmiş. Öndeki sarı kenarın uzunluğunu arkadakiyle karşılaştır. Sonra avluya tepeden bakıp aynı yıldızı sağa doğru kaç karo sonra yeniden gördüğünü bul.</p>
+  <svg viewBox="0 0 360 264" aria-hidden="true">
+    <defs>
+      <linearGradient id="avlu-gok" x2="0" y2="1">
+        <stop stop-color="#2c5065"/><stop offset="1" stop-color="#d37854"/>
+      </linearGradient>
+    </defs>
+    <g id="avlu-ufuk">
+      <path d="M0 0H360V90H0Z" fill="url(#avlu-gok)"/>
+      <path d="M0 30H16V54Q39 26 62 54V44H74V62Q92 37 110 62V52H120V90H0ZM360 18H342V54Q319 26 296 54V44H284V62Q266 37 248 62V52H238V90H360Z" fill="#173041"/>
+      <path d="M0 74H360V264H0Z" fill="#102032"/>
+      <path d="M0 74H360M36 230L180 74 324 230M180 74V230" stroke="#65b5bd" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+      <circle cx="180" cy="74" r="4" fill="#ffd683"/>
+      <text x="180" y="32">Kaçış noktası</text>
+      <path d="M180 39V64" stroke="#ffd683" stroke-width="2"/>
+    </g>
+    <g id="avlu-desen"></g>
+    <path id="avlu-olcu" stroke="#ffcf57" stroke-width="4" fill="none"/>
+    <text id="avlu-uzak" x="180" fill="#ffda7b"></text>
+    <text x="180" y="254" fill="#ffda7b">48 birim</text>
+  </svg>
+  <label><input id="avlu-plan" type="checkbox"> Avluya tepeden bak</label>
+  <label><input id="avlu-renk" type="checkbox"> Her ikinci sütunu kiremit rengine boya</label>
+  <output id="avlu-sonuc" for="avlu-plan avlu-renk" aria-live="polite"></output>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  // Dört karo ötede başlayan döşemenin tüm köşelerini aynı noktadan izdüşür.
+  function draw() {
+    const plan = get("avlu-plan").checked, colored = get("avlu-renk").checked;
+    function project(x, z) {
+      const s = plan ? 1 : 4 / (4 + z);
+      return [180 + x * 48 * s, plan ? 230 - 48 * z : 74 + 156 * s];
+    }
+    const layer = get("avlu-desen");
+    layer.replaceChildren();
+    function polygon(points, fill) {
+      const shape = document.createElementNS(layer.namespaceURI, "polygon");
+      shape.setAttribute("points", points.map(([x,z]) => project(x,z).join(",")).join(" "));
+      shape.setAttribute("fill", fill);
+      layer.append(shape);
+    }
+    for (let row = 0; row < 4; row++) {
+      for (let col = -3; col < 3; col++) {
+        const dark = colored && col % 2 === 0 ? "#963f32" : "#126677";
+        polygon([[col,row],[col+1,row],[col+1,row+1],[col,row+1]], "#f8dcad");
+        polygon([[.03,.03],[.97,.03],[.97,.97],[.03,.97]].map(([x,z]) => [col+x,row+z]), dark);
+        for (const [radius, fill] of [[.45, "#fbe6c0"], [.25, dark], [.12, "#ffc16b"]]) {
+          polygon(Array.from({length: 16}, (_,i) => {
+            const r = i % 2 ? radius * .59 : radius;
+            const a = i * Math.PI / 8;
+            return [col+.5+r*Math.cos(a), row+.5+r*Math.sin(a)];
+          }), fill);
+        }
+      }
+    }
+    const [right,top] = project(1,4);
+    get("avlu-ufuk").setAttribute("display", plan ? "none" : "inline");
+    get("avlu-olcu").setAttribute("d", "M180 230H228M180 " + top + "H" + right);
+    get("avlu-uzak").setAttribute("y", top - 9);
+    get("avlu-uzak").textContent = (right-180) + " birim";
+    const view = plan
+      ? "İki kenar da 48 birim. Planda bir karo genişliğindeki adım her sırada aynı."
+      : "Ön kenar 48, arka kenar 24 birim. Uzakta aynı adımı resimde yarı uzunlukta çiziyorsun.";
+    const step = colored
+      ? "Yıldızın biçimi bir karo sonra tekrarlanıyor. Rengin de aynı olması için sağa iki karo gitmelisin."
+      : "Yan yana iki yıldızın hem biçimi hem rengi aynı. Bir karo sağa kaymak yetiyor.";
+    get("avlu-sonuc").textContent = view + " " + step;
+  }
+  get("avlu-karolari").addEventListener("change", draw);
+  draw();
+})();
+</script>
 
 <div class="ps-tabs" role="tablist" aria-label="Perspektif ve simetri bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-pf" role="tab" aria-controls="panel-pf" aria-selected="true" tabindex="0">01 · Kaçış noktaları</button>
@@ -292,7 +371,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <p class="ps-note">İlgili sayfalar: <a href="grup-teorisi.html">Grup teorisi</a> · <a href="matris-donusumleri.html">Matris dönüşümleri</a> · <a href="penrose-dosemesi.html">Penrose döşemesi</a> · <a href="altin-oran.html">Altın oran</a> · <a href="mercek-isinlari.html">İnce mercekler</a> · <a href="renk-teorisi.html">Renk</a> (resimdeki renklerin kendi geometrisi).</p>
 
-<details class="ps-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ps-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır. Açılar derece cinsindendir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.PerspectiveLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Sınırlar: perspektif tek gözlü, iğne delikli bir göz varsayar; iki göz, gözün hareketi, merceğin bozulmaları ve resmin eğriliği yoktur. Anamorfoz hesabında göz, resmin merkezinden geçen yatay doğru üzerindedir. Simetri bulucu desenin sonlu bir parçasında arar ve 10⁻⁶ hücre boyu toleransla eşleştirir; öteleme kafesinin bilindiğini varsayar. Değen çokgenler çizimi yalnızca düzgün çokgenlerden oluşan döşemelerde ve her komşu çizgi çiftinin köşenin açıortayında buluştuğu basit biçimde çalışır; tarihsel desenlerin çoğu bundan karmaşıktır. Bütün çizimler bu sayfanın kendi hesabıdır; hiçbir sanat eserinin görüntüsü kullanılmaz.</p>
 <ul>

@@ -68,7 +68,18 @@ window.AcelyaExperimentNotes = (() => {
     return null;
   }
   function save(slug, id, note) {
-    const record = { ...note, first: read(slug, id)?.first ?? note.first ?? note.answer };
+    const previous = read(slug, id, true);
+    const record = { ...note, first: previous?.first ?? note.first ?? note.answer };
+    // Ders güncellendiğinde aynı bağlantıda farklı bir soru yer alabilir.
+    // Önceki yanıtı kendi sorusu ve açıklamasıyla birlikte tek yazmada koru.
+    if (previous && id.startsWith("deney-")) {
+      const earlier = Array.isArray(previous.earlierQuestions) ? previous.earlierQuestions : [];
+      if (previous.prompt && previous.prompt !== note.prompt) {
+        const { title, prompt, first, answer, observation, explanation } = previous;
+        record.earlierQuestions = [...earlier, { title, prompt, first, answer, observation, explanation }];
+        record.first = note.answer;
+      } else if (earlier.length) record.earlierQuestions = earlier;
+    }
     localStorage.setItem(key(slug, id), JSON.stringify(record));
     return record;
   }
@@ -1106,7 +1117,7 @@ window.AcelyaTouch = (function () {
       const lessons = route.stages.flatMap((stage) => stage.items);
       const position = lessons.indexOf(pageId);
       if (position < 0) return useDigestSuggestion();
-      loadScriptOnce("shared/catalog.js?v=feb75ed585b9f8fb", () => {
+      loadScriptOnce("shared/catalog.js?v=22eaf008b6ed3c4a", () => {
         const catalog = window.ACELYA_CATALOG;
         const nav = document.createElement("nav");
         nav.className = "app-route";

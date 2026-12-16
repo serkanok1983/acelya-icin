@@ -728,7 +728,19 @@
           { label: "Gözlem", text: note.observation }, { label: "Açıklama", text: note.explanation },
         ];
         columns.append(panel(example ? "Yanıtım" : "Tahminim", answers), panel("Dersin karşılaştırması", evidence));
-        card.append(columns, link(example ? "Örneğe dön" : "Deneye dön", slug + ".html#" + id));
+        card.append(columns);
+        if (Array.isArray(note.earlierQuestions)) {
+          for (const old of note.earlierQuestions) {
+            if (typeof old?.prompt !== "string" || typeof old.answer !== "string") continue;
+            const rows = [{ label: "Soru", text: old.prompt }];
+            if (old.first !== old.answer) rows.push({ label: "İlk yanıtım", text: old.first });
+            rows.push({ label: "Yanıtım", text: old.answer });
+            if (old.observation) rows.push({ label: "Gözlem", text: old.observation });
+            rows.push({ label: "Gerekçe", text: old.explanation });
+            card.append(panel("Önceki soru", rows));
+          }
+        }
+        card.append(link(example ? "Örneğe dön" : "Deneye dön", slug + ".html#" + id));
         sections.append(card);
       }
     }

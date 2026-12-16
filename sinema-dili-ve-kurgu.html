@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sinema Dili ve Kurgu: Kare Hızı, Kadraj, 180° Kuralı ve Montaj</title>
-<meta name="description" content="İleri dönen tekerin neden geri gidebildiğini kare kare izle. Aynı sahneyi iki kamerayla çek, kesme yerlerini değiştir ve ritmin nasıl değiştiğini ölç.">
+<meta name="description" content="İleri dönen teker neden geriye gidiyor gibi görünür? Bir çubuğu işaretle, iki kameranın çekimlerini birleştir ve kesmede kaybolan kareyi bul.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
+#kesme-seridi button { min-height:44px; }
+#kesme-seridi .sk-transport { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem auto; }
+#kesme-seridi .sk-transport > * { flex:auto; margin:0; width:auto; }
+#kesme-seridi .sk-transport select { min-width:5em; }
 .sk-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
 .sk-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.86rem;min-height:44px}
 .sk-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
@@ -93,9 +98,139 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="sinema-dili-ve-kurgu">
 <main class="app-content">
 <h1>Sinema Dili ve Kurgu</h1>
-<p class="hint">Bir tekerin görüntüsü ters yöne dönebilir. Bir konuşmada kesmeden sonra iki kişi aynı yana bakabilir. Önce kameranın hangi anları kaydettiğini, sonra kurgunun bu anları nasıl birbirine bağladığını incele.</p>
+<div class="lesson-intro"><p class="hint">İleri dönen teker neden geriye gidiyor gibi görünür? Bir çubuğu işaretle, iki kameranın çekimlerini birleştir ve kesmede kaybolan kareyi bul.</p></div>
 
-<p class="hint">Olay sırasını <a href="sinemada-kurgu-ve-zaman.html">Sinemada Kurgu ve Zaman</a> dersinde değiştir. Bu seçimlerin erken dönem filmlerinde nasıl çalıştığını <a href="film-cozumleme-atolyesi.html">Film Çözümleme Atölyesi</a> ile incele.</p>
+<section class="field-study" id="kesme-seridi" data-after-concepts aria-labelledby="kesme-baslik">
+  <h3 id="kesme-baslik">Yakın plana hangi kareyle geçersin?</h3>
+  <p>İki kamera aynı tekeri aynı anda çekiyor. Her karede teker 40° ilerliyor. Geniş planı 3. karede kes. Yakın planın ilk karesini seçip sarı bandı izle.</p>
+  <svg viewBox="0 0 360 212" aria-hidden="true">
+    <defs>
+      <linearGradient id="aksam" x2="0" y2="1">
+        <stop stop-color="#484c7b"/><stop offset=".65" stop-color="#f48b70"/><stop offset="1" stop-color="#f8c590"/>
+      </linearGradient>
+      <clipPath id="film-pencere"><rect width="360" height="154"/></clipPath>
+    </defs>
+    <g clip-path="url(#film-pencere)">
+      <g id="plan-olcek">
+        <rect width="360" height="154" fill="url(#aksam)"/>
+        <circle cx="289" cy="68" r="24" fill="#ffe9a6"/>
+        <path fill="#844968" d="M0 77L30 49 64 74 79 60 151 92 199 51 280 83 342 64 360 67V155H0Z"/>
+        <path fill="#273352" d="M0 110l23-21h46l17 20h32V96h46l18 12h34l45-18h60l39 22v42H0Z"/>
+        <path d="M0 142H360M0 101H360M32 101v41m51-41v41m51-41v41m51-41v41m51-41v41m51-41v41m51-41v41" stroke="#101e32" stroke-width="3"/>
+        <path d="M0 143H360" stroke="#e7aa75" stroke-width="2"/>
+        <g transform="translate(180 85)">
+          <circle r="56" stroke="#09182a" stroke-width="6" fill="#0e1e36aa"/>
+          <circle r="52" fill="none" stroke="#60cbbf" stroke-width="2"/>
+          <g id="teker-acisi" stroke="#cadfea" stroke-width="2.5">
+            <path d="M0-52V52M-52 0H52M-36.77-36.77L36.77 36.77M36.77-36.77L-36.77 36.77"/>
+            <g id="serit-bant"><path d="M0-49V-22" stroke="#ffcc59" stroke-width="7"/><circle cy="-38" r="6" fill="#ffcc59" stroke="#5d3410"/></g>
+          </g>
+          <circle r="7" fill="#11223a" stroke="#f2edd3" stroke-width="3"/>
+        </g>
+        <path d="M164 0L180 85" stroke="#182438" stroke-width="7"/>
+        <circle cx="180" cy="85" r="4" fill="#81e6d4"/>
+      </g>
+      <rect width="132" height="26" fill="#102032" rx="3"/>
+      <text id="kesme-olcek" x="66" y="18"></text>
+    </g>
+    <path d="M180 157V209" stroke="#f7d593" stroke-width="2" stroke-dasharray="3 3"/>
+    <g id="kesme-kareler"></g>
+  </svg>
+  <label for="kesme-ilk">Yakın planın ilk karesi</label>
+  <select id="kesme-ilk">
+    <option value="3">3. kare</option>
+    <option value="4">4. kare</option>
+    <option value="5" selected>5. kare</option>
+  </select>
+  <label><input type="checkbox" id="kesme-bant" checked> Çubuktaki sarı bandı göster</label>
+  <div class="sk-transport">
+    <button class="app-btn-ghost" type="button" id="kesme-adim">Bir kare ilerle</button>
+    <button class="app-btn-primary" type="button" id="kesme-oynat">İzle</button>
+    <label class="visually-hidden" for="kesme-hiz">Kesmenin oynatma hızı</label>
+    <select id="kesme-hiz">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+  </div>
+  <span id="kesme-an" role="status"></span>
+  <output id="kesme-yorum" for="kesme-ilk kesme-bant"></output>
+  <p class="hint">Şeritteki sayılar çekim sırasını gösteriyor. Kesik çizgi kamera değişimini işaretliyor. Hareketi yavaşlattık. Gerçek çekimde bu altı görüntü bir saniyeden kısa sürer.</p>
+</section>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const play = el("kesme-oynat"), speed = el("kesme-hiz");
+  const cells = Array.from({length:6}, (_, i) => {
+    const svg = name => document.createElementNS("http://www.w3.org/2000/svg", name);
+    const block = svg("rect"), num = svg("text");
+    const x = 30 + i * 60;
+    block.setAttribute("x", x - 23);
+    block.setAttribute("y", 166);
+    block.setAttribute("width", 46);
+    block.setAttribute("height", 34);
+    block.setAttribute("rx", 5);
+    num.setAttribute("x", x);
+    num.setAttribute("y", 188);
+    el("kesme-kareler").append(block, num);
+    return {block, num};
+  });
+  let timer, cut, cursor;
+  function show(index) {
+    cursor = index;
+    const n = cut[index], near = index >= 3;
+    const view = near ? "Yakın plan" : "Geniş plan";
+    el("plan-olcek").setAttribute("transform", near ? "translate(180 79) scale(1.5) translate(-180 -85)" : "scale(1)");
+    el("teker-acisi").setAttribute("transform", "rotate(" + (n-1)*40 + ")");
+    el("kesme-olcek").textContent = view + " · " + n;
+    cells.forEach(({block, num}, i) => {
+      block.setAttribute("fill", i === index ? "#ffcd77" : i < 3 ? "#305268" : "#3a436b");
+      num.setAttribute("fill", i === index ? "#0a1a27" : "#fff");
+      num.textContent = cut[i];
+    });
+    const mark = el("kesme-bant").checked ? " Bant tepeden saat yönünde " + (n-1)*40 + "° ileride." : "";
+    el("kesme-an").textContent = view + " · " + n + ". kare." + mark;
+  }
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    play.textContent = "İzle";
+  }
+  function tick() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      show(cursor + 1);
+      if (cursor === cut.length - 1) stop();
+      else tick();
+    }, 720 / Number(speed.value));
+  }
+  function edit() {
+    stop();
+    const first = Number(el("kesme-ilk").value);
+    cut = [1, 2, 3, first, first+1, first+2];
+    const band = el("kesme-bant").checked;
+    el("serit-bant").setAttribute("display", band ? "inline" : "none");
+    const result = [
+      "3. kare iki kez görünüyor. Görüntü büyüyor ama bant aynı açıda kalıyor. Hareket bir kareliğine duraksıyor.",
+      "3. kareden 4. kareye geçtin. Bant 80°’den 120°’ye geldi. Görüntü büyüse de teker yine 40° ilerliyor.",
+      "4. kareyi atladın. Bant tek adımda 80°’den 160°’ye sıçrıyor. Tekerin hızı aynı kaldı. Hangi anı çıkardığını şeritte bul."
+    ];
+    el("kesme-yorum").textContent = band ? result[first-3] : "Çubuklar birbirine benziyor. Şeritte 3’ten sonra hangi sayı geliyor? Şimdi bandı aç ve geçişi bir kare ilerleterek kontrol et.";
+    show(2);
+  }
+  play.addEventListener("click", () => {
+    if (timer) return stop();
+    show(0);
+    play.textContent = "Durdur";
+    tick();
+  });
+  el("kesme-adim").addEventListener("click", () => { stop(); show((cursor+1) % cut.length); });
+  el("kesme-ilk").addEventListener("change", edit);
+  el("kesme-bant").addEventListener("change", edit);
+  speed.addEventListener("change", () => { if (timer) tick(); });
+  window.addEventListener("pagehide", stop);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+  edit();
+})();
+</script>
 
 <div class="sk-tabs" role="tablist" aria-label="Sinema dili bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-fr" role="tab" aria-controls="panel-fr" aria-selected="true" tabindex="0">01 · Hareket ve kare hızı</button>
@@ -341,7 +476,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <p class="sk-note">İlgili sayfalar: <a href="perspektif-ve-simetri.html">Perspektif ve simetri</a> (kadrajın geometrisi) · <a href="mercek-isinlari.html">İnce mercekler</a> (odak uzaklığı ve görüntü) · <a href="algi-psikolojisi.html">Algı psikolojisi</a> (yanılsamalar ve eşikler) · <a href="anlati-yapisi-ve-edebiyat-cozumlemesi.html">Anlatı yapısı ve edebiyat çözümlemesi</a> (öykünün kurgusu).</p>
 
-<details class="sk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p class="sk-note">Olay sırasını <a href="sinemada-kurgu-ve-zaman.html">Sinemada Kurgu ve Zaman</a> dersinde değiştir. Bu seçimlerin erken dönem filmlerinde nasıl çalıştığını <a href="film-cozumleme-atolyesi.html">Film Çözümleme Atölyesi</a> ile incele.</p>
+<details data-reading-sources class="sk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on bin ve üstündeki sayılarda binler dar boşlukla ayrılır. Açılar derece, süreler saniye, uzaklıklar metre, odak uzaklıkları milimetredir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.CinemaLab</code> olarak dondurulmuş biçimde açıktır. Sayfa hiçbir şey kaydetmez ve göndermez; deneme notları sayfa kapanınca silinir.</p>
 <p>Sınırlar: hareket tuvali kameranın kare örneklemesini ve obtüratör bulanıklığını gösterir, ama ekranın kendi yenileme hızı (çoğu zaman 60 Hz) üstünde çalışır; gerçek projektör titreşimi gösterilmez. Sanal kamera iğne delikli izdüşüm, düz bir yer ve karton gibi düz nesneler kullanır; bulanıklık ince mercek yaklaşımıdır, mercek bozulmaları yoktur. Plan ölçeği eşikleri, 30° kuralı için uzaklık oranı ve "çizgi üzerinde" toleransı öğretim değerleridir. Hak hesabı iki sadeleştirilmiş kuraldır; tek tek ülkelerin geçiş hükümleri, yenilenmemiş ABD eserleri ve türev haklar hesaba katılmaz. Bütün çizimler bu sayfanın kendisinindir; hiçbir film karesi kullanılmaz.</p>
 <ul>
