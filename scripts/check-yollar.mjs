@@ -314,7 +314,12 @@ if (process.argv.includes("--browser")) {
       const idea = page.locator(".digest-idea-label");
       await idea.waitFor();
       ok((await page.locator("html").getAttribute("data-theme")) !== "light", `${width}: defter gece teması`);
-      await page.waitForFunction(() => [...document.styleSheets].some((sheet) => sheet.href?.endsWith("/shared/digest.css")));
+      // Dinamik eklenen stil dosyası, kuralları etikete yansımadan listede görünebilir.
+      await page.waitForFunction(() => {
+        const label = document.querySelector(".digest-idea-label");
+        return [...document.styleSheets].some(sheet => sheet.href?.endsWith("/shared/digest.css")) &&
+          label && getComputedStyle(label).getPropertyValue("--digest-idea-ink").trim() !== "";
+      });
       eq(await idea.evaluate((el) => {
         const style = getComputedStyle(el);
         return [style.color, style.backgroundColor];

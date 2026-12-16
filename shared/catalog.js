@@ -1328,7 +1328,7 @@ window.ACELYA_CATALOG = {
   },
   "bilinc-kuramlari": {
     "title": "Bilinç: Zor Sorun ve Yarışan Kuramlar",
-    "tagline": "Bir kırmızıyı görmenin nasıl bir şey olduğunu beyin nasıl üretir? Felsefenin sorusu, laboratuvarın yöntemi, beş yarışan kuram ve 2023–2025 tartışması; hiçbiri kazanan ilan edilmeden.",
+    "tagline": "Okun yönünü doğru bilmek, onu gördüğünü söylemek ve görme deneyimini açıklamak arasındaki mesafeyi 16 kurmaca yanıtla araştır.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2442,7 +2442,7 @@ window.ACELYA_CATALOG = {
   },
   "ego-psikolojisi-ve-nesne-iliskileri": {
     "title": "Ego Psikolojisi ve Nesne İlişkileri",
-    "tagline": "Oyun, ayrılık ve yeniden buluşma aynı araştırma sorusuna mı açılır? Anna Freud, Klein, Winnicott, Bowlby, Erikson ve Kohut’un farklı düzeylerini karşılaştır.",
+    "tagline": "Bir çocuk halıya geldiğinde mi, kuleye ilk bloğu koyduğunda mı oyuna döner? Saati durdur, altı kuramın aynı odada ne aradığını karşılaştır.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2451,7 +2451,8 @@ window.ACELYA_CATALOG = {
       "Nesne ilişkisi",
       "Geçiş nesnesi",
       "Bağlanma",
-      "Kendilik nesnesi"
+      "Kendilik nesnesi",
+      "Gözlem ölçütü"
     ]
   },
   "ekonomik-siparis-miktari": {
@@ -3465,7 +3466,7 @@ window.ACELYA_CATALOG = {
   },
   "freud-ve-klasik-psikanaliz": {
     "title": "Freud ve Klasik Psikanaliz",
-    "tagline": "Oyuncunun geliş saatini sabit tutup prova saatini değiştir. Bir davranışı yorumlarken ölçütü değiştirmenin etkisini gör.",
+    "tagline": "Ece üç gün de aynı saatte tiyatroda. Gecikme ile kaçınma arasındaki farkı araştırırken Freud’un bilinçdışı, savunma ve aktarım kavramlarını tanı.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4347,7 +4348,7 @@ window.ACELYA_CATALOG = {
   },
   "iliskisel-psikanaliz-ve-zihinsellestirme": {
     "title": "İlişkisel Psikanaliz ve Zihinselleştirme",
-    "tagline": "Sullivan, Mitchell, Benjamin ve Fonagy’nin ilişki, karşılıklı tanınma ve zihinsel durumlara ilişkin ayrı sorularını karşılaştır.",
+    "tagline": "“Sonra konuşuruz.” Bir daha kimse yazmadı. İki kişinin anlattıklarını sırayla aç, sessizliği nasıl yorumladığını yeniden düşün.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4862,7 +4863,7 @@ window.ACELYA_CATALOG = {
   },
   "karar-ve-bilissel-yanliliklar": {
     "title": "Karar ve Bilişsel Yanlılıklar: İnsanlar Gerçekte Nasıl Seçer?",
-    "tagline": "Bir çark 3.000 puanı garanti ediyor, öteki 4.000 puan verebiliyor. Kazanma şansları dörtte bire inince fikrini hangi ayrıntı değiştirir?",
+    "tagline": "İki çarktan birinde ödül daha büyük, öbüründe garanti var. Dört zarftan birini kapatınca hangi gerekçeyle seçimini değiştirirsin?",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5761,7 +5762,7 @@ window.ACELYA_CATALOG = {
   },
   "lacan-fromm-ve-horney": {
     "title": "Lacan, Fromm ve Horney",
-    "tagline": "Bir kulüpte resmî üyelik, arkadaşların kabulü ve bağımsız karar arasındaki gerilimi üç farklı psikanaliz sonrası mercekle oku.",
+    "tagline": "Mina’nın önerisini arkadaşı destekliyor. Kulüp kutuyu neden kapalı tutuyor? Bir unvanı, bir kuralı ve bir arkadaşın yanıtını ayrı ayrı değiştir.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5770,7 +5771,8 @@ window.ACELYA_CATALOG = {
       "İmgesel",
       "Simgesel",
       "Gerçek",
-      "Toplumsal karakter"
+      "Toplumsal karakter",
+      "İlişki yönelimi"
     ]
   },
   "laspeyres-ve-paasche": {
@@ -7625,7 +7627,7 @@ window.ACELYA_CATALOG = {
   },
   "psikanalizden-ayrilanlar": {
     "title": "Psikanalizden Ayrılanlar: Adler, Jung, Rank ve Reich",
-    "tagline": "Kurgusal bir tiyatro provası üzerinden Adler’in toplumsal ilgisini, Jung’un simgelerini, Rank’ın ayrılma temasını ve Reich’ın karakter çözümlemesini karşılaştır.",
+    "tagline": "Deniz sahnenin ortasına yürüyor. Adler, Jung, Rank ve Reich ile aynı adımın dört farklı sorusunu kur. Sonra perdeyi açıp kimin ne yaptığını araştır.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7639,7 +7641,7 @@ window.ACELYA_CATALOG = {
   },
   "psikiyatri-tarihi-ve-tani-sistemleri": {
     "title": "Psikiyatride Tanı: Bir Adın Tarihi ve İstatistiği",
-    "tagline": "Edirne'deki dârüşşifâdan DSM-5-TR ve ICD-11'e: ruhsal bozukluklara verilen adlar nasıl kuruldu, iki hekim aynı ada ne sıklıkla varır ve seyrek bir durumda pozitif bir sonuç ne anlama gelir?",
+    "tagline": "İki değerlendirici dört fişte de aynı karara varıyor. İkisi birden yanılabilir mi? Ortak ölçütlerin tarihini izle, uyumu say ve fişlerin asıllarını aç.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7684,7 +7686,7 @@ window.ACELYA_CATALOG = {
   },
   "psikometri-ve-olcme": {
     "title": "Psikometri: Görülmeyeni Ölçmenin Kuramı",
-    "tagline": "Bir yeteneği cetvelle ölçemezsin; psikometri onu yanıtların arasındaki ilişkilerden çıkarır. Güvenirlik, geçerlik, faktörler, madde tepki kuramı ve normlar: hepsi benzetilmiş verilerle, elinin altında.",
+    "tagline": "Ece aynı 39 puanla bir grubun üstünde, ötekinin altında kalabiliyor. İki dağılımı yan yana kur, puanın neyi gösterdiğini ve hangi soruyu açık bıraktığını incele.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7724,7 +7726,7 @@ window.ACELYA_CATALOG = {
   },
   "psikopatoloji-ve-psikoterapi-ekolleri": {
     "title": "Psikopatoloji Modelleri ve Psikoterapi Ekolleri",
-    "tagline": "Bir denemenin etkisi neyle karşılaştırıldığına bağlıdır. Ruhsal güçlüklerin açıklama modellerini, psikoterapi ekollerini ve sentetik bir klinik araştırmayı incele.",
+    "tagline": "Bir araştırmada A grubunun ortalaması dokuz puan arttı. Bu ne kadar büyük bir değişim? Altı kişinin puanlarını incele, karşılaştırma grubunu değiştir.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8624,7 +8626,7 @@ window.ACELYA_CATALOG = {
   },
   "sistemik-psikoloji-ve-aile-yaklasimlari": {
     "title": "Sistemik Psikoloji ve Aile Yaklaşımları",
-    "tagline": "İkinci mesaj bir hatırlatma mı, yanıt mı? Aynı zaman aralığını koruyup zarfın yönünü değiştirdiğinde yorumu yeniden kur.",
+    "tagline": "İki zarf, on dakika ve yaklaşan bir toplantı. Önce ikinci mesajın yönünü izle, sonra üç kardeşin yazışmalarında bir aracının izini sür.",
     "field": "Zihin ve Davranış",
     "level": "Lise–Lisans",
     "minutes": 35,

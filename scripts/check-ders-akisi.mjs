@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 6).flat()];
+const lessons = [...pilots, ...groups.slice(0, 7).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -650,6 +650,138 @@ const clicks = async (page, slug) => {
       await range("#kopru-tepe", 3.5);
       assert.match(await text("#kopru-sonuc"), /dışa doğru 41,1 kN/);
       break;
+    case "iliskisel-psikanaliz-ve-zihinsellestirme":
+      assert.ok(await el("#beklenti-diger").isDisabled());
+      await el("#beklenti-arda").check();
+      assert.match(await text("#beklenti-yorum"), /Tek kişinin/);
+      await el("#beklenti-derya").check();
+      assert.match(await text("#beklenti-yorum"), /karşı tarafı/);
+      await el("#beklenti-diger").check();
+      assert.equal(await text("#beklenti-sol"), "Ben yazacaktım.");
+      assert.match(await text("#beklenti-yorum"), /sıranın Derya’da/);
+      break;
+    case "sistemik-psikoloji-ve-aile-yaklasimlari":
+      await el("#yol-hafta").selectOption("iki");
+      assert.equal(await el("#yol-araci").isVisible(), false);
+      assert.match(await text("#yol-yorum"), /doğrudan Deniz/);
+      await el("#yol-gorev").check();
+      assert.match(await text("#yol-yorum"), /görevli değildi/);
+      await el("#yol-hafta").selectOption("uc");
+      assert.ok(await el("#yol-araci").isVisible());
+      assert.match(await text("#yol-yorum"), /Can bu hafta duyuru görevlisiydi/);
+      break;
+    case "freud-ve-klasik-psikanaliz":
+      assert.match(await text("#fis-yorum"), /10 dakika geç.*5 dakika erken/);
+      await el("#fis-ders").check();
+      await el("#fis-dekor").selectOption("cuma");
+      assert.equal(await el("#fis-kadran").getAttribute("href"), "#fis-gec");
+      assert.match(await text("#fis-yorum"), /İki gün de 17\.50/);
+      await el("#fis-dekor").selectOption("persembe");
+      assert.match(await text("#fis-yorum"), /açıklanmayan 15 dakika/);
+      assert.equal(await text("#fis-sag"), "Çıkış 17.35");
+      break;
+    case "psikanalizden-ayrilanlar":
+      assert.ok(await el("#perde-makine").isDisabled());
+      await el("#perde-ac").check();
+      assert.match(await text("#perde-yorum"), /Ada kuliste/);
+      await el("#perde-makine").check();
+      assert.equal(await text("#perde-etiket"), "Motor");
+      assert.equal(await el("#perde-oyuncu").isVisible(), false);
+      await el("#perde-not").check();
+      assert.match(await text("#perde-yorum"), /İpi motor.*Rank’ın/);
+      break;
+    case "ego-psikolojisi-ve-nesne-iliskileri":
+      await range("#kule-an", 14);
+      assert.match(await text("#kule-not"), /Halıya 14/);
+      await el("#kule-kural").check();
+      assert.match(await text("#kule-not"), /bekliyorsun/);
+      await range("#kule-an", 18);
+      assert.match(await text("#kule-not"), /18.*dört saniye/);
+      assert.equal(await el("#kule-blok").getAttribute("y"), "98");
+      break;
+    case "lacan-fromm-ve-horney":
+      await el("#soz-destek").check();
+      assert.match(await text("#soz-durum"), /dışarıda.*destekliyor/);
+      await el("#soz-izin").check();
+      assert.match(await text("#soz-durum"), /herkese açık.*kutuda/);
+      await el("#soz-izin").uncheck();
+      await el("#soz-uye").check();
+      await el("#soz-destek").uncheck();
+      assert.match(await text("#soz-durum"), /kutuya ulaştırdı.*başka/);
+      assert.equal(await el("#soz-fis").getAttribute("transform"), "translate(282 157)");
+      break;
+    case "psikopatoloji-ve-psikoterapi-ekolleri":
+      await range("#puan-aciklik", 2);
+      assert.match(await text("#puan-yorum"), /8 puan.*7 puanı geçti.*1,50/);
+      await range("#puan-aciklik", 5);
+      assert.match(await text("#puan-oran"), /0,60/);
+      await el("#puan-ort").check();
+      assert.match(await text("#puan-oran"), /0,20/);
+      assert.match(await text("#puan-yorum"), /4, 9, 14.*3, 8, 13/);
+      break;
+    case "psikiyatri-tarihi-ve-tani-sistemleri":
+      await el("#fis-ac").check();
+      assert.match(await text("#fis-yorum"), /2 uyuşma.*3’teki mührü/);
+      await el("#fis-uyum").check();
+      assert.match(await text("#fis-yorum"), /4 uyuşma.*2 ve 3’te yanıldı/);
+      assert.equal(await el("#fis-veri rect").count(), 4);
+      break;
+    case "algi-psikolojisi":
+      assert.match(await text("#ayar-yorum"), /%108.*4 puan/);
+      await range("#ayar-aralik", 20);
+      assert.match(await text("#ayar-yorum"), /%108.*20 puan/);
+      assert.match(await text("#ayar-izah"), /%98, %100, %102, %114, %116, %118/);
+      const coords = () => el("#ayar-noktalar path").evaluateAll(nodes =>
+        nodes.map(n => n.transform.baseVal.getItem(0).matrix.e));
+      const pooled = await coords();
+      await el("#ayar-baslangic").selectOption("iki");
+      assert.deepEqual(await coords(), pooled);
+      assert.match(await text("#ayar-yorum"), /%100.*%116/);
+      await range("#ayar-aralik", 4);
+      assert.match(await text("#ayar-yorum"), /aynı üç değeri/);
+      await range("#ayar-aralik", 24);
+      assert.match(await text("#ayar-yorum"), /%98.*%118/);
+      break;
+    case "karar-ve-bilissel-yanliliklar":
+      assert.equal(await text("#zarf-sol"), "3.200 puan");
+      assert.match(await text("#zarf-sonuc"), /Sağda 3.000 puan kesin/);
+      await range("#zarf-sayi", 1);
+      assert.match(await text("#zarf-sonuc"), /800 puan, sağda 750 puan.*garantisini kaldırır/);
+      await el("#zarf-hedef").selectOption("3000");
+      assert.match(await text("#zarf-sonuc"), /4 \/ 20, sağda 5 \/ 20/);
+      assert.equal(await el("#zarf-isaret").getAttribute("x"), "198");
+      await el("#zarf-hedef").selectOption("3500");
+      assert.match(await text("#zarf-sonuc"), /4 \/ 20, sağda 0 \/ 20/);
+      await range("#zarf-sayi", 0);
+      assert.equal(await el("#zarf-isaret").getAttribute("display"), "none");
+      await range("#zarf-sayi", 3);
+      break;
+    case "bilinc-kuramlari":
+      assert.match(await text("#esik-sonuc"), /2 \/ 4 doğru.*13 \/ 16/);
+      await range("#esik-k", 3);
+      assert.match(await text("#esik-sonuc"), /5 \/ 8 doğru.*13 \/ 16/);
+      await el("#esik-ters").check();
+      assert.match(await text("#esik-sonuc"), /8 \/ 8 doğru/);
+      await range("#esik-k", 5);
+      assert.match(await text("#esik-sonuc"), /kayıt yok.*Oran hesaplanamaz/);
+      await el("#esik-ters").uncheck();
+      assert.match(await text("#esik-sonuc"), /13 \/ 16 doğru/);
+      await range("#esik-k", 3);
+      break;
+    case "psikometri-ve-olcme":
+      assert.equal(await el("#norm-gruplar circle").count(), 32);
+      assert.equal(await text("#norm-t-1"), "T = 45");
+      await el("#norm-yay").check();
+      assert.match(await text("#norm-sonuc"), /T = 47,5.*−0,25/);
+      await range("#norm-orta", 39);
+      assert.match(await text("#norm-sonuc"), /T = 50.*tam ortalamada/);
+      await el("#norm-yay").uncheck();
+      assert.equal(await text("#norm-t-1"), "T = 50");
+      await range("#norm-orta", 30);
+      assert.equal(await text("#norm-t-1"), await text("#norm-t-0"));
+      await range("#norm-orta", 48);
+      assert.equal(await text("#norm-t-1"), "T = 35");
+      break;
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -750,7 +882,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(1, 6).some(group => group.includes(slug))) {
+        if (groups.slice(1, 7).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

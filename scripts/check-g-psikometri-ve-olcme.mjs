@@ -241,7 +241,7 @@ if (process.argv.includes("--browser")) {
       await noOverflow("normlar");
       await reset(); await has("nrZ", "1,51"); await has("flMean", "109,0");
       ok(await page.evaluate(() => Object.keys(localStorage).every((k) => /^acelya-/.test(k))), "ayar saklanmıyor");
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator(".digest").first().scrollIntoViewIfNeeded(); ok(await page.locator(".digest").first().isVisible(), "Keşif Defteri görünür");
+      await page.waitForSelector(".digest #defter-laboratuvar", { state: "attached", timeout: 15000 }); await page.locator(".digest #defter-laboratuvar").scrollIntoViewIfNeeded(); ok(await page.locator(".digest #defter-laboratuvar").isVisible(), "Keşif Defteri görünür");
       assert.deepEqual(sent, [], "ağ isteği yok"); checks++;
       ok(await page.evaluate(() => Object.isFrozen(PsychometricsLab) && !Object.getOwnPropertyDescriptor(window, "PsychometricsLab").writable), "çekirdek salt okunur");
       assert.deepEqual(errors, []); checks++;

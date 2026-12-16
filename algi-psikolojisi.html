@@ -7,6 +7,7 @@
 <meta name="description" content="Kanatları değiştir, iki çizgiyi gözüne eşit gelene kadar ayarla. Kendi ölçümlerinde ilk bakışın, başlangıç noktasının ve tekrarın payını araştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .ap-tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}
@@ -80,8 +81,103 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </head>
 <body class="app-page" data-page="algi-psikolojisi">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Algı Psikolojisi</h1>
-<p class="hint">Kanatlı çizgileri eşit görünene kadar ayarla. Sonra alt çizginin uçlarını değiştirip yeniden dene. Her ayarın ortalamasını ayrı görebilirsin. Çizgi denemeleri bu sayfa açıkken tutulur. Mozaik atölyesindeki yorumunu daha sonra aynı tarayıcıda açabilirsin. Bu alıştırmaların amacı algıyı nasıl ölçebileceğini göstermek.</p>
+<p class="hint">Kanatları değiştir, iki çizgiyi gözüne eşit gelene kadar ayarla. Kendi ölçümlerinde ilk bakışın, başlangıç noktasının ve tekrarın payını araştır.</p>
+</div>
+
+<section class="field-study" id="ayar-izleri" data-after-concepts aria-labelledby="ayar-baslik">
+  <h3 id="ayar-baslik">Altı kez “eşit” dedin. Hep aynı yerde mi?</h3>
+  <p>Üst çizginin boyu %100. Örnekteki altı ayarın her biri, alttaki çizgiyi uzatırken ya da kısaltırken durduğun yeri gösteriyor. Uçtaki iki işareti birbirinden uzaklaştır. Ortalamayı gösteren sarı çizgi nereye kayacak?</p>
+  <svg viewBox="0 0 340 210" role="img" aria-labelledby="ayar-baslik" aria-describedby="ayar-izah">
+    <defs>
+      <linearGradient id="ayar-bant" x2="0" y2="1">
+        <stop stop-color="#293f58"/><stop offset="1" stop-color="#142940"/>
+      </linearGradient>
+    </defs>
+    <rect x="16" y="40" width="308" height="116" rx="10" fill="url(#ayar-bant)"/>
+    <path d="M90 33V164" stroke="#f4faff" stroke-dasharray="4 4" stroke-width="2"/>
+    <text x="90" y="25">Cetvel</text>
+    <path d="M170 33V164" stroke="#ffcf72" stroke-width="2"/>
+    <text x="206" y="25" fill="#ffcf72">Ortalama</text>
+    <g id="ayar-olcek" stroke="#9ab5ce"></g>
+    <g id="ayar-sira" text-anchor="start"></g>
+    <g id="ayar-noktalar"></g>
+    <g font-size="15">
+      <text x="40" y="186">%95</text><text x="90" y="186">%100</text>
+      <text x="170" y="186" fill="#ffcf72">%108</text>
+      <text x="250" y="186">%116</text><text x="300" y="186">%121</text>
+    </g>
+  </svg>
+  <div class="field-row">
+    <label for="ayar-aralik">Uçlar arası fark</label>
+    <input type="range" id="ayar-aralik" min="4" max="24" step="2" value="4">
+  </div>
+  <div class="field-row">
+    <label for="ayar-baslangic">Başlangıç boyu</label>
+    <select id="ayar-baslangic">
+      <option value="tek">Altı ayarı birlikte gör</option>
+      <option value="iki">Kısa ve uzun diye ayır</option>
+    </select>
+  </div>
+  <output id="ayar-yorum" for="ayar-aralik ayar-baslangic" aria-live="polite"></output>
+  <p id="ayar-izah"></p>
+  <p>Şimdi aşağıdaki çizgiyi kendin ayarla. Her “Eşit görünüyor” dediğinde listeye ilk ve son boy eklenir. Kısa ve uzun başlangıçlar sende de farklı sonuçlar veriyor mu?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const range = get("ayar-aralik"), group = get("ayar-baslangic");
+  const x = v => 170 + (v - 108) * 10;
+  function add(parent, type, attributes, text) {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", type);
+    for (const [k, v] of Object.entries(attributes)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    get(parent).append(n);
+    return n;
+  }
+  for (let i = 94; i <= 122; i++) {
+    add("ayar-olcek", "path", {d:"M" + x(i) + " 156v" + ([95, 100, 108, 116, 121].includes(i) ? 10 : 5)});
+  }
+  const dots = Array.from({length:6}, (_, i) => add("ayar-noktalar", "path", {
+    d: "M-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0", stroke:"#0d1d2c", "stroke-width":1.5
+  }));
+  const mean = values => values.reduce((sum,v) => sum + v, 0) / values.length;
+  function update() {
+    const split = group.value === "iki", width = +range.value;
+    const short = [106,108,110].map(v => v - (width - 4) / 2);
+    const long = [106,108,110].map(v => v + (width - 4) / 2);
+    const values = short.concat(long);
+    const list = a => a.map(v => "%" + v).join(", ");
+    range.setAttribute("aria-valuetext", width + " yüzde puanı");
+    get("ayar-sira").replaceChildren();
+    const counts = new Map();
+    dots.forEach((dot,i) => {
+      const v = values[i];
+      const stacked = counts.get(v);
+      const y = split ? (i < 3 ? 80 : 138) : (stacked ? 83 : 100);
+      counts.set(v, true);
+      dot.setAttribute("fill", !split || i < 3 ? "#71efcb" : "#ffab91");
+      dot.setAttribute("transform", "translate(" + x(v) + " " + y + ")");
+      dot.setAttribute("d", split && i >= 3 ? "M0 -9L9 0L0 9L-9 0Z" : "M-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0");
+    });
+    if (split) {
+      add("ayar-sira","text",{x:29,y:61,fill:"#71efcb"},"Kısa");
+      add("ayar-sira","text",{x:29,y:119,fill:"#ffab91"},"Uzun");
+    }
+    const summary = "Ortalama %" + mean(values) + ". En küçük ve en büyük ayar arasında " + width + " puan var. ";
+    get("ayar-yorum").textContent = summary + (split
+      ? width === 4 ? "İki başlangıçta da aynı üç değeri buldun."
+        : "Kısadan başlayınca ortalama %" + mean(short) + ", uzundan başlayınca %" + mean(long) + ". Birlikte bakınca bu fark görünmüyordu."
+      : "Bir ayarı ne kadar azaltsan karşısındaki o kadar artıyor. Başlangıç boyuna göre ayırınca ne bulacaksın?");
+    get("ayar-izah").textContent = split ? "Kısa başlayanlar (daire) " + list(short) + ". Uzun başlayanlar (eşkenar dörtgen) " + list(long) + "."
+      : "Küçükten büyüğe altı ayar " + list(values.sort((a,b)=>a-b)) + ".";
+  }
+  range.addEventListener("input",update);
+  group.addEventListener("change",update);
+  update();
+})();
+</script>
 
 <div class="ap-tabs" role="tablist" aria-label="Algı deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-il" role="tab" aria-controls="panel-il" aria-selected="true" tabindex="0">01 · Yanılsamalar</button>
@@ -143,7 +239,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="ap-note" id="ilHow"></p>
 <p class="ap-note" id="ilMethod">Yöntem, psikofiziğin klasik <strong>ayarlama yöntemidir</strong>: karşılaştırma uyaranını standarda eşit görünene dek değiştirirsin; vardığın değer <strong>öznel eşitlik noktasıdır</strong> (ÖEN). Her deneme rastgele bir başlangıçtan açılır; böylece başlangıca takılıp kalma (çapa) etkisi ortalamada dengelenir. Birkaç deneme yapıp ortalamaya bak.</p>
 </aside></div>
-<div class="ap-bottom"><article><h2>Ölçülen şey göz değil, yargı</h2><p class="ap-note">Yanılsama, uyaranın fiziksel ölçüsüyle algılanan ölçüsünün sistematik olarak ayrışmasıdır. "Sistematik" sözcüğü önemlidir: rastgele yanılgılar denemeler arasında söner, yanılsama ise ortalamada kalır. Ölçerken bu ikisini ayırırız: ortalamanın gerçekten sapması yanılsamayı, denemeler arası saçılma ise ayarın kesinliğini gösterir. Bir pikselin gerçek değerini görmek için çizime dokun: Hermann ızgarasındaki "gri lekeler" ve eşzamanlı karşıtlıktaki iki kare, piksel düzeyinde aynıdır. Gri düzeylerinin ışık miktarına nasıl çevrildiği <a href="renk-teorisi.html">Renk</a> sayfasında ölçülür.</p></article><article><h2>Açıklamalar tartışmalı</h2><p class="ap-note">Etkilerin varlığı sağlamdır; nedenleri değil. Müller-Lyer için R. Gregory, kanatları derinlik ipucu olarak okuyan bir boyut değişmezliği açıklaması önerdi; başkaları bunu yetersiz bulup uç noktaların kanatların ağırlık merkezine doğru kaydığını söyleyen açıklamaları savunur. Yanılsamanın kültürler arasında ne kadar değiştiği de tartışmalıdır. Hermann ızgarası uzun süre retinadaki yanal ketlemeyle açıklandı; dalgalı sokakların lekeleri silmesi bu açıklamayı zorlar ve bazı araştırmacılar görme korteksini işaret eder. Ebbinghaus yanılsamasının elle kavramayı da yanıltıp yanıltmadığı ayrı bir tartışmadır. Bu sayfa bu kuramlar arasında hakemlik yapmaz; ölçmeyi öğretir.</p></article></div>
+<div class="ap-bottom"><article><h2>Eşitlik yargısını nasıl ölçeriz?</h2><p class="ap-note">Yanılsama, uyaranın fiziksel ölçüsüyle algılanan ölçüsünün sistematik olarak ayrışmasıdır. "Sistematik" sözcüğü önemlidir: rastgele yanılgılar denemeler arasında söner, yanılsama ise ortalamada kalır. Ölçerken bu ikisini ayırırız: ortalamanın gerçekten sapması yanılsamayı, denemeler arası saçılma ise ayarın kesinliğini gösterir. Bir pikselin gerçek değerini görmek için çizime dokun: Hermann ızgarasındaki "gri lekeler" ve eşzamanlı karşıtlıktaki iki kare, piksel düzeyinde aynıdır. Gri düzeylerinin ışık miktarına nasıl çevrildiği <a href="renk-teorisi.html">Renk</a> sayfasında ölçülür.</p></article><article><h2>Açıklamalar tartışmalı</h2><p class="ap-note">Etkilerin varlığı sağlamdır; nedenleri değil. Müller-Lyer için R. Gregory, kanatları derinlik ipucu olarak okuyan bir boyut değişmezliği açıklaması önerdi; başkaları bunu yetersiz bulup uç noktaların kanatların ağırlık merkezine doğru kaydığını söyleyen açıklamaları savunur. Yanılsamanın kültürler arasında ne kadar değiştiği de tartışmalıdır. Hermann ızgarası uzun süre retinadaki yanal ketlemeyle açıklandı; dalgalı sokakların lekeleri silmesi bu açıklamayı zorlar ve bazı araştırmacılar görme korteksini işaret eder. Ebbinghaus yanılsamasının elle kavramayı da yanıltıp yanıltmadığı ayrı bir tartışmadır. Bu sayfa bu kuramlar arasında hakemlik yapmaz; ölçmeyi öğretir.</p></article></div>
 </section>
 
 <!-- ═══ 2 · Weber yasası ═══ -->
@@ -319,7 +415,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="ap-sources"><summary>Yöntem, sayı biçimi, gizlilik ve kaynaklar</summary>
+<details class="ap-sources" data-reading-sources><summary>Yöntem, sayı biçimi, gizlilik ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on bin ve üstündeki tam sayılarda binler dar boşlukla ayrılır; eksi işareti "−"dir. Oranlar yüzde işareti önde yazılır (%70,7). Rastgele süreçler (başlangıç değerleri, deneme sırası, gürültü, benzetimler) tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. R tuşu, bir yazı alanında değilken etkin sekmenin ayarlarını varsayılana döndürür; senin yanıtlarını silmez.</p>
 <p><strong>Gizlilik.</strong> Beş deney sekmesindeki yanıtlar, süreler ve ayarlar sayfayı yenilediğinde ya da kapattığında silinir. Mozaik atölyesindeki kaydetme düğmesi izlenimini ve gerekçeni bu tarayıcının yerel deposuna yazar. Deneyler öğrenme amaçlıdır; sonuçlar bir yeteneğin, sağlığın ya da kişiliğin ölçüsü değildir.</p>
 <p>Benzetilmiş gözlemcilerin parametreleri (Weber oranı, Stevens üssü, d′, a, b, gecikme) öğretim değerleridir. Stevens üsleri tablosu aşağıdaki kaynaktan aktarılmıştır. Normal dağılım fonksiyonu tamamlayıcı hata fonksiyonunun seri ve sürekli kesir açılımlarıyla, tersi ikiye bölme yöntemiyle hesaplanır. Tepki süreleri <code>performance.now()</code> ve olay zaman damgasıyla ölçülür; tarayıcılar bu saati güvenlik için 0,1 ms'ye (yalıtılmış sayfalarda 5 µs) kabalaştırır, ekran ve dokunmatik gecikmeleri bunun çok üstündedir.</p>
@@ -599,6 +695,7 @@ function ilNewStart() {
   il.starts[il.kind]++;
   const seed = il.starts[il.kind] + { ml: 0, eb: 1000, cafe: 2000, sc: 3000 }[il.kind];
   $('adj').value = String(K.startValue(il.kind, seed));
+  il.initial = adjVal();
   il.jitter = (K.rng(seed * 17 + 1)() * 2 - 1);
   il.reveal = false; $('ilReveal').setAttribute('aria-pressed', 'false');
 }
@@ -677,20 +774,31 @@ function hgStatus() {
 }
 function ilLogDraw() {
   const k = il.kind, ol = $('ilLog'), log = il.log[k];
-  const html = log.map((x) => k === 'hg' ? `<li>${x.cond}: ${x.yes ? 'leke var' : 'leke yok'}</li>` : `<li>${adjText(k, x.v)} — ${ilEffect(k, x.v)} <span style="color:var(--text-muted)">(${x.params})</span></li>`).join('');
+  const html = log.map((x) => {
+    if (k === 'hg') return `<li>${x.cond}: ${x.yes ? 'leke var' : 'leke yok'}</li>`;
+    const start = k === 'ml' ? adjText(k, x.start) + ' → ' : '';
+    return `<li>${start}${adjText(k, x.v)} — ${ilEffect(k, x.v)} <span style="color:var(--text-muted)">(${x.params})</span></li>`;
+  }).join('');
   if (ol.innerHTML !== html) ol.innerHTML = html;
   $('ilLogEmpty').hidden = log.length > 0;
   const groups = $('mlGroups');
   groups.hidden = k !== 'ml' || !log.length;
   if (groups.hidden) return;
   const bySetting = new Map();
-  for (const {params, v} of log) {
-    if (!bySetting.has(params)) bySetting.set(params, []);
-    bySetting.get(params).push(v);
+  for (const {params, v, start} of log) {
+    if (!bySetting.has(params)) bySetting.set(params, { all: [], short: [], long: [] });
+    const sample = bySetting.get(params);
+    sample.all.push(v);
+    (start < 100 ? sample.short : sample.long).push(v);
   }
-  const items = Array.from(bySetting, ([params, values]) => {
+  const summary = values => values.length
+    ? values.length + ' deneme · ortalama ' + adjText(k, K.summarize(values, 100).mean)
+    : 'henüz deneme yok';
+  const items = Array.from(bySetting, ([params, {all, short, long}]) => {
     const li = document.createElement('li');
-    li.textContent = params + ' · ' + values.length + ' deneme · ortalama ' + adjText(k, K.summarize(values, 100).mean);
+    li.textContent = params + ' · ' + summary(all);
+    li.append(document.createElement('br'), 'Kısa başlangıç · ' + summary(short),
+      document.createElement('br'), 'Uzun başlangıç · ' + summary(long));
     return li;
   });
   groups.replaceChildren(...items);
@@ -769,7 +877,7 @@ function drawHG(s) {
 }
 function ilRecord() {
   const k = il.kind; if (k === 'hg') return;
-  il.log[k].push({ v: adjVal(), params: ilParams(k) });
+  il.log[k].push({ v: adjVal(), start: il.initial, params: ilParams(k) });
   ilNewStart(); ilUpdate();
 }
 function hgMark(yes) { il.log.hg.push({ yes, style: hgCond(), cond: hgCond() + ', kare ' + $('hgSq').value + ', sokak ' + $('hgSt').value }); ilUpdate(); }

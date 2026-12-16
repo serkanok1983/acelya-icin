@@ -136,7 +136,7 @@ if (process.argv.includes("--browser")) {
       const sent = []; page.on("request", (r) => { if (["fetch", "xhr", "ping", "websocket", "eventsource"].includes(r.resourceType())) sent.push(r.resourceType() + " " + r.url()); });
       await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
       await page.clock.runFor(500);
-      await page.waitForSelector(".digest", { timeout: 8000 }); ok(await page.locator(".digest").first().isVisible(), `${width}px defter görünür`); ok((await page.locator(".digest").first().textContent()).includes("Görmeden bilmek mi, ölçüt mü?"), "defter içeriği");
+      await page.waitForSelector(".digest #defter-laboratuvar", { timeout: 8000 }); ok(await page.locator(".digest #defter-laboratuvar").isVisible(), `${width}px defter görünür`); ok((await page.locator(".digest #defter-laboratuvar").textContent()).includes("Görmeden bilmek mi, ölçüt mü?"), "defter içeriği");
       const read = (id) => page.locator("#" + id).textContent();
       const has = async (id, s) => { const v = await read(id); assert(v.includes(s), `${width}px ${id}: "${v}" içinde "${s}" yok`); checks++; };
       const range = (id, v) => page.locator("#" + id).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }, String(v));

@@ -116,6 +116,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 7. tur · Psikanaliz, algı ve psikolojik ölçüm
 
+**Tamamlandı · 16 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#psikanaliz-algı-ve-psikolojik-ölçüm-turu) ile birlikte ilk 92 ders hazır. Kalan 34 turda 408 ders var.
+
 1. [İlişkisel Psikanaliz ve Zihinselleştirme](https://serkanok1983.github.io/acelya-icin/iliskisel-psikanaliz-ve-zihinsellestirme.html)
 2. [Sistemik Psikoloji ve Aile Yaklaşımları](https://serkanok1983.github.io/acelya-icin/sistemik-psikoloji-ve-aile-yaklasimlari.html)
 3. [Freud ve Klasik Psikanaliz](https://serkanok1983.github.io/acelya-icin/freud-ve-klasik-psikanaliz.html)

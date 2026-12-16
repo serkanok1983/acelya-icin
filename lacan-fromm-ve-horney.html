@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Lacan, Fromm ve Horney</title>
-  <meta name="description" content="Bir kulüpte resmî üyelik, arkadaşların kabulü ve bağımsız karar arasındaki gerilimi üç farklı psikanaliz sonrası mercekle oku.">
+  <meta name="description" content="Mina’nın önerisini arkadaşı destekliyor. Kulüp kutuyu neden kapalı tutuyor? Bir unvanı, bir kuralı ve bir arkadaşın yanıtını ayrı ayrı değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
@@ -16,8 +16,82 @@
   <main class="app-content lesson psychology">
     <header class="lesson-intro">
       <h1>Lacan, Fromm ve Horney</h1>
-      <p>Bir kulüpte resmî üyelik, arkadaşların kabulü ve bağımsız karar arasındaki gerilimi üç farklı psikanaliz sonrası mercekle oku.</p>
+      <p>Mina’nın önerisini arkadaşı destekliyor. Kulüp kutuyu neden kapalı tutuyor? Bir unvanı, bir kuralı ve bir arkadaşın yanıtını ayrı ayrı değiştir.</p>
     </header>
+    <section class="field-study" id="soz-hakki" data-after-concepts aria-labelledby="soz-baslik">
+      <h3 id="soz-baslik">İki kapı aynı anda mı açılır?</h3>
+      <p>Mina bir film gecesi öneriyor. Kartını değiştirmeden önce arkadaşının yanıtını, sonra toplantı kuralını değiştir. Hangi değişiklik fişi kutuya ulaştırıyor?</p>
+      <svg viewBox="0 0 340 226" aria-hidden="true">
+        <defs>
+          <linearGradient id="soz-kart" x2="1" y2="1">
+            <stop stop-color="#fff4db"/><stop offset="1" stop-color="#e7b986"/>
+          </linearGradient>
+          <pattern id="soz-salon" width="15" height="15" patternUnits="userSpaceOnUse">
+            <path d="M0 15L15 0" stroke="#2b415c" stroke-width="1.5"/>
+          </pattern>
+        </defs>
+        <path d="M0 0H340V226H0Z" fill="url(#soz-salon)"/>
+        <path fill="#233950" d="M0 103H340V226H0Z"/>
+        <path fill="#354d6b" d="M0 110H340V128H0Z"/>
+        <rect x="13" y="45" width="94" height="151" rx="9" fill="url(#soz-kart)"/>
+        <path fill="#a97e69" d="M52 54h16v6H52Z"/>
+        <path fill="none" stroke="#61cbba" stroke-width="6" d="M34 0L60 55L86 0"/>
+        <circle cx="60" cy="104" r="33" fill="#d99173"/>
+        <path fill="#4f3947" d="M37 117Q33 79 60 81Q84 81 82 117Z"/>
+        <path fill="#327071" d="M36 126Q60 101 84 126Q60 149 36 126Z"/>
+        <path fill="#fac794" d="M46 98Q64 97 66 89L74 98Q72 117 60 119Q46 114 46 98Z"/>
+        <path d="M52 103h3M65 103h3" stroke="#59394b" stroke-width="3"/>
+        <text x="60" y="155" fill="#483041">Mina</text>
+        <rect x="17" y="162" width="86" height="29" rx="5" fill="#193c47"/>
+        <text id="soz-unvan" x="60" y="182" fill="#9ef6df"/>
+        <path id="soz-balon" d="M125 16H319Q328 16 328 25V66Q328 75 319 75H305L310 89L288 75H125Q116 75 116 66V25Q116 16 125 16Z"/>
+        <text x="222" y="40" fill="#1c3043">Duru</text>
+        <text id="soz-yanit" x="222" y="62" fill="#1c3043"/>
+        <path fill="#213147" d="M240 124H324V191H240Z"/>
+        <path d="M240 124V191H324V124" fill="none" stroke="#ffcf84" stroke-width="3"/>
+        <path d="M240 124H252M312 124H324" stroke="#ffcf84" stroke-width="5"/>
+        <path id="soz-yol" stroke="#ffe2a3" fill="none" stroke-width="2" stroke-dasharray="4 4"/>
+        <path id="soz-kapi" stroke-width="6" stroke-linecap="round"/>
+        <g id="soz-fis">
+          <path fill="#fcf4d9" d="M-25-17H25V17H-25z"/>
+          <path fill="none" stroke="#32425e" stroke-width="2" d="M-21-10H20M-21 0H8M-21 10H16"/>
+          <path fill="#b54537" d="M12-4L21 0L12 4Z"/>
+        </g>
+        <text x="169" y="215" id="soz-kim"/>
+        <text x="281" y="215">Kutu</text>
+      </svg>
+      <label><input type="checkbox" id="soz-destek"> Duru öneriyi desteklesin</label>
+      <label><input type="checkbox" id="soz-izin"> Ziyaretçiler de öneri verebilsin</label>
+      <label><input type="checkbox" id="soz-uye"> Mina’ya üye kartı ver</label>
+      <output id="soz-durum" for="soz-destek soz-izin soz-uye" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function meeting() {
+          const member = get("soz-uye").checked;
+          const open = get("soz-izin").checked;
+          const yes = get("soz-destek").checked;
+          const pass = open || member;
+          get("soz-unvan").textContent = member ? "Üye" : "Ziyaretçi";
+          get("soz-kim").textContent = open ? "Herkes" : "Yalnız üyeler";
+          get("soz-yanit").textContent = yes ? "“Ben de varım.”" : "“Başka bir şey yapalım.”";
+          get("soz-balon").setAttribute("fill", yes ? "#9df2d7" : "#ffc9b3");
+          get("soz-yol").setAttribute("d", pass ? "M107 145Q282 58 282 153" : "M107 145L170 128");
+          get("soz-kapi").setAttribute("d", pass ? "M215 178L231 163" : "M215 178V100");
+          get("soz-kapi").setAttribute("stroke", pass ? "#8ae0bf" : "#ff9889");
+          get("soz-fis").setAttribute("transform", pass ? "translate(282 157)" : "translate(166 128) rotate(-14)");
+          const reason = open ? "Kural herkese açık. Mina hangi kartı taşırsa taşısın fişi kutuda."
+            : member ? "Yalnız üyeler öneri verebiliyor. Mina’nın üye kartı fişini kutuya ulaştırdı."
+              : "Yalnız üyeler öneri verebiliyor. Ziyaretçi kartıyla Mina’nın fişi dışarıda kaldı.";
+          get("soz-durum").textContent = reason + (yes ? " Duru öneriyi destekliyor." : " Duru başka bir etkinlik istiyor.") +
+            (pass && !yes ? " Öneri sunma hakkı, bir arkadaşın desteğini garanti eder mi?"
+              : !pass && yes ? " Arkadaşının desteği Mina’ya yetki vermeye yetmedi." : " Duru’nun bu sözü Mina’nın kendini nasıl hissettiğini anlatır mı?");
+        }
+        get("soz-hakki").addEventListener("change", meeting);
+        meeting();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#karsilastirma">Kulüp toplantısının üç okuması</a>
       <a href="#sinama">Kendini sına</a>
@@ -25,7 +99,7 @@
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
       <h2 id="karsilastirma-title">Kulüp toplantısının üç okuması</h2>
-      <p>Mina kulübün yeni üyesi. Üyelik kartı, karar alma düzeni ve arkadaşlarına yaklaşımı farklı okumalara elveriyor.</p>
+      <p>Toplantıdan sonra Mina “İlk kez fikrimi yazdım. Adımın okunmasını bekledim” diyor. Bu iki cümleyi üç düşünürün sorularıyla oku. Her seferinde başka hangi kayda bakardın?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div><label for="karsilastirma-lens">Kuramsal mercek</label><select name="lens" id="karsilastirma-lens"><option value="lacan">Lacan</option><option value="fromm">Fromm</option><option value="horney">Horney</option></select></div>
@@ -37,51 +111,28 @@
             <div><dt>Bakılacak ayrıntı</dt><dd data-result>—</dd></div>
             <div><dt>Açıklamanın sınırı</dt><dd data-result>—</dd></div>
           </dl>
-
-
         </div>
       </div>
       <p class="lesson-limit">Sahne kurgusaldır. Bu mercekler, okurun veya anlatılan kişinin ruh sağlığını sınıflandırmaz.</p>
     </section>
 
-    <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Lacan’da imge ve dil</h3>
-      <p>Jacques Lacan’ın 1949 ayna evresi metni, özdeşleşmenin birlikli beden imgesiyle ilişkisini tartışır. 1953 konuşma ve dil metni, öznenin dil içindeki konumunu öne çıkarır. İmgesel özdeşleşmeye, simgesel dil ve toplumsal konumlara, Gerçek ise simgeleştirmeye direnen yana işaret eder. Bu ayrımlar Lacan’ın eserlerinde zamanla farklı ağırlıklar kazanır.</p>
-      <h3>Fromm ve Horney’de toplumsal ilişkiler</h3>
-      <p>Erich Fromm, Özgürlükten Kaçış’ta ekonomik ve kültürel koşulların paylaşılan karakter yönelimleriyle ilişkisini tartıştı. Karen Horney, 1940’lardaki çalışmalarında kültür ve ilişkilere yöneldi. İnsanlara yönelme, karşı durma ve onlardan uzaklaşma, ilişkide yaşanan gerilimleri ele almak için önerdiği tarihsel yönelimlerdir.</p>
-      <h3>İmgesel, simgesel, Gerçek</h3>
-      <p>Bir kişinin aynada veya başkasının bakışında kendini tanıması imgesel sorular uyandırır. Unvanın kişiye konuşma hakkı vermesi simgesel bir ilişkiyi düşündürür. Gerçek kavramı ise anlatı ve anlamlandırmanın sınırlarına yönelir.</p>
-      <h3>Toplumsal karakter</h3>
-      <p>Fromm’un yaklaşımı, kişilerin aynı kurumsal düzen içinde hangi tutumları geliştirmeye yönlendirildiğini sorar. Bir grubun ödülleri, çalışma biçimi ve rol beklentileri karşılaştırılabilir. Üyelerin tekil öyküleri de ayrıca kaydedilebilir.</p>
-      <h3>İlişki yönelimleri</h3>
-      <p>Horney’nin üç yöneliminde yakınlık aramak, üstünlük kurmak ve mesafe koymak ayrı ilişki tepkileri olarak tartışılır. Bir kimsenin tek tepkisinden kalıcı bir yönelim çıkarmak zayıf bir yorum olur.</p>
-    </section>
-
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question">
-        <summary>Unvanların konuşma hakkı vermesi Lacan’da hangi düzleme yakındır?</summary>
-        <p>Simgesel düzen, konuşanın dil ve toplum içinde aldığı konumları ilgilendirir.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>Ödül düzeninin ortak tutumlarla ilişkisi hangi düşünürün sorusuna yakındır?</summary>
-        <p>Fromm toplumsal koşullarla paylaşılan karakter yönelimlerini ilişkilendirdi.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>Yakınlaşma, karşı durma ve uzaklaşma hangi kapsamda kullanılır?</summary>
-        <p>Yönelimler, ilişkide güvensizlik ve çatışmayı ele alan tarihsel kavramlardır.</p>
-      </details>
+      <details class="lesson-question"><summary>Bir üyelik kartı iki kulüpte aynı hakkı verir mi?</summary><p>İki kulübün yönergesinde hangi önerilerin kimlerden alındığını karşılaştır.</p></details>
+      <details class="lesson-question"><summary>Bütün etkinliklerde aynı kişi konuşuyorsa öneri sayısı bize neyi söylemez?</summary><p>Sözün üyeler arasında nasıl paylaşıldığını öğrenmek için öneri başına kimlerin katkı sunduğunu da kaydet.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="sosyal-psikoloji.html">Grup ve kurum etkisini deney ve gözlemle karşılaştır</a></li>
         <li><a href="freud-ve-klasik-psikanaliz.html">Klasik psikanalizin yorum yönteminin tarihine bak</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
+        <li><a href="https://fromm-online.org/wp-content/uploads/glossar/048-278.pdf">Erich Fromm sözlüğü · Toplumsal karakter</a></li>
         <li><a href="https://plato.stanford.edu/archives/spr2018/entries/lacan/">Stanford Encyclopedia of Philosophy, Jacques Lacan</a></li>
         <li><a href="https://faculty.las.illinois.edu/rrushing/581b/ewExternalFiles/Lacan%2C%20Mirror%20Stage.pdf">Jacques Lacan, Écrits: A Selection</a></li>
         <li><a href="https://fromm-online.org/en/life/important-dates/">International Erich Fromm Society, Biyografik kronoloji</a></li>

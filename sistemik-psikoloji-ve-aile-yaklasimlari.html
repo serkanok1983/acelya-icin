@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sistemik Psikoloji ve Aile Yaklaşımları</title>
-  <meta name="description" content="İkinci mesaj bir hatırlatma mı, yanıt mı? Aynı zaman aralığını koruyup zarfın yönünü değiştirdiğinde yorumu yeniden kur.">
+  <meta name="description" content="İki zarf, on dakika ve yaklaşan bir toplantı. Önce ikinci mesajın yönünü izle, sonra üç kardeşin yazışmalarında bir aracının izini sür.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,17 +17,93 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Sistemik Psikoloji ve Aile Yaklaşımları</h1>
-      <p>İkinci mesaj bir hatırlatma mı, yanıt mı? Aynı zaman aralığını koruyup zarfın yönünü değiştirdiğinde yorumu yeniden kur.</p>
+      <p>İki zarf, on dakika ve yaklaşan bir toplantı. Önce ikinci mesajın yönünü izle, sonra üç kardeşin yazışmalarında bir aracının izini sür.</p>
     </header>
+    <section class="field-study" id="mesajin-yolu" data-after-concepts aria-labelledby="yol-baslik">
+      <h3 id="yol-baslik">Can araya ne zaman giriyor?</h3>
+      <p>Üç kardeş bir aile toplantısı düzenliyor. Deniz saati soruyor. Ece yanıtını doğrudan mı iletiyor, Can’a mı söylüyor? İlk hafta toplantı saati konusunda anlaşamamışlar. Başka bir haftayı seç, sonra toplantı görevlerini aç.</p>
+      <svg viewBox="0 0 336 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="yol-zemin" x2="1" y2="1">
+            <stop stop-color="#163c4b"/><stop offset="1" stop-color="#17203c"/>
+          </linearGradient>
+          <g id="yol-jeton">
+            <circle r="25" fill="#16334a" stroke="currentColor" stroke-width="2"/>
+            <circle cy="-6" r="8" fill="currentColor"/>
+            <path d="M-15 13Q-10-1 0 2Q10-1 15 13Q0 26-15 13Z" fill="currentColor"/>
+          </g>
+          <g id="yol-zarf">
+            <rect x="-14" y="-10" width="28" height="20" rx="3" fill="currentColor"/>
+            <path d="M-13-8L0 2L13-8M-13 8L-5-1M13 8L5-1" fill="none" stroke="#123347" stroke-width="1.8"/>
+          </g>
+        </defs>
+        <rect width="336" height="230" fill="url(#yol-zemin)"/>
+        <path d="M47 161L168 58L289 161Z" stroke="#607d92" stroke-dasharray="3 4" fill="#173849" stroke-width="2"/>
+        <text x="168" y="22" id="yol-can-rol">Can</text>
+        <use href="#yol-jeton" x="168" y="57" color="#ffd78b"/>
+        <use href="#yol-jeton" x="47" y="161" color="#74e6cb"/>
+        <use href="#yol-jeton" x="289" y="161" color="#ffbbaa"/>
+        <text x="47" y="215">Deniz</text>
+        <text x="289" y="215">Ece</text>
+        <path d="M77 172Q168 214 258 172l-14-2m14 2-7 12" stroke="#74e6cb" stroke-width="3" fill="none"/>
+        <use href="#yol-zarf" x="168" y="193" color="#74e6cb"/>
+        <text x="168" y="221">1 · Saat kaçta?</text>
+        <g id="yol-araci">
+          <path d="M267 142L191 77l4 13m-4-13 14 2" fill="none" stroke="#ffbbaa" stroke-width="3"/>
+          <path d="M145 77L69 142l4-13m-4 13 14-2" fill="none" stroke="#ffd78b" stroke-width="3"/>
+          <use href="#yol-zarf" x="228" y="109" color="#ffbbaa"/>
+          <use href="#yol-zarf" x="108" y="109" color="#ffd78b"/>
+          <text x="264" y="86" fill="#ffbbaa">2 · 18.00</text>
+          <text x="72" y="86" fill="#ffd78b">3 · 18.00</text>
+        </g>
+        <g id="yol-duz" display="none">
+          <path d="M259 148Q168 108 77 148l14 2m-14-2 8-12" fill="none" stroke="#ffbbaa" stroke-width="3"/>
+          <use href="#yol-zarf" x="168" y="128" color="#ffbbaa"/>
+          <text x="168" y="106" fill="#ffbbaa">2 · 18.00</text>
+        </g>
+      </svg>
+      <div class="field-row">
+        <label for="yol-hafta">Yazışmalar</label>
+        <select id="yol-hafta">
+          <option value="bir">1. hafta · Anlaşmazlık var</option>
+          <option value="iki">2. hafta · Herkes hemfikir</option>
+          <option value="uc">3. hafta · Anlaşmazlık var</option>
+        </select>
+      </div>
+      <label><input id="yol-gorev" type="checkbox"> Görev çizelgesini aç</label>
+      <output id="yol-yorum" for="yol-hafta yol-gorev" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById("yol-" + id);
+        function messages() {
+          const week = get("hafta").value;
+          const direct = week === "iki";
+          const reveal = get("gorev").checked;
+          get("araci").setAttribute("display", direct ? "none" : "inline");
+          get("duz").setAttribute("display", direct ? "inline" : "none");
+          get("can-rol").textContent = !reveal ? "Can" : direct ? "Can · görevli değil" : "Can · duyuru görevlisi";
+          const path = direct ? "Ece, 18.00 yanıtını doğrudan Deniz’e iletti." : "Ece, 18.00 yanıtını Can’a yazdı. Can da Deniz’e iletti.";
+          const inference = direct ? "İlk haftayla karşılaştır. Saat aynı. Anlaşmazlığa ek olarak ne değişmiş olabilir?"
+            : week === "bir" ? "Can’ın araya girmesinde anlaşmazlık etkili olmuş olabilir mi? İkinci haftada yanıtı izle."
+            : "İlk haftadaki yol tekrarlandı. İki haftada da anlaşmazlık var. Çizelge hangi başka açıklamayı sunabilir?";
+          const role = direct ? "Bu hafta Can görevli değildi. Anlaşmazlık da yoktu. Can’ın görevli olduğu sakin bir haftayı bulursan neyi sınayabilirsin?"
+            : "Can bu hafta duyuru görevlisiydi. Hem ilk hem üçüncü haftada bu görevi üstlendi. Anlaşmazlığın etkisini ayırmak için Can’ın görevli olmadığı bir anlaşmazlığı incele.";
+          get("yorum").textContent = path + " " + (reveal ? role : inference);
+        }
+        document.getElementById("mesajin-yolu").addEventListener("change", messages);
+        messages();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Yaklaşım atölyesi</a>
-      <a href="#baglam">Kavramlar ve bağlam</a>
+      <a href="#atolye">Dört açıdan aile toplantısı</a>
+      <a href="#baglam">Kaydı nereden başlatırsın?</a>
       <a href="#sinama">Kendini sına</a>
       <a href="psikoloji-ekolleri-dizini.html">Psikoloji Ekolleri Dizini</a>
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
-      <h2 id="atolye-baslik">Yaklaşım atölyesi</h2>
-      <p>Kurmaca bir evdeki toplantı gecikmesini izle. Dört yaklaşımın sıraya, üçüncü kişiye, sınır ve sözlerin farklı katmanlarına ayırdığı dikkati karşılaştır.</p>
+      <h2 id="atolye-baslik">Dört açıdan aile toplantısı</h2>
+      <p>Kardeşler arasındaki yazışmalardan bir kesit seç. Önce kimin kime ne söylediğini bul. Sonra hangi yeni kaydın yorumunu değiştirebileceğini düşün.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -43,42 +119,39 @@
         </form>
         <div class="lesson-output">
           <figure class="reading-sample">
-            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite"><mark>Hatırlatma → yanıt gecikmesi → yeni hatırlatma</mark>. Toplantı saati yaklaşıyor.</blockquote>
+            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Deniz 17.42’de yazdı. Ece’den yanıt gelmedi. <mark>17.52’de Deniz yeniden yazdı.</mark></blockquote>
 
-            <figcaption>Bu ders için hazırlanmış kurmaca örnek veya temsili düzenek</figcaption>
+            <figcaption>Bu ders için yazılmış kurmaca bir konuşma.</figcaption>
           </figure>
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Açıklama</dt><dd data-result>İletişim yaklaşımı bir eylemin sonraki mesaja nasıl koşul sağladığını inceler. Artan hatırlatma ile uzayan gecikme birlikte yinelenen bir döngü oluşturabilir.</dd></div>
-            <div><dt>Hangi gözlem ayırt eder?</dt><dd data-result>Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir.</dd></div>
-            <div><dt>Yorumun sınırı</dt><dd data-result>Bateson ve çalışma arkadaşlarının tarihsel çifte açmaz hipotezi burada neden veya tanı olarak kullanılmaz. İletişim biçimi bir hastalığın kökenini tek başına açıklamaz.</dd></div>
+            <div><dt>Açıklama</dt><dd data-result>Bateson’ın iletişim çalışmalarından yola çıkarak yanıtsızlığın bir sonraki hatırlatmadaki rolünü sorabilirsin.</dd></div>
+            <div><dt>Hangi gözlem fikrini değiştirir?</dt><dd data-result>Ece’nin ilk beş dakikada yanıt verdiği başka bir gün bul. İkinci hatırlatma yine on dakika sonra geldi mi?</dd></div>
+            <div><dt>Yorumun sınırı</dt><dd data-result>Toplantı yaklaştıkça hatırlatmalar otomatik olarak da gidebilir. Saatler bize hangi etkenin belirleyici olduğunu söylemez.</dd></div>
           </dl>
         </div>
       </div>
-      <p class="lesson-limit">Örnekler kuram karşılaştırması içindir. Kişisel destek için bir sağlık profesyoneline başvurulabilir.</p>
+      <p class="lesson-limit">Kurmaca bir ailenin iletişim düzenini inceliyoruz. Tek bir yazışmadan ailenin sağlığı veya kişilerin sorumluluğu hakkında hüküm veremeyiz.</p>
     </section>
     <section class="lesson-explanation" id="baglam">
-      <h2>Kavramlar ve bağlam</h2>
-      <h3>Döngü ve başlangıç seçimi</h3>
-      <p>Sistemik düşünce sıralı olayları birbirinin koşulu yapan bağlantılarla ilgilenir. Hatırlatma ikinci davranışı, ikinci davranış da yeni hatırlatmayı etkileyebilir. Başlangıç noktasını yalnız bir kişide seçmek, önce ve sonra ortaya çıkan geri beslemeyi görmemizi zorlaştırır.</p>
-      <h3>İletişim, üçgen ve yapı</h3>
-      <p>Bateson ve çalışma arkadaşları iletişimin ilişkisel katmanlarını, Bowen kuşaklar ve üçgenler boyunca iletilen örüntüleri, Minuchin ise alt sistemler ve sınırları inceledi. Satir iletişim, yaşantı ve tutumlara önem verdi. Bir konuşmayı her kuramda aynı isimle açıklamak için yeterli ortaklık yoktur.</p>
-      <h3>Gözlem ile yorum arasındaki mesafe</h3>
-      <p>Önce duyulan sözü ve görülen eylemleri zaman sırasıyla kaydet. Sonra her açıklamanın hangi olayı kapsadığını ve hangi gözlemle zorlanacağını yaz. Kuram örüntüyü tartışmak için kullanılabilir. Bir sağlık sonucu, aile normu veya klinik etki hakkında ayrı kanıt gerekir.</p>
-
+      <h2>Kaydı nereden başlatırsın?</h2>
+      <p>İlk satıra “Deniz yine yazdı” dersen ısrarı öne çıkarmış olursun. Bir satır yukarıda Ece’nin “Ben bazen unutuyorum, çıkmadan bir kez daha yaz” dediğini görsen ne değişir?</p>
+      <h3>Tarihsel bir sınır</h3>
+      <p>Bateson ve arkadaşlarının 1956’da tartıştığı çifte açmaz varsayımı, birbiriyle çelişen iletiler ve bu çelişkiyi konuşmanın önündeki engellerle ilgiliydi. Bu yazışmalardan bir hastalığın nedenini çıkaramayız.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Geri besleme iddiası hangi gözleme dayanabilir?</summary><p>Bir sonucu sonraki olayın koşulu olarak gözlemek bir döngü hipotezi açar.</p></details>
-      <details class="lesson-question"><summary>Minuchin’in yapısal yaklaşımı takvimden ne sorar?</summary><p>Takvimde yazma ve onay hakkı, karar sınırlarını gözlemlemeye yarar.</p></details>
-      <details class="lesson-question"><summary>Aynı örüntü iki sefer çıkınca hangi çıkarım hâlâ araştırma ister?</summary><p>Klinik etki karşılaştırması, örüntüye örnek vermekten ayrı araştırma tasarımı gerektirir.</p></details>
+      <details class="lesson-question"><summary>On dakika ile sekiz dakika neyi ölçtü?</summary><p>17.42’den 17.52’ye on dakika geçti. İkinci mesajdan sonra toplantıya sekiz dakika kaldı.</p></details>
+      <details class="lesson-question"><summary>Can’ın aracı olmasını kim istemiş olabilir?</summary><p>Bunu öğrenmek için ilk sorudan önceki görev paylaşımına ve kardeşlerin ne söylediğine bakarım.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="iliskisel-psikanaliz-ve-zihinsellestirme.html">İki kişinin açıklamasını ilişki ve zihinsel durum düzeyinde yeniden incele.</a></li>
         <li><a href="psikopatoloji-ve-psikoterapi-ekolleri.html">Bir yaklaşımın sonuçlarını sınamak için hangi karşılaştırmalar gerektiğini araştır.</a></li>
         <li><a href="psikoloji-ekolleri-dizini.html">Psikoloji Ekolleri Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://doi.org/10.1002/bs.3830010402">Bateson, Jackson, Haley ve Weakland, Toward a Theory of Schizophrenia</a> · 1956 tarihli iletişim hipotezi, tarihsel bağlamda.</li>
@@ -91,28 +164,28 @@
   <script type="application/json" id="reading-options">
     {
       "bateson": [
-        "⟦Hatırlatma → yanıt gecikmesi → yeni hatırlatma⟧. Toplantı saati yaklaşıyor.",
-        "İletişim yaklaşımı bir eylemin sonraki mesaja nasıl koşul sağladığını inceler. Artan hatırlatma ile uzayan gecikme birlikte yinelenen bir döngü oluşturabilir.",
-        "Sekansı zaman çizelgesine yaz. Hatırlatma yükseldiği halde yanıtın hızlandığı bir gün veya hatırlatmanın sürmediği bir gecikme, önerilen döngünün sınırlarını gösterir.",
-        "Bateson ve çalışma arkadaşlarının tarihsel çifte açmaz hipotezi burada neden veya tanı olarak kullanılmaz. İletişim biçimi bir hastalığın kökenini tek başına açıklamaz."
+        "Deniz 17.42’de yazdı. Ece’den yanıt gelmedi. ⟦17.52’de Deniz yeniden yazdı.⟧",
+        "Bateson’ın iletişim çalışmalarından yola çıkarak yanıtsızlığın bir sonraki hatırlatmadaki rolünü sorabilirsin.",
+        "Ece’nin ilk beş dakikada yanıt verdiği başka bir gün bul. İkinci hatırlatma yine on dakika sonra geldi mi?",
+        "Toplantı yaklaştıkça hatırlatmalar otomatik olarak da gidebilir. Saatler bize hangi etkenin belirleyici olduğunu söylemez."
       ],
       "bowen": [
-        "İki kişinin konuşması durdu. ⟦İkisi de üçüncü kişiye ayrı ayrı mesaj attı⟧.",
-        "Bowen’ın yaklaşımında üçgen iki kişinin ilişkisine üçüncü bir kişinin nasıl katıldığını sorar. Farklılaşma ise bağ sürerken kişinin kendi duruşunu korumasını inceleyen kuramsal bir kavramdır.",
-        "İlk iki kişinin birbirine ve üçüncü kişiye yazdığı mesajların ne zaman geldiğini karşılaştır. Üçüncü kişinin devreye girmediği bir olay benzer bir gecikme yaratıyor mu?",
-        "Üç kişilik her konuşma aynı tür üçgeni oluşturmaz. Kuramsal bir desen için sıralama ve ilişki bağlamı gösterilmelidir."
+        "Deniz ile Ece gün konusunda anlaşamadı. ⟦İkisi de Can’a yazdı.⟧ Can “İkinizi de dinlerim ama ben pazar günü yokum” dedi.",
+        "Bowen’ın üçgen kavramıyla kardeşler arasındaki gerilimin Can’ın katılmasıyla nasıl dağıldığını sor. Can’ın kendi görüşünü de duyabiliyoruz.",
+        "Can konuşmaya katılınca Deniz ile Ece doğrudan yazışmayı sürdürdü mü? Can’ın görevi başka bir hafta değiştiğinde yine ona yazdılar mı?",
+        "Üç kişiye ait kayıtlar tek başına gerilimin üç ilişki arasında yer değiştirdiğini göstermez."
       ],
       "minuchin": [
-        "Toplantı saatini kimse oylamadı. ⟦Takvime sadece bir kişi yazabiliyordu⟧.",
-        "Yapısal yaklaşımın alt sistem, sınır ve yetki kavramları, hangi kararların kimler arasında ve hangi kuralla alındığını incelemeye yarar.",
-        "Takvime yazma hakkı, toplantıda söz alma ve saat değişikliğini onaylama ayrı gözlemlerdir. İzinler ve fiilen yapılanları bir sonraki toplantıda karşılaştır.",
-        "Her aile aynı karar biçimini gerektirmez. Bir düzen kültür, koşul ve değişen işlevleri içinde değerlendirilir."
+        "Saati üç kardeş birlikte seçti. ⟦Yalnız Ece’nin takvime yazma izni vardı.⟧",
+        "Minuchin’in sınır kavramıyla, takvimi düzenlemeye ve karar almaya kimlerin katıldığını ayrı ayrı inceleyebilirsin.",
+        "Saat değişikliğini kimin önerdiğini, kimin onayladığını ve kimin takvime kaydettiğini karşılaştır.",
+        "Teknik izinler ortak karar alınmasına engel olmayabilir. Bir sonraki değişiklikte de söz hakkının nasıl dağıldığına bak."
       ],
       "satir": [
-        "‘Benim için fark etmez,’ dedi biri. ⟦Takvim değiştiğinde ilk konuşmayı kendisi açtı⟧.",
-        "Satir’in yaklaşımı söylenen mesaj, duygusal ifade ve etkileşimdeki tutum arasındaki ilişkiyi inceler. Kuram bu katmanların nasıl uyumlu veya ayrışmış olduğunu düşünmeye çağırır.",
-        "Söz değişmese de eylem işi sürdürüyorsa iki düzlemi ayrı kaydet. Sonraki açıklama, yeni bilgi geldiği için kararın değişip değişmediğini gösterebilir.",
-        "Bir eylemi tek mesajla karşılaştırmak niyeti kesinleştirmez. Görev, zaman ve yeni koşullar başka açıklamalar sağlayabilir."
+        "Ece “Her saat uyar” derken ⟦üst üste üç kez saate baktı.⟧",
+        "Satir’in yaklaşımıyla aynı andaki söz, ses tonu ve hareketler arasındaki ilişkiyi araştır.",
+        "O sırada bir otobüs beklediğini öğrensen saatine bakmasına verdiğin anlam nasıl değişirdi?",
+        "Sık sık saate bakmak, tek başına toplantı saatine itiraz ettiği anlamına gelmez."
       ]
     }
   </script>

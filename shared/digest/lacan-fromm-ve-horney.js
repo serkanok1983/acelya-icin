@@ -1,92 +1,94 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
-  "predict": "Mina’nın kartındaki unvan öneri fişinin kutuya ulaşmasını nasıl etkileyecek?",
+  "predict": "Mina aynı öneriyi bu kartla sunduğunda fiş nerede kalacak? Hangi kuralı kullandın?",
   "transfer": {
-    "prompt": "Bir kulüpte her ay yalnızca en çok oy alan üye sahneye çıkıyor. Başkalarının beğenisini gözeten bir üyeyi anlamak için Fromm ve Horney hangi farklı soruları düşündürür?",
-    "answer": "Fromm’dan hareketle kulübün rekabet düzeninin üyelerde hangi ortak alışkanlıkları beslediğini sorabilirsin. Horney’nin yaklaşımıyla bu kişinin dışlanma kaygısı yaşadığında onay arayıp aramadığını incelersin. Aynı davranış iki soru için de başlangıç olabilir."
+    "prompt": "Tiyatro afişinde Deniz “yönetmen yardımcısı” olarak geçiyor. Oyuncular önerisine sıcak bakıyor. Son kararı Deniz’in verdiğini ve ekipte kendini değerli hissettiğini sınamak için hangi iki ayrı kaydı ararsın?",
+    "answer": "Yetki için görev yönergesine ve son kararın kim tarafından onaylandığına bakarım. Kendini nasıl hissettiğini öğrenmek için Deniz’in kendi anlatımını isterim. Oyuncuların desteği, bu iki soruya da tek başına yanıt vermez."
   },
   "slug": "lacan-fromm-ve-horney",
   "title": "Lacan, Fromm ve Horney",
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir kulüpte resmî üyelik, arkadaşların kabulü ve bağımsız karar arasındaki gerilimi üç farklı psikanaliz sonrası mercekle oku.",
-  "hook": "Mina aynı öneri fişini iki farklı kartla kutuya götürüyor. Kulübün koyduğu kural değişmiyor. Karttaki tek sözcüğün Mina’nın yapabildiklerini nasıl etkilediğini izle. Bu gözlem onun ne hissettiğini de anlatır mı?",
-  "bigIdea": "Lacan dil ve özneye, Fromm toplumsal karaktere, Horney ise ilişkide kaygıyla baş etme yollarına farklı kuramsal ağırlık verir.",
+  "tagline": "Mina’nın önerisini arkadaşı destekliyor. Kulüp kutuyu neden kapalı tutuyor? Bir unvanı, bir kuralı ve bir arkadaşın yanıtını ayrı ayrı değiştir.",
+  "hook": "Mina kulübe üye olunca kendini gruba ait hisseder mi? Bir üyelik kartı Mina’ya öneri sunma hakkı verebilir. Arkadaşlarının onu dinleyip dinlemediğini ve Mina’nın kendini nasıl hissettiğini öğrenmek için başka kanıtlar gerekir.",
+  "bigIdea": "Bir adın kazandırdığı konumu, bir grubun özendirdiği tutumu ve bir kişinin ilişkide verdiği karşılığı ayrı ayrı sor. Böylece aynı sahneyi üç kuramla okurken her yorumun hangi ayrıntıya dayandığını görebilirsin.",
   "story": [
-    "Jacques Lacan’ın 1949 ayna evresi metni, özdeşleşmenin birlikli beden imgesiyle ilişkisini tartışır. 1953 konuşma ve dil metni, öznenin dil içindeki konumunu öne çıkarır. İmgesel özdeşleşmeye, simgesel dil ve toplumsal konumlara, Gerçek ise simgeleştirmeye direnen yana işaret eder. Bu ayrımlar Lacan’ın eserlerinde zamanla farklı ağırlıklar kazanır.",
-    "Erich Fromm, Özgürlükten Kaçış’ta ekonomik ve kültürel koşulların paylaşılan karakter yönelimleriyle ilişkisini tartıştı. Karen Horney, 1940’lardaki çalışmalarında kültür ve ilişkilere yöneldi. İnsanlara yönelme, karşı durma ve onlardan uzaklaşma, ilişkide yaşanan gerilimleri ele almak için önerdiği tarihsel yönelimlerdir."
+    "Mina ilk toplantıdan eve dönerken kartını çantasının ön gözüne koyuyor. “Artık bizden birisin” sözünü hatırlıyor. Ertesi gün kartındaki “üye” sözcüğünü bu kez kulübün yönergesinde görüyor. Üyeler öneri verebiliyor, ziyaretçiler toplantıya katılabiliyor. Dünkü sıcak karşılama ile bugünkü yetki aynı belgede yazmıyor.",
+    "Lacan’ın ayna evresi üzerine 1949 tarihli metni, kişinin kendini bir bütün olarak gördüğü imgeyle özdeşleşmesini tartışır. İmgesel, simgesel ve Gerçek kavramlarının ilişkisi Lacan’ın sonraki metinlerinde de değişir. Bu yüzden kulüp kartını bir kuramın tamamına denk tutmak yanıltır. Burada tek bir bağı, bir adın başka adlarla ve kurallarla ilişkisini inceliyoruz.",
+    "Mina kulübe girmeden önce de arkadaşlarının önerilerini mi izliyordu? Yoksa kulüpte her ay aynı kişilerin seçilmesiyle birlikte mi susmaya başladı? Fromm’un toplumsal koşullara verdiği ağırlık bizi kulübün geçmişine, Horney’nin ilişki yönelimleri ise Mina’nın farklı insanlarla hangi yolları deneyebildiğine götürüyor. İki sorunun izini sürmek için ayrı kayıtlar toplamak gerekir."
   ],
   "core": [
     {
-      "heading": "İmgesel, simgesel, Gerçek",
-      "body": "Bir kişinin aynada veya başkasının bakışında kendini tanıması imgesel sorular uyandırır. Unvanın kişiye konuşma hakkı vermesi simgesel bir ilişkiyi düşündürür. Gerçek kavramı ise anlatı ve anlamlandırmanın sınırlarına yönelir."
+      "heading": "Lacan ile adın yerini bul",
+      "body": "“Üye” sözcüğünün etkisi, “ziyaretçi” gibi başka adlarla arasındaki ayrımdan ve bu adlara bağlanan kurallardan gelir. Bu örnek Lacan’ın simgesel düzen dediği dil ve ilişkiler ağını düşünmeye yarar. Mina’nın kendini örnek aldığı bir başkanın imgesinde tanıması ise imgesel özdeşleşme sorusunu açar."
     },
     {
-      "heading": "Toplumsal karakter",
-      "body": "Fromm’un yaklaşımı, kişilerin aynı kurumsal düzen içinde hangi tutumları geliştirmeye yönlendirildiğini sorar. Bir grubun ödülleri, çalışma biçimi ve rol beklentileri karşılaştırılabilir. Üyelerin tekil öyküleri de ayrıca kaydedilebilir."
+      "heading": "Fromm ile kulübün düzenine bak",
+      "body": "Başkanın önerisini her defasında destekleyenler daha çok görev alıyorsa, üyeler hangi alışkanlığı edinebilir? Fromm’un toplumsal karakter kavramı, ortak yaşam koşullarıyla paylaşılan eğilimler arasındaki ilişkiyi sorar. Bunu küçük ölçekte tartışmak için yalnız Mina’yı izlemek yetmez. Üyelerin ve kuralların zaman içinde nasıl değiştiğine bak."
     },
     {
-      "heading": "İlişki yönelimleri",
-      "body": "Horney’nin üç yöneliminde yakınlık aramak, üstünlük kurmak ve mesafe koymak ayrı ilişki tepkileri olarak tartışılır. Bir kimsenin tek tepkisinden kalıcı bir yönelim çıkarmak zayıf bir yorum olur."
+      "heading": "Horney ile ilişkinin seyrini izle",
+      "body": "Mina bir anlaşmazlıkta başkasının onayını arayabilir, üstün gelmeye çalışabilir ya da kendini geri çekebilir. Horney bu hareketleri insanlara yönelme, karşı durma ve uzaklaşma olarak tartıştı. Asıl soru, farklı koşullara rağmen bir yolun ne zaman katılaştığıdır. Bir kez itiraz etmek, kalıcı bir örüntü kurmaya yetmez."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Unvanı değiştir",
-        "predict": "Aynı kişi farklı bir sıfat taşısaydı kimler onu dinlerdi?",
-        "do": "Lacan merceğinde konuşma sırasını belirleyen unvanları oku.",
-        "observe": "Metinde rolü tanımlayan sözcükleri işaretle.",
-        "explain": "Dil, kurum içinde kimin nereden konuşabildiğini ifade eder."
+        "predict": "Mina’nın kartını değiştirince aynı fiş her kuralda yer değiştirir mi?",
+        "do": "Duru’nun yanıtını sabit tut. Önce yalnız üyeler öneri verebilirken, sonra herkes öneri verebilirken Mina’nın kartını değiştir.",
+        "observe": "İkinci kuralda hem üye hem ziyaretçi kartıyla aynı fiş kutuya ulaşıyor.",
+        "explain": "Simgesel konumu tartışırken sözcüğün çevresindeki düzeni de tarif etmelisin. Aynı sözcük her kurumda aynı hakkı sağlamaz."
       },
       {
         "title": "Ödül düzenini değiştir",
-        "predict": "Hangi tutum, kulübün kurallarıyla birlikte değişebilir?",
-        "do": "Fromm merceğinde iki kulübün teşviklerini karşılaştır.",
-        "observe": "Kuruma ait koşulla kişiye ait öyküyü ayrı yaz.",
-        "explain": "Toplumsal karakter hipotezi birden fazla üyeyi karşılaştırmayı gerektirir."
+        "predict": "Kulüp yeni önerileri ödüllendirse kaç farklı üyenin fikir sunacağını nasıl araştırırsın?",
+        "do": "Fromm’u seç. Öneri verme hakkı sabit kalsın. Ödül değişmeden önceki ve sonraki dört toplantı için bir kayıt planla.",
+        "observe": "Katılan üye sayısı, öneri sunan farklı üye sayısı ve sunulan öneri sayısı üç ayrı bilgi verir.",
+        "explain": "Aynı kişinin beş önerisi ile beş kişinin birer önerisi aynı toplamı verir. Grup içinde yayılan bir eğilim için kimlerin katıldığı önemlidir."
       },
       {
         "title": "Aynı kişinin üç tepkisi",
-        "predict": "Kişi farklı toplantılarda farklı tepki verirse yorum nasıl değişir?",
-        "do": "Horney merceğinde üç yönelimi kurgusal durumlara ayır.",
-        "observe": "Bir kez görülen tepkiyle tekrarlanan tepkiyi ayır.",
-        "explain": "Bağlamı sabitlemeden davranışın kalıcı olduğu varsayılmaz."
+        "predict": "Mina’nın bir kez sessiz kalması uzaklaşma yorumu için yeter mi?",
+        "do": "Horney’yi seç. Mina’nın bir toplantıda destek istediğini, ötekinde itiraz ettiğini, üçüncüde erken ayrıldığını düşün.",
+        "observe": "İlk iki durumda sözlerini biliyorsun. Üçüncüde yalnızca çıkış saatini öğrendin.",
+        "explain": "Son otobüse yetişme zorunluluğu erken ayrılmayı açıklayabilir. Bir yönelim yorumundan önce Mina’nın gerekçesini ve benzer koşullardaki seçimlerini araştır."
       }
     ]
   },
   "wow": [
     {
-      "title": "Dil bir konum verir",
-      "body": "Bir kulüp üyesinin kendini nasıl adlandırdığı, kulüpte konuşma veya karar alma hakkını tanımlayan kurallarla bağlantılı olabilir."
+      "title": "Adın iki anlamı",
+      "body": "“Üyeyim” sözü bir kaydı bildirir. “Bizdenim” sözü kişinin aidiyetini anlatabilir. Kişinin hangisini hangi durumda kullandığını da not edebilirsin."
     },
     {
-      "title": "Kurum kişiliğin çevresidir",
-      "body": "Fromm’un toplumsal karakter sorusu, kişi ile üretim ve örgütlenme koşullarını aynı tarihsel çerçevede düşünür."
+      "title": "Gerçek ile kayıp bilgi",
+      "body": "Lacan’ın büyük harfle yazılan Gerçek kavramı simgeleştirmenin sınırlarına ilişkindir. Tutanakta eksik kalan ve ertesi gün öğrenebileceğin her ayrıntıyı bu terimle adlandırmak yanıltır."
     },
     {
-      "title": "Üç yönün ortak sorusu",
-      "body": "Horney’nin betimlediği hareketler birbirine zıt görünebilir, ama ilişkideki güvensizliğe verilmiş tepkiler olarak ele alınır."
+      "title": "Kural değişmeden de",
+      "body": "Kulüp her öneriyi kabul ettiği hâlde yalnız başkanın fikrini gündeme alabilir. Öneri hakkını incelerken kutunun girişini, etkisini incelerken toplantı tutanağını izle."
     }
   ],
   "worked": {
-    "title": "Konuşma sırası",
-    "prompt": "Mina sadece “üye” olduktan sonra öneri verebiliyor. Fromm ve Lacan üzerinden iki farklı araştırma sorusu kur.",
+    "title": "Karar defterinde boş bir satır",
+    "prompt": "Mina’nın adı katılımcı listesinde var. Duru, “Ben de film gecesi istiyorum” diyor. Defterde öneri görünmüyor. Mina’nın kartı ziyaretçi kartıysa bu üç bilgi birbiriyle çelişir mi?",
     "steps": [
-      "Lacan merceğinde üyelik adının konuşma yetkisini nasıl işaretlediğini sor.",
-      "Fromm merceğinde bu düzenin üyeler arasında hangi davranışlara teşvik verdiğini sor."
+      "Toplantıya katılma ile öneri sunma haklarını ayır. Kulüp yalnız üyelerin fişini kabul ediyor.",
+      "Duru’nun sözü film gecesine desteğini bildiriyor. Kulüp kuralını değiştirdiğine dair bir bilgi yok.",
+      "Mina’nın kartı aynı kalsın. Ziyaretçilere de yetki verilseydi aynı fişin kutuya ulaşmasını beklerdik."
     ],
-    "result": "Lacan üzerinden “Üye sözcüğü Mina’nın önerisini hangi anda yetkili bir söz hâline getiriyor?” diye sorabiliriz. Fromm üzerinden ise üyelerin bu kurala uymak için zamanla hangi tutumları paylaştığını araştırırız. İlk soru için kullanılan sözlere, ikincisi için tekrarlanan davranışlara bakılır."
+    "result": "Üç bilgi birbiriyle uyumlu. Mina destek bulduğu hâlde resmî kayıtta önerisi yer almayabilir. Kendini dışlanmış hissedip hissetmediğini öğrenmek için yine onun sözünü dinlemek gerekir."
   },
   "misconceptions": [
     {
-      "myth": "Üç düşünür aynı kuramı geliştirdi.",
-      "truth": "Lacan, Fromm ve Horney’nin kavramları ayrı tarihsel projelere ve yöntemlere aittir."
+      "myth": "Kart değişince aidiyet de aynı anda değişir.",
+      "truth": "Kural gereği bir yetki değişebilir. Yaşanan aidiyetin değişip değişmediğini kişinin anlatımıyla araştırırsın."
     },
     {
-      "myth": "Horney’nin yönelimleri sabit kişilik testleridir.",
-      "truth": "Bunlar tarihsel yorum kategorileridir. Tek davranış veya yanıtla sınıflama yapmak uygun değildir."
+      "myth": "Her itiraz Horney’de kalıcı bir karşı durma eğilimini gösterir.",
+      "truth": "Esnek bir itirazla birçok ilişkide yinelenen katı bir yönelimi ayırmak için farklı durumlarda ne olduğunu öğrenmelisin."
     }
   ],
   "glossary": [
@@ -109,11 +111,15 @@ window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
     {
       "term": "Toplumsal karakter",
       "definition": "Fromm’da ortak yaşam koşullarına bağlı paylaşılan karakter yönelimleri."
+    },
+    {
+      "term": "İlişki yönelimi",
+      "definition": "Horney’nin başkalarına yönelme, karşı durma ve uzaklaşma biçimlerini tartışırken kullandığı kavram."
     }
   ],
   "bridge": {
     "body": [
-      "Bir roman kişisinin ailede, okulda ve işte konuşma konumu değişebilir. Dilin işlevini, kurumun taleplerini ve ilişki örüntülerini metinden ayrı kanıtlarla inceleyebilirsin."
+      "Sosyal psikolojide karşılaştırmaya bir kulüp daha ekle. Birinde ödül değişsin, öbüründe aynı kalsın. Farklı üyeler ve farklı toplantı gündemleri, bir kulüpteki değişimi açıklamayı nasıl güçleştirir?"
     ],
     "topics": [
       "Dil ve özne",
@@ -123,34 +129,34 @@ window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
   },
   "quiz": [
     {
-      "question": "Unvanların konuşma hakkı vermesi Lacan’da hangi düzleme yakındır?",
+      "question": "Duru karşı oy verdiği hâlde Mina’nın fişi kutuda. Bunu ne açıklayabilir?",
       "options": [
-        "İmgesel",
-        "Simgesel",
-        "Pekiştirme"
+        "Duru üyeliğini kaybetmiştir.",
+        "Öneri sunmak için arkadaş desteği gerekmiyordur.",
+        "Mina kendini gruba ait hissetmiştir."
       ],
       "answer": 1,
-      "explanation": "Simgesel düzen, konuşanın dil ve toplum içinde aldığı konumları ilgilendirir."
+      "explanation": "Fişin kabulü, öneri verme yetkisini gösterir. Oylamanın sonucu ayrıca kaydedilir."
     },
     {
-      "question": "Ödül düzeninin ortak tutumlarla ilişkisi hangi düşünürün sorusuna yakındır?",
+      "question": "Ödül değişince üyelerin ortak tutumlarının değiştiğini sınamak için hangi kaydı ararsın?",
       "options": [
-        "Fromm",
-        "Pavlov",
-        "James"
+        "Aynı üyelerin değişimden önceki ve sonraki önerileri",
+        "Mina’nın son kartı",
+        "Son toplantının süresi"
       ],
       "answer": 0,
-      "explanation": "Fromm toplumsal koşullarla paylaşılan karakter yönelimlerini ilişkilendirdi."
+      "explanation": "Birden çok kişinin davranışını zaman içinde karşılaştırırsan grup eğilimini inceleyebilirsin. Başka değişiklikleri de denetlemek gerekir."
     },
     {
-      "question": "Yakınlaşma, karşı durma ve uzaklaşma hangi kapsamda kullanılır?",
+      "question": "Mina itirazını yazıyla bildirip tartışmaya katılmıyor. Horney açısından ilk soru hangisi olabilir?",
       "options": [
-        "Beyin bölgeleri",
-        "Deney veri tipleri",
-        "Horney’nin ilişki yönelimleri"
+        "Kulübün kısaltması nedir?",
+        "Mina kesinlikle uzaklaşan biridir, öyle mi?",
+        "Farklı çatışmalarda nasıl ilişki kuruyor?"
       ],
       "answer": 2,
-      "explanation": "Yönelimler, ilişkide güvensizlik ve çatışmayı ele alan tarihsel kavramlardır."
+      "explanation": "Yazıyla itiraz etme hem karşı çıkma hem de mesafe koruma olanağı verebilir. Bağlam ve tekrar gerekir."
     }
   ],
   "next": [
@@ -185,7 +191,31 @@ window.ACELYA_DIGEST["lacan-fromm-ve-horney"] = {
       "title": "Archives of Neurology & Psychiatry, Our Inner Conflicts (1946)",
       "url": "https://jamanetwork.com/journals/archneurpsyc/article-abstract/650323",
       "note": "Horney’nin kitabının dönem değerlendirmesi."
+    },
+    {
+      "title": "OpenStax, Karen Horney ve ilişki yönelimleri",
+      "url": "https://openstax.org/books/psychology-2e/pages/11-3-neo-freudians-adler-erikson-jung-and-horney",
+      "note": "Horney’nin üç yönelimi ve kültürel bağlam üzerine giriş."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Mina kulübe üye olunca kendini gruba ait hisseder mi?",
+    "intro": "Bir üyelik kartı Mina’ya öneri sunma hakkı verebilir. Arkadaşlarının onu dinleyip dinlemediğini ve Mina’nın kendini nasıl hissettiğini öğrenmek için başka kanıtlar gerekir.",
+    "lens": "Öneri fişini izle. Kural aynı kalırken kartın üzerindeki sözcüğü değiştir. Fişin son konumunu mu, Mina’nın duygu durumunu mu görebiliyorsun?",
+    "practice": "Mina’nın hakkını ve arkadaşının tepkisini karşılaştır",
+    "takeaway": "Kart, kural içinde bir yetki kazandırıyor. Arkadaşın sözü, bir öneriye verdiği karşılığı gösteriyor. Mina’nın aidiyetini anlamak için ona da söz ver."
+  },
+  "moments": {
+    "Üye": {
+      "at": 925,
+      "question": "Fişin kutuya ulaşması Mina’nın önerisinin kabul edildiği anlamına gelir mi?",
+      "description": "Üyelik kartı geçişe izin verdi. Öneri fişi kutuya ulaştı."
+    },
+    "Ziyaretçi": {
+      "at": 925,
+      "question": "Fişin dışarıda kalmasını hangi kural açıklıyor? Arkadaşlarının ne düşündüğünü gördün mü?",
+      "description": "Yalnızca üyeler öneri verebiliyor. Ziyaretçi kartıyla fiş kutunun dışında kaldı."
+    }
+  }
 };

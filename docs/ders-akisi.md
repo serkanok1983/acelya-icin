@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**16 Aralık 2026 · 80/500 ders tamamlandı.** Sekiz pilotun ardından altı turda 72 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada psikanaliz, algı ve psikolojik ölçüm var. Kalan 420 ders 35 tura ayrıldı.
+**16 Aralık 2026 · 92/500 ders tamamlandı.** Sekiz pilotun ardından yedi turda 84 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada sağlık, kalıtım ve hücre var. Kalan 408 ders 34 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -146,6 +146,29 @@ Bu turda öğrenci her kaydın hangi soruyu yanıtladığını araştırıyor. �
 390 × 844 piksel Chromium görünümünde `9e00267` ile bu turu karşılaştırdık. On iki dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 6,41 ekran yüksekliğinden 1,58’e, çözümlü örneğinki 12,84’ten 3,66’ya indi. Perspektif ve Simetri’de örnek 15.032 pikselden 3.206 piksele geldi. Tamamlama düğmesi sınamadan sonra yer aldığı için ortalama 6,47 yerine 13,67 ekran aşağıda. Bunlar yerleşim ölçümleri. Öğrencinin yorumu nasıl kurduğunu anlamak için tabloda yer alan sorulara verdiği yanıtlara da bakmak gerekiyor.
 
 Önceki derslerdeki 40 deneyin kayıt kimliklerini koruduk. Sorusu yenilenen bir alıştırmada eski yanıtı, o zamanki sorusu ve açıklamasıyla birlikte defterden açabilirsin. Yeni sorunun yanıtı ayrı tutulur.
+
+## Psikanaliz, algı ve psikolojik ölçüm turu
+
+İlk dört derste aynı davranış için birden fazla açıklama kuruyoruz. Sonraki dört derste gözlemcinin kullandığı ölçütü sorguluyoruz. Son dört derste bir kararın, bir oranın veya bir puanın anlamını değiştiren koşulu arıyoruz. Bağlantılar doğrudan alıştırmaları açar.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [İlişkisel psikanaliz ve zihinselleştirme](https://serkanok1983.github.io/acelya-icin/iliskisel-psikanaliz-ve-zihinsellestirme.html#iki-beklenti) | Arda ile Derya’nın anlatılarını açıyor, Derya’nın sözünü değiştiriyor. | İkisinin de sustuğunu bilmek, kimin kimi beklediğini anlamaya neden yetmedi? |
+| [Sistemik psikoloji ve aile yaklaşımları](https://serkanok1983.github.io/acelya-icin/sistemik-psikoloji-ve-aile-yaklasimlari.html#mesajin-yolu) | Üç haftanın yazışmalarını görev çizelgesiyle karşılaştırıyor. | Can’ın araya girmesinde anlaşmazlığın payını araştırmak için hangi hafta eksik? |
+| [Freud ve klasik psikanaliz](https://serkanok1983.github.io/acelya-icin/freud-ve-klasik-psikanaliz.html#prova-fisleri) | Eleştiri ve dekor provalarını karşılaştırıyor, okuldan çıkış saatlerini açıyor. | Hangi iki günün çıkış saatleri aynıydı ve bu karşılaştırma hangi yorumu zorladı? |
+| [Psikanalizden ayrılanlar](https://serkanok1983.github.io/acelya-icin/psikanalizden-ayrilanlar.html#perde-arkasi) | Kulisi açıp ayı kaldıran düzeneği değiştiriyor, prova defterini okuyor. | Hangi ipucu iş birliğini, hangisi yaratıcı bir seçimi anlamana yardım etti? |
+| [Ego psikolojisi ve nesne ilişkileri](https://serkanok1983.github.io/acelya-icin/ego-psikolojisi-ve-nesne-iliskileri.html#kule-saati) | Oyuna dönüş için halıya varmayı veya kuleye blok koymayı ölçüt alıyor. | Aynı kayıtta iki gözlemcinin saati neden dört saniye arayla duruyor? |
+| [Lacan, Fromm ve Horney](https://serkanok1983.github.io/acelya-icin/lacan-fromm-ve-horney.html#soz-hakki) | Mina’nın kartını, toplantı kuralını ve arkadaşının yanıtını ayrı ayrı değiştiriyor. | Mina’nın arkadaşı öneriyi desteklerken fiş neden kutunun dışında kalabilir? |
+| [Psikopatoloji ve psikoterapi](https://serkanok1983.github.io/acelya-icin/psikopatoloji-ve-psikoterapi-ekolleri.html#alti-puan) | Altı puanın dağılımını değiştirip ortalamaları izliyor. | A’nın ortalaması daha yüksekken B’deki bir puan A’dakini nasıl geçiyor? |
+| [Psikiyatri tarihi ve tanı sistemleri](https://serkanok1983.github.io/acelya-icin/psikiyatri-tarihi-ve-tani-sistemleri.html#fis-asli) | İki görevlinin mühür kayıtlarını eşleştirip fişlerin asıllarını açıyor. | Uyum tamken iki görevli de hangi fişlerde yanıldı? |
+| [Algı psikolojisi](https://serkanok1983.github.io/acelya-icin/algi-psikolojisi.html#ayar-izleri) | Altı ayarın dağılımını değiştiriyor. Kendi çizgi deneylerini de başlangıç boyuna göre ayırıyor. | Ortalama %108’de kalırken kısa ve uzun başlangıçlar arasında kaç puan fark açıldı? |
+| [Karar ve bilişsel yanlılıklar](https://serkanok1983.github.io/acelya-icin/karar-ve-bilissel-yanliliklar.html#dort-zarf) | Dört zarftan üçünü kapatıyor, iki çarkı hem ortalama puan hem hedefe ulaşma şansıyla karşılaştırıyor. | Sağ çark hangi hedefte öne geçti? Garantisi ortadan kalkınca ortalamaların sırası neden değişmedi? |
+| [Bilinç kuramları](https://serkanok1983.github.io/acelya-icin/bilinc-kuramlari.html#ok-ve-esik) | Aynı 16 yön yanıtını iki farklı “gördüm” eşiğine göre grupluyor. | Hiçbir yön yanıtı değişmezken “görmedim” grubundaki doğruluk nasıl arttı? |
+| [Psikometri ve ölçme](https://serkanok1983.github.io/acelya-icin/psikometri-ve-olcme.html#iki-norm-grubu) | 39 puanı sabit tutup karşılaştırma grubunun ortalamasını ve standart sapmasını değiştiriyor. | Hangi ortalamada yayılımı ikiye katlamak standart puanı değiştirmedi? |
+
+390 × 844 piksel Chromium görünümünde `3aaeb1b` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına ortalama uzaklığı 6,98 ekran yüksekliğinden 1,59’a, çözümlü örneğin başlığı ise 14,05’ten 3,61’e indi. Örneğin Psikometri ve Ölçme’de öğrenci çözüme 18.475 piksel yerine 3.230 piksel sonra ulaşıyor. Tamamlama düğmesini sınamanın arkasına aldığımız için düğmenin ortalama uzaklığı 7,04 ekrandan 13,47’ye çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrencinin ilk yorumunu neye dayanarak değiştirdiğini anlamak için tablodaki sorulardan yararlanabiliriz.
+
+Önceki 41 deneyin kayıt kimlikleri ve animasyonlardaki 24 koşulun adı korundu. İlişkisel ve sistemik psikoloji derslerine birer deney daha eklendi. Algı Psikolojisi’nde okur, aynı kanat ayarıyla yaptığı denemeleri başlangıç boyuna göre ayırabiliyor. Çizgi ölçümleri sayfa açıkken tutuluyor.
 
 ## Her ders için çalışma biçimi
 

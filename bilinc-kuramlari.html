@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bilinç: Zor Sorun, Maskeleme, Dikkat Kırpması, Kuramlar ve Cogitate</title>
-<meta name="description" content="Bilinç bilimi çatışan okulların alanıdır. Zor sorunu ve itirazları haritala, kendi üzerinde maskeleme, dikkat kırpması ve değişim körlüğü deneyleri yap, küçük bir ağda bütünleşik bilgiyi hesapla, Cogitate çekişmesini kaynaklarıyla oku.">
+<meta name="description" content="Bir okun yönünü doğru seçmekle onu açıkça görmek arasındaki farkı araştır. Aynı 16 yanıtı farklı eşiklerle grupla ve iki bilinç kuramının öngörülerini karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .bk-tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}
@@ -96,7 +97,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="bilinc-kuramlari">
 <main class="app-content">
 <h1>Bilinç Kuramları</h1>
-<p class="hint">Bir kırmızıyı görmenin, bir acıyı duymanın "nasıl bir şey" olduğu bilimin en zor konularından biridir. Bu alanda tek bir kabul görmüş kuram yoktur; birbiriyle çekişen okullar, birbirine itiraz eden filozoflar ve öngörüleri karşı karşıya getiren deneyler vardır. Bu sayfada sorunları ve tutumları haritalar, bilinç biliminin yöntemini kendi üzerinde denersin (maskeleme, dikkat kırpması, değişim körlüğü), küçük bir ağda bir bütünleşik bilgi ölçüsü hesaplar ve 2023–2025 tartışmasını kaynaklarıyla okursun. Hiçbir okulu kazanan ilan etmez. Yanıtların yalnız bu sekmenin belleğinde durur: hiçbir yere gönderilmez, tarayıcıya kaydedilmez, sayfa kapanınca silinir. Deneyler öğrenme amaçlıdır; görmenin, dikkatin ya da sağlığın ölçüsü değildir.</p>
+<div class="lesson-intro"><p>Bir okun yönünü doğru seçmekle onu açıkça görmek arasındaki farkı araştır. Aynı 16 yanıtı farklı eşiklerle grupla ve iki bilinç kuramının öngörülerini karşılaştır.</p></div>
+
+<section class="field-study" id="ok-ve-esik" data-after-concepts aria-labelledby="esik-baslik">
+  <h3 id="esik-baslik">Tek bir yanıtı değiştirmeden doğruluk artar mı?</h3>
+  <p>Bir gözlemcinin 16 kurmaca kaydını izlenim gücüne göre sıraladık. Her kutuda önce gerçek yön, sonra verilen yanıt var. “Gördüm” diyebilmek için gereken en düşük düzeyi 2’den 3’e çıkar. Sarı sınırdan hangi kayıtlar geçiyor?</p>
+  <svg viewBox="0 0 360 246" role="img" aria-labelledby="esik-resim">
+    <title id="esik-resim"></title>
+    <defs>
+      <path id="esik-ok" d="M-9 0H9M3 -6L9 0L3 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </defs>
+    <text x="15" y="25" style="text-anchor:start">Zayıf</text>
+    <path d="M75 19H282L276 14M282 19L276 24" fill="none" stroke="#a4bad4" stroke-width="2"/>
+    <text x="345" y="25" style="text-anchor:end">Güçlü</text>
+    <g id="esik-kayit"></g>
+    <path id="esik-sinir" stroke="#ffd47c" stroke-width="3" fill="none"/>
+    <text id="esik-ozet" x="180" y="232" fill="#ffd47c"></text>
+  </svg>
+  <div class="field-row">
+    <label for="esik-k">“Gördüm” eşiği <strong id="esik-deger"></strong></label>
+    <input type="range" id="esik-k" min="1" max="5" value="2" step="1">
+  </div>
+  <label><input id="esik-ters" type="checkbox"> “Gördüm” grubunu öne çıkar</label>
+  <output id="esik-sonuc" for="esik-k esik-ters" aria-live="polite"></output>
+</section>
 
 <div class="bk-tabs" role="tablist" aria-label="Bilinç bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-pr" role="tab" aria-controls="panel-pr" aria-selected="true" tabindex="0">01 · Sorunlar ve tutumlar</button>
@@ -314,7 +338,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 </section>
 
-<details class="bk-sources"><summary>Yöntem, ekran zamanlaması, sayı biçimi, gizlilik ve kaynaklar</summary>
+<details data-reading-sources class="bk-sources"><summary>Yöntem, ekran zamanlaması, sayı biçimi, gizlilik ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on bin ve üstündeki tam sayılarda binler dar boşlukla ayrılır; eksi işareti "−"dir; oranlar yüzde işareti önde yazılır (%66,3). Bilgi miktarları bit cinsindendir. Benzetimler ve sahneler tohumlu bir üreteçle (mulberry32) kurulur: aynı tohum aynı sonucu verir. R tuşu, bir yazı alanında ya da düğmede değilken etkin sekmenin ayarlarını varsayılana döndürür; yanıtlarını silmez (onlar için ayrı "sil" düğmeleri var).</p>
 <p><strong>Ekran zamanlaması.</strong> Süreler milisaniye olarak değil ekran karesi olarak programlanır: tarayıcının <code>requestAnimationFrame</code> çağrıları sayılır ve her kare çizildiğinde zaman damgası alınır. Sayfa bu damgalardan ölçtüğü kare sürelerini (ortanca, en kısa, en uzun) ve her denemenin gerçekleşen SOA'sını gösterir. 60 Hz bir ekranda bir kare yaklaşık 16,7 ms'dir, bu yüzden en kısa sunum budur; 120 Hz ekranda yarısıdır. Zaman damgası karenin hazırlandığı anı verir, ışığın ekrandan çıktığı anı değil: ekranın tepki süresi, işletim sisteminin bir kareyi atlaması ya da gecikmesi ölçülemez. Kare atlanırsa ölçülen süre programlanandan uzun çıkar ve tabloda görünür. Bu nedenle bu deneyler laboratuvar ölçümü yerine geçmez.</p>
 <p><strong>Gizlilik.</strong> Bu sayfa yanıtlarını yalnız tarayıcının belleğinde tutar; sunucuya göndermez, tarayıcı deposuna yazmaz. Sayfayı yenilediğinde ya da kapattığında silinir. Deneyler öğrenme amaçlıdır; sonuçlar görmenin, dikkatin, sağlığın ya da kişiliğin ölçüsü değildir ve tanı için kullanılamaz.</p>
@@ -924,6 +948,48 @@ let resizeQueued = false;
 new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; drawActive(); }); }).observe(document.querySelector('.app-content'));
 new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 setTab('pr');
+})();
+
+(() => {
+  const get = id => document.getElementById("esik-" + id);
+  // Her çift gerçek yönü ve yanıtı taşır. Yönlerin sayısı her sütunda eşit.
+  const trials = [["SS","SL","LS","LL"],["LL","SS","SL","LL"],["SS","LL","LL","SS"],["LL","SS","LL","SS"]];
+  const columns = trials.map((group, i) => {
+    const col = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    col.setAttribute("transform", "translate(" + (54 + 84*i) + " 0)");
+    const arrow = (x, direction) => '<use href="#esik-ok" transform="translate(' + x + ' 0) scale(' + (direction === "S" ? 1 : -1) + ' 1)"/>';
+    col.innerHTML = '<text y="55">' + (i+1) + '</text>' + group.map(([a,b], j) =>
+      '<g transform="translate(0 ' + (79 + 35*j) + ')" color="' + (a === b ? "#7bedd3" : "#ffad89") + '">' +
+        '<rect x="-33" y="-14" width="66" height="28" rx="7" fill="currentColor" fill-opacity=".12" stroke="currentColor"/>' +
+        arrow(-15,a) + arrow(15,b) + '</g>').join("");
+    get("kayit").append(col);
+    return col;
+  });
+  function draw() {
+    const k = Number(get("k").value), seen = get("ters").checked;
+    const name = seen ? "Gördüm" : "Görmedim";
+    const x = 12 + 84 * (k - 1);
+    get("sinir").setAttribute("d", "M" + x + " 42v160m-5 -5l5 5 5 -5");
+    get("deger").textContent = k;
+    const subset = trials.filter((_, i) => {
+      const selected = (i+1 >= k) === seen;
+      columns[i].setAttribute("opacity", selected ? 1 : .35);
+      return selected;
+    }).flat();
+    const count = subset.length;
+    const hits = subset.filter(([a,b]) => a === b).length;
+    const ratio = count ? hits + " / " + count + " doğru" : "kayıt yok";
+    get("ozet").textContent = "“" + name + "” · " + ratio;
+    get("resim").textContent = "Dört düzeyin her birinde dört kayıt var. Sırayla 2, 3, 4 ve 4 doğru yanıt. Eşik " + k + ". " + name + " grubunda " + ratio + ".";
+    const details = !count ? "Bu grup boş. Oran hesaplanamaz. Payda sıfırken “yüzde sıfır doğru” demek yanıltır."
+      : count === 16 ? "Bu eşik bütün kayıtları tek gruba topladı. Karşılaştıracak ikinci bir grup kalmadı."
+      : seen ? "Eşiğe eşit ya da ondan güçlü izlenimler burada. Bir doğru yanıtın hangi grupta sayılacağını bildirim kuralı belirliyor."
+      : k === 2 ? "En zayıf dört izlenimin ikisinde yönler aynı. Eşiği bir basamak yükseltince bu gruba kaç doğru yanıt eklenecek?"
+      : "İkinci sütundan üç doğru ve bir yanlış yanıt bu gruba girdi. Oran yükseldi çünkü hangi kayıtları saydığını değiştirdin.";
+    get("sonuc").textContent = "“" + name + "” grubunda " + ratio + ". " + details + " Genel sonuç hep 13 / 16.";
+  }
+  document.getElementById("ok-ve-esik").addEventListener("input", draw);
+  draw();
 })();
 </script>
 </body>

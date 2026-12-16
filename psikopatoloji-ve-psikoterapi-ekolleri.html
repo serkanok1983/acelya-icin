@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Psikopatoloji Modelleri ve Psikoterapi Ekolleri</title>
-  <meta name="description" content="Bir denemenin etkisi neyle karşılaştırıldığına bağlıdır. Ruhsal güçlüklerin açıklama modellerini, psikoterapi ekollerini ve sentetik bir klinik araştırmayı incele.">
+  <meta name="description" content="Bir araştırmada A grubunun ortalaması dokuz puan arttı. Bu ne kadar büyük bir değişim? Altı kişinin puanlarını incele, karşılaştırma grubunu değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
@@ -16,8 +16,83 @@
   <main class="app-content lesson psychology">
     <header class="lesson-intro">
       <h1>Psikopatoloji Modelleri ve Psikoterapi Ekolleri</h1>
-      <p>Bir denemenin etkisi neyle karşılaştırıldığına bağlıdır. Ruhsal güçlüklerin açıklama modellerini, psikoterapi ekollerini ve sentetik bir klinik araştırmayı incele.</p>
+      <p>Bir araştırmada A grubunun ortalaması dokuz puan arttı. Bu ne kadar büyük bir değişim? Altı kişinin puanlarını incele, karşılaştırma grubunu değiştir.</p>
     </header>
+    <section class="field-study" id="alti-puan" data-after-concepts aria-labelledby="puan-baslik">
+      <h3 id="puan-baslik">Altı kişiyi ortalamalarına sığdırabilir misin?</h3>
+      <p>Her grupta üç kurmaca değişim puanı var. Ortadaki puanın iki yanındakileri eşit uzaklığa yerleştir. A’nın en düşük puanı hangi adımda B’nin en yüksek puanının altına düşüyor?</p>
+      <svg viewBox="0 0 340 232" aria-hidden="true">
+        <defs>
+          <linearGradient id="puan-alan" x2="0" y2="1">
+            <stop stop-color="#21495c"/><stop offset=".47" stop-color="#14253c"/><stop offset="1" stop-color="#47374b"/>
+          </linearGradient>
+          <g id="puan-cember">
+            <circle r="8" fill="#213b54" stroke="#8bf5df" stroke-width="3"/>
+            <circle r="4" fill="#8bf5df"/>
+          </g>
+          <path id="puan-baklava" d="M0-9L9 0L0 9L-9 0Z" fill="#ffc687" stroke="#68404c" stroke-width="2"/>
+        </defs>
+        <rect x="5" y="5" width="330" height="222" rx="9" fill="url(#puan-alan)"/>
+        <text x="170" y="28" fill="#bff7e9">A grubunun üç puanı</text>
+        <text x="170" y="217" fill="#ffdeba">B grubunun üç puanı</text>
+        <path d="M24 76H316M24 156H316" stroke="#91a2af" stroke-dasharray="3 4"/>
+        <path id="puan-fark" fill="#fbe69f" fill-opacity=".15" stroke="#fbe69f" stroke-width="2"/>
+        <path id="puan-a" stroke="#8bf5df" stroke-width="3"/>
+        <path id="puan-b" stroke="#ffc687" stroke-width="3"/>
+        <g id="puan-uc-a" fill="#bff7e9" font-size="14">
+          <text y="56"/><text y="56"/><text y="56"/>
+          <use href="#puan-cember"/><use href="#puan-cember"/><use href="#puan-cember"/>
+        </g>
+        <g id="puan-uc-b" fill="#ffdeba" font-size="14">
+          <text y="188"/><text y="188"/><text y="188"/>
+          <use href="#puan-baklava"/><use href="#puan-baklava"/><use href="#puan-baklava"/>
+        </g>
+        <text id="puan-uzaklik" x="75" y="121" fill="#fbe69f"/>
+        <text id="puan-oran" x="267" y="121"/>
+      </svg>
+      <label for="puan-aciklik">Ortalamaya uzaklık <strong id="puan-deger"></strong></label>
+      <input type="range" id="puan-aciklik" min="1" max="6" value="1">
+      <label><input type="checkbox" id="puan-ort"> B’nin ortalamasını 6’dan 8’e çıkar</label>
+      <output id="puan-yorum" for="puan-aciklik puan-ort" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function compare() {
+          const sd = +get("puan-aciklik").value;
+          const b = get("puan-ort").checked ? 8 : 6;
+          const x = point => 20 + point * 20;
+          function draw(key, mean, y) {
+            const points = [mean - sd, mean, mean + sd];
+            const row = get("puan-uc-" + key);
+            points.forEach((point, index) => {
+              const label = row.querySelectorAll("text")[index];
+              label.setAttribute("x", x(point));
+              label.textContent = point;
+              row.querySelectorAll("use")[index].setAttribute("transform", "translate(" + x(point) + " " + y + ")");
+            });
+            get("puan-" + key).setAttribute("d", "M" + x(points[0]) + " " + y + "H" + x(points[2]));
+            return points.join(", ");
+          }
+          const aRow = draw("a", 9, 76);
+          const bRow = draw("b", b, 156);
+          const gap = 9 - b;
+          const rounded = (100 * gap) % sd !== 0;
+          const ratio = (gap / sd).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          get("puan-deger").textContent = sd + " puan";
+          get("puan-aciklik").setAttribute("aria-valuetext", sd + " puan");
+          get("puan-fark").setAttribute("d", "M" + x(b) + " 144V96H" + x(9) + "V136H" + x(b) + "M" + x(9) + " 96V88");
+          get("puan-uzaklik").textContent = "Fark " + gap + " puan";
+          get("puan-oran").textContent = gap + " / " + sd + (rounded ? " ≈ " : " = ") + ratio;
+          get("puan-yorum").textContent = "A’da " + aRow + " ve B’de " + bRow + " puan var. " +
+            (9 - sd < b + sd ? "B’deki " + (b + sd) + " puan, A’daki " + (9 - sd) + " puanı geçti." : "A’daki her puan B’dekilerin üstünde.") +
+            " Ortalamalar arasında " + gap + " puan var. Bu üçlülerde ortak örneklem standart sapması uçların ortalamaya uzaklığına eşit. Farkı " +
+            sd + " sayısına bölünce " + (rounded ? "yaklaşık " : "") + ratio + " elde edersin.";
+        }
+        get("alti-puan").addEventListener("input", compare);
+        compare();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#karsilastirma">Aynı kurgusal durum, farklı çalışma birimi</a>
       <a href="#deneme">Karşılaştırma grubu deneyi</a>
@@ -26,7 +101,7 @@
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
       <h2 id="karsilastirma-title">Aynı kurgusal durum, farklı çalışma birimi</h2>
-      <p>Bir oyundaki rol değişiminden sonra iletişim geriliyor. Bu klinik olmayan örnekte ekollerin sorularını karşılaştır.</p>
+      <p>Oyunda rol dağılımı değişince Ekin iki provada hiç söz almıyor. “Yazdıklarımı okumaya sıra gelmedi” diyor. Her yaklaşım için bu cümleye hangi kaydı ekleyeceğine karar ver.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div><label for="karsilastirma-lens">Kuramsal yaklaşım</label><select name="lens" id="karsilastirma-lens"><option value="dinamik">Psikodinamik</option><option value="bilis">Bilişsel ve davranışsal</option><option value="kisi">Kişi merkezli</option><option value="sistem">Sistemik</option></select></div>
@@ -38,8 +113,6 @@
             <div><dt>Araştırma birimi</dt><dd data-result>—</dd></div>
             <div><dt>Ek ölçüm</dt><dd data-result>—</dd></div>
           </dl>
-
-
         </div>
       </div>
       <p class="lesson-limit">Örnek eğitim içindir. Bir kişiyi değerlendirme, tanılama veya yönlendirme amacı taşımaz.</p>
@@ -47,7 +120,7 @@
 
     <section id="deneme" class="lesson-lab" aria-labelledby="deneme-title">
       <h2 id="deneme-title">Karşılaştırma grubu deneyi</h2>
-      <p>Sentetik bir araştırmada çalışma grubundaki ortalama iyileşme 9 puan. Karşılaştırma türünü ve ortak standart sapmayı seç, gruplar arası farkı incele.</p>
+      <p>Bu kurgusal araştırmada çalışma grubunun ortalama değişimi +9 puan. Artış ilerleme anlamına geliyor. Karşılaştırma türünü ve ortak standart sapmayı seç, gruplar arası farkı incele.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div><label for="deneme-control">Karşılaştırma</label><select name="control" id="deneme-control"><option value="wait">Bekleme listesi</option><option value="usual">Olağan hizmet</option><option value="active">Etkin karşılaştırma</option></select></div>
@@ -65,51 +138,28 @@
             <div><dt>Ortalamaların farkı</dt><dd data-result>—</dd></div>
             <div><dt>Standartlaştırılmış fark</dt><dd data-result>—</dd></div>
           </dl>
-
-
         </div>
       </div>
       <p class="lesson-limit">Tüm puanlar sentetiktir. Burada örneklem sayısı ve güven aralığı verilmediği için istatistiksel anlamlılık çıkarılamaz. Karşılaştırma değerleri gerçek ekollerin etkilerini temsil etmez.</p>
     </section>
 
-    <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Açıklama düzeyleri</h3>
-      <p>George Engel’in biyopsikososyal modeli, sağlık ve hastalıkla ilgili biyolojik, psikolojik ve toplumsal süreçleri birlikte incelemeyi önerir. Yatkınlık ve stres modelleri, kişideki ve çevredeki etkenlerin zaman içindeki ilişkisine bakar. Bir açıklamayı sınamak için bu etkenleri nasıl ölçtüğümüzü ve hangi karşılaştırmada değiştiğini belirtmek gerekir.</p>
-      <h3>Sınıflama ile araştırma ayrımı</h3>
-      <p>Kategorik tanı sistemleri ortak bir dil sağlar. Boyutsal araştırmada özelliklerin bir süreklilik boyunca nasıl değiştiği incelenir. NIMH’in Araştırma Alanı Ölçütleri programı RDoC, davranış ile biyolojik süreçler gibi birden çok analiz birimini ilişkilendirmek için oluşturulan bir araştırma çerçevesidir. Klinik tanı vermek için kullanılmaz.</p>
-      <h3>Ekollerin birimleri</h3>
-      <p>Psikodinamik yaklaşımlar tekrar eden duygu ve ilişki örüntülerine, bilişsel ve davranışsal yaklaşımlar yorum ve öğrenme süreçlerine, kişi merkezli yaklaşım kişinin yaşantısına ve ilişkiye, sistemik yaklaşımlar aile veya diğer ilişki ağlarındaki etkileşimlere odaklanabilir.</p>
-      <h3>Hangi grup karşılaştırılıyor?</h3>
-      <p>Bekleme listesi ile karşılaştırma, hemen sunulan bir programla beklemeye atanmanın ortalama farkını verir. Olağan hizmet veya önceden tanımlanmış etkin karşılaştırma farklı bir soru sorar. Gruplara rastgele atama ve eksik kayıtların takibi sonuçların yorumunu destekler.</p>
-      <h3>Belirsizlik ve destek</h3>
-      <p>Bir ortalama, tek bir kişinin sonucu hakkında kesinlik vermez. Grup etkisini örneklem, belirsizlik aralığı, izlem ve olası olumsuz sonuçlarla birlikte değerlendir. Kişisel destek için bir sağlık profesyoneline başvurulabilir. Türkiye’de acil durumlar için 112 aranır.</p>
-    </section>
-
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question">
-        <summary>Çalışma grubu aynı kalıp karşılaştırma daha çok ilerlerse fark ne olur?</summary>
-        <p>Karşılaştırmanın ortalaması yükselirken iki ortalama arasındaki fark küçülür.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>RDoC’un amacı nedir?</summary>
-        <p>RDoC analiz birimleri ve davranış işlevleri etrafında kurulmuş bir araştırma programıdır.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>Hangi yaklaşım ilişki ağındaki karşılıklı davranışı ölçer?</summary>
-        <p>Sistemik yaklaşım, kişiyle birlikte ilişki içindeki etkileşim düzenini de inceler.</p>
-      </details>
+      <details class="lesson-question"><summary>Kayıtlarda hiç konuşmayan Ekin fikir sunmuş olabilir mi?</summary><p>Önerisini yazılı vermiş olabilir. Katılımı yalnız konuşma sayısıyla ölçmek bu katkıyı dışarıda bırakır.</p></details>
+      <details class="lesson-question"><summary>Bekleme listesiyle karşılaştırma hangi soruyu açık bırakır?</summary><p>Düzenli görüşme süresiyle programa özgü içeriğin katkılarını ayırmak için benzer süreli başka bir programla karşılaştırma gerekir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="epidemiyoloji-ve-klinik-arastirma.html">Atama ve karşılaştırma yöntemlerinin araştırmadaki etkisini gör</a></li>
         <li><a href="psikiyatri-tarihi-ve-tani-sistemleri.html">Sınıflamaların tarihsel oluşumunu ve güvenirliğini incele</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
+        <li><a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane el kitabı · Ortalama farkı ve standartlaştırılmış fark</a></li>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/847460/">G. L. Engel, The Need for a New Medical Model (1977)</a></li>
         <li><a href="https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/about-rdoc">NIMH, Araştırma Alanı Ölçütleri</a></li>
         <li><a href="https://pubmed.ncbi.nlm.nih.gov/39501660/">P. Cuijpers ve çalışma arkadaşları, Bekleme listesi ile olağan hizmet karşılaştırması (2024)</a></li>
@@ -131,7 +181,7 @@
       const table = {
         "karsilastirma": {
           "dinamik": [
-            "Daha önce benzer ayrılıklar nasıl yaşandı?",
+            "Ekin önceki rol değişimlerinde kendine nasıl bir yer buldu?",
             "Tekrarlayan duygular ve ilişki beklentileri.",
             "Farklı görüşmelerde örüntünün tekrarlanıp tekrarlanmadığı."
           ],

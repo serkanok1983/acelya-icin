@@ -34,7 +34,8 @@ ok(/viewport-fit=cover/.test(html) && /<html lang="tr" class="app-root">/.test(h
 ok(!/[̀-ͯ⃗]/.test(html), "birleşik işaret yok");
 ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u.test(html), "emoji yok");
 ok(!/body\s*\{[^}]*overflow\s*:\s*hidden/.test(html), "body overflow:hidden yok");
-const script = html.split("<script>")[1];
+const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]).join("\n");
+ok(script.includes("KERNEL-BEGIN") && script.includes("fis-veri"), "hesap ve fiş deneyinin betikleri denetleniyor");
 ok(!/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon/.test(script), "hiçbir şey saklanmıyor ve gönderilmiyor");
 for (const l of ["bayes-olasilik.html", "hipotez-testi-ve-guven-araligi.html", "karar-ve-bilissel-yanliliklar.html", "sinir-hucresi-ve-aksiyon-potansiyeli.html"]) ok(html.includes(`href="${l}"`), "bağlantı " + l);
 ok(/kimseye tanı koymaz/.test(html) && /tedavi ya da ilaç önermez/.test(html) && /bir sağlık profesyoneline başvur/.test(html) && /112'yi ara/.test(html), "sakin yardım notu");
@@ -206,8 +207,9 @@ if (process.argv.includes("--browser")) {
       page.on("response", (r) => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
       await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
       // Keşif Defteri yüklenmeli ve görünmeli (404 artık hata)
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 });
-      ok((await page.locator(".digest").textContent()).includes("Aynı %60 uyum, iki farklı κ"), "Keşif Defteri içeriği");
+      await page.waitForSelector(".digest.reading-theory", { state: "attached", timeout: 15000 });
+      const experiments = page.locator(".digest #defter-laboratuvar");
+      ok((await experiments.textContent()).includes("Aynı %60 uyum, iki farklı κ"), "Keşif Defteri içeriği");
       // sayfa metni düzeltmeleri (doğrulayıcı, 13 Kasım 2026)
       const bodyText = await page.locator("main").textContent();
       ok(bodyText.includes("ikincil bir belirti saydı") && !bodyText.includes("kötüleşmenin her hastada görülmediğini"), "Bleuler: prognoz ve ikincil bunama");
@@ -299,7 +301,8 @@ if (process.argv.includes("--browser")) {
       for (const t of ["tar", "kap", "tab", "boy", "kul"]) { await page.click("#tab-" + t); await settle(); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px ${t}: yatay taşma yok`); ok(await page.evaluate(() => [...document.querySelectorAll("main canvas")].filter((c) => c.offsetParent).every((c) => c.width > 0)), `${t}: görünür tuvaller çizildi`); }
       ok(await page.evaluate(() => Object.isFrozen(PsyDxLab) && !Object.getOwnPropertyDescriptor(window, "PsyDxLab").writable), "çekirdek salt okunur");
       ok(!(await page.locator("main").textContent()).includes("NaN") && !(await page.locator("main").textContent()).includes("undefined"), "NaN ya da undefined yok");
-      await page.locator(".digest").scrollIntoViewIfNeeded(); ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür");
+      await experiments.scrollIntoViewIfNeeded();
+      ok(await experiments.isVisible() && await page.locator(".digest.reading-theory").isVisible(), "Kavramlar ve Keşif Defteri görünür");
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));
       await ctx.close();
     }

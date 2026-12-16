@@ -41,6 +41,27 @@
       true,
     );
   }
+  // İkili sahnelerde yüzün yönü ve giysi rengi konuşmacıyı izlemeye yardım eder.
+  function portrait(g, x, y, color, size, facing, hair = false) {
+    const ctx = g.ctx;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(facing * size, size);
+    const skin = color === red ? "#e7aa83" : "#f2c9a4";
+    const ink = "#20263d";
+    if (hair) g.path([[-13,-46],[-17,-21],[-21,-15],[4,-14],[11,-46]],null,0,ink,true);
+    g.rect(-5,-39,10,15,skin);
+    g.path([[-20,0],[-17,-17],[-12,-23],[-6,-26],[2,-21],[7,-26],[15,-22],[19,0]],null,0,color,true);
+    g.line(-6,-25,2,-19,light,1.6);
+    g.line(2,-19,7,-25,light,1.6);
+    g.circle(0,-43,12,skin);
+    g.path([[10,-46],[15,-40],[10,-40]],null,0,skin,true);
+    g.circle(7,-44,1.15,ink);
+    g.path([[-13,-40],[-14,-50],[-10,-56],[-2,-58],[8,-57],[14,-50],[4,-50],[-4,-47],[-7,-40],[-10,-34]],null,0,ink,true);
+    g.path([[-12,-46],[-11,-52],[-6,-56],[2,-57],[8,-55]],"#866a62",1.4);
+    g.circle(-7,-41,2.6,skin);
+    ctx.restore();
+  }
   function floor(g) {
     g.rect(65, 243, 670, 60, "#35474e");
     for (let k = 0; k < 9; k++) g.line(74 + k * 77, 249, 54 + k * 86, 302, "#4c6064", 1);
@@ -176,7 +197,7 @@
       const measure = g.phase(t, 0.6, 0.94);
       const end = 220 + 360 * measure;
       const c = g.ctx;
-      label(g, 400, 42, t < 0.32 ? "Önce birini seç" : t < 0.6 ? "Sol uçları izle" : "Gövdenin uzunluğu", 25);
+      label(g, 400, 42, t < 0.32 ? "Hangi gövde uzun?" : t < 0.6 ? "Uçları izle" : "Gövdenin uzunluğu", 25);
       for (const i of [0, 1]) {
         const y = 113 + 120 * i, left = 220 + (i ? shift : -shift), color = i ? red : teal;
         g.line(left, y, left + 360, y, light, 6);
@@ -203,7 +224,14 @@
       c.setLineDash([6, 7]);
       for (const x of [220, 580]) g.line(x, 72, x, 300, blue, 2);
       c.restore();
-      if (t < 0.6) return;
+      if (t < 0.6) {
+        // Hareket sürerken iki bitiş noktasının yatay uzaklığını izle.
+        const left = 580 - shift, right = 580 + shift;
+        g.line(left, 293, right, 293, gold, 3);
+        for (const x of [left, right]) g.line(x, 284, x, 302, gold, 4);
+        cap(g, slide === 1 ? "İki sağ uç da aynı kılavuzda" : "Sağ uçlar arasındaki aralık");
+        return;
+      }
       g.rect(203, 290, 394, 67, "#263b47");
       for (let j = 0; j <= 24; j++) {
         const x = 220 + 15 * j;
@@ -211,6 +239,7 @@
         if (j % 6 === 0) label(g, x, 340, j * 10, 22, light);
       }
       g.line(220, 290, end, 290, gold, 4);
+      for (const y of [113, 233]) g.line(220, y, end, y, gold, 4);
       g.line(end, 91, end, 289, gold, 2);
       for (const y of [113, 233]) g.circle(end, y, 6, gold);
       label(g, 400, 389, measure === 1 ? "İki gövde de 240 birim" : Math.round(measure * 240) + " birim", 22, gold);
@@ -323,6 +352,8 @@
       ["Rapor", "“Sağa mı sola mı?” sorusu ile “açıkça gördün mü?” sorusu iki farklı yanıt ölçüsüdür."],
     ],
     (g, t) => {
+      label(g, 400, 48, t < 0.33 ? "1   ·   Okun yönünü tut" : t < 0.71 ?
+        "2   ·   Ok kayboldu" : "3   ·   İki ayrı yanıt ver", 24, light);
       g.rect(208, 78, 384, 216, "#e4d9bd", gold, 2);
       if (t < 0.33) {
         g.path(
@@ -352,8 +383,10 @@
             );
           }
       } else {
-        eye(g, 400, 177, 1.3);
-        label(g, 400, 248, "Hangi yön?", 25, dark);
+        eye(g, 400, 132, 1.1);
+        label(g, 400, 196, "Sağa mı, sola mı?", 25, dark);
+        g.line(250, 215, 550, 215, "#a89c80", 2);
+        label(g, 400, 258, "Ne kadar net gördün?", 24, dark);
       }
       // Uyaranı sabit tut. Üç ayrı zaman aralığını ekranın dışında göster.
       for (const [a, b, color] of [[0, 0.33, teal], [0.33, 0.71, g.choice ? light : gold], [0.71, 1, blue]]) {
@@ -363,7 +396,9 @@
         g.rect(x, 314, span * g.phase(t, a, b), 14, color);
       }
       g.line(112 + t * 576, 307, 112 + t * 576, 336, light, 4);
-      cap(g, t < 0.33 ? "Ok" : t < 0.71 ? (g.choice ? "Boş ekran" : "Görsel maske") : "Yön bildirimi");
+      for (const [i, name] of ["Ok", g.choice ? "Boş ekran" : "Maske", "Yanıt"].entries()) {
+        label(g, [204, 408, 603][i], 370, name, 22, i === (t < 0.33 ? 0 : t < 0.71 ? 1 : 2) ? gold : "#adc4ce");
+      }
     },
   );
   scenes["bilinc-kuramlari"].choices = {
@@ -519,26 +554,40 @@
     ],
     (g, t) => {
       floor(g);
-      person(g, 562, 245, red, 1.6);
-      const q = t < 0.25 ? t * 4 : g.choice ? 1 : 1 - g.phase(t, 0.48, 0.98);
+      g.rect(511, 139, 102, 104, "#45393a", "#ab7766", 3);
+      g.circle(599, 195, 4, gold);
+      portrait(g, 562, 245, red, 1.6, -1, true);
+      const time = Math.min(1, t / 0.98);
+      const q = time < 0.25 ? time * 4 : g.choice ? 1 : 1 - g.phase(time, 0.48, 0.98);
+      g.path([[143,244],[317,244],[336,285],[124,285]],"#8ba7a1",2,"#295859",true);
+      g.line(267, 263, 491, 263, "#6c828a", 3);
+      g.line(267, 263, 267 + 224 * Math.min(1, time * 4), 263, teal, 4);
+      if (time > 0.48 && !g.choice) g.line(491, 271, 267 + 224 * q, 271, gold, 4);
+      g.circle(267 + 224 * q, 267, 7, light, dark);
+      label(g, 226, 331, "Bloklar", 20, teal);
+      label(g, 548, 331, "Bakım veren", 20, red);
       g.line(172, 80, 628, 80, "#50616b", 3);
-      g.line(172, 80, 172 + 456*t, 80, teal, 4);
-      g.circle(172 + 456*t, 80, 7, gold);
-      for (const seconds of [0,5,20]) label(g,172 + seconds * 22.8,57, seconds + " sn",18);
-      label(g,400,124,"Geçen süre  " + Math.floor(20 * t) + " sn",20,gold);
-      person(g, 267 + 224 * q, 243, teal, 0.91);
+      g.line(172, 80, 172 + 456*time, 80, teal, 4);
+      for (const seconds of [0, 5, 10, 15, 20]) {
+        const tick = 172 + seconds * 22.8;
+        label(g, tick, 57, seconds + " sn", 20);
+        g.line(tick, 73, tick, 87, light, 2);
+      }
+      g.circle(172 + 456*time, 80, 8, gold);
+      label(g,400,124,"Geçen süre  " + Math.floor(20 * time) + " sn",22,gold);
+      portrait(g, 267 + 224 * q, 243, teal, 0.91, time < 0.48 || g.choice ? 1 : -1);
       block(g, 185, 230, 25, gold);
       block(g, 215, 226, 29, blue);
-      if (t < 0.25) cap(g, "Çocuk yaklaşıyor");
+      if (time < 0.25) cap(g, "Çocuk yaklaşıyor");
       else if (g.choice) cap(g, "Çocuk bakım verenin yanında");
-      else cap(g, t < 0.48 ? "Çocuk bakım verenin yanında" : t < 0.98 ? "Bloklara doğru ilerliyor" : "Blokların yanında");
+      else cap(g, time < 0.48 ? "Çocuk bakım verenin yanında" : time < 0.98 ? "Bloklara doğru ilerliyor" : "Blokların yanında");
     },
   );
   scenes["ego-psikolojisi-ve-nesne-iliskileri"].choices = {
-    label: "Gözlem kaydı",
+    label: "Gözlemcinin kayda verdiği başlık",
     options: ["Oyuna geri döndü", "Yanında kaldı"],
     results: [
-      "Yaklaşmanın ardından çocuk blokların yanına geri döner.",
+      "Çocuk blokların yanına döndü. Gözlemci buna “oyuna dönüş” dedi. Bloklara dokunduğu bir an gördün mü?",
       "Gözlenen iki dizide yaklaşmayı izleyen davranış değişmiştir. Bu kayıtlar yalnız başına çocuğun gerekçesini açıklamaz.",
     ],
     captions: [
@@ -643,7 +692,7 @@
       }
       for (let i = 0; i < 3; i++) {
         const y = 118 + 86 * i;
-        const progress = g.phase(3 * t, i, i + 0.96);
+        const progress = g.phase(3 * t, i, i + 0.9);
         const start = i === 2 && !g.choice ? 15 : 0;
         const x = at(-5 + 15 * progress);
         const diff = 10 - start;
@@ -651,18 +700,21 @@
         label(g, 109, y + 6, (i + 1) + ". prova", 21);
         g.line(at(-5), y, at(17), y, "#586c74", 4);
         for (let k = -5; k <= 17; k++) g.line(at(k), y - 3, at(k), y + 3, "#789197", 2);
-        g.line(at(start), y - 19, at(start), y + 18, gold, 4);
+        if (i < 2 || progress > 0) g.line(at(start), y - 19, at(start), y + 18, gold, 4);
+        else label(g, 664, y + 7, "Başlangıç?", 21, gold);
         if (progress > 0) {
           g.line(at(-5), y, x, y, blue, 4);
           g.circle(x, y, 9, light, dark, 2);
         }
         if (progress === 1) {
-          for (const a of [at(start), x]) g.line(a, y + 19, a, y + 29, color, 3);
+          g.rect(Math.min(at(start), x), y + 14, Math.abs(at(start) - x), 12, color + "48");
+          for (const a of [at(start), x]) g.line(a, y + 13, a, y + 29, color, 3);
           g.line(at(start), y + 26, x, y + 26, color, 3);
           label(g, 664, y + 7, diff > 0 ? "10 dk geç" : "5 dk erken", 22, color);
         }
       }
-      cap(g, "Sarı çizgi başlangıcı, noktanın durduğu yer varışı gösterir.");
+      cap(g, t < 2 / 3 ? "Sarı çizgi başlangıcı, nokta varışı gösterir." :
+        "Üç gün de aynı kapıdan saat 18.10’da girdi.");
     },
   );
   scenes["freud-ve-klasik-psikanaliz"].choices = {
@@ -885,18 +937,31 @@
       ],
     ],
     (g, t) => {
-      person(g, 192, 247, teal, 1.5);
-      person(g, 607, 247, red, 1.5);
-      let d = g.phase(t, 0.05, 0.5);
-      folded(g, 227 + 333 * d, 170 - 24 * Math.sin(d * Math.PI), 0.9);
+      for (const [x, name, color] of [[152, "Derya", teal], [648, "Arda", red]]) {
+        g.circle(x, 184, 62, color + "17", color, 2);
+        portrait(g, x, 224, color, 1.55, x < 400 ? 1 : -1, x < 400);
+        label(g, x, 285, name, 24, color);
+      }
+      label(g, 400, 78, "“Sonra konuşuruz.”", 28);
+      const d = g.phase(t, 0.05, 0.5);
+      const arc = u => 172 - 49 * Math.sin(Math.PI * u);
+      const route = Array.from({length: 41}, (_, i) => [236 + 328 * i / 40, arc(i / 40)]);
+      g.path(route, "#415868", 3);
+      g.path(route.slice(0, 1 + Math.floor(d * 40)), teal, 4);
+      folded(g, 236 + 328 * d, arc(d), 1.1);
       if (g.choice && t > 0.5) {
-        let k = g.phase(t, 0.5, 0.95);
-        folded(g, 572 - 335 * k, 217, 0.85);
-        label(g, 420, 284, "Saat üçte?");
-      } else
-        for (let j = 0; j < 3; j++) g.circle(375 + j * 20, 253, 3 + j * Math.max(0, t - 0.5) * 2, "#8b9b9f");
-      if (g.choice) cap(g, "Öneriye zaman bildiren yanıt");
-      else cap(g, "“Sonra konuşuruz.”  •  Ardından sessizlik");
+        const k = g.phase(t, 0.5, 0.95);
+        g.path(route.slice(0, 1 + Math.floor(k * 40)).map(([x,y]) => [800-x, 388-y]), red, 4);
+        folded(g, 564 - 328 * k, 388 - arc(k), 1.1);
+        label(g, 400, 318, "“Saat üçte?”", 25, red);
+      } else if (t > 0.5) {
+        for (let j = 0; j < 3; j++) {
+          const r = Math.sin(Math.PI * g.phase(t, 0.51 + j * 0.12, 0.73 + j * 0.12));
+          g.circle(372 + j * 28, 248, 6 + 5 * r, r > 0.1 ? gold : "#8fa5b6");
+        }
+        label(g, 400, 318, "Henüz yanıt yok", 23);
+      }
+      cap(g, t <= 0.5 ? "Derya → Arda" : g.choice ? "Arda → Derya" : "Sessizliğin nedenini biliyor muyuz?");
     },
   );
   scenes["iliskisel-psikanaliz-ve-zihinsellestirme"].choices = {
@@ -957,8 +1022,16 @@
         if (f === 0) label(g, x, 186, "%" + 5 * count, 27, light);
         if (f === 1) {
           label(g, x, 100, count + " / 20    ·    %" + 5 * count, 23);
+          // Eşit aralıklı işaretlerin her biri bin puan. Kısa çubukları da aynı eksende oku.
           g.line(x - 166, 234, x + 166, 234, "#405a65", 7);
-          g.line(x - 166, 234, x - 166 + 332 * (count / 20) * (reward / 4000) * reveal, 234, c, 7);
+          for (let step = 0; step <= 4; step++) {
+            const tick = x - 166 + step * 83;
+            g.line(tick, 224, tick, 244, "#c0d2dc", 2);
+            if (!(step % 2)) label(g, tick, 270, step ? step + ".000" : "0", 18);
+          }
+          const end = x - 166 + 332 * (count / 20) * (reward / 4000) * reveal;
+          g.line(x - 166, 234, end, 234, c, 7);
+          if (reveal) g.circle(end, 234, 7, c, dark);
         }
         label(g, x, 322, reveal ? "Ortalama   " + (reward * count / 20).toLocaleString("tr-TR") : (20 - count) + " boş dilim", 23, c);
       }
@@ -1083,7 +1156,7 @@
       ],
     ],
     (g, t) => {
-      person(g, 200, 258, teal, 1.5);
+      portrait(g, 200, 258, teal, 1.5, 1, true);
       g.path(
         [
           [192, 198],
@@ -1093,16 +1166,22 @@
         gold,
         2,
       );
-      g.rect(164, 216, 84, 26, light);
-      g.text(206, 234, g.choice ? "Ziyaretçi" : "Üye", 15, dark, "center");
+      g.rect(139, 216, 122, 38, light);
+      label(g, 200, 242, g.choice ? "Ziyaretçi" : "Üye", 21, dark);
       label(g, 201, 122, "Mina", 22, teal);
-      label(g, 536, 91, "Kural · Yalnız üyeler", 19, light);
+      label(g, 536, 91, "Kural · Yalnız üyeler", 23, light);
       g.rect(459, 187, 139, 76, "#99725a", gold, 3);
       g.line(480, 196, 576, 196, dark, 5);
-      let d = g.phase(t, 0.15, 0.88);
-      folded(g, 253 + (g.choice ? 112 : 272) * d, 173 + 22 * d - 30 * Math.sin(d * Math.PI), 0.64);
+      label(g, 528, 238, "Öneriler", 20);
+      const d = g.phase(t, 0.15, 0.88);
+      const distance = Math.min(g.choice ? 112 : 272, 272 * d);
+      folded(g, 253 + distance, 173 + distance * 22/272 - 30 * Math.sin(distance * Math.PI/272), 0.83);
       const gate = g.choice ? 0 : g.phase(t,0.32,0.48);
       g.line(397, 215, 397 + 66 * Math.sin(gate * Math.PI/2), 215 - 110 * Math.cos(gate * Math.PI/2), gate ? teal : red, 5);
+      g.circle(397, 215, 8, light, dark);
+      g.line(260, 300, 531, 300, "#485f70", 4);
+      g.line(260, 300, 260 + distance, 300, gate || t < 0.42 ? teal : red, 5);
+      g.circle(260 + distance, 300, 7, gold);
       if (t < 0.42) cap(g, "Karttaki unvanı kuralla karşılaştır");
       else if (g.choice) cap(g, "Ziyaretçi kartı · fiş kutunun dışında");
       else cap(g, "Üyelik kartı  •  öneri kutusu");
@@ -1200,13 +1279,25 @@
       const partner = 455 + (g.choice ? 73 : -24) * t;
       g.path([[346, 48], [410, 48], [deniz + 68, 229], [deniz - 68, 229]], null, 0, "#f4d78c22", true);
       label(g, deniz, 118, "Deniz", 22, teal);
-      g.line(195, 266, deniz, 266, teal, 4);
-      g.line(455, 266, partner, 266, red, 4);
-      g.line(574, 266, 574 + (g.choice ? 76 : -65) * t, 266, blue, 4);
-      for (const [x, col] of [[deniz,teal],[partner,red],[574 + (g.choice ? 76 : -65) * t,blue]]) g.circle(x,266,6,col);
-      person(g, deniz, 229, teal, 1.32);
-      person(g, 455 + (g.choice ? 73 : -24) * t, 229, red, 1.25);
-      person(g, 574 + (g.choice ? 76 : -65) * t, 229, blue, 1.25);
+      const third = 574 + (g.choice ? 76 : -65) * t;
+      for (const [start, x, col] of [[195,deniz,teal],[455,partner,red],[574,third,blue]]) {
+        g.line(start, 266, x, 266, col, 4);
+        g.circle(start, 266, 6, dark, col);
+        g.circle(x, 266, 6, col);
+        if (Math.abs(x - start) > 14) {
+          const back = x - Math.sign(x - start) * 11;
+          g.path([[back, 258], [x,266], [back,274]], col, 3);
+        }
+      }
+      // Sahne genişliğini sabit tutup ilk yerleşim ile son yerleşimi iki cetvelde göster.
+      for (const [y, left, right, color, text] of [[303,195,574,"#8096a1","Başta"],[329,deniz,third,gold,"Şimdi"]]) {
+        label(g, 124, y + 5, text, 19, light);
+        g.line(left,y,right,y,color,4);
+        for (const x of [left,right]) g.line(x,y-6,x,y+6,color,3);
+      }
+      portrait(g, deniz, 229, teal, 1.32, 1);
+      portrait(g, partner, 229, red, 1.25, g.choice ? 1 : -1, true);
+      portrait(g, third, 229, blue, 1.25, g.choice ? 1 : -1);
       g.path(
         [
           [80, 48],
@@ -1276,7 +1367,7 @@
     (g, t) => {
       const first = [1,1,0,0], second = g.choice ? first : [1,0,0,1];
       let same=0, read=0;
-      label(g,400,50,"Birbirinden bağımsız iki kayıt",23);
+      label(g,400,50,"A ve B aynı kodu mu yazdı?",24);
       first.forEach((v,i) => {
         const x=102 + 162*i;
         const start=0.205*i;
@@ -1298,7 +1389,10 @@
         const match = v===second[i], q=g.phase(t,start+0.24,start+0.36);
         if(q>0) {
           g.line(x+60,248,x+60,248+29*q,match?teal:red,3);
-          g.circle(x+60,248+29*q,7,match?teal:red);
+          const cy = 248 + 29 * q;
+          g.circle(x+60,cy,14,match?teal:red, dark);
+          if (match) g.path([[x+53, cy],[x+58, cy+5],[x+67, cy-6]], dark, 3);
+          else for (const side of [-1,1]) g.line(x+54,cy+6*side,x+66,cy-6*side,dark,3);
         }
         if (q===1) {
           read++;
@@ -1306,7 +1400,8 @@
           label(g,x+60,318,match?"Aynı":"Farklı",22,match?teal:red);
         }
       });
-      cap(g,read ? "Karşılaştırılan fiş  "+read+"     ·     Uyuşma  "+same+"     ·     Ayrışma  "+(read-same) : "Bir fiş için iki kodu da bekle");
+      cap(g,read === 4 ? "Uyum   " + same + " / 4   ·   %" + (25 * same) + "      Asıl fişleri gördün mü?" :
+        read ? "Karşılaştırılan fiş  "+read+"     ·     Uyuşma  "+same+"     ·     Ayrışma  "+(read-same) : "Bir fiş için iki kodu da bekle");
     },
   );
   scenes["psikiyatri-tarihi-ve-tani-sistemleri"].choices = {
@@ -1458,8 +1553,10 @@
     (g, t) => {
       const x0 = 400,
         w = 135;
+      g.rect(x0-w, 108, 2*w, 152, "#84c0f019");
+      g.line(x0, 108, x0, 260, "#7898a8", 2);
       for (let i = 0; i < 2; i++) {
-        let y = 128 + i * 115;
+        const y = 128 + i * 115;
         rail(g, 130, y, 540, 4);
         for (let j = -2; j <= 2; j++)
           label(
@@ -1467,20 +1564,23 @@
             x0 + w * j,
             y + 34,
             i ? String(50 + j * 10) : (30.07 + j * 5.93).toFixed(2).replace(".", ","),
-            16,
+            19,
           );
       }
       const z = ((g.choice ? 24.14 : 39) - 30.07) / 5.93;
-      let x = x0 + w * z * t;
+      const x = x0 + w * z * t;
       g.line(x0, 128, x, 128, teal, 6);
       g.line(x0, 243, x, 243, teal, 6);
       g.line(x, 94, x, 139, gold, 3);
-      g.line(x, 170, x, 254, gold, 3);
+      for (const y of [128, 243]) g.circle(x, y, 7, gold, dark);
+      g.line(x, 174, x, 228, gold, 3);
+      g.path([[x-6, 221], [x, 229], [x+6, 221]], gold, 3);
       g.line(x, 285, x, 295, gold, 3);
       const tr = (v, d) => v.toFixed(d).replace(".", ",");
       label(g, x, 79, "Ham  " + tr(30.07 + 5.93 * z * t, 2), 21, gold);
       label(g, x, 320, "T  " + tr(50 + 10 * z * t, 1), 21, gold);
-      cap(g, "Üstte ham puan  •  altta T puanı");
+      label(g, g.choice ? 515 : 282, 207, "z = " + tr(z * t, 2), 23);
+      cap(g, "Bir aralık   ·   5,93 ham puan   ↔   10 T puanı");
     },
   );
   scenes["psikometri-ve-olcme"].choices = {
@@ -1512,16 +1612,34 @@
       ],
     ],
     (g, t) => {
-      for (let i = 0; i < 2; i++) {
-        let y = 144 + i * 90;
-        rail(g, 200, y, 410, 10);
-        let x = 200 + 41 * (i ? (g.choice ? 8 : 6) : 9) * t;
-        g.circle(x, y, 12, i ? red : teal);
-        label(g, 135, y + 6, i ? "Grup B" : "Grup A");
-        label(g, 664, y + 6, i ? (g.choice ? "+8" : "+6") : "+9", 22);
+      const b = g.choice ? 8 : 6, gap = 9 - b;
+      const x = score => 175 + 46 * score;
+      label(g, 400, 50, "Başlangıca göre ortalama değişim", 24);
+      for (let v = 0; v <= 10; v++) {
+        label(g, x(v), 95, v, 19);
+        g.line(x(v), 107, x(v), 245, "#3d5365", 1);
       }
-      if (g.choice) cap(g, "Ortak cetvel  •  grup farkı bir puan");
-      else cap(g, "Ortak cetvel  •  grup farkı üç puan");
+      for (const [i, score] of [9, b].entries()) {
+        const y = 134 + i * 90, color = i ? red : teal;
+        const progress = g.phase(t, i * 0.32, i * 0.32 + 0.3);
+        rail(g, x(0), y, 460, 10);
+        g.line(x(0), y, x(score * progress), y, color, 7);
+        g.circle(x(score * progress), y, 11, color, dark);
+        label(g, 98, y + 7, i ? "Grup B" : "Grup A", 22);
+        if (progress === 1) label(g, 686, y + 7, "+" + score, 23, color);
+      }
+      if (t < 0.62) {
+        cap(g, t < 0.32 ? "Önce A grubunu izle" : "B grubu aynı ölçeği kullanıyor");
+        return;
+      }
+      g.rect(x(b), 158, gap * 46, 42, "#ffd68c2b");
+      g.line(x(b), 179, x(b + gap * g.phase(t, 0.62, 0.76)), 179, gold, 5);
+      label(g, 302, 188, "9 − " + b + " = " + gap + " puan", 22, gold);
+      for (let j = 0; j < 5; j++)
+        g.rect(141 + 46 * j, 277, 42, 25, j < gap && t > 0.76 ? gold : "#425d6f");
+      label(g, 535, 299, "1 standart sapma = 5 puan", 21);
+      cap(g, t < 0.76 ? "Aradaki farkı beş puanla karşılaştır" :
+        "Standartlaştırılmış fark    " + gap + " / 5 = " + (gap / 5).toFixed(2).replace(".", ","));
     },
   );
   scenes["psikopatoloji-ve-psikoterapi-ekolleri"].choices = {
@@ -1559,8 +1677,8 @@
       g.rect(567, 52, 139, 75, light);
       g.rect(567, 52, 139, 14, red);
       label(g, 636, 105, "18.00", 24, dark);
-      person(g, 109, 263, teal, 1.45);
-      person(g, 691, 263, red, 1.45);
+      portrait(g, 109, 263, teal, 1.45, 1);
+      portrait(g, 691, 263, red, 1.45, -1, true);
       label(g, 109, 300, "Deniz", 22);
       label(g, 691, 300, "Ece", 22);
       for (let i = 0; i < 2; i++) {
@@ -1582,10 +1700,13 @@
           "17.42   •   Hatırlatma", 21);
       }
       g.line(180, 331, 620, 331, "#52737c", 3);
+      g.line(224, 331, 224 + 220 * g.phase(t, 0.1, 0.6), 331, blue, 6);
+      if (t > 0.6) g.line(444, 331, 444 + 176 * g.phase(t, 0.6, 1), 331, gold, 6);
       for (const k of [0.1, 0.6]) if (t >= k) g.circle(180 + k * 440, 331, 6, light);
       g.circle(180 + 440 * t, 331, 8, gold);
-      cap(g, t < 0.6 ? "Saat ilerlerken mesajların sırasını izle." :
-        g.choice ? "Deniz → Ece     ardından     Ece → Deniz" : "Deniz → Ece     ardından     Deniz → Ece");
+      cap(g, t < 0.6 ? "Hatırlatmadan sonra kaç dakika geçti?" :
+        t < 0.88 ? (g.choice ? "Deniz → Ece     ardından     Ece → Deniz" : "Deniz → Ece     ardından     Deniz → Ece") :
+          "İki mesaj arası 10 dk    ·    İkinci mesajdan toplantıya 8 dk");
     },
   );
   scenes["sistemik-psikoloji-ve-aile-yaklasimlari"].choices = {

@@ -153,7 +153,12 @@ if (process.argv.includes("--browser")) {
       await has("ilSet", "%112,0"); await has("ilTruth", "%100,0"); await has("ilSetD", "+%12,0"); ok((await inked("ilCanvas")) > 0.005, "Müller-Lyer çizili");
       await page.click("#adjPlus"); await has("ilSet", "%112,5"); await page.click("#adjMinus"); await page.click("#adjMinus"); await has("ilSet", "%111,5");
       await page.click("#ilRecord"); await has("ilLast", "%111,5"); await has("ilLastD", "+%11,5"); await has("ilCount", "1"); await has("ilStatus", "uzatman gerekti"); await has("ilSet", "%85,5");
-      await page.click("#ilRecord"); await page.click("#ilRecord"); await has("ilCount", "3"); await has("ilStatus", "3 denemenin ortalaması");
+      await has("ilLog", "%112,0 → %111,5");
+      await has("mlGroups", "Kısa başlangıç · henüz deneme yok");
+      await page.click("#ilRecord");
+      await has("mlGroups", "Kısa başlangıç · 1 deneme · ortalama %85,5");
+      await has("mlGroups", "Uzun başlangıç · 1 deneme · ortalama %111,5");
+      await page.click("#ilRecord"); await has("ilCount", "3"); await has("ilStatus", "3 denemenin ortalaması");
       await sel("mlCmp", "none"); await has("ilCount", "0");
       for (let i = 0; i < 3; i++) {
         await page.locator("#adj").evaluate(el => { el.value = "100"; el.dispatchEvent(new Event("input")); });
@@ -229,8 +234,10 @@ if (process.argv.includes("--browser")) {
       ok(await page.evaluate(() => getComputedStyle(document.querySelector("#rtArena .ap-pad")).borderRadius === "50%"), "hedefler yuvarlak");
       await page.click("#rtClear"); await has("rtB", "—");
       await noOverflow("tepki");
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator(".digest").scrollIntoViewIfNeeded();
-      ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür");
+      for (const block of [".reading-theory", "#defter-laboratuvar"]) {
+        await page.locator(block).scrollIntoViewIfNeeded();
+        ok(await page.locator(block).isVisible(), "Ders bölümü görünür " + block);
+      }
       assert.deepEqual(sent, [], "ağ isteği yok"); checks++;
       ok(await page.evaluate(() => Object.isFrozen(PerceptionLab) && !Object.getOwnPropertyDescriptor(window, "PerceptionLab").writable), "çekirdek salt okunur");
       assert.deepEqual(errors, []); checks++;

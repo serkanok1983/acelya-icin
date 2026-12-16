@@ -217,7 +217,7 @@ if (process.argv.includes("--browser")) {
       // 1 · Seçimler
       await has("secCount", "0 / 10"); await has("secEU", "—");
       await page.click("#q-P1-1"); await has("r-P1", "%82"); await has("r-P1", "aynı"); await has("r-P1", "Beklenen değer: A için 2409");
-      await page.click("#q-P2-0"); await has("chk-allais", "hiçbir fayda fonksiyonu"); await has("secEU", "1 / 1");
+      await page.click("#q-P2-0"); await has("chk-allais", "sonuçlara verdiğin değerin sabit"); await has("chk-allais", "beklenen fayda modeli açıklayamıyor"); await has("secEU", "1 / 1");
       await page.click("#q-P3-1"); await page.click("#q-P4-1"); await has("chk-certainty", "uygun bir fayda"); await has("secEU", "1 / 2"); await has("secModal", "3 / 4");
       ok((await page.locator("#q-P4-1").getAttribute("aria-pressed")) === "true", "seçili düğme işaretli");
       const f1 = await page.locator("#adQ1").getAttribute("data-frame");
@@ -281,8 +281,8 @@ if (process.argv.includes("--browser")) {
       ok(await page.evaluate(() => [...document.querySelectorAll("main canvas")].filter((c) => c.offsetParent).every((c) => c.width > 0)), "görünür tuvaller çizildi");
       ok(await page.evaluate(() => Object.isFrozen(DecisionLab) && !Object.getOwnPropertyDescriptor(window, "DecisionLab").writable), "çekirdek salt okunur");
       ok(!(await page.locator("main").textContent()).includes("NaN") && !(await page.locator("main").textContent()).includes("undefined"), "NaN ya da undefined yok");
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator(".digest").scrollIntoViewIfNeeded();
-      ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür");
+      await page.waitForSelector(".digest #defter-laboratuvar", { state: "attached", timeout: 15000 }); await page.locator(".digest #defter-laboratuvar").scrollIntoViewIfNeeded();
+      ok(await page.locator(".digest #defter-laboratuvar").isVisible(), "Keşif Defteri görünür");
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));
       await ctx.close();
     }
