@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Psikiyatri Tarihi ve Tanı Sistemleri: Sınıflama, Güvenilirlik, Taban Oranı</title>
-<meta name="description" content="Kraepelin'den DSM-5-TR ve ICD-11'e psikiyatrik sınıflamanın nasıl kurulduğu ve ne kadar iyi çalıştığı: zaman çizelgesi, Cohen'in kappası ile değerlendirici uyumu, taramada taban oranı, kategori ile boyut tartışması. Tanı koymaz; bütün alıştırma verileri kurgusaldır.">
+<meta name="description" content="İki değerlendirici dört fişte de aynı karara varıyor. İkisi birden yanılabilir mi? Ortak ölçütlerin tarihini izle, uyumu say ve fişlerin asıllarını aç.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .pt-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
@@ -104,8 +105,38 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="psikiyatri-tarihi-ve-tani-sistemleri">
 <main class="app-content">
 <h1>Psikiyatri Tarihi ve Tanı Sistemleri</h1>
-<p class="hint">Ruhsal bozuklukların bugünkü adları ve sınırları iki yüz yıllık bir çabanın ürünüdür: hastanelerdeki gözlemlerden Kraepelin'in gidiş ve sonuca dayalı ayrımına, oradan açık ölçütlü el kitaplarına (DSM-III, 1980) ve bugünkü DSM-5-TR ile ICD-11'e. Bu sayfa sınıflamanın nasıl kurulduğunu ve ne kadar iyi çalıştığını sınar: iki değerlendirici aynı kişiye aynı adı ne sıklıkla verir (Cohen'in kappası)? Seyrek bir durumda pozitif bir tarama sonucu ne anlama gelir (taban oranı)? Bir süreklilik üzerine çizilen eşik "yaygınlığı" nasıl değiştirir? Sonra kültürler arası farkları ve alanın büyük tartışmalarını kaynaklarıyla görürsün.</p>
-<p class="pt-care" id="careNote">Bu sayfa bir tarih ve istatistik sayfasıdır: kimseye tanı koymaz, kimseyi taramaz, tedavi ya da ilaç önermez. Bütün alıştırmalardaki vakalar, testler ve sayılar kurgusaldır ve öyle işaretlenmiştir; girdiğin hiçbir şey kaydedilmez ya da gönderilmez. Kendin ya da bir yakının için kaygın varsa bir sağlık profesyoneline başvurabilirsin; acil bir durumda 112'yi ara (Sağlık Bakanlığı'nın sayfasında "Acil Çağrı" numarası olarak yer alır).</p>
+<section class="field-study" id="fis-asli" data-after-concepts aria-labelledby="fis-baslik">
+  <h3 id="fis-baslik">İki kişi de aynı işareti kaçırabilir mi?</h3>
+  <p>Bir arşivde iki görevli, dört fişin kopyasında mühür arıyor. Önce A ile B’yi tam uyuma getir. Şimdi asılları aç. İkisinin de yanıldığı fişleri bulabilir misin?</p>
+  <svg viewBox="0 0 340 244" aria-hidden="true">
+    <defs>
+      <g id="fis-muhur">
+        <circle r="16" stroke="#9c3541" stroke-width="2.5" fill="#f3d7b6"/>
+        <path stroke="#9c3541" stroke-width="2" fill="none" d="M-11 0H11M0-11V11M-7-7L7 7M-7 7L7-7"/>
+        <circle r="4" fill="#9c3541"/>
+      </g>
+      <g id="fis-bos">
+        <circle r="15" stroke="#365564" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+        <path d="M-8 0H8" stroke="#365564" stroke-width="3"/>
+      </g>
+      <g id="fis-kagit">
+        <path fill="#ffeece" d="M-29 37H17L29 49V213H-29Z"/>
+        <path fill="#e0ab7d" d="M17 37V49H29Z"/>
+        <path d="M-24 91H24M-24 148H24" stroke="#ad917c" stroke-dasharray="4 2"/>
+      </g>
+      <g id="fis-kapali">
+        <rect x="-25" y="-23" width="50" height="46" fill="#44576e" rx="4"/>
+        <text y="7" font-size="22">?</text>
+      </g>
+    </defs>
+    <text x="25" y="71">A</text><text x="25" y="125">B</text><text x="25" y="186">Asıl</text>
+    <g id="fis-veri"></g>
+  </svg>
+  <label><input type="checkbox" id="fis-uyum"> B de A ile aynı kodları versin</label>
+  <label><input type="checkbox" id="fis-ac"> Asıllardaki mühürleri göster</label>
+  <output id="fis-yorum" for="fis-uyum fis-ac" aria-live="polite"></output>
+</section>
+<p class="pt-care" id="careNote">Bu tarih ve istatistik dersi kimseye tanı koymaz, kimseyi taramaz, tedavi ya da ilaç önermez. Alıştırmalardaki kayıtlar kurgusaldır. Deftere yazdıkların bu tarayıcıda kalır. Kişisel sağlık bilgisi yazma. Kendin ya da bir yakının için kaygın varsa bir sağlık profesyoneline başvurabilirsin. Acil bir durumda 112'yi ara.</p>
 
 <div class="pt-tabs" role="tablist" aria-label="Psikiyatri tarihi bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-tar" role="tab" aria-controls="panel-tar" aria-selected="true" tabindex="0">01 · Tarihçe</button>
@@ -199,7 +230,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 
 <h2 class="pt-h2">Gerçek alan denemelerinde bildirilen κ değerleri</h2>
-<p class="pt-note">Aşağıdaki değerler yayımlanmış çalışmalardandır. Önemli bir uyarı: yöntemler farklıdır. DSM-III denemelerinde değerlendiriciler çoğunlukla aynı görüşmeyi birlikte izledi (ortak görüşme) ya da ayrı görüşme yaptı; DSM-5 denemelerinde aynı hastayı iki klinisyen ayrı zamanlarda, birbirinden habersiz görüştü. Chmielewski ve arkadaşları (2015), yöntemin tek başına κ'yı 0,80'den 0,47'ye indirebildiğini gösterdi. Kendi eşiğini seç: bir tanı sistemi için "yeterince güvenilir" en düşük κ kaç olmalı?</p>
+<p class="pt-note">Aşağıdaki değerler yayımlanmış çalışmalardandır. Önemli bir uyarı: yöntemler farklıdır. DSM-III denemelerinde değerlendiriciler çoğunlukla aynı görüşmeyi birlikte izledi (ortak görüşme) ya da ayrı görüşme yaptı; DSM-5 denemelerinde aynı hastayı iki klinisyen ayrı zamanlarda, birbirinden habersiz görüştü. Chmielewski ve arkadaşları (2015), kayıt yönteminde ortalama κ değerini 0,80, ayrı görüşmelerde 0,47 buldu. Örneklemler de farklı olduğundan bu farkın tamamını yönteme bağlamak güçtür. Kendi eşiğini seç: bir tanı sistemi için "yeterince güvenilir" en düşük κ kaç olmalı?</p>
 <div class="pt-grid"><div>
 <div class="pt-plate"><h2>Bildirilen κ değerleri ve seçili ölçeğin aralıkları</h2><canvas class="pt-canvas is-tall" id="kField" role="img" aria-label="DSM-III, DSM-5 ve 2015 yöntem çalışmasında bildirilen kappa değerleri; arka planda seçili yorumlama ölçeğinin aralıkları ve okurun eşiği"></canvas><p class="pt-caption">Noktalar bildirilen κ değerleridir; arka plan şeritleri seçili yorumlama ölçeğinin aralıklarıdır, kesikli çizgi senin eşiğin.</p></div>
 <div class="pt-tbl" id="fTable" role="table" aria-label="Bildirilen kappa değerleri, seçili ölçekteki adları ve eşiği geçip geçmedikleri"></div>
@@ -251,7 +282,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <!-- ═══ 4 · Kategori ve boyut ═══ -->
 <section id="panel-boy" role="tabpanel" aria-labelledby="tab-boy" hidden>
-<p class="pt-note">DSM ve ICD kategoriktir: bir kişi bir tanının ölçütlerini ya karşılar ya karşılamaz. Oysa ölçülen belirtilerin çoğu, sağlıktan bozukluğa kesintisiz uzanan bir süreklilik üzerindedir. Bu sekmedeki veri <strong>sentetiktir</strong>: bilgisayarın ürettiği, hiçbir gerçek ölçeğe karşılık gelmeyen bir "puan" (ortalama 0, standart sapma 1 olan bir gizil özellik artı ölçüm hatası). İki model arasında seçim yap: tek bir süreklilik ya da iki gruplu bir karışım. Sonra eşiği kaydır ve "yaygınlığın" nasıl değiştiğine bak.</p>
+<p class="pt-note">DSM ve ICD’de birçok kategori için ölçütlerin karşılanıp karşılanmadığına bakılır. Bazı değerlendirmeler ayrıca şiddet gibi boyutlar içerir. Bir özelliği sürekli bir puanla anlatınca ne kazanırız? Bu bölümdeki veri <strong>sentetiktir</strong>: bilgisayarın ürettiği, hiçbir gerçek ölçeğe karşılık gelmeyen bir "puan" (ortalama 0, standart sapma 1 olan bir gizil özellik artı ölçüm hatası). İki model arasında seçim yap: tek bir süreklilik ya da iki gruplu bir karışım. Sonra eşiği kaydır ve "yaygınlığın" nasıl değiştiğine bak.</p>
 <div class="pt-grid"><div>
 <div class="pt-plate"><h2>Sentetik puanların dağılımı ve eşik</h2><canvas class="pt-canvas" id="cHist" role="img" aria-label="Sentetik iki bin kişilik örneklemin puan histogramı, model yoğunluğu ve dikey eşik çizgisi"></canvas><p class="pt-caption">Sütunlar: tohumlu sentetik örneklemin (2000 kişi) ilk ölçümü. Eğri: modelin yoğunluğu. Turuncu çizgi: eşik; sağındakiler "kategoriye giriyor" sayılır. Karışım modelinde mor eğri küçük grubun payıdır.</p></div>
 <div class="pt-plate"><h2>Eşiğe karşı "yaygınlık"</h2><canvas class="pt-canvas" id="cCurve" role="img" aria-label="Eşik değerine karşı eşiğin üstünde kalanların oranı; karışım modelinde küçük grubun payı yatay çizgiyle"></canvas><p class="pt-caption">Turuncu: eşiğin üstündeki oran (modelin değeri). Karışım modelinde kesikli mor çizgi küçük grubun gerçek payıdır. Nokta: geçerli eşik.</p></div>
@@ -303,7 +334,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </section>
 
 <details class="pt-sources"><summary>Sayı biçimi, model sınırları ve kaynaklar</summary>
-<p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; yüzdeler "%26,9" biçimindedir. Tohumlu örneklemler mulberry32 üreteciyle yapılır: aynı tohum aynı sonucu verir. Rastgele "hangisi önce" çiftleri tohumsuzdur. Hiçbir yanıt, tahmin ya da ayar saklanmaz veya gönderilmez. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar. Hesap çekirdeği <code>window.PsyDxLab</code> olarak dondurulmuş biçimde açıktır.</p>
+<p><a href="https://www.who.int/news/item/08-03-2024-new-manual-released-to-support-diagnosis-of-mental--behavioural-and-neurodevelopmental-disorders-added-in-icd-11">Dünya Sağlık Örgütü · ICD-11’de kategoriler ve boyutlar</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/">Değerlendiriciler arası uyum ve kappa</a></p>
+<p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; yüzdeler "%26,9" biçimindedir. Tohumlu örneklemler mulberry32 üreteciyle yapılır: aynı tohum aynı sonucu verir. Rastgele "hangisi önce" çiftleri tohumsuzdur. Bu beş bölümdeki hesap ayarları sayfa yenilendiğinde sıfırlanır. Defterdeki tahminler ve notlar bu tarayıcıda saklanır. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar. Hesap çekirdeği <code>window.PsyDxLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>02., 03. ve 04. sekmelerdeki vakalar, test, durum ve puanlar kurgusal ya da sentetiktir; gerçek bir tanı ölçütüne, ölçeğe ya da tarama programına karşılık gelmez. Hiçbir tanı ölçütünün ya da ölçeğin metni sayfada yer almaz. Normal dağılım fonksiyonu Numerical Recipes'in tamamlayıcı hata fonksiyonu yaklaşımıyla (bağıl hata 1,2 · 10⁻⁷'den küçük), iki değişkenli normal olasılık Simpson tümlevi ile hesaplanır.</p>
 <ul>
 <li>DSM baskıları (DSM-I 1952: 130 sayfa, 106 bozukluk; DSM-II 1968: 134 sayfa, 182; DSM-III 1980: 494 sayfa, 265 kategori, Spitzer, RDC ve Feighner etkisi, NIMH alan denemeleri 1977–1979; DSM-III-R 1987: 567 sayfa, 292; DSM-IV 1994: 886 sayfa, 410, Allen Frances, klinik anlamlılık ölçütü; DSM-IV-TR 2000; DSM-5 18 Mayıs 2013, çok eksenli sistemin bırakılması, Arap rakamları; κ 0,28 majör depresif bozukluk, 0,78 majör nörobilişsel bozukluk; Spitzer ve Fleiss 1974: 18 kategoriden 3'ü; APA 1973 ve 1974 kararları, DSM-II'nin 1974'teki yedinci basımı): Wikipedia, "Diagnostic and Statistical Manual of Mental Disorders" (açıldı: 13 Kasım 2026).</li>
@@ -993,6 +1025,51 @@ setVals(B_DEF); bCompute();
 setVals(C_DEF); cCompute();
 rmBuild(); rmRender();
 setTab('tar');
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const first = [1, 1, 0, 0];
+  const original = [1, 0, 1, 0];
+  function compare() {
+    const same = get("fis-uyum").checked;
+    const reveal = get("fis-ac").checked;
+    const second = same ? first : [1, 0, 0, 1];
+    const marks = data => data.map(v => v ? "var" : "yok").join(", ");
+    const misses = data => data.flatMap((v, i) => v === original[i] ? [] : [i + 1]).join(" ve ");
+    const pairs = first.filter((v, i) => second[i] === v).length;
+    const columns = get("fis-veri");
+    columns.replaceChildren();
+    function add(tag, attributes) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      columns.append(node);
+      return node;
+    }
+    first.forEach((a, index) => {
+      const x = 87 + 70 * index;
+      const match = a === second[index];
+      add("text", { x, y: 24 }).textContent = "Fiş " + (index + 1);
+      add("use", { x, href: "#fis-kagit" });
+      [a, second[index], original[index]].forEach((value, row) => {
+        const hidden = row === 2 && !reveal;
+        const y = [65, 119, 181][row];
+        add("use", { x, y, href: hidden ? "#fis-kapali" : value ? "#fis-muhur" : "#fis-bos" });
+        if (reveal && row < 2 && value !== original[index]) {
+          add("rect", { x: x - 23, y: y - 22, width: 46, height: 44, rx: 3, fill: "none", stroke: "#ae3631", "stroke-width": 3 });
+        }
+      });
+      add("text", { x, y: 234, fill: match ? "#8cf2db" : "#ffc18b" }).textContent = match ? "Aynı" : "Farklı";
+    });
+    get("fis-yorum").textContent = "A sırasıyla “" + marks(first) + "”, B ise “" + marks(second) + "” dedi. Dört fişte " +
+      pairs + " uyuşma var. " + (reveal ? "Asıllarda yalnızca 1 ve 3 mühürlü. Çerçeveler hataları gösteriyor. " +
+        (same ? "İkisi de 2 ve 3’te yanıldı. Uyum tam olsa da her biri dört fişten ikisini doğru okudu."
+          : "A, " + misses(first) + "’te yanıldı. B, " + misses(second) + "’te yanıldı. İkisi de 3’teki mührü kaçırdı.")
+        : "Mühür için çiçek, boş alan için çizgi var. Asıllara bakmadan hangi kodların doğru olduğunu bilemezsin.");
+  }
+  get("fis-asli").addEventListener("change", compare);
+  compare();
 })();
 </script>
 </body>

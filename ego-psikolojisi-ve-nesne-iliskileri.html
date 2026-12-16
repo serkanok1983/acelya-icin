@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ego Psikolojisi ve Nesne İlişkileri</title>
-  <meta name="description" content="Oyun, ayrılık ve yeniden buluşma aynı araştırma sorusuna mı açılır? Anna Freud, Klein, Winnicott, Bowlby, Erikson ve Kohut’un farklı düzeylerini karşılaştır.">
+  <meta name="description" content="Bir çocuk halıya geldiğinde mi, kuleye ilk bloğu koyduğunda mı oyuna döner? Saati durdur, altı kuramın aynı odada ne aradığını karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
@@ -16,8 +16,91 @@
   <main class="app-content lesson psychology">
     <header class="lesson-intro">
       <h1>Ego Psikolojisi ve Nesne İlişkileri</h1>
-      <p>Oyun, ayrılık ve yeniden buluşma aynı araştırma sorusuna mı açılır? Anna Freud, Klein, Winnicott, Bowlby, Erikson ve Kohut’un farklı düzeylerini karşılaştır.</p>
+      <p>Bir çocuk halıya geldiğinde mi, kuleye ilk bloğu koyduğunda mı oyuna döner? Saati durdur, altı kuramın aynı odada ne aradığını karşılaştır.</p>
     </header>
+    <section class="field-study" id="kule-saati" data-after-concepts aria-labelledby="kule-baslik">
+      <h3 id="kule-baslik">Kuleye ne zaman döndü?</h3>
+      <p>Başka bir kaydı iki gözlemci izliyor. Biri çocuğun halıya varmasını, öteki kuleye ilk bloğu koymasını bekliyor. Önce filmi 15. saniyede durdur. İkisi de saati durdurmuş mudur?</p>
+      <svg viewBox="0 0 340 234" aria-hidden="true">
+        <defs>
+          <linearGradient id="kule-duvar" x2="0" y2="1">
+            <stop stop-color="#293d62"/><stop offset="1" stop-color="#607c88"/>
+          </linearGradient>
+          <g id="kule-tas">
+            <path fill="#f5b652" d="M0 0h20v18H0z"/><path fill="#ffdb8b" d="M0 0l6-5h20l-6 5z"/><path fill="#b67747" d="M20 0l6-5v18l-6 5z"/>
+          </g>
+        </defs>
+        <path fill="url(#kule-duvar)" d="M0 0H340V146H0Z"/>
+        <path fill="#795961" d="M0 145H340V172H0Z"/>
+        <path fill="#14273d" stroke="#a47b6a" stroke-width="5" d="M239 145V17H318V145"/>
+        <path fill="#f7dca9" d="M28 20h84v66H28z"/>
+        <path fill="#83cacf" d="M34 26h72v54H34z"/>
+        <circle cx="86" cy="44" r="12" fill="#ffce72"/>
+        <path fill="#2e6972" d="M34 80V60Q64 40 106 74V80Z"/>
+        <path stroke="#f7dca9" d="M69 26v54M34 56h72" stroke-width="4"/>
+        <ellipse cx="79" cy="152" rx="75" ry="16" fill="#c07a60" stroke="#ffc092" stroke-width="2"/>
+        <path d="M267 98L262 141M284 98L289 141" stroke-width="13" stroke="#455878" stroke-linecap="round"/>
+        <path d="M254 105Q254 54 275 55Q298 53 297 105Z" fill="#f39a83"/>
+        <circle cx="274" cy="44" r="17" fill="#eab688"/>
+        <path fill="#352633" d="M257 44Q254 22 275 23Q300 25 291 64L280 56L276 39Q262 40 257 44"/>
+        <circle cx="264" cy="46" r="2" fill="#382536"/>
+        <path d="M280 68L263 88L241 80" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" stroke="#ffb494"/>
+        <use href="#kule-tas" x="53" y="134"/>
+        <path d="M52 116h22v18H52z" fill="#9ae2d8"/><path d="M74 116l6-5v18l-6 5z" fill="#4a917e"/>
+        <g id="kule-cocuk">
+          <path d="M-6 130l-2 17m15-17 3 17" stroke="#253c5a" stroke-width="10" stroke-linecap="round"/>
+          <path d="M-16 134Q-16 104 0 103Q16 104 16 134Z" fill="#67e8d3"/>
+          <circle cy="93" r="13" fill="#ffca91"/>
+          <path fill="#552f32" d="M-16 90Q-13 72 3 77Q19 75 13 102L4 99L4 88Z"/>
+          <circle cx="-8" cy="94" r="1.8" fill="#30344c"/>
+          <line id="kule-el" x1="1" y1="113" stroke="#ffca91" stroke-linecap="round" stroke-width="7"/>
+        </g>
+        <use id="kule-blok" href="#kule-tas"/>
+        <path d="M27 197H313" stroke="#61718c" stroke-width="3"/>
+        <path id="kule-iz" stroke="#79e4d1" stroke-width="3"/>
+        <path id="kule-esik" d="M0 181v22" stroke-width="3" stroke="#ffc371" stroke-dasharray="3 2"/>
+        <circle cy="197" id="kule-im" r="6" fill="#98f2df"/>
+        <text x="27" y="221">5</text><text x="199" y="221">14</text><text x="275" y="221">18</text><text x="313" y="221">20</text>
+        <text id="kule-sn" x="79" y="221" fill="#9aeadc"/>
+      </svg>
+      <label for="kule-an">Kayıt zamanı</label>
+      <input id="kule-an" type="range" min="5" max="20" value="15">
+      <label><input type="checkbox" id="kule-kural"> İlk bloğu koymasını bekle</label>
+      <output id="kule-not" for="kule-an kule-kural" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function replay() {
+          const time = +get("kule-an").value;
+          const block = get("kule-kural").checked;
+          const second = block ? 18 : 14;
+          const x = t => 27 + (t - 5) * 286 / 15;
+          const lift = Math.max(0, Math.min(1, (time - 14) / 4));
+          const child = 103 + Math.min(2, Math.max(0, 14 - time)) * 55;
+          const bx = child - 36 - 14 * lift;
+          const by = 112 - 14 * lift - 17 * Math.sin(Math.PI * lift);
+          get("kule-cocuk").setAttribute("transform", "translate(" + child + " 0)");
+          get("kule-blok").setAttribute("x", bx);
+          get("kule-blok").setAttribute("y", by);
+          get("kule-el").setAttribute("x2", time > 18 ? -17 : bx + 22 - child);
+          get("kule-el").setAttribute("y2", time > 18 ? 127 : by + 8);
+          get("kule-iz").setAttribute("d", "M27 197H" + x(time));
+          get("kule-esik").setAttribute("transform", "translate(" + x(second) + " 0)");
+          get("kule-im").setAttribute("cx", x(time));
+          get("kule-an").setAttribute("aria-valuetext", time + " saniye");
+          get("kule-sn").textContent = time + " sn";
+          const action = time < 13 ? "Çocuk bakım verenin yanında." : time < 14 ? "Çocuk halıya doğru ilerliyor."
+            : time < 18 ? "Çocuk halıda, blok hâlâ elinde." : "Çocuk halıda, sarı blok kulenin üstünde.";
+          get("kule-not").textContent = time + ". saniye. " + action + " " +
+            (time < second ? (block ? "Blok henüz kulenin üstünde olmadığı için bekliyorsun." : "Halıya henüz varmadığı için bekliyorsun.")
+              : block ? "Bloğu 18. saniyede koydu. Ölçütü değiştirince aynı kayıtta dört saniye daha geç durdun."
+                : "Halıya 14. saniyede vardı. Bu ölçütle bloğu koymasını beklemeden saati durdurdun.");
+        }
+        get("kule-saati").addEventListener("input", replay);
+        replay();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#karsilastirma">Altı yaklaşım, bir yeni oda</a>
       <a href="#sinama">Kendini sına</a>
@@ -25,7 +108,7 @@
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
       <h2 id="karsilastirma-title">Altı yaklaşım, bir yeni oda</h2>
-      <p>Kurgusal gözlemin ayrıntıları değişmez. Seçtiğin yaklaşım hangi ayrıntıyı soruyor ve hangi kanıtı istiyor?</p>
+      <p>Yeni odada çocuk bez tavşanını yanına alıp iki figürle bir kule kuruyor. Bakım veren dönünce yanına gidiyor, sonra “Bak!” diyerek kuleyi gösteriyor. Hangi ayrıntıyı yeniden görmek isterdin?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div><label for="karsilastirma-lens">Araştırmacı veya kuramcı</label><select name="lens" id="karsilastirma-lens"><option value="anna">Anna Freud</option><option value="klein">Melanie Klein</option><option value="winnicott">Donald Winnicott</option><option value="baglanma">Bowlby ve Ainsworth</option><option value="erikson">Erik Erikson</option><option value="kohut">Heinz Kohut</option></select></div>
@@ -37,49 +120,25 @@
             <div><dt>Eldeki gözlem veya soru</dt><dd data-result>—</dd></div>
             <div><dt>Çıkarım sınırı</dt><dd data-result>—</dd></div>
           </dl>
-
-
         </div>
       </div>
-      <p class="lesson-limit">Klinik ve gelişimsel kavramlar eğitim için karşılaştırılır. Çocuklara ve ailelere sınıflama yapılmaz.</p>
+      <p class="lesson-limit">Klinik ve gelişimsel kavramlar eğitim için karşılaştırılır. Bu kısa kayıttan çocuk ya da aile hakkında bir sınıflandırma yapılamaz.</p>
     </section>
 
-    <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Savunma, oyun ve geçiş</h3>
-      <p>Anna Freud, 1936 tarihli kitabında egonun savunmalarını sistemleştirdi. Melanie Klein, çocuk oyununu klinik anlatımın bir yolu olarak kullandı ve ilişkilerin zihinsel temsillerine odaklandı. Donald Winnicott’un 1953 tarihli makalesi, bir örtü veya oyuncak gibi geçiş nesnelerini, iç yaşantı ile dış dünya arasındaki deneyimi düşünmek için ele alır.</p>
-      <h3>İlişki ve gelişim</h3>
-      <p>John Bowlby bağlanmaya, bakım verenle yakınlığı düzenleyen bir sistem olarak baktı. Mary Ainsworth ve çalışma arkadaşları ayrılma ve yeniden buluşmadaki davranışlara kodlar verdi. Erik Erikson gelişimi yaşam boyu süren psikososyal gerilimler üzerinden anlattı. Heinz Kohut ise kendiliğin tutarlılığı ve başkasından beklenen yansıtma gibi işlevlerle ilgilendi.</p>
-      <h3>Ego ve savunmalar</h3>
-      <p>Anna Freud’un yaklaşımında egonun kaygı ve çatışmayı yönetme yolları incelenir. Bir davranıştan savunma çıkarımı yapmak bir yorum adımıdır. Kişinin söyledikleri, davranışın sıklığı ve koşulları ayrı kaydedilebilir.</p>
-      <h3>Nesne ilişkileri</h3>
-      <p>Buradaki nesne sözcüğü, ilişki kurulan önemli kişiyi veya onun zihinsel temsilini de kapsar. Klein’ın konumları, duygulanım ve benlik ile başkalarının nasıl birlikte temsil edildiğine ilişkin tarihsel kavramlardır.</p>
-      <h3>Bağlanmayı gözleme</h3>
-      <p>Bakım verenin dönüşünde yaklaşma, yatışma ve oyuna yeniden katılma gözlenebilir. Araştırma düzeninde gözlemciler, belirlenmiş davranışları benzer biçimde kodlamak için eğitilir. Tek bir kısa günlük gözlem sınıflama için yeterli değildir.</p>
-    </section>
-
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question">
-        <summary>Yaklaşma süresi ve oyuna dönüş süresi hangi tür veridir?</summary>
-        <p>Her ikisi de açık bir zaman başlangıcı ve davranış tanımıyla kaydedilebilir.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>Geçiş nesnesi kavramını kim geliştirdi?</summary>
-        <p>Winnicott, erken deneyimde özel yer kazanan nesneleri geçiş bağlamında tartıştı.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>Erikson psikososyal gelişimi hangi zaman aralığında ele alır?</summary>
-        <p>Erikson’un şeması çocukluk ve gençlikten yetişkinlik ve yaşlılığa uzanır.</p>
-      </details>
+      <details class="lesson-question"><summary>Biri “kuleyi gösterdi”, öteki “övgü istedi” yazdı. İkinci notu nasıl sınarsın?</summary><p>İşaretin ardından çocuğun ne söylediğine ve hangi karşılığı beklediğini nasıl anlattığına bak. Övgü beklemesi olası yorumlardan biri.</p></details>
+      <details class="lesson-question"><summary>İki aynı gün yerine iki ayrı ayı izlemek hangi soruyu açar?</summary><p>Çocuğun yeni oyun başlatma biçiminin ve ona verilen yanıtların zaman içindeki değişimini izleyebilirsin.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="gelisim-psikolojisi.html">Gelişim kuramlarını boylamsal ve kesitsel yöntemlerle birlikte düşün</a></li>
         <li><a href="psikometri-ve-olcme.html">Gözlem ölçümünün güvenilirlik ve geçerliğini incele</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.freud.org.uk/schools/resources/anna-freud-life-and-work/beyond-the-consulting-room/">Freud Museum London, Anna Freud</a></li>
@@ -115,7 +174,7 @@
           ],
           "winnicott": [
             "Geçiş nesnesi ve oyun alanı.",
-            "Oyuncağın yeni odaya gelme ve oyuna başlama sırasındaki yeri nedir?",
+            "Çocuk odaya girerken ve oyuna başlarken bez tavşanını nasıl kullanıyor?",
             "Oyuncağı taşımak tek başına kuramsal bir sınıflama vermez."
           ],
           "baglanma": [

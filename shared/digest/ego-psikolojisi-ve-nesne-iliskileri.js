@@ -5,88 +5,94 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Oyun, ayrılık ve yeniden buluşma aynı araştırma sorusuna mı açılır? Anna Freud, Klein, Winnicott, Bowlby, Erikson ve Kohut’un farklı düzeylerini karşılaştır.",
-  "hook": "Bir çocuk bakım verenin odaya dönmesinden beş saniye sonra ona yaklaşıyor. Yirmi saniyelik kaydın sonunda nerede? Aynı başlangıca sahip iki gözlemde neyi gördüğünü ve neyi yorumladığını ayrı tut.",
-  "predict": "Bakım veren döndükten yirmi saniye sonra çocuk nerede olacak?",
+  "tagline": "Bir çocuk halıya geldiğinde mi, kuleye ilk bloğu koyduğunda mı oyuna döner? Saati durdur, altı kuramın aynı odada ne aradığını karşılaştır.",
+  "hook": "Bir çocuk blokların yanına dönünce oyuna da dönmüş sayılır mı? Bakım veren kapıdan girdiğinde saati başlat. Çocuğun yerini tarif etmek kolay. “Oyuna döndü” yazabilmek için hangi hareketi görmen gerektiğine şimdiden karar ver.",
+  "predict": "Beşinci saniyeden sonra çocuğun yeri nasıl değişecek? Hangi hareketi oyuna dönüş sayarsın?",
   "transfer": {
-    "prompt": "Bir öyküde çocuk, annesinden gelen mektubu açmadan çekmeceye koyuyor. “Reddedilmekten korktuğu için kendini koruyor” diyen okur hangi adımı atladı?",
-    "answer": "Çekmeceye kaldırma eylemini görüyoruz, çocuğun bu eyleme yüklediği anlamı henüz bilmiyoruz. Duygusal bir savunma yorumunu sınamak için başka mektuplara nasıl karşılık verdiğine ve anlatıcının hangi düşüncelerini aktardığına bakabiliriz."
+    "prompt": "Bir filmde çocuk uzaktaki birinden mektup alıyor, açmadan cebine koyuyor. “Kötü haberden korktu” yorumunu sınamak için yönetmenden hangi iki ek çekimi isterdin?",
+    "answer": "Önce o anda çocuğun ellerinin dolu olup olmadığına, sonra sakin bir yerde mektupla ne yaptığına bakardım. İlk fırsatta açması, beklemenin gündelik bir gerekçesi olabileceğini düşündürür. Korku yorumunu değerlendirmek için kendi sözlerine de kulak verirdim."
   },
-  "bigIdea": "Gözlenebilir ilişki örüntüleri, klinik yorumlar ve yaşam boyu gelişim modelleri kendi kanıt türleriyle okunur.",
+  "bigIdea": "Gözlemci bir eylemi tarif eder, kuramcı bu eylemin ilişkide ne anlama gelebileceğini sorar. Aynı saniyeyi işaretleyen iki kişi bile davranışın anlamı hakkında farklı düşünebilir.",
   "story": [
-    "Anna Freud, 1936 tarihli kitabında egonun savunmalarını sistemleştirdi. Melanie Klein, çocuk oyununu klinik anlatımın bir yolu olarak kullandı ve ilişkilerin zihinsel temsillerine odaklandı. Donald Winnicott’un 1953 tarihli makalesi, bir örtü veya oyuncak gibi geçiş nesnelerini, iç yaşantı ile dış dünya arasındaki deneyimi düşünmek için ele alır.",
-    "John Bowlby bağlanmaya, bakım verenle yakınlığı düzenleyen bir sistem olarak baktı. Mary Ainsworth ve çalışma arkadaşları ayrılma ve yeniden buluşmadaki davranışlara kodlar verdi. Erik Erikson gelişimi yaşam boyu süren psikososyal gerilimler üzerinden anlattı. Heinz Kohut ise kendiliğin tutarlılığı ve başkasından beklenen yansıtma gibi işlevlerle ilgilendi."
+    "Bir oyun odasında iki gözlemci aynı anda kalemini kaldırıyor. Defterlerden birinde “Kapıya yaklaştı”, ötekinde “Özledi” yazıyor. Filmi geri sardıklarında kapıya doğru atılan üç adımı birlikte sayabiliyorlar. Özlemi yeniden izlemek içinse ellerinde bir görüntü yok. Belki çocuk biraz önce kapının ardına yuvarlanan topunu arıyor.",
+    "Anna Freud 1936’da egonun çatışmayla başa çıkarken başvurduğu savunmaları bir arada ele aldı. Melanie Klein çocuğun oyununa ve oyunda canlandırdığı ilişkilere kulak verdi. Aynı figürü saklamak, geri getirmek ve onun adına konuşmak bir öykü oluşturabilir. Oyunun akışı, tek başına bir oyuncağa yüklenen anlamı değiştirebilir.",
+    "Winnicott’un 1953’te ele aldığı geçiş nesnesini düşün. Dışarıdan bakan iki kişi iki örtüyü birbirinin eşi sayabilir. Çocuk yalnızca birinin yıpranmış köşesini arıyorsa araştırılacak şey, bu örtünün çocuğun yaşantısında nasıl bir yer edindiğidir. Böyle bir soru, süre ölçen gözlemciyi hangi günlere yeniden bakacağı konusunda yönlendirebilir."
   ],
   "core": [
     {
-      "heading": "Ego ve savunmalar",
-      "body": "Anna Freud’un yaklaşımında egonun kaygı ve çatışmayı yönetme yolları incelenir. Bir davranıştan savunma çıkarımı yapmak bir yorum adımıdır. Kişinin söyledikleri, davranışın sıklığı ve koşulları ayrı kaydedilebilir."
+      "heading": "Hareketi adlandırmak",
+      "body": "“Rahatladı” yerine görüntüden seçebileceğin bir ayrıntı yaz. Örneğin “iki elini bakım verene uzattı” kaydını başka biri de denetleyebilir. Bu hareketin süresini ölçmek istiyorsan hem saati başlatan olayı hem de saati durduran ilk hareketi tarif et."
     },
     {
-      "heading": "Nesne ilişkileri",
-      "body": "Buradaki nesne sözcüğü, ilişki kurulan önemli kişiyi veya onun zihinsel temsilini de kapsar. Klein’ın konumları, duygulanım ve benlik ile başkalarının nasıl birlikte temsil edildiğine ilişkin tarihsel kavramlardır."
+      "heading": "İlişki iç dünyada nasıl sürer?",
+      "body": "Nesne ilişkileri kuramında “nesne” sevginin ya da öfkenin yöneldiği kişi de olabilir. Klein’ın iç nesne kavramıyla, bir çocuğun o kişi odada yokken bile ilişkiyi nasıl yaşadığını sorabiliriz. Oyunda geri dönen bir figür bu soruyu açar. Figürün kimi temsil ettiğini anlamak için çocuğun kurduğu öyküyü de dinlemek gerekir."
     },
     {
-      "heading": "Bağlanmayı gözleme",
-      "body": "Bakım verenin dönüşünde yaklaşma, yatışma ve oyuna yeniden katılma gözlenebilir. Araştırma düzeninde gözlemciler, belirlenmiş davranışları benzer biçimde kodlamak için eğitilir. Tek bir kısa günlük gözlem sınıflama için yeterli değildir."
+      "heading": "Aynı örtü, iki ayrı soru",
+      "body": "Anna Freud’un savunma anlayışıyla, çocuğun zor bir duyguyla nasıl başa çıktığını sorarsın. Winnicott’un geçiş nesnesi kavramıyla ise çocuğun belirli bir örtüye verdiği özel anlamla ilgilenirsin. Örtünün dokusu, uykuya geçişte tutulması ve yerine bir başkasının konup konamadığı bu ikinci soru için ipuçlarıdır."
+    },
+    {
+      "heading": "Yaklaşma ile keşif arasındaki geçiş",
+      "body": "Bowlby’nin bağlanma kuramında bakım veren, çocuğun çevreyi araştırırken geri dönebileceği güvenli bir üs işlevi görebilir. Ainsworth ve arkadaşları belirli koşullarda ayrılma ve yeniden buluşmayı inceledi. Buradaki yirmi saniyelik kurmaca kesit yalnızca iki hareketi karşılaştırmaya yarar. Buradan çocuk için bir bağlanma sınıfı çıkaramayız."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Oyunun anlamı",
-        "predict": "Bir oyuncak taşımak, oyuncağın işlevini anlamaya yeter mi?",
-        "do": "Winnicott seçeneğinde zaman sırasını incele.",
-        "observe": "Oyuncağı tutma ve bloklarla oynama anlarını ayır.",
-        "explain": "Geçiş kavramı oyun bağlamına bakmayı gerektirir."
+        "predict": "Aynı bezi iki odaya taşımak onun çocuk için özel olduğunu gösterir mi?",
+        "do": "Altı yaklaşım arasından Winnicott’u seç. Çocuğun bezi yanında taşıdığı bir günle bezin çantada kaldığı bir günü düşün.",
+        "observe": "Uyku öncesinde bezi aramasıyla odada sadece yanında bulundurmasını ayrı kaydet.",
+        "explain": "Özel bir kullanımın hangi durumlarda yinelendiği, eşyanın taşıdığı anlamı araştırmayı sağlar. Tek bir taşıma anı bu soruyu açık bırakır."
       },
       {
         "title": "Geri dönüşü kodla",
-        "predict": "İki gözlemci hangi davranışı aynı biçimde kaydedebilir?",
-        "do": "Bowlby ve Ainsworth seçeneğinde davranışları oku.",
-        "observe": "Yaklaşma ile oyun oynamayı ayrı davranışlar olarak yaz.",
-        "explain": "Açık kodlar gözlemcilerin uzlaşmasını artırabilir."
+        "predict": "Bir gözlemci halıya varışta, diğeri blok yerleştiğinde durursa arada kaç saniye olur?",
+        "do": "Kule kaydında 14. saniyeyi aç. Ölçütü değiştir ve bloğun kuleye konduğu ilk saniyeyi bul. Ardından Bowlby ve Ainsworth seçeneğini oku.",
+        "observe": "Halıya varış 14. saniyede, bloğun yerleşmesi 18. saniyede. Bakım verenin dönüş anı her ikisinde aynı.",
+        "explain": "Dört saniyelik fark, iki ayrı davranışı ölçmekten doğuyor. İki gözlemcinin tutarlılığını sınamadan önce ikisine de aynı davranış tanımını ver."
       },
       {
         "title": "Oyunla savunmayı ayır",
-        "predict": "Oyunun içeriği ve kaygıyla başa çıkma aynı soru mudur?",
-        "do": "Klein ve Anna Freud seçeneklerini sırayla karşılaştır.",
-        "observe": "Figürlerin rolleri ile çocuğun yeni odaya tepkisini ayır.",
-        "explain": "Yaklaşımların birimi farklı olduğu için yorumları da ayrıdır."
+        "predict": "Çocuk figürü saklayıp yeniden çıkarırsa oyundaki rolünü nasıl öğrenirsin?",
+        "do": "Klein ile Anna Freud’u sırayla seç. Figürün hangi sözlerle saklandığını ve çocuğun bu sırada anlattıklarını düşün.",
+        "observe": "“Saklambaç oynuyoruz” ile “Gitmesin diye sakladım” aynı harekete farklı bir anlam katar.",
+        "explain": "İlki bir oyun kuralını, ikincisi çocuğun dile getirdiği bir isteği bildirir. Belirli bir savunma yorumu için yine de daha geniş bir bağlam gerekir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Geçiş ve gündelik eşya",
-      "body": "Bir örtünün araştırma tarihindeki yeri, kişinin ona yöneldiği bağlamın nesnenin fiziksel özelliğinden önemli olabilmesidir."
+      "title": "Görülmek",
+      "body": "Kohut’un kendilik psikolojisinde bir başkasının gösterdiği ilgi, kişinin kendini nasıl yaşadığı bakımından önemlidir. Çocuğun “Bak, yaptım!” sözünü izleyen yanıtı da kaydet."
     },
     {
-      "title": "Güvenilir kod",
-      "body": "Bir deneyde araştırmacıların aynı görüntüyü benzer biçimde kodlaması, yorumun geçerliliğinden ayrı bir ölçüm sorusudur."
+      "title": "Bir girişimin öyküsü",
+      "body": "Erikson’un yaşam boyu gelişim yaklaşımıyla tek bir kuleye daha uzun bir zaman diliminden bakabilirsin. Çocuk hangi günlerde yeni bir oyun önerdi, çevresindekiler onu nasıl karşıladı?"
     },
     {
-      "title": "Yaşam boyu çerçeve",
-      "body": "Erikson yetişkinlik ve yaşlılık için de psikososyal sorular önererek gelişimi erken çocukluğun ötesine taşıdı."
+      "title": "Kayıt uzasaydı",
+      "body": "Bir çocuk 21. saniyede oyuna dönerse yirmi saniyelik kayıt bunu kaçırır. “Gözlem süresinde görülmedi” ifadesine bu yüzden kayıt süresini ekle."
     }
   ],
   "worked": {
-    "title": "İki kayıt düzeyi",
-    "prompt": "Bakım veren döndükten 5 saniye sonra çocuk ona yaklaşıyor. Gözlemci ayrıca “20 saniye sonra yeniden bloklarla oynadı” yazmış. İki davranışı karşılaştırabilmek için hangi başlangıç anlarını kaydetmek gerekir?",
+    "title": "İki kronometre",
+    "prompt": "Bakım veren geri geliyor. Beş saniye sonra çocuk yanına varıyor. Kronometre 20’yi gösterdiğinde çocuğun elindeki blok kulenin üstünde. Yaklaşmanın ardından kaç saniye geçti? Bloğun tam ne zaman konduğunu biliyor muyuz?",
     "steps": [
-      "Yaklaşma süresini ve oyuna dönüşü ayrı kaydet.",
-      "Kuramsal yorumu, aynı koşulda yapılmış başka gözlemlerle karşılaştır."
+      "Saati kapının açıldığı anda sıfırladık. Yaklaşma bu saatin 5. saniyesinde tamamlandı.",
+      "Son kare 20. saniye. Yaklaşmanın tamamlanmasından bu kareye kadar 20 − 5 = 15 saniye geçti.",
+      "Kulenin göründüğü son kare, bloğun ilk kez ne zaman kuleye değdiğini göstermez. O anı bulmak için önceki kareleri tara."
     ],
-    "result": "Yaklaşma için 5 saniye kaydettik. Oyuna dönüşü kaydederken 20 saniyenin hangi andan sayıldığını da yazmak gerekir. Çocuğun iki davranışını bu koşullarda tarif edebiliriz. İlişkiye dair daha genel bir yorum için benzer koşullarda tekrarlanan gözlemler gerekir."
+    "result": "İki gözlem anı arasındaki süre 15 saniye. Bloğu yerleştirme anını ölçmek için ilk temasın görüldüğü kareyi ayrıca kaydetmek gerekir."
   },
   "misconceptions": [
     {
-      "myth": "Nesne ilişkileri yalnız fiziksel eşyalarla ilgilidir.",
-      "truth": "Nesne, kuramda ilişki kurulan önemli kişiyi veya onun zihinsel temsilini de belirtir."
+      "myth": "Her sevilen oyuncak bir geçiş nesnesidir.",
+      "truth": "Winnicott’un sorusu eşyanın iç yaşantı ile dış dünya arasında nasıl özel bir işlev kazandığıyla ilgilidir."
     },
     {
-      "myth": "Tek bir ayrılma tepkisi bağlanmayı belirler.",
-      "truth": "Araştırmada birden fazla belirlenmiş koşul ve davranış örüntüsü birlikte değerlendirilir."
+      "myth": "İki kişi aynı hareketi yazdıysa anlamını da bulmuştur.",
+      "truth": "Hareketin tutarlı biçimde kaydedilmesi, olası gerekçeler arasında seçim yapmaya yetmez."
     }
   ],
   "glossary": [
@@ -109,11 +115,15 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
     {
       "term": "Kendilik nesnesi",
       "definition": "Kohut’un, kendiliğin düzenlenmesinde başkasının yaşantılanan işlevine ilişkin kavramı."
+    },
+    {
+      "term": "Gözlem ölçütü",
+      "definition": "İzlenen davranışın hangi durumda gerçekleşmiş sayılacağını bildiren açık kural."
     }
   ],
   "bridge": {
     "body": [
-      "Gelişim araştırmalarında bir yaklaşımın kişi, ilişki ve yaşam dönemi arasında hangi birimi seçtiğine bak. Ölçme dersindeki gözlemciler arası uzlaşma, bağlanma gibi konularda verinin temelidir."
+      "Gelişim dersinde aynı çocuğu birkaç ay izlemeyi tasarla. Ölçme dersinde ise tek bir günün kaydını iki gözlemcinin birbirinden habersiz kodlamasını düşün. İlkinde zaman içindeki değişimi, ikincisinde kayıtların uyuşmasını araştırırsın."
     ],
     "topics": [
       "Gelişim",
@@ -123,34 +133,34 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
   },
   "quiz": [
     {
-      "question": "Yaklaşma süresi ve oyuna dönüş süresi hangi tür veridir?",
+      "question": "İki gözlemcinin süresini hangi değişiklik karşılaştırılabilir kılar?",
       "options": [
-        "Doğrudan gözlem kodu",
-        "Ego savunması",
-        "Benlik evresi"
+        "Aynı başlangıcı ve ilk teması tanımlamak",
+        "Kaydı iki kez izlemek",
+        "İki süreyi toplamak"
       ],
       "answer": 0,
-      "explanation": "Her ikisi de açık bir zaman başlangıcı ve davranış tanımıyla kaydedilebilir."
+      "explanation": "İki kişinin aynı olayı aynı başlangıçtan itibaren ölçtüğünü böyle sınarsın."
     },
     {
-      "question": "Geçiş nesnesi kavramını kim geliştirdi?",
+      "question": "Bir çocuğun oyununda “kapıyı açan” figür sonra “kapıyı kilitleyen” oluyor. İç nesne yorumu için en yararlı ek kayıt hangisi?",
       "options": [
-        "Erikson",
-        "Winnicott",
-        "Kohut"
+        "Figürün ağırlığı",
+        "Çocuğun iki role verdiği adlar ve sözler",
+        "Odanın kapı sayısı"
       ],
       "answer": 1,
-      "explanation": "Winnicott, erken deneyimde özel yer kazanan nesneleri geçiş bağlamında tartıştı."
+      "explanation": "Rol ve sözler, çocuğun ilişkiyi nasıl canlandırdığına ipucu sağlar."
     },
     {
-      "question": "Erikson psikososyal gelişimi hangi zaman aralığında ele alır?",
+      "question": "Kayıt sona erdiğinde çocuk bakım verenin yanında. Hangi notu savunabilirsin?",
       "options": [
-        "Yalnız oyun yaşı",
-        "Yalnız ergenlik",
-        "Yaşam boyu"
+        "Oyunu artık sevmiyor.",
+        "Tekrar oynaması tam yirmi saniye sürdü.",
+        "Kayıt bitene kadar bloklara dönmedi."
       ],
       "answer": 2,
-      "explanation": "Erikson’un şeması çocukluk ve gençlikten yetişkinlik ve yaşlılığa uzanır."
+      "explanation": "Gözlem süremiz sınırlı. Kayıt bittikten sonra gerçekleşebilecek bir olaya süre biçemeyiz."
     }
   ],
   "next": [
@@ -192,5 +202,24 @@ window.ACELYA_DIGEST["ego-psikolojisi-ve-nesne-iliskileri"] = {
       "note": "Kendilik psikolojisi ve yansıtma."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir çocuk blokların yanına dönünce oyuna da dönmüş sayılır mı?",
+    "intro": "Bakım veren kapıdan girdiğinde saati başlat. Çocuğun yerini tarif etmek kolay. “Oyuna döndü” yazabilmek için hangi hareketi görmen gerektiğine şimdiden karar ver.",
+    "lens": "İki kaydın beşinci saniyesini karşılaştır. Sonra çocuğun nerede kaldığını izle. Blokların yanında olmak sana ne söylüyor?",
+    "practice": "Oyuna dönüş anını kendin belirle",
+    "takeaway": "İyi bir gözlem notunda başka biri de aynı anı bulabilir. Çocuğun ne hissettiğine ilişkin yorumunu ayrı yaz ve o yorumu sınamak için hangi başka gözlemi arayacağını ekle."
+  },
+  "moments": {
+    "Oyuna geri döndü": {
+      "at": 990,
+      "question": "Çocukla bloklar arasındaki uzaklık nasıl değişti? Bir oyunun başladığını hangi hareketle doğrulardın?",
+      "description": "Çocuk bakım verenin yanından ayrılıp yeniden blokların yanına geldi."
+    },
+    "Yanında kaldı": {
+      "at": 990,
+      "question": "Kayıt burada biterse oyuna ne zaman döneceği hakkında ne söyleyebilirsin?",
+      "description": "Çocuk beşinci saniyede ulaştığı bakım verenin yanında duruyor."
+    }
+  }
 };

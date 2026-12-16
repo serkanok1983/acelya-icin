@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Psikometri: Güvenirlik, Geçerlik, Faktör Analizi, Madde Tepki Kuramı, Normlar</title>
-<meta name="description" content="Psikoloji göremediği bir özelliği nasıl ölçer? Uydurma katılımcılar üret, madde ekleyip Cronbach alfasını ve Spearman–Brown kestirimini izle; çok özellik–çok yöntem matrisini, Spearman'ın 1904 korelasyonlarını, madde karakteristik eğrilerini, uyarlamalı testi ve normları kurcala.">
+<meta name="description" content="Tek bir ham puanı iki farklı gruba göre yorumla. Grup ortalaması ve puanların yayılımı değiştiğinde standart puana ne olduğunu gör. Ardından ölçümün güvenirliğini ve geçerliğini sına.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -80,7 +81,27 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="psikometri-ve-olcme">
 <main class="app-content">
 <h1>Psikometri ve Ölçme</h1>
-<p class="hint">Bir yetenek, bir tutum ya da bir kişilik özelliği cetvelle ölçülemez; psikometri onu insanların sorulara verdiği yanıtlardan çıkarır. Bunun için bir model gerekir: gözlenen puan, görülmeyen bir "gerçek puan" ile bir hatanın toplamıdır; birçok test birbirleriyle ilişkiliyse ortak bir etmen düşünülebilir; bir sorunun doğru yanıtlanma olasılığı kişinin düzeyine ve sorunun güçlüğüne bağlıdır. Bu sayfada bu modellerin içine girersin: uydurma katılımcılar üretir, madde ekler, güvenirliği, geçerliği, etmenleri ve normları kendi elinle hesaplarsın.</p>
+<div class="lesson-intro"><p>Tek bir ham puanı iki farklı gruba göre yorumla. Grup ortalaması ve puanların yayılımı değiştiğinde standart puana ne olduğunu gör. Ardından ölçümün güvenirliğini ve geçerliğini sına.</p></div>
+
+<section class="field-study" id="iki-norm-grubu" data-after-concepts aria-labelledby="norm-baslik">
+  <h3 id="norm-baslik">39 puan kime göre yüksek?</h3>
+  <p>Ece’nin 39 puanı sarı çizgide sabit. Her nokta, kurmaca bir karşılaştırma grubundaki bir kişinin puanı. Kısa beyaz çizgi grup ortalamasını gösteriyor. B grubunu sağa kaydır. Sonra ortalamaya dokunmadan puanları birbirinden uzaklaştır.</p>
+  <svg viewBox="0 0 360 275" role="img" aria-labelledby="norm-resim">
+    <title id="norm-resim"></title>
+    <path d="M24 113H336M24 241H336" stroke="#7f96b2" stroke-width="2"/>
+    <g id="norm-gruplar"></g>
+    <path d="M180 33V248" stroke="#ffcf74" stroke-width="3" stroke-dasharray="4 4"/>
+    <path d="M173 32H187L180 39ZM173 250H187L180 243Z" fill="#ffcf74"/>
+    <g fill="#ffcf74"><text x="180" y="24">39</text><text x="180" y="267">39</text></g>
+    <g fill="#acbfd7"><text x="24" y="134">0</text><text x="336" y="134">78</text><text x="24" y="267">0</text><text x="336" y="267">78</text></g>
+  </svg>
+  <div class="field-row">
+    <label for="norm-orta">B’nin ortalaması <strong id="norm-deger"></strong></label>
+    <input type="range" id="norm-orta" min="30" max="48" step="3" value="42">
+  </div>
+  <label><input type="checkbox" id="norm-yay"> B’nin standart sapmasını 6’dan 12’ye çıkar</label>
+  <output id="norm-sonuc" for="norm-orta norm-yay" aria-live="polite"></output>
+</section>
 <p class="pm-privacy">Bu sayfa seni ölçmez. Bütün katılımcılar, maddeler ve puanlar bu sayfada üretilen <strong>benzetilmiş (sentetik) verilerdir</strong>; tek gerçek veri, Spearman'ın 1904'te yayımladığı korelasyon tablosudur. Hiçbir gerçek testin maddesi kullanılmaz. Benzetim ayarları bu sekmenin belleğinde kalır. Atölyede kaydettiğin tahmin ve gerekçe bu tarayıcıda saklanır. Sayfa bir tanı ya da tarama aracı değildir. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.</p>
 
 <div class="pm-tabs" role="tablist" aria-label="Psikometri konuları">
@@ -336,7 +357,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="pm-sources"><summary>Yöntem, sayı biçimi, gizlilik ve kaynaklar</summary>
+<details data-reading-sources class="pm-sources"><summary>Yöntem, sayı biçimi, gizlilik ve kaynaklar</summary>
+<p>Karşılaştırma grubunu seçmek, ölçme hatasını yorumlamak ve alınan puandan hangi sonuçların çıkarılabileceğini değerlendirmek için <a href="https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf">AERA, APA ve NCME ölçme standartlarının</a> ilk iki bölümüne ve normlarla ilgili beşinci bölüme bakabilirsin. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4816140/">Alfa katsayısı üzerine inceleme</a> ise iç tutarlılık ile tek boyutluluk ayrımını ele alıyor.</p>
 <p>Sayılar ondalık virgülle yazılır; on bin ve üstündeki tam sayılarda binler dar boşlukla ayrılır; eksi işareti "−"dir. Oranlar yüzde işareti önde yazılır (%93,3). Korelasyonlar ve katsayılar iki ya da üç ondalıkla verilir. Bütün benzetimler tohumlu bir üreteçle (mulberry32, Box–Muller) kurulur: aynı tohum aynı katılımcıları verir. Normal dağılım fonksiyonu tamamlayıcı hata fonksiyonunun bir yaklaşımıyla (göreli hata 1,2·10⁻⁷'den küçük) hesaplanır. Faktör yükleri ana eksen yöntemiyle (Jacobi özdeğer ayrışımı, ortak varyans 0,995'te kırpılır), döndürme Kaiser normalleştirmeli varimaxla yapılır. R tuşu, bir yazı alanında değilken etkin sekmenin ayarlarını varsayılana döndürür.</p>
 <p><strong>Gizlilik ve sınırlar.</strong> Atölyede iki kurmaca maddeyi karşılaştırırsın. Tahminin ve gerekçen tarayıcında saklanır. Benzetim ayarları ise sekme kapanınca silinir. Bütün maddeler, katılımcılar ve norm grupları uydurmadır; hiçbir gerçek testin maddesi ya da normu kullanılmaz ve sonuçlar hiçbir kişi hakkında bir şey söylemez. Gerçek bir değerlendirme ancak bu işin eğitimini almış bir uzmanın standart koşullarda uyguladığı, normları güncel testlerle yapılır. Kendinle ilgili bir kaygın varsa bir sağlık profesyoneline başvur; acil bir durumda 112'yi ara.</p>
 <ul>
@@ -1116,6 +1138,58 @@ let resizeQueued = false;
 new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; drawActive(); }); }).observe(document.querySelector('.app-content'));
 new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 setTab('gv');
+})();
+
+(() => {
+  const get = id => document.getElementById("norm-" + id);
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits:2}).replace("-", "−");
+  const x = score => 24 + score * 4;
+  const dots = [];
+  for (let i = 0; i < 2; i++) {
+    const row = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    row.setAttribute("transform", "translate(0 " + i * 128 + ")");
+    row.setAttribute("fill", i ? "#85e9d4" : "#b0c6ff");
+    row.innerHTML = '<text x="16" y="24" style="text-anchor:start" id="norm-ad-' + i + '"></text>' +
+      '<text x="344" y="24" style="text-anchor:end" id="norm-t-' + i + '"></text>' +
+      '<path id="norm-merkez-' + i + '" stroke="#fff" stroke-width="3"/>';
+    // 16 eş ağırlıklı puan. Standartlaştırılmış karelerin toplamı 2×4 + 8×1 = 16.
+    dots[i] = [1,4,6,4,1].map((count, j) => {
+      const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      for (let n = 0; n < count; n++) {
+        const point = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        point.setAttribute("cy", 105 - n * 11);
+        point.setAttribute("r", 4.8);
+        group.append(point);
+      }
+      row.append(group);
+      return group;
+    });
+    get("gruplar").append(row);
+  }
+  function plot(i, mean, sd) {
+    const z = (39 - mean) / sd;
+    dots[i].forEach((col,j) => col.setAttribute("transform", "translate(" + x(mean + (j-2)*sd) + " 0)"));
+    get("merkez-" + i).setAttribute("d", "M" + x(mean) + " 35v9m0 67v10");
+    get("ad-" + i).textContent = (i ? "B" : "A") + "  ·  Ort. " + mean;
+    get("t-" + i).textContent = "T = " + fmt(50 + 10*z);
+    return z;
+  }
+  function draw() {
+    const mean = Number(get("orta").value), sd = get("yay").checked ? 12 : 6;
+    const z = plot(1, mean, sd);
+    get("deger").textContent = mean;
+    const position = z === 0 ? "tam ortalamada" : "ortalamanın " + fmt(Math.abs(z)) + " standart sapma " + (z > 0 ? "üstünde" : "altında");
+    const summary = "A’da T = 65. B’de T = " + fmt(50+10*z) + ". Ece’nin puanı B’de " + position + ". ";
+    get("resim").textContent = "İki grupta da 16 kişi var. A’da ortalama 30, standart sapma 6. B’de ortalama " + mean + ", standart sapma " + sd + ". " + summary;
+    const reason = !z ? "Fark sıfırken standart sapmayı ikiye katlamak konumu değiştirmez."
+      : sd === 12 ? "Yayılımı ikiye katlayınca aynı puan farkı yarısı kadar standart sapmaya karşılık gelir."
+      : mean === 30 ? "Grupların puanları şimdi örtüşüyor. Yalnız B’deki yayılımı artırınca T puanı nasıl değişir?"
+      : "B’nin ortalamasını 39’a getir. Puanı sabit tuttuğun hâlde çizgiyle kesişen noktalar nasıl değişiyor?";
+    get("sonuc").textContent = summary + "B için z = (39 − " + mean + ") / " + sd + " = " + fmt(z) + ". " + reason;
+  }
+  plot(0,30,6);
+  document.getElementById("iki-norm-grubu").addEventListener("input", draw);
+  draw();
 })();
 </script>
 </body>

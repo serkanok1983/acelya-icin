@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>İlişkisel Psikanaliz ve Zihinselleştirme</title>
-  <meta name="description" content="Sullivan, Mitchell, Benjamin ve Fonagy’nin ilişki, karşılıklı tanınma ve zihinsel durumlara ilişkin ayrı sorularını karşılaştır.">
+  <meta name="description" content="“Sonra konuşuruz.” Bir daha kimse yazmadı. İki kişinin anlattıklarını sırayla aç, sessizliği nasıl yorumladığını yeniden düşün.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,17 +17,87 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>İlişkisel Psikanaliz ve Zihinselleştirme</h1>
-      <p>Sullivan, Mitchell, Benjamin ve Fonagy’nin ilişki, karşılıklı tanınma ve zihinsel durumlara ilişkin ayrı sorularını karşılaştır.</p>
+      <p>“Sonra konuşuruz.” Bir daha kimse yazmadı. İki kişinin anlattıklarını sırayla aç, sessizliği nasıl yorumladığını yeniden düşün.</p>
     </header>
+    <section class="field-study" id="iki-beklenti" data-after-concepts aria-labelledby="beklenti-baslik">
+      <h3 id="beklenti-baslik">Sence sıra kimde?</h3>
+      <p>Derya “Sonra konuşuruz” yazdı. Akşama kadar yeni mesaj gelmedi. Sence bir sonraki mesajı kimden beklediler? Ertesi gün söylediklerini tek tek aç. Sonra Derya’nın anlatısını değiştir.</p>
+      <svg viewBox="0 0 340 222" aria-hidden="true">
+        <defs>
+          <linearGradient id="beklenti-aksam" x2="0" y2="1">
+            <stop stop-color="#17334e"/><stop offset=".7" stop-color="#99627a"/><stop offset="1" stop-color="#f9ad76"/>
+          </linearGradient>
+          <path id="beklenti-evler" d="M0 195V138H18V126H39V147H54V115H83V155H114V134H141V149H159V195Z"/>
+          <g id="beklenti-balonu">
+            <path d="M22 10H138Q152 10 152 24V48Q152 62 138 62H107L90 75L92 62H22Q8 62 8 48V24Q8 10 22 10Z"/>
+          </g>
+        </defs>
+        <rect width="340" height="194" fill="url(#beklenti-aksam)"/>
+        <circle cx="170" cy="143" r="32" fill="#ffd28f"/>
+        <use href="#beklenti-evler" fill="#393650"/>
+        <use href="#beklenti-evler" transform="translate(340 0) scale(-1 1)" fill="#393650"/>
+        <path d="M9 148h6m8-12h7m95 8h6m-6 8h6m78-8h6m-6 8h6m91-14h6m7 12h7" stroke="#ffc696" stroke-width="4"/>
+        <path d="M0 183Q62 161 141 179T340 176V195H0Z" fill="#242941"/>
+        <path d="M37 194Q38 162 61 153L78 144L109 157L125 194Z" fill="#278f91"/>
+        <path d="M81 162Q75 157 70 145L68 131L91 127V150L103 155Z" fill="#d68161"/>
+        <path d="M58 119Q48 84 83 88Q104 88 105 111L112 121L105 123Q106 143 91 142L72 135Z" fill="#ffba89"/>
+        <path d="M99 97Q83 104 82 125L75 121Q65 117 72 130L76 135Q74 165 44 167L23 161Q42 153 42 126Q40 90 64 84Q87 76 99 88L107 99Z" fill="#261e3b"/>
+        <path d="M54 148Q59 133 55 114Q53 86 85 88" fill="none" stroke="#7f5260" stroke-width="3"/>
+        <circle cx="97" cy="115" r="2.2" fill="#362439"/>
+        <path d="M90 110l10-1m-3 20h7" stroke="#673b3d" stroke-width="2"/>
+        <circle cx="73" cy="132" r="3" fill="#ffde7f"/>
+        <path d="M214 194Q221 163 249 153L277 147Q305 152 313 194Z" fill="#c85051"/>
+        <path d="M246 157L251 134L273 127L278 150L269 167Z" fill="#a75e4a"/>
+        <path d="M277 130L255 142Q236 147 236 125L229 122L236 110Q237 85 261 89Q290 91 277 130Z" fill="#d88861"/>
+        <path d="M234 102Q223 80 249 84Q270 74 279 91Q299 90 288 118L278 139L268 135L270 122Q273 114 262 118L258 123L253 102Z" fill="#142038"/>
+        <path d="M236 109l12 1m-11 21h6" stroke="#653137" stroke-width="2"/>
+        <circle cx="243" cy="116" r="2.2" fill="#362439"/>
+        <path d="M244 156L265 164L279 148L289 155L267 174Z" fill="#ffc38d"/>
+        <use href="#beklenti-balonu" fill="#bcf4e6"/>
+        <use href="#beklenti-balonu" transform="translate(340 0) scale(-1 1)" fill="#ffe3c9"/>
+        <g fill="#102032">
+          <text x="80" y="42" id="beklenti-sol">?</text>
+          <text x="260" y="42" id="beklenti-sag">?</text>
+        </g>
+        <text x="80" y="214" fill="#bcf4e6">Derya</text>
+        <text x="260" y="214" fill="#ffe3c9">Arda</text>
+      </svg>
+      <label><input type="checkbox" id="beklenti-derya"> Derya’nın anlatısını aç</label>
+      <label><input type="checkbox" id="beklenti-arda"> Arda’nın anlatısını aç</label>
+      <label><input type="checkbox" id="beklenti-diger" disabled> Derya’nın sözünü değiştir</label>
+      <output id="beklenti-yorum" for="beklenti-derya beklenti-arda beklenti-diger" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById("beklenti-" + id);
+        function accounts() {
+          const left = get("derya").checked;
+          const right = get("arda").checked;
+          get("diger").disabled = !left;
+          const changed = get("diger").checked;
+          const derya = changed ? "Ben yazacaktım." : "Arda’yı bekledim.";
+          get("sol").textContent = left ? derya : "?";
+          get("sag").textContent = right ? "Derya’yı bekledim." : "?";
+          const report = [left && "Derya “" + derya + "” diyor.", right && "Arda “Derya’yı bekledim.” diyor."];
+          const why = !left && !right ? "İlk mesajda kimin yeniden yazacağı söylenmiyor. İkisinin de beklediğini düşündüysen bu fikri nasıl sınarsın?"
+            : !left || !right ? "Tek kişinin anlatısı var. Ötekinin de aynı kişiden mesaj beklediğini söyleyebilir misin?"
+            : changed ? "İkisi de sıranın Derya’da olduğunu düşünmüş. İlk günkü sessizlik aynı kaldı. Derya’nın neden yazmadığını öğrenmek için ona ne sorardın?"
+            : "İkisi de karşı tarafı beklediğini söylüyor. Bu, sessizliği açıklayabilir. Arda’nın kızdığı fikrine hangi söz dayanak olurdu?";
+          get("yorum").textContent = [...report, why].filter(Boolean).join(" ");
+        }
+        document.getElementById("iki-beklenti").addEventListener("change", accounts);
+        accounts();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Yaklaşım atölyesi</a>
-      <a href="#baglam">Kavramlar ve bağlam</a>
+      <a href="#atolye">Bir konuşmaya dört soru</a>
+      <a href="#baglam">Bir kelimeyi değiştir</a>
       <a href="#sinama">Kendini sına</a>
       <a href="psikoloji-ekolleri-dizini.html">Psikoloji Ekolleri Dizini</a>
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
-      <h2 id="atolye-baslik">Yaklaşım atölyesi</h2>
-      <p>Aynı buluşma örneğini dört düşünürün sorularıyla incele. Gözlemi, yorum ve bunu değiştirebilecek bilgiden ayır.</p>
+      <h2 id="atolye-baslik">Bir konuşmaya dört soru</h2>
+      <p>Derya ile Arda’nın öyküsünden dört kısa kesit seç. Her seferinde vurgulanan sözün kime ait olduğunu bul. Sonra o sözü yorumlarken eklediğin varsayımı söyle.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -43,47 +113,42 @@
         </form>
         <div class="lesson-output">
           <figure class="reading-sample">
-            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Derya ‘Sonra konuşuruz’ dedi. <mark>Arda cevap vermedi. Ertesi gün ikisi de diğerinin dönüşünü bekledi</mark>.</blockquote>
+            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Derya “Sonra konuşuruz” dedi. <mark>Arda cevap vermedi.</mark> Ertesi gün ikisi de diğerinden mesaj beklediğini söyledi.</blockquote>
 
-            <figcaption>Bu ders için hazırlanmış kurmaca örnek veya temsili düzenek</figcaption>
+            <figcaption>Bu ders için yazılmış kurmaca bir konuşma.</figcaption>
           </figure>
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Açıklama</dt><dd data-result>Sullivan’ın kişilerarası yaklaşımı, davranışın ilişkideki beklenti ve kaygı deneyimiyle birlikte nasıl geliştiğini inceler. Tek bir birey özelliği varsaymadan sıralı bir örüntü tarif edilebilir.</dd></div>
-            <div><dt>Hangi gözlem ayırt eder?</dt><dd data-result>Birden çok buluşmayı kişiler ve durumlar değişirken karşılaştır. İlk sözden sonra kimin hangi ilişki koşulunda beklediğini anlamak için sırayı kaydet.</dd></div>
-            <div><dt>Yorumun sınırı</dt><dd data-result>Bir tek mesaj kalıcı bir kişilerarası örüntü göstermez. Dış koşullar, unutma veya plan değişikliği benzer bir sıra yaratabilir.</dd></div>
+            <div><dt>Açıklama</dt><dd data-result>Sullivan’ın kişilerarası yaklaşımıyla bu sıranın hangi ilişkilerde tekrarlandığını sor. Bir kez susan kişiyi “çekingen” diye adlandırınca duruma ilişkin neleri kaçırırsın?</dd></div>
+            <div><dt>Hangi gözlem fikrini değiştirir?</dt><dd data-result>Arda başka bir arkadaşından aynı sözü duyduğunda tarih öneriyor mu? Derya başka biriyle konuşurken de sözü böyle mi bitiriyor?</dd></div>
+            <div><dt>Yorumun sınırı</dt><dd data-result>Ortada bir buluşmanın kaydı var. Buradan iki arkadaşın hep böyle davrandığı sonucuna varamayız.</dd></div>
           </dl>
         </div>
       </div>
-      <p class="lesson-limit">Örnekler kuram karşılaştırması içindir. Kişisel destek için bir sağlık profesyoneline başvurulabilir.</p>
+      <p class="lesson-limit">Bu kurmaca konuşmaları farklı kavramlarla okuyoruz. Hiçbiri bir kişilik ya da beceri testi olarak kullanılamaz.</p>
     </section>
     <section class="lesson-explanation" id="baglam">
-      <h2>Kavramlar ve bağlam</h2>
-      <h3>İlişkide zaman ve sıra</h3>
-      <p>Sullivan kişilerarası ilişkilerin kişilik ve yaşantının gelişimindeki rolüne odaklandı. Mitchell farklı psikanalitik geleneklerden yararlanarak ilişkisel örüntüleri ve çözümlemedeki karşılıklı etkileri öne çıkardı. Bir yaklaşımın tarihsel açıklama gücü, her bir çıkarım için bağımsız kanıt gereğini değiştirmez.</p>
-      <h3>Tanınma ve zihinsel durum</h3>
-      <p>Benjamin’in karşılıklı tanınma düşüncesi ötekinin ayrı bir özne olarak ele alınmasını vurgular. Fonagy ve çalışma arkadaşlarının zihinselleştirme yaklaşımı davranışları duygu, amaç ve inanç gibi zihinsel durumlarla anlama yollarına bakar. İki soru kesişebilir ve ayrı kavramlara işaret eder.</p>
-      <h3>Gözlem ve kanıt düzeyi</h3>
-      <p>İki kişinin mesajını görebilirsin. Varsaydıkları anlam, başka sözler veya izleyen davranışlarla desteklenebilir. Tarihsel kavramın bir örneği düzenlemesi, o kavramla ilişkili bir uygulamanın sonuçlarına ilişkin klinik kanıt sağlamaz. Etki sorusu ayrı tasarım ve karşılaştırma gerektirir.</p>
-
+      <h2>Bir kelimeyi değiştir</h2>
+      <p>“Derya bana kızdı” ile “Derya’nın bana kızdığını düşündüm” cümlelerini sesli oku. İkinci cümlede kimin düşüncesini öğrendin? Derya’nın sözünü eklemek için cümleyi ona nasıl açardın?</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Bir mesaj örüntü iddiasını tek başına neden karşılamaz?</summary><p>Karakteristik bir sıra iddiası için tekrar ve karşı örnekleri gözlemek gerekir.</p></details>
-      <details class="lesson-question"><summary>Benjamin’in sorusu en doğrudan hangisini inceler?</summary><p>Tanınma, iki ayrı özne ihtiyacının ilişkide nasıl yer bulduğunu sorgular.</p></details>
-      <details class="lesson-question"><summary>Zihinselleştirme örneğinde hangi cümle çıkarım sınırını gösterir?</summary><p>İkinci makul açıklama ve bilgideki sınır açıkça belirtilir.</p></details>
+      <details class="lesson-question"><summary>Arda “İyiyim” yazdı. Ne öğrendin?</summary><p>Kendisini nasıl ifade ettiğini öğrendim. Hangi olaydan söz ettiğini ve başka ne hissettiğini henüz bilmiyorum.</p></details>
+      <details class="lesson-question"><summary>Bir saat önermek anlaşmak için yeter mi?</summary><p>Teklifin hangi kısmının karşılık bulduğunu öğrenmek için ötekinin yanıtına da bakarım.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="ego-psikolojisi-ve-nesne-iliskileri.html">İlişki ve benlik kavramlarının tarihsel bağlantılarını izle.</a></li>
         <li><a href="sistemik-psikoloji-ve-aile-yaklasimlari.html">Aynı sıra daha geniş bir ilişkiler ağına yerleştiğinde açıklamanın nasıl değiştiğine bak.</a></li>
         <li><a href="psikoloji-ekolleri-dizini.html">Psikoloji Ekolleri Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.routledge.com/The-Interpersonal-Theory-of-Psychiatry/Sullivan/p/book/9780415264778">Harry Stack Sullivan, The Interpersonal Theory of Psychiatry</a> · Kişilerarası kuram metni, 1953.</li>
         <li><a href="https://www.routledge.com/Relationality-From-Attachment-to-Intersubjectivity/Mitchell/p/book/9781032119601">Stephen Mitchell, Relationality</a> · İlişkisel düşünce, bağlanma ve öznelerarasılık.</li>
-        <li><a href="https://www.penguinrandomhouse.com/books/11358/the-bonds-of-love-by-jessica-benjamin/">Jessica Benjamin, The Bonds of Love</a> · İlk kez 1988’de yayımlandı. karşılıklı tanınma ve tahakküm.</li>
+        <li><a href="https://www.penguinrandomhouse.com/books/11358/the-bonds-of-love-by-jessica-benjamin/">Jessica Benjamin, The Bonds of Love</a> · Karşılıklı tanınma ve tahakküm üzerine, 1988.</li>
         <li><a href="https://www.penguinrandomhouse.com/books/54247/affect-regulation-mentalization-and-the-development-of-the-self-by-peter-fonagy-gyorgy-gergely-elliot-l-jurist-mary-target/">Fonagy, Gergely, Jurist ve Target, Affect Regulation, Mentalization, and the Development of the Self</a> · Zihinselleştirme kuramı, 2002.</li>
       </ul>
     </section>
@@ -91,28 +156,28 @@
   <script type="application/json" id="reading-options">
     {
       "sullivan": [
-        "Derya ‘Sonra konuşuruz’ dedi. ⟦Arda cevap vermedi. Ertesi gün ikisi de diğerinin dönüşünü bekledi⟧.",
-        "Sullivan’ın kişilerarası yaklaşımı, davranışın ilişkideki beklenti ve kaygı deneyimiyle birlikte nasıl geliştiğini inceler. Tek bir birey özelliği varsaymadan sıralı bir örüntü tarif edilebilir.",
-        "Birden çok buluşmayı kişiler ve durumlar değişirken karşılaştır. İlk sözden sonra kimin hangi ilişki koşulunda beklediğini anlamak için sırayı kaydet.",
-        "Bir tek mesaj kalıcı bir kişilerarası örüntü göstermez. Dış koşullar, unutma veya plan değişikliği benzer bir sıra yaratabilir."
+        "Derya “Sonra konuşuruz” dedi. ⟦Arda cevap vermedi.⟧ Ertesi gün ikisi de diğerinden mesaj beklediğini söyledi.",
+        "Sullivan’ın kişilerarası yaklaşımıyla bu sıranın hangi ilişkilerde tekrarlandığını sor. Bir kez susan kişiyi “çekingen” diye adlandırınca duruma ilişkin neleri kaçırırsın?",
+        "Arda başka bir arkadaşından aynı sözü duyduğunda tarih öneriyor mu? Derya başka biriyle konuşurken de sözü böyle mi bitiriyor?",
+        "Ortada bir buluşmanın kaydı var. Buradan iki arkadaşın hep böyle davrandığı sonucuna varamayız."
       ],
       "mitchell": [
-        "Derya, ‘⟦Sana alan açıyorum⟧,’ dedi. Arda, konuşmanın yeniden kapanacağını düşündü ve sustu.",
-        "İlişkisel psikanalizde beklentiler ve eylemler iki kişinin birlikte oluşturduğu alanda anlam kazanır. Yardım olarak görülen bir hareket başka bir taraf için kapanma gibi anlaşılabilir.",
-        "İki kişinin kendi anlatımını karşılaştır. Derya’nın geri çekilmesi ile Arda’nın sessizliği hangi sırada birbirini takip ediyor? Başka bir buluşmada aynı sıra oluşuyor mu?",
-        "Karşılıklı etki her durumda eşit güç veya sorumluluk anlamına gelmez. Bağlam ve karar hakkı ayrıca gösterilmelidir."
+        "Derya “Sana zaman bırakmak istedim” diyor. Arda “⟦Konuşmayı bitirdin sandım, onun için sustum⟧” diye yanıtlıyor.",
+        "Mitchell’ın ilişkisel bakışıyla Derya’nın ara verme teklifinin Arda için nasıl bir kapanışa dönüştüğünü izle.",
+        "Arda’nın sessizliğinden sonra Derya ne yaptı? “Onu daha fazla yormayayım” diyerek beklediyse ilk yorumu yeniden devreye girmiş olabilir.",
+        "Beklentilerin karşılıklı olması iki kişinin karar gücünün ve sorumluluğunun eşit olduğu anlamına gelmez."
       ],
       "benjamin": [
-        "‘Ben beklemek istedim,’ dedi Arda. Derya, ‘⟦Ben de süreye ihtiyacım olduğunu söylemek istedim⟧,’ diye ekledi.",
-        "Benjamin, ötekinin kendine ait bir bakışı ve öznelliği olduğunu tanımanın ilişki içinde nasıl mümkün olduğunu sorar. İki tarafın amacı aynı olmak zorunda kalmaz.",
-        "İlk örnekte iki kişi ötekinin niyetine ilişkin kendi çıkarımına dayanıyordu. Burada iki ayrı amaç konuşmada ayrıca ifade edilir ve gözlenebilir veri haline gelir.",
-        "Bir kişinin görüşünü ifade etmesi tek başına karşılıklı tanınmanın oluştuğunu göstermez. Ötekinin bunu nasıl karşıladığına da bakılır."
+        "Arda “Yalnızca bir saat belirleyelim” dedi. Derya “⟦Programını yapmak istediğini anlıyorum. Bu akşam sana iki saat önereyim mi?⟧” diye sordu.",
+        "Derya kendi zaman ihtiyacını korurken Arda’nın ihtiyacını da sözlerine katıyor. Benjamin’in tanınma sorusunu bu ayrıntıyla inceleyebilirsin.",
+        "Arda’nın bir sonraki cümlesinde Derya’nın önerisine nasıl karşılık verdiğini ara. İkisi de birbirinin isteğini kendi sözleriyle anlatabiliyor mu?",
+        "Bir teklifi kabul etmenin birçok nedeni olabilir. Birbirlerini ne kadar duyduklarını anlamak için iki yanıtı da görmeliyiz."
       ],
       "fonagy": [
-        "Arda mesajı yeniden okudu: ⟦Kızmış olabilir. Belki de toplantıdaydı. Henüz bilmiyorum⟧.",
-        "Zihinselleştirme, kişinin kendisi ve başkasının davranışını zihinsel durumlarla anlamlandırmasıdır. Olasılıkları açık tutmak, kesin olmayan çıkarımı kesin bilgi gibi ele almamayı sağlar.",
-        "Cümlede iki olasılık ve bir bilgi sınırı var. İki açıklama aynı davranışı üretebilir. Yeni bir mesaj ya da koşul bilgisi yorum seçimini değiştirebilir.",
-        "Bu kurmaca cümle zihinselleştirme kapasitesini ölçmek için hazırlanmış bir test maddesi değildir. Tek davranıştan kalıcı özellik çıkarılmaz."
+        "Arda “⟦Beklerken kaygılandım. Derya bana kızmış olabilir diye düşündüm. Belki de yalnızca meşguldü⟧” dedi.",
+        "Arda kendi kaygısını fark ediyor, Derya’ya yüklediği duyguyu bir olasılık olarak anlatıyor. Fonagy ve Target’ın zihinselleştirme kavramının iki yönünü burada görebilirsin.",
+        "Derya o sırada bir sunum yaptığını söylese Arda’nın hangi tahminini yenilemesi gerekebilir?",
+        "Sunum bilgisi, o sırada nasıl hissettiğini tek başına göstermez. Arda’nın beklerken yaşadığı kaygı da ayrı bir deneyimdir."
       ]
     }
   </script>

@@ -5,94 +5,107 @@ window.ACELYA_DIGEST["psikanalizden-ayrilanlar"] = {
   "field": "Zihin ve Davranış",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Kurgusal bir tiyatro provası üzerinden Adler’in toplumsal ilgisini, Jung’un simgelerini, Rank’ın ayrılma temasını ve Reich’ın karakter çözümlemesini karşılaştır.",
-  "hook": "Rol listesi okunurken Deniz sahnenin kenarında duruyor. Prova başlayınca öne çıkıyor. Bunu kendi başına bir rol üstlenmek için mi yapıyor, yoksa diğer oyunculara katılmak için mi? Her yorum için hangi ek gözleme ihtiyaç duyacağını düşün.",
-  "predict": "Deniz sahneye adım attığında hangi oyuncuların hareketlerini birlikte izlemen gerekecek?",
+  "tagline": "Deniz sahnenin ortasına yürüyor. Adler, Jung, Rank ve Reich ile aynı adımın dört farklı sorusunu kur. Sonra perdeyi açıp kimin ne yaptığını araştır.",
+  "hook": "Deniz sahnede tek başına duruyor ve elini kaldırıyor. Ay usulca göğe çıkıyor. Perdenin arkasını görebilseydin kimin ne yaptığını farklı anlatır mıydın?",
+  "predict": "Seçtiğin prova biçiminde Deniz ile en sağdaki oyuncu arasındaki mesafe nasıl değişecek?",
   "transfer": {
-    "prompt": "Bir romanda ressam her tablosunun köşesine yarı açık bir kapı çiziyor. Jung’dan esinlenen bir okur bu motife neden hemen “özgürlük” anlamı vermemeli?",
-    "answer": "Kapının ardında kimi sahnede çocukluk evi, kiminde boş bir oda görünebilir. Ressamın kapıyla ilgili çağrışımlarını ve motifin öykü boyunca nasıl dönüştüğünü izlemek, bu imgenin hangi anlamları taşıyabileceğini gösterir."
+    "prompt": "Bir konserde solist elini kaldırıyor ve ışıklar sönüyor. Solistin bu fikri kendisinin bulduğu ve ışık görevlisiyle iş birliği yaptığı yorumlarını sınamak için iki farklı kayıt öner. Her birini hangi tarihsel soruyla ilişkilendirirsin?",
+    "answer": "Rank’ın yaratıcı seçim sorusuyla ilk prova önerisinin kime ait olduğunu defterden araştırırım. Adler’in ortak amaç sorusuyla kulisi ve sahneyi birlikte gösteren bir çekimde solistle ışık görevlisinin nasıl işaretleştiğine bakarım. Hareketleri başka biri planlamış olsa da birlikte uygulamış olabilirler."
   },
-  "bigIdea": "Ortak bir tarihsel çevreden gelen düşünürler, davranışı açıklarken toplumsal amaç, simgesel anlam, ayrılma ve yerleşik tutum gibi farklı kavramlar seçti.",
+  "bigIdea": "Freud’un çevresinden ayrılan dört düşünürün aynı adımı nasıl sorgulayabileceğini düşün. Adler için <strong>ortak amaç</strong>, Jung için <strong>simge</strong>, Rank için <strong>yaratıcı seçim</strong>, Reich için <strong>yinelenen tutum</strong> öne çıkabilir. Bu soruların yanıtları sahnenin farklı yerlerinde saklı.",
   "story": [
-    "Alfred Adler’in bireysel psikolojisi aşağılık duygularını, amaçları ve toplumsal ilginin gelişimini birlikte düşündü. Carl Gustav Jung’un analitik psikolojisi simgelere ve bireyleşmeye ağırlık verdi. Jung’un 1921 tarihli Psikolojik Tipler’i, tarihsel sınıflamalarını anlamak için okunabilir. Bugünkü kişilik ölçümündeki boyutlar ayrı bir araştırma geleneğine dayanır.",
-    "Otto Rank, doğum travması üzerinden ayrılma temasına alışılmadık bir ağırlık verdi. Daha sonraki çalışmalarında irade ve yaratıcı süreci tartıştı. Wilhelm Reich’ın Karakter Analizi, kişinin tekrarlayan savunma tutumlarına ve anlatım tarzına yöneldi. Reich’ın sonraki orgon iddiaları ile karakter üzerine tarihsel yazıları ayrı değerlendirilir."
+    "Deniz gösteriden sonra sahnenin ortasında bir tebeşir işareti buluyor. İlk kez o akşam seyircilerin arasında oturmuş, aynı ayı uzaktan izlemiş. Kulisteki ipi ve makarayı bildiği hâlde ayın davul vuruşuyla göğe yükselmesine şaşırmış.",
+    "Ada işareti kendi ayağının ucuyla gösteriyor. “Davulu buradan duyabiliyorum. Perdenin biraz arkasına gidince ses kesiliyor.” Deniz’in defterinde aynı nokta için başka bir not var. “Ay tam buradan çocukluk odamdaki gece lambası gibi görünüyor.”",
+    "Yönetmen o geceki kayıtta aynı işareti iki kez fark ediyor. Birinde Ada davulu bekliyor, diğerinde Deniz seyirciye dönüyor. Şimdi bu işaretin öyküsünü iki cümleyle anlat. Birinde ortak işi nasıl düzenlediğini, diğerinde Deniz için hangi anıya dönüştüğünü göster."
   ],
   "core": [
     {
-      "heading": "Amaç ve toplumsal ilgi",
-      "body": "Adlerci bir okuma, hareketin kişinin kurduğu amaca ve çevresindeki işbirliğine nasıl bağlandığını sorar. Rolün bir başarı yarışı yerine ortak sorumluluk olarak sunulması, aynı davranışı farklı bağlamda gözleme fırsatı verir."
+      "heading": "Adler ve birlikte çalışma",
+      "body": "Alfred Adler’in bireysel psikolojisinde kişinin kendini yetersiz hissettiğinde hangi amaca yöneldiği ve çevresine nasıl katkıda bulunduğu önemlidir. <strong>Toplumsal ilgi</strong> sorusunu sahneye taşı. Deniz tek başına öne çıktığında kulisteki arkadaşına bir işaret veriyor olabilir mi?",
+      "more": "Bir adımın amacı nasıl değişir?",
+      "further": "Bir adım öne çıkmak başrolü üstlenmeye de arka sıradaki oyuncuya geçiş alanı açmaya da yarayabilir. Deniz’in adımından hemen sonra kimin ne yaptığını izle."
     },
     {
-      "heading": "Simgelerin çeşitliliği",
-      "body": "Jungcu okuma, tekrar eden rol ve simgelerin kişinin anlatısında kazandığı anlamı inceler. Arketip ve kolektif bilinçdışı Jung’un kuramsal kavramlarıdır. Aynı imgeye farklı kişilerin farklı bağlamlarda verdiği anlam değişebilir."
+      "heading": "Jung ve aynı ayın iki anlamı",
+      "body": "Carl Gustav Jung’un analitik psikolojisinde simgeler kişinin henüz tam dile getiremediği deneyimlere kapı açabilir. Deniz ayı, eve dönüş yolundaki bir ışığa benzetiyor. Ada’ya ise ay, biten bir geceyi hatırlatıyor. Hangi çağrışımın kime ait olduğunu ayır.",
+      "more": "Arketip ile imge arasındaki fark ne?",
+      "further": "Jung, kolektif bilinçdışında ortak örüntüler bulunduğunu öne sürdü. Bu kuramsal örüntülere arketip adını verdi. Sahnedeki somut ay imgesine her kişi için geçerli tek bir anlam atamak bu ayrımı siler. Jung’un bireyleşme dediği süreçte kişi kendisinin farklı yanları arasında bağ kurar."
     },
     {
-      "heading": "İrade ve karakter",
-      "body": "Rankçı soru, yeni bir kimlik üstlenme ile tanıdık bir konumdan ayrılma arasındaki gerilime odaklanabilir. Reich’ın erken yaklaşımı, yalnız konuşulan konuyu değil, tekrar eden duruşu ve anlatım tarzını da betimlemeye çalışır."
+      "heading": "Rank ve yeni bir rol yaratma",
+      "body": "Otto Rank önce ayrılma temasını doğum deneyimi üzerinden ele aldı. Sonraki yazılarında irade ve yaratıcılığa ağırlık verdi. Deniz yıllardır başkalarının yazdığı oyunları oynuyor. Kendi sahnesini önermesi tanıdık rolünden çıkmasına nasıl imkân verebilir? Öneriyi kimin yaptığını bulmakla başla."
+    },
+    {
+      "heading": "Reich ve bir sözün söylenişi",
+      "body": "Wilhelm Reich’ın erken dönem <em>Karakter Analizi</em> çalışmasında bir sözün nasıl söylendiği de önemlidir. Deniz her itirazında gülüyor mu? Birden çok durumda tekrarlanan anlatım biçimini betimle. Bunun savunma işlevi gördüğü düşüncesi ayrıca dayanak isteyen tarihsel bir yorumdur.",
+      "more": "Tek bir duruş yeter mi?",
+      "further": "Deniz her akşam aynı noktada eğiliyorsa önce dekorun yüksekliğini kontrol et. Aynı hareket farklı sahnelerde, aynı replik olmadan da tekrarlanıyor mu?"
     }
   ],
   "lab": {
+    "intro": "<a href=\"#karsilastirma\">Geri adımın</a> dört okuması için farklı birer kayıt seç. Hangi ayrıntıyı nerede arayacağını önce kendin söyle.",
     "experiments": [
       {
         "title": "Toplumsal hedef",
-        "predict": "Rolün ortak görev olarak sunulması hangi soruyu doğurur?",
-        "do": "Adler yaklaşımında işbirliğini araştıran ayrıntıyı oku.",
-        "observe": "Amaç ve grubun düzenini birbirinden ayır.",
-        "explain": "Bir davranışın varsayılan amacı örgütlenmeye göre değişebilir."
+        "predict": "Deniz’in geri adımı bir başkasının hareketiyle bağlantılı olabilir mi?",
+        "do": "Adler’i seç. Geri adımın ardından Ada’nın elinde büyük bir dekorla geçtiğini düşün. Ada’yı sahneden çıkar.",
+        "observe": "Geri adım iki anlatıda da var. Yalnızca birinde Ada’nın kullanabileceği boşluğu görüyoruz.",
+        "explain": "İş birliği yorumuna dayanak ararken oyuncuların hareketlerinin birbirini nasıl tamamladığını araştırabiliriz."
       },
       {
         "title": "Simgeden ayrılmaya",
-        "predict": "Maske imgesi ve eski rolden ayrılma aynı soru mu doğurur?",
-        "do": "Jung ve Rank seçeneklerini sırayla açarak soruları yaz.",
-        "observe": "İmgelerin anlamı ile kişinin seçimi ayrı incelenir.",
-        "explain": "Her yorum kendi kavramları ve ek verileri üzerinden değerlendirilir."
+        "predict": "Deniz’in ayı eski evinin ışığına benzetmesi ile sahneye eklemeyi önermesi hangi iki soruya ışık tutar?",
+        "do": "Jung ve Rank’ı sırayla seç. Bir kayda ayın çağrıştırdığı anıyı, diğerine ilk taslağı kimin çizdiğini yaz.",
+        "observe": "Anı, imgenin Deniz için taşıdığı anlamı anlatıyor. Taslak, yaratıcı karara kimin katıldığını gösteriyor.",
+        "explain": "Aynı ay iki tartışmada da yer aldı. Kişisel çağrışımı öğrenmek o sahneyi kimin tasarladığını açıklamıyor."
       },
       {
         "title": "Bedensel betimleme",
-        "predict": "Tek bir duruşun anlamı farklı ortamlarda aynı mıdır?",
-        "do": "Reich yorumunda tekrar eden örüntünün nasıl aranacağını oku.",
-        "observe": "Gözlenen duruşu ve ona yüklenen anlamı ayrı yaz.",
-        "explain": "Aynı hareket ağrı, yorgunluk veya durumsal tepkiyle de görülebilir."
+        "predict": "Geri adım yalnız alçak bir kemerin altında görülüyorsa ne düşünürsün?",
+        "do": "Reich’ı seç. Aynı itiraz cümlesini bir kez kemerin altında, bir kez açık sahnede söylet. İkincisinde Deniz yerinde kalsın.",
+        "observe": "Söz aynı, geri adım yalnızca kemerin altında tekrarlanıyor.",
+        "explain": "Dekorun etkisini araştırmak gerekir. Adımın her itirazda görülen bir tutum olduğu iddiası zayıfladı."
       }
     ]
   },
   "wow": [
     {
-      "title": "Bir toplumsal mercek",
-      "body": "Adler’in toplumsal ilgi kavramı, bireyin güçlükleri ile bir topluluğa katılma biçimini aynı soruda birleştirir."
+      "title": "İpi kadrajdan çıkar",
+      "body": "Kayıttan kulisi kes. Ada’nın bütün emeği çekimin dışında kalıyor. Yalnızca sahne önüne bakan biri bu emeği nereden öğrenebilir?"
     },
     {
-      "title": "Bir sözcüğün iki tarihi",
-      "body": "Jung’un tarihsel tipleri ile güncel kişilik envanterleri aynı tür veriyle oluşturulmadı. İsim benzerliği ölçüm eşitliği sağlamaz."
+      "title": "İşaretin yönü",
+      "body": "Deniz’in elinden hemen sonra ay yükseliyor. Ya ikisi de bir davul sesiyle harekete geçtiyse? Bir sonraki provada ses kaydını da iste."
     },
     {
-      "title": "Ayrılma ve yaratıcılık",
-      "body": "Rank’ın sonraki yazılarında seçim ve yaratma öne çıkar. Düşüncesindeki değişimi farklı dönemlerinin eserlerinden izlemek mümkündür."
+      "title": "İki ayrı yazar",
+      "body": "Ayı Deniz tasarlayıp Ada boyamış olabilir. Bir nesneye kimin katkıda bulunduğunu sorarken hangi işi kastettiğini de belirt."
     }
   ],
   "worked": {
-    "title": "Provayı yeniden kurgula",
-    "prompt": "Topluluk, Deniz’e tek başına rol seçmek yerine ortak bir sahne kurmayı öneriyor. Adler ve Rank hangi ayrıntıları sorardı?",
+    "title": "Üç adım, tersine dönen yorum",
+    "prompt": "Sahne zeminindeki işaretlere göre Deniz soldan ikinci, Ada sekizinci çizgide. Deniz üç, Ada bir çizgi sağa ilerliyor. “Ada uzaklaşınca Deniz yalnız kaldı” diyen birine hareketleri nasıl anlatırsın?",
     "steps": [
-      "Adlerci mercekte görevin ortak amacına ve işbirliğine odaklan.",
-      "Rankçı mercekte Deniz’in seçme ve eski rolü bırakma deneyimine dair anlatısını kaydet."
+      "Başlangıçta aralarında altı çizgi aralığı var. İkisi de aynı yöne gidiyor.",
+      "Deniz beşinci, Ada dokuzuncu çizgiye ulaşıyor. Aralarındaki uzaklık dört aralığa indi.",
+      "Ada sahnenin sağına ilerledi ama Deniz daha çok yol aldı. İkisi arasındaki mesafe küçüldü. Deniz’in kendisini yalnız hissedip hissetmediğini henüz bilmiyoruz."
     ],
-    "result": "Adlerci bir okuma, Deniz’in ortak sahnede hangi işi üstlendiğini ve bunun ekibe ne kattığını sorar. Rankçı bir okuma, aynı değişikliği Deniz’in eski rolünden ayrılma ve yeni bir seçim yapma deneyimi üzerinden araştırır. Birincisi için prova kaydı, ikincisi için Deniz’in kendi anlatısı yol gösterir."
+    "result": "Hareketin yönüyle iki kişi arasındaki uzaklığı ayırdık. Ortak bir amaçları olduğu yorumunu sınamak için sonraki hamlelerinin birbiriyle ilişkisini ve prova notlarını inceleyebiliriz."
   },
   "misconceptions": [
     {
-      "myth": "Tüm ayrılıklar aynı tarihte ve aynı gerekçeyle oldu.",
-      "truth": "Bu dört yaklaşım farklı dönemlerde ve farklı kuramsal önceliklerle gelişti."
+      "myth": "Tek kişilik oyunda ortak amaç aranmaz.",
+      "truth": "Sahnede görünen bir oyuncunun hareketi kuliste başka biriyle birlikte planlanmış olabilir."
     },
     {
-      "myth": "Bir davranış otomatik olarak bir tür karakteri gösterir.",
-      "truth": "Tek bir gözlemden sabit bir karakter niteliği çıkarılamaz. Bağlam ve tekrar ayrıştırılmalıdır."
+      "myth": "Aynı hareket her tekrarda aynı anlama gelir.",
+      "truth": "Yerdeki işaret, başka bir oyuncunun adımı veya yönetmenin isteği de tekrarlanabilir. Koşullardan birini değiştirip hareketi yeniden izle."
     }
   ],
   "glossary": [
     {
       "term": "Toplumsal ilgi",
-      "definition": "Adler’de başkalarıyla işbirliği ve topluluğa katkı eğilimi."
+      "definition": "Adler’de başkalarıyla iş birliği ve topluluğa katkı eğilimi."
     },
     {
       "term": "Bireyleşme",
@@ -123,34 +136,34 @@ window.ACELYA_DIGEST["psikanalizden-ayrilanlar"] = {
   },
   "quiz": [
     {
-      "question": "İşbirliğinin rol seçimini değiştirmesi en çok hangi kavramla ilişkilidir?",
-      "options": [
-        "Aktarım",
-        "Toplumsal ilgi",
-        "Koşulsuz uyaran"
-      ],
-      "answer": 1,
-      "explanation": "Adlerci yaklaşım, amaçları ve kişinin bir toplulukta kurduğu işbirliğini birlikte sorgular."
-    },
-    {
-      "question": "Anlatıda tekrar eden simgeler hangi yaklaşımın odağında yer alır?",
-      "options": [
-        "Jung",
-        "Pavlov",
-        "Skinner"
-      ],
-      "answer": 0,
-      "explanation": "Jung’un analitik psikolojisi simgelerin ve kişinin çağrışımlarının tarihsel bir yorumunu sunar."
-    },
-    {
-      "question": "Karakter Analizi’ni tarihsel olarak kim yazdı?",
-      "options": [
-        "Rank",
-        "Adler",
-        "Reich"
-      ],
+      "question": "Sahne defterinde “Ayı görünce çocukluk odam aklıma geldi” yazıyor. Hangi soruya ilk elden bir ipucu buldun?",
       "answer": 2,
-      "explanation": "Reich’ın çalışması, konuşmanın içeriği kadar tekrar eden tutumlara da odaklandı."
+      "options": [
+        "Ada ipi hangi anda çekti?",
+        "Ayı ilk kim çizdi?",
+        "İmge, yazan kişiye ne çağrıştırdı?"
+      ],
+      "explanation": "Kişisel çağrışım Jung’un simge sorusuna dayanak sunuyor. Tasarım ve zamanlama için başka kayıtlar gerekir."
+    },
+    {
+      "question": "Rank’ın yaratıcı seçim sorusunu en doğrudan hangi kayıtla araştırırsın?",
+      "answer": 0,
+      "options": [
+        "Deniz’in alternatif bir sahne önerdiği ilk taslakla",
+        "Deniz’in sahne üzerindeki son konumuyla",
+        "Ayın ışığının en parlak olduğu anla"
+      ],
+      "explanation": "Taslak, Deniz’in ortaya bir öneri koyduğunu gösterir. Son hareketi kimin seçtiğini öğrenmek için karar sürecine de bakarız."
+    },
+    {
+      "question": "Deniz’in her itirazında geri adım attığı iddiasını hangi görüntü en açık biçimde zorlar?",
+      "answer": 1,
+      "options": [
+        "Kemer altında eğilip geriye çekildiği an",
+        "Açık sahnede yerinden kıpırdamadan itiraz ettiği an",
+        "Seyircilerin önünde selam verip gerilediği an"
+      ],
+      "explanation": "İtiraz var, geri adım yok. Bu örnek her itirazda aynı davranışın görüldüğü iddiasıyla uyuşmuyor."
     }
   ],
   "next": [
@@ -187,5 +200,24 @@ window.ACELYA_DIGEST["psikanalizden-ayrilanlar"] = {
       "note": "Karakter Analizi ve Reich’ın diğer çalışmaları."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Sahnede tek kişi görmek, oyunu tek başına kurduğunu gösterir mi?",
+    "intro": "Deniz’e yeni bir rol öneriliyor. Ortak bir provayla tek kişilik bir provayı sırayla izle. Bir oyuncunun yerini, arkadaşlarıyla kurduğu ilişkiyi ve kendi seçimini hangi ipuçlarıyla ayırt edebilirsin?",
+    "lens": "Deniz’e ve arkadaşlarına ait izleri ayrı ayrı takip et. Alttaki iki çizgi en soldaki ve en sağdaki oyuncuların arasını gösteriyor. Bu aralık hangi provada daha çok daraldı?",
+    "practice": "Sahnenin ötesine bak",
+    "takeaway": "Deniz’in nerede durduğunu sahnede gördün. Ada’nın katkısını kuliste, sahneyi kimin önerdiğini defterde buldun. İlk yorumunu en çok hangi bilgi değiştirdi?"
+  },
+  "moments": {
+    "Ortak prova": {
+      "at": 760,
+      "question": "Deniz sağa ilerlerken iki arkadaşı hangi yöne gidiyor? Aralığın değişmesine kimler katkıda bulundu?",
+      "description": "Turkuaz iz sağa, diğer iki iz sola uzanıyor. Oyuncular birbirlerine yaklaşıyor."
+    },
+    "Tek kişilik prova": {
+      "at": 760,
+      "question": "Üç iz de sağa uzanıyor. İki uçtaki oyuncu arasındaki uzaklığın azalmasını nasıl açıklarsın?",
+      "description": "Üç oyuncu da sağa gidiyor. Deniz’in izi en sağdaki oyuncunun izinden daha uzun."
+    }
+  }
 };

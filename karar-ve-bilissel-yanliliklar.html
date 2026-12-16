@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Karar ve Bilişsel Yanlılıklar: İnsanlar Gerçekte Nasıl Seçer?</title>
-<meta name="description" content="Bir çark 3.000 puanı garanti ediyor, öteki 4.000 puan verebiliyor. Kazanma şansları dörtte bire inince fikrini hangi ayrıntı değiştirir?">
+<meta name="description" content="İki çarkın ödüllerini ve kazanma şanslarını karşılaştır. Dört zarftan birini kapatınca garantinin, ortalamanın ve seçiminin nasıl değiştiğini incele.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .kb-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -99,7 +100,46 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="karar-ve-bilissel-yanliliklar">
 <main class="app-content">
 <h1>Karar ve Bilişsel Yanlılıklar</h1>
-<p class="hint">İki çarktan birini seç. Her ikisinde de kazanma olasılığını dörtte bire indirdiğinde seçiminin değişip değişmediğini ve nedenini düşün.</p>
+<div class="lesson-intro"><p>İki çarkın ödüllerini ve kazanma şanslarını karşılaştır. Dört zarftan birini kapatınca garantinin, ortalamanın ve seçiminin nasıl değiştiğini incele.</p></div>
+
+<section class="field-study" id="dort-zarf" data-after-concepts aria-labelledby="zarf-baslik">
+  <h3 id="zarf-baslik">Bir zarf kapandığında hangi söz bozulur?</h3>
+  <p>Bir çark seç. Sonra dört zarftan biri eşit şansla çekilecek. Açık bir zarf çıkarsa seçtiğin beş eş dilimli çarkı çevirirsin. Kapalı zarf da boş dilim de sıfır puan verir. Her satır bir zarfı, her dolu daire ödül veren bir sonucu gösteriyor.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-labelledby="zarf-resim">
+    <title id="zarf-resim"></title>
+    <defs>
+      <path id="zarf-dis" d="M0 5Q0 0 6 0H124Q130 0 130 5V25Q130 30 124 30H6Q0 30 0 25Z"/>
+      <g id="zarf-acik">
+        <use href="#zarf-dis" fill="#213951" stroke="currentColor"/>
+        <path d="M27 3V27M52 3V27M78 3V27M103 3V27" stroke="#4c637a" stroke-dasharray="3 3"/>
+        <g fill="currentColor">
+          <circle cx="15" cy="15" r="8"/><circle cx="40" cy="15" r="8"/>
+          <circle cx="65" cy="15" r="8"/><circle cx="90" cy="15" r="8"/>
+        </g>
+      </g>
+      <g id="zarf-kapali">
+        <use href="#zarf-dis" fill="#23354c" stroke="#8197b1"/>
+        <path d="M2 28L44 13M128 28L86 13M2 2L65 21L128 2" fill="none" stroke="#8197b1"/>
+        <circle cx="65" cy="19" r="6" fill="#8197b1"/>
+      </g>
+    </defs>
+    <g fill="#ffcd76"><text x="85" y="26">4.000 puan</text><text id="zarf-sol" x="85" y="220"></text></g>
+    <g fill="#77f2d2"><text x="275" y="26">3.000 puan</text><text id="zarf-sag" x="275" y="220"></text></g>
+    <g id="zarf-siralar"></g>
+    <rect id="zarf-isaret" x="8" y="6" width="154" height="226" rx="13" fill="none" stroke="#fff" stroke-width="2"/>
+  </svg>
+  <div class="field-row">
+    <label for="zarf-sayi">Açık zarf sayısı <strong id="zarf-deger"></strong></label>
+    <input id="zarf-sayi" type="range" min="0" max="4" step="1" value="4">
+  </div>
+  <label for="zarf-hedef">Beyaz çerçeveyi hangi hedefe göre çizelim?</label>
+  <select id="zarf-hedef">
+    <option value="mean">En yüksek ortalama puan</option>
+    <option value="3000">En az 3.000 puan alma şansı</option>
+    <option value="3500">En az 3.500 puan alma şansı</option>
+  </select>
+  <output id="zarf-sonuc" for="zarf-sayi zarf-hedef" aria-live="polite"></output>
+</section>
 
 <div class="kb-tabs" role="tablist" aria-label="Karar ve yanlılık bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-sec" role="tab" aria-controls="panel-sec" aria-selected="true" tabindex="0">01 · Seçimlerin</button>
@@ -111,7 +151,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <!-- ═══ 1 · Seçimler ═══ -->
 <section id="panel-sec" role="tabpanel" aria-labelledby="tab-sec">
-<p class="kb-privacy">Yanıtların yalnız bu sekmede, sayfa açıkken bellekte tutulur. Hiçbir yere gönderilmez, kaydedilmez; sayfayı yenilediğinde ya da "Yanıtlarımı sil" dediğinde silinir. Doğru ya da yanlış yanıt yoktur: problemler, insanların riskli seçenekler arasında nasıl seçtiğini ölçmek için tasarlanmıştır. Önce seçimini yap, sonra özgün çalışmadaki oranları gör.</p>
+<p class="kb-privacy">Bu bölümdeki seçimler sana ait. Karşılaştırma için gösterilen yüzdeler araştırmaya katılan gruba ait. Sorular yatırım ya da para tavsiyesi vermez. Seçimlerin bu sekmede kalır ve sayfayı yenilediğinde silinir. Defterine kaydettiğin notlar ise tarayıcında saklanır.</p>
 <div class="kb-stats" aria-live="polite">
 <div class="kb-stat is-key"><small>Yanıtladığın problem</small><strong id="secCount"></strong><em id="secCountE"></em></div>
 <div class="kb-stat"><small>Özgün çalışmadaki çoğunlukla aynı seçim</small><strong id="secModal"></strong><em id="secModalE"></em></div>
@@ -235,8 +275,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="kb-bottom"><article><h2>Tekrar sınaması neyi gösterir, neyi göstermez?</h2><p class="kb-note">Bir bulgunun tekrarlanamaması, özgün çalışmanın sahte olduğunu kanıtlamaz: etki gerçekte çok küçük olabilir, ya da yalnız belirli koşullarda ortaya çıkıyor olabilir. Many Labs 2'nin yazarları da başarısızlıkların bulguları geçersiz kılmadığını, yalnız sanıldığı kadar sağlam olmadıklarını gösterdiğini vurgular. Tersine, tekrarlanan bir etkinin yorumu da tartışmalı kalabilir: çerçeveleme etkisi güvenilir biçimde tekrarlanır, ama bunun akıl dışılık mı, yoksa sorunun anlatımından makul bir çıkarım mı olduğu ayrı bir sorudur.</p></article><article><h2>Uyarıcı bir örnek: ben tükenmesi</h2><p class="kb-note">1998'de iradenin tükenen bir kaynak gibi çalıştığını öne süren deneyler (Baumeister ve arkadaşları) yüzlerce çalışmaya yol açtı; 2010'daki bir meta-analiz orta büyüklükte bir etki (d ≈ 0,6) buldu. Önceden kayıtlı çok laboratuvarlı iki büyük tekrar ise etkiyi bulamadı. Meta-analizler yayın yanlılığına açıktır: yalnız "anlamlı" sonuçlar yayımlanırsa ortalama etki şişer. Bu örnek bu sayfadaki karar etkilerinin bir parçası değildir; kanıtın nasıl değerlendirildiğini gösterdiği için buradadır.</p></article></div>
 </section>
 
-<details class="kb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
-<p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır. Yüzdeler Türkçe yazımla "%72" biçimindedir. Simülasyon tohumlu bir üreteçle (mulberry32) yapılır: aynı tohum aynı sonucu verir. Yanıtların ve rastgele atamaların hiçbiri saklanmaz ya da gönderilmez. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar. Hesap çekirdeği <code>window.DecisionLab</code> olarak dondurulmuş biçimde açıktır.</p>
+<details data-reading-sources class="kb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır. Yüzdeler Türkçe yazımla "%72" biçimindedir. Simülasyon tohumlu bir üreteçle (mulberry32) yapılır: aynı tohum aynı sonucu verir. Bu bölümdeki seçimler ve rastgele atamalar saklanmaz veya gönderilmez. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar. Hesap çekirdeği <code>window.DecisionLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Yayımlanmış oranlar, özgün çalışmaların küçük ve çoğunlukla öğrencilerden oluşan örneklemlerinden gelir; başka nüfuslarda farklı olabilir. Beklenti kuramı ve beklenen fayda birer modeldir; bu sayfa hiçbirinin "doğru" olduğunu söylemez. Sayfa yatırım, kumar, sağlık ya da başka bir konuda kişisel tavsiye vermez; mamografi problemi bir akıl yürütme alıştırmasıdır, gerçek bir tarama programının sayıları değildir. Psikolojik değerlendirme ya da tanı da değildir.</p>
 <ul>
 <li>D. Kahneman ve A. Tversky, "Prospect Theory: An Analysis of Decision under Risk", <i>Econometrica</i> 47(2), 263–291 (1979): Problem 1–4, 3′–4′, 7–8 oranları ve N değerleri, İsrail lirası ve gelir notu, varsayımsal seçim yönteminin tartışması, değer fonksiyonunun biçimi. Makalenin taranmış sayfalarından okundu, s. 264–268 (açıldı: 12 Kasım 2026).</li>
@@ -857,6 +897,48 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 buildSec(); secRender(); lindaRender(); mamRender(); buildRep(); repRender();
 setVals(BF_DEF); bfCompute(); setVals(BK_DEF); bkCompute();
 setTab('sec');
+})();
+
+(() => {
+  const get = id => document.getElementById("zarf-" + id);
+  const rows = [];
+  for (let i = 0; i < 4; i++) {
+    const y = 40 + i * 39;
+    const row = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    row.setAttribute("transform", "translate(0 " + y + ")");
+    row.innerHTML = '<text x="180" y="20">' + (i + 1) + '</text>' +
+      '<g><use href="#zarf-acik" x="20" color="#ffcd76"/><circle cx="135" cy="15" r="8" stroke="#c8d3de" fill="none"/>' +
+      '<use href="#zarf-acik" x="210" color="#77f2d2"/><circle cx="325" cy="15" r="8" fill="#77f2d2"/></g>' +
+      '<g><use href="#zarf-kapali" x="20"/><use href="#zarf-kapali" x="210"/></g>';
+    get("siralar").append(row);
+    rows.push(row);
+  }
+  function draw() {
+    const n = Number(get("sayi").value), target = get("hedef").value;
+    get("deger").textContent = n + " / 4";
+    rows.forEach((row, i) => {
+      row.children[1].setAttribute("display", i < n ? "inline" : "none");
+      row.children[2].setAttribute("display", i < n ? "none" : "inline");
+    });
+    const average = target === "mean";
+    const left = average ? 800 * n : 4 * n;
+    const right = average ? 750 * n : target === "3000" ? 5 * n : 0;
+    const score = value => average ? value.toLocaleString("tr-TR") + " puan" : value + " / 20";
+    get("sol").textContent = score(left);
+    get("sag").textContent = score(right);
+    get("isaret").setAttribute("x", left > right ? 8 : 198);
+    get("isaret").setAttribute("display", n ? "inline" : "none");
+    const totals = (average ? "Ortalama" : "Hedefe ulaşma şansı") + " solda " + score(left) + ", sağda " + score(right) + ". ";
+    const reason = !n ? "Hiçbir zarf açılmıyor. Ödüller farklı olsa da iki seçim de sıfır getiriyor."
+      : average ? "Her açık zarfta soldaki dört ödül toplam 16.000, sağdaki beş ödül 15.000 puan eder. İki toplamı da 20 olası sonuca böl."
+      : target === "3000" ? "Sağdaki çark her açık zarfta beşinci bir kazanma yolu sunuyor."
+      : "3.000 puan artık yetmiyor. Sağda kaç dolu dilim görürsen gör, yalnız soldaki ödül hedefi aşıyor.";
+    const guarantee = !n ? "" : n === 4 ? " Sağda 3.000 puan kesin." : " Tek bir kapalı zarf bile sağdaki 3.000 puan garantisini kaldırır.";
+    get("resim").textContent = n + " zarf açık. Solda " + 4*n + ", sağda " + 5*n + " ödüllü sonuç var. " + totals;
+    get("sonuc").textContent = totals + reason + guarantee;
+  }
+  document.getElementById("dort-zarf").addEventListener("input", draw);
+  draw();
 })();
 </script>
 </body>

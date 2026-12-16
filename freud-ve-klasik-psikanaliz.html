@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Freud ve Klasik Psikanaliz</title>
-  <meta name="description" content="Oyuncunun geliş saatini sabit tutup prova saatini değiştir. Bir davranışı yorumlarken ölçütü değiştirmenin etkisini gör.">
+  <meta name="description" content="Ece üç gün de aynı saatte tiyatroda. Gecikme ile kaçınma arasındaki farkı araştırırken Freud’un bilinçdışı, savunma ve aktarım kavramlarını tanı.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/psychology.css">
@@ -16,16 +16,98 @@
   <main class="app-content lesson psychology">
     <header class="lesson-intro">
       <h1>Freud ve Klasik Psikanaliz</h1>
-      <p>Oyuncunun geliş saatini sabit tutup prova saatini değiştir. Bir davranışı yorumlarken ölçütü değiştirmenin etkisini gör.</p>
+      <p>Ece üç gün de aynı saatte tiyatroda. Gecikme ile kaçınma arasındaki farkı araştırırken Freud’un bilinçdışı, savunma ve aktarım kavramlarını tanı.</p>
     </header>
+    <section class="field-study" id="prova-fisleri" data-after-concepts aria-labelledby="fis-baslik">
+      <h3 id="fis-baslik">Eleştiri gününde mi gecikiyor?</h3>
+      <p>İki prova da 18.00’de başlıyor. Ece pazartesi kendi oyununa ilişkin eleştirileri dinleyecek. Dekor provasıyla karşılaştır. Önce geliş saatlerine bak. Sonra ders çıkışını aç. Okuldan tiyatroya yürümek 20 dakika sürüyor.</p>
+      <svg viewBox="0 0 340 226" aria-hidden="true">
+        <defs>
+          <linearGradient id="fis-kagit" x2="1" y2="1">
+            <stop stop-color="#fff0c6"/><stop offset="1" stop-color="#f8cf91"/>
+          </linearGradient>
+          <g id="fis-bilet">
+            <path d="M8 8H152V164a8 8 0 0 0 0 16V218H8V180a8 8 0 0 0 0-16Z" fill="url(#fis-kagit)"/>
+            <path d="M16 172H144" stroke="#835836" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="80" cy="91" r="35" fill="#fff9df" stroke="#6a4240" stroke-width="3"/>
+            <path d="M80 59v7m0 50v7M48 91h7m50 0h7" stroke="#744941" stroke-width="3"/>
+            <path d="M80 66v50" stroke="#a40037" stroke-width="2" stroke-dasharray="3 3"/>
+            <path d="M15 12h22L15 34Zm130 0h-22l22 22Z" fill="#c3874a"/>
+          </g>
+          <g id="fis-gec">
+            <path d="M0-30A30 30 0 0 1 26-15L0 0Z" fill="#e8633c" opacity=".5"/>
+            <path d="M24-14L0 0L-1.5 18" fill="none" stroke="#203440" stroke-width="4" stroke-linecap="round"/>
+            <circle r="4" fill="#9e2c21"/>
+          </g>
+          <g id="fis-erken">
+            <path d="M0-30A30 30 0 0 0-15-26L0 0Z" fill="#12a697" opacity=".65"/>
+            <path d="M-14-24L0 0L1 18" fill="none" stroke="#203440" stroke-width="4" stroke-linecap="round"/>
+            <circle r="4" fill="#016c68"/>
+          </g>
+        </defs>
+        <use href="#fis-bilet"/>
+        <use href="#fis-bilet" x="180"/>
+        <g fill="#352134">
+          <text x="80" y="30">Pazartesi</text>
+          <text x="80" y="49">Eleştiri</text>
+          <text x="260" y="30" id="fis-gun">Salı</text>
+          <text x="260" y="49">Dekor</text>
+          <use href="#fis-gec" x="80" y="91"/>
+          <use id="fis-kadran" href="#fis-erken" x="260" y="91"/>
+          <text x="80" y="145">Varış 18.10</text>
+          <text x="260" y="145" id="fis-varis">Varış 17.55</text>
+          <text x="80" y="163" fill="#9e2c21">10 dk geç</text>
+          <text x="260" y="163" id="fis-fark" fill="#01605d">5 dk erken</text>
+          <text x="80" y="201" id="fis-sol">Çıkış ?</text>
+          <text x="260" y="201" id="fis-sag">Çıkış ?</text>
+        </g>
+      </svg>
+      <div class="field-row">
+        <label for="fis-dekor">Dekor provası</label>
+        <select id="fis-dekor">
+          <option value="sali">Salı</option>
+          <option value="cuma">Cuma</option>
+          <option value="persembe">Perşembe</option>
+        </select>
+      </div>
+      <label><input id="fis-ders" type="checkbox"> Dersten çıkış saatlerini göster</label>
+      <output id="fis-yorum" for="fis-dekor fis-ders" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById("fis-" + id);
+        function compare() {
+          const menu = get("dekor");
+          const day = menu.value;
+          const early = day === "sali";
+          const start = day === "cuma" ? "17.50" : "17.35";
+          const show = get("ders").checked;
+          const arrival = early ? "17.55" : "18.10";
+          get("gun").textContent = menu.selectedOptions[0].text;
+          get("kadran").setAttribute("href", early ? "#fis-erken" : "#fis-gec");
+          get("varis").textContent = "Varış " + arrival;
+          get("fark").textContent = early ? "5 dk erken" : "10 dk geç";
+          get("fark").setAttribute("fill", early ? "#01605d" : "#9e2c21");
+          get("sol").textContent = show ? "Çıkış 17.50" : "Çıkış ?";
+          get("sag").textContent = show ? "Çıkış " + start : "Çıkış ?";
+          const record = early ? "Pazartesi 10 dakika geç, salı 5 dakika erken geldi." : "İki gün de 10 dakika geç geldi.";
+          const inference = early ? "Pazartesi 17.50’ye, salı 17.35’e yirmişer dakika ekle. İki varış saatini de çıkış saatiyle açıklayabiliyorsun. Şimdi cumayı seç."
+            : day === "cuma" ? "İki gün de 17.50’de çıkmış. Eleştiri olmasa da aynı saatte geldiğini gördün. Perşembe günü de aynı hesap tutuyor mu?"
+            : "Pazartesi 17.50’de çıktı. Perşembe günü 17.35’te çıkıp 17.55’te varabilirdi. Arada açıklanmayan 15 dakika var. O gün eleştiri de yoktu. Yolda ne olmuş olabilir?";
+          get("yorum").textContent = record + " " + (show ? inference : "Çıkış saatlerini açmadan önce düşün. İki gün arasında hangi fark, gecikmeyi eleştiriyle açıklamanı zorlaştırır?");
+        }
+        document.getElementById("prova-fisleri").addEventListener("change", compare);
+        compare();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#karsilastirma">Gecikmenin üç açıklaması</a>
+      <a href="#karsilastirma">Kayıttan yoruma üç adım</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
 
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="karsilastirma-title">
-      <h2 id="karsilastirma-title">Gecikmenin üç açıklaması</h2>
-      <p>Oyuncu Ece iki provaya geç kaldı. Her açıklamanın ek veriyle nasıl sınanabileceğini düşün.</p>
+      <h2 id="karsilastirma-title">Kayıttan yoruma üç adım</h2>
+      <p>Saat bilgisiyle başla, Ece’nin davranışı hakkında bir varsayımı sına. Son örnekte ayrı bir kurmaca görüşmeye geçerek aktarımın hangi tür tekrarla ilgili olduğunu araştır.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div><label for="karsilastirma-lens">Kurgusal açıklama</label><select name="lens" id="karsilastirma-lens"><option value="saat">Saat bilgisi</option><option value="savunma">Savunma varsayımı</option><option value="aktarim">Aktarım üzerine kurgu</option></select></div>
@@ -41,45 +123,28 @@
 
         </div>
       </div>
-      <p class="lesson-limit">Kurgusal örnek, bir kişiye teşhis koymak veya bilinçdışı güdü atfetmek için kullanılmaz.</p>
+      <p class="lesson-limit">Kurmaca örneklerin amacı tarihsel kuramı anlamak. Bir davranıştan bilinçdışı güdü ya da tanı çıkarılamaz.</p>
     </section>
 
-    <section class="lesson-explanation">
-      <h2>Kuram ve araştırma</h2>
-      <h3>Yorum yöntemi</h3>
-      <p>Sigmund Freud’un klasik psikanalizinde kişinin konuşmasındaki çağrışımlar, düşler ve ilişkide tekrar eden beklentiler yorumlanır. Serbest çağrışımda kişiden aklına gelenleri seçmeden söylemesi istenir. Freud’un Düşlerin Yorumu’nun ilk baskısı 1900 tarihini taşır. Kitap düş anlatısının çağrışımlarını çözümlemeyi kendi kuramının merkezine koyar.</p>
-      <h3>Modelin değişmesi</h3>
-      <p>Freud 1915’te bilinçdışını sistematik olarak tartıştı. 1923’te Ben ve İd’de id, ego ve süperego ayrımını kullandı. İlk ayrım zihinsel içeriğin bilince erişimiyle, yapısal ayrım ise dürtü, gerçeklikle uzlaşma ve içselleştirilmiş talepler arasındaki işlevlerle ilgilidir. Bu sınıflamalar tarihsel kuramın parçalarıdır.</p>
-      <h3>Gözlem ve yorum</h3>
-      <p>Bir görüşmeye geç kalmak gözlenebilir. Geç kalmanın eleştiriden kaçınmayı ifade ettiği iddiası yorumdur. Görüşme saatinin karışması da aynı davranışı açıklayabilir. Yorumların ayrıldığı bir tahmin üretmek, kanıt gücünü tartışmayı sağlar.</p>
-      <h3>Aktarım ve savunma</h3>
-      <p>Aktarım, geçmiş ilişkilerden gelen beklenti veya duyguların analistle ilişkide yeniden belirmesi olarak yorumlanır. Savunma ise çatışma ve kaygıyla başa çıkmayı açıklayan kuramsal bir kavramdır. Tek bir davranıştan hangi mekanizmanın işlediği çıkarılamaz.</p>
-      <h3>Tarihsel etki ve sınama</h3>
-      <p>Psikanaliz, anlam, konuşma ve ilişkiyi klinik tartışmanın merkezine taşıdı. Vaka anlatıları kişiyi ayrıntılı bağlamıyla betimler. Kuramın farklı gözlemcilerce sınanması için hangi verinin iddiayı destekleyeceği ve hangisinin zayıflatacağı ayrıca belirtilmelidir.</p>
+    <section class="lesson-explanation" id="baglam">
+      <h2>Bir yorum ne zaman sınanabilir?</h2>
+      <p>Ece geç geldiğinde “Eleştiriden kaçındı”, erken geldiğinde “Kaçındığını gizledi” diyorsan her olası sonuç ilk fikrine uyuyor. Yeni günü incelemeden önce seni o fikirden vazgeçirecek bir durum yaz.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question">
-        <summary>“Görüşmeye sekiz dakika geç geldi” hangi tür ifadedir?</summary>
-        <p>Saat farkı kaydedilebilir. Bu ifade kişinin niyeti hakkında ek bir iddia kurmaz.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>Freud’un id, ego ve süperego ayrımı neyi gruplar?</summary>
-        <p>Ayrım, dürtüler, gerçekliğe uyum ve içselleştirilmiş talepler gibi işlevleri ele alır.</p>
-      </details>
-      <details class="lesson-question">
-        <summary>Bir yorumun sınanabilirliğini ne artırır?</summary>
-        <p>Bir gözlemin hangi durumda yorumu zayıflatacağını önceden belirtmek yorumları ayrıştırır.</p>
-      </details>
+      <details class="lesson-question"><summary>Savunma ile aktarım aynı soruyu mu sorar?</summary><p>Savunmada bir çatışmanın nasıl yönetildiğini, aktarımda geçmişteki hangi beklentinin yeni ilişkide tekrarlandığını sorarız.</p></details>
+      <details class="lesson-question"><summary>İki kez geç gelmek bize ne verir?</summary><p>Aynı ölçüte dayanıyorsak tekrarlanan bir zaman farkı verir. Tekrarın nedeni ayrıca araştırılır.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="psikanalizden-ayrilanlar.html">Adler, Jung, Rank ve Reich’ın farklı sorularını karşılaştır</a></li>
         <li><a href="ego-psikolojisi-ve-nesne-iliskileri.html">Freud sonrasında savunma ve ilişkilerin nasıl ele alındığını gör</a></li>
         <li><a href="ogrenme-yollari.html#psikolog">Psikolog öğrenme yolu</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.loc.gov/exhibits/freud/ex/73a.html">Library of Congress, The Interpretation of Dreams</a></li>
@@ -101,19 +166,19 @@
       const table = {
         "karsilastirma": {
           "saat": [
-            "Paylaşılan takvimde iki farklı saat bulunuyor.",
-            "Yanlış saati gösteren bildirim, gecikmelerden önce gönderilmiş mi?",
-            "Bildirim doğruysa unutkanlık, ulaşım ve başka koşullar araştırılır."
+            "Ece’nin ekranında 18.15, salondaki takvimde 18.00 yazıyor.",
+            "Bildirimin gittiği anı, Ece’nin onu okuduğu anı ve kapıdan girişini sırala.",
+            "Bildirim girişten sonra geldiyse Ece’nin önceki planını açıklayacak farklı bir kayıt bulmalısın."
           ],
           "savunma": [
-            "Eleştiriyi çağrıştıran provadan gecikerek uzak durduğu ileri sürülebilir.",
-            "Benzer eleştiri beklenen durumlarda karşılaştırılabilir bir örüntü görülüyor mu?",
-            "Aynı zaman diliminde ders çıkışının gecikmesi de mümkün."
+            "Ece’nin eleştiri kaygısıyla farkında olmadan provanın ilk bölümünden kaçındığını varsayalım.",
+            "Okulun aynı saatte bittiği bir eleştiri günü ile bir dekor gününü karşılaştır. Eleştirinin ne zaman yapıldığını Ece biliyor muydu?",
+            "İki günde de aynı saatte çıkıp doğrudan yürüdüyse okul programı gecikmeye daha yalın bir açıklama sağlayabilir."
           ],
           "aktarim": [
-            "Bir danışan analistin sessizliğini önceki bir otorite ilişkisine benzer biçimde yorumlayabilir.",
-            "Kişinin sessizlik hakkında söylediklerini, tekrar eden ilişki beklentileriyle karşılaştır.",
-            "Analistin gerçekten acele etmesi veya soruyu belirsiz sorması da yorumu açıklayabilir."
+            "Bir görüşmede konuşan kişi “Sustuğunuzda eski öğretmenimin beni azarlayacağı anı bekler gibi oldum” diyor.",
+            "Sessizliğin hangi eski beklentiyi canlandırdığını kişinin sözleriyle anlat. Benzer bir beklenti bu ilişkide başka ne zaman ortaya çıkıyor?",
+            "Bugünkü konuşmada gerçekten sert bir eleştiri dile getirildiyse bunu da hesaba kat. Beklentinin tek bir kaynağı olmayabilir."
           ]
         }
       };
