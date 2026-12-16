@@ -3,91 +3,98 @@ window.ACELYA_DIGEST["sinema-akimlari"] = {
   "slug": "sinema-akimlari",
   "predict": "Son karede sıranın başındaki yolcu ilk konumundan ne kadar ilerlemiş olacak?",
   "transfer": {
-    "prompt": "Bir iş görüşmesi sahnesinde koridor giderek daralıyor, kapıların gölgeleri adayın üstüne eğiliyor. Bu görüntüyü dışavurumculukla ilişkilendirirken hangi ayrıntıyı öne çıkarırsın?",
-    "answer": "Mekânın çizgileri adayın sıkışmışlık duygusuna biçim veriyor. Dekor ve ışık aracılığıyla iç dünyayı görünür kılan bu seçim dışavurumcu bir okumayı destekler. Filmi belirli bir akıma yerleştirmek için yapım koşullarını da araştırırsın."
+    "prompt": "Bir okul filminde saat, hızla çevrilen sınav kâğıtları ve elini kaldıramayan bir öğrenci var. Öğrencinin sıkıştığını bir kez kesmelerle, bir kez de tek planda anlat. Bu denemeleri bir akımla nasıl ilişkilendirirsin?",
+    "answer": "Saatle kâğıtları kısa planlarla gösterir, sonra öğrencinin kıpırtısız elinde kalırım. Hız ile durgunluk arasındaki çatışmayı montajla kurdum. Tek planda ise pencerenin gölgesini sıranın üstüne düşürürüm. Dekor ve ışığın öğrencinin hâlini taşıması dışavurumcu bir okumaya kapı açar. Filmin hangi amaçla çekildiğini yapım notlarından araştırırım."
   },
   "title": "Sinema Akımları",
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 50,
-  "tagline": "Sovyet montajından Yeni Dalga’ya, Yeşilçam’dan Dogme 95’e bir sahnenin biçim ve üretim kararlarını dokuz örnek üzerinden karşılaştır.",
+  "tagline": "Gişede sıra ilerlemiyor. Kesme ritmini hızlandır, peronun sütunlarını eğ. Aynı bekleyişten yola çıkıp dokuz sinema örneğini karşılaştır.",
   "hook": "Altı yolcu gişenin önünde bekliyor. Tekerlek dönüyor, kaşe iniyor, sıra yeniden görünüyor. Bir an için işlerin hızlandığını hissettin mi? Şimdi aynı süreyi kesintisiz planda geçir. En öndeki yolcunun ayaklarına bak.",
-  "bigIdea": "Bir filmde ritmi hem kadrajın içindeki hareket hem de planların sırası kurar. Sahnenin hangi akımla ilişkilendirilebileceğini tartışırken biçim tercihini filmin çekildiği dönemin üretim koşullarıyla birlikte değerlendir.",
+  "bigIdea": "Bir çekimin kesintisiz gördüğümüz bölümüne <strong>plan</strong> diyoruz. Bir plandan ötekine doğrudan geçtiğimiz an bir <strong>kesme</strong>. Aynı süreyi tek planda bekleyerek ya da hareketli ayrıntılara keserek anlatabilirsin. İkinci durumda hızlanan şey, seyircinin önünden geçen görüntülerin ritmi olabilir.",
   "story": [
-    "Bir akım, ortak bir bildiri, bir coğrafyanın üretim ağı veya sonradan eleştirmenlerce kurulmuş bir tarihsel kategori olabilir. Sovyet montajı planlar arası ilişkiyi, dışavurumcu tasarım ise ışık ve dekorun anlatısal gücünü belirginleştirir. İki yol bir filmde kesişebilir.",
-    "Klasik Hollywood’da amaçlı karakterler ve süreklilik çoğu zaman yön duygusunu korur. İtalyan yeni gerçekçiliğinin kimi örnekleri gündelik toplumsal çevreye daha çok yer açar. Fransız Yeni Dalgası içinde kamera, kesme ve prodüksiyon olanaklarıyla çeşitli denemeler yapılır.",
-    "Japon ve Türkiye sinemalarının kendi endüstri, tür, estetik ve seyir koşulları vardır. Yeşilçam’ı üretim, dağıtım ve salon ağı üzerinden de incele. Dogme’nin bildiri koşullarıyla başka filmlerde görülen benzer üslup kararları arasında tarihsel bir ilişki kurmak için kaynak gerekir."
+    "İstasyona üç kişiyle gittin. Elinizde tek kamera ve bir saatlik çekim izni var. Oyuncunun beklediği süreyi baştan sona çekersen trenin gelişiyle o sırada istasyondan geçen bir işçinin adımları aynı görüntüye girebilir. Kaşe için yaklaşmaya değer mi?",
+    "Bir sonraki hafta istasyonun küçük bir bölümünü stüdyoda yeniden kurma şansı buldun. Bu kez gerçek yolcular yok. Buna karşılık bir sütunu eğebilir, gölgenin ucunu tam istediğin yerde bitirebilirsin. İlk çekimden hangi ayrıntıyı buraya taşımak isterdin?",
+    "İki çekimin de yıllar sonra bulunduğunu düşün. İstasyonun taklidi çok başarılıysa seyirci hangisini nerede çektiğini anlayamayabilir. Günlük izin belgesiyle dekor çiziminin tarihleri bu yüzden film tarihçisinin işine yarar. Görüntüden çıkardığın hangi sonucu bu belgelerle sınayabilirsin?"
   ],
   "core": [
     {
-      "heading": "Sovyet montajı",
-      "body": "Teker, kaşe ve kuyruk ayrı görüntülerdir. Hızlı iki hareketin ardından hareketsiz bir topluluk gelir. Eisenstein’ın montaj anlayışı, planlar arasındaki çatışmanın bir düşünce doğurabileceğini vurgular. Burada makine ve işlem hızına rağmen insanın bekletilmesi okunabilir."
+      "heading": "Sarı çizgi neden önemli?",
+      "body": "“İşler hızlandı” dediğinde bunu nasıl sınarsın? <strong>Uzun planda</strong> ayaklarla çizgiyi birlikte görebilirsin. Kaşeye kesince ikisini de gözden kaybedersin. Geri döndüğünde ilk yolcunun nerede durduğunu kontrol et.",
+      "more": "Aradaki süreyi biliyor muyuz?",
+      "further": "Kesme sırasında sıranın başındaki kişi bir adım atıp geri gelmiş de olabilir. Geri dönüş planı iki anı karşılaştırmayı sağlar. Kesintisiz görüntüde aradaki hareketi de izleyebilirsin."
     },
     {
-      "heading": "Alman dışavurumculuğu",
-      "body": "Set çizgileri, yoğun gölge ve oyuncunun gövdesi aynı yöne baskı yapar. Düzenin yapaylığı kadrajda görünür. Caligari çevresinde anılan dışavurumcu tasarımda, mekânın çarpıtılması bir bakışın ya da yaşantının gerilimini taşıyabilir."
+      "heading": "Üç görüntüden bir düşünce kur",
+      "body": "Tekerlek dönüyor. Kaşe iniyor. Kuyruk duruyor. Son görüntü ötekilerin anlamını değiştirdi. Eisenstein’ın <strong>montaj</strong> anlayışında böyle bir çatışma, tek tek planlarda bulamadığın bir düşünceyi doğurabilir. Bunca hızdan kim yararlanıyor?",
+      "more": "Sovyet montajı tek bir yöntem mi?",
+      "further": "Eisenstein’ın çatışma fikri bu örneği okumamıza yardım ediyor. Pudovkin ve Vertov’un yaklaşımlarını da aynı formüle indirgemek, Sovyet sinemasındaki farklı arayışları gözden kaçırmamıza yol açar."
     },
     {
-      "heading": "Klasik Hollywood",
-      "body": "Önce mekân, sonra bakış ve bakılan nesne verilir. Planlar bir eylem çizgisinde birbirini izler. Amaç odaklı eylem ve süreklilik düzeni, seyircinin nerede olduğunu ve karakterin ne yapmaya çalıştığını kolayca kurmasını sağlar."
+      "heading": "Bir peron nasıl daralır?",
+      "body": "Çekimi hiç kesmeden bekleyişi ağırlaştırmayı dene. Sütunların üst uçlarını birbirine yaklaştır, gölgeyi uzat. Yolcunun duyabileceği baskıyı dekorun çizgilerine taşıdın. Bu, Alman <strong>dışavurumculuğuyla</strong> ilişki kurmanın bir yolu."
     },
     {
-      "heading": "İtalyan yeni gerçekçiliği",
-      "body": "Yolcu yalnız gösterilmez. Çevredeki çalışma düzeni ve insanların istasyonu kullanma biçimleri kadrajda kalır. Savaş sonrası İtalyan yeni gerçekçiliğinin bazı filmlerinde gündelik koşullar, çekim mekânı ve sıradan insanların emeği anlatının içine girer."
+      "heading": "Çevreye ne kadar yer açarsın?",
+      "body": "Kapıya bakan yolcudan trene kesmek, klasik Hollywood anlatısında sık rastlanan bir yolla yolcunun amacını izlememizi sağlar. Görüntüde biraz daha kalırsan işten çıkan kalabalığı da fark edebilirsin. Gündelik emeğe bu ilgi, İtalyan yeni gerçekçiliğinin kimi örneklerini incelemek için bir başlangıçtır."
     },
     {
-      "heading": "Fransız Yeni Dalgası",
-      "body": "İlk iki görüntü arasında aynı hareketin bir bölümü atlanır. Bakışın ve zamanın kesintisi seyirci tarafından fark edilebilir. Yeni Dalga’nın kimi örnekleri yerleşik süreklilik kurallarını görünür biçimde esnetir. Sokak çekimi ve ekonomik ekiplerin sağladığı hareket alanı da biçime katılır."
+      "heading": "Bir akımı nasıl tanırsın?",
+      "body": "Bir <strong>sinema akımı</strong> araştırırken ortak biçimlerin hangi dönemde, hangi ekiplerle ortaya çıktığını sor. Örneğin Dogme 95’in bir bildirisi var. Elde çekilmiş bir sahne bulduğunda, sesin ve görüntünün nasıl kaydedildiğine ilişkin yapım notlarını da bu metinle karşılaştır.",
+      "more": "Her başlık bir akım mı?",
+      "further": "Fransız Yeni Dalgası içinde aynı merdiven çıkışını sıçramalı kesmelerle anlatan bir örneği inceleyebilirsin. Yeşilçam dediğinde ise bir üretim ve dağıtım ağından da söz ediyorsun. Bir yönetmenin tercihiyle bir ülkenin sinemasını ayırmak için Ozu örneğine bak."
     }
   ],
   "lab": {
+    "intro": "<a href=\"#atolye\">Perondaki dokuz örneği aç</a>. Bir yönetmen gibi önce çekim kararını ver. Sonra bu kararı bir akımla ilişkilendirmek için hangi belgeyi arayacağını düşün.",
     "experiments": [
       {
         "title": "Sovyet montajı",
-        "predict": "Dönen tekeri ve inen kaşeyi gösterdikten sonra bekleyen kuyruğa kesersen bu sıralama nasıl bir karşıtlık yaratır?",
-        "do": "Atölyede ‘Sovyet montajı’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Teker, kaşe ve kuyruk ayrı görüntülerdir. Hızlı iki hareketin ardından hareketsiz bir topluluk gelir.",
-        "explain": "Eisenstein’ın montaj anlayışı, planlar arasındaki çatışmanın bir düşünce doğurabileceğini vurgular. Burada makine ve işlem hızına rağmen insanın bekletilmesi okunabilir. Sovyet montajcıları tek bir görüşü paylaşmaz. Eisenstein, Pudovkin ve Vertov’un plan ilişkilerini farklı amaçlarla kurduğunu akılda tut."
+        "predict": "Tekerlekten sonra bir tekerlek daha görsek aynı düşünce doğar mı?",
+        "do": "Sovyet montajını aç. Son plandaki kuyruğu da dönen bir tekerlekle değiştirerek üç planı sesli oku.",
+        "observe": "Hız duygusu sürebilir. İnsanların beklediğini gösteren görüntü ise diziden çıktı.",
+        "explain": "Bekleyenlerle makineleri karşılaştırabilmek için ikisini de görmeye ihtiyacımız var. Yeni dizide başka hangi ilişki öne çıktı?"
       },
       {
         "title": "Alman dışavurumculuğu",
-        "predict": "Eğik set çizgileriyle yoğun bir gölge aynı kişiyi çevrelediğinde mekânın o kişiye etkisini nasıl okursun?",
-        "do": "Atölyede ‘Alman dışavurumculuğu’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Set çizgileri, yoğun gölge ve oyuncunun gövdesi aynı yöne baskı yapar. Düzenin yapaylığı kadrajda görünür.",
-        "explain": "Caligari çevresinde anılan dışavurumcu tasarımda, mekânın çarpıtılması bir bakışın ya da yaşantının gerilimini taşıyabilir. Eğik açı tek başına bir tarihsel akımı belirlemez. Set, oyunculuk, ışık ve görsel tekrar birlikte okunur."
+        "predict": "Yolcu kıpırdamadan gerilim artabilir mi?",
+        "do": "Alman dışavurumculuğunu seç. Yolcunun gölgesinin nereye düştüğünü bul. Yukarıdaki sütun gölgesiyle karşılaştır.",
+        "observe": "Taslakta yolcunun kendi gölgesi kapıya ondan önce varıyor. Çizimde sütunun gölgesi yolcuya ulaşıyor.",
+        "explain": "Hareket yönünün değişmesi, mekânın yolcuya baskı yaptığı ya da yolcunun çıkışa yöneldiği yorumlarından birini güçlendirebilir."
       },
       {
         "title": "Klasik Hollywood",
-        "predict": "Karakter kadrajın dışına bakınca sonraki planda ne görmeyi beklersin? Beklentini ilk mekân görüntüsüyle ilişkilendir.",
-        "do": "Atölyede ‘Klasik Hollywood’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Önce mekân, sonra bakış ve bakılan nesne verilir. Planlar bir eylem çizgisinde birbirini izler.",
-        "explain": "Amaç odaklı eylem ve süreklilik düzeni, seyircinin nerede olduğunu ve karakterin ne yapmaya çalıştığını kolayca kurmasını sağlar. Klasik Hollywood bir üretim ve anlatım sistemi olarak ele alınabilir. Sistem içinde farklı türler, stüdyolar ve istisnalar bulunur."
+        "predict": "Yolcunun hangi yöne baktığını nasıl anlarız?",
+        "do": "Klasik Hollywood örneğinde ilk planı kapat. Son iki plandan çıkardığın yerleşimi çiz. İlk planı açıp çiziminle karşılaştır.",
+        "observe": "Kapıyla yolcunun yerini ilk planda birlikte görebiliyorsun. Diğer iki planda bu bağlantıyı bakışla kuruyorsun.",
+        "explain": "Bir kurucu plan sonraki ayrıntıları aynı mekânda birleştirmeni kolaylaştırır. İlk çiziminde hangi konumu tahmin etmiştin?"
       }
     ]
   },
   "wow": [
     {
-      "title": "Sovyet montajı",
-      "body": "Eisenstein’ın montaj anlayışı, planlar arasındaki çatışmanın bir düşünce doğurabileceğini vurgular. Burada makine ve işlem hızına rağmen insanın bekletilmesi okunabilir. Sovyet montajcıları tek bir görüşü paylaşmaz. Eisenstein, Pudovkin ve Vertov’un plan ilişkilerini farklı amaçlarla kurduğunu akılda tut."
+      "title": "Dördüncü planı tersine çevir",
+      "body": "Kaşeden sonra sıra birden boşalmış olsun. Aynı ilk üç görüntü bu kez işlerin hızla çözüldüğünü düşündürebilir. Başka bir olasılığı sınamak için gişenin kapanış saatini sor."
     },
     {
-      "title": "Alman dışavurumculuğu",
-      "body": "Caligari çevresinde anılan dışavurumcu tasarımda, mekânın çarpıtılması bir bakışın ya da yaşantının gerilimini taşıyabilir. Eğik açı tek başına bir tarihsel akımı belirlemez. Set, oyunculuk, ışık ve görsel tekrar birlikte okunur."
+      "title": "Merdiven aynı, adım eksik",
+      "body": "Basamakları tek tek say. İlk görüntüde ikinci, sonrakinde altıncı basamaktasın. Seyirci aradaki dört adımı kendi zihninde tamamlıyor. Sıçramalı kesme bu boşluğu hissettirebilir."
     },
     {
-      "title": "Klasik Hollywood",
-      "body": "Amaç odaklı eylem ve süreklilik düzeni, seyircinin nerede olduğunu ve karakterin ne yapmaya çalıştığını kolayca kurmasını sağlar. Klasik Hollywood bir üretim ve anlatım sistemi olarak ele alınabilir. Sistem içinde farklı türler, stüdyolar ve istisnalar bulunur."
+      "title": "Boş koltuk kimin?",
+      "body": "Bir koltuğu önce dolu, boş bir koridorun ardından boş göster. Yolcunun kalkışını göstermeden ayrıldığını düşündürdün. Hangi trene bindiğini söylemek için neye ihtiyaç var?"
     }
   ],
   "worked": {
-    "title": "Sovyet montajı",
-    "prompt": "Son vagonun tekeri hızlanır. Gişedeki kaşe hızla iner. Genel planda kapının önündeki kuyruk kıpırdamaz. İlk iki hareketle kuyruğu karşılaştır. Kuyruk ilerleseydi aynı kesmelerden nasıl başka bir anlam çıkardı?",
+    "title": "Gişenin önünde zaman",
+    "prompt": "Birinci çekimde kuyruğu sekiz saniye kesintisiz gördük. İkincisinde kuyruk, tekerlek, kaşe ve yeniden kuyruk ikişer saniye göründü. İkinci çekimin daha hızlı geldiğini söyleyen biri, hangi süreyi ölçmüş olabilir?",
     "steps": [
-      "Üç görüntünün her biri için bir fiil yaz. Vagonun tekeri hızlanırken ve kaşe inerken kapı önünde sırasını bekleyen biri yer değiştirebiliyor mu?",
-      "Teker, kaşe ve kuyruk ayrı görüntülerdir. Hızlı iki hareketin ardından hareketsiz bir topluluk gelir.",
-      "Sovyet montajcıları tek bir görüşü paylaşmaz. Eisenstein, Pudovkin ve Vertov’un plan ilişkilerini farklı amaçlarla kurduğunu akılda tut."
+      "İki sürümün toplam süresini karşılaştır. Dört kez iki saniye yine sekiz saniye ediyor.",
+      "Tek tek planların sürelerine bak. İlk sürümde sekiz saniyelik tek plan var. İkincide her iki saniyede bir yeni görüntüye geçiyoruz.",
+      "Kuyruğun göründüğü zamanı ayrıca hesapla. İlkinde sekiz saniye, ikincide iki artı iki, yani dört saniye. Şimdi ayakların sarı çizgiye göre konumunu karşılaştır."
     ],
-    "result": "İki yakın planda tekerlek ve kaşe hızlanır. Genel planda ise kuyruk yerinde durur. Bu üç planın art arda gelmesi, işlerin hızlanmasının yolcunun daha çabuk ilerlediği anlamına gelmeyebileceğini düşündürür. Kuyruğun hareket ettiği bir son plan aynı yorumu zayıflatırdı."
+    "result": "İkinci sürümde planlar kısaldı. Yolcunun yerinde beklediğini gördüğümüz süre yarıya indi. İlk ve son konumu aynı. Hızlanan kurgu, gişenin daha çok bilet sattığını göstermiyor."
   },
   "misconceptions": [
     {
@@ -135,34 +142,34 @@ window.ACELYA_DIGEST["sinema-akimlari"] = {
   },
   "quiz": [
     {
-      "question": "Bir planın tekeri, sonraki planın kaşeyi göstermesi hangi yöntemi sınamaya elverişli?",
+      "question": "Kaşe planından sonra aynı sarı çizgide duran ilk yolcuyu gördük. Hangi çıkarımı bu görüntülerle destekleyebiliriz?",
       "options": [
-        "Kostüm sürekliliği",
-        "Planların montajla yeni bir ilişki kurması",
-        "Diyaloğun yazımı"
+        "Kaşe görünürken herkes yerinde kaldı.",
+        "İlk yolcunun iki görüntüdeki konumu aynı.",
+        "Kaşe ilk yolcunun biletine basıldı."
       ],
       "answer": 1,
-      "explanation": "Ayrı görüntülerin sıralanışı hız ve beklemeyi karşı karşıya getirebilir."
+      "explanation": "Çizgi, iki anda konumu karşılaştırmaya yarıyor. Aradaki hareketi ve biletin sahibini göremiyoruz."
     },
     {
-      "question": "Dogme bağlantısı kurmak için hangi bilgi daha değerlidir?",
+      "question": "Elde çekilmiş bir sahnenin Dogme 95 ile bağını sınamak için en yararlı ek bilgi hangisi?",
       "options": [
-        "Oyuncunun fotoğrafı",
-        "Film adına benzer başka bir başlık",
-        "Çekim ve ses kayıt koşulları ile bildiri"
+        "Sarsıntının hangi planda başladığı",
+        "Aynı oyuncunun başka bir filmdeki kostümü",
+        "Çekim ve ses kayıtlarına dair notların bildiriyle ilişkisi"
       ],
       "answer": 2,
-      "explanation": "Elde kamera dışında mekân ve ses gibi çalışma koşulları da incelenir."
+      "explanation": "Bir yapım ilkesiyle bağı incelemek için ekibin nasıl çalıştığını araştırmak gerekir."
     },
     {
-      "question": "Bir akımı doğrulamak için hangi inceleme daha sağlam?",
+      "question": "Sütunları eğip gölgeyi yolcuya kadar uzattın. Hangi iddia gözlemin sınırları içinde kalır?",
       "options": [
-        "Birden çok biçim tercihini tarihsel kaynaklarla karşılaştırmak",
-        "Yalnız kameranın eğikliğini ölçmek",
-        "Yalnız filmin diline bakmak"
+        "Çizgilerin yolcuyu çevrelemesi sıkışmışlık düşündürebilir.",
+        "İstasyon bu biçimde inşa edilmiş olmalı.",
+        "Filmin hangi dönemde çekildiği artık kesinleşti."
       ],
       "answer": 0,
-      "explanation": "Tek bir teknik birçok yerde kullanılabilir. Biçim ve yapım bağlamı birlikte daha güçlü dayanak sağlar."
+      "explanation": "Dekorla duyguyu ilişkilendirdik. Nerede ve ne zaman çekildiğini göstermek için ayrıca belge gerekir."
     }
   ],
   "next": [
@@ -209,5 +216,24 @@ window.ACELYA_DIGEST["sinema-akimlari"] = {
       "note": "Edwin S. Porter’ın 1903 tarihli filminin arşiv kaydı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Tek uzun plan": {
+      "at": 640,
+      "question": "Arkada hangi ayrıntı hareket ediyor? Öndeki yolcunun yerini hangi işarete göre karşılaştırabilirsin?",
+      "description": "Gişenin önünde altı yolcu var. İlk yolcunun ayakları sarı çizgide. Arkalarından tren geçiyor."
+    },
+    "Kesilmiş sıra": {
+      "at": 640,
+      "question": "Kaşe indi. Bu anda sıranın ilerlediğini söyleyebilir misin? Bir sonraki planda hangi ayrıntıya bakacaksın?",
+      "description": "Kaşe biletin üzerinde ve izi kâğıtta. Yolcular ile gişenin önündeki sarı çizgi bu planda görünmüyor."
+    }
+  },
+  "reading": {
+    "question": "Sıra ilerlemeden sahne hızlanır mı?",
+    "intro": "Bir istasyonda altı kişi bilet bekliyor. Gişenin önüne sarı bir çizgi çektik. Tren geçerken hem bu çizgiye hem de kendi zaman duyguna dikkat et.",
+    "lens": "İlk yolcunun ayaklarını izle. İkinci denemede tekerleği ve kaşeyi gördükten sonra aynı noktaya dön. Ne hızlandı?",
+    "practice": "Bekleyen yolcunun çevresini değiştir",
+    "takeaway": "Kurgu, hareketsiz bir kuyruğu hızla dönen bir tekerle karşı karşıya getirebilir. Dekor, bekleyişe sıkışmışlık duygusu katabilir. Bir akımla bağ kurarken biçime ilişkin gözleminin yanına döneme ait bir kaynak da koy."
+  }
 };

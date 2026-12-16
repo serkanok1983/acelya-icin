@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Görsel Sanatlar ve Kompozisyon: Işık, Bakış ve Geometri</title>
-<meta name="description" content="Üçler kuralında ağırlık merkezini ölçün, Lambertian öğretim modeliyle ışık–gölge kontrastını okuyun, bakış hattı ve yönlendirici çizgilerle rehberlik gücünü hesaplayın. Bütün çizimler sayfanın kendi SVG ve tuval hesabıdır.">
+<meta name="description" content="Deniz fenerini yak. Gözünle fark ettiğin değişimi hesaba nasıl katarsın? Işığa bir ağırlık verip tekneyi kaydırarak dengeyi yeniden kur.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -41,7 +42,6 @@ body.app-page canvas.gk-canvas{display:block;width:100%;height:auto;aspect-ratio
 .gk-wide p{font-size:.88rem;line-height:1.8}
 .gk-sources{margin-top:28px;font-size:.85rem;line-height:1.9}
 .gk-sources summary{cursor:pointer;color:var(--accent);min-height:32px}
-.gk-neighbors{margin:20px 0;font-size:.85rem;line-height:1.8}
 canvas.is-drag{cursor:grab}
 canvas.is-dragging{cursor:grabbing}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -61,14 +61,91 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="gorsel-sanatlar-ve-kompozisyon">
 <main class="app-content">
 <h1>Görsel Sanatlar ve Kompozisyon</h1>
-<p class="hint">Kompozisyon, izleyicinin gözünü çerçevede nasıl gezdirdiğinle başlar: üçler kuralı yerleşimi önerir, ışık–gölge (chiaroscuro) formları okutur, bakış hattı ve yönlendirici çizgiler dikkati bir noktaya taşır. Bu sayfada ölçülebilir öğretim göstergeleriyle bu üç aracı dener, sonuçları <a href="perspektif-ve-simetri.html">perspektif geometrisi</a> ve <a href="renk-teorisi.html">renk–luminance</a> komşu sayfalarına bağlarsın. Hiçbir müze görüntüsü gömülmez; tüm sahneler procedural çizimdir.</p>
 
-<div class="gk-neighbors" aria-label="Komşu sayfalar">
-<a href="perspektif-ve-simetri.html">Perspektif ve Simetri</a> ·
-<a href="renk-teorisi.html">Renk Teorisi</a> ·
-<a href="muzik-kurami-ve-akort.html">Müzik Kuramı ve Akort</a> ·
-<a href="sinema-dili-ve-kurgu.html">Sinema Dili ve Kurgu</a>
-</div>
+<div class="lesson-intro"><p>Deniz fenerini yak. Gözünle fark ettiğin değişimi hesaba nasıl katarsın? Işığa bir ağırlık verip tekneyi kaydırarak dengeyi yeniden kur.</p></div>
+
+<section class="field-study" id="fener-ve-tekne" data-after-concepts aria-labelledby="fener-baslik">
+  <h3 id="fener-baslik">Fener yanınca gözün nereye gitti?</h3>
+  <p>Önce feneri yak. Gözünü çeken yerle alttaki sarı işareti karşılaştır. Sonra ışığa da ağırlık verip tekneyi yeniden dengele.</p>
+  <svg viewBox="0 0 360 220" aria-hidden="true">
+    <defs>
+      <linearGradient id="fener-gok" x2="0" y2="1">
+        <stop stop-color="#172641"/><stop offset=".6" stop-color="#695786"/><stop offset="1" stop-color="#f2a078"/>
+      </linearGradient>
+      <linearGradient id="fener-deniz" x2="0" y2="1">
+        <stop stop-color="#428e9d"/><stop offset="1" stop-color="#122945"/>
+      </linearGradient>
+      <linearGradient id="fener-demeti">
+        <stop stop-color="#fff5ba" stop-opacity="0"/><stop offset="1" stop-color="#fff5ba" stop-opacity=".8"/>
+      </linearGradient>
+      <radialGradient id="fener-isigi">
+        <stop stop-color="#fff" /><stop offset=".2" stop-color="#ffe47d"/><stop offset="1" stop-color="#ffc670" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="360" height="112" fill="url(#fener-gok)"/>
+    <path d="M0 81Q13 86 30 76L65 96 83 89 152 107 205 91 246 101 336 62 360 68V114H0Z" fill="#393553"/>
+    <path d="M0 112H360V170H0Z" fill="url(#fener-deniz)"/>
+    <path d="M0 100L56 112H0M189 127L224 106 265 89 281 92 311 78 360 84V127Z" fill="#19233d"/>
+    <path d="M211 121L229 108 259 104 229 115 248 115M301 97L313 82 347 86" fill="#384361"/>
+    <path d="M241 108L246 55H258L264 108Z" fill="#ffe3c6"/>
+    <path d="M245 69H259L261 83H243Z" fill="#be4950"/>
+    <path d="M254 55H258L264 108H255Z" fill="#523447" opacity=".48"/>
+    <path d="M240 55H264M246 55V40H258V55" stroke="#15233d" fill="#374361" stroke-width="3"/>
+    <path d="M240 40L252 31 264 40Z" fill="#19233d"/>
+    <path d="M13 124h24m11 32h34m26-30h24m11 15h48m-13 20h21m-12-27h20m99 7h45m-21 19h-35" fill="none" stroke="#84d5cf" stroke-width="2"/>
+    <g id="fener-parilti" opacity="0">
+      <path d="M252 44L0 6V93L252 50Z" fill="url(#fener-demeti)"/>
+      <circle cx="252" cy="47" r="40" fill="url(#fener-isigi)"/>
+      <path d="M239 130h28m-18 4h6m-21 6h32m-17 7h7m-22 5h19m-7 8h15" fill="none" stroke="#ffe697" stroke-width="2"/>
+    </g>
+    <g id="fener-tekne">
+      <path d="M-26 143H25L16 153H-16Z" fill="#141e33"/>
+      <path d="M-27 143H26" stroke="#ef8c64" stroke-width="3"/>
+      <path d="M0 143V84" fill="none" stroke="#162134" stroke-width="2"/>
+      <path d="M-2 88L-20 137H-2Z" fill="#ffebce"/>
+      <path d="M2 98Q20 118 21 137H2Z" fill="#ff9a74"/>
+      <path d="M-16 157H16M-12 161H9" stroke="#ffb587" stroke-width="2"/>
+    </g>
+    <path d="M0 174H360M180 170V190" stroke="#d6e4ef" stroke-width="2"/>
+    <path id="fener-aralik" stroke="#9ee4dc" stroke-width="3"/>
+    <path id="fener-merkez" d="M0 175L-7 186H7Z" fill="#ffd971"/>
+    <text id="fener-etiket" x="180" y="207" fill="#ffd971"></text>
+  </svg>
+  <label><input id="fener-yak" type="checkbox"> Feneri yak</label>
+  <label><input id="fener-pay" type="checkbox" disabled> Işığa bir birim ağırlık ver</label>
+  <label for="fener-konum">Teknenin soldan uzaklığı <strong id="fener-yuzde"></strong></label>
+  <input type="range" id="fener-konum" min="10" max="50" step="5" value="20">
+  <output for="fener-yak fener-pay fener-konum" id="fener-sonuc" aria-live="polite"></output>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  function update() {
+    const lit = get("fener-yak").checked, extra = get("fener-pay");
+    extra.disabled = !lit;
+    if (!lit) extra.checked = false;
+    const x = Number(get("fener-konum").value);
+    const weight = extra.checked ? 4 : 3;
+    const center = (2 * x + weight * 70) / (2 + weight);
+    const label = "%" + center.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+    get("fener-parilti").setAttribute("opacity", lit ? 1 : 0);
+    get("fener-tekne").setAttribute("transform", "translate(" + x * 3.6 + " 0)");
+    get("fener-aralik").setAttribute("d", "M" + x * 3.6 + " 174H252");
+    get("fener-merkez").setAttribute("transform", "translate(" + center * 3.6 + " 0)");
+    get("fener-etiket").textContent = "Denge noktası  ·  " + label;
+    get("fener-yuzde").textContent = "%" + x;
+    get("fener-konum").setAttribute("aria-valuetext", "Soldan yüzde " + x);
+    const where = center === 50 ? "tam ortada" : center > 50 ? "sağ yarıda" : "sol yarıda";
+    const idea = !lit ? "Feneri yakmadan önce ilk baktığın yeri hatırla."
+      : !extra.checked ? "Fener yandı. Modeldeki ağırlıkları koruduğun için sarı işaret ışıkla birlikte yer değiştirmedi."
+      : center === 50 ? "Tekneyi sola alarak ışığın ek ağırlığını dengeledin. Sana da dengeli görünüyor mu?"
+      : "Işıkla birlikte sağ taraf ağırlaştı. Sarı işareti ortalamak için tekneyi hangi yöne götürürsün?";
+    get("fener-sonuc").textContent = "Tekne 2, fener " + weight + " birim. Denge noktası " + label + " ile " + where + ". " + idea;
+  }
+  get("fener-ve-tekne").addEventListener("input", update);
+  update();
+})();
+</script>
 
 <div class="gk-tabs" role="tablist" aria-label="Kompozisyon bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-ub" role="tab" aria-controls="ucte-bir" aria-selected="true" tabindex="0">01 · Üçler kuralı</button>
@@ -81,13 +158,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gk-grid"><div>
 <div class="gk-plate"><h2>Çerçeve ve ağırlık merkezi</h2>
 <canvas class="gk-canvas is-drag" id="ubStage" role="img" aria-label="Üçler kuralı ızgarası, bir ila üç konu işaretçisi ve görsel ağırlık merkezi"></canvas>
-<p class="gk-caption">Kesikli çizgiler üçte bir ve üçte iki hatları; mor artı işaretleri güçlü kavşak noktaları. Daireler konu yerleşimleri; turuncu artı ağırlıklı centroid. Çerçeve oranı kaydırıcıyla değişir.</p></div>
+<p class="gk-caption">Daireleri sürükle ya da kaydırıcıları kullan. Turuncu artı ağırlık merkezini gösteriyor. Onu kesikli çizgilerin kesiştiği noktalardan birine yaklaştır.</p></div>
 <div class="gk-stats" aria-live="polite">
-<div class="gk-stat is-key"><small>Denge skoru (öğretim)</small><strong id="ubBalance"></strong><em id="ubBalanceE"></em></div>
-<div class="gk-stat"><small>Merkeze uzaklık</small><strong id="ubDCenter"></strong><em id="ubDCenterE"></em></div>
-<div class="gk-stat"><small>En yakın üçler noktası</small><strong id="ubDThird"></strong><em id="ubDThirdE"></em></div>
-<div class="gk-stat"><small>En yakın kavşak mesafesi</small><strong id="ubNear"></strong><em id="ubNearE"></em></div>
-<div class="gk-stat"><small>Centroid koordinatı</small><strong id="ubCent"></strong><em id="ubCentE"></em></div>
+<div class="gk-stat is-key"><small>Kavşağa yakınlık puanı</small><strong id="ubBalance"></strong><em id="ubBalanceE"></em></div>
+<div class="gk-stat"><small>Çerçeve ortasına uzaklık</small><strong id="ubDCenter"></strong><em id="ubDCenterE"></em></div>
+<div class="gk-stat"><small>Ağırlık merkezinden kavşağa</small><strong id="ubDThird"></strong><em id="ubDThirdE"></em></div>
+<div class="gk-stat"><small>Konudan kavşağa</small><strong id="ubNear"></strong><em id="ubNearE"></em></div>
+<div class="gk-stat"><small>Ağırlık merkezi</small><strong id="ubCent"></strong><em id="ubCentE"></em></div>
 <div class="gk-stat"><small>Konu sayısı</small><strong id="ubCount"></strong><em id="ubCountE"></em></div>
 </div>
 <p class="gk-status" id="ubStatus" role="status"></p>
@@ -95,7 +172,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <aside class="gk-panel"><h2>Çerçeve ve konular</h2>
 <div class="gk-field"><label for="ubW">Çerçeve genişliği W <output id="ubWOut"></output></label><input type="range" id="ubW" min="400" max="900" step="10" value="640"></div>
 <div class="gk-field"><label for="ubH">Çerçeve yüksekliği H <output id="ubHOut"></output></label><input type="range" id="ubH" min="300" max="700" step="10" value="480"></div>
-<div class="gk-field"><label for="ubN">Aktif konu sayısı <output id="ubNOut"></output></label><input type="range" id="ubN" min="1" max="3" step="1" value="2"></div>
+<div class="gk-field"><label for="ubN">Konu sayısı <output id="ubNOut"></output></label><input type="range" id="ubN" min="1" max="3" step="1" value="2"></div>
 <div class="gk-field"><label for="ubM1w">Konu 1 görsel ağırlığı <output id="ubM1wOut"></output></label><input type="range" id="ubM1w" min="1" max="5" step="1" value="2"></div>
 <div class="gk-field"><label for="ubM1x">Konu 1 yatay konum <output id="ubM1xOut"></output></label><input type="range" id="ubM1x" min="0.05" max="0.95" step="0.01" value="0.67"></div>
 <div class="gk-field"><label for="ubM1y">Konu 1 dikey konum <output id="ubM1yOut"></output></label><input type="range" id="ubM1y" min="0.05" max="0.95" step="0.01" value="0.33"></div>
@@ -106,19 +183,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gk-field"><label for="ubM3x">Konu 3 yatay konum <output id="ubM3xOut"></output></label><input type="range" id="ubM3x" min="0.05" max="0.95" step="0.01" value="0.25"></div>
 <div class="gk-field"><label for="ubM3y">Konu 3 dikey konum <output id="ubM3yOut"></output></label><input type="range" id="ubM3y" min="0.05" max="0.95" step="0.01" value="0.7"></div>
 <div class="gk-row"><button type="button" class="app-btn-ghost" id="ubPresetThird">Kavşaklara oturt</button><button type="button" class="app-btn-ghost" id="ubReset">Sıfırla</button></div>
-<p class="gk-formula">Ağırlıklı centroid: C = (Σ wᵢ xᵢ / Σ wᵢ, Σ wᵢ yᵢ / Σ wᵢ).<br>Denge skoru (öğretim) = (1/d₃) / ((1/dₘ) + (1/d₃)); dₘ merkeze, d₃ en yakın üçler kavşağına uzaklık (piksel). Yüksek skor: centroid üçler noktalarına göre merkeze göre daha yakın.</p>
-<p class="gk-limit gk-note">Tek düzlem, küçük konular; ağırlık öğretim birimidir. Gerçek resimde renk, kontrast ve anlam da ağırlık taşır (<a href="renk-teorisi.html">renk teorisi</a>).</p>
+<p class="gk-formula">Ağırlık merkezi için her konumun ağırlığıyla çarpımını topla ve toplam ağırlığa böl. Bu noktadan çerçevenin ortasına uzaklığa dₘ, en yakın kavşağa uzaklığa d₃ diyelim. Puanı dₘ / (dₘ + d₃) ile bulursun.</p>
+<p class="gk-limit gk-note">Ağırlıkları sen belirliyorsun. Gerçek bir resme bakarken boyut, renk, karşıtlık ve konunun anlamı da dikkatini etkileyebilir (<a href="renk-teorisi.html">renk teorisi</a>).</p>
 </aside></div>
 </section>
 
 <!-- ═══ 2 · Işık ═══ -->
 <section id="isik" role="tabpanel" aria-labelledby="tab-is" hidden>
 <div class="gk-grid"><div>
-<div class="gk-plate"><h2>Lambertian öğretim gölgesi</h2>
+<div class="gk-plate"><h2>Işık küreyi nasıl biçimlendirir?</h2>
 <canvas class="gk-canvas" id="isStage" role="img" aria-label="Küre veya blok form üzerinde ana ışık ve dolgu ile gölgeli yüzey"></canvas>
-<p class="gk-caption">I = Ia + Ik·max(0, cos θk) + If·max(0, cos θf). θ, yüzey normali ile ışık yönü arasındaki açıdır. Tam render değil; düzgün malzeme öğretim modeli.</p></div>
+<p class="gk-caption">Turuncu çizgi ana ışığın yönünü gösteriyor. Kürenin en aydınlık bölgesini bul, sonra ana ışığı döndürerek bu bölgenin yerini değiştir.</p></div>
 <div class="gk-stats" aria-live="polite">
-<div class="gk-stat is-key"><small>Kontrast oranı (max/min)</small><strong id="isContrast"></strong><em id="isContrastE"></em></div>
+<div class="gk-stat is-key"><small>Karşıtlık oranı</small><strong id="isContrast"></strong><em id="isContrastE"></em></div>
 <div class="gk-stat"><small>Aydınlık piksel payı</small><strong id="isLit"></strong><em id="isLitE"></em></div>
 <div class="gk-stat"><small>Ortalama parlaklık</small><strong id="isMean"></strong><em id="isMeanE"></em></div>
 <div class="gk-stat"><small>Ana ışık bileşeni</small><strong id="isKey"></strong><em id="isKeyE"></em></div>
@@ -128,14 +205,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p class="gk-status" id="isStatus" role="status"></p>
 </div>
 <aside class="gk-panel"><h2>Işık kaynağı</h2>
-<div class="gk-field"><label for="isShape">Form</label><select id="isShape"><option value="sphere">Küre (izdüşüm)</option><option value="block">Yüz blok (basit)</option></select></div>
+<div class="gk-field"><label for="isShape">Form</label><select id="isShape"><option value="sphere">Küre (izdüşüm)</option><option value="block">Bloğun ön yüzü</option></select></div>
 <div class="gk-field"><label for="isAngle">Ana ışık açısı <output id="isAngleOut"></output></label><input type="range" id="isAngle" min="0" max="360" step="1" value="315"></div>
 <div class="gk-field"><label for="isKeyI">Ana ışık şiddeti Ik <output id="isKeyIOut"></output></label><input type="range" id="isKeyI" min="0.2" max="1.2" step="0.05" value="0.85"></div>
 <div class="gk-field"><label for="isFillR">Dolgu oranı If/Ik <output id="isFillROut"></output></label><input type="range" id="isFillR" min="0" max="1" step="0.05" value="0.35"></div>
 <div class="gk-field"><label for="isAmb">Ortam Ia <output id="isAmbOut"></output></label><input type="range" id="isAmb" min="0" max="0.4" step="0.02" value="0.08"></div>
-<div class="gk-row"><button type="button" class="app-btn-ghost" id="isRembrandt">Rembrandt açısı (~45°)</button><button type="button" class="app-btn-ghost" id="isReset">Sıfırla</button></div>
-<p class="gk-formula">Lambert: I = Ia + Ik max(0, n·Lk) + (Ik·r) max(0, n·Lf). Kürede normal n = (u, −v, √(1−u²−v²)) birim kürede; blokta yalnız ön yüz aydınlanır.</p>
-<p class="gk-limit gk-note">Renk, sekonder yansımalar ve yumuşak gölge kenarı yok. Tarihsel chiaroscuro için <a href="https://www.metmuseum.org/art/collection/search?q=chiaroscuro">Met Museum araması</a> (dış bağlantı).</p>
+<div class="gk-row"><button type="button" class="app-btn-ghost" id="isRembrandt">Işığı 45°’ye getir</button><button type="button" class="app-btn-ghost" id="isReset">Sıfırla</button></div>
+<p class="gk-formula">Lambert modelinde yüzeye dik doğrultuyla ışığın geldiği yön arasındaki açıyı kullan. Bir ışık kaynağının katkısı, şiddetiyle bu açının kosinüsünün çarpımıdır. Negatif değerleri sıfıra indir. Sonra ana ışığı, dolguyu ve ortam ışığını topla.</p>
+<p class="gk-limit gk-note">Bu hesap, yüzeyler arasındaki yansımaları ve renk farklarını dışarıda bırakır. Işık ve gölge örnekleri için <a href="https://www.metmuseum.org/art/collection/search?q=chiaroscuro">Met Museum araması</a> (dış bağlantı).</p>
 </aside></div>
 </section>
 
@@ -144,9 +221,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gk-grid"><div>
 <div class="gk-plate"><h2>Bakış hattı ve yönlendirici çizgiler</h2>
 <canvas class="gk-canvas is-drag" id="bkStage" role="img" aria-label="Bakış başlangıcı, hedefi, konu ve kırıklı çizgi ile oklar"></canvas>
-<p class="gk-caption">Yeşil ok bakış vektörü; turuncu kırık çizgi yönlendirici hatlar. Konuya göre hizalanma açısı ve çizgi uzunluğundan türeyen rehberlik gücü (öğretim skoru) aşağıda.</p></div>
+<p class="gk-caption">Yeşil ok bakışın yönünü, turuncu çizgi gözün izleyebileceği bir yolu gösteriyor. Çizgiyi büktüğünde okun yönü değişiyor mu?</p></div>
 <div class="gk-stats" aria-live="polite">
-<div class="gk-stat is-key"><small>Rehberlik gücü (öğretim)</small><strong id="bkGuide"></strong><em id="bkGuideE"></em></div>
+<div class="gk-stat is-key"><small>Yönlendirme puanı</small><strong id="bkGuide"></strong><em id="bkGuideE"></em></div>
 <div class="gk-stat"><small>Hizalanma açısı</small><strong id="bkAlign"></strong><em id="bkAlignE"></em></div>
 <div class="gk-stat"><small>Çizgi uzunluğu</small><strong id="bkLen"></strong><em id="bkLenE"></em></div>
 <div class="gk-stat"><small>Bakış uzunluğu</small><strong id="bkGazeLen"></strong><em id="bkGazeLenE"></em></div>
@@ -164,37 +241,38 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gk-field"><label for="bkSy">Konu y <output id="bkSyOut"></output></label><input type="range" id="bkSy" min="0.05" max="0.95" step="0.01" value="0.4"></div>
 <div class="gk-field"><label for="bkBend">Kırık çizgi bükümü <output id="bkBendOut"></output></label><input type="range" id="bkBend" min="-0.4" max="0.4" step="0.02" value="0.12"></div>
 <div class="gk-row"><button type="button" class="app-btn-ghost" id="bkAlignBtn">Bakışı konuya hizala</button><button type="button" class="app-btn-ghost" id="bkReset">Sıfırla</button></div>
-<p class="gk-formula">Rehberlik = 0,55·cos(Δα) + 0,45·min(1, L/L_ref); Δα bakış ile (başlangıç→konu) yönleri arası açı, L yönlendirici polilin uzunluğu, L_ref çerçeve köşegeni/2.</p>
-<p class="gk-limit gk-note">Tek izleyici; kültürel bakış yönü varsayımları tartışmalıdır. Sinemada süreklilik için <a href="sinema-dili-ve-kurgu.html">sinema dili</a>.</p>
+<p class="gk-formula">Yönlendirme puanının %55’i açıdan, %45’i çizginin uzunluğundan gelir. Açının kosinüsü negatifse katkısı sıfırdır. Çizgi, köşegenin yarısı kadar uzayınca uzunluk payı en yüksek değerine ulaşır.</p>
+<p class="gk-limit gk-note">Puan, izleyicinin göz hareketlerini ölçmez. Sinemada süreklilik için <a href="sinema-dili-ve-kurgu.html">sinema dili</a>.</p>
 </aside></div>
 </section>
 
 <section class="workshop-response" id="kompozisyon-denge-atolyesi" data-lesson-workshop aria-labelledby="atolye-baslik">
 <h2 id="atolye-baslik">Kompozisyon denge atölyesi</h2>
-<p>Bir portre kadrajında iki ağır konu sağ üçte bire yakın: ağırlıklı centroid x = 0,78W (çerçevenin sağında). Sol taraf boş görünüyor. Üçler kuralı ve denge skorunu düşünerek hangi müdahale dengeyi en iyi geri kazandırır?</p>
+<p>Portredeki yüz soldan %78, yukarıdan %45 uzaklıkta. Bu kez kavşağa yakınlık puanına %45, yatayda çerçevenin ortasına yakınlığa %55 ağırlık ver. Solda yeni bir konu eklersen iki konuya da eşit ağırlık düşecek. Kırpma seçeneğinde konum sabit kalacak ve puanın %78’i sayılacak. Hangi müdahale en yüksek puanı getirir?</p>
 <form>
-<label for="atolye-secim">En iyi denge düzeltmesi</label>
+<label for="atolye-secim">Müdahaleni seç</label>
 <select id="atolye-secim" name="secim" data-answer-label="Denge müdahalen" required>
 <option value="">Bir seçenek seç</option>
-<option value="move">Ana konuyu sola kaydır</option>
-<option value="counter">Solda ikincil ağırlık (karşı denge) ekle</option>
-<option value="crop">Sağdan kırp; kadrajı daralt</option>
+<option value="move">Ana konuyu sol üst kavşağa taşı</option>
+<option value="counter">Soldan %18, yukarıdan %50’ye bir konu ekle</option>
+<option value="crop">Kadrajı sağdan kırp</option>
 </select>
-<label for="atolye-gerekce">Centroid ve üçler kavşaklarına uzaklığı neden bu seçeneği destekliyor? (≤ 15 sözcük alıntı yok.)</label>
+<label for="atolye-gerekce">Ağırlık merkezi nereye gider? Seçimini iki uzaklıkla açıkla.</label>
 <textarea id="atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
-<button type="submit" class="app-btn-primary">Tahminimi kaydet ve modele karşılaştır</button>
+<button type="submit" class="app-btn-primary">Tahminimi kaydet ve sonuçla karşılaştır</button>
 </form>
 <div data-after-comparison hidden>
 <button type="button" class="app-btn-ghost" data-open-lab="ucte-bir">Üçler kuralı laboratuvarını aç</button>
 </div>
 </section>
 
-<div class="gk-wide"><article><h2>Ölçülebilir kompozisyon</h2><p>Geleneksel ressamlık dersleri üçler kuralını, ışık–gölgeyi ve çizgi yönlendirmesini göz kararıyla öğretir; bu sayfa her birini basit geometriyle sayıya çevirir. Denge skoru ve rehberlik gücü kesin sanat kuralları değil, deneysel geri bildirimdir: kaydırıcıyı oynatınca skorun nasıl değiştiğini görürsün.</p></article></div>
+<div class="gk-wide"><article><h2>Bir afişi nasıl sınarsın?</h2><p>Denge noktasını koruyup yazının <a href="renk-teorisi.html">rengini</a> aç. Bir arkadaşından afişe bir an bakıp ilk gördüğü şeyi söylemesini iste. Arkadaşının yanıtıyla modelin söylediği aynı soruya mı karşılık geliyor?</p><p>Derinliği <a href="perspektif-ve-simetri.html">perspektifle</a>, değişen kadrajı <a href="sinema-dili-ve-kurgu.html">film kurgusuyla</a> inceleyebilirsin. Bir sesin öne çıkışı da ilgini çekiyorsa <a href="muzik-kurami-ve-akort.html">müzik kuramına</a> geç.</p></article></div>
 
-<details class="gk-sources">
-<summary>Kaynaklar (dış bağlantılar, görüntü gömülmez)</summary>
+<details data-reading-sources class="gk-sources">
+<summary>Koleksiyonda bir resim bul</summary>
+<p>Aşağıdaki koleksiyondan koyu bir fonda aydınlık bir yüz ara. Yüzün konumunu ve gölgedeki ayrıntıları incele. Fener deneyindeki ilk gözlemin bu resim için de geçerli mi?</p>
 <ul>
-<li><a href="https://www.metmuseum.org/art/collection/search?q=composition+painting">Met Museum · composition</a></li>
+<li><a href="https://www.metmuseum.org/art/collection/search?q=chiaroscuro">Metropolitan Sanat Müzesi · Işık ve gölge</a></li>
 <li><a href="https://www.si.edu/spotlight/arts">Smithsonian · sanat</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Rule_of_thirds">Wikipedia · Rule of thirds</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Chiaroscuro">Wikipedia · Chiaroscuro</a></li>
@@ -403,7 +481,7 @@ function prep(canvas) {
   const h = Math.max(1, Math.round(rect.height * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   const ctx = canvas.getContext("2d");
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const dark = document.documentElement.getAttribute("data-theme") !== "light";
   const P = {
     bg: dark ? "#1a1f28" : "#f4f2ee",
     grid: dark ? "rgba(180,190,210,.35)" : "rgba(60,70,90,.3)",
@@ -442,9 +520,9 @@ function drawUB() {
   const markers = readMarkers(n, W, H);
   const M = K.balanceMetrics(W, H, markers);
   put("ubBalance", fmt(M.balance, 3));
-  put("ubBalanceE", "1/d₃ payı: " + pct(M.invThird / (M.invCenter + M.invThird), 1));
+  put("ubBalanceE", "0 ortada, 1 kavşakta");
   put("ubDCenter", px(M.dCenter));
-  put("ubDCenterE", "kuram: merkez (W/2,H/2)");
+  put("ubDCenterE", "çerçevenin yarı eni ve boyu");
   put("ubDThird", px(M.dThird));
   put("ubDThirdE", "dört kavşaktan en yakını");
   put("ubNear", px(M.nearThirdJoint));
@@ -453,7 +531,7 @@ function drawUB() {
   put("ubCentE", "Σw = " + fmt(M.centroid.w, 0));
   put("ubCount", String(n));
   put("ubCountE", "aktif işaretçi");
-  let st = M.balance > 0.55 ? "Centroid üçler kavşaklarına göre merkeze göre daha yakın; denge skoru yüksek (öğretim)." : M.balance < 0.45 ? "Ağırlık çerçeve merkezine çekiliyor; klasik üçler yerleşiminden uzak." : "Orta bölge: centroid ne tam merkezde ne güçlü bir kavşakta.";
+  const st = "Centroid (ağırlık merkezi) " + (M.balance > 0.55 ? "çerçevenin ortasından çok bir kavşağa yakın. Tek bir daireyi hareket ettirerek farkı azaltabilir misin?" : M.balance < 0.45 ? "çerçevenin ortasına daha yakın. Daireler ayrı kavşaklarda da olsa bu mümkün." : "çerçeve ortasına ve en yakın kavşağa hemen hemen eşit uzaklıkta.");
   put("ubStatus", st);
 
   const g = prep($("ubStage"));
@@ -478,7 +556,7 @@ function drawUB() {
   }
   markers.forEach((m, i) => {
     ctx.fillStyle = P.mark; ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 10 + m.w * 2, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = P.ink; ctx.font = "bold 11px Outfit, sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = P.bg; ctx.font = "bold 11px Outfit, sans-serif"; ctx.textAlign = "center";
     ctx.fillText(String(i + 1), X(m.x), Y(m.y) + 4);
   });
   ctx.strokeStyle = P.cent; ctx.lineWidth = 2;
@@ -517,20 +595,21 @@ function drawIS() {
   put("isFill", fmt(Ik * fillR, 2)); put("isFillE", "dolgu şiddeti");
   put("isForm", shape === "sphere" ? "Küre" : "Blok");
   put("isFormE", S.n + " örnek");
-  put("isStatus", S.contrast > 4 ? "Güçlü chiaroscuro: yüksek kontrast; gölge tarafı okunaklı kalsın diye dolgu oranını artırmayı dene." : "Orta kontrast; ana ışık açısını değiştirerek formu vurgula.");
+  put("isStatus", S.contrast > 4 ? "Aydınlık ve gölge arasında büyük fark var. Dolguyu artırırsan gölgenin içinde hangi ayrıntıları seçebilirsin?" : "Yüzeydeki parlaklık farkı az. Işık açısını değiştirince küre ve düz yüz aynı tepkiyi veriyor mu?");
 
   const g = prep($("isStage"));
   if (!g) return;
   const { ctx, w, h } = g;
   const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.38;
   const img = ctx.createImageData(w, h);
+  const background = document.documentElement.getAttribute("data-theme") === "light" ? 244 : 26;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const u = (x - cx) / R, v = (y - cy) / R;
       const I = K.shadeAt(u, v, angle, Ik, fillR, Ia, shape);
       const i = 4 * (y * w + x);
       if (I === null) {
-        img.data[i] = img.data[i + 1] = img.data[i + 2] = document.documentElement.getAttribute("data-theme") === "dark" ? 26 : 244;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = background;
         img.data[i + 3] = 255;
       } else {
         const c = Math.round(Math.min(255, Math.max(0, 255 * I)));
@@ -575,9 +654,9 @@ function drawBK() {
   put("bkLen", px(G.lineLen));
   put("bkGazeLen", px(G.gazeLen));
   put("bkSubDist", px(G.subDist));
-  put("bkHint", G.guidance > 0.7 ? "İzleyici konuya taşınır" : "Yön zayıf");
-  put("bkHintE", "öğretim özeti");
-  put("bkStatus", "Bakış doğrultusu ile (başlangıç→konu) arasındaki açı " + fmt(G.alignDeg, 1) + "°; yönlendirici hat toplam " + px(G.lineLen) + ".");
+  put("bkHint", G.guidance > 0.7 ? "Güçlü ipucu" : "Yön zayıf");
+  put("bkHintE", "modelin yorumu");
+  put("bkStatus", "Bakışla konu arasındaki açı " + fmt(G.alignDeg, 1) + "°. Çizginin toplam uzunluğu " + px(G.lineLen) + ".");
 
   const g = prep($("bkStage"));
   if (!g) return;
@@ -700,12 +779,12 @@ window.AcelyaWorkshopResponse.mount(workshop, {
     const labels = { move: "Konuyu sola kaydırma", counter: "Solda karşı ağırlık", crop: "Sağdan kırpma" };
     const rows = Object.entries(R.scores).map(([k, v]) => ({
       label: labels[k],
-      text: "Denge skoru (öğretim) = " + fmt(v, 3) + (k === R.best ? " · en yüksek" : ""),
+      text: "Birleşik puan " + fmt(v, 3) + (k === R.best ? " · en yüksek" : ""),
     }));
     const fb = secim === R.best
-      ? "Seçimin modelde en yüksek denge skorunu veren müdahaleyle örtüşüyor."
-      : "Karşı ağırlık veya konuları sol üçte bire taşımak centroidi denge bölgelerine çeker; kırpma kadrajı daraltır ama ağırlık dağılımını aynı bırakır (modelde cezalandırılır).";
-    return [...rows, { label: "Başlangıç senaryosu", text: "Centroid x ≈ 0,78W; denge skoru " + fmt(R.base.balance, 3) + "." }, { label: "Tahmininle karşılaştır", text: fb }];
+      ? "Tahminin tuttu. Sol üst kavşakta ilk ölçü tam puan alıyor. İkinci ölçüde ortadan uzaklaşmanın etkisi daha küçük kaldı."
+      : "İkinci konu ağırlık merkezini ortaya yaklaştırdı ama kavşaklardan uzaklaştırdı. Kırpma seçeneğindeki indirim de bu modele özgü. Sol üst kavşağa taşıma en yüksek puanı verdi.";
+    return [...rows, { label: "Başlangıç senaryosu", text: "Yüz soldan %78 uzaklıkta. Yalnızca kavşağa yakınlık puanı " + fmt(R.base.balance, 3) + "." }, { label: "Tahmininle karşılaştır", text: fb }];
   },
 });
 workshop.querySelector("[data-open-lab]").addEventListener("click", () => { select("ub"); $("ucte-bir").scrollIntoView({ behavior: "smooth" }); });

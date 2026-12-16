@@ -5,101 +5,106 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Kurye kapıyı geçemiyor. Mühürlü zarfı uzatması ya da geri çekmesi, öyküde kimin harekete geçebileceğini nasıl değiştiriyor?",
+  "tagline": "Kurye son vapura binemiyor. Zarfı elinde tutarsa öykü nasıl sürer? İskeleden güverteye geçerken hangi eylemi seyircinin tamamlayacağını seç.",
   "moments": {
     "Zarfı uzatıyor": {
-      "at": 850,
-      "question": "Zarf yolcuya geçti. Son alıcıya ulaştığını söylemek için bir sonraki planda ne görmen gerekir?",
-      "description": "Mühür kapının ötesinde, yolcunun elinde."
+      "at": 810,
+      "question": "Mühür kapı çizgisini geçti mi? Kurye geçmeden teslimat nasıl sürebilir?",
+      "description": "İskele kapısı kapalı. Kurye solda kalmış. Zarfın kırmızı mührü kapı çizgisinin sağında, yolcuya yakın."
     },
     "Zarfı geri çekiyor": {
-      "at": 850,
-      "question": "Kurye zarfı geri çektiğinde yolcunun hangi seçeneği ortadan kalktı? Bunu hangi ayrıntıda gördün?",
-      "description": "Mühür kapının solunda, kuryenin göğsüne yakın."
+      "at": 810,
+      "question": "Bu anda zarfı taşıyabilecek kim var? Öykünün güvertede sürmesi için hangi eylemi eklersin?",
+      "description": "Kurye eliyle zarfı kendine çekiyor. Kırmızı mühür kapı çizgisinin solunda kalıyor."
     }
   },
   "hook": "İskele kapısı kapanıyor. Kurye son vapuru kaçırdı. Peki zarf da vapuru kaçırdı mı? Aynı anı iki kez izle. Birkaç santimlik el hareketinin, bir sonraki sahnede kimi izlemek isteyeceğini nasıl değiştirdiğine bak.",
   "predict": "Kapı kapandığında zarfın mührü hangi tarafta kalacak? Bundan sonra zarfı vapura ulaştırmak kimin elinde olacak?",
   "transfer": {
-    "prompt": "Bir öğrenci sahneye çıkmaktan vazgeçiyor. Yine de yazdığı şiirin salonda duyulmasını istiyor. Bu iki isteğin bağdaşabildiğini tek söz kullanmadan nasıl gösterirsin?",
-    "answer": "Öğrenci perdenin arkasında kalırken şiirin yazılı olduğu sayfayı sahneye çıkan arkadaşına uzatır. Arkadaşı sayfayı mikrofonun önünde açar. Bu iki plan yeni bir yolun bulunduğunu gösterir. Şiirin gerçekten okunduğu sonucuna varmak için bir sonraki ana da bakmak gerekir."
+    "prompt": "Bir öğrencinin yaptığı maket sabah sergide olmalı. Otobüste yer kalmadı. Öğrenci maketi arkadaşına uzatıp geri çekiyor. Ertesi sabah maket sergide. Araya biri öğrencinin kararını, öteki bir rastlantıyı öne çıkaran iki farklı sahne yaz.",
+    "answer": "İlkinde öğrenci maketin çatısını söker, parçaları arkadaşının çantasına yerleştirir. İkincisinde serginin görevlisi yanlış durakta iner, öğrencinin yanına gelir ve maketi taşımayı önerir. İki sürüm de sabahki görüntüye bağlanabilir. İlkinde engeli aşmanın yolunu öğrenci bulur."
   },
-  "bigIdea": "Önce kuryeye iki ayrı hedef ver. Kendisi vapura binmek istiyor olabilir. Belki de tek derdi zarfı karşıya ulaştırmaktır. Kapının kapanması ilk hedefi engeller. İkinci hedef içinse yolcuya güvenmek gibi yeni bir karar gerekir. Dramaturji, seyircinin bu değişimi hangi eylemden okuyacağını araştırır.",
+  "bigIdea": "<strong>Dramaturji</strong> bir sahnedeki eylemin ötekini nasıl hazırladığını araştırır. Kuryeye bir amaç ver. Önüne bir engel çıkar. Seçimini gözle görülür bir harekete dönüştür. Şimdi sahne bittiğinde neyin mümkün hâle geldiğine, hangi sorunun açık kaldığına bak.",
   "story": [
-    "Sahnenin ilk taslağında “Kurye kararsız kaldı” yazıyor. Oyuncu bu kararsızlığı nasıl gösterecek? Zarfı önce yolcuya doğru götürüp son anda kendine çekebilir. Seyircinin gördüğü iki harekettir. Güvensizlik, birini tehlikeye atmama isteği ya da görevin kuralları bu davranışa verebileceği farklı anlamlardır. Önceki sahnede kuryeye verilen söz hangisini destekler?",
-    "Perde yapısı geniş bölümleri adlandırmaya yarar. Tema veya mekân üzerinden bağlı epizotlar, geçmişi açan parçalı zaman ve birbirini aydınlatan paralel çizgiler de anlatıyı kurabilir. Aynı olayda kullanılan yapının seyircinin aldığı bilgi sırasını, merakını ve değerlendirmesini karşılaştır.",
-    "Kurye “Acele etmene gerek yok” derken eliyle kalkış saatini gösteriyor. Aynı repliği bir de zarfı cebine koyarken söylediğini düşün. Sözler sabit, sözlerin ardında sezdiğin istek değişti. <strong>Alt metni</strong> tartışırken oyuncunun bakışını, ellerini ve cümleden önce bıraktığı sessizliği de hesaba kat."
+    "Kâğıdı ikiye böl. Soluna kuryenin bildiklerini, sağına seyircinin bildiklerini yaz. Biletçinin daha önce bir zarf kaybettiğini yalnız seyirci duymuş olsun. Biletçi “Bana ver, ben götürürüm” dediğinde iki sütunda birden aynı tepkiyi mi bekliyorsun?",
+    "Bir sonraki taslakta zarfın üstündeki adı seyirciye en başta göster. Kuryenin bu adı iskeleye gelene kadar okumadığını varsay. Adın, iskelede bekleyen yolcuya ait olduğunu ne zaman öğrenelim? Açıklamayı geciktirmekle karakterin kararı arasındaki ilişkiyi dene.",
+    "Bir de hikâyeyi zarfın varışını göstermeden bitir. Balıkçıyla yolcunun kapı hakkındaki çelişkili sözlerini peş peşe yaz. Bu küçük bölümlere epizot diyebilirsin. Her bölüm kendi sorusunu kapatırken teslimatın sonucu açık kalabilir. Son sözün kime ait olmasını isterdin?"
   ],
   "core": [
     {
-      "heading": "Üç perde · Kuruluş, gelişme, çözülme",
-      "body": "“Bir zarf teslim edilecek” cümlesine “son vapurla” sözlerini ekle. Artık zaman sınırlı. Kurye yola çıktığında bir beklenti oluşur. Kapı kapandığında eski plan işlemez. Yolcunun zarfı almasıyla sorumluluğun kimde olduğu açıklığa kavuşur. Bu üç geçişe bakarak sahneyi bölebilirsin. Filmi üç eşit süreye bölmen gerekmez."
+      "heading": "Kimin neye yetişmesi gerekiyor?",
+      "body": "“Kurye vapura binecek” ile “Zarf son vapurla yola çıkacak” cümlelerini yan yana koy. Kapı kapanınca ilk amaç tehlikeye giriyor. İkinci amaç için yolcu hâlâ bir seçenek. Senaryoda özneyi ve fiili seçerken bu farkı kullan."
     },
     {
-      "heading": "Epizodik ve açık uçlu yapı",
-      "body": "Balıkçıyla yolcuya aynı soruyu sor. Kuryenin “Kapı ne zaman açılır?” sorusuna ikisi farklı yanıtlar verirse iskeleyle ilgili iki deneyim duyarız. Bu küçük karşılaşmaları, yani epizotları, birbirine bağlayan şey aynı sorunun tekrarı olabilir. Son planda zarfın kuryenin elinde kalması, teslimi açıkta bırakırken mekânı iki farklı gözle tanımamızı sağlar."
+      "heading": "Bir kapı nasıl dönüm noktasına dönüşür?",
+      "body": "Görevli yolcu sayımını bitirmiş. Kapıyı açarsa baştan sayacak. Kurye zarfı yetiştiremezse ücretini alamayacak. İkisinin de makul bir gerekçesi var. Kapı kapandığında kurye yolcudan yardım istemeye karar verirse engel, olayın yönünü değiştiren bir <strong>dönüm noktası</strong> yaratır.",
+      "more": "Üç perdeyi nerede ararsın?",
+      "further": "Kuruluşta son vapura yetişme sözünü duyarız. Gelişmede yol kapanır. Çözülmede zarf yeni taşıyıcısını bulur. Üç perde anlatının büyük bölümlerini işlevlerine göre ayırmanın bir yoludur. Bir sahnede de aynı hareketin küçük bir örneğini arayabilirsin."
     },
     {
-      "heading": "Döngüsel yapı",
-      "body": "Mekânla ses geri gelir. Kuryenin anonsa tepkisi ve seyircinin zarfa dair bilgisi değişmiştir. Döngü biçimi tekrar edilen bir görüntüye yeni anlam verir. Seyirci benzer başlangıç ve kapanış arasında bilgi ve tutum farkı kurar."
+      "heading": "Bir sahnenin sonunda ne değişti?",
+      "body": "İskelede yolcuya uzatılan zarfı güvertede onun elinde gördün. Arada vapura nasıl bindiğini göstermesen de takip edebilirsin. Ama zarf son anda kuryede kaldıysa aynı güverte görüntüsü bir soru doğurur. Zarf ne zaman el değiştirdi?"
     },
     {
-      "heading": "Çatışma ve risk",
-      "body": "Görevli sayımı bozmamak için kapıyı kapalı tutmalı. Kurye ücretini alabilmek için zarfı yetiştirmeli. İki taraf da anlaşılır bir gerekçeyle davranıyor. Görevli kapıyı açmadan zarfı yolcuya iletmeyi önerirse hangi risk ortadan kalkar, hangisi ortaya çıkar? Artık bir başkasının sözüne güvenmek gerekiyor."
+      "heading": "Güveni hangi fiille yazarsın?",
+      "body": "“Kurye artık insanlara güveniyor” cümlesi için bir oyuncu ne yapacak? Filmin başında yardım teklif eden eli geri çevirsin. Sonunda zarfı bir yolcuya bıraksın. Bu iki davranış karakterin değişimine, yani <strong>karakter arkına</strong> ilişkin bir ipucu verir.",
+      "more": "Sözle hareket ayrılırsa",
+      "further": "Kurye “Acele etmeyelim” derken ayağıyla iskele tahtasına hızla vuruyor. Sözün altında kaygı sezebilirsin. Bu <strong>alt metin</strong> yorumunu sınamak için ayak sesinin anonsla başlayıp başlamadığına bak."
     },
     {
-      "heading": "Karakter arkı",
-      "body": "Başta tek başına hareket eden kurye, son sahnede başkasına sorumluluk verir. İki seçim birbiriyle karşılaştırılabilir. Ark, değer veya davranışın bir anlatı boyunca değişmesi, direnmesi ya da sınanmasıyla görülebilir. Burada değişim bir eylem üzerinden izlenir."
+      "heading": "Aynı iskeleye geri dön",
+      "body": "Açılışta kurye anonsu duyunca koşuyor. Kapanışta aynı anonsu duyup yerinde kalıyor. İki görüntünün arasına ne yazarsan bu duruşu bir karar olarak okuruz? Döngüsel bir anlatıda tekrarı anlamlı kılan farkı burada arayabilirsin."
     }
   ],
   "lab": {
+    "intro": "<a href=\"#atolye\">Altı senaryo taslağında</a> teslimatın nasıl değiştiğini karşılaştır. Bir sürümden ötekine geçerken izlediğin son eylemi aklında tut.",
     "experiments": [
       {
         "title": "Üç perde · Kuruluş, gelişme, çözülme",
-        "predict": "Son vapura kurye binemediğinde sahnenin amacına ulaşması hâlâ mümkün mü?",
-        "do": "Senaryo tercihinden üç perdeli sürümü aç. İlk görevin fiilini ve son planda zarfı alan kişiyi not et. İkinci hareketi geri çekme koşuluyla karşılaştır.",
-        "observe": "Görev zarfı yetiştirmektir. Yolcu zarfı alırsa taşıma işi el değiştirebilir. Yolcunun son alıcıya ulaştığını bu planda görmezsin.",
-        "explain": "Sahnenin çözdüğü soruyu küçük tut. Zarfı bundan sonra kimin taşıyabileceği değişti. Daha büyük teslimat sorusu bir sonraki sahneye kalabilir."
+        "predict": "Üç perdeli sürümde hangi küçük sorun çözülecek?",
+        "do": "İlk ve son satırdan birer fiil seç. Bu iki fiilin öznesini yaz.",
+        "observe": "Yetiştirmeyi kurye üstleniyor. Kapıda zarfı teslim alan ise yolcu.",
+        "explain": "Zarfı kimin taşıyacağı belli oldu. Onu karşı kıyıda kimin alacağını henüz görmedik."
       },
       {
         "title": "Epizodik ve açık uçlu yapı",
-        "predict": "Balıkçının ve yolcunun yerlerini değiştirirsen hangi sorunun yanıtı en son aklında kalır?",
-        "do": "Epizodik sürümdeki iki karşılaşmanın sırasını kâğıt üzerinde değiştir. Son görüntüde kuryenin elindeki nesneyi aynı bırak.",
-        "observe": "İki anlatımda da zarf kuryede kaldı. Son sözün kime ait olduğu değişti.",
-        "explain": "Bir olayın sonucu sabitken seyircinin hangi tanıklığa daha çok ağırlık verdiği değişebilir. Kendi okumana hangi karşılaşmanın yön verdiğini açıkla."
+        "predict": "Balıkçının sözüyle bitirirsen kime inanırsın?",
+        "do": "Epizodik yapıda ilk iki karşılaşmanın yerlerini değiştir. Son görüntüdeki zarfı kuryede bırak.",
+        "observe": "İskeleyle ilgili aynı iki anlatıyı duyduk. Son söz bu kez balıkçının oldu.",
+        "explain": "İki tanıklık arasındaki çelişki sürüyor. Hangi tanıklığın aklında daha çok kaldığını ve nedenini yaz."
       },
       {
         "title": "Döngüsel yapı",
-        "predict": "Bir anons iki kez duyulduğunda aynı görüntüye farklı anlamı hangi hareket verebilir?",
-        "do": "Döngüsel yapıda kuryenin ilk anons sırasında ne yaptığını yaz. Son anonsu okurken yalnız eylem fiilini değiştir.",
-        "observe": "Başta iskeleye yaklaşan kurye son planda yerinden kıpırdamaz. Arada zarfın kalkış kaydıyla ilişkisini öğrendin.",
-        "explain": "İki anons arasında edinilen bilgi, hareketsiz kalmayı da bir karar olarak okumamıza yardım eder. Bu bilgiyi çıkarıp son planın etkisini yeniden düşün."
+        "predict": "Aynı anonsu iki kez duymak hangi değişikliği belirginleştirir?",
+        "do": "Döngüsel sürümde ilk planın hareketini yaz. Orta bölümdeki bilgiyi atlayarak son plana geç. Bir de bilgiyi ekleyerek oku.",
+        "observe": "Kurye ilkinde yaklaşıyor, ikincisinde duruyor. Yalnız ikinci okumanın ortasında zarfın ne için gönderildiğini öğrendin.",
+        "explain": "Aynı duruşa bir gerekçe bulmayı dene. Yeni bilgi bu gerekçeyi destekliyor mu, yoksa başka bir ipucu daha mı gerekiyor?"
       }
     ]
   },
   "wow": [
     {
-      "title": "Bir fiil iki son yaratabilir",
-      "body": "“Zarfı götür” ile “Zarfı bizzat teslim et” görevlerini karşılaştır. Yolcuya uzanan aynı el, ilkinde yaratıcı bir çözüm, ikincisinde sözünü tutmama olarak okunabilir."
+      "title": "Özneyi değiştir",
+      "body": "Görevlinin başrolde olduğunu düşün. Sayımı doğru bitirmek isteyen biri için son anda gelen kurye, çözülecek sorunun kendisi olabilir."
     },
     {
-      "title": "Epizodik ve açık uçlu yapı",
-      "body": "Epizodik yapı kuryenin amacından çok mekânın farklı kullanımlarını ve kişilerin dünyasını gösterebilir. Tematik bir tekrar, bölümleri birlikte tutar. Açık son, olaylar arasında bağ bulunmadığı anlamına gelmez. Soru, zarf veya mekânın her bölümde nasıl değiştiğini takip et."
+      "title": "Sessiz bir taslak",
+      "body": "Kurye ile yolcunun konuşmalarını sil. Geriye kalan hareketleri bir arkadaşına oku. Yolcunun yardımı kabul ettiği anı hangi fiilden anladığını sor."
     },
     {
-      "title": "Döngüsel yapı",
-      "body": "Döngü biçimi tekrar edilen bir görüntüye yeni anlam verir. Seyirci benzer başlangıç ve kapanış arasında bilgi ve tutum farkı kurar. Sadece ilk görüntüyü kopyalamak dönüşümü sağlamaz. Tekrarın hangi yeni bağlamla okunduğunu göster."
+      "title": "Sonu başa taşı",
+      "body": "Önce güvertedeki zarfı gösterip sonra kapıya dön. Seyirci zarfın yetiştiğini biliyor. Artık hangi kararı vermek pahasına yetiştiğini merak edebilir."
     }
   ],
   "worked": {
-    "title": "Tek planla bir görevi devretmek",
-    "prompt": "Kuryenin “Ben geçemem” repliğinden sonraki beş saniyeyi sessiz çekiyorsun. Görevin el değiştirdiğini seyirciye nasıl gösterirsin?",
+    "title": "Son vapura son bir dakika",
+    "prompt": "İki taslakta da kurye kapının dışında. İlkinde “Yardımına ihtiyacım var” diyor, zarfı geri çekiyor. İkincisinde susup zarfı yolcuya veriyor. Hangisinden sonra güvertede zarfı tutan yolcuya doğrudan geçebilirsin?",
     "steps": [
-      "Kuryenin ayakları kapının beri yanında kalsın. Böylece geçen şeyin kim ya da ne olduğunu kolayca izleyebilirsin.",
-      "Mühürlü zarf iki elin arasında dururken görüntüyü kesme. Kuryenin elini açtığı anı göster.",
-      "Yolcu zarfla vapura doğru ilerlerken kuryenin boş eli kadrajda kalsın. Şimdi zarfı geri çektiği koşulun sonuyla karşılaştır."
+      "Güverte sahnesinin başlangıç koşulunu yaz. Yolcu, vapur hareket etmeden zarfı almış olmalı.",
+      "İlk taslakta kurye isteğini söylüyor. Zarf ise hâlâ onda. Bundan sonra ne olduğunu açıklayacak bir olay bulman gerekir.",
+      "İkinci taslakta sözü çıkardık, teslimi gösterdik. Yolcunun elindeki zarfı artık tanıyabiliriz."
     ],
-    "result": "Mühür yolcuyla hareket ederken kurye geride kalır. Seyirci görevin el değiştirdiği yorumunu iki ayrı ize dayandırabilir. Teslimin başarıyla tamamlandığını göstermek için alıcıyı da görmemiz gerekirdi."
+    "result": "İkinci taslak doğrudan geçişi hazırlıyor. İlk taslağı da kullanabilirsin. O durumda seyirciyi zarfın aradaki yolculuğunu merak etmeye çağırırsın. Cevabı ne zaman vereceğini planla."
   },
   "misconceptions": [
     {
@@ -147,34 +152,34 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
   },
   "quiz": [
     {
-      "question": "Bir bölümün bittiğini anlamak için hangi eylemi izlersin?",
+      "question": "Kurye kapının dışında, zarf yolcunun elinde. Hangi soru yanıtlandı?",
       "options": [
-        "Durum ve amacın değiştiği kararı",
-        "Sayfa numarasını",
-        "Oyuncu adının kaç kez geçtiğini"
+        "Vapura giderken zarfı kim taşıyabilir?",
+        "Zarf karşı kıyıda kime verildi?",
+        "Kurye artık herkese güveniyor mu?"
       ],
       "answer": 0,
-      "explanation": "Dramatik bölüm bir amaç, engel ve koşullar ilişkisinde tanınabilir."
+      "explanation": "Görünen eylem, zarfın o andaki taşıyıcısını belirliyor. Son teslim ve kalıcı tutum değişimi için başka sahneler gerekiyor."
     },
     {
-      "question": "Döngüsel yapıdaki tekrarın en önemli işlevi hangisidir?",
+      "question": "Aynı iskele ve anonsla açılıp kapanan bir filmde hangi ayrıntı, kuryenin kararının değiştiğini en iyi gösterir?",
       "options": [
-        "Filmin süresini ölçmek",
-        "Aynı görüntünün değişen bağlamda nasıl okunduğunu göstermek",
-        "Bütün sahneleri aynı sıraya almak"
+        "İkinci anonsun daha yüksek sesle duyulması",
+        "İlkinde koşan kuryenin sonunda biletini iade etmesi",
+        "İlk çekime göre son çekimin daha uzun sürmesi"
       ],
       "answer": 1,
-      "explanation": "İlk görüntünün geri gelmesi, yeni bilginin görüntüye kattığını fark ettirir."
+      "explanation": "Biletini geri vermesi kuryenin seçtiği bir eylem. Ses ve süre, bu eyleme nasıl baktığımızı etkileyebilir."
     },
     {
-      "question": "Alt metin yorumunu hangi gözlem güçlendirir?",
+      "question": "Kurye “Vaktimiz var” diyor. Hangi ayrıntı telaşını gizlediği yorumunu en çok destekler?",
       "options": [
-        "Yazarın soyadını öğrenmek",
-        "Setin ışık değerini ölçmek",
-        "Sözde bekleme istenirken zarfın kendine çekilmesi"
+        "Görevli kapıyı açıyor.",
+        "Vapurun kalkış saati tabelada yazıyor.",
+        "Kurye her sözcük arasında saatine bakıyor."
       ],
       "answer": 2,
-      "explanation": "Söz ile görülebilir eylem arasındaki gerilim, niyet üzerine yoruma dayanak verir."
+      "explanation": "Rahatlatıcı sözle tekrar tekrar saati kontrol etmesi arasındaki gerilim, alt metin için somut bir dayanak sunar."
     }
   ],
   "next": [
@@ -211,5 +216,12 @@ window.ACELYA_DIGEST["senaryo-ve-dramaturji"] = {
       "note": "Klasik anlatıda amaç, nedensellik ve mekân sürekliliğine ilişkin yazarın açıklaması."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Kurye yetişemezse zarf yetişebilir mi?",
+    "intro": "Kuryenin son vapurla karşıya göndermesi gereken bir zarf var. Kapı kapanırken öte yanda bir yolcu görüyor. Bu sahneyi nerede bitirirdin?",
+    "lens": "Kırmızı mührü izle. Kurye ve zarf ne zamana kadar birlikte ilerliyor? Kapı kapandıktan sonra kimin ne yapabileceğini düşün.",
+    "practice": "İki sahne arasındaki boşluğu doldur",
+    "takeaway": "Kuryenin önüne çıkan engel onu bir seçim yapmaya zorluyor. Seçimin sonucunu, bir sonraki sahnede artık kimin ne yapabileceğine bakarak anlat. Seyircinin aradaki hangi olayı kendi başına tamamlayabileceğini de düşün."
+  }
 };

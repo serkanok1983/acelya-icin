@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**16 Aralık 2026 · 68/500 ders tamamlandı.** Sekiz pilotun ardından beş turda 60 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada sinema, görsel kompozisyon ve mimarlık var. Kalan 432 ders 36 tura ayrıldı.
+**16 Aralık 2026 · 80/500 ders tamamlandı.** Sekiz pilotun ardından altı turda 72 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada psikanaliz, algı ve psikolojik ölçüm var. Kalan 420 ders 35 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -123,6 +123,29 @@ Bu turda öğrenci her kaydın hangi soruyu yanıtladığını araştırıyor. �
 | [Aruz ve hece ölçüsü](https://serkanok1983.github.io/acelya-icin/aruz-ve-hece-olcusu.html#sekiz-vurus) | İki sekiz heceli dizeyi farklı hızlarda dinliyor, durağı dördüncü ya da beşinci heceden sonra veriyor. | Sözcüğü bölmeden durmak için iki dizede de aynı yerde ara verebilir misin? |
 
 390 × 844 piksel Chromium görünümünde `a4fa24b` ile bu turu karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 6,18 ekran yüksekliğinden 1,59’a, çözümlü örneğinki 12,50’den 3,67’ye indi. Tamamlama düğmesi sınamadan sonraya taşındığı için 6,23 yerine 13,29 ekran aşağıda. En büyük fark Anlatı Yapısı dersinde görüldü. Çözümlü örneğe artık 22.746 piksel yerine 3.108 piksel aşağıda ulaşılıyor. Bu sayılar sayfa yerleşimini gösteriyor. Öğrencinin yorumunu metinle nasıl desteklediğini anlamak için yanıtına da bakmak gerekiyor.
+
+## Sinema, görsel kompozisyon ve mimarlık turu
+
+İlk sekiz derste bir çekim kararını değiştirip aynı sahneyi yeniden yorumluyoruz. Son dört derste görüntüyü ya da yapıyı ölçüyor ve ölçümün neyi açıklayabildiğini tartışıyoruz. Bağlantılar doğrudan alıştırmaları açar.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Sinema akımları](https://serkanok1983.github.io/acelya-icin/sinema-akimlari.html#peron-dekoru) | Perondaki sütunları eğiyor ve gölgeyi yolcuya kadar uzatıyor. | Yolcu yerinden kıpırdamadığı hâlde mekân sana daraldıysa hangi çizgiler değişti? |
+| [Film kuramları](https://serkanok1983.github.io/acelya-icin/film-kuramlari.html#gorus-hatti) | Görevliyle saati peş peşe görüyor. Odaya tepeden bakıp araya bir duvar ekliyor. | Saatin görüntüsü sana zamanın geçtiğini düşündürebilir. Peki görevlinin saati gördüğünü nasıl sınarsın? |
+| [Senaryo ve dramaturji](https://serkanok1983.github.io/acelya-icin/senaryo-ve-dramaturji.html#zarf-devami) | İskeledeki son planda ve güvertedeki ilk planda zarfın kimin elinde olacağını seçiyor. | İki sahne arasına tek bir eylem eklesen hangisi zarfın yerini açıklar? |
+| [Sinemada mizansen](https://serkanok1983.github.io/acelya-icin/sinemada-mizansen.html#esik-prova) | Oyuncuyu eşiğe yaklaştırıyor, sonra yüzünün çevresini kırpıyor. | Oyuncu ile kapının birbirine yaklaştığını hangi görüntüden anlayabilirsin? |
+| [Sinemada kurgu ve zaman](https://serkanok1983.github.io/acelya-icin/sinemada-kurgu-ve-zaman.html#kopru-ve-kapi) | Kurye ile iskele kapısını gösteren planların çekim saatlerini karşılaştırıyor. | Kapının kapanmaya başladığını bilmek, kuryenin yetişemeyeceğini söylemeye yeter mi? |
+| [Sinemada ses ve film müziği](https://serkanok1983.github.io/acelya-icin/sinemada-ses-ve-film-muzigi.html#ikinci-vurus) | İkinci vuruşun sesini yedi kare geciktiriyor. Üç notayı ekleyip bakışın zamanını dinleyerek ya da çizgiden izliyor. | Dinleyicinin kapıya dönüşünden önce hangi ses geldi? |
+| [Sinemada oyunculuk yöntemleri](https://serkanok1983.github.io/acelya-icin/sinemada-oyunculuk-yontemleri.html#iki-cekim) | İki provanın yakın planları arasında seçim yapıp mührün hareketini kare kare izliyor. | Genel plandaki jest hangi yakın planda yön değiştiriyor? |
+| [Belgesel ve deneysel sinema](https://serkanok1983.github.io/acelya-icin/belgesel-ve-deneysel-sinema.html#uc-vapur) | Aynı kaydın üç tekrarıyla üç ayrı sabahın görüntülerini karşılaştırıyor. | Vapurun her sabah aynı saatte geldiğini göstermek için hangi kayıt eksik? |
+| [Sinema dili ve kurgu](https://serkanok1983.github.io/acelya-icin/sinema-dili-ve-kurgu.html#kesme-seridi) | Tekerin geniş planından yakın plana geçişi üç farklı kareyle kuruyor. | Hangi kesmede bant normalin iki katı yol aldı? Arada hangi kare kayboldu? |
+| [Görsel sanatlar ve kompozisyon](https://serkanok1983.github.io/acelya-icin/gorsel-sanatlar-ve-kompozisyon.html#fener-ve-tekne) | Deniz fenerini yakıp ışığa ağırlık veriyor, tekneyi kaydırarak dengeyi yeniden kuruyor. | Fener yandığında ilk baktığın yer değiştiyse sarı işaret neden hemen kıpırdamadı? |
+| [Perspektif ve simetri](https://serkanok1983.github.io/acelya-icin/perspektif-ve-simetri.html#avlu-karolari) | Avluyu hem göz hizasından hem tepeden inceliyor, yıldızlı karoların renklerini değiştiriyor. | Bir adım yana kayınca yıldızın biçimi ve rengi hangi durumda birlikte tekrarlanıyor? |
+| [Mimarlık tarihi ve yapı](https://serkanok1983.github.io/acelya-icin/mimarlik-tarihi-ve-yapi.html#koprunun-itkisi) | Bir köprü kemerini alçaltıyor, ardından yolun yükünü ikiye katlıyor. | Hangi değişiklikte yatay itki artarken ayağa düşen düşey yük aynı kaldı? |
+
+390 × 844 piksel Chromium görünümünde `9e00267` ile bu turu karşılaştırdık. On iki dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 6,41 ekran yüksekliğinden 1,58’e, çözümlü örneğinki 12,84’ten 3,66’ya indi. Perspektif ve Simetri’de örnek 15.032 pikselden 3.206 piksele geldi. Tamamlama düğmesi sınamadan sonra yer aldığı için ortalama 6,47 yerine 13,67 ekran aşağıda. Bunlar yerleşim ölçümleri. Öğrencinin yorumu nasıl kurduğunu anlamak için tabloda yer alan sorulara verdiği yanıtlara da bakmak gerekiyor.
+
+Önceki derslerdeki 40 deneyin kayıt kimliklerini koruduk. Sorusu yenilenen bir alıştırmada eski yanıtı, o zamanki sorusu ve açıklamasıyla birlikte defterden açabilirsin. Yeni sorunun yanıtı ayrı tutulur.
 
 ## Her ders için çalışma biçimi
 

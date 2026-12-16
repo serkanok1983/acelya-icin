@@ -370,12 +370,34 @@
   // yük altındaki denge biçimleri değildir. Eş yay uzunluklu noktalar kullan.
   function hangingArch(g, t, guide) {
     const a = 260, half = 240, axis = 200;
-    const factor = Math.cos(Math.PI * g.phase(t, 0, 0.8));
+    const angle = Math.PI * g.phase(t, 0, 0.8);
+    const factor = Math.cos(angle);
     const sag = x => a * (Math.cosh(half / a) - Math.cosh(x / a));
     const points = Array.from({ length: 41 }, (_, i) => {
       const x = a * Math.asinh((i / 20 - 1) * Math.sinh(half / a));
       return [400 + x, axis + sag(x) * factor];
     });
+    const dusk = g.ctx.createLinearGradient(0,40,0,340);
+    dusk.addColorStop(0,"#10202b");
+    dusk.addColorStop(.57,"#244355");
+    dusk.addColorStop(1,"#112534");
+    g.rect(0,39,800,308,dusk);
+    // Yandan izdüşümde orta halka, mesnet ekseni etrafında bir yarım çember çizer.
+    if (t < .8 || guide) {
+      g.circle(79,104,56,"#132c3a","#477481",2);
+      const cx=62, cy=104, radius=42;
+      const px=cx+radius*Math.sin(angle), py=cy+radius*factor;
+      g.ctx.beginPath();
+      g.ctx.arc(cx,cy,radius,-Math.PI/2,Math.PI/2);
+      g.ctx.strokeStyle="#578598";
+      g.ctx.lineWidth=3;
+      g.ctx.stroke();
+      g.line(cx,cy,cx,py,"#8fd7ce",3);
+      g.line(cx,cy,px,py,ochre,3);
+      g.circle(cx,cy,5,ochre);
+      g.circle(px,py,7,rust,ivory,2);
+      g.text(79,185,"Yandan",21,ivory,"center");
+    }
     for (const x of [160,640]) {
       for (let j = 0; j < 4; j++) g.rect(x - 28, axis + j * 31, 56, 30, j % 2 ? "#8d6952" : "#ae8668", navy, 2);
       g.rect(x - 37, axis, 74, 13, ivory);
@@ -389,7 +411,10 @@
       };
       for (let i = 0; i < 40; i += 2) {
         const thickness = 19 * g.phase(t, 0.8 + Math.min(i,38-i) / 130, 0.86 + Math.min(i,38-i) / 130);
-        if (thickness) g.path([corner(i,-thickness),corner(i+2,-thickness),corner(i+2,thickness),corner(i,thickness)], navy, 2, i % 4 ? "#edc28c" : ivory, true);
+        if (thickness) {
+          g.path([corner(i,-thickness),corner(i+2,-thickness),corner(i+2,thickness),corner(i,thickness)], navy, 2, i % 4 ? "#edc28c" : ivory, true);
+          g.line(...corner(i,thickness*.78),...corner(i+2,thickness*.78),"#865b48",3);
+        }
       }
     }
     g.path(points, t > 0.8 ? rust : g.colors.teal, 4);
@@ -403,12 +428,12 @@
       g.ctx.setLineDash([]);
       g.line(400,axis,400,middle,g.colors.gold,4);
       const gap = Math.round(Math.abs(middle - axis));
-      g.rect(450, 182, 123, 36, "#10202b");
-      g.text(511, 208, gap + " birim", 23, ivory, "center");
+      g.rect(664, 160, 127, 36, "#10202b");
+      g.text(727, 186, gap + " birim", 22, ivory, "center");
       if (factor < 0) g.path(points.map(([x]) => [x, axis + sag(x-400)]), "#599897", 2);
     }
     for (const i of [0,20,40]) g.circle(...points[i],9,i === 20 ? rust : ochre,ivory,3);
-    g.text(400, 35, t < 0.4 ? "Asılı zincir" : t < 0.8 ? "Tersine çevir" : "Taş kemer", 24, ivory, "center");
+    g.text(400, 35, t < 0.18 ? "Asılı zincir" : t <= 0.8 ? "Eğriyi ters çevir" : "Taş kemer", 24, ivory, "center");
     g.text(400, 380, guide ? "Mesnetler arası  ·  480 birim" : "Ortadaki kırmızı noktayı izle", 24, g.colors.teal, "center");
   }
 
@@ -616,11 +641,18 @@
       strip(sign * 100 - 7, sign * 100 + 7, .78, 100, navy);
       strip(sign * 100 - 2, sign * 100 + 2, .78, 100, ivory);
     }
-    if (!guide) return;
+    // İşaretli traverslerin iki ucu da aynı derinlikte ilerler.
+    if (!guide) {
+      for (const z of [3 - travel,4 - travel]) {
+        strip(-160,160,z-.025,z+.025,"#8f3d2e");
+        for (const sign of [-1,1]) g.circle(...point(sign*154,z),4,ivory);
+      }
+      return;
+    }
     g.line(112, horizon, 688, horizon, "#fff4be", 1.5);
     cross(g, 400, horizon, 11, rust);
     g.rect(322, 61, 156, 32, navy);
-    g.text(400, 84, "Kaçış noktası", 18, ivory, "center");
+    g.text(400, 84, "Kaçış noktası", 21, ivory, "center");
     g.line(400, 93, 400, 119, navy, 1.5);
     // Son karede iki traversin derinlikleri 1 ve 2, genişlikleri 320 ve 160.
     for (const j of [3, 4]) {
@@ -630,7 +662,7 @@
       const side = j === 3 ? -1 : 1, labelX = 400 + side * 219;
       g.line(side < 0 ? l : r, y, labelX, y, ivory, 2);
       g.rect(labelX - 55, y - 16, 110, 32, navy);
-      g.text(labelX, y + 6, Math.round(320 / z) + " birim", 17, ivory, "center");
+      g.text(labelX, y + 7, Math.round(320 / z) + " birim", 20, ivory, "center");
     }
   }
 
@@ -812,15 +844,29 @@
             py = y + 0.33 * h,
             qx = x + (0.28 + 0.44 * d) * w,
             qy = y + 0.55 * h;
-          g.circle(px, py, 28, sea);
-          g.rect(qx - 28, qy - 28, 56, 56, rust);
-          g.line(px, py, qx, qy, navy, 2);
-          cross(g, (2 * px + 3 * qx) / 5, (2 * py + 3 * qy) / 5, 12, navy);
-          if (guide)
+          const mx = (2 * px + 3 * qx) / 5, my = (2 * py + 3 * qy) / 5;
+          if (guide) {
             for (const v of [1 / 3, 2 / 3]) {
               g.line(x + v * w, y, x + v * w, y + h, "#8c8c71", 1);
               g.line(x, y + v * h, x + w, y + v * h, "#8c8c71", 1);
             }
+            ctx.setLineDash([6,6]);
+            g.line(400,y,400,290,"#a06944",2);
+            g.line(mx,my,mx,290,navy,2);
+            ctx.setLineDash([]);
+            g.line(112,290,688,290,navy,2);
+            g.circle(mx,290,7,navy);
+            g.text(mx,318,"%" + ((mx-x)*100/w).toFixed(1).replace(".",","),21,navy,"center");
+          }
+          g.circle(px+4,py+4,29,"#6e402f44");
+          g.rect(qx-25,qy-24,56,56,"#6e402f44");
+          g.circle(px, py, 28, sea);
+          g.rect(qx - 28, qy - 28, 56, 56, rust);
+          g.line(px, py, qx, qy, navy, 3);
+          g.circle(mx,my,14,ivory,navy,2);
+          cross(g,mx,my,9,navy);
+          g.text(px,py-39,"2",24,navy,"center");
+          g.text(qx,qy+53,"3",24,navy,"center");
         }
         if (i === 12) railway(g, t, guide);
         ctx.restore();
@@ -831,7 +877,10 @@
           [714, 325],
         ])
           cross(g, xx, yy, 6, "#81969a");
-        g.text(400, 373, captions[i], 18, "#dac9ab", "center");
+        if (i === 10 || i === 12) {
+          g.rect(112,342,576,48,navy);
+          g.text(400,374,i === 10 && guide ? "Artının sol kenara uzaklığı" : captions[i],23,ivory,"center");
+        } else g.text(400, 373, captions[i], 18, "#dac9ab", "center");
       },
     };
   });

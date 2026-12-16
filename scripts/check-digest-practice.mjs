@@ -118,6 +118,27 @@ try {
       await worked.getByRole("button", { name: "Çözümü başa al" }).press("Enter");
       assert.ok(await worked.locator(".digest-result").isHidden());
     }
+    // Aynı ders bağlantısında örnek değişebilir. İlk yanıtı yeni soruya taşımamalıyız.
+    const oldQuestion = "Dört dans planının ortalama süresi iki kurguyu ayırır mı?";
+    await page.evaluate(prompt => localStorage.setItem("acelya-deney-tahmini-v1:sinema-dili-ve-kurgu:deney-yeni-ornek", JSON.stringify({
+      title: "Yeni örnek", prompt, first: "Sanırım evet.", answer: "İki dizinin ortalaması eşit.",
+      observation: "", explanation: "Planların sırası değişiyor."
+    })), oldQuestion);
+    await page.goto(href("sinema-dili-ve-kurgu.html#deney-yeni-ornek"));
+    assert.equal(await exampleInput.inputValue(), "");
+    assert.ok(await example.getByText("Önceki soruyu ve yanıtımı defterde aç").isVisible());
+    const before = "İki kamerada elin yüksekliğini karşılaştırırım.";
+    const after = "Yakın planda elin göz hizasını geçtiği anı seçerim.";
+    for (const text of [before, after]) {
+      await exampleInput.fill(text);
+      await saveExample.click();
+    }
+    await example.getByRole("link", { name: "Defterimde aç" }).click();
+    const history = page.locator("#sinema-dili-ve-kurgu-deney-yeni-ornek[open]");
+    for (const text of [oldQuestion, "Sanırım evet.", "İki dizinin ortalaması eşit.", "Planların sırası değişiyor.", before, after])
+      await history.getByText(text, {exact: true}).waitFor();
+    await history.getByRole("link", {name:"Örneğe dön"}).click();
+    assert.equal(await exampleInput.inputValue(), after);
     await page.goto(href("snake.html#deney-yeni-ornek"));
     await exampleInput.fill("AB");
     await exampleInput.press("End");

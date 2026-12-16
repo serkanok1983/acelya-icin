@@ -315,7 +315,12 @@ if (process.argv.includes("--browser")) {
       await page.check("#pdAlive"); await settle(); await has("pdTrE", "yaşadıkça"); await has("pdDeathOut", "yaşıyor"); await noNaN("hi");
       await pressR(); await has("pdTrE", "2019"); ok((await page.locator("#pdWork").inputValue()) === "lumiere", "R sıfırlar (5)");
       ok((await page.locator('#panel-hi a[href^="https://archive.org/details/"]').count()) === 4, "dört arşiv bağlantısı");
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator(".digest").scrollIntoViewIfNeeded(); ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür"); ok((await page.locator(".digest").textContent()).includes("Sinema Dili ve Kurgu"), "defter bu sayfanın defteri");
+      const theory = page.locator(".reading-theory #kesif-defteri-baslik");
+      await theory.waitFor({ timeout: 15000 });
+      await theory.scrollIntoViewIfNeeded();
+      ok((await theory.textContent()).includes("Sinema Dili ve Kurgu"), "anlatım bu derse ait");
+      for (const id of ["kesme-seridi", "deney-yeni-ornek", "digestDoneBtn"])
+        ok(await page.locator(".reading-lesson #" + id).isVisible(), id + " görünür");
       for (const t of ["fr", "cm", "ct", "ed", "hi"]) { await page.click("#tab-" + t); await settle(); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px ${t}: yatay taşma yok`); }
       ok(!(await page.locator("main").textContent()).includes("NaN"), "NaN yok");
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));

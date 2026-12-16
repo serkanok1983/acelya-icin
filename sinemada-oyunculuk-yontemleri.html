@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sinemada Oyunculuk Yöntemleri</title>
-  <meta name="description" content="“Ben beklerim.” İki provada aynı sözü, zarfı ve kapı eşiğini izle. Bir oyuncunun yaptığını, amacını ve rolü nasıl hazırladığını ayrı ayrı tartış.">
+  <meta name="description" content="Bir replik, bir zarf, iki prova. Oyuncunun el hareketini değiştir, sonra yakın çekimi kare kare ilerlet. Sence oyuncu ne istiyor?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
@@ -16,15 +16,84 @@
   <main class="app-content lesson cinema-lesson">
     <header class="lesson-intro">
       <h1>Sinemada Oyunculuk Yöntemleri</h1>
-      <p>Görevli kapıda duruyor. Elinde bir zarfla yaklaşıp “Ben beklerim.” diyorsun. Zarfı ona doğru uzatınca ve geri çekince aynı sözü mü vermiş oluyorsun?</p>
+      <p>Bir replik, bir zarf, iki prova. Oyuncunun el hareketini değiştir, sonra yakın çekimi kare kare ilerlet. Sence oyuncu ne istiyor?</p>
     </header>
+    <section class="field-study" id="iki-cekim" data-after-concepts aria-labelledby="cekim-baslik">
+      <h3 id="cekim-baslik">İki çekimden bir jest çıkar mı?</h3>
+      <p>Oyuncu “Ben beklerim” derken zarfı kendine çekiyor. Solda genel planın sonu, sağda yakın planın başı var. Yakın planı kare kare ilerlet. Mührü izle. Kesmeden sonra aynı hareket sürüyor mu?</p>
+      <svg viewBox="0 0 360 206" aria-hidden="true">
+        <defs>
+          <linearGradient id="zarf-kapi" x2=".6" y2="1">
+            <stop stop-color="#fed38e"/><stop offset="1" stop-color="#b86d54"/>
+          </linearGradient>
+          <g id="zarf-nesne">
+            <path d="M-26 -14H26V15H-26Z" fill="#f4d7a0" stroke="#754945"/>
+            <path d="M-26 -14L0 4L26 -14Z" fill="#fff2c8" stroke="#9e6547"/>
+            <circle r="5" fill="#a22d3d"/>
+            <path d="M-28 9Q-26 1 -13 5Q-8 12 -24 17Z" fill="#ecad78"/>
+          </g>
+          <clipPath id="cekim-sinir"><rect x="188" y="35" width="165" height="128" rx="4"/></clipPath>
+        </defs>
+        <text x="90" y="23">Genel plan</text>
+        <text x="270" y="23">Yakın plan</text>
+        <rect x="7" y="35" width="165" height="128" rx="4" fill="#39576a"/>
+        <path d="M129 163V49H172V163" fill="url(#zarf-kapi)" stroke="#744945" stroke-width="5"/>
+        <path d="M24 163L27 99Q45 81 67 98L73 163Z" fill="#268882"/>
+        <circle cx="49" cy="73" r="20" fill="#ecad78"/>
+        <path d="M30 90Q12 57 40 50Q64 43 70 66L55 62L43 79Z" fill="#242639"/>
+        <circle cx="60" cy="71" r="2" fill="#263142"/>
+        <path d="M49 106L65 143L90 135" fill="none" stroke="#49b4aa" stroke-width="14" stroke-linecap="round"/>
+        <use href="#zarf-nesne" x="104" y="126"/>
+        <path d="M144 98H95L104 91M95 98L104 105" stroke="#ffe194" stroke-width="3" fill="none"/>
+        <g clip-path="url(#cekim-sinir)">
+          <rect x="188" y="35" width="165" height="128" fill="#39576a"/>
+          <path d="M337 163V35H353V163" fill="url(#zarf-kapi)"/>
+          <path d="M188 35H216L228 163H188Z" fill="#268882"/>
+          <path id="zarf-kol" stroke="#49b4aa" stroke-width="21" stroke-linecap="round"/>
+          <g id="zarf-yakin"><use href="#zarf-nesne" transform="scale(1.45)"/></g>
+          <path d="M269 44V158" stroke="#fff0c6" stroke-dasharray="4 5" stroke-width="2"/>
+          <path id="zarf-yon" stroke="#ffe194" stroke-width="3" fill="none"/>
+        </g>
+        <text x="90" y="190" fill="#91e9d8">Geri çekiyor</text>
+        <text x="270" y="190" fill="#ffe194" id="zarf-hareket"></text>
+      </svg>
+      <label for="zarf-kare">Yakın plan · <span id="zarf-sayi"></span></label>
+      <input type="range" id="zarf-kare" min="1" max="5" step="1" value="1">
+      <label><input type="checkbox" id="zarf-prova">Diğer provanın yakın planını kullan</label>
+      <output id="zarf-yorum" for="zarf-kare zarf-prova" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function match() {
+          const slider = get("zarf-kare"), frame = Number(slider.value);
+          const outward = get("zarf-prova").checked;
+          const x = 269 + (frame - 1) * (outward ? 9 : -9);
+          const label = frame + ". kare";
+          get("zarf-sayi").textContent = label + " / 5";
+          slider.setAttribute("aria-valuetext", label);
+          get("zarf-yakin").setAttribute("transform", "translate(" + x + " 109)");
+          get("zarf-kol").setAttribute("d", "M192 146L" + (x - 31) + " 128");
+          get("zarf-yon").setAttribute("d", frame === 1 ? "M269 60" :
+            "M269 60H" + x + "l" + (outward ? -6 : 6) + " -6m0 12L" + x + " 60");
+          get("zarf-hareket").textContent = frame === 1 ? "İlk konum" : outward ? "Uzatıyor" : "Geri çekiyor";
+          get("zarf-yorum").textContent = frame === 1
+            ? "Mühür kesikli çizginin üzerinde. Tek kareden elin hangi yöne gideceğini çıkarabilir misin?"
+            : outward
+            ? "Mühür çizginin sağında. Oyuncu önce geri çektiği zarfı şimdi uzatıyor. Kararını değiştirdiğini düşündüysen bu dönüşü hangi bakışla desteklerdin?"
+            : "Mühür çizginin solunda. Her iki çekimde de el gövdeye yaklaşıyor. Geri çekilme tek bir hareket gibi okunabilir. Oyuncu zarfı neden geri çekmiş olabilir?";
+        }
+        get("iki-cekim").addEventListener("input", match);
+        match();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Atölye</a>
+      <a href="#atolye">Beş prova notu</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
     <section id="atolye" class="lesson-lab" aria-labelledby="atolye-title">
-      <h2 id="atolye-title">Bir replik, farklı eylemler</h2>
+      <h2 id="atolye-title">Tek replikle beş prova</h2>
       <p>Animasyonda zarfın kaybolduğu ânı bul. Sonra “Oyunculuk veya kamera tercihi” menüsünde iki prova seç. Hangisinde gördüğün el hareketini, hangisinde oyuncunun hazırlığını anlatıyorsun? En son “Kamera ölçeği ve çekim tekrarı” ile bu ayrımın yakın planda nasıl değiştiğini dene.</p>
       <div class="lesson-workbench cinema-workbench">
         <form class="lesson-controls">
@@ -67,13 +136,13 @@
       <h3>Seyirciye gösterme ve kameraya çalışma</h3>
       <p>Brecht oyuncu ve seyirci ilişkisinde toplumsal tutumun gösterilmesini önemser. Kamera ise bakışın yönünü, jestin büyüklüğünü ve oyun sürekliliğini farklı çekim ölçeklerine taşır. Bir filmde duygulanım, düşünme ve biçimsel mesafe bir arada bulunabilir.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Oyuncunun hangi hazırlık tekniğini kullandığını tek plandan kesinleştirebilir misin?</summary><p>Görünen el hareketi ayrı, ona hazırlık sürecinde kullanılan yöntem ayrı bir kanıttır.</p></details>
+      <details class="lesson-question"><summary>Oyuncunun hangi hazırlık tekniğini kullandığını tek plandan kesinleştirebilir misin?</summary><p>Elin hareketini filmde gösterebilirsin. Hazırlık sürecini öğrenmek için oyuncunun anlatısına veya prova kaydına başvur.</p></details>
       <details class="lesson-question"><summary>Brecht’te toplumsal jesti hangi örnek açar?</summary><p>Rozetle sıranın bağı davranışı belirli bir toplumsal ilişki içinde gösterir.</p></details>
       <details class="lesson-question"><summary>Farklı ölçekten çekilmiş parçaları birleştirirken ne karşılaştırılır?</summary><p>Kamera yeri değişse de seyircinin okuduğu hareketin tutarlı kalması için eylem ve konum izlenebilir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="senaryo-ve-dramaturji.html">Repliğin altında oynanabilir eylem kuran senaryo örneklerini aç.</a></li>
@@ -81,6 +150,8 @@
         <li><a href="sinemada-mizansen.html">Aynı eylemi iki kadraj ve oyuncu konumuyla karşılaştır.</a></li>
         <li><a href="film-cozumleme-atolyesi.html">Film Çözümleme Atölyesi</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.routledge.com/An-Actors-Work/Eyre-Stanislavski/p/book/9781138688384">Konstantin Stanislavski, An Actor’s Work</a> · Verili koşullar ve oyuncunun çalışması üzerine birincil metin.</li>

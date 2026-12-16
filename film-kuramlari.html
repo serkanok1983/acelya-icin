@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Film Kuramları</title>
-  <meta name="description" content="Eisenstein, Arnheim, Bazin, Kracauer, auteur kuramı, Metz, Mulvey ve Bordwell ile aynı sahneye farklı açıklamalar getir.">
+  <meta name="description" content="Görevli kapıya bakıyor. Ardından bir saat ya da boş bir sandalye geliyor. Aynı bakışı sekiz kuramla incele, kuşbakışı çizimle yorumunu sına.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
@@ -16,10 +16,82 @@
   <main class="app-content lesson cinema-lesson">
     <header class="lesson-intro">
       <h1>Film Kuramları</h1>
-      <p>Eisenstein, Arnheim, Bazin, Kracauer, auteur kuramı, Metz, Mulvey ve Bordwell ile aynı sahneye farklı açıklamalar getir.</p>
+      <p>Görevli kapıya bakıyor. Ardından bir saat ya da boş bir sandalye geliyor. Aynı bakışı sekiz kuramla incele, kuşbakışı çizimle yorumunu sına.</p>
     </header>
+    <section class="field-study" id="gorus-hatti" data-after-concepts aria-labelledby="gorus-baslik">
+      <h3 id="gorus-baslik">Görevli saati görebilir mi?</h3>
+      <p>Önce görevliyi, sonra saati görüyorsun. İki görüntüyü zihninde nasıl bağladın? Şimdi odanın kuşbakışı çizimini aç. Duvarı eklediğinde tahminin değişiyor mu?</p>
+      <svg viewBox="0 0 340 249" aria-hidden="true">
+        <defs>
+          <linearGradient id="gorus-fon">
+            <stop stop-color="#344464"/><stop offset="1" stop-color="#c28769"/>
+          </linearGradient>
+          <g id="duvar-saati">
+            <circle r="33" fill="#fff1ca" stroke="#693945" stroke-width="5"/>
+            <path d="M0-30v6M30 0h-6M0 30v-6M-30 0h6" stroke="#9e6146" stroke-width="3"/>
+            <path d="M0-21V0L16-10" fill="none" stroke="#3f3140" stroke-width="3" stroke-linecap="round"/>
+            <circle r="3" fill="#b04642"/>
+          </g>
+        </defs>
+        <rect x="7" y="7" width="150" height="95" rx="5" fill="url(#gorus-fon)"/>
+        <path d="M43 102Q45 74 73 71H83Q110 75 113 102Z" fill="#14555d"/>
+        <path d="M66 73L73 97L98 72" fill="#d8ede2"/>
+        <path d="M78 24Q99 25 100 46L108 55L100 57Q100 73 84 73L68 68L56 44Z" fill="#ffbb8c"/>
+        <path d="M58 61Q46 47 56 29L95 31L96 39L78 42L73 58Q66 51 68 64Z" fill="#58343a"/>
+        <path d="M54 37L47 20Q71 9 108 22L99 33L115 37L84 40Z" fill="#103b4b"/>
+        <path d="M55 33L101 30" stroke="#e6bb62" stroke-width="3"/>
+        <path d="M86 44l10-1" stroke="#452638" stroke-width="2"/>
+        <circle cx="94" cy="48" r="2.2" fill="#322438"/>
+        <path d="M163 55h13m-6-6 6 6-6 6" stroke="#fde6b9" fill="none" stroke-width="2"/>
+        <rect x="183" y="7" width="150" height="95" rx="5" fill="#9c7861"/>
+        <path d="M183 16H333M183 95H333" stroke="#7a5d56" stroke-width="6"/>
+        <use href="#duvar-saati" transform="translate(258 54)"/>
+        <text id="gorus-kapali" x="170" y="174">Saat aynı odada mı?</text>
+        <g id="gorus-oda" display="none">
+          <rect x="10" y="113" width="320" height="126" fill="#223959" stroke="#7891aa" stroke-width="2"/>
+          <path d="M18 145H322M18 204H322M114 119V233M226 119V233" stroke="#334969"/>
+          <path id="gorus-koni" fill="#e7c76b" opacity=".24"/>
+          <path id="gorus-cizgi" stroke="#ffe39a" stroke-width="2" stroke-dasharray="5 4"/>
+          <ellipse cx="60" cy="171" rx="17" ry="27" fill="#388880"/>
+          <circle cx="61" cy="171" r="13" fill="#0d3844" stroke="#f9cd85" stroke-width="2"/>
+          <path d="M71 163L84 171L71 179Z" fill="#f9cd85"/>
+          <text x="60" y="224">Görevli</text>
+          <use href="#duvar-saati" transform="translate(281 171) scale(.67)"/>
+          <text x="281" y="224">Saat</text>
+          <g id="gorus-duvar" display="none">
+            <path d="M166 115h8v90h-8Z" fill="#ff9783"/>
+            <text x="170" y="224" fill="#ffb09b">Duvar</text>
+          </g>
+        </g>
+      </svg>
+      <label><input type="checkbox" id="gorus-ac"> Odayı yukarıdan göster</label>
+      <label><input type="checkbox" id="gorus-bol" disabled> Araya tavana kadar uzanan bir duvar koy</label>
+      <output id="gorus-yorum" for="gorus-ac gorus-bol" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function sight() {
+          const show = get("gorus-ac").checked;
+          const wall = get("gorus-bol").checked;
+          get("gorus-bol").disabled = !show;
+          get("gorus-oda").setAttribute("display", show ? "inline" : "none");
+          get("gorus-kapali").setAttribute("display", show ? "none" : "inline");
+          get("gorus-duvar").setAttribute("display", wall ? "inline" : "none");
+          get("gorus-koni").setAttribute("d", wall ? "M81 171L166 158V184Z" : "M81 171L303 137V205Z");
+          get("gorus-cizgi").setAttribute("d", wall ? "M81 171H166" : "M81 171H257");
+          get("gorus-yorum").textContent = !show
+            ? "İki yakın plan var. Saatle görevlinin birbirine göre nerede olduğunu henüz görmedik."
+            : wall
+              ? "Duvar görüşü kesiyor. Görevli bu konumdan saati göremez. Peki aynı iki yakın plan bize yine de zamanın geçtiğini düşündürebilir mi?"
+              : "Görevliyle saat arasında engel yok. Görevli saati görebilir. Bakışını gerçekten saate yönelttiğini sınamak için hangi hareketini izlerdin?";
+        }
+        get("gorus-hatti").addEventListener("change", sight);
+        sight();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Atölye</a>
+      <a href="#atolye">Sekiz kuramsal okuma</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
@@ -71,19 +143,21 @@
       <h3>Çıkarım ve karşı örnek</h3>
       <p>Bordwell’in bilişsel anlatı incelemesinde seyirci eksik ipuçlarıyla olay dünyasını kurar ve hipotezlerini yeniler. Bir kuram seçtiğinde önce hangi soruya cevap aradığını, ardından verinin neyi desteklediğini yaz. Aynı ayrıntıdan başka bir soru çıkaran okuma, ilk yorumu her zaman geçersiz kılmaz.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Karakterden saate kesildiğinde saatin kimin tarafından görüldüğü nasıl değerlendirilebilir?</summary><p>Kesme olası bir bakış bağlantısı verir. Başka bir açı veya eylem bu bağlantıyı doğrulayabilir veya değiştirebilir.</p></details>
-      <details class="lesson-question"><summary>Auteur yorumu için hangi veri en doğrudan ek destek sağlar?</summary><p>Yönetmenin filmleri boyunca izlenebilen kararlar yapım koşullarıyla birlikte değerlendirilir.</p></details>
-      <details class="lesson-question"><summary>Bazin’le ilişkilendirilen soru en çok hangi koşulda açılır?</summary><p>Görüntüde bir arada bulunan eylemler seyirciye mekânsal ilişkiyi değerlendirme alanı açabilir.</p></details>
+      <details class="lesson-question"><summary>Bir saati karakterin gözünden gördüğünü nasıl sınarsın?</summary><p>Kesme olası bir bakış bağlantısı verir. Başka bir açı veya eylem bu bağlantıyı doğrulayabilir veya değiştirebilir.</p></details>
+      <details class="lesson-question"><summary>Yönetmene özgü bir tercih ararken başka hangi filmlere bakarsın?</summary><p>Yönetmenin filmleri boyunca izlenebilen kararlar yapım koşullarıyla birlikte değerlendirilir.</p></details>
+      <details class="lesson-question"><summary>Bazin’in mekânsal süreklilik düşüncesini peronda nasıl sınarsın?</summary><p>Görüntüde bir arada bulunan eylemler seyirciye mekânsal ilişkiyi değerlendirme alanı açabilir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="film-cozumleme-atolyesi.html">Arşiv filmlerinde planları ve yoruma dayanak olan ayrıntıları bul.</a></li>
         <li><a href="edebiyat-elestirisi-bicim-ve-gosterge.html">Filmdeki gösterge ve biçim sorunlarını metin çözümlemesiyle karşılaştır.</a></li>
         <li><a href="sinema-akimlari.html">Benzer görünen kararların değişik yapım bağlamlarını incele.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.ucpress.edu/books/what-is-cinema-volume-i/paper">André Bazin, What Is Cinema? Volume I</a> · Görüntünün gerçeklikle ilişkisi, alan derinliği ve sinema dili üzerine yazılar.</li>

@@ -1,4 +1,5 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mimarlık Tarihi ve Yapı: Kemer, Kubbe, İtki Çizgisi ve Oran</title><meta name="description" content="Bir zinciri ters çevirerek kemerin yük yolunu araştır. Ardından kubbe kesitleri ve bir tapınak cephesi üzerinden ölçünün hangi iddiayı desteklediğini sına."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mimarlık Tarihi ve Yapı: Kemer, Kubbe, İtki Çizgisi ve Oran</title><meta name="description" content="Bir zinciri ters çevir, ardından taş köprünün kemerini alçalt. Yükün iki ayağa nasıl aktarıldığını izle. Kubbede hangi kuvveti tek kesitte göremezsin?"><link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css"><script src="shared/app.js"></script><style>
 .mt-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.mt-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.mt-intro h2{font-size:.95rem;margin:0 0 6px}.mt-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .mt-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.mt-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.mt-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .mt-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:18px;align-items:start}.mt-grid>div,.mt-grid>aside{min-width:0}
@@ -41,9 +42,97 @@ body.app-page .mt-table tbody th{background:var(--bg-card)!important;color:var(-
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-resim.js"></script>
 </head>
-<body class="app-page" data-page="mimarlik-tarihi-ve-yapi"><main class="app-content"><h1>Mimarlık Tarihi ve Yapı</h1><p class="hint">Bir taş kemerin tepesinden aşağı doğru düşen bir çizgi hayal et. Taşlar ortada asılı dururken yük iki yandaki ayaklara nasıl ulaşıyor?</p>
+<body class="app-page" data-page="mimarlik-tarihi-ve-yapi"><main class="app-content"><h1>Mimarlık Tarihi ve Yapı</h1>
+<div class="lesson-intro"><p>Bir zinciri ters çevir, ardından taş köprünün kemerini alçalt. Yükün iki ayağa nasıl aktarıldığını izle. Kubbede hangi kuvveti tek kesitte göremezsin?</p></div>
 
-<section class="mt-intro" aria-label="Alanın temel soruları"><article><h2>Bir eğri, iki malzeme</h2><p>“İnce zincir eğrisi” örneğini aç. Görünüm menüsünden asılı zincire geç. Kemerin tepesi ile zincirin en alt noktası arasında nasıl bir ilişki var? Bir de tekil yükü yana kaydırıp dene.</p></article><article><h2>Bir kubbe, iki kaynak</h2><p>“Büyük kubbelerin zamanı” bölümünde Ayasofya’yı bul. Bir kaynaktaki çap ile başka bir kaynaktaki yüksekliği karşılaştırmadan önce ölçümün nereden nereye yapıldığını ve yapının hangi dönemine ait olduğunu belirle.</p></article><article><h2>Komşu sayfalar</h2><p>Kiriş, mesnet ve denge hesabı <a href="statik.html">statik</a>, gerilme ve burkulma <a href="mukavemet.html">mukavemet</a>, modern çelik <a href="celik-yapilar.html">çelik yapılar</a> sayfasındadır. Perspektif ve İslam geometrik desenleri <a href="perspektif-ve-simetri.html">perspektif ve simetri</a>, φ'nin kendisi <a href="altin-oran.html">altın oran</a> sayfasında.</p></article></section>
+<div data-reading-next><section class="mt-intro" aria-label="Alanın temel soruları"><article><h2>İki malzemeyi karşılaştır</h2><p>“İnce zincir eğrisi” örneğini aç. Görünüm menüsünden asılı zincire geç. Kemerin tepesi ile zincirin en alt noktası arasında nasıl bir ilişki var? Bir de tekil yükü yana kaydırıp dene.</p></article><article><h2>İki kaynağı karşılaştır</h2><p>“Büyük kubbelerin zamanı” bölümünde Ayasofya’yı bul. Bir kaynaktaki çap ile başka bir kaynaktaki yüksekliği karşılaştırmadan önce ölçümün nereden nereye yapıldığını ve yapının hangi dönemine ait olduğunu belirle.</p></article><article><h2>İlgili konular</h2><p>Kiriş, mesnet ve denge hesabı <a href="statik.html">statik</a>, gerilme ve burkulma <a href="mukavemet.html">mukavemet</a>, modern çelik <a href="celik-yapilar.html">çelik yapılar</a> sayfasındadır. Perspektif ve İslam geometrik desenleri <a href="perspektif-ve-simetri.html">perspektif ve simetri</a>, φ'nin kendisi <a href="altin-oran.html">altın oran</a> sayfasında.</p></article></section></div>
+
+<section class="field-study" id="koprunun-itkisi" data-after-concepts aria-labelledby="kopru-baslik">
+  <h3 id="kopru-baslik">Kemer alçalırsa ne değişir?</h3>
+  <p>İki ayağın arası 12 metre. Kemerin tepesini indirirken sarı okları izle. Her ayağa düşen düşey yükü gösteren mavi okların boyu da değişti mi?</p>
+  <svg viewBox="0 0 360 230" aria-hidden="true">
+    <defs>
+      <linearGradient id="kopru-gok" x2="0" y2="1">
+        <stop stop-color="#182944"/><stop offset="1" stop-color="#cf926c"/>
+      </linearGradient>
+      <linearGradient id="kopru-su" x2="0" y2="1">
+        <stop stop-color="#2d6472"/><stop offset="1" stop-color="#112436"/>
+      </linearGradient>
+      <pattern id="kopru-tas" width="32" height="20" patternUnits="userSpaceOnUse">
+        <rect width="32" height="20" fill="#956043"/>
+        <path d="M0 0H32M0 10H32M8 0V10M24 10V20" stroke="#684d46" stroke-width="1.5"/>
+      </pattern>
+      <path id="kopru-ok" d="M-3 -2L0 2 3 -2" fill="none" stroke="#ffe3b6" stroke-width="2"/>
+    </defs>
+    <path d="M0 0H360V158H0Z" fill="url(#kopru-gok)"/>
+    <path d="M0 106L129 134 172 127 195 130 250 95 360 114V170H0Z" fill="#3e4055"/>
+    <rect y="158" width="360" height="72" fill="url(#kopru-su)"/>
+    <path d="M105 168h30m65-3h21m-72 7h34m33 8h25m-95 13h15m25-5h21m-66 11h33" fill="none" stroke="#6b9197" stroke-width="2"/>
+    <path id="kopru-duvar" fill="url(#kopru-tas)"/>
+    <path d="M0 70H360" stroke="#ebc796" stroke-width="6"/>
+    <path id="kopru-kemer" fill="none" stroke="#f3d7ac" stroke-width="14"/>
+    <path id="kopru-eksen" fill="none" stroke="#925633" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="180" y="23" id="kopru-yuk"></text>
+    <g id="kopru-oklar" stroke="#ffe3b6" stroke-width="2"></g>
+    <path d="M84 146H276" stroke="#fff2ce" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path id="kopru-yukselme" stroke="#fff2ce" stroke-width="2"/>
+    <path d="M102 152H258" stroke="#0c172d" stroke-width="21" opacity=".88"/>
+    <text x="180" y="157">Açıklık 12 m</text>
+    <g stroke="#142034" stroke-width="2" stroke-linejoin="round">
+      <path id="kopru-yatay" fill="#ffcf62"/>
+      <path id="kopru-dusey" fill="#77edf6"/>
+    </g>
+    <circle cx="84" cy="146" r="4" fill="#fff"/><circle cx="276" cy="146" r="4" fill="#fff"/>
+    <text x="90" y="218" id="kopru-itki" fill="#ffcf62"></text>
+    <text x="270" y="218" id="kopru-pay" fill="#77edf6"></text>
+  </svg>
+  <label for="kopru-tepe">Kemerin yüksekliği <strong id="kopru-metre"></strong></label>
+  <input id="kopru-tepe" type="range" min="2" max="4" value="4" step="0.5">
+  <label><input type="checkbox" id="kopru-cift"> Her metreye düşen yükü ikiye katla</label>
+  <output id="kopru-sonuc" for="kopru-tepe kopru-cift" aria-live="polite"></output>
+  <p>Bu çizimde yalnızca yolun yatayda eşit dağılan yükü var. Aşağıda taşların kendi ağırlığını da hesaba katan kemerlerle karşılaşacaksın.</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+  const setPath = (id,d) => get(id).setAttribute("d",d);
+  function update() {
+    const f = Number(get("kopru-tepe").value);
+    const q = get("kopru-cift").checked ? 8 : 4;
+    const outward = q * 12 * 12 / (8 * f), down = q * 12 / 2;
+    // 16 çizim birimi 1 metreyi, 1 çizim birimi 1 kN kuvveti gösterir.
+    const arch = "M84 146Q180 " + (146 - 32*f) + " 276 146";
+    setPath("kopru-kemer", arch);
+    setPath("kopru-eksen", arch);
+    setPath("kopru-duvar", arch + "V190H360V70H0V190H84Z");
+    setPath("kopru-yukselme", "M180 146v-" + 16*f);
+    let horizontal = "", vertical = "";
+    for (const sign of [-1,1]) {
+      const start = "M" + (180 + sign*96) + " 146";
+      horizontal += start + "v-4h" + (outward-10)*sign + "v-5l" + 10*sign + " 9 " + (-10*sign) + " 9v-5H" + (180+sign*96) + "Z";
+      vertical += start + "h4v" + (down-10) + "h5l-9 10 -9 -10h5V146Z";
+    }
+    setPath("kopru-yatay", horizontal);
+    setPath("kopru-dusey", vertical);
+    get("kopru-oklar").innerHTML = Array.from({length: 9}, (_,i) =>
+      '<g transform="translate(' + (84+i*24) + ' 60)"><path d="M0 0V-' + (q*3) + '"/><use href="#kopru-ok"/></g>'
+    ).join("");
+    get("kopru-metre").textContent = fmt(f) + " m";
+    get("kopru-tepe").setAttribute("aria-valuetext", fmt(f) + " metre");
+    get("kopru-yuk").textContent = "Yol yükü  ·  " + q + " kN/m";
+    get("kopru-itki").textContent = "Yatay " + fmt(outward) + " kN";
+    get("kopru-pay").textContent = "Düşey " + down + " kN";
+    const change = f === 4 ? "Tepeyi yarı yüksekliğe indirirsen sarı okların boyu ne olur?"
+      : f === 2 ? "Aynı yük altında 4 metrelik kemere göre yatay itki iki katına çıktı."
+      : "Kemer alçaldıkça yatay itki büyüyor. Yük aynıysa düşey pay korunuyor.";
+    get("kopru-sonuc").textContent = "Toplam " + (12*q) + " kN yük iki ayağa eşit dağılıyor. Her ayakta aşağı doğru " + down +
+      " kN, dışa doğru " + fmt(outward) + " kN var. " + change;
+  }
+  get("koprunun-itkisi").addEventListener("input", update);
+  update();
+})();
+</script>
 
 <div class="mt-tabs" role="tablist" aria-label="Mimarlık tarihi ve yapı bölümleri"><button type="button" class="app-btn-ghost" id="tab-kemer" role="tab" aria-controls="panel-kemer" aria-selected="true" tabindex="0">01 · Kemer ve itki çizgisi</button><button type="button" class="app-btn-ghost" id="tab-kubbe" role="tab" aria-controls="panel-kubbe" aria-selected="false" tabindex="-1">02 · Tonoz ve kubbe</button><button type="button" class="app-btn-ghost" id="tab-zaman" role="tab" aria-controls="panel-zaman" aria-selected="false" tabindex="-1">03 · Büyük kubbelerin zamanı</button><button type="button" class="app-btn-ghost" id="tab-oran" role="tab" aria-controls="panel-oran" aria-selected="false" tabindex="-1">04 · Oran sistemleri</button><button type="button" class="app-btn-ghost" id="tab-okuma" role="tab" aria-controls="panel-okuma" aria-selected="false" tabindex="-1">05 · Bir yapıyı okumak</button></div>
 
@@ -209,7 +298,7 @@ body.app-page .mt-table tbody th{background:var(--bg-card)!important;color:var(-
 </div>
 <p class="mt-status" id="okStatus" aria-live="polite"></p>
 
-<section class="mt-sec"><h2>Hangi çizimde okunur?</h2><div class="mt-cards" id="okQuiz"></div><p class="mt-note" id="okScore" style="margin-top:10px" aria-live="polite"></p></section>
+<section class="mt-sec"><h2>Soruyu hangi çizim yanıtlıyor?</h2><div class="mt-cards" id="okQuiz"></div><p class="mt-note" id="okScore" style="margin-top:10px" aria-live="polite"></p></section>
 
 <section class="mt-sec"><h2>Dönem adları: tarihçinin kategorileri</h2>
 <div class="mt-grid"><div><div class="mt-svgbox"><svg id="pdSvg" viewBox="0 0 640 150" role="img" aria-label="Gotik alt dönemlerinin tipik tarihleri ve seçilen yıl"></svg></div><p class="mt-status" id="pdStatus" aria-live="polite"></p></div>
@@ -246,7 +335,7 @@ body.app-page .mt-table tbody th{background:var(--bg-card)!important;color:var(-
   </div>
 </section>
 
-<details class="mt-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
+<details data-reading-sources class="mt-sources"><summary>Tarih, ölçüler ve model varsayımları</summary><ul>
 <li>Vitruvius, <em>The Ten Books on Architecture</em>, çev. M. H. Morgan (1914), <a href="https://www.gutenberg.org/ebooks/20239" rel="noopener">Project Gutenberg #20239</a>: I.3.2; III.1.1–4; III.3.6–7 (eustylos); IV.3.3–8 (Dor modülü, triglif ve metop).</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Pantheon,_Rome" rel="noopener">Pantheon, Rome</a>, <a href="https://en.wikipedia.org/wiki/Hagia_Sophia" rel="noopener">Hagia Sophia</a>, <a href="https://en.wikipedia.org/wiki/Florence_Cathedral" rel="noopener">Florence Cathedral</a>, <a href="https://en.wikipedia.org/wiki/S%C3%BCleymaniye_Mosque" rel="noopener">Süleymaniye Mosque</a>, <a href="https://en.wikipedia.org/wiki/Selimiye_Mosque,_Edirne" rel="noopener">Selimiye Mosque, Edirne</a>, <a href="https://en.wikipedia.org/wiki/%C5%9Eehzade_Mosque" rel="noopener">Şehzade Mosque</a>, <a href="https://en.wikipedia.org/wiki/Catenary" rel="noopener">Catenary</a>, <a href="https://en.wikipedia.org/wiki/Line_of_thrust" rel="noopener">Line of thrust</a>, <a href="https://en.wikipedia.org/wiki/Giovanni_Poleni" rel="noopener">Giovanni Poleni</a>, <a href="https://en.wikipedia.org/wiki/Dome" rel="noopener">Dome</a>, <a href="https://en.wikipedia.org/wiki/Flying_buttress" rel="noopener">Flying buttress</a>, <a href="https://en.wikipedia.org/wiki/Groin_vault" rel="noopener">Groin vault</a>, <a href="https://en.wikipedia.org/wiki/Pendentive" rel="noopener">Pendentive</a>, <a href="https://en.wikipedia.org/wiki/Squinch" rel="noopener">Squinch</a>, <a href="https://en.wikipedia.org/wiki/Gothic_architecture" rel="noopener">Gothic architecture</a>, <a href="https://en.wikipedia.org/wiki/De_architectura" rel="noopener">De architectura</a>, <a href="https://en.wikipedia.org/wiki/Modulor" rel="noopener">Modulor</a>, <a href="https://en.wikipedia.org/wiki/Golden_ratio" rel="noopener">Golden ratio</a>.</li>
 <li>N. Makris ve H. Alexakis (2013), "The effect of stereotomy on the shape of the thrust-line and the minimum thickness of semicircular masonry arches", <em>Archive of Applied Mechanics</em> 83(10), 1511–1533: <a href="https://research.aston.ac.uk/en/publications/the-effect-of-stereotomy-on-the-shape-of-the-thrust-line-and-the-" rel="noopener">öz</a> (radyal derzle t/R = 0,1075, düşey derzle 0,1095).</li>
@@ -736,7 +825,20 @@ $('okumaReset').onclick=resetOkuma;
 /* ortak */
 function reset(k){({kemer:resetKemer,kubbe:resetKubbe,zaman:resetZaman,oran:resetOran,okuma:resetOkuma})[k]();}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
-new ResizeObserver(()=>redraw()).observe(document.querySelector('main'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// Dersin akışı açılıp kapanırken yalnızca boyutu değişen tuvali yeniden çiz.
+// Gözlemci çalışırken tuvalin piksel boyutlarını yazma.
+let drawFrame = null;
+function scheduleRedraw() {
+  if (drawFrame !== null) return;
+  drawFrame = requestAnimationFrame(() => {
+    drawFrame = null;
+    redraw();
+  });
+}
+const canvasObserver = new ResizeObserver(scheduleRedraw);
+canvasObserver.observe(cvA);
+canvasObserver.observe(cvD);
+new MutationObserver(scheduleRedraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 modulor();resetKemer();resetKubbe();resetZaman();resetOran();resetOkuma();
 
 const facadeWorkshop = $('sutun-modulu-atolyesi');

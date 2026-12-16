@@ -1,93 +1,112 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
-  "predict": "İleri giderken işaretli iki traversin görüntüdeki boyu, aralarındaki açıklık ve rayların yöneldiği nokta nasıl değişir?",
+  "predict": "Kamera ileri giderken iki traversin görüntüleri ne kadar genişleyecek? Ufukta rayların yöneldiği noktayı işaretlesen o nokta yer değiştirir mi?",
   "transfer": {
-    "prompt": "Aynı doğrultuda ve eş boyda iki peron tabelasının biri fotoğrafta 90, öteki 60 piksel genişliğinde. İkisi de görüntü düzlemine paralelse derinlikleri hakkında ne söyleyebilirsin?",
-    "answer": "Genişlik derinlikle ters orantılı. 60 piksel görünen tabelanın derinliği diğerinin 90/60 = 1,5 katı. Tabelalardan biri dönükse görünen genişliği yönü de etkiler. Bu durumda oranı tek başına kullanamazsın."
+    "prompt": "Bir koridor fotoğrafında birbirine eş iki pencere levhası 90 ve 60 piksel genişliğinde görünüyor. Levhaların ikisi de görüntü düzlemine paralel. Uzak levhanın derinliği yakındakinin kaç katı? Uzak levha hafifçe dönükse aynı kararı verebilir misin?",
+    "answer": "Derinlik oranı görünen enlerin ters oranıdır. Uzak levha 90 / 60 = 1,5 kat derinde. Levha dönükse iki ucun derinlikleri de farklılaşır. Görünen daralmayı yalnızca uzaklaşmaya bağlayamam. Bir açı ölçüsüne ya da o levhanın da tam karşıdan görüldüğü ikinci bir görüntüye bakarım."
   },
   "slug": "perspektif-ve-simetri",
   "title": "Perspektif ve Simetri: Ressamın Geometrisi",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir tren yolunda eşit aralıkların resimde nasıl daraldığını ölç. Kaçış noktalarıyla bakış yerini bul, döşemede hangi simetrilerin korunduğunu araştır.",
+  "tagline": "Aynı çiniyi avlunun iki ucunda ölç. Göz hizasından ve tepeden bakınca hangi uzunluklar, hangi simetriler korunuyor?",
   "hook": "İstasyonda iki rayın arasına aynı boyda yüzlerce travers döşendi. Çiziminde hepsine eşit yer verirsen yol bir merdivene benziyor. Peki dördüncü traversi nereye çizeceğine üçüncüden bakarak karar verebilir misin?",
-  "bigIdea": "Perspektifte eş uzunluklar farklı derinliklerde farklı görünür. Desenin simetrilerini ararken önce neyi ölçtüğüne karar ver. Zemindeki eş karoları bir adım kaydırabilirsin. Eğik fotoğraflarında aynı kaydırma her sırada işe yaramaz.",
+  "bigIdea": "Bir yüzeyin <strong>planında</strong> eşit adımları cetvelle tekrarlayabilirsin. <strong>Perspektif çizimde</strong> aynı adımın görüntüsü derinliğe bağlıdır. Bu yüzden bir döşemedeki tekrarları incelerken önce karonun gerçek biçimini, sonra resmin hangi açıdan çizildiğini düşün.",
   "story": [
     "Bir peronun kare taşlarından birinin üstüne tebeşirle küçük bir ok çiz. Yanındaki taşa geçip oku aynı yere kopyala. Zemini tam tepeden görsen iki oku eşleştirmek için bir karo yana kayman yeterdi. Şimdi peronun başına dön, uzaklaşan oklara göz hizandan bak. Fotoğrafta bir karo kaç santimetre?",
     "Sorunun tek bir cevabı yok. Yakında bir karo kadar ilerlemekle uzakta bir karo kadar ilerlemek, fotoğrafta iki ayrı uzunluk verir. Yine de kaybolmayan bir ipucu var. Rayların ve aynı doğrultudaki karo kenarlarının izlerini uzatırsan hepsi ufukta aynı noktaya yönelir. Bu noktayı kullanarak yeni sıraları çizmeye başlayabilirsin.",
     "Yerdeki örüntüyü anlamak için bir adım geri git. Taşların tepeden planını çiz ve her oka çeyrek dönüş uygula. Taşlar yeniden üst üste gelebilir ama okların ucu başka yöne bakar. Simetriyi sınarken hangi ayrıntıların aynı kalmasını istediğini belirtmelisin. Desene renk eklendiğinde bu kararın nasıl değiştiğini atölyede deneyebilirsin.",
-    "İslam geometrik desenlerinin nasıl çizildiği ise hâlâ tartışılır, çünkü ustaların yöntemine dair yazılı belge çok azdır. Ernest Hanbury Hankin, asıl olarak 1925 tarihli <em>The Drawing of Geometric Patterns in Saracenic Art</em>'ta, desenlerin \"birbirine değen çokgenlerden\" oluşan yardımcı çizgilerle kurulduğunu öne sürdü. Fizikçiler Peter J. Lu ve Paul J. Steinhardt 2007'de <em>Science</em>'ta başka bir yol önerdi: kenarları eşit beş <strong>girih karosu</strong>; İsfahan'daki Derb-i İmam türbesinin (1453) deseninin Penrose döşemesine çok yakın bir yarı periyodik düzen taşıdığını savundular. Aylar sonra Emil Makovicky'nin, desenin aslında periyodik olduğunu savunan teknik yorumu ve yazarların yanıtı yayımlandı. Carol Bier'e (2011) göre Lu ve Steinhardt, Makovicky'nin 1992'de Meraga'daki Gümbed-i Kabud için yaptığı yarı periyodiklik çözümlemesine ve Jay Bonner'ın 2003'teki \"alt ızgara\" çalışmasına atıf yapmış ama önceliklerini teslim etmemişti. Ustaların bu düzenin matematiksel anlamını bilip bilmediği açık bir sorudur. Benzer bir tartışma Elhamra için sürer. Edith Müller 1944'teki tezinde 12 grup belgeledi; José María Montesinos 1987'de fotoğraflarla 17'sinin de bulunduğunu savundu; Branko Grünbaum ise 2006'da 13 sayıp asıl sorunun ölçüt olduğunu vurguladı: renkler sayılacak mı, tek bir karo ya da yıpranmış bir parça örnek sayılır mı? Sayfa bir hüküm vermez; ölçütün sonucu nasıl değiştirdiğini gösterir."
+    "Bir desenin simetrilerini sayarken yöntemini de yaz. Örneğin aynı yıldız, bir karoda mavi, yanındakinde kiremit rengi olsun. Biçimleri eşlemek isteyen kişi bir karo kayar. Rengi de korumak isteyen iki karo kayar. Elhamra’daki desenlere ilişkin farklı sayımları incelerken başka sorular da sorabilirsin. Yıpranmış bir köşeyi nasıl tamamladın? Kesişen şeritlerden hangisinin üstte olduğunu hesaba kattın mı?"
   ],
   "core": [
     {
-      "heading": "Bir traversi resme taşı",
-      "body": "Gözünü başlangıç noktası kabul et. Önüne d uzaklıkta saydam bir cam koyduğunu düşün. Traversin iki ucundan gözüne gelen doğrular camı nerede kesiyorsa o noktaları işaretle. İki işaretin arasındaki çizgi traversin resmidir. Benzer üçgenlerden, gerçek eni W olan ve resim düzlemine paralel duran bir traversin resimdeki enini d·W/Z bulursun. Burada Z, bakış doğrultusundaki derinliktir.",
+      "heading": "İki ucu camda işaretle",
+      "body": "Pencereye yaklaş ve dışarıdaki bir tabelanın iki ucunu tek gözle bakarak camda işaretlediğini düşün. Gözünden uçlara giden iki doğru camda bir aralık bırakır. O aralık, tabelanın bu bakış yerinden görünen enidir.",
+      "more": "Görünen en neden yarıya iniyor?",
+      "further": "Tabelayı cama paralel tut. Gözünden cama ve tabelaya uzanan iki benzer üçgen çiz. Camın gözüne uzaklığı d, tabelanın eni W ve bakış doğrultusundaki derinliği Z ise camdaki en d × W / Z olur. Tabelanın derinliği iki katına çıkınca işaretlerin arasındaki uzaklık yarıya iner.",
+      "advancedFormula": true,
       "formula": "x = d·X / Z, &nbsp; y = d·Y / Z",
-      "formulaNote": "Görüntü koordinatlarını camın tam karşındaki noktasından ölç. Derinlik iki katına çıktığında iki ucun yatay koordinatları da yarıya iner."
+      "formulaNote": "Resim düzlemindeki x ve y konumlarını, gözden cama indirilen dikin ayağından ölç. Burası asıl noktadır."
     },
     {
-      "heading": "Rayların izi ve ufuk",
-      "body": "Bir rayı, başlangıcı (X₀, Y₀, Z₀) ve doğrultusu (a, b, c) olan bir doğru gibi düşün. Ray boyunca ilerledikçe resimdeki yatay konum d·(X₀ + ta)/(Z₀ + tc) olur. c sıfırdan farklıysa t büyüdükçe bu değer d·a/c değerine yaklaşır. Başlangıç noktası artık sonucu etkilemez. Paralel raylar aynı kaçış noktasına yönelir. Resim düzlemine paralel traverslerin ise sonlu bir kaçış noktası yoktur.",
+      "heading": "Raylar yaklaşır, traversler neden yaklaşmaz?",
+      "body": "Bakışın tam rayların doğrultusunda olsun. İki rayı kâğıt üzerinde uzatırsan ufukta aynı <strong>kaçış noktasına</strong> yönelirler. Traversler ise cama paralel. Her birinin eni derinlikle değişse de çizimde birbirlerine paralel kalırlar.",
+      "more": "Bir yönü izlerken başlangıç noktasına ne olur?",
+      "further": "Bir rayı, başlangıcı (X₀, Y₀, Z₀) ve doğrultusu (a, b, c) olan bir doğru gibi düşün. Ray boyunca ilerledikçe resimdeki yatay konum d·(X₀ + ta)/(Z₀ + tc) olur. c sıfırdan farklıysa t büyüdükçe bu değer d·a/c değerine yaklaşır. Başlangıç noktası artık sonucu etkilemez. Paralel raylar aynı kaçış noktasına yönelir. Resim düzlemine paralel traverslerin ise sonlu bir kaçış noktası yoktur.",
+      "advancedFormula": true,
       "formula": "K = (d·a / c, d·b / c), &nbsp; c ≠ 0",
       "formulaNote": "Zemine paralel doğrultuların sonlu kaçış noktaları ufuk çizgisi üzerindedir. Yalnızca ileri gitmek, bakışın yönünü değiştirmediğin sürece bu noktaları kaydırmaz."
     },
     {
-      "heading": "Bir kutunun iki kenarından bakış uzaklığına",
-      "body": "Kutunun birbirine dik iki yatay kenarını uzat. Bakış yatayken ve iki kaçış noktası da sonluyken, asıl noktaya göre işaretli yatay konumları x₁ = d·cot φ ve x₂ = −d·tan φ olur. Kutunun dönüş açısı φ değişse de çarpımda tanjantla kotanjant birbirini götürür. Kamerayı yukarı veya aşağı θ kadar eğip yana yatırmazsan iki yatay bileşene de 1/cos θ çarpanı gelir.",
+      "heading": "İkinci sırayı nereye çizersin?",
+      "body": "Öndeki iki karo kenarını çiz ve derinliğe giden doğruları ufukta birleştir. Arka sırayı göz kararıyla yerleştirirsen çizgiler fazla sıkışabilir. Bakışın yatay, ön kenar cama paralelse karelerin köşegenleri de sana ikinci bir kılavuz verir.",
+      "more": "Karo sıralarının yüksekliği nasıl azalır?",
+      "further": "Gözün karo cinsinden h yüksekte ve ilk sıranın d kadar gerisinde olsun. Enine çizgilerin ufka uzaklıkları hd/(d + k) biçiminde azalır. Bir bandın yüksekliği iki ardışık uzaklığın farkıdır. Örneğin d = 4 için ikinci bandın ilkine oranı 4/6, üçüncünün ikinciye oranı 5/7 olur. İki oranı da tek bir küçültme katsayısıyla tutturamazsın.",
+      "advancedFormula": true,
+      "formula": "y<sub>k</sub> = −h·d / (d + k), &nbsp; Δ<sub>k+1</sub> / Δ<sub>k</sub> = (d + k) / (d + k + 2)",
+      "formulaNote": "Ön kenar resim düzlemindeyken ilk bant k = 0 ile başlar. Ön kenar cama paralelse karelerin köşegenleri ufukta asıl noktadan d uzaktaki uzaklık noktalarına yönelir."
+    },
+    {
+      "heading": "Yıldızın rengi korunuyor mu?",
+      "body": "Bir yıldız desenini saydam kâğıda kopyala. Kâğıdı sağa kaydırınca yıldızların bütün uçları örtüşüyor mu? Yana kaydırma bir <strong>öteleme</strong>. Desenin simetrisi sayılması için seçtiğin her ayrıntıyı eşleştirmeli. Renkleri de işin içine katınca gereken adım uzayabilir.",
+      "more": "Tek yıldızın simetrisi bütün döşemeye yayılır mı?",
+      "further": "Tek bir yıldızın beş kolu olabilir. İki bağımsız yönde yinelenen düzlem deseninde ise dönme simetrisi, öteleme kafesini kendisiyle eşlemeli. Bu kafesin temel vektörleriyle yazılan dönme matrisinin izi tam sayı olur. 2cos(360°/n) ancak n = 1, 2, 3, 4 veya 6 için tam sayı çıkar. Beş kollu bir yıldızı tek başına döndürmekle bütün deseni döndürmek bu yüzden farklı sorular."
+    },
+    {
+      "heading": "Bir fotoğraftan bakış yerini bulabilir misin?",
+      "body": "Bir dolabın dik kesişen yatay kenarlarını iki yana uzat. Her doğrultuda bir kaçış noktası bulursan bunların asıl noktaya uzaklıklarından fotoğrafın hangi mesafeden bakılmak üzere kurulduğunu hesaplayabilirsin. Önce kameranın eğimini bilmen gerekir.",
+      "more": "İki kaçış noktasından uzaklık hesabı",
+      "further": [
+        "Kutunun birbirine dik iki yatay kenarını uzat. Bakış yatayken ve iki kaçış noktası da sonluyken, asıl noktaya göre işaretli yatay konumları x₁ = d·cot φ ve x₂ = −d·tan φ olur. Kutunun dönüş açısı φ değişse de çarpımda tanjantla kotanjant birbirini götürür. Kamerayı yukarı veya aşağı θ kadar eğip yana yatırmazsan iki yatay bileşene de 1/cos θ çarpanı gelir.",
+        "Örneğin yatay bakışta sağdaki kaçış noktası +45 cm, soldaki −20 cm konumunda olsun. K1·K2 = −900 cm² olduğundan d = 30 cm. Kutunun yatay dönüşü yaklaşık 33,7° olur. Aynı ölçüleri 20° yukarı bakan bir kamerada alsaydın d = 30 × cos 20° ≈ 28,2 cm bulurdun."
+      ],
+      "advancedFormula": true,
       "formula": "x₁ · x₂ = −d² / cos²θ",
       "formulaNote": "θ sıfırken x₁·x₂ = −d² olur. Bir kenar resim düzlemine paralelse iki sonlu koordinatla ölçüm yapamazsın."
-    },
-    {
-      "heading": "Taş aralıklarını neden sabit oranla küçültemezsin?",
-      "body": "Gözün karo cinsinden h yüksekte ve ilk sıranın d kadar gerisinde olsun. Enine çizgilerin ufka uzaklıkları hd/(d + k) biçiminde azalır. Bir bandın yüksekliği iki ardışık uzaklığın farkıdır. Örneğin d = 4 için ikinci bandın ilkine oranı 4/6, üçüncünün ikinciye oranı 5/7 olur. İki oranı da tek bir küçültme katsayısıyla tutturamazsın.",
-      "formula": "y<sub>k</sub> = −h·d / (d + k), &nbsp; Δ<sub>k+1</sub> / Δ<sub>k</sub> = (d + k) / (d + k + 2)",
-      "formulaNote": "Ön kenar resim düzlemindeyken ilk bant k = 0 ile başlar. Karelerin 45° eğimli köşegenleri ufukta asıl noktadan d uzaktaki uzaklık noktalarına yönelir."
-    },
-    {
-      "heading": "Deseni hangi dönüşler yerinde bırakır?",
-      "body": "İki bağımsız yönde yinelenen düzlem deseninde bir dönme simetrisi, öteleme kafesini kendisiyle eşler. Bu kafesin temel vektörlerini kullanırsan dönme matrisi tam sayılı olur. İzi olan 2cos(360°/n) tam sayı çıkmalıdır. Olası dönme dereceleri 1, 2, 3, 4 ve 6 ile sınırlıdır. Tek bir yıldızın beş kolu olabilir. Bu, sonsuz desenin tamamının da beş katlı dönme simetrisi taşıdığı anlamına gelmez. Dönmeler, ötelemeler, yansımalar ve kaymalı yansımalar birlikte 17 duvar kâğıdı grubu verir. Conway gösteriminde p4g grubunun işareti 4*2 olur. Maliyetleri 3/4 + 1 + 1/4 = 2 eder.",
-      "formula": "Yıldızdan önceki n için (n − 1)/n, sonraki n için (n − 1)/(2n). Yıldız ve çarpı için 1, o için 2.",
-      "formulaNote": "Geçerli bir düzlem duvar kâğıdı grubunda maliyetlerin toplamı 2 olur. Bu koşul, simetri türlerini sınıflandırmanın bir yoludur."
     }
   ],
   "lab": {
-    "intro": "<a href='#bakis-noktasi-atolyesi'>Çemberi hangi noktadan görürsün?</a> Duvara çizilen biçimle ressamın hedefini karşılaştır. Bakış yerini tahmin ettikten sonra önce kutunun kenarlarını, ardından döşemenin köşegenlerini izle. Son iki deneyde bir motifin biçimini ve rengini değiştirerek hangi simetrilerin korunduğunu araştır.",
+    "intro": "Avlunun kenarlarını bir kutunun kenarları gibi uzat. Ardından <a href=\"#bakis-noktasi-atolyesi\">çemberin hangi noktadan düzgün görüneceğini tahmin et</a>. Aynı çizime başka bir yerden bakınca nelerin değiştiğini kaydet.",
     "experiments": [
       {
-        "title": "Kutuyu çevir, çarpım kıpırdamasın",
+        "title": "Kutunun iki kaçış noktası",
         "predict": "Kutuyu 30° konumundan 1° konumuna getirirken bir kaçış noktası uzaklaşıyor. Diğerinin konumu bunu nasıl dengeler?",
         "do": "Kaçış noktaları bölümünde <strong>İki noktalı</strong> seçeneğini aç. <strong>Kutunun yatay dönüşü</strong> değerini önce 1°, sonra 0° yap. <strong>K1 · K2 çarpımı</strong> kartını izle. Ardından <strong>Üç noktalı</strong> seçeneğini dene.",
-        "observe": "1° konumunda K1 yaklaşık 57,29 d uzakta, K2 ise asıl noktanın yaklaşık 0,017 d solunda. Çarpım −d². 0° konumunda çarpım kartı boş kalır. 20° eğimli örnekte çarpım yaklaşık −1,1325 d² olur.",
-        "explain": "0° konumunda bir kenar resim düzlemine paraleldir. Sonlu iki ölçü alamazsın. 20° eğimdeyse yatay konumların ikisi de 1/cos 20° katsayısıyla büyür."
+        "observe": "1° konumunda sağdaki kaçış noktası yaklaşık 57,29 d, soldaki yaklaşık 0,017 d uzakta. İşaretli koordinatların çarpımı −d². 0°’de çarpım kartı boş. 20° eğimli örnekte çarpım yaklaşık −1,1325 d².",
+        "explain": "0° konumunda bir kenar resim düzlemine paraleldir. Sonlu iki ölçü alamazsın. 20° eğimdeyse yatay konumların ikisi de 1/cos 20° katsayısıyla büyür.",
+        "id": "deney-kutuyu-cevir-carpim-kipirdamasin"
       },
       {
-        "title": "Göz kararı ile uzaklık noktası",
-        "predict": "Her karo bandını öncekinin sabit r katı çizen bir ressam doğru r'yi seçerse döşemeyi kusursuz kurabilir mi?",
-        "do": "02 · Döşeme ve uzaklık noktası sekmesinde <strong>Hepsi</strong>'ye bas, sonra <strong>Göz kararı: her bant öncekinin r katı</strong> kaydırıcısını 0,50'den 0,95'e gezdir ve <strong>Göz kararı kuralının hatası</strong> kartını oku. Sonra aşağıdaki ters problemde <strong>Ufukta seçtiğin nokta</strong> kaydırıcısını 9,0'dan 5,0'a getir; <strong>Yeni resim</strong>'e basıp yeniden ara.",
-        "observe": "r = 0,67'de hata 0,312 karo (8. çizgide, h'ye göre 15,6 %). Kaydırıcıdaki en iyi değer r = 0,78'dir ve orada bile 0,022 karo kalır; hiçbir r sıfır vermez. <strong>Ardışık bant oranı</strong> kartı en öndeki iki bant için Δ₁/Δ₀ = 0,750, en arkadaki iki bant için Δ₇/Δ₆ = 0,857 gösterir (Δ₀ en öndeki bant, formüldeki gibi). <strong>Uzaklık noktası</strong> kartı K'den 6,00 karo sağda, göz uzaklığı d ile aynı. Ters problemde 9,0'da köşegen köşeleri en çok 2,182 karo ıskalar, 5,0'da \"Tam isabet\" yazar; yeni resmin yanıtı 3,0 karodur.",
-        "explain": "Bant oranı (d + k)/(d + k + 2) sabit değil, derinlikle 1'e yaklaşır; sabit bir r ancak bir yerde doğru olabilir. Köşegen ise kendiliğinden doğrudur: 45°'lik doğrultunun kaçış noktası d·1/1 = d'de durur, bu yüzden köşegeni karo köşelerinden geçiren nokta ressamın göz uzaklığını verir."
+        "title": "Her sırayı aynı oranda daraltmayı dene",
+        "predict": "Bir karo sırasını öncekinin dörtte üçü kadar yüksek çizersen bu oran en arka sırada da tutar mı?",
+        "do": "Döşeme ve uzaklık noktasında “Hepsi”ni seç. “Göz kararı” değerini önce 0,75, sonra 0,78 yap. Öndeki ve arkadaki iki bant arasındaki oranları oku. Ters problemde seçtiğin noktayı 9,0’dan 5,0’a getir.",
+        "observe": "İlk iki bant için oran 0,750, son iki bant için 0,857. İlk ayarlarda sabit 0,78 oranıyla bile 8. çizgide 0,022 karo fark kalıyor. Ters problemde 5,0’da köşegen köşelerden geçiyor.",
+        "explain": "Bantlar arkaya gittikçe daralıyor. Ama bir öncekine göre kaybettikleri pay azalıyor. Köşegeni izlediğinde her çizgiye ayrı ayrı göz kararıyla yer seçmen gerekmiyor.",
+        "id": "deney-goz-karari-ile-uzaklik-noktasi"
       },
       {
-        "title": "Anamorfik resmi doğru yerden görmek",
-        "predict": "Duvara 20°'lik sıyırma bakış için çizilmiş bir çember tam karşıdan kaç kat uzamış görünür? 1 / sin 20° = 2,924 mü?",
-        "do": "03 · Anamorfoz sekmesini varsayılanda aç (tasarım açısı 20°, senin bakış açın 90°, görünen genişlik 12°). Kartları oku, sonra <strong>Doğru noktadan bak</strong>'a bas. Ardından <strong>Şeklin görünen genişliği</strong>'ni 4°'ye, sonra 30°'ye, en son 40°'ye getir.",
-        "observe": "Duvardaki uzama 3,056 kat; kural 2,924, fark 4,5 %. Tam karşıdan görülen en-boy da 3,056 × asıl, biçim sapması 47,5 %. <strong>Doğru noktadan bak</strong> ile gördüğün en-boy 1,000 × asıl ve sapma 0,0 % olur. 4°'lik şekilde uzama 2,937'ye, yani kurala iner; 30°'lik şekilde 4,328'e fırlar. 40°'de uzama kartı boşalır (—) ve durum satırı şeklin bu açı için çizilemeyeceğini söyler.",
-        "explain": "1 / sin θ kuralı uzaktan bakışın afin yaklaşımıdır: şeklin her yeri gözden aynı uzaklıkta sayılır. Şekil genişledikçe göze yakın ucu ile uzak ucu farklı açılardan görülür; uzak uç yüzeye 20° − 15° = 5° gibi çok sığ bir açıyla vurulur ve duvarda hızla uzar. Tam hesap ise ışın ile duvarın kesişimidir; doğru noktadan bakan göz, ışınları aynı yoldan geri izler. 40°'lik şeklin yarısı 20°'dir: uzak kenara giden ışın duvarla 20° − 20° = 0° açı yapar, duvara paralel gider ve hiçbir yerde duvara değmez."
+        "title": "Duvarda oval, bir bakış yerinde çember",
+        "predict": "Bir çemberi çok eğik bir açıdan görebilmek için ressam duvarda nasıl bir şekil çizer?",
+        "do": "Anamorfozda tasarım açısını 20°, görünen genişliği 12° yap. Tam karşıdan bak, sonra “Doğru noktadan bak”ı seç. Genişliği 4°, 30° ve 40° yapmayı dene.",
+        "observe": "Duvara gereken uzama yaklaşık 3,06 kat. Doğru yerden baktığında görüntü yeniden çember. 4° genişlik için uzama yaklaşık 2,94 kat, 30° için 4,33 kat. 40°’de hesap duruyor.",
+        "explain": "40°’nin yarısı 20° eder. Uzak kenara giden ışın duvara paralel kaldığından duvarda işaretlenecek bir nokta bulamazsın. Dar şekillerde 1 / sin 20° ≈ 2,92 yaklaşımı işe yarıyor. Genişlik arttıkça iki ucun uzaklık farkı önem kazanıyor.",
+        "id": "deney-anamorfik-resmi-dogru-yerden-gormek"
       },
       {
-        "title": "Motif simetrisi grubu büyütür, renk küçültür",
-        "predict": "p4 grubuyla, kendi aynası olan bir yaprağı çoğaltırsan desen her zaman p4 mü kalır? Bir üçgen döşemesini iki renge boyamak grubu nasıl değiştirir?",
-        "do": "04 · Şerit ve duvar kâğıdı sekmesinde varsayılanı oku. Sonra <strong>Grup</strong> menüsünden p4, <strong>Motif</strong>'ten Yaprak seç; <strong>Motifin yeri</strong> yatay ve dikeyi 0,30, <strong>Motifin dönüşü</strong>'nü 315° yap, sonra 320°'ye çevir. Son olarak 05 · İslam geometrik desenleri sekmesindeki <strong>Renkleri hesaba kat</strong> kutusunu aç kapa.",
-        "observe": "Varsayılan p4g · 4*2 (hücrede 8 motif); bulunan grup da p4g, aynalar 2 doğrultuda, ayna dışı kayan yansıma 4 doğrultuda, orbifold maliyeti 2,000. Yaprak 315°'de bulunan grup p4m · *442'ye çıkar, aynalar 4 doğrultuda görünür; 320°'de yine p4 olur. Renkli üçgen döşemesi p3m1 (*333), renksiz p6m (*632) çıkar.",
-        "explain": "315°'de yaprağın kendi ekseni kare kafesin bir köşegenine oturur ve p4'ün dört döndürmesi bu aynayı dört doğrultuya taşır: desen seçtiğinden daha simetrik olur. Renk ise tersine çalışır: yukarı bakan üçgeni aşağı bakana taşıyan 6 katlı döndürmeler ve kenar aynaları rengi bozar. Elhamra sayımlarındaki ayrılığın bir kaynağı tam budur."
+        "title": "Yaprağın açısı ve üçgenin rengi",
+        "predict": "Bir yaprağı 5° çevirmek bütün desenin aynalarını ortadan kaldırabilir mi? Peki iki renkli bir döşemede renkleri saymamak neyi değiştirir?",
+        "do": "Şerit ve duvar kâğıdında p4 grubunu, “Yaprak” motifini seç. İki konumu da 0,30 yap. Motifi 315°’den 320°’ye çevir. Ardından İslam geometrik desenlerinde “Renkleri hesaba kat” seçimini değiştir.",
+        "observe": "315°’de dört ayna doğrultusu bulunan p4m, 320°’de p4 çıkıyor. Üçgen döşemesinde renklerle p3m1, renksiz p6m bulunuyor.",
+        "explain": "İlk açıda yaprağın ekseni karenin köşegenine denk geliyor. Biraz çevirince bu eşleşme bozuluyor. Üçgenleri 60° döndürdüğünde ise biçimler örtüşse bile renkler yer değiştirebilir.",
+        "id": "deney-motif-simetrisi-grubu-buyutur-renk-kucultur"
       }
     ]
   },
   "wow": [
     {
-      "title": "Merdivenden bakılan kafatası",
-      "body": "Hans Holbein'ın (Genç) 1533 tarihli <em>Elçiler</em>'i meşe üzerine yağlıboyadır, yaklaşık 207 × 209,5 cm'dir ve 1890'da satın alındığından beri Londra'daki National Gallery'dedir. İki adamın ayaklarının önünde çapraz uzanan gri leke, resme sağ üstten ya da sol alttan, yüzeye çok yakın bir açıyla bakınca kafatasına dönüşür. Resmin bir merdiven boşluğuna asılmak için tasarlandığı sık anlatılır; ama Dinteville'in Polisy'deki şatosunda resim için uygun bir bakış yeri belirlenememiştir."
+      "title": "Tablonun önünde birkaç adım",
+      "body": "Holbein’ın <em>Elçiler</em> tablosunda iki kişinin ayakları önünde uzayan gri biçime bak. Önden tanımak zordur. Yüzeye çok eğik bir açıdan bakınca bir kafatası seçilir. Duvardaki uzatılmış çemberi incelerken buna benzer bir bakış aradın."
     },
     {
       "title": "Kaçış noktası kâğıda sığmayabilir",
@@ -99,16 +118,15 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
     }
   ],
   "worked": {
-    "title": "Bir dolabın kenarlarıyla resme bakış yerini bul",
-    "prompt": "Bir dolabın birbirine dik iki yatay kenarını uzattın. Ufukta asıl noktanın 45 cm sağında ve 20 cm solunda iki kaçış noktası buldun. Bakış yatay. Resme nereden bakmalı, dolapla hizalı kare karoların köşegenlerini nereye uzatmalısın?",
+    "title": "Dört sıranın en arkasındaki karo",
+    "prompt": "Ön sıradaki bir karonun sana bakan kenarı çizimde 48 birim. Bu kenar gözünden dört karo ileride. Ön kenardan başlayarak arka arkaya dört sıra karo döşenmiş. En arkadaki sınırda bir karonun eni 24 birim mi, 12 birim mi olur?",
     "steps": [
-      "Asıl noktayı sıfır al. Sağa +45 cm, sola −20 cm yaz. Çarpım −900 cm² olduğuna göre d = √900 cm = 30 cm. Gözünü asıl noktanın tam karşısına, resimden 30 cm uzağa yerleştir.",
-      "Dolabın açısını bulmak için tan φ = 20/30 eşitliğini kullan. Yaklaşık 33,7° elde edersin. Öteki kenarla kontrol et. 30 cm × cot φ = 45 cm.",
-      "Karelerin köşegenleri kenarlarla 45° yapar. İki açı için 30·cot(φ + 45°) = 6 cm ve 30·cot(φ − 45°) = −150 cm bulursun. İkinci noktanın resmin dışında kalması mümkündür.",
-      "Aynı yatay ölçüleri 20° yukarı bakan bir kamerada alsaydın d = 30·cos 20° ≈ 28,2 cm çıkardı. Demek ki eğim bilgisi de gerekli.",
-      "Kutunun yatay dönüşünü 34° yap. Ölçülen 1,483 d ve −0,675 d değerlerini 30 cm ile çarp. Yaklaşık 44,5 cm ve −20,2 cm bulman, açıyı tam dereceye yuvarlamanla uyumlu."
+      "Öndeki kenarın derinliğini 4 al. Aynı doğrultuda dört sıra ilerle. Son kenarın derinliği 4 + 4 = 8 karo.",
+      "Bütün karolar eşit. Gerçek genişlik ve camın göze uzaklığı sabit. Bu yüzden yeni eni bulmak için eski eni eski derinlikle çarpıp yeni derinliğe böl.",
+      "Arka kenar 48 × 4 / 8 = 24 birim. Arada, derinlik 6 iken genişlik 48 × 4 / 6 = 32 birimdi.",
+      "İlk iki sırada 48’den 32’ye, kalan iki sırada 32’den 24’e indik. Aynı sayıda sıra geçtik ama önce 16, sonra 8 birim kaybettik."
     ],
-    "result": "Dik kenarların kaçış noktaları asıl noktanın iki yanında 45 cm ve 20 cm uzaklıktadır. Yatay bakış varsayımında göz uzaklığı bu ikisinin geometrik ortalaması olan 30 cm’dir. Yaklaşık 33,7° dönüşle karoların köşegenleri 6 cm sağda ve 150 cm solda birleşir. Bu hesabı başka bir resme taşımadan önce kenarların dikliğini ve asıl noktanın yerini bilmek gerekir."
+    "result": "Son kenar 24 birim. Şimdi çizimi plana çevirdiğinde en öndeki ve en arkadaki ölçüleri yeniden oku. Bir yıldızı yanındakine taşıyan ötelemenin ne zaman tek bir cetvel aralığıyla gösterilebildiğine bak."
   },
   "misconceptions": [
     {
@@ -121,7 +139,7 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
     },
     {
       "myth": "Beş katlı simetrili, düzenli yinelenen bir duvar kâğıdı yapılabilir.",
-      "truth": "Bir döndürmenin kafes tabanındaki matrisinin izi tam sayı olmalı; 2cos 72° = 0,618 değildir. Beşli simetri bir rozette, yerel bir bölgede ya da Penrose döşemesi gibi yinelenmeyen düzenlerde vardır; iki yönde yinelenen bir desende yoktur."
+      "truth": "İki yönde periyodik desenin dönme matrisinde iz tam sayı olmalıdır. Beşli dönmede 2cos 72° yaklaşık 0,618 eder. Bu bir tam sayı olmadığı için beşli dönme bir rozette mümkün olsa da bu tür bir kafesin tamamını koruyamaz."
     },
     {
       "myth": "Elhamra'da 17 grubun hepsinin bulunduğu kanıtlanmış bir olgudur.",
@@ -165,8 +183,9 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Perspektifin üniversitedeki adı <strong>projektif geometri</strong>dir ve en çok <strong>Lineer Cebir</strong> ile <strong>Bilgisayarla Görme</strong> derslerinde karşına çıkar. Bir noktayı (X, Y, Z, 1) homojen koordinatlarıyla yazınca kamera tek bir 3 × 4 matrise dönüşür ve x = d·X/Z bölmesi en sona kalan tek doğrusal olmayan adımdır. Kaçış noktası, son koordinatı 0 olan bir \"noktanın\" görüntüsüdür; K1·K2 = −d² bağıntısı, bir fotoğraftaki dik doğrultulardan makinenin odak uzaklığını bulan kalibrasyon yönteminin en basit hâlidir. Çapraz oran, Desargues teoremi ve konikler projektif geometri dersinin ilk haftalarıdır; bilgisayar grafiğinde aynı matrisler her karede milyonlarca kez çalışır.",
-      "Simetri tarafı <strong>Soyut Cebir</strong> (grup, alt grup, eşlenik sınıflar) ve <strong>Kristalografi</strong> derslerine bağlanır. Rozetlerin C<sub>n</sub> ve D<sub>n</sub> grupları ilk sonlu gruplardır; 7 şerit ve 17 duvar kâğıdı grubu, üç boyutta kristallerin 230 uzay grubunun iki boyutlu provasıdır. Orbifold maliyetinin 2 etmesi, <strong>Topoloji</strong> dersindeki Euler karakteristiği ve Gauss–Bonnet teoreminin bir gölgesidir. Beşli simetrinin kafese sığmayışı ise yarı kristallerin ve aperiyodik döşemelerin kapısını açar."
+      "Bir dolabın dik kenarlarıyla bulduğun <strong>K1·K2</strong> çarpımını daha ileri götür. Bakış yatay ve göz uzaklığı 30 cm olsun. Kutunun dönüşünü 33,7° bulduysan kutuyla hizalı karelerin köşegenleri için bu açıya 45° ekler ve çıkarırsın. Kaçış noktalarını 30 × cot(33,7° ± 45°) ile hesaplarsan biri asıl noktanın yaklaşık 6 cm sağında, öteki 150 cm solundadır. Nokta kâğıt dışında da kalsa çizgiye yön verir. Projektif geometri, bu tür eşleşmeleri kamera kalibrasyonuna ve bilgisayarla görmeye taşır.",
+      "Simetri tarafı <strong>Soyut Cebir</strong> (grup, alt grup, eşlenik sınıflar) ve <strong>Kristalografi</strong> derslerine bağlanır. Rozetlerin C<sub>n</sub> ve D<sub>n</sub> grupları ilk sonlu gruplardır; 7 şerit ve 17 duvar kâğıdı grubu, üç boyutta kristallerin 230 uzay grubunun iki boyutlu provasıdır. Orbifold maliyetinin 2 etmesi, <strong>Topoloji</strong> dersindeki Euler karakteristiği ve Gauss–Bonnet teoreminin bir gölgesidir. Beşli simetrinin kafese sığmayışı ise yarı kristallerin ve aperiyodik döşemelerin kapısını açar.",
+      "Sonsuza uzanan bir düzlem desenindeki simetrileri Conway gösteriminde okuyabilirsin. Bir n sayısı yıldızdan önceyse (n − 1)/n, sonraysa (n − 1)/(2n) katkı verir. Yıldızın katkısı 1. Örneğin p4g grubunun işareti 4*2 için toplam 3/4 + 1 + 1/4 = 2 olur. *443 işaretini dene. 1 + 3/8 + 3/8 + 2/6 değeri 2’yi aştığı için bu işaret hiçbir duvar kâğıdı grubuna uymaz."
     ],
     "topics": [
       "Projektif geometri",
@@ -191,26 +210,26 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
       "explanation": "Aynı genişlik yarı boyda görünüyorsa d·W/Z bağıntısında payda iki katına çıkmıştır."
     },
     {
-      "question": "Orbifold maliyetlerine göre hangi işaret hiçbir duvar kâğıdı grubuna karşılık gelmez?",
+      "question": "Bir şeritte aynı yıldız mavi, sarı, mavi, sarı diye eşit aralıklarla sürüyor. Renkler de korunacaksa şeridi kendiyle eşleştiren en kısa sağa öteleme nedir?",
       "options": [
-        "4*2",
-        "*632",
-        "3*3",
-        "*443"
+        "Yarım yıldız aralığı",
+        "Bir yıldız aralığı",
+        "İki yıldız aralığı",
+        "Üç yıldız aralığı"
       ],
-      "answer": 3,
-      "explanation": "*443: yıldız 1, yıldızdan sonraki iki 4 için 3/8 + 3/8, 3 için 2/6; toplam 2,083 > 2. Ötekiler tam 2 eder: 4*2 = 3/4 + 1 + 1/4; *632 = 1 + 5/12 + 4/12 + 3/12; 3*3 = 2/3 + 1 + 1/3."
+      "answer": 2,
+      "explanation": "Bir aralık ötede mavinin üzerine sarı gelir. İki aralıkta hem yıldız hem rengi örtüşür."
     },
     {
-      "question": "Yüzeye 30° açıyla bakan bir göz için tasarlanmış anamorfik bir şekil, duvara yaklaşık kaç kat uzatılarak çizilir ve şekil genişledikçe bu sayı nasıl değişir?",
+      "question": "Duvardaki uzun oval, işaretli bakış yerinden tam bir çember gibi görünüyor. Bu nasıl mümkün olur?",
       "options": [
-        "1,5 kat; genişlikten bağımsız",
-        "2 kat; şekil genişledikçe büyür",
-        "0,5 kat; şekil genişledikçe küçülür",
-        "3 kat; genişlikten bağımsız"
+        "Duvar gözle birlikte dönmüştür.",
+        "Ressam çizimi o noktadan gelen ışınlara göre biçimlendirmiştir.",
+        "Bakış yeri değişince her oval çember olur.",
+        "Duvar gözden uzaklaşmıştır."
       ],
       "answer": 1,
-      "explanation": "Uzaktan bakış kuralı 1 / sin 30° = 2 verir; sayfa 12°'lik şekil için 2,034 kat ölçer. Kural şeklin her yerini gözden aynı uzaklıkta sayar; şekil genişleyince uzak ucu duvara daha sığ bir açıyla düşer ve uzama kuralı aşar."
+      "explanation": "Anamorfozda her işaretin duvardaki yerini, seçilen bakış noktasından görülecek görüntü belirler. Yana geçtiğinde aynı işaretleri farklı açılar altında görürsün."
     }
   ],
   "next": [
@@ -261,13 +280,20 @@ window.ACELYA_DIGEST["perspektif-ve-simetri"] = {
   "moments": {
     "Yalnız çizim": {
       "at": 500,
-      "question": "Ortaya yakın bir traversle önündeki traversi izle. İleri giderken resimdeki açıklıklarına ne oldu?",
+      "question": "Ön sıradaki iki traversin arasıyla ufka yakın iki traversin arasını karşılaştır. Hangi boşluk daha geniş görünüyor?",
       "description": "Kamera ilerlerken yakındaki traversler ekranın altına doğru genişliyor. Uzakta kalan aralıklar daha dar."
     },
     "Kılavuzları göster": {
       "at": 500,
-      "question": "İki işaretli traversin boyları hangi oranı veriyor ve ufuktaki artı nereye denk geliyor?",
-      "description": "Yakın travers 160, uzaktaki yaklaşık 107 birim genişliğinde. İki rayın uzantısı ufuktaki artıya yöneliyor."
+      "question": "Yakın traversin görüntüsü uzaktakinin yaklaşık kaç katı? Hangisinin resimdeki boyu daha hızlı artıyor?",
+      "description": "İki işaretli traversin genişlikleri 160 ve yaklaşık 107 birim. İlki ikincinin bir buçuk katı. Kamera ilerledikçe yakındaki traversin iki ucu daha hızlı açılıyor."
     }
+  },
+  "reading": {
+    "question": "Avludaki eş çiniler resimde de eş mi?",
+    "intro": "Bir tren yoluna tam karşıdan bak. Rayları birbirine bağlayan enine parçalara travers denir. Bu eş parçaların neden farklı göründüğünü çözünce aynı yöntemi avlunun çinilerine uygulayabilirsin.",
+    "lens": "Önce bir traversi seçip uçlarının nasıl açıldığını izle. Kılavuzları açınca iki genişliği karşılaştır. Sen ilerlerken rayların yöneldiği nokta da kayıyor mu?",
+    "practice": "Avluyu iki açıdan incele",
+    "takeaway": "Ölçüyü nereden aldığını söyle. Aynı desenin planında eş olan adımlar, derinliğe gidildikçe resimde kısalır. Bir simetri önerdiğinde hem biçimi hem de korumak istediğin renkleri tek tek sına."
   }
 };

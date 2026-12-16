@@ -10,7 +10,7 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Kapıdaki ikinci vuruşu görüntüden ayır. Sesin zamanını kaydırmak, dinleyicinin neden döndüğüne ilişkin yorumunu değiştiriyor mu?",
+  "tagline": "Kapıya iki kez vur. İkinci sesi yedi kare geciktirip bakışın ne zaman döndüğünü izle. Üç nota ekle. Müziği karakter de duyuyor mu?",
   "moments": {
     "Vuruşla eşzamanlı": {
       "at": 490,
@@ -28,12 +28,14 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
   "story": [
     "Kurgu masasında kapı planı ile vuruş kaydı ayrı şeritlerde duruyor. Elin tokmağa değdiği kareyi işaretle. Altına da sesin yükseldiği anı yerleştir. Dinleyicinin bakışı üçüncü bir işaret olsun. Yalnızca ilk iki işareti üst üste getirmek, sesin hangi nesneden geldiğini düşündürür. Dinleyicinin o sese tepki verdiği yorumunu ise üçüncü işaretle sınayabilirsin.",
     "Bir sonraki sahnenin sesini daha görüntü değişmeden duyarsan henüz görmediğin bir mekânı zihninde kurabilirsin. Tersine, önceki ses yeni mekâna taşarsa uzaklaştığın yer bir süre daha sahnede kalır. Kamera kapıyı hiç göstermese bile bir bakış ve iki vuruş, görüntünün sınırları dışında bir koridor düşündürebilir.",
-    "Bir motifin işlevini anlamak için önce tekrarların nerede duyulduğunu not et. Ardından tempo, ses yüksekliği, çalgı veya aralık değişiminin görüntüyle ilişkisine bak. Buradaki sesler öğretim için sentezlendi. Müzikal anlamın kaynak, sahne ve tekrar ilişkisiyle sınanmasına yardım eder."
+    "Sahnedeki sesleri çıkar. Yerine yükselip biraz alçalan üç nota koy. Kapı açıldığında kimse yok. Bu notaları geçen sahnede bir yolcu iskeleye koşarken de duymuştun. Şimdi kapının ardında kimi bulmayı beklediğini düşün. Bir sonraki dinleyişte o üç notanın aynı kişiye mi, yoksa hep aynı mekâna mı eşlik ettiğine bak."
   ],
   "core": [
     {
       "heading": "Öykü dünyasına ait ses",
-      "body": "Kapı sesi sonradan stüdyoda kaydedilmiş olsun. Karakter sesi duyup kapıya yöneliyorsa film bu sesi kendi dünyasına yerleştirmiştir. Buna <strong>öykü içi ses</strong> denir. Vuruş anında görüntü ile sesin çakışması kaynağı tanımana yardım eder. Tepkiyi de hesaba kattığında yorumunu bağımsız bir ipucuyla desteklersin."
+      "body": "Kapı sesi sonradan stüdyoda kaydedilmiş olsun. Karakter sesi duyup kapıya yöneliyorsa film bu sesi kendi dünyasına yerleştirmiştir. Buna <strong>öykü içi ses</strong> denir. Vuruş anında görüntü ile sesin çakışması kaynağı tanımana yardım eder. Tepkiyi de hesaba kattığında yorumunu bağımsız bir ipucuyla desteklersin.",
+      "further": "Eli yalnızca kapıya çarptığı anda dondur. Yanına bir zarfın masaya düştüğü sesi koy. Ses ile hareket tam örtüşürse nesneyi tanırken gözlerine mi, kulaklarına mı daha çok güveniyorsun? Bu iki ipucunun ayrı ayrı yanıltabileceğini unutma.",
+      "more": "İki ayrı kayıt tek bir olay gibi duyulur mu?"
     },
     {
       "heading": "Öykü dışı müzik",
@@ -41,25 +43,31 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
     },
     {
       "heading": "Kadraj dışı kaynak",
-      "body": "Karakterin bakışını kadrajın sağ kenarına kadar izle. Hemen ardından bir kapı görürsen iki plan arasında mekânsal bir bağ kurarsın. Bu bağlantı önceki sesi de yorumlamana yardım eder. Bir kaynağın görüntü dışında kalması, karakterlerin onu duyamayacağı anlamına gelmez."
+      "body": "Karakterin bakışını kadrajın sağ kenarına kadar izle. Hemen ardından bir kapı görürsen iki plan arasında mekânsal bir bağ kurarsın. Bu bağlantı önceki sesi de yorumlamana yardım eder. Bir kaynağın görüntü dışında kalması, karakterlerin onu duyamayacağı anlamına gelmez.",
+      "more": "Kapıyı hangi taraftan dinliyorsun?",
+      "further": "İşitme noktası, sahneyi sanki nereden dinlediğini anlatır. Vuruşlar öteki odaya geçince boğuklaşıyorsa araya bir kapı girdiğini düşünebilirsin. Sesi kısmak da benzer bir uzaklık duygusu yaratabilir. İki sürümde ritmin ve tınının nasıl değiştiğini tarif et."
     },
     {
-      "heading": "Ses köprüsü · J kesme",
-      "body": "Sesin ikinci mekâna geçişi görüntü değişiminden önce başlar. Seyirci odayı görmeden önce olayın işitsel izini alır. J kesmede sonraki görüntünün sesi erkenden girer. L kesmede önceki görüntünün sesi sonraki görüntüye uzar. İki yöntem geçişi bağlayabilir ya da beklenmedik bir ilişki kurabilir."
+      "heading": "Görüntü değişmeden gelen ses",
+      "body": "Birinin koridorda yürüdüğünü görüyor, çaydanlığın düdüğünü işitiyorsun. Sonraki planda mutfağa giriyorsun. Yeni mekânın sesi görüntüsünden önce başladı. Bu <strong>J kesme</strong> örneğinde ses iki görüntü arasında köprü kurdu.",
+      "more": "Önceki sesi biraz uzatırsan ne olur?",
+      "further": "Mutfaktaki çaydanlıktan boş koridora geç. Düdüğü bir süre daha duyur. Bu kez ilk planın sesi ikinciye taştı. Buna <strong>L kesme</strong> denir. Her iki yöntemde de görüntü kesmesiyle sesin sınırı farklı anlarda kalır."
     },
     {
-      "heading": "Leitmotif · Değişen motif",
-      "body": "İkinci motif ilk örnekteki üç notanın aralık yönünü korur. Hız ve yükseklik değişir. Leitmotif, tekrar eden bir müzik öğesinin kişi, yer, nesne veya düşünceyle ilişki kurmasına dayanır. Değişim bu ilişkinin yeni bağlamda işitilmesini sağlar."
+      "heading": "Üç nota kimi hatırlatıyor?",
+      "body": "İskeleye gelen yolcuya üç nota eşlik etsin. Boş koltuğunu gördüğünde aynı ezgiyi daha pes ve yavaş duy. Tekrarlanan müzik öğesi bir kişi, yer ya da düşünceyle düzenli bir bağ kurduğunda <strong>leitmotif</strong> işlevi görebilir.",
+      "more": "Notalar ne kadar değişebilir?",
+      "further": "İlk sesten ikinciye çıkıyor, sonra biraz iniyorsun. Başlangıç notasını değiştirsen de aralıkları ve ritmi korursan bu hareketi yeniden tanıyabilirsin. Melodinin bir kişiye ait olduğunu söylemek için başka sahnelerde kime eşlik ettiğini araştır."
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Öykü dünyasına ait ses",
-        "predict": "İki ses tepesinin de el hareketiyle örtüşmesi, içerideki kişinin vuruşu duyduğunu tek başına gösterir mi?",
-        "do": "“Öykü dünyasına ait ses” seçeneğinde ses örneğini dinle. Vuruşların aralığını elinle tut. Animasyonda iki tepeyi, ardından bakışın yerini bul.",
-        "observe": "İlk vuruş ve ses tepesi iki koşulda da çakışıyor. İkinci sesin yeri değişince bakış da onunla kayıyor.",
-        "explain": "Yüzünü sese doğru çeviren kişi, bir şey duyduğunu düşündürür. El ile ses arasına giren boşluk ise duyduğu şeyin bu tokmaktan geldiği yorumunu zayıflatır."
+        "predict": "Bir kapıyı görmeden ardında birinin bulunduğunu hangi iki ipucundan çıkarırsın?",
+        "do": "“Öykü dünyasına ait ses” örneğini dinle. İlk planı elinle kapat. İki vuruşu dinle ve ikinci plandaki hareketi oku.",
+        "observe": "Vuruşların ardından odadaki kişi başını çeviriyor. İlk planı açtığında tokmağa değen eli de görüyorsun.",
+        "explain": "Hareket sesi duymuş olabileceğini düşündürüyor. Sesi bir nesneye bağlamak için elimde ilk plandan gelen başka bir ipucu var."
       },
       {
         "title": "Öykü dışı müzik",
@@ -75,31 +83,32 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
         "observe": "Bakış görüntünün dışına yönelir. Ardından kapının görünmesi iki olasılıktan birini güçlendirir.",
         "explain": "Sonraki plan önceki sesi yeniden anlamlandırabilir. Elin kapıya değdiğini aynı anda görebilseydin bir zamanlama ipucun daha olurdu."
       }
-    ]
+    ],
+    "intro": "Sahnedeki el ile sesin ilişkisini denedin. Şimdi <a href=\"#atolye\">altı kısa ses örneğini</a> dinle. Bir sesin geldiği yeri ve o sesi kimin duyduğunu hangi ayrıntılarla savunabilirsin?"
   },
   "wow": [
     {
-      "title": "Aynı iki vuruşu başka yerden duy",
-      "body": "İşitme noktası örneğine geç. Kapı araya girince vuruşlar daha boğuk duyulur. Hâlâ iki vuruş sayabilirsin. Böylece ritim korunurken dinleyicinin nerede durduğuna ilişkin varsayımın değişebilir."
+      "title": "Kapının iki yüzü",
+      "body": "İşitme noktası örneğinde vuruşlar boğuklaşıyor. Gözlerini kapatıp iki vuruş arasındaki süreyi tut. Kapı araya girince hangi ses özelliği korundu?"
     },
     {
-      "title": "Öykü dışı müzik",
-      "body": "Diegetik olmayan müzik seyircinin zaman duygusunu, beklentisini ya da sahneler arası bağı etkileyebilir. Burada kaynağı olay dünyasının dışında düşünülür. Karakter tepkisi tek ölçüt değildir. Sonraki planda çalan bir radyo görünürse notaların anlamı ve sınıflandırması değişebilir."
+      "title": "Bir jestin üç farklı sesi",
+      "body": "Pencereyi kapatan bir el düşün. Altına sırasıyla tıkırtı, tok bir gümbürtü ve tam sessizlik koy. Elin gücü hakkındaki yargın hangi sürümde değişiyor?"
     },
     {
-      "title": "Kadraj dışı kaynak",
-      "body": "Öykü içi ses kadraj dışında da olabilir. Ses, görünür sahnenin dışında bir mekân ve eylem olduğunu seyirciye haber verir. Aynı vuruş sesi farklı nesnelere ait olabilir. Kaynağı sesle birlikte bakış ve bağlamdan çıkar, sonraki planla sınamaya açık tut."
+      "title": "Dönüşü dinle",
+      "body": "Üç notayı bir karakterle eşleştirdikten sonra yalnızca ilk ikisini duyur. Üçüncü notanın gelmemesi sende bir bekleyiş yaratıyor mu? Bu etki, melodiyi önceden tanımana bağlı olabilir."
     }
   ],
   "worked": {
-    "title": "Üç işaret, iki aralık",
-    "prompt": "Hayalî bir kurgu çizelgesinde el 12. karede kapıya değiyor, ses 19. karede başlıyor ve baş 21. karede dönüyor. Dinleyicinin dönüşü hangi işarete daha yakın?",
+    "title": "İkinci sesten bakışa kaç kare var?",
+    "prompt": "Bir kurgu denemesinde el 12. karede tokmağa değiyor. İkinci vuruşun sesi 19. karede başlıyor. Dinleyici 21. karede başını çeviriyor. Bakış hangi olayı daha yakından izliyor?",
     "steps": [
-      "El ile ses arasındaki farkı bul. 19 − 12 = 7 kare.",
-      "Ses ile tepki arasını say. 21 − 19 = 2 kare. El ile tepki arasındaki aralık ise 9 kare.",
-      "Elin vuruşunu 12. karede tut. Sesi ve bakışı birlikte yedi kare erkene al. Ses 12., bakış 14. kareye gelir. Aralarındaki iki kare korundu."
+      "Önce elin tokmağa değdiği kareden sesin başlangıcına git. 12’den 19’a yedi kare ilerledin.",
+      "Bakış, sesin başlangıcından iki kare sonra geliyor. Karşılaştırmak için 21’den 12’yi çıkar. Elin tokmağa değmesiyle bakış arasında dokuz kare var.",
+      "Yalnızca ikinci sesi ve bakışı birlikte yedi kare erkene al. Ses 12. kareye, bakış 14. kareye geldi. Araları yine iki kare."
     ],
-    "result": "İlk kurguda tepki sesi yakından izliyordu. İkinci kurguda buna el ile sesin eşzamanlılığı da eklendi. Böylece dinleyicinin duyduğunu kapıdaki ele bağlamak kolaylaştı."
+    "result": "İlk denemede bakış sesi daha yakından izliyor. İkinci denemede ses ile el aynı karede buluştu. “İçerideki kişi tokmağı duydu” yorumunu artık iki ayrı işaret destekliyor."
   },
   "misconceptions": [
     {
@@ -151,34 +160,34 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
   },
   "quiz": [
     {
-      "question": "Kapı görüntü dışında kalıyor ama karakter vuruşa dönüyor. İlk olası okuma nedir?",
+      "question": "Bir kişi kadrajda görünmeyen bir kapının vuruşuna dönüyor. Bu sese ilişkin hangi yorum daha güçlü?",
       "options": [
-        "Öykü dışı müzik",
-        "Kadraj dışında kalan öykü içi ses",
-        "Geri dönüş"
+        "Sesin kaynağı film dünyasının dışında.",
+        "Sesin kaynağı kadraj dışında, öykü dünyasının içinde olabilir.",
+        "Ses çekim sırasında kaydedilmiş."
       ],
       "answer": 1,
-      "explanation": "Kaynak görüntü sınırının dışında olabilir ve olay dünyasında kalabilir."
+      "explanation": "Tepki, sesin öykü dünyasına ait olabileceğini düşündürür. Kaynağın görünmemesi, sesin nerede kaydedildiği konusunda bilgi vermez."
     },
     {
-      "question": "Sonraki mekânın sesi yeni plandan önce başlarsa hangi terim kullanılır?",
+      "question": "Sınıfta yazı tahtasına bakarken deniz sesi geliyor. Sonra kıyıyı görüyoruz. Bu geçişi nasıl adlandırırsın?",
       "options": [
         "J kesme",
         "L kesme",
-        "Kostüm eşleşmesi"
+        "Yineleme"
       ],
       "answer": 0,
-      "explanation": "Sonraki görüntüden gelen sesin daha erken girişine J kesme denir."
+      "explanation": "Sonraki plandaki kıyının sesi o görüntüden önce başladı. L kesmede sınıfın sesi kıyı görüntüsüne taşınırdı."
     },
     {
-      "question": "Bir leitmotif okumasını ne güçlendirir?",
+      "question": "Bir müzik parçasını belirli bir karakterin leitmotifi olarak yorumlamayı ne güçlendirir?",
       "options": [
-        "Sadece bir notanın yüksekliği",
-        "Sadece filmin ses düzeyi",
-        "Tekrarların aynı durumla ilişkisi ve biçimsel benzerliği"
+        "Her tekrarında daha yüksek sesle duyulması",
+        "Bütün tekrarların aynı uzunlukta olması",
+        "Farklı mekânlarda o karaktere ya da onun anısına eşlik etmesi"
       ],
       "answer": 2,
-      "explanation": "Motifin tanınması ve anlamlandırılması için tekrarlar ve bağlamları birlikte incelenir."
+      "explanation": "Tanıdığımız müzik farklı sahnelerde aynı karakterle bağ kuruyor. Ses düzeyinin ya da sürenin değişmesi bu bağı tek başına açıklamaz."
     }
   ],
   "reasoning": [
@@ -223,5 +232,12 @@ window.ACELYA_DIGEST["sinemada-ses-ve-film-muzigi"] = {
       "note": "Olay dünyası, olay örgüsü yapısı ve anlatma bilgisi üzerine yazarın makalesi."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Kapıya baktı. Peki hangi sesi duydu?",
+    "intro": "Bir el kapıya iki kez vuruyor. İçerideki kişi dönüyor. İlk gösterimde elin hareketini ve sesi ayrı çizgilerde izle. Sonra sesli sahnede ikinci vuruşun yerini kendin değiştir.",
+    "lens": "İkinci el işareti ile sesin ikinci tepesini bul. Tepeden bakış noktasına kadar ne kadar yol var? Aynı aralığı öteki kurguda da ara.",
+    "practice": "Kısa bir sahneye ses ver",
+    "takeaway": "Önce elin, sesin ve bakışın zamanını ayrı ayrı belirle. Bir sesi kapıya bağlamak için elin hareketinden, karakterin ne duymuş olabileceğini anlamak için bakışından yararlan. Müzik eklendiğinde onu kimin duyduğunu yeniden sor."
+  }
 };

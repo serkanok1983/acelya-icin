@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
-  "predict": "Sarkan zincirin biçimi çevrildiğinde kırmızı noktanın iki mesnet arasındaki doğruya uzaklığı ne olacak?",
+  "predict": "Kırmızı nokta uçların hizasına geldiğinde zincirin gerçek boyu değişmiş olabilir mi? Dönüşün sonunda ortadaki noktayla bu hiza arasında ne kadar uzaklık kalacak?",
   "transfer": {
-    "prompt": "Bir taş köprünün kemerini çizerken yalnızca üst üste binen düşey yükleri gösterdin. Kemerin iki ucundaki ayakları anlamak için hangi kuvveti daha göstermelisin?",
-    "answer": "Taşlar arasındaki basınç kuvveti kemer boyunca yön değiştirir. Kemerin uçlarında bu kuvvetin yatay bir bileşeni vardır ve ayakları dışa doğru iter. Ayakların bu itkiye nasıl karşı koyduğunu çizime eklemelisin."
+    "prompt": "Bir gravürdeki taş köprü, daha geç bir çizimde aynı açıklıkta ama daha basık görünüyor. Bir arkadaşın “İkinci dönemde ayaklara binen bütün kuvvetler artmış” diyor. Bu yorumu sınamak için hangi ölçüyü ve hangi belgeyi ararsın?",
+    "answer": "Ölçekli iki kesitte açıklığı ve ayak hizasından tepeye yükselmeyi ölçerim. Yatayda eşit dağılmış aynı yol yükü altında basık örnekte yatay itki daha büyük olur. Düşey pay aynı kalır. İki çizimin aynı bakış açısını ve gerçekten farklı yapım evrelerini gösterdiğini bilmem gerekir. Onarım kayıtlarında köprü döşemesinin veya dolgunun değişip değişmediğini araştırırım."
   },
   "slug": "mimarlik-tarihi-ve-yapi",
   "title": "Mimarlık Tarihi ve Yapı: Taşı Ayakta Tutan Biçim",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir zinciri ters çevirerek kemerin yük yolunu araştır. Ardından kubbe kesitleri ve bir tapınak cephesi üzerinden ölçünün hangi iddiayı desteklediğini sına.",
-  "hook": "Bir taş kemerin tepesinden aşağı doğru düşen bir çizgi hayal et. Taşlar ortada asılı dururken yük iki yandaki ayaklara nasıl ulaşıyor?",
-  "bigIdea": "Asılı zincirin ters biçimi, aynı yük dağılımı altında basınçla dengelenebilecek bir kemeri düşünmeyi sağlar. Yapının kesitiyle yük yolunu karşılaştır. Bir kubbeye geçtiğinde yatay halkaların da hesaba katılması gerekir.",
+  "tagline": "Bir zinciri ters çevir, ardından taş köprünün kemerini alçalt. Yükün iki ayağa nasıl aktarıldığını izle. Kubbede hangi kuvveti tek kesitte göremezsin?",
+  "hook": "Köprünün üzerinden geçenler aşağı doğru ağırlık verir. Peki kemerin ayakları niçin dışarı doğru bir itkiye de karşı koymak zorunda?",
+  "bigIdea": "Zincirde halkalar birbirini çeker. Ters biçimli bir kemerde taşlar birbirine basar. Aynı yük dağılımını korursan bu iki dengeyi karşılaştırabilirsin. <strong>Ayaklara</strong> ulaşan kuvveti iki bileşene ayır. Biri aşağıya, diğeri dışarıya yönelir. Kemerin yüksekliği bu iki bileşeni farklı etkiler.",
   "story": [
     "İki eşit yükseklikteki noktaya bir zincirin uçlarını as. Zincir ortada sarkar. En alt halkasına bir ip bağladığını düşün. Şimdi zincirin fotoğrafını baş aşağı çevir. İşaretlediğin halka, yeni biçimin en üstüne çıktı. Taş ustası bu çizgiye baksa bir kemer görebilir. Peki zincirin çekilerek aldığı biçim, birbirine basan taşlara neden yol göstersin?",
     "Robert Hooke’un zincir benzetmesinde anahtar, her noktada kuvvetlerin nasıl dengelendiğidir. Asılı zincirde bir halkayı iki komşusu yukarı doğru çeker. Ters görüntüde onun yerindeki taşa iki komşusu aşağıdan destek verir. Yüklerin dağılımını da koruduğunda bu iki denge birbirinin karşılığıdır. Şimdi kemerin bir yanına fazladan yük ekle. Eski fotoğrafın verdiği eğri hâlâ iyi bir kılavuz mu?",
@@ -21,59 +21,78 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
   ],
   "core": [
     {
-      "heading": "Çekmeden basınca",
-      "body": "Uzunluğu boyunca birim ağırlığı sabit olan bir zincir kendi ağırlığıyla sarkınca katener denen eğriyi alır. Yalnız yatay açıklık boyunca düzgün dağılmış düşey yük taşıyan ağırlıksız bir ip ise parabol biçimini alır. Aynı açıklıkta iki sonucun farklı çıkması yükü nerede ölçtüğünle ilgilidir.",
-      "formula": "H = qL² / (8f)",
-      "formulaNote": "Parabol modelinde q yatay uzunluk başına yük, L açıklık ve f yükselmedir. H yatay itkiyi verir. Kemerin ayrıca kendi ağırlığı varsa onun etkisini de hesaba katmak gerekir."
+      "heading": "Önce yükün yerini bul",
+      "body": "Bir zincirin her halkası komşu halkaları kendine doğru çeker. Sarkma biçimine <strong>zincir eğrisi</strong> denir. Şimdi yükü eşit yatay aralıklarla yerleştir. Örneğin yolun her metresi aynı ağırlığı getirsin. Taşıyıcının kendi ağırlığını ihmal edersen bu kez bir <strong>parabol</strong> elde edersin.",
+      "more": "İki eğri neden birbirine benziyor?",
+      "further": "Düz bir yolun her metresinde eşit yük var. Zincirin ise kıyılara yakın, dikleşen bölümlerinde bir metre yatay aralığa daha fazla halka sığıyor. Sarkma azsa bu farkı gözle seçmek zor. Kemerin biçimini ararken önce yükü hangi uzunluğa göre dağıttığını belirt."
     },
     {
-      "heading": "Taşın sınırı, kuvvetin yolu",
-      "body": "İki taşın birleştiği yüzeye derz denir. Her derzde basınç bileşkesinin geçtiği noktaları birleştirirsen itki çizgisini bulursun. Aynı yükler altında birden çok denge çizgisi bulunabilir. Heyman’ın ideal modelinde çekme ve kayma yoktur, ezilme hesaba katılmaz ve mesnetler sabittir. Bu koşullarda taş içinde kalan bir çizgi bulmak dengeye kanıt sağlar.",
+      "heading": "Aynı yük, farklı yatay itki",
+      "body": "Kemerin oturduğu desteklere <strong>mesnet</strong>, aralarındaki yatay uzaklığa <strong>açıklık</strong> denir. Yük simetrikse her ayak ağırlığın yarısını taşır. Aynı açıklıkta kemeri alçalttığında yatay itki büyür. İki ayağın dışa doğru itildiğini düşün.",
+      "more": "Parabolde yükseklik neden paydada?",
+      "further": "Kemeri tepeden ikiye böl. Sol yarının ağırlığı qL/2, bu yükün merkeze yatay uzaklığı L/4. Tepeye göre dengeyi yazarken mesnetteki yatay itkinin kolu yükselme f kadardır. İki momenti eşitleyince H × f = qL² / 8 çıkar. f küçülürse aynı moment için H büyümelidir.",
+      "advancedFormula": true,
+      "formula": "H = qL² / (8f)",
+      "formulaNote": "q yolun her metresine düşen yük, L açıklık, f mesnet hizasından tepeye yükselmedir. İdeal parabolün kendi ağırlığını hesaba katmıyoruz."
+    },
+    {
+      "heading": "Taşların arasından geçen çizgi",
+      "body": "İki taşın birleştiği yüzeye <strong>derz</strong> denir. Her derzde kuvvetlerin bileşkesinin geçtiği noktayı işaretle. Bu noktaların çizdiği yolu <strong>itki çizgisi</strong> diye adlandırırız. Aynı kemerde aynı yükler altında birden çok denge çizgisi bulabilirsin.",
+      "more": "Çizgi taşın kenarına varırsa ne olur?",
+      "further": [
+        "İtki çizgisi halkanın yüzüne eriştiğinde derz bir menteşe gibi dönmeye başlayabilir. Bu olası dönme noktasına mafsal diyoruz. Simetrik yarım daire örneğinde sınır kalınlığa yaklaşırken tepeyi, iki yan bölgeyi ve iki üzengiyi, yani kemerin ayaklara oturduğu noktaları izle.",
+        "Heyman’ın ideal modelinde taşların ezilmediğini, derzlerin kaymadığını ve çekme taşımadığını kabul ediyoruz. Sabit mesnetlerle bir denge çizgisinin taşın içinde kalabilmesi bu model için yeterlidir. Gerçek bir yapının durumuna bu çizimden karar veremezsin.",
+        "t<sub>min</sub> / R ≈ 0,1075 değeri yalnız kendi ağırlığı altındaki yarım daire örneğinde, merkezden geçen doğrularla kesilmiş derzler için geçerlidir. R kemer ekseninin yarıçapıdır."
+      ],
+      "advancedFormula": true,
       "formula": "ρ = en büyük |e| / (t/2)",
       "formulaNote": "e merkezden sapma, t halka kalınlığıdır. ρ = 1 olduğunda çizgi bir yerde sınıra değer. Gerçek bir yapıda malzemenin durumu ve mesnet hareketleri ayrıca incelenir."
     },
     {
-      "heading": "Derz nerede açılabilir?",
-      "body": "İtki çizgisi halkanın yüzüne eriştiğinde derz bir menteşe gibi dönmeye başlayabilir. Bu olası dönme noktasına mafsal diyoruz. Simetrik yarım daire örneğinde sınır kalınlığa yaklaşırken tepeyi, iki yan bölgeyi ve iki üzengiyi, yani kemerin ayaklara oturduğu noktaları izle.",
-      "formula": "t<sub>min</sub> / R ≈ 0,1075",
-      "formulaNote": "Yalnız kendi ağırlığını taşıyan yarım dairede, merkezden çıkan doğrular boyunca kesilmiş derzler için yaklaşık değerdir. R, kemer ekseninin yarıçapıdır. Farklı derz yönleri sonucu değiştirebilir."
-    },
-    {
-      "heading": "Kubbedeki iki doğrultu",
-      "body": "İnce bir küresel kabuğu önce tepeden aşağı inen portakal dilimleri, sonra yatay halkalar hâlinde düşün. Gözsüz, sabit kalınlıklı kabuğun kendi ağırlığı altındaki zar modelinde meridyenler basınç taşır. Çember kuvveti ise tepeden yaklaşık 51,8° uzaklıkta işaret değiştirir. Bir kemer kesitinden bu iki doğrultuyu birden okuyamazsın.",
-      "formula": "N<sub>φ</sub> = −qa / (1 + cos φ) · N<sub>θ</sub> = qa [1/(1 + cos φ) − cos φ]",
+      "heading": "Kubbeyi bir de yukarıdan oku",
+      "body": "Kubbeyi tek bir düşey kesitte görürsen yan yana kemerler hayal edebilirsin. Şimdi yatay bir kesit al. Bu kez bir çember görüyorsun. İnce bir kubbedeki yükleri anlamak için tepeden aşağı inen dilimleri ve bu dilimleri çevreleyen halkaları birlikte incele.",
+      "more": "Çember kuvveti nerede yön değiştirir?",
+      "further": "İnce bir küresel kabuğu önce tepeden aşağı inen portakal dilimleri, sonra yatay halkalar hâlinde düşün. Gözsüz, sabit kalınlıklı kabuğun kendi ağırlığı altındaki zar modelinde meridyenler basınç taşır. Çember kuvveti ise tepeden yaklaşık 51,8° uzaklıkta işaret değiştirir. Bir kemer kesitinden bu iki doğrultuyu birden okuyamazsın.",
+      "advancedFormula": true,
+      "formula": "N<sub>φ</sub> = −qa / (1 + cos φ) &nbsp; ve &nbsp; N<sub>θ</sub> = qa [1/(1 + cos φ) − cos φ]",
       "formulaNote": "q yüzey ağırlığı, a yarıçap ve φ tepeden ölçülen açıdır. Eksi basınç, artı çekme gösterir. Göz veya fener eklenince yükler ve sınır koşulları değişir."
     },
     {
-      "heading": "Cephede hangi oran tasarlanmış?",
-      "body": "Vitruvius’un eustylos düzeninde sütun çapını bir modül sayarsın. Yükseklik 9,5 modül, orta açıklık 3 modül, öteki açıklıklar 2,25 modüldür. Bu kuralları önce yazıp cephenin ölçülerini sınamakla, yüzlerce ölçü arasından ilginç bir oran seçmek farklı kanıtlar üretir.",
+      "heading": "Aynı yapının hangi hâline bakıyorsun?",
+      "body": "Bir yapının ilk çizimiyle onarımdan sonraki kesitini yan yana koy. Birinde iç çapı, ötekinde dış çapı ölçersen iki sayı farklı çıkar. Önce ölçü uçlarını işaretle. Aynı kesiti ve tarihi bulduğunda bir tasarım kuralını sınamaya başlayabilirsin.",
+      "more": "Önceden yazılmış ölçü kuralı neden önemli?",
+      "further": "Vitruvius’un eustylos düzeninde sütun çapını bir modül sayarsın. Yükseklik 9,5 modül, orta açıklık 3 modül, öteki açıklıklar 2,25 modüldür. Bu kuralları önce yazıp cephenin ölçülerini sınamakla, yüzlerce ölçü arasından ilginç bir oran seçmek farklı kanıtlar üretir.",
+      "advancedFormula": true,
       "formula": "n ölçüden n(n − 1)/2 çift",
       "formulaNote": "Sekiz uzunlukla 28 karşılaştırma yapabilirsin. On altı uzunlukta bu sayı 120’ye çıkar. Atölye, eşit uzunluk çiftlerini oran aramasından çıkarır."
     }
   ],
   "lab": {
-    "intro": "“Kemer ve itki çizgisi” bölümünde “İnce zincir eğrisi” örneğini aç. Görünümü asılı zincire geçirip animasyondaki iki eğriyi ara. Ardından <a href='#sutun-modulu-atolyesi'>18 metrelik cephede sütun sayısını değiştir.</a> Modül boyu ile sütun yüksekliği hakkındaki tahminini kaydet.",
+    "intro": "İlk deneydeki parabolü taş kemerle karşılaştır. “İnce zincir eğrisi” örneğinde taşların ağırlığını da izleyebilirsin. Sonra <a href=\"#sutun-modulu-atolyesi\">18 metrelik cepheye iki sütun ekle</a> ve yeni sütunların boyunu tahmin et.",
     "experiments": [
       {
-        "title": "En ince yarım daire ve beş mafsal",
-        "predict": "Yarım dairede bir santimetrelik fark çizginin içeride kalmasına yeter mi?",
+        "title": "Yarım dairede bir santimetrenin etkisi",
+        "predict": "Kalınlığa bir santimetre eklemek itki çizgisinin taş içinde kalmasına yeter mi? Sınırda hangi derzleri izlemelisin?",
         "do": "“İnce yarım daire” örneğinde halka kalınlığını önce 0,53 sonra 0,54 metre yap. İkinci durumda en küçük ve en büyük itkiyi ayrı ayrı göster.",
         "observe": "Modelde sınır yaklaşık 0,537 metre. İki çizgideki temas adayları tepede, iki yanda ve iki üzengide toplanır.",
-        "explain": "0,54 metrede iki çizgi birbirine çok yakındır. Beş konumu iki çizgiden birlikte okursun. Hepsinin aynı anda mafsallaştığını bu kare tek başına göstermez."
+        "explain": "0,54 metrede iki çizgi birbirine çok yakındır. Beş konumu iki çizgiden birlikte okursun. Hepsinin aynı anda mafsallaştığını bu kare tek başına göstermez.",
+        "id": "deney-en-ince-yarim-daire-ve-bes-mafsal"
       },
       {
-        "title": "Sivri kemer neden tepedeki yükü sever?",
+        "title": "Yükü tepeden yana taşı",
         "predict": "Tepe yükünde iki kemerin itki çizgileri nerede farklılaşıyor?",
         "do": "“Sivri kemer, tepede yük” örneğini aç. Eksen biçimini yarım daireye çevir. Sonra tekil yükü yana sürükle.",
         "observe": "Tepedeki 150 kN yükle sapma sivri kemerde yaklaşık %72, yarım dairede %108. Yük yana kayınca simetri bozulur.",
-        "explain": "Tekil yük çizginin yönünü değiştirir. Sivri tepe bu örnekte yük yoluna daha iyi uyar. Eksen seçimiyle yükselmenin de değiştiğini karşılaştırmana ekle."
+        "explain": "Yükü bir noktaya topladığında itki çizgisi orada yön değiştiriyor. Sivri tepe bu örnekte o yola daha iyi uyuyor. Kemerin biçimiyle birlikte yüksekliğin de değiştiğini karşılaştırmana ekle.",
+        "id": "deney-sivri-kemer-neden-tepedeki-yuku-sever"
       },
       {
-        "title": "Kubbede çember çekmesi nerede başlar?",
+        "title": "Kubbede yatay halka ve düşey kesit",
         "predict": "Kubbe 50°’de biterse çember kuvveti çekmeye döner mi?",
         "do": "“Tonoz ve kubbe” bölümünde “Yarım küre” ile “Basık kubbe (50°)” örneklerini aç. İşaret değişimini ve yatay itkiyi ayrı ayrı oku.",
-        "observe": "Yarım kürede geçiş 51,8° dolayında. Basık örnek bu açıya erişmez. Tabanındaki yatay itki ise 0,391 qa olur.",
-        "explain": "Çember çekmesinin kaybolması tabandaki bütün kuvvetleri sıfırlamaz. İki niceliği farklı doğrultularda okursun."
+        "observe": "Yarım kürede geçiş 51,8° dolayında. Basık örnek bu açıya erişmez. Tabanındaki yatay itki ise 0,391 qa olur. Burada q yüzey ağırlığı, a kürenin yarıçapı.",
+        "explain": "Çember çekmesinin kaybolması tabandaki bütün kuvvetleri sıfırlamaz. Örneğin q = 20 kN/m² ve a = 20 m iken 50°’deki çember kuvveti yaklaşık −14 kN/m, tabandaki yatay itki ise yaklaşık 156,5 kN/m. Eksi işareti çemberdeki basıncı gösterir.",
+        "id": "deney-kubbede-cember-cekmesi-nerede-baslar"
       },
       {
         "title": "Altın oranı aramak, bulmak, kanıtlamak",
@@ -99,16 +118,15 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
     }
   ],
   "worked": {
-    "title": "Kubbenin tabanında iki kuvvet",
-    "prompt": "Yüzey ağırlığı 20 kN/m², yarıçapı 20 m olan gözsüz küresel kabukta tabanı 90°’den 50°’ye alırsan çember kuvveti ve yatay itki nasıl değişir?",
+    "title": "İki köprü, aynı yol yükü",
+    "prompt": "12 metrelik açıklığı geçen parabol biçimli bir kemere yolun her metresi 4 kilonewton yük veriyor. Tepe yüksekliği 4 metreden 2 metreye inerse ayaklara iletilen kuvvetler nasıl değişir? Bu örnekte kemerin kendi ağırlığını ihmal et.",
     "steps": [
-      "Önce kuvvet ölçeğini hesapla. qa = 20 × 20 = 400 kN/m.",
-      "Yarım kürede cos 90° = 0. Çember kuvveti +400 kN/m, tabandaki meridyen kuvvetinin yatay bileşeni sıfırdır.",
-      "50° için cos φ ≈ 0,643. Çemberde 400 × (1/1,643 − 0,643) ≈ −14 kN/m bulursun. Eksi işareti basıncı gösterir.",
-      "Meridyen kuvvetinin büyüklüğü 400 / 1,643 ≈ 243,5 kN/m. Yatay bileşeni yaklaşık 243,5 × 0,643 ≈ 156,5 kN/m.",
-      "Taban yarıçapı 20 sin 50° ≈ 15,32 m. İdeal çekme halkasında kuvvet 156,5 × 15,32 ≈ 2.398 kN olur."
+      "Önce bütün yolu hesaba kat. Metre başına 4 kilonewton ile 12 metreyi çarp. Toplam 48 kilonewton, kısaca 48 kN bulursun.",
+      "Yük iki tarafa eşit dağılıyor. Her ayağın düşey payı 48 / 2 = 24 kN. Kemerin yükselmesi bu payı değiştirmiyor.",
+      "Yatay itkiyi H = qL² / (8f) ile bul. İlk durumda 4 × 12² / (8 × 4) = 18 kN. Bu değer her ayakta dışa doğru etki eder.",
+      "Yüksekliği 2 metreye indir. Payda yarıya düştü. Yatay itki 4 × 12² / (8 × 2) = 36 kN oldu."
     ],
-    "result": "Basık örnekte çember basınçta kaldı ve tabandaki yatay itki arttı. Atölyede 0,391 qa ile 0,300 qa² değerlerini karşılaştır. İlki uzunluk başına kuvveti, ikincisi halkadaki kuvveti verir."
+    "result": "Her iki durumda da bir ayağa düşen düşey yük 24 kN. Yatay itki 18 kN’dan 36 kN’a çıktı. Şimdi bu kez yüksekliği sabit tutup yol yükünü iki katına çıkar. Hangi oklar uzayacak?"
   },
   "misconceptions": [
     {
@@ -135,15 +153,15 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
     },
     {
       "term": "Mafsal",
-      "definition": "İtki çizgisinin halka yüzüne değdiği derzde açılan menteşe; simetrik bir kemerde beş mafsal bir yıkılma mekanizması kurar."
+      "definition": "Bir derzin bir kenarı çevresinde dönmesine izin veren bağlantı. İtki çizgisinin kenara ulaşması olası mafsal yerini gösterir."
     },
     {
       "term": "Katener (zincir eğrisi)",
-      "definition": "Kendi ağırlığıyla asılı düzgün bir zincirin biçimi, y = a cosh(x/a); ters çevrilince kendi ağırlığını yalnız basınçla taşıyan kemer olur."
+      "definition": "Kendi ağırlığı altında asılı düzgün bir zincirin eğrisi. Aynı yük dağılımında ters biçimi basınçla taşınan bir kemere örnek olur."
     },
     {
       "term": "Çember kuvveti",
-      "definition": "Kubbede yatay halkalar boyunca akan kuvvet; tepede basınç, yarım kürede tepeden 51,8°'yi geçen alt bölgede çekmedir."
+      "definition": "Kubbede yatay halka boyunca etkiyen kuvvet. Kendi ağırlığını taşıyan düzgün, ince ve gözsüz yarım küre modelinde tepeden yaklaşık 51,8° sonra çekmeye geçer."
     },
     {
       "term": "Pandantif",
@@ -165,7 +183,8 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Yapı statiğinde aynı yükler için olası denge çizgilerini, mimarlık tarihinde aynı yapı için farklı dönemlere ait belgeleri karşılaştırırsın. Bir rölöve üzerinde çatlağın konumunu işaretle. Sonra gözlemin tarihini, onarım kaydını ve hesapta sabit kabul ettiğin mesnetleri ayrı katmanlarda göster. Modelin sınanması için hangi bilginin eksik kaldığını belirt."
+      "Yapı statiğinde aynı yükler için olası denge çizgilerini, mimarlık tarihinde aynı yapı için farklı dönemlere ait belgeleri karşılaştırırsın. Bir rölöve üzerinde çatlağın konumunu işaretle. Sonra gözlemin tarihini, onarım kaydını ve hesapta sabit kabul ettiğin mesnetleri ayrı katmanlarda göster. Modelin sınanması için hangi bilginin eksik kaldığını belirt.",
+      "Kendi ağırlığını taşıyan yarım daire kemerde, kesitteki uzunlukların her birini ikiye katla. Bir metre derinlik başına kesit alanı ve ağırlık dört katına çıkar. Moment kolları iki katına çıktığı için ağırlık momenti sekiz kat büyür. Yüksekliğe böldüğünde yatay itki de dört katına çıkar. Başlangıçtaki köprü örneğinde ise metre başına yol yükü sabitti. Bu iki deneyi karşılaştırırken hangi yükü nasıl değiştirdiğini yaz."
     ],
     "topics": [
       "Yapı statiği",
@@ -179,37 +198,37 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
   },
   "quiz": [
     {
-      "question": "Varsayılan yarım daire kemerin (L 10 m, t 1 m) bütün ölçülerini iki katına çıkarıyorsun (L 20 m, t 2 m). En ortadaki çizginin yatay itkisi H ve geometrik güvenlik katsayısı ne olur?",
+      "question": "Açıklık ve her metreye düşen yol yükü sabit. İdeal parabol kemerin yükselmesini yarıya indiriyorsun. Her bir ayakta ne beklenir?",
       "options": [
-        "H iki katına çıkar, katsayı yarıya iner",
-        "H dört katına çıkar, katsayı değişmez",
-        "H sekiz katına çıkar, katsayı değişmez",
-        "İkisi de değişmez"
+        "Yalnız düşey yük iki katına çıkar.",
+        "Yatay itki iki katına çıkar, düşey yük sabit kalır.",
+        "İki bileşen de yarıya iner.",
+        "Yalnız yatay itki yarıya iner."
       ],
       "answer": 1,
-      "explanation": "1 m derinlik başına ağırlık alanla, yani L² ile büyür; kol uzunlukları ve yükseklik L ile büyüdüğü için H = moment ÷ yükseklik de L² ile büyür. Sayfada H 61,9 kN'dan 247,5 kN'a çıkar, katsayı 1,86'da kalır: güvenli kuramda kararlılık bir geometri sorusudur."
+      "explanation": "Toplam yük sabit ve ayaklar arasında eşit paylaşılıyor. Yükselme yarıya inince yatay itkinin moment kolu kısalıyor. Dengeyi korumak için yatay itki iki katına çıkıyor."
     },
     {
-      "question": "Zar kuramına göre aşağıdaki küresel kubbelerden hangisinde çember kuvveti hiçbir yerde çekmeye dönmez?",
+      "question": "Sabit kalınlıklı, gözsüz ve yalnız kendi ağırlığını taşıyan küresel bir kubbede çember kuvveti tepeden 51,8° sonra çekmeye geçiyor. Kubbe nerede biterse bu bölgeye hiç ulaşmaz?",
       "options": [
-        "Yarım küre (tabana kadar 90°)",
-        "Tabana kadar 60°'lik kubbe",
-        "Tabana kadar 50°'lik basık kubbe",
-        "Gözlü ve fenerli yarım küre"
+        "90°",
+        "60°",
+        "50°",
+        "75°"
       ],
       "answer": 2,
-      "explanation": "Gözsüz kubbede çekme 51,8°'de başlar; 50°'de kesilen kubbe o bölgeye hiç inmez. 60°'lik kubbede 51,8° ile 60° arası çekmededir, fener ise tepe halkasını da çekmeye sokar. Bedel: 50°'lik kubbe tabanda 0,391 qa'lık yatay itki yapar."
+      "explanation": "50°’de biten kubbe işaret değişimine varmadan sona erer. Bu, tabanda yatay itki bulunmadığı anlamına gelmez."
     },
     {
-      "question": "Bir yapıdan 8 ölçü aldın ve 28 ikili oranda φ aradın. Ölçü sayısını 16'ya çıkarırsan karşılaştırabileceğin oran sayısı yaklaşık kaç olur?",
+      "question": "İki farklı tarihe ait kubbe çizimindeki çaplar uyuşmuyor. Bir onarımın çapı değiştirdiğini söylemeden önce hangi kanıtı ararsın?",
       "options": [
-        "32",
-        "56",
-        "120",
-        "256"
+        "Çizimlerdeki renk sayısını",
+        "Yapının üslup etiketini",
+        "Aynı sınırlar arasında ölçekli ölçülerle tarihli onarım kayıtlarını",
+        "Çap ile yüksekliğin altın orana yakınlığını"
       ],
       "answer": 2,
-      "explanation": "n ölçüden n(n − 1)/2 çift çıkar: 16 × 15 / 2 = 120. Çift sayısı ölçü sayısının karesiyle büyüdüğü için rastlantısal isabet olasılığı hızla artar; sayfada %51'den %94'e çıkar."
+      "explanation": "Bir çizim iç çapı, öteki dış çapı gösterebilir. Aynı ölçüm noktalarını kullandıktan sonra tarihlerle onarım belgelerini karşılaştırmak gerekir."
     }
   ],
   "next": [
@@ -269,9 +288,16 @@ window.ACELYA_DIGEST["mimarlik-tarihi-ve-yapi"] = {
       "description": "Önden bakışta üç nokta aynı yatay doğrultuda. Zincir bu sırada görüş doğrultusunda derinliğe uzanıyor."
     },
     "Kılavuzları göster": {
-      "at": 600,
-      "question": "Kırmızı noktanın üstteki uzaklığı ile soluk eğrinin alttaki uzaklığı eşitlendi mi?",
-      "description": "Kırmızı nokta mesnetlerin yaklaşık 84 birim üstünde. Başlangıçtaki ince eğrinin ortası 119 birim aşağıda. Dönüş hâlâ sürüyor."
+      "at": 800,
+      "question": "Kırmızı noktanın yükseldiği mesafe ile ince eğrinin sarktığı mesafeyi hangi çizgiye göre karşılaştırırsın?",
+      "description": "İki ucu birleştiren yatay çizgi simetri eksenidir. Kırmızı nokta bu eksenin yaklaşık 119 birim üstünde. İlk eğrinin ortası aynı miktarda aşağıda."
     }
+  },
+  "reading": {
+    "question": "Kemer, köprünün ayaklarını neden dışa doğru iter?",
+    "intro": "Bir zinciri iki ucundan tut. Ortadaki halka aşağı sarkar. Aynı eğriyi ters çevirdiğinde taş kemerin tepesiyle karşılaşırsın. Yükün nereye gittiğini anlamak için önce uçlardaki kuvvetlerin yönüne bakacağız.",
+    "lens": "İki sarı nokta kemerin oturduğu yerleri gösteriyor. Uçlar sabitken kırmızı halkanın dönüşünü soldaki küçük çizimden de izle. Kılavuzları açıp sarkma ile yükselmeyi karşılaştır.",
+    "practice": "Açıklığı koru, kemeri alçalt",
+    "takeaway": "Önce yükün nasıl dağıldığını ve ayakların nerede olduğunu belirle. Biçimi değiştirirken yatay itkiyi düşey paydan ayrı izle. Tarihî bir yapıyı yorumlarken de kullandığın çizimin hangi yapım evresini gösterdiğini sor."
   }
 };

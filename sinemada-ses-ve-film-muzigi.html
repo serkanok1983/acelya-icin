@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sinemada Ses ve Film Müziği</title>
-  <meta name="description" content="Kapıdaki ikinci vuruşu görüntüden ayır. Sesin zamanını kaydırmak, dinleyicinin neden döndüğüne ilişkin yorumunu değiştiriyor mu?">
+  <meta name="description" content="Kapıya iki kez vur. İkinci sesi yedi kare geciktirip bakışın ne zaman döndüğünü izle. Üç nota ekle. Müziği karakter de duyuyor mu?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
@@ -16,16 +16,159 @@
   <main class="app-content lesson cinema-lesson">
     <header class="lesson-intro">
       <h1>Sinemada Ses ve Film Müziği</h1>
-      <p>Kapıdaki ikinci vuruşu görüntüden ayır. Sesin zamanını kaydırmak, dinleyicinin neden döndüğüne ilişkin yorumunu değiştiriyor mu?</p>
+      <p>Kapıya iki kez vur. İkinci sesi yedi kare geciktirip bakışın ne zaman döndüğünü izle. Üç nota ekle. Müziği karakter de duyuyor mu?</p>
     </header>
+    <section class="field-study" id="ikinci-vurus" data-after-concepts aria-labelledby="vurus-baslik">
+      <h3 id="vurus-baslik">Ses ile eli sen eşleştir</h3>
+      <p>El 4. ve 12. karelerde vuruyor. İkinci sesi kaydır. Dinleyici o sesten iki kare sonra dönsün. Ardından üç nota ekle. Kapının ardına dair beklentin değişti mi?</p>
+      <svg viewBox="0 0 360 228" aria-hidden="true">
+        <defs>
+          <linearGradient id="oda-isigi" x2="1" y2=".3">
+            <stop stop-color="#34566c"/><stop offset="1" stop-color="#172635"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="107" fill="url(#oda-isigi)"/>
+        <path d="M10 107V5H125V107" stroke="#956653" stroke-width="6" fill="#724c48"/>
+        <path d="M23 108V17H111V108M50 17V108" fill="none" stroke="#4c3939" stroke-width="3"/>
+        <circle cx="91" cy="55" r="17" stroke="#f9c072" stroke-width="5" fill="#603936"/>
+        <circle cx="91" cy="38" r="6" fill="#f9c072"/>
+        <circle id="tokmak-iz" cx="91" cy="55" r="24" stroke="#fff0ad" stroke-width="3" fill="none" opacity="0"/>
+        <g id="tokmak-el">
+          <path d="M181 68L275 79V102L178 89Z" fill="#379093"/>
+          <path d="M188 68L173 67L158 54L141 55Q133 55 135 64L138 82Q142 90 150 88L164 85L184 89Z" fill="#efb889"/>
+          <path d="M141 66L159 65L167 72M142 76L156 74" stroke="#bb785b" fill="none" stroke-width="2"/>
+        </g>
+        <rect x="205" width="155" height="107" fill="#39556a"/>
+        <path d="M205 0V107" stroke="#112434" stroke-width="6"/>
+        <path d="M246 107Q253 68 279 72Q314 70 320 107" fill="#f0a562"/>
+        <g transform="translate(280 48)">
+          <g id="tokmak-yuz">
+            <circle r="33" fill="#efb889"/>
+            <path d="M-30 23Q-58 -5 -25 -34Q4 -55 36 -18L7 -13L-6 13L-9 25Z" fill="#27283b"/>
+            <path d="M29 -5L39 6L28 8Z" fill="#efb889"/>
+            <circle cx="19" cy="-3" r="3" fill="#163146"/>
+            <path d="M17 16H26" stroke="#7d4338" stroke-width="2"/>
+          </g>
+        </g>
+        <g text-anchor="end"><text x="62" y="131">El</text><text x="62" y="157">Ses</text><text x="62" y="183">Bakış</text><text x="62" y="209">Müzik</text></g>
+        <path d="M76 126H340M76 152H340M76 178H340M76 204H340" stroke="#557185" stroke-width="2"/>
+        <path d="M108 118V134M172 118V134" stroke="#ffb68a" stroke-width="6"/>
+        <g stroke="#ffe590" stroke-width="3" fill="none">
+          <path d="M98 152H102L105 145L110 162L114 152H118"/>
+          <path id="vurus-tepe" d="M-10 152H-6L-3 145L2 162L6 152H10"/>
+        </g>
+        <circle id="vurus-bakis" cy="178" r="6" fill="#76e2cf"/>
+        <g id="vurus-notalar" fill="#bea8ff" display="none">
+          <circle cx="260" cy="209" r="5"/><circle cx="284" cy="199" r="5"/><circle cx="308" cy="204" r="5"/>
+        </g>
+        <path id="vurus-imlec" stroke="#fff" stroke-width="2" d="M0 111V218"/>
+      </svg>
+      <label><input type="checkbox" id="vurus-gecikme">İkinci sesi yedi kare geciktir</label>
+      <label><input type="checkbox" id="vurus-muzik">Bakıştan sonra üç nota ekle</label>
+      <button type="button" class="app-btn-primary" style="min-height:44px;margin:.4rem 0" id="vurus-dinle">Sahneyi dinle</button>
+      <span id="vurus-durum" role="status"></span>
+      <output id="vurus-yorum" for="vurus-gecikme vurus-muzik" aria-live="polite"></output>
+      <p>Bu yavaş gösterimde saniyede on kare ilerliyoruz. Çizgilerin üzerindeki işaretler, ses kapalıyken de elin, vuruşun ve bakışın sırasını gösteriyor.</p>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        const button = get("vurus-dinle"), status = get("vurus-durum");
+        const second = () => get("vurus-gecikme").checked ? 19 : 12;
+        const music = () => get("vurus-muzik").checked;
+        const x = frame => 76 + 8 * frame;
+        const shift = (id, dx) => get(id).setAttribute("transform", "translate(" + dx + " 0)");
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        let audio, current;
+        function draw(frame) {
+          const distance = Math.min(Math.abs(frame - 4), Math.abs(frame - 12));
+          const hit = distance < .6;
+          shift("tokmak-el", -39 * (reduced.matches ? Number(hit) : Math.max(0, 1 - distance / 2)));
+          get("tokmak-iz").setAttribute("opacity", hit ? 1 : 0);
+          get("tokmak-yuz").setAttribute("transform", frame >= second() + 2 ? "scale(-1 1)" : "scale(1 1)");
+          shift("vurus-imlec", x(reduced.matches ? Math.floor(frame) : frame));
+        }
+        function stop(message = "") {
+          if (current) {
+            cancelAnimationFrame(current.animation);
+            for (const tone of current.tones) tone.stop();
+            current = null;
+          }
+          status.textContent = message;
+          button.textContent = "Sahneyi dinle";
+        }
+        function layout() {
+          stop();
+          draw(0);
+          const peak = second();
+          shift("vurus-tepe", x(peak));
+          get("vurus-bakis").setAttribute("cx", x(peak + 2));
+          get("vurus-notalar").setAttribute("display", music() ? "inline" : "none");
+          get("vurus-yorum").textContent = (peak === 12
+            ? "El ve ses 12. karede buluşuyor. Baş 14. karede dönüyor."
+            : "El 12. karede vuruyor. Ses 19. karede geliyor. Baş 21. karede dönüyor.")
+            + (music() ? " Üç nota 23. karede başlıyor. Dinleyici müzikten önce döndü. Notaları kimin duyduğunu nasıl sınarsın?"
+              : " Bakışa en yakın ses hangisi?");
+        }
+        function note(run, at, hz, knock) {
+          const tone = audio.createOscillator(), gain = audio.createGain();
+          tone.type = knock ? "triangle" : "sine";
+          tone.frequency.setValueAtTime(hz, at);
+          if (knock) tone.frequency.exponentialRampToValueAtTime(hz / 2, at + .065);
+          gain.gain.setValueAtTime(0, at);
+          gain.gain.linearRampToValueAtTime(knock ? .26 : .11, at + .006);
+          const end = at + (knock ? .17 : .34);
+          gain.gain.exponentialRampToValueAtTime(.0001, end);
+          tone.connect(gain).connect(audio.destination);
+          tone.start(at);
+          tone.stop(end);
+          run.tones.push(tone);
+        }
+        async function play() {
+          if (current) return stop("Durduruldu.");
+          window.AcelyaCinemaAudio.stop();
+          const run = {tones: []};
+          current = run;
+          button.textContent = "Durdur";
+          status.textContent = "";
+          draw(0);
+          try {
+            audio ||= new (window.AudioContext || window.webkitAudioContext)();
+            await audio.resume();
+            if (current !== run) return;
+            const start = audio.currentTime + .05;
+            for (const frame of [4, second()]) note(run, start + frame / 10, 280, true);
+            if (music()) [392, 493.88, 440].forEach((hz, i) => note(run, start + 2.3 + i * .3, hz, false));
+            function tick() {
+              if (current !== run) return;
+              const frame = Math.max(0, (audio.currentTime - start) * 10);
+              draw(Math.min(33, frame));
+              if (frame >= 33) return stop("Sahne tamamlandı.");
+              run.animation = requestAnimationFrame(tick);
+            }
+            tick();
+          } catch {
+            if (current === run) stop("Ses açılamadı. Renkli işaretleri yukarıdan aşağıya karşılaştır.");
+          }
+        }
+        get("ikinci-vurus").addEventListener("change", layout);
+        button.addEventListener("click", play);
+        document.addEventListener("click", event => {
+          if (current && event.target.closest("#sinema-ses, .digest-section-head button, #gorsel-anlatim")) stop();
+        });
+        window.addEventListener("pagehide", () => { stop(); audio?.close(); audio = null; });
+        document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+        layout();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Atölye</a>
+      <a href="#atolye">Altı ses örneği</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
     <section id="atolye" class="lesson-lab" aria-labelledby="atolye-title">
       <h2 id="atolye-title">Aynı kapıyı farklı seslerle dinle</h2>
-      <p>Örnekler kendiliğinden çalmaz. Önce plan açıklamasından sesin olası kaynağını seç, sonra ‘Ses örneğini dinle’ düğmesiyle duyduklarını karşılaştır.</p>
+      <p>Bir ses kurgusu seç. Planları oku, sesin kaynağını tahmin et. “Ses örneğini dinle” düğmesine basıp ilk izleniminle karşılaştır.</p>
       <div class="lesson-workbench cinema-workbench">
         <form class="lesson-controls">
           <div>
@@ -69,19 +212,21 @@
       <h3>Motif ve dinleme</h3>
       <p>Bir motifin işlevini anlamak için önce tekrarların nerede duyulduğunu not et. Ardından tempo, ses yüksekliği, çalgı veya aralık değişiminin görüntüyle ilişkisine bak. Buradaki sesler öğretim için sentezlendi. Müzikal anlamın kaynak, sahne ve tekrar ilişkisiyle sınanmasına yardım eder.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Kapı görüntü dışında kalıyor ama karakter vuruşa dönüyor. İlk olası okuma nedir?</summary><p>Kaynak görüntü sınırının dışında olabilir ve olay dünyasında kalabilir.</p></details>
       <details class="lesson-question"><summary>Sonraki mekânın sesi yeni plandan önce başlarsa hangi terim kullanılır?</summary><p>Sonraki görüntüden gelen sesin daha erken girişine J kesme denir.</p></details>
       <details class="lesson-question"><summary>Bir leitmotif okumasını ne güçlendirir?</summary><p>Motifin tanınması ve anlamlandırılması için tekrarlar ve bağlamları birlikte incelenir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="sinemada-kurgu-ve-zaman.html">Bir sesin zamanı ile görüntünün ve eylemin zamanını ayır.</a></li>
         <li><a href="muzik-kurami-ve-akort.html">Nota aralıkları ve diziler hakkında temel deneyleri aç.</a></li>
         <li><a href="film-cozumleme-atolyesi.html">Arşiv filmlerinde planları ve yoruma dayanak olan ayrıntıları bul.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://cup.columbia.edu/book/audio-vision-sound-on-screen/9780231546379/">Michel Chion, Audio-Vision</a> · Ses ile görüntü ilişkisi üzerine birincil kuramsal metin.</li>
@@ -106,7 +251,7 @@
       },
       "dis": {
         "shots": [
-          "Boş koridor. Kapı durur.",
+          "Boş koridorun sonunda kapalı bir kapı görünür.",
           "Seyirci üç nota duyar. Sahnedeki kişiler bu müziğe tepki vermez."
         ],
         "readouts": [
@@ -147,7 +292,7 @@
           "Daha sonra boş koltuk belirir. Aynı aralık ilişkisine sahip motif daha pes ve yavaş duyulur."
         ],
         "readouts": [
-          "İkinci motif ilk örnekteki üç notanın aralık yönünü korur. Hız ve yükseklik değişir.",
+          "İkinci ezgi de önce yükseliyor, ardından biraz alçalıyor. Bu kez notalar daha pes ve araları daha uzun.",
           "Leitmotif, tekrar eden bir müzik öğesinin kişi, yer, nesne veya düşünceyle ilişki kurmasına dayanır. Değişim bu ilişkinin yeni bağlamda işitilmesini sağlar.",
           "Her tekrar leitmotif sayılmaz. Motifin belirli görüntüler veya durumlarla yeterince tutarlı tekrar edip etmediğini izle."
         ],

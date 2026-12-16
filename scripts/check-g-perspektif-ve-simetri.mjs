@@ -263,8 +263,11 @@ if (process.argv.includes("--browser")) {
       await sel("isTil", "hex"); await settle(); await has("isGroup", "p6m · *632"); await sel("isTil", "tri"); await range("isTheta", 20); await settle(); await has("isGroup", "p6m"); await sel("isTil", "sq"); await range("isTheta", 45); await settle(); await has("isStatus", "tek doğru olur"); await range("isTheta", 75); await page.check("#isCircle"); await settle(); await noNaN("is");
       await pressR(); await has("isGroup", "p4m"); await has("isColourOut", "p3m1"); ok((await page.locator("#isTil").inputValue()) === "o488", "R sıfırlar (5)");
       await drawn("is");
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator(".digest").scrollIntoViewIfNeeded();
-      ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür"); ok(((await page.locator(".digest").textContent()) || "").includes("K1·K2"), "defter içeriği yüklendi");
+      const theory = page.locator(".digest.reading-theory");
+      await theory.waitFor({ state: "visible", timeout: 15000 });
+      await theory.scrollIntoViewIfNeeded();
+      ok((await theory.textContent()).includes("K1·K2"), "kaçış noktalarının çarpımı anlatımda");
+      ok(await page.locator(".digest #defter-laboratuvar").isVisible(), "deneyler görünür");
       for (const t of ["pf", "fl", "an", "sy", "is"]) { await page.click("#tab-" + t); await settle(); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px ${t}: yatay taşma yok`); }
       ok(!(await page.locator("main").textContent()).includes("NaN"), "NaN yok");
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));

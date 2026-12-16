@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sinemada Mizansen</title>
-  <meta name="description" content="Özgün bir mekân taslağında kadrajı, ışığı, renkleri, dekoru, kostümü ve oyuncunun konumunu değiştirerek dikkatin nasıl yöneldiğini izle.">
+  <meta name="description" content="Işığı yüz ile kapı eşiği arasında gezdir. Oyuncuyu iki adım yürüt, sonra kadrajı daralt. Bir odada seyircinin dikkatini nasıl yönlendirirsin?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
@@ -16,10 +16,72 @@
   <main class="app-content lesson cinema-lesson">
     <header class="lesson-intro">
       <h1>Sinemada Mizansen</h1>
-      <p>Özgün bir mekân taslağında kadrajı, ışığı, renkleri, dekoru, kostümü ve oyuncunun konumunu değiştirerek dikkatin nasıl yöneldiğini izle.</p>
+      <p>Işığı yüz ile kapı eşiği arasında gezdir. Oyuncuyu iki adım yürüt, sonra kadrajı daralt. Bir odada seyircinin dikkatini nasıl yönlendirirsin?</p>
     </header>
+    <section class="field-study" id="esik-prova" data-after-concepts aria-labelledby="esik-baslik">
+      <h3 id="esik-baslik">Oyuncu mu yaklaştı, yüzü mü büyüdü?</h3>
+      <p>Kapının koluna bak. Oyuncuyu adım adım ilerlet. Sonra ilk yerine döndür ve yalnızca çerçeveyi daralt. Hangi seçimde kolu yeniden görebilirsin?</p>
+      <svg id="esik-plan" viewBox="0 0 340 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="esik-duvar" x2="1" y2=".3">
+            <stop stop-color="#213651"/><stop offset="1" stop-color="#4f7379"/>
+          </linearGradient>
+          <linearGradient id="esik-isik" x2=".1" y2="1">
+            <stop stop-color="#ffd190" stop-opacity=".7"/><stop offset="1" stop-color="#ffdc8b" stop-opacity=".12"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 0H340V200H0Z" fill="url(#esik-duvar)"/>
+        <path d="M0 138H340V143H0Z" fill="#1b2c43"/>
+        <path d="M0 143H340V200H0Z" fill="#685054"/>
+        <path d="M0 154H340M0 171H340M0 194H340M18 143L-68 200M63 143L-1 200M108 143L64 200M153 143L129 200M198 143L194 200M243 143L259 200M288 143L324 200" stroke="#3d3541" fill="none"/>
+        <path d="M0 24H24V115H0Z" fill="#eac289" stroke="#172639" stroke-width="5"/>
+        <path d="M24 24L176 0H309L24 115Z" fill="#ffd683" opacity=".08"/>
+        <path d="M238 146V21H313V146" fill="#2f2f3c" stroke="#202438" stroke-width="7"/>
+        <path d="M242 144V26H309V144Z" fill="#865440"/>
+        <path d="M251 35H300V78H251ZM251 98H300V132H251Z" fill="#744337" stroke="#ae714d" stroke-width="2"/>
+        <circle cx="251" cy="83" r="6" fill="#ffd397" stroke="#372934" stroke-width="2"/>
+        <path d="M242 144H309" stroke="#ffe097" stroke-width="4"/>
+        <path d="M242 146H309L340 200H132Z" fill="url(#esik-isik)"/>
+        <g id="esik-oyuncu" transform="translate(78 0)">
+          <ellipse cy="161" rx="28" ry="5" fill="#192238" opacity=".7"/>
+          <path d="M-7 116L-12 159H-2M6 116L12 159H21" fill="none" stroke="#20263a" stroke-linecap="round" stroke-width="9"/>
+          <path d="M-15 67Q-5 63 11 69L20 127H-24Z" fill="#d27241"/>
+          <path d="M-10 75L-6 104L10 111" fill="none" stroke="#a64f32" stroke-width="10" stroke-linecap="round"/>
+          <path d="M-1 40Q18 38 17 52L21 57H16L13 66L-6 64Z" fill="#ffbe8b"/>
+          <path d="M-15 59Q-23 35-4 32Q13 30 19 44L8 43L3 54L-1 51L-6 66L-19 70Z" fill="#392533"/>
+          <circle cx="13" cy="51" r="1.65" fill="#392533"/>
+          <path d="M9 47L15 46M10 60L15 61" stroke="#653338" stroke-width="1.4"/>
+          <path d="M-9 64L11 68L6 75L-13 70Z" fill="#e8bc70"/>
+        </g>
+      </svg>
+      <label for="esik-adim">Oyuncunun kapıya doğru attığı adım sayısı</label>
+      <input type="range" id="esik-adim" min="0" max="2" value="0" aria-describedby="esik-yorum">
+      <label><input type="checkbox" id="esik-yakin"> Yüzün çevresini kırpıp büyüt</label>
+      <output id="esik-yorum" for="esik-adim esik-yakin" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function block() {
+          const steps = Number(get("esik-adim").value);
+          const close = get("esik-yakin").checked;
+          const x = 78 + steps * 68;
+          get("esik-oyuncu").setAttribute("transform", "translate(" + x + " 0)");
+          get("esik-plan").setAttribute("viewBox", close ? (x - 51) + " 21 119 70" : "0 0 340 200");
+          const position = ["Oyuncu başlangıç yerinde.", "Oyuncu kapıya bir adım yaklaştı.", "Oyuncu iki adım attı."][steps];
+          const frame = close
+            ? steps === 2
+              ? " Yakın planda yüzüyle birlikte kapı kolu da görünüyor. Aynı dar çerçevede kolun ilk kez görünmesini ne sağladı?"
+              : " Yüz büyüdü. Kapı kolu çerçevenin dışında kaldı. Yalnız bu görüntüye bakan biri aradaki uzaklığı nasıl kestirebilir?"
+            : " Geniş planda ayakları, eşiği ve aradaki döşemeyi birlikte görüyorsun. Yüzün görüntüdeki boyutuna dikkat et.";
+          get("esik-yorum").textContent = position + frame;
+        }
+        get("esik-prova").addEventListener("input", block);
+        block();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Atölye</a>
+      <a href="#atolye">Yedi sahne düzeni</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
@@ -53,7 +115,7 @@
           </figure>
           <dl class="lesson-metrics cinema-readouts" aria-live="polite">
             <div><dt>Gözlem</dt><dd data-result>Kişi, kapı ve zemin bir arada görünür. Seyirci bir sonraki hareketin izleyeceği mesafeyi öngörebilir.</dd></div>
-            <div><dt>Yorum</dt><dd data-result>Geniş ölçek konum ilişkisini öne çıkarır. Kişiye ait küçük bir ifade geri çekilirken çevrenin işe katılması daha görünür olur.</dd></div>
+            <div><dt>Yorum</dt><dd data-result>Geniş planda yüzün küçük bir hareketini kaçırabilirsin. Buna karşılık kapının, oyuncunun ve aradaki boşluğun birbirine göre yerini görürsün.</dd></div>
             <div><dt>Yorumun sınırı</dt><dd data-result>Geniş plan bir mekânı bütünüyle açıklamak zorunda değildir. Kadraj dışında kalan giriş ve kişiler anlatıda önem kazanabilir.</dd></div>
           </dl>
         </div>
@@ -64,23 +126,25 @@
       <h3>Sahne düzeni ve kadraj</h3>
       <p>Dekor, kostüm, ışık ve oyuncu yerleşimi çekimden önce ve çekim sırasında düzenlenebilir. Kadrajın ölçeği ve bakış konumu bunların ne kadarını seçtiğimizi belirler. Aynı setten çekilen geniş, orta ve yakın planlar, seyirciye mekân hakkında farklı bilgi payları verir.</p>
       <h3>Işık, renk ve yüzey</h3>
-      <p>Işık yönü ve karşıtlık bir yüzeyi başka yüzeylerden ayırabilir. Renk ilişkisi, koyu-açık derecesi veya tekrar edilen bir nesnenin yeriyle birlikte çalışır. Bu örnekteki düz renkli şema dikkatin dağılımını tartıştırır. Mercek, pozlama veya gerçek cilt tonunun fiziksel simülasyonu değildir.</p>
+      <p>Işık yönü ve karşıtlık bir yüzeyin çevresinden ayrılmasını sağlayabilir. Renk ilişkisi, koyu-açık derecesi veya tekrar edilen bir nesnenin yeriyle birlikte çalışır. Burada düz renklerle çizilmiş taslaklar üzerinden dikkatin nereye yöneldiğini tartışıyoruz. Gerçek bir sette mercek, pozlama ve cilt tonu gibi etkenler de görünürlüğü değiştirir.</p>
       <h3>Dikkat ve hareket</h3>
       <p>Bloklamada oyuncu yalnız bir noktada durmaz. Bakışı, gövde yönü, giriş ve çıkışları sahneye biçim verir. Kapıya yürüyen oyuncunun sağda sona ermesi öteki kenarda yeni bir boşluk yaratabilir. Karşılaştırmada, dikkati bir nesneye taşıyan en az iki işareti göster.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Geniş plandan yakın plana geçince ne doğrudan değişir?</summary><p>Kadraj ölçeği, seçilen konu ile görünür çevre arasındaki oranı değiştirir.</p></details>
       <details class="lesson-question"><summary>Bloklama neyi düzenler?</summary><p>Oyuncu ve nesnelerin konumu, bakış ve hareket yönü ile birlikte düzenlenir.</p></details>
       <details class="lesson-question"><summary>Renk için hangi yorum daha sınanabilir?</summary><p>Renkler arasında görülebilen bağ açıkça belirtilir. Başka renk ve ton koşullarıyla karşılaştırılabilir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="sinema-dili-ve-kurgu.html">Kadraj ölçeği, mercek ve mekân yönü deneylerini aç.</a></li>
         <li><a href="film-cozumleme-atolyesi.html">Arşiv filmlerinde planları ve yoruma dayanak olan ayrıntıları bul.</a></li>
         <li><a href="perspektif-ve-simetri.html">Kamera ve sahne yüzeylerinin derinlik ilişkilerini karşılaştır.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.ucpress.edu/books/film-as-art-50th-anniversary-printing/paper">Rudolf Arnheim, Film as Art</a> · Kadraj, kırpma ve görüntünün biçimsel farklılıkları.</li>
@@ -97,7 +161,7 @@
         ],
         "readouts": [
           "Kişi, kapı ve zemin bir arada görünür. Seyirci bir sonraki hareketin izleyeceği mesafeyi öngörebilir.",
-          "Geniş ölçek konum ilişkisini öne çıkarır. Kişiye ait küçük bir ifade geri çekilirken çevrenin işe katılması daha görünür olur.",
+          "Geniş planda yüzün küçük bir hareketini kaçırabilirsin. Buna karşılık kapının, oyuncunun ve aradaki boşluğun birbirine göre yerini görürsün.",
           "Geniş plan bir mekânı bütünüyle açıklamak zorunda değildir. Kadraj dışında kalan giriş ve kişiler anlatıda önem kazanabilir."
         ],
         "effect": "wide"
@@ -107,7 +171,7 @@
           "Aynı kapı ve oyuncu. Kamera yüz ve gövdeye yaklaşır, kapı daha az yer kaplar."
         ],
         "readouts": [
-          "Oyuncu büyür, çevre daralır. Yaklaşmada kapıya göre mesafeyi tahmin etmek daha zor olur.",
+          "Oyuncu görüntüde daha çok yer kaplar. Çevredeki ayrıntılar azalınca kapıya uzaklığını kestirmek zorlaşır.",
           "Yakın plan bir tepki veya jesti öne çıkarabilir. Önceki geniş planla bağlantısı kurulduğunda tek başına görünmeyen kapı akılda kalabilir.",
           "Yakın plan her zaman içtenlik belirtmez. Kimin baktığı, mercek ve kesme bağlamı yakınlığın işlevini değiştirir."
         ],

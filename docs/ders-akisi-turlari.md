@@ -99,6 +99,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 6. tur · Sinema, görsel kompozisyon ve mimarlık
 
+**Tamamlandı · 16 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#sinema-görsel-kompozisyon-ve-mimarlık-turu) ile birlikte ilk 80 ders hazır.
+
 1. [Sinema Akımları](https://serkanok1983.github.io/acelya-icin/sinema-akimlari.html)
 2. [Film Kuramları](https://serkanok1983.github.io/acelya-icin/film-kuramlari.html)
 3. [Senaryo ve Dramaturji](https://serkanok1983.github.io/acelya-icin/senaryo-ve-dramaturji.html)

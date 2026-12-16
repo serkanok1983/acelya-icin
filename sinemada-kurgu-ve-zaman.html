@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sinemada Kurgu ve Zaman</title>
-  <meta name="description" content="Kronolojik ve paralel kurguyu, geri dönüşü, elipsi, yinelemeyi ve süreyi aynı olayın alternatif plan sıraları üzerinde karşılaştır.">
+  <meta name="description" content="Yolcu boş bir kutu buldu. O anda sen ondan fazla ne biliyorsun? Üç planın yerini değiştir, sonra iki ayrı yerdeki saatleri karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cinema.css">
@@ -18,16 +18,95 @@
   <main class="app-content lesson cinema-lesson">
     <header class="lesson-intro">
       <h1>Sinemada Kurgu ve Zaman</h1>
-      <p>Kronolojik ve paralel kurguyu, geri dönüşü, elipsi, yinelemeyi ve süreyi aynı olayın alternatif plan sıraları üzerinde karşılaştır.</p>
+      <p>Yolcu boş bir kutu buldu. O anda sen ondan fazla ne biliyorsun? Üç planın yerini değiştir, sonra iki ayrı yerdeki saatleri karşılaştır.</p>
     </header>
+    <section id="kopru-ve-kapi" class="field-study" data-after-concepts aria-labelledby="kurye-baslik">
+      <h3 id="kurye-baslik">Kurye kapıya yetişebilir miydi?</h3>
+      <p>Köprüde bir bisiklet. İskelede kapanmaya başlayan bir kapı. Kurye vardığında kapı kapalı. İlk iki planın aynı dakikada çekildiğini düşündün mü? Çekim günleri aynı, saatler eşlenmiş.</p>
+      <svg viewBox="0 0 360 205" aria-hidden="true">
+        <defs>
+          <linearGradient id="kurye-aksam" x2="0" y2="1">
+            <stop stop-color="#564e75"/><stop offset="1" stop-color="#f8b487"/>
+          </linearGradient>
+        </defs>
+        <text x="91" y="22">1 · Köprü</text>
+        <text x="269" y="22">2 · İskele</text>
+        <g transform="translate(10 33)">
+          <rect width="162" height="92" rx="5" fill="url(#kurye-aksam)"/>
+          <circle cx="130" cy="26" r="15" fill="#fff2b5"/>
+          <path fill="#635471" d="M0 50H10V23H25V47H43V39L58 29L73 39V54H122V43H146V38H162V75H0Z"/>
+          <path stroke="#f7d1a4" stroke-width="2" d="M0 4Q66 73 162 34M21 25V72M133 42V72" fill="none"/>
+          <path fill="#183445" d="M0 78H162V92H0Z"/>
+          <g fill="none" stroke-linecap="round" stroke-width="3">
+            <g stroke="#181c30"><circle cx="59" cy="64" r="13"/><circle cx="106" cy="64" r="13"/></g>
+            <path d="M59 64L78 45L85 64H59M85 64L99 46L106 64M99 46L96 40H101" stroke="#7ceedc"/>
+            <path d="M75 42L84 51L78 65" stroke="#20354a" stroke-width="6"/>
+            <path d="M77 42L86 24L92 37L99 40" stroke="#ffb66b" stroke-width="7"/>
+          </g>
+          <rect x="60" y="17" width="17" height="21" rx="3" fill="#237b78" transform="rotate(22 68 28)"/>
+          <circle cx="91" cy="17" r="7" fill="#ffe4b7"/>
+          <path d="M83 18A8 8 0 0 1 99 16Z" fill="#1f3244"/>
+        </g>
+        <g transform="translate(188 33)">
+          <rect width="162" height="92" rx="5" fill="url(#kurye-aksam)"/>
+          <path fill="#39688a" d="M0 53H162V80H0Z"/>
+          <path fill="#e9b17c" d="M0 73H162V92H0Z"/>
+          <path fill="#f8e1b7" d="M70 48H141L131 61H80ZM81 36H128V47H81ZM97 25H115V35H97Z"/>
+          <path stroke="#3b4654" stroke-width="5" stroke-dasharray="7 4" d="M84 42H128"/>
+          <path d="M22 82V14H137V82" fill="none" stroke="#183445" stroke-width="9"/>
+          <path d="M28 22H71V76H28ZM94 22H131V76H94Z" fill="#284454" stroke="#193445" stroke-width="3"/>
+          <path d="M34 29H65M100 29H125M34 37H65M100 37H125" stroke="#6f9297" stroke-width="3"/>
+          <path stroke="#ffdb88" stroke-width="3" fill="none" d="M49 57H73L66 50M73 57L66 64M116 57H92L99 50M92 57L99 64"/>
+        </g>
+        <g fill="#7de1d4">
+          <text id="kurye-vakit" x="91" y="146">?</text>
+          <text id="kapi-vakit" x="269" y="146">?</text>
+        </g>
+        <path d="M32 162H328" stroke="#546d84" stroke-width="2"/>
+        <g id="kurye-an" display="none">
+          <circle cx="212" cy="162" r="6" fill="#76edda"/>
+          <circle id="kapi-an" cx="212" cy="162" r="10" fill="none" stroke="#ffbe79" stroke-width="3"/>
+          <circle cx="328" cy="162" r="6" fill="#dbe6fa"/>
+        </g>
+        <text x="180" y="194" id="kurye-son">3 · Varışta kapı kapalı</text>
+      </svg>
+      <label><input id="kurye-saat" type="checkbox">Çekim saatlerini göster</label>
+      <label><input id="kurye-erken" type="checkbox" disabled>Kapı üç dakika önce kapanmaya başlasın</label>
+      <output id="kurye-yorum" for="kurye-saat kurye-erken" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function show() {
+          const clock = get("kurye-saat").checked;
+          const early = get("kurye-erken");
+          early.disabled = !clock;
+          if (!clock) early.checked = false;
+          get("kurye-vakit").textContent = clock ? "17.58" : "?";
+          get("kapi-vakit").textContent = clock ? (early.checked ? "17.55" : "17.58") : "?";
+          get("kapi-vakit").setAttribute("fill", clock ? "#ffbe79" : "#7de1d4");
+          get("kurye-an").setAttribute("display", clock ? "inline" : "none");
+          get("kapi-an").setAttribute("cx", early.checked ? 38 : 212);
+          get("kurye-son").textContent = clock ? "3 · 18.00 · Varışta kapı kapalı" : "3 · Varışta kapı kapalı";
+          get("kurye-yorum").textContent = !clock
+            ? "Köprüden kapıya kesince bir yarış başlamış gibi. Kurye köprüdeyken kapının ne durumda olduğunu henüz bilmiyoruz."
+            : early.checked
+            ? "Kapı 17.55’te kapanmaya başladı. Kurye 17.58’de köprüde. İkinci plan bizi üç dakika geriye götürdü. Kapının tam ne zaman kapandığını gördün mü?"
+            : "İki işaret 17.58’de çakışıyor. Kurye köprüdeyken kapının kapanmaya başladığını düşünebiliriz. 18.00’de vardığını biliyoruz. Saniyeleri görseydik daha ne öğrenirdik?";
+        }
+        get("kopru-ve-kapi").addEventListener("change", show);
+        show();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Kurgu sıraları</a>
+      <a href="#atolye">Altı kurgu denemesi</a>
+      <a href="#iki-plan-sirasi">İki seyircinin sorusu</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
     </nav>
     <section id="atolye" class="lesson-lab" aria-labelledby="atolye-title">
       <h2 id="atolye-title">Bir anahtar, farklı zaman çizgileri</h2>
-      <p>Önce her eyleme varsayımsal bir saat koy. Sonra gösterilme sırasını takip et. Seyircinin ilk hangi soruya yanıt bulduğunu her düzen için yaz.</p>
+      <p>Bir kurgu seç. İlk planın verdiği bilgiyi bir cümleye sığdır. Son planı okuduğunda o cümlenin hangi bölümünü değiştirmek istersin?</p>
       <div class="lesson-workbench cinema-workbench">
         <form class="lesson-controls">
           <div>
@@ -48,8 +127,8 @@
 
           <figure class="cinema-storyboard">
             <ol class="cinema-shots" id="plan-dizisi" aria-label="Örneğin izleme sırası">
-              <li>17.40 · Bakıcı anahtarı masaya bıraktı.</li>
-              <li>18.00 · Kapı görevlisi anahtarı cebine koydu.</li>
+              <li>17.40 · Bakıcı anahtarı masadaki kutuya bırakır.</li>
+              <li>18.00 · Kapı görevlisi anahtarı kutudan alıp cebine koyar.</li>
               <li>18.20 · Yolcu kutunun boş olduğunu görür.</li>
             </ol>
             <figcaption>Bu ders için hazırlanmış özgün sahne taslağı</figcaption>
@@ -71,19 +150,21 @@
       <h3>Süre ve bilgi sınırı</h3>
       <p>Planın gösterim süresiyle olayın süresi ayrı ölçülerdir. Kurgu, bir uzun bekleyişi birkaç planda özetleyebilir veya bir saniyeyi birden fazla açıya yayabilir. Aynı kesmeler, seyircinin bilgisiyle karakterin bilgisi arasına bir fark koyarak merak veya gerilim üretebilir.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bir hatıradan söz etmeden erken bir eylem geç gösterilebilir mi?</summary><p>Geri dönüş gösterilme sırasıyla ilgilidir. Anının kime ait olduğu ayrı bir bilgidir.</p></details>
       <details class="lesson-question"><summary>Kutunun içindekinin alındığı an gösterilmeden kutu boşsa hangi araç var?</summary><p>Olay dünyasında bir eylem olmuş olmalı, fakat o süre anlatıda gösterilmemiştir.</p></details>
       <details class="lesson-question"><summary>Bir sahnede iki kişiye sırayla kesilmesi neyi tek başına kurmaz?</summary><p>Eşzamanlılık yorumuna, ortak zaman ve olay ipuçları ayrıca destek verir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="sinema-dili-ve-kurgu.html">Montaj, ritim ve süreklilik deneylerine dön.</a></li>
         <li><a href="film-cozumleme-atolyesi.html">Arşiv filmlerinde planları ve yoruma dayanak olan ayrıntıları bul.</a></li>
         <li><a href="anlatim-teknikleri.html">Zaman ve bilgi sırasının edebiyatta nasıl kurulduğuna bak.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.davidbordwell.net/books/poetics_03narrative.pdf">David Bordwell, Poetics of Cinema · Three Dimensions of Film Narrative</a> · Olay dünyası, olay örgüsü yapısı ve anlatma bilgisi üzerine yazarın makalesi.</li>
@@ -94,7 +175,7 @@
 
   <section class="workshop-response" id="iki-plan-sirasi" data-lesson-workshop data-case-workshop aria-labelledby="iki-plan-sirasi-baslik">
     <h2 id="iki-plan-sirasi-baslik">Anahtarı seyirci ne zaman bulur?</h2>
-    <p>Ders için yazılmış üç plan var. 17.40’ta bakıcı anahtarı masaya bırakıyor. 18.00’de görevli anahtarı cebine koyuyor. 18.20’de yolcu boş kutuyu görüyor. A kurgusu planları saat sırasıyla gösteriyor. B kurgusunda önce boş kutuyu, sonra 17.40 ve 18.00 planlarını izliyorsun.</p>
+    <p>Ders için yazılmış üç plan var. 17.40’ta bakıcı anahtarı masadaki kutuya bırakıyor. 18.00’de görevli anahtarı cebine koyuyor. 18.20’de yolcu boş kutuyu görüyor. A kurgusu planları saat sırasıyla gösteriyor. B kurgusunda önce boş kutuyu, sonra 17.40 ve 18.00 planlarını izliyorsun.</p>
     <form>
       <label for="iki-plan-sirasi-yorum">Boş kutu ekrana geldiği anda A ve B seyircilerinin elinde hangi bilgiler var? Her biri o anda hangi soruyu sorabilir?</label>
       <textarea id="iki-plan-sirasi-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
@@ -115,8 +196,8 @@
     {
       "dogrusal": {
         "shots": [
-          "17.40 · Bakıcı anahtarı masaya bıraktı.",
-          "18.00 · Kapı görevlisi anahtarı cebine koydu.",
+          "17.40 · Bakıcı anahtarı masadaki kutuya bırakır.",
+          "18.00 · Kapı görevlisi anahtarı kutudan alıp cebine koyar.",
           "18.20 · Yolcu kutunun boş olduğunu görür."
         ],
         "readouts": [
@@ -133,25 +214,25 @@
         ],
         "readouts": [
           "İki eylem çizgisi aralarında gidip gelen kesmelerle sunulur. Bu alıştırmada saat yazıları eşzamanlılığı açık eder.",
-          "Bir çizginin sonucu diğerine bağlanıyorsa seyirci karşılaşma veya gecikme bekler. Paralel bağ bazen zamansal değil, karşılaştırmalı ve tematik olabilir.",
+          "Bir eylemin sonucu ötekinin sonucuna bağlıysa seyirci buluşma veya gecikme bekleyebilir. İki ayrı döneme ait planlar arasında gidip gelmekse bir karşılaştırma kurabilir.",
           "Yalnız art arda kesilmiş iki farklı yer, aynı anda geçtiklerini ispatlamaz. Saat, ortak ses veya eylem gibi bağlayıcı kanıt bul."
         ]
       },
       "elips": {
         "shots": [
-          "17.40 · Bakıcı anahtarı masaya bırakır.",
+          "17.40 · Bakıcı anahtarı masadaki kutuya bırakır.",
           "18.20 · Yolcu geldiğinde kutu boştur. Koridor lambası çoktan sönmüştür."
         ],
         "readouts": [
           "Aradaki zaman ve anahtarın taşınması gösterilmez. Son durumdan bir şeyin değiştiğini çıkarırız.",
-          "Elips olay zamanını kısaltır ya da bir nedeni daha sonra öğrenilecek biçimde bırakır. Aynı atlama bu iki işlevi birlikte taşıyabilir.",
+          "Elips, uzun bir zaman aralığını kısa sürede anlatmayı sağlar. Bu örnekte anahtarı kimin aldığını da saklar.",
           "Asıl olayın atlandığını anlamak için öncesi ve sonrasında yeterli iz gerekir. Hangi bilginin saklı kaldığını açıkça belirt."
         ]
       },
       "donus": {
         "shots": [
           "18.20 · Yolcu kutuya bakar. Boştur.",
-          "17.40 · Kapı dışından aynı kutuya bakış. Bakıcı anahtarı masaya bırakır.",
+          "17.40 · Kapı dışından aynı kutuya bakış. Bakıcı anahtarı masadaki kutuya bırakır.",
           "18.20 · Kamera yolcunun yanına döner."
         ],
         "readouts": [
@@ -162,19 +243,19 @@
       },
       "tekrar": {
         "shots": [
-          "17.40 · Önden bakış. Bakıcı anahtarı masaya bırakır.",
+          "17.40 · Önden bakış. Bakıcı anahtarı masadaki kutuya bırakır.",
           "17.40 · Koridor tarafından ikinci bakış. Kapının ardında görevliyi görürüz."
         ],
         "readouts": [
-          "Aynı eylem dünyada bir kez, anlatıda iki kez görünür. İkinci bakış daha önce gizli bir kişiyi açar.",
+          "Anahtar bir kez bırakılıyor. İkinci açıdan bu anı yeniden izlerken daha önce görmediğimiz görevliyi de fark ediyoruz.",
           "Tekrar bir olayın nasıl algılandığını veya nasıl yeniden yorumlandığını gösterebilir. Değişen şey olayın kendisi kadar seyircinin pozisyonu da olabilir.",
           "İkinci plan ilkinin ardından gerçekleşiyorsa tekrar iddiası zayıftır. Anahtarın aynı anda bırakıldığına ilişkin işaretlere bak."
         ]
       },
       "sure": {
         "shots": [
-          "Kısa sürüm · Anahtar masaya konur ve kapıya kesilir.",
-          "Uzun sürüm · El anahtarın üzerinden çekilir, kamera boş masada birkaç saniye kalır.",
+          "Kısa sürüm · Anahtar kutuya konur ve kapıya kesilir.",
+          "Uzun sürüm · El kutudan çekilir, kamera kutunun üzerinde birkaç saniye kalır.",
           "Sonraki plan · Görevli boş koridordan geçer."
         ],
         "readouts": [

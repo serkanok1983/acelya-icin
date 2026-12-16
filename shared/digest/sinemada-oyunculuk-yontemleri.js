@@ -10,30 +10,38 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "“Ben beklerim.” İki provada aynı sözü, zarfı ve kapı eşiğini izle. Bir oyuncunun yaptığını, amacını ve rolü nasıl hazırladığını ayrı ayrı tartış.",
+  "tagline": "Bir replik, bir zarf, iki prova. Oyuncunun el hareketini değiştir, sonra yakın çekimi kare kare ilerlet. Sence oyuncu ne istiyor?",
   "hook": "Görevli kapıda duruyor. Elinde bir zarfla yaklaşıp “Ben beklerim.” diyorsun. Zarfı ona doğru uzatınca ve geri çekince aynı sözü mü vermiş oluyorsun?",
-  "bigIdea": "Bir oyuncunun jestini tarif edebilir, eyleminin amacını yorumlayabilir ve prova yöntemini araştırabilirsin. Bu üç sorunun her biri farklı bir kanıt ister.",
+  "bigIdea": "“<strong>Zarfı geri çekti</strong>” dediğinde filmde bulabileceğimiz bir hareketi tarif ediyorsun. “<strong>Görevliyi oyalıyor</strong>” dediğinde harekete bir amaç yüklüyorsun. Oyuncunun bu anı nasıl hazırladığını öğrenmek içinse prova odasına dönmek gerekir.",
   "story": [
-    "Bir çekim arasında devamlılık notlarını tutuyorsun. Senaryo tek satır. Kapıdaki görevli, elinde zarfla yaklaşan kişiyi durduruyor. O da “Ben beklerim.” diyor. İlk çekimde oyuncu zarfı görevliye doğru uzatıyor. Yönetmen “Bir de geri çekerek dene,” diyor. Şimdi iki çekimden hangisini seçtiğini anlatman gerekecek.",
+    "Çekim arasında devamlılık notlarını tutuyorsun. Senaryo tek satır. Kapıdaki görevli, elinde zarfla yaklaşan kişiyi durduruyor. O da “Ben beklerim.” diyor. İlk çekimde oyuncu zarfı görevliye doğru uzatıyor. Yönetmen “Bir de geri çekerek dene,” diyor. Şimdi iki çekimden hangisini neden seçtiğini anlatman gerekecek.",
     "İlk notun “Oyuncu vazgeçti” olsun. Kurgucu bu cümleden zarfı hangi karede kesmesi gerektiğini çıkarabilir mi? Bir kez de “Replik biterken mühür gövdenin arkasına geçti” yaz. İkinci cümlede ikinizin de görüntüde yerini bulabileceği bir olay var. İlk cümle o olaya verdiğin anlamlardan yalnızca biri.",
     "Bir olasılık daha dene. Zarf bekleyen bir başkasına aitse, geri çekmek onu görevliye yanlışlıkla teslim etmemek için yapılmış olabilir. Oyuncuya tek bir sözcüğü değiştirmeden bu amacı oynat. Görevlinin bakışı ya da bir sonraki plan hangi yorumun ağır bastığını değiştirebilir."
   ],
   "core": [
     {
-      "heading": "Amacı eyleme çevir",
-      "body": "“Endişeli ol” sözü oyuncuya ne yapacağını söylemeyebilir. “Görevliyi zarfı almaya ikna et” dersen karşısındaki kişi ve bir hedef belirlersin. Stanislavski’nin sistemindeki verili koşulları düşün. Kapı neden kapalı, süre ne kadar, zarfın sahibi kim?"
+      "heading": "Oyuncuya bir iş ver",
+      "body": "“Endişeli ol” deyince oyuncu nasıl davranacağını bilemeyebilir. “Görevliyi zarfı almaya ikna et” dediğinde karşısında biri ve bir <strong>amaç</strong> var. Görevli yüzünü çevirirse ne yapar? Oyuncunun bir sonraki hareketini karşısındakinin tepkisi de belirler.",
+      "more": "Verili koşullar nasıl işe yarar?",
+      "further": "Stanislavski’nin sisteminde oyuncu, sahnenin verili koşulları içinde eylem arar. Kapının kapanmasına beş saniye kaldığını düşün. Sonra kapının sabaha kadar açık kalacağı bilgisiyle yeniden oyna. Sesinin hızında ve zarfı uzattığın anda neler değişti?"
     },
     {
-      "heading": "Prova odası ile perde",
-      "body": "Strasberg’in eğitiminde dikkat ve duyusal çalışmalar, Adler’in yaklaşımında imgelem ve metnin dünyası öne çıkar. Zarfın sert kenarına odaklanan biri de son vapuru kaçıran yolcuyu düşünerek oynayan biri de kâğıdı aynı biçimde sıkabilir. Yöntemi tartışmak için prova kaydına dön."
+      "heading": "Bir el hareketi, iki hazırlık",
+      "body": "Strasberg’in <strong>Method</strong> çalışmalarında duyusal ayrıntılara dikkat, Stella Adler’in yaklaşımında imgelem ve metnin dünyası öne çıkar. Zarfın sert kenarına odaklanan biri de son vapuru kaçıran bir yolcuyu hayal eden biri de kâğıdı sıkabilir. İki oyuncuyu nasıl ayırırsın?",
+      "more": "Bir prova günlüğüne ne yazardın?",
+      "further": "“Buruşuk kâğıdı düzeltti” gözlem cümlesidir. “Kâğıdın sesine odaklandım” ise oyuncunun kendi çalışmasına dair beyanıdır. İki bilgi birbirini tamamlar. Tek bir prova notu bir oyuncunun bütün eğitim geçmişini vermez."
     },
     {
-      "heading": "Toplumsal jest",
-      "body": "Kimin bekleyip kimin geçeceğini belirleyen bir rozet düşün. Rozeti taşıyan oyuncu seyirciye dönüp sırayı gösterdiğinde, bekleme hakkındaki söz bir ayrıcalığı sorgulatabilir. Brecht’in gestus kavramını burada iki kişi arasındaki toplumsal ilişki üzerinden okuyabilirsin."
+      "heading": "Rozeti kim taşıyor?",
+      "body": "Kapıda kuyruk var. Rozet taşıyan kişiye yol açılıyor. O, “Ben beklerim” deyip sıranın sonuna geçiyor. Brecht’in <strong>Gestus</strong> kavramıyla bakarsak bu jest bize kimin beklemek zorunda olduğunu, kimin beklemeyi seçebildiğini düşündürür."
     },
     {
-      "heading": "Çekim sürekliliği",
-      "body": "Aynı eylem farklı ölçeklerde tekrar çekildiğinde bir çekimin sonunda elin konumunu ve hareket yönünü kaydet. Öteki çekimin başında aynı ipuçlarını ara. Yakın planda mühür büyük görünebilir. Hangi yöne ilerlediği ise iki çekimi birleştirmene yardım eder."
+      "heading": "Kameranın gösterdiği kadarını bilirsin",
+      "body": "Oyuncu gülümserken eli zarfı buruşturuyor. Yüzü tek başına gösteren bir <strong>yakın plan</strong> seçersen iki ipucundan birini kaybedersin. Elin yakın planına geçtiğinde de bu kez seyirci yüzün ne zaman değiştiğini kaçırabilir."
+    },
+    {
+      "heading": "Aynı hareketi iki kez oyna",
+      "body": "Genel planda zarfı çekerken “beklerim” diyorsun. Elin yakın çekimi için aynı anı bir daha oyna. Kurguda <strong>hareket sürekliliği</strong> istiyorsan repliğin hangi hecesinde mührün nereye geldiğini bir önceki çekimle karşılaştır."
     }
   ],
   "lab": {
@@ -47,20 +55,20 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
       },
       {
         "title": "Strasberg · Method geleneği",
-        "predict": "Zarfın kenarını düzeltmek hangi hazırlığı ele verir?",
+        "predict": "Bir kâğıdın kenarını düzelten oyuncu provada neye odaklanmış olabilir?",
         "do": "“Strasberg” seçeneğinde önce çekim satırını oku. Sonra prova notundaki duyusal ayrıntıları bul.",
-        "observe": "Kâğıdın köşesi düzeltiliyor. Oyuncunun neyi dinlediğini prova notundan öğreniyorsun.",
+        "observe": "Önce bir el hareketi gördün. Dokunma ve işitme ayrıntılarının provada kullanıldığını ikinci okumada öğrendin.",
         "explain": "Hareketi doğrudan görebilirsin. Hareketin hangi alıştırmadan çıktığını öğrenmek için çekimin dışına çıkman gerekir."
       },
       {
         "title": "Stella Adler · İmgelem ve koşullar",
         "predict": "Oyuncu başını çevirirse beklediği kişinin kimliği kesinleşir mi?",
         "do": "“Stella Adler” seçeneğinde oyuncunun bakışını izle. Dışarıda yolcu yerine görevlinin amiri olsaydı sözü nasıl okurdun?",
-        "observe": "Bakışın yönü sabit kalsa bile dışarıdaki kişi değiştiğinde bekleme sözünün muhatabı değişebilir.",
+        "observe": "Söz hâlâ kapıdaki görevliye söyleniyor. Kimin için zaman kazanmak istediğine ilişkin yorumun ise dışarıda kimi hayal ettiğine bağlı.",
         "explain": "İmgelem, sahnenin koşullarını ayrıntılandırır. Seyirciye bu bilgiyi taşımak için bir karşı plan ya da yeni bir eylem gerekebilir."
       }
     ],
-    "intro": "<a href='#atolye'>Aynı repliğin prova notlarını aç.</a> İlk üç tercihte birer hareket seç. Ardından Brecht ve kamera seçenekleriyle kimin neyi görebildiğini sınayabilirsin."
+    "intro": "Kareleri eşleştirdin. Şimdi <a href=\"#atolye\">prova notlarını aç</a>. İlk üç seçeneğin her birinde oyuncunun çalışma biçimini ve seyircinin görebileceği hareketi ayrı ayrı yaz."
   },
   "wow": [
     {
@@ -81,11 +89,11 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
     "prompt": "Geniş planda zarf geri çekiliyor. Mühür henüz görünürken yakın plana geçeceksin. Bir çekimde mühür açığa çıkıyor, ötekinde kayboluyor. Hangisini seçersin?",
     "steps": [
       "Geniş planın son iki karesini karşılaştır. Mühür ile gövde arasındaki aralık daralıyor.",
-      "Yakın planda da aralığın daraldığı iki kare ara. Görüntü büyüklüğü değiştiği için piksel sayısından çok hareket yönünü karşılaştır.",
+      "Yakın planda da elin gövdeye yaklaştığı iki kare ara. Yakın çekimde mühür daha büyük göründüğü için iki görüntüyü doğrudan bir cetvelle karşılaştırmak yanıltıcı olabilir.",
       "Geniş planı mühür kaybolmadan hemen önce bitir. Yakın planda geri çekilmenin bir sonraki evresine geç.",
       "Sesle birlikte izle. Repliğin aynı hecesini iki kez duymadığını ve elin ansızın geri sıçramadığını kontrol et."
     ],
-    "result": "Tek bir geri çekilme duygusu istiyorsan mührün kaybolduğu çekimi seç. Aynı noktada ters yöne geçen bir el, oyuncunun yeniden uzandığı izlenimini yaratabilir."
+    "result": "Tek bir geri çekilme duygusu için mührün gövdenin arkasına geçtiği çekimi seçerim. Elin yön değiştirdiği çekim de başka bir işe yarayabilir. Oyuncunun kararından döndüğünü göstermek istersem o dönüşe bir bakış eklerim."
   },
   "misconceptions": [
     {
@@ -131,34 +139,34 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
   },
   "quiz": [
     {
-      "question": "Oyuncunun hangi hazırlık tekniğini kullandığını tek plandan kesinleştirebilir misin?",
+      "question": "Bir çekimde oyuncu zarfın kıvrılmış kenarını düzeltiyor. Hangi çıkarım doğrudan görüntüye dayanır?",
       "options": [
-        "Küçük jest varsa evet.",
-        "Hayır, aynı görüntü farklı prova yollarıyla oluşabilir.",
-        "Yakın planda her zaman mümkündür."
+        "Strasberg’in duyusal çalışmasını uyguladı.",
+        "Zarfın kenarına eliyle müdahale etti.",
+        "Gecikmiş bir yolcuyu hayal etti."
       ],
       "answer": 1,
-      "explanation": "Görünen el hareketi ayrı, ona hazırlık sürecinde kullanılan yöntem ayrı bir kanıttır."
+      "explanation": "Görüntüde eli ve kâğıdı izleyebiliriz. İki hazırlık olasılığını karşılaştırmak için oyuncunun anlatısına ya da prova kaydına ihtiyaç var."
     },
     {
-      "question": "Brecht’te toplumsal jesti hangi örnek açar?",
+      "question": "“Ben beklerim” sözünü bir ayrıcalıkla ilişkilendirmek istiyorsun. Hangi plan bu yoruma en çok yardımcı olur?",
       "options": [
-        "Rozetin kimin öne geçebildiğini göstermesi",
-        "Yalnız çekimin FPS değeri",
-        "Yalnız diyalog uzunluğu"
+        "Kuyruktakiler rozetli kişiye yol açıyor.",
+        "Zarfın köşesinde bir kat izi var.",
+        "Oyuncu nefes alıyor."
       ],
       "answer": 0,
-      "explanation": "Rozetle sıranın bağı davranışı belirli bir toplumsal ilişki içinde gösterir."
+      "explanation": "Rozetin kimlere beklemeden geçme imkânı verdiğini gösterdiğinde jestin toplumsal boyutu görünür."
     },
     {
-      "question": "Farklı ölçekten çekilmiş parçaları birleştirirken ne karşılaştırılır?",
+      "question": "Genel planda mühür gövdeye yaklaşıyor. Yakın planda aynı hareketi sürdürmek için hangi ayrıntıyı ararsın?",
       "options": [
-        "Filmin vizyon haftası",
-        "Bilet ücreti",
-        "Nesne konumu, bakış ve hareketin birbirini takip etmesi"
+        "Mühür iki planda da ekranda aynı boyda.",
+        "Yakın çekim genel plan kadar uzun.",
+        "Kesmenin iki yanında el gövdeye doğru ilerliyor."
       ],
       "answer": 2,
-      "explanation": "Kamera yeri değişse de seyircinin okuduğu hareketin tutarlı kalması için eylem ve konum izlenebilir."
+      "explanation": "Yönün ve hareketin hangi evrede kaldığının eşleşmesi, çekim ölçeği değişse de seyircinin tek bir jest izlemesine yardım eder."
     }
   ],
   "next": [
@@ -212,5 +220,20 @@ window.ACELYA_DIGEST["sinemada-oyunculuk-yontemleri"] = {
       "question": "Mühür gözden kaybolduğunda zarfın hangi kenarı hâlâ görünür durumda?",
       "description": "Mühür gövdenin arkasında kaldı. Sağdaki açık renkli uç oyuncunun gövdesinden dışarı uzanıyor."
     }
-  }
+  },
+  "reading": {
+    "question": "“Ben beklerim” derken zarfı neden geri çektin?",
+    "intro": "Kapıda bir görevli var. Elinde zarfla ona yaklaşıyorsun. İki provada da aynı sözü söyleyeceksin. Birinde görevliyi zarfı almaya ikna et. Ötekinde zarfı ona vermeden biraz daha zaman kazan. Ellerini nasıl kullanırdın?",
+    "lens": "Repliğin başında ve sonunda kırmızı mührü bul. Kesikli çizgiyle mühür arasındaki aralığı izle. Hareketin amacını yorumlamadan önce elin ne yaptığını tarif et.",
+    "practice": "Jestin devamını seç",
+    "takeaway": "Bir oyunculuk yorumu üç ayrı soruyla başlar. Kamera neyi gösterdi? Bu jestle oyuncu karşısındakinden ne istiyor olabilir? Rolüne nasıl hazırlandığını öğrenmek için hangi prova kaydına bakarsın?"
+  },
+  "reasoning": [
+    {
+      "title": "İki eli de görüyor musun?",
+      "example": "Genel planda Elif “İmzalarım” deyip sağ eliyle kaleme uzanıyor. Yakın planda sol el kâğıdı geri çekiyor. Masada iki kişi var.",
+      "prompt": "Kararsızlık yorumu yapmak için hangi iki hareketi aynı kişiye bağlaman gerekir? Bu yorumu sınayacak bir üçüncü plan öner.",
+      "model": "Kaleme uzanan elin Elif’e ait olduğunu biliyorum. Kâğıdı diğer kişi çekmiş olabilir. Genel plana dönüp Elif’in sol eliyle kâğıdı tuttuğunu görürsem söz ile hareket arasındaki gerilimi savunabilirim. Kâğıdı düzeltmek istemiş olması hâlâ mümkün."
+    }
+  ]
 };

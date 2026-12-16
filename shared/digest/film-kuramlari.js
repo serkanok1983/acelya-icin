@@ -3,91 +3,98 @@ window.ACELYA_DIGEST["film-kuramlari"] = {
   "slug": "film-kuramlari",
   "predict": "İkinci plan görevlinin bekleyişini zamanla mı yoksa bir kişiyle mi ilişkilendirecek?",
   "transfer": {
-    "prompt": "Oyuncu bir mektubu okurken arka planda bir çocuk odadan çıkıyor. Yüz ve kapı arasında kesme yapmak yerine ikisini tek planda tutmak izleyicinin işini nasıl değiştirir?",
-    "answer": "Tek planda izleyici yüz ile kapı arasında bakışını kendisi gezdirebilir. Kesme, ayrıntıları hangi sırayla göreceğini daha doğrudan belirler. Bazin’in mekânsal süreklilik vurgusu ilk seçimin etkisini incelemeye yardım eder."
+    "prompt": "Öğretmen bir an duruyor. Ardından yırtılmış bir defter sayfası görüyoruz. Sayfayı öğretmenin fark ettiğini düşündün. Bir arkadaşın ise bunun yalnızca seyirciye verilen bir ipucu olduğunu söylüyor. Hangi yeni planla iki yorumu sınarsın?",
+    "answer": "Öğretmenle sayfayı yandan, aynı sıranın etrafında gösteririm. Sayfa kapalı bir çekmecedeyse o anda onu göremez. Öğretmen uzanıp yırtık kenarları birleştirirse fark ettiği yorumuna daha güçlü bir dayanak bulurum."
   },
   "title": "Film Kuramları",
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 50,
-  "tagline": "Eisenstein, Arnheim, Bazin, Kracauer, auteur kuramı, Metz, Mulvey ve Bordwell ile aynı sahneye farklı açıklamalar getir.",
+  "tagline": "Görevli kapıya bakıyor. Ardından bir saat ya da boş bir sandalye geliyor. Aynı bakışı sekiz kuramla incele, kuşbakışı çizimle yorumunu sına.",
   "hook": "Kapıya bakan bir görevlinin yüzünü düşün. Ardından bir saat görsen bekleyişine nasıl anlam verirdin? Saatin yerine boş bir sandalye koyduğunda görevlinin yüzü değişmeden yorumun değişebilir mi?",
-  "bigIdea": "Film kuramları aynı görüntünün hangi özelliğini açıklamak istediklerine ve açıklama için hangi kanıtı kullandıklarına göre ayrılır.",
+  "bigIdea": "Bir <strong>film kuramı</strong>, gördüklerini açıklamak için hangi ilişkileri araştırabileceğini gösterir. Örneğin “İki plan yan yana gelince nasıl bir düşünce oluştu?” ve “Görevlinin saati gördüğünü nasıl çıkardım?” sorularını aynı sahneye sorabilirsin. Her biri başka bir kanıt aramaya yöneltir.",
   "story": [
-    "Eisenstein planların çatışmasına, Arnheim görüntü malzemesinin dünyayı dönüştürmesine dikkat çeker. Bazin filmin kaydettiği mekân ve zaman sürekliliğinin olanaklarını, Kracauer gündelik fiziksel dünyanın kaydedilebilir ve gözden kaçabilen ayrıntısını tartışır. Bu savları belirli sahneler ve dönemler içinde karşılaştır.",
-    "Truffaut’nun auteur politikası ve Sarris’in ABD’deki kuramsal düzenlemesi, yönetmenin farklı filmlerindeki tekrarları incelemek için tarihsel bağlam sağlar. Metz filmde anlam üreten dizimleri araştırır. Mulvey ise özellikle klasik anlatıda görsel haz, cinsiyet ve bakış ilişkisinin nasıl kurulduğuna yönelir.",
-    "Bordwell’in bilişsel anlatı incelemesinde seyirci eksik ipuçlarıyla olay dünyasını kurar ve hipotezlerini yeniler. Bir kuram seçtiğinde önce hangi soruya cevap aradığını, ardından verinin neyi desteklediğini yaz. Aynı ayrıntıdan başka bir soru çıkaran okuma, ilk yorumu her zaman geçersiz kılmaz."
+    "Bir arkadaşın “O saati görmeseydim trenin geciktiğini düşünmezdim” diyor. Önce onunla birlikte filmdeki parçaları sırala. Görevli, saat, peron. Metz’in sinemada anlam üzerine sorularından birini burada deneyebilirsin. Saati dizinin başına aldığında onu hâlâ görevlinin bakışına mı bağlıyorsun?",
+    "Başka biri peronun gerisinde yürüyenlere takıldı. Yolculardan birinin yürürken elindeki paketi koltuğunun altına sıkıştırdığını düşün. Bu küçük hareketi senaryodan bağımsız olarak hatırlıyor olabilir. Kracauer’ın gündelik hayatın maddi ayrıntılarına gösterdiği ilgiyle bu kenarda kalmış harekete yeniden bak.",
+    "Şimdi arkadaşlarının cümlelerini yan yana koy. Birinin gördüğü ilişkiyi diğerinin de görüp görmediğini ancak onlara sorarak öğrenebilirsin. Filmin olası bir okumaya nasıl yer açtığını incelemekle belli bir seyircinin ne düşündüğünü araştırmak farklı kanıtlar ister."
   ],
   "core": [
     {
-      "heading": "Eisenstein · Biçim ve montaj",
-      "body": "Saatin durağanlığıyla insanların farklı hızlarda hareketi ayrı planlara dağıtılmış. Bir görüntü yanındaki görüntüye göre başka bir iş üstlenir. Montaj bir karşılaşma olarak okunabilir. Ortak zamanı ölçen saat ile beklemenin farklı deneyimleri arasındaki karşıtlık, tek bir planın gösterdiğinden daha geniş bir düşünce kurar."
+      "heading": "Gözlem nerede bitiyor?",
+      "body": "Görevli kapıya bakıyor. Film saate geçiyor. “Saate bakıyor” dediğinde bu iki görüntü arasına bir bağ ekliyorsun. Bordwell’in bilişsel yaklaşımıyla <strong>seyirci çıkarımını</strong> izlemek için ilk tahminini ve hangi ipucuyla onu değiştirdiğini yaz.",
+      "more": "Nasıl yanlışlayabilirim?",
+      "further": "Görevli ile saat arasına penceresiz bir duvar koy. Görevlinin bulunduğu yerden saati görmesi artık mümkün olmasa da seyirci saatle bekleyiş arasında ilişki kurabilir."
     },
     {
-      "heading": "Arnheim · Görüntünün biçimi",
-      "body": "Kırpılmış yakın plan saatin çevresini göstermez. Geniş plan insanların yerini ve hareketini yeniden görmemize izin verir. Arnheim için görüntünün dünyayla biçimsel farkları sanatın malzemesidir. Kadraj kırpması, saati sıradan bir nesneden dikkat yönelten bir parçaya dönüştürebilir."
+      "heading": "Görüntüler yan yana gelince",
+      "body": "Sabit görünen bir yelkovandan, hızla geçen yolculara kes. Eisenstein’ın montaj anlayışıyla bu karşıtlığa bakabilirsin. Herkese aynı saati gösteren bir kadran var. Perondaki insanlar ise beklemekle gitmek arasında farklı anlarda karar veriyor.",
+      "more": "Saat neden bu kadar büyük?",
+      "further": "Arnheim’ın biçime yönelttiği dikkati ödünç al. Yakın planda saatin kenarları neredeyse çerçeveyi dolduruyor. Binlerce ayrıntının içinden birini seçip büyütmek, onun hikâyedeki ağırlığını da değiştirebilir."
     },
     {
-      "heading": "Bazin · Mekânsal süreklilik",
-      "body": "Son plan, ön ve arka bölgelerde olan eylemleri bir arada gösteriyor. Seyirci kapıda bekleyenlerle çıkıp gidenlere aynı görüntü içinde bakabiliyor. Bazin bazı filmlerde alan derinliğinin ve kesintisiz süren bakışın seyirciye birden çok ilişkiyi değerlendirme alanı açtığını savunur."
+      "heading": "Bir arada görmenin kazancı",
+      "body": "Görevlinin yüzünü ve karşı duvardaki saati aynı planda net tut. Şimdi bakışın önünde bir engel olup olmadığını da araştırabilirsin. Bazin’in <strong>mekânsal süreklilik</strong> üzerine düşüncelerini bu seçenekle sınayabilirsin.",
+      "more": "Alan derinliği ne ekler?",
+      "further": "Net görünen uzaklık aralığı genişlediğinde yakındaki gözleri ve uzaktaki kadranı aynı anda seçebilirsin. Kadrajda bir yer kaplamakla okunabilecek kadar net görünmek arasındaki farkı düşün."
     },
     {
-      "heading": "Kracauer · Fiziksel dünyanın ayrıntısı",
-      "body": "Yolcuların sıradaki farklı hareketleri, saat ve kapıdan bağımsız bir fiziksel çevre sunar. Bazı hareketler anlatının tek bir amacına bağlanmadan kadrajda kalır. Kracauer’ın yaklaşımı sinemanın maddi dünyadaki beklenmedik hareketleri, kalabalıkları ve gündelik ayrıntıları görünür kılma olanaklarıyla ilgilenir."
+      "heading": "Kimin gözünden izliyoruz?",
+      "body": "Sürekli görevlinin yüzüne dönüyoruz. Peki ya yolcular? Onların da bakışını izliyor muyuz? Mulvey’in bakış ve toplumsal cinsiyet üzerine sorularıyla bir filmi incelerken kimin eylemi yönettiğini, kameranın kime bakmaya çağırdığını ve bu dağılımın film boyunca nasıl tekrarlandığını araştır."
     },
     {
-      "heading": "Auteur kuramı · Tekrar eden tercih",
-      "body": "Kapı, saat ve boşluk ilişkisi bir film parçasında izlenebilir. Yönetmenin başka işlerinde aynı ilişki tekrar ediyorsa karşılaştırma genişler. Auteur eleştirisi farklı filmlerde yinelenen temalar ve biçim kararları üzerinden yönetmenin üslubunu araştırır. Yapım şartları ve ortak çalışanların katkısı da karşılaştırılır."
+      "heading": "Bir yönetmene ait iz nasıl aranır?",
+      "body": "<strong>Auteur</strong> yaklaşımıyla çalışıyorsan tek bir saat planıyla yetinme. Yönetmenin başka filmlerinde bakıştan nesneye yapılan kesmeleri bul. Bu filmlerin kurgusunu kimler yaptı? Aynı tercih başka ekiplerle de sürüyor mu?"
     }
   ],
   "lab": {
+    "intro": "<a href=\"#atolye\">Sekiz okumada da</a> planlar aynı kalıyor. Yorumları okumadan önce her kuram için bir soru kur. O soruyu yanıtlamak için gözünün nereye gittiğine dikkat et.",
     "experiments": [
       {
         "title": "Eisenstein · Biçim ve montaj",
-        "predict": "Duran bir saatin görüntüsüyle farklı hızlarda yürüyen insanları art arda koyarsan hangi zaman duygusu oluşur?",
-        "do": "Atölyede ‘Eisenstein · Biçim ve montaj’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Saatin durağanlığıyla insanların farklı hızlarda hareketi ayrı planlara dağıtılmış. Bir görüntü yanındaki görüntüye göre başka bir iş üstlenir.",
-        "explain": "Montaj bir karşılaşma olarak okunabilir. Ortak zamanı ölçen saat ile beklemenin farklı deneyimleri arasındaki karşıtlık, tek bir planın gösterdiğinden daha geniş bir düşünce kurar. Yalnızca planlar arası bir fark bulmak yeterli değildir. Karşıtlığın zaman, toplumsal bekleyiş veya ritim hakkında neyi mümkün kıldığını açıkla."
+        "predict": "Saat planı hangi yolcu hareketiyle karşıtlık kurabilir?",
+        "do": "Eisenstein seçiliyken son planda bekleyenleri ve çıkanları iki ayrı fiille anlat. Ardından saatin görüntüsünü çıkar.",
+        "observe": "Yolcuların bir kısmı duruyor, bir kısmı yürüyor. Saati çıkarınca bu fark sürüyor, ortak zaman ölçüsü kayboluyor.",
+        "explain": "Montaj bir ilişkiyi kurarken başka bir ilişki tek planın içinde de görülebilir."
       },
       {
         "title": "Arnheim · Görüntünün biçimi",
-        "predict": "Saatin yakın planı açılıp geniş kadraja geçildiğinde bekleyenler hakkında hangi yeni bilgiyi edinmeyi beklersin?",
-        "do": "Atölyede ‘Arnheim · Görüntünün biçimi’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Kırpılmış yakın plan saatin çevresini göstermez. Geniş plan insanların yerini ve hareketini yeniden görmemize izin verir.",
-        "explain": "Arnheim için görüntünün dünyayla biçimsel farkları sanatın malzemesidir. Kadraj kırpması, saati sıradan bir nesneden dikkat yönelten bir parçaya dönüştürebilir. Gerçekliğe benzememe tek başına estetik değer ölçütü değildir. Kesmenin ve ölçeğin bu sahnedeki somut etkisini karşılaştır."
+        "predict": "Yakın plandaki saati yeniden duvara asarsan gözün nereye gider?",
+        "do": "Arnheim’ı seç. İkinci planı genişletip saatin yanına renkli bir ilan yerleştirdiğini düşün.",
+        "observe": "Kadran artık görüntüyü tek başına doldurmuyor. İlan dikkati onunla paylaşabilir.",
+        "explain": "Çerçevenin içine aldığın başka bir nesne, saatin görsel ağırlığını değiştirebilir. İlanın rengi bu etkide nasıl bir rol oynar?"
       },
       {
         "title": "Bazin · Mekânsal süreklilik",
-        "predict": "Kapıda kalanlarla çıkıp gidenler aynı planda görünürse bakışını önce nereye yöneltirsin? Seçimin neyi değiştirir?",
-        "do": "Atölyede ‘Bazin · Mekânsal süreklilik’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Son plan, ön ve arka bölgelerde olan eylemleri bir arada gösteriyor. Seyirci kapıda bekleyenlerle çıkıp gidenlere aynı görüntü içinde bakabiliyor.",
-        "explain": "Bazin bazı filmlerde alan derinliğinin ve kesintisiz süren bakışın seyirciye birden çok ilişkiyi değerlendirme alanı açtığını savunur. Her uzun planın aynı açıklığı taşıdığı söylenemez. Kadraj ve ışık bir alanı öne çıkarabilir. Buradaki yakın plan da seyirci bilgisine katkıda bulunur."
+        "predict": "Bekleyenle gideni aynı anda izleyebilir misin?",
+        "do": "Bazin’i seç. Son planda bir yolcunun önünden geçen başka birini düşün. İkisini bir arada görmenin sağladığı bilgiyi yaz.",
+        "observe": "Kimin yerinde kaldığını, kimin kapıya ulaştığını tek bir mekânda izleyebiliyorsun.",
+        "explain": "Aynı görüntüdeki iki hareketi karşılaştırabilirsin. Peki giden yolcunun önündeki kapı karanlıktaysa hangi bilgi eksik kalır?"
       }
     ]
   },
   "wow": [
     {
-      "title": "Eisenstein · Biçim ve montaj",
-      "body": "Montaj bir karşılaşma olarak okunabilir. Ortak zamanı ölçen saat ile beklemenin farklı deneyimleri arasındaki karşıtlık, tek bir planın gösterdiğinden daha geniş bir düşünce kurar. Yalnızca planlar arası bir fark bulmak yeterli değildir. Karşıtlığın zaman, toplumsal bekleyiş veya ritim hakkında neyi mümkün kıldığını açıkla."
+      "title": "Saat çalışıyor mu?",
+      "body": "Bir saniyelik yakın planda yelkovanın hareketini seçmek zor olabilir. Saatin durduğunu sınamak için saniye kolunu ya da aradan zaman geçince yapılacak ikinci çekimi iste."
     },
     {
-      "title": "Arnheim · Görüntünün biçimi",
-      "body": "Arnheim için görüntünün dünyayla biçimsel farkları sanatın malzemesidir. Kadraj kırpması, saati sıradan bir nesneden dikkat yönelten bir parçaya dönüştürebilir. Gerçekliğe benzememe tek başına estetik değer ölçütü değildir. Kesmenin ve ölçeğin bu sahnedeki somut etkisini karşılaştır."
+      "title": "Bir bakış eksilt",
+      "body": "Görevlinin bakışını çıkar. Saatten kalabalığa geçince saati hâlâ tek bir kişinin kaygısıyla mı ilişkilendiriyorsun, yoksa perondaki herkesle mi?"
     },
     {
-      "title": "Bazin · Mekânsal süreklilik",
-      "body": "Bazin bazı filmlerde alan derinliğinin ve kesintisiz süren bakışın seyirciye birden çok ilişkiyi değerlendirme alanı açtığını savunur. Her uzun planın aynı açıklığı taşıdığı söylenemez. Kadraj ve ışık bir alanı öne çıkarabilir. Buradaki yakın plan da seyirci bilgisine katkıda bulunur."
+      "title": "Yolcuya dön",
+      "body": "Son görüntüden sonra kapıdan çıkan bir yolcunun bakışını izle. Saat bu kez onun karşısında görünürse ilk üç plana getirdiğin açıklama nasıl değişiyor?"
     }
   ],
   "worked": {
-    "title": "Eisenstein · Biçim ve montaj",
-    "prompt": "Tren görevlisi kapıya bakar. Saatin yakın planında yelkovan durmuş gibidir. Ardından geniş planda kimi yolcular bekler, kimileri çıkar. Son planı çıkarsan bekleyiş hakkında hangi yoruma dayanak bulmak güçleşirdi?",
+    "title": "Aynı kesme, iki ayrı oda",
+    "prompt": "Görevlinin sağa bakışından kadrana kesiyoruz. Bir arkadaşın “Saate baktı” dedi. Bu yorumu sınamak için yalnız bir çekim daha yapabilecek olsan kamerayı nereye koyarsın?",
     "steps": [
-      "Geniş planı şimdilik çıkar. Görevlinin kapıya bakışı ve durmuş gibi görünen yelkovan, perondaki yolcuların hangisinin beklemeyi sürdürdüğünü gösteriyor mu?",
-      "Saatin durağanlığıyla insanların farklı hızlarda hareketi ayrı planlara dağıtılmış. Bir görüntü yanındaki görüntüye göre başka bir iş üstlenir.",
-      "Yalnızca planlar arası bir fark bulmak yeterli değildir. Karşıtlığın zaman, toplumsal bekleyiş veya ritim hakkında neyi mümkün kıldığını açıkla."
+      "Önce eksik olan bilgiyi bul. Görevliyle saatin birbirine göre nerede durduğunu iki ayrı plandan öğrenemiyoruz.",
+      "İkisini yandan, tek bir geniş planda göster. Aradaki duvar veya açıklık da kadraja girsin.",
+      "Saat bakış yönündeyse ve araları açıksa görmesi mümkün. Duvar görüşü kesiyorsa iki yakın planı başka türlü açıklaman gerekecek."
     ],
-    "result": "Saatin yelkovanı durmuş gibi görünürken yolcular aynı anda farklı kararlar alır. Saatin ardından geniş plana geçilmesi, ortak saat ile bekleyişin kişiden kişiye değişen anlamını yan yana getirir. Yalnız saati görseydik bu farkı kuracak yolcu eylemlerini bilemezdik."
+    "result": "Yandan çekim görüş hattını sınar. Aranın açık olması, görevlinin saati okuyabildiği yorumunu güçlendirir. Aklından hangi düşüncenin geçtiğini anlamak için hâlâ ek bir ipucu ararız."
   },
   "misconceptions": [
     {
@@ -135,34 +142,34 @@ window.ACELYA_DIGEST["film-kuramlari"] = {
   },
   "quiz": [
     {
-      "question": "Karakterden saate kesildiğinde saatin kimin tarafından görüldüğü nasıl değerlendirilebilir?",
+      "question": "Odada görüşü kesen bir duvar var. Yüzden saate yapılan kesme için hangi yorum hâlâ mümkün?",
       "options": [
-        "Bir ipucundan çıkan, başka planlarla sınanabilecek hipotez olarak",
-        "Filmin yapımcı adı olarak",
-        "Seyirci davranışını kesinleştiren bir ölçüm olarak"
+        "Kurgu, bekleyişle zaman arasında bağ kuruyor.",
+        "Görevli bu konumdan saatin akrebini izliyor.",
+        "Saat, görevlinin baktığı kapının üzerinde asılı."
       ],
       "answer": 0,
-      "explanation": "Kesme olası bir bakış bağlantısı verir. Başka bir açı veya eylem bu bağlantıyı doğrulayabilir veya değiştirebilir."
+      "explanation": "Görüş hattı kapanınca kadranı gördüğü iddiası zayıflar. Seyirci ise iki görüntüyü hâlâ ilişkilendirebilir."
     },
     {
-      "question": "Auteur yorumu için hangi veri en doğrudan ek destek sağlar?",
+      "question": "Yönetmenin bakıştan saate kesmeyi kişisel bir tercih olarak kullandığını öne sürdün. En faydalı karşılaştırma hangisi?",
       "options": [
-        "Tek karenin rengi",
-        "Yönetmenin birçok filminde tekrar ve ortak çalışan koşullarının karşılaştırılması",
-        "Afişteki oyuncu sayısı"
+        "Aynı sahnenin sessiz ve sesli gösterimleri",
+        "Yönetmenin farklı kurgucularla çektiği filmlerdeki benzer anlar",
+        "Bu sahnenin ilk ve son planının süreleri"
       ],
       "answer": 1,
-      "explanation": "Yönetmenin filmleri boyunca izlenebilen kararlar yapım koşullarıyla birlikte değerlendirilir."
+      "explanation": "Farklı ekiplerle çekilen filmlerde tekrar aramak üslup iddiasını sınamaya yardım eder."
     },
     {
-      "question": "Bazin’le ilişkilendirilen soru en çok hangi koşulda açılır?",
+      "question": "Bazin’in mekânsal süreklilik sorusunu bu sahnede hangi çekimle daha doğrudan araştırabilirsin?",
       "options": [
-        "Diyalogdaki sözcükleri tek başına sayarken",
-        "Yapım yılını ezberlerken",
-        "Aynı plan içinde farklı uzaklıklardaki eylemler görünürken"
+        "Kadranı tek başına gösteren uzun bir çekimle",
+        "Birbirinden ayrı iki yüz yakın planıyla",
+        "Kapıdan geçenlerle bekleyenleri birlikte net tutan çekimle"
       ],
       "answer": 2,
-      "explanation": "Görüntüde bir arada bulunan eylemler seyirciye mekânsal ilişkiyi değerlendirme alanı açabilir."
+      "explanation": "Birlikte görülen eylemler, bakışımızı aralarında gezdirerek aynı mekândaki ilişkilerini izlememizi sağlar."
     }
   ],
   "reasoning": [
@@ -217,5 +224,24 @@ window.ACELYA_DIGEST["film-kuramlari"] = {
       "note": "Olay dünyası, olay örgüsü yapısı ve anlatma bilgisi üzerine yazarın makalesi."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "moments": {
+    "Saat": {
+      "at": 500,
+      "question": "Saat görünürken görevlinin nerede durduğunu hangi görüntüden hatırlıyorsun? İkisini bir arada gördün mü?",
+      "description": "İkinci plan saati yakından gösteriyor. İlk plandaki görevli ile kapı bu görüntünün dışında."
+    },
+    "Boş sandalye": {
+      "at": 500,
+      "question": "Bu sandalyede birinin oturmuş olduğunu gördün mü? Birinin eksik olduğu fikrini sana ne düşündürüyor?",
+      "description": "İkinci planda boş bir sandalye var. Görevlinin yüzünü artık görmüyoruz."
+    }
+  },
+  "reading": {
+    "question": "Saati görevli de gördü mü?",
+    "intro": "Seyirci olarak göreceğin iki görüntüyü zihninde birleştirmeyi dene. Birinin baktığı yeri gördüğüne ne zaman inanıyorsun?",
+    "lens": "İlk planda bakışın yönünü izle. İkinci planı saatten boş sandalyeye çevir. Son plandaki yolcular, düşündüğün hikâyenin hangi bölümünü doğruluyor?",
+    "practice": "Bakışın izini odada sür",
+    "takeaway": "“Saat gösterildi” bir gözlem. “Görevli saate baktı” sınanabilir bir çıkarım. Kurduğun bağın gücünü anlamak için hangi yeni görüntünün fikrini değiştirebileceğini söyle."
+  }
 };

@@ -5,90 +5,96 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
   "field": "Sinema",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir iskelenin nasıl anlatıldığına bakarak belgeselde gözlem, tanıklık, açıklama ve temsil etiğini, deneysel sinemada ritim ve biçimi incele.",
-  "hook": "İskeleden bir kare seçiyorsun. Editörün, “Bu yıl yolcu sayısı azaldı” diyor. Kadrajı biraz daraltınca sen de daha az insan sayıyorsun. Peki, azalan ne? Çekim anı sabitken çerçevenin iki kenarını izle.",
+  "tagline": "Bir fotoğraftaki on kişiden altısı nasıl kaybolur? Kadrajı daralt, vapur planlarının çekim günlerini araştır ve belgeselin dış sesini yeniden yaz.",
+  "hook": "İskeledeki yolculardan biri kadrajın hemen kenarında duruyor. Fotoğrafın o bölümünü kessen “Yolcu gitti” diyebilir misin? Peki aynı görüntüyü yeniden gösterdiğinde iskeleye biri daha mı geliyor?",
   "predict": "İskelede kimse yer değiştirmese de görüntüden sayabildiğin yolcu sayısı azalacak mı?",
   "transfer": {
-    "prompt": "Bir belgeselde aynı boş meydan çekimi art arda üç kez gösteriliyor. Anlatıcı, meydanın üç sabah üst üste boş kaldığını söylüyor. Bu kurgu hangi soruyu açık bırakır?",
-    "answer": "Tek çekimin tekrarı sessizliği ve bekleyişi hissettirebilir. Üç ayrı sabah hakkındaki iddia içinse çekimlerin hangi günlere ait olduğunu gösterecek kayıtlar gerekir. Tekrarın ritmik etkisiyle kanıtladığı olay sayısını ayırmak burada önem taşır."
+    "prompt": "Bir mahalle sakini “O bahçede artık ağaç kalmadı” diyor. Filmde kapı önündeki kesik bir gövdeyi üç açıdan izliyoruz. Bu cümleyi denetlemek için hangi görüntüyü istersin?",
+    "answer": "Üç açı aynı gövdeyi gösteriyor olabilir. Bahçenin sınırlarını ve kapının ötesindeki alanı gösteren güncel bir genel plan isterim. “Artık” sözü için daha eski, tarihli bir görüntüyle de karşılaştırırım."
   },
-  "bigIdea": "Bir belgeselin iddiasını sınamak için önce kameranın kaydettiği anı, sonra kurgu ve kadraj seçimlerini incele. Aynı görüntüde tekrarları, renkleri ve ritmi öne çıkaran deneysel bir film ise bakışını başka bir soruya yöneltebilir.",
+  "bigIdea": "<strong>Kadraj</strong> kameranın hangi alanı gösterdiğini, <strong>kurgu</strong> ise hangi anların bize hangi sırayla ulaştığını belirler. Bir görüntüyü yorumlarken ilk işin, yetebileceği en dar iddiayı kurmak olsun. “Bu fotoğrafta dört kişi görüyorum” cümlesinden “Daha az insan yolculuk ediyor” sonucuna nasıl geçerdin?",
   "story": [
-    "Bill Nichols açıklayıcı, gözlemci, katılımcı, düşünümsel, şiirsel ve performatif kipleri belgeselde öne çıkan farklı ilişkiler olarak inceler. Bir film birkaç kipi bir araya getirebilir. Sınıflandırma, filmin hangi iddiayı nasıl sunduğunu ve filmcinin konumunu sormaya yardım eder.",
-    "Kayıt görüntüsünün yeri ve zamanı, çekim sırasında bulunan kişiler, tanıklığın koşulları ve kurguda yapılan seçimler belgesel yorumunu etkiler. Bir görüntüyü açıklayan söz, görüntünün kendi kaydıyla aynı kanıt değildir. Yeniden canlandırmanın kaynak ve statüsünü belirtmek seyircinin çıkarımı için önemlidir.",
-    "Deneysel sinemada tekrar, üst üste bindirme ve ses ile görüntünün ayrılması film algısını incelemeye açabilir. Hans Richter’in Rhythmus 23 çalışmasında soyut şekillerin büyüklüğü, yönü ve tekrarı görsel ritmi kurar. Kurmaca, belgesel ve deneysel biçimlerin kesiştiği örnekler bulunur. Önemli ayrım, biçimin nasıl kurulduğu ile tarihsel dünyaya dair hangi savın yapıldığı arasındadır."
+    "Bir an için kurgudan önceki sabaha dön. İskeleye gün doğarken vardın. Bir kişi bankta gazete okuyor. Yanındaki iki kişi sudaki yansımaları fotoğraflıyor. Kayda girdiğinde onların nereye gideceğini bilmiyorsun. Defterine “Üç kişi bekliyor” mu yazarsın, “Üç yolcu var” mı?",
+    "Öğleye doğru bir görevli “Eskiden kalabalıktı” diyor. Bu kez elinde bir tanıklık var. Ona hangi yılı, hangi hattı, günün hangi saatini hatırladığını sor. Görevlinin söylediğini kendi çektiğin sabah görüntüsünün üzerine koyduğunda seyirci bu ikisini nasıl ilişkilendirebilir?",
+    "Akşam masaya oturunca bir ayrıntı dikkatini çekiyor. İskele tahtaları arasındaki koyu çizgiler, suyun üstündeki ışık şeritlerine benziyor. Tahta ile su arasında düzenli aralıklarla kesiyorsun. Sahnenin ritmi güçleniyor. Bu yeni düzen, görevlinin yıllar hakkındaki sözünü sınamak için sana ne sağladı?"
   ],
   "core": [
     {
-      "heading": "Açıklayıcı belgesel",
-      "body": "Kalabalık görüntüsü, sayısal kayıt ve dış ses üç ayrı dayanak türü sunar. Ekran yazısı bir tarih aralığı tanımlar. Açıklayıcı kip, görüntü ve sesi tarihsel bir savın çevresinde düzenleyebilir. Kanıt, kaydın neyi ölçtüğü ve çekimle hangi tarihte eşleştirildiğine göre değer kazanır."
+      "heading": "Kim konuşuyor?",
+      "body": "Bir görevli “Yolcular azaldı” diyor. Bu söz, görevlinin <strong>tanıklığı</strong>. Aynı cümleyi film boyunca duyduğun anlatıcının sesiyle verirsen filmin kendi iddiası gibi gelebilir. Bu kez tarihleri ve sayım yöntemini nereden öğreneceğiz?",
+      "more": "Kip ne demek?",
+      "further": "Bir belgeselin gerçek dünyayı seyirciye nasıl sunduğunu tartışırken Bill Nichols’ın kiplerinden yararlanabiliriz. Örneğin dış sesin bir iddia ortaya koyduğu, kayıtların da bu iddiayı desteklemek için sıralandığı bölümde açıklayıcı kip öne çıkar. Bir film birkaç kip arasında dolaşabilir."
     },
     {
-      "heading": "Gözlemci belgesel",
-      "body": "Uzun çekimde davranışlar ve ortam sesi birlikte izlenir. Bir karakterin eylemini anlatan dış ses yoktur. Gözlemci kip bekleme, etkileşim ve eylemin kendi süresini öne çıkarabilir. Kadrajın yeri ve çekimin ne zaman başladığı gördüklerimizi sınırlar."
+      "heading": "Kameranın arkasında kim var?",
+      "body": "Kamera görevlilerin vardiya değişimini kesintisiz izliyor. <strong>Gözlemci kip</strong> bu bekleme süresini fark ettirebilir. Kameranın arkasından biri “Bugün neden geç kaldınız?” diye sorduğunda filmcinin karşılaşmadaki payı belirginleşir. Bu da <strong>katılımcı kip</strong> için bir ipucudur.",
+      "more": "Soruyu duymazsak ne kaybederiz?",
+      "further": "“Hayır” yanıtını tek başına kesip kullanmak, görevlinin neyi reddettiğini belirsiz bırakır. Konuşanın nasıl bir ortamda yanıt verdiğini ve sözünün yayımlanmasına hangi koşullarda izin verdiğini de araştır."
     },
     {
-      "heading": "Katılımcı belgesel",
-      "body": "Sorunun soruluşu sahnede işitilir, cevap belli bir etkileşimin içinde verilir. Belge ile tanıklık ayrıca karşılaşır. Katılımcı kip, filmcinin olay ve kişilerle etkileşimini görünür kılar. Söylenenlerin hangi koşulda, hangi konumdan verildiği açıklamaya katılır."
+      "heading": "Kurgucu hangi parçayı ayırdı?",
+      "body": "Boş bankları gördükten sonra kamera kurgu masasına dönüyor. Kurgucu, aynı yerde çektiği başka bir planı neden çıkardığını anlatıyor. <strong>Düşünümsel kip</strong> bizi filmin kendi seçimlerine bakmaya çağırıyor."
     },
     {
-      "heading": "Düşünümsel belgesel",
-      "body": "Aynı yerin farklı saatlerden iki görüntüsü var. Filmin kendi seçim süreci ve bu seçimin sonucu görünür olur. Düşünümsel kip, temsilin nasıl kurulduğunu sorgulatır. Film, seyircinin ilk görüntüden yaptığı genellemeyi yapım tercihleriyle karşılaştırmaya açar."
+      "heading": "Anının haritasını çiz",
+      "body": "Bir yönetmen çocukken yürüdüğü yolu eliyle çiziyor. Titreyen sesiyle o sabahı anlatırken güncel haritayla anısı tam örtüşmüyor. <strong>Performatif kip</strong> açısından bu fark bize bir insanın yaşadığı yeri nasıl hatırladığını düşündürebilir."
     },
     {
-      "heading": "Şiirsel veya deneysel düzenleme",
-      "body": "Görüntüler kişi veya olay sırasından çok şekil, yön ve hareket üzerinden ilişki kurar. Şiirsel belgesel bir yerin zamanını ve duyumunu simge, ritim ve yan yana getirmeyle kurabilir. Deneysel bir çalışmada bu biçim ilişkisi ana inceleme konusu olabilir."
+      "heading": "Tekrar bir ritim kurabilir",
+      "body": "Tahta, su, tahta, su. Aynı iki görüntüyü bu sırayla düşün. <strong>Şiirsel kip</strong> çizgilerle ve ritimle bir yerin duygusunu kurabilir. Deneysel sinemada kesmeler arasındaki aralığı değiştirip bakışımızın nasıl yöneldiğini araştırabiliriz.",
+      "more": "Üst üste iki görüntü koyarsan?",
+      "further": "Tahtadaki çizgileri ve suyun yansımasını üst üste bindir. Düzenli sıra kaybolur, hareket ile durağanlığı aynı anda görürsün. Belgesel malzemeyle biçim deneyi aynı filmde buluşabilir."
     }
   ],
   "lab": {
-    "intro": "<a href='#bos-iskele-atolyesi'>Bu iskele artık kullanılmıyor mu?</a> Boş iskelenin görüntüsüne dayanarak dış sesi yorumla. Yorumunu kaydedip aynı yerde çekilen iki planı ve çekim saatlerini karşılaştır.",
+    "intro": "<a href=\"#bos-iskele-atolyesi\">Boş iskelenin görüntüsünü yorumla</a>. İlk cümleni kaydet ve çekim saatlerini aç. Ardından filmin yöntemini değiştirerek aynı yere üç ayrı gözle bak.",
     "experiments": [
       {
         "title": "Açıklayıcı belgesel",
-        "predict": "Bir iskeledeki kalabalık hangi iddiayı destekler? Yolcu sayısının arttığını sınamak için ayrıca hangi kaydı istersin?",
-        "do": "Atölyede ‘Açıklayıcı belgesel’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Kalabalık görüntüsü, sayısal kayıt ve dış ses üç ayrı dayanak türü sunar. Ekran yazısı bir tarih aralığı tanımlar.",
-        "explain": "Açıklayıcı kip, görüntü ve sesi tarihsel bir savın çevresinde düzenleyebilir. Kanıt, kaydın neyi ölçtüğü ve çekimle hangi tarihte eşleştirildiğine göre değer kazanır. Tek bir kalabalık planı yıllık yolcu artışını göstermez. Vakit, ölçüm birimi ve başka bir karşılaştırma kaynağı gerekebilir."
+        "predict": "Geçiş sayısının hangi yıla ait olduğunu kalabalıktan anlayabilir misin?",
+        "do": "Açıklayıcı belgesel seçeneğinde görüntüyü, ekran yazısını ve dış sesi ayrı ayrı oku. İki yılı karşılaştıran cümleyi bul.",
+        "observe": "Ekran yazısı tek bir yılın sayısını sunuyor. Dış ses iki yıl arasındaki değişimi yorumluyor.",
+        "explain": "Yıllar arası farkı doğrulamak için öteki yılın aynı yöntemle tutulmuş kaydını da görmem gerekir."
       },
       {
         "title": "Gözlemci belgesel",
-        "predict": "İskeledeki vardiya değişimini kesmeden izlerken görevliler arasındaki ilişkiye dair neyi gözleyebilir, neyi ancak tahmin edebilirsin?",
-        "do": "Atölyede ‘Gözlemci belgesel’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Uzun çekimde davranışlar ve ortam sesi birlikte izlenir. Bir karakterin eylemini anlatan dış ses yoktur.",
-        "explain": "Gözlemci kip bekleme, etkileşim ve eylemin kendi süresini öne çıkarabilir. Kadrajın yeri ve çekimin ne zaman başladığı gördüklerimizi sınırlar. Kamera ortamda bir konuma sahiptir ve davranışı etkileyebilir. Kesintisiz bir parça, günün tümünü veya görünmeyen nedenleri açıklamaz."
+        "predict": "Bir görevli kapıda kalıyor. Onu ötekilerin beklettiğini hangi davranıştan çıkarırdın?",
+        "do": "Gözlemci belgeselde vardiya değişimini oku. Görevlinin görünen hareketini yaz. Sonra neden orada kaldığına iki açıklama bul.",
+        "observe": "Bir kişi kapıda dururken başkaları önünden geçiyor. Bu kişinin ne beklediğini anlatan bir ses yok.",
+        "explain": "Birini karşılıyor ya da sırasını bekliyor olabilir. Önceki ve sonraki birkaç dakikayı görmek bu iki olasılıktan birini güçlendirebilir."
       },
       {
         "title": "Katılımcı belgesel",
-        "predict": "Filmcinin sorusunu da duyarsan tanığın yanıtını hangi açıdan yeniden değerlendirirsin?",
-        "do": "Atölyede ‘Katılımcı belgesel’ seçeneğini aç. Planları sırayla oku ve gözlemi kendi cümlenle yaz.",
-        "observe": "Sorunun soruluşu sahnede işitilir, cevap belli bir etkileşimin içinde verilir. Belge ile tanıklık ayrıca karşılaşır.",
-        "explain": "Katılımcı kip, filmcinin olay ve kişilerle etkileşimini görünür kılar. Söylenenlerin hangi koşulda, hangi konumdan verildiği açıklamaya katılır. Tek tanıklık bütün kişilerin deneyimini göstermez. Rıza, güç ve konuşanın bağlamı, kaydın nasıl kullanıldığına ilişkin ayrı sorular açar."
+        "predict": "“Eskiden hep böyle miydi?” ile “Neyi hatırlıyorsunuz?” soruları nasıl farklı yanıtlar doğurabilir?",
+        "do": "Katılımcı belgeseldeki görüşmeyi oku. Aynı görevliye önce açık bir soru sor. Ardından defterdeki bir tarih hakkında ne soracağını yaz.",
+        "observe": "İlk soruda görevli bir günü anımsıyor. Ardından filmci defterde aynı güne ait kaydı buluyor.",
+        "explain": "Anlatılan deneyimi tarihli bir kayıtla karşılaştırabilirim. Başka birinin o günü nasıl hatırladığını öğrenmek için onunla da konuşmam gerekir."
       }
     ]
   },
   "wow": [
     {
-      "title": "Açıklayıcı belgesel",
-      "body": "Açıklayıcı kip, görüntü ve sesi tarihsel bir savın çevresinde düzenleyebilir. Kanıt, kaydın neyi ölçtüğü ve çekimle hangi tarihte eşleştirildiğine göre değer kazanır. Tek bir kalabalık planı yıllık yolcu artışını göstermez. Vakit, ölçüm birimi ve başka bir karşılaştırma kaynağı gerekebilir."
+      "title": "Biletin sesi",
+      "body": "Boş bank görüntüsünün üzerine kalabalık bir saatteki turnike sesini koy. Bir anda kadrajın hemen dışında uzun bir kuyruk hayal edebilirsin. İki kaydın saatlerine bak."
     },
     {
-      "title": "Gözlemci belgesel",
-      "body": "Gözlemci kip bekleme, etkileşim ve eylemin kendi süresini öne çıkarabilir. Kadrajın yeri ve çekimin ne zaman başladığı gördüklerimizi sınırlar. Kamera ortamda bir konuma sahiptir ve davranışı etkileyebilir. Kesintisiz bir parça, günün tümünü veya görünmeyen nedenleri açıklamaz."
+      "title": "Aynı günün iki rengi",
+      "body": "Sabah ve akşam çekimlerinde ışığın geliş yönünü karşılaştır. Gölge sana bir fark olduğunu düşündürebilir. Tarihi doğrulamak için çekim notunu iste."
     },
     {
-      "title": "Katılımcı belgesel",
-      "body": "Katılımcı kip, filmcinin olay ve kişilerle etkileşimini görünür kılar. Söylenenlerin hangi koşulda, hangi konumdan verildiği açıklamaya katılır. Tek tanıklık bütün kişilerin deneyimini göstermez. Rıza, güç ve konuşanın bağlamı, kaydın nasıl kullanıldığına ilişkin ayrı sorular açar."
+      "title": "Suyu tahtaya bağla",
+      "body": "Dalgaların her dönüşünde iskele tahtasına kes. Sonra kesmeyi yarım vuruş geciktir. Aynı görüntülerle kurduğun ikinci ritmi elinle tutmayı dene."
     }
   ],
   "worked": {
-    "title": "Açıklayıcı belgesel",
-    "prompt": "Geniş plan · İskeleye çok kişi gelir. Ekran yazısı · Bir yılın geçiş sayısı kayıt defterinden alınır. Dış ses · Belirtilen yıllar arasındaki farkı yorumlar. İskelede yolcu sayısının geçen yıla göre arttığını sınamak için defterden hangi iki bilgiyi isterdin?",
+    "title": "Yolcu mu saydık, geçiş mi?",
+    "prompt": "Örnek bir hattın aynı turnikesinde iki tam yıl boyunca her biniş bir kez sayılıyor. İlk yıl 800, ikinci yıl 900 biniş var. Dış ses “Bu yıl buradan 100 kişi daha fazla geçti” diyor. Ne düzeltirdin?",
     "steps": [
-      "Kadraj yalnız çekim anında orada bulunanları gösterir. Defterden iki yılın aynı aylarına ait geçiş sayılarını iste ve iki kayıtta da neyin sayıldığını belirle.",
-      "Kalabalık görüntüsü, sayısal kayıt ve dış ses üç ayrı dayanak türü sunar. Ekran yazısı bir tarih aralığı tanımlar.",
-      "Tek bir kalabalık planı yıllık yolcu artışını göstermez. Vakit, ölçüm birimi ve başka bir karşılaştırma kaynağı gerekebilir."
+      "Ölçü birimini bul. Turnike, her binişte bir geçiş kaydediyor. Ayşe on gün boyunca birer kez binerse defterde on geçiş, yolcu listesinde bir kişi var.",
+      "İki yılın farkını al. 900’den 800’ü çıkarınca 100 ek biniş buluyorsun. Aynı kişilerin daha sık yolculuk etmesi de bu farkı yaratabilir.",
+      "Şimdi görüntüye dön. Fotoğrafta bekleyen on kişiden kimlerin o gün turnikeden geçtiğini göremiyorsun. Yıllık biniş sayısını hangi kaynaktan aldığını açıkça belirt."
     ],
-    "result": "Defterden iki yılın aynı dönemlerine ait geçiş sayılarını ve her ikisinde “geçiş”in nasıl sayıldığını isteriz. Tek bir yoğun çekim anı bu karşılaştırmanın yerini tutmaz. Kayıtlar aynı koşulları kapsıyorsa dış sesin artış iddiası sınanabilir."
+    "result": "“Bu turnikenin kayıtlarına göre yıl boyunca bir önceki yıla kıyasla 100 biniş daha yapıldı” derdim. Farklı yolcu sayısını karşılaştırmak içinse aynı kişiyi her yıl yalnız bir kez sayan kayıtlara ihtiyacım var."
   },
   "misconceptions": [
     {
@@ -136,34 +142,34 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
   },
   "quiz": [
     {
-      "question": "Bir çekime dış sesin eklediği savı sınamak için neye bakarsın?",
+      "question": "Yanaşan vapuru gösteren tek bir planın destekleyebildiği en dar iddia hangisi?",
       "options": [
-        "En uzun planın süresine",
-        "Kameranın markasına",
-        "Kayıt yeri, tarihi ve savı destekleyen başka dayanaklara"
+        "Bu hatta her gün sefer var.",
+        "Günün ilk vapurunu izliyoruz.",
+        "Çekim sırasında bir vapur yanaşıyor."
       ],
       "answer": 2,
-      "explanation": "Görüntü ve açıklamanın aynı bağlamı temsil ettiğini kaynak bilgisiyle sınayabilirsin."
+      "explanation": "Tek bir çekim anını izliyoruz. Önceki seferleri ve öteki günleri öğrenmek için başka kayıtlar gerekir."
     },
     {
-      "question": "Film aynı sahne için kullanılmamış görüntüyü de gösteriyorsa hangi soruyu açıyor?",
+      "question": "Yönetmen bir görüntüyü neden kesip attığını seyirciye gösteriyor. Hangi soru özellikle önem kazanır?",
       "options": [
-        "Ölçek kalibrasyonunu",
-        "Kendi temsil seçimlerinin etkisini",
-        "Prosodi ölçümünü"
+        "Yanaşan vapurun motoru nasıl çalışır?",
+        "Kurgu seçimi ilk yorumumu nasıl etkiledi?",
+        "İskeleyi kaç kişi kullanabilir?"
       ],
       "answer": 1,
-      "explanation": "Görüntü seçimi işin parçası haline gelir ve seyirci ilk yorumunu tekrar değerlendirebilir."
+      "explanation": "Filmin kendi yapım kararını konu edinmesi, düşünümsel kipte temsilin nasıl kurulduğu sorusunu açar."
     },
     {
-      "question": "Tahta ve su görüntüsü şekil ve hareketle birleştirilince hangi bağ öne çıkar?",
+      "question": "Aynı iki görüntü daha sık kesilerek sırayla gösterildi. Neyi doğrudan karşılaştırabilirsin?",
       "options": [
-        "Görsel ritim ve biçimsel benzerlik",
-        "Yıllık nüfus sayımı",
-        "Doğrusal biyografik anlatı"
+        "Kesmeler arasındaki süreyi ve ritmi",
+        "O günkü yolcu sayısındaki artışı",
+        "Vapurun önceki sefere göre hızını"
       ],
       "answer": 0,
-      "explanation": "Eşleşen biçimler bir sıra ve ritim kurar. Tarihsel bir sayısal sav ayrı kanıt gerektirir."
+      "explanation": "Kesmelerin aralığı değişti. Başka bir sefer ya da yolculuk hakkında yeni bir kayıt eklenmedi."
     }
   ],
   "reasoning": [
@@ -213,5 +219,24 @@ window.ACELYA_DIGEST["belgesel-ve-deneysel-sinema"] = {
       "note": "Soyut biçimin zaman içindeki değişimine ilişkin koleksiyon kaydı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İskeleden bir kişi bile ayrılmadan kalabalık azalır mı?",
+    "intro": "Bir fotoğrafı belgeselde kullanacaksın. Yapımcı “Bu yıl yolcu sayısı azaldı” cümlesini kaydetmiş. Fotoğrafın bu cümlenin hangi bölümüne dayanak olabileceğini araştır.",
+    "lens": "İlk sayım bitince yolculardan birini seç. Çerçeve daraldığında onun yerini ve altın renkli sınırın yerini ayrı ayrı izle.",
+    "practice": "Bir iddiayı çekim notlarıyla sına",
+    "takeaway": "Kadrajın dışında birinin kalmasıyla iskeleden ayrılması farklı olaylar. Bir dış ses yazarken önce görüntüde sayabildiğini belirt. Başka anlara, kişilere ya da yıllara ilişkin her ek iddia için hangi kayda ihtiyaç duyduğunu söyle."
+  },
+  "moments": {
+    "Geniş kadraj": {
+      "at": 600,
+      "question": "Sayım çizgisi sona ulaştı. Bu on işaretten hangisi bir yolcunun turnikeden geçtiğini gösterir?",
+      "description": "Geniş çerçevenin içinde on yolcu var. Her birinin üstünde bir sayım işareti duruyor."
+    },
+    "Dar kadraj": {
+      "at": 820,
+      "question": "İlk yolcuyu yeniden bul. Onu sayım dışında bırakan şey hangi yönde hareket etti?",
+      "description": "İki kenar merkeze yaklaştı. Soldaki ilk yolcu kararan bölümde duruyor. Ortadaki işaretler hâlâ aydınlık alanda."
+    }
+  }
 };
