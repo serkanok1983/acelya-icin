@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Anlatım Teknikleri ve Bakış Açısı</title>
-  <meta name="description" content="Bakış açısını ve olay zamanını değiştir, iç monolog, bilinç akışı ve serbest dolaylı anlatım arasındaki izleri karşılaştır.">
+  <meta name="description" content="Defne kapıda Yusuf’u görüyor. Yusuf kimi bekliyor? Aynı odayı dört anlatımla oku. Anlatan kişiyle bildiklerini paylaştığın kişiyi ayırt et.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -18,8 +18,42 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Anlatım Teknikleri ve Bakış Açısı</h1>
-      <p>Bakış açısını ve olay zamanını değiştir, iç monolog, bilinç akışı ve serbest dolaylı anlatım arasındaki izleri karşılaştır.</p>
+      <p>Defne kapıda Yusuf’u görüyor. Yusuf kimi bekliyor? Aynı odayı dört anlatımla oku. Anlatan kişiyle bildiklerini paylaştığın kişiyi ayırt et.</p>
     </header>
+    <section class="field-study" id="bakis-degisimi" data-after-concepts aria-labelledby="bakis-baslik">
+      <h3 id="bakis-baslik">Aynı odada dört anlatım</h3>
+      <p>Önce Defne’den Yusuf’a geç. Sonra Yusuf hikâyeyi kendi ağzından anlatsın. Hangi seçimde yeni bir şey öğrendin?</p>
+      <svg viewBox="0 0 340 121" aria-hidden="true">
+        <path d="M112 27h116v63H112z" fill="#24465c" stroke="#7594a7"/>
+        <path d="M170 27v63M112 57h116" stroke="#7594a7"/>
+        <circle cx="204" cy="43" r="8" fill="#ffcf7f"/>
+        <path d="M117 78l22-17 23 18 24-13 36 16v7H117Z" fill="#102f44"/>
+        <path d="M124 109V88H216v21M115 88H225" stroke="#d2a982" fill="none" stroke-width="6"/>
+        <g transform="translate(50 51)">
+          <circle r="30" fill="#24465c"/>
+          <path d="M-21 21Q-4 -9 19 21" fill="#8de4d9"/>
+          <circle cy="-7" r="11" fill="#fed8b2"/>
+          <path d="M11 -12Q-14 -30 -15 0L-18 11Q-2 7 1 -9Z" fill="#442c38"/>
+        </g>
+        <g transform="translate(290 51)">
+          <circle r="30" fill="#24465c"/>
+          <path d="M-19 21Q0 -10 21 21" fill="#e9a788"/>
+          <circle cy="-7" r="11" fill="#fed8b2"/>
+          <path d="M-12 -9Q-13 -23 6 -19L13 -16L10 -3L2 -12Z" fill="#392b32"/>
+        </g>
+        <text x="50" y="108">Defne</text><text x="290" y="108">Yusuf</text>
+        <g id="bakis-halka" transform="translate(50 51)" fill="none" stroke="#ffd37c" stroke-width="3">
+          <circle r="34"/><path d="M-6 -45L0 -39L6 -45Z" fill="#ffd37c"/>
+        </g>
+      </svg>
+      <div role="group" aria-label="Kimin bilgisini izliyorsun?" style="display:flex;gap:1rem;flex-wrap:wrap">
+        <label><input type="radio" id="odak-defne" name="odak-kisi" checked> Defne</label>
+        <label><input type="radio" id="odak-yusuf" name="odak-kisi"> Yusuf</label>
+      </div>
+      <label><input type="checkbox" id="ben-dili"> Seçtiğim kişi “ben” diye anlatsın</label>
+      <blockquote class="reading-passage" id="bakis-metni" aria-live="polite"></blockquote>
+      <output id="bakis-yorum" for="odak-defne odak-yusuf ben-dili" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -28,7 +62,7 @@
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Okuma atölyesi</h2>
-      <p>Anahtar olayının aynı çekirdeği korunurken metni değiştir. Vurgudaki kişi, zaman ve ton işaretlerine dikkat et.</p>
+      <p>Bakış açısını seçtin. Şimdi aynı odadaki düşüncelerin nasıl dile geldiğine bak. Seçimi değiştirince hangi sözcükler kaldı, hangileri kayboldu?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -50,9 +84,9 @@
             <figcaption>Bu ders için yazılmış özgün uygulama metni</figcaption>
           </figure>
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Okuma</dt><dd data-result>Anlatıcı üçüncü kişiyle konuşurken bilginin dağılımı Defne’nin görüş alanına odaklanır. Okur Yusuf’un zihnine doğrudan erişemez.</dd></div>
-            <div><dt>Metindeki dayanak</dt><dd data-result>Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor.</dd></div>
-            <div><dt>Alternatif yorum</dt><dd data-result>Üçüncü kişi anlatımı her zaman sınırlı odaklanma kurmaz. Bilginin sahne boyunca kiminle sınırlandığını kontrol et.</dd></div>
+            <div><dt>Okuma</dt><dd data-result>Odada iki kişi var. Yalnız Defne’nin neye anlam veremediğini öğreniyoruz.</dd></div>
+            <div><dt>Metindeki dayanak</dt><dd data-result>“Anlayamadı” fiili Defne’nin zihnine girmemizi sağlıyor. Yusuf’un zihninden geçenler bize kapalı.</dd></div>
+            <div><dt>Alternatif yorum</dt><dd data-result>Üçüncü kişi anlatıcısı bir sonraki cümlede Yusuf’un bildiğini de aktarabilir. Odak sahne içinde değişebilir.</dd></div>
           </dl>
         </div>
       </div>
@@ -60,26 +94,27 @@
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
-      <h3>Kim anlatıyor, kim ne biliyor?</h3>
-      <p>Anlatıcının birinci veya üçüncü kişi oluşu ve bilginin hangi bakıştan dağıtılması ayrı sorulardır. Birinci kişi yıllar sonra konuşup geçmişteki beninin bilmediği şeyleri söyleyebilir. Üçüncü kişi ise bir karakterin gördükleriyle sıkı biçimde sınırlı kalabilir.</p>
-      <h3>Düşüncenin gösterilmesi</h3>
-      <p>Doğrudan düşünce aktarımı, dolaylı anlatım ve serbest dolaylı anlatım zihne yaklaşmak için farklı dilsel işaretler taşır. Bilinç akışı deneyimin akışını verme amacını tarif eder. Tek bir anlatıda bu amaç farklı tekniklerle, hatta ardışık cümlelerde birden fazla yolla gerçekleşebilir.</p>
-      <h3>Olay, söylem ve hız</h3>
-      <p>Olayların dünyada gerçekleşme sırası ile anlatıda öğrenilme sırası karşılaştırılabilir. Bir ayın tek cümlede geçmesi özet, aranın geçişsiz atlanması elips, bir dakikanın konuşmayla uzatılması sahneleme ve hız ilişkisidir. Bu tercihler, okurun neden ve sonuçları ne zaman kuracağını etkiler.</p>
-
+      <h3>Aynı “ben” nasıl daha çok şey bilir?</h3>
+      <p>“O gün Yusuf’un neden beklediğini bilmiyordum. Şimdi biliyorum.” İlk cümle geçmişte kapının önünde duran Defne’ye, ikincisi bugün yaşadıklarını anlatan Defne’ye ait. Birinci kişi anlatımında iki zamanın bilgisi birbirine yaklaşabilir.</p>
+      <h3>Bir cümlenin sahibini aramak</h3>
+      <p>“Bu kadar acele niye?” Tek başına okuduğunda bunu Defne de Yusuf da söyleyebilir. Önceki satırlarda kimin telaşını izlediğini ve kimin sözcüklerini işittiğini araştır. İki ayrı yorum çıkarsa her biri için bir dayanak göster.</p>
+      <h3>Okur ne zaman haberdar oluyor?</h3>
+      <p>Saat altıda Yusuf geldi. Yedide Defne odaya girdi. Öyküyü yedide başlatıp altıdaki gelişi sona bırakırsan iki kişinin odada karşılaşması sana nasıl görünür? Aynı olayları oluş sırasıyla bir daha oku. Merakının hangi anda doğduğunu karşılaştır.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Yusuf’un düşündüklerini bilmediğimiz örnekte neye bakarız?</summary><p>Odak, kimin ne bildiğini belirleyen sınıra bakılarak saptanır.</p></details>
       <details class="lesson-question"><summary>‘Elbette Yusuf yine’ neyi akla getirir?</summary><p>Kelime seçimi üçüncü kişi cümlesi içinde karakterin sesini çağrıştırır.</p></details>
       <details class="lesson-question"><summary>Dün olan olay, bugünkü olaydan sonra verilirse hangi ilişki değişir?</summary><p>Olay sırası korunabilir. Anlatma sırası okurun bilgiyi edinme anını değiştirir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="anlati-yapisi-ve-edebiyat-cozumlemesi.html">Olay örgüsü ve anlatıcı deneyleriyle aynı olayı tekrar kur.</a></li>
         <li><a href="metinlerarasilik-ve-uyarlama.html">Bir iç sesin filme farklı araçlarla aktarılmasını dene.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://utpdistribution.com/9780801410994/narrative-discourse/">Gérard Genette, Narrative Discourse</a> · Anlatı zamanı, ses ve odaklanma ayrımı.</li>
@@ -90,7 +125,7 @@
 
   <section class="workshop-response" id="anahtar-anlaticisi" data-lesson-workshop data-case-workshop aria-labelledby="anahtar-anlaticisi-baslik">
     <h2 id="anahtar-anlaticisi-baslik">Anahtarı kimin aldığını bu cümlelerden bilebilir miyiz?</h2>
-    <p>Bu ders için yazılmış sahnede Defne masaya bakıyor. Anahtar görünmüyor. Yusuf kapıda bekliyor. Son cümle şöyle: “Elbette Yusuf yine erkenden gelmişti. Bu kadar acele niye?”</p>
+    <p>Bu ders için yazılmış sahnede Defne masaya bakıyor. Anahtar görünmüyor. Yusuf kapıda bekliyor. Ardından şunları okuyoruz. “Elbette Yusuf yine erkenden gelmişti. Bu kadar acele niye?”</p>
     <form>
       <label for="anahtar-anlaticisi-yorum">Son soruda kimin sesini duyuyorsun? Bu ses, Yusuf’un anahtarı aldığına inanman için yeterli mi?</label>
       <textarea id="anahtar-anlaticisi-yorum" name="yorum" rows="2" maxlength="900" data-answer-label="İlk yanıtın" required></textarea>
@@ -111,15 +146,15 @@
     {
       "odak": [
         "Defne masaya baktı. Anahtar görünmüyordu. ⟦Yusuf’un neden beklediğini anlayamadı⟧.",
-        "Anlatıcı üçüncü kişiyle konuşurken bilginin dağılımı Defne’nin görüş alanına odaklanır. Okur Yusuf’un zihnine doğrudan erişemez.",
-        "Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor.",
-        "Üçüncü kişi anlatımı her zaman sınırlı odaklanma kurmaz. Bilginin sahne boyunca kiminle sınırlandığını kontrol et."
+        "Odada iki kişi var. Yalnız Defne’nin neye anlam veremediğini öğreniyoruz.",
+        "“Anlayamadı” fiili Defne’nin zihnine girmemizi sağlıyor. Yusuf’un zihninden geçenler bize kapalı.",
+        "Üçüncü kişi anlatıcısı bir sonraki cümlede Yusuf’un bildiğini de aktarabilir. Odak sahne içinde değişebilir."
       ],
       "monolog": [
         "Defne masaya eğildi. ⟦Anahtar nereye gitti? Masanın altında olmalı. Yusuf’a sormalıyım⟧, diye düşündü.",
-        "İç monolog, düşünceyi kişiye ait sözcüklerle doğrudan verir. Fark edilmeyen bir olay, karakterin kendine sorduğu soru olarak görünür.",
-        "Birinci kişiye ve şimdiki ana yakın ifade ile ‘diye düşündü’ çerçevesini birlikte izle. Cümleler sözlü olarak söylenmez.",
-        "Her iç monolog kesintili veya düzensiz değildir. Burada düşünceler tam cümlelerle bir çözüm sırası izler."
+        "Defne’nin sorusunu, ilk tahminini ve kararını peş peşe kendi sesiyle duyuyoruz.",
+        "“Sormalıyım” sözcüğünü yalnız Defne kendisi için kullanıyor. “Diye düşündü” bize bu sözleri sesli söylemediğini bildiriyor.",
+        "İç monologdaki cümleler burada bir çözüm sırası izliyor. Başka bir sahnede düşünce bir çağrışımla dağılabilir."
       ],
       "akis": [
         "Anahtar, ⟦soğuk, pencere camı, dün yağmur, annemin anahtarlığı, ne kadar geç⟧, Yusuf kapıda yine.",
@@ -146,5 +181,28 @@
 
 <script src="shared/workshop-response.js"></script>
 <script src="shared/workshop-case.js"></script>
+  <script>
+    (() => {
+      const find = id => document.getElementById(id);
+      function retell() {
+        const yusuf = find("odak-yusuf").checked;
+        const first = find("ben-dili").checked;
+        find("bakis-halka").setAttribute("transform", yusuf ? "translate(290 51)" : "translate(50 51)");
+        const passage = yusuf
+          ? first ? "Defne boş masaya baktı. Kapıda <mark>kardeşimi bekliyordum</mark>."
+                  : "Defne boş masaya baktı. Yusuf kapıda <mark>kardeşini bekliyordu</mark>."
+          : first ? "Boş masaya baktım. Yusuf kapıdaydı. <mark>Neden beklediğini anlayamadım</mark>."
+                  : "Defne boş masaya baktı. Yusuf kapıdaydı. <mark>Neden beklediğini anlayamadı</mark>.";
+        find("bakis-metni").innerHTML = passage;
+        const focus = yusuf
+          ? "Yusuf’un kardeşini beklediğini öğrendin. Defne’nin bunu bilip bilmediği bu anlatımda açık kalıyor."
+          : "Defne’nin bilmediği bir şeyi sen de öğrenemedin. Yusuf’un kapıda olması, kimi beklediğini söylemiyor.";
+        const voice = first ? " Şimdi olayı yaşayan kişi anlatıyor." : " Anlatıcı kişileri dışarıdan adlandırıyor.";
+        find("bakis-yorum").textContent = focus + voice;
+      }
+      find("bakis-degisimi").addEventListener("change", retell);
+      retell();
+    })();
+  </script>
 </body>
 </html>

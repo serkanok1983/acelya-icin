@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Metinlerarasılık ve Uyarlama</title>
-  <meta name="description" content="Alıntı, gönderme, parodi ve anlatı aktarımını incele, bir roman sahnesinin görüntü ve sesle nasıl değiştiğini karşılaştır.">
+  <meta name="description" content="“Saat tam dörtte sustu.” Aynı söz bir defterde, bir anlatıcının ağzında ve film karesinde neyi kanıtlar? Sahneyi yeniden kur.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -18,8 +18,63 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Metinlerarasılık ve Uyarlama</h1>
-      <p>Alıntı, gönderme, parodi ve anlatı aktarımını incele, bir roman sahnesinin görüntü ve sesle nasıl değiştiğini karşılaştır.</p>
+      <p>“Saat tam dörtte sustu.” Aynı söz bir defterde, bir anlatıcının ağzında ve film karesinde neyi kanıtlar? Sahneyi yeniden kur.</p>
     </header>
+    <section id="saat-kurgusu" class="field-study" data-after-concepts aria-labelledby="kurgu-baslik">
+      <h3 id="kurgu-baslik">Seyirci saatin sustuğunu anlayabilir mi?</h3>
+      <p>Son planda saat dördü gösteriyor. Bir önceki planı ve ses izini ayrı ayrı ekle. “Saat tam dörtte sustu” cümlesinin hangi bölümünü her seçimde savunabildiğine bak.</p>
+      <svg viewBox="0 0 344 203" aria-hidden="true">
+        <defs>
+          <g id="saat-kadraj">
+            <rect x="-75" y="-58" width="150" height="116" rx="6" fill="#29455a"/>
+            <path d="M-73 54 Q-25 4 72 3 V54Z" fill="#203749"/>
+            <circle r="44" fill="#ffe7be" stroke="#b97444" stroke-width="4"/>
+            <path d="M0-40v6 M40 0h-6 M0 40v-6 M-40 0h6" stroke="#72442a" stroke-width="3"/>
+            <path d="M0 0L22 13" stroke="#192c3f" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <text x="90" y="22">Önceki plan</text><text x="254" y="22">Son plan</text>
+        <g transform="translate(90 92)">
+          <rect x="-75" y="-58" width="150" height="116" rx="6" fill="none" stroke="#9eb6cb" stroke-dasharray="5 5"/>
+          <text y="6" fill="#b8ccdc">Kesildi</text>
+          <g id="eski-plan" display="none">
+            <use href="#saat-kadraj"/>
+            <path d="M0 0 L-4-37" stroke="#a53826" stroke-width="3"/><circle r="4" fill="#19374b"/>
+          </g>
+        </g>
+        <g id="son-plan" transform="translate(254 92)">
+          <use href="#saat-kadraj"/>
+          <path d="M0 0 V-37" stroke="#a53826" stroke-width="3"/><circle r="4" fill="#19374b"/>
+        </g>
+        <path d="M15 171H329" stroke="#718ca1"/>
+        <g id="tik-tak" stroke="#84e3d7" stroke-width="2" display="none" fill="none">
+          <path d="M15 171h12l4-14 4 25 4-11h22l4-14 4 25 4-11h22l4-14 4 25 4-11h22l4-14 4 25 4-11h188"/>
+          <path d="M172 155V182" stroke="#f4bf77" stroke-dasharray="3 3"/>
+        </g>
+        <text id="iz-adi" x="172" y="195" fill="#c1d3df">Ses izi eklenmedi</text>
+      </svg>
+      <label><input type="checkbox" id="onceki-plan"> 03.59’u gösteren planı geri koy</label>
+      <label><input type="checkbox" id="ses-izi"> Kesilen tik takları ses izinde göster</label>
+      <output id="kurgu-yorum" for="onceki-plan ses-izi" aria-live="polite"></output>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        function edit() {
+          const before = get("onceki-plan").checked, sound = get("ses-izi").checked;
+          get("eski-plan").setAttribute("display", before ? "inline" : "none");
+          get("tik-tak").setAttribute("display", sound ? "inline" : "none");
+          get("iz-adi").textContent = sound ? "Tik taklar → Sessizlik" : "Ses izi eklenmedi";
+          const view = before ? "03.59’dan 04.00’e geçtik. Yelkovan yer değiştirdi." : "Tek karede 04.00’ü görüyorsun. Bir önceki dakikada saatin ne gösterdiğini bilmiyorsun.";
+          const track = sound
+            ? "Tik taklar son plana geçerken kesiliyor. Bu geçiş, sessizliği saat dörtle ilişkilendiriyor. Saat mi durdu, yoksa yalnızca sesi mi kısıldı?"
+            : "Saatin sustuğunu söylemek için ses izinde bir ipucu ara.";
+          get("kurgu-yorum").textContent = view + " " + track;
+        }
+        get("saat-kurgusu").addEventListener("change", edit);
+        edit();
+      })();
+    </script>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -95,19 +150,21 @@
       <p>Mary Shelley’nin 1818 tarihli Frankenstein romanı, yazarın 1851’de ölümü ve eserin yayımlanma tarihi nedeniyle Türkiye ve ABD’de kamu malı olan bir kaynaktır. J. Searle Dawley’nin 1910 tarihli Edison filmi ABD’de yayımlanma tarihi itibarıyla kamu malıdır. Burada iki yapıtın çerçeve anlatı ve görsel sahne kararları kendi sözcüklerimizle karşılaştırılıyor.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Eski cümleyi aynı kelimelerle deftere taşıyan ilişki hangisi?</summary><p>Aynı ifade yeni bağlama alınır ve defterdeki bir kayıt haline gelir.</p></details>
       <details class="lesson-question"><summary>Parodide hangi iki kanıtı izlemen gerekir?</summary><p>Kaynakla benzerlik ve yeni bağlamda dönüşüm birlikte iş görür.</p></details>
       <details class="lesson-question"><summary>İç ses kaldırılınca onun işini görmek için hangi karar kullanılabilir?</summary><p>Sahnedeki hareket ve bunun kurguda ne zaman gösterildiği, seyircinin çıkarımına dayanak olabilir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="anlatim-teknikleri.html">Yazıdaki doğrudan ve dolaylı düşünce aktarımını karşılaştır.</a></li>
         <li><a href="sinema-dili-ve-kurgu.html">Kurgu ve işitsel bilginin görsel anlatıyı nasıl kurduğunu dene.</a></li>
       </ul>
       <p><a href="film-cozumleme-atolyesi.html?film=frankenstein&amp;sahne=acilis#atolye">1910 tarihli Frankenstein’ı Film Çözümleme Atölyesi’nde incele.</a></p>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://anthology.lib.virginia.edu/work/Shelley/shelley-frankenstein-1818?view=pageImages">University of Virginia, Frankenstein 1818</a> · İlk baskı görüntüleri ve birincil metin.</li>

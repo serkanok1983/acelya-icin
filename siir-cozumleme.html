@@ -4,12 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Şiir Çözümleme</title>
-  <meta name="description" content="“Camı yalayan rüzgâr” dizesinde bir sözcüğü değiştir. Diline gelen tuzla camdaki hareket arasındaki bağı, ses tekrarını ve ritmi birlikte dinle.">
+  <meta name="description" content="Cam önündeki rüzgârdan sazlıktaki kayığa geç. Dizenin tek sözcüğünü değiştirerek sesin, hece sayısının ve imgenin nasıl birlikte çalıştığını araştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
   <link rel="stylesheet" href="shared/reading-workshop.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
+  <style>
+    #sazlik-dizesi select { width: 100%; min-height: 44px; padding: .4rem .6rem; color: var(--text); background: var(--bg-input); border: 1px solid var(--border); border-radius: .45rem; font: inherit; }
+    .sazlik-kart { max-width: 32rem; margin: auto; overflow: hidden; border-radius: 12px; background: #102032; color: #faf5ec; }
+    .sazlik-kart blockquote { margin: 0; padding: .75rem .5rem 0; text-align: center; font: 1.28rem/1.55 Georgia, serif; }
+    .sazlik-kart mark { color: #ffda84; background: transparent; text-decoration: underline; text-underline-offset: .15em; }
+    .sazlik-kart svg { border-radius: 0; }
+    #sazlik-heceler:not(:empty) { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; padding: .6rem .3rem; }
+    #sazlik-heceler span { padding: .12rem .26rem; border-bottom: 2px solid #86d9cb; }
+    #sazlik-yanki path { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      #sazlik-yanki path { transition: opacity .4s ease; }
+      #sazlik-yanki path:nth-child(2) { transition-delay: .09s; }
+      #sazlik-yanki path:nth-child(3) { transition-delay: .18s; }
+      #sazlik-yanki path:nth-child(4) { transition-delay: .27s; }
+    }
+  </style>
   <script src="shared/app.js"></script>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
@@ -18,8 +34,44 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Şiir Çözümleme</h1>
-      <p>“Camı yalayan rüzgâr” dizesinde bir sözcüğü değiştir. Diline gelen tuzla camdaki hareket arasındaki bağı, ses tekrarını ve ritmi birlikte dinle.</p>
+      <p>Cam önündeki rüzgârdan sazlıktaki kayığa geç. Dizenin tek sözcüğünü değiştirerek sesin, hece sayısının ve imgenin nasıl birlikte çalıştığını araştır.</p>
     </header>
+    <section class="field-study" id="sazlik-dizesi" data-after-concepts aria-labelledby="sazlik-dizesi-baslik">
+      <h3 id="sazlik-dizesi-baslik">Elim neden kürekte kaldı?</h3>
+      <p>İki dizeyi yüksek sesle oku. İşaretleri açmadan önce ilk dizede kaç kez “s” duyduğunu tahmin et. Sonra yalnızca son sözcüğü değiştir.</p>
+      <div class="sazlik-kart">
+        <blockquote><span id="sazlik-metin" aria-live="polite" aria-atomic="true">Sazlıktan bir ses sızdı</span><br>Kaldı elim kürekte</blockquote>
+        <svg viewBox="0 0 340 112" aria-hidden="true">
+          <path d="M0 69Q48 63 103 70T224 70T340 69V112H0Z" fill="#234761"/>
+          <circle cx="281" cy="37" r="19" fill="#ffdfa4"/>
+          <path d="M259 76H295M270 84H304M254 93H291M276 104H283" stroke="#ffdfa4" stroke-width="2.5" stroke-linecap="round"/>
+          <g stroke="#72b9b1" stroke-width="3.5" fill="none">
+            <path d="M18 95Q23 52 13 38M28 96Q42 59 34 29M38 91Q35 51 60 41M47 96Q61 74 63 46M62 91L83 62M8 91L0 60"/>
+            <path d="M15 41L11 30M34 30L33 18M61 42L67 31M83 63L91 50" stroke="#cc945c" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <path d="M125 61Q177 69 229 58L207 78H149Z" fill="#c27b51" stroke="#ffdb9c" stroke-width="2"/>
+          <circle cx="175" cy="28" r="10" fill="#e3aa85"/>
+          <path d="M175 45L172 56" stroke="#7adacf" stroke-linecap="round" stroke-width="18"/>
+          <path d="M174 43L150 52" stroke="#7adacf" stroke-linecap="round" stroke-width="8"/>
+          <path d="M141 48L220 90M205 82L222 92" stroke="#ecce98" stroke-linecap="round" stroke-width="4"/>
+          <path d="M207 83L222 92" stroke="#ecce98" stroke-linecap="round" stroke-width="9"/>
+          <path d="M116 82H192M76 76H129M80 95H154M152 103H205M15 100H65" stroke="#58abb3" stroke-width="2" stroke-linecap="round"/>
+          <g id="sazlik-yanki" stroke="#fcda87" stroke-width="2.5" stroke-linecap="round" fill="none">
+            <path d="M85 31q8 6 1 14"/><path d="M96 26q12 10 2 23"/>
+            <path d="M108 21q16 14 3 31"/><path d="M121 15q21 18 5 41"/>
+          </g>
+        </svg>
+        <div id="sazlik-heceler" aria-hidden="true"></div>
+      </div>
+      <label for="sazlik-fiil">Sazlıktan bir ses…</label>
+      <select id="sazlik-fiil">
+        <option value="sizdi">sızdı</option>
+        <option value="geldi">geldi</option>
+        <option value="yukseldi">yükseldi</option>
+      </select>
+      <label><input id="sazlik-ses" type="checkbox">“s” seslerini ve heceleri göster</label>
+      <output id="sazlik-sonuc" for="sazlik-fiil sazlik-ses" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#dize-sonu-atolyesi">Dize sonunu yorumla</a>
@@ -33,7 +85,7 @@
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
-            <label for="yaklasim-sec">Okuma veya anlatım biçimi</label>
+            <label for="yaklasim-sec">Hangi ayrıntıyı inceleyeceksin?</label>
             <select id="yaklasim-sec" name="lens">
               <option value="imge">İmge · Duyusal iz</option>
               <option value="ses">Ses yinelemesi · Aliterasyon ve asonans</option>
@@ -84,31 +136,33 @@ Camı yalayan rüzgâr</blockquote>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
       <h3>İlk okuma ve yakın okuma</h3>
-      <p>Önce konuşan sesi, yöneldiği kişiyi veya nesneyi ve değişim anını bul. Ardından duyusal ayrıntıları, tekrarlanan sesleri ve dize sonlarını yaz. Yorumun birden çok şiir kararının aynı yerde çalıştığını gösterebilir. İlk duygusal izlenim, yakından bakınca daha belirgin bir dayanak kazanır.</p>
+      <p>Önce konuşan sesi, yöneldiği kişiyi veya nesneyi ve değişim anını bul. Ardından duyusal ayrıntıları, tekrarlanan sesleri ve dize sonlarını yaz. Sözcüklerin anlamı ile sesinin seni aynı yoruma götürdüğü bir örnek bul. İlk duygusal izlenim, yakından bakınca daha belirgin bir dayanak kazanır.</p>
       <h3>Ölçü, ritim ve uyak</h3>
-      <p>Ölçü yinelenen bir biçim ölçütüdür. Türkçe hecede hece sayısı, aruzda açık ve kapalı hece düzeni önemlidir. Ritim okunuşta bütün tekrar, vurgu, durak ve söz diziminden oluşabilir. Uyak dize sonundaki ses benzerliğidir. Şiirin sesi ölçü ve uyak dışında da örgütlenebilir.</p>
+      <p>Şiirin ölçüsünü incelerken hece ölçüsünde heceleri sayar, aruzda açık ve kapalı hecelerin dizilişini izlersin. Ritmi duymak için de tekrarlara, vurgulara ve duraklara kulak ver. Uyak dize sonundaki ses benzerliğidir. Şiirin sesi ölçü ve uyak dışında da örgütlenebilir.</p>
       <h3>Kısa bir yorum kurmak</h3>
       <p>Bir gözlem yaz ve etkisini açıklayan tek cümle ekle. Örneğin niteleyen sözcük dize sonunda askıda kalır, nitelediği varlık sonraki dizeye geçer. Bu gecikme ilerideki kırılmayı nasıl hazırlar? Bir sözcüğü veya dize bölmesini değiştirip iki sürümü kıyaslamak iddiayı görünür kılar.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>‘Kı-yı-da taş, a-vu-cum-da’ kaç hece verir?</summary><p>Kıyıda üç, taş bir, avucumda dört hecedir.</p></details>
       <details class="lesson-question"><summary>Dal-da ve yol-da içindeki ortak bulunma eki ne olur?</summary><p>İki ek aynı sesi ve dilbilgisel görevi taşır. Önceki l sesi yarım uyaktır.</p></details>
       <details class="lesson-question"><summary>Dize taşması hangi durumda görünür?</summary><p>Bir sözü tamamlayan öğe sonraki dizeye geçince dize ve cümle sınırları ayrılır.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="aruz-ve-hece-olcusu.html">Hece sayısı ve aruz düzeni için ritim örneklerini aç.</a></li>
         <li><a href="edebiyatta-imge-ve-soz-sanatlari.html">Duyusal imge ile sembolün farklı işlerini ayır.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.poetryfoundation.org/education/glossary/imagery">Poetry Foundation, Imagery</a> · Duyum ve şiir dili.</li>
         <li><a href="https://www.poetryfoundation.org/education/glossary/alliteration">Poetry Foundation, Alliteration</a> · Ünsüz yinelemesi terimi.</li>
         <li><a href="https://www.poetryfoundation.org/education/glossary/meter">Poetry Foundation, Meter</a> · Ölçü ile ilgili temel terim.</li>
-        <li><a href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/kavram_calismalari/11/edebiyat/files/basic-html/page11.html">MEB OGM Materyal, Edebî Akımlar</a> · Akım kavramı ve temel okul adları.</li>
+        <li><a href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/defterim/9/tde/files/basic-html/page140.html">MEB OGM Materyal, Defterim Türk Dili ve Edebiyatı 9</a> · Redif ve kafiye çeşitlerini karşılaştırmak için şiir örnekleri.</li>
       </ul>
     </section>
   </main>
@@ -158,6 +212,46 @@ Camı yalayan rüzgâr</blockquote>
         ];
       },
     });
+  </script>
+  <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      const endings = {
+        sizdi: [["sız", "dı"], "“Sızdı” sözü sesi, sazların arasından incecik geçen bir su gibi düşündürüyor. İkinci dizedeki el ne zaman durmuş olabilir?"],
+        geldi: [["gel", "di"], "“Sızdı” ile aynı uzunlukta bir sözcük seçtin. Sesin kaynağını hâlâ biliyorsun. Nasıl geldiğini ilk okumadaki kadar belirgin duyabiliyor musun?"],
+        yukseldi: [["yük", "sel", "di"], "“Sızdı” ile aynı sayıda “s” duyuluyor. Araya bir hece girdi. Sesin hareketini de düşün. Küreği tutan eli bu kez ne durdurmuş olabilir?"]
+      };
+      function readVerse() {
+        const [last, comment] = endings[get("sazlik-fiil").value];
+        const parts = ["Saz", "lık", "tan", "bir", "ses", ...last];
+        const verse = "Sazlıktan bir ses " + last.join("");
+        const count = verse.match(/[Ss]/g).length;
+        const show = get("sazlik-ses").checked;
+        const row = get("sazlik-metin");
+        row.replaceChildren();
+        for (const letter of verse) {
+          if (show && /[Ss]/.test(letter)) {
+            const mark = document.createElement("mark");
+            mark.textContent = letter;
+            row.append(mark);
+          } else row.append(letter);
+        }
+        const chips = get("sazlik-heceler");
+        chips.replaceChildren();
+        if (show) for (const part of parts) {
+          const chip = document.createElement("span");
+          chip.textContent = part;
+          chips.append(chip);
+        }
+        get("sazlik-yanki").querySelectorAll("path").forEach((path, i) => {
+          path.style.opacity = show && i < count ? 1 : 0;
+        });
+        const totals = parts.length + " hece, " + count + " s sesi. ";
+        get("sazlik-sonuc").textContent = show ? totals + comment : "“" + verse + "” derken hangi ses sazlıktan küreğe kadar seninle geldi?";
+      }
+      get("sazlik-dizesi").addEventListener("change", readVerse);
+      readVerse();
+    })();
   </script>
 </body>
 </html>

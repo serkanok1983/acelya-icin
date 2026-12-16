@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Edebiyat Akımları</title>
-  <meta name="description" content="Bir istasyon sahnesi değiştikçe yedi edebî akımın ve Türk edebiyatındaki altı oluşumun biçim, dil ve okurla ilişkisini izle.">
+  <meta name="description" content="Gişe memuru tren kalkınca peronda kaldı. Bilet fiyatını ve bir çocukluk anısını sahneye ekle. Aynı olayı iki ayrı gözle okumayı dene.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,8 +17,38 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Edebiyat Akımları</h1>
-      <p>Bir istasyon sahnesi değiştikçe yedi edebî akımın ve Türk edebiyatındaki altı oluşumun biçim, dil ve okurla ilişkisini izle.</p>
+      <p>Gişe memuru tren kalkınca peronda kaldı. Bilet fiyatını ve bir çocukluk anısını sahneye ekle. Aynı olayı iki ayrı gözle okumayı dene.</p>
     </header>
+    <section class="field-study" id="perondaki-cumle" data-after-concepts aria-labelledby="peron-baslik">
+      <h3 id="peron-baslik">Tren aynı saatte kalkıyor</h3>
+      <p>Memur her seferinde peronda kalacak. İki ayrı cümle ekle. Hangisi kararın nedenini, hangisi memurun o anı nasıl yaşadığını düşündürüyor?</p>
+      <svg viewBox="0 0 344 114" aria-hidden="true">
+        <path d="M12 89H332M12 98H332" stroke="#6991a5" stroke-width="2"/>
+        <g stroke="#6991a5" stroke-width="14" stroke-dasharray="3 13"><path d="M14 93H332"/></g>
+        <g transform="translate(108 15)">
+          <rect x="0" y="0" width="128" height="64" rx="8" fill="#346c71"/>
+          <g fill="#ffe2a1"><path d="M9 10h22v18H9zM39 10h22v18H39zM69 10h22v18H69zM99 10h20v18H99z"/></g>
+          <text x="64" y="51">18.00 →</text>
+          <g stroke="#86d6d0" stroke-width="3" fill="#102032"><circle cx="21" cy="66" r="7"/><circle cx="106" cy="66" r="7"/></g>
+        </g>
+        <g id="peron-bilet" opacity=".26">
+          <path d="M10 18H93V36a7 7 0 0 0 0 14V70H10V50a7 7 0 0 0 0-14Z" fill="#ffcf81"/>
+          <g fill="#102032"><text x="52" y="39">Bilet</text><text x="52" y="59">12 lira</text></g>
+        </g>
+        <g id="peron-zil" fill="#8de4d9" opacity=".26">
+          <path d="M272 43q6-5 6-12a14 14 0 0 1 28 0q0 7 6 12Z"/>
+          <circle cx="292" cy="47" r="4"/>
+          <path d="M270 20q-8 9-4 17M314 20q8 9 4 17" fill="none" stroke="#8de4d9" stroke-width="3" stroke-linecap="round"/>
+          <text x="292" y="71">Okul zili</text>
+        </g>
+      </svg>
+      <label><input type="checkbox" id="bilet-ucreti"> Memur bilet parasını saysın</label>
+      <label><input type="checkbox" id="zil-anisi"> İstasyon zilini bir anıya bağla</label>
+      <figure class="reading-sample">
+        <blockquote class="reading-passage">Tren kalkmak üzereydi. <mark id="peron-para" hidden>Memur avucundaki on lirayı saydı. Bilet on iki liraydı.</mark> <mark id="peron-ani" hidden>Zil çaldı. Teneffüs! Yine kısa pantolonluydu, yine son sırada.</mark> Saat altıda tren gitti. Memur peronda kaldı.</blockquote>
+      </figure>
+      <output id="peron-yorum" for="bilet-ucreti zil-anisi" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -27,7 +57,7 @@
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Okuma atölyesi</h2>
-      <p>Kalkmak üzere olan bir trenin aynı çekirdek sahnesine dön. Örneği seç, vurgulanan biçim kararını ve başka hangi okumaların mümkün olduğunu karşılaştır.</p>
+      <p>Aynı istasyona on üç kez dön. Önce Klasisizm ve Romantizm örneklerinde memurun ne söylediğini karşılaştır. Sonra Realizm ile Natüralizm arasında geçiş yap. Memurun kararını bu kez ne etkiliyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -52,13 +82,13 @@
         </form>
         <div class="lesson-output">
           <figure class="reading-sample">
-            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite"><mark>Görevim burada kalmak</mark>, dedi gişe memuru. Tren kalktı. Meydana dönüp anahtarı amirine verdi.</blockquote>
+            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite"><mark>Görevim burada kalmak</mark>, dedi gişe memuru. Tren kalktı. Memur meydana dönüp anahtarı amirine verdi.</blockquote>
 
             <figcaption>Bu ders için yazılmış özgün uygulama metni</figcaption>
           </figure>
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Okuma</dt><dd data-result>Sahne ölçülü dil ve kamusal görevle kişisel istek arasındaki çatışma etrafında kurulur.</dd></div>
-            <div><dt>Metindeki dayanak</dt><dd data-result>Konuşmadaki görev sözcüğü ile tamamlanan tek eylem bir arada okunur. Racine’in Phèdre’i dramatik biçim ve tutku çatışması için tarihsel bir karşılaştırma sunar.</dd></div>
+            <div><dt>Okuma</dt><dd data-result>Memurun kısa ve ölçülü sözü görevi öne çıkarıyor. Gitmek istemiş olabileceğini ise trenin hareketinden yola çıkarak biz düşünüyoruz.</dd></div>
+            <div><dt>Metindeki dayanak</dt><dd data-result>“Görevim” sözüyle anahtarın amire verilmesini yan yana oku. Racine’in Phèdre oyunuyla karşılaştırırken tutku ile ödevin nerede çatıştığını araştır.</dd></div>
             <div><dt>Alternatif yorum</dt><dd data-result>Bütün klasik eserler aynı sahne birliğini izlemez. Üç birlik tartışması tarihsel bağlam gerektirir.</dd></div>
           </dl>
         </div>
@@ -75,19 +105,21 @@
       <p>Divan şiiri yüzyıllara yayılan bir geleneğe, Tanzimat ve Millî Edebiyat yayın ve dil tartışmalarına, Servet-i Fünun bir dergi çevresine, Garip ortak bir kitap ve poetikaya işaret eder. İkinci Yeni ortak bir bildiriden doğmuş bir topluluk gibi ele alınamaz. Çeviri, dergi ve kuşak ilişkilerini ayrı ayrı izle.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bilet sınıfı ile haftalık ücretin bağlandığı seçenek hangisi?</summary><p>Realizm örneği gündelik seçim ile bir maddi koşul arasında açık bir bağ kurar.</p></details>
       <details class="lesson-question"><summary>Garip örneğinde konuşma tonuna en çok ne katkıda bulunur?</summary><p>Gündelik çay ve konuşma sorusu sahnenin tonunu değiştirir.</p></details>
       <details class="lesson-question"><summary>Bir akımı anlamak için hangi yaklaşım daha sağlamdır?</summary><p>Dergiler, eserler ve biçim tercihleri birlikte karşılaştırılabilir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="edebiyat-elestirisi-bicim-ve-gosterge.html">Akım etiketinden metindeki biçimsel ilişkilere geç.</a></li>
         <li><a href="siir-cozumleme.html">İmge ve sesin şiirde birlikte çalışmasını oku.</a></li>
         <li><a href="aruz-ve-hece-olcusu.html">Ölçü ve durak örneklerini ayrıca incele.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/kavram_calismalari/11/edebiyat/files/basic-html/page11.html">MEB OGM Materyal, Edebî Akımlar</a> · Akım kavramı ve temel okul adları.</li>
@@ -100,9 +132,9 @@
   <script type="application/json" id="reading-options">
     {
       "klasisizm": [
-        "⟦Görevim burada kalmak⟧, dedi gişe memuru. Tren kalktı. Meydana dönüp anahtarı amirine verdi.",
-        "Sahne ölçülü dil ve kamusal görevle kişisel istek arasındaki çatışma etrafında kurulur.",
-        "Konuşmadaki görev sözcüğü ile tamamlanan tek eylem bir arada okunur. Racine’in Phèdre’i dramatik biçim ve tutku çatışması için tarihsel bir karşılaştırma sunar.",
+        "⟦Görevim burada kalmak⟧, dedi gişe memuru. Tren kalktı. Memur meydana dönüp anahtarı amirine verdi.",
+        "Memurun kısa ve ölçülü sözü görevi öne çıkarıyor. Gitmek istemiş olabileceğini ise trenin hareketinden yola çıkarak biz düşünüyoruz.",
+        "“Görevim” sözüyle anahtarın amire verilmesini yan yana oku. Racine’in Phèdre oyunuyla karşılaştırırken tutku ile ödevin nerede çatıştığını araştır.",
         "Bütün klasik eserler aynı sahne birliğini izlemez. Üç birlik tartışması tarihsel bağlam gerektirir."
       ],
       "romantizm": [
@@ -112,7 +144,7 @@
         "Dağ imgesi tek başına bir metni romantik yapmaz. Karakter, doğa, tarih ve anlatım alışkanlıklarını birlikte izle."
       ],
       "realizm": [
-        "Saat altıyı sekiz geçiyordu. ⟦Gişe memurunun haftalığı ikinci mevkiye yetmedi⟧; biletini yarına aldırdı.",
+        "Saat altıyı sekiz geçiyordu. ⟦Gişe memurunun haftalığı ikinci mevkiye yetmedi⟧. Biletini yarına aldırdı.",
         "Saat, ücret ve bilet sınıfı gündelik kararın toplumsal koşullarla ilişkisini görünür kılar.",
         "Ücret ile bilet sınıfı arasındaki bağlantı somut bir ayrıntıdan çıkar. Balzac’ın İnsanlık Komedyası, bu tür toplumsal bağlantıları geniş bir karakter ağıyla kurar.",
         "Ayrıntıların seçimi anlatıcının bakışını taşır. Kurmaca bir metinde ayrıntıların sayısı tarihsel belge değeri sağlamaz."
@@ -172,14 +204,34 @@
         "Gündelik kelime kullanımı şiirin biçim kararlarını ortadan kaldırmaz. Esprinin sırasını ve sesin tonunu izle."
       ],
       "ikinci": [
-        "İstasyon gecenin cebindeydi. ⟦Yürüyen bir virgül⟧, platformu cebime katladı.",
+        "İstasyon gecenin cebindeydi. ⟦Yürüyen bir virgül⟧, peronu cebime katladı.",
         "Beklenmedik sözcük birleşimi ve sözdizimi okurun anlam kurma yolunu çoğaltır.",
-        "Virgülün yürümesi ve platformun katlanması, nesne ile hareket arasında alışılmadık ilişkiler kurar. Edip Cansever ve Turgut Uyar farklı şiirler üzerinden okunabilir.",
+        "Virgülün yürümesi ve peronun katlanması, nesne ile hareket arasında alışılmadık ilişkiler kurar. Edip Cansever ve Turgut Uyar farklı şiirler üzerinden okunabilir.",
         "Yoğun imge bütün İkinci Yeni şairlerinde aynı işleve sahip değildir. Bir şiirin dize ilişkileri ayrı kanıt gerektirir."
       ]
     }
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      function revise() {
+        const fare = byId("bilet-ucreti").checked;
+        const memory = byId("zil-anisi").checked;
+        byId("peron-para").hidden = !fare;
+        byId("peron-ani").hidden = !memory;
+        byId("peron-bilet").setAttribute("opacity", fare ? "1" : ".26");
+        byId("peron-zil").setAttribute("opacity", memory ? "1" : ".26");
+        byId("peron-yorum").textContent = fare && memory
+          ? "Bilet ücreti memurun önündeki engeli, anı ise bir anda yıllar geriye gidişini gösteriyor. Bu iki okuma aynı paragrafta birbirini tamamlayabilir."
+          : fare ? "Avucundaki para bilete yetmiyor, iki lira eksik. Kararı gündelik bir geçim hesabına bağlayan bu ayrıntı, gerçekçi bir okumayı güçlendiriyor. Memurun cebinde başka para olup olmadığını biliyor musun?"
+          : memory ? "“Teneffüs!” sözüyle perondan sınıfa geçtin. Saat yine altı. Bir anın içine çocukluğun sığması modernist anlatıdaki zaman deneyimini düşündürüyor. Memurun neden kaldığı hâlâ belirsiz."
+          : "Trenin gittiğini, memurun kaldığını biliyorsun. Kalmak onun seçimi miydi? Şimdilik bunun için bir ipucu yok.";
+      }
+      byId("perondaki-cumle").addEventListener("change", revise);
+      revise();
+    })();
+  </script>
 </body>
 </html>

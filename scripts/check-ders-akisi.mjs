@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 4).flat()];
+const lessons = [...pilots, ...groups.slice(0, 5).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -406,6 +406,112 @@ const clicks = async (page, slug) => {
       await el("#sunucu-degis").uncheck();
       assert.match(await text("#sure-yorum"), /D sunuyor.*A.*açıklama/);
       break;
+    case "edebiyat-akimlari":
+      await el("#bilet-ucreti").check();
+      assert.match(await text("#peron-yorum"), /iki lira.*gerçekçi/);
+      await el("#zil-anisi").check();
+      assert.match(await text("#peron-yorum"), /ücret.*anı.*iki okuma/);
+      break;
+    case "edebiyat-elestirisi-bicim-ve-gosterge":
+      await el("#tas-son").check();
+      assert.match(await text("#sira-yorum"), /Son söz.*alışkanlığa/);
+      await el("#tas-sil").check();
+      assert.match(await text("#sira-yorum"), /iki cümle.*vaat/);
+      break;
+    case "edebiyat-elestirisi-okur-ve-toplum":
+      await el("#suyu-adlandir").check();
+      assert.match(await text("#kunye-yorum"), /Ayşe.*ekledin/);
+      await el("#saati-gizle").check();
+      assert.match(await text("#kunye-yorum"), /Ayşe.*belediyenin adı.*açık/);
+      break;
+    case "karakter-ve-karakter-psikolojisi":
+      await el("#gorev-kurali").check();
+      assert.match(await text("#kural-yorum"), /gece nöbetçisinin kim olduğunu/);
+      await el("#gorev-listesi").check();
+      assert.match(await text("#kural-yorum"), /Ece nöbetçi.*kurala uyuyor/);
+      break;
+    case "anlatim-teknikleri":
+      await el("#odak-yusuf").check();
+      assert.match(await text("#bakis-yorum"), /Yusuf.*kardeşini/);
+      await el("#ben-dili").check();
+      assert.match(await text("#bakis-metni"), /bekliyordum/);
+      break;
+    case "edebiyatta-imge-ve-soz-sanatlari":
+      await el("#damla-ses").check();
+      assert.match(await text("#cam-yorum"), /işitme.*zil/);
+      await el("#cam-dinle").click();
+      assert.match(await text("#cam-dinle"), /Durdur/);
+      await el("#cam-dinle").click();
+      assert.match(await text("#cam-dinle"), /Üç küçük zili dinle/);
+      if (page.viewportSize().width === 390) {
+        await el("#cam-dinle").click();
+        await page.waitForFunction(() => document.querySelector("#cam-dinle").textContent.includes("dinle"), null, {timeout: 6000});
+        assert.equal(await text("#cam-ses-durumu"), "");
+      }
+      await el("#damla-gibi").uncheck();
+      assert.match(await text("#cam-yorum"), /metafor/);
+      break;
+    case "dram-ve-tiyatro":
+      await el("#ilan-isik").check();
+      assert.match(await text("#ilan-sonuc"), /Seyirci.*Mine henüz/);
+      await el("#ilan-bakis").check();
+      assert.match(await text("#ilan-sonuc"), /Mine de.*sitem/);
+      break;
+    case "turlerin-poetikasi":
+      await el("#radyo-devami").selectOption("kayit");
+      assert.match(await text("#radyo-sonuc"), /kayıt.*kim/);
+      await el("#radyo-devami").selectOption("kural");
+      assert.match(await text("#radyo-sonuc"), /bilimkurgu.*kural/);
+      break;
+    case "siir-cozumleme":
+      await el("#sazlik-ses").check();
+      assert.match(await text("#sazlik-sonuc"), /7 hece.*4 s sesi/);
+      await el("#sazlik-fiil").selectOption("geldi");
+      assert.match(await text("#sazlik-sonuc"), /7 hece.*3 s sesi/);
+      await el("#sazlik-fiil").selectOption("yukseldi");
+      assert.match(await text("#sazlik-sonuc"), /8 hece.*4 s sesi/);
+      break;
+    case "metinlerarasilik-ve-uyarlama":
+      assert.equal(await el("#son-plan use").isVisible(), true);
+      assert.equal(await el("#eski-plan use").isVisible(), false);
+      assert.equal(await el("#tik-tak").isVisible(), false);
+      await el("#onceki-plan").check();
+      assert.equal(await el("#eski-plan use").isVisible(), true);
+      assert.match(await text("#kurgu-yorum"), /03.59.*04.00.*yer değiştirdi/);
+      await el("#ses-izi").check();
+      assert.equal(await el("#tik-tak").isVisible(), true);
+      assert.match(await text("#kurgu-yorum"), /Tik taklar.*kesiliyor/);
+      await el("#onceki-plan").uncheck();
+      assert.equal(await el("#eski-plan use").isVisible(), false);
+      assert.equal(await el("#son-plan use").isVisible(), true);
+      assert.equal(await el("#tik-tak").isVisible(), true);
+      assert.match(await text("#kurgu-yorum"), /Tek kare.*kesiliyor/);
+      break;
+    case "anlati-yapisi-ve-edebiyat-cozumlemesi":
+      await el("#peron-ilk").selectOption("231");
+      assert.match(await text("#peron-okuma"), /1 geriye sıçrama, 2 ters çift.*bedelini/);
+      await el("#peron-ilk").selectOption("312");
+      assert.match(await text("#peron-okuma"), /1 geriye sıçrama, 2 ters çift.*neden binmedi/);
+      await el("#peron-ilk").selectOption("321");
+      assert.match(await text("#peron-okuma"), /2 geriye sıçrama, 3 ters çift/);
+      break;
+    case "aruz-ve-hece-olcusu":
+      await el("#ritim-dize").selectOption("1");
+      assert.match(await text("#ritim-sonuc"), /4 \+ 4.*“yağmur” sözcüğünü böldü/);
+      await el("#ritim-durak").selectOption("5");
+      assert.match(await text("#ritim-sonuc"), /5 \+ 3.*“Yağmur” bittiğinde/);
+      await el("#ritim-hiz").selectOption("1.5");
+      assert.match(await text("#ritim-sonuc"), /sekiz hece/);
+      await el("#ritim-cal").click();
+      assert.match(await text("#ritim-cal"), /Durdur/);
+      await el("#ritim-cal").click();
+      assert.match(await text("#ritim-cal"), /Ritmi dinle/);
+      if (page.viewportSize().width === 390) {
+        await el("#ritim-cal").click();
+        await page.waitForFunction(() => document.querySelector("#ritim-durum").textContent.includes("tamamlandı"), null, {timeout: 6000});
+        assert.equal(await text("#ritim-cal"), "Ritmi dinle");
+      }
+      break;
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -505,7 +611,7 @@ try {
         assert.equal(spoken[2][0], "tr-TR");
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         await clicks(page, slug);
-        if (groups.slice(1, 4).some(group => group.includes(slug))) {
+        if (groups.slice(1, 5).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

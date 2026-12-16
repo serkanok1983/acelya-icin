@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Karakter ve Karakter Psikolojisi</title>
-  <meta name="description" content="Defne “Kural kuraldır” diyor. Anahtar arkadaşının cebine doğru ilerliyor. İki olası sonu izle, karakter hakkında ilk yorumunu yeni bir ipucuyla sına.">
+  <meta name="description" content="Defne anahtarı arkadaşına bıraktı. Onu kayırdı mı? Nöbet kuralını ve çizelgeyi açıp bir davranıştan karaktere nasıl ulaştığını sına.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,8 +17,29 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Karakter ve Karakter Psikolojisi</h1>
-      <p>Defne “Kural kuraldır” diyor. Anahtar arkadaşının cebine doğru ilerliyor. İki olası sonu izle, karakter hakkında ilk yorumunu yeni bir ipucuyla sına.</p>
+      <p>Defne anahtarı arkadaşına bıraktı. Onu kayırdı mı? Nöbet kuralını ve çizelgeyi açıp bir davranıştan karaktere nasıl ulaştığını sına.</p>
     </header>
+    <section class="field-study" id="kural-karti" data-after-concepts aria-labelledby="kural-baslik">
+      <h3 id="kural-baslik">Defne arkadaşını mı kayırdı?</h3>
+      <p>Öykünün bu sonunda Defne anahtarı veriyor. Hakkındaki ilk yargını aklında tut. Pano ile çizelgeyi farklı sıralarda açıp hangi bilginin eksik kaldığına bak.</p>
+      <blockquote class="reading-passage">“Kural kuraldır,” dedi Defne. Nöbet anahtarını <mark>arkadaşı Ece’nin</mark> paltosunun cebine bıraktı.</blockquote>
+      <label><input type="checkbox" id="gorev-kurali"> Panodaki kuralı oku</label>
+      <label><input type="checkbox" id="gorev-listesi"> Bu gecenin çizelgesini aç</label>
+      <svg viewBox="0 0 340 131" aria-hidden="true">
+        <g fill="#173849" stroke="#39707b">
+          <rect x="10" y="11" width="190" height="108" rx="6"/>
+          <rect x="210" y="11" width="120" height="108" rx="6"/>
+        </g>
+        <path d="M10 46H200M210 46H330" stroke="#39707b"/>
+        <g fill="#f5ce8c"><text x="105" y="34">Nöbet kuralı</text><text x="270" y="34">Bu gece</text></g>
+        <g id="kural-kagit" opacity="0">
+          <text x="105" y="67">Anahtarı yalnız</text><text x="105" y="87">gece nöbetçisine</text><text x="105" y="107">bırak.</text>
+        </g>
+        <text id="kural-eksik" x="105" y="90" font-size="23">?</text>
+        <text id="gorevli-adi" x="270" y="90" fill="#8de4d9" font-size="23">?</text>
+      </svg>
+      <output id="kural-yorum" for="gorev-kurali gorev-listesi" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -27,7 +48,7 @@
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Okuma atölyesi</h2>
-      <p>Defne’nin hareketini anlatırken “yardım etmek” yerine yalnız elinin yaptığını söyle. Okuma seçimini değiştirip ilk yorumunda hangi bilgiyi varsaydığını bul.</p>
+      <p>Biraz önce panoda okuduğun bilgiyi şimdilik bir yana bırak. Aşağıdaki beş kısa sahne birbirinden bağımsız. Her birinde Defne hakkında fikrini değiştirebilecek sözcüğü bul.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -44,14 +65,14 @@
         </form>
         <div class="lesson-output">
           <figure class="reading-sample">
-            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Bekçi her geldiğinde ‘Kural kuraldır’ derdi. Defne sözü tekrarladı. Sonra <mark>anahtarı arkadaşının paltosuna koydu</mark>.</blockquote>
+            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Bekçi her gelişinde “Kural kuraldır,” derdi. Defne sözü tekrarladı. Sonra <mark>anahtarı arkadaşının paltosunun cebine koydu</mark>.</blockquote>
 
             <figcaption>Bu ders için yazılmış özgün uygulama metni</figcaption>
           </figure>
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Okuma</dt><dd data-result>Defne bekçinin sözünü tekrarlarken onun gibi davranacağı beklentisini kurabilir.</dd></div>
-            <div><dt>Metindeki dayanak</dt><dd data-result>Paltonun cebine giden anahtar, paylaşma yasağı varsayarsak bu beklentiyi bozar.</dd></div>
-            <div><dt>Alternatif yorum</dt><dd data-result>Kural emanetin iadesini gerektiriyorsa davranış sözüyle uyuşur. Başka bir sahnede kuralı ara.</dd></div>
+            <div><dt>Okuma</dt><dd data-result>Bekçinin sözünü tekrarlayan Defne’den, onun gibi davranmasını bekleyebilirsin.</dd></div>
+            <div><dt>Metindeki dayanak</dt><dd data-result>Defne’nin sözü tanıdık. Anahtarı arkadaşına vermesinin seni şaşırtması ise kuralı nasıl hayal ettiğine bağlı.</dd></div>
+            <div><dt>Alternatif yorum</dt><dd data-result>Kural nöbetçiye teslimi gerektiriyorsa iki arkadaşın aynı vardiya çizelgesinde yer alıp almadığını araştır.</dd></div>
           </dl>
         </div>
       </div>
@@ -59,26 +80,27 @@
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
-      <h3>Davranış, çıkarım ve sahne</h3>
-      <p>Yazar bize bir kişinin özelliklerini söyleyebilir veya onu seçim yaparken gösterebilir. Elimizdeki söz ve eylemler karakter okumasının malzemesidir. Bir açıklama önce ayrıntıları ortaya koyar, sonra hangi amaç varsayımının onları birlikte karşılayacağını araştırır.</p>
-      <h3>Düz ve yuvarlak rolleri</h3>
-      <p>Forster’ın iki terimi, karakterlerin nasıl düzenlendiğini tartışır. Tek özellik çevresinde çizilen bir kişi komedi ritmini ve sahne ekonomisini güçlendirebilir. Daha karmaşık bir karakterin çok sayıda özelliği bulunabilir, bunların her sürprizi açıklaması için önceki sahneler de dikkate alınır.</p>
-      <h3>Yinelenen biçimler ve ses</h3>
-      <p>Arketiple çalışma metinler arasında benzer şekilleri buldurabilir. Benzerliğin yanında farklı geleneğin ve türün işlevini de sor. Anlatıcı söz konusu olduğunda olay, gözlem ve yorum ayrı kanıtlar üretir. Okur anlatıcının kendi açıklamasını, başka kişilerin gözlemiyle karşılaştırabilir.</p>
-
+      <h3>Yazıdan sahneye</h3>
+      <p>“Kural kuraldır.” Cümleyi önce bekçinin her sözcüğünü taklit ederek, sonra fısıldayarak oku. Birinde alay, ötekinde kaygı duyduysan hangi ipucunu sesinle ekledin? Metinde bu tonu destekleyen bir anlatıcı sözü ara.</p>
+      <h3>Bir sahnede iki eşik bekçisi</h3>
+      <p>Defne anahtarı bekçiden alıp kapıyı geçiyor. Dönüşte bir başkasına yol veriyor. Burada yinelenen, eşiği kimin aşacağını belirleyen kişinin rolü. Böyle bir örüntüyü başka öykülerde de aradığında <strong>arketip</strong> kavramından yararlanabilirsin.</p>
+      <h3>Yolculuğun dönüşünde</h3>
+      <p>Campbell’ın kahramanın yolculuğu modelinde yola çıkış, sınanma ve dönüş arasında bağ kurulur. Defne’nin döndüğü sahneyi bu gözle oku. Artık başkasını içeri alabiliyorsa ne kazandı? Ya anahtarı ona yalnızca ertesi sabah geri vermesi için bıraktılarsa?</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>İç çatışma yorumunu hangi iki ayrıntı birlikte destekleyebilir?</summary><p>Verilmiş bir söz ile arkadaşa uzatılan anahtar iki ayrı amaç düşündürebilir. Sözün içeriğini bilmek bu yorumu sınamaya yardım eder.</p></details>
       <details class="lesson-question"><summary>“Anahtar kendiliğinden düştü” iddiasını nasıl sınarsın?</summary><p>Aynı ana tanık olan başka biri elin hareketini anlatarak kaza iddiasını sınamana yardım edebilir.</p></details>
       <details class="lesson-question"><summary>İki öyküde de bir eşik bekçisi varsa neyi karşılaştırırsın?</summary><p>Bekçinin geçişi nasıl ve hangi yetkiyle düzenlediğine bakmak, ortak rolü ve bağlam farklarını birlikte gösterir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="anlatim-teknikleri.html">Anlatıcının bildikleri ile karakterin gördüklerini karşılaştır.</a></li>
         <li><a href="dram-ve-tiyatro.html">Bir karakter kararının sahneye aktarılırken nasıl görünür olduğunu incele.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://archive.org/details/aspectsofnovel00fors">E. M. Forster, Aspects of the Novel</a> · Düz ve yuvarlak karakter ayrımı, 1927.</li>
@@ -90,10 +112,10 @@
   <script type="application/json" id="reading-options">
     {
       "yuvarlak": [
-        "Bekçi her geldiğinde ‘Kural kuraldır’ derdi. Defne sözü tekrarladı. Sonra ⟦anahtarı arkadaşının paltosuna koydu⟧.",
-        "Defne bekçinin sözünü tekrarlarken onun gibi davranacağı beklentisini kurabilir.",
-        "Paltonun cebine giden anahtar, paylaşma yasağı varsayarsak bu beklentiyi bozar.",
-        "Kural emanetin iadesini gerektiriyorsa davranış sözüyle uyuşur. Başka bir sahnede kuralı ara."
+        "Bekçi her gelişinde “Kural kuraldır,” derdi. Defne sözü tekrarladı. Sonra ⟦anahtarı arkadaşının paltosunun cebine koydu⟧.",
+        "Bekçinin sözünü tekrarlayan Defne’den, onun gibi davranmasını bekleyebilirsin.",
+        "Defne’nin sözü tanıdık. Anahtarı arkadaşına vermesinin seni şaşırtması ise kuralı nasıl hayal ettiğine bağlı.",
+        "Kural nöbetçiye teslimi gerektiriyorsa iki arkadaşın aynı vardiya çizelgesinde yer alıp almadığını araştır."
       ],
       "ark": [
         "Defne aylarca anahtarı yanında taşımıştı. Bu kez ⟦çantasında yerini boş bıraktı⟧. Arkadaşı kapıyı kendi açtı.",
@@ -123,5 +145,26 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script>
+    (() => {
+      const find = id => document.getElementById(id);
+      function reveal() {
+        const rule = find("gorev-kurali").checked;
+        const roster = find("gorev-listesi").checked;
+        find("kural-kagit").setAttribute("opacity", rule ? 1 : 0);
+        find("kural-eksik").textContent = rule ? "" : "?";
+        find("gorevli-adi").textContent = roster ? "Ece" : "?";
+        const notice = rule ? "“Anahtarı yalnız gece nöbetçisine bırak.” " : "";
+        const verdict = rule
+          ? roster ? "Bu gece Ece nöbetçi. Defne kurala uyuyor. Arkadaşlıklarını bilmek, Ece’ye ayrıcalık tanındığını göstermeye yetmedi."
+                   : "Ece’nin anahtarı alıp alamayacağını anlamak için gece nöbetçisinin kim olduğunu öğrenmelisin."
+          : roster ? "Bu gece Ece nöbetçi. Anahtarı kimin alabileceğini söyleyen kuralı henüz okumadın."
+                   : "Ece’nin Defne’nin arkadaşı olduğunu biliyorsun. Peki ya anahtarı görev gereği almışsa?";
+        find("kural-yorum").textContent = notice + verdict;
+      }
+      find("kural-karti").addEventListener("change", reveal);
+      reveal();
+    })();
+  </script>
 </body>
 </html>

@@ -82,6 +82,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 5. tur · Edebiyat eleştirisi, anlatı ve şiir
 
+**Tamamlandı · 16 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#edebiyat-eleştirisi-anlatı-ve-şiir-turu) ile birlikte 68 ders hazır. Kalan 36 turda 432 ders var.
+
 1. [Edebiyat Akımları](https://serkanok1983.github.io/acelya-icin/edebiyat-akimlari.html)
 2. [Edebiyat Eleştirisi I · Biçim ve Gösterge](https://serkanok1983.github.io/acelya-icin/edebiyat-elestirisi-bicim-ve-gosterge.html)
 3. [Edebiyat Eleştirisi II · Okur ve Toplum](https://serkanok1983.github.io/acelya-icin/edebiyat-elestirisi-okur-ve-toplum.html)

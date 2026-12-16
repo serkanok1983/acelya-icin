@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Edebiyatta İmge ve Söz Sanatları</title>
-  <meta name="description" content="İmgeyi, sembolü, alegoriyi, ironiyi ve retorik yollarını aynı kıyı sahnesinin dilindeki küçük değişikliklerle karşılaştır.">
+  <meta name="description" content="Camdaki damlalar inci gibi parlıyor. Onları küçük zillere çevir, seslerini dinle. Benzetme, metafor ve simgenin bir cümlede neyi değiştirdiğini araştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,8 +17,51 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Edebiyatta İmge ve Söz Sanatları</h1>
-      <p>İmgeyi, sembolü, alegoriyi, ironiyi ve retorik yollarını aynı kıyı sahnesinin dilindeki küçük değişikliklerle karşılaştır.</p>
+      <p>Camdaki damlalar inci gibi parlıyor. Onları küçük zillere çevir, seslerini dinle. Benzetme, metafor ve simgenin bir cümlede neyi değiştirdiğini araştır.</p>
     </header>
+    <section class="field-study" id="cam-yazisi" data-after-concepts aria-labelledby="cam-baslik">
+      <h3 id="cam-baslik">Damlaları hangi sözcükle duyarsın?</h3>
+      <p>Yağmuru anlatan cümleyi önce gözünle, sonra kulağınla oku. “Gibi”yi kaldırdığında damlalara hangi adı veriyorsun?</p>
+      <svg viewBox="0 0 340 128" aria-hidden="true">
+        <defs>
+          <linearGradient id="cam-isik" x2="1" y2="1">
+            <stop stop-color="#446479"/><stop offset=".54" stop-color="#203c53"/><stop offset="1" stop-color="#18324b"/>
+          </linearGradient>
+          <radialGradient id="damla-isik" cx=".32" cy=".24" r=".77">
+            <stop stop-color="white"/><stop offset=".35" stop-color="#b6e9e5"/><stop offset="1" stop-color="#4f8596"/>
+          </radialGradient>
+          <g id="damla">
+            <circle cy="3" r="11" fill="#19334b"/>
+            <circle r="11" fill="url(#damla-isik)" stroke="#a2d8de"/>
+            <circle cx="-3" cy="-3" r="2.6" fill="white"/>
+          </g>
+          <path id="cinlama" fill="none" stroke="#ffcf7f" stroke-width="2" d="M-17 -13Q-26 0 -17 13M17 -13Q26 0 17 13M-24 -17Q-36 0 -24 17M24 -17Q36 0 24 17"/>
+        </defs>
+        <rect x="10" y="10" width="320" height="108" rx="5" fill="url(#cam-isik)" stroke="#638399"/>
+        <path d="M83 10L37 118M101 10L55 118M258 10L212 118" stroke="#ffeccc" stroke-width="10" opacity=".08"/>
+        <g opacity=".4">
+          <use href="#damla" transform="translate(34 31) scale(.42)"/>
+          <use href="#damla" transform="translate(107 95) scale(.38)"/>
+          <use href="#damla" transform="translate(203 39) scale(.6)"/>
+          <use href="#damla" transform="translate(120 39) scale(.55)"/>
+          <use href="#damla" transform="translate(300 94) scale(.4)"/>
+        </g>
+        <use href="#damla" x="66" y="68"/>
+        <use href="#damla" x="162" y="82"/>
+        <use href="#damla" x="272" y="46"/>
+        <g id="cam-yanki" opacity="0">
+          <use href="#cinlama" x="66" y="68"/>
+          <use href="#cinlama" x="162" y="82"/>
+          <use href="#cinlama" x="272" y="46"/>
+        </g>
+      </svg>
+      <label><input type="checkbox" id="damla-ses"> Parıltıdan sese geç</label>
+      <label><input type="checkbox" id="damla-gibi" checked> “Gibi” ile benzetme kur</label>
+      <blockquote class="reading-passage" id="cam-metni" aria-live="polite"></blockquote>
+      <button type="button" id="cam-dinle" class="app-btn-ghost" style="min-height:44px;margin-block:.6rem" disabled>Üç küçük zili dinle</button>
+      <span role="status" id="cam-ses-durumu"></span>
+      <output id="cam-yorum" for="damla-ses damla-gibi" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -27,7 +70,7 @@
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Okuma atölyesi</h2>
-      <p>Sahnenin vurgulu kısmını düzleştirerek yeniden oku. İlk seçimdeki etkinin hangi sözcüğe veya söz dizimine bağlı olduğunu düşün.</p>
+      <p>Bu kez feneri farklı cümlelerde izle. Önce vurgulu sözü gizleyerek oku. Sonra onu geri koy. Anlamı değiştiren sözcüğü bulabilir misin?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -49,9 +92,9 @@
             <figcaption>Bu ders için yazılmış özgün uygulama metni</figcaption>
           </figure>
           <dl class="lesson-metrics history-claims" aria-live="polite">
-            <div><dt>Okuma</dt><dd data-result>Duyusal imge görme ve dokunma alanını açar. ‘Gibi’ benzerliğin açıkça kurulmasına yardım eder.</dd></div>
-            <div><dt>Metindeki dayanak</dt><dd data-result>Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır.</dd></div>
-            <div><dt>Alternatif yorum</dt><dd data-result>Her imge görsel değildir. Ağızda tat, uzaktan gelen ses veya dokunma da okurun deneyimini kurabilir.</dd></div>
+            <div><dt>Okuma</dt><dd data-result>Tuzun çatlamasını hem gözünde canlandırabilir hem parmağının altında kırılan bir tabaka gibi düşünebilirsin.</dd></div>
+            <div><dt>Metindeki dayanak</dt><dd data-result>“Kabuk gibi” sözü camı kaplayan tuzu kırılgan bir yüzeye benzetiyor. Hareketi ise “çatladı” fiili veriyor.</dd></div>
+            <div><dt>Alternatif yorum</dt><dd data-result>Sondaki suyu düşününce kurumuş tuz ile henüz ıslak olan fener kolunu da karşılaştırabilirsin.</dd></div>
           </dl>
         </div>
       </div>
@@ -59,26 +102,27 @@
     </section>
     <section class="lesson-explanation" id="baglam">
       <h2>Kavramlar ve bağlam</h2>
-      <h3>Duyusal ayrıntı ve aktarma</h3>
-      <p>Bir imgeyi saptamak için önce hangi duyumların çağrıldığını yaz. Benzetmenin iki unsur arasındaki benzerliği nasıl seçtiğine bak. Metafor veya kişileştirme gibi aktarmalar, nesnelerin ilişkilerini yeniden kurabilir. Sanat adlarını tek başına saymak anlam değişimini açıklamaz.</p>
-      <h3>Sembolden alegoriye</h3>
-      <p>Bir nesne tekrarlandıkça başka nesne, duygu ve olaylarla bağ kurabilir. Bir sembol tek öğede yoğunlaşabilir. Alegorik okuma ise birden fazla öğenin ve eylemin başka bir anlam dizisiyle ilişkisini sürdürmeyi dener. İlk benzerlik, ilişkinin bütün metinde geçerli olduğunu göstermez.</p>
-      <h3>Ton ve ikna</h3>
-      <p>İronide anlatının söylediği, durumu nasıl gösterdiği ve okurun bildiği arasında fark bulunabilir. Retorikte ise konuşanın güvenilirliğini, dinleyicinin duygusunu ve sunulan gerekçeleri ayrı ayrı inceleyebilirsin. Aristoteles’in ayrımı bu üç yolu birlikte görmeye yarar.</p>
-
+      <h3>Konuşan kişi ve dayanağı</h3>
+      <p>Bekçi deniz fenerinin bakımını istiyor. “On yıldır bu kıyıda nöbet tutuyorum” dediğinde deneyimini öne çıkarıyor. “Dün gece üç kez söndü” dediğinde ise denetlenebilecek bir olay bildiriyor. İkisi aynı türden kanıt mı?</p>
+      <h3>Aristoteles’in üç ikna yolu</h3>
+      <p><em>Ethos</em> konuşanın sözleriyle uyandırdığı güveni, <em>pathos</em> dinleyenlerde uyandırdığı duyguyu, <em>logos</em> ise sunduğu gerekçeyi incelemeye yarar. Bekçi, “Yolu bulamayan çocukların sesini duysaydınız” dediğinde seni hangi yoldan ikna etmeye çalışıyor?</p>
+      <h3>İmgenin bir konuşmadaki işi</h3>
+      <p>“Fener söndü” yerine “Kıyının tek gözü kapandı” diyen bekçi, ışık kaybını bedensel bir kayba benzetiyor. Aciliyet duygusu artabilir. Fenerin kaç kez söndüğünü ve buna neyin yol açtığını öğrenmek için bakım kayıtlarını da incele.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>‘İnce bir kabuk gibi’ hangi ilişkiyi kurar?</summary><p>‘Gibi’ iki yüzey arasında duyusal benzerliği açık eder.</p></details>
       <details class="lesson-question"><summary>Sönük fenerden sonra parlaklık övgüsü hangi okumayı destekler?</summary><p>Övgünün ters anlamı anlatılan durumla karşılaşınca belirir.</p></details>
       <details class="lesson-question"><summary>Logos’a en yakın örnek hangisi?</summary><p>Kayıt, iknanın gerekçe boyutuna verilebilecek bir örnektir.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="siir-cozumleme.html">Ses, imge ve ritmin kısa bir şiirde bağlanmasını izle.</a></li>
         <li><a href="mantik-ve-argumantasyon.html">İkna ile bir çıkarımın dayanaklarını ayrı incele.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://classics.mit.edu/Aristotle/rhetoric.html">Aristoteles, Retorik</a> · İkna yollarına ilişkin birincil metin.</li>
@@ -91,9 +135,9 @@
     {
       "imge": [
         "⟦Tuz, camın üzerinde ince bir kabuk gibi çatladı⟧. Fenerin kolunda su birikmişti.",
-        "Duyusal imge görme ve dokunma alanını açar. ‘Gibi’ benzerliğin açıkça kurulmasına yardım eder.",
-        "Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır.",
-        "Her imge görsel değildir. Ağızda tat, uzaktan gelen ses veya dokunma da okurun deneyimini kurabilir."
+        "Tuzun çatlamasını hem gözünde canlandırabilir hem parmağının altında kırılan bir tabaka gibi düşünebilirsin.",
+        "“Kabuk gibi” sözü camı kaplayan tuzu kırılgan bir yüzeye benzetiyor. Hareketi ise “çatladı” fiili veriyor.",
+        "Sondaki suyu düşününce kurumuş tuz ile henüz ıslak olan fener kolunu da karşılaştırabilirsin."
       ],
       "sembol": [
         "Fenerin ışığını her dönene yaktılar. Bu kez ⟦dönüş yolunu bekleyen tek kişi feneri söndürdü⟧.",
@@ -102,10 +146,10 @@
         "Bir fenerin her metinde aynı sembol değerini taşıdığı varsayımı zayıftır. Sembolik okuma tekrar ve bağlamdan güç alır."
       ],
       "alegori": [
-        "Fener meclise girdi. ⟦Rüzgâr her öneriyi dağıttı, Kayalık gündeme oturdu⟧. Sis, kararı kimsenin görmediği yere götürdü.",
-        "Kişileştirme insana ait bir eylemi rüzgâra verir. Alegorik okuma ise bütün sahnede temsil ilişkilerinin sürdürülebilmesini gerektirir.",
-        "Fenerin konuşma, Kayalık’ın engel veya Sis’in kapalılık olarak nasıl sürdüğünü ayrı ayrı takip et. Bir harita ancak başka sahnelerde de çalıştığında güçlenir.",
-        "Alegorinin her ayrıntısının tek bir karşılığı olacağı varsayımı metni gereksiz yere daraltabilir."
+        "Fener söz istedi. ⟦Sis tutanakları sakladı. Rüzgâr belgeleri dağıttı⟧. Oylama ertelendi.",
+        "Fenerin bir kurul üyesi gibi söz istemesi, kişileştirmenin ilk ipucu.",
+        "Kayıtlara ulaşmayı zorlaştıran iki eylem, oylamanın ertelenmesiyle birleşince toplantıyı bir açıklık mücadelesi olarak okuyabiliriz.",
+        "İkinci sahnede Fener belgeleri saklarsa ilk yorumunu nasıl değiştirirsin? Alegorinin her ayrıntısını tek bir karşılığa zorlamadan yeni bir okuma kur."
       ],
       "ironi": [
         "⟦Ne kadar parlak bir akşam!⟧ dedi bekçi. Fener üç gündür sönüktü.",
@@ -123,5 +167,88 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script>
+    (() => {
+      const find = id => document.getElementById(id);
+      const listen = find("cam-dinle");
+      const waves = Array.from(find("cam-yanki").children);
+      let audio, current;
+      function stop() {
+        if (current) {
+          for (const note of current) note.stop();
+          current = null;
+        }
+        for (const wave of waves) wave.removeAttribute("opacity");
+        listen.textContent = "Üç küçük zili dinle";
+      }
+      listen.addEventListener("click", async () => {
+        if (current) return stop();
+        const notes = [];
+        current = notes;
+        find("cam-ses-durumu").textContent = "";
+        listen.textContent = "Durdur";
+        try {
+          audio ||= new (window.AudioContext || window.webkitAudioContext)();
+          await audio.resume();
+          if (notes !== current) return;
+          const start = audio.currentTime + .03;
+          [988, 740, 1175].forEach((frequency, i) => {
+            const at = start + i * .6;
+            for (const harmonic of [1, 2.68]) {
+              const note = audio.createOscillator();
+              const envelope = audio.createGain();
+              note.frequency.value = frequency * harmonic;
+              envelope.gain.setValueAtTime(0, at);
+              envelope.gain.linearRampToValueAtTime(.09 / harmonic, at + .008);
+              envelope.gain.exponentialRampToValueAtTime(.0001, at + .85);
+              note.connect(envelope).connect(audio.destination);
+              note.start(at);
+              note.stop(at + .86);
+              notes.push(note);
+            }
+          });
+          const highlight = () => {
+            if (notes !== current) return;
+            const index = Math.floor((audio.currentTime - start) / .6);
+            waves.forEach((wave, i) => wave.setAttribute("opacity", i === index ? "1" : ".2"));
+            if (index < waves.length) requestAnimationFrame(highlight);
+          };
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) highlight();
+          notes[notes.length - 1].onended = () => { if (notes === current) stop(); };
+        } catch {
+          if (notes !== current) return;
+          stop();
+          find("cam-ses-durumu").textContent = "Ses açılamadı. Çizgiler üç ayrı çınlamayı gösteriyor.";
+        }
+      });
+      document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+      window.addEventListener("pagehide", () => {
+        stop();
+        audio?.close();
+        audio = null;
+      });
+      function rewrite() {
+        const sound = find("damla-ses").checked;
+        if (!sound) stop();
+        listen.disabled = !sound;
+        const simile = find("damla-gibi").checked;
+        const noun = sound ? "ziller" : "inciler";
+        const verb = sound ? "çınladı" : "parladı";
+        find("cam-yanki").setAttribute("opacity", sound ? 1 : 0);
+        find("cam-metni").innerHTML = simile
+          ? "Camda damlalar <mark>küçük " + noun + " gibi</mark> " + verb + "."
+          : "Camda <mark>küçük " + noun + "</mark> " + verb + ".";
+        const sense = sound
+          ? "Bu kez işitme öne çıktı. Küçük ziller, her damla düştüğünde kısa ve ince bir ses düşündürüyor."
+          : "Görme öne çıktı. Parlayan inciler damlaların yuvarlaklığını ve ışığı nasıl yakaladıklarını düşündürüyor.";
+        const relation = simile
+          ? " “Gibi” iki şeyi açıkça karşılaştırıyor."
+          : " Yağmur bağlamında “" + noun + "” damlaların yerini aldı. Bu bir metafor. Yağmuru bilmeseydin aklına başka ne gelirdi?";
+        find("cam-yorum").textContent = sense + relation;
+      }
+      find("cam-yazisi").addEventListener("change", rewrite);
+      rewrite();
+    })();
+  </script>
 </body>
 </html>

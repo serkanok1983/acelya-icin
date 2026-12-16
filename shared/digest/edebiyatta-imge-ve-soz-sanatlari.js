@@ -5,39 +5,43 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "İmgeyi, sembolü, alegoriyi, ironiyi ve retorik yollarını aynı kıyı sahnesinin dilindeki küçük değişikliklerle karşılaştır.",
+  "tagline": "Camdaki damlalar inci gibi parlıyor. Onları küçük zillere çevir, seslerini dinle. Benzetme, metafor ve simgenin bir cümlede neyi değiştirdiğini araştır.",
   "hook": "Bir öyküde fenerin camına deniz suyu sıçrıyor. Yazar, “Camda inci gibi damlalar dizildi” diyor. Birkaç saat sonra aynı cama baktığında “ince bir kabuk” sözünü seçiyor. Bu iki benzetmenin izini camın neresinde bulursun?",
   "predict": "Fener camında hangi çizgiler veya ışık izleri seçtiğin benzetmeyi destekleyecek?",
   "transfer": {
-    "prompt": "“Babamın sandalyesi, sofrada her akşam biraz daha büyüdü.” Bu cümlenin hemen önüne “Evden ayrılalı bir ay olmuştu” cümlesini koyunca sandalyede ne değişir?",
-    "answer": "Ayrılığın üzerinden geçen süre, her akşam yinelenen büyümeyi özlemle ilişkilendirmeyi kolaylaştırır. Kişinin sofrada bıraktığı boşluk, giderek daha çok yer kaplayan bir eşya üzerinden görünür olur. Büyüyen şeyin özlem mi yoksa kaygı mı olduğunu başka ayrıntılar belirler."
+    "prompt": "“Babam evden ayrılalı bir ay olmuştu. Sofradaki sandalyesi her akşam biraz daha büyüdü.” İlk cümleyi kaldırdığında hangi yorumun dayanağı zayıflar? İkinci cümleye dokunmadan bambaşka bir başlangıç yaz.",
+    "answer": "İlk cümle, büyüyen sandalyeyi babanın yokluğunun giderek daha çok hissedilmesine bağlıyor. “Kardeşimle her gece biraz daha küçülüyorduk” diye başlarsam sandalyeyi bir masalın değişen ölçüleri içinde okuyabilirim. Her iki yorumda da beni yönlendiren, önce gelen cümle."
   },
-  "bigIdea": "Benzetme, bir nesnenin belirli bir özelliğini öne çıkarır. “İnci” yuvarlaklığı ve parıltıyı, “kabuk” kurumuş yüzeyin kırılganlığını çağrıştırabilir. Yorumu sınamak için önce metnin gösterdiği ayrıntıyı bul, sonra o ayrıntıyla benzetme arasında bağ kur.",
+  "bigIdea": "“Cam tuzluydu” dediğinde bir özellik bildirirsin. “Tuzu tırnağımla kazıdım” dediğinde okur tırnağının altındaki pütürü bile duyabilir. <strong>İmge</strong>, sözcüklerin okurda uyandırdığı bu duyusal yaşantı. Onu kurmak için bazen tek bir fiil yeter.",
   "story": [
-    "Bir imgeyi saptamak için önce hangi duyumların çağrıldığını yaz. Benzetmenin iki unsur arasındaki benzerliği nasıl seçtiğine bak. Metafor veya kişileştirme gibi aktarmalar, nesnelerin ilişkilerini yeniden kurabilir. Sanat adlarını tek başına saymak anlam değişimini açıklamaz.",
-    "Bir nesne tekrarlandıkça başka nesne, duygu ve olaylarla bağ kurabilir. Bir sembol tek öğede yoğunlaşabilir. Alegorik okuma ise birden fazla öğenin ve eylemin başka bir anlam dizisiyle ilişkisini sürdürmeyi dener. İlk benzerlik, ilişkinin bütün metinde geçerli olduğunu göstermez.",
-    "İronide anlatının söylediği, durumu nasıl gösterdiği ve okurun bildiği arasında fark bulunabilir. Retorikte ise konuşanın güvenilirliğini, dinleyicinin duygusunu ve sunulan gerekçeleri ayrı ayrı inceleyebilirsin. Aristoteles’in ayrımı bu üç yolu birlikte görmeye yarar."
+    "Dükkânın kepengi inerken içeride iki şey kaldı. Tezgâhın kenarında paslı bir el feneri, bir de camın hemen altında ağzı açık bakır tas. Dışarıdan bakan çocuk önce feneri gördü. Tasın orada olduğunu ancak yağmur başlayınca öğrendi.",
+    "Su, çerçevenin altından tek tek süzülüyordu. Her damlada tasın içinden ince bir ses yükseldi. Çocuk ertesi gün dükkânı tarif ederken fenerden hiç söz etmedi. “Şu yağmur yağınca çalan dükkân,” dedi. Bütün sokağı bilen arkadaşı durup düşündü.",
+    "İlk paragrafın son cümlesini silip yeniden oku. Çocuğun bakır tası ne zaman fark ettiğini şimdi hangi iki sözcükten çıkarıyorsun? Bu öyküyü sesini duymadığın bir filmde izleseydin tasın sesine karşılık hangi hareketi göstermek isterdin?"
   ],
   "core": [
     {
-      "heading": "İmge ve benzetme",
-      "body": "Duyusal imge görme ve dokunma alanını açar. ‘Gibi’ benzerliğin açıkça kurulmasına yardım eder. Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır."
+      "heading": "İmge hangi duyuna sesleniyor?",
+      "body": "“Camın kenarı avucumu çizdi.” Bu cümlede dokunma ağır basıyor. “Camı silerken bez ince ince öttü.” Şimdi sürtünme kulağına ulaşıyor. İki cümlede de cam somut. Farkı yaratan fiillerin bedenine neyi hatırlattığı."
     },
     {
-      "heading": "Sembol",
-      "body": "Sembol, metnin içindeki yineleme ile kendi somut varlığının ötesinde bir anlam yüklenebilir. Işık burada karşılamayla bağ kurar. İlk cümle ışık ile dönüşü tekrar eden bir ritüelde birleştirir. İkinci cümle aynı örüntünün bozulmasıyla yeni bir duygu veya davranış gösterir."
+      "heading": "Damlaya başka bir ad ver",
+      "body": "“Damlalar inci gibi parladı.” Bu <strong>benzetmede</strong> damla ile inciyi yan yana görürsün. “Yağmur dindi. Pencerede yüzlerce inci kaldı.” İkinci cümlede damlanın yerine inci geçti. Bu anlam aktarımına <strong>metafor</strong> diyoruz.",
+      "more": "“Gibi”yi silmek yeter mi?",
+      "further": "“Damlalar inci parladı” deyince cümle bozulur. İkinci anlatımda cümleyi yeniden kurduk. Damlaları tanıyabilmen için yağmur bilgisini tuttuk. Aynı inciler bir kuyumcunun vitrininde dursaydı belki de gerçek bir kolyeyi okuyordun."
     },
     {
-      "heading": "Alegori ve kişileştirme",
-      "body": "Kişileştirme insana ait bir eylemi rüzgâra verir. Alegorik okuma ise bütün sahnede temsil ilişkilerinin sürdürülebilmesini gerektirir. Fenerin konuşma, Kayalık’ın engel veya Sis’in kapalılık olarak nasıl sürdüğünü ayrı ayrı takip et. Bir harita ancak başka sahnelerde de çalıştığında güçlenir."
+      "heading": "Işık ne zaman simge olur?",
+      "body": "Bir aile denizden dönenleri her akşam fener yakarak karşılıyor. Bir gece ışık yanmıyor. Okur bir ampulden fazlasını merak edebilir. Öykü ışığı karşılanma duygusuna bağladıkça fener bir <strong>simge</strong> ya da <strong>sembol</strong> değeri kazanır."
     },
     {
-      "heading": "İroni",
-      "body": "Bağlam, söylenen övgü ile durum arasında bir ayrım kurar. Okur tonun ters anlamını bu gerilimden çıkarabilir. Cümleyi tek başına okursan iyi havaya ilişkin düz bir gözlem olabilir. Ardından gösterilen karanlık, övgünün işlevini değiştirir."
+      "heading": "Bir fener mecliste konuşursa",
+      "body": "“Fener söz istedi.” İnsana özgü bir davranışı fenere verdin. Bu bir <strong>kişileştirme</strong>. Fener ne zaman bir konuyu aydınlatmak istese Sis tutanakları saklıyor, Rüzgâr belgeleri dağıtıyorsa bütün öyküyü bilgiye erişme mücadelesi olarak okuyabilirsin.",
+      "more": "Alegori yorumunu nasıl sınarsın?",
+      "further": "Bir <strong>alegoride</strong> anlatılan olaylar ve kişiler birlikte başka bir anlam düzlemi kurar. Sis’in bilgiyi gizlediğini düşündün. İkinci sahnede Sis kayıp belgeleri getirirse ne yaparsın? Bu kez de onu gizlemekle suçlamak yerine ilk yorumunun sınırını göster."
     },
     {
-      "heading": "Ethos, pathos ve logos",
-      "body": "Konuşan, deneyimiyle güven kurmaya, bekleyenleri düşündürerek duygu uyandırmaya ve bir kayıtla gerekçe sunmaya çalışır. İlk cümlede ethos, ikincide pathos, son cümlede logos yönü öne çıkar. İyi bir inceleme belgenin hangi sonucu gerçekten desteklediğini de sorar."
+      "heading": "Bekçinin övgüsü neden kuşkulu?",
+      "body": "“Ne parlak bir fener!” Bekçi bunu söyleyip basamağı bulmak için el yordamıyla ilerliyor. Övgüyle hareket arasındaki uyumsuzluk, sözün tersini kastetmiş olabileceğini düşündürüyor. Bu <strong>ironi</strong> yorumunu sınamak için ışığın nereye düştüğüne de bak."
     }
   ],
   "lab": {
@@ -45,58 +49,59 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
       {
         "title": "İmge ve benzetme",
         "predict": "Tuzlu camı anlatırken kabuk benzetmesini çıkarırsan okurun gözünde ya da parmak uçlarında hangi ayrıntı kaybolur?",
-        "do": "Atölyede ‘İmge ve benzetme’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır.",
-        "explain": "Duyusal imge görme ve dokunma alanını açar. ‘Gibi’ benzerliğin açıkça kurulmasına yardım eder. Her imge görsel değildir. Ağızda tat, uzaktan gelen ses veya dokunma da okurun deneyimini kurabilir."
+        "do": "“İmge ve benzetme” metninde “kabuk” yerine “buz” koy. Hangi yeni duyumun cümleye girdiğini yaz.",
+        "observe": "İki sürümde de yüzey çatlayabilir. Buz sözcüğü buna soğukluk çağrışımını ekliyor.",
+        "explain": "Okurun hayal ettiği soğukluk camın gerçekten soğuk olduğunu kanıtlamaz. Bu duyum, benzetme için seçtiğin nesneden geliyor."
       },
       {
         "title": "Sembol",
         "predict": "Dönüşü beklerken her seferinde görülen ışık bir gün yanmazsa o ışığa yüklediğin anlam nasıl değişir?",
-        "do": "Atölyede ‘Sembol’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "İlk cümle ışık ile dönüşü tekrar eden bir ritüelde birleştirir. İkinci cümle aynı örüntünün bozulmasıyla yeni bir duygu veya davranış gösterir.",
-        "explain": "Sembol, metnin içindeki yineleme ile kendi somut varlığının ötesinde bir anlam yüklenebilir. Işık burada karşılamayla bağ kurar. Bir fenerin her metinde aynı sembol değerini taşıdığı varsayımı zayıftır. Sembolik okuma tekrar ve bağlamdan güç alır."
+        "do": "“Sembol” metnini oku. “Söndürdü” yerine “söndü” yazıp cümleyi yeniden kur.",
+        "observe": "İlk anlatımda bekleyen kişi ışığı kendi eliyle söndürüyor. İkinci anlatımda fener kendiliğinden de sönmüş olabilir.",
+        "explain": "Bir davranışın arkasında karar arayıp aramayacağını fiil değiştirdi. İki sürümde de karşılama töreni yarım kalıyor."
       },
       {
         "title": "Alegori ve kişileştirme",
         "predict": "Fener, Kayalık ve Sis’i birer kişi gibi okursan bu yorumun ikinci bir sahnede de işlemesini nasıl sınarsın?",
-        "do": "Atölyede ‘Alegori ve kişileştirme’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Fenerin konuşma, Kayalık’ın engel veya Sis’in kapalılık olarak nasıl sürdüğünü ayrı ayrı takip et. Bir harita ancak başka sahnelerde de çalıştığında güçlenir.",
-        "explain": "Kişileştirme insana ait bir eylemi rüzgâra verir. Alegorik okuma ise bütün sahnede temsil ilişkilerinin sürdürülebilmesini gerektirir. Alegorinin her ayrıntısının tek bir karşılığı olacağı varsayımı metni gereksiz yere daraltabilir."
+        "do": "“Alegori ve kişileştirme” metnini aç. Ertesi gün belgeleri Fener’in yeniden sıraya koyduğu bir devam yaz.",
+        "observe": "İlk sahnede kaybolan tutanakları düşününce belgeleri toplamak, herkesin bilgiye erişmesini sağlama çabası olarak okunabilir.",
+        "explain": "Fenerin iki sahnede de açıklığa hizmet etmesi alegori yorumunu güçlendirir. Öykünün geri kalanında bu yoruma direnen bir olay da ara."
       }
-    ]
+    ],
+    "intro": "<a href='#atolye'>Okuma atölyesindeki</a> kısa sahnelerden birini seç. Öne çıkan sözü değiştirip kendi yorumunun hâlâ geçerli olup olmadığına bak."
   },
   "wow": [
     {
-      "title": "İmge ve benzetme",
-      "body": "Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır. Her imge görsel değildir. Ağızda tat, uzaktan gelen ses veya dokunma da okurun deneyimini kurabilir."
+      "title": "Dudaklarında kalan ses",
+      "body": "“Camı çizdi, çıtırdadı.” Hece başlarındaki ç seslerine dikkat et. “Yüzeyi aşındırdı” dediğinde benzer bir işlem anlatıyorsun ama ağzında aynı ses kalıyor mu?"
     },
     {
-      "title": "Sembol",
-      "body": "İlk cümle ışık ile dönüşü tekrar eden bir ritüelde birleştirir. İkinci cümle aynı örüntünün bozulmasıyla yeni bir duygu veya davranış gösterir. Bir fenerin her metinde aynı sembol değerini taşıdığı varsayımı zayıftır. Sembolik okuma tekrar ve bağlamdan güç alır."
+      "title": "Feneri başka bir öyküye taşı",
+      "body": "Bekleyenlerin fener yaktığı kıyıdan, ışık görünce saklanmak zorunda kalan iki çocuğun bahçesine geç. İlk öyküdeki karşılama duygusunun yerini hangi duygu alır?"
     },
     {
-      "title": "Alegori ve kişileştirme",
-      "body": "Fenerin konuşma, Kayalık’ın engel veya Sis’in kapalılık olarak nasıl sürdüğünü ayrı ayrı takip et. Bir harita ancak başka sahnelerde de çalıştığında güçlenir. Alegorinin her ayrıntısının tek bir karşılığı olacağı varsayımı metni gereksiz yere daraltabilir."
+      "title": "Yalnızca fiili değiştir",
+      "body": "“Sis limanı örttü.” Şimdi “Sis limanı bağışladı” de. İkinci cümle limanın işlediği bir suçu bile merak ettirebilir. Bu merakı tek bir fiille yarattın."
     }
   ],
   "worked": {
-    "title": "İmge ve benzetme",
-    "prompt": "Tuz, camın üzerinde ince bir kabuk gibi çatladı. Fenerin kolunda su birikmişti. İlk cümleden “kabuk gibi” sözünü çıkar ve iki sürümü sesli oku. Hangi duyusal ayrıntı değişiyor?",
+    "title": "Tuzun dokusunu hangi sözcük taşıyor?",
+    "prompt": "“Tuz, camın üzerinde ince bir kabuk gibi çatladı.” Bu cümleyi “Cam tuzluydu” diye kısaltınca kaybolan her ayrıntıyı benzetmeye bağlayabilir miyiz?",
     "steps": [
-      "Atölyede ‘İmge ve benzetme’ seçeneğini aç ve vurguyu belirle.",
-      "Düz ‘cam tuzluydu’ cümlesi biçim, kırılma ve yüzey ayrıntısını kaybeder. Kabukla cam arasındaki benzetme imgeye hareket kazandırır.",
-      "Her imge görsel değildir. Ağızda tat, uzaktan gelen ses veya dokunma da okurun deneyimini kurabilir."
+      "İlk denemede yalnız benzetmeyi çıkar. “Tuz, camın üzerinde çatladı.” Kırılma hareketini hâlâ görüyorsun. Bu hareketi “çatladı” taşıyor.",
+      "“İnce bir kabuk gibi” sözünü geri koy. Şimdi tuzu, üzerinden küçük parçalar kalkabilecek bir tabaka olarak da düşünebilirsin.",
+      "Son sürümü oku. “Cam tuzluydu.” Çatlama fiili de yok. Yüzeyin değiştiğini artık cümleden çıkaramıyorsun."
     ],
-    "result": "“Kabuk gibi” sözü tuzun camda yalnızca beyaz göründüğünü söylemez. “Çatladı” fiiliyle birleşince parmak altında kırılabilecek ince bir yüzey düşündürür. Benzetmeyi kaldırınca çatlama kalır, o kırılgan yüzeyi kuran bağlantı zayıflar."
+    "result": "Fiil hareketi, benzetme ise o hareketi hangi yüzeyde hayal edeceğini belirledi. İki değişikliği ayrı ayrı yapınca her sözcüğün katkısını daha iyi görebildin."
   },
   "misconceptions": [
     {
-      "myth": "Sembol sözcük sözlüğüyle kesin bulunur.",
-      "truth": "Metnin tekrarları ve nesne ilişkileri, bir sembol iddiasını kuvvetlendirir."
+      "myth": "Her öyküde fener umudu simgeler.",
+      "truth": "Aynı ışık bir kıyıda karşılamayı, başka bir öyküde yaklaşan tehlikeyi düşündürür. Işık yandığında kimin ne yaptığını bul."
     },
     {
-      "myth": "İkna eden gerekçe zorunlu olarak doğrudur.",
-      "truth": "Dayanak, çıkarım ve konuşma etkisi ayrı ayrı sınanabilir."
+      "myth": "Benzetme yoksa imge de yoktur.",
+      "truth": "“Çakıl ayakkabımın içinde topuğuma battı” cümlesi bir şeyi başka bir şeye benzetmeden dokunma duyusunu harekete geçirir."
     }
   ],
   "glossary": [
@@ -123,6 +128,14 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
     {
       "term": "Logos",
       "definition": "Söylem içinde gerekçe veya çıkarım yoluyla ikna."
+    },
+    {
+      "term": "Benzetme",
+      "definition": "İki şeyi ortak bir özellik üzerinden ilişkilendirme. “İnci gibi damlalar” sözünde yuvarlaklık ya da parlaklık öne çıkabilir."
+    },
+    {
+      "term": "Metafor",
+      "definition": "Bir şeyi, aralarında benzerlik kurduğumuz başka bir şeyin adı veya nitelikleriyle anlatma."
     }
   ],
   "bridge": {
@@ -135,34 +148,34 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
   },
   "quiz": [
     {
-      "question": "‘İnce bir kabuk gibi’ hangi ilişkiyi kurar?",
+      "question": "“Merdiven gün boyu güneş aldı. Akşam taşın sıcaklığı çıplak tabanıma geçti.” Dokunma imgesini en çok hangi söz taşıyor?",
       "options": [
-        "Açık benzetme",
-        "Sözcüğü düz anlamda bırakma",
-        "Zaman atlaması"
-      ],
-      "answer": 0,
-      "explanation": "‘Gibi’ iki yüzey arasında duyusal benzerliği açık eder."
-    },
-    {
-      "question": "Sönük fenerden sonra parlaklık övgüsü hangi okumayı destekler?",
-      "options": [
-        "Yalnız ölçü",
-        "Bağlamla sınanan ironi",
-        "Rastgele sözcük tekrarı"
-      ],
-      "answer": 1,
-      "explanation": "Övgünün ters anlamı anlatılan durumla karşılaşınca belirir."
-    },
-    {
-      "question": "Logos’a en yakın örnek hangisi?",
-      "options": [
-        "Konuşanın kıdemi",
-        "Dönenleri düşünme çağrısı",
-        "Kesinti kaydının gerekçe olarak sunulması"
+        "Gün boyu",
+        "Akşam",
+        "Sıcaklığı çıplak tabanıma geçti"
       ],
       "answer": 2,
-      "explanation": "Kayıt, iknanın gerekçe boyutuna verilebilecek bir örnektir."
+      "explanation": "İlk iki ifade zamanı kurar. Son ifade bedende hissedilen sıcaklığı ve onun tam olarak nerede duyulduğunu gösterir."
+    },
+    {
+      "question": "“Yağmur dindi. Saçaklarda cam boncuklar asılı kaldı.” Boncukları damla olarak okursak hangi açıklama uygun olur?",
+      "options": [
+        "Yağmur bağlamında boncuk sözü bir metafor kuruyor.",
+        "Boncuklar insana özgü bir iş yaptığı için kişileştirme var.",
+        "Damlalar övüldüğü için söz ironik okunmalı."
+      ],
+      "answer": 0,
+      "explanation": "Boncuk adı, biçimi ve ışığıyla ona benzeyen damlaların yerini tutuyor. Cümlede insan davranışı ya da övgüyle çelişen bir durum yok."
+    },
+    {
+      "question": "Bir öyküde evin anahtarını aileye yeni katılan kişiye verme geleneği var. Anahtarı aidiyet simgesi olarak yorumlamanı en çok hangi devam destekler?",
+      "options": [
+        "Anahtarın bakırdan yapıldığını öğrenmemiz",
+        "Evden ayrılan kardeşin vedalaşırken anahtarı sofraya bırakması",
+        "Kapının kışları zor açılması"
+      ],
+      "answer": 1,
+      "explanation": "Aileye katılmaya anahtarı almak, ayrılmaya anahtarı bırakmak eşlik ediyor. İki sahne nesne ile aidiyet arasında karşılıklı bir bağ kuruyor."
     }
   ],
   "next": [
@@ -192,7 +205,31 @@ window.ACELYA_DIGEST["edebiyatta-imge-ve-soz-sanatlari"] = {
       "title": "Poetry Foundation, Irony",
       "url": "https://www.poetryfoundation.org/education/glossary/irony",
       "note": "Söz ve bağlam arasındaki gerilim."
+    },
+    {
+      "title": "Poetry Foundation, Metaphor",
+      "url": "https://www.poetryfoundation.org/education/glossary/metaphor",
+      "note": "Metafor ile açık benzetmeyi örnekler üzerinden karşılaştırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Yağmur damlalarını inciye benzetince neyi duyamazsın?",
+    "intro": "“Camda inci gibi damlalar dizildi.” Parlak noktaları gözünde canlandır. Şimdi gözlerini kapatıp yağmurun cama vuruşunu düşün. Bu sesi yazıya taşımak için hangi sözcüğü değiştirirdin?",
+    "lens": "Büyütecin içindeki çizgileri izle. Hangi sözcük seni kırılmaya, hangisi ışığın toplandığı noktalara bakmaya çağırıyor?",
+    "practice": "Camdaki yağmuru yeniden yaz",
+    "takeaway": "İnci, damlanın ışığını yakalıyor. Zil, cama vuruşunu duyuruyor. Bir imgeyi yorumlarken seni yönlendiren sözcüğü göster, çağırdığı duyumu anlat ve başka bir sözcük seçsen neyin değişeceğini dene."
+  },
+  "moments": {
+    "Kırılgan tuz kabuğu": {
+      "at": 700,
+      "question": "Çizgiler merkezden ayrılırken nerede yön değiştiriyor? “Kabuk gibi” sözünü hangi ayrıntıyla açıklarsın?",
+      "description": "Büyüteçte merkezden dışarı uzanan köşeli çizgiler var. Bazılarının kenarından daha ince dallar ayrılıyor."
+    },
+    "Camda inci gibi damlalar": {
+      "at": 700,
+      "question": "Damlaların kenarıyla üzerlerindeki aydınlık noktaları karşılaştır. “İnci” sözcüğü bu iki ayrıntıdan hangilerini öne çıkarıyor?",
+      "description": "Camda birbirinden ayrı, yuvarlak damlalar belirdi. Büyük damlaların üst taraflarında küçük ışık lekeleri seçiliyor."
+    }
+  }
 };

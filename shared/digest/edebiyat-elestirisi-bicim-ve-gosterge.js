@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir belediye yeni saatini tanıtıyor. Peki eski saatin altındaki su tası niçin anlatılıyor? Üç cümleyi dört ayrı soruyla yeniden oku.",
+  "tagline": "Bir açılış haberinde su tasının ne işi var? Üç cümlenin yerini değiştir, son sözü kimin söylediğini dinle. Dört eleştiri yöntemiyle gerekçeni sına.",
   "hook": "“Artık kimse geç kalmayacak.” Belediye hoparlörü böyle duyuruyor. Araya eski saatin altına her sabah bırakılan bir tas su girince neden bir an için saati unutuyorsun?",
   "predict": "Yeni saatin altında göreceğin manzara, eski alışkanlığın sürüp sürmediği konusunda sana ne söyleyecek?",
   "transfer": {
-    "prompt": "Bir şiirde ilk üç dize “ev” sözcüğüyle biterken son dize “eşik” ile bitiyor. Son sözcüğün etkisini şiirin biçiminden yola çıkarak nasıl açıklarsın?",
-    "answer": "Üç tekrarın ardından her dize sonunda eve dönmeyi beklersin. Son dize bu alışkanlığı tam kapının önünde bozar. “Eşik” sözcüğündeki duraksama duygusunu, önceki dizelerin kurduğu beklentiyle ilişkilendirebilirsin."
+    "prompt": "“Her gece kapıyı içeriden kilitledi. Her gece sürgüyü iki kez yokladı. O gece anahtarı dışarıda bıraktı.” “O gece” yerine “her gece” yazsaydın son hareketi nasıl yorumlardın?",
+    "answer": "İlk iki cümledeki tekrar bir alışkanlık oluşturuyor. “O gece” sırayı kesince özel bir şey olduğunu düşünüyorum. “Her gece” yazarsam anahtarı dışarıda bırakmak da düzenin bir parçası olur. Birinin gelmesini beklediği yorumunu iki sürümde de başka ayrıntılarla sınamak gerekir."
   },
-  "bigIdea": "Bir ayrıntının anlamını sınamak için cümledeki yerini, başka bir sözcükle ilişkisini ve çağrıştırdığı değerleri ayrı ayrı incele. Aynı metinden farklı sorulara yanıt alabilirsin.",
+  "bigIdea": "Bir metnin <strong>biçimi</strong> anlamı nasıl kurar? Burada saati anlatan iki cümle arasına bir tas su girdi. İlk cümle seni yukarıya, ikincisi yere baktırdı. Sonuncuda ise bir ses duydun. Yorumunu bu küçük dikkat değişimlerinden birine dayandırabilirsin.",
   "story": [
     "Bir gazetenin yerel haberler sayfasını hazırlıyorsun. İlk cümlede belediye meydana bir saat asıyor. Son cümlede artık kimsenin geç kalmayacağını duyuruyor. Arada eski bir alışkanlığı anlatan tek cümle var. Yer daralınca onu siler miydin?",
     "Silmeden bir kez oku. “Eski saatin altına her sabah bir tas su bırakılırdı.” Kimin bıraktığını, suyun kime gittiğini bilmiyorsun. Yine de meydanı artık iki ayrı düzenle düşünebilirsin. Biri kadrandaki dakikalar, öteki sabahları tekrarlanan bir iş.",
@@ -20,20 +20,28 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   ],
   "core": [
     {
-      "heading": "Yadırgatma ve su tası",
-      "body": "Şklovski’nin yadırgatma düşüncesini denemek için ilk cümleden son cümleye atla. Bir saat ile dakiklik vaadi birbirine kolayca bağlanıyor. Aradaki tas, alışılmış bağlantıyı geciktiriyor. Meydanın sakinleri için çok sıradan bir davranış okurun dikkatini yeniden uyandırabilir."
+      "heading": "Bakışın neden yere indi?",
+      "body": "Saat asıldıktan hemen sonra dakiklik vaadini duysan sıradan bir açılış haberi okuyabilirdin. Araya su tası girince bir an duruyorsun. Rus biçimcisi Şklovski’nin <strong>yadırgatma</strong> kavramı, alıştığımız bir şeyi yeniden fark ettiren bu tür seçimleri açıklamaya yarar.",
+      "more": "Her uzun cümle yadırgatır mı?",
+      "further": "Bir cümle sırf uzun olduğu için yavaş okunabilir. Buradaki soru, araya giren cümlenin neyi yeniden görmeni sağladığı. Tas sayesinde saatin altında da bir zaman düzeni olduğunu fark edebilirsin. Birileri her sabah su getiriyor."
     },
     {
-      "heading": "Yakın okuma ve iki zaman",
-      "body": "Yeni Eleştiri açısından “her sabah” ile “artık” ifadelerini birlikte oku. Biri geçmişte yinelenen bir işi, diğeri geleceğe dönük bir vaadi kuruyor. Geleceğin kesinliğini ilan eden anlatıda eski alışkanlığın akıbeti belirsiz kalıyor. Gerilimi bu iki sözle gösterebilirsin."
+      "heading": "İki küçük söz nasıl karşı karşıya geliyor?",
+      "body": "Yeni Eleştirinin <strong>yakın okuma</strong> yöntemini dene. “Artık” sözü bundan böyle her şeyin değişeceğini düşündürüyor. “Her sabah” ise meydanda eskiden de bir işin aksatılmadan yapıldığını hatırlatıyor. Düzen gerçekten bugün mü başladı?",
+      "more": "Açılışta alay mı var?",
+      "further": "Her sabah işini yapan biri zaten vaktinde geliyorsa büyük vaat sana gülünç gelebilir. Başka bir okur yeni saatin o kişiye de yardım edeceğini düşünebilir. Suyun kimin için ve saat kaçta bırakıldığını öğrenmek, bu iki okuma arasında kararını etkiler miydi?"
     },
     {
-      "heading": "Gösteren, gösterilen ve nesne",
-      "body": "Saussure’ün ayrımında “saat” sözcüğünün zihindeki ses imgesi gösteren, çağırdığı kavram gösterilendir. Meydana asılan belirli saat ise sözünü ettiğimiz nesnedir. Bir de metin içindeki ilişkiye bak. “Eski” sıfatı, ilk cümlede asılan saati “yeni” diye okumamıza yardım eder."
+      "heading": "“Yeni” sözcüğünü metinde bulabiliyor musun?",
+      "body": "İlk cümlede yalnızca “bir saat” yazıyor. Sonra “eski saatin” sözünü görünce ilkini yeni diye okumuş olabilirsin. Saussure’ün bir göstergenin değerini başka göstergelerle ilişkisi içinde arama fikrini burada deneyebilirsin.",
+      "more": "Ses, kavram ve meydandaki nesne",
+      "further": "“Saat” dediğinde zihninde canlanan ses imgesi <strong>gösteren</strong>, onunla ilişkilendirdiğin kavram <strong>gösterilen</strong> adını alır. Meydandaki belirli saati indirip başka bir saat assalar “saat” sözcüğünü yine kullanabilirsin. Değişen, işaret ettiğin nesne olur."
     },
     {
-      "heading": "Bir araç nasıl vaat taşır?",
-      "body": "Saat, zamanı ölçmeye yarar. Açılış töreni ve hoparlörle duyurulan kesin vaat, onu kamusal düzenin simgesi gibi gösterebilir. Barthes’ın gündelik göstergelere yönelttiği soruyu burada dene. “Saat asılırsa kimse gecikmez” düşüncesini hangi sunuş biçimi inandırıcı kılıyor?"
+      "heading": "Bir kadran ne zaman vaade dönüşür?",
+      "body": "Barthes’ın gündelik işaretlere sorduğu soruyu ödünç al. Zamanı gösteren saat nasıl oldu da bütün meydanın düzene gireceğini düşündürdü? Töreni, hoparlörü ve “kimse” sözünü birlikte oku. Otobüsler geç gelirse saat tek başına neyi düzeltebilir?",
+      "more": "Saat mutfakta olsaydı",
+      "further": "Aynı saati bir evin mutfağına as. Altında bir çocuğun boyunu gösteren yıllık çizgiler olsun. Az önce dakikliği akla getiren nesne şimdi ailede geçen yılları düşündürebilir. Bir nesneyi nasıl okuyacağımızı etkileyen paylaşılan alışkanlıklara <strong>kültürel kod</strong> diyoruz."
     }
   ],
   "lab": {
@@ -77,14 +85,14 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
     }
   ],
   "worked": {
-    "title": "Yarın da su olacak mı?",
-    "prompt": "“Eski saatin altına her sabah bir tas su bırakılırdı.” Bu cümleye dayanarak açılıştan sonraki gün de su bırakıldığını yazabilir misin?",
+    "title": "Bir sıfatı sil, ilk cümleye dön",
+    "prompt": "Bir okur “Açılışta eskisinin yerine yeni bir saat asıldı” diyor. Öykünün hangi sözcüğü bu okumayı güçlendiriyor? Okurun hangi ayrıntıyı kendisinin tamamladığını bul.",
     "steps": [
-      "“Her sabah” tekrarın sıklığını, “bırakılırdı” tekrarın geçmişteki yerini gösterir.",
-      "Son cümledeki gelecek zamanı bul. “Geç kalmayacak” sözü suyla ilgili bir vaat içeriyor mu?",
-      "İki görüntüyü sırayla düşün. Öyküde bunlardan birini olanaksız kılan bir cümle ara."
+      "İlk cümleye bak. “Bir saat” ifadesiyle bir nesne anlatıya giriyor. Onun yepyeni mi, onarılmış mı olduğunu öğrenmedik.",
+      "İkinci cümleden “eski” sıfatını çıkar. “Saatin altına her sabah bir tas su bırakılırdı.” Artık iki cümlede de aynı saatin anlatıldığını düşünmek kolaylaştı.",
+      "Sıfatı geri koy. İlk cümledeki saatle önceden orada olanı ayırmak şimdi daha kolay. Ardından öyküde “indirildi” ya da “yerine” sözlerini ara."
     ],
-    "result": "İki devam da mümkün. Yarın su bırakılacağını yazarsan öyküye bir sahne eklemiş olursun. Bunu okur olarak kurduğun bir olasılık diye belirt."
+    "result": "“Eski” sıfatı iki saat olduğu yorumunu güçlendiriyor. Eski saatin indirildiği anı metinde bulamadık. Çizimde aynı yerde değişen kadran, bu eksik bağlantıyı kurmanın bir yolu."
   },
   "misconceptions": [
     {
@@ -128,34 +136,34 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   },
   "quiz": [
     {
-      "question": "Bir ayrıntının alışılmış anlatım akışını yavaşlatmasını hangi kavramla inceleyebilirsin?",
+      "question": "“Herkes alkışladı. Bir çocuk kulaklarını kapattı. Tören sona erdi.” Ortadaki cümleyi çıkarınca hangi değişimi doğrudan gösterebilirsin?",
       "options": [
-        "Yadırgatma",
-        "Gösterilen",
-        "Anlatıcı değişimi"
-      ],
-      "answer": 0,
-      "explanation": "Yadırgatma, su tası örneğinde olduğu gibi alışılmış bir bağlantıyı geciktirip dikkati tazeleyebilir."
-    },
-    {
-      "question": "“Saat” sözcüğünün gösterileni hangisidir?",
-      "options": [
-        "Ses imgesi",
-        "Zihinde çağrılan kavram",
-        "Meydana asılan tekil nesne"
+        "Törenin daha erken bittiğini",
+        "Kalabalıktan tek bir çocuğa yönelen bakışın kaybolduğunu",
+        "Çocuğun artık alkışladığını"
       ],
       "answer": 1,
-      "explanation": "Gösterilen kavramdır. Ses imgesi gösterendir. Meydana asılan saat ise belirli bir nesnedir."
+      "explanation": "İkinci cümle bakışı bir çocuğa çeviriyordu. Onu silmek metni kısalttı. Törenin kaç dakika sürdüğünü ve çocuğun alkışlayıp alkışlamadığını iki sürümden de öğrenemedik."
     },
     {
-      "question": "Hangi ayrıntı yeni saatin herkese düzen getireceği yorumunu doğrudan destekler?",
+      "question": "“Kapı” sözcüğünün gösterileniyle sözünü ettiğin nesneyi ayırmak istiyorsun. Hangi örnek en uygunu?",
       "options": [
-        "Tasın eski saatin altında oluşu",
-        "Suyun her sabah bırakılması",
-        "“Artık kimse geç kalmayacak” duyurusu"
+        "Kapıyı değiştirince aynı kavramla başka bir kapıdan söz edebilirim.",
+        "Kapı sözcüğünü daha yüksek sesle söyleyebilirim.",
+        "Kapının boyasını öykünün sonuna kadar anlatabilirim."
+      ],
+      "answer": 0,
+      "explanation": "Farklı nesneleri aynı kavramla ilişkilendirebildin. Ses yüksekliği ve betimlemenin uzunluğu bu ayrımı doğrudan sınamıyor."
+    },
+    {
+      "question": "“Artık kimse geç kalmayacak” yerine “Belki daha az kişi geç kalır” dendi. En çok hangi yorum zayıflar?",
+      "options": [
+        "Birileri daha önce geç kalmış olabilir.",
+        "Duyuru meydanda işitiliyor.",
+        "Duyuru bütün gecikmelerin biteceğine kesin güvence veriyor."
       ],
       "answer": 2,
-      "explanation": "Duyurudaki “kimse” sözü vaadi herkes için geçerli kılar."
+      "explanation": "“Belki” kesinliği azaltıyor. “Daha az kişi” de gecikenler olabileceğini kabul ediyor. Bu ikisini birlikte okuyunca ilk vaadin nasıl kurulduğunu görebilirsin."
     }
   ],
   "reasoning": [
@@ -209,13 +217,20 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-bicim-ve-gosterge"] = {
   "moments": {
     "Tas bırakılıyor": {
       "at": 872,
-      "question": "Tastaki halkalar hangi sabahı gösteriyor? Öykü o sabahı gerçekten anlatmış mıydı?",
-      "description": "Yeni saatin altında suya düşen damlanın halkaları yayılıyor."
+      "question": "Suda yayılan halka öyküdeki hangi alışkanlığı bir sabah daha sürdürüyor? Metin nerede bitmişti?",
+      "description": "Yeni saatin altında tas duruyor. Suya bir damla düştü, halka genişliyor. Öykü açılış gününde bittiği için bu sabahı sahneye biz ekledik."
     },
     "Tas kaldırılıyor": {
       "at": 723,
-      "question": "Tas uzaklaşırken hangi ayrıntı yerinde kaldı? Başka bir köşeye su bırakılmış olabilir mi?",
-      "description": "Yeni saat yerinde duruyor. Tas sağa doğru taşınıyor."
+      "question": "Tasın yeri değişti. Bu görüntü su bırakma alışkanlığının bütün meydanda sona erdiğini söylemeye yeter mi?",
+      "description": "Yeni saat yerinde duruyor, tas sağa doğru uzaklaşıyor. Tası nereye götürdüklerini göremiyoruz. Öyküde açılıştan sonrasını anlatan bir cümle yok."
     }
+  },
+  "reading": {
+    "question": "Saatin açılışını anlatan bir öyküde su tasının ne işi var?",
+    "intro": "Belediye meydana bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.",
+    "lens": "Öykü bu sözle bitiyor. Çizimdeyse bir sabah daha var. Saatin çerçevesi değişince tasa bak. Hangi anda metni okumaktan çıkıp bir devam hayal etmeye başladın?",
+    "practice": "Üç cümleyi yeniden sırala",
+    "takeaway": "Bir yorumunu sınamak için metindeki bir ayrıntıyı değiştir. Tas arada durunca okuma hızın, sona gelince son izlenimin, silinince iki saat arasındaki bağ değişebilir. Gözlemini hangi söze ya da sıraya dayandırdığını belirt."
   }
 };

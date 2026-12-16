@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**15 Aralık 2026 · 56/500 ders tamamlandı.** Sekiz pilotun ardından dört turda 48 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada edebiyat eleştirisi, anlatı ve şiir var. Kalan 444 ders 37 tura ayrıldı.
+**16 Aralık 2026 · 68/500 ders tamamlandı.** Sekiz pilotun ardından beş turda 60 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada sinema, görsel kompozisyon ve mimarlık var. Kalan 432 ders 36 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -102,6 +102,27 @@ Bu turda öğrenci her kaydın hangi soruyu yanıtladığını araştırıyor. �
 | [20. yüzyıl sosyal kuramı](https://serkanok1983.github.io/acelya-icin/yirminci-yuzyil-sosyal-kurami.html#ikinci-oturum) | İki oturumda sunucunun kimliğini ve konuşma sürelerini karşılaştırıyor. | En uzun konuşmanın kişiyi mi görevi mi izlediğini hangi karşılaştırma gösteriyor? |
 
 390 × 844 piksel Chromium görünümünde `b0bf080` ile bu turu karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,32 ekran yüksekliğinden 1,63’e, çözümlü örneğinki 17,00’den 3,66’ya indi. Tamamlama düğmesi sınamadan sonraya taşındığı için 8,38 yerine 15,81 ekran aşağıda. Öğrenci baştaki bölüm bağlantılarını kullanarak örneğe, alıştırmaya ya da sınamaya geçebilir. Bu ölçüm yerleşimi gösterir. Öğrenme kazanımı için ayrıca öğrenci yanıtlarını değerlendirmek gerekir.
+
+## Edebiyat eleştirisi, anlatı ve şiir turu
+
+Öğrenci önce kısa bir metni okuyor. Ardından bir sözcüğü, bir cümlenin yerini ya da sahnede kimin neyi gördüğünü değiştiriyor. İkinci okumada yorumunun hangi ayrıntıya dayandığını açıklıyor. Bağlantılar doğrudan alıştırmayı açar.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Edebiyat akımları](https://serkanok1983.github.io/acelya-icin/edebiyat-akimlari.html#perondaki-cumle) | Peronda kalan memurun öyküsüne bilet fiyatını ve istasyon zilinin çağırdığı anıyı ekliyor. | Hangi cümle memurun neden binemediğini, hangisi o anı nasıl yaşadığını düşündürüyor? |
+| [Biçim ve gösterge](https://serkanok1983.github.io/acelya-icin/edebiyat-elestirisi-bicim-ve-gosterge.html#tasin-yeri) | Su tasını anlatan cümleyi öykünün sonuna taşıyor, sonra çıkarıyor. | Öyküyü belediyenin sözüyle bitirmekle bir tas suyla bitirmek arasında nasıl bir fark duydun? |
+| [Okur ve toplum](https://serkanok1983.github.io/acelya-icin/edebiyat-elestirisi-okur-ve-toplum.html#meydan-kunyesi) | Suyu getiren kişiye bir ad veriyor, saati asan kurumun adını gizliyor. | Suyu getirenin Ayşe olduğunu ilk metinden mi öğrendin, yoksa bu bilgiyi sen mi ekledin? |
+| [Karakter ve karakter psikolojisi](https://serkanok1983.github.io/acelya-icin/karakter-ve-karakter-psikolojisi.html#kural-karti) | Defne’nin anahtarı Ece’ye verişini nöbet kuralı ve çizelgeyle yeniden yorumluyor. | Defne’nin arkadaşını kayırıp kayırmadığını anlamak için neden iki belgeye de baktın? |
+| [Anlatım teknikleri ve bakış açısı](https://serkanok1983.github.io/acelya-icin/anlatim-teknikleri.html#bakis-degisimi) | Defne ile Yusuf arasında geçiş yapıyor ve aynı sahneyi birinci ya da üçüncü kişiyle okuyor. | Yusuf’un kimi beklediğini hangi seçimde öğrendin? |
+| [İmge ve söz sanatları](https://serkanok1983.github.io/acelya-icin/edebiyatta-imge-ve-soz-sanatlari.html#cam-yazisi) | Damlaları inciye ve zile benzetiyor, üç zilin sesini dinliyor ve cümleyi “gibi” olmadan yeniden kuruyor. | Yağmurdan söz etmeseydik camdaki “küçük ziller” sana ne düşündürürdü? |
+| [Dram ve tiyatro](https://serkanok1983.github.io/acelya-icin/dram-ve-tiyatro.html#rol-ilani) | İlan panosunun ışığını ve Mine’nin bakışını ayrı ayrı değiştiriyor. | “Beni yine seçmediler” sözünü duyduğunda seyirci hangi durumda Mine’den fazlasını biliyor? |
+| [Türlerin poetikası](https://serkanok1983.github.io/acelya-icin/turlerin-poetikasi.html#radyo-oykusu) | Radyodan gelen sesin öyküsüne farklı devam cümleleri ekliyor. | Kasetin üzerindeki parmak izi seni nasıl bir son beklemeye yöneltti? |
+| [Şiir çözümleme](https://serkanok1983.github.io/acelya-icin/siir-cozumleme.html#sazlik-dizesi) | “Sızdı” yerine “geldi” ya da “yükseldi” koyup ilk dizedeki heceleri ve “s” seslerini sayıyor. | Hangi seçimde hece sayısı aynı kalırken duyduğun “s” sayısı değişti? |
+| [Metinlerarasılık ve uyarlama](https://serkanok1983.github.io/acelya-icin/metinlerarasilik-ve-uyarlama.html#saat-kurgusu) | Dördü gösteren saate önceki planı ve kesilen tik takları ekliyor. | Saatin dördü gösterdiğini ve o anda sustuğunu hangi iki ayrı izden anlıyorsun? |
+| [Anlatı yapısı](https://serkanok1983.github.io/acelya-icin/anlati-yapisi-ve-edebiyat-cozumlemesi.html#peronda-uc-an) | Ada’nın bilet aldığı, babasını aradığı ve trenin gittiği üç anı farklı sıralarda okuyor. | Öyküyü trenin gidişiyle başlatınca aklına gelen ilk soru nasıl değişti? |
+| [Aruz ve hece ölçüsü](https://serkanok1983.github.io/acelya-icin/aruz-ve-hece-olcusu.html#sekiz-vurus) | İki sekiz heceli dizeyi farklı hızlarda dinliyor, durağı dördüncü ya da beşinci heceden sonra veriyor. | Sözcüğü bölmeden durmak için iki dizede de aynı yerde ara verebilir misin? |
+
+390 × 844 piksel Chromium görünümünde `a4fa24b` ile bu turu karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 6,18 ekran yüksekliğinden 1,59’a, çözümlü örneğinki 12,50’den 3,67’ye indi. Tamamlama düğmesi sınamadan sonraya taşındığı için 6,23 yerine 13,29 ekran aşağıda. En büyük fark Anlatı Yapısı dersinde görüldü. Çözümlü örneğe artık 22.746 piksel yerine 3.108 piksel aşağıda ulaşılıyor. Bu sayılar sayfa yerleşimini gösteriyor. Öğrencinin yorumunu metinle nasıl desteklediğini anlamak için yanıtına da bakmak gerekiyor.
 
 ## Her ders için çalışma biçimi
 

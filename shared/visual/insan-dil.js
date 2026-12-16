@@ -288,12 +288,16 @@
     (g, t) => {
       const order = g.choice ? [1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11] : [7, 7, 2, 3, 4, 5, 11, 6, 8, 9, 1, 10];
       const done = Math.floor(t * 12);
-      g.text(208, 72, "Okuma sırası", 20, ink, "center");
-      g.text(576, 72, "Olay zamanı", 20, sea, "center");
+      const last = order[done-1], prior = order[done-2];
+      g.text(208, 73, "Okuma sırası", 24, ink, "center");
+      const change = !done ? "Başlangıç" : done===1 ? "İlk olay zamanı  "+last :
+        prior+"  →  "+last+"    "+(last===prior?"Aynı zaman":last<prior?"Geri":"İleri");
+      g.text(582,73,change,23,last<prior?red:sea,"center");
       for (let j = 0; j < 11; j++) {
         const x = 83 + j * 63;
         g.circle(x, 262, 10, j === 6 ? honey : sea);
-        g.text(x, 301, j + 1, 19, ink, "center");
+        if(j+1===last) g.circle(x,262,16,null,last<prior?red:sea,3);
+        g.text(x, 300, j + 1, 22, ink, "center");
       }
       let reversals = 0;
       order.forEach((event, j) => {
@@ -303,13 +307,15 @@
         const color = back ? red : event === 7 ? honey : sea;
         if (back && j < done) reversals++;
         g.circle(x, 126, 8, j <= done ? color : "#c4af90");
-        g.text(x, 106, j + 1, 18, ink, "center");
+        g.text(x, 106, j + 1, 21, ink, "center");
         if (q === 0) return;
         const u = x + (X - x) * q, v = 138 + 111 * q;
         g.line(x, 138, u, v, q < 1 || back || event === 7 ? color : "#9bad9f", back ? 4 : 2.5);
         if (q < 1) g.circle(u, v, 9, color, "#fff0d3", 2);
       });
-      caption(g, "İki parça aynı zamanda   •   Geriye sıçrama sayısı  " + reversals);
+      g.text(207,331,"Olay zamanı",21,sea,"center");
+      g.text(585,331,done+" / 12 parça",21,ink,"center");
+      centered(g,400,384,"Geriye sıçrama sayısı  "+reversals,25);
     },
   );
   scenes["anlati-yapisi-ve-edebiyat-cozumlemesi"].choices = {
@@ -338,30 +344,49 @@
       ["Bilgi sınırı", "Defne’nin bakışında bekleyişin nedeni belirsiz kalır. Yusuf’un bakışında ise okur bu gerekçeye ulaşabilir. Odadaki eşyalardan hangisi bu ayrımı tek başına açıklayabilirdi?"],
     ],
     (g, t) => {
-      g.rect(286, 211, 223, 14, "#97744f");
-      g.rect(305, 225, 11, 56, "#97744f");
-      g.rect(481, 225, 11, 56, "#97744f");
-      for (let i = 0; i < 2; i++) {
-        let x = 203 + 390 * i;
-        g.circle(x, 158, 24, i ? "#a87b60" : "#79968f");
-        g.path(
-          [
-            [x - 36, 249],
-            [x - 26, 192],
-            [x, 182],
-            [x + 26, 192],
-            [x + 36, 249],
-          ],
-          null,
-          0,
-          i ? "#916953" : sea,
-          true,
-        );
-        g.text(x, 287, i ? "Yusuf" : "Defne", 19, ink, "center");
+      light(g,"#111b30","#385367");
+      const c=g.ctx;
+      // Sabit sahne. Anlatıcının erişebildiği düşünceyi ışıkla izle.
+      g.rect(516,90,212,238,"#537782","#9bb8b5",5);
+      g.rect(530,104,184,224,"#193244");
+      for (const y of [114,221]) g.rect(541,y,162,88,"#263e52","#52727b",2);
+      g.circle(688,211,6,sunset);
+      for (let k=0;k<11;k++) g.line(347+k*12,115,347+k*12,208,"#405f73",2);
+      g.rect(268,233,270,14,"#dda575");
+      for(const x of [285,510]) g.rect(x,247,12,79,"#ac7c56");
+      const focus=smooth(g,t,.12,.47);
+      for (let i=0;i<2;i++) {
+        const x=i ? 606 : 184, active=Boolean(i)===Boolean(g.choice);
+        const y=175+2*Math.sin(t*9+i);
+        const facing=i ? -1 : 1;
+        const color=i ? sunset : mint;
+        c.save();
+        c.translate(x,y);
+        c.scale(facing,1);
+        if(active) {
+          g.circle(0,0,66+8*focus,"#ffc6811f");
+          g.circle(0,0,44+16*focus,null,color,4);
+        }
+        g.path([[-52,96],[-46,54],[-9,33],[13,33],[45,57],[53,96]],midnight,3,i?"#af674e":"#378a85",true);
+        g.circle(0,0,32,i?"#dfa77f":"#f3c692");
+        g.path([[-31,11],[-34,-13],[-21,-33],[6,-38],[32,-20],[7,-12],[-9,-3],[-20,22]],null,0,"#1e1e32",true);
+        if (!i) g.circle(-30,-14,14,"#1e1e32");
+        g.circle(17,1,3,ink);
+        g.line(15,16,23,16,"#804230",2);
+        c.restore();
+        centered(g,x,310,i?"Yusuf":"Defne",26,active?color:cream);
+        if (active && focus>0) {
+          c.save();
+          c.globalAlpha=focus;
+          g.circle(x,88,5,color);
+          g.circle(x+facing*17,74,9,color);
+          centered(g,i?552:219,49,i?"Kardeşimi bekliyorum.":"Kimi bekliyor?",31,color);
+          c.restore();
+        }
       }
-      let x = g.choice ? 593 : 203;
-      g.circle(x, 158, 33 + 13 * t, null, red, 2);
-      caption(g, g.choice ? "Yusuf bekleyişinin nedenini biliyor." : "Defne bekleyişin nedenini bilmiyor.");
+      g.line(312,216,424,216,"#678991",2);
+      g.line(424,216,414,210,"#678991",2);
+      strip(g,t<.36 ? "Masada anahtar yok." : g.choice ? "Yusuf’un düşüncesi" : "Defne’nin düşüncesi");
     },
     ["Defne’nin bilgisi", "Yusuf’un bilgisi"],
     [
@@ -385,17 +410,38 @@
       ],
     ],
     (g, t) => {
-      ["be", "ni", "can", "dan", "u", "san", "dır", "dı"].forEach((h, i) => {
-        let x = 100 + 85 * i,
-          closed = [2, 3, 5, 6].includes(i),
-          lift = 16 * Math.sin(Math.PI * g.phase(t, i * 0.09, 0.25 + i * 0.09));
-        g.circle(x, 195 - lift, g.choice ? (closed ? 30 : 16) : 23, i <= t * 8 ? sea : "#c3b18d");
-        serif(g, x, 147, h, 26);
+      light(g,"#142438","#263f55");
+      const syllables=["be","ni","can","dan","u","san","dır","dı"];
+      const covered=Math.min(8,Math.floor(t*8+1e-7));
+      centered(g,400,53,"Beni candan usandırdı",35);
+      g.line(55,212,745,212,"#557586",2);
+      syllables.forEach((h,i)=>{
+        const x=85+90*i, closed=[2,3,5,6].includes(i);
+        const color=g.choice && closed ? sunset : mint;
+        const radius=g.choice ? (closed ? 33 : 18) : 25;
+        const progress=g.phase(t*8,i,i+1);
+        const y=212-29*Math.sin(progress*Math.PI);
+        const seen=i<covered;
+        centered(g,x,120,h,31,seen ? color : cream);
+        g.circle(x,y,radius,seen ? color : "#22364b",seen?color:"#73909d",2);
+        if(seen && !g.choice) centered(g,x,y+7,i+1,22,midnight);
+        if(seen && g.choice) {
+          if(closed) g.line(x-12,y,x+12,y,midnight,4);
+          else {
+            g.ctx.beginPath();
+            g.ctx.arc(x,y-4,9,0,Math.PI);
+            g.ctx.strokeStyle=midnight;
+            g.ctx.lineWidth=3;
+            g.ctx.stroke();
+          }
+        }
+        if(progress>0&&progress<1)g.circle(x,y,radius+6,null,cream,2);
       });
-      caption(
-        g,
-        g.choice ? "Kapalı heceler büyük taşlarla gösteriliyor." : "Her hece bir vuruş yerini tutuyor.",
-      );
+      g.line(40,277,760,277,"#476579",4);
+      g.line(40,277,40+720*t,277,mint,5);
+      g.circle(40+720*t,277,7,cream);
+      centered(g,400,316,covered+" / 8 hece",24);
+      strip(g,g.choice ? "Küçük taş açık, büyük taş kapalı." : "Her heceyi bir kez say.");
     },
     ["Hece sayısı", "Açık ve kapalı"],
     [
@@ -782,6 +828,10 @@
           );
         }
       const stage = t < 0.3 ? 0 : t < 0.49 ? 1 : t < 0.675 ? 2 : 3;
+      if(stage===3){
+        centered(g,222,104,"“Benmişim.”",25,sunset);
+        g.line(127,116,127+190*smooth(g,t,.675,.855),116,sunset,3);
+      }
       centered(
         g,
         400,
@@ -876,6 +926,10 @@
         }
       }
       centered(g, 149, 69, t < 0.45 ? "Eski saat" : "Yeni saat", 30);
+      if(t>.56){
+        g.rect(493,17,290,51,"#17263de6");
+        centered(g,638,51,"Olası devam",26,mint);
+      }
       strip(
         g,
         t < 0.32
@@ -969,6 +1023,7 @@
       g.line(606, 174, 606, 331, midnight, 3);
       for (let i = 0; i < 4; i++) g.circle(626, 188 + i * 37, 7, sunset, midnight, 2);
       centered(g, 204, 69, "“Kural kuraldır.”", 37);
+      if (t>.69) centered(g,305,320,"Kural neydi?",25,mint);
       const point = (u) => {
         const p = smooth(g, u, 0.04, 0.62),
           end = smooth(g, u, 0.62, 0.99);
@@ -1104,6 +1159,7 @@
         if (i < count) g.circle(cx, 298, 23, i < 2 || i >= parts.length - 2 ? cream : sunset);
         centered(g, cx, 306, v, 23, i < count ? midnight : cream);
       });
+      centered(g,218,263,count+" / "+parts.length+" hece",22,cream);
       strip(g, t < 0.23 ? "Dilimde bir tuz kıyısı" : g.choice ? "Camı sarsan rüzgâr" : "Camı yalayan rüzgâr");
     },
   );
@@ -1121,28 +1177,32 @@
     ],
     (g, t) => {
       let ctx = g.ctx;
+      centered(g,400,74,"“Görevim burada kalmak.”",27,ink);
       ctx.save();
       ctx.beginPath();
-      ctx.rect(47, 71, 704, 191);
+      ctx.rect(47, 84, 704, 191);
       ctx.clip();
+      for (let j=0; j<23; j++) g.line(49+j*33,181,42+j*33,194,"#c79a68",5);
       for (let i = 0; i < 3; i++) {
         let x = 78 + i * 176 + 210 * t;
         g.rect(x, 93, 168, 73, "#527d78", ink);
         for (let k = 0; k < 4; k++) g.rect(x + 9 + k * 39, 103, 25, 29, "#d5dcc9");
-        g.circle(x + 25, 170, 10, ink);
-        g.circle(x + 142, 170, 10, ink);
+        for (const ax of [x+25,x+142]) {
+          g.circle(ax,170,10,ink);
+          g.line(ax,170,ax+8*Math.cos(21*t),170+8*Math.sin(21*t),cream,2);
+        }
       }
       ctx.restore();
       g.line(54, 182, 746, 182, ink, 3);
       const walk = g.phase(t, 0.12, 0.93);
-      const left = g.choice ? 371 + 117 * walk : 371 - 210 * walk;
-      const y = g.choice ? 247 - 127 * walk : 247;
-      g.line(399, 272, 399 + (g.choice ? 117 : -210) * walk, 272, sea, 3);
+      const left = g.choice ? 371 + 185 * walk : 371 - 210 * walk;
+      const y = g.choice ? 247 - 127 * smooth(g,t,.34,.83) : 247;
+      g.line(399, 272, 399 + (g.choice ? 185 : -210) * walk, 272, sea, 3);
       g.circle(399, 272, 5, red);
       if (g.choice && walk > 0.6) g.rect(left - 20, y - 17, 91, 37, "#20323b");
       key(g, left, y, 1.15);
-      g.text(177, 306, "Meydan · amir", 19, ink, "center");
-      g.text(609, 306, "Trenin yönü →", 19, ink, "center");
+      g.text(177, 313, "← Meydan · amir", 24, ink, "center");
+      g.text(609, 313, "Trenin yönü →", 24, ink, "center");
       caption(
         g,
         t < 0.35 ? "“Görevim burada kalmak.”" : g.choice ? "Anahtar trenin gittiği yönde ilerliyor." : "Tren sağa giderken anahtar meydana dönüyor.",
@@ -1186,7 +1246,7 @@
     (g, t) => {
       const c = g.ctx;
       g.text(213, 82, "Metin", 21, sea, "center");
-      g.text(581, 82, "Okurun hayalinde", 21, sea, "center");
+      g.text(581, 82, "Okurun hayalinde", 23, sea, "center");
       ["Eski saatin altına", "her sabah bir tas su", "bırakılırdı."].forEach((line, i) => {
         serif(g, 213, 141 + i * 43, line, 30);
       });
@@ -1241,6 +1301,7 @@
         ]), "#d5edf0", 3);
       }
       c.restore();
+      if(t>.85) centered(g,213,326,"Özne belirtilmemiş.",20,ink);
       caption(g, t < 0.22 ? "İki okur da aynı cümleden yola çıkıyor." :
         t < 0.84 ? (g.choice ? "Sağdan uzanan el" : "Soldan uzanan el") + " okurun eklediği bir ayrıntı." :
           "Son karede elin hangi yönden geldiğini anlayabilir misin?");
@@ -1265,6 +1326,8 @@
     ],
     (g, t) => {
       lantern(g, 200, 209, 1.6);
+      centered(g,202,78,"Fenerin camı",23,ink);
+      centered(g,568,72,t>.4 ? g.choice ? "Işık lekeleri" : "Çatlaklar" : "Yakından bak",23,ink);
       const zoom = g.phase(t, 0, 0.26);
       const cx = 202 + 365 * zoom, cy = 202 - 13 * zoom;
       const r = 32 + 76 * zoom;
@@ -1427,12 +1490,18 @@
         g.rect(448, 95, 242, 153, "#e1c599", ink);
         for (let n = 0; n < 4; n++) g.line(466, 142 + 21 * n, 670, 142 + 21 * n, "#b6a785", 1);
       }
-      const relay = g.phase(t, 0.44, 0.98);
+      const relay = g.phase(t, 0.55, 0.98);
       if (relay > 0) {
         g.line(288, 166, 288 + 146 * relay, 166, sea, 3);
         g.circle(288 + 146 * relay, 166, 6, sea);
       }
-      g.text(562, 79, g.choice ? "Defter sayfası" : "Anlatıcının sesi", 19, ink, "center");
+      g.text(562, 79, g.choice ? "Defter sayfası" : "Anlatıcının sesi", 23, ink, "center");
+      centered(g,210,79,"Olay",23,ink);
+      if(t>=.55)centered(g,306,254,"04.00",24,red);
+      if(t>.75){
+        centered(g,574,284,"Kaynak",20,red);
+        centered(g,574,316,g.choice ? "Defteri yazan kişi" : "Anlatıcı",24,ink);
+      }
       if (!g.choice) {
         for (let j = 0; j < 40; j++) {
           const x = 455 + j * 5.5;
@@ -1469,15 +1538,36 @@
       ],
     ],
     (g, t) => {
-      g.rect(174, 73, 140, 218, "#aa8060", ink, 4);
-      g.rect(187, 88, 110, 76, null, "#805a47", 2);
-      g.circle(285, 198, 6, honey);
-      let p = Math.sin(Math.PI * ((t * 3) % 1));
-      g.circle(246, 174, 12 + 25 * p, null, red, 2);
-      g.rect(502, 185, 88, 81, null, "#a69276", 2);
-      if (g.choice) key(g, 526, 220, 1.05);
-      serif(g, 547, 143, g.choice ? "Anahtar burada" : "Anahtar?", 27);
-      caption(g, g.choice ? "Üç vuruş  •  eski emir  •  dolu cep" : "Üç vuruş  •  eski emir  •  boş cep");
+      light(g, "#202437", "#673f4c");
+      const progress=g.phase(t,.04,.53)*3;
+      const pulse=Math.sin(Math.PI*(progress%1));
+      g.rect(0,290,800,42,"#3c303b");
+      for(let k=0;k<12;k++)g.line(k*72,290,k*86-75,332,"#271e33",3);
+      g.rect(71,24,240,275,"#573f40","#c99260",6);
+      g.rect(85,38,212,259,"#985f44","#302c34",4);
+      for(const y of [51,181]) g.rect(99,y,183,96,"#724431","#be8556",4);
+      g.circle(261,165,12,"#ffd18a","#683a2c",3);
+      g.line(261,165,227,165,"#ffc57d",9);
+      for (let i=0;i<3;i++) {
+        const x=142+49*i, on=progress>i;
+        g.circle(x,239,17,on?"#ffe3af":"#553a34");
+        centered(g,x,246,i+1,21,on?ink:cream);
+      }
+      if(pulse>0) for (const r of [19,34,49]) g.circle(188,103,r*pulse,null,"#ffd99c",3);
+      centered(g,537,55,t<.54?"Kapının ardında…":"“Emri veren bendim.”",30);
+      g.path([[448,104],[628,104],[618,251],[538,281],[458,251]],cream,3,"#305268",true);
+      const c=g.ctx;
+      c.save();
+      c.setLineDash([7,7]);
+      g.path([[460,125],[469,241],[538,267],[607,241],[617,125]],"#86c1bc",2);
+      c.restore();
+      const open=smooth(g,t,.59,.78);
+      if(g.choice)brassKey(g,538,146,0);
+      g.rect(450,105,176,144*(1-open),"#305268");
+      g.rect(438,100-13*open,200,18,"#5a8790","#acd3cf",2);
+      centered(g,538,315,open<1?"Görevlinin cebi":g.choice?"Anahtar cebinde":"Cep boş",24,g.choice?sunset:mint);
+      strip(g,t<.54 ? "Kapıya vuruş  ·  "+Math.ceil(progress)+" / 3" : open<1 ? "Emri kim verdi?" :
+        g.choice ? "Anahtar var. Kapıyı açacak mı?" : "Anahtar yok. Nerede olabilir?");
     },
   );
   scenes["turlerin-poetikasi"].choices = {

@@ -10,34 +10,37 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Alıntı, gönderme, parodi ve anlatı aktarımını incele, bir roman sahnesinin görüntü ve sesle nasıl değiştiğini karşılaştır.",
-  "hook": "Bir romanı filme uyarlıyorsun. “Saat tam dörtte sustu” cümlesini bir dış ses mi söylesin, yoksa kamera eski bir defterde bu satırı mı bulsun? Cümle aynı kaldığında bile izleyicinin güvenmesi gereken kaynak değişebilir.",
-  "bigIdea": "Metinlerarası okuma kaynakla yeni yapıt arasındaki ilişkiyi, uyarlama okuması da biçim değiştiğinde yapılan anlatı tercihlerini inceler.",
+  "tagline": "“Saat tam dörtte sustu.” Aynı söz bir defterde, bir anlatıcının ağzında ve film karesinde neyi kanıtlar? Sahneyi yeniden kur.",
+  "hook": "Yönetmenin önünde tek cümle var. “Saat tam dörtte sustu.” Saatin dört olduğunu göstermek kolay. Peki yalnızca duran ibreleri göstererek susuş anını da anlatabilir misin?",
+  "bigIdea": "Kelimeler aynı kaldığı hâlde bir cümlenin görevi değişebilir. İlk anlatıcı saat hakkında bir iddiada bulunuyor. İkincisi, birinin deftere ne yazdığını bildiriyor. <strong>Metinlerarasılık</strong> üzerine düşünürken önce ortak izi bul, sonra o izin yeni bağlamda ne işe yaradığını sor.",
   "story": [
-    "Bir yapıt önceki metnin cümlesini aktarabilir, bir ad veya ayrıntıyla onu çağırabilir, biçimini taklit edip başka bir etki yaratabilir. İlişki kimi zaman açık bir atıfla, kimi zaman tekrarlanan yapı veya sahneyle anlaşılır. Kaynağı tanımak, yeni bağlamdaki işlevi açıklamak için başlangıç sağlar.",
-    "Roman ve öyküde iç ses, kelime seçimi ve zaman kipleri anlatı bilgisini örgütleyebilir. Filmde kadraj, kurgu, oyunculuk, ara yazı ve ses gibi araçlar bu bilgiyi başka yollarla verebilir. Anlamın nerede yoğunlaştığını düşünürken kimin bildiğini ve ne zaman öğrendiğimizi karşılaştır.",
-    "Mary Shelley’nin 1818 tarihli Frankenstein romanı, yazarın 1851’de ölümü ve eserin yayımlanma tarihi nedeniyle Türkiye ve ABD’de kamu malı olan bir kaynaktır. J. Searle Dawley’nin 1910 tarihli Edison filmi ABD’de yayımlanma tarihi itibarıyla kamu malıdır. Burada iki yapıtın çerçeve anlatı ve görsel sahne kararları kendi sözcüklerimizle karşılaştırılıyor."
+    "Kurgu odasındaki ekranda ibreleri dörtte kalmış bir saat görüyorsun. Yönetmen, “Seyirci şimdi ne biliyor?” diye soruyor. Saati tarif ediyorsun. “Peki saat az önce mi durdu, yoksa yıllardır böyle mi?” Bu kez görüntüyü başa sarıyorsun.",
+    "Bir önceki planda yelkovanın ilerlediğini görünce ilk yorumunu değiştiriyorsun. Sonra sesçi odaya girip tik takların kaydını kapatıyor. İbrelerin yerini yine biliyorsun. Saatin sustuğunu söylemek için dayandığın ipucu ise az önce kayboldu."
   ],
   "core": [
     {
-      "heading": "Alıntı",
-      "body": "Önceki söz dizisi yeni yapıtta doğrudan görünür. Tırnak ve defter çerçevesi sözün anlatıcıya mı, bir belgeye mi ait olduğunu değiştirir. Aynı sözcüklerin iki yerde kullanıldığını göster. Cümlenin ilk bağlamıyla defterdeki yeni işlevini karşılaştır."
+      "heading": "Alıntının iki sahibi",
+      "body": "Defterdeki cümleyi tırnaklarıyla birlikte seç. <strong>Alıntı</strong> önceki metnin sözlerini yeni metne taşır. Anlatıcı defteri doğru aktarıyor olabilir. Defteri tutanın saati doğru hatırlayıp hatırlamadığı ayrı bir sorudur.",
+      "more": "Defterin de bir öykünün parçası olması neyi değiştirir?",
+      "further": "Öyküde uydurulmuş bir defterden alıntı yapılabilir. Bu örnek sözün katmanlarını gösteriyor. İki ayrı yapıt arasında tarihsel bir ilişki ileri sürmek için ayrıca kaynak metni, tarihini ve erişilebilirliğini araştırırsın."
     },
     {
-      "heading": "Gönderme",
-      "body": "Aynı sözcük dizisini yinelemeden eski saati ve susuşu çağırır. Okur önceki metni biliyorsa ayrıntılar arasında ek bir ilişki kurabilir. Dört ve sessizlik ilk örnekle bağlantı kurar. Yeni anlatının başka ayrıntılarında saatin aynı öneme sahip olup olmadığını kontrol et."
+      "heading": "Tırnaklar kalkınca",
+      "body": "İkinci bir öyküde “O gün dört, kentin sessiz saatiydi” cümlesine rastladın. <strong>Gönderme</strong>, önceki sözü bütünüyle aktarmadan onu çağrıştırabilir. Saatin, dördün ve sessizliğin birlikte dönmesi bu okumayı destekler. Sıradan bir duvar saati tek başına daha zayıf bir ipucudur."
     },
     {
-      "heading": "Parodi",
-      "body": "Parodi, tanınabilir bir biçim veya sözü değiştirerek onun bir alışkanlığını görünür kılar. Burada ciddi haber tonu bürokratik aşırılığa döner. Önceki cümle korunur. Tutanak ve memurlar, susuşu değiştirmekten çok ona verilen resmî ağırlığı büyütür."
+      "heading": "Susmak için kaç imza gerekir?",
+      "body": "“Saat tam dörtte sustu. Susma tutanağını üç memur imzaladı.” İlk cümlenin ciddi tonu ikinci cümlede resmî bir işleme dönüşüyor. <strong>Parodi</strong> okuması yaparken taklit edilen anlatım biçimini ve eklenen ayrıntının kimi ya da neyi gülünçleştirdiğini ayrı ayrı göster."
     },
     {
-      "heading": "Romandan filme · Görüntü ve ses",
-      "body": "Film taslağı bir iç değerlendirmeyi harekete çevirir. Korkunun doğrudan adı silinir ve okur yerine seyirci yarıda kalan hareketten bir neden çıkarır. El, saat ve durma aynı çerçevede izlenir. Ses eklersen seyirciye bir neden daha verebilir veya hareketin anlamını başka yöne çekebilirsin."
+      "heading": "Seyirci neyi duymalı?",
+      "body": "Öyküde “korktum” demek bir sözcük sürer. Filmde saate uzanıp geri çekilen bir el görebiliriz. Tereddüt, korku ya da birini beklemek bu harekete uyabilir. <strong>Uyarlama</strong> sırasında bir iç sesi koridor sesiyle değiştirmek, seyircinin öne çıkaracağı açıklamayı da değiştirebilir."
     },
     {
-      "heading": "1818 romanı ve 1910 filmi",
-      "body": "Mary Shelley’nin romanı anlatıcıların birbirine ilettiği çerçeveler kullanır. Edison’un J. Searle Dawley yönetimindeki sessiz kısa filmi olayları görsel sahne ve ara yazılara sıkıştırır. Bir sayfayı kare sayısına çevirmek yerine bilgiyi nereden aldığını düşün. Mektupta aracı bir anlatıcı, filmde görünür hareket ve kurgu iletişimi taşıyabilir."
+      "heading": "Mektuptan perdeye",
+      "body": "Mary Shelley’nin 1818 tarihli <em>Frankenstein</em> romanı Walton’ın mektuplarıyla açılır. J. Searle Dawley’nin 1910 tarihli kısa filminde bilgiyi sahneler ve ara yazılar da taşır. İkisini karşılaştırırken bir sayfanın kaç dakika sürdüğünden önce, haberi kimin aktardığını sor.",
+      "more": "Sessiz sinemada yazı nerede işe yarar?",
+      "further": "Bir ara yazı geçen zamanı bildirebilir ya da bir kişinin sözünü aktarabilir. Yazıyı kapattığında hangi ilişkiyi hâlâ kurabildiğine bak. Ardından aynı işi romanda bir mektubun, bir anlatıcı yorumunun ya da bir konuşmanın yapıp yapmadığını araştır."
     }
   ],
   "lab": {
@@ -81,14 +84,14 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
     }
   ],
   "worked": {
-    "title": "Alıntı",
-    "prompt": "İlk anlatıda “Saat tam dörtte sustu” diyen anlatıcıdır. İkinci anlatıda “Defterde ‘Saat tam dörtte sustu’ yazıyordu” denir. İki sürümde saatin sustuğu bilgisini kime dayandırırsın?",
+    "title": "Dörtte susan saati filme al",
+    "prompt": "“Saat tam dörtte sustu” cümlesini dış ses kullanmadan anlatacaksın. Dördü gösteren tek bir yakın plan yeter mi?",
     "steps": [
-      "Atölyede ‘Alıntı’ seçeneğini aç ve vurguyu belirle.",
-      "Aynı sözcüklerin iki yerde kullanıldığını göster. Cümlenin ilk bağlamıyla defterdeki yeni işlevini karşılaştır.",
-      "Sözün eş olması işlevin de eş olduğunu kanıtlamaz. Alıntının kaynağı ve yeni metindeki gerekçesi ayrı sorulardır."
+      "Önce görüntünün söylediğini yaz. Akrep dördü, yelkovan on ikiyi gösteriyor. Tek bir fotoğrafta çalışan bir saatin ibreleri de böyle durabilir.",
+      "Önüne bir plan ekle. Saat 03.59’u gösterirken yelkovan ilerlesin. Böylece seyirci, saatin daha önce çalıştığını düşündüren bir değişim görür.",
+      "Tik taklar duyulsun ve ibreler dördü gösterdiği anda kesilsin. Öteki oda sesleri sürsün. Seyirci tam hangi sesin kaybolduğunu ayırt edebilir."
     ],
-    "result": "“Saat tam dörtte sustu” cümlesi iki sürümde de aynıdır. İkinci sürümde anlatıcının doğrudan bildirdiği şey defterde o cümlenin yazılı olmasıdır. Saatin gerçekten o anda sustuğuna güvenmek için bu kez defteri yazan kişiye de güvenmek gerekir."
+    "result": "İbreler zamanı, sesin kesilmesi susuşu anlatıyor. Ses kaydını kurguda da kesebileceğin için mekanizmanın neden durduğunu hâlâ bilmiyoruz. Bir sahneyi yorumlarken bu açık soruyu koruyabilirsin."
   },
   "misconceptions": [
     {
@@ -136,34 +139,34 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
   },
   "quiz": [
     {
-      "question": "Eski cümleyi aynı kelimelerle deftere taşıyan ilişki hangisi?",
+      "question": "“Defterde köprünün yıkıldığı yazıyordu” sözünü doğrulamak için en doğrudan hangi kayda bakarsın?",
       "options": [
-        "Alıntı",
-        "Dize taşması",
-        "Anlatı elipsi"
-      ],
-      "answer": 0,
-      "explanation": "Aynı ifade yeni bağlama alınır ve defterdeki bir kayıt haline gelir."
-    },
-    {
-      "question": "Parodide hangi iki kanıtı izlemen gerekir?",
-      "options": [
-        "Yalnız yazım tarihini",
-        "Tanınan biçimi ve onun değiştirilmesini",
-        "Sadece sahne uzunluğunu"
+        "O günkü yağış cetveline",
+        "Defterin ilgili sayfasına",
+        "Köprünün bugünkü fotoğrafına"
       ],
       "answer": 1,
-      "explanation": "Kaynakla benzerlik ve yeni bağlamda dönüşüm birlikte iş görür."
+      "explanation": "İddia defterin içeriğiyle ilgili. Köprünün gerçekten yıkılıp yıkılmadığını sınamak istersen başka kayıtlara da ihtiyaç duyarsın."
     },
     {
-      "question": "İç ses kaldırılınca onun işini görmek için hangi karar kullanılabilir?",
+      "question": "İki öyküde birer saat var. Hangisi bilinçli bir gönderme okumasını en çok güçlendirir?",
       "options": [
-        "Gözle görülen duraksama ve kurgu",
-        "Kitabın basım yeri",
-        "Sadece sayfa numarası"
+        "İki saatin de duvarda olması",
+        "İkisinin de bir odada anlatılması",
+        "Aynı sıra dışı saat, susuş ve imza dizisinin tekrarlanması"
+      ],
+      "answer": 2,
+      "explanation": "Bir arada yeniden beliren seyrek ayrıntılar, genel bir nesne benzerliğine göre daha güçlü dayanak sağlar. Yazarın niyeti için başka belgeler de aranabilir."
+    },
+    {
+      "question": "“Gitmekten vazgeçtim” diyen iç ses çıkarıldı. Peronda duran kişi trene bakıyor. Hangi yorum görüntünün sınırını gözetir?",
+      "options": [
+        "Bekliyor olabilir, kararını henüz duymadık.",
+        "Biletini kesinlikle kaybetti.",
+        "Trene binmeyeceğini kesin olarak biliyoruz."
       ],
       "answer": 0,
-      "explanation": "Sahnedeki hareket ve bunun kurguda ne zaman gösterildiği, seyircinin çıkarımına dayanak olabilir."
+      "explanation": "Bakışın yönü gözlenebilir. Hangi kararı verdiğini anlamak için sonraki eylemi, sözü ya da başka bir ipucunu bekleyebilirsin."
     }
   ],
   "reasoning": [
@@ -208,5 +211,24 @@ window.ACELYA_DIGEST["metinlerarasilik-ve-uyarlama"] = {
       "note": "Ortamlar arasında yeni biçim ve okur ilişkileri."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Aynı cümle bir deftere girince ona duyduğun güven değişir mi?",
+    "intro": "Bir öyküde “Saat tam dörtte sustu” yazıyor. Sonraki sayfada tek bir ek var. “Defterde ‘Saat tam dörtte sustu’ yazıyordu.” Şimdi saatten emin olmak için kime soru sorarsın?",
+    "lens": "Saatin ibrelerini ve sağda beliren sözleri izle. İki sürümde hangi ayrıntı yerinde kalıyor, hangi bilgi başka birinin tanıklığına bağlanıyor?",
+    "practice": "Bir cümleyi iki plana sığdır",
+    "takeaway": "Bir sözü başka metinde tanıdığında çevresinde neyin değiştiğini ara. Bir uyarlamayı yorumlarken de aynı bilgiyi kimin, hangi araçla verdiğini ve okura ya da seyirciye hangi çıkarımın kaldığını göster."
+  },
+  "moments": {
+    "Anlatıcının sözü": {
+      "at": 815,
+      "question": "Saat dördü gösteriyor. Sağdaki ses izi, saatin sesini mi yoksa bu olayı anlatan kişiyi mi temsil ediyor?",
+      "description": "İbreler dördü gösteriyor. Sağda anlatıcının sesi ve cümlesi beliriyor. Bu çizimde bir tanığın yazılı kaydı araya girmedi."
+    },
+    "Defterdeki kayıt": {
+      "at": 815,
+      "question": "İbreler aynı yerde. Anlatıcının sözüyle saatin durması arasına bu kez hangi kayıt girdi?",
+      "description": "Sağdaki çizgili sayfada aynı sözcükler beliriyor. Anlatıcı defterde okuduğunu aktardı. Kayıtla olayın uyuşup uyuşmadığını ayrıca araştırabilirsin."
+    }
+  }
 };

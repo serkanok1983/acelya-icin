@@ -1,93 +1,99 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["turlerin-poetikasi"] = {
-  "predict": "Üç vuruştan sonra cebin içini görmek görevli hakkındaki ilk sorunu nasıl değiştirecek?",
+  "predict": "Cebin içini görünce ilk neyi soracaksın? Bu soruya bir yanıt bulmak için hangi sahneyi bekleyeceksin?",
   "transfer": {
-    "prompt": "“Masada iki fincan vardı ama evde yalnızdım.” Bu cümleyi bir polisiyenin ve bir komedinin başında okusan ikinci fincandan nasıl farklı beklentiler çıkarırsın?",
-    "answer": "Polisiyede fincanın kime ait olduğunu ve anlatıcının görmediği bir ziyaretçiyi ele verip vermediğini sorabilirsin. Komedide ise anlatıcının iki kişilik bir buluşmaya yanlış gün hazırlanmış olabileceğini düşünebilirsin. Aynı ayrıntı, türle birlikte başka olasılıkları öne çıkarır."
+    "prompt": "Bir posta kutusundan her sabah yarının tarihini taşıyan bir gazete çıkıyor. Bir okur düzenbazlıktan kuşkulanıyor, diğeri zamanın ötesinden haber gönderen bir aygıt hayal ediyor. Bu iki öyküye birer devam cümlesi yaz. Hangi soruya yol açtıklarını açıkla.",
+    "answer": "“Matbaacının masasındaki takvim de bir gün ilerideydi” cümlesi beni tarihi kimin değiştirdiğini araştırmaya götürür. “Yeni baskı makinesi yalnızca yarının ilk sayfasını alabiliyordu” cümlesi bir sınır koyar. Haberin devamını bilmeden bir gün önceden ne yapabileceğimi merak ederim."
   },
   "slug": "turlerin-poetikasi",
   "title": "Türlerin Poetikası",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Trajedi, komedi, roman, öykü, polisiye, bilimkurgu ve fantastik aynı kapı sesinden hangi okur beklentilerini kuruyor?",
-  "hook": "Kapı içeriden üç kez vuruldu. Kapıyı çalanı bulmak, kapının niye cevap verdiğini anlamak ve cevabı askıda bırakmak ayrı tür yolları açar.",
-  "bigIdea": "Tür, yazarın kullanabileceği biçimleri ve okurun bilgi, zaman, yorum ve sonuç hakkında kurduğu beklentileri düzenler.",
+  "tagline": "Aynı kapıya üç vuruş, aynı radyodan tek bir ses. Öykünün devamını seç. İpucu, karar ve tereddüt okurken beklediğin sonu nasıl değiştiriyor?",
+  "hook": "Bir görevli cebini yokluyor. Anahtarını ararken sen de onunla birlikte kayıp bir nesnenin peşine mi düşüyorsun, yoksa kendi verdiği emri bozup bozmayacağını mı bekliyorsun?",
+  "bigIdea": "Bir öykünün başında elde ettiğin ipuçları, sonunda neyin açıklanmasını istediğini etkiler. Buna <strong>tür beklentisi</strong> diyebiliriz. <strong>Poetika</strong> burada o beklentinin nasıl kurulduğunu araştırır. Bilgi hangi sırayla verildi? Ne saklandı? Son cümle ilkini nasıl değiştirdi?",
   "story": [
-    "Bir tür adı okura biçim, konu ve son hakkında bazı alışkanlıklar aktarır. Ancak bu alışkanlıklar yayımlanma ve okuma pratikleriyle değişir. Bir metinde iki türün birbirini dönüştürmesi mümkündür. Okur ilk hipotezini ayrıntıların uzun vadeli davranışıyla sınar.",
-    "Roman ile öykü, yalnızca sayfa sayısı üzerinden anlaşılamaz. Olay ve kişi ağının ölçeği, yoğunlaştırma ve zaman tercihleri de önemlidir. Polisiye bir açıklamayı hazırlayabilir. Bilimkurgu ise kurulan bir teknolojik veya toplumsal varsayımın sonuçlarını araştırabilir.",
-    "Todorov için fantastik, doğaüstü bir varlığın görünmesinden çok onun dünyada mümkün olup olmadığına ilişkin tereddütle bağlantılıdır. Anlatıcı bir doğal neden sunarsa veya doğaüstü kuralları kesinleştirirse okurun yeri değişir. Bu tarihsel tarif, güncel yayın kategorilerinden daha dardır."
+    "Gece bekçisi kapıyı sabaha kadar kilitlemelerini emretmişti. İçeriden üç vuruş geldiğinde bir eli çoktan cebindeydi. Bu sahneyi bir dergiye gönderdiğini düşün. Editörlerden biri, ilk sayfaya anahtarın en son kimde görüldüğünü eklemeni istiyor. Diğeri, emrin verildiği güne dönmeni öneriyor.",
+    "İlk öneriyi izlersen okurun dikkatini elden ele geçen bir eşyaya yöneltebilirsin. İkincisinde görevlinin neden o kararı verdiği önem kazanıyor. İki yolu birleştirmek de mümkün. Ya anahtarı cebinden çıkarıp kardeşine teslim eden kişi görevlinin kendisiyse?"
   ],
   "core": [
     {
-      "heading": "Trajedi",
-      "body": "Eylemin sonucu ile kişinin önceki kararı birbirini aydınlatır. Sahne, tanıma ve geri döndürülemez seçim ilişkisini öne çıkarır. Kapıyı kapatan emrin sahibinin aynı kişi olarak verilmesi olayların nedensel bağını güçlendirir. Bir duygu etiketinden önce bu sırayı izle."
+      "heading": "Bir eksik nasıl ipucu olur?",
+      "body": "“Cebi boştu” cümlesiyle bir engel doğuyor. Şimdi cebin iç dikişinde mavi bir iplik bul. İpliğin öteki ucu kimin ceketinde kaldı? <strong>Polisiye</strong> okuru, böyle bir ayrıntının daha önce gerçekleşmiş bir olayı açıklamasını bekleyebilir.",
+      "more": "Bir ipucu açıklamaya nasıl dönüşür?",
+      "further": "İpliğin, anahtarı alan kişinin ceketinden koptuğunu varsaydın. Görevli aynı kumaştan bir mendil de taşıyorsa başka bir açıklama açılır. İlk tahminini korumadan önce iki olasılığı ayıracak bir iz iste."
     },
     {
-      "heading": "Komedi",
-      "body": "Bir kural kendine uygulanınca çıkmaza girer. Komedi, davranışın toplumsal yapısını bu abartı veya beklenmedik eşleşme ile görünür kılabilir. Formun yalnız içeriden alınabilmesi dilek ile yapının çalışması arasında bir tutarsızlık kurar. Cümlenin sonu dönüş anını hazırlar."
+      "heading": "Bir karar ile bir kural",
+      "body": "Görevli içerideki kardeşini kurtarmak için kendi emrini çiğnemek zorundaysa iki bağlılık çatışır. Sahne trajik bir yön kazanabilir. Kapıyı açma iznini yalnızca kilitli odadan alabiliyorsa kural kendi uygulanmasını engeller. Buradan bir komedi çıkabilir.",
+      "more": "Aynı sahnede hem gülüp hem kaygılanabilir misin?",
+      "further": "İzin belgesini arayan görevli üçüncü kez aynı pencereye döndüğünde işin saçmalığına gülebilirsin. İçeriden gelen ses giderek zayıflarsa her dönüşün bir bedeli de olur. Okumanda iki etkiye de yer aç."
     },
     {
-      "heading": "Roman",
-      "body": "Roman uzun süreler, birden çok kişi ve olay çizgisini birbirine bağlayabilir. Aynı olay, belleğin farklı dönemlerinde yeniden anlam kazanır. Üç yıl ve farklı hatırlayanlar yeni anlatı kolları açar. Bir sonraki bölüm bu kollardan birini başka bir eve taşıyabilir. Aynı olayın farklı kişilerce hatırlanması, tek bir tanıklığa sığmayan bir yapı oluşturur."
+      "heading": "Bir aygıtın öyküye getirdiği kural",
+      "body": "Bir istasyonda kapıların basınç değişince ses çıkardığını düşün. <strong>Bilimkurgu</strong> bu varsayımın sonuçlarını izleyebilir. Herkes sesi güvenilir bir uyarı sayıyorsa ilk yanlış alarmdan sonra vardiyayı kim devralmak ister?"
     },
     {
-      "heading": "Öykü",
-      "body": "Kısa biçim tek bir ilişkiyi, ayrıntıyı veya kırılma anını yoğunlaştırabilir. Büyük bir zaman aralığı tek cümlede ima edilir. Dördüncü sesin beklenmesi ilk cümleyi değiştirir ve olay anlatılmadan bir geçmiş açar. İma ile anlatılan sahne arasındaki boşluğa bak."
+      "heading": "İki açıklama arasında kalmak",
+      "body": "Rüzgâr esmiş olabilir. Ölmüş bekçi de eskiden kapıya üç kez vururdu. Todorov’un <strong>fantastik</strong> anlayışında, olay için doğal bir açıklama ile doğaüstü bir olasılık arasında kararsız kalırsın. Her iki ihtimali de canlı tutan sözcükleri ara.",
+      "more": "Büyü baştan kabul ediliyorsa?",
+      "further": "Bütün kapıların konuştuğu bir ülkede bir kapının ses vermesi kimseyi şaşırtmayabilir. Günümüzde buna fantastik edebiyat diyebilirsin. Todorov’un daha dar tanımını kullanıyorsan okuru kararsız bırakan bir ayrıntı da göstermelisin."
     },
     {
-      "heading": "Polisiye",
-      "body": "Sahne ipucunu gösterip nedenini erteler. Okur gözlemleri bir sıraya koyarak görünmeyen olayın açıklamasını kurabilir. İpin ıslaklığı ve mandalla ilişkisi gözleme açık iki veridir. Hipotez, üçüncü vuruşun neden aynı mesafede duyulduğunu açıklamalıdır."
+      "heading": "Roman ve öykü zamanı nasıl kullanır?",
+      "body": "Bir <strong>öykü</strong> yıllarca süren bekleyişi “Dördüncü vuruş bir türlü gelmedi” cümlesinde yoğunlaştırabilir. Bir <strong>roman</strong> aynı geceyi üç kardeşin hayatında ayrı ayrı izleyebilir. İki biçimde de polisiye bir bilmece kurabilirsin. Biçimle merakı ayrı ayrı tarif et."
     }
   ],
   "lab": {
+    "intro": "<a href=\"#atolye\">Yedi devam cümlesini karşılaştır.</a> Birini seçip ilk sorunu yaz. Sonra tür adını kapat. Cümlenin hangi sözcüğüne bakarak aynı soruyu yeniden sorabilirsin?",
     "experiments": [
       {
         "title": "Trajedi",
-        "predict": "Kapının kapanmasını emreden kişi sonradan bunun sonucuyla karşılaşırsa, önceki kararını hangi anda yeniden yorumlarsın?",
-        "do": "Atölyede ‘Trajedi’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Kapıyı kapatan emrin sahibinin aynı kişi olarak verilmesi olayların nedensel bağını güçlendirir. Bir duygu etiketinden önce bu sırayı izle.",
-        "explain": "Eylemin sonucu ile kişinin önceki kararı birbirini aydınlatır. Sahne, tanıma ve geri döndürülemez seçim ilişkisini öne çıkarır. Trajediler yalnız üzgün sonlardan oluşmaz. Eylemin hangi yükümlülükleri karşı karşıya getirdiğine bak."
+        "predict": "Görevli “Emri veren bendim” demeseydi onu hangi kararından sorumlu tutabilirdin?",
+        "do": "Trajedi örneğinde önce itirafı atlayarak oku. Sonra aynı cümleyi yerine koy.",
+        "observe": "İtirafı çıkarınca bir görevlinin elinde anahtar olmadığını biliyoruz. Eski kararı kimin verdiğini artık bilmiyoruz.",
+        "explain": "Bir engelin sonuçlarını kişinin önceki eylemine bağladığında ona başka sorular yöneltebilirsin."
       },
       {
         "title": "Komedi",
-        "predict": "Kapıcı dışarıda kalmak için izin istiyor ama form içeride. Kurala uymaya çalıştığında nasıl bir durum ortaya çıkacağını düşünüyorsun?",
-        "do": "Atölyede ‘Komedi’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Formun yalnız içeriden alınabilmesi dilek ile yapının çalışması arasında bir tutarsızlık kurar. Cümlenin sonu dönüş anını hazırlar.",
-        "explain": "Bir kural kendine uygulanınca çıkmaza girer. Komedi, davranışın toplumsal yapısını bu abartı veya beklenmedik eşleşme ile görünür kılabilir. Komedi her zaman hafif bir konu işlemez. Eleştirel etki, kime ve hangi kurala gülündüğüne bağlıdır."
+        "predict": "Formu görevliye dışarıdan verseler hangi çelişki kaybolur?",
+        "do": "Komedi örneğinde görevlinin sırayla yapması gereken işleri say. Formun yerini değiştirip yeniden dene.",
+        "observe": "İçeri girmek için izin formunu alması gerekiyor. Oysa formu alabilmek için önce içeri girmeli.",
+        "explain": "Form dışarıdaysa bu çıkmaz çözülür. Gülünçlüğün ne kadarını görevlinin tavrına, ne kadarını usule bağladığını tart."
       },
       {
         "title": "Roman",
-        "predict": "Kardeşlerin kapıdaki sesi üç yıl sonra farklı hatırladığını düşün. Sıradaki bölümü hangi kardeşin anısıyla başlatırdın, neden?",
-        "do": "Atölyede ‘Roman’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Üç yıl ve farklı hatırlayanlar yeni anlatı kolları açar. Bir sonraki bölüm bu kollardan birini başka bir eve taşıyabilir. Aynı olayın farklı kişilerce hatırlanması, tek bir tanıklığa sığmayan bir yapı oluşturur.",
-        "explain": "Roman uzun süreler, birden çok kişi ve olay çizgisini birbirine bağlayabilir. Aynı olay, belleğin farklı dönemlerinde yeniden anlam kazanır. Uzunluk ipucu verir. Çok kısa romanlar ve geniş zaman kullanan öyküler de vardır."
+        "predict": "Kardeşlerden birinin anlattığı olay ötekilerin anısıyla uyuşmazsa hangi ayrıntıya dönersin?",
+        "do": "Roman ve Öykü örneklerini art arda oku. Birincide yeni bir bölüm, ikincide son bir sözcük dene.",
+        "observe": "Kardeşler aynı sesi ayrı ayrı hatırlıyor. Öteki anlatıda yıllar, gelmeyen dördüncü vuruşta toplanmış.",
+        "explain": "Tek bir sesin farklı kişilere yayıldığını ya da tek bir bekleyişi taşıdığını göstermek için anlatının zamanına bak."
       }
     ]
   },
   "wow": [
     {
-      "title": "Trajedi",
-      "body": "Kapıyı kapatan emrin sahibinin aynı kişi olarak verilmesi olayların nedensel bağını güçlendirir. Bir duygu etiketinden önce bu sırayı izle. Trajediler yalnız üzgün sonlardan oluşmaz. Eylemin hangi yükümlülükleri karşı karşıya getirdiğine bak."
+      "title": "İkinci okumada değişen cep",
+      "body": "Son sayfada görevlinin terzi olduğunu öğrendin. Cebindeki mavi iplik sana hâlâ bir ziyaretçiyi mi düşündürüyor? Yeni bir bilgi ilk sayfadaki izi yeniden tartmana yol açıyor."
     },
     {
-      "title": "Komedi",
-      "body": "Formun yalnız içeriden alınabilmesi dilek ile yapının çalışması arasında bir tutarsızlık kurar. Cümlenin sonu dönüş anını hazırlar. Komedi her zaman hafif bir konu işlemez. Eleştirel etki, kime ve hangi kurala gülündüğüne bağlıdır."
+      "title": "Sessiz dördüncü vuruş",
+      "body": "Kapı üç kez çalınca cümlenin bitmesini bekledin. “Dördüncüyü bekledi” sözünü ekle. Belki sen de işitmediğin o sesi saymaya başladın."
     },
     {
-      "title": "Roman",
-      "body": "Üç yıl ve farklı hatırlayanlar yeni anlatı kolları açar. Bir sonraki bölüm bu kollardan birini başka bir eve taşıyabilir. Aynı olayın farklı kişilerce hatırlanması, tek bir tanıklığa sığmayan bir yapı oluşturur. Uzunluk ipucu verir. Çok kısa romanlar ve geniş zaman kullanan öyküler de vardır."
+      "title": "Okurun bildiğini değiştirmek",
+      "body": "Anlatıcı ilk cümlede kapıyı çalanı açıklasın. Artık “Kim?” sorusunun cevabını biliyorsun. Görevlinin onu tanıyıp tanımayacağı yine merak konusu olabilir."
     }
   ],
   "worked": {
-    "title": "Trajedi",
-    "prompt": "Kapı içeriden üç kez vuruldu. “Emri veren bendim,” dedi görevli. Anahtarı aradı, yoktu. Görevlinin eski kararını ve şimdi karşılaştığı engeli iki ayrı ifadeden çıkar. Anahtar bulunsaydı sahnenin etkisi nasıl değişirdi?",
+    "title": "Kayıp anahtar bulununca",
+    "prompt": "Önce “Cebi boştu” yazdın. Sonra o cümleyi “Anahtarı buldu, kilide götürdü, elini geri çekti” diye değiştirdin. İkinci sürümde merak nereye taşındı?",
     "steps": [
-      "Atölyede ‘Trajedi’ seçeneğini aç ve vurguyu belirle.",
-      "Kapıyı kapatan emrin sahibinin aynı kişi olarak verilmesi olayların nedensel bağını güçlendirir. Bir duygu etiketinden önce bu sırayı izle.",
-      "Trajediler yalnız üzgün sonlardan oluşmaz. Eylemin hangi yükümlülükleri karşı karşıya getirdiğine bak."
+      "İki sürümde ortak kalanları yaz. Vuruşlar duyulmuş, görevli kapının kilitlenmesini kendisinin emrettiğini açıklamış.",
+      "İlkinde anahtarın nerede olduğunu araştırabilirsin. Cebin boş olması, birinin anahtarı çaldığına henüz kanıt sağlamaz.",
+      "İkincisinde kayıp nesne sorusunun cevabı var. Şimdi “Elini niçin geri çekti?” sorusunu sor. Görevli hangi sonucun sorumluluğunu almak istemiyor olabilir?"
     ],
-    "result": "Görevli “Emri veren bendim” dediğinde kapının kapalı olmasını kendi kararına bağlar. Hemen ardından anahtarı arayıp bulamaması, o kararı şimdi geri almak istese bile karşısına çıkan engeli görünür kılar."
+    "result": "İlk sürüm bir iz sürme öyküsüne, ikincisi bir kararın bedelini araştıran çatışmaya açılıyor. Kapının ardında kimin olduğunu öğrenirsen iki yorumu da gözden geçirebilirsin."
   },
   "misconceptions": [
     {
@@ -131,34 +137,34 @@ window.ACELYA_DIGEST["turlerin-poetikasi"] = {
   },
   "quiz": [
     {
-      "question": "Polisiye örneğinde hangi ayrıntı açıklama için kullanılabilir?",
+      "question": "Her gece bir telsiz ertesi günün ilk on saniyesini aktarıyor. Bilimkurgu açısından bu varsayımı en doğrudan hangi soru geliştirir?",
       "options": [
-        "İpin ıslak ucu",
-        "Metnin yazı tipi",
-        "Yazarın okur sayısı"
-      ],
-      "answer": 0,
-      "explanation": "İp ve mandal gözlemlenebilir öğeler olarak sonraki açıklamayı sınar."
-    },
-    {
-      "question": "Todorov’da fantastik hangi koşulda sürer?",
-      "options": [
-        "Doğaüstü baştan kuraldır",
-        "Doğal ve doğaüstü açıklama arasında karar verilmez",
-        "Her olay açıkça açıklanır"
+        "Telsizi çalan kimdi?",
+        "İnsanlar kararlarını bu on saniyeye göre nasıl düzenliyor?",
+        "Telsizi gördüğünde anlatıcı hangi evi hatırladı?"
       ],
       "answer": 1,
-      "explanation": "Tereddüt iki açıklamanın bir süre birlikte mümkün kalmasına bağlıdır."
+      "explanation": "İkinci soru söylenen yeni kuralın hayatı nasıl değiştirdiğini araştırıyor. Öteki iki soru aynı öykünün başka yönlerini geliştirebilir."
     },
     {
-      "question": "Roman ve öyküyü karşılaştırırken neye bakılabilir?",
+      "question": "Odada yıllar önce ölen birinin sesi duyuldu. Todorov’un sözünü ettiği tereddüdü en uzun hangi devam korur?",
       "options": [
-        "Yalnız yazarın yaşına",
-        "Kitap kapağına",
-        "Anlatı ağına, ölçeğine ve yoğunlaştırmaya"
+        "Ölülerin konuşması bu kasabada olağandı.",
+        "Kardeşim o akşam kaydettiği taklidi bana dinletti.",
+        "Eski bir bant mı dönüyordu, yoksa odada artık yalnız değil miydim?"
       ],
       "answer": 2,
-      "explanation": "Bu değişkenler metnin zaman ve karakterleri nasıl örgütlediğini gösterir."
+      "explanation": "Son cümle hem olağan bir ses kaydına hem de doğaüstü bir dönüşe açık. İlk iki cümle kendi açıklamasını öne sürüyor."
+    },
+    {
+      "question": "Kısa bir öyküde dedenin anahtarı üç kuşak boyunca el değiştiriyor. Zamanın nasıl yoğunlaştırıldığını en iyi hangi gözlem açıklar?",
+      "options": [
+        "Her kuşaktan yalnız anahtarın devredildiği an anlatılıyor.",
+        "Metin üç sayfa tutuyor.",
+        "Anahtar her bölümde aynı renkte."
+      ],
+      "answer": 0,
+      "explanation": "İlk gözlem hangi anların seçildiğini ve aradaki yılların nasıl atlandığını gösteriyor. Sayfa sayısı bu tercihi tek başına açıklamıyor."
     }
   ],
   "next": [
@@ -190,5 +196,24 @@ window.ACELYA_DIGEST["turlerin-poetikasi"] = {
       "note": "Düz ve yuvarlak karakter ayrımı, 1927."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Kapı üç kez çalındı. Şimdi neyi merak ediyorsun?",
+    "intro": "Kapıyı kilitleten görevli, içeriden gelen sesi duyunca elini cebine atıyor. Bir okur anahtarın peşine düşüyor. Bir başkası, görevlinin kendi emrini çiğneyip çiğnemeyeceğini merak ediyor. Hangi ayrıntı seni birinden ötekine götürür?",
+    "lens": "Önce vuruşları say. Görevli eski emri hatırlattığında ilk soruna dön. Anahtarı görsen de görmesen de hangi soru geçerli kalır?",
+    "practice": "Öykünün yönünü bir cümleyle değiştir",
+    "takeaway": "Bir tür önerirken metnin sende uyandırdığı soruyu, o soruyu doğuran ayrıntıyı ve beklediğin karşılığı birlikte yaz. Türler iç içe geçebilir. Önerini değiştirecek bir sonraki cümleyi de kurmayı dene."
+  },
+  "moments": {
+    "Cep boş": {
+      "at": 810,
+      "question": "Eski emrin sahibini öğrendin. Boş cep, görevlinin niyeti hakkında neyi hâlâ açık bırakıyor?",
+      "description": "Üç vuruş duyuldu. Görevli emri kendisinin verdiğini söyledi. Cebinde anahtar görünmüyor."
+    },
+    "Anahtar cebinde": {
+      "at": 810,
+      "question": "Anahtar elinin altında. Bu bilgi kayıp nesne sorusunu nasıl etkiliyor? Hangi karar hâlâ verilmedi?",
+      "description": "Üç vuruşun ardından “Emri veren bendim” sözünü okudun. Bu kez görevlinin cebinde anahtar var."
+    }
+  }
 };

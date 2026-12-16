@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aruz ve Hece Ölçüsü: Türk Şiirinde Vezin ve Taktî</title><meta name="description" content="Bir dizeyi hecele, hafif ve ağır heceleri işaretle, aruz kalıbına yerleştir; imâlenin, zihafın, meddin ve vaslın nerede gerektiğini gör. Sonra halk şiirinin hecelerini say ve durağı kendin koy."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aruz ve Hece Ölçüsü: Türk Şiirinde Vezin ve Taktî</title><meta name="description" content="Sekiz heceli iki dizeye aynı yerde ara ver. Hangisinde bir sözcük bölündü? Ritmi dinle, ardından Fuzûlî’nin dizesindeki kısa ve uzun heceleri izle."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/lesson-lab.css"><script src="shared/app.js"></script><style>
 .ar-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.ar-tabs button{flex:1;min-width:130px;padding:14px 8px;font:inherit;font-size:.86rem}.ar-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .ar-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:20px;align-items:start}.ar-grid>div{min-width:0}
 .ar-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}.ar-panel h2,.ar-plate h2{font-size:1.05rem;margin:0}
@@ -28,7 +28,129 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </style><link rel="stylesheet" href="shared/workshop-response.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
-</head><body class="app-page" data-page="aruz-ve-hece-olcusu"><main class="app-content"><h1>Aruz ve Hece Ölçüsü</h1><p class="hint">Türk şiiri iki ayrı ölçüyle yazıldı: hecelerin sayısına bakan hece ölçüsü ve hecelerin ağırlığına bakan aruz. Bir dizeyi kendin işaretle, kalıba yerleştir, ödünlerin (imâle, zihaf, med, vasl) nereye düştüğünü gör; sonra halk şiirinin hecelerini say ve durağı koy.</p>
+</head><body class="app-page" data-page="aruz-ve-hece-olcusu"><main class="app-content"><h1>Aruz ve Hece Ölçüsü</h1><div class="lesson-intro"><p>Sekiz heceli iki dizeye aynı yerde ara ver. Hangisinde bir sözcük bölündü? Ritmi dinle, ardından Fuzûlî’nin dizesindeki kısa ve uzun heceleri izle.</p></div>
+<section class="field-study" id="sekiz-vurus" data-after-concepts aria-labelledby="ritim-baslik">
+  <h3 id="ritim-baslik">Sözcüğü bölmeden nerede durursun?</h3>
+  <p>Her vuruşta bir heceyi sesli oku. Arayı dördüncü ya da beşinci heceden sonra ver. İkinci dizeye geçtiğinde aynı ritmi dene.</p>
+  <label for="ritim-dize">Okuyacağın dize</label>
+  <select id="ritim-dize">
+    <option value="0">Sarı yaprak suya düştü</option>
+    <option value="1">İnce bir yağmur başladı</option>
+  </select>
+  <svg id="ritim-nota" viewBox="0 0 360 145" aria-hidden="true">
+    <g id="ritim-hece"></g>
+    <path id="ritim-ara" stroke="#ffbd79" stroke-width="2" stroke-dasharray="4 4"/>
+    <text id="ritim-okuma" x="180" y="125" fill="#ffe4b3" font-size="18"></text>
+  </svg>
+  <div class="field-row">
+    <label for="ritim-durak">Durak</label>
+    <select id="ritim-durak">
+      <option value="4">4 + 4</option>
+      <option value="5">5 + 3</option>
+    </select>
+    <label for="ritim-hiz">Okuma hızı</label>
+    <select id="ritim-hiz">
+      <option value="0.75">Yavaş · 0,75×</option>
+      <option value="1" selected>Orta · 1×</option>
+      <option value="1.25">Hızlı · 1,25×</option>
+      <option value="1.5">Çok hızlı · 1,5×</option>
+    </select>
+  </div>
+  <button class="app-btn-primary" type="button" id="ritim-cal">Ritmi dinle</button>
+  <span id="ritim-durum" role="status"></span>
+  <output id="ritim-sonuc" for="ritim-dize ritim-durak" aria-live="polite"></output>
+  <p>Vuruşlar bir okuma denemesi için tempo tutuyor. Şairin hece uzunluklarını ya da doğal vurgusunu ölçmüyor.</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const lines = [
+    { words:["Sa","rı","yap","rak","su","ya","düş","tü"], split:["Sarı yaprak / suya düştü","Sarı yaprak su / ya düştü"],
+      comments:["“Yaprak” bittiğinde durdun. İki yanda da dörder hece var.", "Ara “suya” sözcüğünü böldü. Bir vuruş geri git."] },
+    { words:["İn","ce","bir","yağ","mur","baş","la","dı"], split:["İnce bir yağ / mur başladı","İnce bir yağmur / başladı"],
+      comments:["Ara “yağmur” sözcüğünü böldü. Bir vuruş daha bekle.", "“Yağmur” bittiğinde durdun. Beş hecenin ardından üç hece geliyor."] }
+  ];
+  const button=get("ritim-cal"), status=get("ritim-durum"), notes=get("ritim-hece");
+  const beatGap=()=> Number(get("ritim-durak").value);
+  let sound, current;
+  function draw() {
+    stop();
+    const line=lines[get("ritim-dize").value], gap=beatGap(), x=gap*41+16;
+    get("ritim-ara").setAttribute("d","M"+x+" 15v81");
+    notes.innerHTML=line.words.map((text,i)=>{
+      const color=i<gap ? "#81e3d3" : "#ffc584";
+      const px=28+i*41+(i>=gap ? 8 : 0);
+      return '<g transform="translate('+px+' 0)"><text y="33" fill="'+color+'">'+(i+1)+'</text>'+
+        '<circle cy="66" r="18" fill="'+color+'"/><text y="71" fill="#102032">'+text+'</text></g>';
+    }).join("");
+    get("ritim-okuma").textContent=line.split[gap-4];
+    get("ritim-sonuc").textContent=gap+" + "+(8-gap)+" · "+line.split[gap-4]+". "+line.comments[gap-4]+" Toplam yine sekiz hece.";
+  }
+  function highlight(i) {
+    Array.from(notes.children).forEach((g,k)=>{
+      g.querySelector("circle").setAttribute("stroke", i===k ? "#fff" : "none");
+      g.querySelector("circle").setAttribute("stroke-width", "4");
+      g.querySelector("text").textContent=i===k ? "▼" : String(k+1);
+    });
+  }
+  function stop(message="") {
+    if (current) {
+      cancelAnimationFrame(current.frame);
+      for (const tone of current.tones) tone.stop();
+      current=null;
+    }
+    highlight(-1);
+    status.textContent=message;
+    button.textContent="Ritmi dinle";
+  }
+  async function play() {
+    if (current) return stop("Durduruldu.");
+    const run={tones:[]};
+    current=run;
+    button.textContent="Durdur";
+    const gap=beatGap(), step=.45/Number(get("ritim-hiz").value);
+    try {
+      sound ||= new (window.AudioContext || window.webkitAudioContext)();
+      await sound.resume();
+    } catch {
+      if(current===run) stop("Bu tarayıcıda ses açılamadı. Çizgiyi izleyerek ritmi elinle tutabilirsin.");
+      return;
+    }
+    if (current!==run) return;
+    const start=sound.currentTime+.07;
+    status.textContent="Sekiz vuruş · "+gap+" + "+(8-gap);
+    for (let i=0;i<8;i++) {
+      const at=start+(i+(i>=gap ? 1 : 0))*step;
+      const accent=i===0||i===gap;
+      const tone=sound.createOscillator(), gain=sound.createGain();
+      tone.frequency.setValueAtTime(accent ? 660 : 440,at);
+      tone.frequency.exponentialRampToValueAtTime(accent ? 494 : 330,at+.065);
+      gain.gain.setValueAtTime(0,at);
+      gain.gain.linearRampToValueAtTime(accent ? .18 : .12,at+.007);
+      gain.gain.exponentialRampToValueAtTime(.0001,at+.18);
+      tone.connect(gain).connect(sound.destination);
+      tone.start(at);
+      tone.stop(at+.2);
+      run.tones.push(tone);
+    }
+    let last=-1;
+    function mark() {
+      if(run!==current)return;
+      const beat=Math.floor((sound.currentTime-start)/step);
+      if(beat>=9) return stop("Sekiz vuruş tamamlandı.");
+      const i=beat===gap ? -1 : beat>gap ? beat-1 : beat;
+      if(i!==last){highlight(i);last=i;}
+      run.frame=requestAnimationFrame(mark);
+    }
+    mark();
+  }
+  button.addEventListener("click",play);
+  get("sekiz-vurus").addEventListener("change", draw);
+  window.addEventListener("pagehide",()=>stop());
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden&&current)stop("Durduruldu."); });
+  draw();
+})();
+</script>
 <div class="ar-tabs" role="tablist" aria-label="Aruz ve hece ölçüsü bölümleri"><button type="button" class="app-btn-ghost" id="tab-weight" role="tab" aria-controls="panel-weight" aria-selected="true" tabindex="0">01 · Hece ağırlığı</button><button type="button" class="app-btn-ghost" id="tab-aruz" role="tab" aria-controls="panel-aruz" aria-selected="false" tabindex="-1">02 · Aruz taktîi</button><button type="button" class="app-btn-ghost" id="tab-hece" role="tab" aria-controls="panel-hece" aria-selected="false" tabindex="-1">03 · Hece ve durak</button><button type="button" class="app-btn-ghost" id="tab-compare" role="tab" aria-controls="panel-compare" aria-selected="false" tabindex="-1">04 · İki ölçü yan yana</button></div>
 
 <section id="panel-weight" role="tabpanel" aria-labelledby="tab-weight"><div class="ar-grid"><div>
@@ -78,7 +200,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="ar-note ar-muted" style="margin-top:14px">Tablo bir hakem değildir: örnekler az ve seçilmiştir. Gösterdiği şudur: bu beyitlerde ödünlerin çoğu imâledir; imâlelerin çoğu Türkçe sözcük ve eklerde (be-ni, usandır-dı, gö-nül), kalanı Farsça tamlama ve bağlaç ünlülerinde (dil-i, sıdk u) çıkar; zihaf seyrektir. Halk şiirinin dizeleri çoğu kez hiçbir kalıba oturmaz, kimisi de rastlantıyla oturur. Hangi ölçünün Türkçeye “daha uygun” olduğu, ölçünün ne için kullanıldığına (okunan, bestelenen, ezgiyle söylenen şiir) ve beğeniye de bağlıdır; bu sayfa bu tartışmayı karara bağlamaz.</p></section>
 
 <p class="hint"><a href="siir-cozumleme.html">Şiir Çözümleme</a> dersinde ses, ölçü ve dize sınırını aynı örnekte karşılaştır.</p>
-<details class="ar-sources"><summary>Model sınırları ve kaynaklar</summary><p>Motor çeviriyazılı metinle çalışır; uzun ünlüleri â, î, û işaretlerinden okur. Kaynak metinde eksik olan uzunluk işaretleri standart çeviriyazıya göre tamamlandı (ör. inkıyadımız → inkıyâdımız, selametten → selâmetten, şuhsun → şûhsun); özel ad kesmesi kaldırıldı (Sa‘dâbâd’a → sa'dâbâda). Nef’î’nin ikinci mısraında âyîne, şerhin dediği gibi ikinci hecesi uzatılmadan (âyine) çözümlenir; bu yüzden orada zihaf yoktur. Kalıp adları kaynakların verdiği vezinlerdir; Fuzûlî’nin “Ol ki her sa’at” beyti ile Hürriyet Kasidesi için açılmış bir kaynakta vezin bulunamadı, kalıp motorun bulduğudur ve öyle etiketlendi. Ödünlerin hangi hecede yapıldığı her örnekte motorun bulduğu okumadır; Nef’î beytinde “tî” zihafı ve “lâf” meddi yayımlanmış şerhle örtüşür. Motor kasr, teşdîd ve hece düşmesini bilmez; ödün puanları bu sayfanın seçimidir. Hece sayacı her ünlüyü bir hece sayar. Bütün şiirler kamu malıdır (şairleri 1956’dan önce öldü, metinler 1930’dan önce yazıldı); İstiklâl Marşı gibi bestelenmiş metinler kullanılmadı. Sayılar ondalık virgülle yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar.</p><ul>
+<details data-reading-sources class="ar-sources"><summary>Model sınırları ve kaynaklar</summary><p>Motor çeviriyazılı metinle çalışır; uzun ünlüleri â, î, û işaretlerinden okur. Kaynak metinde eksik olan uzunluk işaretleri standart çeviriyazıya göre tamamlandı (ör. inkıyadımız → inkıyâdımız, selametten → selâmetten, şuhsun → şûhsun); özel ad kesmesi kaldırıldı (Sa‘dâbâd’a → sa'dâbâda). Nef’î’nin ikinci mısraında âyîne, şerhin dediği gibi ikinci hecesi uzatılmadan (âyine) çözümlenir; bu yüzden orada zihaf yoktur. Kalıp adları kaynakların verdiği vezinlerdir; Fuzûlî’nin “Ol ki her sa’at” beyti ile Hürriyet Kasidesi için açılmış bir kaynakta vezin bulunamadı, kalıp motorun bulduğudur ve öyle etiketlendi. Ödünlerin hangi hecede yapıldığı her örnekte motorun bulduğu okumadır; Nef’î beytinde “tî” zihafı ve “lâf” meddi yayımlanmış şerhle örtüşür. Motor kasr, teşdîd ve hece düşmesini bilmez; ödün puanları bu sayfanın seçimidir. Hece sayacı her ünlüyü bir hece sayar. Bütün şiirler kamu malıdır (şairleri 1956’dan önce öldü, metinler 1930’dan önce yazıldı); İstiklâl Marşı gibi bestelenmiş metinler kullanılmadı. Sayılar ondalık virgülle yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar.</p><ul>
 <li><a href="https://islamansiklopedisi.org.tr/aruz">Nihad M. Çetin · “Arûz” (Türk edebiyatı), TDV İslâm Ansiklopedisi, c. 3, 1991</a> — Türk şiirinde aruzun girişi, Türkçe ile aruz tartışması, Türkçede sık kullanılan vezinler.</li>
 <li><a href="https://islamansiklopedisi.org.tr/hece-vezni">Nurettin Albayrak · “Hece Vezni”, TDV İslâm Ansiklopedisi, c. 17, 1998</a> — durak kuralı, 7, 8, 11, 14’lü kalıplar, Yunus Emre, 1897 “Cenge Giderken”, Beş Hececiler.</li>
 <li><a href="https://tr.wikipedia.org/wiki/Aruz_ölçüsü">Vikipedi · Aruz ölçüsü</a> — açık/kapalı hece, uzun ünlü, vasl, imâle, med, zihaf, “devrân” notu, kalıplar ve Bâkî’nin “Meddâh olalı” taktîi.</li>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Edebiyat Eleştirisi II · Okur ve Toplum</title>
-  <meta name="description" content="“Eski saatin altına her sabah bir tas su bırakılırdı.” İki okur bu anı nasıl canlandırıyor? Cümlenin söylemediği ayrıntıyı bul.">
+  <meta name="description" content="Saati asan kurumun adını biliyoruz. Tası bırakan kişiyi tanıyor muyuz? İki cümleyi yeniden yaz, kendi eklediğin ayrıntıyla öykünün verdiği ipucunu ayır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,8 +17,32 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Edebiyat Eleştirisi II · Okur ve Toplum</h1>
-      <p>“Eski saatin altına her sabah bir tas su bırakılırdı.” İki okur bu anı nasıl canlandırıyor? Cümlenin söylemediği ayrıntıyı bul.</p>
+      <p>Saati asan kurumun adını biliyoruz. Tası bırakan kişiyi tanıyor muyuz? İki cümleyi yeniden yaz, kendi eklediğin ayrıntıyla öykünün verdiği ipucunu ayır.</p>
     </header>
+    <section class="field-study" id="meydan-kunyesi" data-after-concepts aria-labelledby="kunye-baslik">
+      <h3 id="kunye-baslik">İki iş, iki cümle</h3>
+      <p>Öykünün ilk iki cümlesini yeniden yaz. Suyu getiren kişiye bir ad ver. Sonra saati kimin astığını gizle. Hangi ayrıntıyı sen ekledin, hangisini metin vermişti?</p>
+      <figure class="reading-sample">
+        <blockquote class="reading-passage"><span id="saat-isi"><mark>Belediye</mark> meydana bir saat astı.</span> <span id="su-isi">Eski saatin altına her sabah bir tas su bırakılırdı.</span></blockquote>
+      </figure>
+      <svg viewBox="0 0 340 136" aria-hidden="true">
+        <path d="M170 14V122" stroke="#4f677b" stroke-dasharray="4 5" stroke-width="2"/>
+        <text x="85" y="28">Saati asan</text><text x="255" y="28">Suyu bırakan</text>
+        <g transform="translate(85 66)" fill="#8de4d9">
+          <circle r="20" fill="none" stroke="#8de4d9" stroke-width="4"/>
+          <path d="M0-13V0L10 6" fill="none" stroke="#8de4d9" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(255 64)">
+          <path d="M-27 0a27 22 0 0 0 54 0" fill="#e29977"/>
+          <ellipse rx="27" ry="7" fill="#90dcf2" stroke="#ffe7bb" stroke-width="2"/>
+        </g>
+        <text x="85" y="116" fill="#8de4d9" id="saat-adi">Belediye</text>
+        <text x="255" y="116" fill="#ffcf81" id="su-adi">?</text>
+      </svg>
+      <label><input id="suyu-adlandir" type="checkbox"> Suyu bırakanın adı Ayşe olsun</label>
+      <label><input id="saati-gizle" type="checkbox"> Saati asan kurumun adını kaldır</label>
+      <output id="kunye-yorum" for="suyu-adlandir saati-gizle" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -27,7 +51,7 @@
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Okuma atölyesi</h2>
-      <p>Bir yöntem seç. Vurgulu ayrıntıyla yöntem arasında kurulan bağı yaz ve yorumun hangi ek kanıta ihtiyaç duyacağını tartış.</p>
+      <p>Şimdi adları ilk hâline döndürdük. Yedi okuma arasından önce birini seç. İşaretli söz yorumunu nereye kadar destekliyor? İkinci bir okumaya geçince aradığın ipucu değişiyor mu?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -46,7 +70,7 @@
         </form>
         <div class="lesson-output">
           <figure class="reading-sample">
-            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Belediye meydanına bir saat astı. Eski saatin altına her sabah <mark>bir tas su bırakılırdı</mark>. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.</blockquote>
+            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Belediye meydana bir saat astı. Eski saatin altına her sabah <mark>bir tas su bırakılırdı</mark>. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.</blockquote>
 
             <figcaption>Bu ders için yazılmış özgün uygulama metni</figcaption>
           </figure>
@@ -69,18 +93,20 @@
       <p>Yapısöküm, metindeki bir ayrımın nasıl kurulduğunu, bir yanında öncelik iddiası varsa bunun nerede kendi koşullarına dayandığını araştırır. Psikanalitik okumada tekrar ve dolaylı anlatım bir yorum açabilir. Hangi yorumun hangi ayrıntıya dayandığını ve nerede ek kanıt gerektiğini açık bırak.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Tasın neden bırakıldığını metin açıklamıyorsa hangi kavram doğrudan sorulur?</summary><p>Okur bu eksik ilişkiyi metinden hareketle kurmayı dener.</p></details>
-      <details class="lesson-question"><summary>Gerçek bir alımlama tarihini sınamak için hangisi gerekir?</summary><p>Jauss’un tarihsel ufku için gerçek okur ve yayın izleri gerekir.</p></details>
-      <details class="lesson-question"><summary>Sömürgecilik yorumuna hangi adım kanıt ekler?</summary><p>Tarihsel bağlam, sahnenin sömürgesel temsil düzeniyle bağını sınar.</p></details>
+      <details class="lesson-question"><summary>Tası kimin bıraktığını hayal ederken hangi boşluğu dolduruyorsun?</summary><p>“Bırakılırdı” fiili işi yapanı açıkta bırakır. Iser’in boşluk kavramıyla, bu işi meydandaki birine nasıl bağladığını sorabilirsin.</p></details>
+      <details class="lesson-question"><summary>Bir okur mektubu bütün dönemin tepkisini verir mi?</summary><p>Bir kişinin tepkisini öğrenirsin. Jauss’un beklenti ufkunu araştırırken bu mektubu başka mektuplar, eleştiriler ve dönemin yayınlarıyla karşılaştır.</p></details>
+      <details class="lesson-question"><summary>Hoparlörün varlığı sömürgecilik yorumunu doğrular mı?</summary><p>Hoparlör bir kuruma söz verebilir. Böyle bir yorum için o kurumun tarihini, kimin adına konuştuğunu ve temsil ettiği toplulukla ilişkisini araştır.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="edebiyat-elestirisi-bicim-ve-gosterge.html">Aynı sahnede sözcük ve karşıtlık düzenini önce metin içinden incele.</a></li>
         <li><a href="karakter-ve-karakter-psikolojisi.html">Kurmaca kişileri metindeki davranış ve seslerden yorumla.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.lib.uci.edu/sites/all/docs/wellek/iser/A14_articles.html">UC Irvine, Wolfgang Iser bibliyografyası</a> · Okuma ve alımlama üzerine birincil çalışmaların künyeleri.</li>
@@ -95,44 +121,44 @@
   <script type="application/json" id="reading-options">
     {
       "iser": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah ⟦bir tas su bırakılırdı⟧. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah ⟦bir tas su bırakılırdı⟧. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.",
         "Iser’in boşluk kavramıyla okur, açıklanmayan eylemle açılış arasında geçici bir bağlantı kurabilir.",
         "Suyu kimin bıraktığı ve yeni saatin altında bırakılıp bırakılmayacağı açıklanmaz. Boşluğu tamamlamaya aday iki olasılık metinden türetilebilir.",
         "Her yorum eşit olmaz. Sonraki sahnelerde tası kimin aldığı gösterilirse okuma yeniden sınanır."
       ],
       "jauss": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. ⟦Açılış günü⟧ belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. ⟦Açılış günü⟧ belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.",
         "Jauss’un beklenti ufku, farklı okur topluluklarının bir açılış öyküsünden ne bekleyebileceğini tarihsel olarak sormamıza yardım eder.",
         "Bir belediye bülteni okuru duyuruyu başarı haberi gibi alabilir. Bir hiciv dergisinde benzer bir mutlak vaat ters anlamıyla okunabilir.",
         "Alımlama tarihi için gerçek yayımlanma yeri, eleştiriler ve okur kayıtları gerekir. Bu iki okur varsayımsaldır."
       ],
       "psikanalitik": [
-        "Belediye meydanına bir saat astı. Eski saatin altına ⟦her sabah⟧ bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. Eski saatin altına ⟦her sabah⟧ bir tas su bırakılırdı. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.",
         "Tekrar ve söylenmeyen gerekçe, metnin arzu, kayıp veya kaygıyı nasıl örgütlediğini sormaya açılır.",
         "Gündelik ritüel ile yeni saatin getirdiği vaat karşı karşıya gelir. Tekrarın kimin anlatısına ait olduğunu metnin başka bölümlerinden kontrol et.",
         "Kurmaca bir ritüel gerçek bir kişinin ruhsal durumuna kanıt oluşturmaz. Yorumu simgeler ve anlatı örgüsü sınırlar."
       ],
       "marksist": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: ⟦Artık kimse geç kalmayacak⟧.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlöründen “⟦Artık kimse geç kalmayacak⟧” sözü duyuldu.",
         "Sahne, zaman disiplinini ve gündelik işin hangi kurumlar eliyle düzenlendiğini araştırmaya izin verir.",
-        "Saat, açılış ve hoparlör aynı kuruma aittir. Geç kalmanın kimin için ücret veya otorite kaybı yaratacağını metin açık bırakır.",
+        "Belediye saati asıyor ve anonsu kendi hoparlöründen yayıyor. Geç kalmanın kimin için ücret veya otorite kaybı yaratacağını metin açık bırakır.",
         "Sınıf ve emek yorumu için ücret ilişkileri, mülkiyet ve iş koşulları hakkında daha çok kanıt gerekir."
       ],
       "feminist": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah ⟦bir tas su bırakılırdı⟧. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah ⟦bir tas su bırakılırdı⟧. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.",
         "Resmî duyuruyu kimin yaptığı ve isimsiz bakım işini kimin üstlendiği sorulabilir. Böylece metinde ses verilme biçimi incelenir.",
         "Edilgen cümle tası bırakana ad vermez. Hoparlördeki otoriteye ise belediyenin adı iliştirilir. Bu karşıtlık metinde doğrulanabilir.",
         "Suyu bırakanın cinsiyetini cümleden çıkaramayız. Cinsiyetlendirilmiş emek yorumu başka sahnelerle ya da yayımlanma bağlamıyla desteklenmelidir."
       ],
       "said": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü ⟦belediye hoparlörü⟧ duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü ⟦belediye hoparlöründen⟧ “Artık kimse geç kalmayacak” sözü duyuldu.",
         "Said’in temsil ve bilgi ilişkisi üzerine çalışmalarıyla, bir yönetim dilinin kimi alışkanlıkları geri kalmış veya görünmez kılıp kılmadığı sorulur.",
         "Hoparlör tek bir kamusal sesi temsil eder. ‘Artık’ sözcüğü eski zamanı sorun ilan eden bir anlatı kurmaya elverişlidir.",
         "Bu sahne tek başına sömürgecilik tarihini kanıtlamaz. Coğrafi ilişkiler, kurumlar ve kimin adına konuşulduğu gösterilmeli."
       ],
       "yapisokum": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: ⟦Artık kimse geç kalmayacak⟧.",
-        "Metnin düzen ile düzensizlik ayrımı, düzen ilanının daha önceki düzenli ritüeli silmesine bağlı görünür. Bu bağımlılık karşıtlığı istikrarsızlaştırır.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlöründen “⟦Artık kimse geç kalmayacak⟧” sözü duyuldu.",
+        "Meydana düzenin ilk kez saatle geldiğini düşün. Eski saatin altında her sabah yinelenen iş, bu yargıyı zorlamıyor mu?",
         "‘Her sabah’ ile ‘kimse geç kalmayacak’ ifadelerini karşılaştır. Yeni düzen söylemi, eski sahnenin kendi tekrarını görmezden gelir.",
         "Bir ikili karşıtlığı tersine çevirmek okumayı tamamlamaz. Karşıtlığın her yanının ötekine nerede gereksinim duyduğunu göster."
       ]
@@ -140,5 +166,25 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      function credit() {
+        const named = byId("suyu-adlandir").checked;
+        const hidden = byId("saati-gizle").checked;
+        byId("saat-isi").innerHTML = hidden ? "Meydana bir saat asıldı." : "<mark>Belediye</mark> meydana bir saat astı.";
+        byId("su-isi").innerHTML = named ? "<mark>Ayşe</mark> eski saatin altına her sabah bir tas su bırakırdı." : "Eski saatin altına her sabah bir tas su bırakılırdı.";
+        byId("saat-adi").textContent = hidden ? "?" : "Belediye";
+        byId("su-adi").textContent = named ? "Ayşe" : "?";
+        byId("kunye-yorum").textContent = named && hidden
+          ? "Şimdi Ayşe’yi tanıyorsun, belediyenin adı ise bu iki cümleden silindi. İlk metinde açıkça belirtilen tek taraf saati asan kurumdu. Cümleleri değiştirince kimin emeği öne çıktı?"
+          : named ? "Ayşe adını sen ekledin. İki işi de kimin yaptığını belirttin. Peki Ayşe’nin suyu neden taşıdığını bu yeni cümleden çıkarabilir misin?"
+          : hidden ? "“Asıldı” ve “bırakılırdı” iki işi de yapanları belirtmeden anlatıyor. Adlarını silmek, yaptıkları işin izini de sildi mi?"
+          : "İlk cümlede saati asan kurumun adı var. İkincide işi yapanı göremiyoruz. “Bırakılırdı” sözü hangi bilgiyi yine de koruyor?";
+      }
+      byId("meydan-kunyesi").addEventListener("change", credit);
+      credit();
+    })();
+  </script>
 </body>
 </html>

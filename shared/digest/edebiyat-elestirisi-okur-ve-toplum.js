@@ -5,39 +5,47 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "“Eski saatin altına her sabah bir tas su bırakılırdı.” İki okur bu anı nasıl canlandırıyor? Cümlenin söylemediği ayrıntıyı bul.",
+  "tagline": "Saati asan kurumun adını biliyoruz. Tası bırakan kişiyi tanıyor muyuz? İki cümleyi yeniden yaz, kendi eklediğin ayrıntıyla öykünün verdiği ipucunu ayır.",
   "hook": "“Eski saatin altına her sabah bir tas su bırakılırdı.” Bu cümleyi okurken tası bırakan birini gördün mü? Gördüysen o kişiyi tarif et. Sonra cümleye dönüp tarifindeki hangi ayrıntıları kendin eklediğini bul.",
   "predict": "Son karede tasın hangi yönden geldiğini anlayabilecek misin? Öyküde elin sahibini tanımana yardım eden hangi sözcükler var?",
   "transfer": {
-    "prompt": "Bir romanda fabrika sahibinin mektuplarını okuyoruz. İşçinin yazdığı yanıtları ise yalnızca sahibin özetlerinden öğreniyoruz. Okurun doldurduğu boşlukla söz hakkı arasındaki ilişkiyi nasıl kurarsın?",
-    "answer": "Okur, eksik mektuplardaki itirazları eldeki ipuçlarından kurar. Hangi sözlerin bize ulaşacağını işverenin seçmesi bu çabayı sınırlar. İşçinin suskun göründüğü bir yerde, özetin neyi dışarıda bırakmış olabileceğini de sormalıyız."
+    "prompt": "Okul gazetesinde “Bilim şenliğini müdür açtı. Masalar gün doğmadan kuruldu.” yazıyor. Bir okur “Masaları öğrenciler kurmuş” diyor. Bu yorumu sınamak için nereye bakarsın? Haberin kime yer verdiğini nasıl gösterirsin?",
+    "answer": "Haberde müdürün görevi açıkça belirtiliyor. “Kuruldu” fiilinde ise masaları kimin kurduğu söylenmiyor. Öğrencileri bu işe okur yerleştirdi. Kurulumu gösteren bir fotoğrafı veya o sabah orada bulunan birinin sözlerini ararım. Haberde emeğin kime ait olduğunun belirtilmediğini bu ek bilgi olmadan da gösterebilirim."
   },
-  "bigIdea": "Okur, öykünün açık bıraktığı yerleri kendi deneyimleriyle doldurur. Yorumunu sınamak için hangi ayrıntıyı metinden aldığını, hangisini kendin eklediğini göster. Sonra bir adım daha at. Anlatı kime söz veriyor, kimin yaptığı işi sessizce geçiyor?",
+  "bigIdea": "Her okur öykünün açık bıraktığı bazı bağlantıları kurar. “Suyu fırıncı bıraktı” dediğinde bir kişiyi sen seçtin. “Öykü saati asan kurumu anıyor, suyu getirenin adını vermiyor” dediğinde ise metnin <strong>kimi görünür kıldığını</strong> inceliyorsun. İkincisini cümlelere dönüp sınayabilirsin.",
   "story": [
-    "Bir okur sabah erkenden dükkânını açan birini hayal ediyor. Başka biri meydandan okula giden bir çocuğu düşünüyor. İkisi de her sabah tasta su bulunmasını açıklayabilir. Peki bu kişilerden hangisinin meydanda olduğunu biliyoruz? Iser’in boşluk kavramı, okurun cümlede verilmeyen bir bağlantıyı nasıl kurduğuna dikkat çeker.",
-    "Öykünün devamında belediye bir saat asıyor. Hoparlörden “Artık kimse geç kalmayacak” sözü duyuluyor. Bu sözü bir belediye bülteninde okuduğunda bir hizmet vaadi, bir hiciv dergisinde okuduğunda bir abartı olarak duyabilirsin. Jauss’un beklenti ufku kavramıyla bu olasılıkları tarihsel bir soruya dönüştür. O günün okurları ne tür duyurulara alışkındı?",
-    "İki eyleme birden bak. Saati asan kurumun adını biliyoruz. Her sabah su getiren kişinin adını bilmiyoruz. Bu ayrım, hangi emeğin görünür olduğu üzerine konuşmamıza imkân verir. Suyu taşıyanın kimliğini, ücret alıp almadığını ya da bu işi neden yaptığını öğrenmek içinse öyküde başka bir iz aramamız gerekir."
+    "Öyküyü iki arkadaşa okudun. Biri, her sabah fırının önünde su kabını dolduran komşusunu hatırladı. Öteki, okula giderken yolunu uzatan bir çocuğu hayal etti. Hikâyede bir fırın bile geçmediğini söyleyince ilk arkadaşın şaşırdı. Meydanı o kadar iyi görmüştü ki dükkânın kokusunu bile tarif edebiliyordu.",
+    "Bir de şu cümleyi okudun. “Belediye meydana bir saat astı.” İkisi de saati kimin astığını aynı sözle yanıtladı. Suyu getirene gelince yolları ayrıldı. Birinin kokusunu duyduğu ekmek, bir başkasının gözünde canlanan okul çantası hangi sözden doğmuştu?",
+    "Ertesi gün okurlardan biri öyküyü bir resimli kitap için çizdi. Fırını sayfanın tam ortasına yerleştirdi. Onun çizimini gören çocuk, suyu bir fırıncının bıraktığını söyledi. Çocuğun okumasını incelerken ona yalnızca cümleleri verdiğini varsayabilir misin?"
   ],
   "core": [
     {
-      "heading": "Iser · Okur tepkisi",
-      "body": "“Her sabah” sözünden ertesi günü de zihninde kurabilirsin. Oysa cümlede bir de “eski saatin altına” deniyor. Saat değişince alışkanlık sürer mi? Okurun tamamladığı bağlantıyı sınayacak iki ipucu aynı cümlede duruyor."
+      "heading": "Okurken eksik bağı nasıl kurdun?",
+      "body": "Wolfgang Iser’in <strong>boşluk</strong> kavramıyla önce iki cümle arasındaki geçişi düşün. Geçmişte aynı yere her sabah su bırakılıyordu. Şimdi başka bir saat asıldı. Okur, bir alışkanlığın yeni saatin altında sürüp sürmeyeceğini düşünerek iki anı birbirine bağlıyor.",
+      "more": "Her devam aynı ölçüde mümkün mü?",
+      "further": "“O sabah da su getirdi” cümlesiyle “O sabah tas boş kaldı” cümlesi farklı devamlar kurar. İkisi de geçmişteki alışkanlığa uyar. “Meydanda daha önce hiç su görülmemişti” dersen “her sabah” sözüyle arandaki çelişkiyi açıklaman gerekir."
     },
     {
-      "heading": "Jauss · Beklenti ufku",
-      "body": "Bir açılış haberinde saatin dakikliğine övgü bekleyen okurla bir mizah dergisinde eleştiri bekleyen okur aynı anonsu farklı duyabilir. Bu varsayımı dönemin okur mektuplarıyla karşılaştırırsan alımlama tarihini araştırmaya başlarsın."
+      "heading": "Bir vaat nasıl şakaya dönüşür?",
+      "body": "“Artık kimse geç kalmayacak.” Bir belediye bülteninde bu sözü hizmet duyurusu, bir mizah dergisinde abartılı bir güvence olarak okuyabilirsin. Hans Robert Jauss’un <strong>beklenti ufku</strong> kavramıyla bir dönem okurlarının hangi türleri ve söyleyişleri tanıdığını sorarsın.",
+      "more": "Geçmişteki bir okurun izini sür",
+      "further": "Bültenin aynı ay çıkan başka sayılarını, okur mektuplarını ve eleştirileri karşılaştır. Bir mektup sana o kişinin nasıl okuduğunu söyleyebilir. Aynı tarihte başka türlere alışmış okurlar da yaşamış olabilir."
     },
     {
-      "heading": "Psikanalitik okuma",
-      "body": "Tası her sabah aynı yere bırakmak, meydandaki değişime rağmen sürdürülen bir bağlılığı düşündürebilir. Bu okumayı güçlendirmek için anlatıda tekrarlanan başka nesneleri veya kaybolan bir şeyin ardından yinelenen hareketleri ara."
+      "heading": "Zaman kimin için para eder?",
+      "body": "Marksist bir okuma, meydandaki saatle çalışma düzeni arasındaki ilişkiyi araştırabilir. Geç kalan işçinin ücretinden kesinti yapılıyorsa anonsu başka türlü duyarsın. Bu olasılığı sınamak için ücretin nasıl belirlendiğini ve iş saatlerini kimin koyduğunu gösteren bir sahne ara.",
+      "more": "Tekrara başka bir soru sor",
+      "further": "Psikanalitik bir okumada, birinin aynı işi her sabah yapmasının öyküde hangi kayıp ya da özlemle buluştuğuna bakabilirsin. Bu yorum için tekrarın dışında bir iz daha gerekir. Tası bırakan kişinin bir mektubu, anlatıda sık sık görünen başka bir nesne işe yarayabilir."
     },
     {
-      "heading": "Marksist okuma",
-      "body": "“Geç kalmak” kimin için neye mal olur? Meydandaki saatin işe başlama düzeniyle bağını araştırmak için çalışma saatlerinden, ücretlerden ya da gecikme karşılığında kesilen paralardan söz eden bir bölüm ara."
+      "heading": "Adı geçenle sesi duyulan aynı kişi mi?",
+      "body": "Feminist eleştiri bakım işlerinin kimlere verildiğini ve bu kişilerin kendi sözlerini duyup duymadığımızı sorabilir. Öykü, su getirenin cinsiyetini söylemiyor. Aklına hemen belirli birinin gelmesi, senin iş bölümüyle ilgili beklentilerini de açığa çıkarabilir.",
+      "more": "Bir kurum kimin adına konuşuyor?",
+      "further": "Edward Said’in temsil üzerine çalışmalarından hareketle bir topluluğun kendi sözleriyle mi, onu yönetenlerin diliyle mi anlatıldığını araştırabilirsin. Sömürgecilikle ilgili bir yorum yapacaksan o yerdeki tarihsel güç ilişkilerini de göstermen gerekir."
     },
     {
-      "heading": "Feminist okuma",
-      "body": "Belediyenin duyurusunu doğrudan işitiyoruz. Su taşıyanın sesine ise hiç yer verilmemiş. Bakım işini kimin üstlendiğini ve bu işin nasıl anlatıldığını sorabilirsin. Kişinin cinsiyetini tasın varlığından çıkarabilir misin?"
+      "heading": "Düzen gerçekten bugün mü geldi?",
+      "body": "Yeni saatin bütün gecikmeleri bitireceğini söylemek, geçmişi düzensiz düşünmeye çağırabilir. Oysa su zaten <strong>her sabah</strong> geliyordu. Yapısökümle ilgilenen bir okur, yeni düzeni överken kurduğumuz eski ile yeni ayrımını hangi sözlerin içeriden zorladığını araştırabilir."
     }
   ],
   "lab": {
@@ -81,14 +89,14 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
     }
   ],
   "worked": {
-    "title": "Yeni saatin ilk sabahı",
-    "prompt": "Öyküyü “Ertesi sabah tas yine oradaydı” ve “Ertesi sabah saatin altı boştu” diye iki ayrı biçimde sürdür. Her devamı öykünün hangi sözüne dayandırırsın?",
+    "title": "Bir çizerin eklediği önlük",
+    "prompt": "Öyküyü resimleyen biri su tasının yanına önlüklü bir fırıncı çizdi. Bir okur “Fırıncı her sabah dükkânını açmadan önce su taşırdı” diye anlattı. Anlattıklarını hangi kaynaklara ayırabilirsin?",
     "steps": [
-      "“Her sabah” ifadesi tekrar beklentisi yaratıyor. İlk devam bu beklentiyi koruyor.",
-      "“Eski saatin altına” ifadesi alışkanlığı belli bir nesneye ve yere bağlıyor. Yeni saatle birlikte değişim de düşünülebilir.",
-      "Anlatıcı açılış gününden sonraki sabahı anlatmış mı? Öykünün bittiği yeri kontrol et."
+      "“Her sabah” ifadesinin altını çiz. Düzenli olarak su bırakıldığını öykünün bu sözlerinden biliyorsun.",
+      "Resmi incele. Önlüklü fırıncı orada, cümlede ise suyu getiren kişiden söz edilmiyor. Üstelik birinin tasın yanında durması suyu onun getirdiğini göstermeye yetmeyebilir.",
+      "“Dükkânını açmadan önce” ayrıntısını ara. Dükkânın ne zaman açıldığı çizimde de cümlede de belirtilmemiş. Bunu okur ekledi."
     ],
-    "result": "İki devam da bir metin ayrıntısına dayanıyor. İlkinde sürekliliği, ikincisinde eski saatle birlikte bir alışkanlığın da kaybolabileceğini vurguladım. Hangisinin gerçekleştiği açık kalıyor."
+    "result": "Öykü tekrarı, resim fırıncıyı verdi. Okur ikisini bir çalışma sırası içinde birleştirdi. Bu varsayımı sınamak için fırıncının bir sonraki çizimde ne yaptığını veya kendi sözlerini görmek isterdim."
   },
   "misconceptions": [
     {
@@ -123,7 +131,7 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
     }
   ],
   "bridge": {
-    "body": "Biçim ve gösterge dersine dönüp “eski” ile “yeni” sözcüklerini işaretle. Sonra bu ayrımı meydandaki iki işe taşı. Yeni saatin açılışı duyurulurken suyun getirilmesi nasıl anlatılıyor? İki eylemin hangisinde işi yapanın adını okuyabiliyorsun?",
+    "body": "Biçim ve gösterge dersinde “eski” sözcüğünü bul. Metinde “yeni” sözü geçmeden ilk saati neden yeni diye okuduğunu düşün. Sonra bu ayrımı meydandaki iki işe taşı. Yeni saatin açılışı duyurulurken suyun getirilmesi nasıl anlatılıyor? İki eylemin hangisinde işi yapanın adını okuyabiliyorsun?",
     "topics": [
       "Göstergebilim",
       "Sosyal kuram",
@@ -132,34 +140,34 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
   },
   "quiz": [
     {
-      "question": "“Tası bir fırıncı getirdi” yorumunda okur hangi ayrıntıyı ekliyor?",
+      "question": "Bir okur, meydana suyu getiren kişinin annesine benzediğini söyledi. Hangi iddiayı doğrudan destekleyebilirsin?",
       "options": [
-        "Eylemi yapanın mesleğini",
-        "Suyun bir tas içinde olduğunu",
-        "Eylemin sabah yapıldığını"
-      ],
-      "answer": 0,
-      "explanation": "Metinde tas ve sabah geçiyor. Suyu getiren kişinin mesleği belirtilmiyor."
-    },
-    {
-      "question": "Öykünün ilk yayımlandığı yıl nasıl okunduğunu araştırırken hangi belgeye öncelik verirsin?",
-      "options": [
-        "Bugün yazılmış bir devam öyküsüne",
-        "O yıl yayımlanan okur mektuplarına",
-        "Saatin ölçülerini veren bir çizime"
-      ],
-      "answer": 1,
-      "explanation": "Tarihli okur mektupları o dönemdeki bazı okurların tepkilerine doğrudan erişim sağlar."
-    },
-    {
-      "question": "Hangi karşılaştırma metinde bir işe diğerinden daha fazla görünürlük verildiği yorumunu destekler?",
-      "options": [
-        "Tas yuvarlaktır, saat de yuvarlaktır.",
-        "İki eylem de aynı meydanda geçer.",
-        "Saati asan kurumun adı verilir, su taşıyan kişinin adı verilmez."
+        "Öyküdeki kişi anlatıcının annesidir.",
+        "Yazar kendi ailesinden birini anlatmıştır.",
+        "Okur cümleyi tanıdığı biriyle ilişkilendirmiştir."
       ],
       "answer": 2,
-      "explanation": "İşi yapanın cümlede nasıl anıldığı, yorumun doğrudan sözcüklerle sınanmasını sağlar."
+      "explanation": "Okurun kendi sözleriyle bir bağlantı kurduğunu biliyoruz. Anlatıcının ailesi ve yazarın hayatı hakkında bilgi almadık."
+    },
+    {
+      "question": "1980’de çıkan kurgusal bir hikâyenin o yıllarda nasıl okunduğunu merak ediyorsun. İlk olarak hangi kaynağa başvurursun?",
+      "options": [
+        "1980’de hikâyeyi tartışan bir dergiye ve okur mektuplarına",
+        "Bugünkü baskının kapak rengine",
+        "Hikâyedeki fiillerin sayısına"
+      ],
+      "answer": 0,
+      "explanation": "Dönemin yayınları ve tepkileri, okurların o tarihteki beklentilerini araştırmana yardım eder. Farklı okur çevrelerinden gelen yanıtları da karşılaştırabilirsin."
+    },
+    {
+      "question": "“Her sabah merdivenler silinirdi.” Bu cümleye hangi ekleme işi yapan kişiye doğrudan söz verir?",
+      "options": [
+        "“Yönetici merdivenleri her gün denetlerdi.”",
+        "“Merdivenleri ben siliyorum, diyor kapıcı, ama kova hep başkasında.”",
+        "“Yönetimin duyurusunda temizliğin saati yazılıydı.”"
+      ],
+      "answer": 1,
+      "explanation": "Kapıcı kendi işini ve yaşadığı güçlüğü kendisi anlatıyor. Ötekilerde işin nasıl denetlendiğini veya duyurulduğunu öğreniyoruz."
     }
   ],
   "reasoning": [
@@ -209,5 +217,24 @@ window.ACELYA_DIGEST["edebiyat-elestirisi-okur-ve-toplum"] = {
       "note": "Tarihsel beklenti ufku ve alımlama kuramı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Meydana saati belediye astı. Peki suyu kim bıraktı?",
+    "intro": "“Eski saatin altına her sabah bir tas su bırakılırdı.” Okurken gözünde bir el canlandıysa o eli tarif et. Az sonra başka bir okurun aynı cümleden ne kadar farklı bir sahne kurabildiğini göreceksin.",
+    "lens": "Tası getiren elin hangi yönden uzandığına bak. El çekilince iki görüntüyü karşılaştır. Hangi bilgi cümlede, hangisi yalnızca çizimde var?",
+    "practice": "Meydandaki işleri kimin yaptığını değiştir",
+    "takeaway": "Önce öyküdeki bir sözü göster. Sonra ona ne eklediğini belirt. Suyu taşıyanın adının geçmediğini cümlede gösterebilirsin. Bu işin kime, neden ve hangi koşullarda düştüğünü açıklamak için başka bir iz aramalısın."
+  },
+  "moments": {
+    "Soldan gelen el": {
+      "at": 570,
+      "question": "Tas saatin altına inerken elin soldan geldiğini gördün. Bu yönü öykünün hangi sözcüğünden çıkardın?",
+      "description": "El soldan uzanıyor. “Bırakılırdı” sözcüğünün altı çizili. Fiilde yön bilgisi yok. Çizimdeki okur bu ayrıntıyı kendisi tamamladı."
+    },
+    "Sağdan gelen el": {
+      "at": 570,
+      "question": "Sağdan uzanan eli gördün. Son karede el çekilince bu okurun seçimini hangi izden tanıyabilirsin?",
+      "description": "Sağdaki el tası saatin önüne indiriyor. Diğer okur aynı noktaya soldan ulaştı. Yön farkı harekette görülüyor, cümlede böyle bir ayrım yapılmıyor."
+    }
+  }
 };

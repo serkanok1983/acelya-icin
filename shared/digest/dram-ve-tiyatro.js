@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir mührü kır, bir anahtarı oyuncunun elinde tut. Aynı sözleri iki kez sahneleyip seyircinin neyi ne zaman öğrendiğini karşılaştır.",
+  "tagline": "Bir anahtar düşüyor. Seyirci sırrı daha önce mi öğrendi? Repliği koru, ışığı ve oyuncunun bakışını değiştir. Aynı sahnede iki ayrı anlamı dene.",
   "hook": "Oyuncu “Kapıyı kapatan benmişim” diyor. Sonra elinden bir anahtar düşüyor. Sahneyi bir saniye erken bitirsen seyirci hangi bilgiyi yine edinir, hangi duyguyu yorumlamakta zorlanır?",
-  "predict": "Giden kişinin geçmişte yaptığını anladığı anı hangi sözle, hangi hareketle açıklayabileceksin?",
+  "predict": "Son sözün ardından oyuncunun elinde ne göreceksin? Kapıyı kimin kapattığını hangi anda öğrenmiş olacaksın?",
   "transfer": {
-    "prompt": "Oyuncu “Geç kalmadın” derken duvardaki saati seyirciye çeviriyor. Aynı cümleyi saatin üstünü örterek söylese sahnedeki ilişki nasıl değişebilir?",
-    "answer": "Saati göstermek seyirciyi gecikmeye tanık eder ve söze sitem katabilir. Saati örtmekse karşısındakini mahcup olmaktan koruma çabası gibi okunabilir. Bu iki yorumu sınamak için diğer oyuncunun bakışını ve yanıt vermeden önceki duraksamasını izle."
+    "prompt": "Bir çocuk “Kimse gelmedi” diyerek sofradaki ikinci tabağı kaldırıyor. Kapı önündeki bir çift ıslak ayakkabıyı seyirciye önce ya da sonra göstersen bu söz iki provada nasıl duyulur?",
+    "answer": "Ayakkabıları baştan görürsem çocuk konuşurken bir ziyaretçi ihtimalini düşünüyorum. Sonradan görürsem ilk yorumuma geri dönüyorum. Çocuğun ayakkabılardan haberi olduğunu göstermek için tabağı kaldırmadan önce bakışını kapıya çevirebilirim. Ayakkabıların kime ait olduğu hâlâ açık."
   },
-  "bigIdea": "Sahnede bir olayı öğrenmekle o olayın kişideki etkisini görmek farklı anlara denk gelebilir. Repliği, hareketi ve sesi sırayla değiştirerek yorumunun neye dayandığını bulabilirsin.",
+  "bigIdea": "<strong>Dram metni</strong> bir eylemi sözler ve sahne yönergeleriyle kurar. <strong>Sahneleme</strong> bu eyleme bir süre, bir ses, bir bakış verir. “Kapıyı kapatan benmişim” sözünü duyduğunda kişinin ne öğrendiğini biliyorsun. Anahtar düştüğünde ise o bilginin onda nasıl bir iz bıraktığını yorumluyorsun.",
   "story": [
     "Prova salonunda ışıkları kapat. Önce yalnız sesleri dinlediğini düşün. Bekçi “Bu mühür senindi” diyor. Karşısındaki “Kapıyı kapatan benmişim” diye yanıtlıyor. Şimdi görüntüyü geri getir. İki kişi arasındaki bilgi alışverişine ne ekleniyor?",
     "İlk provada anahtar yere çarpıyor. İkinci provada oyuncu onu elinde tutuyor. İlkine şaşkınlık, ikincisine soğukkanlılık demek kolay. Ya ilk oyuncunun eli zaten titriyorsa? Ya ikinci oyuncu elindekini sıkıca kavrayarak korkusunu gizliyorsa?",
@@ -20,24 +20,28 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   ],
   "core": [
     {
-      "heading": "Tanıma anını bulmak",
-      "body": "Aristoteles’in tanıma kavramı, kişinin bilmediği bir şeyi öğrenmesiyle ilgilidir. Örnekte mühür bir eşyayı geçmişe bağlar. Kişinin kapıyı kimin kapattığını anladığını kendi sözünden öğrenirsin. Bu bilgiden sonra kapıyı açma kararının hangi yeni anlamı taşıyacağını sor."
+      "heading": "Oyuncu bu sözü söylerken ne yapıyor?",
+      "body": "Bekçi “Bu mühür senindi” diyor. Bu bir <strong>replik</strong>. Sesi alçalıp eli mühre uzandığında karşısındakine geçmişi hatırlatmaya çalışıyor olabilir. Aynı cümleyi bu kez kalabalığa dönüp yüksek sesle söyle. Şimdi bir suçlama gibi duyuluyor mu?",
+      "more": "Sahne yönergesi neyi belirler?",
+      "further": "“Mühür kırılır” bir <strong>sahne yönergesidir</strong>. Yazı, provada yapılacak bir işi tarif ediyor. Mührün kırılışını seyirciye gösterebilir ya da bir masanın arkasında yalnızca işittirebilirsin. İşaretin kime ait olduğunu seyircinin öğrenmesi bu seçime bağlı olabilir."
     },
     {
-      "heading": "Seyircinin bildiği",
-      "body": "Sahnede bekçi varken susan birinin o çıktıktan sonra seyirciye döndüğünü düşün. Soruyu bekçi duymayacak. Seyirci ile sahnedeki öteki kişi arasında bir bilgi farkı doğar. Tek başına konuşmayı yorumlarken sesin kime ulaştığını da hesaba kat."
+      "heading": "Bilgi ne zaman değişiyor?",
+      "body": "Kırık mühür bir iz bırakıyor. Bekçinin sözü onu bir kişiye bağlıyor. Son sözü “benmişim” diye bitiren kişi geçmişteki payını şimdi kavrıyor. Aristoteles’in <strong>tanıma</strong> kavramıyla bu anı incelerken yeni bilginin hangi ilişkiyi ya da kararı değiştirebileceğini sor.",
+      "more": "Her şaşkınlık bir tanıma mı?",
+      "further": "Kapı beklenmedik bir anda çarptığında oyuncu irkilebilir. Çarpan kapının ardında yıllardır beklediği kişiyi tanıdığında ise kiminle karşı karşıya olduğunu öğrenir. Sonraki eylemi açıklamak için bu bilgi değişimini izle."
     },
     {
-      "heading": "Bir nesne ne zaman çatışma yaratır?",
-      "body": "Masaya bir borç senedi koy. İmza tartışmalıysa kapıyı çekip gitmek, birinin üstüne kalabilecek borçla ilişki kazanır. İmzanın kime ait olduğunu seyirciye önce ya da sonra göstermeyi dene. Aynı çıkış hareketi nasıl değişti?"
+      "heading": "Seyirci bir adım öndeyse",
+      "body": "Bir yolcu cebini ararken cüzdanını koltuğun altında görüyorsun. “Evde unutmuşum” dediğinde sen onun yanıldığını biliyorsun. Bu bilgi farkından <strong>dramatik ironi</strong> doğabilir. Koltuğu karanlıkta bırakırsan sen de yolcuyla birlikte ararsın."
     },
     {
-      "heading": "Alt metni dinlemek",
-      "body": "“Çay soğudu” diyen kişiye yanıt gelmez. Uzakta bir testere çalışır. İkinci kişi fincanı kaldırmaz. Gündelik konuşmanın altındaki kaygıyı böyle bir susuşa dayandırabilirsin. Sesin neyi kestiğini bilmeden kaygının nedenini kesinleştirme."
+      "heading": "Sözün altında ne duyuluyor?",
+      "body": "“Çay soğudu” diyen kişiye yanıt gelmiyor. Uzakta bir testere çalışıyor. Öteki kişi fincana dokunmuyor. Sözün altında sezdiğin söylenmemiş kaygıya <strong>alt metin</strong> diyebilirsin. Şimdi sesi kes ve oyuncuya fincanı uzattır. Aynı söz bir davet gibi geliyor mu?"
     },
     {
-      "heading": "Bekleyişi kim düzenliyor?",
-      "body": "Levha mahalledeki insanların üç yıldır beklediğini söylerse tek kapıdaki soruna kamusal bir geçmiş eklenir. Absürt tiyatro örneğinde aynı soru ve sessizlik yinelenir. Birinde bekleyişin sorumlusunu, diğerinde neden hiçbir şeyin ilerlemediğini sorabilirsin."
+      "heading": "Bir levha, bir oda, üç yıl",
+      "body": "Sahnede bir dakikadır bekleyen insanlar var. Oyuncu “Mahalle üç yıldır burada” yazan bir levha asıyor. Bir anda beklemenin geçmişiyle ilgileniyorsun. Tiyatro bu yolla seyirciyi bir kişinin duygusundan bir mahallenin koşullarına götürebilir."
     }
   ],
   "lab": {
@@ -81,14 +85,14 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
     }
   ],
   "worked": {
-    "title": "İki provada bir tren",
-    "prompt": "Deniz “Daha vaktimiz var” diyor. Hızlanıp uzaklaşan tren sesini nereye koyarsan seyirci bu söze ilk anda kuşkuyla bakabilir?",
+    "title": "Mektubu seyirciye ne zaman gösterirsin?",
+    "prompt": "Bir oyuncu arkadaşına “Daha cevap gelmedi” diyor. Seyirci, oyuncunun masasında onun adına bırakılmış bir mektup olduğunu bilsin. Bu sözün ilk anda yanlış anlaşılabilmesi için sahneyi nasıl kurarsın?",
     "steps": [
-      "Önce treni duyur. Seyirci uzaklaşan sesi işittikten sonra Deniz’in güven veren sözünü duysun.",
-      "Sırayı değiştir. Önce replikle bir beklenti kur, sonra tren sesiyle onu sars.",
-      "İki provada da Ece’nin valizi dizlerine aldığı anı koru. Davranışını hangi ipucuyla ilişkilendirdiğini yaz."
+      "Mektubu ilk replikten önce aydınlat. Seyirci zarfın üzerindeki adı okuyabilsin. Oyuncu içeri girip sırtını masaya dönsün.",
+      "Repliği dinle. Seyirci bir mektup geldiğini biliyor. Oyuncunun zarfı gördüğüne dair bir işaret ise henüz yok.",
+      "Aynı sahneyi bir daha oyna. Bu kez oyuncu konuşmadan önce zarfın üstündeki adı okuyup zarfı çekmeceye koysun. Hangi yorum için yeni bir dayanağın oldu?"
     ],
-    "result": "Önce ses gelirse seyirci daha ilk sözcükte kuşkulanabilir. Önce söz gelirse kuşku sonradan doğabilir. Deniz’in yalan söylediğine karar vermek için onun da treni duyduğunu bilmek gerekir."
+    "result": "İlk provada oyuncunun habersiz olması mümkün. İkincisinde zarfı gözden uzaklaştırması, mektubu sakladığını düşündürebilir. Yine de aradığı cevabın bu zarfta olduğu kesin mi? İçeriğini kimin bildiğini de hesaba kat."
   },
   "misconceptions": [
     {
@@ -120,6 +124,10 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
     {
       "term": "Absürt tiyatro",
       "definition": "Tekrar ve aksayan iletişim gibi biçimleriyle okunan tarihsel eleştiri kategorisi."
+    },
+    {
+      "term": "Dramatik ironi",
+      "definition": "Seyircinin bir kişiden daha fazla şey bilmesiyle sözün veya hareketin iki ayrı anlam kazanması."
     }
   ],
   "bridge": {
@@ -132,34 +140,34 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   },
   "quiz": [
     {
-      "question": "Kişinin kapıyı kimin kapattığını o anda öğrenmesine ne ad verilir?",
+      "question": "Leyla masadan bir fotoğraf alıyor. “Bu adam ağabeyimmiş” diyor ve onu aramak için kapıya koşuyor. Tanıma anını en açık hangi işaret veriyor?",
       "options": [
-        "Tanıma",
-        "Sahne yönergesi",
-        "Alt metin"
-      ],
-      "answer": 0,
-      "explanation": "“Benmişim” sözü, tanıma anını, yani kişinin geçmişteki payını öğrenmesini işitilir kılar."
-    },
-    {
-      "question": "“Çay soğudu” sözünden sonraki susuşa hangi işitsel ayrıntı eşlik ediyor?",
-      "options": [
-        "Uzakta çalışan testere",
-        "Anahtarın düşmesi",
-        "Uzaklaşan tren"
-      ],
-      "answer": 0,
-      "explanation": "Uzakta çalışan testereyi duyarız. İkinci kişinin fincanı kaldırmaması susuşa görsel bir karşılık verir."
-    },
-    {
-      "question": "Levha seyircinin hangi bilgiyi edinmesini sağlıyor?",
-      "options": [
-        "Kapının neden kapalı kaldığını",
-        "Mahallenin ne kadar süredir beklediğini",
-        "Bekçinin kime hizmet ettiğini"
+        "Fotoğrafı kaldırması",
+        "“Ağabeyimmiş” demesi",
+        "Kapıya doğru koşması"
       ],
       "answer": 1,
-      "explanation": "“Üç yıldır” sözü mahallenin bekleyiş süresini verir. Bekçinin kime hizmet ettiği seyirciye yöneltilen sorudur."
+      "explanation": "Söz, kişinin daha önce bilmediği bir akrabalığı öğrendiğini bildiriyor. Koşmak bu bilginin sonucu olabilir."
+    },
+    {
+      "question": "Bir oyuncu arkadaşıyla konuşurken arkasında bekleyen kişiden habersiz. Hangi sahneleme seyircinin ondan daha çok şey bilmesini sağlar?",
+      "options": [
+        "Bekleyen kişiyi söz başlamadan aydınlatmak",
+        "Bekleyeni herkes için karanlıkta bırakmak",
+        "İki oyuncuya da aynı anda kapıyı göstermek"
+      ],
+      "answer": 0,
+      "explanation": "Seyirci bekleyeni görürken konuşan kişi ona sırtını dönmüş durumda. Böylece aynı söz iki farklı bilgiyle duyulabilir."
+    },
+    {
+      "question": "Bir oyuncu “Buyur, otur” derken son boş sandalyeye çantasını bırakıyor. Alt metin için en sağlam öneri hangisi?",
+      "options": [
+        "Konuk daha önce burada oturmuş.",
+        "Oyuncu birazdan dışarı çıkacak.",
+        "Davet, yer açmayışı yüzünden isteksiz görünebilir."
+      ],
+      "answer": 2,
+      "explanation": "Sözle hareketi yan yana koyduğunda davetin samimiyetinden kuşkulanabilirsin. Niyetini sınamak için konuk yaklaşınca çantanın kaldırılıp kaldırılmadığına bak."
     }
   ],
   "next": [
@@ -205,13 +213,20 @@ window.ACELYA_DIGEST["dram-ve-tiyatro"] = {
   "moments": {
     "Anahtar düşer": {
       "at": 862,
-      "question": "Anahtar yere değmeden önce kapıyı kimin kapattığını biliyor musun? Hangi sözü hatırlıyorsun?",
-      "description": "Mühür ikiye ayrıldı. Parmaklar açıldı ve anahtar havada."
+      "question": "Anahtar daha yere değmedi. Kapıyı kimin kapattığını hangi sözcükten öğrendin?",
+      "description": "Sol tarafta mühür iki parçaya ayrılmış. Işık altındaki el açılmış, anahtar parmaklarla döşeme arasında. Sahnede sessizlik var."
     },
     "Anahtar elde kalır": {
       "at": 797,
-      "question": "Parmaklar açılmadığında kişinin ne öğrendiğini hangi replikten çıkarabiliyorsun?",
-      "description": "Sahne ışığı elin üzerinde. Oyuncu iki replikten sonra da anahtarı tutuyor."
+      "question": "Aynı iki repliği duydun. Anahtar hâlâ eldeyken oyuncunun tepkisi hakkında hangi yorum açıkta kalıyor?",
+      "description": "Mühür kırılmış. Işık elin üzerinde. Söz kesildiği hâlde parmaklar anahtarı tutuyor."
     }
+  },
+  "reading": {
+    "question": "Anahtar düşmese de sırrı öğrenir miydik?",
+    "intro": "Seyirciler arasındasın. Bir mühür kırılıyor. Elinde anahtar tutan biri kapıya bakıyor. Birazdan onun geçmişine ilişkin bir şey öğreneceksin. Peki ne hissettiğini nasıl anlayacaksın?",
+    "lens": "İki provada da “benmişim” sözünü bekle. Ardından oyuncunun parmaklarına bak. Sözü işitmeden yalnızca eli görseydin neyi bilemezdin?",
+    "practice": "Işığı ve bakışı sen yönet",
+    "takeaway": "Önce seyircinin neyi hangi anda öğrendiğini anlat. Ardından bir söze, bakışa ya da sese dayanarak yorumunu kur. Aynı repliği başka türlü oynadığında hangi yorumun güçlendiğini söyle."
   }
 };
