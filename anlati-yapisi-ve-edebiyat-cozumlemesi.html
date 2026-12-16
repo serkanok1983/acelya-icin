@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Anlatı Yapısı: Aristoteles, Propp ve Genette ile Metin Çözümleme</title><meta name="description" content="Oidipus’un sahnelerini Freytag piramidine yerleştir, Grimm ve Kúnos masallarında Propp’un işlevlerini bul, Odysseia’nın bölümlerini olay sırasına diz, Poe’nun anlatıcısına güvenip güvenmeyeceğine karar ver. Yalnız kamu malı metinler."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Anlatı Yapısı: Aristoteles, Propp ve Genette ile Metin Çözümleme</title><meta name="description" content="Öyküye son sahneden başla. Üç cümleyi yeniden sırala, ardından Odysseia’daki yara izinin anlatıyı neden yıllar öncesine götürdüğünü araştır."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><link rel="stylesheet" href="shared/lesson-lab.css"><script src="shared/app.js"></script><style>
 .an-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.an-tabs button{flex:1;min-width:130px;padding:14px 8px;font:inherit;font-size:.86rem}.an-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .an-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px;align-items:start}.an-grid>div{min-width:0}
 .an-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}.an-panel h2,.an-plate h2{font-size:1.05rem;margin:0}
@@ -35,7 +35,62 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:760px){.an-grid,.an-bottom{grid-template-columns:1fr}.an-panel{padding:15px}.an-tabs button{font-size:.78rem;padding:12px 6px;min-width:40%}.an-stat strong{font-size:.98rem}.an-table{font-size:.78rem}.an-item select{width:100%}.an-svg text{font-size:17px}.an-svg .mut{font-size:16px}.an-order li{grid-template-columns:auto minmax(0,1fr)}.an-order .mv{grid-column:1/-1;justify-content:flex-end}}
 </style><script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
-</head><body class="app-page" data-page="anlati-yapisi-ve-edebiyat-cozumlemesi"><main class="app-content"><h1>Anlatı Yapısı ve Edebiyat Çözümlemesi</h1><p class="hint">Bir öykünün <em>ne</em> anlattığı ile <em>nasıl</em> anlattığı ayrı ayrı incelenebilir. Bu sayfada çözümlemeyi sen yaparsın: Oidipus’un sahnelerini Aristoteles ve Freytag’ın kavramlarıyla etiketle, iki masalda Propp’un işlevlerini bul, Odysseia’nın bölümlerini olay sırasına diz, Poe’nun anlatıcısını sına. Her cevap anahtarı gerekçesiyle gelir; kimi yerde birden çok cevap savunulabilir ve sayfa bunu söyler. Bütün metinler kamu malıdır; özetler ve çeviriler bu sayfanındır.</p>
+</head><body class="app-page" data-page="anlati-yapisi-ve-edebiyat-cozumlemesi"><main class="app-content"><h1>Anlatı Yapısı ve Edebiyat Çözümlemesi</h1><div class="lesson-intro"><p>Öyküye son sahneden başla. Üç cümleyi yeniden sırala, ardından Odysseia’daki yara izinin anlatıyı neden yıllar öncesine götürdüğünü araştır.</p></div>
+<section class="field-study" data-after-concepts id="peronda-uc-an" aria-labelledby="peron-baslik">
+  <h3 id="peron-baslik">İlk cümle merakı nasıl değiştirir?</h3>
+  <p>Üç cümleyi dikkatle oku. Açılışa başka bir cümle seç, sonra okurun ilk anda kendine soracağı soruyu düşün.</p>
+  <label for="peron-ilk">Öykü nereden başlasın?</label>
+  <select id="peron-ilk">
+    <option value="123">Gişeden</option>
+    <option value="231">Perondan</option>
+    <option value="312">Trenin gidişinden</option>
+    <option value="321">Sondan geriye doğru</option>
+  </select>
+  <ol id="peron-satirlar"></ol>
+  <svg viewBox="0 0 342 118" aria-hidden="true">
+    <text x="54" y="24">Bilet · 1</text><text x="171" y="24">Peron · 2</text><text x="288" y="24">Tren · 3</text>
+    <g stroke="#496377" stroke-dasharray="3 4"><path d="M54 34v66M171 34v66M288 34v66"/></g>
+    <g id="peron-yol"></g>
+  </svg>
+  <p>Numaralar olay zamanını gösteriyor. Noktaları yukarıdan aşağıya izle. Sola giden çizgi geçmişe dönüyor.</p>
+  <output id="peron-okuma" for="peron-ilk" aria-live="polite"></output>
+</section>
+<script>
+(() => {
+  const find = id => document.getElementById(id);
+  const sentences = ["Ada en son parasıyla bir bilet aldı.", "Perona çıkınca kalabalığın içinde babasını aradı.", "Tren gittiğinde Ada hâlâ perondaydı."];
+  const questions = {
+    123: "Bilet alındı. Ada babasını tren kalkmadan bulabilecek mi?",
+    231: "Önce arayışı izledin. Son cümlede biletin bedelini öğrenince geride kalmanın ağırlığı nasıl değişti?",
+    312: "Tren ilk anda gitti. Artık gişeye bir soruyla dönüyorsun. Ada neden binmedi?",
+    321: "Önce sonucu, sonra arayışı, en son bileti gördün. Babasını araması, binmemesini açıklamaya tek başına yeter mi?"
+  };
+  function reorder() {
+    const key = find("peron-ilk").value, order = Array.from(key, Number);
+    const list = find("peron-satirlar"), paths = find("peron-yol");
+    list.replaceChildren();
+    let drawing = "", back = 0, pairs = 0;
+    order.forEach((v,i) => {
+      const item = document.createElement("li");
+      item.textContent = sentences[v-1];
+      list.append(item);
+      const x = 54 + (v-1)*117, y = 44 + 27*i;
+      const earlier = i > 0 && order[i-1] > v;
+      if (earlier) back++;
+      pairs += order.slice(0,i).filter(n => n>v).length;
+      if (i) drawing += '<path d="M'+(54+(order[i-1]-1)*117)+' '+(y-27)+' L'+x+' '+y+'" stroke="'+(earlier ? '#ff9e80' : '#74e3cd')+'" stroke-width="3"/>';
+    });
+    order.forEach((v,i) => {
+      const x = 54 + (v-1)*117, y = 44 + 27*i;
+      drawing += '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#f9dc9a"/><text x="'+x+'" y="'+(y+5)+'" fill="#0b2331">'+v+'</text>';
+    });
+    paths.innerHTML = drawing;
+    find("peron-okuma").textContent = order.join(" → ")+" sırasıyla "+back+" geriye sıçrama, "+pairs+" ters çift var. "+questions[key];
+  }
+  find("peron-ilk").addEventListener("change", reorder);
+  reorder();
+})();
+</script>
 <div class="an-tabs" role="tablist" aria-label="Anlatı çözümlemesi bölümleri"><button type="button" class="app-btn-ghost" id="tab-plot" role="tab" aria-controls="panel-plot" aria-selected="true" tabindex="0">01 · Olay örgüsü</button><button type="button" class="app-btn-ghost" id="tab-propp" role="tab" aria-controls="panel-propp" aria-selected="false" tabindex="-1">02 · Masalın biçimi</button><button type="button" class="app-btn-ghost" id="tab-order" role="tab" aria-controls="panel-order" aria-selected="false" tabindex="-1">03 · Sıra ve düzey</button><button type="button" class="app-btn-ghost" id="tab-voice" role="tab" aria-controls="panel-voice" aria-selected="false" tabindex="-1">04 · Anlatıcı ve odak</button></div>
 
 <section id="panel-plot" role="tabpanel" aria-labelledby="tab-plot"><div class="an-grid"><div>
@@ -123,7 +178,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 
 <div class="an-tw" tabindex="0" role="region" aria-label="Metinlerin kamu malı dayanağı"><table class="an-table"><caption>Kullanılan metinler ve kamu malı dayanağı. Ölçüt: yazar 1956’dan önce öldü ve yapıt 1930’dan önce yayımlandı. Çeviri metin kullanılmadı: özetler ve kısa çeviriler bu sayfanındır.</caption><thead><tr><th scope="col">Yapıt</th><th scope="col">Yazar (ölüm)</th><th scope="col">Yayın</th><th scope="col">Bu sayfada</th></tr></thead><tbody id="pdRows"></tbody></table></div>
 
-<details class="an-sources"><summary>Yöntem, sınırlar ve kaynaklar</summary><p>Cevap anahtarları kaynakların kendi çözümlemelerinden gelir: Freytag’ın Kral Oidipus bölümlemesi (Dramanın Tekniği, İngilizce çevirisi s. 171–172), Aristoteles’in Poetika’daki Oidipus ve Odysseia örnekleri, Genette’nin Odysseia ve odaklanma örnekleri. Propp anahtarı bu sayfanın okumasıdır; Propp bu iki masalı çözümlemedi. Bağışçının türleri (“paylaşamayan kavgacılar” ve kahramanın onları aldatması) Propp’un sınıflamasını tablo hâlinde veren Henderson-Nichol tezine göre işaretlendi. Sıra denetimi masalı hamlelere böler (her yeni 8. işlev yeni hamle) ve her hamlede iki ölçü verir: işlev numarasının geriye düştüğü adım sayısı ve en uzun azalmayan alt dizinin dışında kalan olay sayısı. Odysseia’da ilk anlatı, yirminci yılın olaylarıdır (Telemakhos’un yolculuğu, Kalypso’dan ayrılış, İthaka); Telemakhos ve Kalypso parçalarının sırası iki biçimde de doğru sayılır. Alıntılar en fazla 15 sözcüktür ve Türkçeye bu sayfada çevrildi. Sayılar ondalık virgülle yazılır. Sayfa hiçbir şey kaydetmez, hiçbir yere bir şey göndermez.</p><ul>
+<details data-reading-sources class="an-sources"><summary>Yöntem, sınırlar ve kaynaklar</summary><p>Cevap anahtarları kaynakların kendi çözümlemelerinden gelir: Freytag’ın Kral Oidipus bölümlemesi (Dramanın Tekniği, İngilizce çevirisi s. 171–172), Aristoteles’in Poetika’daki Oidipus ve Odysseia örnekleri, Genette’nin Odysseia ve odaklanma örnekleri. Propp anahtarı bu sayfanın okumasıdır; Propp bu iki masalı çözümlemedi. Bağışçının türleri (“paylaşamayan kavgacılar” ve kahramanın onları aldatması) Propp’un sınıflamasını tablo hâlinde veren Henderson-Nichol tezine göre işaretlendi. Sıra denetimi masalı hamlelere böler (her yeni 8. işlev yeni hamle) ve her hamlede iki ölçü verir: işlev numarasının geriye düştüğü adım sayısı ve en uzun azalmayan alt dizinin dışında kalan olay sayısı. Odysseia’da ilk anlatı, yirminci yılın olaylarıdır (Telemakhos’un yolculuğu, Kalypso’dan ayrılış, İthaka); Telemakhos ve Kalypso parçalarının sırası iki biçimde de doğru sayılır. Alıntılar en fazla 15 sözcüktür ve Türkçeye bu sayfada çevrildi. Sayılar ondalık virgülle yazılır. Sayfa hiçbir şey kaydetmez, hiçbir yere bir şey göndermez.</p><ul>
 <li><a href="https://www.gutenberg.org/ebooks/1974">Project Gutenberg #1974 · Aristoteles, Poetika (S. H. Butcher çevirisi)</a> — 5., 7., 8., 11. ve 13. bölümler: bütün, birlik, Parnassos yarası, baht dönüşü, tanıma, acı sahnesi, yanılgı.</li>
 <li><a href="https://archive.org/details/freytagstechniqu00freyuoft">archive.org · Freytag’s Technique of the Drama (E. J. MacEwan çevirisi, 1900)</a> — beş bölüm ve üç an (s. 114–115), Kral Oidipus’un yapısı (s. 171–172).</li>
 <li><a href="https://en.wikipedia.org/wiki/Oedipus_Rex">Vikipedi · Oedipus Rex</a> — olay örgüsü ve geçmiş; ilk sahnelenme tarihi; <a href="https://en.wikipedia.org/wiki/Dramatic_structure">Dramatic structure</a> — Freytag 1863, Polti, desis ve lysis; <a href="https://en.wikipedia.org/wiki/Hamartia">Hamartia</a> — kusur ve yanılgı okumaları.</li>

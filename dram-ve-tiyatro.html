@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dram ve Tiyatro</title>
-  <meta name="description" content="Bir mührü kır, bir anahtarı oyuncunun elinde tut. Aynı sözleri iki kez sahneleyip seyircinin neyi ne zaman öğrendiğini karşılaştır.">
+  <meta name="description" content="Bir anahtar düşüyor. Seyirci sırrı daha önce mi öğrendi? Repliği koru, ışığı ve oyuncunun bakışını değiştir. Aynı sahnede iki ayrı anlamı dene.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -15,6 +15,11 @@
     #tren-sesi-atolyesi [aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
     #prova-isareti { padding: .8em 1em; border-inline-start: 3px solid var(--accent); background: var(--bg-input); }
   </style>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #ilan-isini, #ilan-kagit, #ilan-karanlik { transition: opacity .3s ease-out; }
+    }
+  </style>
   <script src="shared/app.js"></script>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
@@ -23,21 +28,63 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Dram ve Tiyatro</h1>
-      <p>Bir mührü kır, bir anahtarı oyuncunun elinde tut. Aynı sözleri iki kez sahneleyip seyircinin neyi ne zaman öğrendiğini karşılaştır.</p>
+      <p>Bir anahtar düşüyor. Seyirci sırrı daha önce mi öğrendi? Repliği koru, ışığı ve oyuncunun bakışını değiştir. Aynı sahnede iki ayrı anlamı dene.</p>
     </header>
+    <section class="field-study" id="rol-ilani" data-after-concepts aria-labelledby="rol-ilani-baslik">
+      <h3 id="rol-ilani-baslik">İlanı önce kim okusun?</h3>
+      <p>Mine seçmelerden sonra salona dönüyor. Repliği hep aynı. Önce panoyu aydınlat, sonra Mine’nin bakışını değiştir. Seyircinin bildiğiyle Mine’nin bildiği ne zaman ayrılıyor?</p>
+      <svg viewBox="0 0 340 193" aria-hidden="true">
+        <path d="M0 168H340V193H0Z" fill="#734237"/>
+        <path d="M0 0H46Q40 73 15 99L29 168H0ZM340 0H294Q300 73 325 99L311 168H340Z" fill="#99405a"/>
+        <path d="M83 0H101L164 169H32Z" fill="#ffe2b314"/>
+        <g id="ilan-isini" opacity="0">
+          <path d="M218 0H241L318 169H171Z" fill="#ffe2b32e"/>
+          <ellipse cx="245" cy="171" rx="69" ry="6" fill="#ffe5a347"/>
+        </g>
+        <rect x="193" y="53" width="108" height="93" rx="3" fill="#203347" stroke="#aa806a" stroke-width="3"/>
+        <g id="ilan-kagit" opacity="0">
+          <rect x="199" y="59" width="96" height="81" fill="#fff0c8"/>
+          <circle cx="247" cy="64" r="3" fill="#a04233"/>
+          <text x="247" y="89" fill="#352b35">Başrol</text>
+          <path d="M211 99H283" stroke="#b68c5d"/>
+          <text x="247" y="125" fill="#813424" font-size="21">Mine</text>
+        </g>
+        <text id="ilan-karanlik" x="247" y="105" fill="#a4bbd2">?</text>
+        <rect x="29" y="12" width="213" height="31" rx="13" fill="#fff7eb"/>
+        <path d="M90 39H109L97 55Z" fill="#fff7eb"/>
+        <text x="135" y="33" fill="#182338">“Beni yine seçmediler.”</text>
+        <g transform="translate(98 0)">
+          <ellipse cy="172" rx="40" ry="6" fill="#1d2534" opacity=".55"/>
+          <path d="M-9 144L-12 169H-19M9 144L12 169H19" stroke="#7193b6" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M-16 105Q0 96 16 105L24 149H-24Z" fill="#54c5ba"/>
+          <g id="ilan-yuz">
+            <circle cx="17" cy="76" r="11" fill="#8d534d"/>
+            <circle cy="83" r="21" fill="#f3bc8a"/>
+            <path d="M-22 80Q-21 53 6 61Q28 65 20 100Q4 88 0 73Z" fill="#8d534d"/>
+            <path d="M-17 81L-25 90H-15Z" fill="#f3bc8a"/>
+            <circle cx="-12" cy="82" r="2.5" fill="#3d2735"/>
+          </g>
+        </g>
+        <path id="ilan-bakis-hatti" d="M78 82L36 82" stroke="#f9cf84" stroke-width="2" stroke-dasharray="3 5"/>
+      </svg>
+      <label><input id="ilan-isik" type="checkbox">Replikten önce panoya ışık ver</label>
+      <label><input id="ilan-bakis" type="checkbox">Mine konuşmadan önce panoya baksın</label>
+      <output id="ilan-sonuc" for="ilan-isik ilan-bakis" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
-      <a href="#atolye">Okuma atölyesi</a>
+      <a href="#atolye">Altı kısa sahne</a>
+      <a href="#tren-sesi-atolyesi">Tren sesini yerleştir</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
       <a href="#sinama">Kendini sına</a>
 
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
-      <h2 id="atolye-baslik">Okuma atölyesi</h2>
-      <p>Önce iki repliği sesli oku. Son yönergeyi değiştirerek bir prova daha yap. Sonra menüden başka bir sahne seçip seyircinin hangi bilgiyi kimden aldığını bul.</p>
+      <h2 id="atolye-baslik">Altı kısa sahne</h2>
+      <p>Mühür sahnesinde önce iki repliği oku. Son yönergeyi dışarıda bırakıp bir prova daha yap. Sonra başka bir sahne seç. Kimin hangi sözü duyduğunu, kimin hangi hareketi gördüğünü izle.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
-            <label for="yaklasim-sec">Okuma veya anlatım biçimi</label>
+            <label for="yaklasim-sec">Hangi sahneyi prova edeceksin?</label>
             <select id="yaklasim-sec" name="lens">
               <option value="poetika">Aristoteles · Eylem ve tanıma</option>
               <option value="hamlet">Shakespeare · Kamusal söz ve yalnız ses</option>
@@ -103,18 +150,20 @@
       <p>Brecht’in epik tiyatrosu levha ve anlatıcı gibi yöntemlerle toplumsal koşulların anlaşılmasına yer açabilir. Absürt başlığı altında tartışılan oyunlar tekrar, bekleme ve çözülemeyen iletişimle çalışabilir. Bu iki çizgi sahne alışkanlıklarını zorlar ve amaçlarını ayrı biçimde kurar.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Kişinin kapıyı kimin kapattığını o anda öğrenmesine ne ad verilir?</summary><p>“Benmişim” sözü, tanıma anını, yani kişinin geçmişteki payını öğrenmesini işitilir kılar.</p></details>
       <details class="lesson-question"><summary>“Çay soğudu” sözünden sonraki susuşa hangi işitsel ayrıntı eşlik ediyor?</summary><p>Uzakta çalışan testereyi duyarız. İkinci kişinin fincanı kaldırmaması susuşa görsel bir karşılık verir.</p></details>
       <details class="lesson-question"><summary>Levha seyircinin hangi bilgiyi edinmesini sağlıyor?</summary><p>“Üç yıldır” sözü mahallenin bekleyiş süresini verir. Bekçinin kime hizmet ettiği seyirciye yöneltilen sorudur.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="turlerin-poetikasi.html">Tragedya, komedi ve başka türlerdeki beklenti farklarını karşılaştır.</a></li>
         <li><a href="karakter-ve-karakter-psikolojisi.html">Sahne kararını kişinin önceki seçimleriyle birlikte çözümle.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.gutenberg.org/ebooks/1974">Aristoteles, Poetika</a> · Olay örgüsü ve tragedya üzerine birincil metin, S. H. Butcher çevirisi.</li>
@@ -204,6 +253,30 @@
           ];
         },
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      function rehearse() {
+        const light = get("ilan-isik").checked;
+        const turns = get("ilan-bakis").checked;
+        get("ilan-isini").setAttribute("opacity", Number(light));
+        get("ilan-kagit").setAttribute("opacity", Number(light));
+        get("ilan-karanlik").setAttribute("opacity", Number(!light));
+        get("ilan-yuz").setAttribute("transform", turns ? "scale(-1 1)" : "scale(1 1)");
+        get("ilan-bakis-hatti").setAttribute("d", turns ? "M119 82L185 104" : "M78 82L36 82");
+        const reading = light
+          ? turns
+            ? "Mine de seyirci gibi başrolde kendi adını görebiliyor. “Beni yine seçmediler” sözü bir şaka ya da sitem gibi duyulabilir. Hangisini desteklemek için oyuncuya nasıl bir ses tonu önerirsin?"
+            : "Seyirci başrolün Mine’ye verildiğini okudu. Mine henüz panoya bakmadı. Şimdi sözleriyle bizim bildiğimiz arasındaki farkı duyuyoruz. Mine dönünce ne olacak?"
+          : turns
+            ? "Mine karanlık panoya döndü. Bakışını izledik ama yazıyı okuyamadık. Repliği duymadan hemen önce ışığı açsaydın ne değişirdi?"
+            : "Pano karanlık, Mine yüzünü öte yana çevirmiş. “Beni yine seçmediler” diyor. Elimizde yalnız onun sözü var. Seyirci burada bir yanılgı olduğunu anlayabilir mi?";
+        get("ilan-sonuc").textContent = reading;
+      }
+      get("rol-ilani").addEventListener("change", rehearse);
+      rehearse();
     })();
   </script>
 </body>

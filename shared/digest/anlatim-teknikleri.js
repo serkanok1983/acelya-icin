@@ -5,90 +5,94 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bakış açısını ve olay zamanını değiştir, iç monolog, bilinç akışı ve serbest dolaylı anlatım arasındaki izleri karşılaştır.",
-  "hook": "Anahtarın masaya ne zaman geldiğini biliyorsun. Bu bilgiyi kimin gördüğünü ve okurun onu ne zaman öğrendiğini seçtiğinde anlatı değişir.",
+  "tagline": "Defne kapıda Yusuf’u görüyor. Yusuf kimi bekliyor? Aynı odayı dört anlatımla oku. Anlatan kişiyle bildiklerini paylaştığın kişiyi ayırt et.",
+  "hook": "Defne elini boş masanın üstünde gezdirdi. Yusuf kapının yanında kıpırdamadan bekliyordu. Düşüncelerinden yalnızca birini duyabileceksin. Kimi seçiyorsun?",
   "predict": "Bekleyişin nedenini bilecek misin, yoksa yalnızca Yusuf’un beklediğini mi göreceksin?",
   "transfer": {
-    "prompt": "“Tren kalktı. Şimdi bu ıssız kasabada ne yapacaktı?” cümlelerinde soruyu kimin sorduğunu nasıl anlarsın?",
-    "answer": "Üçüncü kişi anlatımı sürerken “şimdi” ve “ıssız” sözcükleri bizi peronda kalan kişinin anına ve değerlendirmesine yaklaştırır. “Diye düşündü” gibi bir aktarım kalıbı olmadan karakterin sesini duymak, serbest dolaylı anlatımın bir işaretidir."
+    "prompt": "“Tren kalktı. Şimdi bu ıssız kasabada ne yapacaktı?” Soruyu peronda kalan kişinin sesine yaklaştıran iki sözcük bul. Sonra aynı durumu yalnız dışarıdan görülebilenlerle yaz.",
+    "answer": "“Şimdi” beni yolcunun içinde bulunduğu ana, “ıssız” onun kasabayı nasıl gördüğüne yaklaştırıyor. Dışarıdan şöyle yazabilirim. “Tren kalktı. Yolcu valizini yere bıraktı. Önce saatine, sonra kapalı gişeye baktı.” Artık kaygıyı yolcunun hareketlerinden ben çıkarıyorum."
   },
-  "bigIdea": "Anlatan ses, bilginin sınırı ve sunuş sırası ayrı tercihlerdir. Her biri okurun olay hakkında farklı bir çıkarım kurmasını sağlar.",
+  "bigIdea": "<strong>Kim anlatıyor?</strong> sorusuyla anlatan sesi bulursun. <strong>Kimin bilgisiyle yetiniyorum?</strong> sorusuyla anlatının odağını. “Defne anlayamadı” cümlesini dışarıdan biri anlatıyor. Yine de o anda bildiğin, Defne’nin bildiği kadar.",
   "story": [
-    "Anlatıcının birinci veya üçüncü kişi oluşu ve bilginin hangi bakıştan dağıtılması ayrı sorulardır. Birinci kişi yıllar sonra konuşup geçmişteki beninin bilmediği şeyleri söyleyebilir. Üçüncü kişi ise bir karakterin gördükleriyle sıkı biçimde sınırlı kalabilir.",
-    "Doğrudan düşünce aktarımı, dolaylı anlatım ve serbest dolaylı anlatım zihne yaklaşmak için farklı dilsel işaretler taşır. Bilinç akışı deneyimin akışını verme amacını tarif eder. Tek bir anlatıda bu amaç farklı tekniklerle, hatta ardışık cümlelerde birden fazla yolla gerçekleşebilir.",
-    "Olayların dünyada gerçekleşme sırası ile anlatıda öğrenilme sırası karşılaştırılabilir. Bir ayın tek cümlede geçmesi özet, aranın geçişsiz atlanması elips, bir dakikanın konuşmayla uzatılması sahneleme ve hız ilişkisidir. Bu tercihler, okurun neden ve sonuçları ne zaman kuracağını etkiler."
+    "Anahtarın yerini yıllardır merak eden bir okur, kitabın kenarına kurşun kalemle “Yusuf aldı” yazmış. Hemen altında başkasının daha soluk bir yazısı var. “Sana bunu kim söyledi?” Sayfayı çevirip Yusuf’un elini anlatan tek bir cümle arıyorsun.",
+    "Önceki sayfada öykünün ilk cümlesini buluyorsun. “Yusuf yine kapıdaydı, yine tam vaktinde.” İki “yine” bir arada. Yusuf’un her seferinde orada oluşu birinin canını sıkıyor sanki. Birinin sesini duymuşsun ama Yusuf’un elini hâlâ görmedin.",
+    "Yıllar sonra, kendi el yazını tanıyorsun. Kitabın kenarına iki cümleyi de sen yazmışsın. İlki öyküyü ilk kez okurken, diğeri ikinci okuyuşunda. Bu kısa hikâyeyi şimdi baştan oku. Son cümle sana en baştan verilseydi kimi merak ederdin?"
   ],
   "core": [
     {
-      "heading": "Üçüncü kişi ve iç odaklanma",
-      "body": "Anlatıcı üçüncü kişiyle konuşurken bilginin dağılımı Defne’nin görüş alanına odaklanır. Okur Yusuf’un zihnine doğrudan erişemez. Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor."
+      "heading": "Anlatan ses ve bakış açısı",
+      "body": "“Defne bekleyişe anlam veremedi.” Adı geçen kişi Defne. Anlatıcı ondan üçüncü kişi olarak söz ediyor ama bilgiyi onunla sınırlıyor. Bir sahneyi tek bir kişinin algı ve bilgisi içinden izlemeye <strong>iç odaklanma</strong> denir.",
+      "more": "Hep birinin iç dünyasına mı gireriz?",
+      "further": "“Yusuf saatine baktı. Defne çekmeceyi açtı.” Hareketleri görmekle yetindiğin bu anlatım dış odaklanmaya örnek olabilir. Ardından her ikisinin de habersiz olduğu bir olayı öğrenirsen anlatıcı, bildiklerini tek bir kişinin bilgisiyle sınırlamıyor demektir. Kararı verirken çevredeki cümlelere de bak."
     },
     {
-      "heading": "İç monolog",
-      "body": "İç monolog, düşünceyi kişiye ait sözcüklerle doğrudan verir. Fark edilmeyen bir olay, karakterin kendine sorduğu soru olarak görünür. Birinci kişiye ve şimdiki ana yakın ifade ile ‘diye düşündü’ çerçevesini birlikte izle. Cümleler sözlü olarak söylenmez."
+      "heading": "İç sesi duyurmanın üç yolu",
+      "body": "“Anahtar nerede?” diye düşündü Defne. Düşünceyi kendi sözcükleriyle duyuyorsun. “Defne anahtarın nerede olduğunu düşündü” dersen aynı soruyu anlatıcı kendi cümlesine alır. Şimdi kalıbı kaldır. “Defne masaya eğildi. Nereye kaybolmuştu yine şu anahtar?”",
+      "more": "“Yine” sözcüğü kimin?",
+      "further": "Son örnekte üçüncü kişi anlatımı sürerken “yine” ve “şu” sözcüklerinde Defne’nin bıkkınlığı sezilebilir. Karakterin değerlendirmesinin anlatıcının cümlesine böyle karışması <strong>serbest dolaylı anlatım</strong> için bir ipucudur. Anlatıcı da benzer biçimde yakınıyorsa başka sahnelere bak."
     },
     {
-      "heading": "Bilinç akışı",
-      "body": "Deneyimin akışı duyumlar, anılar ve şimdiki gözlemler arasında çağrışımlarla ilerler. Zihin bir olay hakkında tek çizgide konuşmaz. Soğuk ile pencere camı önce bir duyum bağı kurar. Sonra yağmur ve anı girer. Tam cümlelerin azalması geçişleri hızlandırır."
+      "heading": "Düşünce hangi yoldan ilerliyor?",
+      "body": "“Önce çekmeceye bakayım. Sonra Yusuf’a sorarım.” Bunu Defne’nin kendi kendine konuşması olarak okuduğunda bir <strong>iç monolog</strong> duyarsın. “Soğuk cam, dün yağan yağmur, annemin ıslak saçları…” Bu kez bir duyumdan bir anıya atladın. <strong>Bilinç akışı</strong> bu çağrışım yolunu da izleyebilir.",
+      "more": "İkisi bir arada olabilir mi?",
+      "further": "Bir kişinin kendi kendine konuşmasını dinlerken düşüncelerinin duyumlarla nasıl dağılıp yeniden toplandığını da izleyebilirsin. Bir metinde hem iç monolog hem bilinç akışı bulunabilir. Virgülleri saymak yerine bir sözcükten ötekine seni neyin taşıdığını göster."
     },
     {
-      "heading": "Serbest dolaylı anlatım",
-      "body": "Üçüncü kişi çerçevesi sürer, karakterin değerlendirme tonu anlatıcı cümlesine karışır. Doğrudan düşünce alıntısı verilmez. ‘Elbette’, ‘yine’ ve soru, karakterin sabırsızlığını düşündürür. Bunun metindeki diğer değerlendirmelerle uyuşup uyuşmadığına bak."
-    },
-    {
-      "heading": "Geri dönüş, elips ve süre",
-      "body": "Olay dizisindeki önceki bir an, söylemde şimdiki sahneden sonra verilir. Atlanan saatler ise bir elips oluşturabilir. Dün ile şimdi iki zaman düzlemini belirler. Anahtarla kapının açılmaması arasındaki saatler sahnelenmeden geçilir."
+      "heading": "Anlatının saatini ayarla",
+      "body": "“Kapı açılmadı. Dün anahtarı masaya bırakmıştı.” Daha önceki bir olaya dönünce <strong>geri dönüş</strong> kurdun. “On yıl sonra Defne yine o kapıdaydı.” Aradaki yılları atlarsan <strong>elips</strong> yaparsın. Bu iki seçim, okurun neyi ne zaman öğrenebileceğini değiştirir.",
+      "more": "Özet ile atlamayı karşılaştır",
+      "further": "“On yıl boyunca her akşam odayı baştan sona aradı.” Yılları tek cümleye sığdırdın ama bu sürede ne yapıldığını söyledin. Bu bir özet. On yılın ardından doğrudan kapıdaki sahneye geçseydin arada ne yaşandığı açık kalırdı."
     }
   ],
   "lab": {
-    "intro": "<a href='#anahtar-anlaticisi'>Anahtarı kimin aldığını bu cümlelerden bilebilir miyiz?</a>",
+    "intro": "<a href='#anahtar-anlaticisi'>Anahtarı kimin aldığını bu cümlelerden bilebilir miyiz?</a> Bu kez hareketleri, düşündüklerini ve okurun eklediği kuşkuları ayır.",
     "experiments": [
       {
         "title": "Üçüncü kişi ve iç odaklanma",
         "predict": "Defne masada anahtarını ararken Yusuf bekliyor. Sahneyi Defne’nin görüş alanından okursan Yusuf’un neden beklediği hakkında ne bilebilirsin?",
-        "do": "Atölyede ‘Üçüncü kişi ve iç odaklanma’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor.",
-        "explain": "Anlatıcı üçüncü kişiyle konuşurken bilginin dağılımı Defne’nin görüş alanına odaklanır. Okur Yusuf’un zihnine doğrudan erişemez. Üçüncü kişi anlatımı her zaman sınırlı odaklanma kurmaz. Bilginin sahne boyunca kiminle sınırlandığını kontrol et."
+        "do": "“Üçüncü kişi ve iç odaklanma” metnindeki son fiili kapat. Yusuf hakkında kalan bilgiyi bir cümleyle yaz.",
+        "observe": "Masada anahtar görünmüyor. Son cümleyi geri getirdiğinde Defne’nin de Yusuf’un bekleyişine anlam veremediğini öğreniyorsun.",
+        "explain": "Bilgisizliği ifade eden fiil bile birinin zihnine açılır. Yusuf’un gerekçesi için onun bakışına geçmek ya da başka bir ipucu bulmak gerekir."
       },
       {
         "title": "İç monolog",
         "predict": "Defne’nin aklından geçen sözleri sesli söylediği bir replikten ayırmak için cümlede hangi ipucunu ararsın?",
-        "do": "Atölyede ‘İç monolog’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Birinci kişiye ve şimdiki ana yakın ifade ile ‘diye düşündü’ çerçevesini birlikte izle. Cümleler sözlü olarak söylenmez.",
-        "explain": "İç monolog, düşünceyi kişiye ait sözcüklerle doğrudan verir. Fark edilmeyen bir olay, karakterin kendine sorduğu soru olarak görünür. Her iç monolog kesintili veya düzensiz değildir. Burada düşünceler tam cümlelerle bir çözüm sırası izler."
+        "do": "“İç monolog” metnindeki “diye düşündü” yerine “diye bağırdı” koy. Bu değişiklikle odada kim neyi duymuş olabilir?",
+        "observe": "“Sormalıyım” iki okumada da Defne’nin sözü. İkinci okumada bu sözü Yusuf’un da duyma olasılığı doğuyor.",
+        "explain": "Bir düşüncenin sahibini ve o düşünceye ulaşabilen kişileri ayrı ayrı izlediğinde bir aktarım fiilinin bütün konuşmayı nasıl değiştirdiğini görebilirsin."
       },
       {
         "title": "Bilinç akışı",
         "predict": "Soğuk bir cama dokunan anlatıcının düşüncesi başka bir zamana sıçrasa bu geçişi hangi duyum başlatabilir?",
-        "do": "Atölyede ‘Bilinç akışı’ seçeneğini aç. Vurgulanan bölümü okuduktan sonra yorumla karşılaştır.",
-        "observe": "Soğuk ile pencere camı önce bir duyum bağı kurar. Sonra yağmur ve anı girer. Tam cümlelerin azalması geçişleri hızlandırır.",
-        "explain": "Deneyimin akışı duyumlar, anılar ve şimdiki gözlemler arasında çağrışımlarla ilerler. Zihin bir olay hakkında tek çizgide konuşmaz. Bilinç akışı çeşitli biçimler alabilir. Parçalı noktalama tek başına bu etkiyi kurmaz."
+        "do": "“Bilinç akışı” metninde camdan yağmura, yağmurdan anneye uzanan yolu izle. “Dün” sözcüğünü çıkarıp tekrar oku.",
+        "observe": "“Dün” çıkınca camla yağmurun duyusal bağı sürüyor. Anıya geçişin tam zamanı ise belirsizleşiyor.",
+        "explain": "Çağrışımın güçlü olması, düşüncelerin takvim sırasıyla akmasını gerektirmez. İki an arasındaki köprüyü bazen tek bir duyum kurar."
       }
     ]
   },
   "wow": [
     {
-      "title": "Üçüncü kişi ve iç odaklanma",
-      "body": "Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor. Üçüncü kişi anlatımı her zaman sınırlı odaklanma kurmaz. Bilginin sahne boyunca kiminle sınırlandığını kontrol et."
+      "title": "Bir zamir, iki ayrı zaman",
+      "body": "“O akşam yanıldığımı bugün anlıyorum.” Konuşan tek kişi. Okurun karşısında ise hem o akşamki hem bugünkü bilgisiyle duran iki ayrı “ben” var."
     },
     {
-      "title": "İç monolog",
-      "body": "Birinci kişiye ve şimdiki ana yakın ifade ile ‘diye düşündü’ çerçevesini birlikte izle. Cümleler sözlü olarak söylenmez. Her iç monolog kesintili veya düzensiz değildir. Burada düşünceler tam cümlelerle bir çözüm sırası izler."
+      "title": "Cümlenin sesini bir sözcükle değiştir",
+      "body": "“Yusuf geldi.” Şimdi önüne “Nihayet” koy. Bekleyenin rahatlığını mı duydun, gecikmenin sitemini mi? Yanına “şükür” ya da “beyefendi” getirip yeniden dinle."
     },
     {
-      "title": "Bilinç akışı",
-      "body": "Soğuk ile pencere camı önce bir duyum bağı kurar. Sonra yağmur ve anı girer. Tam cümlelerin azalması geçişleri hızlandırır. Bilinç akışı çeşitli biçimler alabilir. Parçalı noktalama tek başına bu etkiyi kurmaz."
+      "title": "Bir saniyeyi uzat",
+      "body": "“Anahtar düştü.” Bu iki sözcük yerine anahtarın masanın kenarında dönmesini, Defne’nin avucunu açmasını ve yere ilk çarpan dişi sırayla anlat. Aynı saniyeyi daha uzun sürede okudun."
     }
   ],
   "worked": {
-    "title": "Üçüncü kişi ve iç odaklanma",
-    "prompt": "Defne masaya baktı. Anahtar görünmüyordu. Yusuf’un neden beklediğini anlayamadı. Son cümlede kimin zihnine erişebiliyoruz? Yusuf’un nedenini anlatıcı da bilseydi cümle nasıl değişirdi?",
+    "title": "Boş masadan bir suçlama çıkar mı?",
+    "prompt": "“Defne masaya baktı. Anahtar görünmüyordu. Elbette Yusuf yine erkenden gelmişti.” Bu üç cümlede Yusuf’a ilişkin ne biliyoruz? Neyi Defne’nin sesinden tahmin ediyoruz?",
     "steps": [
-      "Atölyede ‘Üçüncü kişi ve iç odaklanma’ seçeneğini aç ve vurguyu belirle.",
-      "Defne’nin göremediğini ve anlamadığını biliyoruz. Yusuf hakkında yalnızca onun beklediği gösteriliyor, gizli nedeni anlatılmıyor.",
-      "Üçüncü kişi anlatımı her zaman sınırlı odaklanma kurmaz. Bilginin sahne boyunca kiminle sınırlandığını kontrol et."
+      "İlk iki cümlede Defne’nin baktığı yeri bul. Masada anahtarı göremiyor. Dün onu oraya kimin bıraktığını öğrenmedik.",
+      "“Elbette” ve “yine” sözcüklerini çıkar. “Yusuf erkenden gelmişti.” Geliş saatiyle ilgili bilgi kaldı. Sitem duygusu zayıfladı.",
+      "Sözcükleri geri koy. Defne’nin sitemini duyuyor olabilirsin. Şimdi Yusuf’un anahtara dokunduğu bir fiil ara. Böyle bir fiil yok."
     ],
-    "result": "“Anlayamadı” sözüyle Defne’nin bilgisinin sınırına ulaşırız. Yusuf’un beklediğini görürüz, neden beklediğini tahmin ederiz. Üçüncü kişiyle anlatılan bu sahnede okurun bilgi alanını Defne belirler."
+    "result": "Anlatı sana birinin kuşkusunu hissettirebilir. Kuşku çok canlı olsa bile Yusuf’un anahtarı aldığını gösteren bir eylem hâlâ eksik. Şimdi odadaki kişiyi değiştirip aynı ayrımı bir kez de kendin yap."
   },
   "misconceptions": [
     {
@@ -120,6 +124,10 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
     {
       "term": "Elips",
       "definition": "Olay zamanının bir bölümünün anlatıda atlanması."
+    },
+    {
+      "term": "Bilinç akışı",
+      "definition": "Duyum, anı ve düşüncelerin birbirini çağırışını izleyen anlatma biçimi."
     }
   ],
   "bridge": {
@@ -132,34 +140,34 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
   },
   "quiz": [
     {
-      "question": "Yusuf’un düşündüklerini bilmediğimiz örnekte neye bakarız?",
+      "question": "“Suna mektubu açtı. Oysa odadaki iki kardeş de zarfın gece değiştirildiğini bilmiyordu.” Okur hangi bilgide kardeşleri geçti?",
       "options": [
-        "Bilginin Defne’nin görüşüyle sınırlanmasına",
-        "Üçüncü kişinin her şeyi bildiği varsayımına",
-        "Yazarın yazdığı yıl"
-      ],
-      "answer": 0,
-      "explanation": "Odak, kimin ne bildiğini belirleyen sınıra bakılarak saptanır."
-    },
-    {
-      "question": "‘Elbette Yusuf yine’ neyi akla getirir?",
-      "options": [
-        "Gelecek olayların özetini",
-        "Karakter tonu ile anlatıcı cümlesinin karışmasını",
-        "Doğrudan diyalog alıntısını"
+        "Suna’nın mektubu açmasında",
+        "Zarfın gece değiştirilmiş olmasında",
+        "Kardeşlerden hangisinin mektubu yazdığında"
       ],
       "answer": 1,
-      "explanation": "Kelime seçimi üçüncü kişi cümlesi içinde karakterin sesini çağrıştırır."
+      "explanation": "İkinci cümle iki kardeşin bilmediği olayı sana bildiriyor. Mektubu kimin yazdığı konusunda bir açıklama yok."
     },
     {
-      "question": "Dün olan olay, bugünkü olaydan sonra verilirse hangi ilişki değişir?",
+      "question": "“Mert otobüse yetişemedi. Ne de güzel başlamıştı şu pazartesi!” Serbest dolaylı anlatım yorumunu en çok hangi ayrıntı destekler?",
       "options": [
-        "Anlatının dilbilgisel kişisi",
-        "Olayın yaşandığı yer",
-        "Söylemdeki sıra"
+        "Mert’in özel adla anılması",
+        "İlk cümlenin geçmiş zamanda olması",
+        "Üçüncü kişi anlatımına Mert’in alaylı yakınmasının karışması"
       ],
       "answer": 2,
-      "explanation": "Olay sırası korunabilir. Anlatma sırası okurun bilgiyi edinme anını değiştirir."
+      "explanation": "“Ne de güzel” ile “şu” sözcükleri, aksilik yaşayan kişinin tonunu taşıyabilir. Tek başına adın ya da geçmiş zamanın böyle bir işlevi yok."
+    },
+    {
+      "question": "“Zil çaldı. Üç yıl sonra aynı sınıfta buluştular.” Aradaki süreye nasıl davranılmış?",
+      "options": [
+        "O yıllarda olanlar atlanmış.",
+        "Üç yıllık olaylar özetlenmiş.",
+        "Önceki bir güne geri dönülmüş."
+      ],
+      "answer": 0,
+      "explanation": "Zaman ileri sıçrıyor. O üç yıl içinde ne yapıldığını anlatan bir cümle bulunmadığı için burada elips var."
     }
   ],
   "next": [
@@ -191,5 +199,24 @@ window.ACELYA_DIGEST["anlatim-teknikleri"] = {
       "note": "Okurun olay ve bilgi sırasını kurması üzerine açık ders."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir cümle değişince odadaki sırrı kim öğreniyor?",
+    "intro": "Defne masaya baktı. Anahtar yoktu. Yusuf kapıda bekliyordu. Odayı şimdi sen de görüyorsun. Bir sonraki cümlede Defne’nin sorusunu mu, Yusuf’un aklından geçeni mi duyacaksın?",
+    "lens": "Halka kimin çevresinde? Cümleyi o kişinin sesiyle oku. Sonra halkayı öteki kişiye geçir. Odada ne değişti, sen ne öğrendin?",
+    "practice": "Bakış açısını ve anlatan kişiyi ayrı ayrı değiştir",
+    "takeaway": "Önce kimin anlattığını, sonra kimin bildikleriyle sınırlı kaldığını sor. Defne ister “ben” desin ister adıyla anılsın, onunla kaldığın sürece Yusuf’un bekleyişi bir bilmece. Çözümü getiren, Yusuf’un düşüncesine erişmen."
+  },
+  "moments": {
+    "Defne’nin bilgisi": {
+      "at": 600,
+      "question": "“Kimi bekliyor?” sorusu kimin merakını sana taşıyor? Yusuf’un cevabını da duydun mu?",
+      "description": "Halka Defne’nin çevresinde. Defne’nin sorusu görünüyor. Kapıdaki Yusuf’un cevabını henüz bilmiyoruz."
+    },
+    "Yusuf’un bilgisi": {
+      "at": 600,
+      "question": "“Kardeşimi bekliyorum” sözünü okuyunca ne öğrendin? Bu cümleyi Defne’nin de duyduğunu nereden bilebilirsin?",
+      "description": "Halka Yusuf’un çevresinde. Onun içinden geçeni okuyoruz. Yusuf’un sesli konuştuğunu gösteren bir işaret yok."
+    }
+  }
 };

@@ -357,7 +357,7 @@ window.ACELYA_CATALOG = {
   },
   "anlati-yapisi-ve-edebiyat-cozumlemesi": {
     "title": "Anlatı Yapısı: Bir Öyküyü Parçalarına Ayırmak",
-    "tagline": "Bir öykünün ne anlattığı başka, nasıl anlattığı başka. Aristoteles, Freytag, Propp ve Genette'nin araçlarıyla Oidipus'u, iki masalı, Odysseia'yı ve Poe'nun anlatıcısını kendin çözümle; araçların nerede yetmediğini de gör.",
+    "tagline": "Öyküye son sahneden başla. Üç cümleyi yeniden sırala, ardından Odysseia’daki yara izinin anlatıyı neden yıllar öncesine götürdüğünü araştır.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -397,7 +397,7 @@ window.ACELYA_CATALOG = {
   },
   "anlatim-teknikleri": {
     "title": "Anlatım Teknikleri ve Bakış Açısı",
-    "tagline": "Bakış açısını ve olay zamanını değiştir, iç monolog, bilinç akışı ve serbest dolaylı anlatım arasındaki izleri karşılaştır.",
+    "tagline": "Defne kapıda Yusuf’u görüyor. Yusuf kimi bekliyor? Aynı odayı dört anlatımla oku. Anlatan kişiyle bildiklerini paylaştığın kişiyi ayırt et.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -406,7 +406,8 @@ window.ACELYA_CATALOG = {
       "İç monolog",
       "Serbest dolaylı anlatım",
       "Geri dönüş",
-      "Elips"
+      "Elips",
+      "Bilinç akışı"
     ],
     "workshop": {
       "anchor": "anahtar-anlaticisi",
@@ -565,7 +566,7 @@ window.ACELYA_CATALOG = {
   },
   "aruz-ve-hece-olcusu": {
     "title": "Aruz ve Hece Ölçüsü: Şiirin İki Saati",
-    "tagline": "Türk şiiri yüzyıllarca iki ayrı saatle ölçüldü: biri hecelerin ağırlığını tartar, öteki yalnızca sayar. Bir mısrayı kendin tart, kalıba yerleştir, ödünlerin nereye düştüğünü gör.",
+    "tagline": "Sekiz heceli iki dizeye aynı yerde ara ver. Hangisinde bir sözcük bölündü? Ritmi dinle, ardından Fuzûlî’nin dizesindeki kısa ve uzun heceleri izle.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -2300,7 +2301,7 @@ window.ACELYA_CATALOG = {
   },
   "dram-ve-tiyatro": {
     "title": "Dram ve Tiyatro",
-    "tagline": "Bir mührü kır, bir anahtarı oyuncunun elinde tut. Aynı sözleri iki kez sahneleyip seyircinin neyi ne zaman öğrendiğini karşılaştır.",
+    "tagline": "Bir anahtar düşüyor. Seyirci sırrı daha önce mi öğrendi? Repliği koru, ışığı ve oyuncunun bakışını değiştir. Aynı sahnede iki ayrı anlamı dene.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2309,7 +2310,8 @@ window.ACELYA_CATALOG = {
       "Alt metin",
       "Sahne dışı ses",
       "Epik tiyatro",
-      "Absürt tiyatro"
+      "Absürt tiyatro",
+      "Dramatik ironi"
     ],
     "workshop": {
       "anchor": "tren-sesi-atolyesi",
@@ -2381,7 +2383,7 @@ window.ACELYA_CATALOG = {
   },
   "edebiyat-akimlari": {
     "title": "Edebiyat Akımları",
-    "tagline": "Bir istasyon sahnesi değiştikçe yedi edebî akımın ve Türk edebiyatındaki altı oluşumun biçim, dil ve okurla ilişkisini izle.",
+    "tagline": "Gişe memuru tren kalkınca peronda kaldı. Bilet fiyatını ve bir çocukluk anısını sahneye ekle. Aynı olayı iki ayrı gözle okumayı dene.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -2395,7 +2397,7 @@ window.ACELYA_CATALOG = {
   },
   "edebiyat-elestirisi-bicim-ve-gosterge": {
     "title": "Edebiyat Eleştirisi I · Biçim ve Gösterge",
-    "tagline": "Bir belediye yeni saatini tanıtıyor. Peki eski saatin altındaki su tası niçin anlatılıyor? Üç cümleyi dört ayrı soruyla yeniden oku.",
+    "tagline": "Bir açılış haberinde su tasının ne işi var? Üç cümlenin yerini değiştir, son sözü kimin söylediğini dinle. Dört eleştiri yöntemiyle gerekçeni sına.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2409,7 +2411,7 @@ window.ACELYA_CATALOG = {
   },
   "edebiyat-elestirisi-okur-ve-toplum": {
     "title": "Edebiyat Eleştirisi II · Okur ve Toplum",
-    "tagline": "“Eski saatin altına her sabah bir tas su bırakılırdı.” İki okur bu anı nasıl canlandırıyor? Cümlenin söylemediği ayrıntıyı bul.",
+    "tagline": "Saati asan kurumun adını biliyoruz. Tası bırakan kişiyi tanıyor muyuz? İki cümleyi yeniden yaz, kendi eklediğin ayrıntıyla öykünün verdiği ipucunu ayır.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2423,7 +2425,7 @@ window.ACELYA_CATALOG = {
   },
   "edebiyatta-imge-ve-soz-sanatlari": {
     "title": "Edebiyatta İmge ve Söz Sanatları",
-    "tagline": "İmgeyi, sembolü, alegoriyi, ironiyi ve retorik yollarını aynı kıyı sahnesinin dilindeki küçük değişikliklerle karşılaştır.",
+    "tagline": "Camdaki damlalar inci gibi parlıyor. Onları küçük zillere çevir, seslerini dinle. Benzetme, metafor ve simgenin bir cümlede neyi değiştirdiğini araştır.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2433,7 +2435,9 @@ window.ACELYA_CATALOG = {
       "Alegori",
       "İroni",
       "Retorik",
-      "Logos"
+      "Logos",
+      "Benzetme",
+      "Metafor"
     ]
   },
   "ego-psikolojisi-ve-nesne-iliskileri": {
@@ -4843,7 +4847,7 @@ window.ACELYA_CATALOG = {
   },
   "karakter-ve-karakter-psikolojisi": {
     "title": "Karakter ve Karakter Psikolojisi",
-    "tagline": "Defne “Kural kuraldır” diyor. Anahtar arkadaşının cebine doğru ilerliyor. İki olası sonu izle, karakter hakkında ilk yorumunu yeni bir ipucuyla sına.",
+    "tagline": "Defne anahtarı arkadaşına bıraktı. Onu kayırdı mı? Nöbet kuralını ve çizelgeyi açıp bir davranıştan karaktere nasıl ulaştığını sına.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4852,7 +4856,8 @@ window.ACELYA_CATALOG = {
       "Düz karakter",
       "İç çatışma",
       "Arketip",
-      "Güvenilmez anlatıcı"
+      "Güvenilmez anlatıcı",
+      "Yuvarlak karakter"
     ]
   },
   "karar-ve-bilissel-yanliliklar": {
@@ -6387,7 +6392,7 @@ window.ACELYA_CATALOG = {
   },
   "metinlerarasilik-ve-uyarlama": {
     "title": "Metinlerarasılık ve Uyarlama",
-    "tagline": "Alıntı, gönderme, parodi ve anlatı aktarımını incele, bir roman sahnesinin görüntü ve sesle nasıl değiştiğini karşılaştır.",
+    "tagline": "“Saat tam dörtte sustu.” Aynı söz bir defterde, bir anlatıcının ağzında ve film karesinde neyi kanıtlar? Sahneyi yeniden kur.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8361,7 +8366,7 @@ window.ACELYA_CATALOG = {
   },
   "siir-cozumleme": {
     "title": "Şiir Çözümleme",
-    "tagline": "“Camı yalayan rüzgâr” dizesinde bir sözcüğü değiştir. Diline gelen tuzla camdaki hareket arasındaki bağı, ses tekrarını ve ritmi birlikte dinle.",
+    "tagline": "Cam önündeki rüzgârdan sazlıktaki kayığa geç. Dizenin tek sözcüğünü değiştirerek sesin, hece sayısının ve imgenin nasıl birlikte çalıştığını araştır.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9404,7 +9409,7 @@ window.ACELYA_CATALOG = {
   },
   "turlerin-poetikasi": {
     "title": "Türlerin Poetikası",
-    "tagline": "Trajedi, komedi, roman, öykü, polisiye, bilimkurgu ve fantastik aynı kapı sesinden hangi okur beklentilerini kuruyor?",
+    "tagline": "Aynı kapıya üç vuruş, aynı radyodan tek bir ses. Öykünün devamını seç. İpucu, karar ve tereddüt okurken beklediğin sonu nasıl değiştiriyor?",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,

@@ -160,7 +160,23 @@ body.app-page .lesson-data th, body.app-page .lesson-data td {
 .field-study label { display: flex; gap: .5rem; align-items: center; line-height: 1.35; min-height: 44px; cursor: pointer; }
 .field-study input { accent-color: var(--accent); margin: 0; }
 .field-study input[type=range] { width: 100%; display: block; min-height: 44px; cursor: pointer; }
-.field-study input[type=checkbox] { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+.field-study :is(input[type=checkbox], input[type=radio]) { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+.field-study select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .4rem .6rem;
+  margin-bottom: .6rem;
+  color: var(--text);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  font: inherit;
+}
+#peron-satirlar { padding-inline-start: 1.6rem; margin: .35rem 0 .8rem; font: 1.13rem/1.5 Georgia, serif; }
+#peron-satirlar li::marker { color: var(--text-muted); font: .82rem system-ui; }
+#ritim-cal { min-height: 44px; margin: .25rem 0 .8rem; }
+#ritim-durum { margin-inline-start: .45rem; font-size: .9rem; }
 .field-study output { display: block; padding: .6rem .9rem; border-inline-start: 3px solid var(--accent); background: var(--bg-input); font-variant-numeric: tabular-nums; }
 .field-study .field-row { margin-top: .5rem; display: grid; align-items: center; column-gap: 1rem; grid-template-columns: auto minmax(85px, 1fr); }
 @media (max-width: 480px) {

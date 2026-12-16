@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Edebiyat Eleştirisi I · Biçim ve Gösterge</title>
-  <meta name="description" content="Bir belediye yeni saatini tanıtıyor. Peki eski saatin altındaki su tası niçin anlatılıyor? Üç cümleyi dört ayrı soruyla yeniden oku.">
+  <meta name="description" content="Bir açılış haberinde su tasının ne işi var? Üç cümlenin yerini değiştir, son sözü kimin söylediğini dinle. Dört eleştiri yöntemiyle gerekçeni sına.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -17,8 +17,36 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Edebiyat Eleştirisi I · Biçim ve Gösterge</h1>
-      <p>Bir belediye yeni saatini tanıtıyor. Peki eski saatin altındaki su tası niçin anlatılıyor? Üç cümleyi dört ayrı soruyla yeniden oku.</p>
+      <p>Bir açılış haberinde su tasının ne işi var? Üç cümlenin yerini değiştir, son sözü kimin söylediğini dinle. Dört eleştiri yöntemiyle gerekçeni sına.</p>
     </header>
+    <section class="field-study" id="tasin-yeri" data-after-concepts aria-labelledby="tas-baslik">
+      <h3 id="tas-baslik">Son söz kimde kalsın?</h3>
+      <p>Öyküyü bir kez olduğu gibi oku. Tası anlatan cümleyi sona taşı, ardından metinden çıkar. Her okumada aklında kalan son görüntüyü karşılaştır.</p>
+      <svg viewBox="0 0 340 96" aria-hidden="true">
+        <g id="saat-simgesi">
+          <circle cx="54" cy="32" r="19" fill="none" stroke="#8de4d9" stroke-width="3"/>
+          <path d="M54 20V32L65 37" fill="none" stroke="#8de4d9" stroke-width="3" stroke-linecap="round"/>
+          <text x="54" y="78">Saat</text>
+        </g>
+        <path id="cumle-oklari" d="M91 38H127l-7-7m7 7-7 7M210 38H246l-7-7m7 7-7 7" stroke="#aebfce" stroke-width="2" fill="none"/>
+        <g id="tas-simgesi" transform="translate(170 0)">
+          <path d="M-25 29a25 22 0 0 0 50 0" fill="#e29977"/>
+          <ellipse cy="29" rx="25" ry="6" fill="#90dcf2" stroke="#ffe7bb" stroke-width="2"/>
+          <text y="78">Tas</text>
+        </g>
+        <g id="anons-simgesi" transform="translate(286 0)">
+          <path d="M-20 26H-9L12 13V49L-9 38H-20ZM-17 38L-13 53H-6L-9 38" fill="#ffcf81"/>
+          <path d="M18 22q7 9 0 18M23 16q12 15 0 30" stroke="#ffcf81" stroke-width="2" fill="none"/>
+          <text y="78">Anons</text>
+        </g>
+      </svg>
+      <label><input id="tas-son" type="checkbox"> Tası anlatan cümleyi sona taşı</label>
+      <label><input id="tas-sil" type="checkbox"> Bu cümleyi çıkar</label>
+      <figure class="reading-sample">
+        <blockquote class="reading-passage" id="tas-metin">Belediye meydana bir saat astı. <mark id="tas-cumle">Eski saatin altına her sabah bir tas su bırakılırdı.</mark> <span id="anons-cumle">Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.</span></blockquote>
+      </figure>
+      <output id="sira-yorum" for="tas-son tas-sil" aria-live="polite"></output>
+    </section>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#atolye">Okuma atölyesi</a>
       <a href="#baglam">Kavramlar ve bağlam</a>
@@ -27,7 +55,7 @@
     </nav>
     <section class="lesson-lab" id="atolye" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Okuma atölyesi</h2>
-      <p>Öykü açılışta sona eriyor. Tası ertesi sabah da gördüğün kareyi aklında tut. Menüyü değiştirirken hangi sözlerin metne, hangi ayrıntıların senin hayaline ait olduğunu denetle.</p>
+      <p>Öykünün ilk hâline döndün. Aynı üç cümleye dört farklı soruyla yaklaş. İşaretli bölümden başlayan her yorumun öykünün dışında bıraktığı bir soruyu bul.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -43,7 +71,7 @@
         </form>
         <div class="lesson-output">
           <figure class="reading-sample">
-            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Belediye meydanına bir saat astı. <mark>Eski saatin altına her sabah bir tas su bırakılırdı</mark>. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.</blockquote>
+            <blockquote class="reading-passage" id="okuma-metni" aria-live="polite">Belediye meydana bir saat astı. <mark>Eski saatin altına her sabah bir tas su bırakılırdı</mark>. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.</blockquote>
 
             <figcaption>Bu ders için yazılmış özgün uygulama metni</figcaption>
           </figure>
@@ -66,18 +94,20 @@
       <p>Barthes’ın kültürel gösterge yorumlarında sıradan biçimler tarihsel değerler taşır. Bir düzen vaadinin ‘doğal’ görünmesi bir kültürün o vaadi nasıl sunduğu ile ilişkilidir. Metin incelemesinde hem göstergeyi hem de onu bu şekilde okuyabilmemizi sağlayan başka işaretleri göster.</p>
 
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" data-reading-check id="sinama">
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Bir ayrıntının alışılmış anlatım akışını yavaşlatmasını hangi kavramla inceleyebilirsin?</summary><p>Yadırgatma, su tası örneğinde olduğu gibi alışılmış bir bağlantıyı geciktirip dikkati tazeleyebilir.</p></details>
       <details class="lesson-question"><summary>“Saat” sözcüğünün gösterileni hangisidir?</summary><p>Gösterilen kavramdır. Ses imgesi gösterendir. Meydana asılan saat ise belirli bir nesnedir.</p></details>
       <details class="lesson-question"><summary>Hangi ayrıntı yeni saatin herkese düzen getireceği yorumunu doğrudan destekler?</summary><p>Duyurudaki “kimse” sözü vaadi herkes için geçerli kılar.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="edebiyat-elestirisi-okur-ve-toplum.html">Aynı meydanı okur ve toplumsal kurumlar açısından yeniden oku.</a></li>
         <li><a href="edebiyatta-imge-ve-soz-sanatlari.html">İmge ile sembolün metindeki rollerini ayır.</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://oyc.yale.edu/english/engl-300/lecture-7">Yale, Russian Formalism</a> · Şklovski ve Rus biçimci yaklaşım.</li>
@@ -91,25 +121,25 @@
   <script type="application/json" id="reading-options">
     {
       "bicim": [
-        "Belediye meydanına bir saat astı. ⟦Eski saatin altına her sabah bir tas su bırakılırdı⟧. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. ⟦Eski saatin altına her sabah bir tas su bırakılırdı⟧. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.",
         "Saat haberinin ortasında duran su tası, alıştığımız anlatım sırasını kesiyor.",
         "Saatin asılmasından dakiklik vaadine doğruca geçmek mümkün. Ortadaki cümle seni bu kez yere, saatin altına baktırıyor.",
         "Meydanda su bırakmak olağan olabilir. Yadırgatmayı okurun alıştığı anlatım sırasıyla açıklayabilirsin."
       ],
       "yakin": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: ⟦Artık kimse geç kalmayacak⟧.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlöründen “⟦Artık kimse geç kalmayacak⟧” sözü duyuldu.",
         "Duyurunun kesinliğiyle eski alışkanlığın belirsiz geleceği yan yana duruyor.",
-        "“Her sabah” eski tekrarın, “artık” yeni bir başlangıç iddiasının işareti. “Kimse” bu iddiayı herkese yayıyor.",
+        "“Her sabah” geçmişteki bir alışkanlığı, “artık” ise bir başlangıcı düşündürüyor. “Kimse” bu iddiayı herkese yayıyor.",
         "İroni duyduysan hangi sözcüğe dayandığını göster. Metin kimsenin gerçekten gecikip gecikmediğini anlatmıyor."
       ],
       "yapi": [
-        "Belediye meydanına bir saat astı. ⟦Eski saatin⟧ altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlörü duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. ⟦Eski saatin⟧ altına her sabah bir tas su bırakılırdı. Açılış günü belediye hoparlöründen “Artık kimse geç kalmayacak” sözü duyuldu.",
         "İlk cümledeki saat, ikinci cümlenin yardımıyla yeni bir saat olarak okunuyor.",
         "“Eski” sıfatı iki saati ayırır. Açılış ile gündelik tekrar da bu ayrımı başka bir düzeyde kurar.",
         "Eski saati değersiz saydığımızı metin söylemiyor. Bir karşıtlık bulmak hangi tarafa değer verildiğini tek başına göstermez."
       ],
       "gosterge": [
-        "Belediye meydanına bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü ⟦belediye hoparlörü⟧ duyurdu: Artık kimse geç kalmayacak.",
+        "Belediye meydana bir saat astı. Eski saatin altına her sabah bir tas su bırakılırdı. Açılış günü ⟦belediye hoparlöründen⟧ “Artık kimse geç kalmayacak” sözü duyuldu.",
         "Açılış töreni, bir ölçüm aracına düzen getireceği umudunu yüklüyor.",
         "Hoparlör belediyenin sesini meydana yayar. “Kimse” sözü vaadi oradaki herkes için geçerli kılar.",
         "Aynı saat birinin evinde aile hatırası olabilir. Anlamı değiştiren, burada ona eşlik eden kamusal işaretlerdir."
@@ -118,5 +148,30 @@
   </script>
   <script src="shared/lesson-lab.js"></script>
   <script src="shared/reading-workshop.js"></script>
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const sentence = byId("tas-cumle");
+      const announcement = byId("anons-cumle");
+      const middle = document.createTextNode(" ");
+      function edit() {
+        const cut = byId("tas-sil").checked;
+        const last = byId("tas-son").checked;
+        byId("tas-son").disabled = cut;
+        byId("tas-metin").replaceChildren("Belediye meydana bir saat astı. ",
+          ...(cut ? [announcement] : last ? [announcement, middle, sentence] : [sentence, middle, announcement]));
+        byId("saat-simgesi").setAttribute("transform", cut ? "translate(34 0)" : "translate(0 0)");
+        byId("tas-simgesi").setAttribute("transform", cut ? "translate(-90 0)" : last ? "translate(286 0)" : "translate(170 0)");
+        byId("anons-simgesi").setAttribute("transform", cut ? "translate(252 0)" : last ? "translate(170 0)" : "translate(286 0)");
+        byId("cumle-oklari").setAttribute("d", cut ? "M133 38H207l-7-7m7 7-7 7" : "M91 38H127l-7-7m7 7-7 7M210 38H246l-7-7m7 7-7 7");
+        byId("sira-yorum").textContent = cut
+          ? "Elinde iki cümle kaldı. Saat asılıyor, hemen ardından vaat geliyor. Saati “yeni” diye okumana yardım eden “eski” sözcüğü de kayboldu."
+          : last ? "Son söz su tasında. Anons geleceği haber verdi, ama öykü geçmişteki bir alışkanlığa dönerek bitti. Artık hangi sabahı merak ediyorsun?"
+          : "Tas, saatin asılmasıyla anons arasına giriyor. Son sözü hoparlörden işitiyorsun. Biraz önce okuduğun “her sabah” ile bu “artık” nasıl karşılaşıyor?";
+      }
+      byId("tasin-yeri").addEventListener("change", edit);
+      edit();
+    })();
+  </script>
 </body>
 </html>

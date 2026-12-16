@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   "slug": "karakter-ve-karakter-psikolojisi",
   "predict": "Defne’nin sözüyle anahtarın son konumu arasında nasıl bir ilişki kuracaksın? Kural hakkında ne bilmen gerekecek?",
   "transfer": {
-    "prompt": "Bir anlatıcı “Mektubu çoktan unuttum” dedikten sonra zarfın köşesindeki mürekkep lekesini anlatıyor. Bu ayrıntı anlatıcı hakkındaki yorumunu nasıl değiştirir?",
-    "answer": "Lekenin bellekteki canlılığıyla unutma iddiası arasında bir gerilim var. Anlatıcı mektubun etkisini kendinden bile gizlemeye çalışıyor olabilir. Başka sahnelerde de böyle çelişkiler arayarak yorumunu sınayabilirsin."
+    "prompt": "“Babam o mektubu çoktan unuttu,” diyor anlatıcı. Bir sayfa sonra babanın her taşınmada zarfı kendi cebinde taşıdığını öğreniyorsun. İlk yargıyı nasıl düzeltirsin? Yeni bir açıklamayı hangi ayrıntıyla sınarsın?",
+    "answer": "Zarfı her taşınmada özenle saklaması, babanın mektuba hâlâ önem verdiğini düşündürüyor. Anlatıcı babasının duygularını eksik okumuş olabilir. Yine de zarfın içinde hâlâ bir mektup olup olmadığını sorardım. Belki de baba o zarfı yıllardır başka bir şeyi saklamak için kullanıyor."
   },
   "title": "Karakter ve Karakter Psikolojisi",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Defne “Kural kuraldır” diyor. Anahtar arkadaşının cebine doğru ilerliyor. İki olası sonu izle, karakter hakkında ilk yorumunu yeni bir ipucuyla sına.",
+  "tagline": "Defne anahtarı arkadaşına bıraktı. Onu kayırdı mı? Nöbet kuralını ve çizelgeyi açıp bir davranıştan karaktere nasıl ulaştığını sına.",
   "hook": "Defne’nin elini arkadaşının cebine birkaç santim kala durdur. Şimdi onun hakkında kesin olarak ne söyleyebilirsin? Hareketi tamamladığında hangi sorular hâlâ açık kalacak?",
-  "bigIdea": "Bir kişinin söylediği sözü ve yaptığı işi gösterebilirsin. Neden böyle davrandığını açıklarken bir çıkarım yaparsın. Güçlü bir yorum, başka bir olasılıkla nasıl sınanacağını da gösterir.",
+  "bigIdea": "“Defne adildi” diyen bir anlatıcı bize bir özellik sunar. “Defne anahtarı Ece’ye bıraktı” dediğinde ise adil olup olmadığını anlamak için bağlama bakarız. <strong>Karakteri dolaylı yoldan tanıtırken</strong> yazar bazen en önemli ipucunu karakterin dışında, duvara asılı bir kâğıtta bırakır.",
   "story": [
     "Defne, bekçiden her gün duyduğu sözü tekrarlıyor. “Kural kuraldır.” Sonra bir anahtarı arkadaşının paltosuna doğru uzatıyor. Bekçinin sesini taklit ederken gülümsediğini düşündün mü? Sahneyi yeniden oku. O gülümsemeyi metne kim ekledi?",
     "Bir olasılık yaz. Defne, arkadaşını dışarıda bırakmak istemiyor. Bir tane daha yaz. Belki de ödünç aldığı anahtarı sahibine geri veriyor. İlk yorum için arkadaşının kapıda kaldığını, ikinci yorum için anahtarın ona ait olduğunu öğrenmek isteyebilirsin.",
@@ -20,24 +20,28 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   ],
   "core": [
     {
-      "heading": "Düz ve yuvarlak karakter",
-      "body": "Forster’ın ayrımını bir beklentiyle dene. Bekçi her gelişinde aynı sözü tekrarlar. Defne bu sözü devralıp beklenmedik bir hareket yaptığında şaşırırsın. Başka sahnelerdeki davranışları bu sürprizi inandırıcı kılıyorsa karakterin farklı yönlerini birlikte okumaya başlarsın."
+      "heading": "Elin yaptığı, okurun eklediği",
+      "body": "Anahtar sonunda cebin içinde. “Bıraktı” dersen bir hareketi anlatırsın. “Gizledi” dersen Defne’nin bir şeyin bulunmasını istemediğini de öne sürersin. Bu ikinci fiili seçmene hangi ayrıntı yol açtı?",
+      "more": "Niyeti görünür kılan bir cümle ekle",
+      "further": "“Defne, anahtarın üstünü mendille örttü.” Bu ayrıntı gizleme yorumunu destekler. Mendil anahtarın yolda ses çıkarmasını önlemek için de orada olabilir. Bir sonraki cümlede Defne’nin kime kulak kabarttığını ara."
     },
     {
-      "heading": "Değişimi zamana yaymak",
-      "body": "“Aylarca” ile “bu kez” sözleri arasındaki mesafeyi bul. Anahtarı hep yanında taşıyan Defne çantasında yerini boş bırakıyor. Bir karakterin zaman içindeki değişimini anlatan karakter arkını kurmak için bu kararın sonraki bir sınamada sürüp sürmediğini ara."
+      "heading": "İki istek ne zaman çatışır?",
+      "body": "Defne bir söz vermiş. Bir yandan da dışarıda bekleyen arkadaşını içeri almak istiyor. Anahtarı kimseye vermeyeceğine söz verdiyse iki isteği bağdaştırmak zor. Arkadaşını bekletmeyeceğine söz verdiyse aynı hareket iki amaca da hizmet eder. <strong>İç çatışma</strong> yorumun, sözün içeriğine bağlı."
     },
     {
-      "heading": "Birbiriyle yarışan amaçlar",
-      "body": "“Söz verdim” diyen Defne kapı dışındaki öksürüğü duyuyor. Arkadaşını içeri almakla verdiği sözü tutmak arasında kalmış olabilir. İç çatışma yorumunu sınamanın ilk yolu, sözün kime ve ne için verildiğini araştırmaktır."
+      "heading": "Bir sürprize inanmak",
+      "body": "Bekçi her geldiğinde aynı sözü söylüyor. Onu kuralcılığıyla hemen tanıyorsun. Forster böyle tek bir özellik çevresinde kurulan kişilere <strong>düz karakter</strong> der. <strong>Yuvarlak karakter</strong> ise seni şaşırtabilir ve dönüp önceki sayfalara baktığında bu şaşırtıcı karara inanabilirsin.",
+      "more": "Bir sürpriz yeter mi?",
+      "further": "Bekçi son sayfada kapıyı açtı. Daha önce kuralı her uygulayışında içeridekileri tek tek saydığını hatırlarsan bir bağlantı kurabilirsin. Bu kez sayı bir eksik. Kapıyı açması, şimdiye dek katılık sandığın dikkatin başka bir yüzünü gösteriyor."
     },
     {
-      "heading": "Eşiğin iki tarafı",
-      "body": "Önce Defne anahtarı bekçiden alır. Döndüğünde onu bir başkasına verir. Başka öykülerde de rastlanan eşik bekçisi rolünü burada iki kişi üstlenebilir. Arketip benzerliğini savunurken anahtarı alanla verenin elindeki yetkiyi ayrı ayrı incele."
+      "heading": "Bu kez mi, bundan böyle mi?",
+      "body": "“Bu kez anahtarı Ece’ye bıraktı.” Bir istisna görüyorsun. “O günden sonra her nöbet değişiminde anahtarı sıradaki kişiye bıraktı.” Artık bir alışkanlık var. <strong>Karakter arkını</strong> incelerken önceki ve sonraki seçimleri karşılaştır. Bu sırada koşullar da değişmiş olabilir."
     },
     {
-      "heading": "Anlatıcı sorumluluğu nereye koyuyor?",
-      "body": "“Vermedim” sözü ile “kendiliğinden düştü” açıklamasını birlikte oku. İkinci cümlede anahtar hareket ediyor, anlatıcının eli görünmez oluyor. Güvenilirliği sınamak için aynı anı bir tanığın nasıl anlattığını arayabilirsin."
+      "heading": "Öyküyü şimdi Defne anlatsın",
+      "body": "“Vermedim. Anahtar cebine kendiliğinden düştü.” Defne’nin bu anlatımında kendi elinden söz edilmiyor. Bir tanık Defne’nin cebin düğmesini bile iliklediğini söylerse anlatıcının <strong>güvenilirliğini</strong> sorgularsın. Tanığın o sırada nerede durduğunu da sormalısın."
     }
   ],
   "lab": {
@@ -81,14 +85,14 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
     }
   ],
   "worked": {
-    "title": "Defne yardım mı etti?",
-    "prompt": "“Defne anahtarı arkadaşının paltosuna koydu.” Bu cümleden yardım ettiği sonucunu çıkarabilir misin?",
+    "title": "Bir fiili geri al",
+    "prompt": "“Defne, Ece’ye kapıyı açmadı. Ece atkısını yüzüne kadar çekti.” Bir okur “Defne arkadaşını cezalandırdı” diyor. Bu yorumu nasıl sınarsın?",
     "steps": [
-      "Görünen davranışı niyet bildiren sözcük kullanmadan yaz. Anahtar elden paltonun cebine geçiyor.",
-      "Bir açıklama kur. Defne arkadaşının içeri girmesini istiyor olabilir. Bu açıklama için anahtarın hangi kapıyı açtığını bilmek istersin.",
-      "Rakip açıklamayı yaz. Defne anahtarı iade ediyor olabilir. Bunun için de anahtarın daha önce kime ait olduğunu sor."
+      "İki hareketi ayır. Defne kapıyı açmadı. Ece atkısını çekti. Aralarında daha önce ne geçtiğini bilmiyorsun.",
+      "“Cezalandırdı” fiilinin eklediği niyeti bul. Defne’nin Ece’ye bir bedel ödetmek istediğini varsayıyoruz. Peki kapıyı açabilecek durumda mıydı?",
+      "Önceki sayfaya dön. “Anahtar, Defne’nin elinde ikiye ayrılmıştı.” Bu cümleyle kapının kapalı kalmasını başka türlü açıklayabilirsin."
     ],
-    "result": "Aktarma iki açıklamaya da uyuyor. Arkadaşın “Sonunda anahtarımı geri aldım” dediği bir devam, iade yorumunu güçlendirirdi. Bu son cümleyi biz ekledik."
+    "result": "Anahtar kırıldıysa kapının kapalı kalması, Defne’nin Ece’yi cezalandırmak istediğine zayıf bir dayanak olur. Ece’nin üşümesi bir sonuç. Defne’nin nasıl biri olduğu sorusu hâlâ açık."
   },
   "misconceptions": [
     {
@@ -120,6 +124,10 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
     {
       "term": "Güvenilmez anlatıcı",
       "definition": "Anlatıdaki başka işaretlerle açıklaması veya değerlendirmesi sorgulanan anlatıcı."
+    },
+    {
+      "term": "Yuvarlak karakter",
+      "definition": "Forster’ın ayrımında okuru inandırıcı biçimde şaşırtabilen kurmaca kişi."
     }
   ],
   "bridge": {
@@ -132,34 +140,34 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
   },
   "quiz": [
     {
-      "question": "İç çatışma yorumunu hangi iki ayrıntı birlikte destekleyebilir?",
+      "question": "“Arda bardağı masaya bıraktı.” Bu cümlenin hangi yazımında Arda’ya yeni bir amaç yükleniyor?",
       "options": [
-        "Verilmiş bir söz ve dışarıda öksüren arkadaşa uzanan anahtar",
-        "Anahtarın rengi ve büyüklüğü",
-        "Bekçinin adı ve yaşı"
-      ],
-      "answer": 0,
-      "explanation": "Verilmiş bir söz ile arkadaşa uzatılan anahtar iki ayrı amaç düşündürebilir. Sözün içeriğini bilmek bu yorumu sınamaya yardım eder."
-    },
-    {
-      "question": "“Anahtar kendiliğinden düştü” iddiasını nasıl sınarsın?",
-      "options": [
-        "Bekçinin sesini tarif ederim",
-        "Aynı anı gören birinin anlatımıyla karşılaştırırım",
-        "Anahtarın hangi kapıyı açtığını bulurum"
-      ],
-      "answer": 1,
-      "explanation": "Aynı ana tanık olan başka biri elin hareketini anlatarak kaza iddiasını sınamana yardım edebilir."
-    },
-    {
-      "question": "İki öyküde de bir eşik bekçisi varsa neyi karşılaştırırsın?",
-      "options": [
-        "Yalnız karakterlerin adlarını",
-        "Yalnız kapının rengini",
-        "Bekçinin geçişi nasıl ve hangi yetkiyle düzenlediğini"
+        "Arda cam bardağı masaya bıraktı.",
+        "Arda bardağı masanın ucuna bıraktı.",
+        "Arda bardağı bana gözdağı vermek için bıraktı."
       ],
       "answer": 2,
-      "explanation": "Bekçinin geçişi nasıl ve hangi yetkiyle düzenlediğine bakmak, ortak rolü ve bağlam farklarını birlikte gösterir."
+      "explanation": "Bardağın malzemesini ya da yerini görebilirsin. “Gözdağı vermek” için Arda’nın ne istediğine ilişkin ek bir dayanak gerekir."
+    },
+    {
+      "question": "Bir oyuncu ilk kez başrolü geri çevirdi. Kalıcı bir değişim yorumunu en çok hangi devam güçlendirir?",
+      "options": [
+        "Sonraki üç oyunda da başka oyuncuların öne çıkmasını istedi.",
+        "O gece salona herkesten önce gelmişti.",
+        "Yönetmen bu yanıtı hiç beklemiyordu."
+      ],
+      "answer": 0,
+      "explanation": "Benzer kararı farklı zamanlarda vermek, o geceye özgü bir istisna olasılığını azaltır. Yönetmenin şaşırması yalnızca ilk beklentiyi gösterir."
+    },
+    {
+      "question": "Her bölümde son kuruşu hesaplayan biri finalde bütün parasını bağışlıyor. Bu sürprizi Forster’ın ölçütüyle inandırıcı kılabilecek ipucu hangisi?",
+      "options": [
+        "Önceki bölümde cüzdanının rengi uzun uzun anlatılır.",
+        "İlk sayfalarda bağış kutusundaki hedef tutarı her gün gizlice kontrol eder.",
+        "Anlatıcı son sayfada okurun çok şaşıracağını söyler."
+      ],
+      "answer": 1,
+      "explanation": "Hedef tutarı izlediğini öğrenince tutumluluğuna yeni bir anlam verebilirsin. Son seçim seni şaşırtırken eski sahnelerle bir bağ da kuruyor."
     }
   ],
   "next": [
@@ -203,5 +211,12 @@ window.ACELYA_DIGEST["karakter-ve-karakter-psikolojisi"] = {
       "question": "İkinci iz ilkinden nerede ayrıldı? Geri dönüşü gördüğünde Defne hakkında hangi yorumunu değiştirdin?",
       "description": "Anahtar cebin ağzından geri dönüyor. İki kesik çizgi farklı yönlere uzanıyor."
     }
+  },
+  "reading": {
+    "question": "Arkadaşına anahtarı veren Defne, kuralı çiğnedi mi?",
+    "intro": "“Kural kuraldır,” dedi Defne. Koridorda asılı paltolardan birine uzandı. Arkadaşı Ece’nin cebine doğru giden anahtarı sen de görüyorsun. Aklına gelen ilk sıfatı sakla. Birazdan onu sınayacağız.",
+    "lens": "Anahtarın dişlerini cebin dikişine göre izle. Kararı anlatmak için hangi fiili kullanırsın? O fiil Defne’nin niyeti hakkında da bir şey söylüyor mu?",
+    "practice": "İlk yargını iki belgeyle sına",
+    "takeaway": "“Ece’nin cebine bıraktı” bir davranışı, “Ece’yi kayırdı” ise o davranışın olası bir nedenini anlatıyor. Bir karakteri yorumlarken aradaki adımı göster. Hangi ayrıntı fikrini destekledi, hangisi ilk yargını değiştirmeni gerektirdi?"
   }
 };
