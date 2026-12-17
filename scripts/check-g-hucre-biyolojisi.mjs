@@ -215,7 +215,7 @@ if(process.argv.includes('--browser')){
    eq(await page.locator('.hb-mcard').count(),8,'sekiz hata kartı');const m0=await read('m-buyukVerimli');await click('mb-buyukVerimli');await settle();ok(m0!==await read('m-buyukVerimli'),'Başka sayılar metni değiştirir');await has('m-osmozCozunen','hiç değişmedi');
    await noOverflow('06');
    // bağlantılar
-   for(const href of['enzim-kinetigi.html','fotosentez-solunum.html','dna-replikasyon.html','mitoz-mayoz.html','gen-ifadesi-ve-molekuler-biyoloji.html','sinir-hucresi-ve-aksiyon-potansiyeli.html'])eq(await page.locator(`.hb-bridge a[href="${href}"]`).count()>=1,true,'köprü '+href);
+   for(const href of['enzim-kinetigi.html','fotosentez-solunum.html','dna-replikasyon.html','mitoz-mayoz.html','gen-ifadesi-ve-molekuler-biyoloji.html','sinir-hucresi-ve-aksiyon-potansiyeli.html'])eq(await page.locator(`#defter-sonraki a[href="${href}"]`).count(),1,'köprü '+href);
    // tema değişince yeniden çizim
    await click('tab-t4');await settle();await page.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme==='light'?'dark':'light');await page.waitForTimeout(150);await painted('t4f');
    eq(errors.join(' | '),'',`[${width}] konsol hatası`);await ctx.close();

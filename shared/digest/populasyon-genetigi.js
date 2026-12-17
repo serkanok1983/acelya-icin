@@ -1,170 +1,164 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["populasyon-genetigi"] = {
-  "predict": "Turkuaz karenin kenarı uzarken iki sarı dikdörtgenin toplam alanı nasıl değişecek? En büyük alanı hangi konumda bekliyorsun?",
+  "predict": "İki sarı alanın toplamı başlangıçta %32. Seçtiğin yolun sonunda bu toplam başlangıca göre daha küçük mü, daha büyük mü, yoksa aynı mı olacak?",
   "transfer": {
-    "prompt": "Bir karede Aa oranı %32, AA oranı %64. Bir arkadaşın A’nın payına %64 diyor. Hangi kopyaları saymayı unuttu? A’nın payını sen hesapla.",
-    "answer": "Her AA bireyinde iki, her Aa bireyinde bir A kopyası var. Yüz bireyde 2 × 64 + 32 = 160 A kopyası ve toplam 200 kopya bulunur. A’nın payı 160/200 = 0,8 olur."
+    "prompt": "Bir adada 50 birey var. İncelenen gen her bireyde iki kopya ve 100 kopyanın 30’u A. Sayımdan kaç bireyin A taşıdığını kesin olarak bulabilir misin?",
+    "answer": "En az 15 bireyde ikişer A, en çok 30 bireyde birer A olabilir. Aradaki dağılımları ayırmak için AA veya Aa sayısını da bilmeliyim. A sıklığının %30 olduğunu söyleyebilirim."
   },
   "slug": "populasyon-genetigi",
   "title": "Popülasyon Genetiği: Gen Havuzunun Matematiği",
   "field": "Biyoloji",
   "level": "Lise–Lisans",
   "minutes": 50,
-  "tagline": "A alelinin payını %20’den %80’e taşı. Aynı genotipi veren iki sarı alanı topla ve başlangıçtaki değerin neden geri geldiğini açıkla.",
-  "hook": "İki topluluktan birinde A alelinin payı %20, ötekinde %80. İkisinde de Aa genotipinin aynı sıklıkta görülmesini beklemek için hangi koşul gerekir?",
-  "bigIdea": "Aynı havuzdan iki bağımsız seçim yaparken A’nın payı p, a’nın payı q = 1 − p olsun. Bir A ve bir a seçmenin iki yolu var. Her yolun olasılığı pq olduğundan <strong>heterozigotların beklenen payı</strong> 2pq olur.",
+  "tagline": "Sekiz bireyde on altı gen kopyasını yeniden eşleştir. Bir alelin sıklığı sabitken onu taşıyan birey sayısının nasıl değişebildiğini gör.",
+  "hook": "Sekiz A kopyası kaç bireyde bulunabilir? Sekiz kartın her birinde iki yuva var. Elinde sekiz A ve sekiz a taşı tutuyorsun. Önce aynı harfleri yan yana koy. Şimdi her A’yı bir a ile eşleştir. Tek bir taş eklemeden A taşıyan birey sayısını değiştirdin. Peki aynı eşleşmeleri şansa bıraksan ne beklerdin?",
+  "bigIdea": "Bir genin farklı biçimlerine <strong>alel</strong> denir. A ve a iki alel olsun. Her bireyde bu genden iki kopya varsa AA, Aa ve aa olmak üzere üç farklı çift görülebilir. Bireyin o gen bakımından taşıdığı çift onun <strong>genotipini</strong> verir.",
   "story": [
-    "İlk seçimin sonucunu bir kâğıdın üst kenarına, ikinciyi sol kenarına yaz. İlk seçimde A, ikinci seçimde a gelirse bir sarı bölgeye düşersin. Sırayı değiştirirsen öteki sarı bölgeye geçersin. Seçimlerin kaydı farklı görünür. Bireyin taşıdığı alel çifti ise aynıdır.",
-    "Şimdi kareyi köşegeninin çevresinde çevirir gibi düşün. Sarı dikdörtgenler yer değiştirir ve tam olarak üst üste oturur. Bu simetri iki eşit katkıyı birden saymamız gerektiğini gösterir. Birini atlarsan olası seçimlerin bir bölümünü hesaba katmamış olursun. Kontrol etmek için bütün alanları topla.",
-    "1908’de Godfrey Hardy ve Wilhelm Weinberg’in birbirinden bağımsız olarak ortaya koyduğu ilkenin önemli bir sonucu var. Bir alelin baskın olması, o alelin sonraki kuşakta kendiliğinden yaygınlaşmasını gerektirmez. Karedeki her AA iki A, her Aa bir A taşır. Bu kopyaları saydığında hangi sıklığa geri döndüğünü hesaplayabilirsin."
+    "Sekiz kartın dördüne ikişer A, kalanına ikişer a koydun. Her A taşıyan kartta iki A var. Bir arkadaşın dört kartı sayıp “Grubun yarısında A var” diyor. Sen sekiz taşı sayıp “Kopyaların yarısı A” diyorsun. İki cümledeki yarımın aynı şeyi anlatıp anlatmadığını sınayabilirsin.",
+    "AA yazan bir kartla aa yazan bir kartı seç. Aralarında birer taş değiştirince ikisi de Aa oldu. Şimdi beş kartta A var ama sayı hâlâ sekiz A. Her kartta birer A olana kadar devam edersen bireylerin tamamı A taşırken bütün kopyaların yalnız yarısı A kalır.",
+    "Kareye geri dön. Onun kenarları, elindeki on altı taş tükenirken değişen bir torbayı göstermiyor. Her seçimde aynı olasılıkları koruyan iki bağımsız kaynağı gösteriyor. Kartlarda tam olarak ne gördüğünle bu modelde ne beklediğin farklı soruları yanıtlıyor."
   ],
   "core": [
     {
-      "heading": "Bireyleri mi sayıyorsun, kopyaları mı?",
-      "body": "p = 0,2 ve q = 0,8 al. Yüz bireyde beklenen sayılar 4 AA, 32 Aa ve 64 aa olur. A kopyalarını sayarken dört bireyden sekiz, otuz iki bireyden otuz iki kopya gelir. Toplam 200 kopyanın 40’ı A. Başlangıçtaki %20’ye döndün. Bu kare iki seçimin aynı frekanslarla bağımsız yapıldığını varsayar. Seçilim, göç, mutasyon veya sonlu örneklem etkisi sonraki kuşaklarda payları değiştirebilir.",
-      "formula": "AA : Aa : aa = p² : 2pq : q²",
-      "formulaNote": "Veriyle sınarken p sayımdan tahmin edildiği için χ² testinde serbestlik derecesi 3 − 1 − 1 = 1'dir; %5 sınırı 3,84."
+      "heading": "Paydada kim var?",
+      "body": "Dört AA, sıfır Aa ve dört aa saydığında sekiz birey ve on altı kopya görürsün. Bir AA iki A verir, bir Aa yalnız bir A verir. A sıklığını bulurken paya sekiz A, paydaya on altı kopya yaz. Sonuç 0,5.",
+      "more": "Genotipleri sayarken her kart tek oy verir. AA sıklığı 4/8, Aa sıklığı 0/8 ve aa sıklığı 4/8. Üçü birlikte 1 eder.",
+      "further": "A’nın sıklığına p, a’nın sıklığına q diyelim. Bu modelde iki seçenek bulunduğu için p + q = 1.",
+      "formula": "p = (2 × AA sayısı + Aa sayısı) / (2 × birey sayısı)",
+      "formulaNote": "Bir kopyanın sayımdaki ağırlığı, harfin büyük ya da küçük yazılmasına bağlı değildir.",
+      "advancedFormula": true
     },
     {
-      "heading": "Bir kuşağın örnekleme hatası kalıcı olabilir",
-      "body": "Sanal havuzdan bir sonraki kuşağı kurarken tam p oranında A kopyası seçmek zorunda değilsin. Bir kez seçtiğin sayılar, sonraki seçimin olasılıklarını da değiştirir. Bu birikime genetik sürüklenme denir. Dışarıdan yeni kopya gelmediğinde ve mutasyon olmadığında kaybolan aleli yeniden çekemezsin. Beklenen çeşitlilik, küçük havuzlarda bu nedenle daha hızlı azalır.",
-      "formula": "H<sub>t</sub> = H₀ (1 − 1/(2N))<sup>t</sup> ≈ H₀ e<sup>−t/(2N)</sup>",
-      "formulaNote": "2N kuşakta heterozigotluk başlangıcın yaklaşık e⁻¹ ≈ 0,368 katına iner. Bu, beklenen değer için bir eşitliktir; tek tek popülasyonlar dalgalanır."
+      "heading": "İki sarı alan neden birlikte sayılır?",
+      "body": "Karede iki bağımsız seçimin her birinde A gelme olasılığı p olsun. Önce A, sonra a olasılığı p × q. Önce a, sonra A olasılığı q × p. Bu iki durum aynı genotipi verir. Birlikte görülme payları 2pq olur.",
+      "more": "A’nın payı 0,2 ise ötekinin payı 0,8. İkisini yer değiştirince çarpım aynı kaldığından sarı alan yine %32 eder. İki köşedeki kareler ise büyüklüklerini değiş tokuş eder.",
+      "further": "Rastgele eşleşmede iki kaynaktaki alel sıklıkları aynıysa bu oranları beklersin. Kuşaklar boyunca sıklığın da sabit kalması için seçilim, göç, mutasyon ve sonlu sayıda bireyden kaynaklanan rastgele dalgalanma gibi etkileri dışarıda bırakırız.",
+      "formula": "p² + 2pq + q² = 1",
+      "formulaNote": "Sırayla AA, Aa ve aa genotiplerinin Hardy–Weinberg modelindeki beklenen payları.",
+      "advancedFormula": true
     },
     {
-      "heading": "Seçilim alel sıklığını nasıl değiştirir?",
-      "body": "Genotiplerin göreli uyumları w₁₁, w₁₂, w₂₂ ise seçilimden sonra A₁ payı p′ = (p²w₁₁ + pq w₁₂) / <span class=ov>w</span> olur; <span class=ov>w</span> ortalama uyumdur. Değişimin hızı p'ye bağlıdır: çekinik yararlı bir alel nadirken neredeyse hep heterozigotta saklanır ve seçilim onu görmez; baskın yararlı alel çabuk yayılır ama son adımı yavaştır. Heterozigot en uyumluysa (w₁₂ > w₁₁, w₂₂) iki alel de kararlı bir iç dengede korunur. Sonlu popülasyonda yararlı bir mutasyon da tek kopyayla başlar ve kolayca kaybolabilir: Kimura'nın difüzyon sonucuna göre büyük Ns'de sabitlenme olasılığı yalnızca yaklaşık s'dir (burada s homozigotun, s/2 heterozigotun yararıdır; heterozigot yararı s alınırsa sonuç yaklaşık 2s olur).",
-      "formula": "Δp = pq [p(w₁₁ − w₁₂) + q(w₁₂ − w₂₂)] / <span class=ov>w</span> ;  p* = (w₁₂ − w₂₂) / (2w₁₂ − w₁₁ − w₂₂)",
-      "formulaNote": "Δp = 0 olan yerler dengedir. Dengenin solunda Δp > 0, sağında Δp < 0 ise denge kararlıdır."
+      "heading": "Beklenti ile sayımın farkı",
+      "body": "Kenarlar eşitken sarı alan yarım karedir. Bu, bağımsız seçimlerle oluşturulan sekiz birey için ortalama dört Aa beklediğini anlatır. Her küçük grupta tam dört Aa sayman gerekmez. Tek bir sayım modelin bütün varsayımlarını sınayamaz.",
+      "more": "Kartlarda kopya sayısını ayrıca sabitliyorsun. Bir karttan ötekine taş verirken geriye kalan seçenekler değişir. Karenin verdiği beklentiyi bir karşılaştırma noktası olarak kullan.",
+      "further": "Küçük gruplarda kuşaktan kuşağa aktarılan kopyaların payı salt rastlantıyla da değişebilir. Buna genetik sürüklenme denir. Kart takasında ise aynı bireyler arasında taş değiştirdiğin için yeni bir kuşak kurmuyorsun.",
+      "advancedFormula": false
     },
     {
-      "heading": "Havuzları birleştirince neyi kaybedersin?",
-      "body": "Bir tür çoğunlukla gevşekçe bağlı alt popülasyonlardan (deme) oluşur. Sürüklenme demeleri birbirinden uzaklaştırır, göç yakınlaştırır. Ayrışmanın ölçüsü <strong>F<sub>ST</sub></strong>: demeler arasındaki alel sıklığı varyansının, olabilecek en büyük varyansa, <span class=ov>p</span>(1 − <span class=ov>p</span>)'ye oranı. Wright'ın ada modelinde dengede belirleyici olan, göç oranı m değil kuşak başına göçmen sayısı Nm'dir. Akrabalı yetişme ise alel sıklığını değiştirmeden genotipleri yeniden dağıtır: heterozigotlar (1 − F) oranında azalır, homozigotlar Fpq kadar artar. Nadir çekinik bir durumun sıklığı bu yüzden belirgin biçimde yükselir.",
-      "formula": "F<sub>ST</sub> ≈ 1 / (1 + 4Nm) ;  aa sıklığı = q² + Fpq",
-      "formulaNote": "İlki sonsuz ada modelinin yaklaşımıdır; ikincisinde F, ataların akraba olmadığı varsayılan bir başlangıca göre tanımlanır."
-    },
-    {
-      "heading": "Grup ortalaması ve birey arasındaki mesafe",
-      "body": "İnsan genetik çeşitliliğinin büyük kısmı popülasyonların içindedir; coğrafyada ise çoğunlukla <strong>klin</strong> biçiminde, yani yer değiştirdikçe yavaşça değişen alel sıklıkları olarak dağılır. Gruplar arasında çizilen sınırlar veride hazır değildir; kümelerin sayısı ve yeri örneklenen popülasyonlara bağlıdır. ABD Ulusal Akademileri'nin 2023 raporu ırkı insan genetik farklılıklarının geçersiz bir ölçüsü sayar ve araştırmalarda yerine genetik benzerlik gibi tanımlayıcılar önerir; NHGRI sözlüğü ırkı insanları gruplamak için kullanılan bir toplumsal yapı olarak tanımlar. Tek tek alel sıklığı farkları gerçektir ve bazıları tıpta önemlidir (HbS gibi), ama hiçbiri insan gruplarını sıralamaya dayanak olmaz; karmaşık özellikler çok sayıda genin ve çevrenin etkileşiminden doğar."
+      "heading": "İki grubu birleştirince",
+      "body": "Eşit büyüklükte iki grupta A sıklığı 0,2 ve 0,8 olsun. Her grupta bağımsız eşleşme varsa ikisinde de %32 Aa beklersin. Sayımları birleştirince beklenen ortalama yine %32. Bütün bireyler baştan beri tek havuzda eşleşseydi %50 beklerdin.",
+      "more": "Aradaki 18 yüzde puanlık farkı açıklamak için seçilim varsaymak zorunda kalmadın. Kimlerin kimlerle eşleşebildiğine ilişkin bilgi, karşılaştırdığın beklentiyi değiştirdi.",
+      "further": "Bu örnek Wahlund etkisini gösterir. Bir gen konumunda gözlenen sıklıklar, özellikle insanlar hakkında keskin ve değişmez grup sınırları çizmeye yetmez.",
+      "advancedFormula": false
     }
   ],
   "lab": {
-    "intro": "Önce <strong>Hardy–Weinberg</strong> bölümünde p değerini değiştir. Renkli kare beklentiyi, yanındaki sayım tek bir örneklemi verir. Sonra <strong>Sürüklenme</strong> bölümünde her yeni örneklemi bir sonraki kuşağın başlangıcı olarak kullan.",
+    "intro": "Bir tabloyu okurken önce neyi sabit tuttuğunu yaz. Ardından saydığın birimi belirt.",
     "experiments": [
       {
-        "title": "Aynı sarı alanı iki kez bul",
-        "predict": "A alelinin payı 0,2’den 0,8’e çıktığında Aa sayısı için beklediğin değer değişir mi? Bir de 0,5 için tahmin yap.",
-        "do": "Birey sayısını 200’de tut. Sırayla p = 0,2, p = 0,5 ve p = 0,8 düğmelerini seç. Her seferinde beklenen üç sayıyı yaz. Aynı p için yeni bir örneklem al.",
-        "observe": "Sıralama AA, Aa, aa olduğunda üç satır 8 / 64 / 128, 50 / 100 / 50 ve 128 / 64 / 8 olur. Yeni örneklemde gözlenen sayılar değişebilir. Beklentiler yerlerinde kalır.",
-        "explain": "İki uçta p ile q yer değiştirir. Çarpımları aynı kalır. Ortadaki değer için 2p(1 − p) = ½ − 2(p − ½)² bağıntısını kullan. Çıkarılan kare sıfır olduğunda en büyük payı bulursun.",
-        "id": "deney-ford-un-guveleri-ve-akraba-evliligi"
+        "title": "İki uç, tek pay",
+        "id": "deney-ford-un-guveleri-ve-akraba-evliligi",
+        "predict": "A’nın payı %20’den %80’e çıkarsa Aa payı kaç olur?",
+        "do": "Animasyonda ilk yolu seç. Başta, ortada ve sonda sarı çubuğu başlangıç çizgisiyle karşılaştır.",
+        "observe": "Başta ve sonda sarı çubuk aynı yerde. Arada ulaştığı en büyük payı oku.",
+        "explain": "p ile q yer değiştirince çarpımları korunur. Toplamları sabitken birbirlerine eşit olduklarında çarpımları en büyüktür."
       },
       {
-        "title": "Heterozigotluk saati",
-        "predict": "50 bireylik popülasyonlarda heterozigotluğun başlangıcın yaklaşık %37'sine inmesi kaç kuşak sürer? N = 10'da bu süre kaç kat kısalır?",
-        "do": "02 sekmesini varsayılan ayarlarla aç (N = 50, p₀ = 0,5, 200 popülasyon, 400 kuşak). Sonra <kbd>Küçük (N = 10)</kbd> ve <kbd>Darboğaz</kbd> düğmelerine bas.",
-        "observe": "N = 50: H(100)/H₀ ölçülen 0,391, kuram 0,366; yutulanlar içinde sabitlenme payı 0,448 (%95 aralık 0,379 – 0,519), kuram p₀ = 0,500. N = 10: H(20)/H₀ 0,365 / 0,358. Darboğazda (N = 200, 5 kuşak N = 5) H(400)/H₀ 0,209 / 0,220 ve Nₑ 134,5.",
-        "explain": "Kayıp her kuşak 1/(2N) oranındadır, bu yüzden e⁻¹ eşiğine 2N kuşakta varılır: 100 kuşak yerine 20. Sabitlenme payı p₀'ın aralığında kalır, çünkü ortalama p değişmez. Darboğazdaki beş kuşak heterozigotluğu (0,9)⁵ = 0,590 katına indirir ve popülasyon yeniden büyüse de bu kayıp geri gelmez."
+        "title": "Kopya ve birey",
+        "id": "deney-heterozigotluk-saati",
+        "predict": "İlk takas A taşıyan kartların sayısını iki katına çıkarır mı?",
+        "do": "Sekiz A ile başla. Takas sayısını sıfırdan bire getir. En az bir A gördüğün kartları say.",
+        "observe": "Üç AA ve iki Aa var. Beş birey A taşıyor. Bu kartlardaki toplam A sayısı hâlâ sekiz.",
+        "explain": "İki kopya aynı kartta durduğunda iki kez sayılan şey aleldir. Kartı bir kez sayarsın."
       },
       {
-        "title": "Çekinik mi baskın mı, ve orak hücre",
-        "predict": "w = 1,1 yararı yalnızca homozigotta görünen (çekinik) bir alel mi, heterozigotta da görünen (baskın) bir alel mi 0,05'ten 0,99'a daha çabuk çıkar?",
-        "do": "03 sekmesinde sırayla <kbd>Eklemeli</kbd>, <kbd>A₁ çekinik</kbd> ve <kbd>A₁ baskın</kbd> düğmelerine bas; durum satırındaki iki süreyi oku. Sonra <kbd>HbS (öğretim değeri)</kbd> düğmesine bas.",
-        "observe": "Eklemeli: 0,05 → 0,5 için 61, 0,5 → 0,99 için 99 kuşak (toplam 160). Çekinik: 213 + 59. Baskın: 41 + 1125. HbS (uyumlar 0,2 / 1 / 0,9): iç denge p* = 0,111 kararlı; 0,01'den başlayan sıklık 45 kuşakta dengenin 0,01 yakınına varıyor.",
-        "explain": "Seçilim yalnızca görünen genotipe etki eder. Çekinik alel nadirken heterozigotta saklanır, başlangıç yavaştır; baskın alelde ise sona doğru zararlı alel heterozigotlarda saklanır, son adım yavaştır. HbS'de en uyumlu genotip heterozigottur; p* = 0,1/(0,1 + 0,8) = 0,111. Bu uyumlar ölçülmüş değil, öğretim değeridir."
+        "title": "Tek ve çift",
+        "id": "deney-cekinik-mi-baskin-mi-ve-orak-hucre",
+        "predict": "Dört A kopyasıyla bir tek Aa kartı kurabilir misin?",
+        "do": "Dört A seçeneğini işaretle. Mümkün olan bütün takas sayılarına git ve Aa sayılarını yaz.",
+        "observe": "Her takas bir AA ile bir aa yerine iki Aa bırakıyor. Aa sayısı ikişer artıyor.",
+        "explain": "AA çiftlerine ayrılan A sayısı daima çifttir. Dört A’dan bir çift sayı çıkarınca kalan yine çifttir."
       },
       {
-        "title": "Çizilen sınırlar, değişmeyen kişi",
-        "predict": "40 köylük yapay bir klinde grup sınırlarını kaydırırsan köylerin içindeki çeşitlilik payı değişir mi? Aynı kişinin “soy yüzdeleri” değişir mi?",
-        "do": "05 sekmesinde varsayılanı oku (3 grup, kişinin köyü 20). Sonra <em>Sınırları kaydır</em> kaydırıcısını +0,4'e getir; ardından <em>Grup sayısı</em>nı 5 yap.",
-        "observe": "Varsayılan: köylerin içinde %89,1, aynı grubun köyleri arasında %1,5, gruplar arasında %9,4; kişi için 1. grup %4, 2. grup %85, 3. grup %12. Sınır +0,4: köy içi yine %89,1, gruplar arası %9,0, kişi %30 / %67 / %3. Beş grupta gruplar arası %10,1.",
-        "explain": "Köyün içindeki pay sınırlardan bağımsızdır; değişen yalnızca bizim çizdiğimiz grupların payı ve kişinin onlara göre “yüzdesi”dir. Soy tahmini bir kimlik değil, seçilen referans panele göre bir benzerliktir. Veri yapaydır, insan verisi değildir."
+        "title": "İki grup, iki beklenti",
+        "id": "deney-cizilen-sinirlar-degismeyen-kisi",
+        "predict": "İki eşit grubun A sıklıklarını ortalayıp tek kare çizdiğinde neyi varsaymış olursun?",
+        "do": "İlk yolun iki ucunda gördüğün Aa yüzdelerini ortala. Ortadaki karede okuduğun yüzdeyle karşılaştır.",
+        "observe": "İki uç ortalama %32 veriyor. Ortadaki kare %50 gösteriyor. Bireyler aynıyken hesap değişti.",
+        "explain": "Birleştirilmiş kare, ayrı gruplardaki bireylerin de rastgele eşleşebileceği ortak bir havuzu temsil eder."
       }
     ]
   },
   "wow": [
     {
-      "title": "İki havuzu karıştırmanın sürprizi",
-      "body": "Eşit büyüklükte iki havuz düşün. A’nın payı birinde 0,2, ötekinde 0,8 olsun. Her havuz kendi içinde eşleşirse ikisinde de Aa oranı %32 olur. Önce havuzları birleştirip sonra rastgele eşleştirirsen p = 0,5 ve beklenen Aa oranı %50 olur. Kopyaların toplam sayısı aynı kaldığı hâlde sonuç değişti."
+      "title": "Aynı pay, iki uç",
+      "body": "Kopyaların yarısı A iken Aa kartlarının sayısı sıfır da olabilir, sekiz de. Her iki dizilişte de A sayısı sekizdir."
     },
     {
-      "title": "Yararlı mutasyonların çoğu kaybolur",
-      "body": "Tek kopyayla başlayan, %1 yarar sağlayan (s = 0,01) bir mutasyonun sabitlenme olasılığı büyük bir popülasyonda yalnızca yaklaşık %1'dir. Sayfada N = 100 ve 2000 popülasyonla ölçülen oran 25 / 2000 = 0,0125, Kimura'nın formülü 0,0115. Yeni yararlı mutasyonların büyük çoğunluğu, sayıları azken rastlantıyla silinir."
+      "title": "Yarım kare sınırı",
+      "body": "Bağımsız ve aynı olasılıklı iki seçimde farklı harflerin gelme olasılığı en çok yarımdır. Kartları elle dizince bu sınırı aşabilirsin."
     },
     {
-      "title": "Kuşakta bir göçmen yeter",
-      "body": "Ada modelinde dengedeki ayrışma yaklaşık 1/(1 + 4Nm)'dir: popülasyonun büyüklüğünden çok, kuşak başına gelen göçmen sayısı Nm belirler. Nm = 1 iken F<sub>ST</sub> ≈ 0,2 olur; sayfada N = 50 ve m = 0,02 ile (<kbd>Nm = 1</kbd> düğmesi) tohum 1'de ölçülen 0,188, yinelemenin dengesi 0,203; tek bir koşunun dalgalanması birkaç yüzde kadardır. Göç kesilince F<sub>ST</sub> 1'e yürür."
+      "title": "Seçim değişince",
+      "body": "Bir grubun içine hangi bireyleri aldığın, hesapladığın sıklığı değiştirebilir. Bunu görmek için tek bir bireyin genotipinin değişmesi gerekmez."
     }
   ],
   "worked": {
-    "title": "Beş kısa kuşak ne kadar iz bırakır?",
-    "prompt": "400 kuşağın 395’inde popülasyon 200 bireyden oluşuyor. Aradaki beş kuşakta yalnız beş birey var. Wright–Fisher modelinde 400 kuşak sonunda başlangıçtaki heterozigotluğun ne kadarı kalır? Harmonik ortalamayla etkin büyüklüğü yaklaşık olarak hesapla. Sürüklenme bölümündeki Darboğaz seçeneğiyle sonucunu denetle.",
+    "title": "Dört A varken üç Aa mümkün mü?",
+    "prompt": "Sekiz karttaki on altı kopyanın dördü A. Karede üç Aa bekleniyor. Aynı kartlarla üç Aa elde etmeyi denediğinde seni ne durduruyor?",
     "steps": [
-      "Her kuşak heterozigotluk 1 − 1/(2N) katına iner ve kayıplar çarpılır. 395 kuşak N = 200'dür: (1 − 1/400)<sup>395</sup> = e<sup>395·ln(0,9975)</sup> ≈ 0,372.",
-      "Beş kuşak boyunca N = 5. Bu bölümde elde kalan pay 0,9⁵ ≈ 0,590. Yalnızca bu beş kuşakta, daralma başındaki çeşitliliğin yaklaşık %41’i kayboluyor.",
-      "Toplam: H(400)/H₀ = 0,372 × 0,590 ≈ 0,220. Darboğaz olmasaydı (1 − 1/400)<sup>400</sup> ≈ 0,367 olurdu.",
-      "Etkin büyüklük harmonik ortalamadır: Nₑ = 400 / (395/200 + 5/5) = 400 / 2,975 ≈ 134,5 birey; sayım ortalaması ise (395·200 + 5·5)/400 ≈ 197,6.",
-      "Denetim: sabit Nₑ = 134,5 ile (1 − 1/269)<sup>400</sup> ≈ 0,225 bulunur; 0,220'ye yakındır ama aynı değildir, çünkü harmonik ortalama kaybı birinci mertebede doğru verir. Sayfa tohum 1 ile 0,209 ölçüyor (kuramdan −%5,1)."
+      "Dört A ve on iki a var. Karenin kenarlarında p = 4/16 = 0,25 ve q = 0,75 al.",
+      "İki sarı parçanın toplamı 2 × 0,25 × 0,75 = 0,375. Sekizle çarpınca bağımsız seçimlerde ortalama üç Aa beklersin.",
+      "Üç Aa kartı kursan üç A harcarsın. Son A’yı bir AA kartına koymak için ikinci bir A gerekirdi.",
+      "Geriye kalan tek A da bir a ile eşleşir. Dört A sabitken Aa sayısı yalnızca 0, 2 ya da 4 olabilir."
     ],
-    "result": "400 kuşaktan sonra başlangıçtaki heterozigotluğun yaklaşık %22’si kalır. Etkin büyüklük yaklaşık 134,5 bireydir, oysa sayımların aritmetik ortalaması yaklaşık 197,6’dır. Darboğaz sırasında kaybolan bir alel, yalnızca sonraki nüfus sayısı arttığı için geri gelmez. Kısa süren daralmanın uzun süreli iz bırakmasının nedeni budur."
+    "result": "Kartlarda tam dört A olmasını şart koştun. Karede ise her seçimde A gelme olasılığı dörtte bir. Bu olasılık sekiz bireyde kaç A bulunacağını sabitlemez."
   },
   "misconceptions": [
     {
-      "myth": "Aa’nın payını bilirsem A’nın payını da kesin olarak bilirim.",
-      "truth": "Bağımsız seçim modelinde hem p = 0,2 hem p = 0,8 için Aa payı 0,32 olur. Bu iki olasılığı ayırmak için örneğin AA payını da bilmen gerekir."
+      "myth": "Büyük harfle gösterilen alel daha yaygındır.",
+      "truth": "Harf bir etikettir. Bir alelin ne kadar yaygın olduğunu kopyaları sayarak öğrenirsin."
     },
     {
-      "myth": "Genotipler HW oranlarındaysa popülasyon evrimleşmiyordur.",
-      "truth": "Rastgele çiftleşen her kuşağın zigotları o kuşağın p'sine göre HW oranındadır; p bir kuşakta değişse de yeni zigotlar yine HW'dedir. HW testi genotiplerin alel sıklığına uyup uymadığını sınar, alel sıklığının değişip değişmediğini değil."
+      "myth": "A’nın payı %50 ise bireylerin yarısı Aa’dır.",
+      "truth": "Bu, bağımsız ve eşit olasılıklı iki seçim için beklenen orandır. Gerçek sayımı ayrıca yapmalısın."
     },
     {
-      "myth": "Seçilim her zaman en iyi aleli sabitler.",
-      "truth": "Seçilim genotiplere etki eder. En uyumlu genotip heterozigotsa (orak hücre ve sıtma örneği) iki alel de kararlı bir dengede korunur. Sonlu popülasyonda yararlı bir alel de sürüklenmeyle kaybolabilir."
-    },
-    {
-      "myth": "Bir soy testindeki yüzdeler kişinin biyolojik ırkını ölçer.",
-      "truth": "Soy tahmini, kişinin genotipini seçilen referans grupların alel sıklıklarıyla karşılaştıran bir benzerlik ölçüsüdür; sayfanın 05 sekmesinde aynı kişinin yüzdeleri yalnızca sınırları kaydırınca %4 / %85 / %12'den %30 / %67 / %3'e değişir. NHGRI ırkı bir toplumsal yapı olarak tanımlar."
+      "myth": "Beklentiden her sapma seçilim gösterir.",
+      "truth": "Örneklem dalgalanması ve grupların nasıl bir araya geldiği de sayımı değiştirebilir."
     }
   ],
   "glossary": [
     {
-      "term": "Alel sıklığı",
-      "definition": "Bir lokustaki bütün gen kopyaları içinde belirli bir alelin payı; iki alelde p + q = 1."
+      "term": "Popülasyon",
+      "definition": "Belirli bir yer ve zamanda incelenen aynı türe ait bireyler topluluğu."
     },
     {
-      "term": "Hardy–Weinberg dengesi",
-      "definition": "Rastgele çiftleşen, seçilim, göç, mutasyon ve sürüklenme olmayan bir popülasyonda genotiplerin p², 2pq, q² oranında olması."
+      "term": "Alel",
+      "definition": "Bir genin alternatif biçimlerinden biri."
     },
     {
-      "term": "Genetik sürüklenme",
-      "definition": "Sonlu popülasyonda gametlerin rastlantısal örneklenmesiyle alel sıklığının kuşaktan kuşağa yönsüz dalgalanması."
+      "term": "Genotip",
+      "definition": "Bireyin incelenen konumda taşıdığı alellerin bileşimi."
     },
     {
-      "term": "Sabitlenme",
-      "definition": "Bir alelin sıklığının 1'e ulaşması; o lokusta artık tek alel kalmıştır ve yalnızca mutasyon ya da göç yeni çeşitlilik getirir."
+      "term": "Homozigot",
+      "definition": "Bir konumda iki aynı aleli taşıyan birey."
     },
     {
-      "term": "Etkin popülasyon büyüklüğü (Nₑ)",
-      "definition": "Gözlenen sürüklenme hızını veren ideal Wright–Fisher popülasyonunun büyüklüğü; N değişiyorsa yaklaşık harmonik ortalamadır."
+      "term": "Heterozigot",
+      "definition": "Bir konumda iki farklı aleli taşıyan birey."
     },
     {
-      "term": "Heterozigot üstünlüğü",
-      "definition": "Heterozigot genotipin iki homozigottan da uyumlu olması; iki aleli kararlı bir iç dengede korur."
-    },
-    {
-      "term": "F<sub>ST</sub>",
-      "definition": "Alt popülasyonlar arasındaki alel sıklığı varyansının, <span class=ov>p</span>(1 − <span class=ov>p</span>) ile ölçülen en büyük varyansa oranı; 0 tam karışma, 1 tam ayrışmadır."
-    },
-    {
-      "term": "Klin",
-      "definition": "Bir alelin ya da özelliğin sıklığının coğrafi bir hat boyunca kesintisiz, yavaş yavaş değişmesi."
+      "term": "Sürüklenme",
+      "definition": "Sonlu bir popülasyonda alel sıklığının kuşaklar arasında şansa bağlı değişimi."
     }
   ],
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Lisede Hardy–Weinberg çoğunlukla p² + 2pq + q² = 1 denklemine indirgenir. Üniversitede bu denklem bir sıfır modeli olur: Evrimsel Biyoloji ve Popülasyon Genetiği derslerinde her varsayımı bozup sonucunu hesaplarsın; sürüklenme bir Markov zinciridir, sabitlenme olasılığı bir martingal argümanıyla bulunur, Kimura'nın formülleri ise difüzyon denkleminden gelir. Olasılık ve Stokastik Süreçler dersinde öğrendiğin emici sınırlı rastgele yürüyüş, burada bir alelin kaderidir.",
-      "Aynı fikirler başka derslerde yeniden karşına çıkar: Moleküler Evrim'de nötr kuram ve moleküler saat, Koruma Biyolojisi'nde darboğazlar ve etkin büyüklük, Nicel Genetik'te çok lokuslu özellikler, Genetik Epidemiyoloji'de taşıyıcı sıklıkları ve popülasyon yapısının ilişkilendirme çalışmalarını nasıl yanıltabileceği. Birleşme (koalesan) kuramı, bu sayfadaki modelleri zamanda geriye doğru okur."
+      "Olasılık dersinde yerine koyarak ve koymadan çekilişleri karşılaştır. Bir torbada dört A ve on iki a varsa ilk A’yı ayırdıktan sonra kalan on beş taşın yalnız üçü A’dır. Bağımsızlık varsayımının nerede bozulduğunu böyle görebilirsin.",
+      "Popülasyon genetiğinde aynı ayrımı zaman boyunca izlersin. Wright–Fisher modelinde bir kuşakta gözlediğin pay bir sonraki kuşağın seçim olasılığını belirler. Her yeni örnekleme sıklığı bir kez daha değiştirebilir."
     ],
     "topics": [
       "Wright–Fisher ve Moran modelleri",
@@ -177,62 +171,64 @@ window.ACELYA_DIGEST["populasyon-genetigi"] = {
   },
   "quiz": [
     {
-      "question": "N = 50 bireylik popülasyonlarda beklenen heterozigotluk yaklaşık 100 kuşakta başlangıcın %37'sine iniyor. N = 500 olsaydı aynı düşüş yaklaşık kaç kuşak sürerdi?",
+      "question": "İki AA, dört Aa, iki aa olan sekiz bireyde A sıklığı nedir?",
       "options": [
-        "100 kuşak",
-        "Yaklaşık 316 kuşak",
-        "1000 kuşak",
-        "10 000 kuşak"
+        "4/16",
+        "8/16",
+        "6/8"
+      ],
+      "answer": 1,
+      "explanation": "İki AA dört, dört Aa dört A getirir. Paydada sekiz bireyin on altı kopyası vardır."
+    },
+    {
+      "question": "A’nın payı 0,8’den 0,2’ye inince bağımsız eşleşmede hangi beklenti korunur?",
+      "options": [
+        "AA sıklığı",
+        "aa sıklığı",
+        "Aa sıklığı"
       ],
       "answer": 2,
-      "explanation": "Heterozigotluk her kuşak 1/(2N) oranında azalır; H ≈ H₀e<sup>−t/(2N)</sup> olduğundan e⁻¹ eşiğine t = 2N kuşakta varılır. N on katına çıkınca süre de on katına çıkar: 1000 kuşak. Sayfanın <kbd>Büyük (N = 500)</kbd> düğmesi H(1000)/H₀ için 0,373 ölçer, kuram 0,368."
+      "explanation": "İki sarı parçanın toplamı her iki durumda da 2 × 0,8 × 0,2 = 0,32 eder."
     },
     {
-      "question": "Rastgele eşleşen iki grupta da Aa payı %32. Birinde AA payı %4, ötekinde %64. İkinci grupta a alelinin payı kaçtır?",
+      "question": "Tam dört A kopyasıyla hangisi kurulabilir?",
       "options": [
-        "%16",
-        "%20",
-        "%32",
-        "%80"
+        "Bir AA ve iki Aa",
+        "Üç Aa ve hiç AA",
+        "İki AA ve bir Aa"
       ],
-      "answer": 1,
-      "explanation": "Kalan %4 aa’dır. a kopyalarının payı 0,04 + 0,32/2 = 0,20 olur."
-    },
-    {
-      "question": "Ada modelinde N = 50 ve m = 0,01 iken dengedeki F<sub>ST</sub> yaklaşık 0,33. Her demeyi N = 500'e büyütüp göç oranını m = 0,001'e indirirsen F<sub>ST</sub> yaklaşık ne olur?",
-      "options": [
-        "Yaklaşık 0,033",
-        "Yaklaşık 0,33",
-        "Yaklaşık 0,83",
-        "Göç çok azaldığı için 1'e gider"
-      ],
-      "answer": 1,
-      "explanation": "Dengede F<sub>ST</sub> ≈ 1/(1 + 4Nm) ve Nm iki durumda da 0,5'tir: 1/(1 + 2) ≈ 0,33. Büyük demede sürüklenme zayıflar, göç oranı da aynı oranda düşer; belirleyici olan kuşak başına göçmen sayısıdır."
+      "answer": 0,
+      "explanation": "Bir AA iki, iki Aa toplam iki A gerektirir. Öteki seçenekler üç ve beş A ister."
     }
   ],
   "next": [
     {
       "href": "genetik-caprazlama.html",
       "title": "Genetik Çaprazlama: Mendel Oranları, Ki-Kare ve Bağlı Genler",
-      "why": "Popülasyon genetiğinin üstüne kurulduğu Mendel kuralları: tek bir ailenin oranları, ki-kare testi, X'e bağlı genler ve bağlı genlerden harita."
+      "why": "Tek bir ebeveyn çiftinde olası genotipleri sayıp popülasyon beklentisiyle karşılaştır."
     },
     {
       "href": "dogal-secilim.html",
       "title": "Doğal Seçilim: Popülasyon Genetiği Laboratuvarı",
-      "why": "Seçilimi niteliksel olarak işler ve tek lokuslu modelin eğrilerini biberli güvenin 2001–2007 gerçek verisiyle karşılaştırır."
+      "why": "Kuşaklar boyunca üreme başarısındaki farkın etkisini izle."
     },
     {
       "href": "rastgele-yuruyus.html",
       "title": "Rastgele Yürüyüş: √N Yasası, Difüzyon ve Geri Dönüş",
-      "why": "Sürüklenmenin matematiği: emici sınırlar ve kumarbazın iflası, yani bir alelin kaybolma ya da sabitlenme olasılığının aynı hesabı."
+      "why": "Birçok rastgele küçük değişimin ne kadar farklı sonuçlara ulaşabildiğini araştır."
     },
     {
       "href": "hipotez-testi-ve-guven-araligi.html",
       "title": "Hipotez Testi ve Güven Aralığı: Örnekleme, p-Değeri, Hata Türleri ve Güç",
-      "why": "HW uygunluk testinin istatistiksel temeli: p-değeri, I. tür hata ve güven aralıkları."
+      "why": "Gözlenen sayılarla beklenenler arasındaki farkı örneklem büyüklüğüyle birlikte değerlendir."
     }
   ],
   "sources": [
+    {
+      "title": "OpenStax Biology 2e · Population Evolution",
+      "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution",
+      "note": "Alel sıklığı, gen havuzu ve Hardy–Weinberg beklentisinin kapsamı."
+    },
     {
       "title": "Wikipedia: Hardy–Weinberg principle",
       "url": "https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle",
@@ -249,11 +245,6 @@ window.ACELYA_DIGEST["populasyon-genetigi"] = {
       "note": "Kimura 1968, King ve Jukes 1969; kuramın seçilimle ilişkisi."
     },
     {
-      "title": "Wikipedia: Anthony C. Allison",
-      "url": "https://en.wikipedia.org/wiki/Anthony_C._Allison",
-      "note": "Kenya 1949 gözlemi ve 1954 yayınları: orak hücre özelliği ve sıtmaya karşı direnç."
-    },
-    {
       "title": "NHGRI Talking Glossary: Race",
       "url": "https://www.genome.gov/genetics-glossary/Race",
       "note": "Irk bir toplumsal yapı olarak; kendi beyanına dayalı gruplar içindeki çeşitlilik gruplar arasındakinden fazla."
@@ -263,13 +254,20 @@ window.ACELYA_DIGEST["populasyon-genetigi"] = {
   "moments": {
     "0,2’den 0,8’e": {
       "at": 500,
-      "question": "Sarı alanların her biri karenin dörtte biriyken ortadaki çubuk niçin iki kat uzun?",
-      "description": "p = q = 0,5. AA ve aa %25’er, Aa %50. İki sarı alan eşit."
+      "question": "Sarı parçaların her biri turkuaz kareyle aynı büyüklükte. Aa çubuğu neden AA’nın iki katı?",
+      "description": "A ve a eşit payda. Her sarı parça %25. İki farklı sırayla oluşan Aa birlikte %50 ediyor."
     },
     "0,2’den 0,5’e": {
       "at": 500,
-      "question": "Beyaz çizgiden bu yana iki sarı dikdörtgenin uzun kenarları kısaldı. Toplam alanın yine de büyümesini hangi kenarlardaki değişim açıklıyor?",
-      "description": "p = 0,35 ve q = 0,65. İki sarı alan toplam %45,5, ilk pay %32."
+      "question": "Sarı parçaların uzun kenarı kısalırken toplam alan nasıl büyüdü?",
+      "description": "Kısa kenar 0,2’den 0,35’e uzarken uzun kenar 0,8’den 0,65’e indi. İki alanın toplamı %32’den %45,5’e çıktı."
     }
+  },
+  "reading": {
+    "question": "Sekiz A kopyası kaç bireyde bulunabilir?",
+    "intro": "Sekiz kartın her birinde iki yuva var. Elinde sekiz A ve sekiz a taşı tutuyorsun. Önce aynı harfleri yan yana koy. Şimdi her A’yı bir a ile eşleştir. Tek bir taş eklemeden A taşıyan birey sayısını değiştirdin. Peki aynı eşleşmeleri şansa bıraksan ne beklerdin?",
+    "lens": "Karenin üst ve sol kenarından bağımsız birer harf geldiğini düşün. Sarı parçaların biri A ile a’yı, öteki a ile A’yı buluşturuyor. Kenarlar değişirken ikisinin toplamını izle.",
+    "practice": "Kopyaları sabit tutup eşleri değiştir",
+    "takeaway": "Alel sıklığını bulmak için gen kopyalarını, genotip sıklığını bulmak için bireyleri sayarsın. Aynı alel sıklığı birden çok dağılımla bağdaşır. Hardy–Weinberg modeli, kopyalar bağımsız olarak bir araya geldiğinde hangi oranları bekleyeceğini söyler."
   }
 };

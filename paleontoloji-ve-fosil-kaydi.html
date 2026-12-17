@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş</title>
-  <meta name="description" content="Fosil kaydı neden eksiktir? Tabakalar nasıl sıralanır ve kül yataklarıyla yaş sınırlanır? Kitlesel yok oluşlar stratigrafide nasıl okunur?">
+  <meta name="description" content="İki yamaçta son kabuğu ara. Bir tabakanın aşınmasıyla bir türün iz bırakmamasını ayır. Kül bantları ve fosil sayılarıyla yok oluş yorumunu sına.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -23,8 +23,82 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş</h1>
-      <p>Fosiller yaşamın tarihini yazmış bir defterdir; ancak defter yırtık, sayfalar eksik ve yazı silinmiştir. Bu sayfada örnekleme olasılığını, tabakalar arası yaş sıkıştırmasını ve yok oluş imzalarını ölçüyle kuramsal değerin yanında okursunuz.</p>
+      <p>İki yamaçta son kabuğu ara. Bir tabakanın aşınmasıyla bir türün iz bırakmamasını ayır. Kül bantları ve fosil sayılarıyla yok oluş yorumunu sına.</p>
     </header>
+
+    <section id="kul-kilavuzu" class="field-study" data-after-concepts aria-labelledby="kul-baslik">
+      <h3 id="kul-baslik">Kayıp tabakaları iki yamaçta ara</h3>
+      <p>İki yamaçta da aynı tür, dört katmanda iz bıraktı. Genç kül yağmadan önce yalnız doğu yamacını aşındır. İki yerde de son kabuğun hemen üstünde kül varsa son kabuklar aynı yaşta mıdır?</p>
+      <svg viewBox="0 0 340 268" role="img" aria-labelledby="kul-baslik" aria-describedby="kul-sonuc">
+        <defs>
+          <pattern id="kul-tane" width="31" height="18" patternUnits="userSpaceOnUse">
+            <path d="M2 5l5 -1m8 9h8m4 -9h2" stroke="#482b18" stroke-opacity=".35" stroke-linecap="round" stroke-width="2"/>
+          </pattern>
+          <pattern id="kul-kristal" width="15" height="8" patternUnits="userSpaceOnUse">
+            <rect width="15" height="8" fill="#a8e1ea"/><path d="M2 6l4 -4m5 5l2 -2" stroke="#527d9a" stroke-width="2"/>
+          </pattern>
+          <g id="kul-kabuk" fill="none" stroke="#f7e6c4" stroke-linecap="round">
+            <path d="M-15 10Q-14 -14 4 -12C20 -10 16 13 3 12C-11 12 -10 -6 2 -5C10 -4 8 7 2 6C-1 6 -2 1 2 1" stroke="#402e27" stroke-width="5"/>
+            <path d="M-15 10Q-14 -14 4 -12C20 -10 16 13 3 12C-11 12 -10 -6 2 -5C10 -4 8 7 2 6C-1 6 -2 1 2 1" stroke-width="2"/>
+          </g>
+          <g id="kul-bant">
+            <rect width="106" height="39" fill="currentColor"/>
+            <rect width="106" height="39" fill="url(#kul-tane)"/>
+            <use href="#kul-kabuk" x="68" y="20"/>
+          </g>
+          <g id="kul-dizi" fill="#102032" font-size="18">
+            <use href="#kul-bant" y="60" color="#e2ae72"/><text x="21" y="86">4</text>
+            <use href="#kul-bant" y="99" color="#c88660"/><text x="21" y="125">3</text>
+            <use href="#kul-bant" y="138" color="#f0ce94"/><text x="21" y="164">2</text>
+            <use href="#kul-bant" y="177" color="#db996c"/><text x="21" y="203">1</text>
+            <rect y="216" width="106" height="12" fill="url(#kul-kristal)"/>
+          </g>
+          <clipPath id="kul-kesit"><rect id="kul-pencere" x="218" width="106" height="230"/></clipPath>
+        </defs>
+        <text x="69" y="26">Batı</text><text x="271" y="26">Doğu</text>
+        <use href="#kul-dizi" x="16"/>
+        <rect x="16" y="48" width="106" height="12" fill="url(#kul-kristal)"/>
+        <rect x="218" y="48" width="106" height="180" fill="none" stroke="#738ea4" stroke-dasharray="5 4"/>
+        <g clip-path="url(#kul-kesit)"><use href="#kul-dizi" x="218"/></g>
+        <rect id="kul-genc" x="218" width="106" height="12" fill="url(#kul-kristal)"/>
+        <g id="kul-esleme" fill="#ace7ef">
+          <path d="M122 222H218" stroke="#ace7ef" stroke-width="2" stroke-dasharray="5 3"/>
+          <path id="kul-bag" fill="none" stroke="#ace7ef" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="170" y="43">10 Ma</text>
+          <text x="170" y="211">14 Ma</text>
+        </g>
+        <rect x="31" y="246" width="29" height="10" fill="url(#kul-kristal)"/>
+        <text x="187" y="257">Kül • Ma = milyon yıl önce</text>
+      </svg>
+      <div class="field-row">
+        <label for="kul-sayi">Aşınan katman sayısı <span id="kul-adet"></span></label>
+        <input id="kul-sayi" type="range" min="0" max="3" step="1" value="0">
+      </div>
+      <label for="kul-esle"><input id="kul-esle" type="checkbox">Aynı püskürmeye ait külleri eşleştir</label>
+      <output id="kul-sonuc" for="kul-sayi kul-esle" aria-live="polite"></output>
+    </section>
+    <script>
+    (() => {
+      const get = name => document.getElementById("kul-" + name);
+      function draw() {
+        const n = Number(get("sayi").value), match = get("esle").checked;
+        const height = n * 39;
+        get("pencere").setAttribute("y", 60 + height);
+        get("genc").setAttribute("y", 48 + height);
+        get("bag").setAttribute("d", "M122 54C170 54 170 " + (54 + height) + " 218 " + (54 + height));
+        get("esleme").setAttribute("visibility", match ? "visible" : "hidden");
+        get("adet").textContent = n;
+        get("sonuc").textContent = "Son kabuk batıda 4. katmanda, doğuda " + (4 - n) + ". katmanda. "
+          + (n ? "Doğuda daha eski bir kabuk en üstte kaldı. Türün yaşadığı dönem değişmedi. " : "İki kesit de eksiksiz. ")
+          + (match ? "Her iki kesitte fosiller 10 ile 14 milyon yıl öncesine ait. Katmanların ne kadar sürede oluştuğunu bilmiyoruz."
+            : "Mavi bantları eşleştirip son kabukların yaş aralığına bak.");
+      }
+      get("sayi").addEventListener("input", draw);
+      get("esle").addEventListener("change", draw);
+      draw();
+    })();
+    </script>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#ornekleme">Fosil örnekleme ve bulunma olasılığı</a>
       <a href="#tarihleme">Tabaka yaşı ve göreli sıralama</a>
@@ -34,11 +108,11 @@
 
     <section id="ornekleme" class="lesson-lab" aria-labelledby="ornekleme-title">
       <h2 id="ornekleme-title">Fosil örnekleme ve bulunma olasılığı</h2>
-      <p>Bir zaman diliminde <var>N</var> birey varsa ve her bireyin korunma olasılığı <var>p</var> ise, o dilimde en az bir fosil bulma olasılığı <var>1 − (1 − p)<sup>N</sup></var> olur. Beklenen bulgu sayısı <var>E = N·p</var>dır (bağımsız Bernoulli denemeleri; yeniden işleme yok).</p>
+      <p>Her ufku bir örnekleme düzeyi olarak düşün. Yaygın türün birey sayısını sen seç. Nadir türün sayısı bunun onda biri. Aynı korunma olasılığında iki sütunu karşılaştır.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
-            <label for="ornekleme-N">Tür başına bolluk <var>N</var></label>
+            <label for="ornekleme-N">Yaygın türün birey sayısı <var>N</var></label>
             <span data-setting="N" data-unit="" aria-hidden="true"></span>
             <input type="range" name="N" id="ornekleme-N" min="10" max="10000" step="10" value="200">
           </div>
@@ -83,12 +157,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Bağımsız Bernoulli bulguları; biyoturbasyon, yeniden işleme ve taşınma yok. Signor–Lipps gecikmesi, sabit <var>N</var> ve <var>p</var> ile 500 yinelemedeki ortalama son-görünüş farkıdır (öğretim).</p>
+      <p class="lesson-limit">Her bireyin korunma şansını diğerlerinden bağımsız sayıyoruz. Taşınmayı ve canlıların tortuyu karıştırmasını hesaba katmıyoruz. Farkı hesaplarken 500 denemede en az bir fosil bulunan kesitleri kullanıyoruz.</p>
     </section>
 
     <section id="tarihleme" class="lesson-lab" aria-labelledby="tarihleme-title">
       <h2 id="tarihleme-title">Tabaka yaşı ve göreli sıralama</h2>
-      <p>İki tarihlenmiş kül yatağı arasına sıkışan bir fosilli tabakanın yaşı, göreli konumuyla tahmin edilir. Tam radyometrik yaşlandırma için <a href="derin-zaman-ve-radyometrik-tarihleme.html">Derin Zaman ve Radyometrik Tarihleme</a> sayfasına bakın; burada yalnızca yaş sınırlama ve kısa bir <sup>40</sup>K–<sup>40</sup>Ar öğretim eğrisi vardır.</p>
+      <p>Fosilin konumunu üstteki genç külden aşağıya doğru ölç. Alt kül daha yaşlı olmalı. Yaşlar çakışırsa diğer sürgü arada en az bir milyon yıl kalacak şekilde ayarlanır. <a href="derin-zaman-ve-radyometrik-tarihleme.html">Radyometrik tarihlemede</a> kullanılan potasyum-40’ın ne kadarının kaldığını ayrı bir örnek üzerinde incele.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -102,7 +176,7 @@
             <input type="range" name="Tyounger" id="tarihleme-Tyounger" min="0" max="400" step="1" value="248">
           </div>
           <div>
-            <label for="tarihleme-frac">Fosilin göreli konumu (0 = alt kül, 1 = üst kül)</label>
+            <label for="tarihleme-frac">Fosilin göreli konumu (0 = üst kül, 1 = alt kül)</label>
             <span data-setting="frac" data-unit="" aria-hidden="true"></span>
             <input type="range" name="frac" id="tarihleme-frac" min="0" max="1" step="0.01" value="0.45">
           </div>
@@ -133,12 +207,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">Tortul fosiller doğrudan tarihlenemez; yaşlar magmatik birimlerle sınırlanır (USGS). Doğrusal enterpolasyon öğretim içindir; gerçek birikim hızları değişir.</p>
+      <p class="lesson-limit">Burada kül bantları fosilin yaşını iki tarih arasına yerleştiriyor. Aradaki konumu yaşa çevirirken birikimin kesintisiz ve sabit hızda olduğunu varsayıyoruz.</p>
     </section>
 
     <section id="yokolus" class="lesson-lab" aria-labelledby="yokolus-title">
       <h2 id="yokolus-title">Kitlesel yok oluş imzası</h2>
-      <p>Arka plan yok oluş oranı <var>b</var> ile sınırda ek bir darbe <var>f</var>; hayatta kalan pay ve çeşitlilik eğrisi. Hazır ayarlar öğretim derecesi kayıplardır (tam sayım değil).</p>
+      <p>Yavaş kayba bir defalık büyük bir kayıp ekle. Eğrileri sınırın bir adım öncesinde ve sonrasında karşılaştır. Hazır değerler hesabı açıklamak için seçildi.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -193,33 +267,33 @@
     </section>
 
     <section class="workshop-response" id="fosil-son-gorunus-atolyesi" data-lesson-workshop aria-labelledby="fosil-atolye-baslik">
-      <h2 id="fosil-atolye-baslik">Son görünüş: yaygın mı, nadir tür mü daha kademeli kaybolur?</h2>
-      <p>Aynı gerçek yok oluş ufkunda <var>N</var> = 2 000 (yaygın) ile <var>N</var> = 20 (nadir) türü, <var>p</var> = 0,02 ve 20 ufukla 300 kez benzetildi. Son fosil ufku ile gerçek ufuk arasındaki farkı düşünün.</p>
+      <h2 id="fosil-atolye-baslik">Son fosili yok oluş sınırından daha uzakta kalan hangisi?</h2>
+      <p>Yaygın türden 2.000, nadir türden 20 birey var. İki tür aynı anda yok oluyor. Her birey için korunma şansı %2. Bu koşullarda 20 ufuklu bir kesiti 300 kez örnekliyoruz.</p>
       <form>
-        <label for="fosil-atolye-secim">Fosil kaydına göre hangi türün son görünüşü gerçek sınıra daha uzak (daha kademeli yok oluş izlenimi)?</label>
+        <label for="fosil-atolye-secim">Hangi türde son fosille yok oluş sınırı arasında ortalama daha çok boş ufuk kalır?</label>
         <select id="fosil-atolye-secim" name="secim" data-answer-label="Tahminin" required>
-          <option value="">Bir seçenek seçin</option>
+          <option value="">Bir seçenek seç</option>
           <option value="yaygın">Yaygın tür</option>
           <option value="nadir">Nadir tür</option>
           <option value="esit">İkisinde de ortalama gecikme aynı</option>
         </select>
-        <label for="fosil-atolye-gerekce">Neden? (örnekleme olasılığı ve <var>1 − (1 − p)<sup>N</sup></var> düşünün)</label>
+        <label for="fosil-atolye-gerekce">Tahminini her türde en az bir fosil bulma şansına dayanarak açıkla.</label>
         <textarea id="fosil-atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçeniz" required></textarea>
         <button type="submit" class="app-btn-primary">Tahminimi kaydet ve karşılaştır</button>
       </form>
     </section>
 
     <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
-      <h3>Fosil kaydı neden yanlı?</h3>
-      <p>Korunma, gömülme ve keşif şansına bağlıdır. Nadir türlerde ufuk başına bulgu olasılığı düşük olduğundan son fosil, gerçek yok oluştan önceye düşer; bu Signor–Lipps etkisinin özüdür.</p>
-      <h3>Yaş hem göreli hem mutlak</h3>
-      <p>Tabakaların sırası Steno ilkeleriyle okunur; mutlak yaşlar magmatik saatlerle bağlanır. Stratigrafi komisyonu (ICS) sınırları GSSP düzlemleriyle tanımlar.</p>
-      <h3>Yok oluş tek çizgi değildir</h3>
-      <p>Kayıt ani bir sıçrama gösterebilir veya yumuşatılmış bir düşüş; ikisi de örnekleme ve çözünürlükle ilgili olabilir.</p>
+      <h2>Arazide hangi kanıtı ararsın?</h2>
+      <h3>Boş örnek</h3>
+      <p>Aynı kayanın içinde başka türlerden kabuk bulundu mu? Örnek hacmi yamaçlar arasında aynı mı? Kaydın ne kadar eksik olabileceğini bu ayrıntılarla değerlendir.</p>
+      <h3>Yaş ve sıra</h3>
+      <p>Alttaki birim daha eski olabilir. Bu sırayı kurarken katmanların ters dönmediğini, külün de başka bir yerden sonradan taşınmadığını kontrol et.</p>
+      <h3>Bölgesel kayıp</h3>
+      <p>Bir tür ortam değişince başka bir kıyıya çekilmiş olabilir. Küresel bir yok oluştan söz etmeden önce başka bölgelerde daha genç bir kaydı olup olmadığını araştır.</p>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="derin-zaman-ve-radyometrik-tarihleme.html">Derin Zaman ve Radyometrik Tarihleme</a></li>
@@ -229,6 +303,8 @@
         <li><a href="levha-tektonigi.html">Levha Tektoniği</a></li>
         <li><a href="kozmoloji-ve-evrenin-genislemesi.html">Kozmoloji ve Evrenin Genişlemesi</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://stratigraphy.org/">Stratigraphy.org · ICS jeolojik zaman çizelgesi</a></li>
@@ -407,7 +483,8 @@
           H,
           reps,
           lagCommon: lagC.common,
-          lagRare: lagR.rare,
+          // Nrare zaten nadir türün birey sayısı. İkinci sütun bu sayıyı tekrar ona böler.
+          lagRare: lagR.common,
           probCommon: probAtLeastOne(Ncommon, p),
           probRare: probAtLeastOne(Nrare, p),
         });
@@ -488,6 +565,15 @@
       ctx.fillText("Yaygın", pad + colW / 2, 16);
       ctx.fillText("Nadir", pad * 2 + colW + colW / 2, 16);
     }
+
+    const lowerAsh = document.getElementById("tarihleme-Tolder");
+    const upperAsh = document.getElementById("tarihleme-Tyounger");
+    lowerAsh.addEventListener("input", () => {
+      if (+lowerAsh.value <= +upperAsh.value) upperAsh.value = +lowerAsh.value - 1;
+    });
+    upperAsh.addEventListener("input", () => {
+      if (+upperAsh.value >= +lowerAsh.value) lowerAsh.value = +upperAsh.value + 1;
+    });
 
     mount({
       ornekleme({ N, p, H, seed }) {
@@ -594,9 +680,7 @@
       drawStrat(document.getElementById("ornekleme-canvas"), col);
     }
     const stratCanvas = document.getElementById("ornekleme-canvas");
-    new ResizeObserver(refreshStrat).observe(stratCanvas);
-    document.getElementById("ornekleme").querySelector("form").addEventListener("input", refreshStrat);
-    refreshStrat();
+    window.AcelyaLessonLab.observeDrawing(refreshStrat, stratCanvas);
 
     document.getElementById("yokolus-preset").addEventListener("change", (ev) => {
       const key = ev.target.value;
@@ -615,9 +699,9 @@
         const correct = "nadir";
         const feedback = [];
         if (secim !== correct) {
-          feedback.push("Nadir türde ufuk başına en az bir fosil olasılığı çok daha düşük; son kayıt gerçek sınırdan daha erken kesilir ve kayıt daha 'kademeli' görünebilir.");
+          feedback.push("Nadir türün daha az bireyi var. Aynı korunma olasılığında son birkaç ufku boş bulma şansın daha yüksek.");
         } else {
-          feedback.push("Evet: düşük N, düşük bulunma olasılığı → son görünüş daha erken, saçılma daha geniş.");
+          feedback.push("Nadir türü bir ufukta bulma şansın daha düşük. Bu yüzden son fosille sınır arasında ortalama daha fazla boş ufuk kalıyor.");
         }
         return [
           {

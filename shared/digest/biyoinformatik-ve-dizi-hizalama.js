@@ -1,186 +1,270 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["biyoinformatik-ve-dizi-hizalama"] = {
-  slug: "biyoinformatik-ve-dizi-hizalama",
-  title: "Biyoinformatik: Dizileri Hizalamak, Ağaç Kurmak",
-  field: "Biyoloji",
-  level: "Lise–Lisans",
-  minutes: 55,
-  tagline:
-    "Gerçek insülin ve globin dizilerinde gen ara, hizalama tablosunu göz göz doldur, bir benzerliğin şans eseri olup olmadığını karıştırarak ölç ve uzaklıklardan soy ağacı kur.",
-  hook: "İki yedi harflik dizi, GCATGCG ile GATTACA, 48 639 farklı biçimde alt alta yazılabilir. UniProt'taki 142 ve 147 harflik hemoglobin α ve β dizileri için sayı yaklaşık 1,9 × 10¹⁰⁹'dur. Yine de bilgisayar en iyi hizalamayı göz açıp kapayıncaya kadar bulur. Nasıl? Ve bulduğu benzerlik gerçekten ortak bir atadan mı geliyor, yoksa rastlantı mı?",
-  predict: "Boşluğu seçtiğin yere koyduğunda kaç renk çifti tam karşı karşıya gelir?",
-  transfer: {
-    prompt: "Bir metnin iki kopyasında “KARTAL” ve “KARAL” sözcüklerini buldun. Harfleri yalnız soldan başlayarak eşleştirirsen hangi benzerlik gözden kaçar?",
-    answer: "Dördüncü konumdan sonra harfler bir basamak kayar. Kısa sözcüğü “KAR–AL” biçiminde hizalarsan son iki harfin de ortak olduğunu görürsün. Araya boşluk koymanın bedeli, hangi hizalamanın daha yüksek puan alacağını etkiler."
+  "slug": "biyoinformatik-ve-dizi-hizalama",
+  "title": "Biyoinformatik: Dizileri Hizalamak, Ağaç Kurmak",
+  "field": "Biyoloji",
+  "level": "Lise–Lisans",
+  "minutes": 55,
+  "tagline": "İki bileklikte aynı boncukları ara. Boşluğun yerini değiştir, eşit puan alan üç dizilişi ayırt et ve bir soy ağacının hangi kanıta dayandığını sorgula.",
+  "hook": "Bir boncuk fazlaysa bütün sıra mı değişmiştir? İki bileklik aynı desenle başlıyor. Üçüncü boncuktan sonra renkler bir türlü birbirini tutmuyor. Belki de ustanın yaptığı tek şey araya bir taş eklemekti. Boncukların sırasını bozmadan bu fikri nasıl sınarsın?",
+  "predict": "Pembe taşın yerini aklında tut. Seçtiğin noktada bir boşluk açılınca üst sıradaki altı boncuktan kaçı alttaki eşiyle buluşacak?",
+  "transfer": {
+    "prompt": "İki şarkının nakaratında aynı dört nota, geri kalanında bambaşka ezgiler var. “Bu şarkılar aynı” diyen birine hangi karşılaştırmayı gösterirdin?",
+    "answer": "Önce dört notayı birlikte işaretler, ardından bu bölümün her parçanın ne kadarını kapladığını gösterirdim. Ortak motif yerel bir benzerliktir. Motifin ne kadar yaygın olduğunu bilmeden ortak bir kaynaktan geldiğine de karar veremem."
   },
-  bigIdea:
-    "Dizi karşılaştırmak, bir puanlama kuralı seçip en iyi hizalamayı dinamik programlamayla bulmak ve ardından bu puanın rastgele dizilerle açıklanıp açıklanamayacağını sormaktır; ağaç kurmak ise bu karşılaştırmalardan çıkan uzaklıkları, varsayımlarını bilerek yorumlamaktır.",
-  story: [
-    "1965'te bilinen bütün protein dizileri tek bir kitaba sığıyordu. Biyofizikçi Margaret Dayhoff'un o yıl yayımladığı <em>Atlas of Protein Sequence and Structure</em>, bilinen 65 diziyi bir araya getirdi. Veri dosyaları küçülsün diye amino asitlere birer harf verdi; bu tek harfli kod IUPAC tarafından benimsendi ve bugün de kullanılıyor (<a href=\"https://en.wikipedia.org/wiki/Margaret_Oakley_Dayhoff\">Dayhoff</a>). 1978'de 71 yakın akraba protein ailesinde gözlenen 1572 değişimden <strong>PAM</strong> puanlama matrislerini türetti.",
-    "Algoritmalar da aynı yıllarda geldi. Saul Needleman ve Christian Wunsch 1970'te <em>Journal of Molecular Biology</em>'de iki proteinin bütünüyle hizalanması için bir yöntem yayımladı; bu, dinamik programlamanın biyolojik dizilere ilk uygulamalarından biridir. Temple Smith ve Michael Waterman 1981'de aynı dergide, tablodaki negatif değerleri sıfıra çekerek dizilerin yalnızca en benzer parçalarını bulan yerel hizalamayı tanıttı. 1992'de Steven ve Jorja Henikoff, 500'den fazla protein grubunu temsil eden yaklaşık 2000 korunmuş bloktan <strong>BLOSUM</strong> matrislerini çıkardı; BLOSUM62 bugün protein BLAST'ın varsayılan matrisidir.",
-    "Veri tabanları büyüdükçe her diziyi tam tabloyla taramak yavaşladı. 1990'da ABD Ulusal Sağlık Enstitüleri'ne bağlı NCBI'da Altschul, Gish, Miller, Myers ve Lipman <strong>BLAST</strong>'ı yayımladı; makale, karşılaştırılabilir duyarlılıktaki araçlardan bir mertebe hızlı olduğunu bildiriyordu. Aynı yıl Samuel Karlin ve Altschul, yüksek puanlı bir parçanın şans eseri ortaya çıkma olasılığını hesaplayan kuramı PNAS'ta yayımladı; BLAST'ın E değerleri bu uç değer kuramına dayanır. Ağaç tarafında Naruya Saitou ve Masatoshi Nei 1987'de <strong>komşu birleştirme</strong> yöntemini önerdi ve bilgisayar benzetimiyle UPGMA dahil beş yöntemle karşılaştırdı.",
-    "Bu araçların en büyük sınavı <a href=\"https://en.wikipedia.org/wiki/Human_Genome_Project\">İnsan Genomu Projesi</a> oldu. 1990'da başlayan proje 2000'de bir taslak açıkladı ve 14 Nisan 2003'te, genomun yaklaşık %92'sini kapsayarak tamamlandı ilan edildi; maliyeti yaklaşık 2,7 milyar dolardı. Uzun tekrarlarla dolu kalan bölgeler Telomerden Telomere konsorsiyumunun çalışmasıyla kapandı: Y dışındaki kromozomlar 2022'de, Y kromozomu 2023'te. Bugün bir laboratuvarın yeni bulduğu her gen, ilk iş olarak bu sayfadaki yöntemlerin torunlarıyla bilinen dizilere karşı aranır.",
+  "bigIdea": "<strong>Hizalama</strong>, iki dizide hangi öğelerin birbirinin karşılığı olabileceğini gösterir. Biyoinformatikte de DNA ya da protein dizileri karşılaştırılırken bu soru sorulur. Bir hizalama puanını yorumlamak için hem karşılaştırma kuralını hem de başka olası eşleşmeleri bilmek gerekir.",
+  "story": [
+    "Bir müzede aynı motifin iki kopyasını yan yana getirdiğini düşün. İpleri soldan tutturduğunda sağ uçlar birbirine uymuyor. Üstteki iki boncuğun arasına parmağını koyup bir boncukluk yer açıyorsun. Sağda dört çift birden üst üste geliyor. Gözünü dört ayrı kusurdan tek bir kaymaya çeviren şey, hangi boncuğu hangisiyle okuduğun.",
+    "Şimdi müze görevlisi üçüncü bir bileklik getiriyor. Ortasında birbirine benzeyen üç taş var. Bu kez parmağını üç ayrı yerde tutabiliyorsun. Üçü de düzgün görünüyor. Büyüteci eline almadan önce defterine üç olasılığı da çizersen sonradan gördüğün işlemenin hangi yorumları elediğini de anlatabilirsin.",
+    "Bir soy ağacındaki çatallanma da buna benzer bir yorum içerir. Yakın duran iki uç için hangi sütunları karşılaştırdık? Kararsız kaldığımız sütunları çıkarınca aynı ikili yine yakın mı? Bir şeklin ne kadar düzgün çizildiği, altında yatan eşleştirmelerin ne kadar sağlam olduğunu söylemez."
   ],
-  core: [
+  "core": [
     {
-      heading: "Dizi bir metindir: iki iplik, altı çerçeve",
-      body: "DNA dört harfli bir metindir ve FASTA biçiminde bir başlık satırı ile düz harflerden oluşur. Çift sarmalın öbür ipliği <strong>ters tümleyen</strong>dir: diziyi tersten oku ve A↔T, C↔G değiştir. Bir protein kodlayan bölge üç bazlık kodonlarla okunur; okuma ilk, ikinci ya da üçüncü bazdan başlayabilir ve iki iplik vardır, yani altı <strong>okuma çerçevesi</strong>. ATG'den başlayıp bir dur kodonuna (TAA, TAG, TGA) kadar kesintisiz giden parçaya <strong>açık okuma çerçevesi</strong> (ORF) denir. 64 kodonun 3'ü dur olduğundan rastgele bir dizide uzun ORF hızla seyrekleşir: uzun bir ORF, orada gerçek bir gen olabileceğinin ilk işaretidir. Ama yalnızca işarettir; insan genlerindeki intronları bu basit tarama görmez.",
-      formula: "E[ORF ≥ k kodon] ≈ 6 · (L/3) · (1/64) · (3/4) · (61/64)<sup>k−1</sup> = (3L/128) · (61/64)<sup>k−1</sup>",
-      formulaNote: "Altı çerçevede L/3 kodon; her biri 1/64 olasılıkla ATG'dir ve 3/4 olasılıkla kendi ORF'unun ilk ATG'sidir (geriye doğru giderken dur kodonu, başka bir ATG'den 3 kat sık gelir); ardından k − 1 kodonun hiçbiri dur olmamalıdır. Eşit baz sıklığı ve uzun dizi için geçerlidir; sayfa bileşimi ve dizinin uçlarını da hesaba katar.",
+      "heading": "Hangi iki öğeyi karşılaştırıyoruz?",
+      "body": "İki sırayı soldan başlatırsan üçüncü taşlar karşı karşıya gelir. Üstte üçüncü yere boşluk koyarsan üst sıranın üçüncü taşı alttaki dördüncüyle eşleşir. Boşluk bir yer tutar. İpin üstünde yeni bir taş yoktur.",
+      "more": "Bir satırdaki boşluğu öteki satırda bir ekleme gibi okuyabilirsin. Geçmişteki diziyi bilmiyorsan ilk satırda bir kayıp da aynı görüntüyü verebilir.",
+      "further": "Nokta grafiğinde bir eksen birinci, öbürü ikinci dizinin sırasını gösterir. Eşleşen öğelerin noktaları yan yana ilerledikçe bir köşegen belirir. Bir basamak ötede süren köşegen, kaymanın görsel izidir.",
+      "advancedFormula": false
     },
     {
-      heading: "Hizalama ve dinamik programlama",
-      body: "İki diziyi hizalamak, harfleri sütunlar halinde alt alta yazmak, gerekirse araya boşluk (–) koymaktır. Her sütun bir puan alır: eşleşmeye ödül, uyuşmazlığa ve boşluğa ceza. Bütün hizalamaları tek tek denemek umutsuzdur, sayıları Delannoy sayıları gibi üstel büyür. <strong>Needleman–Wunsch</strong> yöntemi şunu fark eder: A'nın ilk i ve B'nin ilk j harfinin en iyi hizalaması, son sütunun yalnızca üç biçiminden birinde biter. Bu yüzden (n + 1) × (m + 1)'lik bir tabloyu sol üstten sağ alta doldurmak yeter; her göz yalnızca üç komşusuna bakar. Sağ alt göz en iyi küresel puandır, oklar geri izlenerek hizalama okunur. <strong>Smith–Waterman</strong> tek bir değişiklikle yerel hizalama yapar: gözler 0'ın altına inmez ve geri izleme tablonun en büyük gözünden başlar.",
-      formula: "F(i, j) = max { F(i−1, j−1) + s(a<sub>i</sub>, b<sub>j</sub>),  F(i−1, j) − g,  F(i, j−1) − g }   [yerelde ayrıca 0]",
-      formulaNote: "İş miktarı n·m gözle orantılıdır: iki diziyi iki katına çıkarmak işi dört katına çıkarır, üstel değil. Gerçek proteinlerde boşluk cezası afindir (açma a, her harf b: a + b·k); Gotoh 1982'de bunu üç tabloyla yine n·m adımda çözdü.",
+      "heading": "Eşleşmenin bedeli",
+      "body": "Bir çift aynıysa iki puan kazan. Farklıysa bir, boşluk varsa iki puan kaybet. Böylece fazladan boşluk açarak elde ettiğin her eşleşme için ödediğin bedeli de hesaba katarsın. Bunlar bu oyun için seçtiğimiz kurallar.",
+      "more": "Bir eşleşmeyi uyumsuz bir çifte çevirdiğinde puanın üç düşer. Önce kazandığın iki puanı geri verir, sonra bir puan daha kaybedersin.",
+      "further": "En iyi puan, seçilen kurallara ve izin verilen dizilişlere bağlıdır. Birden çok diziliş aynı en yüksek puanı alabilir. Bilgisayarın ekranda yalnız birini göstermesi bu olasılığı ortadan kaldırmaz.",
+      "advancedFormula": false
     },
     {
-      heading: "Puan nereden gelir: BLOSUM62",
-      body: "Proteinlerde her uyuşmazlık eşit kötü değildir. İzolösinin valine dönüşmesi işlevi çoğu zaman bozmaz, triptofanın glisine dönüşmesi bozabilir. Puanlama matrisleri bunu veriden öğrenir: akraba proteinlerin hizalı bloklarında i ile j'nin karşı karşıya gelme sıklığı p<sub>ij</sub>, harflerin genel sıklıklarından beklenen q<sub>i</sub>q<sub>j</sub> ile karşılaştırılır. Oran 1'den büyükse puan pozitif, küçükse negatiftir. BLOSUM62'de 62, en az %62 özdeş dizilerin tek bir küme gibi sayıldığı anlamına gelir; puanlar yarım bit birimindedir. Nadir ve yeri zor doldurulan triptofanın kendisiyle eşleşmesi 11, sık görülen alaninin 4 puandır. PAM, yakın akrabalardan dışa doğru uzatılarak; BLOSUM, uzak akrabaların bloklarından doğrudan çıkarılmıştır.",
-      formula: "S<sub>ij</sub> = (1/λ) · log ( p<sub>ij</sub> / (q<sub>i</sub> q<sub>j</sub>) )",
-      formulaNote: "Log-olabilirlik oranı: \"akrabalık\" ile \"rastlantı\" modellerinin aynı harf çiftini üretme olasılıklarının oranı. Bağımsız sütunların puanları toplandığında toplam puan da bir log-oran olur.",
+      "heading": "Desenin tamamı mı, bir bölümü mü?",
+      "body": "İki bileklikte aynı dört taşın yan yana durduğunu düşün. Uçlar bütünüyle farklı olabilir. Yerel hizalama ortak parçayı öne çıkarır. Küresel hizalama iki sıranın tamamını hesaba katar. Biri motifin, öbürü bütün bilekliğin benzerliğini sorar.",
+      "more": "Bir kitapta aynı nakaratı bulmakla iki kitabı ilk satırdan son satıra karşılaştırmak farklı sorulardır. Ortak bölümün ne kadar yer tuttuğunu mutlaka söyle.",
+      "further": "Sık tekrarlanan kısa motiflere pek çok yerde rastlayabilirsin. Daha çok yere baktığında, sırf şans eseri iyi bir eş bulma olasılığın da yükselir.",
+      "advancedFormula": false
     },
     {
-      heading: "Puan şans eseri mi: karıştırma ve uç değerler",
-      body: "Herhangi iki dizi için bir \"en iyi\" hizalama her zaman vardır; soru, puanın rastlantıyla açıklanıp açıklanamayacağıdır. Sayfa bunu doğrudan ölçer: ikinci diziyi harf bileşimini koruyarak N kez karıştırır, her seferinde en iyi yerel puanı hesaplar ve gözlenen S'nin bu dağılımın neresine düştüğüne bakar. Gözlenen puanı geçen k karıştırma varsa <strong>permütasyon p değeri</strong> (k + 1)/(N + 1)'dir; bu yüzden 200 karıştırmayla 1/201'den küçük bir p ölçülemez. En iyi yerel puan bir maksimumdur ve maksimumlar normal değil <strong>Gumbel</strong> (uç değer) dağılımına uyar: kuyruğu üstel incelir. Karlin–Altschul kuramı ve BLAST'ın E değeri bu kuyruğa dayanır: D dizilik bir veri tabanında aynı puanı şansla aşan beklenen dizi sayısı, küçük p için yaklaşık p·D'dir.",
-      formula: "P(S ≥ x) = 1 − exp(−e<sup>−λ(x − u)</sup>) ;  λ = π / (s√6), u = <span class=ov>S</span> − 0,5772/λ",
-      formulaNote: "Sayfa λ ve u'yu karıştırılmış puanların ortalaması ve standart sapmasından (momentler yöntemi) bulur. Gözlenen puan dağılımın çok dışındaysa kestirim kabadır. Küresel puanlar maksimum olmadığından bu formül onlara uygulanmaz.",
-    },
-    {
-      heading: "Uzaklıktan ağaca: Jukes–Cantor, UPGMA, NJ",
-      body: "İki dizinin farklı olduğu konumların payı <strong>p uzaklığı</strong>dır. Ama aynı konum iki kez değişmiş ya da eski haline dönmüş olabilir; p gerçek değişim sayısını hep küçük gösterir ve DNA'da 3/4'e doyar. <strong>Jukes–Cantor</strong> modeli bütün değişimlerin eşit hızlı olduğunu varsayarak bu gizli değişimleri geri ekler. Uzaklıklardan ağaç kurmanın iki klasik yolu vardır. <strong>UPGMA</strong> her adımda en yakın iki kümeyi birleştirir ve köklü bir ağaç verir; bu, bütün soyların aynı hızda evrildiğini (moleküler saat) varsayar. <strong>Komşu birleştirme</strong> (NJ) her adımda Q değerini en küçük yapan çifti birleştirir; uzaklıklar bir ağacın yol uzunluklarına tam uyuyorsa (toplanabilir) doğru ağacı bulması garantidir ve saat varsayımı gerekmez. Bedeli: kök vermez, kök bir dış grupla seçilir.",
-      formula: "d = −(3/4) ln(1 − 4p/3) ;  Q(i, j) = (n − 2)·d(i, j) − Σ<sub>k</sub> d(i, k) − Σ<sub>k</sub> d(j, k)",
-      formulaNote: "Proteinler için 20 harfli biçim d = −(19/20) ln(1 − 20p/19). p 3/4'e yaklaştıkça d sonsuza gider ve küçük bir sayım hatası d'de büyük bir hataya dönüşür.",
-    },
+      "heading": "Puan nasıl bir ağaca dönüşür?",
+      "body": "Birbirine karşılık geldiğini düşündüğün sütunlardaki farkları sayınca her çift için bir uzaklık elde edebilirsin. Az fark, o sütunlarda daha çok benzerlik demektir. Dalların nasıl bağlanacağına karar verirken diğer çiftlerin uzaklıkları da önem taşır.",
+      "more": "Bazı çizimlerde en yakın iki uç kâğıt üzerinde uzakta durur. Dalları birleşme noktasından döndür. Uçların sırası değişir ama hangi dalların önce birleştiği aynı kalır.",
+      "further": "Bir konum zaman içinde birkaç kez değişmiş olabilir. Bugün gördüğün fark sayısı geçmişteki değişimlerin tamamını vermez. Ağaç tahmini, değişim hızları hakkında yapılan varsayımlara da bağlıdır.",
+      "advancedFormula": false
+    }
   ],
-  lab: {
-    intro:
-      "Sayfada beş sekme var: <strong>01 · Dizi ve genetik kod</strong> (FASTA kutusu, ORF haritası, altı çerçevede çeviri; NCBI RefSeq NM_000207.3 insülin mRNA'sı yüklü açılır), <strong>02 · Nokta grafiği ve düzenleme</strong> (pencere w ve eşik t kaydırıcıları, kitten/sitting düzenleme uzaklığı), <strong>03 · Hizalama tablosu</strong> (<kbd>Bir göz</kbd>, <kbd>Bir satır</kbd>, <kbd>Hepsini doldur</kbd>; tablonun sonucu kaba kuvvetle denetlenir), <strong>04 · Gerçek proteinler ve anlamlılık</strong> (UniProt dizileri, BLOSUM62, afin boşluk, karıştırma testi) ve <strong>05 · Uzaklık ve ağaçlar</strong> (yapay JC verisi ya da insan globinleri; UPGMA ve komşu birleştirme). Rastgele işlemler tohumludur: aynı ayarlar aynı sayıları verir. Her sekmede <kbd>Sekmeyi sıfırla</kbd> var; altta üç seviyeli bir alıştırma üreteci bulunur.",
-    experiments: [
+  "lab": {
+    "intro": "Her seferinde hangi bilginin değiştiğini belirt. Sonucu puanın yanında bir sütun ya da bir dal göstererek açıkla.",
+    "experiments": [
       {
-        title: "Rastgele dizide gen var mı?",
-        predict: "İnsülin mRNA'sında 110 amino asitlik bir ORF var. Hiç gen içermeyen 600 bazlık rastgele bir dizide en az 30 amino asitlik kaç ORF bulursun? Sınırı 60'a çıkarınca ne olur?",
-        do: "01 sekmesini varsayılan haliyle oku. Sonra <kbd>Rastgele dizi (yapay)</kbd> düğmesine bir kez bas (her basış yeni bir dizi üretir; buradaki sayılar ilk basışın) ve sayıları oku. Ardından <em>En kısa ORF</em> kaydırıcısını 60 aa'ya getir.",
-        observe: "İnsülin: 465 baz, GC %63,9; en uzun ORF 60..392 (+3), 110 amino asit, kayıttaki CDS ile aynı ve çevirisi UniProt P01308 ile harfi harfine aynı. Rastgele dizi: 5 ORF, beklenen ≈ 2,55, en uzunu 85 amino asit. Sınır 60'ta: 1 ORF, beklenen ≈ 0,43. İnsülin bileşimindeki rastgele bir dizide ≥ 110 amino asitlik bir ORF beklentisi yalnızca 0,055.",
-        explain: "Her kodonun dur olma olasılığı kabaca 3/64 olduğundan, ORF uzunluğu arttıkça rastgele beklenti (61/64)<sup>k</sup> gibi üstel düşer. Kısa ORF'ler her dizide çıkar; 110 kodonluk kesintisiz bir parça ise rastlantıyla zor açıklanır. Yine de gen bulmak bundan ibaret değildir: tarama yalnızca ATG'yi tanır ve intronları bilmez.",
+        "title": "Bir taşın iki geçmişi",
+        "id": "deney-rastgele-dizide-gen-var-mi",
+        "predict": "Bir satırda fazladan taş varsa hangi bilekliğin önce yapıldığını çıkarabilir misin?",
+        "do": "Boşluğun karşısına düşen taşı işaretle. Önce alttaki bilekliğe bir taş eklendiğini, sonra üsttekinden bir taş düştüğünü varsay.",
+        "observe": "İki öykü de aynı son görüntüye çıkar. İplerin eski hâline dair bir kayıt var mı?",
+        "explain": "Hizalama bir farkı gösterir. Geçmişteki değişimin yönünü saptamak için ayrı bir kanıta ihtiyaç duyarsın."
       },
       {
-        title: "Tablo en iyiyi gerçekten bulur mu?",
-        predict: "7 × 7 harflik iki dizinin 49 gözlük tablosu, 48 639 olası hizalamanın en iyisini kaçırmadan bulabilir mi? Aynı iki diziyi küresel ve yerel hizalamak aynı puanı verir mi?",
-        do: "03 sekmesi GCATGCG / GATTACA (+1/−1/−1) ile açılır. <kbd>Boşalt</kbd> deyip <kbd>Bir göz</kbd> ile birkaç gözü izle, sonra <kbd>Hepsini doldur</kbd>. Ardından <kbd>Yerel örnek</kbd> düğmesine bas; son olarak <em>Hizalama</em> menüsünü Küresel (NW) yap.",
-        observe: "Varsayılan: sağ alt göz 0, eş-en iyi 3 yol; kaba kuvvet 48 639 hizalamanın hepsini puanlıyor, en iyisi de 0 (GCA-TGCG / G-ATTACA). Yerel örnek (TGTTACGG / GGTTGACTA, +3/−3, boşluk 2): en büyük göz 13, hizalama GTT-AC / GTTGAC; kaba kuvvet 598 417 hizalamada yine 13. Aynı diziler küresel: 4.",
-        explain: "Tablo her gözde son sütunun üç olasılığını karşılaştırdığı için hiçbir hizalamayı atlamaz, ama her birini ayrı ayrı yazmaz: 72 göz, 598 417 hizalamanın işini görür. Yerel ve küresel hizalama farklı sorulardır: biri dizilerin en benzer parçasını, öbürü baştan sona en iyi eşleşmeyi arar. Uçlardaki uyuşmaz harfler küresel puanı 13'ten 4'e düşürür.",
+        "title": "Eşitliği boz",
+        "id": "deney-tablo-en-iyiyi-gercekten-bulur-mu",
+        "predict": "Yalnız dış hatlara bakınca kaç farklı yer aynı puanı alacak?",
+        "do": "Boncuk alıştırmasında boşluğu ikinci yerden dördüncüye kadar kaydır. İşlemeleri açıp üç puanı yeniden oku.",
+        "observe": "Boşluk hep aynı bedeli taşıyor. Kaybedilen üç puanın geldiği çifti göster.",
+        "explain": "Yeni bir özellik ekleyince hangi çiftleri eş saydığın değişir. Eşitliği bozan, işlemenin konumudur."
       },
       {
-        title: "Puan yüksek, ama şans eseri mi?",
-        predict: "Hemoglobin α ile miyoglobin yalnızca %27,5 özdeş; preproinsülinle hemoglobin α'nın hizalanan parçası ise %45,5 özdeş. Hangisi ortak bir atayı daha güçlü gösterir?",
-        do: "04 sekmesinde (yerel, açma 11, uzatma 1, 200 karıştırma, tohum 1) <em>Dizi çifti</em> menüsünden sırayla Hemoglobin α – β, Hemoglobin α – miyoglobin, Hemoglobin β – lizozim ve Preproinsülin – hemoglobin α'yı seç. Her seferinde ilerleme çubuğu dolana kadar bekle.",
-        observe: "α–β: S 285, %44,5 (61/137), karıştırılmış ort. 28,9 ± 4,8, p ≤ 0,0050, z 53,9. α–miyoglobin: S 123, %27,5, p ≤ 0,0050, Gumbel 1,30 × 10⁻¹¹. β–lizozim: S 21, ort. 25,8 ± 4,0, p 0,950. Preproinsülin–α: S 29, %45,5 ama yalnızca 44 sütun ve 14 boşluklu sütun, p 0,124.",
-        explain: "Özdeşlik yüzdesi kısa bir parçada kolayca yüksek çıkar; belirleyici olan puanın, aynı bileşimdeki rastgele dizilerin en iyi puanlarıyla karşılaştırılmasıdır. Miyoglobin uzak bir akrabadır ama 142 sütun boyunca biriken puan rastlantıyla açıklanamaz. β–lizozimde ise bir hizalama yine çıkar, yalnızca anlamsızdır. 200 karıştırmayla p'nin 1/201'den küçük olduğu ölçülemez; daha küçük değerler Gumbel kuyruğundan kestirilir.",
+        "title": "Rastlantıya yer aç",
+        "id": "deney-puan-yuksek-ama-sans-eseri-mi",
+        "predict": "Sadece iki renkli bir desende tek bir ortak renk bulmak ne kadar şaşırtıcı olurdu?",
+        "do": "Bir siyah, bir beyaz taşlı iki bileklik çiz. İkinci bilekliğin iki olası sırasını ilkinin altına yaz.",
+        "observe": "İki sıradan biri bütünüyle örtüşür. İki olasılık eşit ağırlıktaysa tam eşleşme bile sık görülür.",
+        "explain": "Bir puanın ne kadar şaşırtıcı olduğu, rastlantı durumunda hangi dizilişlerin ne sıklıkla çıkabileceğine bağlıdır."
       },
       {
-        title: "UPGMA ne zaman yanılır?",
-        predict: "Altı dizilik bir ağaçta A'nın soyunda evrim birden hızlanırsa, A en çok kime benzer görünür? En yakın çifti birleştiren UPGMA ile komşu birleştirme aynı ağacı bulur mu?",
-        do: "05 sekmesini varsayılanla oku (moleküler saat geçerli, 1000 baz, tohum 1). <em>Veri</em> menüsünden \"bir soyda hızlanma (uzun dal)\" seç, <kbd>Önyükleme: 100 tekrar</kbd> düğmesine bas. Sonra <em>Evrim süresi</em>ni ×4 yap. En son Veri'yi \"insan globinleri\" yap.",
-        observe: "Saat geçerliyken ikisi de doğru topoloji (Robinson–Foulds 0); A–B gerçek 0,100, p 0,088, JC 0,094. Uzun dalda UPGMA yanlış (RF 2), NJ doğru: A–B p 0,434 iken B–C yalnızca 0,124. Önyükleme UPGMA'nın yanlış ağacının iç dallarına bile 100, 100, 100 yazar; NJ'nin doğru ağacında destekler 100, 98, 88. Süre ×4: ikisi de yanlış. Globinler: HBB–HBD p 0,068, HBA–MB p 0,725 ve JC-20 d 1,370; NJ miyoglobinle köklenince (MB,((HBG1,(HBB,HBD)),HBA)).",
-        explain: "UPGMA \"en benzer olan en yakın akrabadır\" der; bu yalnızca hızlar eşitse doğrudur. NJ ise uzaklıkların ağaç üzerindeki yol uzunlukları olduğunu kullanır, uzun dalı düzeltir. Önyükleme desteği verinin tutarlılığını ölçer, yöntemin doğruluğunu değil: yanlış varsayımlı bir yöntem her tekrarda aynı yanlışı yapar. Süre uzayınca p doymaya yaklaşır ve JC düzeltmesi küçük sayım hatalarını büyütür: hiçbir yöntem gürültüden ağaç çıkaramaz. Globin ağacı türlerin değil, aynı genomdaki gen kopyalarının (paralogların) ağacıdır.",
-      },
+        "title": "Ağacı döndür",
+        "id": "deney-upgma-ne-zaman-yanilir",
+        "predict": "Bir ağacın uçlarında yazan iki adı yer değiştirince akrabalık da değişir mi?",
+        "do": "Önce A ve B’yi birleştir, sonra bu dala C’yi bağla. A ile B’nin dallarını kendi birleşim noktasından döndür.",
+        "observe": "Uçlar şimdi B, A, C sırasında. C’ye en yakın yazı değişti. İlk ortak dalı izlediğinde kimler birleşiyor?",
+        "explain": "Akrabalık yorumunu komşu yazılara dayandırırsan aynı ağacın iki çiziminde iki ayrı sonuca varırsın."
+      }
+    ]
+  },
+  "wow": [
+    {
+      "title": "Bir boşluğun izi",
+      "body": "Sırayı bir konum kaydırmak, sağdaki dört çifti tek harekette düzeltir. Dört uyumsuzluk dört ayrı olay gerektirmeyebilir."
+    },
+    {
+      "title": "Aynı puanın üç sahibi",
+      "body": "İşlemeleri kapatınca üç dörtgenin her biri tek başına kalabilir. Birini seçmek için yalnızca puana bakmak yetmez."
+    },
+    {
+      "title": "Dallar dönebilir",
+      "body": "Bir birleşim noktasını menteşe gibi düşün. Dalların yerini değiştirip bütün akrabalık ilişkilerini koruyabilirsin."
+    }
+  ],
+  "worked": {
+    "title": "Büyüteç neyi değiştirdi?",
+    "prompt": "Üstte iki, altta üç dörtgen var. İkinci, üçüncü ve dördüncü yere boşluk koyan üç kişi de 8 puan bulmuş. İşlemeleri görünce neden yalnız biri 8 puanda kalıyor?",
+    "steps": [
+      "Şekillere bakınca üç kişinin de beş çifti uyuyor. Bir boşluk için iki puan düş. 5 × 2 − 2 = 8.",
+      "Nokta soldaki dörtgene, çarpı sağdakine ait. Alttaki ortanca dörtgenin üzerinde işaret yok.",
+      "Üçüncü yeri boş bırakırsan iki işleme de eşiyle buluşur. Diğer iki yerde birer çift farklı görünür.",
+      "Bir çiftin katkısı +2’den −1’e iner. Bu iki dizilişin puanı 4 × 2 − 1 − 2 = 5 olur."
     ],
+    "result": "Üçüncü yer 8 puanı korur. İlk karşılaştırmada göz ardı ettiğin bir ayrıntı, üç olasılığı birbirinden ayırdı."
   },
-  wow: [
+  "misconceptions": [
     {
-      title: "48 639 hizalama, 49 göz",
-      body: "İki yedi harflik dizinin olası bütün hizalamalarının sayısı Delannoy sayısı D(7, 7) = 48 639'dur ve uzunlukla üstel büyür. Dinamik programlama tablosu ise yalnızca 7 × 7 = 49 göz doldurur. Sayfa küçük dizilerde ikisini yan yana koyar: kaba kuvvetin bulduğu en iyi puan, tablonun verdiği puanla (küreselde sağ alt göz, yerelde en büyük göz) her seferinde aynıdır.",
+      "myth": "Boşluk eksik bir taşın yerini kesin olarak gösterir.",
+      "truth": "İki dizinin bugünkü hâli, bir kayıpla bir eklemeyi ayırmaya her zaman yetmez."
     },
     {
-      title: "Bir harfin mirası",
-      body: "Proteinleri bugün MVHLTPEEK gibi tek harflerle yazmamızın nedeni Margaret Dayhoff'tur. Veri dosyalarını küçültmek için her amino aside bir harf verdi; kod IUPAC tarafından benimsendi. 1965'teki atlası bilinen bütün protein dizilerini, toplam 65 tanesini, tek bir kitapta topluyordu.",
+      "myth": "En iyi hizalama tektir.",
+      "truth": "Aynı puana ulaşan farklı dizilişler bulunabilir. Tekrarlanan öğeler bunun iyi bir örneğidir."
     },
     {
-      title: "On üç yıl, 2,7 milyar dolar ve kalan %8",
-      body: "İnsan Genomu Projesi 1990'da başladı ve Nisan 2003'te tamamlandı ilan edildi; yaklaşık 2,7 milyar dolara mal oldu. Ama \"tamam\" denen dizi genomun yaklaşık %92'siydi; proje zaten yalnızca ökromatin bölgelerini hedeflemişti. Uzun tekrarlarla dolu kalan kısım ancak Telomerden Telomere konsorsiyumunun çalışmasıyla kapandı: Y dışındaki kromozomlar 2022'de, Y 2023'te. Tekrarlar tam da hizalamanın en zorlandığı yerlerdir: nokta grafiğinde ana köşegene paralel çizgiler olarak görünürler.",
-    },
+      "myth": "Çizimde yan yana duran uçlar en yakın akrabadır.",
+      "truth": "Dalların ortak düğümlerini izle. Düğümü döndürmek yakınlık ilişkilerini korur."
+    }
   ],
-  worked: {
-    title: "Gizli değişimleri saymak: Jukes–Cantor düzeltmesi",
-    prompt: "05 sekmesinde varsayılan veride (saat, 1000 baz, tohum 1) A ile C dizileri 1000 konumun 236'sında farklı. Jukes–Cantor uzaklığını bul, kaç değişimin \"gizli\" kaldığını söyle ve kestirimin standart hatasını yaklaşık hesapla. Gerçek ağaçtaki yol uzunluğu 0,300 ile karşılaştır.",
-    steps: [
-      "p uzaklığı: p = 236 / 1000 = 0,236. Bu, gözlenen farklı konumların payıdır; aynı konumda birden fazla değişim tek fark gibi görünür.",
-      "Jukes–Cantor: d = −(3/4) ln(1 − 4·0,236/3) = −0,75 · ln(0,68533) = −0,75 · (−0,37784) ≈ 0,283 konum başına değişim. Tablodaki A–C satırı da 0,236 ve 0,283'tür.",
-      "1000 konumda bu yaklaşık 283 değişim demektir; yalnızca 236'sı fark olarak görünüyor. Yaklaşık 47 değişim ya aynı konuma ikinci kez düşmüş ya da eski bazı geri getirmiştir.",
-      "Hata: sayım binomdur, Var(p) = p(1 − p)/L. d'nin p'ye göre türevi 1/(1 − 4p/3) olduğundan (delta yöntemi) SE(d) ≈ √(p(1 − p)/L) / (1 − 4p/3) = √(0,236·0,764/1000) / 0,68533 ≈ 0,0134 / 0,68533 ≈ 0,020.",
-      "Gerçek değer 0,300, kestirimden 0,017 uzakta, yani bir standart hatanın içinde. Düzeltmesiz p ise 0,064 aşağıdadır, üç standart hatadan fazla. p büyüdükçe 1 − 4p/3 sıfıra yaklaşır ve hata hızla büyür: doyma budur.",
+  "glossary": [
+    {
+      "term": "Dizi",
+      "definition": "Sırası önem taşıyan öğeler bütünü."
+    },
+    {
+      "term": "Hizalama",
+      "definition": "İki dizinin karşılaştırılan öğelerini aynı sütunda gösteren düzen."
+    },
+    {
+      "term": "Boşluk",
+      "definition": "Karşı satırda tek kalan bir öğenin hizasında açılan yer."
+    },
+    {
+      "term": "Motif",
+      "definition": "Bir dizi içinde ayırt edilebilen kısa örüntü."
+    },
+    {
+      "term": "Uzaklık",
+      "definition": "İki dizinin farklılığını seçilen kurala göre ifade eden sayı."
+    },
+    {
+      "term": "Düğüm",
+      "definition": "Bir soy ağacında dalların birleştiği nokta."
+    }
+  ],
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Algoritmalar dersinde en iyi puanla o puana ulaştıran yolları ayrı ayrı düşünebilirsin. Bir kavşağa eşit uzunlukta iki yol geliyorsa mesafeyi bilmek hangi yoldan geçildiğini söylemez.",
+      "İstatistikte bir benzerliğin rastlantıyla ne sıklıkta oluşacağı sorulur. Soy ağaçlarında buna ikinci bir soru eklenir. Belirsiz sütunlara ilişkin kararını değiştirince hangi dallar yine birlikte kalıyor?"
     ],
-    result: "Bin konumun 236’sında iki harf birbirinden farklıdır. Bu, doğrudan sayılabilen gözlemdir. Aynı yerde birden çok değişim olabileceğini hesaba katan model ise konum başına yaklaşık 0,283 ± 0,020 değişim verir. Aradaki yaklaşık 47 değişim modelin tahminidir. Tek tek hangi konumlarda gerçekleştiği bu karşılaştırmadan okunamaz.",
+    "topics": [
+      "Dinamik programlama",
+      "Log-olabilirlik oranı",
+      "Permütasyon testi",
+      "Uç değer (Gumbel) dağılımı",
+      "Jukes–Cantor ve değişim modelleri",
+      "Komşu birleştirme ve UPGMA",
+      "Çoklu hizalama ve gizli Markov modelleri"
+    ]
   },
-  misconceptions: [
+  "quiz": [
     {
-      myth: "Özdeşlik yüzdesi yüksekse iki dizi kesin akrabadır.",
-      truth: "Kısa bir parçada yüksek özdeşlik kolayca rastlantıyla çıkar. Sayfada preproinsülin ile hemoglobin α'nın 44 sütunluk parçası %45,5 özdeş ama karıştırma testinde p 0,124; hemoglobin α ile miyoglobin yalnızca %27,5 özdeş ama p ≤ 0,0050. Karar, puanın aynı bileşimdeki rastgele dizilerle karşılaştırılmasıyla verilir.",
+      "question": "Bir eşleşme uyumsuz çifte döndü. Diğer her şey aynıysa 8 puana ne olur?",
+      "options": [
+        "7’ye iner.",
+        "6’ya iner.",
+        "5’e iner."
+      ],
+      "answer": 2,
+      "explanation": "İki puanlık ödül kalkar ve bir puanlık ceza gelir. Toplam kayıp üçtür."
     },
     {
-      myth: "En benzer iki tür en yakın akrabadır.",
-      truth: "Bu yalnızca bütün soylar aynı hızda evrildiyse doğrudur. Bir soyda hız artarsa o tür kardeşine bile uzak görünür: sayfanın uzun dal verisinde A–B p 0,434 iken B–C 0,124, yine de A ile B kardeştir. UPGMA bu yüzden yanılır; komşu birleştirme uzaklıkları ağaç üzerindeki yollar olarak ele aldığı için doğru ağacı bulur.",
+      "question": "İki uzun ezginin yalnız bir ölçüsü aynı. Hangi bilgi doğrudan destekleniyor?",
+      "options": [
+        "Kısa bir ortak motif var.",
+        "Bestecileri aynı.",
+        "Ezgiler baştan sona aynı."
+      ],
+      "answer": 0,
+      "explanation": "Benzerliği gördüğün bölüm bir ölçüyle sınırlı. Diğer bölümler ve kaynak için ayrıca kanıt gerekir."
     },
     {
-      myth: "Bir dizinin tümleyeni, karşı ipliği verir.",
-      truth: "Karşı iplik ters tümleyendir: iplikler zıt yönlüdür (5′→3′ ve 3′→5′), bu yüzden hem harfleri değiştirmek hem diziyi tersten okumak gerekir. Yalnızca tümleyen almak eksi iplikteki genleri görünmez kılar; sayfadaki \"Eksi iplikte gen\" örneğinde 45 kodonluk gen ancak −1 çerçevesinde çıkar.",
-    },
-    {
-      myth: "p değeri 0 çıktı; benzerliğin şansla oluşma olasılığı sıfır.",
-      truth: "N karıştırmanın hiçbiri gözlenen puana ulaşmasa da permütasyon p değeri ancak \"en çok 1/(N + 1)\" diye söylenebilir: 200 karıştırmayla ≤ 0,0050. Daha küçük değerler için ya daha çok karıştırma ya da Gumbel kuyruğu gibi bir modelden dış değerleme gerekir; o da kaba bir kestirimdir.",
-    },
+      "question": "Bir düğüm çevresinde iki dal döndürüldü. Ne korunur?",
+      "options": [
+        "Uçların soldan sağa sırası",
+        "Aynı düğümde birleşen dallar",
+        "Her ucun sayfadaki yeri"
+      ],
+      "answer": 1,
+      "explanation": "Bağlantı kesilmediği için ortak düğüm değişmez. Uçların konumları değişebilir."
+    }
   ],
-  glossary: [
-    { term: "Açık okuma çerçevesi (ORF)", definition: "Bir başlangıç kodonundan (ATG) aynı çerçevedeki ilk dur kodonuna kadar kesintisiz uzanan, protein kodlayabilecek dizi parçası." },
-    { term: "Ters tümleyen", definition: "Bir DNA dizisinin harfleri tümleyenleriyle değiştirilip tersten okunmuş hali; çift sarmalın öbür ipliğini 5′→3′ yönünde verir." },
-    { term: "Küresel ve yerel hizalama", definition: "Küresel hizalama iki diziyi baştan sona eşler (Needleman–Wunsch); yerel hizalama yalnızca en yüksek puanlı ortak parçayı bulur (Smith–Waterman)." },
-    { term: "Afin boşluk cezası", definition: "k harflik bir boşluğa a + b·k ceza veren kural; tek uzun boşluğu, aynı toplam uzunluktaki birçok kısa boşluktan daha az cezalandırır." },
-    { term: "BLOSUM62", definition: "Uzak akraba proteinlerin korunmuş bloklarındaki amino asit değişim sıklıklarından türetilen, yarım bit birimli log-oran puanlama matrisi." },
-    { term: "E değeri", definition: "Belirli bir veri tabanında, akraba olmayan dizilerin şans eseri en az gözlenen puan kadar puan alacağı beklenen sayı." },
-    { term: "Homolog, paralog", definition: "Homolog diziler ortak bir atadan gelir; paraloglar bu ortak atadan aynı genomdaki bir gen çoğalmasıyla ayrılmış kopyalardır (ör. hemoglobin α ve β)." },
-    { term: "Moleküler saat", definition: "Değişimlerin bütün soylarda zamanla aynı hızda biriktiği varsayımı; UPGMA bu varsayıma dayanır, komşu birleştirme dayanmaz." },
+  "next": [
+    {
+      "href": "algoritmalar.html",
+      "title": "Algoritmalar: Adımları Say",
+      "why": "Birden çok yol aynı değeri verdiğinde algoritmanın neyi sakladığını incele."
+    },
+    {
+      "href": "gen-ifadesi-ve-molekuler-biyoloji.html",
+      "title": "Gen İfadesi ve Moleküler Bilgi Akışı Laboratuvarı",
+      "why": "Dizideki bilginin bir hücrede nasıl karşılık bulduğunu araştır."
+    },
+    {
+      "href": "dogal-secilim.html",
+      "title": "Doğal Seçilim: Popülasyon Genetiği Laboratuvarı",
+      "why": "Soy boyunca bir özelliğin yaygınlaşmasını hangi kanıtların açıkladığını tartış."
+    },
+    {
+      "href": "hipotez-testi-ve-guven-araligi.html",
+      "title": "Hipotez Testi ve Güven Aralığı: Örnekleme, p-Değeri, Hata Türleri ve Güç",
+      "why": "Gördüğün kadar güçlü bir benzerliğin rastlantıyla ortaya çıkma olasılığını sorgula."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "Bu sayfa üç dersin kesişiminde durur. Algoritmalar dersinde dinamik programlama, en uzun ortak alt dizi ve düzenleme uzaklığıyla öğretilir; burada aynı fikir tabloyu göz göz doldurarak görünür ve O(nm) ile üstel sayım arasındaki fark ölçülür. Olasılık ve istatistik dersinde permütasyon testleri, p değerinin anlamı ve uç değer dağılımları; moleküler biyoloji ve genetikte genetik kod, okuma çerçeveleri, gen çoğalmaları ve moleküler evrim.",
-      "Lisans biyoinformatik derslerinde sonraki adımlar, bu sayfanın kasıtlı olarak sınırlı bıraktığı yerlerdir: çoklu dizi hizalaması ve profil yöntemleri, gizli Markov modelleriyle protein aileleri, Kimura ve GTR gibi daha zengin değişim modelleri, olabilirlik ve Bayesçi ağaç kurma, okuma hizalama ve genom birleştirme. Hepsinin ortak dili yine burada gördüğün üçlüdür: bir puanlama modeli, en iyiyi bulan bir algoritma ve sonucun şansla açıklanıp açıklanamayacağını soran bir istatistik.",
-    ],
-    topics: ["Dinamik programlama", "Log-olabilirlik oranı", "Permütasyon testi", "Uç değer (Gumbel) dağılımı", "Jukes–Cantor ve değişim modelleri", "Komşu birleştirme ve UPGMA", "Çoklu hizalama ve gizli Markov modelleri"],
+  "sources": [
+    {
+      "title": "EMBL-EBI · What is sequence alignment?",
+      "url": "https://www.ebi.ac.uk/training/online/courses/guide-to-sequence-analysis-tools/sequence-alignment/",
+      "note": "Bir hizalamanın satırları, sütunları ve boşlukları nasıl okunur?"
+    },
+    {
+      "title": "Wikipedia: Needleman–Wunsch algorithm",
+      "url": "https://en.wikipedia.org/wiki/Needleman%E2%80%93Wunsch_algorithm",
+      "note": "1970 makalesi, dinamik programlamanın dizilere ilk uygulamalarından biri; O(nm) karmaşıklık ve GCATGCG / GATTACA örneği."
+    },
+    {
+      "title": "PubMed: Henikoff ve Henikoff 1992, Amino acid substitution matrices from protein blocks",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1438297/",
+      "note": "PNAS, 15 Kasım 1992: 500'den fazla protein grubundan yaklaşık 2000 blok; BLOSUM matrisleri."
+    },
+    {
+      "title": "PubMed: Altschul ve ark. 1990, Basic local alignment search tool",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2231712/",
+      "note": "J Mol Biol, 5 Ekim 1990, NCBI: BLAST ve yerel hizalama puanlarının istatistiği."
+    },
+    {
+      "title": "PubMed: Saitou ve Nei 1987, The neighbor-joining method",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3447015/",
+      "note": "Mol Biol Evol, Temmuz 1987: komşu birleştirme ve UPGMA dahil beş yöntemle benzetim karşılaştırması."
+    }
+  ],
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir boncuk fazlaysa bütün sıra mı değişmiştir?",
+    "intro": "İki bileklik aynı desenle başlıyor. Üçüncü boncuktan sonra renkler bir türlü birbirini tutmuyor. Belki de ustanın yaptığı tek şey araya bir taş eklemekti. Boncukların sırasını bozmadan bu fikri nasıl sınarsın?",
+    "lens": "İlk iki çifti yerinde bırak. Üst sırada bir yer açıldığında sarı boncuğun altına bak. Kaç çiftin yeniden buluştuğunu say.",
+    "practice": "Boşluğu kaydır, aynı puanı veren yerleri bul",
+    "takeaway": "Hizalama, hangi konumları karşılaştıracağını belirler. Eşit puanlı iki diziliş farklı çiftler önerebilir. Akrabalık hakkında konuşurken hem benzerliğin rastlantıyla ne kadar açıklanabildiğini hem de hangi eşlerin belirsiz kaldığını belirt."
   },
-  quiz: [
-    {
-      question: "Needleman–Wunsch ile 300 ve 400 harflik iki protein 0,1 saniyede hizalanıyor. Her iki dizi de iki katına (600 ve 800 harf) çıkarsa süre kabaca ne olur?",
-      options: ["0,2 saniye", "0,4 saniye", "0,8 saniye", "Olası hizalama sayısı üstel büyüdüğü için saatler"],
-      answer: 1,
-      explanation: "Tablo (n + 1)(m + 1) gözdür ve her göz sabit iş ister; n ile m iki katına çıkınca göz sayısı 2 · 2 = 4 katına çıkar. Olası hizalamaların sayısı gerçekten üstel büyür, ama dinamik programlama onları tek tek saymaz; sayfadaki kaba kuvvet denetimi bu yüzden yalnızca kısa dizilerde yapılır.",
+  "moments": {
+    "Fazladan pembe taşın karşısı": {
+      "at": 950,
+      "question": "Boşluk hangi taşı tek başına bıraktı ve sağındaki kaç çift yeniden buluştu?",
+      "description": "Üçüncü sütunda pembe taş yalnız kaldı. Sağında dört çift, solunda iki çift aynı rengi ve işareti taşıyor."
     },
-    {
-      question: "Bir sorgu proteini için 200 karıştırmanın hiçbiri gözlenen yerel puana ulaşmadı. Hangi yorum doğrudur?",
-      options: ["Benzerliğin şansla oluşma olasılığı tam sıfırdır", "p değeri en çok 1/201 ≈ 0,005'tir; daha küçüğünü ölçmek için daha çok karıştırma ya da bir kuyruk modeli gerekir", "Özdeşlik yüzdesine bakmadan bir şey söylenemez", "Küresel hizalamaya geçilirse p değeri kesinleşir"],
-      answer: 1,
-      explanation: "Permütasyon p değeri (k + 1)/(N + 1)'dir; k = 0 iken yalnızca bir üst sınır verir. Sayfada N'yi 1000 yapınca HBA–HBB için sınır ≤ 0,0010'a iner. Gumbel kuyruğu çok daha küçük bir değer kestirir, ama gözlenen dağılımın çok dışına uzandığı için kabadır.",
-    },
-    {
-      question: "İki DNA dizisi konumların %70'inde farklı (p = 0,70). Jukes–Cantor modeline göre en doğru yorum hangisi?",
-      options: ["Konum başına yaklaşık 0,70 değişim olmuştur", "Diziler akraba değildir, çünkü p 0,5'ten büyük", "d ≈ 2 kadar büyüktür ama p doymaya (0,75) çok yakın olduğu için kestirim çok belirsizdir", "Düzeltme p'yi küçültür, yani gerçek uzaklık 0,70'ten azdır"],
-      answer: 2,
-      explanation: "d = −(3/4) ln(1 − 4·0,70/3) = −0,75 ln(0,0667) ≈ 2,03. Tersinden, d = 2 için p = (3/4)(1 − e<sup>−8/3</sup>) ≈ 0,698. Bu bölgede 1 − 4p/3 sıfıra yakındır; küçük bir sayım hatası d'yi çok oynatır. Sayfanın uzun dal verisinde evrim süresini ×4 yapınca iki ağaç yönteminin de yanılması bu yüzdendir.",
-    },
-  ],
-  next: [
-    { href: "algoritmalar.html", title: "Algoritmalar: Adımları Say", why: "O sayfanın 04 sekmesindeki en uzun ortak alt dizi tablosu, burada kullanılan dinamik programlamanın genel biçimi; üstel arama ile O(nm) arasındaki farkı başka problemlerde de görürsün." },
-    { href: "gen-ifadesi-ve-molekuler-biyoloji.html", title: "Gen İfadesi ve Moleküler Bilgi Akışı Laboratuvarı", why: "Burada okuduğun dizilerin nasıl transkripsiyon ve çeviriyle proteine dönüştüğünü, kodonların nasıl okunduğunu ve gen ifadesinin nasıl düzenlendiğini anlatır." },
-    { href: "dogal-secilim.html", title: "Doğal Seçilim: Popülasyon Genetiği Laboratuvarı", why: "Dizilerdeki farkları biriktiren süreçler: Hardy–Weinberg, seçilim, genetik sürüklenme, göç ve mutasyon." },
-    { href: "hipotez-testi-ve-guven-araligi.html", title: "Hipotez Testi ve Güven Aralığı: Örnekleme, p-Değeri, Hata Türleri ve Güç", why: "Karıştırma testinde kullandığın p değerinin genel anlamı, hata türleri ve bir testin gücünün örneklem büyüklüğüne nasıl bağlı olduğu." },
-  ],
-  sources: [
-    { title: "Wikipedia: Point accepted mutation", url: "https://en.wikipedia.org/wiki/Point_accepted_mutation", note: "Dayhoff'un PAM matrisleri (1978): 71 yakın akraba protein ailesinin soy ağaçlarında 1572 değişim; hizalamalar en az %85 özdeş." },
-    { title: "Wikipedia: Needleman–Wunsch algorithm", url: "https://en.wikipedia.org/wiki/Needleman%E2%80%93Wunsch_algorithm", note: "1970 makalesi, dinamik programlamanın dizilere ilk uygulamalarından biri; O(nm) karmaşıklık ve GCATGCG / GATTACA örneği." },
-    { title: "PubMed: Henikoff ve Henikoff 1992, Amino acid substitution matrices from protein blocks", url: "https://pubmed.ncbi.nlm.nih.gov/1438297/", note: "PNAS, 15 Kasım 1992: 500'den fazla protein grubundan yaklaşık 2000 blok; BLOSUM matrisleri." },
-    { title: "PubMed: Altschul ve ark. 1990, Basic local alignment search tool", url: "https://pubmed.ncbi.nlm.nih.gov/2231712/", note: "J Mol Biol, 5 Ekim 1990, NCBI: BLAST ve yerel hizalama puanlarının istatistiği." },
-    { title: "PubMed: Saitou ve Nei 1987, The neighbor-joining method", url: "https://pubmed.ncbi.nlm.nih.gov/3447015/", note: "Mol Biol Evol, Temmuz 1987: komşu birleştirme ve UPGMA dahil beş yöntemle benzetim karşılaştırması." },
-  ],
-  revision: "Aralık 2026",
+    "Bir konum daha sağda": {
+      "at": 950,
+      "question": "Beş çift birbirini tutuyor. Boşluk dışında puan kaybettiren sütun hangisi?",
+      "description": "Üçüncü sütunda sarı ile pembe karşı karşıya. Dördüncü sütunda alttaki sarı boncuğun üstü boş."
+    }
+  }
 };

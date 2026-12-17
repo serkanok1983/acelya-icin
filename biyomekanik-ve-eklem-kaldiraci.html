@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet</title>
-  <meta name="description" content="Ön kolun dönerken ağırlık oku aynı boyda kalıyor. Sarı çizgiyi ölç ve yükü dirseğe yaklaştırınca döndürme etkisinin nasıl değiştiğini bul.">
+  <meta name="description" content="Bir kitabı dirseğine yaklaştır. Ağırlık aynı kalırken döndürme etkisi nasıl değişiyor? İki farklı tutuşta aynı momenti yakala ve pazı kasının çekişini hesapla.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -45,8 +45,84 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet</h1>
-      <p>Bir kitabın ağırlığını biliyorsun. Onu dengede tutan pazı kasının kuvvetini bulmak için her iki kuvvetin dirseğe göre moment kolunu da ölç. Bu statik denge modeli tanı koymaz ve tıbbi tavsiye vermez.</p>
+      <p>Bir kitabı dirseğine yaklaştır. Ağırlık aynı kalırken döndürme etkisi nasıl değişiyor? İki farklı tutuşta aynı momenti yakala ve pazı kasının çekişini hesapla.</p>
     </header>
+
+    <section id="moment-hedefi" class="field-study" data-after-concepts aria-labelledby="moment-baslik">
+      <h3 id="moment-baslik">Aynı momenti iki farklı tutuşla yakala</h3>
+      <p>20 N’luk yükün düşey doğrultusunu kesikli hedef çizgisine getir. Sonra yükü dirseğe yaklaştır. Açıyı değiştirerek yine 3 N·m elde edebilir misin?</p>
+      <svg viewBox="0 0 340 262" role="img" aria-labelledby="moment-baslik" aria-describedby="moment-sonuc">
+        <defs>
+          <linearGradient id="moment-kemik" x2="0" y2="1">
+            <stop stop-color="#e8fff9"/><stop offset="1" stop-color="#4bb6ab"/>
+          </linearGradient>
+          <pattern id="moment-izgara" width="25" height="25" patternUnits="userSpaceOnUse">
+            <path d="M0 25V0H25" fill="none" stroke="#315069"/>
+          </pattern>
+        </defs>
+        <rect x="75" y="25" width="150" height="150" fill="url(#moment-izgara)"/>
+        <path d="M75 25A150 150 0 0 1 225 175M75 25V221" fill="none" stroke="#83a6b9" stroke-dasharray="3 4"/>
+        <path d="M19 96Q24 84 33 90L84 166Q85 187 66 184Z" fill="#538e98"/>
+        <g id="moment-kol">
+          <path d="M0 -12Q18 -18 51 -12L127 -7Q148 -18 162 -7Q173 -2 165 5L135 9L123 7L37 14Q-10 19 0 -12Z" fill="url(#moment-kemik)"/>
+          <path d="M0 0H150" stroke="#225061" stroke-width="2" stroke-dasharray="4 5"/>
+        </g>
+        <path d="M150 15V222" stroke="#f9cf69" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="223" y="20" fill="#f9cf69">3 N·m hedefi</text>
+        <circle cx="75" cy="175" r="8" fill="#102032" stroke="#d0fff5" stroke-width="4"/>
+        <text x="36" y="185">Dirsek</text>
+        <g id="moment-yuk">
+          <path d="M0 0V42" stroke="#ff8669" stroke-width="4"/>
+          <path d="M-7 35H7L0 48Z" fill="#ff8669"/>
+          <circle r="9" fill="#ff8669" stroke="#102032" stroke-width="3"/>
+          <text x="31" y="30" fill="#fff1e6" stroke="#102032" stroke-width="4" paint-order="stroke">20 N</text>
+        </g>
+        <line id="moment-iz" y2="226" stroke="#ffab98" stroke-dasharray="3 3"/>
+        <line id="moment-dikme" x1="75" y1="226" y2="226" stroke="#f9cf69" stroke-width="6" stroke-linecap="round"/>
+        <path d="M75 219V233M150 219V233M225 219V233" stroke="#cfe6f3" stroke-width="2"/>
+        <text x="75" y="251">0</text><text x="150" y="251">15</text><text x="228" y="251">30 cm</text>
+      </svg>
+      <div class="field-row">
+        <label for="moment-yer">Yükün yeri</label>
+        <select id="moment-yer">
+          <option value="30">Elde · 30 cm</option>
+          <option value="15">Kolun ortasında · 15 cm</option>
+          <option value="10">Dirseğe yakın · 10 cm</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="moment-aci">Düşeyle açı <span id="moment-derece"></span></label>
+        <input id="moment-aci" type="range" min="0" max="90" step="5" value="60">
+      </div>
+      <output id="moment-sonuc" for="moment-yer moment-aci" aria-live="polite"></output>
+    </section>
+    <script>
+    (() => {
+      const get = name => document.getElementById("moment-" + name);
+      const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+      function draw() {
+        const r = Number(get("yer").value), angle = Number(get("aci").value);
+        const t = angle * Math.PI / 180, arm = r * Math.sin(t);
+        const x = 75 + 5 * arm, y = 175 - 5 * r * Math.cos(t);
+        get("kol").setAttribute("transform", "translate(75 175) rotate(" + (angle - 90) + ")");
+        get("yuk").setAttribute("transform", "translate(" + x + " " + y + ")");
+        get("iz").setAttribute("x1", x);
+        get("iz").setAttribute("x2", x);
+        get("iz").setAttribute("y1", y + 48);
+        get("dikme").setAttribute("x2", x);
+        get("derece").textContent = angle + "°";
+        get("aci").setAttribute("aria-valuetext", angle + " derece");
+        const hint = r < 15 ? "Bu konumda en büyük moment 2 N·m. Yatay uzaklık 10 cm’yi aşamaz."
+          : Math.abs(arm - 15) < 0.001 ? "Hedefe ulaştın. " + (r === 30 ? "Şimdi yükü kolun ortasına getir." : "Yatay tutunca 15 cm’nin tamamı moment koluna katıldı.")
+          : arm < 15 ? "Hedefe ulaşmak için açıyı büyüt." : "Sarı çizgiyi kısaltmak için açıyı küçült.";
+        get("sonuc").textContent = "Yatay uzaklık " + fmt(arm) + " cm. Yükün momenti " + fmt(0.2 * arm) + " N·m. " + hint;
+      }
+      get("yer").addEventListener("change", draw);
+      get("aci").addEventListener("input", draw);
+      draw();
+    })();
+    </script>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#dirsek">Dirsek ve biceps kuvveti</a>
       <a href="#sinif">Kaldıraç sınıfları</a>
@@ -60,7 +136,7 @@
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
-            <label for="dirsek-theta">Dirsek fleksiyon açısı θ</label>
+            <label for="dirsek-theta">Ön kolun düşeyle açısı θ</label>
             <span data-setting="theta" data-unit="°" aria-hidden="true"></span>
             <input type="range" name="theta" id="dirsek-theta" min="0" max="90" step="1" value="90">
           </div>
@@ -89,7 +165,7 @@
             <input type="range" name="warm" id="dirsek-warm" min="5" max="25" step="1" value="15">
           </div>
           <div>
-            <label for="dirsek-darm">Kol ağırlığının moment kolu d<sub>kol</sub></label>
+            <label for="dirsek-darm">Kütle merkezinin dirseğe uzaklığı d<sub>kol</sub></label>
             <span data-setting="darm" data-unit="m" aria-hidden="true"></span>
             <input type="range" name="darm" id="dirsek-darm" min="0.1" max="0.2" step="0.01" value="0.15">
           </div>
@@ -99,11 +175,11 @@
           <dl class="lesson-metrics" aria-live="polite">
             <div><dt>Biceps kuvveti F<sub>m</sub></dt><dd data-result>—</dd></div>
             <div><dt>Yük kuvveti mg</dt><dd data-result>—</dd></div>
-            <div><dt>Mekanik üstünlük MA = d<sub>m</sub>/d<sub>yük</sub></dt><dd data-result>—</dd></div>
+            <div><dt>Yatayda mekanik üstünlük MA = d<sub>m</sub>/d<sub>yük</sub></dt><dd data-result>—</dd></div>
           </dl>
           <figure>
             <canvas class="bm-diagram" role="img" aria-label="Dirsek, üst kol, ön kol, biceps kuvveti ve eldeki yük şeması"></canvas>
-            <figcaption>Dayanak dirsekte; biceps kısa kolda, yük uzakta. MA &lt; 1 olduğunda kas kuvveti yükten büyük olmalıdır.</figcaption>
+            <figcaption>Dayanak dirsekte. Yatayda kasın moment kolu yükünkinden kısaysa yükü dengelemek için ağırlığından daha büyük bir kuvvet gerekir.</figcaption>
           </figure>
           <details class="lesson-data">
             <summary>Moment denklemi ve θ taraması</summary>
@@ -114,12 +190,12 @@
           </details>
         </div>
       </div>
-      <p class="lesson-limit">İki boyutlu düzlem, rijit kol parçaları, biceps tek çekim kası; tendon sarılması ve dinamik ivme yok. g = 9,81 m/s². Anatomik norm iddiası yok; ölçekler öğretim içindir.</p>
+      <p class="lesson-limit">Hesapta ön kolu tek parça, pazı kasını tek çekici kuvvet olarak ele alıyoruz. Kasın moment kolu sabit. İvme ve tendonun izlediği yol hesaba katılmıyor. g = 9,81 m/s². Bu model tanı koymaz ve tıbbi tavsiye vermez.</p>
     </section>
 
     <section class="workshop-response" id="dirsek-kuvvet-atolyesi" data-lesson-workshop aria-labelledby="dirsek-atolye-baslik">
-      <h2 id="dirsek-atolye-baslik">Yatay ön kol, 2 kg: biceps yirmi newtona mı yakın?</h2>
-      <p>Ön kol yatay (θ = 90°), biceps moment kolu d<sub>m</sub> = 4 cm, yük mesafesi 35 cm, elde m = 2 kg; kol ağırlığı ihmal ediliyor.</p>
+      <h2 id="dirsek-atolye-baslik">İki kilogramlık kitabı dengede tutan kas ne kadar çeker?</h2>
+      <p>Ön kol yatay (θ = 90°). Pazı kasının (biseps) moment kolu 4 cm. Kitabın ağırlık merkezi dirseğe 35 cm uzakta. Bu kez ön kolun ağırlığını hesaba katma.</p>
       <form>
         <label for="dirsek-mc">Biceps kuvveti hangisine daha yakındır?</label>
         <select id="dirsek-mc" name="mc" data-answer-label="Kuvvet tahminin" required>
@@ -189,8 +265,8 @@
     </section>
 
     <section id="denge" class="lesson-lab" aria-labelledby="denge-title">
-      <h2 id="denge-title">Durgun tutuş: denge ve eklem basıncı</h2>
-      <p>Durgun ön kol için ΣF = 0 ve Στ = 0. Antagonist (örnekte triceps) eklenirse aynı yükü tutmak için biceps daha da yükselir; eklem tepkisi R kabaca biceps ölçeğinde kalır, küçük el yükünde bile.</p>
+      <h2 id="denge-title">Durgun tutuşta eklem tepkisi</h2>
+      <p>Ön kol sabitken kuvvetlerin vektörel toplamı da momentlerin toplamı da sıfırdır. Karşı kas (triseps) devreye girdiğinde pazı kasının çekişi ile eklem tepkisini ayrı ayrı izle.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -199,7 +275,7 @@
             <input type="range" name="mass" id="denge-mass" min="0" max="10" step="0.5" value="2">
           </div>
           <div>
-            <label for="denge-theta">Fleksiyon θ</label>
+            <label for="denge-theta">Düşeyle açı θ</label>
             <span data-setting="theta" data-unit="°" aria-hidden="true"></span>
             <input type="range" name="theta" id="denge-theta" min="0" max="90" step="1" value="90">
           </div>
@@ -214,7 +290,7 @@
           <dl class="lesson-metrics" aria-live="polite">
             <div><dt>Biceps F<sub>m</sub></dt><dd data-result>—</dd></div>
             <div><dt>Antagonist F<sub>ant</sub></dt><dd data-result>—</dd></div>
-            <div><dt>Eklem tepkisi |R| (basınca yakın bileşen)</dt><dd data-result>—</dd></div>
+            <div><dt>Eklem tepki kuvveti |R|</dt><dd data-result>—</dd></div>
           </dl>
           <p class="lesson-equilibrium" id="denge-check" role="status"></p>
           <figure>
@@ -226,7 +302,7 @@
       <p class="lesson-limit">Dinamik hızlanma, üç boyutlu omuz hareketi ve tendon sarılması yok. R, öğretim amaçlı basitleştirilmiş bileşkedir; klinik ölçüm değildir.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>MA = d<sub>m</sub>/d<sub>yük</sub> = 0,11 ise kas, yükten kaç kat güçlü çekmelidir (kol ağırlığı olmadan)?</summary>
@@ -238,7 +314,7 @@
       </details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="anatomi-ve-fizyoloji.html">Anatomi ve Fizyoloji</a></li>
@@ -246,6 +322,8 @@
         <li><a href="homeostaz-ve-geri-besleme.html">Homeostaz ve Geri Besleme</a></li>
         <li><a href="statik.html">Statik: Yük, Mesnet ve Denge</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax · Vücut kaldıraç düzenleri (Anatomy and Physiology 2e)</a></li>

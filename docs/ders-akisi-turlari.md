@@ -133,6 +133,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 8. tur · Sağlık, kalıtım ve hücre
 
+**Tamamlandı · 17 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#sağlık-kalıtım-ve-hücre-turu) ile birlikte ilk 104 ders hazır. Kalan 33 turda 396 ders var.
+
 1. [Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet](https://serkanok1983.github.io/acelya-icin/biyomekanik-ve-eklem-kaldiraci.html)
 2. [Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş](https://serkanok1983.github.io/acelya-icin/paleontoloji-ve-fosil-kaydi.html)
 3. [Tıbbi Görüntüleme Fiziği: Bedenin İçini Görmenin Beş Yolu](https://serkanok1983.github.io/acelya-icin/tibbi-goruntuleme-fizigi.html)

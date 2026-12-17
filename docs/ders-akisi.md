@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**16 Aralık 2026 · 92/500 ders tamamlandı.** Sekiz pilotun ardından yedi turda 84 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada sağlık, kalıtım ve hücre var. Kalan 408 ders 34 tura ayrıldı.
+**17 Aralık 2026 · 104/500 ders tamamlandı.** İlk sekiz dersin ardından sekiz turda 96 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada olasılık, istatistik ve üretim kararları var. Kalan 396 ders 33 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -169,6 +169,29 @@ Bu turda öğrenci her kaydın hangi soruyu yanıtladığını araştırıyor. �
 390 × 844 piksel Chromium görünümünde `3aaeb1b` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına ortalama uzaklığı 6,98 ekran yüksekliğinden 1,59’a, çözümlü örneğin başlığı ise 14,05’ten 3,61’e indi. Örneğin Psikometri ve Ölçme’de öğrenci çözüme 18.475 piksel yerine 3.230 piksel sonra ulaşıyor. Tamamlama düğmesini sınamanın arkasına aldığımız için düğmenin ortalama uzaklığı 7,04 ekrandan 13,47’ye çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrencinin ilk yorumunu neye dayanarak değiştirdiğini anlamak için tablodaki sorulardan yararlanabiliriz.
 
 Önceki 41 deneyin kayıt kimlikleri ve animasyonlardaki 24 koşulun adı korundu. İlişkisel ve sistemik psikoloji derslerine birer deney daha eklendi. Algı Psikolojisi’nde okur, aynı kanat ayarıyla yaptığı denemeleri başlangıç boyuna göre ayırabiliyor. Çizgi ölçümleri sayfa açıkken tutuluyor.
+
+## Sağlık, kalıtım ve hücre turu
+
+Bu turda öğrenci, “Aynı sonucu başka nasıl elde edebilirim?” sorusunu on iki ayrı örnekte araştırıyor. Örneğin dirseğe etkiyen momenti aynı tutarken yükün yerini değiştiriyor. İki hücrede protein sayılarını eşit görünce de moleküllerin geçmişine bakıyor. Bağlantılar doğrudan alıştırmalara gider.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Biyomekanik ve Eklem Kaldıracı](https://serkanok1983.github.io/acelya-icin/biyomekanik-ve-eklem-kaldiraci.html#moment-hedefi) | Yükü dirseğe yaklaştırıp ön kolun açısını değiştiriyor. | İki farklı tutuşta aynı momenti nasıl elde edersin? |
+| [Paleontoloji ve Fosil Kaydı](https://serkanok1983.github.io/acelya-icin/paleontoloji-ve-fosil-kaydi.html#kul-kilavuzu) | Bir yamacı aşındırıp iki kesitteki kül katmanlarını eşleştiriyor. | Aynı külün altındaki son kabuklar aynı yaşta mı? |
+| [Tıbbi Görüntüleme Fiziği](https://serkanok1983.github.io/acelya-icin/tibbi-goruntuleme-fizigi.html#yanki-saati) | Deney kabında ses hızını değiştirip yankının dönüş anını buluyor. | Sabit bir duvarın ekrandaki yeri neden değişiyor? |
+| [Farmakokinetik](https://serkanok1983.github.io/acelya-icin/farmakokinetik.html#iz-atolyesi) | İki başlangıcı önce birimlerle, sonra yüzdelerle izliyor. | İki iz de başlangıcın dörtte birine indiğinde neden yalnız biri sarı çizgiye değdi? |
+| [Epidemiyoloji ve klinik araştırma](https://serkanok1983.github.io/acelya-icin/epidemiyoloji-ve-klinik-arastirma.html#iz-atolyesi) | Yürüyüşçüleri takas ediyor, iki parkurda gecikme olasılığını eşitliyor. | Aynı takas neden bir durumda beklenen oranları değiştirdi, ötekinde değiştirmedi? |
+| [Bağışıklık ve mikrobiyoloji](https://serkanok1983.github.io/acelya-icin/bagisiklik-ve-mikrobiyoloji.html#bellek-isareti) | İkinci işareti değiştirip iki hücre grubunu farklı anlarda sayıyor. | Takvimde ikinci olan karşılaşma hangi grup için bir ilkti? |
+| [Gen mühendisliği](https://serkanok1983.github.io/acelya-icin/gen-muhendisligi.html#yaprak-isigi) | Sekiz yaprağı ışık koşullarına göre yeniden grupluyor. | Grup ortalamaları arasında 8 mm fark varken gölgede ve güneşte ayrı ayrı ne buldun? |
+| [Biyoinformatik](https://serkanok1983.github.io/acelya-icin/biyoinformatik-ve-dizi-hizalama.html#boncuk-boslugu) | Boncuk sırasına boşluk ekleyip gizli işlemeleri açıyor. | Üç hizalama aynı puanı alırken hangi ek bilgi birini öne çıkardı? |
+| [Popülasyon genetiği](https://serkanok1983.github.io/acelya-icin/populasyon-genetigi.html#sekiz-cift) | Sekiz birey arasında kopyaları takas ediyor. | A’nın payı aynı kaldığında Aa sayısı nasıl değişti? Dört A kopyasıyla neden üç Aa kartı kurulamıyor? |
+| [Hücre biyolojisi](https://serkanok1983.github.io/acelya-icin/hucre-biyolojisi.html#iz-atolyesi) | Üç yönde aralık açıyor, küpün sekiz katında dışarıya değen küçük küpleri sayıyor. | Dördüncü katın tümü yüzeye değdiğinde içeride hâlâ kaç küçük küp var? |
+| [Fotosentez ve solunum](https://serkanok1983.github.io/acelya-icin/fotosentez-solunum.html#yapragin-gunu) | Aydınlık süresini ve saatlik oksijen üretimini değiştirerek bir günlük gaz alışverişini hesaplıyor. | Yaprak gündüz oksijen verirken günün toplamında nasıl oksijen almış olabilir? |
+| [Gen ifadesi](https://serkanok1983.github.io/acelya-icin/gen-ifadesi-ve-molekuler-biyoloji.html#ayni-sayi) | İki hücredeki proteinleri dört karede sayıyor, sonra moleküllerin numaralarını açıp ilk kareye dönüyor. | Her karede altı molekül varken bir hücrede toplam on iki farklı molekül görmeyi nasıl açıklarsın? |
+
+390 × 844 piksel Chromium görünümünde `e3a9890` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığı 11,35 ekran aşağıdan 1,70 ekrana, çözümlü örnek başlığı 22,56 ekrandan 3,84 ekrana geldi. Bağışıklık dersinde örneğin sayfa başına uzaklığı 23.738 pikselden 3.267 piksele indi. Tamamlama düğmesi sınamanın ardından geldiği için ortalama uzaklığı 11,40 ekrandan 18,58 ekrana çıktı. Öğrencinin gerekçesini değerlendirmek için tablodaki soruları kullanabiliriz.
+
+48 deneyin kayıt kimliklerini koruduk. Her dersin iki animasyon koşuluna gözlem sorusu ve o anda görülen durumu açıklayan bir ara kare ekledik ya da mevcut kareyi yeniledik. Fosil kaydı dersinde nadir türün bekleme süresi hesabını ekranda yazan 20 bireye göre düzelttik. Yaş sürgüsünün başı üstteki genç küle, sonu alttaki yaşlı küle karşılık geliyor.
 
 ## Her ders için çalışma biçimi
 

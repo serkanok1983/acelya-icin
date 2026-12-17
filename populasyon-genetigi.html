@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Popülasyon Genetiği: Hardy–Weinberg, Sürüklenme, Seçilim ve Göç</title>
-<meta name="description" content="A alelinin payını %20’den %80’e taşı. Aynı genotipi veren iki sarı alanı topla ve başlangıçtaki değerin neden geri geldiğini açıkla.">
+<meta name="description" content="Sekiz bireyde on altı gen kopyasını yeniden eşleştir. Bir alelin sıklığı sabitken onu taşıyan birey sayısının nasıl değişebildiğini gör.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .pg-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
@@ -95,8 +96,67 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </head>
 <body class="app-page" data-page="populasyon-genetigi">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Popülasyon Genetiği</h1>
-<p class="hint">Karenin iki kenarından birer alel seç. Önce beklenen payları hesapla. Sonra sonlu bir örneklemde saydığın bireylerle karşılaştır. Tohumu değiştirdiğinde hangi sayılar aynı kalıyor?</p>
+<p class="hint">Sekiz bireyde on altı gen kopyasını yeniden eşleştir. Bir alelin sıklığı sabitken onu taşıyan birey sayısının nasıl değişebildiğini gör.</p>
+</div>
+
+<section class="field-study" id="sekiz-cift" data-after-concepts aria-labelledby="cift-soru">
+  <h3 id="cift-soru">Aynı 16 kopyadan kaç farklı tablo çıkar?</h3>
+  <p>Her kart bir birey. İki yuva, bir genin o bireydeki iki kopyasını gösteriyor. Bir AA kartıyla bir aa kartı arasında birer kopyayı takas et. Kaç kartta iki farklı harf olacak?</p>
+  <svg viewBox="0 0 340 260" role="img" aria-labelledby="cift-soru" aria-describedby="cift-yorum">
+    <g id="cift-kartlar"></g>
+    <text x="170" y="167" id="cift-sayim"></text>
+    <text x="14" y="200" text-anchor="start" font-size="14">Gözlenen</text>
+    <text x="14" y="236" text-anchor="start" font-size="14">Beklenen</text>
+    <g id="cift-serit"></g>
+  </svg>
+  <div class="field-row">
+    <label for="cift-takas">Takas sayısı <strong id="cift-sayi"></strong></label>
+    <input type="range" id="cift-takas" min="0" max="4" step="1" value="0">
+  </div>
+  <label for="cift-az"><input id="cift-az" type="checkbox">16 kopyanın yalnız 4’ü A olsun</label>
+  <output id="cift-yorum" for="cift-az cift-takas" aria-live="polite"></output>
+  <p>Beklenti, her kopyanın diğerinden bağımsız seçildiği modele ait. Sen kartları değiştirirken toplamları sabit tutuyorsun. A sayısını dörde indirince gözlenen Aa sayısı neden tam beklenen değere gelemiyor?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const slider = get("cift-takas"), few = get("cift-az");
+  function draw() {
+    const copies = few.checked ? 4 : 8, p = copies / 16;
+    slider.max = copies / 2;
+    const swaps = +slider.value, count = 2 * swaps, expected = 8 * 2 * p * (1-p);
+    const aaBig = copies / 2 - swaps;
+    get("cift-sayi").textContent = swaps + " / " + slider.max;
+    slider.setAttribute("aria-valuetext",swaps + " takas");
+    const items = Array.from({length:8},(_,i) => i%4 < swaps ? "Aa" : i < copies / 2 ? "AA" : "aa");
+    const token = (symbol,x) => (symbol==="A"
+      ? '<circle cx="'+x+'" cy="26" r="14" fill="#76e3cb"/>'
+      : '<rect x="'+(x-13)+'" y="13" width="26" height="26" rx="4" fill="#91bffc"/>') +
+      '<text x="'+x+'" y="32" font-size="18" fill="#10202d">'+symbol+'</text>';
+    get("cift-kartlar").innerHTML = items.map((v,i) => {
+      const left = 12 + 81*(i%4), top = i<4 ? 12 : 79;
+      return '<g transform="translate('+left+' '+top+')"><rect width="73" height="53" rx="8" fill="'+
+        (v==="Aa"?'#534126" stroke="#ffd484':'#22394e" stroke="#49627d')+'" stroke-width="2"/>'+token(v[0],20)+token(v[1],53)+'</g>';
+    }).join("");
+    get("cift-sayim").textContent = aaBig + " AA   ·   " + count + " Aa   ·   " + (8 - aaBig - count) + " aa";
+    get("cift-serit").innerHTML = [count,expected].map((v,j) =>
+      Array.from({length:8},(_,i) => '<rect x="'+(96 + i*24)+'" y="'+(183+36*j)+'" width="20" height="20" rx="4" stroke="#8197ab" fill="'+
+        (i<v ? j ? "#9eb6ed" : "#ffd484" : "#223347")+'"/>').join("")+
+      '<text x="310" y="'+(200+36*j)+'">'+v+'</text>').join("");
+    const hint = few.checked ? "Her takas iki Aa oluşturur. Toplam A sayısı çift olduğu için üç Aa ile kalan A’yı bir AA kartına yerleştiremezsin."
+      : count === expected ? "Gözlemin bu modelin beklediği sayıyla örtüştü. Oysa kartları sen düzenledin. Sayıların tutması rastgele eşleşmeyi kanıtlar mı?"
+      : "Her takas bir AA ve bir aa yerine iki Aa getiriyor. A’nın payını değiştirmeden sarı kartları beklenen sayıya getirebilir misin?";
+    get("cift-yorum").textContent = copies + " A ve " + (16-copies) + " a var. A’nın payı %" + (100*p) +
+      ". Gözlenen " + count + " Aa, beklenen " + expected + " Aa. " + hint;
+  }
+  slider.addEventListener("input",draw);
+  few.addEventListener("change",draw);
+  draw();
+})();
+</script>
+
 <p class="pg-help" id="yardim" role="note"><b>Aynı ayarlar ve aynı tohum aynı örneği verir.</b> Tablodaki “yapay veri” ibaresi, sayımların bir simülasyondan geldiğini gösterir. Gerçek gözlemler için kaynak ve yıl verilir. Bu model insan gruplarını sıralamaz. Atölye ürettiği örneklemi kaydetmez veya sunucuya göndermez. Kaydetmeyi seçtiğin notları bu tarayıcıdaki defterinde bulabilirsin. Sağlık veya soy hakkındaki kişisel sorular için genetik danışmana başvur.</p>
 <div class="pg-tabs" role="tablist" aria-label="Popülasyon genetiği bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-hw" role="tab" aria-controls="panel-hw" aria-selected="true" tabindex="0">01 · Hardy–Weinberg</button>
@@ -390,6 +450,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </section>
 
 <!-- Alıştırma -->
+<div data-reading-check>
 <h2 class="pg-block-title" id="alistirma">Alıştırma</h2>
 <p class="pg-lead">Üç seviye, on iki soru türü. Sorular tohumlu bir üreteçten gelir: seviye, tür ve “Soru no” aynıysa soru da aynıdır. Önce ipucu, sonra adım adım çözüm. Bütün sayılar öğretim değeridir. Bu sayfa hiçbir cevabı kaydetmez ya da göndermez; sayaç sayfayı kapatınca sıfırlanır.</p>
 <div class="pg-grid"><div>
@@ -413,12 +474,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li>Kabul payı soruya göre değişir (çoğunlukla %1–3); biraz dışındaki cevaplar “yakın” sayılır.</li></ul></details>
 </aside></div>
 
+</div>
 <!-- Sık yapılan hatalar -->
 <h2 class="pg-block-title" id="hatalar">Sık yapılan sekiz hata</h2>
 <p class="pg-lead">İlk beşi kavram yanılgısıdır, son üçü hesap hatası. Her kartta yanlış adım, doğrusu ve nedeni var; sayılar sayfanın çekirdeğinden hesaplanır.</p>
 <div class="pg-mistakes" id="mistakes"></div>
 
 <!-- Bundan sonra -->
+<div data-reading-next>
 <h2 class="pg-block-title" id="bundan-sonra">Bundan sonra</h2>
 <p class="pg-lead">Bu sayfa “Genetik ve Biyomühendis” öğrenme yolunun “Kalıtım ve evrim” basamağındadır: <a href="mitoz-mayoz.html">Mitoz ve Mayoz</a> ve <a href="genetik-caprazlama.html">Genetik Çaprazlama</a> sayfalarından sonra, <a href="dogal-secilim.html">Doğal Seçilim</a> sayfasından önce gelir. <a href="ogrenme-yollari.html">Öğrenme yollarının tamamı</a>.</p>
 <div class="pg-next">
@@ -430,7 +493,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 <p class="pg-note">Yolun sonraki basamakları: <a href="biyoinformatik-ve-dizi-hizalama.html">Biyoinformatik ve Dizi Hizalama</a>, <a href="gen-muhendisligi.html">Gen Mühendisliği</a>. Üniversitede bu konular evrimsel biyoloji, popülasyon ve nicel genetik, moleküler evrim, koruma biyolojisi ve genetik epidemiyoloji derslerinde yeniden karşına çıkar; birleşme (koalesan) kuramı ve difüzyon denklemleri buradaki modellerin devamıdır.</p>
 
-<details class="pg-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+</div>
+<details data-reading-sources class="pg-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bütün simülasyonlar öğretim modelidir: tek lokus, iki alel (ABO hariç), örtüşmeyen kuşaklar, eşey ayrımı yok; Wright–Fisher örneklemesi tam binom dağılımıyla yapılır. Kimura ve Kimura–Ohta formülleri difüzyon yaklaşımıdır, küçük N’de simülasyondan biraz ayrılabilir. Ada modelinde göçmen havuzu bütün demelerin ortalamasıdır; kuramsal yineleme sonsuz ada sayısı içindir. Klin verisi yapaydır ve insan verisi değildir; insan çeşitliliği hakkındaki sayılar yalnız aşağıdaki kaynaklardan gelir. Sayı biçimi: ondalık virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı dar boşluk, çok küçük sayılarda “× 10ⁿ”, yüzde “%13,4” biçiminde. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
 <li><a href="https://openstax.org/books/biology-2e/pages/19-1-population-evolution">OpenStax Biology 2e 19.1</a> ve <a href="https://openstax.org/books/biology-2e/pages/19-2-population-genetics">19.2</a>: popülasyon evrimi, Hardy–Weinberg; sürüklenme, darboğaz ve kurucu etkisi, gen akışı, rastgele olmayan çiftleşme.</li>
@@ -970,7 +1034,16 @@ $('pNew').addEventListener('click',()=>{const s=$('pNo');s.value=String(num('pNo
 /* başlat */
 initChi();initApp();renderMistakes();fillTypes();newEx();put('pScore','0 soru doğru, 0 deneme');
 renderHW();renderX();renderAbo();renderMs();renderInbreed();selectTab('hw');
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').clientWidth;if(Math.abs(w-lastW)<4)return;lastW=w;RENDER[active]();}).observe(document.querySelector('.app-content'));
+// Ders akışı yerleştikten sonra genişliği izle. Çizim, ölçümle aynı turda boyutu değiştirmesin.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  let lastW = 0;
+  new ResizeObserver(([entry]) => {
+    const w = entry.contentRect.width;
+    if (Math.abs(w - lastW) < 4) return;
+    lastW = w;
+    requestAnimationFrame(() => RENDER[active]());
+  }).observe(document.querySelector('.app-content'));
+}), {once: true});
 })();
 </script>
 </body>

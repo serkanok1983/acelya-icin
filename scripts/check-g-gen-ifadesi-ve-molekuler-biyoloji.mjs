@@ -10,6 +10,8 @@ import assert from 'node:assert/strict';
 import { canvasInk, canvasInkAll, assertCanvasDrawn } from './lib/canvas-check.mjs';
 
 const html = fs.readFileSync(new URL('../gen-ifadesi-ve-molekuler-biyoloji.html', import.meta.url), 'utf8');
+const app = fs.readFileSync(new URL('../shared/app.js', import.meta.url), 'utf8');
+assert(!html.includes('fonts.googleapis'), 'ders kendi Google Fonts bağlantısını yüklememeli');
 const source = html.split('/* KERNEL-BEGIN */')[1]?.split('/* KERNEL-END */')[0];
 assert(source, 'KERNEL sınırları gerekli');
 const win = {};
@@ -233,7 +235,9 @@ if (process.argv.includes('--browser')) {
       ok(await page.evaluate(() => [...document.querySelectorAll('main canvas')].every((c) => c.getAttribute('role') === 'img' && c.getAttribute('aria-label'))), 'tuvaller role=img');
       ok(await page.evaluate(() => Object.isFrozen(GeneLab) && !Object.getOwnPropertyDescriptor(window, 'GeneLab').writable), 'çekirdek dondurulmuş');
       ok(await page.evaluate(() => !/[̀-ͯ]/.test(document.querySelector('main').textContent.normalize('NFC'))), 'birleşik işaret yok');
-      ok(await page.evaluate(() => !document.querySelector('link[href*="atlas"],link[href*="stem-bridge"],script[src*="atlas"],script[src*="stem"],link[href*="fonts.googleapis"]')), 'eski STEM/Atlas ve Google Fonts yok');
+      ok(await page.evaluate(() => !document.querySelector('link[href*="atlas"],link[href*="stem-bridge"],script[src*="atlas"],script[src*="stem"]')), 'eski STEM/Atlas yok');
+      const fonts = await page.locator('link[href*="fonts.googleapis"]').evaluateAll(links => links.map(link => link.href));
+      ok(fonts.length <= 1 && fonts.every(url => app.includes(url)), 'yalnız ortak temanın eklediği yazı tipi bağlantısı');
       for (const [id, v] of [['dKm', 0.2], ['dGm', 0.1], ['dKp', 5], ['dKm', 5], ['dGm', 0.5], ['dKp', 0.5], ['lI', 2.4], ['lN', 1], ['gA', 1.5], ['rN', 1.65], ['orfK', 10], ['orfL', 300]]) await rangeReach(id, v);
 
       // 01

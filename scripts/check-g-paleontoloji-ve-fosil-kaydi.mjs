@@ -150,6 +150,9 @@ near(K.parentFraction(252), parentRef(252), 1e-12, "varsayılan kalan");
   const ws = K.workshopStats(2000, 20, 0.02, 20, 300, 7);
   near(ws.probCommon, probOne(2000, 0.02), 1e-12, "WS P yaygın");
   near(ws.probRare, probOne(20, 0.02), 1e-12, "WS P nadir");
+  // Her iki örneklem de doğrudan verilen sayıda birey kullanmalı.
+  near(ws.lagCommon, meanLagLocal(2000, 0.02, 20, 300, 7).common, 1e-12, "WS 2000 birey");
+  near(ws.lagRare, meanLagLocal(20, 0.02, 20, 300, 24).common, 1e-12, "WS 20 birey");
   ok(ws.lagRare > ws.lagCommon, "WS lag");
 }
 
@@ -239,6 +242,18 @@ if (process.argv.includes("--browser")) {
       });
       const tarih = await page.locator("#tarihleme .lesson-metrics [data-result]").nth(1).textContent();
       ok(tarih.includes("249"), "enterpolasyon yaşı");
+      const ashAge = async (id, value) => page.locator("#tarihleme-" + id).evaluate((el, next) => {
+        el.value = next;
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        return document.querySelectorAll("#tarihleme [data-result]")[1].textContent;
+      }, value);
+      ok((await page.locator('label[for="tarihleme-frac"]').textContent()).includes("0 = üst kül, 1 = alt kül"), "kül yönü");
+      ok((await ashAge("frac", 0)).includes("248"), "üstte genç kül");
+      ok((await ashAge("frac", 1)).includes("252"), "altta yaşlı kül");
+      ok((await ashAge("Tyounger", 260)).includes("261"), "alt yaş üstten büyük kalır");
+      await ashAge("Tolder", 100);
+      eq(await page.locator("#tarihleme-Tyounger").inputValue(), "99", "üst yaş alttan küçük kalır");
+      await page.locator("#tarihleme button[type=reset]").click();
 
       await page.locator("#yokolus-preset").selectOption("pt");
       await page.waitForTimeout(150);

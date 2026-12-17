@@ -32,6 +32,7 @@ const ALLOWED_TAGS = new Set(["p", "strong", "em", "b", "i", "sup", "sub", "code
 const FIELDS = new Set(["Matematik", "Fizik", "Kimya", "Biyoloji", "Bilgisayar Bilimi", "Yer ve Uzay", "Yer ve Çevre Bilimleri", "Mühendislik", "Toplum ve Ekonomi", "Oyun", "Dil ve Edebiyat", "Zihin ve Davranış", "Tarih ve Toplum", "Felsefe ve Mantık", "Sanat ve Müzik", "İnsan Bedeni", "Din ve İnanç", "Sinema"]);
 const LEVELS = new Set(["Lise hazırlık", "Lise", "Lise ileri", "Lise–Lisans", "Lisans"]);
 const SOURCE_PREFIXES = [
+  "https://www.ebi.ac.uk/training/online/courses/guide-to-sequence-analysis-tools/sequence-alignment/",
   "https://www-archiv.fdm.uni-hamburg.de/lhn/node/106.html",
   "https://about.usps.com/newsroom/statements/010226-postmarking-myths-and-facts.htm",
   "https://algs4.cs.princeton.edu/44sp/",

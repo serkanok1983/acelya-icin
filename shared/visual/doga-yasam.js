@@ -236,28 +236,39 @@
       ],
     ],
     (p, t) => {
-      const a = [sea, red, sun, sky, sea, sun],
-        b = [sea, red, pink, sun, sky, sea, sun],
-        x = (i) => 122 + 90 * i,
-        k = smooth(t);
-      p.line(90, 150, 713, 150, dim, 4);
-      p.line(90, 238, 713, 238, dim, 4);
-      b.forEach((c, i) => p.dot(x(i), 238, 18, c));
-      a.forEach((c, i) => {
-        const X = x(i) + (i >= (p.choice ? 3 : 2) ? 90 * k : 0);
-        p.line(X, 171, X, 213, i >= (p.choice ? 3 : 2) && k < 0.85 ? dim : c, 2);
-        p.dot(X, 150, 18, c);
+      const top = [sea, red, sun, sky, sea, sun], bottom = [sea, red, pink, sun, sky, sea, sun];
+      const slot = p.choice ? 3 : 2, slide = smooth(phase(t, .24, .72));
+      const x = i => 91 + 103 * i;
+      const bead = (X, y, color) => {
+        p.dot(X, y + 4, 30, "#0005");
+        p.dot(X, y, 29, color, white + "88");
+        p.arc(X, y, 23, 3.6, 4.9, "#ffffffaa", 4);
+        if (color === sea) p.dot(X, y, 8, deep);
+        if (color === red) p.path([[X,y-14],[X+12,y+9],[X-12,y+9]], null, 0, deep);
+        if (color === sun) p.line(X - 11, y, X + 11, y, deep, 6);
+        if (color === sky) p.box(X - 9, y - 9, 18, 18, deep);
+        if (color === pink) p.path([[X-12,y],[X,y-14],[X+12,y],[X,y+14],[X-12,y]], deep, 5);
+      };
+      for (const y of [109, 259]) p.line(37, y, 763, y, faint, 4);
+      bottom.forEach((color, i) => {
+        const other = slide === 1 && i >= slot ? (i === slot ? null : top[i-1]) : top[i];
+        p.text(x(i), 41, i+1, 22, faint);
+        if (slide === 1 && !other) {
+          p.box(x(i)-32, 77, 64, 64, deep, sun, 12);
+          p.text(x(i), 109, "–", 34, sun);
+        }
+        if (slide === 1 || (slide === 0 && other) || i < slot) {
+          const ink = !other ? sun : color === other ? sea : red;
+          p.line(x(i),146,x(i),222,ink+"66",3);
+          p.dot(x(i),184,23,deep,ink);
+          p.text(x(i),184,!other ? "−2" : color === other ? "+2" : "−1",22,ink);
+        }
+        bead(x(i),259,color);
       });
-      p.text(
-        400,
-        328,
-        k > 0.8
-          ? p.choice
-            ? "Bir boşluk • beş renk eşleşmesi"
-            : "Bir boşluk • altı renk eşleşmesi"
-          : "Eklemenin sağındaki eşleri takip et",
-        23,
-      );
+      top.forEach((color,i)=>bead(x(i + (i >= slot ? slide : 0)),109,color));
+      p.text(400, 345, slide < 1 ? "İlk iki çiftten sonra sırayı izle" : p.choice
+        ? "5 eşleşme   ·   5 × 2 − 1 − 2 = 7 puan"
+        : "6 eşleşme   ·   6 × 2 − 2 = 10 puan", 26);
     },
     {
       label: "Renk dizisinde boşluğun konumu",
@@ -538,20 +549,39 @@
       ],
     ],
     (p, t) => {
-      leaf(p, 405, 199, 113);
       const out = (p.choice ? 1 : 6) * t,
         into = 2;
-      for (const i of seq(2)) p.arrow(148, 156 + i * 64, 275 + 12 * wave(t + i * 0.25), 156 + i * 64, sky, 5);
+      const light = out / 6;
+      for (const i of seq(5)) {
+        const x = 299 + i * 35, y = 224 - i * 13;
+        p.c.save();
+        p.c.globalAlpha = light;
+        p.path([[x-48,0],[x-17,0],[x+52,y],[x+35,y]], null, 0, sun+"36");
+        const f = (5*t + .37*i) % 1;
+        p.line(x-29+75*f, y*f, x-24+75*f, y*f+12, sun, 3);
+        p.c.restore();
+      }
+      leaf(p, 405, 199, 113);
+      for (const i of seq(2)) {
+        const y = 156 + i * 64;
+        p.arrow(134, y, 274, y, sky, 5);
+        p.dot(134 + 119 * ((5*t + i*.5) % 1), y, 7, white, sky);
+      }
       for (const i of seq(6)) {
         const k = phase(out, i, i + 1);
-        if (k) p.arrow(510, 115 + i * 33, 510 + 146 * k, 115 + i * 33, sun, 4);
+        if (k) {
+          const y = 115 + i * 33;
+          p.arrow(510, y, 510 + 146 * k, y, sun, 4);
+          p.dot(510 + 124 * k * ((5*t + i*.23) % 1), y, 6*k, white, sun);
+        }
       }
       const net = out - into;
       p.text(194, 70, "Tüketim  " + into, 20, sky);
       p.text(605, 70, "Üretim  " + fmt(out), 20, sun);
       p.line(176, 320, 624, 320, dim, 3);
-      p.line(400, 309, 400, 331, faint, 2);
-      p.arrow(400, 320, 400 + net * 52, 320, net < 0 ? sky : sun, 5);
+      for (let i=-4; i<=4; i++) p.line(400+i*52,314,400+i*52,326,faint,2);
+      if (Math.abs(net) < .05) p.dot(400, 320, 10, sea, white);
+      else p.arrow(400, 320, 400 + net * 52, 320, net < 0 ? sky : sun, 5);
       p.text(400, 361, "Net O₂  " + fmt(Math.abs(net)) + " birim" +
         (Math.abs(net) < 0.05 ? "" : net < 0 ? " içeri" : " dışarı"), 22);
     },
@@ -591,10 +621,15 @@
       ],
     ],
     (p, t) => {
-      let messages = 0, products = 0;
+      let messages = 0, products = 0, lost = 0;
       p.ellipse(400, 187, 327, 136, deep, sea, 3);
       p.ellipse(197, 185, 63, 73, stone, sky, 3);
-      p.trace((u) => [157 + 79 * u, 184 + 12 * wave(u * 2)], 0, 1, sky, 3);
+      for (const i of seq(13)) {
+        const h = 15 * wave(i/6 + .25);
+        p.line(155 + i*7, 184-h, 155 + i*7, 184+h, faint, 2);
+      }
+      for (const side of [-1,1])
+        p.trace(u => [155 + 84*u, 184 + side * 15 * wave(2*u+.25)], 0, 1, sky, 3);
       for (const i of seq(6)) {
         const u = (t - i * 0.073) / 0.45;
         if (u < 0 || u >= 1) continue;
@@ -605,15 +640,25 @@
       }
       for (const i of seq(14)) {
         const k = phase(t, 0.22 + i * 0.039, 0.31 + i * 0.039);
-        if (!k || (p.choice && t > 0.49 + i * 0.039)) continue;
-        products++;
+        if (!k) continue;
         const x = 435 + (i % 5) * 47,
           y = 122 + Math.floor(i / 5) * 47;
+        const age = t - (0.49 + i * 0.039);
+        if (p.choice && age > 0) {
+          lost++;
+          const f = phase(age, 0, .065);
+          for (const j of seq(4))
+            p.dot(x + 9*j, y + (j%2 ? -1 : 1) * (5 + 12*f), 3*(1-f), sun);
+          continue;
+        }
+        p.dot(x+14, y, 20*k, sun+"16");
+        products++;
         p.trace((f) => [x + 28 * f, y + 8 * wave(f * 1.4 + i)], 0, k, sun, 4, 22);
       }
-      p.text(295, 354, "İleti  " + messages, 22, red);
-      p.text(504, 354, "Görünen ürün  " + products, 22, sun);
-      if (!messages) p.text(400, 28, "Son ileti kayboldu", 18, white);
+      p.text(175, 356, "İleti  " + messages, 23, red);
+      p.text(400, 356, "Görünen ürün  " + products, 23, sun);
+      p.text(625, 356, "Ayrışan  " + lost, 23, faint);
+      p.text(400, 26, messages ? "İletiler hareket ediyor" : "Son ileti kayboldu", 21, white);
     },
     {
       label: "Gözlenen ürünün ömrü",
@@ -653,14 +698,25 @@
     (p, t) => {
       const count = p.choice ? 2 : 4,
         progress = count * t,
-        n = Math.min(count, 1 + Math.floor(progress));
+        n = Math.min(count, 1 + Math.floor(progress)),
+        sizes = [46, 40, 55, 32],
+        settled = Math.floor(progress + .18);
+      const marked = sizes.slice(0, settled);
+      const low = Math.min(...marked), high = Math.max(...marked);
+      if (settled > 1) {
+        const gap = low + 8 - high;
+        p.box(323, 255 - Math.max(high, low+8)*2.76, 152, Math.abs(gap)*2.76,
+          gap > 0 ? red+"66" : sea+"66", null, 0);
+        p.text(400, 32, gap > 0 ? "Aradaki açıklık   ·   " + gap + " birim"
+          : "Ortak aralık   ·   " + (low+8) + " – " + high, 24, white);
+      } else p.text(400, 32, "İlk iki ucu karşılaştır", 24, white);
       for (const height of [93, 135, 177, 219]) p.dash(94, height, 705, height);
       [0, 1].forEach((j) => {
         const X = 221 + j * 356;
         p.line(X - 99, 257, X + 105, 257, faint, 2);
         for (const i of seq(n)) {
-          const s = [46, 40, 55, 32][i] + (j ? 8 : 0),
-            u = smooth(phase(progress, i, i + 1)),
+          const s = sizes[i] + (j ? 8 : 0),
+            u = smooth(phase(progress, i, i + .82)),
             col = j ? sun : sea,
             top = 255 - 2.76 * s,
             labelX = X + (j ? -102 : 102);
@@ -686,12 +742,12 @@
           }
           p.c.restore();
         }
-        p.labelPair(X, 309, j ? "B grubu" : "A grubu", n + " yaprak", j ? sun : sea);
-        if (n > 1) {
-          const heights = [46, 40, 55, 32].slice(0, n).map(s => 255 - (s + (j ? 8 : 0)) * 2.76);
-          const col = j ? sun : sea,
-            side = X + (j ? -102 : 102);
-          p.line(side, Math.min(...heights), side, Math.max(...heights), col, 3);
+        const col = j ? sun : sea, offset = j * 8;
+        p.text(X, 304, (j ? "B" : "A") + " grubu   ·   " + (settled || "İlk") + " yaprak", 23, col);
+        p.text(X, 345, marked.map(v => v + offset).join("   "), 26, white);
+        if (settled > 1) {
+          const side = X + (j ? -102 : 102);
+          p.line(side, 255-(low+offset)*2.76, side, 255-(high+offset)*2.76, col, 3);
         }
       });
     },
@@ -873,6 +929,10 @@
           });
           const openedFace = signs[axis]<0;
           p.path(points,"#0e2330",2,openedFace ? ["#d89646","#edb850",sun][axis] : ["#5585ae","#386c97","#96c9ed"][axis]);
+          if (openedFace) {
+            const center = points[0].map((v,i) => (v + points[2][i])/2);
+            p.dot(...center, 4, deep);
+          }
         }
       }
       p.text(465,85,"Başlangıç",22,sky,"left");
@@ -880,8 +940,12 @@
       for (const i of seq(3)) {
         const y=143+57*i, color=gap[i]>0 ? sun : dim;
         p.text(465,y,(i+1)+". aralık",21,gap[i]>0 ? white : faint,"left");
-        for (const j of seq(2)) for (const k of seq(4))
-          p.box(574+j*57+(k%2)*17+(j-.5)*gap[i]*13,y-16+Math.floor(k/2)*17,15,15,color,null,2);
+        for (const j of seq(2)) for (const k of seq(4)) {
+          const X = 574+j*57+(k%2)*17+(j-.5)*gap[i]*13;
+          const Y = y-16+Math.floor(k/2)*17;
+          p.box(X,Y,15,15,color,null,2);
+          if (gap[i] && !j) p.dot(X+7.5,Y+7.5,2.7,deep);
+        }
         p.text(746,y,i<opened ? "+ 8" : "—",23,color,"right");
       }
       p.line(465,289,746,289,dim);
@@ -1112,18 +1176,31 @@
           x, j === 3 ? Math.min(y, mix(189, 119, k)) : mix(Y, j === 2 ? surface(i) : Y - 47, k)
         ]);
         p.path([...upper, ...base.reverse()], dim, 1, layers[j]);
-        if (j < 2 && k > 0.6) {
+        // Taneler sabit kalır. Yüzey alçaldıkça yalnız üstte kalanlar kaybolur.
+        for (const i of seq(170)) {
+          const column = (i * 37 + 7*j) % 68 + 1;
+          const x = 90 + column * 9;
+          const y = Y - 3 - (i*i*11 + column*17 + j*19) % (j === 3 ? 69 : 41) + (j === 3 ? 23 : 0);
+          if (y > upper[column][1] + 2 && y < (j === 3 ? surface(column) : Y) - 2)
+            p.ellipse(x, y, 1.4 + (i%5)*.65, 1.1, i%2 ? "#f8e8c34d" : "#23192348");
+        }
+        if (j < 2 && k > 0.87) {
           const X = 268 + 135 * j;
-          p.trace(
-            (u) => [X + (2 + 12 * u) * Math.cos(tau * 2 * u), Y - 20 + (2 + 12 * u) * Math.sin(tau * 2 * u)],
-            0,
-            1,
-            white,
-            2,
-          );
+          const shell = u => [X + (2 + 16*u) * Math.cos(tau * 2*u), Y - 21 + (2 + 16*u) * Math.sin(tau * 2*u)];
+          for (const i of seq(13)) {
+            const u = .5+i/24;
+            p.line(...shell(u-.5),...shell(u),sun,1.5);
+          }
+          p.trace(shell, 0, 1, white, 2.5);
         }
       }
       if (t >= 0.48) {
+        if (cut && t <= .68) {
+          for (const i of seq(32)) {
+            const f = (i*.37 + 2*cut) % 1, x = 5 + (i*31)%57;
+            p.dot(90+9*x+f*52, surface(x) - 62*f, 3.5*(1-f), sun);
+          }
+        }
         p.dash(90, 166, 711, 166, white);
         p.path(seq(70).map(i => [90 + i * 9, surface(i)]), sun, 3);
       }
@@ -1171,7 +1248,9 @@
       ];
       for (const [X, Y, w, h, color, name] of tiles) {
         p.box(X + 2, Y + 2, w - 4, h - 4, color, null, 5);
-        p.text(X + w / 2, Y + h / 2, name, 23, deep);
+        const cy = Y + h / 2;
+        p.text(X + w / 2, cy - (color === sun ? 12 : 0), name, 23, deep);
+        if (color === sun) p.text(X + w/2, cy+12, "%" + fmt(100*a*b, 2), Math.min(21, w/4), deep);
       }
       for (const [off, w, color, letter] of [[0, l, sea, "A"], [l, r, sky, "a"]]) {
         p.box(x + off + 2, 18, w - 4, 28, color);
@@ -1191,6 +1270,7 @@
         p.text(780, Y, "%" + fmt(100 * value, 1), 22, color, "right");
       });
       p.text(207, 378, "İki bağımsız seçim", 20, faint);
+      p.text(592, 235, "2 × " + fmt(a, 4) + " × " + fmt(b, 4) + " ≈ %" + fmt(2*a*b*100, 1), 22, sun);
       p.text(590, 359, "Beyaz çizgi ilk payı gösterir", 20);
     },
     {

@@ -208,7 +208,7 @@ if(process.argv.includes('--browser')){
    eq(await page.evaluate(()=>document.title.length<=80),true,'başlık ≤ 80');
    eq(await page.evaluate(()=>document.querySelectorAll('main input[type=number]').length),0,'type=number yok');
    await has('careNote','112');await has('careNote','tanı koymaz');
-   eq(await page.evaluate(()=>[...document.querySelectorAll('main a[href$=".html"]')].map(a=>a.getAttribute('href')).filter(h=>h==='epidemiyoloji-ve-klinik-arastirma.html').length),1,'epidemiyoloji sayfasına bağlantı');
+   eq(await page.locator('#defter-sonraki a[href="epidemiyoloji-ve-klinik-arastirma.html"]:visible').count(),1,'epidemiyoloji sayfasına bağlantı');
    eq(await page.evaluate(()=>/hazırlanıyor/.test(document.querySelector('main').textContent)),false,'hazırlanıyor ibaresi kalmadı');
    // sekme klavyesi
    await page.locator('#tab-t1').focus();await page.keyboard.press('ArrowRight');await settle(700);eq(await page.locator('#tab-t2').getAttribute('aria-selected'),'true');await page.keyboard.press('End');await settle();eq(await page.locator('#panel-t7').isVisible(),true);await page.keyboard.press('Home');await settle();eq(await page.locator('#panel-t1').isVisible(),true);await page.keyboard.press('ArrowLeft');await settle();eq(await page.locator('#tab-t7').getAttribute('aria-selected'),'true');await click('tab-t1');await settle(300);

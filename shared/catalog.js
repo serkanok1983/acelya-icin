@@ -861,7 +861,7 @@ window.ACELYA_CATALOG = {
   },
   "bagisiklik-ve-mikrobiyoloji": {
     "title": "Bağışıklık ve Mikrobiyoloji: Mikroplar, Savunma, Aşı ve Direnç",
-    "tagline": "Bir bakteri kültürünün ikilenme süresini veriden ölç, bağışıklık belleğini kapatıp ne kaybettiğini gör, sürü bağışıklığı eşiğini hesapla ve direncin bir şişede nasıl seçildiğini izle.",
+    "tagline": "İlk yanıt sönünce geriye ne kalır? Aynı işareti ve yeni bir işareti ayrı ayrı göster, hücre gruplarını zaman içinde izle ve bağışıklık belleğinin sınırlarını keşfet.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -1460,24 +1460,22 @@ window.ACELYA_CATALOG = {
   },
   "biyoinformatik-ve-dizi-hizalama": {
     "title": "Biyoinformatik: Dizileri Hizalamak, Ağaç Kurmak",
-    "tagline": "Gerçek insülin ve globin dizilerinde gen ara, hizalama tablosunu göz göz doldur, bir benzerliğin şans eseri olup olmadığını karıştırarak ölç ve uzaklıklardan soy ağacı kur.",
+    "tagline": "İki bileklikte aynı boncukları ara. Boşluğun yerini değiştir, eşit puan alan üç dizilişi ayırt et ve bir soy ağacının hangi kanıta dayandığını sorgula.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 55,
     "glossary": [
-      "Açık okuma çerçevesi (ORF)",
-      "Ters tümleyen",
-      "Küresel ve yerel hizalama",
-      "Afin boşluk cezası",
-      "BLOSUM62",
-      "E değeri",
-      "Homolog, paralog",
-      "Moleküler saat"
+      "Dizi",
+      "Hizalama",
+      "Boşluk",
+      "Motif",
+      "Uzaklık",
+      "Düğüm"
     ]
   },
   "biyomekanik-ve-eklem-kaldiraci": {
     "title": "Biyomekanik ve Eklem Kaldıracı: Moment ve Kuvvet",
-    "tagline": "Ön kolun dönerken ağırlık oku aynı boyda kalıyor. Sarı çizgiyi ölç ve yükü dirseğe yaklaştırınca döndürme etkisinin nasıl değiştiğini bul.",
+    "tagline": "Bir kitabı dirseğine yaklaştır. Ağırlık aynı kalırken döndürme etkisi nasıl değişiyor? İki farklı tutuşta aynı momenti yakala ve pazı kasının çekişini hesapla.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -1492,7 +1490,7 @@ window.ACELYA_CATALOG = {
     ],
     "workshop": {
       "anchor": "dirsek-kuvvet-atolyesi",
-      "title": "Yatay ön kol, 2 kg: biceps yirmi newtona mı yakın?",
+      "title": "İki kilogramlık kitabı dengede tutan kas ne kadar çeker?",
       "summary": "Yatay kolda 2 kg yük için pazı kuvvetinin 20 N’a mı yoksa yaklaşık 170 N’a mı yakın olduğunu moment dengesiyle tahmin et.",
       "concepts": [
         "Moment kolu",
@@ -2813,7 +2811,7 @@ window.ACELYA_CATALOG = {
   },
   "epidemiyoloji-ve-klinik-arastirma": {
     "title": "Epidemiyoloji ve Klinik Araştırma: Sayarak Bilmek",
-    "tagline": "Bir kurada gruplara sekizer kişi düştü. Şekilleri sayıp iki grubun hangi bakımdan farklı kaldığını bul. Tek bir takasın farkı nasıl kapattığını gör.",
+    "tagline": "Sekizer kişilik iki yürüyüş grubu kura ile kuruluyor. Parkurların dağılımını değiştir, beklenen gecikmeyi hesapla ve bir klinik araştırmada kuranın neyi güvenceye aldığını sorgula.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -3053,7 +3051,7 @@ window.ACELYA_CATALOG = {
   },
   "farmakokinetik": {
     "title": "Farmakokinetik: Bir İlacın Vücuttaki Yolculuğu",
-    "tagline": "İki iz aynı hız sabitiyle azalıyor. Dört birime hangi anda geldiklerini bul. Aynı miktara ulaşmakla aynı oranda azalmanın farkını gör.",
+    "tagline": "Birinde 32, ötekinde 16 birim var. İkisi de aynı sürede yarıya iniyor. Sarı çizgiye varışlarını karşılaştır, ardından kandaki derişimin bize neler söyleyebildiğini araştır.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -3350,8 +3348,8 @@ window.ACELYA_CATALOG = {
     ]
   },
   "fotosentez-solunum": {
-    "title": "Fotosentez ve Solunum: Işıktan Şekere, Şekerden Protona",
-    "tagline": "Bir glikozun ATP defterini basamak basamak tut, tek renkli ışıkla oksijen say, ışık eğrisinde kompansasyon noktasını ölç ve mitokondride protonları tek tek izle: fotosentez ve solunum bir enerji muhasebesidir.",
+    "title": "Fotosentez ve Solunum",
+    "tagline": "Yaprak aydınlıkta da oksijen alır mı? Güneş yükselirken üretim ve tüketimi ayrı izle. Bir saatlik gözlemden bütün günün hesabına geç.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3538,8 +3536,8 @@ window.ACELYA_CATALOG = {
     ]
   },
   "gen-ifadesi-ve-molekuler-biyoloji": {
-    "title": "Gen İfadesi: DNA'dan Proteine, Anahtardan Saate",
-    "tagline": "Bir geni mRNA'ya yaz, kodon kodon proteine çevir; sonra aynı genin hücrede kaç protein yaptığını say, bir hücrenin geçmişini nasıl hatırladığını ve üç genin nasıl saat kurduğunu ölç.",
+    "title": "Gen İfadesi ve Moleküler Biyoloji",
+    "tagline": "Bir hücredeki son RNA iletisi kayboldu. Proteinler hâlâ orada mı? Dört karede molekülleri tek tek tanı ve değişmeyen bir sayının ardındaki hareketi keşfet.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3556,19 +3554,18 @@ window.ACELYA_CATALOG = {
   },
   "gen-muhendisligi": {
     "title": "Gen Mühendisliği: Kes, Çoğalt, Oku, Değiştir",
-    "tagline": "Gerçek pUC19 plazmitini bilgisayarda kes, PCR'ın eşik döngüsünden başlangıç miktarını geri hesapla, yapay bir kromatogramı oku ve bir dizide Cas9'un kesebileceği yerleri say.",
+    "tagline": "Aynı bahçedeki yaprakları önce boylarına, sonra aldıkları ışığa göre karşılaştır. Bir özelliğin değiştiğini göstermekle nedenini açıklamak arasındaki farkı araştır.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 50,
     "glossary": [
-      "Restriksiyon enzimi",
-      "Yapışkan uç",
-      "Plazmit",
-      "Verim (E)",
-      "Eşik döngüsü (Cq)",
+      "Fenotip",
+      "Genotip",
+      "Örneklem",
+      "Dizileme",
+      "PCR",
       "Kapsama",
-      "PAM",
-      "İndel"
+      "Genom düzenleme"
     ]
   },
   "genetik-caprazlama": {
@@ -4080,8 +4077,8 @@ window.ACELYA_CATALOG = {
     ]
   },
   "hucre-biyolojisi": {
-    "title": "Hücre Biyolojisi: Zar, Organeller ve Boyutun Sınırı",
-    "tagline": "Tek küpü önce iki prizmaya, sonra sekiz küpe ayır. Bir aralığın açtığı karşılıklı yüzleri say. Hücrenin boyutu ile yüzeyden alışverişi arasında bağ kur.",
+    "title": "Hücre Biyolojisi",
+    "tagline": "Bir küpü ayırıp yeni yüzlerini say. İçeride ne kadar yer kaldığını ölç. Bir hücre büyüdüğünde zardan madde alışverişinin neden zorlaşabildiğini keşfet.",
     "field": "Biyoloji",
     "level": "Lise",
     "minutes": 40,
@@ -7222,14 +7219,14 @@ window.ACELYA_CATALOG = {
   },
   "paleontoloji-ve-fosil-kaydi": {
     "title": "Paleontoloji ve Fosil Kaydı: Örnekleme, Tarihleme, Yok Oluş",
-    "tagline": "Fosil kaydı yaşamın defteri değil, yırtık bir örneklemdir: korunma şansı, tabaka sırası ve radyometrik sınırlar bir araya gelince zaman çizelgesi nasıl kurulur?",
+    "tagline": "İki yamaçta son kabuğu ara. Bir tabakanın aşınmasıyla bir türün iz bırakmamasını ayır. Kül bantları ve fosil sayılarıyla yok oluş yorumunu sına.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 32,
     "glossary": [
-      "Biostratigrafi",
+      "Biyostratigrafi",
       "Fauna ardışıklığı",
-      "Bracket (yaş sınırlama)",
+      "Yaşı sınırlama",
       "Signor–Lipps etkisi",
       "GSSP",
       "Ma",
@@ -7237,7 +7234,7 @@ window.ACELYA_CATALOG = {
     ],
     "workshop": {
       "anchor": "fosil-son-gorunus-atolyesi",
-      "title": "Son görünüş: yaygın mı, nadir tür mü daha kademeli kaybolur?",
+      "title": "Son fosili yok oluş sınırından daha uzakta kalan hangisi?",
       "summary": "Aynı yok oluş ufkunda yaygın ve nadir türün son görünüşünün hangisinin daha kademeli görüneceğini tahmin et; Signor–Lipps gecikmesini ölç.",
       "concepts": [
         "Fosil örnekleme",
@@ -7548,19 +7545,17 @@ window.ACELYA_CATALOG = {
   },
   "populasyon-genetigi": {
     "title": "Popülasyon Genetiği: Gen Havuzunun Matematiği",
-    "tagline": "A alelinin payını %20’den %80’e taşı. Aynı genotipi veren iki sarı alanı topla ve başlangıçtaki değerin neden geri geldiğini açıkla.",
+    "tagline": "Sekiz bireyde on altı gen kopyasını yeniden eşleştir. Bir alelin sıklığı sabitken onu taşıyan birey sayısının nasıl değişebildiğini gör.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 50,
     "glossary": [
-      "Alel sıklığı",
-      "Hardy–Weinberg dengesi",
-      "Genetik sürüklenme",
-      "Sabitlenme",
-      "Etkin popülasyon büyüklüğü (Nₑ)",
-      "Heterozigot üstünlüğü",
-      "FST",
-      "Klin"
+      "Popülasyon",
+      "Alel",
+      "Genotip",
+      "Homozigot",
+      "Heterozigot",
+      "Sürüklenme"
     ]
   },
   "posta-damgasi-ve-mektup-tarihi": {
@@ -9233,7 +9228,7 @@ window.ACELYA_CATALOG = {
   },
   "tibbi-goruntuleme-fizigi": {
     "title": "Tıbbi Görüntüleme Fiziği: Bedenin İçini Görmenin Beş Yolu",
-    "tagline": "Ultrasonda yankının saatini oku. Aynı sesi iki derinlikte izle. Röntgen, BT, MR ve PET’te hangi ölçümün bir görüntüye dönüştüğünü karşılaştır.",
+    "tagline": "Yankının dönüşünü zamanla. Ses hızını değiştirince sabit bir duvar ekranda kayıyor mu? Röntgen, BT, MR ve PET görüntülerinin hangi ölçümlere dayandığını keşfet.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 50,

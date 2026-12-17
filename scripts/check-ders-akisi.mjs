@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 7).flat()];
+const lessons = [...pilots, ...groups.slice(0, 8).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -782,6 +782,155 @@ const clicks = async (page, slug) => {
       await range("#norm-orta", 48);
       assert.equal(await text("#norm-t-1"), "T = 35");
       break;
+    case "biyomekanik-ve-eklem-kaldiraci":
+      await range("#moment-aci", 30);
+      assert.match(await text("#moment-sonuc"), /15 cm.*3 N·m.*Hedefe ulaştın/);
+      await el("#moment-yer").selectOption("15");
+      assert.match(await text("#moment-sonuc"), /7,5 cm.*1,5 N·m/);
+      await range("#moment-aci", 90);
+      assert.match(await text("#moment-sonuc"), /15 cm.*3 N·m.*Hedefe ulaştın/);
+      await el("#moment-yer").selectOption("10");
+      assert.match(await text("#moment-sonuc"), /10 cm.*2 N·m.*aşamaz/);
+      await range("#moment-aci", 0);
+      assert.match(await text("#moment-sonuc"), /0 cm.*0 N·m/);
+      break;
+    case "paleontoloji-ve-fosil-kaydi":
+      assert.match(await text("#kul-sonuc"), /batıda 4\. katmanda, doğuda 4\./);
+      await range("#kul-sayi", 2);
+      assert.match(await text("#kul-sonuc"), /doğuda 2\. katmanda.*daha eski/);
+      assert.equal(await el("#kul-genc").getAttribute("y"), "126");
+      await el("#kul-esle").check();
+      assert.equal(await el("#kul-esleme").getAttribute("visibility"), "visible");
+      assert.match(await text("#kul-sonuc"), /10 ile 14 milyon yıl/);
+      await range("#kul-sayi", 3);
+      assert.match(await text("#kul-sonuc"), /doğuda 1\. katmanda.*10 ile 14/);
+      break;
+    case "tibbi-goruntuleme-fizigi":
+      assert.match(await text("#yanki-sonuc"), /duvara ulaştı.*henüz yankı almadı/);
+      await el("#yanki-bul").press("Enter");
+      assert.match(await text("#yanki-sonuc"), /40 µs.*30,8 mm.*çakışıyor/);
+      await el("#yanki-hiz").selectOption("1400");
+      assert.equal(await el("#yanki-ekran").getAttribute("visibility"), "hidden");
+      await range("#yanki-sure", 44);
+      assert.match(await text("#yanki-sonuc"), /44 µs.*33,88 mm.*3,08 mm fazla derinde/);
+      await el("#yanki-hiz").selectOption("1600");
+      await el("#yanki-bul").press("Enter");
+      assert.match(await text("#yanki-sonuc"), /38,5 µs.*29,65 mm.*fazla yakında/);
+      break;
+    case "farmakokinetik":
+      await el('#iz-atolyesi [data-time="2"]').click();
+      assert.match(await text("#iz-sonuc"), /Solda 8, sağda 4 birim/);
+      assert.equal(await el("#iz-16").getAttribute("height"), "16");
+      await el("#iz-pay").check();
+      assert.equal(await el("#iz-16").getAttribute("height"), "32");
+      assert.equal(await el("#iz-16-esik").getAttribute("transform"), "translate(0 -16)");
+      assert.match(await text("#iz-sonuc"), /%12,5, sağda %25/);
+      await el("#iz-pay").uncheck();
+      await range("#iz-sure", 3);
+      assert.match(await text("#iz-sonuc"), /Soldaki iz de dört birime ulaştı/);
+      break;
+    case "epidemiyoloji-ve-klinik-arastirma":
+      assert.match(await text("#iz-sonuc"), /12,5 yüzde puanlık fark/);
+      await el('#iz-atolyesi [data-count="4"]').click();
+      assert.equal(await el("#iz-b-bant").getAttribute("width"), "148");
+      await range("#iz-sayi", 8);
+      assert.match(await text("#iz-sonuc"), /A’da %75, B’de %25/);
+      await el("#iz-esit").check();
+      assert.match(await text("#iz-sonuc"), /A’da %50, B’de %50/);
+      assert.equal(await el("#iz-a-dizi circle").count(), 16);
+      break;
+    case "bagisiklik-ve-mikrobiyoloji":
+      assert.equal(await el("#bellek-a use").count(), 10);
+      await el("#bellek-sec").selectOption("baklava");
+      assert.match(await text("#bellek-yanit"), /3, baklava grubunda 1 simge/);
+      await range("#bellek-an", 2);
+      assert.equal(await el("#bellek-b use").count(), 7);
+      assert.match(await text("#bellek-yanit"), /birincil yanıttı/);
+      await el("#bellek-sec").selectOption("yok");
+      assert.equal(await el("#bellek-yeni").getAttribute("display"), "none");
+      assert.equal(await el("#bellek-a circle").count(), 3);
+      break;
+    case "gen-muhendisligi":
+      assert.match(await text("#yaprak-yorum"), /42 mm.*50 mm/);
+      await el("#yaprak-sira").selectOption("bilgi");
+      assert.match(await text("#yaprak-yorum"), /bir.*üç/);
+      await el("#yaprak-sira").selectOption("isik");
+      assert.match(await text("#yaprak-yorum"), /38 mm.*54 mm/);
+      assert.equal(await el("#yaprak-dizisi > g").count(), 8);
+      assert.equal(await el("#yaprak-dizisi > g").nth(4).getAttribute("transform"), "translate(285 111)");
+      break;
+    case "biyoinformatik-ve-dizi-hizalama":
+      for (const slot of [2, 3, 4]) {
+        await range("#boncuk-yer", slot);
+        assert.match(await text("#boncuk-yorum"), /5 eşleşme · 8 puan/);
+      }
+      await el("#boncuk-deseni").check();
+      for (const slot of [2, 4, 3]) {
+        await range("#boncuk-yer", slot);
+        assert.match(await text("#boncuk-yorum"), slot === 3 ? /5 eşleşme · 8 puan/ : /4 eşleşme · 5 puan/);
+      }
+      break;
+    case "populasyon-genetigi":
+      assert.match(await text("#cift-yorum"), /%50.*0 Aa.*4 Aa/);
+      await range("#cift-takas", 2);
+      assert.match(await text("#cift-sayim"), /2 AA.*4 Aa.*2 aa/);
+      await range("#cift-takas", 4);
+      assert.equal(await el("#cift-kartlar circle").count(), 8);
+      await el("#cift-az").check();
+      assert.equal(await el("#cift-kartlar circle").count(), 4);
+      assert.match(await text("#cift-yorum"), /%25.*4 Aa.*3 Aa/);
+      await range("#cift-takas", 1);
+      assert.match(await text("#cift-sayim"), /1 AA.*2 Aa.*5 aa/);
+      break;
+    case "hucre-biyolojisi":
+      assert.match(await text("#iz-sonuc"), /4\. katta 64 küçük küpün 40 tanesi.*368.*32 birimkare/);
+      await el('[data-split="0"]').click();
+      assert.equal(await el("#iz-hucreler rect").count(), 36);
+      assert.match(await text("#iz-sonuc"), /28 tanesi.*296.*24 birimkare/);
+      await el("#iz-ust").check();
+      assert.match(await text("#iz-sonuc"), /64 tanesi.*368.*32 birimkare/);
+      assert.equal(await el("#iz-hucreler path").count(), 36);
+      await range("#iz-kat", 3);
+      assert.match(await text("#iz-sonuc"), /28 tanesi.*368/);
+      await el("#iz-on").check();
+      assert.match(await text("#iz-sonuc"), /40 tanesi.*416.*40 birimkare/);
+      await el('[data-split="3"]').click();
+      assert.match(await text("#iz-sonuc"), /48 tanesi.*448.*48 birimkare/);
+      assert.equal(await el("#iz-hucreler rect").count(), 16);
+      await range("#iz-kat", 8);
+      assert.equal(await el("#iz-hucreler circle").count(), 64);
+      break;
+    case "fotosentez-solunum":
+      assert.match(await text("#yaprak-sonuc"), /10 saat aydınlık.*60 birim.*12 birim O₂ verdi/);
+      assert.equal(await el("#yaprak-saatler path").count(), 24);
+      await range("#yaprak-sure", 8);
+      assert.equal(await text("#yaprak-net"), "Net 0");
+      await el("#yaprak-hiz").selectOption("4");
+      assert.match(await text("#yaprak-sonuc"), /32 birim.*16 birim O₂ aldı/);
+      await range("#yaprak-sure", 12);
+      assert.equal(await text("#yaprak-net"), "Net 0");
+      await el("#yaprak-hiz").selectOption("1");
+      await range("#yaprak-sure", 24);
+      assert.match(await text("#yaprak-sonuc"), /24 birim O₂ aldı.*tüketim üretimi aşıyor/);
+      await range("#yaprak-sure", 0);
+      assert.equal(await text("#yaprak-net"), "Net −48");
+      assert.equal(await el("#yaprak-brut").getAttribute("width"), "0");
+      break;
+    case "gen-ifadesi-ve-molekuler-biyoloji":
+      assert.equal(await el("#urun-sayim circle").count(), 12);
+      assert.equal(await el("#urun-sayim text").count(), 0);
+      await el("#urun-iz").check();
+      assert.match(await text("#urun-sonuc"), /6 molekül kayboldu.*12 farklı molekül/);
+      assert.deepEqual(await el("#urun-sayim text").allTextContents(), Array.from({ length: 12 }, (_, i) => String(i + 1)));
+      await range("#urun-kare", 2);
+      assert.equal(await el("#urun-sayim path").count(), 2);
+      assert.match(await text("#urun-sonuc"), /4 molekül kaldı.*8 farklı molekül/);
+      await range("#urun-kare", 1);
+      assert.equal(await text("#urun-a"), await text("#urun-b"));
+      assert.equal(await el("#urun-sayim circle").count(), 12);
+      await el("#urun-iz").uncheck();
+      assert.equal(await el("#urun-sayim text").count(), 0);
+      break;
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -882,7 +1031,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(1, 7).some(group => group.includes(slug))) {
+        if (groups.slice(1, 8).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gen İfadesi ve Moleküler Bilgi Akışı Laboratuvarı</title>
-<meta name="description" content="Bir geni mRNA'ya yaz, kodon kodon proteine çevir; sonra aynı genin hücrede kaç protein yaptığını say, bir hücrenin geçmişini nasıl hatırladığını ve üç genin nasıl saat kurduğunu ölç.">
+<meta name="description" content="Bir hücredeki son RNA iletisi kayboldu. Proteinler hâlâ orada mı? Dört karede molekülleri tek tek tanı ve değişmeyen bir sayının ardındaki hareketi keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .ge-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -76,8 +77,85 @@ body.app-page canvas.ge-square{aspect-ratio:1}
 </head>
 <body class="app-page" data-page="gen-ifadesi-ve-molekuler-biyoloji">
 <main class="app-content">
-<h1>Gen İfadesi ve Moleküler Bilgi Akışı Laboratuvarı</h1>
-<p class="hint">Bir geni mRNA'ya yaz ve kodon kodon proteine çevir. Sonra aynı genin kaç mRNA ve kaç protein ürettiğini hem ortalama denklemlerle hem de tek tek molekül olaylarıyla say. lac operonunda bir hücrenin geçmişini nasıl hatırladığını, iki genin bir anahtar, üç genin bir saat kurduğunu ölç. Her sekmede simülasyonun ölçtüğü değer, kuramın verdiği değerin yanında durur.</p>
+<div class="lesson-intro">
+<h1>Gen İfadesi ve Moleküler Biyoloji</h1>
+<p class="hint">Bir hücredeki son RNA iletisi kayboldu. Proteinler hâlâ orada mı? Dört karede molekülleri tek tek tanı ve değişmeyen bir sayının ardındaki hareketi keşfet.</p>
+</div>
+
+<section class="field-study" id="ayni-sayi" data-after-concepts aria-labelledby="urun-baslik">
+  <h3 id="urun-baslik">Altı protein görüyorum. Hangileri eskiden beri burada?</h3>
+  <p>Aynı tür proteini iki hücrede dört kez saydın. Son kareden geriye git. Sayıların hep aynı kalması, ilk karedeki moleküllerin hepsinin hâlâ orada olduğunu gösterir mi?</p>
+  <svg viewBox="0 0 340 227" role="img" aria-labelledby="urun-sekil urun-aciklama">
+    <title id="urun-sekil">A ve B hücrelerindeki altışar protein molekülü</title>
+    <desc id="urun-aciklama"></desc>
+    <defs>
+      <radialGradient id="urun-ic" cx=".35" cy=".28" r=".78">
+        <stop stop-color="#2c4a62"/><stop offset="1" stop-color="#172e43"/>
+      </radialGradient>
+      <g id="urun-hucre">
+        <path d="M-72 0C-76 -57 -41 -72 8 -69S74 -39 71 5 43 73 -8 69 -70 53 -72 0Z" fill="url(#urun-ic)" stroke="#74abc4" stroke-width="2"/>
+        <path d="M-67 0C-71 -54 -39 -67 8 -64S69 -39 66 5 40 68 -8 64 -64 51 -67 0Z" fill="none" stroke="#74abc4" stroke-dasharray="1 4" stroke-width="3"/>
+      </g>
+    </defs>
+    <text x="87" y="25">A hücresi</text>
+    <text x="253" y="25">B hücresi</text>
+    <use href="#urun-hucre" x="87" y="109"/>
+    <use href="#urun-hucre" x="253" y="109"/>
+    <g id="urun-sayim"></g>
+    <text x="87" y="207" id="urun-a"></text>
+    <text x="253" y="207" id="urun-b"></text>
+  </svg>
+  <div class="field-row">
+    <label for="urun-kare">Gösterilen kare <span id="urun-an"></span></label>
+    <input type="range" id="urun-kare" min="1" max="4" value="4">
+  </div>
+  <label for="urun-iz"><input type="checkbox" id="urun-iz">Her molekülün numarasını göster</label>
+  <output id="urun-sonuc" for="urun-kare urun-iz" aria-live="polite"></output>
+  <p>Numaraları açtığında daireler ilk karedeki molekülleri, köşeli işaretler daha sonra görünenleri temsil ediyor. Numaralar her hücre için ayrı. Şekiller moleküllerin gerçek biçimini göstermiyor.</p>
+</section>
+<script>
+(() => {
+  const lab = document.getElementById("ayni-sayi");
+  const find = id => lab.querySelector("#urun-" + id);
+  const positions = [[-23,-36],[18,-36],[-38,1],[36,-1],[-19,36],[21,32]];
+  function render() {
+    const frame = Number(find("kare").value);
+    const track = find("iz").checked;
+    const replaced = 2 * (frame - 1);
+    let items = "";
+    for (let cell = 0; cell < 2; cell++) {
+      positions.forEach(([x, y], i) => {
+        const newItem = cell === 1 && i < replaced;
+        const xPos = 87 + cell * 166 + x + 3 * Math.sin(frame + i);
+        const yPos = 109 + y + 3 * Math.cos(frame * 2 + i);
+        items += '<g transform="translate(' + xPos + ' ' + yPos + ')">';
+        if (!track) items += '<circle r="11" fill="#d2eaff" stroke="#97bcd8" stroke-width="3"/>';
+        else {
+          items += newItem ? '<path d="M-10 -14H10L15 -8V8L10 14H-10L-15 8V-8Z" fill="#ffcf83"/>' :
+            '<circle r="14" fill="#91ead6"/>';
+          items += '<text y="5" fill="#102032">' + (i + 1 + (newItem ? 6 : 0)) + '</text>';
+        }
+        items += '</g>';
+      });
+    }
+    find("sayim").innerHTML = items;
+    find("an").textContent = frame + " / 4";
+    find("a").textContent = track ? "İlk 6’dan kalan 6" : "6 molekül";
+    find("b").textContent = track ? "İlk 6’dan kalan " + (6 - replaced) : "6 molekül";
+    let detail = "Her iki hücrede de 6 molekül var. Numaraları açıp ilk kareyle karşılaştır.";
+    if (track) {
+      detail = frame === 1 ? "İki hücrede de ilk altı molekülü görüyorsun. İkinci karede 1 ve 2 numaraları hangi hücrede kaybolacak?" :
+        "A’da ilk altı molekül hâlâ var. B’de ilk altıdan " + (6 - replaced) + " molekül kaldı. " + replaced +
+        " molekül kayboldu, " + replaced + " yeni molekül ortaya çıktı. B’de bugüne dek " + (6 + replaced) +
+        " farklı molekül gördün ama aynı anda yalnız 6 tanesi var.";
+    }
+    find("aciklama").textContent = detail;
+    find("sonuc").textContent = frame + ". kare. " + detail;
+  }
+  lab.addEventListener("input", render);
+  render();
+})();
+</script>
 
 <div class="ge-tabs" role="tablist" aria-label="Gen ifadesi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-tx" role="tab" aria-controls="panel-tx" aria-selected="true" tabindex="0">01 · Transkripsiyon ve çeviri</button>
@@ -267,7 +345,7 @@ body.app-page canvas.ge-square{aspect-ratio:1}
 </aside></div>
 </section>
 
-<details class="ge-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="ge-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bütün hızlar ve parametreler öğretim değerleridir; belirli bir organizmanın ölçülmüş değerleri değildir. Sayı biçimi: ondalık nokta (2.5), eksi işareti −, yüzdeler " %" ile; ± standart hatadır. Modeller iyi karışmış tek bir hücre varsayar; hücre bölünmesi, DNA kopya sayısı, kromatin, RNA işlenmesi ve uzaysal yapı yoktur.</p>
 <ul>
 <li><a href="https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code">OpenStax · Biology 2e, 15.1</a>: 64 üçlüden 61'i amino asit, 3'ü dur kodonu; AUG hem metiyonin hem başlangıç; okuma çerçevesini 5′ ucuna yakın AUG belirler; Crick ve Brenner'ın proflavinle üçlü kodu gösteren deneyi.</li>

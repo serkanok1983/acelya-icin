@@ -12,265 +12,298 @@ window.ACELYA_DIGEST["hucre-biyolojisi"] = {
       "description": "Bir aralık açıldı. Bir yanda dört, karşısında dört kare var. Dış yüzey 32 birimkare oldu. Bundan sonra değişen yalnızca iki parçanın arasındaki uzaklık."
     }
   },
-  slug: "hucre-biyolojisi",
-  predict: "Seçtiğin parçalar birbirinden ayrılınca toplam dış alan kaç birimkare artar? Parçaları daha uzağa çekersen bir artış daha olur mu?",
-  transfer: {
-    prompt: "Küp biçimindeki bir hücre modeli, eşit büyüklükte sekiz bağımsız küpe ayrılıyor. Toplam hacim aynı kalırken çevreyle temas eden yüzey nasıl değişir?",
-    answer: "Küçük küplerin her birinde kenar yarıya, yüzey alanı dörtte bire iner. Sekiz küp ayrı durduğunda toplam yüzey iki katına çıkar. Böylece aynı hacme daha geniş bir alışveriş yüzeyi düşer."
+  "slug": "hucre-biyolojisi",
+  "predict": "Küpü seçtiğin biçimde ayırdığında dışarıya açık alan 24 birimkareden kaça çıkar? Toplam hacmin ne olmasını bekliyorsun?",
+  "transfer": {
+    "prompt": "Aynı miktarda malzemeyle biri 2 × 2 × 2 boyutlarında bir küp, öteki 1 × 2 × 4 boyutlarında bir levha yapıyorsun. Tüm yüzleri açıkken hangisinin birim hacmine daha fazla alan düşer? Sonuç, hücrelerin şekli konusunda sana ne düşündürüyor?",
+    "answer": "İkisinin de hacmi 8 birimküp. Küpün alanı 24, levhanınki 2 × (2 + 4 + 8) = 28 birimkare. Birim hacim başına küpte 3, levhada 3,5 birimkare var. Yassılaşma, aynı hacme daha çok dış alan kazandırabilir. Zarın geçirgenliğini bilmeden hangi hücrenin daha çok madde alacağını kesinleştiremeyiz."
   },
-  title: "Hücre Biyolojisi: Zar, Organeller ve Boyutun Sınırı",
-  field: "Biyoloji",
-  level: "Lise",
-  minutes: 40,
-  tagline:
-    "Tek küpü önce iki prizmaya, sonra sekiz küpe ayır. Bir aralığın açtığı karşılıklı yüzleri say. Hücrenin boyutu ile yüzeyden alışverişi arasında bağ kur.",
-  hook: "Bir küpü ortadan ayırdığında karşına dört yeni kare çıkıyor. Alan sayacı neden sekiz artıyor? Küpün öteki yarısında göremediğin yüzü düşün.",
-  bigIdea:
-    "Hücrenin dış ortamla alışverişi zarından geçer. Hacim büyürken yüzey aynı hızla büyümez. Aynı hacmi daha küçük parçalara bölersen içeride kalan yüzler de dışarı açılır. Bu geometri, birim hacim başına ne kadar yüzey düştüğünü gösterir. Gerçek geçiş hızını bulmak için zarın özelliklerini de bilmek gerekir.",
-  story: [
-    "Bir küpü bal mumuna batırıp çıkardığını düşün. Küpün dışı kaplanır. Şimdi onu ikiye ayırıp iki yarıyı da yeniden batır. İlk seferde içte kalan iki yüz de kaplanır. Malzeme eklemeden dışarıyla temas eden alanı büyüttün. Hücre zarını incelerken de benzer bir hesap işimize yarar. Küp modeli, zarın biçimini ve yüzeyini düşünmek için bir başlangıçtır.<br><br>Robert Hooke 1665’te <em>Micrographia</em> adlı kitabında, mantar dokusunda gördüğü küçük odacıkları anlattı. Gördüğü şey bir zamanlar canlı olan hücrelerin geride kalan duvarlarıydı. Antonie van Leeuwenhoek’un mercekleriyle izlediği hareketli tek hücreliler ise küçük bir hacmin içinde hayatın nasıl sürdüğü sorusunu gündeme getirdi.",
-    "Gözlemlerin bir kurama dönüşmesi 170 yıl sürdü. 1830'ların sonunda Matthias Schleiden bitkilerin, Theodor Schwann da hayvanların hücrelerden ya da hücre ürünlerinden yapıldığını savundu; Schwann'ın kitabı <em>Mikroskopische Untersuchungen</em> 1839'da çıktı. Ama Schleiden yeni hücrelerin bir tür kristalleşmeyle oluştuğunu sanıyordu; bu fikri 1850'lerde Remak, Virchow ve Kölliker çürüttü. Robert Remak 1852'de hücre bölünmesi gözlemlerini yayımladı. 1855'te Rudolf Virchow kuramın üçüncü önermesini Latince bir cümleyle özetledi: <em>Omnis cellula e cellula</em>, her hücre bir hücreden gelir. Fikrin Remak'a ait olduğu ve Virchow'un onu kaynak göstermeden kullandığı da ileri sürülür.",
-    "Işık mikroskobu hücrenin büyük parçalarını gösterdi: çekirdek, kloroplast, mitokondri. Daha küçükleri bir duvara takıldı. Ernst Abbe 1873'te bu sınırın merceğin kalitesinden değil ışığın dalga doğasından geldiğini yazdı, 1882'de formülünü verdi. Duvarı elektron mikroskobu aştı. George Palade 1955'te endoplazmik retikulumun yüzeyindeki ribozomları tanımladı. 1960'larda o ve Lucien Caro, James Jamieson gibi meslektaşları, pankreas dokusuna kısa süre radyoaktif amino asit verip sonra işaretsiz olanla sürdürdükleri <strong>darbe-takip</strong> deneyleriyle salgı proteinlerinin yolunu izlediler: işaret önce granüllü ER'de, sonra Golgi'de, en son salgı granüllerinde göründü. Palade 1974 Nobel Fizyoloji ya da Tıp Ödülü'nü, elektron mikroskobu ve hücre fraksiyonlaması alanındaki yenilikleri için Albert Claude ve Christian de Duve ile paylaştı.",
-    "Zarın kendisi de bir dedektif öyküsüdür. 1925'te Gorter ve Grendel alyuvar zarındaki yağ tabakasının iki molekül kalınlığında olduğunu buldu. 1970'te Frye ve Edidin bir fare hücresiyle bir insan hücresini kaynaştırdı: iki türün zar proteinleri önce ayrı duruyor, zamanla karışıyordu; soğutunca karışma yavaşladı. Zar katı bir kabuk değil, akışkandı. 1972'de Singer ve Nicolson bunu <strong>akışkan mozaik modeli</strong> olarak toparladı. Aynı yıllarda bir başka eski fikir yeniden canlandı: Konstantin Mereschkowski'nin 1905'te önerdiği, bazı organellerin hücreye yerleşmiş eski bakteriler olduğu düşüncesi. Lynn Margulis 1967 tarihli <em>On the origin of mitosing cells</em> makalesiyle bunu mikrobiyolojik kanıtlarla güçlendirdi. Mitokondri ve kloroplastın kökeni için bu <strong>endosimbiyoz</strong> açıklaması bugün geniş kabul görür; Margulis'in kamçıların da bakteriden geldiği önerisi ise kabul görmedi.",
+  "title": "Hücre Biyolojisi",
+  "field": "Biyoloji",
+  "level": "Lise",
+  "minutes": 40,
+  "tagline": "Bir küpü ayırıp yeni yüzlerini say. İçeride ne kadar yer kaldığını ölç. Bir hücre büyüdüğünde zardan madde alışverişinin neden zorlaşabildiğini keşfet.",
+  "hook": "Sıcak suyla temas eden yüzeyi görmek için patatese kabuğundan başlayabilirsin. Bıçağın ilk geçtiği yerde suyun erişebileceği iki yeni yüz belirir. Hücrede bu sınırın görevini zar üstlenir.",
+  "bigIdea": "Hücre maddeyi zarı üzerinden alır ve verir. Şeklini koruyarak büyüdüğünde her birim hacme düşen zar alanı azalır. Bunu anlamanın ilk adımı, yüzey alanı ile hacmi ayrı ayrı saymak.",
+  "story": [
+    "Bir buz kalıbının sekiz gözünü doldurdun. Buzları birbirine yapıştırıp daha büyük bir küp yaptığında komşu yüzler arada kalır. Dışarıdan bakınca hangi yüzleri artık saymıyorsun? Şimdi işlemi tersine çevir. Küpleri ayırırken geri gelen yüzleri say. Birbirine değen iki parçanın her birine ait birer yüz bulacaksın.",
+    "Peki bir hücre aynı sorunu nasıl çözer? İnce bağırsağın iç yüzünü döşeyen bazı hücrelerin dışa bakan zarında parmak gibi uzanan küçücük çıkıntılar var. Bu <strong>mikrovilluslar</strong> hücrenin hacmini pek artırmadan daha çok zarı bağırsak içeriğiyle buluşturur. Düz sandığın bir duvar daha yakından bakınca ince bir fırça gibi görünür.",
+    "İki örnek arasındaki fark biyoloji için önemli. Biri katı bir parçanın dış alanıyla ilgili. Ötekinde zarın içine yerleşmiş taşıyıcı proteinler de işe karışır. Taşınacak moleküle uygun taşıyıcının sayısını sabit tutarsan, zarın genişlemesi tek başına geçişin aynı oranda hızlanacağını göstermez."
   ],
-  core: [
+  "core": [
     {
-      heading: "Hücre kuramı ve iki hücre tasarımı",
-      body: "Klasik hücre kuramı üç önermedir: bütün canlılar bir ya da daha çok hücreden yapılmıştır; hücre yaşamın temel birimidir; her hücre önceden var olan bir hücreden gelir. Hücreler iki temel tasarıma ayrılır. <strong>Prokaryot</strong> hücrede (bakteri, arke) DNA zarla çevrili bir çekirdekte değil, <strong>nükleoit</strong> denen bölgededir ve zarlı organel yoktur; tipik çap 0,1–5 µm'dir. <strong>Ökaryot</strong> hücrede (hayvan, bitki, mantar, protist) çift zarlı, gözenekli bir çekirdek ve ER, Golgi, mitokondri, lizozom gibi zarlı bölmeler vardır; tipik çap 10–100 µm'dir. Ortak olanlar da önemlidir: her hücrenin zarı, sitoplazması, ribozomları ve DNA'dan kalıtım maddesi vardır. Ribozom zarsız bir yapıdır; bu yüzden bakteride de bulunur.",
-      formula: "prokaryot 0,1–5 µm, 70S ribozom ≈ 20 nm &nbsp;;&nbsp; ökaryot 10–100 µm, sitoplazmada 80S ribozom 25–30 nm",
-      formulaNote:
-        "Sayfadaki tablo ve harita bu değerleri kullanır (OpenStax Biology 2e ve Wikipedia \"Ribosome\"). Haritadaki çizim ölçekli değildir; gerçek boylar organel kartlarındadır.",
+      "heading": "Bir yüzü büyüt, sonra küpü doldur",
+      "body": "Bir kenarı 1 birim olan küpün yüzey alanı 6 birimkare, hacmi 1 birimküp. Kenarı iki katına çıkar. Her yüze artık dört kare sığıyor. Küp iki katlı ve her katta dört küçük küp var. Böylece yüzey alanı 6’dan 24’e, hacim 1’den 8’e çıkıyor. Birim hacme düşen alan ise 6’dan 3’e iniyor.",
+      "more": "Küpü üç yönde eşit bölersek",
+      "further": [
+        "Kenar uzunluğu L olan bir küpün bir yüzünde L², altı yüzünde 6L² alan bulunur. Hacmi L³ olur. Oranın birimi uzunluğun tersidir. Örneğin alanı µm², hacmi µm³ ile yazarsan oranı µm⁻¹ ile belirtirsin.",
+        "Her kenarı n eşit parçaya bölersen n³ küçük küp elde edersin. Küpler birbirinden ayrıldığında her birinin yüzeyi 6(L/n)² olur. Toplam alan n katına çıkar. Aynı küpleri boşluksuz dizdiğinde ise iç yüzler yeniden dış dünyaya kapanır."
+      ],
+      "formula": "Alan / hacim = 6L² / L³ = 6 / L",
+      "formulaNote": "Bu hesap şekli koruyarak büyüttüğün bir küp için geçerli.",
+      "advancedFormula": true
     },
     {
-      heading: "Ayırma gücü: Abbe sınırı",
-      body: "Bir mikroskobun ne kadar büyüttüğü değil, birbirine yakın iki noktayı ne kadar yakından ayrı gösterebildiği önemlidir; buna <strong>ayırma gücü</strong> denir. Işık bir dalga olduğu için, bir noktanın görüntüsü hiçbir zaman nokta olmaz, küçük bir leke olur. İki leke birbirine çok yaklaşınca tek leke gibi görünür. Bu sınır dalga boyuyla ve objektifin ışığı ne kadar geniş bir koniden topladığını anlatan <strong>sayısal açıklık</strong> (NA) ile belirlenir. Yeşil ışık (550 nm) ve yağ immersiyonlu bir objektifle (NA 1,40) d ≈ 196 nm çıkar; kitapların \"yaklaşık 200 nm\" dediği değer budur. Ribozomlar (20–30 nm) bu sınırın çok altında kaldığı için ancak elektron mikroskobuyla görüldü.",
-      formula: "d = λ / (2·NA) &nbsp;;&nbsp; NA = n·sin θ",
-      formulaNote:
-        "λ dalga boyu, n mercekle örnek arasındaki ortamın kırılma indisi (hava 1, immersiyon yağı yaklaşık 1,5), θ objektife giren ışık konisinin yarı açısı. Modern optikte NA yaklaşık 1,4–1,6'ya kadar çıkar; görünür ışıkla d bu yüzden yaklaşık 120–200 nm arasında takılır (380/(2·1,6) ≈ 119 nm). Tek başına parlayan küçük bir cisim yine leke olarak fark edilir, ama biçimi görülmez.",
+      "heading": "Yüzeyden merkeze ikinci bir yol var",
+      "body": "Bir maddenin hücreye girmesi ilk adım. Moleküller içeride rastgele hareket eder. Bir bölgede daha çok molekül varsa oradan seyrek bölgeye geçenlerin sayısı genellikle daha fazladır. Bu net yayılmaya <strong>difüzyon</strong> denir. Yol iki katına çıkınca aynı yayılma için beklenecek süre yaklaşık dört katına çıkar.",
+      "more": "Kürenin merkezinde yarıya ulaşmak",
+      "further": [
+        "Başlangıçta izlediğin madde kürenin içinde hiç yok. Yüzeydeki derişimi sabit tut. Merkezdeki derişimin bu değerin yarısına erişmesi için geçen süreye t½ diyelim. D difüzyon katsayısı, a kürenin yarıçapıdır.",
+        "a’yı 20 katına çıkardığında t½ değeri 20 × 20 = 400 katına çıkar. Katsayıyı değiştirmedik. Hücre içindeki akışlar, bağlanma ve başka taşıma mekanizmaları bu basit hesabın dışında kalır."
+      ],
+      "formula": "t½ ≈ 0,1388 × a² / D",
+      "formulaNote": "0,1388 katsayısı bu başlangıç ve sınır koşullarında kürenin merkezi için hesaplanmıştır.",
+      "advancedFormula": true
     },
     {
-      heading: "Bir birim hacme ne kadar yüzey düşer?",
-      body: "Kenarı iki birim olan küpün bir yüzünde dört birimkare, altı yüzünde toplam 24 birimkare bulunur. İlk aralık açıldığında karşılıklı iki yüz daha dışarı çıkar. 4 + 4 = 8 birimkare eklediğinde dış alan 32 olur. Diğer iki yönde de aynı hesabı yap. Sekiz küpün toplam alanı 48, toplam hacmi hâlâ 8. Birim hacme düşen yüzey 3’ten 6’ya çıkar.<br><br>Bir de mesafe sorunu var. Bir molekülün gördüğün ilk hareketini değil, hücrenin merkezindeki derişimin ne zaman dışarıdaki değerin yarısına ulaştığını ölç. Küre biçimindeki basit difüzyon modelinde yarıçapı iki katına çıkarırsan bu süre dört katına çıkar. Bu hesabı yaparken difüzyon katsayısını aynı tutman gerekir.",
-      formula: "küp: yüzey/hacim = 6/L &nbsp;;&nbsp; küre merkezi: t½ = 0,1388·a²/D",
-      formulaNote:
-        "a küre yarıçapı, D difüzyon katsayısı (suda 25 °C'de O₂ için 2,10·10⁻⁹ m²/s). 0,1388 sayısı küre için difüzyon denkleminin kesin seri çözümünden gelir: merkezdeki derişimin C₀/2 olduğu an. Kaba tahmin a²/(6D) aynı ölçeği verir. Sitoplazma sudan kalabalıktır ve hücre oksijeni yolda harcar; gerçek durum bu modelden daha kötüdür.",
+      "heading": "Zarın hangi kapısı açık?",
+      "body": "Hücre zarı çift katlı bir lipit tabakasıdır. Oksijen gibi küçük ve yüksüz bazı moleküller bu tabakadan doğrudan geçer. İyonlar içinse kanal ya da taşıyıcı proteinler gerekir. <strong>Seçici geçirgenlik</strong> yüzünden bir zarın aynı alanından geçen iki farklı maddeyi aynı hızda görmeyebilirsin.",
+      "more": "Taşıyıcılar dolduğunda eğri neden yataylaşır?",
+      "further": [
+        "Dışarıdaki derişim C, içerideki ihmal edilecek kadar küçük olsun. Basit difüzyonda geçirgenlik P sabitse C’yi iki katına çıkarmak akıyı da iki katına çıkarır. Kolaylaştırılmış difüzyonda ise taşıyıcıların aynı anda bağlayabileceği molekül sayısı sınırlıdır. Hepsi çalışırken yeni moleküller sıra bekler.",
+        "Her iki durumda da net hareket kendiliğinden gerçekleşebilen yöndedir. Bir iyonu elektrokimyasal eğiliminin tersine taşımak enerji gerektirir. Örneğin sodyum-potasyum pompası bir ATP harcadığı çevrimde üç Na⁺ iyonunu dışarı, iki K⁺ iyonunu içeri taşır."
+      ],
+      "formula": "J<sub>basit</sub> = P × C<br>J<sub>taşıyıcı</sub> = J<sub>maks</sub> × C / (K<sub>M</sub> + C)",
+      "formulaNote": "Taşıyıcılı modelde C = K<sub>M</sub> iken akı en yüksek değerinin yarısıdır.",
+      "advancedFormula": true
     },
     {
-      heading: "Zardan geçiş: doğru, doyum ve yokuş yukarı",
-      body: "Zar, suyu seven başları dışa, suyu sevmeyen kuyrukları içe dönük iki kat fosfolipitten ve içinde yüzen proteinlerden oluşur. Küçük ve apolar moleküller (O₂, CO₂) yağ katmanından doğrudan geçer: bu <strong>basit difüzyondur</strong> ve akı derişim farkıyla doğru orantılıdır. Glikoz gibi polar moleküller bir taşıyıcı proteine bağlanarak geçer: <strong>kolaylaştırılmış difüzyon</strong>. Taşıyıcı sayısı sınırlı olduğu için akı bir tavana yaklaşır; eğri, enzimlerdeki Michaelis–Menten eğrisinin aynısıdır. İkisi de enerji harcamaz ve yalnız derişim farkı yönünde işler. Farka karşı taşımak için enerji gerekir: Jens Christian Skou'nun 1957'de önerdiği <strong>Na⁺/K⁺ pompası</strong> her ATP'de 3 Na⁺'u dışarı atar, 2 K⁺'u içeri alır. Her döngüde net bir pozitif yük dışarı çıktığı için pompa zarın iki yanında elektriksel bir fark da kurar.",
-      formula: "J<sub>basit</sub> = P·C &nbsp;;&nbsp; J<sub>kolay</sub> = J<sub>maks</sub>·C/(K<sub>M</sub> + C) &nbsp;;&nbsp; pompa: 1 ATP → 3 Na⁺ dışarı, 2 K⁺ içeri",
-      formulaNote:
-        "İçerideki derişim sıfır alınmıştır. K<sub>M</sub> taşıyıcıların yarısının dolu olduğu derişimdir. Sayfadaki P = 0,2, J<sub>maks</sub> = 10, K<sub>M</sub> = 2 mM ders değeridir ve birimler görelidir; iki eğri C* = J<sub>maks</sub>/P − K<sub>M</sub> = 48,0 mM'de kesişir.",
+      "heading": "Su yer değiştirince hacim de değişir",
+      "body": "İki yanda basınç aynı olsun. Zar suyu geçiriyor, çözünen maddeyi geçirmiyor. Net su geçişi, çözünenin daha seyreltik olduğu taraftan daha derişik olduğu tarafa doğrudur. Buna <strong>osmoz</strong> denir. Örneğin alyuvarın dışında bu tür tanecikler daha azsa su içeri girer ve alyuvar şişer.",
+      "more": "İçerideki taneciklerin sayısı sabitken",
+      "further": [
+        "İçeride çözünen madde miktarı sabit kalırsa içeri giren su onu seyreltir. Modelde hücrenin suya yer açmayan kısmı Vᵦ, başlangıç hacmi V₀, etkin tanecik derişimleri başlangıçta c₀ ve dışarıda c<sub>dış</sub> olsun. Basınç farkını ihmal edersek dengede iki derişim eşit olur.",
+        "Modeldeki hacim 150 fL’ye ulaştığında zarın bütünlüğü bozuluyor. Bu sınırdan ötede denklemin verdiği denge hacmine ulaşılmaz. Bu eşik, her alyuvar için değişmez bir değer olarak alınamaz."
+      ],
+      "formula": "V = Vᵦ + (V₀ − Vᵦ) × c₀ / c<sub>dış</sub>",
+      "formulaNote": "Burada dış derişimin sabit ve sıfırdan büyük olduğunu varsayıyoruz.",
+      "advancedFormula": true
     },
     {
-      heading: "Osmoz: hareket eden sudur",
-      body: "Zar suya geçirgen, içerideki tuz ve proteinlere geçirgen değilse, yer değiştiren sudur. Su, çözünen derişiminin düşük olduğu taraftan yüksek olduğu tarafa geçer. Hücredeki çözünen miktarı sabit kaldığı için hücre şişer ya da büzülür ve iç derişim dışarıya eşitlenince durur. Bu düşünceyi denklem yapan <strong>Boyle–van 't Hoff ilişkisi</strong>dir: hücre hacminin osmotik olarak etkin kısmı dış osmolariteyle ters orantılıdır. Sayfadaki alyuvarın hacmi plazmada (290 mOsm/L) 90 fL'dir; 36 fL'si proteinler ve zar gibi osmotik olarak etkin olmayan kısımdır; hücre ne kadar su kaybederse kaybetsin bunun altına inemez (ders değeri). Alyuvar küreye dönüşerek zarını germeden 150 fL'ye kadar şişebilir; daha fazlasında patlar (<strong>hemoliz</strong>). Bitki hücresi aynı durumda patlamaz: sert duvarı şişmeye karşı koyar ve oluşan iç basınç (turgor) su girişini durdurur.",
-      formula: "V = V<sub>b</sub> + (V₀ − V<sub>b</sub>)·π₀/π<sub>dış</sub> &nbsp;;&nbsp; hemoliz eşiği π = π₀(V₀ − V<sub>b</sub>)/(150 fL − V<sub>b</sub>)",
-      formulaNote:
-        "V₀ = 90 fL, π₀ = 290 mOsm/L, V<sub>b</sub> = 36 fL ile eşik 15 660/114 = 137,4 mOsm/L çıkar. Model ideal bir osmometredir: NaCl'nin tam iki parçacığa ayrıştığı varsayılır (gerçekte etkin değer biraz düşüktür) ve hücre küre olarak çizilir.",
-    },
+      "heading": "Daha yakından bakınca ne seçilir?",
+      "body": "Bütün canlılar bir ya da daha çok hücreden oluşur. Hücreler var olan hücrelerin bölünmesiyle ortaya çıkar. Ökaryot hücrelerin tipik özelliği, DNA’nın büyük bölümünü çevreleyen çekirdek zarıdır. Prokaryotlarda bu zar yoktur. Peki mikroskopta bir yapıyı seçemediğinde, onun hücrede bulunmadığından ne kadar eminsin?",
+      "more": "İki noktayı ayrı görmek",
+      "further": [
+        "Büyütme, görüntünün boyutunu değiştirir. Ayırma gücü ise birbirine yakın ayrıntıları seçebilmenle ilgilidir. Abbe bağıntısı, dalga boyu λ ve objektifin sayısal açıklığı NA üzerinden ayırt edilebilen ayrıntı boyutu için yaklaşık bir sınır verir.",
+        "550 nm ışık ve NA = 1,40 ile sınır yaklaşık 196 nm olur. Bu ölçek, çapı binlerce nanometre olan bir çekirdeği seçmeye yetebilir. Birkaç on nanometrelik bir ribozomun biçimini görmek içinse çok daha ince ayrıntıları ayırman gerekir."
+      ],
+      "formula": "d ≈ λ / (2 × NA)",
+      "formulaNote": "Küçük d daha yakın ayrıntıları ayırt edebilmen demektir.",
+      "advancedFormula": true
+    }
   ],
-  lab: {
-    intro:
-      "<a href=\"#iz-atolyesi\">Yeni yüzleri say.</a> Sonra üçüncü bölümde küpün boyunu ve her kenarın kaç parçaya ayrıldığını değiştir. Animasyonda yalnız bir yönde de kesim yapılabildiğini, ayrıntılı modeldeyse üç kenarın birlikte bölündüğünü unutma. Küreden alınan zaman ölçümünü ayrıca incele.",
-    experiments: [
+  "lab": {
+    "intro": "<a href=\"#iz-atolyesi\">Katları yeniden incele.</a> Sonra üçüncü bölümde küpün boyunu değiştir. Bir katın yüzeyle temasını gösteren çizim ile kürenin merkezine ulaşma süresini veren modeli ayrı ayrı yorumla.",
+    "experiments": [
       {
-        title: "Mikroskobun duvarı",
-        predict:
-          "Daha iyi bir objektif takarsan (NA 0,65'ten 1,40'a) ribozomu ışık mikroskobunda görebilir misin? Mor ışığa geçmek yeter mi?",
-        do: "02 · Ölçek ve mikroskop sekmesinde \"Kuru objektif, NA 0,65\" düğmesine bas ve Abbe sınırı d kartını oku. Sonra \"Yağ immersiyonu, NA 1,40\", ardından \"Mor ışık, 400 nm\" düğmesine bas. Her seferinde \"Yalnız elektron mikroskobu\" kartına ve log eksendeki çubukların rengine bak.",
-        observe:
-          "NA 0,65 ile d = 423,1 nm (kitap değerinden fark +111,54 %); E. coli \"kısmen\" sınıfına düşer. NA 1,40 ile d = 196,4 nm (fark −1,79 %), ışıkta ayrı görülen yapı 9 / 16 olur. 400 nm ile d = 142,9 nm ve durum satırı bu değerin ulaşılabilecek alt sınıra yakın olduğunu söyler. Üç durumda da yalnız elektron mikroskobu kartı 5'tir: atom, lipit ve protein molekülleri, ribozom, grip virüsü, çekirdek gözeneği.",
-        explain:
-          "d = λ/(2·NA) olduğundan NA'yı 2,15 kat artırmak d'yi 2,15 kat küçültür, mor ışık bir 1,375 kat daha kazandırır. Ama NA yaklaşık 1,4–1,6'da, görünür ışık 380 nm civarında biter; 25 nm'lik bir ribozom için 142,9 nm'lik d'nin beş kattan fazla küçülmesi gerekirdi. Zaman çizelgesindeki 1945 (ER'in ağ yapısı) ve 1955 (ribozom) olaylarının \"elektron mikroskobu\" etiketi taşıması bundandır.",
+        "title": "Aynı nesne, iki ayırma sınırı",
+        "id": "deney-mikroskobun-duvari",
+        "predict": "Aynı dalga boyunda daha geniş açıklıklı bir objektifle bakınca iki küçük ayrıntıyı seçmek kolaylaşır mı?",
+        "do": "İkinci bölümde önce <strong>Kuru objektif</strong>, sonra <strong>Yağ immersiyonu</strong> ayarını seç. İki ayırma sınırını yaz. Mor ışıkta ne değiştiğine bak.",
+        "observe": "550 nm ışıkta sınır yaklaşık 423 nm’den 196 nm’ye iner. 400 nm ışıkta yaklaşık 143 nm olur. Ribozom bu sınırların hangisinden büyük?",
+        "explain": "Ribozom üç sınırdan da küçük kalır. Bir yapıyı seçmek için sadece görüntüyü büyütmek yetmez. Yapının ölçeğini ayırma sınırıyla karşılaştır."
       },
       {
-        title: "Boy 20 kat, süre 400 kat",
-        predict:
-          "Küre biçimindeki modelin çapını 1 µm’den 20 µm’ye çıkar. Merkezdeki derişimin dışarıdaki değerin yarısına varması için gereken süre nasıl değişir?",
-        do: "03 · Hücreler neden küçük? sekmesinde \"Bakteri, 1 µm\", sonra \"İnsan hücresi, 20 µm\", sonra \"1 cm'lik hücre\" düğmesine bas. Yüzey/hacim kartını ve aşağıdaki \"Kuram t½\" ile \"1 µm'lik bakteriye göre\" kartlarını oku. 20 µm'de \"Küpü her kenarda kaç parçaya böl\" kaydırıcısını 5 yap. Son olarak Izgara aralık sayısını 40'tan 10'a indir.",
-        observe:
-          "Çap 1 µm iken birim hacim başına yüzey 6 µm⁻¹ ve süre 16,5 µs. Çap 20 µm olduğunda yüzey oranı 0,3 µm⁻¹, süre yaklaşık 6,61 ms oluyor. Yani süre 400 katına çıktı. Küp örneğinde ise 125 parçaya bölünce toplam alan 2.400’den 12.000 µm²’ye çıkıyor. Hacim 8.000 µm³ kalıyor. Son olarak ızgara aralığı sayısını 40’tan 10’a indir. Hesabın kuramdan sapması yaklaşık %0,03’ten %0,54’e çıkıyor.",
-        explain:
-          "Yüzey/hacim 1/L ile düşer, difüzyon süresi a² ile büyür: boy 20 kat → süre 20² = 400 kat. Bölünme hacmi değiştirmeden yüzeyi n katına çıkarır; hücre bölünmesinin yüzey/hacim açısından anlamı budur. Izgara sapması fizikten değil hesap adımından gelir: aralıkları 4 kat sıklaştırmak hatayı yaklaşık 16 kat küçültür (ikinci derece yakınsama).",
+        "title": "Merkeze ulaşmak kaç kat uzun sürer?",
+        "id": "deney-boy-20-kat-sure-400-kat",
+        "predict": "Çapı yirmi katına çıkardığında merkeze ulaşma süresi yirmi katına mı çıkar?",
+        "do": "Üçüncü bölümde 1 µm ile 20 µm seçeneklerinde <strong>Kuram t½</strong> değerlerini karşılaştır. Ardından 20 µm kenarlı küpte bölme sayısını 5 yap.",
+        "observe": "Kürede 16,5 µs ile 6,61 ms değerlerini aynı birime çevir. Küpte alan 2.400’den 12.000 µm²’ye çıkarken hacim kaç µm³ kaldı?",
+        "explain": "Kürenin merkezinde süre yaklaşık 400 katına çıkar. Küpü her yönde beşe bölmek dış alanı beş katına çıkarır. Hacim 8.000 µm³ kalır. İki hesap farklı soruları yanıtlıyor."
       },
       {
-        title: "Alyuvar, tuzlu su ve saf su",
-        predict:
-          "%0,45'lik tuzlu suya konan bir alyuvar ne kadar şişer? Daha seyreltik bir ortamda (100 mOsm/L) ne olur? Bu sırada içerideki çözünen miktarı değişir mi?",
-        do: "04 · Zar ve taşıma sekmesinin Osmoz bölümünde \"%0,45 NaCl\" düğmesine, sonra \"Sonuca atla\" düğmesine bas. Ardından \"Çok seyreltik, 100\" ve \"Hipertonik, 600\" ile tekrarla. Her seferinde \"İçerideki çözünen miktarı\" kartına da bak.",
-        observe:
-          "%0,45 NaCl 154 mOsm/L'ye karşılık gelir: kuram 137,7 fL, ölçülen de 137,7 fL, fark −0,01 %; durum satırı simülasyonun 27,2 τ sürdüğünü yazar. 100 mOsm/L'de hücre 4,17 τ'da 150 fL'ye ulaşır ve kart \"patladı\" der; durum satırı eşiği 137,4 mOsm/L olarak verir. 600 mOsm/L'de hücre 62,1 fL'ye büzülür. Çözünen miktarı her durumda 15 660 mOsm·fL/L'dir.",
-        explain:
-          "İçerideki çözünen miktarı sabit kalırken su girer ya da çıkar; hacim, iç derişim dışarıya eşitlenene kadar değişir: V = 36 + 54·290/π<sub>dış</sub>. 154'te 36 + 101,7 = 137,7 fL. Simülasyon, hacim kuramdaki değere %0,01 yaklaşana kadar (en az 20 τ) ya da hücre patlayana kadar sürer; kalan küçük fark bu durdurma ölçütündendir. 600'de hücre 36 fL'nin altına inemez, çünkü o kısım osmotik olarak etkin değildir.",
+        "title": "Bir alyuvarın içindeki su",
+        "id": "deney-alyuvar-tuzlu-su-ve-saf-su",
+        "predict": "Dışarıda çözünmüş taneciklerin derişimi artarsa içerideki tanecik sayısı mı, su miktarı mı değişir?",
+        "do": "Dördüncü bölümdeki osmoz modelinde <strong>%0,45 NaCl</strong> seçeneğini işaretle. <strong>Sonuca atla</strong> düğmesine bas. Hipertonik ortam için tekrarla.",
+        "observe": "İlk durumda hacim 137,7 fL, ikinci durumda 62,1 fL olur. İki durumda da içerideki çözünen miktarını gösteren kartta ne yazıyor?",
+        "explain": "Modelde zardan geçen sudur. İçeride kalan çözünen miktarı değişmez. Hücre küçülürken aynı sayıda tanecik daha az suyla bir arada kalır."
       },
       {
-        title: "Darbe-takip: işaret bir dalga gibi ilerler",
-        predict:
-          "Takibin 20. dakikasında işaretli proteinlerin çoğu nerededir? 60. dakikada? Yalnız 200 protein izlersen sayım kurama ne kadar uyar?",
-        do: "05 · Protein trafiği ve köken sekmesinde Takip süresi kaydırıcısını 0, 20 ve 60 dk'ya getir; kartlardaki \"sayılan / kuram\" çiftlerini oku. Sonra 20 dk'da İzlenen protein sayısını 2000'den 200'e, sonra 20 000'e çevir.",
-        observe:
-          "0 dk'da işaretin tamamı ER'dedir. 20 dk'da (2000 protein, tohum 1) ER 9,3 / 9,1 %, Golgi 40,3 / 42,1 %, salgı keseciği 37,0 / 35,1 %, salgılanmış 13,5 / 13,7 %; en büyük fark 1,86 puan. 60 dk'da salgılanmış oranı kuramda 70,1 %'e çıkar. 20 dk'da 200 proteinle en büyük fark 5,10 puana büyür, 20 000 proteinle 0,39 puana iner.",
-        explain:
-          "Her protein ER → Golgi → kesecik → dışarı yolunu rastgele bekleme süreleriyle geçer; çok sayıda proteinin ortalaması, ardışık birinci derece adımların kesin çözümüne yaklaşır. Rastgele dalgalanma 1/√N ile küçülür: protein sayısı 10 kat artınca yaklaşık 3,2 kat azalır. Hız sabitleri ders değeridir; sıra ise Palade ve ekibinin pankreasta elektron mikroskobu otoradyografisiyle gördüğü sıradır: önce granüllü ER, sonra Golgi, sonra salgı granülleri.",
-      },
-    ],
+        "title": "İşaret hangi bölmeye geçti?",
+        "id": "deney-darbe-takip-isaret-bir-dalga-gibi-ilerler",
+        "predict": "Başlangıçta aynı yerde görünen salgı proteinleri yirmi dakika sonra yine bir arada mı olur?",
+        "do": "Beşinci bölümdeki takip süresini sırasıyla 0, 20 ve 60 dakikaya getir. Her seferinde işaretin en yoğun olduğu yeri bul.",
+        "observe": "Başlangıçta işaretin tamamı endoplazmik retikulumda. Varsayılan örnekte yirminci dakikada yaklaşık %40’ı Golgi aygıtında. Altmışıncı dakikada ne kadarı hücrenin dışına çıktı?",
+        "explain": "Salgı yolundaki geçiş süreleri moleküller arasında değişir. Bu yüzden aynı anda birkaç bölmede işaret görürsün. Modelde bir saatin sonunda beklenen salgılanmış pay yaklaşık %70’tir."
+      }
+    ]
   },
-  wow: [
+  "wow": [
     {
-      title: "270 kat büyüten mercekler",
-      body: "Leeuwenhoek'in mercekleri yaklaşık 270 kat büyütüyordu; bugün bir üniversite laboratuvarındaki ışık mikroskobu yaklaşık 400 kat büyütür. Leeuwenhoek bu merceklerle bakteri ve tek hücrelileri gördü; 9 Ekim 1676 tarihli mektubunda onların canlı olduğunu hareket etmelerine dayanarak savundu.",
+      "title": "Bir köşenin üç yüzü",
+      "body": "Köşedeki bir küçük küpün üç yüzü dışarıya açılır. Yüzey alanını hesaplarken üçünü de sayarsın. Dışarıya değen küçük küpleri sayarken aynı köşeye bir kez uğrarsın."
     },
     {
-      title: "Daha büyük bir aralık, aynı alan",
-      body: "İki prizmayı birbirinden bir santimetre ya da bir metre uzağa koy. Aradaki boşluğu büyüttün ama her prizmanın hâlâ altı yüzü var. Kullandığımız model yalnız parçaların dış yüzlerini ve kendi hacimlerini sayıyor. Aradaki havayı da hesaba katsaydın artık başka bir hacim ölçüyor olurdun.",
+      "title": "İçeride kaç küçük küp kaldı?",
+      "body": "İlk durumda her eksende sekiz sıranın ikisi dıştadır. İçeride 6 × 6 × 6 = 216 küçük küp kalır. Üç aralığı açtığında her eksende iki sıra daha dışarıyla buluşur. İçeride artık yalnız 4 × 4 × 4 = 64 küçük küp vardır."
     },
     {
-      title: "Zarın içinde saniyede 2 µm",
-      body: "Ortalama bir lipit molekülü zar düzleminde bir saniyede yaklaşık 2 µm yol alır; bu kabaca büyük bir bakterinin boyu kadardır. Buna karşılık bir yüzden öbür yüze geçmesi (flip-flop) seyrektir ve flipaz enzimleri bunu hızlandırır.",
-    },
+      "title": "Hücrenin içinde de yüzey var",
+      "body": "Mitokondrinin iç zarındaki kıvrımlara krista denir. Kıvrımlar, enerji dönüşümünde çalışan proteinlerin yerleşebileceği alanı genişletir. Hücre zarıyla mitokondri iç zarının temas ettiği ortamlar farklıdır."
+    }
   ],
-  worked: {
-    "prompt": "Kenar uzunluğu iki birim olan küpün tamamını tek seferde sekiz küpe ayırmak yerine yalnız iki yönde aralık açıyorsun. Kaç parça elde edersin? Dış alanı iki bağımsız yoldan hesapla. Birim hacim başına alanı bul.",
+  "worked": {
+    "prompt": "Kenar uzunluğu iki birim olan bir küpü ortadan ikiye ayır. Sonra ilk kesime dik bir kesimle her iki parçayı da birer kez daha ikiye böl. Hacim başına düşen alanı iki yoldan bulabilir misin?",
     "steps": [
       "Birinci kesim iki prizma verir. İkinci yönde her prizma ikiye ayrılır. Dört parçanın her biri 1 × 1 × 2 boyutlarında bir prizmadır.",
       "Bir prizmanın iki uç yüzü birer, dört yan yüzü ikişer birimkare. Toplam 2 + 8 = 10 eder. Dört prizmanın dış alanı 4 × 10 = 40 birimkare.",
       "Başlangıç alanı 24 birimkareydi. Her kesim dört birimkarelik iki yüz açtı. İki yönde 24 + 8 + 8 = 40 bulursun.",
-      "Her parçanın hacmi iki birimküp. Toplam hacme böldüğünde 40 / 8 = 5 elde edersin."
+      "Toplam hacim 4 × 2 = 8 birimküp. Alanı hacme böl. 40 / 8 = 5."
     ],
-    "result": "Dört prizmanın toplam alanı 40 birimkare. Her birim hacme beş birimkare düşüyor. Aralıkları ters sırada açarak sonucu sınayabilirsin."
+    "result": "Dört prizmanın toplam alanı 40 birimkare. Her birim hacme beş birimkare düşüyor. Aralıkları ters sırada açarak sonucu sınayabilirsin.",
+    "title": "Dört prizmanın yüzeyini iki yoldan say"
   },
-  misconceptions: [
+  "misconceptions": [
     {
-      myth: "Tuzlu suya konan alyuvardan tuz dışarı çıkar, hücre bu yüzden büzülür.",
-      truth:
-        "Osmozda hareket eden sudur. Zar içerideki çözünenleri geçirmez; su, derişimin yüksek olduğu dışarıya çıkar. Sayfada hangi ortamı seçersen seç, içerideki çözünen miktarı 15 660 mOsm·fL/L'de sabit kalır; değişen yalnız hacimdir.",
+      "myth": "Parçaları uzaklaştırdıkça yüzeyleri büyür.",
+      "truth": "İki yüz dışarıya açıldığı anda alan hesabına girer. Aralığı daha da genişletmek bu yüzlerin boyutunu değiştirmez."
     },
     {
-      myth: "Daha çok büyüten mikroskop her şeyi gösterir; ribozom görülmüyorsa büyütme yetersizdir.",
-      truth:
-        "Büyütme ayrıntı eklemez; ayrıntıyı ayırma gücü belirler. Işık mikroskobunda yaklaşık 1000 katın ötesi \"boş büyütme\"dir. Abbe sınırı d = λ/(2·NA), görünür ışıkla yaklaşık 120–200 nm arasında kalır; 20–30 nm'lik ribozom için daha kısa dalga boylu bir araç, elektron mikroskobu gerekir.",
+      "myth": "Büyük hücrenin mutlaka daha az zarı vardır.",
+      "truth": "Aynı şekli koruyarak büyütürsen toplam yüzey artar. Hacim daha hızlı arttığı için birim hacim başına düşen yüzey azalır."
     },
     {
-      myth: "Hücrenin boyu iki katına çıkarsa molekülün merkeze ulaşması da iki kat uzun sürer.",
-      truth:
-        "Difüzyon rastgele bir yürüyüştür; süre uzaklığın karesiyle büyür. Yarıçap iki katına çıkınca süre dört katına çıkar. Sayfada 1 µm'den 20 µm'ye geçince süre 400 katına çıkar.",
-    },
-    {
-      myth: "Bitkinin kloroplastı var; enerjisini fotosentezden aldığı için mitokondriye ihtiyacı yoktur.",
-      truth:
-        "Fotosentez şeker üretir; şekeri ATP'ye çeviren hücresel solunumdur ve mitokondride olur. Kökler, tohumlar ve karanlıktaki yapraklar sürekli solunum yapar. Bitki hücrelerinde hem kloroplast hem mitokondri bulunur.",
-    },
+      "myth": "Difüzyon dengede durur.",
+      "truth": "Dengede moleküller her iki yönde hareket etmeyi sürdürür. Uzun bir aralıkta iki yöndeki geçişlerin ortalamaları birbirini dengeler."
+    }
   ],
-  glossary: [
-    { term: "Organel", definition: "Hücre içinde belirli bir işi gören, çoğu zarla çevrili yapı; çekirdek, mitokondri, Golgi aygıtı gibi." },
-    { term: "Prokaryot", definition: "DNA'sı zarla çevrili bir çekirdekte değil nükleoit bölgesinde bulunan, zarlı organeli olmayan hücre; bakteri ve arkeler." },
-    { term: "Ayırma gücü", definition: "Bir mikroskobun iki yakın noktayı hâlâ ayrı gösterebildiği en küçük uzaklık; ışık mikroskobunda yaklaşık 200 nm." },
-    { term: "Seçici geçirgenlik", definition: "Zarın bazı maddeleri geçirip bazılarını geçirmemesi ya da yalnız taşıyıcı proteinlerle geçirmesi." },
-    { term: "Kolaylaştırılmış difüzyon", definition: "Bir maddenin taşıyıcı ya da kanal proteiniyle, enerji harcamadan, derişim farkı yönünde zardan geçmesi; taşıyıcılı olanı doyum gösterir." },
-    { term: "Aktif taşıma", definition: "Bir maddenin ATP gibi bir enerji kaynağı harcanarak derişim farkına karşı taşınması; Na⁺/K⁺ pompası bunun örneğidir." },
-    { term: "Osmoz", definition: "Suyun seçici geçirgen bir zardan, çözünen derişiminin düşük olduğu taraftan yüksek olduğu tarafa net geçişi." },
-    { term: "Endosimbiyoz", definition: "Mitokondri ve kloroplastın, bir konak hücrenin içine alınıp onunla bütünleşmiş eski bakterilerden geldiğini söyleyen açıklama." },
+  "glossary": [
+    {
+      "term": "Organel",
+      "definition": "Hücre içinde belirli bir işi gören, çoğu zarla çevrili yapı; çekirdek, mitokondri, Golgi aygıtı gibi."
+    },
+    {
+      "term": "Prokaryot",
+      "definition": "DNA'sı zarla çevrili bir çekirdekte değil nükleoit bölgesinde bulunan, zarlı organeli olmayan hücre; bakteri ve arkeler."
+    },
+    {
+      "term": "Ayırma gücü",
+      "definition": "Bir mikroskobun iki yakın noktayı hâlâ ayrı gösterebildiği en küçük uzaklık; ışık mikroskobunda yaklaşık 200 nm."
+    },
+    {
+      "term": "Seçici geçirgenlik",
+      "definition": "Zarın bazı maddeleri geçirip bazılarını geçirmemesi ya da yalnız taşıyıcı proteinlerle geçirmesi."
+    },
+    {
+      "term": "Kolaylaştırılmış difüzyon",
+      "definition": "Bir maddenin taşıyıcı ya da kanal proteiniyle, enerji harcamadan, derişim farkı yönünde zardan geçmesi; taşıyıcılı olanı doyum gösterir."
+    },
+    {
+      "term": "Aktif taşıma",
+      "definition": "Bir maddenin ATP gibi bir enerji kaynağı harcanarak derişim farkına karşı taşınması; Na⁺/K⁺ pompası bunun örneğidir."
+    },
+    {
+      "term": "Osmoz",
+      "definition": "Suyun seçici geçirgen bir zardan, çözünen derişiminin düşük olduğu taraftan yüksek olduğu tarafa net geçişi."
+    },
+    {
+      "term": "Endosimbiyoz",
+      "definition": "Mitokondri ve kloroplastın, bir konak hücrenin içine alınıp onunla bütünleşmiş eski bakterilerden geldiğini söyleyen açıklama."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "Bu sayfadaki her konu üniversitede kendi dersine dönüşür. Genel Biyoloji ve Hücre Biyolojisi derslerinde zar taşıması, protein sıralaması (sinyal dizisi, ER'e hedefleme, mannoz-6-fosfat etiketi) ve hücre döngüsü ayrıntılı işlenir. Kolaylaştırılmış difüzyonun doyum eğrisi Biyokimya dersinde enzim kinetiği olarak yeniden karşına çıkar: aynı denklem, farklı bir nesne. Na⁺/K⁺ pompasının kurduğu derişim farkları Fizyoloji ve Nörobilimde dinlenim zar potansiyeline ve sinir sinyaline dönüşür.",
-      "Sayıların arkasındaki matematik de bekler. Difüzyon süresinin a²/D ile ölçeklenmesi, Diferansiyel Denklemler ve Fizikokimya derslerindeki difüzyon denkleminden gelir; sayfadaki 0,1388 çarpanı bu denklemin küre için seri çözümünden çıkar. Osmoz Genel Kimyada koligatif özelliklerle, Abbe sınırı Fizik II ve Optikte kırınımla bağlanır. Tıp öğrencisi için bu konular Histoloji, Fizyoloji ve Farmakolojinin ortak zeminidir.",
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Hücrenin farklı noktalarındaki derişimleri bilirsen difüzyonun hangi yönde ilerleyeceğini tahmin edebilirsin. Fick yasalarıyla bu farkı akıya bağlarsın. Küre büyüdüğünde neden daha çok beklediğini anlamak için aynı fikri merkezden yüzeye kadar her ince tabakaya uygularsın.",
+      "Mikroskop görüntüsünden yüzey hesabına geçerken iki belirsizliği ayır. Ayrıntıların hangileri optik sınırın altında kalmış olabilir? Seçebildiğin düz bir kesitten tüm hücrenin yüzeyini tahmin etmek için biçimi hakkında hangi varsayımı yapman gerekir?"
     ],
-    topics: [
+    "topics": [
       "Hücre biyolojisi: endomembran sistemi ve protein hedeflemesi",
       "Biyokimya: Michaelis–Menten kinetiği",
       "Fizyoloji: zar potansiyeli ve iyon pompaları",
       "Difüzyon denklemi ve Fick yasaları",
       "Koligatif özellikler ve osmotik basınç",
-      "Mikroskopi: kırınım sınırı, elektron ve floresan mikroskobu",
-    ],
+      "Mikroskopi: kırınım sınırı, elektron ve floresan mikroskobu"
+    ]
   },
-  quiz: [
+  "quiz": [
     {
-      question:
-        "Küresel bir hücrenin yarıçapı 3 katına çıkıyor; ortam ve difüzlenen madde aynı. Dış yüzeyden giren oksijenin merkezde yarı derişime ulaşma süresi kaç katına çıkar?",
-      options: ["3 katına", "6 katına", "9 katına", "27 katına"],
-      answer: 2,
-      explanation:
-        "t½ = 0,1388·a²/D: süre yarıçapın karesiyle orantılıdır, yani 3² = 9 kat. 27 kat hacmin büyümesidir; 3 kat ise difüzyonu sabit hızlı bir yolculuk sanmanın sonucudur. Sayfada boy 20 kat artınca süre 400 kat artar.",
-    },
-    {
-      question:
-        "Bir ışık mikroskobunda yeşil ışık (550 nm) ve NA 1,40 ile d ≈ 196 nm. Mor ışığa (400 nm) geçersen 100 nm'lik bir grip virüsünü ayrı bir yapı olarak görebilir misin?",
-      options: [
-        "Evet; mor ışıkla d yaklaşık 100 nm'ye iner",
-        "Hayır; d yaklaşık 143 nm olur ve virüs hâlâ sınırın altında kalır",
-        "Evet; büyütme arttığı için her yapı görünür",
-        "Hayır; çünkü mor ışık d'yi büyütür",
+      "question": "Küpün her kenarı üç katına çıkarılırsa alanın hacme oranı nasıl değişir?",
+      "options": [
+        "Üç katına çıkar.",
+        "Üçte birine iner.",
+        "Aynı kalır."
       ],
-      answer: 1,
-      explanation:
-        "d = λ/(2·NA) = 400/(2·1,40) ≈ 142,9 nm. Bu, 100 nm'den büyüktür; virüs sayfada yine \"yalnız elektron mikroskobu\" sınıfında kalır. Dalga boyu küçüldükçe d küçülür, ama görünür ışıkla ve NA yaklaşık 1,4–1,6 ile çok daha aşağı inilemez.",
+      "answer": 1,
+      "explanation": "Alan 9, hacim 27 katına çıkar. Orandaki değişim 9 / 27 = 1 / 3 olur."
     },
     {
-      question:
-        "Plazmada 90 fL olan alyuvar (36 fL'si osmotik olarak etkin değil) 600 mOsm/L'lik bir çözeltiye konuyor. Denge hacmi ve içerideki çözünen miktarı için hangisi doğru?",
-      options: [
-        "Hacim 43,5 fL'ye iner; çözünen dışarı çıktığı için miktarı yarıya düşer",
-        "Hacim yaklaşık 62,1 fL olur; çözünen miktarı değişmez",
-        "Hacim 90 fL'de kalır; yalnız iç derişim artar",
-        "Hacim yaklaşık 62,1 fL olur; çözünen miktarı iki katına çıkar",
+      "question": "Sekiz katın yalnız dördüncü ve beşinci katları arasını açtın. Dördüncü kattaki 64 küçük küpten kaçı dışarıya değiyor?",
+      "options": [
+        "Dördü",
+        "Yirmi sekizi",
+        "Altmış dördü"
       ],
-      answer: 1,
-      explanation:
-        "Yalnız osmotik olarak etkin kısım değişir: V = 36 + 54·290/600 = 36 + 26,1 = 62,1 fL. Zar çözüneni geçirmediği için miktarı sabittir (15 660 mOsm·fL/L); dışarı çıkan sudur. 43,5 fL bütün hacmi orantılamanın sonucudur: 90·290/600. Bu, 36 fL'lik etkin olmayan kısmı unutmaktır.",
+      "answer": 2,
+      "explanation": "Kenarın içindeki küçük küplerin de üst yüzü açıldı. Bu katta dışarıya değmeyen küçük küp kalmadı."
     },
+    {
+      "question": "Zar suyu geçiriyor, çözünmüş tanecikleri geçirmiyor. Basınçlar eşit ve dışarısı daha seyreltik. İlk net hareket ne yönde olur?",
+      "options": [
+        "Su içeri girer.",
+        "Tanecikler dışarı çıkar.",
+        "Su dışarı çıkar."
+      ],
+      "answer": 0,
+      "explanation": "Bu koşullarda net su geçişi daha yüksek tanecik derişiminin bulunduğu iç ortama doğrudur. İçerideki tanecik sayısı sabit kalırken hacim artar."
+    }
   ],
-  next: [
+  "next": [
     {
-      href: "enzim-kinetigi.html",
-      title: "Enzim Kinetiği Laboratuvarı",
-      why: "Temel Biyoloji dizisinin sonraki adımı. Taşıyıcılı geçişteki doyum eğrisinin asıl yurdu: Michaelis–Menten denklemi tam mekanizmayla sınanır, inhibitörler ile sıcaklık ve pH etkisi ölçülür.",
+      "href": "enzim-kinetigi.html",
+      "title": "Enzim Kinetiği Laboratuvarı",
+      "why": "Taşıyıcıların doyum eğrisine bir de enzimlerin gözünden bak. Sıcaklığı değiştirince eğri nasıl değişiyor?"
     },
     {
-      href: "fotosentez-solunum.html",
-      title: "Fotosentez ve Solunum Laboratuvarı: Enerji, Işık, Proton",
-      why: "Bu sayfada adını andığın kloroplast ve mitokondrinin içine girer: bir glikozun ATP muhasebesi, ışık eğrisi ve zarın iki yanındaki proton farkı.",
+      "href": "fotosentez-solunum.html",
+      "title": "Fotosentez ve Solunum Laboratuvarı: Enerji, Işık, Proton",
+      "why": "Kloroplast ve mitokondri zarlarının iki yanında biriken protonları takip et. Bu farkın ATP üretimine nasıl katkıda bulunduğunu gör."
     },
     {
-      href: "mitoz-mayoz.html",
-      title: "Mitoz ve Mayoz Laboratuvarı",
-      why: "Virchow'un \"her hücre bir hücreden\" önermesinin mekanizması: hücreyi mitozla ve mayozla bölüp her evrede DNA miktarını ve kromozom sayısını sayarsın.",
+      "href": "mitoz-mayoz.html",
+      "title": "Mitoz ve Mayoz Laboratuvarı",
+      "why": "Bir hücre bölünürken DNA miktarının ve kromozom sayısının her evrede nasıl değiştiğini izle."
     },
     {
-      href: "sinir-hucresi-ve-aksiyon-potansiyeli.html",
-      title: "Sinir Hücresi ve Aksiyon Potansiyeli: Nernst, Hodgkin–Huxley, Eşik ve İletim",
-      why: "Na⁺/K⁺ pompasının kurduğu derişim farklarının nasıl bir elektrik sinyaline dönüştüğünü Nernst denklemi ve Hodgkin–Huxley modeliyle gösterir.",
-    },
+      "href": "sinir-hucresi-ve-aksiyon-potansiyeli.html",
+      "title": "Sinir Hücresi ve Aksiyon Potansiyeli: Nernst, Hodgkin–Huxley, Eşik ve İletim",
+      "why": "Na⁺/K⁺ pompasının kurduğu derişim farklarının nasıl bir elektrik sinyaline dönüştüğünü Nernst denklemi ve Hodgkin–Huxley modeliyle gösterir."
+    }
   ],
-  sources: [
+  "sources": [
     {
       "title": "OpenStax · Biology 2e, 4.2, Hücre boyutunun sınırları",
       "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
       "note": "Küplerle yüzey alanı ve hacim hesabı, hücrenin boyutu ve dış ortamla alışverişi."
     },
     {
-      title: "OpenStax · Biology 2e, 4.1 Studying Cells",
-      url: "https://openstax.org/books/biology-2e/pages/4-1-studying-cells",
-      note: "Işık mikroskobunun yaklaşık 200 nm, elektron mikroskobunun 50 pm ayırma gücü; Hooke ve Micrographia; Schleiden ve Schwann; alyuvarın yaklaşık 8 µm çapı.",
+      "title": "OpenStax · Biology 2e, 4.1 Studying Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells",
+      "note": "Hücre kuramı, mikroskopta büyütme ve ayırma gücü arasındaki fark."
     },
     {
-      title: "Wikipedia · Cell theory",
-      url: "https://en.wikipedia.org/wiki/Cell_theory",
-      note: "Kuramın üç önermesi; Leeuwenhoek'in 270 kat büyütmesi ve 9 Ekim 1676 mektubu; Schwann 1839, Remak 1852, Virchow 1855 ve intihal iddiası.",
+      "title": "OpenStax · Biology 2e, 4.3 Eukaryotic Cells",
+      "url": "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
+      "note": "Mikrovilluslarla genişleyen hücre yüzeyi, mitokondri iç zarındaki kıvrımlar ve zarla çevrili bölmeler."
     },
     {
-      title: "Wikipedia · Fluid mosaic model",
-      url: "https://en.wikipedia.org/wiki/Fluid_mosaic_model",
-      note: "Singer ve Nicolson 1972; Gorter ve Grendel 1925; Frye ve Edidin 1970; lipitin saniyede yaklaşık 2 µm yanal hareketi ve seyrek flip-flop.",
+      "title": "OpenStax · Biology 2e, 5.2 Passive Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport",
+      "note": "Zardan difüzyon, taşıyıcılarla geçiş ve farklı derişimlerde hücrenin su alışverişi."
     },
     {
-      title: "Wikipedia · Symbiogenesis",
-      url: "https://en.wikipedia.org/wiki/Symbiogenesis",
-      note: "Mereschkowski 1905, Margulis 1967; halkasal DNA, 70S ribozom ve ikiye bölünme kanıtları; genlerin çekirdeğe göçü; kamçı önerisinin kabul görmemesi.",
-    },
+      "title": "OpenStax · Biology 2e, 5.3 Active Transport",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport",
+      "note": "Elektrokimyasal eğilim ve sodyum-potasyum pompasının çevrimi."
+    }
   ],
-  revision: "Aralık 2026",
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir hücre iki kat genişleyince zarı da ona yetişir mi?",
+    "intro": "Bir patatesi haşlamadan önce küçük küplere ayırıyorsun. Tencereye giren patates miktarı aynı. Suya değen yüzeyi düşün. Hangi yüzler az önce patatesin içindeydi?",
+    "lens": "Önce tek bir aralığın iki yanına bak. Yeni yüzler ne zaman ortaya çıkıyor? Parçalar uzaklaşırken alan sayacını izle.",
+    "practice": "Dışarıya açılan yüzleri bul",
+    "takeaway": "Önce hacmin değişip değişmediğini kontrol et. Sonra dışarıya açılan yüzleri sayıp alanı hacme böl. Bir hücrenin ne kadar madde alabileceğini tartışırken zarın hangi maddeleri geçirdiğini ve maddenin içeride ne kadar yol alacağını da hesaba kat."
+  }
 };
