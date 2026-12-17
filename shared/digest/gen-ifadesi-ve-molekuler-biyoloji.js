@@ -1,200 +1,298 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gen-ifadesi-ve-molekuler-biyoloji"] = {
-  slug: "gen-ifadesi-ve-molekuler-biyoloji",
-  predict: "Son ileti kaybolduktan sonra sarı işaretlerin sayısında nasıl bir değişim beklersin?",
-  transfer: {
-    prompt: "Bir hücre modelinde belirli bir proteinin molekül sayısı saatlerce değişmiyor. Başlangıçtaki moleküllerin hâlâ orada olduğunu söyleyebilir misin?",
-    answer: "Üretim ve yıkım dengedeyse toplam sayı sabit kalırken tek tek moleküller değişebilir. Bunu aynı su düzeyini koruyan, musluğu ve gideri açık bir lavaboya benzetebilirsin. Su düzeyindeki değişim, giren ve çıkan su miktarları arasındaki farkı yansıtır."
+  "slug": "gen-ifadesi-ve-molekuler-biyoloji",
+  "predict": "Seçtiğin koşulda son RNA iletisi kaybolduktan sonra sarı proteinlerin sayısı nasıl değişir? Son karede kaç tanesini görmeyi bekliyorsun?",
+  "transfer": {
+    "prompt": "Bir öğrenci öğlen dört hücrede 2, 4, 8 ve 10 protein görüyor. Bir diğeri tek hücrede dört farklı saatte aynı sayıları görüyor. İki öğrenci de ortalamayı 6 buluyor. Hangisi hücreler arasındaki farkı, hangisi bir hücrenin zaman içindeki değişimini anlatabilir?",
+    "answer": "İlk öğrenci aynı anda dört hücre arasındaki farkı anlatabilir. Öğlen 2 molekül saydığı hücrenin sonra ne yaptığını bilmiyor. İkincisi aynı hücrede dört gözlem boyunca sayının yükseldiğini gördü. Başka hücrelerin de böyle davrandığını söyleyemez. İki ortalamayı ayıran, hangi gözlemlerin bir araya getirildiğidir."
   },
-  title: "Gen İfadesi: DNA'dan Proteine, Anahtardan Saate",
-  field: "Biyoloji",
-  level: "Lise–Lisans",
-  minutes: 40,
-  tagline:
-    "Bir geni mRNA'ya yaz, kodon kodon proteine çevir; sonra aynı genin hücrede kaç protein yaptığını say, bir hücrenin geçmişini nasıl hatırladığını ve üç genin nasıl saat kurduğunu ölç.",
-  hook:
-    "Aynı anda iki hücreye baktığını düşün. İkisinde de artık bir RNA iletisi göremiyorsun. Bu, daha önce üretilen proteinlerin de kaybolduğu anlamına gelir mi? Son ileti silindikten sonra sarı işaretlerin başına gelenleri izle.",
-  bigIdea:
-    "Gen ifadesi bir <strong>üretim–yıkım dengesidir</strong>: DNA'dan mRNA, mRNA'dan protein yapılır, ikisi de yıkılır; düzeyleri hızların oranı belirler ve genler birbirini baskılayıp desteklediğinde bu basit denge bir hafızaya, bir anahtara ya da bir saate dönüşür.",
-  story: [
-    "Francis Crick 1957'de bir kural ortaya attı ve ertesi yıl yayımladı: dizi bilgisi nükleik asitten proteine akar, proteinden geri dönmez. Adını <strong>merkezî dogma</strong> koydu. 1970'te <em>Nature</em>'da kuralı yeniden yazarken neyi kastettiğini netleştirdi: bilginin kalıntı kalıntı, dizi olarak proteinden nükleik aside ya da başka bir proteine aktarılamayacağını. RNA'dan DNA'ya yazılan ters transkripsiyon, örneğin HIV gibi retrovirüslerde, bu kuralı bozmaz; okun yönü proteinde biter.",
-    "Peki dört harfli bir alfabe yirmi amino asidi nasıl yazar? 1961'de Crick, Sydney Brenner ve ekibi, T4 adlı bir bakteri virüsünün tek bir geninde proflavin denen bir mutajenle nükleotit ekleyip çıkararak kodun üçerli okunduğunu gösterdi: bir ya da iki ekleme okuma çerçevesini kaydırıp proteini bozuyor, üç ekleme ise çerçeveyi yeniden yerine oturtuyor ve gen çoğunlukla işini görüyordu. Aynı yıl Marshall Nirenberg ve Heinrich Matthaei hücresiz bir sisteme yalnız urasilden oluşan bir RNA verdiler; çıkan zincir yalnız fenilalanindi. Kodun ilk sözcüğü okunmuştu: <strong>UUU</strong>. Sonraki yıllarda 64 üçlünün hepsi çözüldü; Nirenberg, Har Gobind Khorana ve Robert Holley 1968 Nobel ödülünü paylaştı.",
-    "Kodu bilmek, genin ne zaman okunduğunu bilmek değildir. Jacques Monod savaş yıllarında bakterilerin iki şekerden önce birini, sonra ötekini tükettiğini gözlemişti. Ortağı François Jacob'un yolu daha çetindi: tıp eğitiminin ortasında, 1940'ta işgal altındaki Fransa'dan İngiltere'ye geçmiş, Fransız 2. Zırhlı Tümeni'nin sağlık bölüğünde savaşmış ve 1944'te bir Alman hava saldırısında ağır yaralanmıştı. Savaştan sonra ikisi Paris'teki Pasteur Enstitüsü'nde <em>E. coli</em>'nin laktoz genlerini birlikte incelediler. İkilinin 1961'de <em>Journal of Molecular Biology</em>'de yayımladığı makale bir genler kümesinin bir baskılayıcı tarafından nasıl açılıp kapatıldığını anlattı: <strong>operon</strong>. Jacob, Monod ve André Lwoff 1965 Nobel ödülünü enzim ve virüs sentezinin genetik denetimi üzerine buluşlarıyla aldı.",
-    "Kırk yıl sonra soru tersine döndü: devreyi anlıyorsak kurabilir miyiz? Ocak 2000'de <em>Nature</em>'ın aynı sayısında arka arkaya iki makale çıktı. Timothy Gardner, Charles Cantor ve James Collins birbirini baskılayan iki genle <em>E. coli</em>'de iki kararlı bir <strong>genetik anahtar</strong> kurdu; Michael Elowitz ve Stanislas Leibler üç baskılayıcıyı bir halkaya bağlayıp kendi kendine salınan bir <strong>repressilatör</strong> yaptı. Hücrelerin salınımları bir süre sonra birbirinden faz kaydırıyordu; 2016'da başka bir ekip proteinlerin yıkım etiketlerini kaldırıp raportör geni devrenin plazmitine taşıyınca periyot uzadı ve salınımlar daha düzenli hâle geldi. Gürültünün kendisi de araştırma konusu oldu: 2002'de Michael Elowitz, Arnold Levine, Eric Siggia ve Peter Swain'in <em>Science</em>'ta \"Stochastic gene expression in a single cell\" başlığıyla yayımladığı çalışma, aynı biçimde düzenlenen iki raportör genle tek hücredeki rastlantısallığı ölçmenin yolunu açtı. Sayfanın tek hücre benzetimi ise Daniel Gillespie'nin 1976–1977'de geliştirdiği algoritmadır.",
+  "title": "Gen İfadesi ve Moleküler Biyoloji",
+  "field": "Biyoloji",
+  "level": "Lise–Lisans",
+  "minutes": 40,
+  "tagline": "Bir hücredeki son RNA iletisi kayboldu. Proteinler hâlâ orada mı? Dört karede molekülleri tek tek tanı ve değişmeyen bir sayının ardındaki hareketi keşfet.",
+  "hook": "Bir fotoğrafa baktığında daldaki serçeleri sayabilirsin. İlk fotoğraftan beri kaç farklı kuşun bu dala konduğunu öğrenmek içinse kuşları birbirinden ayırt etmen ve başka anlara da bakman gerekir.",
+  "bigIdea": "Gen ifadesi, bir gendeki bilginin işlev gören bir ürüne dönüşmesidir. Protein kodlayan bir gen için RNA iletisinin ve proteinin ayrı ömürleri vardır. O anda görülen protein sayısı hem yapımın hem kaybın izini taşır.",
+  "story": [
+    "Daldaki altı serçeden birinin kanadında beyaz bir benek olduğunu fark ettin. İkinci fotoğrafta benekli kuş yok. Toplam yine altı. İlk sayım doğru olsa da artık o sayının tek başına söylemediği bir şeyi biliyorsun. Arada dalın kalabalığı değişmiş olabilir, kuşlardan en az biri ise kesinlikle değişmiş.",
+    "Hücrede de ilk sayımdaki moleküllerle daha sonra görünenleri ayırabildiğini düşün. Akşam altı molekülün dördü sabahki gruptansa sabah gördüklerinden ikisi artık burada yok. İki yeni molekül görmen de arada yalnızca ikisinin yapıldığını kanıtlamaz. İki sayım arasında ortaya çıkıp kaybolanları kaçırmış olabilirsin.",
+    "Şimdi bir adım geri çekil. Aynı türden bin hücrenin birer fotoğrafı var. Bu kez hücreler arasındaki farkları karşılaştırabilirsin. Ama en az protein gördüğün hücrenin bir saat sonra en çok protein taşıyan hücreye dönüşüp dönüşmediğini bu fotoğraflar anlatmaz. Bunun için aynı hücreye daha sonra yeniden bakmak gerekir."
   ],
-  core: [
+  "core": [
     {
-      heading: "İki iplik, bir mRNA, üçlü bir kod",
-      body:
-        "DNA'nın iki ipliği antiparaleldir. RNA polimeraz <strong>kalıp ipliği</strong> 3′→5′ yönünde okur ve mRNA'yı 5′→3′ yönünde uzatır; bu yüzden mRNA, öteki ipliğin, yani <strong>kodlayan ipliğin</strong> dizisinin T yerine U yazılmış hâlidir. Ribozom mRNA'yı 5′ ucundan başlayarak üçer üçer okur. 64 kodonun 61'i bir amino asit, 3'ü (UAA, UAG, UGA) dur demektir; AUG hem metiyonin hem başlangıç kodonudur ve okuma çerçevesini belirler. Dur kodonu zincire amino asit eklemez. Sayfadaki örnek gende çeviri mRNA'nın 13. nükleotidindeki AUG'dan başlar, 52. nükleotitteki UAA'da biter: 13 amino asit, MASKGEELFTGWH.",
-      formula: "5′-ATG GCA…-3′ (kodlayan) → 5′-AUG GCA…-3′ (mRNA) → Met–Ala–…",
-      formulaNote: "Kalıp iplik aynı bölgede 3′-TAC CGT…-5′ diye okunur; mRNA ona tamamlayıcı, kodlayana özdeştir.",
+      "heading": "Genin ürünü ne?",
+      "body": "Bir gen, hücrenin işlevsel bir ürün oluştururken bilgisinden yararlandığı DNA bölgesidir. Protein kodlayan bir genin bilgisi önce RNA’ya aktarılır. Olgun haberci RNA’ya kısaca <strong>mRNA</strong> denir. Ribozom mRNA’daki bilgiyi okur. Amino asitleri bu bilgiye göre sıraya dizer.",
+      "more": "İki ayrı dilde bilgi",
+      "further": [
+        "DNA’daki bilgiye göre bir RNA zinciri oluşmasına <strong>transkripsiyon</strong> denir. Ribozomda nükleotit dizisinin amino asit dizisine aktarılmasıysa <strong>çeviri</strong> adını alır. mRNA üzerindeki üçlü birime kodon denir. Standart genetik kodda 64 farklı kodondan 61’i amino asitleri, üçü bitişi belirtir.",
+        "Her genin son ürünü protein olmaz. Örneğin ribozomun yapısına katılan ribozomal RNA, RNA olarak iş görür. Ayrıca bir DNA parçasında kesintisiz okunabilecek bir bölge bulmak, hücrenin o bilgiyi gerçekten kullandığını tek başına göstermez."
+      ],
+      "advancedFormula": false
     },
     {
-      heading: "Rastgele dizide gen gibi görünen çerçeveler",
-      body:
-        "<strong>Açık okuma çerçevesi</strong> (ORF), AUG ile başlayıp aynı çerçevede bir dur kodonuyla biten bölgedir. Dört bazın eşit olasılıklı ve bağımsız olduğu rastgele bir dizide bir konumda AUG çıkma olasılığı 1/64'tür; sonraki her kodonun dur olmama olasılığı 61/64. AUG'u 0'dan sayılan i. konumda başlayan ve tam j kodon (AUG dahil, dur hariç) süren bir ORF'nin olasılığı (1/64)(61/64)<sup>j−1</sup>(3/64)'tür. Dur kodonunun dizi içinde kalması için j en çok J<sub>i</sub> = ⌊(L − i)/3⌋ − 1 olabilir; j = k'dan J<sub>i</sub>'ye geometrik seri toplanır ve 3/64, 1 − 61/64 paydasını sadeleştirince aşağıdaki kapalı biçim kalır. Beklenen değerlerin toplanabilirliği sayesinde iç içe ORF'ler sorun çıkarmaz. Uzun dizide bu L/64·(61/64)<sup>k−1</sup>'e yaklaşır. Sayfada L = 1000 nt, k = 30 kodon için tam değer 3.29, yaklaşım 3.88 (+18 %), 200 rastgele dizide ölçülen 2.99 ± 0.14. Dur kodonları ortalama 64/3 ≈ 21.3 kodonda bir geldiği için kısa bir ORF hiçbir şey kanıtlamaz; ancak uzun bir ORF rastlantıdan çok seçilime işaret eder.",
-      formula: "E = Σ<sub>i</sub> (1/64)[(61/64)<sup>k−1</sup> − (61/64)<sup>J<sub>i</sub></sup>]",
-      formulaNote: "Üç ileri çerçeve sayılır; iç içe AUG'lar ayrı başlangıçtır. Ters ipliğin çerçeveleri ve gerçek dizilerin baz eğilimleri modelde yok.",
+      "heading": "İleti gider, ürün kalabilir",
+      "body": "mRNA, ribozomdan geçtiğinde tüketilmez. Bir ileti birden çok kez okunabilir. Oluşan proteinin hücrede ne kadar kalacağı ise ayrı bir konudur. Animasyonda sarı izler görünürken RNA sayacının sıfıra düşebilmesinin nedeni bu iki sürecin farklı zamanlarda tamamlanabilmesidir.",
+      "more": "Bir resimde görünmeyen olaylar",
+      "further": [
+        "Bir proteinin varlığı, ilgili bilginin daha önce kullanılmış olabileceğini gösterir. O anda hâlâ yeni mRNA oluştuğu sonucuna tek başına varamazsın. Benzer biçimde o anda mRNA görmek, oluşmuş ve işlev kazanan protein miktarını doğrudan vermez.",
+        "Şekilde iletiler ve proteinler görünür oldukları süre boyunca birer iz bırakıyor. Bu bir sayım modeli. RNA’nın işlenmesi, proteinin katlanması ve hücre içindeki dağılımı ayrı olaylardır. Bu ayrıntılar çizimde gösterilmiyor."
+      ],
+      "advancedFormula": false
     },
     {
-      heading: "Üretim ve yıkım: düzeyi hızların oranı belirler",
-      body:
-        "En sade modelde mRNA sabit k<sub>m</sub> hızıyla yapılır ve her molekül γ<sub>m</sub> olasılık hızıyla yıkılır; her mRNA da k<sub>p</sub> hızıyla protein yapar, protein γ<sub>p</sub> hızıyla kaybolur (bakteride bunun büyük kısmı bölünmeyle seyrelmedir). Türevleri sıfıra eşitleyince denge düzeyleri çıkar. mRNA tek basamaklı bir süreçtir: yarı yola ln 2/γ<sub>m</sub>'de varır. Protein ise mRNA'nın yükselmesini beklediği için önce yavaş başlar; kapalı biçimden γ<sub>m</sub> ≫ γ<sub>p</sub> iken yarı yükselme süresi t<sub>½</sub> ≈ [ln 2 + ln(γ<sub>m</sub>/(γ<sub>m</sub> − γ<sub>p</sub>))]/γ<sub>p</sub> olur: protein kendi ln 2/γ<sub>p</sub> süresine ek olarak yaklaşık 1/γ<sub>m</sub> kadar gecikir. Kararlı bir protein bu yüzden yavaş yanıt verir.",
-      formula: "dm/dt = k<sub>m</sub> − γ<sub>m</sub>m,  dp/dt = k<sub>p</sub>m − γ<sub>p</sub>p  ⇒  m* = k<sub>m</sub>/γ<sub>m</sub>,  p* = k<sub>m</sub>k<sub>p</sub>/(γ<sub>m</sub>γ<sub>p</sub>)",
-      formulaNote: "Sayfadaki bütün hızlar öğretim değeridir; belirli bir organizmanın ölçülmüş değerleri değildir.",
+      "heading": "Kaç tane var, kaç tane değişti?",
+      "body": "İlk karede altı molekül saydın. İki yeni molekül oluştu ve eskilerden ikisi parçalandı. Şimdi yine altı tane var. Sayım iki olayın farkını gösteriyor. İlk kareden kaç molekülün kaldığını öğrenmek için toplamın yanında moleküllerin kimliğini de izlemen gerekir.",
+      "more": "Değişmeyen bir sayının iki yorumu",
+      "further": [
+        "Hiçbir olay gerçekleşmemiş olabilir. Aynı sürede yapım ile kayıp birbirini de karşılayabilir. İkinci duruma örnek olarak, ortalama düzeyi kararlı kalırken moleküllerin yenilenmesini düşünebilirsin. İki anlık sayımın eşitliği tek başına kararlı bir düzeyin kanıtı değildir.",
+        "Hesapta hücrenin bölünmediğini ve dışarıyla protein alışverişi olmadığını varsayıyoruz. Bu varsayımlardan biri kalkarsa gördüğün sayıdaki değişimi yorumlamak için başka bilgileri de hesaba katman gerekir."
+      ],
+      "formula": "Son sayı = ilk sayı + oluşanlar − kaybolanlar",
+      "formulaNote": "Bütün terimler aynı hücrede ve aynı tür protein için sayılmalı.",
+      "advancedFormula": true
     },
     {
-      heading: "Gürültü: aynı ortalama, farklı hücreler",
-      body:
-        "Molekül sayıları küçükse her yapım ve yıkım bir zar atışıdır. mRNA sayısı Poisson dağılır: varyans ortalamaya eşittir, <strong>Fano çarpanı</strong> (varyans/ortalama) 1'dir. Protein ise patlamalarla gelir: bir mRNA ömrü boyunca ortalama b = k<sub>p</sub>/γ<sub>m</sub> protein yapar. Durağan moment denklemleri bunu nicel yapar: Var(m) = ⟨m⟩, Cov(m, p) = k<sub>p</sub>⟨m⟩/(γ<sub>m</sub> + γ<sub>p</sub>) ve Var(p) = ⟨p⟩ + k<sub>p</sub>Cov(m, p)/γ<sub>p</sub>. ⟨p⟩ = k<sub>p</sub>⟨m⟩/γ<sub>p</sub> ile bölünce aşağıdaki formül kalır. γ<sub>p</sub> ≪ γ<sub>m</sub> iken formül 1 + b kaba kuralına iner; sayfadaki Gillespie benzetimi dört olayı tek tek seçip ikisini de sınar.",
-      formula: "Fano<sub>p</sub> = Var(p)/⟨p⟩ = 1 + k<sub>p</sub>/(γ<sub>m</sub> + γ<sub>p</sub>)",
-      formulaNote: "Varsayılan hızlarla 1 + 2/0.22 = 10.09; kaba kural 1 + b = 11.0. Promotörün açılıp kapanması (telegraf modeli) gürültüyü daha da artırır ama sayfada modellenmez.",
+      "heading": "Bir hücrenin zamanı, birçok hücrenin ortalaması",
+      "body": "Bir fotoğrafta üç hücrede sırasıyla 4, 6 ve 8 molekül saydın. Ortalaması 6. Başka üç hücrede 1, 6 ve 11 molekül var. Ortalamaları yine 6 ama ikinci grup çok daha dağınık. Hücrelerin birbirine ne kadar benzediğini anlamak için sayıların nasıl dağıldığına bak.",
+      "more": "Saçılmayı tek bir sayıyla anlatmak",
+      "further": [
+        "Varyans, her sayının ortalamadan farkının karesini kullanır. İlk üç hücrenin tümünü bir topluluk kabul edersen varyans (4 + 0 + 4) / 3 ≈ 2,67. İkinci toplulukta (25 + 0 + 25) / 3 ≈ 16,67 olur. Burada örneklemden daha geniş bir topluluk için tahmin yapmıyoruz.",
+        "Varyansı ortalamaya bölersen <strong>Fano çarpanını</strong> bulursun. İki topluluk için yaklaşık 0,44 ve 2,78 elde edersin. Ölçü, dağılımın genişliği hakkında bilgi verir. Bu farkın hangi olaydan kaynaklandığını kendi başına açıklamaz."
+      ],
+      "formula": "Fano çarpanı = varyans / ortalama",
+      "formulaNote": "Ortalama sıfırsa bu oranı kullanamazsın.",
+      "advancedFormula": true
     },
     {
-      heading: "Geri besleme: hafıza, anahtar ve saat",
-      body:
-        "<strong>lac operonunda</strong> karar iki sinyalle verilir: laktoz yokken baskılayıcı operatöre bağlanır; glukoz azalınca cAMP–CAP promotöre bağlanıp transkripsiyonu güçlendirir. OpenStax Tablo 16.2'nin dört satırı (glukoz var/yok × laktoz yok/var) transkripsiyon için sırayla <em>No, Some, No, Yes</em> (hayır, biraz, hayır, evet) der; sayfanın modeli dördünü de verir (0.1 %, 9.9 %, 1.0 %, 99.0 %). Operonun ürünü permease indükleyiciyi hücreye taşıdığında <strong>pozitif geri besleme</strong> doğar ve eğri S biçimini alır: bir aralıkta iki kararlı durum vardır, hücre geçmişini hatırlar. Karşılıklı baskılayan iki gen (anahtar) simetrik denge noktası kararsızlaştığında iki kararlı olur; bunun koşulu kazanç çarpımının 1'i aşmasıdır. Üç genli bir baskı halkasında ise gecikmeli <strong>negatif geri besleme</strong> dengeyi kararsız yapınca kalıcı bir salınım, bir limit çevrim doğar. Doğrusal kuramın verdiği 2π/Im λ periyodu yalnız salınımın doğduğu eşiğin yakınında geçerlidir.",
-      formula: "α<sub>c</sub> = s·n/(n − 1),  s = (n − 1)<sup>−1/n</sup>;   (λ + 1)(λ + β) = −aβω,  ω³ = 1",
-      formulaNote: "Anahtarda n = 2 için α<sub>c</sub> = 2; n = 1'de hiçbir α yetmez. Halkada a, dengede baskılama eğrisinin eğimidir; Re λ = 0 eşiği verir.",
-    },
+      "heading": "Geçmişin izini nasıl tanırsın?",
+      "body": "Aynı anda benzer koşullarda iki hücre farklı sayılar gösterebilir. Ayrım geçmişte bulundukları durumlarla ilişkili olabilir. Tek tek olayların farklı anlarda gerçekleşmesi de sayıları etkiler. Bu iki olasılığı ayırt etmek için yalnızca son noktaya bakmak yerine önceki zamanları da karşılaştır.",
+      "more": "İzler ne zaman bir örüntü gösterir?",
+      "further": [
+        "Bir değişkenin bugünkü değeri, aynı koşula hangi yönden gelindiğine bağlı olabiliyorsa <strong>histerezis</strong> düşünülür. İki ayrı eğri görmenin başka nedenleri de olabilir. Örneğin sistemin yeni koşula henüz uyum sağlamamış olması geçici bir fark yaratabilir.",
+        "Zaman boyunca art arda yükselip alçalan bir sayacın düzenli tekrar gösterdiğini ileri sürmek için birden fazla tepe aralığına bak. Tek bir yükselişten bir sonraki tepenin ne zaman geleceğini bilemezsin. Bu ayrım hücrelerin günlük ritimlerini okurken de işe yarar."
+      ],
+      "advancedFormula": false
+    }
   ],
-  lab: {
-    intro:
-      "Laboratuvarın dört sekmesi var. <strong>01 · Transkripsiyon ve çeviri</strong> yazdığın DNA'yı üç iplik hâlinde gösterir, oynatınca polimerazı ve ribozomu yürütür; altında rastgele dizilerde ORF sayar. <strong>02 · mRNA ve protein dinamiği</strong> aynı geni hem ortalama denklemlerle (RK4 ve kapalı biçim) hem de Gillespie ile tek hücrede çözer. <strong>03 · lac operonu</strong> doğruluk tablosunu, doz–yanıt eğrisini ve permease geri beslemesinin histerezisini gösterir. <strong>04 · Gen ağları: anahtar ve saat</strong> genetik anahtarın faz düzlemini ve repressilatörü içerir. Her kartta ölçülen değer kuramın yanında durur. Bütün hızlar öğretim değeridir; RNA kırpma ve kromatin modellenmez.",
-    experiments: [
+  "lab": {
+    "intro": "<a href=\"#ayni-sayi\">Dört kareye dönüp molekül numaralarını aç.</a> Aşağıdaki incelemelerde önce hangi işareti ya da sayıyı okuduğunu yaz. Ardından bu gözlemden hangi sonucu çıkarabileceğini ve hangi ek bilgiye ihtiyaç duyduğunu belirt. Çizimlerdeki sayılar örnek modele aittir.",
+    "experiments": [
       {
-        title: "Dur kodonu silinirse ne olur?",
-        predict: "Örnek gendeki UAA'yı UAC'ye çevirirsen protein kısalır mı, uzar mı, hiç yapılmaz mı? Kalıp ipliği yazarsan protein değişir mi?",
-        do: "01 sekmesinde <strong>Dur kodonu yok</strong> düğmesine bas ve Protein kartlarını oku. Sonra <strong>Örnek gen</strong>'e dön, dizinin ters tamamlayıcısını kutuya yapıştır: <code>GCTCGAGCTTAGTGCCAACCGGTGAACAGTTCTTCACCTTTGGATGCCATAGCTGACCTCCT</code> ve <strong>Yazdığın iplik</strong> menüsünde Kalıp iplik'i seç.",
-        observe: "Protein uzunluğu \"16 amino asit (dur yok)\", Dur kodonu \"yok\", zincir MASKGEELFTGWHYAR olur; durum satırı ribozomun mRNA'nın sonuna kadar 16 kodon okuyup takıldığını söyler. Ters tamamlayıcı kalıp olarak yazıldığında kart \"62 nt · kalıptan çevrildi\" der ve protein yine 13 amino asitlik MASKGEELFTGWH'dir.",
-        explain: "Çerçeveyi AUG belirler; dur kodonu yalnız bitişi söyler. UAC tirozin olduğundan zincir Y ile sürer. Kalıp iplik 3′→5′ okunduğu için mRNA onun ters tamamlayıcısıdır, yani kodlayan ipliğin aynısı. Hücrede dursuz mRNA'lar için kurtarma yolları vardır; sayfa bunları içermez.",
+        "title": "Her işaret zincire eklenir mi?",
+        "id": "deney-dur-kodonu-silinirse-ne-olur",
+        "predict": "Örnekte bir bitiş işareti gördüğünde zincirde bir amino asit daha saymalı mısın?",
+        "do": "İlk bölümdeki hazır örneğin çizimine bak. RNA satırındaki üçlü gruplarla alttaki amino asitleri karşılaştır. Son işaretin hizasına gelince dur.",
+        "observe": "Örnekte protein uzunluğu 13 amino asit. Sonraki bitiş işaretinin altında yeni bir amino asit var mı?",
+        "explain": "Bitiş kodonu, çevirinin sonuna gelindiğini bildirir. Zincirin parçası olarak sayılmadığı için okunan işaretlerle eklenen amino asitleri ayrı tut."
       },
       {
-        title: "Aynı ortalama, dört kat fazla gürültü",
-        predict: "İki gen aynı ortalama protein düzeyine sahipse hücreden hücreye çeşitlilikleri de aynı mı olur?",
-        do: "02 sekmesinde önce varsayılanı oku, sonra <strong>Büyük patlamalar (b = 50)</strong> ve <strong>Sakin gen (b = 1)</strong> düğmelerine sırayla bas. Denge ve Fano kartlarını karşılaştır.",
-        observe: "Varsayılanda p* 500 protein, protein Fano 9.75 ± 0.63, kuram 10.09. Büyük patlamalarda p* yine 500 ama Fano 43.5 ± 3.4, kuram 42.67: varsayılanın dört katından fazla; kaba kural 1 + b = 51.0 tam formülden +19.5 % sapar. Sakin gende p* 250, Fano 1.96 ± 0.11, kuram 1.962; mRNA Fano ikisinde de 1'e yakındır.",
-        explain: "Fano = 1 + k<sub>p</sub>/(γ<sub>m</sub> + γ<sub>p</sub>). Az mRNA yapıp her birinden çok protein çıkarmak ortalamayı korur ama proteini iri paketler hâlinde getirir. Büyük patlamalarda γ<sub>p</sub>/γ<sub>m</sub> = 0.20 olduğundan 1 + b yaklaşımı bozulur.",
+        "title": "Aynı ortalama, farklı dağılımlar",
+        "id": "deney-ayni-ortalama-dort-kat-fazla-gurultu",
+        "predict": "İki grubun ortalama protein sayısı eşitse hücrelerin tek tek sayımları da benzer mi olmalı?",
+        "do": "İkinci bölümde hazır örneklerin ortalama ve Fano kartlarını oku. Ortalaması 500 olan iki örneği bul. Topluluk ortalamasıyla tek hücrenin izini ayrı ayrı incele.",
+        "observe": "Ortalama 500 iken birinde kuramsal Fano çarpanı yaklaşık 10, diğerinde yaklaşık 43. Hangisinde ortalamadan daha büyük sapmalar beklersin?",
+        "explain": "Aynı ortalama için Fano çarpanı daha büyük olan topluluğun varyansı daha büyük. Çarpan tek başına belirli bir hücrenin bir sonraki anda ne yapacağını söylemez."
       },
       {
-        title: "Aynı ortam, iki hücre, iki karar",
-        predict: "İndükleyici I = 2.40 K iken daha önce hiç indüklenmemiş bir hücre ile tam indüklenmiş bir hücre aynı duruma mı gider?",
-        do: "03 sekmesinde <strong>Hücrenin geçmişi</strong> menüsünü önce indüklenmemiş, sonra tam indüklenmiş yap ve \"Bu geçmişle hücrenin durumu y\" kartını oku. Süpürme grafiğinde iki eşiği bul. Sonra <strong>n = 1: işbirliği yok</strong> düğmesine bas.",
-        observe: "İndüklenmemiş hücre \"0.018 · kapalı\", indüklenmiş hücre \"0.795 · indüklenmiş\" kalır; denge kartı \"2 / 3\". Açılma 2.945 K (katlanma noktası 2.948 K), kapanma 1.905 K (1.901 K), histerezis genişliği 1.040 K. n = 1'de eşik kartları \"sıçrama yok · katlanma yok\" der, y = 0.603.",
-        explain: "Permease indükleyiciyi içeri taşıdıkça kendi genini daha çok açtırır. İşbirliğiyle (n = 2) bu S biçimli bir denge eğrisi ve iki kararlı durum kurar; 1.90–2.95 K arasında hücrenin durumu geçmişine bağlıdır. n = 1'de eğri y doğrusunu bir kez keser, hafıza yok olur.",
+        "title": "Bir grafiğin iki yönde okunuşu",
+        "id": "deney-ayni-ortam-iki-hucre-iki-karar",
+        "predict": "Aynı yatay konumda iki ayrı yükseklik görürsen bunlardan hangisini tek bir sayı olarak rapor ederdin?",
+        "do": "Üçüncü bölümün hazır grafiğinde önce ileri, sonra geri yöndeki eğriyi gözünle izle. İki eğrinin ayrıldığı bir yerde her ikisinin yüksekliğini karşılaştır.",
+        "observe": "Aynı yatay konumun üstünde kalan iki ayrı değer görebilirsin. Grafiğin hangi yönde okunduğunu belirtmek cevabını nasıl değiştiriyor?",
+        "explain": "Bu modelde hangi durumdan gelindiği sonucun bir parçasıdır. Farkı anlatırken hem gözlediğin koşulu hem de o koşula nasıl gelindiğini belirt."
       },
       {
-        title: "Saatin periyodu: doğrusal kuram ne zaman tutar?",
-        predict: "Repressilatörde doğrusal kuramın 2π/Im λ periyodu ölçülen periyoda ne kadar yakın? n'yi eşiğe yaklaştırınca fark büyür mü, küçülür mü?",
-        do: "04 sekmesinde varsayılan halkanın periyot kartlarını oku. Sonra <strong>n = 1.65: eşiğe yakın</strong>'a bas, ardından Hill katsayısını 1.50'ye indir. Son olarak <strong>n eşiğini tara</strong>.",
-        observe: "Varsayılanda ölçülen 42.42, doğrusal 24.53 (−42.2 %); 2 dk yarı ömürle 122.4 dk. n = 1.65'te 30.10'a karşı 28.15 (−6.5 %), Re λ +0.0047. n = 1.50'de \"salınım yok\", Re λ −0.0135. Tarama \"1.65 (önceki 1.60)\" bulur; kuram 1.611.",
-        explain: "Doğrusal kuram dengenin hemen çevresindeki küçük salınımı anlatır; eşikte doğru, uzakta büyük genlikli limit çevrim doğrusal değildir ve daha yavaş döner. Bu yüzden 24.53 varsayılan halkanın periyodu için iyi bir tahmin değildir; doğrusal formül yalnız eşiğe yakın, küçük genlikli salınımlarda tutar.",
-      },
+        "title": "Tek bir tepe saat sayılır mı?",
+        "id": "deney-saatin-periyodu-dogrusal-kuram-ne-zaman-tutar",
+        "predict": "Bir çizginin yükseldiğini ve sonra alçaldığını görmek düzenli bir tekrar bulunduğunu söylemeye yeter mi?",
+        "do": "Dördüncü bölümün hazır zaman grafiğinde aynı renkli izin ardışık tepelerini bul. Zaman ekseninde iki tepe arasındaki uzaklığı periyot kartıyla karşılaştır.",
+        "observe": "İki komşu tepe bir aralık verir. Bir sonraki tepeyi bulduğunda ikinci bir aralık elde edersin. İki aralık birbirine yakın mı?",
+        "explain": "Periyot aynı hareketin bir kez tamamlanma süresidir. Aynı izde birkaç ardışık aralığı karşılaştırmak, farklı renkteki iki tepe arasını ölçmekten daha anlamlıdır."
+      }
+    ]
+  },
+  "wow": [
+    {
+      "title": "Tek karede olmayan yedinci molekül",
+      "body": "İlk ve son karelerde aynı altı molekülü tanıdığını düşün. Arada yedinci bir molekül oluşup kaybolmuş olabilir. İki fotoğrafın kusursuz olması aradaki boşluğu doldurmaz."
+    },
+    {
+      "title": "Ortalama bir hücre bulamayabilirsin",
+      "body": "İki hücrenin birinde iki, ötekinde on molekül varsa ortalama altıdır. Her iki hücreyi de görmüş olmana rağmen altı molekül taşıyan bir hücre görmedin."
+    },
+    {
+      "title": "Bir iletiden çok okuma",
+      "body": "Bir mRNA boyunca aynı anda farklı konumlarda birden fazla ribozom bulunabilir. Bu nedenle RNA iletilerini saymak, o an büyümekte olan amino asit zincirlerini saymakla aynı sonucu vermeyebilir."
+    }
+  ],
+  "worked": {
+    "title": "Aynı kalan sayının arkasında kaç olay var?",
+    "prompt": "İlk karede bir hücrede sekiz protein molekülü var. Son karede yine sekiz tane görüyorsun. Bunların beşi ilk karede de vardı. Hücre bölünmedi, dışarıyla protein alışverişi olmadı. En az kaç molekül oluştu, en az kaçı kayboldu?",
+    "steps": [
+      "İlk sekizden beşini hâlâ tanıyorsun. Demek ki sekizden beşi kaldı, üçü kayboldu.",
+      "Son sekizin beşi eskiden beri var. Kalan üçü ilk karede yoktu. En az üç yeni molekül oluşmuş olmalı.",
+      "Şimdi iki kare arasına bir molekül daha ekle. Son kareden önce bu molekül de kaybolsun. Karelerdeki sayılar değişir mi?"
     ],
+    "result": "En az üç molekül oluştu, en az üçü kayboldu. Arada oluşup kaybolan ek molekül iki karede de görünmez. Bu yüzden toplam olay sayısına yalnızca bir alt sınır koyabildik."
   },
-  wow: [
+  "misconceptions": [
     {
-      title: "Anahtar ve saat aynı dergide, arka arkaya",
-      body:
-        "Sentetik biyolojinin iki kurucu devresi, Gardner–Cantor–Collins anahtarı ve Elowitz–Leibler repressilatörü, <em>Nature</em>'ın 403. cildinin aynı sayısında yayımlandı: repressilatör 335–338, anahtar 339–342. sayfalarda. İkisi de <em>E. coli</em>'deydi; biri iki kararlı bir hafıza, öteki kendi kendine salınan bir saatti.",
+      "myth": "Her genin ürünü proteindir.",
+      "truth": "Bazı genlerin ürünü işlevini RNA olarak yerine getirir. Örneğin ribozomal RNA, ribozomun yapısına ve işleyişine katılır."
     },
     {
-      title: "Rastgele harfler de gen gibi görünür",
-      body:
-        "Sayfanın varsayılan ayarında 200 rastgele 1000 nükleotitlik dizide en uzun açık okuma çerçevesi 139 kodondur. Dizi başına en az 30 kodonluk ortalama 3.29 ORF beklenir. Sayfadaki 13 kodonluk örnek gen ise rastlantıyla çıkabilecek bir ORF'den ayırt edilemez. Bir dizide gen ararken AUG ile dur kodonunu görmek bu yüzden yetmez; asıl ipucu, rastlantıyla açıklanamayacak bir uzunluktur.",
+      "myth": "Son ileti kaybolunca o iletiye göre yapılan proteinler de yok olur.",
+      "truth": "İletinin ve daha önce yapılmış proteinlerin ayrı ömürleri vardır. Animasyondaki iki koşulda son ileti kaybolduğu anda kalan sarı işaretleri karşılaştır."
     },
     {
-      title: "Kodun ilk sözcüğü: UUU",
-      body:
-        "1961'de Nirenberg ve Matthaei hücresiz bir sisteme yalnız urasilden yapılmış bir RNA verdi; çıkan zincir yalnız fenilalanindi. 64 üçlüden ilki böyle okundu. Bugün bildiğimiz tabloda 61 kodon amino asit, 3'ü dur kodonu; çoğu amino asidi birden fazla kodon yazar (dejenerelik).",
-    },
+      "myth": "Sayı değişmediyse arada hiçbir şey olmamıştır.",
+      "truth": "Bir molekülün kaybı ile yenisinin oluşması toplamda birbirini dengeleyebilir. Başlangıç ve bitişteki moleküllerin hangilerini tanıdığını kontrol et."
+    }
   ],
-  worked: {
-    title: "Bir proteinin denge düzeyi, yanıt süresi ve gürültüsü",
-    prompt:
-      "Bir genin mRNA'sı k<sub>m</sub> = 1.0 mRNA/dk hızıyla yapılıyor, γ<sub>m</sub> = 0.20 /dk ile yıkılıyor; her mRNA k<sub>p</sub> = 2.0 protein/dk yapıyor, protein γ<sub>p</sub> = 0.020 /dk ile kayboluyor. Denge düzeylerini, protein yarı yükselme süresini ve protein Fano çarpanını bul. Hücre iki kat hızlı bölünür de γ<sub>p</sub> 0.040 /dk olursa ne değişir?",
-    steps: [
-      "Denge: m* = k<sub>m</sub>/γ<sub>m</sub> = 1.0/0.20 = 5.0 mRNA; p* = k<sub>p</sub>m*/γ<sub>p</sub> = 2.0·5.0/0.020 = 500 protein. Patlama boyu b = k<sub>p</sub>/γ<sub>m</sub> = 10 protein/mRNA.",
-      "mRNA yarı yükselmesi: ln 2/γ<sub>m</sub> = 0.693/0.20 = 3.47 dk; e-katlı süre 1/γ<sub>m</sub> = 5.00 dk.",
-      "Protein: γ<sub>m</sub> ≫ γ<sub>p</sub> olduğundan kapalı biçimde e<sup>−γ<sub>m</sub>t</sup> terimi hızla söner ve p/p* ≈ 1 − e<sup>−γ<sub>p</sub>t</sup>·γ<sub>m</sub>/(γ<sub>m</sub> − γ<sub>p</sub>) kalır. 1/2'ye eşitle: t<sub>½</sub> = [ln 2 + ln(0.20/0.18)]/0.020 = (0.693 + 0.105)/0.020 ≈ 39.9 dk. Proteinin kendi 34.7 dk'sına yaklaşık 1/γ<sub>m</sub> = 5 dk gecikme eklenmiş; protein mRNA'dan 11.5 kat yavaştır.",
-      "Gürültü: Fano<sub>p</sub> = 1 + k<sub>p</sub>/(γ<sub>m</sub> + γ<sub>p</sub>) = 1 + 2.0/0.22 = 10.09. Ortalaması 500 olan proteinin standart sapması √(10.09·500) ≈ 71 protein; Poisson olsaydı yalnız √500 ≈ 22 olurdu.",
-      "γ<sub>p</sub> = 0.040 /dk: p* = 250 protein'e iner, t<sub>½</sub> ≈ (0.693 + 0.223)/0.040 ≈ 22.9 dk (tam değer 22.8 dk), Fano = 1 + 2.0/0.24 = 9.33. Sayfada 02 sekmesini varsayılanda bırak, sonra γ<sub>p</sub> kaydırıcısını 0.040'a getir: kartlar 250 protein, \"22.8 dk · 22.8 dk\" ve kuram 9.333 der; Gillespie tohum 1'de 8.44 ± 0.65 ölçer (1.4 standart hata, istatistik dalgalanması).",
+  "glossary": [
+    {
+      "term": "Transkripsiyon",
+      "definition": "RNA polimerazın kalıp ipliği 3′→5′ okuyup ona tamamlayıcı RNA'yı 5′→3′ yönünde sentezlemesi."
+    },
+    {
+      "term": "Çeviri (translasyon)",
+      "definition": "Ribozomun mRNA’daki kodonları okuyarak amino asitleri bir zincirde sıralaması."
+    },
+    {
+      "term": "Kodon",
+      "definition": "mRNA'da bir amino asidi ya da durmayı belirten üç nükleotitlik birim; 64 kodonun 61'i amino asit, 3'ü dur yazar."
+    },
+    {
+      "term": "Açık okuma çerçevesi (ORF)",
+      "definition": "Aynı okuma düzeninde araya bitiş işareti girmeden okunabilen bölüm. Böyle bir bölümün varlığı tek başına protein oluştuğunu göstermez."
+    },
+    {
+      "term": "Operon",
+      "definition": "Bakterilerde tek bir promotör ve operatörden birlikte okunan, birlikte düzenlenen genler kümesi; örneği lac operonu."
+    },
+    {
+      "term": "Hill katsayısı (n)",
+      "definition": "Bir modelde yanıt eğrisinin geçiş bölgesindeki dikliğini etkileyen sayı. Tek başına moleküller arasındaki ilişkinin kanıtı değildir."
+    },
+    {
+      "term": "Fano çarpanı",
+      "definition": "Sayım dağılımının varyansının ortalamasına oranı. Aynı pozitif ortalamada daha büyük oran daha fazla saçılma demektir."
+    },
+    {
+      "term": "Histerezis",
+      "definition": "Bir sistemin aynı girdide geçmişine göre farklı durumda bulunması; artırırken ve azaltırken eşiklerin farklı olması."
+    }
+  ],
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Hücre biyolojisinde bir resmin neyi temsil ettiğini anlamak için hücredeki bölmeleri ve moleküllerin izlediği yolu öğrenirsin. Bu dersin tek bir RNA ile gösterdiği yolun, çekirdekte RNA’nın işlenmesi ve hücrede proteinlerin farklı bölgelere taşınması gibi aşamaları da vardır.",
+      "Olasılık dersinde aynı sayımlara bu kez dağılım açısından bakabilirsin. Bağımsız üç hücreden alınmış birer gözlem ile aynı hücrenin art arda üç gözlemi aynı bilgiye sahip olmayabilir. İkinci durumda iki komşu karede aynı moleküller sayılmış olabilir."
     ],
-    result:
-      "Modelin denge ortalamaları hücre başına 5 mRNA ve 500 protein molekülüdür. Ortalama, her hücrede tam bu sayıların bulunacağını söylemez. Aynı ortalamaya sahip iki topluluk hücreden hücreye değişkenlik bakımından ayrılabilir. Bu nedenle sonuçtaki dağılım ile zaman içindeki ortalama eğrisini ayrı oku.",
+    "topics": [
+      "Moleküler biyoloji",
+      "Kimyasal ana denklem",
+      "Telegraf modeli ve transkripsiyon patlamaları",
+      "Faz düzlemi ve iki kararlılık",
+      "Hopf çatallanması ve limit çevrim",
+      "Alternatif kırpma ve kromatin",
+      "Biyoinformatikte gen bulma"
+    ]
   },
-  misconceptions: [
+  "quiz": [
     {
-      myth: "mRNA, kalıp ipliğin dizisinin aynısıdır.",
-      truth:
-        "Tam tersi: mRNA kalıba tamamlayıcıdır, dolayısıyla <strong>kodlayan ipliğin</strong> dizisini taşır (T yerine U). Kalıp iplik 3′→5′ okunur, mRNA 5′→3′ uzar. Sayfada Yazdığın iplik menüsünü değiştirip üç ipliği yan yana gör.",
+      "question": "Son karede on molekül var. Bunların altısı ilk karede de vardı. Arada en az kaç yeni molekül görüldü?",
+      "options": [
+        "Dört",
+        "Altı",
+        "On"
+      ],
+      "answer": 0,
+      "explanation": "Son karedeki on molekülden altısını zaten tanıyorsun. Kalan dördü yeni. İki kare arasında ortaya çıkıp kaybolanları ise bu yolla sayamazsın."
     },
     {
-      myth: "Her gen tek ve değişmez bir protein yapar.",
-      truth:
-        "Ökaryotlarda öncül mRNA'dan intronlar çıkarılır ve ekzonlar farklı biçimlerde birleştirilebilir (alternatif kırpma); aynı gen birkaç protein çeşidi yapabilir. Bu laboratuvar kırpmayı ve kromatini modellemez, çeviriyi ilk AUG'dan başlatır; bu bir sadeleştirmedir.",
+      "question": "Bir anda mRNA sayacı sıfır, protein sayacı beş. Bu görüntüden hangi sonuca ulaşabilirsin?",
+      "options": [
+        "Önceden yalnız beş molekül oluştu.",
+        "O anda beş ürün hâlâ var.",
+        "Bir sonraki karede protein sayısı kesinlikle sıfır olur."
+      ],
+      "answer": 1,
+      "explanation": "Bir karede yalnız o sırada görünenleri sayabilirsin. Daha önce parçalanan ürünleri ve kalan ürünlerin ömrünü bu sayı vermez."
     },
     {
-      myth: "Aynı genleri taşıyan, aynı ortamdaki hücrelerde aynı miktarda protein bulunur.",
-      truth:
-        "Yapım ve yıkım rastlantısal olaylardır; protein patlamalarla geldiği için varyans ortalamanın çok üstünde olabilir. Varsayılan ayarda Fano 10'dur: 500 proteinli bir ortalama çevresinde hücreler kabaca ±71 protein dağılır.",
-    },
-    {
-      myth: "Bir gen kendi baskılayıcısını üretirse sistem zorunlu olarak salınır.",
-      truth:
-        "Negatif geri besleme tek başına saat yapmaz; yeterli gecikme ve keskin (işbirlikli) baskı gerekir. Sayfanın varsayılan halkasında (α = 100, β = 0.20) Hill katsayısı 1.611'in altındayken üç protein dengeye yerleşir, Re λ negatiftir.",
-    },
+      "question": "Üç hücrede 2, 6 ve 10 molekül saydın. Hangi üçlü aynı ortalamaya ama daha az saçılmaya sahip?",
+      "options": [
+        "1, 6 ve 11",
+        "6, 7 ve 8",
+        "5, 6 ve 7"
+      ],
+      "answer": 2,
+      "explanation": "5 + 6 + 7 = 18 olduğundan ortalama yine 6. İlk grupta uçlar ortalamadan dört birim uzak, yeni grupta yalnızca birer birim uzak."
+    }
   ],
-  glossary: [
-    { term: "Transkripsiyon", definition: "RNA polimerazın kalıp ipliği 3′→5′ okuyup ona tamamlayıcı RNA'yı 5′→3′ yönünde sentezlemesi." },
-    { term: "Çeviri (translasyon)", definition: "Ribozomun mRNA'yı 5′ ucundan üçer nükleotit okuyup kodonları amino asit zincirine çevirmesi." },
-    { term: "Kodon", definition: "mRNA'da bir amino asidi ya da durmayı belirten üç nükleotitlik birim; 64 kodonun 61'i amino asit, 3'ü dur yazar." },
-    { term: "Açık okuma çerçevesi (ORF)", definition: "AUG ile başlayıp aynı okuma çerçevesindeki ilk dur kodonuna kadar kesintisiz süren kodon dizisi." },
-    { term: "Operon", definition: "Bakterilerde tek bir promotör ve operatörden birlikte okunan, birlikte düzenlenen genler kümesi; örneği lac operonu." },
-    { term: "Hill katsayısı (n)", definition: "Bir düzenleyicinin etkisinin derişimle ne kadar keskin değiştiğini ölçen üs; n > 1 işbirlikli, anahtar gibi bir yanıt demektir." },
-    { term: "Fano çarpanı", definition: "Bir molekül sayısının varyansının ortalamasına oranı; Poisson dağılımında 1, patlamalı üretimde 1'den büyük." },
-    { term: "Histerezis", definition: "Bir sistemin aynı girdide geçmişine göre farklı durumda bulunması; artırırken ve azaltırken eşiklerin farklı olması." },
+  "next": [
+    {
+      "href": "dna-replikasyon.html",
+      "title": "DNA ve Replikasyon Laboratuvarı",
+      "why": "Genin kopyalanma yanı: çift sarmal, replikasyon çatalı, Meselson–Stahl deneyi ve Hata ve onarım sekmesinde mutasyonların okuma çerçevesine etkisi."
+    },
+    {
+      "href": "diferansiyel-denklemler.html",
+      "title": "Diferansiyel Denklemler ve Dinamik Sistemler: Yön Alanından Rezonansa",
+      "why": "Anahtarın faz düzleminin ve halkanın kararlılık analizinin matematiği: yön alanları, dengelerin özdeğerlerle sınıflandırılması, doğrusal olmayan sistemler ve limit çevrim."
+    },
+    {
+      "href": "enzim-kinetigi.html",
+      "title": "Enzim Kinetiği Laboratuvarı",
+      "why": "Proteinlerin iş başında hali: Michaelis–Menten doyma eğrisi, burada n = 1 iken gördüğün I/(K + I) biçiminin aynısı; parametre kestirimi ve inhibisyon."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "Lisede gen ifadesi bir ok dizisidir: DNA → RNA → protein. Üniversitede bu ok önce <strong>Moleküler Biyoloji</strong> ve <strong>Biyokimya</strong> derslerinde bir makineye dönüşür: promotörler ve transkripsiyon faktörleri, ökaryotlarda 5′ başlık, poli(A) kuyruğu ve intron kırpma, kromatin ve histon değişimleri, ribozomun başlangıç kodonunu seçişi. Sayfanın bilerek dışarıda bıraktığı bu katmanlar, aynı genden farklı dokularda farklı ürünlerin nasıl çıktığını açıklar. Mutasyonların okuma çerçevesini nasıl bozduğu ise DNA replikasyonu laboratuvarındadır.",
-      "Öteki yol <strong>sistem biyolojisine</strong> çıkar. Buradaki dm/dt = k<sub>m</sub> − γ<sub>m</sub>m denklemi <strong>Diferansiyel Denklemler</strong> dersinin birinci mertebe doğrusal denklemidir; anahtarın sıfır eğimli eğrileri ve kazanç çarpımı faz düzlemi ile doğrusal kararlılık analizidir; repressilatörün eşiği bir Hopf çatallanmasıdır. Gillespie algoritması ve Fano formülü <strong>Olasılık ve Stokastik Süreçler</strong>'de kimyasal ana denklem ve moment kapanışı olarak yeniden karşına çıkar. ORF beklentisi ise biyoinformatikte gen bulmanın ilk, en kaba istatistik testidir.",
-    ],
-    topics: ["Moleküler biyoloji", "Kimyasal ana denklem", "Telegraf modeli ve transkripsiyon patlamaları", "Faz düzlemi ve iki kararlılık", "Hopf çatallanması ve limit çevrim", "Alternatif kırpma ve kromatin", "Biyoinformatikte gen bulma"],
+  "sources": [
+    {
+      "title": "OpenStax · Biology 2e, 15.1 The Genetic Code",
+      "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code",
+      "note": "Genetik kod, haberci RNA ve ribozomun okuduğu üçlü birimler."
+    },
+    {
+      "title": "OpenStax · Biology 2e, 16.2 Prokaryotic Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation",
+      "note": "Genlerin birlikte düzenlenmesi ve tek bir anın gözlenmesinde bağlamın önemi."
+    },
+    {
+      "title": "OpenStax · Biology 2e, 16.5 Eukaryotic Post-transcriptional Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-5-eukaryotic-post-transcriptional-gene-regulation",
+      "note": "RNA’nın işlenmesi ve mRNA’nın hücrede kalma süresi."
+    },
+    {
+      "title": "OpenStax · Biology 2e, 16.6 Eukaryotic Translational and Post-translational Gene Regulation",
+      "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation",
+      "note": "Çeviri ile proteinlerin işlenmesi ve parçalanmasının ayrı aşamalar olması."
+    },
+    {
+      "title": "Alberts ve diğerleri · Posttranscriptional Controls",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/",
+      "note": "İletinin oluşumundan sonra gen ifadesinin hangi düzeylerde değişebildiğini anlatan açık ders kitabı bölümü."
+    }
+  ],
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Aynı sayıda protein gördüğünde aynı moleküllere mi bakıyorsun?",
+    "intro": "Bir ağacın dalında altı serçe gördün. Biraz sonra yine altı serçe var. Arada iki kuş havalanıp yerlerine iki başkası konmuş olabilir mi? Bir hücrede aynı tür proteini iki kez sayınca benzer bir soruyla karşılaşırsın.",
+    "lens": "Kısa RNA izleriyle sarı proteinleri ayrı ayrı say. Son RNA izi kaybolduğu ana dikkat et. Ardından gözünü protein sayacında tut.",
+    "practice": "Sayıdan moleküllerin geçmişine dön",
+    "takeaway": "Hangi anda neyi saydığını söyle. RNA sayısı o anki iletileri, protein sayısı o ana kadar oluşup hâlâ kalan ürünleri gösterir. Aynı toplamı veren geçmişleri ayırt etmek için zaman içinde hangi moleküllerin kaldığına bak."
   },
-  quiz: [
-    {
-      question: "Uzun bir rastgele dizide, en kısa ORF eşiğini k = 30'dan k = 50 kodona çıkarırsan beklenen ORF sayısı yaklaşık kaç katına iner?",
-      options: ["30/50 = 0.6 katına", "(61/64)<sup>20</sup> ≈ 0.38 katına", "Yarısına", "Değişmez; yalnız L'ye bağlıdır"],
-      answer: 1,
-      explanation: "Beklenen sayı (61/64)<sup>k−1</sup> ile üstel düşer: fazladan 20 kodonun her biri 61/64 olasılıkla dur olmamalıdır. (61/64)<sup>20</sup> ≈ 0.38. Sayfada L = 1000 nt için tam değer 3.29'dan 1.17'ye iner (0.36 kat); fark, uzun ORF'lerin dizinin sonunda dur kodonuna yer bulamamasındandır.",
+  "moments": {
+    "Ürünler birikiyor": {
+      "at": 840,
+      "question": "İleti sayacı sıfırı gösterdiğinde sarı ürünler neden hâlâ görünüyor?",
+      "description": "İleti kalmadı. Önceki anlarda oluşan 14 ürünün hepsi görünür durumda. Bir iletinin kaybolması, ondan daha önce yapılan proteinlerin de aynı anda kaybolmasını gerektirmiyor."
     },
-    {
-      question: "Varsayılan gende (k<sub>m</sub> = 1.0, γ<sub>m</sub> = 0.20, k<sub>p</sub> = 2.0, γ<sub>p</sub> = 0.020 /dk) transkripsiyonu iki katına çıkarıp çeviriyi yarıya indirirsen ortalama protein ve Fano ne olur?",
-      options: ["Ortalama 500, Fano 10.09 (değişmez)", "Ortalama 1000, Fano 10.09", "Ortalama 500, Fano yaklaşık 5.5", "Ortalama 250, Fano yaklaşık 20"],
-      answer: 2,
-      explanation: "p* = k<sub>m</sub>k<sub>p</sub>/(γ<sub>m</sub>γ<sub>p</sub>) çarpım olduğu için değişmez: 500. Fano ise yalnız k<sub>p</sub>'ye bağlıdır: 1 + 1.0/0.22 ≈ 5.55. Daha çok mRNA ve her birinden daha az protein, aynı ortalamayı daha sakin üretir.",
-    },
-    {
-      question: "lac sekmesinde I = 2.40 K iken iki özdeş hücreden biri \"kapalı\" (y = 0.018), öteki \"indüklenmiş\" (y = 0.795). Bunun en iyi açıklaması hangisi?",
-      options: ["Biri glukozlu ortamda, öteki glukozsuz ortamdadır", "Permease geri beslemesi bu aralıkta iki kararlı durum yaratır; hücre geçmişini hatırlar", "Gillespie gürültüsü iki hücreyi rastgele ayırmıştır", "Baskılayıcı birinde bağlı, ötekinde hiç yoktur"],
-      answer: 1,
-      explanation: "Geri besleme modeli glukozsuz ve deterministiktir; fark yalnız başlangıç durumundadır. n = 2 ile denge eğrisi S biçimlidir, 1.90 ile 2.95 K arasında iki kararlı ve bir kararsız denge vardır. n = 1 yapınca histerezis kaybolur ve iki hücre aynı y'ye gider.",
-    },
-  ],
-  next: [
-    { href: "dna-replikasyon.html", title: "DNA ve Replikasyon Laboratuvarı", why: "Genin kopyalanma yanı: çift sarmal, replikasyon çatalı, Meselson–Stahl deneyi ve Hata ve onarım sekmesinde mutasyonların okuma çerçevesine etkisi." },
-    { href: "diferansiyel-denklemler.html", title: "Diferansiyel Denklemler ve Dinamik Sistemler: Yön Alanından Rezonansa", why: "Anahtarın faz düzleminin ve halkanın kararlılık analizinin matematiği: yön alanları, dengelerin özdeğerlerle sınıflandırılması, doğrusal olmayan sistemler ve limit çevrim." },
-    { href: "enzim-kinetigi.html", title: "Enzim Kinetiği Laboratuvarı", why: "Proteinlerin iş başında hali: Michaelis–Menten doyma eğrisi, burada n = 1 iken gördüğün I/(K + I) biçiminin aynısı; parametre kestirimi ve inhibisyon." },
-  ],
-  sources: [
-    { title: "OpenStax · Biology 2e, 15.1 The Genetic Code", url: "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code", note: "Merkezî dogma, 64 kodondan 61'i amino asit ve 3'ü dur, AUG başlangıcı, okuma çerçevesi ve Crick–Brenner proflavin deneyi (İngilizce, açık ders kitabı)." },
-    { title: "OpenStax · Biology 2e, 16.2 Prokaryotic Gene Regulation", url: "https://openstax.org/books/biology-2e/pages/16-2-prokaryotic-gene-regulation", note: "lac baskılayıcısı, allolaktoz, cAMP–CAP ve sayfanın doğruluk tablosunun dayandığı Tablo 16.2 (İngilizce)." },
-    { title: "Wikipedia · Lac operon", url: "https://en.wikipedia.org/wiki/Lac_operon", note: "Jacob ve Monod'un 1961 J. Mol. Biol. makalesi, 1965 Nobel ödülü, IPTG ve operonun yapısı (İngilizce)." },
-    { title: "Wikipedia · Synthetic biological circuit", url: "https://en.wikipedia.org/wiki/Synthetic_biological_circuit", note: "2000 yılında Nature'da yayımlanan genetik anahtar ve repressilatör; sentetik gen devrelerinin genel çerçevesi (İngilizce)." },
-    { title: "Wikipedia · Repressilator", url: "https://en.wikipedia.org/wiki/Repressilator", note: "Elowitz ve Leibler'in devresi, salınımların hücreler arasında faz kaydırması ve 2016'daki daha düzenli sürüm (İngilizce)." },
-  ],
-  revision: "Aralık 2026",
+    "Eski ürünler ayrışıyor": {
+      "at": 840,
+      "question": "Son ileti kayboldu. Şu anda gördüğün ürün sayısı bugüne kadar oluşanların tamamını verir mi?",
+      "description": "İleti sayısı sıfır. Daha önce oluşan ürünlerden beşi hâlâ görünüyor. Kaybolanları bu karede sayamazsın. Kalanların izini son kareye kadar sür."
+    }
+  }
 };

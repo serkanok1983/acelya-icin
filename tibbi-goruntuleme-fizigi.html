@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tıbbi Görüntüleme Fiziği: Röntgen, BT, Ultrason, MR ve Nükleer Tıp</title>
-<meta name="description" content="Ultrasonda yankının saatini oku. Aynı sesi iki derinlikte izle. Röntgen, BT, MR ve PET’te hangi ölçümün bir görüntüye dönüştüğünü karşılaştır.">
+<meta name="description" content="Yankının dönüşünü zamanla. Ses hızını değiştirince sabit bir duvar ekranda kayıyor mu? Röntgen, BT, MR ve PET görüntülerinin hangi ölçümlere dayandığını keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .tg-tabs{display:flex;gap:8px;margin:20px 0 20px;flex-wrap:wrap}
@@ -98,9 +99,89 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </head>
 <body class="app-page" data-page="tibbi-goruntuleme-fizigi">
 <main class="app-content">
+<header class="lesson-intro">
 <h1>Tıbbi Görüntüleme Fiziği: Röntgen, BT, Ultrason, MR ve Nükleer Tıp</h1>
-<p class="hint">Ultrasonla bir süre ölçüyor, BT’de farklı açılardan gelen ışınları karşılaştırıyorsun. Ölçümden görüntüye geçmek için her yöntemde hangi bilgiye ihtiyaç var?</p>
-<p class="tg-care" id="careNote">Bu sayfa tıbbın fiziğini öğretir: kimseye tanı koymaz, bir tetkikin yapılıp yapılmaması konusunda görüş bildirmez, tedavi önermez. Sağlıkla ilgili kararlar için bir sağlık profesyoneline başvurun; acil durumda 112'yi arayın.</p>
+<p>Yankının dönüşünü zamanla. Ses hızını değiştirince sabit bir duvar ekranda kayıyor mu? Röntgen, BT, MR ve PET görüntülerinin hangi ölçümlere dayandığını keşfet.</p>
+</header>
+<section id="yanki-saati" class="field-study" data-after-concepts aria-labelledby="yanki-baslik">
+  <h3 id="yanki-baslik">Duvar sabitken görüntüsü yer değiştirir mi?</h3>
+  <p>Bir deney kabının arka duvarı proba 30,8 mm uzaklıkta. Kap içindeki ses hızını değiştir. Saati ilerletip yankıyı yakala. Cihaz her seferinde 1540 m/s ile hesap yaparsa duvarı nereye çizer?</p>
+  <svg viewBox="0 0 340 252" role="img" aria-labelledby="yanki-baslik" aria-describedby="yanki-sonuc">
+    <defs>
+      <linearGradient id="yanki-sivi"><stop stop-color="#173c5d"/><stop offset="1" stop-color="#1c5668"/></linearGradient>
+      <g id="yanki-dalga" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M-9 -9Q-3 0 -9 9M-4 -11Q4 0 -4 11M1 -13Q10 0 1 13"/>
+      </g>
+    </defs>
+    <text x="55" y="24">Prob</text><text x="244" y="24" fill="#f9cf69">Duvar · 30,8 mm</text>
+    <rect x="54" y="36" width="215.6" height="65" fill="url(#yanki-sivi)"/>
+    <path d="M54 36H269.6V101H54" fill="none" stroke="#79aaca"/>
+    <path d="M269.6 35V143" stroke="#f9cf69" stroke-width="4"/>
+    <rect x="26" y="40" width="28" height="57" rx="5" fill="#95b6ca"/>
+    <rect x="46" y="40" width="8" height="57" rx="3" fill="#d3edf2"/>
+    <path d="M26 68H10" stroke="#738da2" stroke-width="8"/>
+    <path id="yanki-gidis" stroke="#f9cf69" stroke-width="3" fill="none"/>
+    <path id="yanki-donus" stroke="#77ffe3" stroke-width="3" fill="none"/>
+    <use id="yanki-isaret" href="#yanki-dalga"/>
+    <text x="107" y="126" fill="#77ffe3">Ekrandaki yer</text>
+    <path d="M54 139H306" stroke="#769ab4" stroke-dasharray="3 3" stroke-width="2"/>
+    <path id="yanki-ekran" d="M-6 115H6L0 125ZM0 125V145" fill="#77ffe3" stroke="#77ffe3" stroke-width="2"/>
+    <text x="84" y="171">Probun kaydı</text><text id="yanki-zaman" x="264" y="171" fill="#77ffe3"/>
+    <path d="M54 211H306M54 205V218M159 205V218M264 205V218" stroke="#769ab4" stroke-width="2"/>
+    <path id="yanki-kayit" stroke="#77ffe3" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+    <path id="yanki-ibre" d="M0 178V219" stroke="#f9cf69" stroke-dasharray="4 3" stroke-width="2"/>
+    <text x="54" y="240">0</text><text x="159" y="240">20</text><text x="269" y="240">40 µs</text>
+  </svg>
+  <div class="field-row">
+    <label for="yanki-hiz">Kaptaki ses hızı</label>
+    <select id="yanki-hiz">
+      <option value="1540">1540 m/s</option>
+      <option value="1400">1400 m/s</option>
+      <option value="1600">1600 m/s</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <label for="yanki-sure">Geçen süre <span id="yanki-saat"></span></label>
+    <input type="range" id="yanki-sure" min="0" max="48" step="0.5" value="20">
+  </div>
+  <button class="app-btn-ghost" id="yanki-bul" type="button" style="min-height:44px;margin-bottom:.6rem">Yankı anına git</button>
+  <output id="yanki-sonuc" for="yanki-sure yanki-hiz" aria-live="polite"></output>
+</section>
+<script>
+(() => {
+  const get = name => document.getElementById("yanki-" + name);
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  const echoTime = () => 2 * 30.8 * 1000 / Number(get("hiz").value);
+  function draw() {
+    const t = Number(get("sure").value), echo = echoTime();
+    const ratio = 2 * t / echo, returning = ratio >= 1, detected = t >= echo;
+    const x = 54 + 215.6 * Math.max(0, 1 - Math.abs(1 - ratio));
+    const estimate = 1.54 * echo / 2, delta = estimate - 30.8;
+    const tick = 54 + t * 5.25, peak = 54 + echo * 5.25;
+    get("gidis").setAttribute("d", "M54 52H" + (returning ? 269.6 : x));
+    get("donus").setAttribute("d", returning ? "M269.6 52V85H" + x : "");
+    get("isaret").setAttribute("color", returning ? "#77ffe3" : "#f9cf69");
+    get("isaret").setAttribute("transform", "translate(" + x + (returning ? " 85) scale(-1 1)" : " 52)"));
+    get("ekran").setAttribute("visibility", detected ? "visible" : "hidden");
+    get("ekran").setAttribute("transform", "translate(" + (54 + 7 * estimate) + " 0)");
+    get("zaman").textContent = get("saat").textContent = fmt(t) + " µs";
+    get("sure").setAttribute("aria-valuetext", fmt(t) + " mikrosaniye");
+    get("ibre").setAttribute("transform", "translate(" + tick + " 0)");
+    get("kayit").setAttribute("d", "M54 211V181M54 211H" + tick + (detected ? "M" + peak + " 211V189" : ""));
+    get("sonuc").textContent = detected
+      ? "Yankı " + fmt(echo) + " µs’de geldi. Ekrandaki derinlik " + fmt(estimate) + " mm. "
+        + (Math.abs(delta) < 0.001 ? "İki hız eşit. İşaret duvarla çakışıyor."
+          : "Cihaz duvarı " + fmt(Math.abs(delta)) + (delta > 0 ? " mm fazla derinde gösterdi. Ses beklenenden yavaş." : " mm fazla yakında gösterdi. Ses beklenenden hızlı."))
+      : (ratio === 1 ? "Darbe duvara ulaştı." : returning ? "Yankı proba dönüyor." : "Darbe duvara doğru ilerliyor.")
+        + " Prob henüz yankı almadı. Derinliği hesaplamak için dönüşü de bekle.";
+  }
+  get("sure").addEventListener("input", draw);
+  get("hiz").addEventListener("change", draw);
+  get("bul").addEventListener("click", () => { get("sure").value = echoTime(); draw(); });
+  draw();
+})();
+</script>
+<p class="tg-care" id="careNote">Buradaki örnekler yalnızca görüntüleme fiziğini açıklar. Bu sayfa tanı koymaz, tetkik veya tedavi önermez. Sağlıkla ilgili kararlar için sağlık uzmanına başvurun. Acil durumda 112’yi arayın.</p>
 
 <div class="tg-tabs" role="tablist" aria-label="Tıbbi görüntüleme bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-t1" role="tab" aria-controls="panel-t1" aria-selected="true" tabindex="0">01 · X-ışını</button>
@@ -471,7 +552,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 
 <div class="tg-step">
-<h2>2. Risk nasıl düşünülür: ne "hepsi tehlikeli" ne "hiçbiri önemli değil"</h2>
+<h2>2. Doz karşılaştırması hangi soruları yanıtlayabilir?</h2>
 <p class="tg-lead">Yüksek dozlarda ışınımın kanser riskini artırdığı iyi bilinir. Tıbbi tetkiklerin düşük doz bölgesinde riskin büyüklüğü doğrudan ölçülemeyecek kadar küçüktür. Radyasyondan korunma, ihtiyatlı bir varsayıma dayanır: doğrusal eşiksiz model (LNT), riskin dozla orantılı arttığını ve güvenli bir eşik olmadığını varsayar. ICRP bu modeli "düşük dozlarda korunma için ihtiyatlı bir temel" olarak niteler; modelin çok düşük dozlarda geçerliliği bilim insanları arasında tartışmalıdır (örneğin Fransız Bilimler Akademisi 2005'te çok düşük dozlar için reddetti). Bu tartışma bir sonuç vermez: bu sayfa iki görüşü de bir tetkik kararına çevirmez.</p>
 <div class="tg-grid">
 <div class="tg-panel">
@@ -530,9 +611,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 </section>
 
-<section class="tg-bridge" aria-labelledby="bridgeH">
+<section class="tg-bridge" data-reading-next aria-labelledby="bridgeH">
 <h2 id="bridgeH">Bundan sonra</h2>
-<p class="tg-note">Bu sayfa Hekim yolunun "İlaç ve görüntü" basamağındadır. Burada değinilip ayrıntısına girilmeyen konular:</p>
+<p class="tg-note">Hekim yolundaki İlaç ve görüntü basamağında tanıştığın yöntemleri aşağıdaki derslerde başka yönleriyle inceleyebilirsin.</p>
 <ul>
 <li><a href="radyoaktif-bozunma.html">Radyoaktif bozunma</a>: yarı ömrün olasılıksal kökeni; nükleer tıp izleyicilerinin zamanla tükenmesi.</li>
 <li><a href="nukleer-fizik.html">Çekirdek bağlanma enerjisi</a>: kütle–enerji eşdeğerliği; 511 keV'lik fotonların aynı E = mc² ilişkisinden gelmesi.</li>
@@ -545,7 +626,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="tg-note" style="margin-top:12px">Üniversitede yeniden karşına çıktığı yerler: tıp fakültesinde biyofizik ve radyoloji dersleri; mühendislikte biyomedikal görüntüleme (Radon dönüşümü, Fourier dilim teoremi, Bloch denklemleri, dalga denklemi), tıbbi fizik ve radyasyondan korunma.</p>
 </section>
 
-<section class="tg-bridge" aria-labelledby="srcH">
+<section class="tg-bridge" data-reading-sources aria-labelledby="srcH">
 <h2 id="srcH">Kaynaklar ve sayılar</h2>
 <p class="tg-note">Sayı biçimi: ondalık virgül, eksi işareti "−", 10 000'den itibaren dar boşlukla binlik ayırma. Kaynaklar 13 Kasım 2026'da açıldı.</p>
 <ul class="tg-src">
@@ -1554,7 +1635,13 @@ let cur='t1';
 function tab(t){cur=t;TABS.forEach(k=>{const on=k===t;$('tab-'+k).setAttribute('aria-selected',on);$('tab-'+k).tabIndex=on?0:-1;$('panel-'+k).hidden=!on;});DRAW[t]();}
 TABS.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const n=TABS.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(TABS[j]);$('tab-'+TABS[j]).focus();}};});
 let raf=0,lastW=0;const schedule=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;DRAW[cur]();});};
-new ResizeObserver(()=>{const w=document.querySelector('.app-content').clientWidth;if(w!==lastW){lastW=w;schedule();}}).observe(document.querySelector('.app-content'));
+// Defter açılışta deneyleri taşır. WebKit'te geçici genişlikleri izlemeye alma.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  const main = document.querySelector('.app-content');
+  new ResizeObserver(() => {
+    if (main.clientWidth !== lastW) { lastW = main.clientWidth; schedule(); }
+  }).observe(main);
+}), { once: true });
 new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 t2Hu();t3r();t6();t7Load();t7Score();tab('t1');
 window.TGFUI=Object.freeze({tab});

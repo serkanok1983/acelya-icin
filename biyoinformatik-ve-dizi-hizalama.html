@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Biyoinformatik: Dizi Hizalama, Puanlama Matrisleri ve Soy Ağaçları</title>
-<meta name="description" content="DNA ve protein dizilerini metin olarak okumak: FASTA, ters tümleyen, genetik kodla çeviri ve açık okuma çerçeveleri; nokta grafiği, düzenleme uzaklığı, Needleman–Wunsch ve Smith–Waterman tabloları adım adım, BLOSUM62, karıştırma testiyle anlamlılık; Jukes–Cantor uzaklığı, UPGMA ve komşu birleştirme ağaçları, önyükleme. Gerçek kayıtlar (NM_000207.3, UniProt globinleri) ve seviyeli alıştırmalar.">
+<meta name="description" content="İki bileklikte aynı boncukları ara. Boşluğun yerini değiştir, eşit puan alan üç dizilişi ayırt et ve bir soy ağacının hangi kanıta dayandığını sorgula.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .bi-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -115,8 +116,74 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </head>
 <body class="app-page" data-page="biyoinformatik-ve-dizi-hizalama">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Biyoinformatik: Dizi Hizalama ve Soy Ağaçları</h1>
-<p class="hint">Bir gen, dört harfli bir alfabeyle yazılmış bir metindir; bir protein yirmi harfli. Biyoinformatik bu metinleri okur, karşılaştırır ve karşılaştırmadan akrabalık çıkarır. Bölümler sırayla bir dizinin altı okuma çerçevesini, iki diziyi göz kararı karşılaştıran nokta grafiğini, en iyi hizalamayı garanti eden dinamik programlama tablosunu, yüksek bir puanın şans eseri çıkıp çıkmadığını sınayan karıştırma testini ve uzaklıklardan soy ağacı kurmayı adım adım gösterir. Gerçek diziler açık veri tabanlarından alındı ve kayıt numaralarıyla verildi; öbürleri “yapay” diye işaretli. En altta üç seviyeli alıştırmalar ve sık yapılan sekiz hata var. Bu sayfa hiçbir şey kaydetmez, hiçbir yere göndermez.</p>
+<p class="hint">İki bileklikte aynı boncukları ara. Boşluğun yerini değiştir, eşit puan alan üç dizilişi ayırt et ve bir soy ağacının hangi kanıta dayandığını sorgula.</p>
+</div>
+
+<section class="field-study" id="boncuk-boslugu" data-after-concepts aria-labelledby="boncuk-soru">
+  <h3 id="boncuk-soru">En yüksek puan tek bir dizilişi mi seçer?</h3>
+  <p>İki bilekliğin ipi koptu. Boncukların sıradaki yerlerini biliyorsun ama hangi çiftlerin karşılıklı durduğunu bilmiyorsun. Üst ipte bir yer boş bırak. Aynı şekil 2 puan kazandırır, farklı şekil 1 puan, boşluk 2 puan kaybettirir.</p>
+  <svg viewBox="0 0 340 218" role="img" aria-labelledby="boncuk-soru" aria-describedby="boncuk-yorum">
+    <defs>
+      <linearGradient id="boncuk-parilti" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#0a1c31" stop-opacity=".32"/></linearGradient>
+    </defs>
+    <path d="M9 52H331M9 142H331" stroke="#9c9076" stroke-width="4" stroke-linecap="round"/>
+    <g id="boncuk-isaret"></g>
+    <g id="boncuk-ust"></g><g id="boncuk-alt"></g>
+    <text x="170" y="201" id="boncuk-hesap"></text>
+  </svg>
+  <div class="field-row">
+    <label for="boncuk-yer">Boşluğun yeri <strong id="boncuk-sayi"></strong></label>
+    <input id="boncuk-yer" type="range" min="1" max="6" value="1">
+  </div>
+  <label for="boncuk-deseni"><input id="boncuk-deseni" type="checkbox">Eşkenar dörtgenlerin işlemelerini de karşılaştır</label>
+  <output id="boncuk-yorum" for="boncuk-yer boncuk-deseni" aria-live="polite"></output>
+  <p>Önce 2, 3 ve 4. yerleri sırayla dene. Sonra işlemeleri açıp aynı üç yere dön. Seçtiğin boşluğun yeri hakkındaki fikrini hangi ayrıntı değiştirdi?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const pos = get("boncuk-yer"), detail = get("boncuk-deseni");
+  const top = ["o","d1","d2","t","s"], bottom = ["o","d1","d","d2","t","s"];
+  const x = i => 35 + 54*i;
+  const shapes = {
+    o: ["M-19 0a19 19 0 1 0 38 0a19 19 0 1 0-38 0","#6fe0b9"],
+    d: ["M0 -23L22 0L0 23L-22 0Z","#ef9a91"],
+    t: ["M0 -22L21 16H-21Z","#ffe08e"],
+    s: ["M-17 -17H17V17H-17Z","#85baff"]
+  };
+  function bead(code,i,y) {
+    const place = 'translate('+x(i)+' '+y+')';
+    if (!code) return '<rect x="-21" y="-21" width="42" height="42" rx="9" fill="#162336" stroke="#ffe08e" stroke-width="2" stroke-dasharray="4 3" transform="'+place+'"/>';
+    const [shape,color] = shapes[code[0]];
+    const design = detail.checked && code.length > 1
+      ? (code==="d1" ? '<circle r="6" fill="#1e243c"/>' : '<path d="M-6 -6L6 6M-6 6L6 -6" stroke="#1e243c" stroke-width="4"/>') : "";
+    return '<g transform="'+place+'"><path d="'+shape+'" fill="'+color+'"/><path d="'+shape+'" fill="url(#boncuk-parilti)" stroke="'+color+'" stroke-width="2"/>'+design+'</g>';
+  }
+  function draw() {
+    const slot = +pos.value - 1, row = top.slice();
+    row.splice(slot,0,null);
+    const points = row.map((v,i) => !v ? -2 : (detail.checked ? v===bottom[i] : v[0]===bottom[i][0]) ? 2 : -1);
+    const matches = points.filter(n => n===2).length, total = points.reduce((a,b)=>a+b,0);
+    get("boncuk-sayi").textContent = (slot+1) + " / 6";
+    pos.setAttribute("aria-valuetext",(slot+1)+". konum");
+    get("boncuk-ust").innerHTML = row.map((v,i)=>bead(v,i,52)).join("");
+    get("boncuk-alt").innerHTML = bottom.map((v,i)=>bead(v,i,142)).join("");
+    get("boncuk-isaret").innerHTML = points.map((n,i) => '<text x="'+x(i)+'" y="21">'+(i+1)+'</text><text x="'+x(i)+'" y="103" fill="'+(n===2?"#8cf4d5":"#ffbc99")+'">'+(n===2?"+2":n===-1?"−1":"−2")+'</text>').join("");
+    get("boncuk-hesap").textContent = matches + " × 2 − " + (5 - matches) + " − 2 = " + String(total).replace("-","−");
+    const hint = matches === 5
+      ? detail.checked ? "Noktalı taşlar ikinci, çarpılı taşlar dördüncü sütunda buluştu. İşlemesiz dörtgenin karşısı boş kaldı. Bu kuralla beş çiftin birden eşleştiği tek diziliş bu." : "Beş boncuğun da eşi var. Aynı puanı veren başka bir yer aramak için boşluğu bir basamak kaydır."
+      : "Farklı çiftler " + points.flatMap((v,i) => v===-1 ? [i+1] : []).join(" ve ") + ". sütunda. Boşluğun hangi yanındaki eşler değişti?";
+    get("boncuk-yorum").textContent = (slot+1) + ". yer · " + matches + " eşleşme · " + total + " puan. " + hint;
+  }
+  pos.addEventListener("input",draw);
+  detail.addEventListener("change",draw);
+  draw();
+})();
+</script>
+
+
 <div class="bi-tabs" role="tablist" aria-label="Biyoinformatik bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-dizi" role="tab" aria-controls="panel-dizi" aria-selected="true" tabindex="0">01 · Dizi ve genetik kod</button>
 <button type="button" class="app-btn-ghost" id="tab-nokta" role="tab" aria-controls="panel-nokta" aria-selected="false" tabindex="-1">02 · Nokta grafiği ve düzenleme</button>
@@ -308,6 +375,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 
 <!-- Alıştırma -->
+<div data-reading-check>
 <h2 class="bi-block-title" id="alistirma">Alıştırma</h2>
 <p class="bi-lead">Üç seviye, her biri birkaç soru türü. Sorular tohumlu bir üreteçten gelir: seviye, tür ve soru no aynıysa soru da aynıdır. Önce ipucu, sonra adım adım çözüm. Sık yapılan bir hatanın sonucunu yazarsan geri bildirim o hatayı adıyla söyler. Bu sayfa hiçbir cevabı kaydetmez ya da göndermez; sayaç sayfayı kapatınca sıfırlanır.</p>
 <div class="bi-grid"><div>
@@ -335,12 +403,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <li>Tam sayı puanlar tam tutmalı. Jukes–Cantor uzaklığı: 0,0005 ya da %0,5 içinde doğru, %1 içinde yaklaşık doğru.</li></ul></details>
 </aside></div>
 
+</div>
 <!-- Sık yapılan hatalar -->
 <h2 class="bi-block-title" id="hatalar">Sık yapılan sekiz hata</h2>
 <p class="bi-lead">Her kartta, gerçek bir analizde sık görülen yanlış bir adım ya da yorum var. Sayılar sayfanın hesap çekirdeğinden gelir: yanlış ile doğrusu aynı veriyle yan yana durur.</p>
 <div class="bi-mistakes" id="mistakes"></div>
 
 <!-- Bundan sonra -->
+<div data-reading-next>
 <h2 class="bi-block-title" id="bundan-sonra">Bundan sonra</h2>
 <p class="bi-lead">Bu sayfa “Genetik ve Biyomühendis” öğrenme yolunun “Hesaplamalı biyoloji” basamağının ilk sayfasıdır. Dizilerin nereden geldiğini <a href="gen-ifadesi-ve-molekuler-biyoloji.html">Gen ifadesi ve moleküler biyoloji</a> anlatır; burada kullanılan genetik kod oradaki çevirinin aynısıdır. <a href="onsart.html">Önşart dizilerinin tamamı</a>.</p>
 <div class="bi-next">
@@ -352,7 +422,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 <p class="bi-note">Genetik yolunun komşu dersleri: <a href="populasyon-genetigi.html">Popülasyon Genetiği</a> ve <a href="gen-muhendisligi.html">Gen Mühendisliği</a>. Üniversitede bu konular biyoinformatik, moleküler evrim ve genomik derslerinde yeniden karşına çıkar: olabilirlik ve Bayesçi soy ağacı yöntemleri, gizli Markov modelleriyle protein aileleri, okuma hizalama ve genom birleştirme.</p>
 
-<details class="bi-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+</div>
+<details data-reading-sources class="bi-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p><b>Sınırlar.</b> ORF araması yalnız ATG ile başlar ve intronları bilmez. Hizalama tablosu doğrusal boşluk kullanır; gerçek proteinler afin boşlukla hizalanır. Karıştırma testinde harf bileşimi korunur, sıra ve yerel bileşim bozulur; p değeri en az 1/(N + 1)’dir. Gumbel uyumu momentler yöntemiyle (ortalama ve standart sapma) yapılır ve kuyrukta bir yaklaştırmadır. Yapay diziler Jukes–Cantor modeliyle üretilir; ekleme ve silme yoktur, bu yüzden hizalama gerekmez. Globin uzaklıkları her çift için ayrı küresel hizalamadan (BLOSUM62, açma 11, uzatma 1) gelir; bir çoklu hizalamadan değil; boşluklu sütunlar sayılmaz. Gerçek analizlerde daha zengin modeller (Kimura, GTR, konumlar arası hız farkı) ve olabilirlik yöntemleri kullanılır. <b>Sayı biçimi:</b> ondalık virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı dar boşluk; çok küçük ve çok büyük sayılar 1,9 × 10¹⁰⁹ biçiminde. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
 <li><a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi">NCBI · The Genetic Codes</a> ve <a href="https://ftp.ncbi.nlm.nih.gov/entrez/misc/data/gc.prt">gc.prt</a>: standart kod (transl_table = 1), 64 kodonun amino asitleri ve başlangıç kodonları (ATG; seyrek TTG, CTG).</li>
@@ -1018,7 +1089,19 @@ $('tbStep').onclick=()=>tbStepN(1);$('tbRow').onclick=()=>{const m=tb.b.length,T
 $('agBootBtn').onclick=agBoot;
 $('pCheck').onclick=pCheck;$('pHint').onclick=pHint;$('pStep').onclick=pStep;$('pNew').onclick=()=>{const e=$('pNo');e.value=String(num('pNo')>=999?1:num('pNo')+1);pLoad();};$('pAns').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pCheck();}});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key==='r'||e.key==='R')values(active,defaults[active]);});
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastW)<.5)return;lastW=w;if(active==='anlam'){if(an.xs.length>=an.N&&an.R)drawHist(K.permSummary(an.R.score,an.xs));}else renders[active]();}).observe(document.querySelector('.app-content'));
+// Ders akışı yerleştikten sonra genişliği izle. Çizim, ölçümle aynı turda boyutu değiştirmesin.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  let lastW = 0;
+  new ResizeObserver(([entry]) => {
+    const w = entry.contentRect.width;
+    if (Math.abs(w - lastW) < .5) return;
+    lastW = w;
+    requestAnimationFrame(() => {
+      if (active !== 'anlam') renders[active]();
+      else if (an.xs.length >= an.N && an.R) drawHist(K.permSummary(an.R.score, an.xs));
+    });
+  }).observe(document.querySelector('.app-content'));
+}), {once: true});
 new MutationObserver(()=>{if(active==='nokta')renderNokta();else if(active!=='anlam')renders[active]();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 Object.entries(defaults).forEach(([t,v])=>setVals(v));buildCode();buildMistakes();pTypes();pLoad();tab('dizi');
 })();

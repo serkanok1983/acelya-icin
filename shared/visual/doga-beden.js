@@ -132,16 +132,31 @@
         return mix(A[1], B[1], phase(u, A[0], B[0]));
       };
       const n = Math.round(size(t)),
-        memory = t >= 0.5;
+        memory = t >= 0.51;
+      // Aynı antijen işareti, alıştırmadaki yıldızın karşılığı.
+      const star = (x, y, since) => {
+        const flash = 1 - phase(since, 0, 0.16);
+        if (flash > 0) p.dot(x, y, 16 + 14 * (1 - flash), null, sun, 3 * flash);
+        p.path(seq(10).map(i => {
+          const a = tau * (i / 10 - 1 / 4), r = (i % 2 ? 6 : 14) + flash * 3;
+          return [x + r * Math.cos(a), y + r * Math.sin(a)];
+        }), null, 0, sun);
+      };
       p.ellipse(237, 170, 133, 102, deep, dim, 3);
+      const since = !p.choice && t >= 0.63 ? t - 0.63 : t;
+      if (since < 0.22) {
+        const radius = 85 * phase(since, 0, 0.22);
+        p.ellipse(237, 170, radius * 1.28, radius, "#ffd77a0c", "#ffd77a52", 3);
+      }
       for (const i of seq(n)) {
         // İçteki üç simge aynı yerde kalsın. Yeni simgeleri çevrelerine sırala.
         const [start, slots, radius] = i < 3 ? [0, 3, 20] : i < 13 ? [3, 10, 48] : [13, 16, 77];
         const a = tau * (i - start) / slots - Math.PI / 2,
           x = 237 + 1.28 * radius * Math.cos(a),
           y = 171 + radius * Math.sin(a),
-          s = i < 3 ? 12 : 10;
-        p.dot(x, y, s, water, memory && i < 3 ? sun : sea, 2.4);
+          s = (i < 3 ? 12 : 10) * (0.65 + 0.35 * phase(size(t) - i, 0.5, 1.5));
+        if (memory && i < 3) p.dot(x, y, s + 4, "#ffd77a44");
+        p.dot(x, y, s, water, memory && i < 3 ? sun : sea, memory && i < 3 ? 3.5 : 2.4);
         p.ellipse(x + 2, y - 1, s * 0.52, s * 0.35, sky, null, 0, -0.45);
         for (const q of [0, 2, 4]) {
           const d = a + q;
@@ -155,7 +170,8 @@
           );
         }
       }
-      p.text(237, 297, n + " temsilî hücre işareti", 18, white);
+      p.text(237, 297, n + " temsilî hücre işareti", 21, white);
+      p.text(237, 39, memory ? "Sarı halka  ·  bellek hücresi" : "İlk yanıt", 21, memory ? sun : white);
       const X = (u) => 428 + 281 * u,
         Y = (v) => 242 - 4.95 * v;
       p.arrow(417, 245, 727, 245, faint, 2);
@@ -165,9 +181,14 @@
         [0.63, p.choice ? "—" : "II"],
       ]) {
         p.dash(X(v), 90, X(v), 251, dim);
-        p.text(X(v) + 4, 272, name, 18, sun);
+        p.text(X(v) + 4, 272, name, 20, sun);
+        if (name !== "—" && t >= v) star(X(v), 67, t - v);
+        else p.dot(X(v), 67, 12, null, faint);
       }
+      const area = seq(101).map(i => [X(t*i/100), Y(size(t*i/100))]);
+      p.path([...area, [X(t),242], [X(0),242]], null, 0, "#6de1d41b");
       if (t >= 0.25) {
+        p.text(406, Y(12), "12", 20, sky);
         p.dash(X(0.25), Y(12), X(t), Y(12), sky);
         p.dot(X(0.25), Y(12), 5, sky);
       }
@@ -175,10 +196,10 @@
         p.box(X(0.51), Y(3), X(t) - X(0.51), 242 - Y(3), "#ffd77a40", null, 0);
         p.line(X(0.51), Y(3), X(t), Y(3), sun, 2);
       }
-      p.trace((u) => [X(u), Y(size(u))], 0, t, sea, 3, 100);
-      p.dot(X(t), Y(size(t)), 6, sun);
-      p.text(568, 67, "Grubun zaman içindeki izi", 17);
-      p.text(591, 297, p.choice ? "I • tek karşılaşma" : "I ve II • karşılaşma anları", 16, faint);
+      p.path(area, sea, 4);
+      p.glow(X(t), Y(size(t)), 10, sun);
+      p.text(578, 27, "Hücre grubunun izi", 21);
+      p.text(591, 297, p.choice ? "I • tek karşılaşma" : "I ve II • karşılaşma anları", 19, faint);
       p.text(
         400,
         349,
@@ -226,7 +247,18 @@
       const x = 137, y = 262, X = x + r * 7 * Math.sin(a), Y = y - r * 7 * Math.cos(a);
       const arm = r * Math.sin(a), moment = 0.2 * arm;
       p.text(44, 36, fmt(angle, 0) + "°", 25, sky);
+      // Ön kol, yükün doğrultusu ve moment kolunun kurduğu dik üçgen.
+      p.path([[x,y], [X,Y], [X,y]], null, 0, "#ffd77a23");
+      if (X - x > 38 && y - Y > 32) {
+        p.line(x,y,X,y,sun,3);
+        p.path([[X-15,y], [X-15,y-15], [X,y-15]], sun, 2);
+      }
       p.arc(x, y, 210, -tau / 4, 0, dim, 2);
+      for (let i = 0; i <= 18; i++) {
+        const q = i * Math.PI / 36;
+        const tick = radius => [x + radius * Math.sin(q), y - radius * Math.cos(q)];
+        p.line(...tick(220), ...tick(i % 3 ? 225 : 233), 5*i <= angle ? sky : dim, 2);
+      }
       p.dash(x, y, x, 36, faint);
       p.line(50, 113, x, y, stone, 32);
       p.line(50, 113, x, y, faint, 5);
@@ -244,6 +276,10 @@
       p.text(X + 16, Y + 45, "20 N", 21, red, "left");
       p.dash(x, y, x, 335, faint);
       p.dash(x, 341, X, 341, sun);
+      for (let i = 0; i < arm - 1e-6; i += 5) {
+        const w = 7 * Math.min(5, arm-i);
+        p.box(x + 7*i, 331, w, 10, i % 10 ? "#cc993e" : sun, null, 1);
+      }
       p.line(x, 349, x + 210, 349, dim);
       for (let i = 0; i <= 30; i++) p.line(x + i * 7, 349, x + i * 7, 349 + (i % 5 ? 5 : 12), i <= arm + 1e-6 ? sun : faint, 1.6);
       p.dot(X, 341, 5, sun);
@@ -260,6 +296,7 @@
         p.line(494 + deg * 3, 92, 494 + deg * 3, 277, dim, 1.3);
       }
       p.trace(u => [494 + u * 3, 277 - 6.2 * r * Math.sin(Math.PI * u / 180)], 0, angle, sea, 5);
+      if (angle > 0) p.dash(494, ty, tx, ty, sea);
       p.dash(tx, ty, tx, 277, sun);
       p.glow(tx, ty, 12, sea);
       p.text(622, 357, "20 × " + fmt(arm / 100, 3) + " ≈ " + fmt(moment, 2) + " N·m", 22, sea);
@@ -302,10 +339,11 @@
       p.text(400,38,p.choice ? "Şekle göre dengele" : "Tek bir kura örneği",22);
       p.text(400,79,"Bekleyen   " + (16-2*done),21,faint);
       for (const id of seq(16)) p.dot(...origin(id),19,deep,dim,1);
+      const counts = groups.map(group => group.slice(0,done).filter(id => !(id%2)).length);
       for (const side of [0,1]) {
         const cx = side ? 657 : 143, group = groups[side];
         const dest = i => [cx-81+54*(i%4), 135+62*Math.floor(i/4)];
-        const triangles = group.slice(0,done).filter(id => !(id%2)).length;
+        const triangles = counts[side];
         p.box(cx-119,91,238,150,deep,dim,14);
         p.text(cx,57,(side ? "B" : "A") + " grubu   ·   " + done + "/8",24);
         for (const i of seq(8)) {
@@ -333,7 +371,16 @@
         shape(...point(f),id);
       }
       p.text(400,320,done + " / 8 tur",22);
-      p.text(400,367,p.choice ? "Her şekil kendi içinde paylaşılıyor" : "Başlangıçta sekiz üçgen ve sekiz daire",22,sky);
+      // Çubuk üçgen sayısı fazla olan gruba uzanır. Her adım bir kişidir.
+      const delta = counts[0] - counts[1];
+      const tip = 400 - 39*delta;
+      p.line(238,357,562,357,dim,4);
+      for (let i=-4; i<=4; i++) p.line(400+39*i,350,400+39*i,364,faint,2);
+      p.line(400,357,tip,357,sun,6);
+      p.dot(tip,357,8,delta ? sun : sea,white,2);
+      p.text(400,383, !done ? "Üçgen farkı" : delta ? (delta>0 ? "A’da " : "B’de ") + Math.abs(delta) + " üçgen fazla" : "Üçgen sayıları eşit",20,white);
+      p.text(205,357,"A",22,delta>0 ? sun : faint);
+      p.text(595,357,"B",22,delta<0 ? sun : faint);
     },
     {
       label: "Katılımcıları gruplara ayır",
@@ -377,6 +424,7 @@
         if (i<=time+1) {
           const value = full ? amount(i) : amount(time);
           p.box(507,row+18,253 * value/start,19,full ? sea : sky);
+          for (let j = 1; j < 8; j++) p.line(507+253*j/8,row+19,507+253*j/8,row+36,deep,1.5);
           if (i>0) p.line(507+253/2**i,row+14,507+253/2**i,row+41,white,2);
         }
       }
@@ -387,6 +435,17 @@
       for (let i=0; i<=time; i++) p.dot(...curve(i),6,white,deep);
       if (time>=hit) p.dot(...curve(hit),12,null,sun,3);
       p.glow(x,y,11,time>=hit ? sun : sea);
+      // Kesikli doğru ile üstel eğri arasındaki küçük farkı sayıyla görünür kıl.
+      const k = Math.min(2, Math.floor(time));
+      const straight = mix(amount(k), amount(k+1), time-k);
+      p.box(237,52,220,85,"#142b38",dim,12);
+      p.dash(250,78,284,78,faint);
+      p.line(250,111,284,111,sea,4);
+      p.text(295,78,"Doğru",19,faint,"left");
+      p.text(295,111,"Eğri",19,sea,"left");
+      p.text(445,78,fmt(straight,2),21,white,"right");
+      p.text(445,111,fmt(amount(time),2),21,sea,"right");
+      if (y - Y(straight) > 1.5) p.dot(x,Y(straight),3,white,deep,1.5);
       p.text(263,371,fmt(time,2)+" yarı ömür",23,white);
       p.text(634,371,time>=hit ? "4 birim   ·   " + hit + ". yarı ömür" : "4 birimin üstünde",22,sun);
     },
@@ -420,6 +479,11 @@
       p.box(X, 72, 751 - X, 135, stone);
       for (let j = 0; j < 190; j++) p.dot(142 + (j * 53 % 596), 79 + (j * 71 % 119), 1 + (j % 3), "#bdeaff17");
       p.line(X, 70, X, 209, red, 4);
+      const reflection = Math.max(0, 1 - Math.abs(us - oneWay)/3);
+      if (reflection > 0) {
+        p.line(X,91,X,188,white, 3 + reflection * 5);
+        p.arc(X,140,23+20*(1-reflection),tau/4,3*tau/4,sky,3*reflection);
+      }
       p.box(49, 94, 76, 90, water, sky, 12);
       p.text(87, 139, "Prob", 22, white);
       p.line(x, 95, x, 183, sky, 6);
@@ -428,6 +492,12 @@
       if (!done) {
         const q = us < oneWay ? x + 27 * reach : X - 27 * back;
         const y = us < oneWay ? 110 : 169;
+        const direction = us < oneWay ? 1 : -1;
+        const a = us < oneWay ? 0 : Math.PI;
+        for (const gap of [10,21,32]) {
+          if (q - direction*gap > x && q - direction*gap < X)
+            p.arc(q-direction*(gap+44),y,44,a-0.65,a+0.65,col,2.5);
+        }
         p.glow(q, y, 14, col);
         p.trace(f => [q + f * 17, y - (1 - f * f) * wave(1.6 * f) * 25], -1, 1, white, 3.5, 48);
       }
@@ -436,6 +506,13 @@
       p.text((x + X) / 2, 248, fmt(oneWay * 1.54) + " mm", 23, white);
       p.text(73, 299, "Kayıt", 20, faint);
       const screen = u => x + 15 * u;
+      // Saati, sesin yüzeye ulaştığı anda iki farklı renge ayır.
+      for (const [from, span, color] of [[0,reach,sun],[oneWay,back,sea]]) {
+        if (!span) continue;
+        p.box(screen(from),276,15*span,46,color+"20",null,0);
+        p.line(screen(from),320,screen(from+span),320,color,4);
+      }
+      if (us >= oneWay) p.dash(screen(oneWay),271,screen(oneWay),320,red);
       p.line(x, 300, screen(40), 300, dim);
       p.trace(u => [screen(u), 300 - 25 * Math.cos(4 * u) * Math.exp(-u * u)], -2, 2, sun, 3);
       if (done) {

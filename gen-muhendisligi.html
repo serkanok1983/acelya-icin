@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gen Mühendisliği: Kesme, Yapıştırma, PCR ve CRISPR'ın Mantığı</title>
-<meta name="description" content="Restriksiyon enzimleriyle bilgisayarda kesim ve benzetilmiş jel; PCR'ın üstel çoğalması, plato ve qPCR eşik döngüsü; primer tasarımının ilkeleri ve bilgisayarda PCR; Sanger ve yeni nesil dizileme; CRISPR–Cas9 kılavuz bulucu, PAM ve onarım; uygulamalar, etik ve yönetişim tarihleriyle. Laboratuvar protokolü içermez.">
+<meta name="description" content="Aynı bahçedeki yaprakları önce boylarına, sonra aldıkları ışığa göre karşılaştır. Bir özelliğin değiştiğini göstermekle nedenini açıklamak arasındaki farkı araştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .ge-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
@@ -93,8 +94,89 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </head>
 <body class="app-page" data-page="gen-muhendisligi">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Gen Mühendisliği</h1>
-<p class="hint">DNA'yı belirli yerlerinden kesmek, parçaları birbirine yapıştırmak, bir bölgeyi milyarlarca kez çoğaltmak, dizisini okumak ve tek bir noktasını değiştirmek: beş yöntem, bir mantık. Her bölümde hesap senin elinde — kesim parçalarını, PCR kopya sayısını, primerin erime sıcaklığını, kılavuz RNA'nın hedefini kendin bul. Sonunda üç seviyeli alıştırmalar ve sık yapılan yedi hata var.</p>
+<p class="hint">Aynı bahçedeki yaprakları önce boylarına, sonra aldıkları ışığa göre karşılaştır. Bir özelliğin değiştiğini göstermekle nedenini açıklamak arasındaki farkı araştır.</p>
+</div>
+
+<section class="field-study" id="yaprak-isigi" data-after-concepts aria-labelledby="yaprak-soru">
+  <h3 id="yaprak-soru">Boy farkı ışıkla birlikte mi değişiyor?</h3>
+  <p>Başka bir bahçeden sekiz yaprak geldi. A ve B iki bitki grubunu, sayılar milimetre cinsinden yaprak boyunu gösteriyor. Hangi grubun ortalaması daha büyük? Işık kayıtlarını açıp aynı koşuldaki yaprakları karşılaştır.</p>
+  <svg viewBox="0 0 340 300" role="img" aria-labelledby="yaprak-soru" aria-describedby="yaprak-liste">
+    <defs>
+      <linearGradient id="yaprak-a" x2=".9" y2="1"><stop stop-color="#c3ffd0"/><stop offset="1" stop-color="#24b7a2"/></linearGradient>
+      <linearGradient id="yaprak-b" x2=".9" y2="1"><stop stop-color="#fff699"/><stop offset="1" stop-color="#ff9961"/></linearGradient>
+      <path id="yaprak-yuz" d="M0 0Q-47 -31 0 -100Q47 -31 0 0"/>
+      <path id="yaprak-damar" d="M0 4V-93M-16 -44L0 -26L16 -44M-14 -63L0 -46L14 -63M-9 -79L0 -66L9 -79" fill="none" stroke="#17494c" stroke-width="1.6"/>
+    </defs>
+    <rect id="yaprak-ust" x="7" y="7" width="326" height="140" rx="10" fill="#1a3442"/>
+    <rect id="yaprak-alt" x="7" y="153" width="326" height="140" rx="10" fill="#2d2e3a"/>
+    <path stroke="#708699" d="M20 111H320 M20 257H320"/>
+    <text x="170" y="29" id="yaprak-ilk"></text>
+    <text x="170" y="175" id="yaprak-son"></text>
+    <g id="yaprak-dizisi"></g>
+  </svg>
+  <div class="field-row">
+    <label for="yaprak-sira">Kayıtları göster</label>
+    <select id="yaprak-sira">
+      <option value="grup">Yalnızca A ve B</option>
+      <option value="bilgi">Işığı da göster</option>
+      <option value="isik">Işığa göre sırala</option>
+    </select>
+  </div>
+  <output id="yaprak-yorum" for="yaprak-sira" aria-live="polite"></output>
+  <details><summary>Sekiz ölçümü oku</summary><p id="yaprak-liste"></p></details>
+  <p>Her iki gruptan eşit sayıda yaprağı hem güneşte hem gölgede gözlemlediğini düşün. Genetik bir açıklamayı tartışmadan önce başka hangi kayıtları isterdin?</p>
+</section>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const order = byId("yaprak-sira");
+  const samples = [32,38,44,54,38,48,54,60].map((length,i) => ({
+    length, group: i < 4 ? "A" : "B", sun: i === 3 || i >= 5
+  }));
+  const mean = a => a.reduce((s, v) => s + v.length, 0) / a.length;
+  // Yapraklar aynı ölçekte ve aynı boyda kalır. Yalnızca yerleri değişir.
+  const leaves = samples.map(({length, group}) => {
+    const leaf = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    leaf.innerHTML = '<g transform="scale(1 '+ (length * .0125) +')"><use href="#yaprak-yuz" fill="url(#yaprak-'+group.toLowerCase()+')"/><use href="#yaprak-damar"/></g>' +
+      '<text y="22">'+group+' · '+length+'</text><text x="25" y="-50" font-size="21" fill="#ffe3a0"></text>';
+    byId("yaprak-dizisi").append(leaf);
+    return leaf;
+  });
+  function draw() {
+    const split = order.value === "isik", show = order.value === "bilgi";
+    const rows = split ? [[0,1,2,4],[3,5,6,7]] : [[0,1,2,3],[4,5,6,7]];
+    const description = [];
+    rows.forEach((row,r) => {
+      const items = row.map(i => samples[i]);
+      const title = split ? (r ? "Güneş" : "Gölge") : (r ? "B grubu" : "A grubu");
+      const summary = split ? ["A","B"].map(g => g + " " + mean(items.filter(v=>v.group === g))).join(" · ") : "ortalama " + mean(items);
+      byId(r ? "yaprak-son" : "yaprak-ilk").textContent = title + " · " + summary + " mm";
+      description.push(title + " için " + items.map(v => v.group + " " + v.length + (show ? (v.sun ? " güneş" : " gölge") : "")).join(", "));
+      row.forEach((i,j) => {
+        const el = leaves[i];
+        const before = el.getAttribute("transform");
+        const after = "translate(" + (54 + 77*j) + " " + (111 + r*146) + ")";
+        el.setAttribute("transform",after);
+        if (before && before !== after && el.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const css = v => v.replace(/(\d+) (\d+)/,"$1px, $2px");
+          el.animate([{transform:css(before)},{transform:css(after)}],{duration:420,easing:"ease-in-out"});
+        }
+        el.lastElementChild.textContent = show ? (samples[i].sun ? "☀" : "◐") : "";
+      });
+    });
+    byId("yaprak-liste").textContent = description.join(". ") + ".";
+    byId("yaprak-yorum").textContent = split
+      ? "Gölgede iki grubun da ortalaması 38 mm, güneşte 54 mm. B’de güneşten gelen yaprak daha çok. Bu sekiz kayıtta ilk farkı grup bileşimi açıklıyor. Her koşulda bir gruptan tek yaprak var. Daha çok ölçümle sonucu sınamak gerekir."
+      : show ? "☀ güneş, ◐ gölge. A’nın bir, B’nin üç yaprağı güneşten geldi. Aynı ışıkta A ve B arasındaki fark sürecek mi?"
+      : "A’da 42 mm, B’de 50 mm. Aradaki 8 mm’yi iki grubun kalıtsal özelliklerine bağlamadan önce hangi yaprakların güneş gördüğüne bak.";
+  }
+  order.addEventListener("change",draw);
+  draw();
+})();
+</script>
+
 <p class="ge-help" id="yardim" role="note"><b>Bu sayfa kavramları ve hesapları öğretir; laboratuvar protokolü değildir.</b> Hiçbir bölümde adım adım deney yordamı, tampon ya da kimyasal karışım tarifi yoktur; gerçek laboratuvar çalışması kurumsal biyogüvenlik onayı, eğitim ve denetim ister. Bütün benzetimler öğretim modelidir. Gerçek diziler NCBI erişim numarasıyla verilir; geri kalanlar açıkça <b>yapay dizi</b> olarak işaretlidir. Sayfa hiçbir şey kaydetmez, hiçbir yere göndermez.</p>
 <div class="ge-tabs" role="tablist" aria-label="Gen mühendisliği bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-kesme" role="tab" aria-controls="panel-kesme" aria-selected="true" tabindex="0">01 · Kesme ve yapıştırma</button>
@@ -382,6 +464,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </section>
 
 <!-- Alıştırma -->
+<div data-reading-check>
 <h2 class="ge-block-title" id="alistirma">Alıştırma</h2>
 <p class="ge-lead">Üç seviye, her biri birkaç soru türü. Sorular tohumlu bir üreteçten gelir: seviye, tür ve “Soru no” aynıysa soru da aynıdır. Önce ipucu, sonra adım adım çözüm. Bu sayfa hiçbir cevabı kaydetmez ya da göndermez; sayaç sayfayı kapatınca sıfırlanır.</p>
 <div class="ge-grid"><div>
@@ -408,6 +491,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <li>Kabul payı: sayılarda %2 (yüzdelerde 0,6 puan, sıcaklıklarda 0,5 °C); biraz dışındaki cevaplar “yakın” sayılır.</li></ul></details>
 </aside></div>
 
+</div>
 <!-- Sık yapılan hatalar -->
 <h2 class="ge-block-title" id="hatalar">Sık yapılan yedi hata</h2>
 <p class="ge-lead">İlk beşi kavram yanılgısıdır: düzeltmesi kartın içinde. Son ikisi hesap hatasıdır; kaydırıcıları oynatıp yanlış adımın nereye götürdüğünü gör.</p>
@@ -419,6 +503,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="ge-mistakes" id="mistakes"></div>
 
 <!-- Bundan sonra -->
+<div data-reading-next>
 <h2 class="ge-block-title" id="bundan-sonra">Bundan sonra</h2>
 <p class="ge-lead">Bu sayfa “Genetik ve Biyomühendis” öğrenme yolunun “Laboratuvar yöntemleri” basamağının son dersidir. Öncesinde moleküler temeller gelir. <a href="ogrenme-yollari.html">Öğrenme yollarının tamamı</a>.</p>
 <div class="ge-next">
@@ -430,7 +515,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 <p class="ge-note">Aynı yolun komşu basamakları: alel sıklıklarının matematiği için <a href="populasyon-genetigi.html">Popülasyon Genetiği</a>, dizilerin bilgisayarda karşılaştırılması için <a href="biyoinformatik-ve-dizi-hizalama.html">Biyoinformatik ve Dizi Hizalama</a>. Üniversitede bu konular moleküler biyoloji, genetik mühendisliği, biyoteknoloji ve biyoinformatik derslerinde yeniden karşına çıkar; C<sub>q</sub> ve standart eğri biyoistatistiğin, hedef dışı taraması ise dizi arama algoritmalarının konusudur.</p>
 
-<details class="ge-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+</div>
+<details data-reading-sources class="ge-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bütün benzetimler öğretim modelidir. Jel göçü log-boyut modelidir (gerçek jelde süre, voltaj, tampon ve DNA'nın biçimi de etkilidir; süper sarmal plazmit doğrusal eşdeğerinden farklı göçer). PCR modeli tek bir plato kapasitesiyle çalışan basit bir yinelemedir; gerçek tepkimede primer tükenmesi, polimerazın yorulması ve ürünün yeniden bağlanması ayrı ayrı etkilidir. Kromatogram yapay veridir. Kapsama modeli okumaları bağımsız ve düzgün dağılmış varsayar; gerçek dizilemede GC yanlılığı ve tekrar bölgeleri boşlukları artırır. Hedef dışı puanı bir tahmin aracı değil, çekirdek bölge fikrini gösteren bir öğretim ölçüsüdür. Onarım modelinde indel uzunlukları düzgün dağılır; gerçekte kısa eksiltmeler daha sıktır. Sayı biçimi: ondalık virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı dar boşluk, büyük ve küçük sayılarda “× 10ⁿ”, yüzde “%94,4” biçiminde. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
 <li><a href="https://www.ncbi.nlm.nih.gov/nuccore/L09137.2">NCBI GenBank L09137.2 · Cloning vector pUC19c, complete sequence (2686 bp)</a>: sayfadaki tek gerçek dizi. Yanisch-Perron C., Vieira J., Messing J., 1985.</li>
@@ -1386,8 +1472,16 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
   if(e.key==='r'||e.key==='R')values(active,defaults[active]);});
 Object.values(defaults).forEach(setVals);outputs();buildMistakes();renderMistakes();pTypes();pLoad();
 fillGuides(false);renders.pcr();renders.dizileme();renders.crispr();renders.uygulama();
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;
-  if(Math.abs(w-lastW)<.5)return;lastW=w;renders[active]();}).observe(document.querySelector('.app-content'));
+// Ders akışı yerleştikten sonra genişliği izle. Çizim, ölçümle aynı turda boyutu değiştirmesin.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  let lastW = 0;
+  new ResizeObserver(([entry]) => {
+    const w = entry.contentRect.width;
+    if (Math.abs(w - lastW) < .5) return;
+    lastW = w;
+    requestAnimationFrame(() => renders[active]());
+  }).observe(document.querySelector('.app-content'));
+}), {once: true});
 tab('kesme');
 
 })();

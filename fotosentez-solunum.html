@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fotosentez ve Solunum Laboratuvarı: Enerji, Işık, Proton</title>
-<meta name="description" content="Bir glikozun ATP defterini basamak basamak tut, tek renkli ışıkla oksijen say, ışık eğrisinde kompansasyon noktasını ölç ve mitokondride protonları tek tek izle: fotosentez ve solunum bir enerji muhasebesidir.">
+<meta name="description" content="Yaprak aydınlıkta da oksijen alır mı? Güneş yükselirken üretim ve tüketimi ayrı izle. Bir saatlik gözlemden bütün günün hesabına geç.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -71,8 +72,96 @@ body.app-page canvas.fs-chart{aspect-ratio:1.3}
 </head>
 <body class="app-page" data-page="fotosentez-solunum">
 <main class="app-content">
-<h1>Fotosentez ve Solunum Laboratuvarı</h1>
-<p class="hint">Bir glikozun enerjisini ATP defterine yaz, tek renkli ışıkla oksijen say, ışık eğrisinden kompansasyon noktasını ölç ve mitokondride protonları zarın iki yanında say. Her sekmede ölçülen ya da sayılan değer, kuramın ya da kaynağın verdiği değerin yanında durur.</p>
+<div class="lesson-intro">
+<h1>Fotosentez ve Solunum</h1>
+<p class="hint">Yaprak aydınlıkta da oksijen alır mı? Güneş yükselirken üretim ve tüketimi ayrı izle. Bir saatlik gözlemden bütün günün hesabına geç.</p>
+</div>
+
+<section class="field-study" id="yapragin-gunu" data-after-concepts aria-labelledby="yaprak-baslik">
+  <h3 id="yaprak-baslik">Bir günlük oksijen hesabı</h3>
+  <p>Yaprak gece gündüz her saat 2 birim O₂ tüketiyor. Aydınlıkta saatlik üretim 6 birimse kaç saatlik ışık günün tüm tüketimini karşılar? Üretimi 4 birime düşürüp yeniden dene.</p>
+  <svg viewBox="0 0 342 202" role="img" aria-labelledby="yaprak-halka yaprak-aciklama">
+    <title id="yaprak-halka">Birer saatlik 24 dilim ve bir günlük oksijen üretimi ile tüketimi</title>
+    <desc id="yaprak-aciklama"></desc>
+    <defs>
+      <radialGradient id="yaprak-ufuk" cy="0.25">
+        <stop stop-color="#7ba999" id="yaprak-isik"/><stop offset="1" stop-color="#142c41"/>
+      </radialGradient>
+      <linearGradient id="yaprak-renk" x1="1" x2="0" y2="1">
+        <stop stop-color="#e8ff94"/><stop offset="1" stop-color="#41dbb8"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(97 100)">
+      <circle r="68" fill="url(#yaprak-ufuk)"/>
+      <g id="yaprak-saatler"></g>
+      <g transform="translate(6 -7)">
+        <path d="M-29 22Q-48 -20 30 -39Q38 27 -18 28Z" fill="url(#yaprak-renk)"/>
+        <path d="M-27 23Q9 -4 30 -39Q38 27 -18 28Z" fill="#159983"/>
+        <path d="M-42 38Q5 1 28 -37M-19 18Q-19 0 -15 -9M-19 18L6 15M-2 2L1 -16M0 0L17 -4M13 -16L23 -19" fill="none" stroke="#07584f" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <text y="48" id="yaprak-gunduz" fill="#ffdc88"></text>
+    </g>
+    <g transform="translate(263 0)">
+      <text y="29" fill="#ffe3a2">Üretim</text>
+      <text y="51" id="yaprak-uretim" font-size="19"></text>
+      <rect x="-59" y="61" width="118" height="11" rx="4" fill="#32485e"/>
+      <rect x="-59" y="61" height="11" rx="4" id="yaprak-brut" fill="#f6c450"/>
+      <text y="98" fill="#abc9ff">Tüketim</text>
+      <text y="120" font-size="19">48 birim</text>
+      <rect x="-59" y="130" width="118" height="11" rx="4" fill="#32485e"/>
+      <rect x="-59" y="130" width="39.333" height="11" rx="4" fill="#96bbff"/>
+      <path d="M-19.667 56V78M-19.667 125V146" fill="none" stroke="#fff" stroke-dasharray="2 4"/>
+      <text y="176" font-size="21" id="yaprak-net"></text>
+    </g>
+  </svg>
+  <div class="field-row">
+    <label for="yaprak-sure">Aydınlık süresi</label>
+    <input id="yaprak-sure" type="range" min="0" max="24" value="10">
+  </div>
+  <label for="yaprak-hiz">Aydınlıkta saatte üretilen O₂</label>
+  <select id="yaprak-hiz">
+    <option value="6">6 birim</option>
+    <option value="4">4 birim</option>
+    <option value="1">1 birim</option>
+  </select>
+  <output id="yaprak-sonuc" for="yaprak-sure yaprak-hiz" aria-live="polite"></output>
+  <p>Halkada her dilim bir saat. Altın dilimler aydınlık, mavi dilimler karanlık. Bu basit modelde hızlar her dönem boyunca sabit. Gerçekte ışık şiddeti de solunum hızı da gün içinde değişebilir.</p>
+</section>
+<script>
+(() => {
+  const lab = document.getElementById("yapragin-gunu");
+  const find = id => lab.querySelector("#yaprak-" + id);
+  function calculate() {
+    const hours = Number(find("sure").value);
+    const rate = Number(find("hiz").value);
+    const gross = hours * rate;
+    const net = gross - 48;
+    let arcs = "";
+    for (let i = 0; i < 24; i++) {
+      const angle = (i - (hours - 1) / 2) * 15;
+      arcs += '<path transform="rotate(' + angle + ')" d="M-9 -79A79 79 0 0 1 9 -79" stroke="' +
+        (i < hours ? '#f6c450" stroke-width="16' : '#8bb6ff" stroke-width="6') + '" fill="none"/>';
+    }
+    const description = hours + " saat aydınlık, " + (24 - hours) + " saat karanlık.";
+    find("sure").setAttribute("aria-valuetext", description);
+    find("saatler").innerHTML = arcs;
+    find("isik").setAttribute("stop-opacity", hours / 24);
+    find("gunduz").textContent = hours + " saat";
+    find("uretim").textContent = gross + " birim";
+    find("brut").setAttribute("width", 118 * gross / 144);
+    find("net").textContent = "Net " + (net > 0 ? "+" : net < 0 ? "−" : "") + Math.abs(net);
+    const direction = net === 0 ? "Gün boyunca üretilen ve tüketilen oksijen eşit." :
+      "Günün sonunda yaprak net " + Math.abs(net) + " birim O₂ " + (net > 0 ? "verdi." : "aldı.");
+    find("aciklama").textContent = description + " " + direction;
+    find("sonuc").textContent = description + " Üretim " + hours + " × " + rate + " = " + gross +
+      " birim. Tüketim 24 × 2 = 48 birim. " + direction +
+      (rate < 2 ? " Aydınlık bir saatte bile tüketim üretimi aşıyor." :
+        net === 0 ? " Aydınlık saatlerde dışarı verilen O₂ gece geri alınan miktarı karşıladı." : "");
+  }
+  lab.addEventListener("input", calculate);
+  calculate();
+})();
+</script>
 
 <div class="fs-tabs" role="tablist" aria-label="Fotosentez ve solunum deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ledger" role="tab" aria-controls="panel-ledger" aria-selected="true" tabindex="0">01 · Enerji muhasebesi</button>
@@ -302,7 +391,7 @@ body.app-page canvas.fs-chart{aspect-ratio:1.3}
   </div>
 </section>
 
-<details class="fs-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="fs-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık noktayla, eksi işareti − ile, binlik ayırıcısız yazılır; çok büyük ve küçük değerler a×10ᵇ biçimindedir; farklar yüzde olarak iki ondalıkla verilir. Sabitler 2019 SI tanım değerleridir: h = 6.62607015×10⁻³⁴ J·s, c = 299792458 m/s, N<sub>A</sub> = 6.02214076×10²³ mol⁻¹, e = 1.602176634×10⁻¹⁹ C; F = eN<sub>A</sub>, R = k<sub>B</sub>N<sub>A</sub>. Aşağıdaki kaynaklar açılıp okundu. Kaynakta bulunmayan değerler (pigment oranları, eğri biçimleri, ışık eğrisi katsayıları, simülasyon hız sabitleri, ΔpH = 0.5) öğretim değeridir ve sayfada öyle yazılıdır.</p>
 <ul>
 <li><a href="https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate">OpenStax · Biology 2e, 6.4</a>: ATP hidrolizi standart koşulda −30.5 kJ/mol, hücrede yaklaşık −57 kJ/mol.</li>
@@ -650,7 +739,16 @@ $('sRun').onclick=toggleProton;$('sFast').onclick=()=>{fastETC(60);draw();};
 $('sDNP').onclick=()=>{setValues({sUnc:.5});resetETC();render();};$('sNoADP').onclick=()=>{setValues({sADP:'off'});resetETC();render();};
 document.addEventListener('keydown',ev=>{if(ev.target.closest('input,select,button,a,textarea,summary')||ev.ctrlKey||ev.metaKey||ev.altKey)return;if(ev.key.toLowerCase()==='r')reset(active);else if(ev.code==='Space'&&(active==='light'||active==='proton')){ev.preventDefault();(active==='light'?toggleLight:toggleProton)();}});
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-new ResizeObserver(()=>draw()).observe(document.querySelector('main'));
+// Ders akışı yerleştikten sonra genişliği izle. Çizim, ölçümle aynı turda boyutu değiştirmesin.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  let lastW = 0;
+  new ResizeObserver(([entry]) => {
+    const w = entry.contentRect.width;
+    if (Math.abs(w - lastW) < .5) return;
+    lastW = w;
+    requestAnimationFrame(draw);
+  }).observe(document.querySelector('.app-content'));
+}), {once: true});
 for(const t of tabs)setValues(defaults[t]);resetPhoton();resetETC();tab('ledger');requestAnimationFrame(frame);
 
 const leafTrial = $('los-isik-atolyesi');

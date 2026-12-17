@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Farmakokinetik: Bir İlaç Vücutta Nasıl Dağılır ve Nasıl Atılır</title>
-<meta name="description" content="İki iz aynı hız sabitiyle azalıyor. Dört birime hangi anda geldiklerini bul. Aynı miktara ulaşmakla aynı oranda azalmanın farkını gör.">
+<title>Farmakokinetik: Bir İlacın Vücuttaki Yolculuğu</title>
+<meta name="description" content="Birinde 32, ötekinde 16 birim var. İkisi de aynı sürede yarıya iniyor. Sarı çizgiye varışlarını karşılaştır, ardından kandaki derişimin bize neler söyleyebildiğini araştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .fk-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
@@ -102,28 +103,64 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </head>
 <body class="app-page" data-page="farmakokinetik">
 <main class="app-content">
-<h1>Farmakokinetik: Bir İlaç Vücutta Nasıl Dağılır ve Nasıl Atılır</h1>
-<p class="hint">Hangi anda yalnız bir iz dört birimin altındadır? İki eğride de aynı yarılanma kuralı geçerli. Miktarlar, kurgusal bir işareti izlemek için kullanılan soyut birimler.</p>
+<div class="lesson-intro">
+<h1>Farmakokinetik: Bir İlacın Vücuttaki Yolculuğu</h1>
+<p class="hint">Birinde 32, ötekinde 16 birim var. İkisi de aynı sürede yarıya iniyor. Sarı çizgiye varışlarını karşılaştır, ardından kandaki derişimin bize neler söyleyebildiğini araştır.</p>
+</div>
 <div class="fk-safe" id="safeNote" role="note">
 <p><strong>Bu bir doz önerisi değildir; ilaç kullanımı için hekime ya da eczacıya danışın.</strong> "İlaç A" uydurma bir ilaçtır; bu sayfadaki bütün parametreler, doz aralıkları ve "etkili aralık" bandı öğretim değeridir, hiçbir gerçek ilaca ait değildir.</p>
 <p>Sağlıkla ilgili kararlar için bir sağlık profesyoneline başvurun; acil durumda 112.</p>
 </div>
 
-<section class="fk-panel" id="iz-atolyesi" aria-labelledby="iz-baslik">
-<h2 id="iz-baslik">Aynı anda iki başlangıcı karşılaştır</h2>
-<div class="fk-field">
-  <label for="iz-sure">Geçen süre <output id="iz-an"></output></label>
-  <input id="iz-sure" type="range" min="0" max="4" step="0.25" value="0">
-</div>
-<div class="scene-examples">
-  <button type="button" class="app-btn-ghost" data-time="2">İki yarı ömür</button>
-  <button type="button" class="app-btn-ghost" data-time="3">Üç yarı ömür</button>
-</div>
-<div style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem">
-  <label for="iz-32">32 birim</label><progress id="iz-32" max="32" style="width:100%;min-width:0"></progress><span id="iz-32-deger"></span>
-  <label for="iz-16">16 birim</label><progress id="iz-16" max="32" style="width:100%;min-width:0;accent-color:#d49426"></progress><span id="iz-16-deger"></span>
-</div>
-<output id="iz-sonuc" aria-live="polite"></output>
+<section class="field-study" id="iz-atolyesi" data-after-concepts aria-labelledby="iz-baslik">
+  <h3 id="iz-baslik">Aynı yükseklik aynı miktar mı?</h3>
+  <p>İki kayıtta da aynı sürede aynı pay kayboluyor. Önce her ikisini de 32 birimlik cetvelle oku. Sonra her kayıt için kendi başlangıcını %100 say. Sarı çizgilerin neden ayrıldığını açıklayabilir misin?</p>
+  <svg viewBox="0 0 340 242" role="img" aria-labelledby="iz-baslik" aria-describedby="iz-sonuc">
+    <defs>
+      <linearGradient id="iz-mavi" x2="0" y2="1"><stop stop-color="#78ffed"/><stop offset="1" stop-color="#0f777d"/></linearGradient>
+      <linearGradient id="iz-pembe" x2="0" y2="1"><stop stop-color="#ffc6c2"/><stop offset="1" stop-color="#ae4763"/></linearGradient>
+      <pattern id="iz-hucre" width="20" height="16" patternUnits="userSpaceOnUse">
+        <path d="M0 0H20V16" fill="none" stroke="#102032" stroke-width="3"/>
+      </pattern>
+      <g id="iz-kasa">
+        <rect x="-5" y="-5" width="90" height="138" rx="8" fill="#243c54" stroke="#7896b0"/>
+        <rect width="80" height="128" fill="#183043"/>
+      </g>
+    </defs>
+    <g font-size="16">
+      <text x="88" y="25" fill="#78ffed">Başlangıç 32</text>
+      <text x="248" y="25" fill="#ffc6c2">Başlangıç 16</text>
+      <text x="88" y="210" id="iz-32-deger"/>
+      <text x="248" y="210" id="iz-16-deger"/>
+    </g>
+    <g transform="translate(48 48)">
+      <use href="#iz-kasa"/>
+      <rect id="iz-32" width="80" height="128" fill="url(#iz-mavi)"/>
+      <rect width="80" height="128" fill="url(#iz-hucre)"/>
+      <path id="iz-32-esik" d="M-23 112H97" stroke="#ffd65f" stroke-width="3"/>
+    </g>
+    <g transform="translate(208 48)">
+      <use href="#iz-kasa"/>
+      <rect id="iz-16" width="80" y="64" height="64" fill="url(#iz-pembe)"/>
+      <rect width="80" height="128" fill="url(#iz-hucre)"/>
+      <path id="iz-16-esik" d="M-17 112H103" stroke="#ffd65f" stroke-width="3"/>
+    </g>
+    <path d="M148 48H187M148 112H187M148 176H187" stroke="#a0b7d2" stroke-dasharray="4 3"/>
+    <text id="iz-tavan" x="168" y="41">32</text>
+    <text id="iz-orta" x="168" y="103">16</text>
+    <text x="168" y="169">0</text>
+    <text x="170" y="232" fill="#ffd65f">Sarı çizgi her iki kayıtta 4 birim</text>
+  </svg>
+  <div class="field-row">
+    <label for="iz-sure">Geçen süre <strong id="iz-an"></strong></label>
+    <input id="iz-sure" type="range" min="0" max="4" step="0.25" value="0">
+  </div>
+  <div class="scene-examples">
+    <button type="button" class="app-btn-ghost" data-time="2">İki yarı ömür</button>
+    <button type="button" class="app-btn-ghost" data-time="3">Üç yarı ömür</button>
+  </div>
+  <label for="iz-pay"><input id="iz-pay" type="checkbox">Her başlangıcı %100 say</label>
+  <output id="iz-sonuc" for="iz-sure iz-pay" aria-live="polite"></output>
 </section>
 
 <div class="fk-tabs" role="tablist" aria-label="Farmakokinetik bölümleri">
@@ -425,7 +462,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 </section>
 
-<section class="fk-bridge" aria-labelledby="bridgeH">
+<section class="fk-bridge" data-reading-next aria-labelledby="bridgeH">
 <h2 id="bridgeH">Bundan sonra</h2>
 <p class="fk-note">Bu sayfa Hekim yolunun "İlaç ve görüntü" basamağının ilk dersidir. Burada kullanılan fikirlerin kendi sayfaları:</p>
 <ul>
@@ -437,9 +474,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <li><a href="bagisiklik-ve-mikrobiyoloji.html">Bağışıklık ve mikrobiyoloji</a> ve <a href="epidemiyoloji-ve-klinik-arastirma.html">Epidemiyoloji ve klinik araştırma</a>: ilaçların hedefleri ve bir tedavinin işe yaradığının nasıl sınandığı.</li>
 </ul>
 <p class="fk-note" style="margin-top:12px">Üniversitede yeniden karşına çıktığı yerler: farmakoloji ve klinik farmakoloji derslerinde bölme modelleri, popülasyon farmakokinetiği (doğrusal olmayan karma etkiler modelleri), fizyoloji temelli modeller; mühendislikte aynı "kap" modelleri <a href="kimyasal-kinetik.html">kimyasal kinetik</a> ve tepkime mühendisliğinde kullanılır.</p>
-<div class="fk-safe" role="note"><p><strong>Bu bir doz önerisi değildir; ilaç kullanımı için hekime ya da eczacıya danışın.</strong> Sağlıkla ilgili kararlar için bir sağlık profesyoneline başvurun; acil durumda 112.</p></div>
-<div class="fk-sources"><strong>Açılan kaynaklar.</strong> S. Grogan, C. V. Preuss, "Pharmacokinetics", StatPearls (NCBI Bookshelf, güncelleme 30 Temmuz 2023): <a href="https://www.ncbi.nlm.nih.gov/books/NBK557744/" rel="noopener">ncbi.nlm.nih.gov/books/NBK557744</a> — ADME, dağılım hacmi, klerens, t½ = 0,693·V/CL, kararlı duruma 4–5 yarılanma süresinde ulaşma, yükleme dozu = V·C/F. D. Denault, P. Patel, J. V. Ashurst, "Physiology, Zero- and First-Order Kinetics", StatPearls (güncelleme 10 Ocak 2026): <a href="https://www.ncbi.nlm.nih.gov/books/NBK499866/" rel="noopener">ncbi.nlm.nih.gov/books/NBK499866</a> — doyma, Michaelis–Menten, etanol ve fenitoin örnekleri. Formüllerin türetmeleri sayfanın kendi metnidir; İlaç A'nın bütün sayıları uydurmadır.</div>
 </section>
+<details class="fk-sources" data-reading-sources><summary>Modelin sınırları ve kaynakları</summary>
+<p>İlaç A ve tüm sayılar kurgusaldır. Grafiklerdeki bantlar, karşılaştırma için seçilmiş örnek aralıklardır. Bu basitleştirmelerden kişisel ilaç kullanımına ilişkin sonuç çıkarılamaz.</p>
+<p>Görünür hacim ve klerens için <a href="https://www.ncbi.nlm.nih.gov/books/NBK557744/" rel="noopener">StatPearls, Pharmacokinetics</a>, hızın miktara bağlılığı için <a href="https://www.ncbi.nlm.nih.gov/books/NBK499866/" rel="noopener">Physiology, Zero- and First-Order Kinetics</a>. Denklemler sayfadaki varsayımlara göre türetilmiştir.</p>
+</details>
 </main>
 <script>
 /* KERNEL-BEGIN */
@@ -1025,23 +1064,33 @@ window.FarmakoUI=Object.freeze({tab});
 <script>
 (() => {
   const lab = document.getElementById("iz-atolyesi");
-  const result = lab.querySelector("#iz-sonuc");
-  const time = lab.querySelector("#iz-sure");
+  const get = id => lab.querySelector("#iz-" + id);
+  const time = get("sure"), relative = get("pay");
   const fmt = value => value.toLocaleString("tr-TR",{maximumFractionDigits:2});
   function show() {
     const t = Number(time.value), share = 2 ** -t;
-    lab.querySelector("#iz-an").textContent = fmt(t)+" yarı ömür";
+    const fraction = "%" + fmt(share * 100);
+    get("an").textContent = fmt(t) + " yarı ömür";
+    time.setAttribute("aria-valuetext", get("an").textContent);
+    get("tavan").textContent = relative.checked ? "%100" : "32";
+    get("orta").textContent = relative.checked ? "%50" : "16";
     for (const start of [32,16]) {
-      const bar = lab.querySelector("#iz-"+start), value = start*share;
-      bar.value = value;
-      bar.setAttribute("aria-valuetext",fmt(value)+" birim");
-      lab.querySelector("#iz-"+start+"-deger").textContent = fmt(value);
+      const value = start * share, unit = 128 / (relative.checked ? start : 32);
+      get(start).setAttribute("height", unit * value);
+      get(start).setAttribute("y", 128 - unit * value);
+      get(start + "-deger").textContent = relative.checked ? fraction : fmt(value) + " birim";
+      get(start + "-esik").setAttribute("transform", "translate(0 " + (16 - unit * 4) + ")");
     }
-    result.textContent = "İki başlangıçtan da %"+fmt(share*100)+" kaldı. " +
-      (t<2 ? "İki miktar da dört birimin üstünde." : t===2 ? "Küçük iz tam dört birimde." :
-       t<3 ? "Yalnız küçük iz dört birimin altında." : t===3 ? "Büyük iz tam dört birimde." : "İki miktar da dört birimin altında.");
+    get("sonuc").textContent = "Solda " + fmt(32*share) + ", sağda " + fmt(16*share) + " birim var. İki başlangıçtan da " + fraction + " kaldı. " +
+      (relative.checked ? "Dört birim solda %12,5, sağda %25 demek. Ölçeği değiştirince yalnızca payları gösteren yükseklikler eşitlendi." :
+       t < 2 ? "İki miktar da dört birimin üstünde. Hangisi önce sarı çizgiye inecek?" :
+       t === 2 ? "Sağdaki iz dört birime ulaştı. Soldaki için bir yarı ömür daha gerekiyor." :
+       t < 3 ? "Yalnız küçük iz dört birimin altında." :
+       t === 3 ? "Soldaki iz de dört birime ulaştı. Sağdaki, çizgiyi bir yarı ömür önce geçti." :
+       "İki miktar da dört birimin altında. Solda hâlâ sağdakinin iki katı var.");
   }
   time.addEventListener("input",show);
+  relative.addEventListener("change",show);
   for (const button of lab.querySelectorAll("[data-time]")) button.onclick = () => {time.value=button.dataset.time; show();};
   show();
 })();

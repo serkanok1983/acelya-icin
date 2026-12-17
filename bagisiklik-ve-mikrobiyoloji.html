@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bağışıklık ve Mikrobiyoloji: Mikroplar, Savunma, Aşı ve Direnç</title>
-<meta name="description" content="Mikropların boyut cetveli, Semmelweis’in sayımları ve Koch postulatları; yapay veriyle bakteri büyüme eğrisi ve ikilenme süresi; klon seçimiyle birincil ve ikincil bağışık yanıt; sürü bağışıklığı eşiği ve aşı güvenliğinin kanıtı; MİK deneyi ve direncin seçilimi. Tanı ya da tedavi önermez.">
+<meta name="description" content="İlk yanıt sönünce geriye ne kalır? Aynı işareti ve yeni bir işareti ayrı ayrı göster, hücre gruplarını zaman içinde izle ve bağışıklık belleğinin sınırlarını keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .bm-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
@@ -96,9 +97,60 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </head>
 <body class="app-page" data-page="bagisiklik-ve-mikrobiyoloji">
 <main class="app-content">
-<h1>Bağışıklık ve Mikrobiyoloji</h1>
-<p class="hint">Gözle görülmeyen canlılar nasıl keşfedildi, bir bakteri kültürü neden önce durgun sonra patlarcasına büyür, beden bir mikrobu ikinci kez nasıl hemen tanır, aşı ve sürü bağışıklığı neden işe yarar, antibiyotik direnci nasıl seçilir? Her bölüm bir deney ya da veri incelemesiyle başlar; sonunda üç seviyeli alıştırmalar ve sık yapılan sekiz hata var.</p>
-<p class="bm-help" id="yardim" role="note"><b>Bu sayfa tıbbın bilimsel temelini anlatır; tanı koymaz, tedavi, ilaç ya da doz önermez.</b> Sağlıkla ilgili kararlar için bir sağlık profesyoneline başvurun; acil durumda 112. Simülasyonlar öğretim modelidir; “yapay veri” diye işaretli bütün sayılar gerçek bir hastadan, ilaçtan ya da deneyden gelmez. Gerçek veriler açılan kaynaklardan, yılıyla verilir. Sayfa hiçbir şey kaydetmez, hiçbir yere göndermez.</p>
+<div class="lesson-intro">
+<h1>Bağışıklık ve Mikrobiyoloji: Mikroplar, Savunma, Aşı ve Direnç</h1>
+<p class="hint">İlk yanıt sönünce geriye ne kalır? Aynı işareti ve yeni bir işareti ayrı ayrı göster, hücre gruplarını zaman içinde izle ve bağışıklık belleğinin sınırlarını keşfet.</p>
+</div>
+<p class="bm-help" id="yardim" role="note"><strong>Bu ders tanı koymaz, tedavi veya ilaç önermez.</strong> Alıştırmalar yapay verilerle çalışır. Yayımlanmış örneklerin kaynakları ayrıca belirtilir. Defter bu tarayıcıda tutulur. Kişisel sağlık bilgilerini yazma. Sağlıkla ilgili kararlar için bir sağlık uzmanına başvur. Acil durumda 112’yi ara.</p>
+<section class="field-study" id="bellek-isareti" data-after-concepts aria-labelledby="bellek-baslik">
+  <h3 id="bellek-baslik">İkinci karşılaşma kimin için ikinci?</h3>
+  <p>İlk kez yıldız biçimli bir işaretle karşılaşıldı. Yıldızı tanıyan bellek hücreleri kaldı. Sonraki karşılaşmada yıldızın yerine baklava biçimli bir işaret koy. Hangi hücre grubu yanıt verecek?</p>
+  <svg viewBox="0 0 340 244" role="img" aria-labelledby="bellek-baslik" aria-describedby="bellek-yanit">
+    <defs>
+      <radialGradient id="hucre-zemini" cx=".35" cy=".3">
+        <stop stop-color="#93ffff"/><stop offset="1" stop-color="#1a8188"/>
+      </radialGradient>
+      <path id="yildiz" d="M0 -13 3.3 -4.8 12.5 -4.1 5.5 1.8 7.7 10.5 0 5.8 -7.7 10.5 -5.5 1.8 -12.5 -4.1 -3.3 -4.8Z" fill="#ffce6d"/>
+      <path id="baklava" d="M0 -13 10 0 0 13 -10 0Z" fill="#f4a3c1"/>
+      <g id="temsil-hucre">
+        <circle r="11" fill="url(#hucre-zemini)"/>
+        <ellipse cx="1" cy="1" rx="6" ry="4.5" fill="#114e65" transform="rotate(-30)"/>
+        <path d="M-4 -9L-6 -13M4 -9L6 -13M10 0H14M0 10V14M-10 0H-14" stroke="#9bfded" stroke-width="1.5"/>
+      </g>
+    </defs>
+    <text x="75" y="26">İlk işaret</text><text x="252" y="26">Sonraki işaret</text>
+    <use href="#yildiz" x="75" y="51"/>
+    <path d="M112 51H207M200 45L207 51 200 57" fill="none" stroke="#a6cbe5" stroke-width="2"/>
+    <use href="#yildiz" x="252" y="51" id="bellek-yeni"/>
+    <g transform="translate(0 78)">
+      <rect x="8" width="324" height="59" rx="12" fill="#253c50"/>
+      <use href="#yildiz" x="31" y="28"/>
+      <text x="81" y="24" fill="#ffce6d">Yıldız</text><text id="hucre-a" x="81" y="45"/>
+      <g id="bellek-a"/>
+    </g>
+    <g transform="translate(0 144)">
+      <rect x="8" width="324" height="59" rx="12" fill="#253c50"/>
+      <use href="#baklava" x="31" y="28"/>
+      <text x="81" y="24" fill="#f4a3c1">Baklava</text><text id="hucre-b" x="81" y="45"/>
+      <g id="bellek-b"/>
+    </g>
+    <text x="170" y="230" fill="#ffda86">Sarı halkalar belleği gösterir</text>
+  </svg>
+  <div class="field-row">
+    <label for="bellek-sec">Sonraki karşılaşma</label>
+    <select id="bellek-sec">
+      <option value="yildiz">Yine yıldız</option>
+      <option value="baklava">İlk kez baklava</option>
+      <option value="yok">Yeni işaret yok</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <label for="bellek-an">Gözlem anı <strong id="bellek-zaman"></strong></label>
+    <input id="bellek-an" type="range" min="0" max="3" value="1" step="1">
+  </div>
+  <output id="bellek-yanit" for="bellek-sec bellek-an" aria-live="polite"></output>
+  <p>Bu çizimde her grup yalnızca kendi işaretini tanıyor. Simgeler yanıtın gelişimini anlatıyor. Gerçek hücre sayısı, süre veya kişisel korunma düzeyi göstermiyor.</p>
+</section>
 <div class="bm-tabs" role="tablist" aria-label="Bağışıklık ve mikrobiyoloji bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-mikrop" role="tab" aria-controls="panel-mikrop" aria-selected="true" tabindex="0">01 · Mikrop dünyası</button>
 <button type="button" class="app-btn-ghost" id="tab-buyume" role="tab" aria-controls="panel-buyume" aria-selected="false" tabindex="-1">02 · Bakteri büyümesi</button>
@@ -427,6 +479,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="bm-mistakes" id="mistakes"></div>
 
 <!-- Bundan sonra -->
+<section data-reading-next>
 <h2 class="bm-block-title" id="bundan-sonra">Bundan sonra</h2>
 <p class="bm-lead">Bu sayfa “Hekim (Tıp)” öğrenme yolunun “Hastalık ve savunma” basamağının ilk dersidir. Öncesinde “Beden” basamağı gelir: <a href="homeostaz-ve-geri-besleme.html">Homeostaz ve Geri Besleme</a>. <a href="ogrenme-yollari.html">Öğrenme yollarının tamamı</a>.</p>
 <div class="bm-next">
@@ -437,7 +490,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 <p class="bm-note">Yolun sonraki basamakları: <a href="farmakokinetik.html">Farmakokinetik</a> ve <a href="epidemiyoloji-ve-klinik-arastirma.html">Epidemiyoloji ve Klinik Araştırma</a>. Üniversitede bu konular tıbbi mikrobiyoloji, immünoloji, enfeksiyon hastalıkları ve halk sağlığı derslerinde yeniden karşına çıkar; büyüme eğrisi ve seçilim modelleri matematiksel biyolojinin, orman grafiği ise meta-analiz ve biyoistatistiğin konusudur.</p>
 
-<details class="bm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+</section>
+<details class="bm-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bütün simülasyonlar öğretim modelidir: büyüme eğrisi (Baranyi tipi gecikme, Monod tipi besin sınırı, açlık sonrası sabit ölüm), klon seçimi (40 klon, bellekten plazmaya gecikmeli geçiş; bellek hücreleri zamanla azalmaz, bu yüzden ikinci karşılaşmanın günü sonucu değiştirmez), dallanma süreci (Poisson), MİK ve seçilim (Hill tipi net büyüme hızı, ortak besin sınırı). Hiçbiri bir hastanın, bir ilacın ya da bir hastalığın gerçek seyrini öngörmez. Sayı biçimi: ondalık virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı dar boşluk, büyük ve küçük sayılarda “× 10ⁿ”, yüzde “%94,4” biçiminde. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
 <li><a href="https://openstax.org/books/microbiology/pages/3-2-foundations-of-modern-cell-theory">OpenStax Microbiology 3.2</a>: Semmelweis 1847 ve klorlu kireç, Pasteur 1862, Lister 1867, Koch.</li>
@@ -1007,8 +1061,62 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
 $('micStrain').innerHTML=K.STRAINS.map(s=>'<option value="'+s.id+'">'+esc(s.name+' · gerçek eşik ≈ '+K.fmt(s.z,0)+' µg/mL')+'</option>').join('');
 $('fpRow').innerHTML=K.EVIDENCE.map(r=>'<option value="'+r.id+'">'+esc(r.study+' · '+r.what)+'</option>').join('');
 initMikrop();Object.values(defaults).forEach(setVals);outputs();buildMistakes();renderMistakes();pTypes();pLoad();renderHerd();renderForest();
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastW)<.5)return;lastW=w;renders[active]();}).observe(document.querySelector('.app-content'));
+// Ders akışı yerleştikten sonra genişliği izle. Çizim, ölçümle aynı turda boyutu değiştirmesin.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  let lastW = 0;
+  new ResizeObserver(([entry]) => {
+    const w = entry.contentRect.width;
+    if (Math.abs(w - lastW) < .5) return;
+    lastW = w;
+    requestAnimationFrame(() => renders[active]());
+  }).observe(document.querySelector('.app-content'));
+}), {once: true});
 tab('mikrop');
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById("bellek-" + id);
+  const pick = get("sec"), time = get("an");
+  const phases = ["Başlangıç", "Erken", "Daha geç", "Yanıtın ardından"];
+  function render(key, n) {
+    const row = get(key);
+    row.replaceChildren();
+    document.getElementById("hucre-" + key).textContent = n + " simge";
+    for (let i=0; i<n; i++) {
+      const cell = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      cell.setAttribute("href","#temsil-hucre");
+      const cx = 135 + (i%7)*29, cy = i<7 ? 16 : 43;
+      cell.setAttribute("transform","translate(" + cx + " " + cy + ") scale(.81)");
+      row.append(cell);
+      if (key === "a" && i < 3) {
+        const ring = document.createElementNS("http://www.w3.org/2000/svg","circle");
+        ring.setAttribute("cx",cx);ring.setAttribute("cy",cy);ring.setAttribute("r","12");
+        ring.setAttribute("fill","none");ring.setAttribute("stroke","#ffda86");ring.setAttribute("stroke-width","2");
+        row.append(ring);
+      }
+    }
+  }
+  function refresh() {
+    const t = +time.value, key = pick.value;
+    const a = key === "yildiz" ? [3,10,14,5][t] : 3;
+    const b = key === "baklava" ? [1,1,7,2][t] : 1;
+    get("zaman").textContent = phases[t];
+    time.setAttribute("aria-valuetext",phases[t]);
+    get("yeni").setAttribute("display",key === "yok" ? "none" : "inline");
+    if (key !== "yok") get("yeni").setAttribute("href","#" + key);
+    render("a",a);render("b",b);
+    get("yanit").textContent = "Yıldız grubunda " + a + ", baklava grubunda " + b + " simge var. " +
+      (key === "yok" ? "Yeni karşılaşma yok. Sarı halkalar duruyor, ikinci bir yükseliş görünmüyor." :
+       t === 0 ? "Üç sarı halka var. İlk yanıtı hangi grup hatırlıyor? Erken kayda geç." :
+       t === 3 ? "Yanıtın ardından etkin grubun sayısı azaldı. Erken kayda dönüp işareti değiştirirsen ilk farkı görebilirsin." :
+       key === "yildiz" ? "Yıldız yeniden geldi. Yıldızı tanıyan grup erken kayıtta büyümeye başladı. Bu, ikincil yanıt örneği." :
+       t === 1 ? "Yıldızın belleği baklavayı tanımıyor. Baklava grubu bu işaretle ilk kez karşılaşıyor. Bir sonraki anı incele." :
+       "Baklava grubu daha geç büyüdü. Çizelgede ikinci olay olsa da bu grup için birincil yanıttı.");
+  }
+  pick.addEventListener("change",refresh);
+  time.addEventListener("input",refresh);
+  refresh();
 })();
 </script>
 </body>
