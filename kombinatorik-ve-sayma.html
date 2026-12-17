@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kombinatorik ve Sayma: Seçimler, Güvercin Yuvası, İçerme–Dışlama ve Catalan</title>
-<meta name="description" content="Altı kişi tokalaşınca defterlerinde otuz kayıt oluştu. Gerçekte kaç kez el sıkıştılar? Çiftleri sayıp doğum günü olasılığına geç.">
+<meta name="description" content="Bir tokalaşma neden iki deftere yazılır? Desenli karolarda sırayı ve tekrarı değiştir. Aynı sonucun kaç kez sayıldığını bulup şapka ve doğum günü sorularını çöz.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -67,8 +68,76 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 </head>
 <body class="app-page" data-page="kombinatorik-ve-sayma">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Kombinatorik ve Sayma</h1>
-<p class="hint">Önce bir çifti seç. İki kişinin yerini değiştirince aynı sonucu mu elde ediyorsun? Şapka dağıtırken ve doğum günlerini karşılaştırırken aynı soruyu yeniden sor.</p>
+<p class="hint">Bir tokalaşma neden iki deftere yazılır? Desenli karolarda sırayı ve tekrarı değiştir. Aynı sonucun kaç kez sayıldığını bulup şapka ve doğum günü sorularını çöz.</p>
+</div>
+<section class="field-study" id="iki-karo" data-after-concepts aria-labelledby="karo-soru">
+  <h3 id="karo-soru">Panoyu çevirince yeni bir desen mi görüyorsun?</h3>
+  <p>Dört çeşit karodan ikisini yan yana koy. Satır soldaki, sütun sağdaki karoyu seçiyor. Solda çiçek, sağda yıldız olan panoyu bul. Peki ters dizilişi nerede?</p>
+  <svg viewBox="0 0 344 270" role="img" aria-labelledby="karo-soru" aria-describedby="karo-yorum">
+    <defs>
+      <g id="karo-cicek" fill="#75e5cf">
+        <circle cx="-5" r="4"/><circle cx="5" r="4"/><circle cy="-5" r="4"/><circle cy="5" r="4"/>
+        <circle r="2.8" fill="#123042"/>
+      </g>
+      <path id="karo-yildiz" d="M0 -10L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="#ffe28b"/>
+      <path id="karo-dalga" d="M-9 -3Q-4 -8 0 -3T9 -3M-9 4Q-4 -1 0 4T9 4" fill="none" stroke="#99bbff" stroke-width="3.5"/>
+      <path id="karo-baklava" d="M0 -9L8 0 0 9 -8 0Z" fill="none" stroke="#ff9c8c" stroke-width="3"/>
+    </defs>
+    <text x="184" y="20">Sağdaki karo</text>
+    <text transform="translate(18 131) rotate(-90)">Soldaki karo</text>
+    <g id="karo-izgara"></g>
+    <text id="karo-sayim" x="172" y="253" fill="#ffe28b"></text>
+  </svg>
+  <label for="karo-sira"><input id="karo-sira" type="checkbox" checked>Sağ ile solun yer değiştirmesi yeni bir desen olsun</label>
+  <label for="karo-tekrar"><input id="karo-tekrar" type="checkbox">İki karo aynı desenden olabilsin</label>
+  <output id="karo-yorum" aria-live="polite" for="karo-sira karo-tekrar"></output>
+  <p>Sırayı önemsiz sayarken aynı deseni iki kez kullanmaya izin ver. Çift çiçekli panonun başka bir kutuda eşi var mı? Neden bütün kutuların sayısını ikiye bölemiyorsun?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const order = get("karo-sira"), repeat = get("karo-tekrar");
+  const motifs = ["cicek","yildiz","dalga","baklava"];
+  const stamp = (i,x,y) => '<use href="#karo-'+motifs[i]+'" x="'+x+'" y="'+y+'"/>';
+  const grid = get("karo-izgara");
+  const X = i => 90 + 69*i, Y = i => 75 + 43*i;
+  const cells = [];
+  let markup = "";
+  for (let i=0; i<4; i++) {
+    markup += stamp(i,X(i),42) + stamp(i,44,Y(i));
+    for (let j=0; j<4; j++) {
+      markup += '<g transform="translate('+X(j)+' '+Y(i)+')"><rect x="-30" y="-18" width="60" height="36" rx="7" fill="#1d3c51" stroke="#4b6c81"/>';
+      markup += '<path d="M0 -14V14" stroke="#87a0ac" stroke-opacity=".4"/>'+stamp(i,-14,0)+stamp(j,14,0)+'</g>';
+      cells.push([i,j]);
+    }
+  }
+  grid.innerHTML = markup;
+  const tiles = [...grid.children].filter(el => el.localName === "g");
+  function draw() {
+    let total = 0;
+    cells.forEach(([i,j],k) => {
+      const tile = tiles[k];
+      const counted = i===j ? repeat.checked : order.checked || i<j;
+      total += Number(counted);
+      tile.style.opacity = counted ? 1 : .22;
+      tile.firstElementChild.setAttribute("stroke", i+j===1 ? "#ffe28b" : i===j ? "#75e5cf" : "#4b6c81");
+      tile.firstElementChild.setAttribute("stroke-width", i+j===1 || i===j ? 2 : 1);
+    });
+    const side = order.checked ? 12 : 6;
+    get("karo-sayim").textContent = side + " farklı çift + " + (repeat.checked ? 4 : 0) + " ikiz = " + total + " pano";
+    get("karo-yorum").textContent = (order.checked
+      ? "Sarı çerçeveli iki diziliş de sayılıyor. İlk karo için dört, farklı bir ikinci karo için üç seçenek var."
+      : "Çiçek ile yıldızın iki dizilişini bir saydın. Alt üçgendeki altı soluk kutunun üst üçgende birer eşi var.") +
+      (repeat.checked ? " Köşegendeki dört ikizin her biri tek başına bir desen ekler." : " Köşegendeki dört ikiz sayımın dışında.");
+  }
+  order.addEventListener("change",draw);
+  repeat.addEventListener("change",draw);
+  draw();
+})();
+</script>
+
 <div class="ks-tabs" role="tablist" aria-label="Sayma deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-count" role="tab" aria-controls="panel-count" aria-selected="true" tabindex="0">01 · Permütasyon ve kombinasyon</button>
 <button type="button" class="app-btn-ghost" id="tab-pigeon" role="tab" aria-controls="panel-pigeon" aria-selected="false" tabindex="-1">02 · Güvercin yuvası ve doğum günü</button>
@@ -318,9 +387,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
   </details>
 </section>
 
-<details class="ks-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ks-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Kaba kuvvet sayımları sınırlıdır: tek bir sayımda en çok 2 000 000 nesne, permütasyon taramasında n ≤ 10, Catalan ailelerinde n ≤ 9. Sınırın ötesinde yalnız formül gösterilir ve bu açıkça yazılır. Bütün rastgele deneyler tohumlu bir sözde rastgele üreteçle yapılır; aynı tohum aynı sonucu verir. Benzetim sonuçlarının yanındaki ± değeri bir standart hatadır, √(p(1 − p)/deneme). Sayı biçimi: ondalık virgül, binlik ayırıcı bölünmez boşluk, eksi işareti “−”; tam sayılar bütün basamaklarıyla yazılır, olasılıklar yüzde olarak iki ondalıkla verilir ve farkları yüzde puanla. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
+<li>Euler 1751'de Goldbach'a yazdığı mektupta çokgenleri üçgenlere ayırma yollarını saydı. “Catalan sayıları” adının yaygınlaşmasında John Riordan’ın 1968 tarihli kitabı etkili oldu. <a href="https://www.math.ucla.edu/~pak/papers/cathist2.pdf">Igor Pak’ın tarih incelemesi</a> bu iki dönemi belgeliyor.</li>
 <li><a href="https://oeis.org/A000108">OEIS A000108</a>: Catalan sayıları; Euler'in 1751 Goldbach mektubu, Riordan'ın adlandırması ve C(n) ~ 4ⁿ/(√(πn)·(n + 1)), yani büyük n'de 4ⁿ/(n^(3/2)√π).</li>
 <li><a href="https://oeis.org/A000166">OEIS A000166</a>: düzensizlik (subfactorial) sayıları D(n) ve D(n) = round(n!/e), n ≥ 1.</li>
 <li><a href="https://en.wikipedia.org/wiki/Birthday_problem">Birthday problem</a>: 23 kişide olasılık yaklaşık %50,7.</li>
@@ -688,7 +758,17 @@ $('hTen').onclick=()=>values('ie',{hN:10});$('hTwo').onclick=()=>values('ie',{hN
 $('tPrev').onclick=()=>{const e=$('tIdx');e.value=String(Math.max(1,num('tIdx')-1));renderCat();};$('tNext').onclick=()=>{const e=$('tIdx');e.value=String(Math.min(+e.max,num('tIdx')+1));renderCat();};
 $('g10').onclick=()=>values('cat',{gN:10});$('g200').onclick=()=>values('cat',{gN:200});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')values(active,defaults[active]);});
-let lastWidth=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastWidth)<.5)return;lastWidth=w;renders[active]();}).observe(document.querySelector('.app-content'));
+// Deney çizimleri dersin yüksekliğini değiştirebilir. Yalnızca deneylerle
+// aynı genişlikteki düğme sırasını, ilk yerleşim tamamlanınca izle.
+window.addEventListener("load", () => requestAnimationFrame(() => {
+  let lastWidth = 0;
+  new ResizeObserver(([entry]) => {
+    const width = entry.contentRect.width;
+    if (Math.abs(width - lastWidth) < 0.5) return;
+    lastWidth = width;
+    requestAnimationFrame(() => renders[active]());
+  }).observe(document.querySelector(".ks-tabs"));
+}), { once: true });
 new MutationObserver(()=>renders[active]()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 Object.values(defaults).forEach(setVals);outputs();renderCount();
 

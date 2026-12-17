@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hipotez Testi ve Güven Aralığı: Örnekleme, p-Değeri, Hata Türleri ve Güç</title>
-<meta name="description" content="Tek bir örneklem tek bir sayı verir; o sayıya ne kadar güvenebileceğini görmek için aynı deneyi binlerce kez yaparsın. Standart hata, güven aralığı, p-değeri ve güç bu tekrarın dilidir.">
+<meta name="description" content="Bir kesim makinesinin hedefi 50 mm. Örneklem ortalaması 52,16 mm çıkarsa ne dersin? Aralıkların genişliğini değiştir ve test kararının hangi bilgiye bağlı olduğunu gör.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .ht-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -64,8 +65,76 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </head>
 <body class="app-page" data-page="hipotez-testi-ve-guven-araligi">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Hipotez Testi ve Güven Aralığı</h1>
-<p class="hint">Bir örneklem tek bir sayı verir; o sayının ne kadar oynayabileceğini görmek için aynı deneyi binlerce kez yaparsın. Burada her deney tohumlu bir üreteçle tekrarlanır: ortalamaların dağılımını, aralıkların gerçekten ne sıklıkla doğruyu yakaladığını, p-değerlerinin nasıl dağıldığını ve bir testin bir etkiyi ne olasılıkla bulduğunu ölç. Her kartta ölçülen değer kuramın yanında durur.</p>
+<p class="hint">Bir kesim makinesinin hedefi 50 mm. Örneklem ortalaması 52,16 mm çıkarsa ne dersin? Aralıkların genişliğini değiştir ve test kararının hangi bilgiye bağlı olduğunu gör.</p>
+</div>
+
+<section class="field-study" data-after-concepts id="aralik-hedefi" aria-labelledby="aralik-soru">
+  <h3 id="aralik-soru">Aynı ortalama, aynı karar mı?</h3>
+  <p>Bir kâğıt şeridini kesen makinenin ortalama kesim uzunluğu için hedef 50 mm. Farklı sayıda kesimi inceleyen üç grubun da ortalaması 52,16 mm çıkmış olsun. Hangi grubun aralığı hedefe kadar uzanır?</p>
+  <svg viewBox="0 0 340 223" role="img" aria-labelledby="aralik-soru" aria-describedby="aralik-sonuc">
+    <text x="170" y="23">Örneklem ortalaması 52,16 mm</text>
+    <path d="M125.5 80V147" stroke="#ffe086" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M119.5 134h12l-6 12Z" fill="#ffe086"/>
+    <text x="125.5" y="202" fill="#ffe086">Hedef 50 mm</text>
+    <g id="aralik-olcek"></g>
+    <g id="aralik-bant">
+      <rect id="aralik-renk" y="89" height="28" rx="6"/>
+      <path id="aralik-uclar" stroke="#ddeaff" fill="none" stroke-width="2"/>
+      <circle cx="173.02" cy="103" r="6" fill="#fff" stroke="#0f2236" stroke-width="2"/>
+      <text id="aralik-sol" y="69"></text><text id="aralik-sag" y="69"></text>
+    </g>
+  </svg>
+  <label for="aralik-n">Kaç kesimin ortalaması?</label>
+  <select id="aralik-n">
+    <option value="25">25 kesim</option>
+    <option value="100" selected>100 kesim</option>
+    <option value="400">400 kesim</option>
+  </select>
+  <label for="aralik-genis"><input type="checkbox" id="aralik-genis">Güven düzeyini %95’ten %99’a çıkar</label>
+  <output id="aralik-sonuc" for="aralik-n aralik-genis" aria-live="polite"></output>
+  <p>Bu modelde kesimler bağımsız ve uzunluklar normal dağılıyor. Evrenin standart sapmasını 10 mm kabul ettik. Aralık, ortalama uzunluğa ilişkin. Tek tek şeritlerin boyu bu sınırların dışında kalabilir.</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById("aralik-" + id);
+  const X = v => 125.5 + 22 * (v - 50);
+  const fmt = v => v.toLocaleString("tr-TR", {maximumFractionDigits:3});
+  get("olcek").innerHTML = '<path d="M15 147H325" stroke="#8cabc2"/>' +
+    Array.from({length:15},(_,i) => {
+      const value = 45 + i, x = X(value);
+      return '<path d="M'+x+' 142v10" stroke="#8cabc2"/>' +
+        (value%2 ? '' : '<text x="'+x+'" y="171">'+value+'</text>');
+    }).join("");
+  const band = get("renk");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    band.style.transition = "x .25s ease, width .25s ease";
+  function draw() {
+    const n = +get("n").value, wide = get("genis").checked;
+    const se = 10/Math.sqrt(n), margin = (wide ? 2.576 : 1.96)*se;
+    const low = 52.16 - margin, high = 52.16 + margin;
+    const L = X(low), R = X(high), covers = low <= 50;
+    band.setAttribute("x",L);
+    band.setAttribute("width",R-L);
+    band.setAttribute("fill",covers ? "#5ec5bf" : "#ea937d");
+    get("uclar").setAttribute("d","M"+L+" 79v46M"+R+" 79v46");
+    get("sol").setAttribute("x",Math.min(L,142));
+    get("sag").setAttribute("x",Math.max(R,204));
+    get("sol").textContent = fmt(low);
+    get("sag").textContent = fmt(high);
+    get("sonuc").textContent = "Standart hata " + fmt(se) + " mm. %" + (wide ? 99 : 95) +
+      " güven aralığı " + fmt(low) + " ile " + fmt(high) + " mm arasında. " +
+      (covers ? "Hedef içeride. " : "Hedef dışarıda. ") +
+      "İki yönlü testte %" + (wide ? 1 : 5) + " düzeyinde ortalamanın 50 mm olduğu iddiasını " +
+      (covers ? "reddedemiyoruz." : "reddediyoruz.");
+  }
+  get("n").addEventListener("change",draw);
+  get("genis").addEventListener("change",draw);
+  draw();
+})();
+</script>
+
 
 <div class="ht-tabs" role="tablist" aria-label="Çıkarımsal istatistik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-samp" role="tab" aria-controls="panel-samp" aria-selected="true" tabindex="0">01 · Örnekleme dağılımı</button>
@@ -213,7 +282,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="ht-bottom"><article><h2>Güç, deneyden önce hesaplanır</h2><p class="ht-note">Güç, gerçek bir etki varken testin onu yakalama olasılığıdır. Planlama sırasında beklenen en küçük anlamlı etki seçilir ve gereken n bulunur. Deney bittikten sonra gözlenen etkiyle hesaplanan "sonradan güç" yeni bilgi taşımaz; yalnızca p-değerini başka bir ölçeğe çevirir. Gücü düşük bir çalışmada anlamlı çıkan sonuçlar etkiyi abartmaya yatkındır: yalnız rastlantıyla büyük görünen örneklemler eşiği geçer.</p></article><article><h2>Yirmi test, bir yanlış alarm</h2><p class="ht-note">Her biri α = 0,05 olan yirmi bağımsız testte, hiçbir etki yokken bile en az bir "anlamlı" sonuç bulma olasılığı 1 − 0,95²⁰ ≈ %64'tür. Bu yüzden önceden bildirilmemiş çok sayıda karşılaştırmanın içinden seçilen tek bir anlamlı sonuç zayıf bir kanıttır. Bonferroni en basit düzeltmedir; çok sayıda test için daha az tutucu yöntemler de vardır (örneğin yanlış keşif oranını denetleyen Benjamini–Hochberg yöntemi).</p></article></div>
 </section>
 
-<details class="ht-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ht-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on bin ve üstündeki tam sayılarda binler boşlukla ayrılır. Olasılıklar ve oranlar yüzde işareti önde yazılır (%5,00); iki oranın farkı "puan" olarak verilir, ayrıca standart hata (SH) cinsinden. Rastgele süreçler tohumlu bir üreteçle (mulberry32) ve Box–Muller dönüşümüyle çalışır: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür.</p>
 <p>Bütün evrenler öğretim modelleridir (μ = 50, σ = 10); hiçbir gerçek veri kümesini temsil etmez. Gözlemler bağımsız ve aynı dağılımlıdır. Kritik değerler sayfanın kendi sayısal yordamlarıyla hesaplanır: Φ tamamlayıcı hata fonksiyonunun seri ve sürekli kesir açılımlarıyla, Student t dağılımı düzenli eksik beta fonksiyonuyla, lnΓ Lanczos yaklaşımıyla, merkezsel olmayan t dağılımı ki dağılımı üzerinden Simpson integraliyle. Bu değerler testte NIST tablolarıyla ve bağımsız bir sayısal integralle karşılaştırılır (ör. z<sub>0,975</sub> = 1,960, t<sub>0,975; 9</sub> = 2,262).</p>
 <ul>

@@ -121,7 +121,7 @@ if(process.argv.includes('--browser')){
       page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
       page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errors.push(m.text());});
       await page.goto(`http://127.0.0.1:${server.address().port}/kombinatorik-ve-sayma.html`);
-      await page.locator('.digest .digest-core').first().waitFor({state:'visible',timeout:8000});ok(await page.locator('.digest').isVisible(),'defter görünür');
+      await page.locator('.digest .digest-core').first().waitFor({state:'visible',timeout:8000});ok(await page.locator('#kesif-defteri').isVisible() && await page.locator('#defter-laboratuvar').isVisible(),'dersin kavramları ve deneyleri görünür');
       {const txt=await page.evaluate(()=>document.body.textContent);ok(txt.includes("Euler 1751'de Goldbach'a"),'Euler 1751 notu');ok(!txt.includes('parantezleme problemi üzerine yazan'),'eski Catalan cümlesi yok');ok(txt.includes('John Riordan'),'Riordan adlandırması');}
       const click=id=>page.locator('#'+id).click(),read=async id=>(await page.locator('#'+id).textContent()).replace(/ /g,' '),set=(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}));},v),is=async(id,t)=>{eq(await read(id),t,id);},has=async(id,t)=>{const s=await read(id);ok(s.includes(t),`${id}: “${s}” içinde “${t}” yok`);},fits=async()=>eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'yatay taşma');
       eq(await page.evaluate(()=>[...document.querySelectorAll('.app-content input,.app-content select')].filter(e=>!document.querySelector('label[for="'+e.id+'"]')).map(e=>e.id).join()),'');

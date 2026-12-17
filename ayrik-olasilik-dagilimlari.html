@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ayrık Olasılık: Binom, Poisson ve Geometrik</title>
-  <meta name="description" content="Üç atışa bir atış daha ekle. Tam iki yazı gelme olasılığı değişecek mi? Dizileri say, sonra ilk yazıya kadar bekleme süresini ölç.">
+  <meta name="description" content="Dört atışta tam iki yazı gelmesiyle ilk yazının ikinci atışta gelmesini ayır. Aynı kartları farklı olasılıklarla yeniden tart.">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
   <script src="shared/app.js"></script>
   <style>
@@ -47,8 +48,69 @@
 </head>
 <body class="app-page" data-page="ayrik-olasilik-dagilimlari">
 <main class="app-content">
-  <h1>Ayrık Olasılık: Binom, Poisson ve Geometrik</h1>
-  <p class="hint">Aynı olayı saymanın iki yolunu dene. Önce bütün sıraları yaz ve istediğin sıraları seç. Ardından benzetimde aynı deneyi binlerce kez tekrarla. Sonuçların tam olarak eşleşmesini bekler misin?</p>
+  <header class="lesson-intro">
+    <h1>Ayrık Olasılık: Binom, Poisson ve Geometrik</h1>
+    <p>Dört atışta tam iki yazı gelmesiyle ilk yazının ikinci atışta gelmesini ayır. Aynı kartları farklı olasılıklarla yeniden tart.</p>
+  </header>
+
+  <section class="field-study" id="on-alti-sira" data-after-concepts aria-labelledby="sira-soru">
+    <h3 id="sira-soru">Aynı dört atışa üç ayrı soru sor</h3>
+    <p>Her kart dört bağımsız atışı soldan sağa gösteriyor. Y yazı, T tura. Soruyu değiştirip çerçeveye giren kartları izle. İlk yazı ikinci atışta geldiyse son iki atış önemli mi?</p>
+    <label for="sira-kural">Hangi kartlar sayılsın?</label>
+    <select id="sira-kural">
+      <option value="tam">Tam iki yazı</option>
+      <option value="ilk">İlk yazı ikinci atışta</option>
+      <option value="az">En az iki yazı</option>
+    </select>
+    <svg viewBox="0 0 340 290" role="img" aria-labelledby="sira-soru" aria-describedby="sira-yorum">
+      <g id="sira-kartlar"></g>
+      <rect x="10" y="242" width="320" height="12" rx="5" fill="#38526e"/>
+      <rect id="sira-oran" x="10" y="242" height="12" rx="5" fill="#77e8cf"/>
+      <text id="sira-toplam" x="170" y="278"></text>
+    </svg>
+    <label for="sira-para"><input type="checkbox" id="sira-para">Yazı olasılığını %50’den %75’e çıkar</label>
+    <output id="sira-yorum" for="sira-kural sira-para" aria-live="polite"></output>
+    <p>Paranın yerine dört eş dilimli bir çark düşün. Dört turda 4 × 4 × 4 × 4 = 256 eş olasılıklı dilim sırası var. Kartın altındaki sayı, bunlardan kaçının o harfleri verdiğini gösterir. Dört dilimin üçüne Y, birine T yazarsan tek bir T’yi Y’ye çevirdiğinde kartın payı kaç katına çıkar?</p>
+  </section>
+  <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      const rule = get("sira-kural"), coin = get("sira-para");
+      const cards = Array.from({length: 16}, (_, i) => {
+        const bits = i.toString(2).padStart(4, "0");
+        const k = bits.split("1").length - 1;
+        const symbols = [...bits].map((b, j) => '<text x="' + (14 + j * 16) + '" y="20" fill="' +
+          (b === "1" ? "#ffda91" : "#a1ceff") + '">' + (b === "1" ? "Y" : "T") + '</text>').join("");
+        return { bits, k, symbols };
+      });
+      function draw() {
+        let count = 0, sum = 0;
+        get("sira-kartlar").innerHTML = cards.map(({bits, k, symbols}, i) => {
+          const hit = rule.value === "tam" ? k === 2 : rule.value === "ilk" ? bits.startsWith("01") : k >= 2;
+          // Her atışı dört eş olasılıklı seçenekle göster. Yazıya ayrılan seçenek sayısı 2 veya 3.
+          const weight = coin.checked ? 3 ** k : 16;
+          if (hit) { count++; sum += weight; }
+          return '<g transform="translate(' + (9 + (i % 4) * 82) + ' ' + (9 + Math.floor(i / 4) * 57) + ')">' +
+            '<rect width="76" height="50" rx="8" fill="' + (hit ? "#165151" : "#1c354b") +
+            '" stroke="' + (hit ? "#77e8cf" : "none") + '" stroke-width="2"/>' + symbols +
+            '<text x="38" y="41">' + weight + '</text></g>';
+        }).join("");
+        get("sira-oran").setAttribute("width", 320 * sum / 256);
+        const percent = (100 * sum / 256).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+        get("sira-toplam").textContent = count + " kart · " + sum + " / 256 · %" + percent;
+        const why = {
+          tam: "İki Y’nin yerini altı şekilde seçebilirsin. Seçilen kartların her birine " + (coin.checked ? 9 : 16) + " pay düşüyor.",
+          ilk: "Yalnız TY ile başlayanları al. Son iki atışın dört olası sırası da sayılır.",
+          az: "Dört tura gelen tek kartı ve birer yazılı dört kartı çıkar. Kalan on bir kartın her birinde en az iki Y var."
+        };
+        get("sira-yorum").textContent = why[rule.value] + (coin.checked
+          ? " Kartlar artık eş olasılıklı değil. Yeşil çerçevedeki payların toplamını 256’ya böl."
+          : " Kartların hepsi eş olasılıklı. Çerçeveli kart sayısını 16’ya bölmen yeterli.");
+      }
+      for (const item of [rule, coin]) item.addEventListener("input", draw);
+      draw();
+    })();
+  </script>
 
   <div class="aod-tabs" role="tablist" aria-label="Ayrık dağılım deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-binom" role="tab" aria-controls="binom" aria-selected="true" tabindex="0">01 · Binom</button>
@@ -57,19 +119,36 @@
   </div>
 
   <section id="binom" role="tabpanel" aria-labelledby="tab-binom">
+    <section class="workshop-response" id="binom-yedi-atolyesi" data-lesson-workshop aria-labelledby="binom-atolye-baslik">
+      <h2 id="binom-atolye-baslik">Adil madeni para: tam 7 yazı</h2>
+      <p>On atıştan hangilerinin yazı geleceğini önceden bilmiyorsun. Yedi yazının yerlerini kaç farklı biçimde seçebilirsin? Tahminini kaydedince sayımını 50.000 tekrarlık bir benzetimle karşılaştır.</p>
+      <form>
+        <label for="binom-atolye-yakin">7 yazı olasılığı hangi değere daha yakın?</label>
+        <select id="binom-atolye-yakin" name="yakin" data-answer-label="Yakınlık tahminin" required>
+          <option value="">Bir seçenek seç</option>
+          <option value="oniki">0,12 civarı</option>
+          <option value="sifiriki">0,02 civarı</option>
+          <option value="bes">0,50 civarı</option>
+        </select>
+        <label for="binom-atolye-gerekce">On atışın bütün sıralarını düşün. Tahminini nasıl yaptın?</label>
+        <textarea id="binom-atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
+        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve sayımı gör</button>
+      </form>
+    </section>
+
     <div class="aod-grid"><div>
-      <p class="aod-note"><var>X</var> bağımsız denemelerdeki başarı sayısı. <a href="kombinatorik-ve-sayma.html">Kombinatorik</a> ile <var>C(n, k)</var> sayılır; sürekli yaklaşım için <a href="normal-dagilim.html">normal dağılım</a> ve büyük <var>n</var>de merkezi limit.</p>
-      <div class="aod-plate"><h3>Olasılık kütle fonksiyonu (çubuk grafik)</h3>
+      <p class="aod-note">Önce dört atış, sonra on atış seç. Deneme sayısı sabitken başarı sayısı <var>X</var> kaç olabilir? <a href="kombinatorik-ve-sayma.html">Kombinatorik</a> sana tam <var>k</var> başarının kaç farklı yere sığdığını söyler. Başarı ve başarısızlık sayılarının beklenen değerleri büyüdükçe çubukların şekli <a href="normal-dagilim.html">normal dağılıma</a> yaklaşır.</p>
+      <div class="aod-plate"><h3>Kaç başarı bekliyorsun?</h3>
         <canvas class="aod-canvas" id="binomChart" role="img" aria-label="Binom dağılımının k başına olasılık çubukları"></canvas>
-        <p class="aod-caption">Seçili <var>k</var> turkuaz vurgulanır. Birikimli <var>P(X ≤ k)</var> aşağıdaki ölçülerde.</p></div>
+        <p class="aod-caption">Vurgulanan çubuk tam <var>k</var> başarıyı gösterir. Solundakileri de eklersen en çok <var>k</var> başarı olasılığını bulursun.</p></div>
       <div class="aod-stats" aria-live="polite">
         <div class="aod-stat"><small id="binom-pmf-label">Kuram: P(X = k)</small><strong id="binom-pmf">—</strong><span id="binom-pmf-f">—</span></div>
         <div class="aod-stat"><small>Kuram: E[X] = np</small><strong id="binom-mean">—</strong><span id="binom-mean-n">—</span></div>
         <div class="aod-stat"><small>Kuram: Var(X) = np(1 − p)</small><strong id="binom-var">—</strong><span id="binom-var-n">—</span></div>
-        <div class="aod-stat"><small>Birikmiş: P(X ≤ k)</small><strong id="binom-cdf">—</strong><span id="binom-cdf-f">—</span></div>
+        <div class="aod-stat"><small>Birikimli olasılık P(X ≤ k)</small><strong id="binom-cdf">—</strong><span id="binom-cdf-f">—</span></div>
       </div>
       <p class="aod-status" id="binom-status" role="status"></p>
-      <p class="aod-limit">Binom modeli: denemeler bağımsız, her denemede başarı olasılığı <var>p</var> sabit. <var>n ≤ 40</var> (grafik üst sınırı). Ölçek: ondalık virgül, binlik ayırıcı kesilmez boşluk.</p>
+      <p class="aod-limit">Atışlar birbirinden bağımsız. Her atışta başarı olasılığı <var>p</var> aynı kalıyor. Grafikte en fazla 40 atış seçebilirsin.</p>
     </div>
     <aside class="aod-panel" aria-label="Binom denetimleri">
       <h2>Deneme sayısı ve başarı olasılığı</h2>
@@ -82,41 +161,24 @@
       <div class="aod-formula">P(X = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n − k</sup><br>E[X] = np, Var(X) = np(1 − p)</div>
       <div class="aod-row"><button type="button" class="app-btn-ghost" id="binom-reset">Başlangıç değerleri</button></div>
     </aside></div>
-
-    <section class="workshop-response" id="binom-yedi-atolyesi" data-lesson-workshop aria-labelledby="binom-atolye-baslik">
-      <h2 id="binom-atolye-baslik">Adil madeni para: tam 7 yazı</h2>
-      <p>Adil bir madeni parayı 10 kez atıyorsun. Tam 7 yazı gelme olasılığı 0,12 civarında mı, yoksa 0,02 civarında mı? Önce tahmin et; kaydettikten sonra tam değer C(10, 7)/2<sup>10</sup> = 120/1024 ve 50 000 denemelik sayım karşılaştırması açılır.</p>
-      <form>
-        <label for="binom-atolye-yakin">7 yazı olasılığı hangi değere daha yakın?</label>
-        <select id="binom-atolye-yakin" name="yakin" data-answer-label="Yakınlık tahminin" required>
-          <option value="">Bir seçenek seç</option>
-          <option value="oniki">0,12 civarı</option>
-          <option value="sifiriki">0,02 civarı</option>
-          <option value="bes">0,50 civarı</option>
-        </select>
-        <label for="binom-atolye-gerekce">C(10, 7) ve 2<sup>10</sup> düşünerek kısa gerekçe yaz.</label>
-        <textarea id="binom-atolye-gerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
-        <button type="submit" class="app-btn-primary">Tahminimi kaydet ve sayımı gör</button>
-      </form>
-    </section>
   </section>
 
   <section id="poisson" role="tabpanel" aria-labelledby="tab-poisson" hidden>
     <div class="aod-grid"><div>
-      <p class="aod-note">Sabit <var>λ</var> ortalamalı sayım sürecinin yaklaşımı: <var>n</var> büyük, <var>p = λ/n</var> küçük iken binom Poisson'a yaklaşır (<a href="bayes-olasilik.html">Bayes</a> ve güncelleme ayrı konudur).</p>
-      <div class="aod-plate"><h3>Poisson ve binom sınırı (n = 100, p = λ/n)</h3>
+      <p class="aod-note">Bir gişeye dakikada ortalama üç kişi geliyor. Aynı dakikayı yüz küçük aralığa bölersen her aralıkta en çok bir kişi geldiğini varsaymak ne kadar iyi bir yaklaşım olur? Ortalama sayıyı (<var>λ</var>) artırıp iki modelin çubuklarını karşılaştır.</p>
+      <div class="aod-plate"><h3>Dakikadaki geliş sayısı</h3>
         <canvas class="aod-canvas" id="poissonChart" role="img" aria-label="Poisson ve yaklaşık binom olasılıkları"></canvas>
-        <p class="aod-caption">Turkuaz: Poisson e<sup>−λ</sup> λ<sup>k</sup>/k!. Mor kesikli: B(100, λ/100, k). Seçili <var>k</var> dikey çizgiyle.</p></div>
+        <p class="aod-caption">Dolu çubuk Poisson modelini, kesikli çerçeve 100 denemelik binom modelini gösteriyor. Dikey çizgi seçtiğin <var>k</var> değerini işaretler.</p></div>
       <div class="aod-stats" aria-live="polite">
         <div class="aod-stat"><small>Kuram: P(X = k) Poisson</small><strong id="poisson-pmf">—</strong><span id="poisson-pmf-b">—</span></div>
-        <div class="aod-stat"><small>Binom sınırı B(100, λ/100, k)</small><strong id="poisson-binom">—</strong><span id="poisson-diff">—</span></div>
+        <div class="aod-stat"><small>Binom modeli B(100, λ/100)</small><strong id="poisson-binom">—</strong><span id="poisson-diff">—</span></div>
         <div class="aod-stat"><small>E[X] = Var(X) = λ</small><strong id="poisson-mean">—</strong><span id="poisson-var">—</span></div>
       </div>
       <p class="aod-status" id="poisson-status" role="status"></p>
-      <p class="aod-limit">Poisson: olaylar bağımsız, birim sürede ortalama λ sabit. Binom karşılaştırması öğretim amaçlı n = 100 sabitidir.</p>
+      <p class="aod-limit">Poisson modelinde ortalama geliş hızı sabit, örtüşmeyen zaman aralıklarındaki sayılar bağımsızdır. Binom modelinde her aralıkta bir gelişin olasılığını λ/100 alıyoruz. İki modelin ortalaması aynı, yayılımları farklıdır.</p>
     </div>
     <aside class="aod-panel" aria-label="Poisson denetimleri">
-      <h2>λ ve k</h2>
+      <h2>Ortalama ve seçtiğin sayı</h2>
       <div class="aod-field"><label for="poisson-lam">Ortalama λ<output id="poisson-lam-out">—</output></label>
         <input id="poisson-lam" type="range" name="rate" min="2" max="200" step="1" value="30"></div>
       <div class="aod-field"><label for="poisson-k">Olay sayısı k<output id="poisson-k-out">—</output></label>
@@ -128,8 +190,8 @@
 
   <section id="geometrik" role="tabpanel" aria-labelledby="tab-geometrik" hidden>
     <div class="aod-grid"><div>
-      <p class="aod-note">İlk başarıya kadar deneme sayısı <var>X</var>. Geometrik dağılım belleksizdir: daha önce başarısız olduğunu bilmek, kalan beklemeyi değiştirmez.</p>
-      <div class="aod-plate"><h3>Geometrik pmf (k = 1, 2, …)</h3>
+      <p class="aod-note">İlk yazının kaçıncı atışta geleceğini araştır. Şimdiye kadar <var>m</var> kez tura gördüysen önündeki üç atışta da hep tura gelme olasılığı değişir mi?</p>
+      <div class="aod-plate"><h3>İlk başarı kaçıncı denemede?</h3>
         <canvas class="aod-canvas" id="geomChart" role="img" aria-label="Geometrik dağılım çubukları"></canvas>
         <p class="aod-caption"><var>k</var> = ilk başarı denemesinin sırası. P(X = k) = (1 − p)<sup>k − 1</sup> p.</p></div>
       <div class="aod-stats" aria-live="polite">
@@ -138,7 +200,7 @@
         <div class="aod-stat"><small>Sayısal fark (koşullu − marjinal)</small><strong id="geom-gap">—</strong><span id="geom-gap-note">—</span></div>
       </div>
       <p class="aod-status" id="geom-status" role="status"></p>
-      <p class="aod-limit">Geometrik model: denemeler bağımsız, sabit başarı olasılığı <var>p</var>, ilk başarıda durulur. Belleksizlik özdeşliği sayısal olarak doğrulanır.</p>
+      <p class="aod-limit">Her denemede aynı başarı olasılığıyla ve bağımsız olarak yeniden başlarsın. İlk başarıda durursun. Grafik ilk 20 denemeyi ya da daha ileride seçtiğin sıraya kadar olan kısmı gösterir. Daha uzun süre beklemek de mümkündür.</p>
     </div>
     <aside class="aod-panel" aria-label="Geometrik denetimleri">
       <h2>p, k ve m</h2>
@@ -146,16 +208,16 @@
         <input id="geom-p" type="range" name="prob" min="5" max="90" step="5" value="25"></div>
       <div class="aod-field"><label for="geom-k">Deneme sırası k (ilk başarı)<output id="geom-k-out">—</output></label>
         <input id="geom-k" type="range" name="trial" min="1" max="30" step="1" value="4"></div>
-      <div class="aod-field"><label for="geom-m">Koşul: zaten m kez başarısız<output id="geom-m-out">—</output></label>
+      <div class="aod-field"><label for="geom-m">Şimdiye kadarki başarısız denemeler (m)<output id="geom-m-out">—</output></label>
         <input id="geom-m" type="range" name="waited" min="0" max="25" step="1" value="5"></div>
       <div class="aod-formula">P(X = k) = (1 − p)<sup>k − 1</sup> p, E[X] = 1/p<br>P(X &gt; m + k | X &gt; m) = P(X &gt; k)</div>
-      <div class="aod-field"><label for="geom-mem-k">Belleksizlikte ek k′<output id="geom-mem-k-out">—</output></label>
+      <div class="aod-field"><label for="geom-mem-k">İlerideki deneme sayısı (k′)<output id="geom-mem-k-out">—</output></label>
         <input id="geom-mem-k" type="range" name="extra" min="1" max="20" step="1" value="3"></div>
       <div class="aod-row"><button type="button" class="app-btn-ghost" id="geom-reset">Başlangıç değerleri</button></div>
     </aside></div>
   </section>
 
-  <section class="aod-neighbors lesson-explanation">
+  <section class="aod-neighbors lesson-explanation" data-reading-next>
     <h2>Bundan sonra</h2>
     <ul>
       <li><a href="kombinatorik-ve-sayma.html">Kombinatorik ve Sayma</a></li>
@@ -163,6 +225,8 @@
       <li><a href="bayes-olasilik.html">Bayes ve Koşullu Olasılık Laboratuvarı</a></li>
       <li><a href="hipotez-testi-ve-guven-araligi.html">Hipotez Testi ve Güven Aralığı</a></li>
     </ul>
+  </section>
+  <section class="aod-neighbors lesson-explanation" data-reading-sources>
     <h2>Kaynaklar</h2>
     <ul>
       <li><a href="https://openstax.org/books/introductory-statistics-2e/pages/4-3-geometric-distribution">OpenStax · Geometrik dağılım</a></li>
@@ -331,6 +395,18 @@ function surface(id) {
   g.fillRect(0, 0, r.width, r.height);
   return { g, w: r.width, h: r.height, pal };
 }
+// Dar ekranda etiketleri seyrelt, seçilen sayıyı her genişlikte göster.
+function drawCounts(g, series, left, gap, bottom, pal, selected) {
+  const stride = Math.ceil(23 / gap);
+  g.font = "11px system-ui,sans-serif";
+  g.textAlign = "center";
+  series.forEach(({k}, i) => {
+    if (k !== selected && (i % stride || Math.abs(k - selected) < stride)) return;
+    g.fillStyle = k === selected ? pal.accent : pal.ink;
+    g.fillText(String(k), left + (i + .5) * gap, bottom);
+  });
+}
+
 function barChart(id, series, hi, sel) {
   const s = surface(id);
   if (!s) return;
@@ -363,15 +439,12 @@ function barChart(id, series, hi, sel) {
     g.globalAlpha = pt.k === sel ? 1 : 0.55;
     g.fillRect(x, pad.t + ph - bh, bw, bh);
     g.globalAlpha = 1;
-    g.fillStyle = pal.ink;
-    g.font = "10px system-ui,sans-serif";
-    g.textAlign = "center";
-    g.fillText(String(pt.k), x + bw / 2, h - 8);
   });
-  g.fillStyle = pal.ink;
-  g.font = "11px system-ui,sans-serif";
-  g.textAlign = "left";
-  g.fillText("k", pad.l + pw - 10, h - 8);
+  drawCounts(g, series, pad.l, gap, h - 8, pal, sel);
+  $(id).setAttribute("aria-label", (id === "binomChart" ? "Binom" : "Geometrik") +
+    " dağılım, k = " + series[0].k + "–" + series[n-1].k + ". Seçili k = " + sel +
+    ", olasılık " + smallP(series[sel - series[0].k].p));
+
 }
 
 function syncBinomKMax() {
@@ -404,13 +477,14 @@ function renderBinom() {
   put("binom-cdf-f", k + " ve altındaki kümülatif pay");
   const series = M.binomPmfSeries(n, p);
   barChart("binomChart", series, Math.max(pmf * 1.2, 0.15), k);
-  put("binom-status", "Varsayılan paranın 10 atışında 7 yazı: P = " + fmt(M.coinWorkshopExact(10, 7), 4, true) + " ≈ " + pct(M.coinWorkshopExact(10, 7)) + ". Atölye bölümünde tahminini sına.");
+  put("binom-status", n + " denemede tam " + k + " başarı olasılığı " + pct(pmf) +
+    ". En çok " + k + " başarı olasılığı " + pct(cdf) + ".");
 }
 function smallP(p) {
   if (p >= 1e-4) return fmt(p, 4, true) + " (" + pct(p) + ")";
   const e = Math.floor(Math.log10(p));
   const m = p / 10 ** e;
-  return fmt(m, 2, true) + " × 10" + String(e).replace(/-/g, "⁻") + " (" + pct(p) + ")";
+  return fmt(m, 2, true) + " × 10" + String(e).replace(/[-0-9]/g, ch => ch === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[+ch]) + " (" + pct(p) + ")";
 }
 
 function renderPoisson() {
@@ -426,7 +500,7 @@ function renderPoisson() {
   put("poisson-diff", "fark " + fmt(pp - bp, 4, true) + " · n = " + M.POISSON_BINOM_N);
   put("poisson-mean", fmt(lam, 1, true));
   put("poisson-var", "Var = " + fmt(lam, 1, true));
-  const kMax = Math.min(40, Math.max(12, Math.ceil(lam + 4 * Math.sqrt(lam))));
+  const kMax = Math.min(40, Math.max(k, 12, Math.ceil(lam + 4 * Math.sqrt(lam))));
   const ps = M.poissonPmfSeries(lam, kMax);
   const bs = ps.map((pt) => ({ k: pt.k, p: M.binomialLimitPmf(lam, pt.k) }));
   const chartEl = $("poissonChart");
@@ -462,9 +536,14 @@ function renderPoisson() {
       g.lineTo(x, pad.t + ph);
       g.stroke();
     }
-    chartEl.setAttribute("aria-label", "Poisson ve binom sınırı, seçili k = " + k);
+    drawCounts(g, ps, pad.l, gap, h - 8, pal, k);
+    chartEl.setAttribute("aria-label", "Poisson ve binom, k = 0–" + kMax +
+      ". Seçili k = " + k + ". Poisson " + smallP(pp) + ", binom " + smallP(bp));
   }
-  put("poisson-status", "λ = " + fmt(lam, 1, true) + " iken Poisson ile B(100, λ/100) arasındaki fark, λ büyüdükçe genelde küçülür; her iki dağılımda da ortalama ve varyans λ.");
+  const variance = lam * (1 - lam / M.POISSON_BINOM_N);
+  put("poisson-status", "İki modelde de ortalama " + fmt(lam, 1) + ". Poisson varyansı " +
+    fmt(lam, 1) + ", binom varyansı " + fmt(variance, 4) +
+    ". Deneme sayısı 100 iken λ büyüdükçe varyanslar arasındaki fark artar.");
 }
 
 function renderGeom() {
@@ -484,7 +563,7 @@ function renderGeom() {
   put("geom-marg", "P(X > " + memK + ") = " + fmt(chk.marginal, 4, true));
   put("geom-gap", fmt(chk.diff, 6, true));
   put("geom-gap-note", Math.abs(chk.diff) < 1e-12 ? "özdeşlik sayısal olarak sıfır" : "yuvarlama farkı");
-  const series = M.geomPmfSeries(p, 20);
+  const series = M.geomPmfSeries(p, Math.max(20, k));
   barChart("geomChart", series, Math.max(pmf * 1.2, 0.12), k);
   put("geom-status", "Belleksizlik: (1−p)^(" + (m + memK) + ") / (1−p)^" + m + " = (1−p)^" + memK + ". Başarısız geçmiş, kalan bekleme dağılımını değiştirmez.");
 }
@@ -544,12 +623,12 @@ window.AcelyaWorkshopResponse.mount(workshop, {
     const exact = M.coinWorkshopExact(10, 7);
     const mc = M.coinMc(10, 7, 50000, 1);
     const feedback = [];
-    if (yakin === "oniki") feedback.push("0,12 civarı tahminin tam değerle örtüşüyor.");
-    else if (yakin === "sifiriki") feedback.push("0,02 çok küçük; 7 yazı nadir ama bu kadar değil.");
-    else feedback.push("0,50 tek bir sonuç değil; tam 7 yazı ortadan uzak bir noktadır.");
+    if (yakin === "oniki") feedback.push("En yakın değeri seçtin. Tam sonuç 0,12’den biraz küçük.");
+    else if (yakin === "sifiriki") feedback.push("Yazıların yerini değiştirerek oluşan bütün sıraları sayınca 0,02’yi aşıyorsun.");
+    else feedback.push("0,50 tek bir atışta yazı olasılığı. On atışta tam yedi yazı için bütün sıralar içindeki payı bul.");
     return [
-      { label: "Tam olasılık", text: "C(10, 7) = " + fmt(M.choose(10, 7), 0) + ", toplam 2^10 = 1024 eşit sonuç. P = 120/1024 = " + fmt(exact, 4, true) + " ≈ %11,7; yani 0,12'ye yakın, 0,02'ye değil." },
-      { label: "Monte Carlo (50 000 deneme)", text: "Tam 7 yazı " + fmt(mc.hits, 0) + " kez görüldü; ölçülen oran " + fmt(mc.rate, 4, true) + ", kuramdan fark " + fmt(mc.rate - exact, 4, true) + "." },
+      { label: "Tam olasılık", text: "C(10, 7) = " + fmt(M.choose(10, 7), 0) + ", toplam 2^10 = 1024 eşit sonuç. P = 120/1024 ≈ " + fmt(exact, 4, true) + " ≈ %11,7." },
+      { label: "Monte Carlo (50 000 deneme)", text: "Tam 7 yazı " + fmt(mc.hits, 0) + " kez görüldü. Ölçülen oran " + fmt(mc.rate, 4, true) + ", kuramdan fark " + fmt(mc.rate - exact, 4, true) + "." },
       { label: "Tahmininle karşılaştır", text: feedback.join(" ") },
     ];
   },

@@ -28,8 +28,8 @@
     "İki yazının kaç farklı sırası var?",
     "Her şerit adil bir parayla yapılan bağımsız atışların olası bir sırasını gösteriyor. Yazı gelen yerleri sarı noktalarla işaretledik. Sence en yüksek yığın hangisi olacak?",
     [
-      ["Sıraları ayırt et", "Sarı noktaların yeri değişirse şerit de değişir. İlk atışın tura geldiği şeritleri sol baştaki mavi noktadan tanıyabilirsin."],
-      ["İlk atışı değiştir", "İlk yarı yerini buldu. Şimdi her şeridin ilk atışını yazıya çevir. Elde ettiğin yeni şerit hangi sütuna gider?"],
+      ["Sıraları ayırt et", "Sarı noktaların yeri değişirse şerit de değişir. Sol başında mavi kare olan şeritlerin ilk atışı tura. İlk grupta hangi şeritlerde iki sarı nokta var?"],
+      ["İlk atışı değiştir", "Kesikli çizgi iki grubu ayırıyor. Tura ile başlayan bir şeridin yalnız ilk işaretini yazıya çevir. Yeni şerit hangi sütuna gider?"],
       ["Payı ve paydayı say", "İki yazı sütunundaki şerit sayısını toplam şerit sayısına böl. Üç atışa geçtiğinde pay ve payda nasıl değişiyor?"],
     ],
     (p, t) => {
@@ -37,9 +37,15 @@
       const filled = Array(n + 1).fill(0), landed = filled.slice();
       const X = i => 400 + (i - n / 2) * 135;
       p.text(38, 30, "● Yazı", 22, sun, "left");
-      p.text(150, 30, "● Tura", 22, sky, "left");
+      p.text(150, 30, "■ Tura", 22, sky, "left");
       p.text(764, 30, total + " olası sıra", 22, white, "right");
       p.box(X(2) - 61, 138, 122, 197, "#ffd77a10", "#ffd77a61", 12);
+      // Her sıranın ilk atışı değiştiğinde tam bir sütun sağa geçer.
+      const leadingTails = n === 4 ? 3 : 1;
+      const gate = 279 - (leadingTails - .5)*25;
+      p.dash(X(2) - 57, gate, X(2) + 57, gate, sun);
+      p.text(410, 28, t < .5 ? "İlk atış tura" : t < 1 ? "İlk atış yazı" : "İki grup birleşti", 22);
+
       for (let i = 0; i < total; i++) {
         const bits = seq(n).map(j => (i >> (n - j - 1)) & 1);
         const k = bits.reduce((a, b) => a + b, 0), rank = filled[k]++;
@@ -50,7 +56,16 @@
         const x = mix(x0, X(k), q), y = mix(106 - 35 * row, 279 - rank * 25, q);
         const gap = mix(19, 23, q);
         p.box(x - gap * n / 2 - 4, y - 11, gap * n + 8, 22, deep, k === 2 && q ? sun : dim, 6);
-        bits.forEach((b, j) => p.dot(x + gap * (j - (n - 1) / 2), y, 6.5, b ? sun : sky));
+        bits.forEach((b, j) => {
+          const bx = x + gap * (j - (n - 1) / 2);
+          if (b) p.dot(bx, y, 6.5, sun);
+          else p.box(bx - 6, y - 6, 12, 12, sky, null, 1);
+        });
+      }
+      if ((t >= .47 && t <= .53) || t > .95) {
+        const added = landed[2] - leadingTails;
+        p.text(400, 109, t <= .53 ? "İki yazı    " + leadingTails + " + ? sıra" :
+          "İki yazı    " + leadingTails + " + " + added + " = " + landed[2] + " sıra", 23, sun);
       }
       for (const k of seq(n + 1)) {
         p.text(X(k), 314, k + " yazı", 20, k === 2 ? sun : white);
@@ -65,68 +80,49 @@
         "İki yazı sütununa sekiz şeridin üçü düştü. İlk atışı tura olan tek şeride ilk atışı yazı olan iki şerit katıldı. Olasılık 3/8, yine %37,5.",
       ],
       captions: [null, [
-        "İlk noktası mavi olan dört şeridi izle. Hangi şeridin ikinci ve üçüncü noktaları sarı?",
-        "İlk noktası sarı olan dört şerit şimdi yola çıkıyor. İki yazı sütununa gitmeleri için son iki atışta kaç yazı gelmiş olmalı?",
+        "Mavi kareyle başlayan dört şeridi izle. Hangi şeridin son iki işareti de sarı?",
+        "Sarı noktayla başlayan dört şerit şimdi yola çıkıyor. İki yazı sütununa gitmeleri için son iki atışta kaç yazı gelmiş olmalı?",
         "Bir ve iki yazı sütunlarının yüksekliklerini karşılaştır. Her şeritte sarıyla maviyi değiştirirsen bu iki sütun nasıl eşleşir?",
       ]],
     },
   );
   add(
     "bayes-olasilik",
-    "Uyarı alan düğmeleri tek sıraya al",
-    "Bir atölyedeki yüz düğmeden bazıları kusurlu. Denetim uyarısı geldikten sonra ilgilendiğin grubun sınırını yeniden çiz.",
+    "Uyarı kutusunda hangi düğmeler var?",
+    "Uyarı alanları ayırırken önce kırmızıları, sonra mavileri izle.",
     [
-      [
-        "Partinin tamamını say",
-        "Daireler sağlam, elmaslar kusurlu düğmeleri gösterir. Başlangıç kusurlu oranını seçerek aynı denetleyiciyi iki partide sınayabilirsin.",
-      ],
-      [
-        "Uyarıları ayır",
-        "Denetleyici kusurluların yüzde 80'ine ve sağlamların yüzde 10'una uyarı verir. Sarı çerçeveli grubun içinde iki tür de vardır.",
-      ],
-      [
-        "Paydayı değiştir",
-        "Uyarı sonrası kusur payı için payda bütün parti değil, çerçevedeki düğmelerdir. İlk partide 8/17, diğerinde 24/31 çıkar.",
-      ],
+      ["İki şekli ayırt et", "Kırmızı baklavalar kusurlu, mavi daireler sağlam düğmeler. Partideki yüz düğmenin hangileri uyarı kutusuna gidecek?"],
+      ["Önce kusurluları ayır", "Denetleyici her on kusurlu düğmeden sekizine uyarı veriyor. Kutuda henüz yalnızca bu düğmeler var. Sırada sağlamlar var."],
+      ["Son grubu say", "Her on sağlam düğmeden biri de uyarı alıyor. Kutuda kırmızılarla mavilerden hangisi daha çok? Bu kez saydığın grubun sınırını sarı çizgi gösteriyor."],
     ],
     (p, t) => {
-      const bad = p.choice ? 30 : 10,
-        tp = 0.8 * bad,
-        fp = (100 - bad) * 0.1,
-        n = tp + fp,
-        k = smooth(t);
-      p.box(492, 78, 226, 211, deep, sun, 12);
-      p.text(606, 55, "Uyarı alanlar", 18, sun);
-      let yCount = 0,
-        other = 0;
+      const bad = p.choice ? 30 : 10, hit = bad * .8, falseAlarm = (100 - bad) / 10;
+      const first = smooth(phase(t, .08, .54)), second = smooth(phase(t, .66, .96));
+      const count = hit + falseAlarm;
+      p.box(445, 70, 323, 230, deep, sun, 12);
+      p.text(607, 40, "Uyarı kutusu", 23, sun);
+      p.text(215, 40, second === 1 ? "Uyarı almayanlar" : "Denetim sırası", 23);
+      p.dash(465, 206, 749, 206, faint);
+      p.text(603, 183, "Kusurlu    " + (first === 1 ? hit : "…"), 22, red);
+      p.text(603, 273, "Sağlam    " + (second === 1 ? falseAlarm : "…"), 22, sky);
       for (const i of seq(100)) {
-        const defect = i < bad,
-          flag = defect ? i < tp : i - bad < fp,
-          idx = flag ? yCount++ : other++,
-          startI = (i * 37) % 100;
-        const x = mix(91 + (startI % 10) * 27, flag ? 517 + (idx % 6) * 34 : 67 + (idx % 12) * 31, k),
-          y = mix(
-            90 + Math.floor(startI / 10) * 20,
-            flag ? 109 + Math.floor(idx / 6) * 30 : 99 + Math.floor(idx / 12) * 24,
-            k,
-          );
-        if (defect)
-          p.path(
-            [
-              [x, y - 5.5],
-              [x + 5.5, y],
-              [x, y + 5.5],
-              [x - 5.5, y],
-            ],
-            null,
-            0,
-            red,
-          );
-        else p.dot(x, y, 4.3, sky);
+        const badButton = i < bad, j = badButton ? i : i - bad;
+        const move = badButton ? first : second;
+        const flagged = j < (badButton ? hit : falseAlarm);
+        const x0 = 59 + (i % 10) * 34, y0 = 80 + Math.floor(i/10) * 23;
+        const k = flagged ? move : 0;
+        const x = mix(x0, 480 + (j % 9) * 32, k);
+        const y = mix(y0, badButton ? 95 + Math.floor(j/9) * 28 : 233, k);
+        if (flagged && move > 0 && move < 1) p.dot(x, y, 12, null, sun);
+        if (badButton) p.path([[x,y-9],[x+9,y],[x,y+9],[x-9,y]], null, 0, red);
+        else p.dot(x,y,7,sky);
+        p.dot(x-2.5,y,1.5,deep);
+        p.dot(x+2.5,y,1.5,deep);
       }
-      p.text(194, 55, t < 0.9 ? "Parti" : "Uyarı almayanlar", 20, faint);
-      if (t < 0.9) p.text(400, 344, "Kusurlu " + bad + "   ·   Sağlam " + (100 - bad), 22);
-      else p.text(400, 344, "Uyarı alanlarda kusur   " + tp + " / " + n + "  ≈  %" + fmt((100 * tp) / n, 1), 21);
+      const summary = first < 1 ? bad + " kusurlu   ·   " + (100 - bad) + " sağlam"
+        : second < 1 ? hit + " / " + bad + " kusurlu uyarı aldı   ·   %80"
+        : "Uyarı alanlarda kusur   " + hit + " / " + count + "  ≈  %" + fmt(100*hit/count, 1);
+      p.text(400, 349, summary, 24);
     },
     {
       label: "Başlangıçtaki kusurlu oranı",
@@ -159,7 +155,9 @@
       const critical = p.choice ? 2.576 : 1.96;
       const z = [0.45, -1.05, 1.39, -0.4, 2.16, 0.72, -1.55, -0.21, 0.22, 1.06],
         x = (u) => 390 + 70 * u;
-      p.dash(x(0), 49, x(0), 301, sun);
+      p.dash(x(0), 49, x(0), 303, sun);
+      p.text(712, 57, "Hedef", 20, sun);
+      p.arrow(662, 57, x(0)+7, 57, sun, 2);
       p.text(400, 25, p.choice ? "%99 güven  ·  α = %1" : "%95 güven  ·  α = %5", 20);
       p.text(53, 162, "5.", 20, sun);
       p.box(81, 151, 635, 22, "#ffd77a13");
@@ -180,6 +178,18 @@
         p.line(L, y - 5, L, y + 5, col, 2);
         p.line(R, y - 5, R, y + 5, col, 2);
         p.dot(x(v), y, 4.5, white);
+        if (i === 4) {
+          p.dot(L, y, 8, deep, col, 3);
+          if (k === 1) {
+            p.line(Math.min(L,x(0)), y, Math.max(L,x(0)), y, sun, 4);
+            p.dot(L, y, 4, col);
+            p.text(199, y, p.choice ? "Hedef içeride" : "Hedef dışarıda", 22, col);
+          }
+        }
+        if (k === 1) {
+          p.box(171 + 46*i, 309, 38, 10, col);
+          if (Math.abs(v) > critical) p.line(188 + 46*i, 306, 188 + 46*i, 322, deep, 4);
+        }
       });
       p.text(
         400,
@@ -232,11 +242,11 @@
     [
       [
         "Ölçü cetvelini yerleştir",
-        "Her boncuk tek bir ölçümü temsil ediyor. Orta çizgide 50 mm, iki yanda ortalamadan 5 mm uzaklıktaki değerler var.",
+        "Noktalar normal dağılımı temsil eden 121 örnek değerdir. Kesikli çizgiler ortalama ile onun iki yanındaki birer standart sapmalık uzaklığı gösterir.",
       ],
       [
         "Önce merkezi çıkar",
-        "Aralık içindeki turkuaz boncukları gözden ayırma. Üstte milimetre değerleri, altta ortalamaya uzaklığın kaç standart sapma ettiği yazıyor.",
+        "Mercan renkli okun gösterdiği 55 mm değerinden ortalamayı çıkar. Ölçümün merkezden uzaklığı 5 mm. Sağdaki sarı çizgiye ulaştı mı?",
       ],
       [
         "Standart sapmaya böl",
@@ -247,44 +257,50 @@
       const k = smooth(t),
         mean = mix(375, 420, k),
         unit = mix(p.choice ? 130 : 88, 65, k);
+      const sd = p.choice ? 8 : 5;
       const bins = new Map();
-      for (const i of seq(121)) {
-        const z = normalQuantiles[i],
-          bin = Math.round(z * 5.5),
-          count = bins.get(bin) || 0;
-        bins.set(bin, count + 1);
-        const x = mean + (unit * bin) / 5.5,
-          y = 259 - count * 10;
-        p.dot(x, y, 4.4, Math.abs(z) <= 1 ? sea : sky);
+      const xAt = z => mean + unit * z;
+      const inside = normalQuantiles.filter(z => Math.abs(z) <= 1).length;
+      p.text(400, 30, inside + " / 121 boncuk iki çizgi arasında", 23, sea);
+      p.box(xAt(-1), 87, 2 * unit, 186, sea + "16", null, 4);
+      p.trace(v => {
+        const z = (v - .5) * 5.8;
+        return [xAt(z), 266 - 105 * Math.exp(-z*z/2)];
+      }, 0, 1, sea + "88", 2);
+      for (const z of normalQuantiles) {
+        const bin = Math.round(z * 5.5), level = bins.get(bin) || 0;
+        bins.set(bin, level + 1);
+        p.dot(xAt(bin/5.5), 259 - level * 10, 4.4, Math.abs(z) <= 1 ? sea : sky);
       }
+      p.line(xAt(-2.8), 271, xAt(2.8), 271, faint, 2);
       for (const z of [-1, 0, 1]) {
-        const x = mean + unit * z;
-        p.dash(x, 107, x, 273, z ? sun : faint);
-        p.text(x, 76, 50 + (p.choice ? 8 : 5) * z + " mm", 17, z ? sun : white);
-        p.text(x, 292, z === 1 ? "+1" : String(z), 20, z ? sun : white);
-        p.line(x, 87, x, 101, z ? sun : faint, 2);
+        const x = xAt(z), color = z ? sun : white;
+        p.dash(x, 102, x, 271, z ? sun : faint);
+        p.text(x, 72, 50 + sd * z + " mm", 18, color);
+        p.text(x, 297, z === 1 ? "+1" : String(z), 22, color);
+        p.line(x, 89, x, 99, color, 2);
       }
-      p.text(
-        400,
-        351,
-        p.choice ? "Standart puan z = (x − 50) / 8"
-            : "Standart puan z = (x − 50) / 5",
-        22,
-      );
+      // İzlenen değer aynı kalsın. İki modelde farklı konumlara düşer.
+      const z = 5 / sd, point = xAt(z);
+      p.arrow(point, 122, point, 145, red, 3);
+      p.line(point, 122, 626, 122, red, 2);
+      p.text(633, 122, "55 mm", 22, red, "left");
+      p.box(155, 326, 490, 52, deep, dim, 12);
+      p.text(400, 352, "z = (55 − 50) / " + sd + " = " + fmt(z, 3), 25, red);
     },
     {
       label: "Ölçümlerin standart sapması",
       options: ["5 mm", "8 mm"],
       results: [
-        "45 ile 55 mm arasındaki turkuaz noktalar standartlaştırıldığında −1 ile +1 arasına düşer.",
-        "Fiziksel dağılım genişler ve turkuaz aralık 42–58 mm olur. Kendi standart sapmasıyla bölünce yine −1 ile +1 arasına yerleşir.",
+        "55 mm sağ sınırda, z = +1. 45 ile 55 mm arasındaki turkuaz noktalar standart puan cetvelinde −1 ile +1 arasında.",
+        "55 mm bu kez içeride, z = +0,625. 42 ile 58 mm arasındaki turkuaz noktalar standart puan cetvelinde yine −1 ile +1 arasında.",
       ],
       captions: [
         null,
         [
           "Merkez 50 mm’dir. Bir standart sapmalık uzaklık bu kez 8 mm’dir.",
-          "42 ile 58 mm arasındaki noktaların standartlaştırma boyunca rengini izle.",
-          "Fiziksel dağılım genişler ve turkuaz aralık 42–58 mm olur. Kendi standart sapmasıyla bölünce yine −1 ile +1 arasına yerleşir.",
+          "Bu kez 55 mm işareti 50 ile 58 arasına düşüyor. Merkeze uzaklığı, bir standart sapmanın kaçta kaçı?",
+          "55 mm bu kez içeride, z = +0,625. 42 ile 58 mm arasındaki turkuaz noktalar standart puan cetvelinde yine −1 ile +1 arasında.",
         ],
       ],
     },
@@ -296,7 +312,7 @@
     [
       ["İkiye ayrıl", "İlk adımda ortadaki sütun boş kalır. İkinci adımda aynı sütuna iki farklı yönden ulaşabilirsin."],
       ["Komşuları topla", "Bir konuma gelen iki kolu geriye doğru izle. Her komşuya giden yolların hepsi buraya birer adım uzatılabilir."],
-      ["Dönüşleri say", "Son sırada ortada biten altı yolun kaçı daha önce de sıfıra uğramıştı? İkinci sıranın ortasından başlayan kolları izle."],
+      ["Dönüşleri say", "Pembe izler ilk üç adımda sıfıra uğramadan bir adım uzağa gelen iki yolu gösterir. İkisi de dördüncü adımda sıfıra bağlanır. Diğer dört dönüşün geçmişini bul."],
     ],
     (p, t) => {
       const n = p.choice ? 3 : 4;
@@ -336,6 +352,29 @@
       }));
       for (const k of seq(2 * n + 1).map(j => j - n))
         p.text(X(k), 319, k > 0 ? "+" + k : k, 19, k === 0 ? sun : faint);
+      // Üç adımlık ön eklerden yalnızca ikisi ikinci adımda sıfıra dönmedi.
+      if (done >= 2) {
+        const returned = done === 2 ? 2 : 2 ** (done-1);
+        p.text(33, 104, "En az bir kez", 19, faint, "left");
+        p.text(33, 130, "dönen", 19, faint, "left");
+        p.text(33, 162, (returned + (done === 4 ? 2 : 0)) + " / " + 2 ** done, 25, sea, "left");
+        p.text(767, 104, "İlk kez bu", 19, faint, "right");
+        p.text(767, 130, "adımda dönen", 19, faint, "right");
+        p.text(767, 162, (done % 2 ? 0 : 2) + " / " + 2 ** done, 25, pink, "right");
+      }
+      if (u > 2) {
+        for (const side of [-1, 1]) {
+          const route = [0, side, 2 * side, side, 0];
+          for (let i=0; i<n; i++) {
+            const progress = phase(u, i, i+1);
+            if (!progress) continue;
+            const lo = .25, hi = .75;
+            const x = f => mix(X(route[i]), X(route[i+1]), f);
+            const y = f => mix(Y(i), Y(i+1), f);
+            if (progress > lo) p.line(x(lo), y(lo), x(Math.min(progress,hi)), y(Math.min(progress,hi)), pink, 5);
+          }
+        }
+      }
       p.text(400, 366, done ? "Sıfırda biten yollar   " + (rows[done][done / 2] || 0) + " / " + 2 ** done : "Başlangıç konumu   0", 24, sun);
     },
     {
@@ -348,14 +387,14 @@
       captions: [null, [
         "İlk adımda bir birim sağa ya da sola git. İkinci adımda sıfıra dönmek için hangi yönü seçmen gerekir?",
         "İkinci adımda sıfırda buluşan iki yolu izle. Üçüncü adımda her biri iki kola ayrılıyor.",
-        "Son satırda numarası çift olan bir konum bulabildin mi? Sıfırda bitmek için aynı sayıda sağ ve sol adım gerekir.",
+        "Pembe izler ikinci adımda uzaklaşıp üçüncüde merkeze yaklaşan iki yolu gösteriyor. En yakın konumlar bile bir birim uzakta. Sıfırda bitmek için aynı sayıda sağ ve sol adım gerekir.",
       ]],
     },
   );
   add(
     "regresyon-ve-korelasyon",
     "Bir kare büyürken toplam küçülür mü?",
-    "Sarı doğruyu altı noktanın ağırlık merkezi çevresinde döndür. Düşey farkları karelerin kenarı olarak kullanıyoruz. Sağdaki iki sayaçtan hangisi en küçük kareler yönteminin kararını belirler?",
+    "Sarı doğruyu altı noktanın ağırlık merkezi çevresinde döndür. Düşey farkları karelerin kenarı olarak kullanıyoruz. Beyaz çizgiler sayaçların ilk değerini işaretliyor. Hangisi en küçük kareler yönteminin kararını belirler?",
     [
       ["Ortalamadan başla", "Yatay çizginin yüksekliği altı ölçümün ortalaması. Düşey kenarı kısa bir karenin alana katkısı ne kadar?"],
       ["Tek noktayı izle", "Sağ uçtaki halkalı noktaya bak. Sarı doğru noktaya yaklaşıp onu geçtiğinde karesine ne oluyor?"],
@@ -371,6 +410,7 @@
         p.line(36, Y(j), 536, Y(j), dim, 1);
         p.text(19, Y(j), j, 17, faint);
       }
+      p.dash(X(0), Y(mean), X(5), Y(mean), faint);
       const sq = ys.map((y, i) => (y - fit(i)) ** 2);
       ys.forEach((y, i) => {
         const h = Math.sqrt(sq[i]) * 45, top = Y(Math.max(y, fit(i)));
@@ -383,6 +423,8 @@
       p.line(X(-0.18), Y(fit(-0.18)), X(5.55), Y(fit(5.55)), sun, 3);
       p.dot(X(2.5), Y(mean), 7, deep, sun, 3);
       p.dot(X(5), Y(ys[5]), 12, null, sun, 2.5);
+      p.dot(X(5), Y(fit(5)), 5, deep, sun, 2);
+      if (sq[5] < .001) p.dot(X(5), Y(ys[5]), 19, null, white, 2);
       p.text(37, 36, "Son ölçüm   " + fmt(ys[5]), 22, white, "left");
       p.text(505, 36, "Eğim   " + fmt(slope, 3), 22, sea, "right");
       for (const i of [0, 1]) {
@@ -397,8 +439,13 @@
           p.box(x, top + 93, w, 12, j === 5 ? sun : ys[j] > fit(j) ? sea : sky, null, 0);
           x += w;
         }
+        const initial = i ? ys.reduce((a,v) => a+(v-mean)**2, 0) : (ys[5]-mean)**2;
+        const startX = 573 + 186*initial/8;
+        p.line(startX, top + 88, startX, top + 110, white, 2);
       }
-      p.text(400, 366, "Başlangıçtaki toplam   " + fmt(ys.reduce((s, y) => s + (y - mean) ** 2, 0), 2), 22, faint);
+      const base = ys.reduce((s,y) => s + (y-mean)**2, 0);
+      p.text(230, 364, "İlk toplam   " + fmt(base,2), 22, faint);
+      p.text(576, 364, "Azalma   " + fmt(base - sq.reduce((s,v) => s+v, 0),2), 22, sea);
     },
     {
       label: "Son gözlemin yüksekliği",
@@ -416,7 +463,7 @@
   );
   add(
     "veri-ve-ornekleme",
-    "Gölün neresine kepçe indirdin?",
+    "Termometreyi nereye indirdin?",
     "Kırk ölçüm noktasından onuna uğrayacaksın. Her yeni sıcaklık okumasının, o ana kadarki ortalamayı göl ortalamasına yaklaştırıp yaklaştırmadığını izle.",
     [
       [
@@ -429,26 +476,43 @@
       ],
       [
         "Ortalama farkını oku",
-        "Her iki yolda da on ölçüm var. Dört sırayı gezen örneklem gölün ortalamasına daha yakın. Sığ kıyıdaki on ölçümün yanına aynı kıyıdan on tane daha eklesen fark kapanır mı?",
+        "Her iki yolda da on ölçüm var. Dört sırayı gezen örneklem gölün ortalamasına daha yakın. Yalnız kıyıdaki on ölçümü tekrarlarsan diğer sıraların sıcaklığını öğrenebilir misin?",
       ],
     ],
     (p, t) => {
       const row = i => p.choice ? i%4 : 0;
-      const X = i => 84 + i*70, Y = j => 65 + j*49;
+      const X = i => 84 + i*70, Y = j => 69 + j*49;
       const temp = (i,j) => 22 - 1.9*j + ((i+2*j)%3)*0.3;
       const u = 9*t, stop = Math.floor(u), next = Math.min(9,stop+1);
       let pop = 0, sum = 0;
+      p.text(54, 23, "Sığ kıyı", 21, white, "left");
+      p.text(742, 23, (stop + 1) + " / 10 ölçüm", 21, sun, "right");
+      for (let i = 0; i < 10; i++) p.dot(275 + i*27, 23, 7, i <= stop ? sun : dim);
+
       for (const i of seq(10)) {
         if (i<=stop) sum += temp(i,row(i));
         for (const j of seq(4)) {
           const v = temp(i,j), picked = i<=stop && row(i)===j;
           pop += v;
-          p.box(X(i)-30,Y(j)-20,60,40,["#946654","#546F72","#426679","#345171"][j],picked ? sun : null,7);
-          if (picked) p.text(X(i),Y(j),fmt(v),18,white);
+          const fill = ["#86513f","#446969","#35566c","#284364"][j];
+          p.box(X(i)-30,Y(j)-20,60,40,fill,picked ? sun : null,7);
+          if (!picked) {
+            for (const d of [-5, 5])
+              p.trace(f => [X(i)-16+32*f,Y(j)+d+2*wave(f+1.8*t+i*.3)], 0, 1, white+"38", 1.5, 12);
+          }
         }
       }
       const x = mix(X(stop),X(next),u-stop);
       const y = mix(Y(row(stop)),Y(row(next)),smooth(u-stop));
+      const path = seq(stop + 1).map(i => [X(i), Y(row(i))]);
+      path.push([x, y]);
+      p.path(path, deep, 7);
+      p.path(path, sun, 3);
+      for (let i = 0; i <= stop; i++) {
+        const y0 = Y(row(i));
+        p.box(X(i)-27,y0-17,54,34,deep,null,6);
+        p.text(X(i), y0, fmt(temp(i,row(i))), 20, white);
+      }
       p.dot(x,y,26,null,sun,3);
       const gauge = v => 80 + 90*(v-16);
       p.line(80,284,710,284,dim,3);
@@ -460,7 +524,7 @@
       p.line(ref,263,ref,294,white,3);
       p.line(ref,284,avg,284,sun,4);
       p.dot(avg,284,7,sun);
-      p.text(210,358,"Örnek  " + fmt(sum/(stop+1)) + " °C",22,sun);
+      p.text(210,358,"Örneklem  " + fmt(sum/(stop+1)) + " °C",22,sun);
       p.text(579,358,"Göl  " + fmt(pop/40) + " °C",22,white);
     },
     {
@@ -499,12 +563,19 @@
           if (i === j) p.line(x - 7, y - 7, x + 7, y + 7, faint, 2);
         }
       }
-      let count = 0, active = [];
+      p.dash(grid(0)-18, row(0)-18, grid(n-1)+18, row(n-1)+18, faint);
+      let count = 0, active = [], pair = null;
+      const totals = Array(n).fill(0);
       for (const i of seq(n)) for (let j = i + 1; j < n; j++) {
         const k = phase(u, count, count + 1), c = cols[i];
         count++;
         if (!k) continue;
         const [x, y] = nodes[i], [X, Y] = nodes[j];
+        pair = [i,j];
+        if (k === 1) {
+          totals[i]++;
+          totals[j]++;
+        }
         const a = mix(x, X, k), b = mix(y, Y, k);
         p.line(x, y, a, b, c, k < 1 ? 5 : 3);
         if (k < 1) {
@@ -516,11 +587,21 @@
           p.dot(grid(i), row(j), 9, null, c, 3);
         }
       }
+      if (pair) {
+        const [i,j] = pair;
+        p.line(grid(j), row(i), grid(i), row(j), white + "88", 2);
+        for (const [a,b] of [[i,j],[j,i]]) p.dot(grid(a), row(b), 15, null, white, 2);
+        p.text(406, 191, name(i) + "–" + name(j), 23, white);
+      }
+      totals.forEach((value,i) => {
+        p.text(749, row(i), value, 21, value === n-1 ? sea : faint);
+      });
       nodes.forEach(([x, y], i) => {
         p.dot(x, y, 18, deep, active.includes(i) ? sun : faint, 2.5);
         p.text(x, y, name(i), 21);
       });
-      p.text(400, 365, "Dolu nokta   " + Math.floor(u) + "      Halka   " + Math.floor(u), 22, sun);
+      p.text(400, 366, "Dolu nokta   " + Math.floor(u) + "      Halka   " + Math.floor(u) +
+        "      B satırı   " + totals[1] + " / " + (n-1), 22, sun);
     },
     {
       label: "Kümedeki kişi sayısı",

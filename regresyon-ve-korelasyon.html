@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Regresyon ve Korelasyon: En Küçük Kareler, Artıklar ve Nedensellik</title>
-<meta name="description" content="Bir ölçümün hatası büyürken toplam hata küçülebilir mi? Bir doğruyu döndür, artık karelerinin alanlarını izle ve tek bir noktanın eğimi nasıl değiştirdiğini gör.">
+<meta name="description" content="Dört gün üst üste artan satışlar beşinci gün durursa eğim ne olur? Artık karelerini karşılaştır, tek bir noktanın etkisini ölç ve korelasyondan hangi sonuçların çıkarılabileceğini tartış.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -75,8 +76,70 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </head>
 <body class="app-page" data-page="regresyon-ve-korelasyon">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Regresyon ve Korelasyon</h1>
-<p class="hint">Bir doğruyu döndürürken hangi ölçümlere yaklaştığına bak. Önce artıkların karelerini topla. Ardından bir noktayı çıkarıp eğimi yeniden hesapla. Çizdiğin doğru en çok hangi ölçüme bağlı?</p>
+<p class="hint">Dört gün üst üste artan satışlar beşinci gün durursa eğim ne olur? Artık karelerini karşılaştır, tek bir noktanın etkisini ölç ve korelasyondan hangi sonuçların çıkarılabileceğini tartış.</p>
+</div>
+
+<section class="field-study" data-after-concepts id="besinci-nokta" aria-labelledby="besinci-soru">
+  <h3 id="besinci-soru">Beşinci gün doğruyu ne kadar çeker?</h3>
+  <p>Bir sergide ilk dört gün sırayla 1, 2, 3 ve 4 defter satıldı. Bu eğilim sürseydi beşinci gün 5 defter satılacaktı. Beşinci günün sayısını değiştir. Sarı doğru bütün günleri ne kadar iyi özetliyor?</p>
+  <svg viewBox="0 0 340 266" role="img" aria-labelledby="besinci-soru" aria-describedby="besinci-sonuc">
+    <defs><clipPath id="besinci-sinir"><rect x="38" y="34" width="268" height="185"/></clipPath></defs>
+    <text x="170" y="21">Satılan defter sayısı</text>
+    <g id="besinci-olcek"></g>
+    <g clip-path="url(#besinci-sinir)">
+      <path d="M42 196L294 124" stroke="#8dbeff" stroke-width="3" stroke-dasharray="5 6"/>
+      <path id="besinci-dogru" stroke="#ffd878" stroke-width="3"/>
+      <g id="besinci-artik"></g>
+    </g>
+    <g id="besinci-veri"></g>
+    <text id="besinci-egim" x="170" y="257" fill="#ffd878"></text>
+  </svg>
+  <div class="field-row">
+    <label for="besinci-y">Beşinci gün <strong id="besinci-deger"></strong></label>
+    <input id="besinci-y" type="range" min="0" max="10" value="5" step="1">
+  </div>
+  <label for="besinci-cikar"><input id="besinci-cikar" type="checkbox">Beşinci günü doğrunun hesabından çıkar</label>
+  <output id="besinci-sonuc" for="besinci-y besinci-cikar" aria-live="polite"></output>
+  <p>Kesikli mavi doğru ilk dört güne ait. Beşinci günü önce 0’a, sonra 10’a getir. Bir defter bile satılmayan gün serginin kapalı olduğunu öğrensen hangi soruyu yanıtlamak için o günü hesaba katardın?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById("besinci-" + id);
+  const X = d => 42 + 63*(d-1), Y = n => 214 - 18*n;
+  const days = [1,2,3,4,5];
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits:2});
+  get("olcek").innerHTML = [0,2,4,6,8,10].map(n =>
+    '<path d="M38 '+Y(n)+'H306" stroke="#3b566b"/><text x="20" y="'+(Y(n)+5)+'">'+n+'</text>').join("") +
+    days.map(d => '<text x="'+X(d)+'" y="235">'+d+'. gün</text>').join("");
+  function draw() {
+    const last = +get("y").value, omit = get("cikar").checked;
+    const sales = [1,2,3,4,last];
+    // İlk dört nokta y = x üzerindedir. Beşi kullanılırsa x ortalaması 3 ve kareler toplamı 10 olur.
+    const slope = omit ? 1 : last / 5;
+    const fit = x => omit ? x : (10 + last)/5 + slope*(x-3);
+    const prediction = fit(5), residual = last - prediction;
+    get("dogru").setAttribute("d","M42 "+Y(fit(1))+"L294 "+Y(prediction));
+    get("artik").innerHTML = days.filter(d => !omit || d<5).map(d =>
+      '<path d="M'+X(d)+' '+Y(fit(d))+'V'+Y(sales[d-1])+'" stroke="#ff9b8b" stroke-width="4"/>').join("");
+    get("veri").innerHTML = days.map(d => '<circle cx="'+X(d)+'" cy="'+Y(sales[d-1])+
+      '" r="6" stroke="'+(d===5 ? '#ffd878' : '#6de1d4')+'" stroke-width="2" fill="'+
+      (d===5 && omit ? '#102032' : '#eaf7ff')+'"/>').join("");
+    get("deger").textContent = last + " defter";
+    get("egim").textContent = (omit ? "Dört" : "Beş") + " günle eğim  " + fmt(slope);
+    get("sonuc").textContent = "Beşinci gün için doğrunun verdiği değer " + fmt(prediction) +
+      ". Gözlem " + last + ". " + (omit ? "Tahmin hatası " : "Artık ") + fmt(residual) + ". " +
+      (omit ? "İçi boş nokta, doğruyu hesaplarken kullanılmadı." : last === 0
+        ? "İlk dört gün satış arttığı hâlde beş günün doğrusu yatay. Yatay bir doğru, satışların her gün aynı olduğunu göstermez."
+        : last === 5 ? "Bütün noktalar doğru üzerinde." : "Pembe çizgiler, her gün için gözlemle doğrunun arasındaki düşey farkı gösteriyor.");
+  }
+  get("y").addEventListener("input",draw);
+  get("cikar").addEventListener("change",draw);
+  draw();
+})();
+</script>
+
 
 <div class="rk-tabs" role="tablist" aria-label="Regresyon ve korelasyon deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ols" role="tab" aria-controls="panel-ols" aria-selected="true" tabindex="0">01 · En küçük kareler</button>
@@ -255,7 +318,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <p data-after-comparison hidden><a href="#egim-grafikleri">İki grafiğe yeniden bak.</a> Kesikli doğru on bir noktayla hesaplanan eğimi gösteriyor. Düz doğru, halkalı nokta çıkarıldığında kalan on noktadan hesaplanabildiği yerde çizildi.</p>
 </section>
 
-<details class="rk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="rk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Bütün rastgele veriler tohumlu bir üreteçle (mulberry32) ve Box–Muller dönüşümüyle üretilir: aynı tohum aynı veriyi verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.RegressionLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Bütün modeller tek açıklayıcılı doğrusal regresyondur (p = 2 parametre); x hatasız kabul edilir. Güven aralığı ve testler bağımsız, normal dağılımlı ve sabit varyanslı hatalar varsayar; varsayım bozulduğunda bu sayfa sonuçları göstermeyi sürdürür ama durum satırı uyarır. Breusch–Pagan testi Koenker'in n·R² biçimidir ve χ²₁ ile değerlendirilir. Aralık kısıtlaması formülü seçimin yalnız x üzerinden yapıldığını ve x ile y'nin birlikte normal olduğunu varsayar. Korelasyon sekmesindeki bütün değişkenler soyut öğretim değişkenleridir; gerçek bir sağlık, toplum ya da siyaset verisi değildir.</p>
 <ul>

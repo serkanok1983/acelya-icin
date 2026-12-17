@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Üretim Planlama: Stok, Kalite ve Akış</title>
-  <meta name="description" content="Ekonomik sipariş miktarını bul ve maliyet eğrisinin ne kadar düz olduğunu gör; kontrol grafikleriyle bir kaymayı yakala; beş istasyonlu bir hatta darboğazı, kuyrukları ve Little yasasını ölç.">
+  <meta name="description" content="Bir depoda teslimat sayısını azaltmanın raf giderini nasıl değiştirdiğini gör. Sonra aynı atölyede üretimi yavaşlatan istasyonu ve değişimi haber veren ölçümleri bul.">
   <style>
     .up-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .up-tabs button { flex: 1; padding: 13px 8px; font: inherit; font-size: 0.86rem; cursor: pointer; }
@@ -74,8 +75,74 @@
 <body class="app-page" data-page="uretim-planlama-ve-endustri-muhendisligi">
 
 <div class="app-content">
-  <h1>Üretim Planlama: Stok, Kalite ve Akış</h1>
-  <p class="hint">Bir fabrikanın üç eski sorusu: ne kadar sipariş vermeli, süreç bozulduğunu nasıl anlamalı, işler neden kuyrukta bekler? Her sekmede bir modeli kur, tohumlu bir benzetimle ölç ve ölçtüğünü formülün söylediğiyle yan yana koy.</p>
+  <header class="lesson-intro">
+    <h1>Üretim Planlama: Stok, Kalite ve Akış</h1>
+    <p>Bir depoda teslimat sayısını azaltmanın raf giderini nasıl değiştirdiğini gör. Sonra aynı atölyede üretimi yavaşlatan istasyonu ve değişimi haber veren ölçümleri bul.</p>
+  </header>
+  <section id="parti-bedeli" class="field-study" data-after-concepts aria-labelledby="parti-soru">
+    <h3 id="parti-soru">Kamyon daha seyrek gelirse toplam gider azalır mı?</h3>
+    <p>Atölye bir ayda 32 birim malzemeyi sabit hızla tüketiyor. Kamyonun her gelişi 2 lira. Bir birimi bir ay boyunca rafta tutmak da 2 lira. Her teslimatta gelen miktarı ikiye katla. Taşımadan kazandığın para raf giderini karşılıyor mu?</p>
+    <svg viewBox="0 0 340 251" role="img" aria-labelledby="parti-soru" aria-describedby="parti-yorum">
+      <defs>
+        <linearGradient id="parti-stok" x2="0" y2="1"><stop stop-color="#ffd477" stop-opacity=".94"/><stop offset="1" stop-color="#ffd477" stop-opacity=".14"/></linearGradient>
+      </defs>
+      <text x="15" y="25" text-anchor="start">Ay başı</text><text x="325" y="25" text-anchor="end">Ay sonu</text>
+      <g id="parti-raflar"></g>
+      <path d="M18 118H322" stroke="#bad3eb"/>
+      <g id="parti-gider"></g>
+    </svg>
+    <div class="field-row">
+      <label for="parti-miktar">Parti büyüklüğü</label>
+      <select id="parti-miktar">
+        <option value="4">4 birim</option><option value="8" selected>8 birim</option>
+        <option value="16">16 birim</option><option value="32">32 birim</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <label for="parti-sefer">Sefer başına</label>
+      <select id="parti-sefer">
+        <option value="1">1 lira</option><option value="2" selected>2 lira</option>
+        <option value="4">4 lira</option><option value="8">8 lira</option>
+      </select>
+    </div>
+    <output id="parti-yorum" for="parti-miktar parti-sefer" aria-live="polite"></output>
+    <p>Her üçgen bir teslimatla başlıyor. Altın renkli toplam alan, malzemenin rafta geçirdiği süreyi de hesaba katıyor. Sefer bedelini 4 liraya çıkar. İki ayrı parti büyüklüğüyle aynı toplamı bulabilir misin?</p>
+  </section>
+  <script>
+  (() => {
+    const get = id => document.getElementById(id);
+    const batch = get("parti-miktar"), cost = get("parti-sefer");
+    function draw() {
+      const q = +batch.value, rate = +cost.value;
+      const n = 32/q, transit = n*rate, storage = q/2*2;
+      const charges = [4,8,16,32].map(v => 32/v*rate + v);
+      const low = Math.min(...charges), best = charges.filter(v => v===low).length;
+      let lots = "";
+      for (let i=0; i<n; i++) {
+        const x = 18 + i*304/n;
+        lots += '<path d="M' + x + ' 118v-' + q*2.5 + 'l' + 304/n + ' ' + q*2.5 + 'Z" fill="url(#parti-stok)" stroke="#ffda88" stroke-width="1.5"/>' +
+          '<circle cx="' + x + '" cy="' + (118-q*2.5) + '" r="4" fill="#84cdff"/>';
+      }
+      get("parti-raflar").innerHTML = lots + '<path d="M18 ' + (118-q*1.25) + 'h304" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>' +
+        '<text x="170" y="144">' + n + ' teslimat · Ortalama stok ' + q/2 + '</text>';
+      get("parti-gider").innerHTML = [["Sefer",transit],["Raf",storage],["Toplam",transit+storage]].map(([name, value], i) => {
+        const split = i===2 ? transit : i===0 ? value : 0;
+        return '<g transform="translate(0 ' + (172+i*30) + ')"><text x="15" y="5" text-anchor="start">' + name + '</text>' +
+          '<rect x="83" y="-7" width="204" height="14" rx="3" fill="#2d445a"/>' +
+          '<rect x="83" y="-7" width="' + (split*3) + '" height="14" fill="#84cdff"/>' +
+          '<rect x="' + (83+split*3) + '" y="-7" width="' + ((value-split)*3) + '" height="14" fill="#ffd477"/>' +
+          '<text x="325" y="5" text-anchor="end">' + value + ' ₺</text></g>';
+      }).join("");
+      get("parti-yorum").textContent = n + " sefer için " + transit + " ₺, ortalama " + q/2 + " birim için " + storage + " ₺ raf gideri. Toplam " + (transit+storage) + " ₺. " +
+        (transit+storage > low ? "Dört seçenek arasında " + (transit+storage-low) + " ₺ daha az harcayabilirsin." :
+          best===1 ? "Dört seçenek içinde en düşük gider bu." : "Aynı en düşük gideri veren bir parti büyüklüğü daha var.");
+    }
+    batch.addEventListener("change", draw);
+    cost.addEventListener("change", draw);
+    draw();
+  })();
+  </script>
+
 
   <div class="up-tabs" role="tablist" aria-label="Üretim planlama deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-eoq" role="tab" aria-controls="panel-eoq" aria-selected="true" tabindex="0">01 · Sipariş miktarı</button>
@@ -304,7 +371,7 @@
     </div>
   </section>
 
-  <details class="up-sources">
+  <details class="up-sources" data-reading-sources>
     <summary>Formüller ve kaynaklar</summary>
     <p>Ekonomik sipariş miktarı: F. W. Harris, 1913. Toplam maliyet TC(Q) = D·S/Q + H·Q/2; en küçük değer Q* = √(2DS/H) noktasında √(2DSH) olur ve TC(Q)/TC(Q*) = (Q/Q* + Q*/Q)/2.</p>
     <p>Kontrol grafikleri: W. A. Shewhart, 1920'ler; dizi kuralları Western Electric el kitabı, 1956. Sabitler normal dağılımlı n ölçümün açıklığının ortalaması d₂·σ ve standart sapması d₃·σ olmasından gelir. Tablo ve kurallar: <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm" rel="noopener">NIST/SEMATECH e-Handbook, 6.3.2.1</a> ve <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm" rel="noopener">6.3.2</a>. Dört kural birlikteyken kontrol altındaki ARL 91.75: Champ ve Woodall, Technometrics 29 (1987).</p>
@@ -1199,7 +1266,12 @@
     if (e.key === "r" || e.key === "R") applyDefaults(active);
   });
   const redraw = () => { paintKeys(); tabs[active].draw(); };
-  new ResizeObserver(redraw).observe($("panel-eoq").parentElement);
+  let lastWidth = 0;
+  new ResizeObserver(([entry]) => {
+    if (lastWidth === entry.contentRect.width) return;
+    lastWidth = entry.contentRect.width;
+    requestAnimationFrame(redraw);
+  }).observe(document.querySelector(".app-content"));
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   buildSpcTable();
   paintKeys();

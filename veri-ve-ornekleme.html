@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Veri ve Örnekleme: Betimsel İstatistik</title>
-  <meta name="description" content="Veri türlerini tanı, aynı evrenden farklı yöntemlerle örneklem çek ve dağılımı histogram, ortalama ve ortancayla özetle.">
+  <meta name="description" content="Gölün sıcaklığını ölç, sonra kentte yolculuk sürelerini karşılaştır. Yanıt vermeyenler bir uçta toplanırsa tahminin hangi yöne kayar?">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <style>
@@ -32,8 +32,79 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Veri ve Örnekleme</h1>
-      <p>Bir kentte ulaşım süresi ne kadar? Kime sorduğun ortalamayı değiştirebilir. Aynı yapay evrenden üç yöntemle örneklem seç, dağılımları karşılaştır ve bir uç değerin özeti nasıl değiştirdiğini gör.</p>
+      <p>Gölün sıcaklığını ölç, sonra kentte yolculuk sürelerini karşılaştır. Yanıt vermeyenler bir uçta toplanırsa tahminin hangi yöne kayar?</p>
     </header>
+    <section class="field-study" id="eksik-yanitlar" data-after-concepts aria-labelledby="eksik-soru">
+      <h3 id="eksik-soru">Kimler yanıt vermedi?</h3>
+      <p>Yirmi yolcunun yolda kaç dakika geçirdiğini biliyoruz. Çeperde en uzun yolculukları yapan üç kişi ankete yanıt vermemiş olsun. Onların yerine en kısa üç yolculuğu gizlersen aynı ortalamayı bulacak mısın?</p>
+      <svg viewBox="0 0 340 264" role="img" aria-labelledby="eksik-soru" aria-describedby="eksik-yorum">
+        <defs>
+          <pattern id="eksik-tarama" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M0 6L6 0" stroke="#8196af" stroke-width="1.5"/>
+          </pattern>
+        </defs>
+        <text x="170" y="23" fill="#83ecdb">Merkez · 14 yolcu</text>
+        <g id="eksik-merkez"></g>
+        <text x="170" y="123" id="eksik-durum" fill="#ffda91"></text>
+        <g id="eksik-ceper"></g>
+        <path d="M29 210H311M29 204V216M311 204V216" stroke="#a2bed7" stroke-width="2"/>
+        <text x="29" y="236">14</text><text x="311" y="236">24</text>
+        <path d="M181.28 179V219" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="181.28" y="241">Tümü · 19,4 dk</text>
+        <g id="eksik-ok"><path d="M-8 196H8L0 208Z" fill="#ffbe89"/><text y="190" id="eksik-deger" fill="#ffbe89"></text></g>
+      </svg>
+      <div class="field-row">
+        <label for="eksik-sayi">Kapalı yanıt <strong id="eksik-adet"></strong></label>
+        <input id="eksik-sayi" type="range" min="0" max="6" value="3">
+      </div>
+      <label for="eksik-yon"><input id="eksik-yon" type="checkbox">Önce en kısa yolculukları kapat</label>
+      <label for="eksik-pay"><input id="eksik-pay" type="checkbox">Bölgelerin kentteki paylarını kullan</label>
+      <output id="eksik-yorum" for="eksik-sayi eksik-yon eksik-pay" aria-live="polite"></output>
+      <p>Turuncu ok tahminin, kesikli çizgi yirmi kişinin ortalaması. İki bölgeye %70 ve %30 ağırlık verdiğinde ok çizgiye dönüyor mu? Çeperden hiç kimse yanıt vermezse hangi bilgi eksik kalıyor?</p>
+    </section>
+    <script>
+      (() => {
+        const get = id => document.getElementById(id);
+        const lost = get("eksik-sayi"), shortest = get("eksik-yon"), weighted = get("eksik-pay");
+        const center = [8, 10, 12, 14, 16, 18, 20];
+        const outer = [22, 26, 30, 34, 38, 42];
+        const fmt = n => n.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+        function ticket(value, x, y, ink, missing) {
+          const paint = missing ? "url(#eksik-tarama)" : ink;
+          return '<g transform="translate(' + x + ' ' + y + ')">' +
+            '<rect x="-20" width="40" height="30" rx="6" fill="' + paint + '"/>' +
+            '<text y="20" fill="#102032">' + (missing ? "" : value) + '</text></g>';
+        }
+        get("eksik-merkez").innerHTML = center.concat(center).map((v, i) =>
+          ticket(v, 35 + 45 * (i % 7), i < 7 ? 33 : 67, "#83ecdb", false)).join("");
+        function draw() {
+          const n = +lost.value;
+          const missing = i => shortest.checked ? i < n : i >= outer.length - n;
+          const kept = outer.filter((_, i) => !missing(i));
+          const sum = kept.reduce((a, b) => a + b, 0);
+          const start = "Çeperde açık kalan süreler " + kept.join(", ") + " dakika. ";
+          const noEstimate = !kept.length && weighted.checked;
+          const estimate = weighted.checked && kept.length
+            ? 0.7 * 14 + 0.3 * (sum / kept.length)
+            : (14 * 14 + sum) / (14 + kept.length);
+          get("eksik-adet").textContent = n + " / 6";
+          get("eksik-durum").textContent = "Çeper · " + kept.length + " yanıt / 6 yolcu";
+          get("eksik-ceper").innerHTML = outer.map((v, i) => ticket(v, 45 + i * 50, 133, "#ffda91", missing(i))).join("");
+          const pointer = get("eksik-ok");
+          pointer.setAttribute("visibility", noEstimate ? "hidden" : "visible");
+          pointer.setAttribute("transform", "translate(" + (29 + (estimate - 14) * 28.2) + " 0)");
+          get("eksik-deger").textContent = fmt(estimate);
+          get("eksik-yorum").textContent = noEstimate
+            ? "Çeperin payı %30 ama süresini bilmiyoruz. Yalnız bu yanıtlarla ağırlıklı ortalamayı hesaplayamayız."
+            : (!kept.length ? "Çeperden yanıt yok. " : start) + (weighted.checked
+              ? "Bölge paylarıyla tahmin " + fmt(estimate) + " dakika. " + (n ? "Çeper için 32 yerine " + fmt(sum / kept.length) + " dakika kullandın." : "Her iki bölgenin ortalamasını da biliyorsun.")
+              : (20 - n) + " yanıtın ortalaması " + fmt(estimate) + " dakika. Çeperin yanıtlardaki payı %" + fmt(100 * kept.length / (20 - n)) + ".");
+        }
+        for (const input of [lost, shortest, weighted]) input.addEventListener("input", draw);
+        draw();
+      })();
+    </script>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#veri">Veri türleri</a>
       <a href="#ornekleme">Örnekleme atölyesi</a>
@@ -42,14 +113,14 @@
     </nav>
 
     <section class="lesson-explanation" id="veri">
-      <h2>Önce neyi kaydettiğine bak</h2>
-      <p><strong>Gözlem birimi</strong>, bir verinin kime ya da neye ait olduğunu söyler. Burada bir satır, bir kişinin işe gidiş yolculuğunu anlatıyor. Mahalle <strong>kategorik</strong> bir değişkendir. Memnuniyet düzeyinin kategorileri sıralanabilir. Aktarma sayısı <strong>kesikli nicel</strong>, yolculuk süresi ise tam dakikaya yuvarlansa bile <strong>sürekli nicel</strong> bir değişkendir.</p>
-      <p>Mahalleleri 1 ve 2 diye kodlamak bu kodlara ölçü birimi kazandırmaz. Mahalle için frekans veya oran, süre içinse bir histogram ve dakika cinsinden bir özet kullanabilirsin.</p>
+      <h2>Bir yolcunun kaydını oku</h2>
+      <p>“Merkez, tek aktarma, 16 dakika, memnun.” Bu kayıtta tek yolculuk için dört bilgi var. Hangileriyle ortalama hesaplayabilirsin?</p>
+      <p>Aktarmaları sayar, süreyi ölçersin. İkisinin de ortalaması anlamlıdır. “Merkez” bir bölge adı. “Memnun” ise “çok memnun” ile “kararsız” arasına yerleştirebileceğin bir yanıt. Her iki durumda da önce her yanıtı kaç kişinin verdiğini say.</p>
     </section>
 
     <section class="lesson-lab" id="ornekleme" aria-labelledby="ornekleme-baslik">
       <h2 id="ornekleme-baslik">Aynı kentten üç örneklem</h2>
-      <p>Kurgusal kentteki 120 kişinin %70’i merkezde, %30’u çeperde. Merkezde ortalama süre 14, çeperde 32 dakika. Yöntemi değiştirince bu iki bölgenin örneklemdeki payına bak.</p>
+      <p>Şimdi kentin 120 yolcusundan örneklem çek. Hepsi yanıt veriyor. Yolcuların %70’i merkezde, %30’u çeperde. Merkezde ortalama süre 14, çeperde 32 dakika. Yöntemi değiştirince bu iki bölgenin örneklemdeki payına bak.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls" id="orneklem-kontrolleri">
           <div>
@@ -97,10 +168,9 @@
     </section>
 
     <section class="lesson-explanation">
-      <h2>Yanlılık ve örnekleme değişkenliği</h2>
-      <p><strong>Evren</strong> hakkında konuşmak istediğin topluluk, <strong>örneklem</strong> ölçtüğün alt kümedir. <strong>Basit rastgele örneklemede</strong> aynı büyüklükteki her alt kümenin seçilme olasılığı eşittir. İki rastgele çekilişin ortalaması yine de farklı çıkabilir. Bu, örnekleme değişkenliğidir.</p>
-      <p><strong>Orantılı tabakalı örneklemede</strong> evreni örtüşmeyen gruplara ayırır, her gruptan evrendeki payına uygun sayıda kişiyi rastgele seçersin. <strong>Kolayda örneklemede</strong> ulaşabildiğin kişileri seçersin. Merkezden seçilenler çeperi hiç temsil etmediği için örneklem büyüse bile bu kapsama açığı sürer.</p>
-      <p>Kategorilerin sıklığını karşılaştırmak için ayrı çubuklar kullanılır. <strong>Histogram</strong> ise sayısal ölçeği komşu aralıklara böler. Burada aralıklar eşit genişlikte. 10 dakika, 0–&lt;10 aralığına değil 10–&lt;20 aralığına girer. Örneklem ile evrenin büyüklükleri farklı olduğundan çubuklar yüzde üzerinden karşılaştırılır.</p>
+      <h2>Çizelgedeki iki çubuğu nasıl okursun?</h2>
+      <p>10 dakikalık bir yolculuk ikinci sıraya girer. Her aralık kendi başlangıcını içerir, bitişi bir sonraki sıraya bırakır. Tablodan 10 ile 20 dakika arasında kaç yolculuk olduğunu bul. 20 dakikayı üçüncü sırada say.</p>
+      <p>Evreni ve örneklemi karşılaştırırken kişi sayılarını kendi toplamlarına böl. Bir sıraya kentteki 120 yolcudan 60’ı, seçtiğin 20 kişiden 10’u girdiyse sayıları farklı olsa da çubuklar eşit uzunluktadır.</p>
     </section>
 
     <section class="lesson-lab" id="ozet" aria-labelledby="ozet-baslik">
@@ -126,20 +196,22 @@
       <p class="lesson-limit">Ortalama toplamın gözlem sayısına bölümüdür. Ortanca, sıralanmış listedeki ortadaki değerdir. Gözlem sayısı çiftse ortadaki ikisinin ortalaması alınır. Açıklık en büyük ve en küçük değerin farkıdır.</p>
     </section>
 
-    <section class="lesson-explanation" id="sinama">
+    <section data-reading-check class="lesson-explanation" id="sinama">
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Merkezde 80 kişiye sordum. Bu, kenti temsil eden rastgele 20 kişiye göre her zaman daha iyi mi?</summary><p>Hayır. Merkezden çekiliş daha az değişken olabilir, fakat çeper hiç kapsanmadığı için kent ortalamasını sistematik olarak düşük tahmin eder.</p></details>
+      <details class="lesson-question"><summary>Merkezde 80 kişiye sordum. Bu, bütün kentten rastgele seçilen 20 kişiye sormaktan her zaman daha iyi mi?</summary><p>Hayır. Merkezden çekiliş daha az değişken olabilir, fakat çeper hiç kapsanmadığı için kent ortalamasını sistematik olarak düşük tahmin eder.</p></details>
       <details class="lesson-question"><summary>Bir yolculuk süresini 20 dakikadan 90 dakikaya çıkarınca hangi özet aynı kalır?</summary><p>Ortanca 16 dakika kalır, çünkü sıralamadaki üçüncü gözlem değişmez. Ortalama 16’dan 30’a, açıklık 8’den 78’e çıkar.</p></details>
       <details class="lesson-question"><summary>Bir işletmede bekleme süresi ve memnuniyet düzeyi ölçülüyor. Bunları nasıl gösterirsin?</summary><p>Bekleme süresini eşit aralıklı bir histogramla gösterebilirsin. Memnuniyet düzeyinde cevap kategorilerini sırayla yerleştirip her biri için ayrı çubuk kullanırsın.</p></details>
     </section>
 
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="onsart.html#olasilik-istatistik">Olasılık ve İstatistik dizisi</a> ile olasılık ve çıkarıma ilerle.</li>
         <li><a href="normal-dagilim.html">Normal Dağılım</a> dersinde dağılımın merkezi ve yayılımını karşılaştır.</li>
         <li><a href="hipotez-testi-ve-guven-araligi.html">Hipotez Testi ve Güven Aralığı</a> ile örneklemden yapılan tahminin belirsizliğini incele.</li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling">OpenStax · Data, Sampling, and Variation in Data and Sampling</a></li>

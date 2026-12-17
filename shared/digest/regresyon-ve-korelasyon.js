@@ -5,167 +5,158 @@ window.ACELYA_DIGEST["regresyon-ve-korelasyon"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Bir ölçümün hatası büyürken toplam hata küçülebilir mi? Bir doğruyu döndür, artık karelerinin alanlarını izle ve tek bir noktanın eğimi nasıl değiştirdiğini gör.",
-  "hook": "Sarı halkalı ölçüm noktasını gözünden ayırma. Birazdan sarı doğru bu noktadan uzaklaşacak. Tam o sırada bütün ölçümler için daha iyi bir doğru bulmuş olman mümkün mü?",
-  "predict": "Doğru son konumuna gelince en sağdaki karenin alanı ve altı karenin toplam alanı başlangıca göre nasıl değişmiş olacak?",
+  "tagline": "Dört gün üst üste artan satışlar beşinci gün durursa eğim ne olur? Artık karelerini karşılaştır, tek bir noktanın etkisini ölç ve korelasyondan hangi sonuçların çıkarılabileceğini tartış.",
+  "hook": "Bir noktada daha çok yanılan doğru nasıl daha iyi olabilir? Bir serginin günlük satışlarını bir doğruyla özetliyorsun. Bir uçtaki ölçüme tam değecek şekilde doğruyu çeviriyorsun. Tam o sırada diğer günlerdeki tahminlerin bozuluyor. Bütün günleri birlikte hesaba katmak için neyi sayardın?",
+  "predict": "Halkalı son noktanın yüksekliğini seç. Toplam alan en küçük değerine indiğinde o noktanın kendi karesi de başlangıçtakinden küçük olacak mı?",
   "transfer": {
-    "prompt": "Bir ölçümde artık 3’ten 4’e, başka birinde 5’ten 4’e değişti. Öteki artıklar sabit kaldı. İki kare toplamı hangi yönde değişti?",
-    "answer": "İlk alan 9’dan 16’ya çıkarak 7 arttı. İkincisi 25’ten 16’ya inerek 9 azaldı. Artık büyüklüklerinin toplamı aynı kaldı ama karelerin toplamı 34’ten 32’ye indi."
+    "prompt": "Bir sahil kasabasında dondurma satışının yüksek olduğu günlerde plaja gelenlerin sayısı da artıyor. Dondurma satışıyla ziyaretçi sayısı arasındaki doğrunun eğimi pozitif. Bir satış tezgâhı daha açmak ziyaretçileri artırır mı?",
+    "answer": "Pozitif eğim iki sayının birlikte arttığını anlatır. Hava sıcaklığı hem ziyaretçi sayısını hem satışı artırıyor olabilir. Ziyaretçilerin gelmesi de satışı artırabilir. Tezgâh açmanın etkisini tartışmak için benzer günlerde tezgâh sayısının ziyaretçi talebinden bağımsız değiştiği bir karşılaştırma ararım."
   },
-  "bigIdea": "Bir doğrunun verdiği tahmini ölçümden çıkar. Bu farka artık denir. En küçük kareler yöntemi altı artığın her birini ayrı ayrı küçültmeye çalışmaz. Artıkların karelerini toplar ve bu toplamın en küçük olduğu doğruyu seçer.",
+  "bigIdea": "Bir noktanın gözlenen yüksekliğinden doğrunun o konum için verdiği değeri çıkar. Bulduğun işaretli farka <strong>artık</strong> denir. En küçük kareler yöntemi, bütün artıkların karelerini toplar ve bu toplamı en küçük yapan doğruyu seçer.",
   "story": [
-    "Bir fidanın boyunu altı gün boyunca ölçtüğünü düşün. Yatay eksene günü, düşey eksene boyu koy. Her gün için bir işaretin var. Büyüme hızını tek sayıyla anlatmak istersen ilk ve son noktayı birleştirebilirsin. Peki aradaki dört ölçüm ne işe yaradı?",
-    "Bir günün ölçümünü kapatıp o güne karşılık gelen çizgi yüksekliğini oku. Noktayı açınca gördüğün düşey fark o günün artığıdır. Bir gün fazla, ertesi gün eksik tahmin ettiysen iki farklı hata birbirini silebilir. İki uzunluğu birer karenin kenarı yaptığında ise ikisinin de alanı toplama katılır.",
-    "Sahnede bunun için altı örnek ölçüm kullanıyoruz. Bir noktayı aşağı çektiğimizde o noktanın günü, yani x değeri aynı kalıyor. Doğruyu yönlendirme potansiyeli de aynı. Peki gerçek etkisi? Bunun için o noktayı silip bütün tahminlerin ne kadar kaydığına bakman gerekir."
+    "Bir sayfaya beş günün satışlarını nokta nokta çiziyorsun. Bir arkadaşın ilk ve son noktayı cetvelle birleştiriyor. Öteki arkadaşın cetveli biraz kaldırıyor. İkisinin de “Benim doğrum daha iyi” demesinin bir anlamı olması için önce neyi iyi saydıklarını sorman gerek.",
+    "Birinci arkadaşın serginin ilk gününden kapanışa kadar satışların ne kadar değiştiğini anlatmak istiyor. İkincisi ise her gün için bir tahminde bulunup yanılgıların bütününü küçük tutmaya çalışıyor. Sorular farklı olunca aynı beş noktadan iki farklı çizgi çıkabiliyor.",
+    "Son günün satışları sıfır. Deftere bakınca o gün salonun su baskını yüzünden kapandığını öğreniyorsun. Kapalı günün satışlarını çıkarmak, açık bir günde beklediğin satışı hesaplarken anlamlı olabilir. Ama bütün serginin günlük gelir planında kapalı günler de yer tutabilir. Hesap yapmadan önce hangi günleri temsil etmek istediğini açıkla."
   ],
   "core": [
     {
-      "heading": "Doğru neden ortalamalardan geçiyor?",
-      "body": "Tahminin a + bx ise i numaralı ölçümün artığı eᵢ = yᵢ − a − bxᵢ olur. Bu artıkların kareleri toplamına SSE diyelim. Eğimi sabit tutup doğruyu aşağı yukarı kaydır. En küçük toplamı bulduğunda artıkların toplamı sıfır olur. Bu nedenle doğru x ve y ortalamalarının kesişiminden geçer. Şimdi bu noktayı sabit tutup eğimi değiştir. Toplamın b’ye göre türevini de sıfıra eşitleyince ikinci koşul Σxᵢeᵢ = 0 çıkar. İki koşulu birlikte çözünce eğimi ve kesişimi bulursun.",
-      "formula": "[n Σx; Σx Σx²]·[a; b] = [Σy; Σxy]<br>b = Sxy/Sxx,  a = <span class=ov>y</span> − b·<span class=ov>x</span>",
-      "formulaNote": "Sxx = Σ(xᵢ − <span class=ov>x</span>)², Sxy = Σ(xᵢ − <span class=ov>x</span>)(yᵢ − <span class=ov>y</span>). Bütün x'ler aynıysa Sxx = 0 olur ve eğim tanımsızdır."
+      "heading": "Farkı hangi yönde ölçelim?",
+      "body": "Bir günde gerçekte 4 defter satıldı ve doğru o gün için 3 defter öngördü. Artık 4 − 3 = 1. Aynı doğru başka bir günde 5 öngörse ve satış 4 olsa artık −1 olur. İki artık toplandığında sıfır çıkar. İki gün de hatasız mıydı?",
+      "more": "Büyük sapmanın bedeli",
+      "further": "Kareleri topladığında 1² + (−1)² = 2 elde edersin. Artığın büyüklüğü iki katına çıkınca katkısı dört katına çıkar. Mutlak değerleri toplasaydın katkı iki katına çıkardı. Seçtiğin ölçüt hangi doğruyu tercih edeceğini etkiler.",
+      "advancedFormula": false
     },
     {
-      "heading": "Yatay çizgiden ne kadar ilerledik?",
-      "body": "Yatay çizgiyi y ortalamasına yerleştir. Başlangıçtaki karelerin toplamı SST olsun. Son ölçüm 3,6 iken toplam 7,13’ten 1,01’e iniyor. İlk toplamın yaklaşık %86’sını gidermiş olduk. Bu paya R² denir. Sabit terimli basit doğrusal regresyonda, iki değişkenin de değişkenliği varsa, Pearson korelasyonunun karesine eşittir. Eğimin işaretini görmek için r değerine dönmek gerekir.",
-      "formula": "R² = 1 − SSE/SST = r²,  r = Sxy/√(Sxx·Syy)",
-      "formulaNote": "Sayfanın varsayılan verisinde R² = 0,3934 ve r = +0,6272; |r² − R²| yalnız kayan nokta yuvarlamasıdır (5,6 × 10⁻¹⁷)."
+      "heading": "Eğim neyi anlatır?",
+      "body": "Yatay ekseni gün, düşey ekseni satılan defter sayısı olarak oku. Eğim 1,2 ise doğru bir sonraki gün için 1,2 defter daha fazla satış öngörür. Bu sayı ortalama bir değişimi ifade eder. Tek tek satış kayıtların hâlâ tam sayıdır.",
+      "more": "Doğru neden ortadaki noktadan geçer?",
+      "further": "Serbest bir sabit terimle en küçük kareler doğrusu kurduğunda artıkların toplamı sıfırdır. Bir yöne daha çok hata kalsaydı bütün doğruyu biraz yukarı ya da aşağı kaydırarak toplam kareyi azaltabilirdin. Doğru bu yüzden yatay ve düşey ortalamaların belirlediği noktadan geçer.",
+      "formula": "ŷ = a + b x",
+      "formulaNote": "b eğim, a ise x = 0 için öngörülen yüksekliktir. Sıfırıncı gün gözlenmediyse a değerini gerçek bir satış kaydı gibi yorumlama.",
+      "advancedFormula": true
     },
     {
-      "heading": "Eğim ne kadar belirsiz?",
-      "body": "Aynı x değerlerinde yeni ölçümler yapsan eğim biraz değişirdi. Bu değişimin ölçeğini standart hatayla tahmin ederiz. Doğrusal modelde bağımsız, ortalaması sıfır, sabit varyanslı normal hatalar varsay. İki katsayıyı veriden bulduğun için s² = SSE/(n − 2) kullanırsın. Eğimin standart hatası s/√Sxx olur. Gerçek eğim β ise (b − β)/SE(b) oranı n − 2 serbestlik dereceli t dağılımına uyar. Gürültü sağa doğru büyürse bu standart hata yanıltıcı olabilir.",
-      "formula": "SE(b) = s/√Sxx,  b ± t<sub>1−α/2; n−2</sub>·SE(b)",
-      "formulaNote": "Breusch–Pagan (Koenker biçimi): artıkların karesini (e²) x'e karşı uydur, LM = n·R² yaklaşık χ²₁ dağılır."
+      "heading": "Uçtaki nokta ve kaldıraç",
+      "body": "Bir nokta yatay eksende ötekilerden çok uzaktaysa çizgiyi döndürme potansiyeli yüksektir. Buna kaldıraç denir. Nokta mevcut doğrultuya uyarsa eğim fazla değişmeyebilir. Etkisini görmek için hesabı bir de onsuz yap.",
+      "more": "Eğim ne zaman belirlenemez?",
+      "further": "Kalan noktaların bütün x değerleri aynıysa farklı eğimler tek bir x konumunda aynı yüksekliği verebilir. Bu durumda eğimi belirleyecek yatay değişim yoktur. Sıfır eğimle eğimin hesaplanamaması arasındaki farkı Anscombe örneklerinde incele.",
+      "advancedFormula": false
     },
     {
-      "heading": "Uzak bir gözlem ne zaman etkili?",
-      "body": "Bir noktanın kaldıracı, x değerinin ötekilerden ne kadar ayrıldığına bağlıdır. Aynı noktayı düşeyde taşıdığında kaldıracı değişmez ama doğru üzerindeki etkisi değişebilir. Noktayı silip modeli yeniden kur. Cook uzaklığı, tahminlerin bu işlemle ne kadar değiştiğini ölçer. Hem kaldıracı hem standartlaştırılmış artığı hesaba katar. Burada p, sabit terimle birlikte parametre sayısıdır. p = 2 olur. Karşılaştırma için Theil–Sen yöntemi farklı x değerlerine sahip nokta çiftlerinin eğimlerinin ortancasını kullanır.",
-      "formula": "hᵢᵢ = 1/n + (xᵢ − <span class=ov>x</span>)²/Sxx<br>Dᵢ = rᵢ²·hᵢᵢ / (p(1 − hᵢᵢ)),  rᵢ = eᵢ/(s√(1 − hᵢᵢ))",
-      "formulaNote": "Cook uzaklığını gözlemi tek tek dışarıda bırakarak da hesaplayabilirsin. Sonlu bir örnekte 4/n gibi eşikler incelemeye nereden başlayacağını önerir. Bir gözlemi silmek için tek başına yeterli gerekçe oluşturmaz."
-    },
-    {
-      "heading": "Birlikte değişmenin olası nedenleri",
-      "body": "Sıcak günlerde hem soğuk içecek satışı hem de plaja gelenlerin sayısı artabilir. İçecek satışı ile ziyaretçi sayısının korelasyonu, birinin diğerini artırdığını tek başına göstermez. Sıcaklığın her iki değişkenle doğrusal ilişkisini ayrı ayrı çıkarıp kalan artıkların korelasyonuna bakabilirsin. Bu kısmi korelasyondur. Başka ortak nedenler kalabileceğini de hesaba kat.",
-      "formula": "r<sub>XY·Z</sub> = (r<sub>XY</sub> − r<sub>XZ</sub>·r<sub>YZ</sub>) / √((1 − r<sub>XZ</sub>²)(1 − r<sub>YZ</sub>²))",
-      "formulaNote": "Ölçülmemiş bir ortak neden hiçbir formülle denetlenemez; hangi değişkene göre denetleneceğine veri değil, varsayılan nedensel yapı karar verir."
+      "heading": "Aynı yönde değişmek",
+      "body": "Pearson korelasyonu, iki değişkenin doğrusal ilişkisinin yönünü ve gücünü birimlerden bağımsız olarak özetler. Satışla ziyaretçi sayısı birlikte artsa bile, her ikisini birden artıran bir hafta sonu etkinliği olabilir.",
+      "more": "Bir sayının sakladığı şekil",
+      "further": "Solda yüksek, ortada düşük, sağda yine yüksek değerler gösteren simetrik bir eğri düşün. İki yarıdaki eğilimler birbirini dengeleyebilir. Korelasyon sıfıra yakınken bile x’i bilmek y hakkında bilgi verebilir. Önce noktaları, sonra artıkların desenini incele.",
+      "advancedFormula": false
     }
   ],
   "lab": {
-    "intro": "<a href='#tek-nokta-atolyesi'>Bir noktayı silince eğim kalır mı?</a> İki nokta bulutuna bak. Halkalı nokta çıkarıldığında hangisinde hâlâ bir eğim hesaplayabileceğini tahmin et. Ardından kendi doğrunu çiz ve artık karelerinin alanlarını topla.",
+    "intro": "Önce hangi gözlemi değiştirdiğini yaz. Ardından hem o noktanın artığını hem de bütün doğruda ortaya çıkan değişikliği izle.",
     "experiments": [
       {
-        "title": "Kendi doğrunu en iyiye yaklaştır",
-        "predict": "Eğimi azaltıp kesişimi yükseltirsen toplam hata alanı ne kadar değişir?",
-        "do": "İlk bölümde kendi doğrunun karelerini göster. Önce a′ = 2 ve b′ = 0,5 kullan. Sonra a′ = 3,70 ve b′ = 0,35 seç.",
-        "observe": "Toplam alan 16,332’den 8,818’e iner. İkinci değer en iyi doğrunun toplamından yaklaşık 0,003 daha yüksektir.",
-        "explain": "Göz kararıyla birbirine çok benzeyen doğruları karelerin toplamıyla karşılaştırabilirsin. Bir artığın iki katına çıkması o karenin alanını dört katına çıkarır."
+        "title": "Cetveli kaydır",
+        "id": "deney-kendi-dogrunu-en-iyiye-yaklastir",
+        "predict": "Eğimi değiştirmeden yalnız kesişimi değiştirirsen karelerin hepsi birlikte küçülür mü?",
+        "do": "En küçük kareler deneyinde kendi doğrunun karelerini göster. Sabit terimi önce yükselt, sonra düşür. Bir noktayı gözünden ayırma.",
+        "observe": "Doğru seçtiğin noktadan geçerken o kare kaybolur. Toplamın en küçük olduğu anla bu anı karşılaştır.",
+        "explain": "Bir noktanın hatasını sıfırlamak diğer noktalara bir bedel yükleyebilir. En küçük toplamı bulmak için bütün kareleri izlemek gerekir."
       },
       {
-        "title": "Huni ve yanıltıcı '95 %'",
-        "predict": "Sağa doğru genişleyen bir bulutta aynı %95 güven aralığı yöntemi gerçek eğimi ne sıklıkta yakalar?",
-        "do": "İkinci bölümde sabit gürültüyle 1.000 veri kümesini sına. Sonra gürültünün x ile büyüdüğü düzene geçip tekrarla.",
-        "observe": "Başlangıç tohumunda sabit gürültüyle aralıkların %94,2’si, genişleyen bulutta %90,9’u gerçek eğimi kapsar.",
-        "explain": "İkinci durumda eğimler arasındaki standart sapma 0,0847. Sabit varyans kabulü belirsizliği bu deneyde olduğundan küçük gösterir. Sonuca başka bir tohumla da bak."
+        "title": "Artıkların biçimi",
+        "id": "deney-huni-ve-yaniltici-95",
+        "predict": "Bir eğriye doğru uydurursan artıkların işaretleri nasıl bir sıra izler?",
+        "do": "Artıklar ve varsayımlar bölümünde önce sabit gürültülü doğrusal veriyi, sonra ikinci derece eğriyi seç. Sıfır çizgisinin iki yanına bak.",
+        "observe": "Eğride orta bölümle uçlar çoğu zaman farklı işaret taşır. Gürültüyü azaltınca deseni görmek kolaylaşır.",
+        "explain": "Artıklar sistemli bir desen taşıyorsa doğru ilişkinin bir parçasını kaçırıyor olabilir. Tek bir uyum sayısı bu deseni göstermez."
       },
       {
-        "title": "Üç ek nokta: hangisi doğruyu devirir?",
-        "predict": "Yatayda uzakta duran bir noktayı düşeyde taşırsan kaldıracı mı değişir, Cook uzaklığı mı?",
-        "do": "Üçüncü bölümde önce doğru üzerindeki uzak noktayı, sonra ortada fakat doğruya uzak noktayı, en son hem merkezden hem doğrudan uzak noktayı seç.",
-        "observe": "Kaldıraç sırasıyla 0,744, 0,079 ve 0,744. Cook uzaklığı 0,002, 0,437 ve 14,261. İlk ve son örnekte eğim 0,5202’den 0,0390’a iner.",
-        "explain": "İlk ve son örnekte noktanın x değeri aynı. Doğrudan uzaklaştığında noktayı silerek bulduğun tahminlerle onu kullanarak bulduğun tahminler arasındaki fark artar."
+        "title": "Tek noktayı çıkar",
+        "id": "deney-uc-ek-nokta-hangisi-dogruyu-devirir",
+        "predict": "Tek bir gözlemi çıkarınca eğim hangi veri kümesinde hesaplanamaz hâle gelecek?",
+        "do": "<a href=\"#tek-nokta-atolyesi\">İki nokta bulutunu aç</a>. Halkalı noktaları kapattığını düşün. Tahminini yazıp kalan on noktayı karşılaştır.",
+        "observe": "Üçüncü kümede kalan noktaların yatay konumları farklı. Dördüncü kümede bütün noktalar x = 8’de toplanıyor.",
+        "explain": "Yalnız bir x değerini gözlediğinde y’nin x boyunca nasıl değiştiğini ölçemezsin. Dördüncü kümede eğimi belirleyen yatay çeşitliliği tek bir nokta sağlıyordu."
       },
       {
-        "title": "Gizli ortak neden ve müdahale",
-        "predict": "X ile Y arasında doğrudan bir etki kurmadan pozitif korelasyon üretebilir misin?",
-        "do": "Dördüncü bölümde gizli ortak neden Z örneğini seç. γ = 0 iken korelasyonla kısmi korelasyonu karşılaştır. Ardından müdahaleyi aç.",
-        "observe": "Korelasyon 0,485 iken Z hesaba katıldığında kısmi korelasyon −0,022. Müdahale sonrasında korelasyon 0,024.",
-        "explain": "Bu modelde Z iki değişkeni de etkiliyor. X’i Z’den bağımsız seçince ortak nedenden kaynaklanan ilişki çözülüyor. Sonlu örnekte kalan küçük fark beklenebilir."
+        "title": "Birlikte değişen iki sonuç",
+        "id": "deney-gizli-ortak-neden-ve-mudahale",
+        "predict": "X’in Y’ye doğrudan etkisi sıfırken aralarında pozitif korelasyon görebilir misin?",
+        "do": "Korelasyon ve nedensellik içinde gizli ortak neden deneyini aç. γ değerini sıfırda tut. Z’nin iki değişkene de etkisini artır.",
+        "observe": "X ve Y birlikte yükselmeye başlar. Oysa modelde X’ten Y’ye giden doğrudan etkinin katsayısı hiç değişmedi.",
+        "explain": "İkisini de yükselten ortak etken, gözlenen ilişkiyi açıklayabilir. X’i doğrudan değiştirdiğinde Y’nin nasıl davranacağını bu korelasyondan çıkaramazsın."
       }
     ]
   },
   "wow": [
     {
-      "title": "Uç noktayı tam tutturan doğru",
-      "body": "On nokta aynı x değerinde, bir nokta başka bir x değerindeyse en küçük kareler doğrusu yalnız duran noktadan geçer. Oradaki ölçümün doğru olduğunu bu kusursuz uyumdan anlayamazsın."
+      "title": "İlk dört gün yanıltabilir",
+      "body": "İlk dört satış her gün bir artıyor. Beşinci satış sıfır olduğunda beş güne birden uydurulan doğrunun eğimi tam sıfır çıkar."
     },
     {
-      "title": "Verinin üçte birine yakını bozulabilir",
-      "body": "Theil–Sen doğrusu, veri noktalarının yaklaşık 29,3 %'ü keyfî biçimde bozulana kadar sınırsız kaçmaz. En küçük kareler doğrusunda ise tek bir nokta yeter: onu yeterince uzağa taşırsan eğim istediğin değere gider. Sayfadaki 03. sekmede tek nokta EKK eğimini 0,518'den 0,039'a indirirken Theil–Sen 0,491'den yalnız 0,467'ye iner."
+      "title": "Bir başka birim",
+      "body": "Boyları metreden santimetreye çevirince düşey eksendeki değerler ve eğim yüz katına çıkar. Yatay eksen sabitse Pearson korelasyonu değişmez."
     },
     {
-      "title": "Regresyon bir kalıtım gözleminden doğdu",
-      "body": "Galton'un kokulu bezelyelerinde iri ana tohumların yavruları da ortalamadan iriydi, ama sapma ana tohumdakinin yalnız üçte biri kadardı. Galton buna 'geri dönüş' dedi ve sözcük sonradan 'regresyon' oldu. Bugün aynı sözcük, ortalamaya dönüşle hiç ilgisi olmayan her doğru uydurmanın adı."
+      "title": "Bir nokta eksilince",
+      "body": "Bir bulutta on birinci nokta eğimi biraz değiştirir. Bir başkasında o nokta kalkınca eğim hesabı için gereken yatay çeşitlilik bütünüyle kaybolabilir."
     }
   ],
   "worked": {
-    "title": "On bir noktanın eğimi kaç ölçüme dayanıyor?",
-    "prompt": "Anscombe’un ilk kümesinde x değerleri 4’ten 14’e kadar ardışık tam sayılar. Yükseklik ortalaması 7,5009, Sxy = 55,01 ve SSE = 13,763. Eğim ve %95 güven aralığını bul. Dördüncü kümede en sağdaki noktayı kapatınca ne olur?",
+    "title": "Beşinci gün hiç satış yok",
+    "prompt": "İlk dört gün 1, 2, 3 ve 4 defter, beşinci gün 0 defter satıldı. İlk dört günden geçen doğru ile her gün için 2 defter öngören yatay doğrudan hangisi beş günde daha küçük kareler toplamı verir?",
     "steps": [
-      "Ortadaki x değeri 9. İki tarafta da birden beşe kadar eşit uzaklıklar var. Sxx = 2 × (1² + 2² + 3² + 4² + 5²) = 110.",
-      "Eğim b = 55,01 / 110 ≈ 0,5001. Doğru ortalamaların kesişiminden geçeceği için a = 7,5009 − 9b ≈ 3,0001.",
-      "İki katsayı bulduğun için 11 − 2 = 9 serbestlik derecesi kalır. s = √(13,763 / 9) ≈ 1,237. Eğimin standart hatası s / √110 ≈ 0,1179.",
-      "Kritik t değeri 2,2622. Eğime yaklaşık 2,2622 × 0,1179 ekleyip çıkar. Anscombe dörtlüsünde ilk kümenin sonuçlarıyla karşılaştır.",
-      "Dördüncü kümede on ölçüm x = 8’de, kalan tek ölçüm x = 19’da. Uç noktanın kaldıracı 1/11 + 100/110 = 1. Bu noktayı kaldırdığında kalan on ölçümün tümü aynı x değerinde. Artık Sxx = 0 olduğundan benzersiz bir eğim hesaplayamazsın."
+      "İlk doğru ilk dört günde hatasız. Beşinci gün için 5 öngörüyor. Satış 0 olduğu için artık −5 ve kareler toplamı 25.",
+      "Yatay doğru için artıkları sırayla yaz. 1 − 2 = −1, sonra 0, 1, 2 ve son gün −2.",
+      "Kareleri topla. 1 + 0 + 1 + 4 + 4 = 10. İlk dört güne 6 birimkare hata ekledin. Son günün karesini ise 25’ten 4’e düşürdün.",
+      "Beşinci günün karesinden 21 eksilirken diğerlerine 6 eklendi. Böylece toplam 15 birimkare azaldı."
     ],
-    "result": "İlk kümede eğim yaklaşık 0,5001. Model varsayımları altında %95 güven aralığı 0,2334 ile 0,7668 arasında. Dördüncü kümede benzer bir aralık bulursun ama sağdaki tek ölçümde hata olup olmadığını aynı konumda başka ölçümlerle denetleyemezsin."
+    "result": "İki doğru arasında yatay olanı seçeriz. Bu hesap iki adayı karşılaştırdı. Aşağıdaki çizim bütün olası doğrular arasından en küçük kareler doğrusunu buluyor. Beşinci güne 0 verdiğinde çıkan eğime bak."
   },
   "misconceptions": [
     {
-      "myth": "En iyi doğru her ölçüme mümkün olduğunca yakındır.",
-      "truth": "Son gözlem 0,6 iken sağdaki kare büyüyor. Ötekilerdeki toplam azalma daha büyük olduğu için bütün alan küçülüyor."
+      "myth": "Artıklar toplamı sıfırsa bütün tahminler doğrudur.",
+      "truth": "Pozitif ve negatif artıklar birbirini götürebilir. Her birinin büyüklüğüne de bakmalısın."
     },
     {
-      "myth": "Korelasyon sıfırsa iki değişken arasında ilişki yoktur.",
-      "truth": "r yalnız doğrusal eğilimi ölçer. 04. sekmede 'Tekdüze değil: y = x²' seçeneğinde y tamamen x'e bağlıdır, yine de r = −0,0621 ve Spearman −0,0565 çıkar. Tekdüze ama eğri ilişkide (y = eˣ) Spearman +0,9916 iken Pearson +0,8457'de kalır."
+      "myth": "Yüksek kaldıraçlı nokta mutlaka yanlıştır.",
+      "truth": "Uzak bir gözlem geçerli olabilir ve mevcut doğrultuya uyabilir. Ölçümün kaynağını inceleyip etkisini ayrı değerlendir."
     },
     {
-      "myth": "En büyük artıklı nokta, doğruyu en çok etkileyen noktadır.",
-      "truth": "Etki artık ile kaldıracın birleşimidir. 03. sekmede ortadaki aykırı noktanın dış standart artığı +11,54 ama Cook uzaklığı 0,437; uzak noktanınki −9,02 ama Cook uzaklığı 14,261. Uzak bir nokta doğruyu kendine çektiği için artığı küçük bile görünebilir."
-    },
-    {
-      "myth": "Aralık kısıtlaması korelasyonu değiştirmez; ilişki aynı kaldıkça r de aynıdır.",
-      "truth": "Bütün nüfusta ρ = 0,6 olan bir ilişkide yalnız x'i en büyük olan 30 % tutulursa r kuramsal olarak 0,36'ya iner; sayfa 2000 noktalık örnekte +0,596'dan +0,400'e düştüğünü ölçer. Eğim değişmez, ama x'in yayılımı küçüldüğü için gürültünün payı büyür."
+      "myth": "Korelasyon sıfırsa iki değişken bağımsızdır.",
+      "truth": "Simetrik bir eğride iki yarının doğrusal etkileri birbirini götürse bile güçlü bir ilişki bulunabilir."
     }
   ],
   "glossary": [
     {
-      "term": "Artık (eᵢ)",
-      "definition": "Gözlenen değer ile doğrunun tahmini arasındaki dikey fark, eᵢ = yᵢ − ŷᵢ."
+      "term": "Artık",
+      "definition": "Gözlenen değerden modelin o noktada verdiği değer çıkarılınca kalan fark."
     },
     {
-      "term": "Normal denklemler",
-      "definition": "SSE'nin a ve b'ye göre türevlerini sıfırlayan iki doğrusal denklem; en küçük kareler doğrusunu kesin olarak verir."
+      "term": "Eğim",
+      "definition": "Doğru üzerinde x bir birim arttığında öngörülen y değişimi."
     },
     {
-      "term": "Belirleme katsayısı (R²)",
-      "definition": "y'deki toplam değişimin doğrunun açıkladığı payı, 1 − SSE/SST. Tek açıklayıcılı modelde r²'ye eşittir."
+      "term": "Sabit terim",
+      "definition": "Regresyon doğrusunun x sıfırken verdiği değer."
     },
     {
-      "term": "Değişen varyans",
-      "definition": "Hata yayılımının x ile değişmesi (huni biçimli artıklar); eğimi bozmaz ama standart hata formülünü yanıltır."
+      "term": "Kaldıraç",
+      "definition": "Bir gözlemin açıklayıcı değişkenlerin dağılımındaki konumundan gelen etki potansiyeli."
     },
     {
-      "term": "Kaldıraç (hᵢᵢ)",
-      "definition": "Bir noktanın x ekseninde ne kadar yalnız olduğunun ölçüsü; 1/n ile 1 arasında, toplamı parametre sayısına eşit."
+      "term": "Pearson korelasyonu",
+      "definition": "İki değişken arasındaki doğrusal ilişkiyi −1 ile 1 arasında özetleyen birimsiz katsayı."
     },
     {
-      "term": "Cook uzaklığı",
-      "definition": "Bir nokta silindiğinde bütün uydurulmuş değerlerin toplam kayması, p·s² ile ölçeklenmiş."
-    },
-    {
-      "term": "Spearman sıra korelasyonu",
-      "definition": "Ölçümler yerine sıraların Pearson korelasyonu; tekdüze her ilişkiyi yakalar, tek aykırı noktaya daha az duyarlıdır."
-    },
-    {
-      "term": "Kısmi korelasyon",
-      "definition": "Üçüncü bir değişkenin doğrusal etkisi her ikisinden çıkarıldıktan sonra kalan X–Y korelasyonu."
+      "term": "Ortak neden",
+      "definition": "İncelenen iki değişkeni de etkileyebilen üçüncü değişken."
     }
   ],
   "bridge": {
     "heading": "Üniversiteye köprü",
     "body": [
-      "Lisansta <strong>Olasılık ve İstatistik</strong> dersinde bu sayfanın tek açıklayıcılı modeli, ardından <strong>Regresyon Çözümlemesi</strong> ya da <strong>Ekonometri</strong> dersinde matris biçimi gelir: y = Xβ + ε, normal denklemler XᵀXβ = Xᵀy ve şapka matrisi H = X(XᵀX)⁻¹Xᵀ. <strong>Lineer Cebir</strong> bunun geometrisini verir: ŷ, y'nin X'in sütun uzayına dik izdüşümüdür ve artık o uzaya diktir. Sayısal olarak XᵀX'i açıkça kurmak yerine QR ya da SVD ayrışımı kullanılır, çünkü XᵀX koşul sayısının karesini taşır.",
-      "Varsayımlar bozulduğunda araç kutusu genişler: değişen varyansa dayanıklı (White) standart hatalar, ağırlıklı en küçük kareler, Huber gibi sağlam kestiriciler, çok değişkende ridge ve lasso. Korelasyonla nedensellik arasındaki boşluğu ise <strong>nedensel çıkarım</strong> kapatmaya çalışır: rastgele atamalı deneyler, yönlü nedensel graflar ve hangi değişkene göre denetlenmesi ya da denetlenmemesi gerektiğini söyleyen kurallar."
+      "Basit doğrusal regresyonda eğimi, x ve y’nin ortalamalarından sapmalarının çarpımlarını toplayarak bulursun. Bu toplamı x’in ortalamadan sapmalarının kareleri toplamına bölersin. Bütün x değerleri aynıysa paydanın neden sıfır olduğunu bu ifadeden görebilirsin.",
+      "Birden çok açıklayıcı değişkenle çalışırken aynı en küçük kareler fikri sürer. Nedensel bir yorum içinse verilere hangi değişkenin neden dâhil edildiğini ve gözlemlerin nasıl toplandığını da açıklamak gerekir."
     ],
     "topics": [
       "Çoklu regresyon ve şapka matrisi",
@@ -178,76 +169,73 @@ window.ACELYA_DIGEST["regresyon-ve-korelasyon"] = {
   },
   "quiz": [
     {
-      "question": "Son gözlemi 3,6’dan 0,6’ya indirip x değerini sabit tuttuğunda hangi büyüklük aynı kalır?",
+      "question": "Doğru 7 defter öngörüyor, gözlem 5. Artığın işareti ve karesi nedir?",
       "options": [
-        "Eğim",
-        "Son artığın karesi",
-        "Son noktanın kaldıracı",
-        "Ortalama yükseklik"
+        "+2 ve 4",
+        "−2 ve −4",
+        "−2 ve 4"
       ],
       "answer": 2,
-      "explanation": "Kaldıraç tüm x değerlerinden hesaplanır. Son y değişse de x listesi aynı kalır. Noktanın doğru üzerindeki gerçek etkisi ise değişebilir."
+      "explanation": "Artık 5 − 7 = −2 olur. Bu farkın karesi 4’tür."
     },
     {
-      "question": "Aynı gürültü ve aynı x aralığıyla nokta sayısını 30'dan 120'ye çıkarırsan eğimin standart hatası yaklaşık ne olur?",
+      "question": "Kalan on noktanın hepsi x = 8’deyse eğim hakkında ne söyleyebilirsin?",
       "options": [
-        "Dörtte birine iner",
-        "Yarısına iner",
-        "Değişmez",
-        "İki katına çıkar"
+        "Bu gözlemlerle tek bir eğim belirlenemez.",
+        "Eğim sıfırdır.",
+        "Eğim mutlaka pozitiftir."
       ],
-      "answer": 1,
-      "explanation": "SE(b) = s/√Sxx ve Sxx nokta sayısıyla orantılı büyür; s aynı kalır. Dört kat nokta √4 = 2 kat küçük SE verir. 02. sekmede n'yi değiştirip '1000 veri kümesiyle sına' ile b'nin SD'sinin 0,0659'dan 0,0333'e indiğini görebilirsin."
+      "answer": 0,
+      "explanation": "Her nokta aynı yatay konumda. Yatay değişim olmadan değişim başına düşen y farkını hesaplayamazsın."
     },
     {
-      "question": "Gizli ortak neden deneyinde γ = 0 iken r(X, Y) +0,485 ölçülüyor. Z'ye göre denetlenen kısmi korelasyon ve 'Müdahale' sonrası r için en iyi tahmin hangisi?",
+      "question": "Hava ısındığında hem satış hem ziyaretçi sayısı artıyor. Sıcaklık bu iki değişken için ne olabilir?",
       "options": [
-        "İkisi de yaklaşık +0,49 kalır",
-        "Kısmi korelasyon sıfıra yakın, müdahale sonrası r de sıfıra yakın",
-        "Kısmi korelasyon sıfıra yakın ama müdahale sonrası r +0,49 kalır",
-        "İkisi de −0,49 olur"
+        "Kareler toplamı",
+        "Ortak neden",
+        "Bir artık"
       ],
       "answer": 1,
-      "explanation": "X ile Y arasındaki bağın tamamı Z'den geliyor. Z'nin izi çıkarılınca kısmi korelasyon −0,022'ye, X kurayla atanınca r +0,024'e iner; ikisi de örnekleme gürültüsü düzeyindedir."
+      "explanation": "Sıcaklık iki değişkeni de etkiliyorsa aralarında doğrudan bir etki olmadan da ilişki yaratabilir."
     }
   ],
   "next": [
     {
       "href": "hipotez-testi-ve-guven-araligi.html",
       "title": "Hipotez Testi ve Güven Aralığı: Örnekleme, p-Değeri, Hata Türleri ve Güç",
-      "why": "Eğimin tek bir örnekten ötekine nasıl değiştiğini güven aralığıyla ilişkilendir."
+      "why": "Bilinmeyen bir ortalamaya ilişkin belirsizliği aralıkla ifade etmeyi incele."
     },
     {
       "href": "lineer-cebir-ve-ozdegerler.html",
       "title": "Lineer Cebir ve Özdeğerler: Eleme, Alt Uzaylar ve Spektrum",
-      "why": "En küçük kareler sekmesinde normal denklemlerin geometrisi: sütun uzayına izdüşüm, QR ve SVD ile çözüm."
+      "why": "Artıkların doğrultusu ile en yakın noktaya izdüşüm arasındaki bağı araştır."
     },
     {
       "href": "bilimsel-yontem-olcme-ve-belirsizlik.html",
       "title": "Bilimsel Yöntem, Ölçme ve Belirsizlik: Basamak, Yayılım, Hata ve Uydurma",
-      "why": "Ölçüm belirsizliğiyle ağırlıklı grafik uydurma ve artıkların modeli sorgulaması."
+      "why": "Gözlemsel ilişkiyi nedensel etkiden ayırmak için karşılaştırmaları nasıl kuracağını tartış."
     },
     {
       "href": "psikometri-ve-olcme.html",
       "title": "Psikometri: Güvenirlik, Geçerlik, Faktör Analizi, Madde Tepki Kuramı, Normlar",
-      "why": "Korelasyonun ölçme kuramındaki yeri: güvenirlik, düşüklük düzeltmesi, faktör analizi ve görünmeyen bir özelliği ölçmenin sınırları."
+      "why": "Bir ölçme aracının puanlarıyla kurulan ilişkinin hangi yorumu desteklediğine bak."
     }
   ],
   "sources": [
     {
-      "title": "Wikipedia · Least squares",
-      "url": "https://en.wikipedia.org/wiki/Least_squares",
-      "note": "Yöntemin tarihi: Piazzi ve Ceres (1801), Gauss'un tahmini, Legendre 1805, Gauss 1809 ve öncelik tartışması (İngilizce)."
-    },
-    {
-      "title": "Wikipedia · Francis Galton",
-      "url": "https://en.wikipedia.org/wiki/Francis_Galton",
-      "note": "Bezelye deneyleri (1875–1877), 'reversion', 1886 regresyon makalesi, r harfi ve korelasyonun yeniden keşfi (İngilizce)."
+      "title": "NIST · Linear Least Squares Regression",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm",
+      "note": "Kareler toplamının en aza indirilmesi, doğrusal modeller ve aykırı değerlere duyarlılık."
     },
     {
       "title": "Francis J. Anscombe · Graphs in Statistical Analysis (1973)",
       "url": "https://www.sjsu.edu/faculty/gerstman/StatPrimer/anscombe1973.pdf",
       "note": "Dört özgün veri kümesi, özet istatistikleri ve uydurulan doğru birbirine çok yakın olsa da grafiklerin farklı örüntüler gösterdiğini açıklar (İngilizce)."
+    },
+    {
+      "title": "Wikipedia · Least squares",
+      "url": "https://en.wikipedia.org/wiki/Least_squares",
+      "note": "Yöntemin tarihi: Piazzi ve Ceres (1801), Gauss'un tahmini, Legendre 1805, Gauss 1809 ve öncelik tartışması (İngilizce)."
     },
     {
       "title": "Wikipedia · Theil–Sen estimator",
@@ -263,14 +251,21 @@ window.ACELYA_DIGEST["regresyon-ve-korelasyon"] = {
   "revision": "Aralık 2026",
   "moments": {
     "Gözlenen değer 3,6": {
-      "at": 500,
-      "question": "Son kare 0,23’e kadar küçüldü. Sarı doğru noktayı geçtikten sonra toplamı azaltmaya devam ederken bu karenin alanı nasıl değişebilir?",
-      "description": "Eğim yaklaşık 0,296. Son kare 0,23 ve bütün karelerin toplamı yaklaşık 2,54. Doğru halkalı noktanın altında."
+      "at": 823,
+      "question": "Doğru tam halkadan geçerken son kare kayboldu. Toplamı daha da küçültmek için bu noktadan uzaklaşmaya değer mi?",
+      "description": "Eğim yaklaşık 0,487. Son karenin alanı iki ondalık basamakta sıfır görünüyor. Diğer noktaların kareleri hâlâ var. Son kare yeniden büyürken toplamın ne olacağını izle."
     },
     "Gözlenen değer 0,6": {
       "at": 500,
-      "question": "Son kare büyüdüğü hâlde toplam 7,33’ten 6,98’e indi. Bu artışı hangi karelerin küçülmesi karşıladı?",
-      "description": "Eğim yaklaşık 0,081. Son kare 2,21’e ulaştı. İlk iki kare ve sondan bir önceki kare başlangıçtakinden küçük."
+      "question": "Son kareyi büyüten dönüş öteki beş noktada toplam ne kadar alan kazandırdı?",
+      "description": "Son karenin alanı 1,65’ten 2,21’e çıktı. Buna karşılık toplam 7,33’ten 6,98’e indi. Öteki beş kare birlikte yaklaşık 0,91 birimkare küçüldü."
     }
+  },
+  "reading": {
+    "question": "Bir noktada daha çok yanılan doğru nasıl daha iyi olabilir?",
+    "intro": "Bir serginin günlük satışlarını bir doğruyla özetliyorsun. Bir uçtaki ölçüme tam değecek şekilde doğruyu çeviriyorsun. Tam o sırada diğer günlerdeki tahminlerin bozuluyor. Bütün günleri birlikte hesaba katmak için neyi sayardın?",
+    "lens": "Halkalı noktadan sarı doğruya kadar olan düşey uzaklık, son karenin bir kenarı. Sağdaki beyaz çizgiler ilk değerleri gösteriyor. Son kare büyürken toplam alanın ne yaptığını izle.",
+    "practice": "Beşinci günü ekle, eğimi yeniden ölç",
+    "takeaway": "En küçük kareler doğrusu, bütün düşey farkların kareleri toplamını en aza indirir. Tek bir noktanın etkisini anlamak için o noktayla ve o nokta olmadan hesaplanan doğruları karşılaştır. İki değişken birlikte hareket etse bile nedenini açıklamak için ayrıca kanıt gerekir."
   }
 };

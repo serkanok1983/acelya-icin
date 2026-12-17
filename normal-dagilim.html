@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Normal Dağılım ve Merkezi Limit Teoremi</title>
-  <meta name="description" content="Zar ortalamaları, ölçüm hataları, anket sonuçları: birbirine benzemeyen rastlantılar toplandıkça aynı çana döner. Merkezi limit teoremi nedenini anlatır, standart hata bedelini: dört kat ölçüm, iki kat kesinlik.">
+  <meta name="description" content="Bir ölçüm ne kadar sıra dışı? İki cetveli karşılaştır. Ölçümleri tekrarladığında ortalamaların nasıl toplandığını, cetvel kaydığında neyin değiştiğini gör.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -145,8 +146,45 @@
 <body class="app-page" data-page="normal-dagilim">
 
 <div class="app-content">
-  <h1>Normal Dağılım ve Merkezi Limit Teoremi</h1>
-  <p class="hint">Galton tahtasında toplar binom dağılımını çizer; hangi dağılımdan başlarsan başla, örneklem ortalamaları çan eğrisine yaklaşır. Ölçtüğün ortalamayı, standart hatayı, çarpıklığı ve kapsama oranını kuramla ve standart hatasıyla karşılaştır; aynı tohum aynı sonucu verir.</p>
+  <div class="lesson-intro">
+<h1>Normal Dağılım ve Merkezi Limit Teoremi</h1>
+<p class="hint">Bir ölçüm ne kadar sıra dışı? İki cetveli karşılaştır. Ölçümleri tekrarladığında ortalamaların nasıl toplandığını, cetvel kaydığında neyin değiştiğini gör.</p>
+</div>
+<section class="field-study" id="olcum-penceresi" data-after-concepts aria-labelledby="olcum-soru">
+  <h3 id="olcum-soru">Daha çok ölçüm her zaman hedefe yaklaştırır mı?</h3>
+  <p>Uzunluğu 50 mm olan bir çubuğu aynı cetvelle ölçüyorsun. Okumalar bağımsız ve normal dağılıyor. Tek okumanın standart sapması 4 mm. Ölçümlerin ortalamasının 48 ile 52 mm arasına düşmesini istiyorsun.</p>
+  <svg viewBox="0 0 344 230" role="img" aria-labelledby="olcum-soru" aria-describedby="olcum-yorum">
+    <defs>
+      <linearGradient id="olcum-dolgu" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#70e7d1" stop-opacity=".95"/><stop offset="1" stop-color="#51b1f0" stop-opacity=".4"/>
+      </linearGradient>
+    </defs>
+    <path d="M16 156H328" stroke="#a4bacf"/>
+    <rect x="148" y="34" width="48" height="122" rx="2" fill="#ffe089" opacity=".12"/>
+    <path d="M148 33V156M196 33V156" stroke="#ffe089" stroke-dasharray="4 4"/>
+    <text x="172" y="21" fill="#ffe089" id="olcum-alan"></text>
+    <path id="olcum-boya" fill="url(#olcum-dolgu)"/>
+    <path id="olcum-tek" stroke="#ffab99" stroke-dasharray="5 4" stroke-width="3" fill="none"/>
+    <path id="olcum-egri" stroke="#77ebd9" stroke-width="2.5" fill="none"/>
+    <g id="olcum-eksen"></g>
+    <path d="M16 207h30" stroke="#ffab99" stroke-width="3" stroke-dasharray="5 3"/>
+    <text x="52" y="212" text-anchor="start">Tek ölçüm</text>
+    <path d="M163 207h30" stroke="#77ebd9" stroke-width="3"/>
+    <text x="199" y="212" text-anchor="start">Ortalama</text>
+  </svg>
+  <div class="field-row">
+    <label for="olcum-adet">Ölçüm sayısı</label>
+    <select id="olcum-adet">
+      <option value="1">1 ölçüm</option>
+      <option value="4" selected>4 ölçüm</option>
+      <option value="16">16 ölçüm</option>
+    </select>
+  </div>
+  <label><input id="olcum-kayma" type="checkbox">Cetvel her okumaya 4 mm eklesin</label>
+  <output id="olcum-yorum" for="olcum-adet olcum-kayma" aria-live="polite"></output>
+  <p>Eğrilerin yalnızca orta bölümünü görüyorsun. Yüksekliği en fazla olan eğrinin altında hedef aralığına düşen alan da mutlaka en büyük mü?</p>
+</section>
+
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-galton" data-tab="galton" aria-selected="true" aria-controls="labPanel">Galton tahtası</button>
@@ -2330,10 +2368,43 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "galton", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   [stage, chart, qq].forEach((c) => ro.observe(c));
   resize();
   requestAnimationFrame(frame);
+
+  // Bireysel okumayla örneklem ortalamasını aynı yatay ve düşey ölçekte göster.
+  const sampleSize = document.getElementById("olcum-adet");
+  const offsetScale = document.getElementById("olcum-kayma");
+  function gaugePlot() {
+    const mean = offsetScale.checked ? 54 : 50;
+    const n = Number(sampleSize.value), se = 4 / Math.sqrt(n);
+    const x = v => 172 + 12 * (v - 50);
+    const pct = sd => (100 * normArea((48 - mean) / sd, (52 - mean) / sd)).toLocaleString("tr-TR", {minimumFractionDigits:2, maximumFractionDigits:2});
+    function curve(sd, lo, hi) {
+      const points = [];
+      for (let k=x(lo); k<=x(hi); k++) {
+        const z = (k-x(mean)) / (12*sd);
+        const height = 112 * Math.exp(-z*z/2) / sd;
+        points.push(k+" "+(156-height).toFixed(3));
+      }
+      return points.join("L");
+    }
+    const get = id => document.getElementById("olcum-"+id);
+    get("eksen").innerHTML = [40,44,48,52,56,60].map(v => '<text x="'+x(v)+'" y="177">'+v+'</text>').join("")+'<text x="319" y="177">mm</text>';
+    get("tek").setAttribute("d", "M"+curve(4,37,63));
+    get("egri").setAttribute("d", "M"+curve(se,37,63));
+    get("boya").setAttribute("d", "M148 156L"+curve(se,48,52)+"L196 156Z");
+    get("alan").textContent = "48–52 mm aralığında   %" + pct(se);
+    const comparison = n === 1 ? "İki eğri çakışıyor. Aralıkta kalma olasılığı %" + pct(4) + ". " :
+      "Aralıkta kalma olasılığı tek ölçümde %" + pct(4) + ", " + n + " ölçümün ortalamasında %" + pct(se) + ". ";
+    get("yorum").textContent = "Merkez " + mean + " mm. Standart hata " + se + " mm. " + comparison +
+      (offsetScale.checked ? "Ölçüm sayısı arttıkça ortalamalar 54 mm çevresinde toplanır. Cetvelin kayması kalır." : "Ölçüm sayısı arttıkça ortalamalar hedefin tam ortasında, 50 mm çevresinde toplanır.");
+  }
+  sampleSize.addEventListener("change", gaugePlot);
+  offsetScale.addEventListener("change", gaugePlot);
+  gaugePlot();
+
   window.__normal = {
     model: { mulberry32, makeGauss, erf, erfc, normCdf, normSf, normArea, normInv, simpson, trapezoid, tCoverage, binomTwoSided, galtonTheory, createGalton, galtonPath, galtonLand, cltTheory, createClt, cltSample, moments, createCi, ciNext, seSkew, seSd, seMean, seVar },
     G, C, A, I, S, galtonView, cltView, ciView, addG, fillC, fillI,

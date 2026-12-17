@@ -193,8 +193,12 @@ if (process.argv.includes("--browser")) {
       const reset = async () => { await page.locator("h1").click(); await page.keyboard.press("r"); };
       const unlabeled = await page.evaluate(() => [...document.querySelectorAll("input,select")].filter((e) => !e.closest(".digest") && !document.querySelector(`label[for="${e.id}"]`) && !e.closest("label") && !e.getAttribute("aria-label")).map((e) => e.id));
       assert.deepEqual(unlabeled, []); checks++;
-      await page.waitForSelector("section.digest", { timeout: 8000 }).catch(() => {});
-      ok(await page.evaluate((s) => !!window.ACELYA_DIGEST?.[s] && !!document.querySelector("section.digest") && /Belirsizliği Ölçmek/.test(document.querySelector("section.digest").textContent), SLUG), "defter yüklü ve görünür");
+      const lesson = page.locator("section#kesif-defteri.reading-lesson");
+      await lesson.locator(".reading-finish").waitFor({ timeout: 8000 });
+      const digest = await page.evaluate(s => window.ACELYA_DIGEST[s], SLUG);
+      ok(/Belirsizliği Ölçmek/.test(digest.title) &&
+        (await page.locator(".opening-lead").innerText()) === digest.reading.question &&
+        await lesson.locator("#defter-ornek").isVisible(), "dersin açılışı ve defter örneği görünür");
       ok(await page.evaluate(() => [...document.querySelectorAll(".app-content canvas")].every((c) => c.getAttribute("role") === "img" && c.getAttribute("aria-label"))), "tuval etiketleri");
       ok(await page.evaluate(() => !/[̂̄̅̇]/.test(document.querySelector(".app-content").textContent)), "birleşik işaret yok");
       const inked = (id) => page.locator("#" + id).evaluate((c) => { const g = c.getContext("2d"), d = g.getImageData(0, 0, c.width, c.height).data; const r0 = d[0], g0 = d[1], b0 = d[2]; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0) > 40) n++; return n / (d.length / 4); });

@@ -191,8 +191,21 @@ try {
     }
     await page.locator("#tab-poisson").click();
     await is("poisson-mean", "3");
+    await is("poisson-status", "Poisson varyansı 3, binom varyansı 2,91");
+    const setValue = (id, value) => page.locator("#" + id).evaluate((input, next) => {
+      input.value = next;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }, value);
+    await setValue("poisson-k", 40);
+    ok((await page.locator("#poissonChart").getAttribute("aria-label")).includes("0–40"), "seçilen 40 grafikte");
+    await setValue("poisson-lam", 200);
+    await is("poisson-status", "Poisson varyansı 20, binom varyansı 16");
     await page.locator("#tab-geometrik").click();
     await is("geom-gap", "0");
+    await setValue("geom-k", 30);
+    ok((await page.locator("#geomChart").getAttribute("aria-label")).includes("1–30"), "geometrik son sıra grafikte");
+    await setValue("geom-p", 90);
+    await is("geom-pmf", "10⁻³⁰");
     await page.locator("#tab-binom").click();
     await page.locator("#tab-binom").focus();
     await page.keyboard.press("ArrowRight");

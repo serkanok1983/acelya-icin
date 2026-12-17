@@ -822,7 +822,7 @@ window.ACELYA_CATALOG = {
   },
   "ayrik-olasilik-dagilimlari": {
     "title": "Ayrık Olasılık: Binom, Poisson ve Geometrik",
-    "tagline": "Üç atışa bir atış daha ekle. Tam iki yazı gelme olasılığı değişecek mi? Dizileri say, sonra ilk yazıya kadar bekleme süresini ölç.",
+    "tagline": "Dört atışta tam iki yazı gelmesiyle ilk yazının ikinci atışta gelmesini ayır. Aynı kartları farklı olasılıklarla yeniden tart.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -985,19 +985,17 @@ window.ACELYA_CATALOG = {
   },
   "bayes-olasilik": {
     "title": "Bayes Teoremi: Kanıtla Fikir Değiştirmenin Matematiği",
-    "tagline": "Testin pozitif çıktı: hasta olma olasılığın %95 mi, %9 mu? Cevap hastalığın ne kadar nadir olduğunda saklı. Bayes kuralı, bir kanıttan sonra fikrini ne kadar değiştirmen gerektiğini söyler.",
+    "tagline": "Bir düğme denetleyicisi kusurların %80’ini buluyor. Uyarı alan düğmelerin kaçı gerçekten kusurlu? Aynı sayımı iki yönde okuyarak Bayes kuralını kur.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
     "glossary": [
-      "Koşullu olasılık P(A | B)",
-      "Önsel ve sonsal",
+      "Önsel olasılık",
+      "Sonsal olasılık",
+      "Koşullu olasılık",
+      "Kesişim",
       "Olabilirlik oranı",
-      "Taban oranı",
-      "Eşlenik önsel",
-      "İnanılır aralık",
-      "Güven aralığı ve kapsama",
-      "z değeri"
+      "Yanlış uyarı"
     ]
   },
   "bekleme-gucu-ve-yillik-tuketim": {
@@ -4030,19 +4028,17 @@ window.ACELYA_CATALOG = {
   },
   "hipotez-testi-ve-guven-araligi": {
     "title": "Hipotez Testi ve Güven Aralığı: Belirsizliği Ölçmek",
-    "tagline": "Tek bir örneklem tek bir sayı verir; o sayıya ne kadar güvenebileceğini görmek için aynı deneyi binlerce kez yaparsın. Standart hata, güven aralığı, p-değeri ve güç bu tekrarın dilidir.",
+    "tagline": "Bir kesim makinesinin hedefi 50 mm. Örneklem ortalaması 52,16 mm çıkarsa ne dersin? Aralıkların genişliğini değiştir ve test kararının hangi bilgiye bağlı olduğunu gör.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 35,
     "glossary": [
-      "Örnekleme dağılımı",
-      "Standart hata (SH)",
-      "Güven aralığı",
-      "Student t dağılımı",
-      "p-değeri",
-      "I. ve II. tür hata",
-      "Güç",
-      "Aile bazında hata oranı (FWER)"
+      "Standart hata",
+      "Güven düzeyi",
+      "Hata payı",
+      "Sıfır hipotezi",
+      "p değeri",
+      "Güç"
     ]
   },
   "histogram-sinif-baslangici": {
@@ -4704,7 +4700,7 @@ window.ACELYA_CATALOG = {
   },
   "kalite-kontrol-ve-istatistiksel-surec-kontrolu": {
     "title": "Süreç Sinyali ve Ürün Şartnamesi",
-    "tagline": "Bir üretim dizisinde normal değişkenliği, ortalama kaymasını ve şartname dışına çıkmayı ayrı ayrı okuyun.",
+    "tagline": "Bir oyun pulunun çapını ölç. Aynı ölçümün müşteri açısından uygunken üretim ekibi için neden uyarı verebildiğini iki ayrı sınırla incele.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 24,
@@ -5333,19 +5329,18 @@ window.ACELYA_CATALOG = {
   },
   "kombinatorik-ve-sayma": {
     "title": "Kombinatorik: Listelemeden Saymanın Sanatı",
-    "tagline": "Altı kişi tokalaşınca defterlerinde otuz kayıt oluştu. Gerçekte kaç kez el sıkıştılar? Çiftleri sayıp doğum günü olasılığına geç.",
+    "tagline": "Bir tokalaşma neden iki deftere yazılır? Desenli karolarda sırayı ve tekrarı değiştir. Aynı sonucun kaç kez sayıldığını bulup şapka ve doğum günü sorularını çöz.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
     "glossary": [
       "Permütasyon",
-      "Kombinasyon C(n, k)",
-      "Çoklu küme",
-      "Birebir eşleme",
+      "Kombinasyon",
+      "Faktöriyel",
+      "Çarpım kuralı",
       "Güvercin yuvası ilkesi",
-      "İçerme–dışlama",
-      "Düzensizlik D(n)",
-      "Catalan sayısı C(n)"
+      "İçerme ve dışlama",
+      "Catalan sayısı"
     ],
     "workshop": {
       "anchor": "sapka-atolyesi",
@@ -5722,7 +5717,7 @@ window.ACELYA_CATALOG = {
   },
   "kuyruk-kurami-ve-benzetim": {
     "title": "Kuyruk Hangi Hızda Büyür?",
-    "tagline": "Tek hizmet noktasında beklemeyi olay benzetimiyle ölçün. Kapasiteye yaklaşınca durağan kuramın ne söylediğini karşılaştırın.",
+    "tagline": "Aynı altı yolcuyu gişeye tek tek ve gruplar hâlinde getir. Son yolcu aynı dakikada ayrılırken bekleme sürelerinin nasıl değiştiğini izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 24,
@@ -6806,19 +6801,17 @@ window.ACELYA_CATALOG = {
   },
   "normal-dagilim": {
     "title": "Normal Dağılım: Toplanan Rastlantıların Çan Eğrisi",
-    "tagline": "Zar ortalamaları, ölçüm hataları, anket sonuçları: birbirine benzemeyen rastlantılar toplandıkça aynı çana döner. Merkezi limit teoremi nedenini anlatır, standart hata bedelini: dört kat ölçüm, iki kat kesinlik.",
+    "tagline": "Bir ölçüm ne kadar sıra dışı? İki cetveli karşılaştır. Ölçümleri tekrarladığında ortalamaların nasıl toplandığını, cetvel kaydığında neyin değiştiğini gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
     "glossary": [
-      "Binom dağılımı",
-      "Normal dağılım N(μ, σ²)",
-      "Standartlaştırma (z puanı)",
-      "Standart hata (SE)",
-      "Merkezi limit teoremi",
-      "Güven aralığı",
-      "Student t dağılımı",
-      "Çarpıklık (γ₁)"
+      "Normal dağılım",
+      "Standart sapma",
+      "Standart puan",
+      "Standart hata",
+      "Yoğunluk",
+      "Merkezi limit teoremi"
     ]
   },
   "nufus-ekolojisi": {
@@ -7794,19 +7787,17 @@ window.ACELYA_CATALOG = {
   },
   "rastgele-yuruyus": {
     "title": "Rastgele Yürüyüş: Sarhoşun Yolu, Şansın Yasası",
-    "tagline": "İki adımda eve dönmek mümkün. Üçüncü adımda neden imkânsız? Yolları say ve yürüyüşçülerin oluşturduğu bulutun ne hızla genişlediğini ölç.",
+    "tagline": "On altı kısa yolu izle. Son adımda evde olmakla eve ilk kez dönmeyi ayır. Binlerce adım attığında yürüdüğün yolla başlangıca uzaklığını karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
     "glossary": [
       "Rastgele yürüyüş",
-      "Kök ortalama kare (RMS) uzaklık",
-      "Rayleigh dağılımı",
-      "Difüzyon katsayısı (D)",
-      "Soğurucu engel",
-      "Kasa avantajı",
-      "Yineleyen ve geçici yürüyüş",
-      "Markov özelliği"
+      "Yer değiştirme",
+      "İlk dönüş",
+      "Kareli ortalama uzaklık",
+      "Sürüklenme",
+      "Difüzyon"
     ]
   },
   "rasyonalist-felsefe": {
@@ -7839,19 +7830,17 @@ window.ACELYA_CATALOG = {
   },
   "regresyon-ve-korelasyon": {
     "title": "Regresyon ve Korelasyon: En Küçük Kareler, Artıklar ve Nedensellik",
-    "tagline": "Bir ölçümün hatası büyürken toplam hata küçülebilir mi? Bir doğruyu döndür, artık karelerinin alanlarını izle ve tek bir noktanın eğimi nasıl değiştirdiğini gör.",
+    "tagline": "Dört gün üst üste artan satışlar beşinci gün durursa eğim ne olur? Artık karelerini karşılaştır, tek bir noktanın etkisini ölç ve korelasyondan hangi sonuçların çıkarılabileceğini tartış.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
     "glossary": [
-      "Artık (eᵢ)",
-      "Normal denklemler",
-      "Belirleme katsayısı (R²)",
-      "Değişen varyans",
-      "Kaldıraç (hᵢᵢ)",
-      "Cook uzaklığı",
-      "Spearman sıra korelasyonu",
-      "Kısmi korelasyon"
+      "Artık",
+      "Eğim",
+      "Sabit terim",
+      "Kaldıraç",
+      "Pearson korelasyonu",
+      "Ortak neden"
     ],
     "workshop": {
       "anchor": "tek-nokta-atolyesi",
@@ -9492,7 +9481,7 @@ window.ACELYA_CATALOG = {
   },
   "uretim-planlama-ve-endustri-muhendisligi": {
     "title": "Üretim Planlama: Düz Eğriler, Dik Eğriler",
-    "tagline": "Ne kadar sipariş vermeli, süreç bozulduğunu nasıl anlamalı, işler neden kuyrukta bekler? Üç eski fabrika sorusunu türevle, normal dağılımla ve kuyruk kuramıyla ölçerek yanıtla.",
+    "tagline": "Bir depoda teslimat sayısını azaltmanın raf giderini nasıl değiştirdiğini gör. Sonra aynı atölyede üretimi yavaşlatan istasyonu ve değişimi haber veren ölçümleri bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9619,7 +9608,7 @@ window.ACELYA_CATALOG = {
   },
   "veri-ve-ornekleme": {
     "title": "Veri ve Örnekleme: Betimsel İstatistik",
-    "tagline": "Veri türlerini tanı, aynı evrenden farklı yöntemlerle örneklem çek ve dağılımı histogram, ortalama ve ortancayla özetle.",
+    "tagline": "Gölün sıcaklığını ölç, sonra kentte yolculuk sürelerini karşılaştır. Yanıt vermeyenler bir uçta toplanırsa tahminin hangi yöne kayar?",
     "field": "Matematik",
     "level": "Lise",
     "minutes": 30,
@@ -9630,7 +9619,8 @@ window.ACELYA_CATALOG = {
       "Tabaka",
       "Ortanca",
       "Göreli frekans",
-      "Örnekleme yanlılığı"
+      "Örnekleme yanlılığı",
+      "Örneklem"
     ],
     "workshop": {
       "anchor": "durak-anketi",
@@ -9997,7 +9987,7 @@ window.ACELYA_CATALOG = {
   },
   "yoneylem-arastirmasi": {
     "title": "Yöneylem Araştırması: En İyi Karar Hangi Köşede?",
-    "tagline": "İki boyayı üretmek için beş saatin var. Kâr hedefini yükseltirken hangi planın en son elendiğini bul. Saatlik kârları eşitlediğinde kaç farklı plan işe yarar?",
+    "tagline": "İki boya için beş saati paylaştır. Bir saat daha çalışmanın değerini hesapla, getiriler eşitlendiğinde kaç farklı planın aynı sonucu verdiğini gör.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,

@@ -150,6 +150,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 9. tur · Olasılık, istatistik ve üretim kararları
 
+**Tamamlandı · 17 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#olasılık-istatistik-ve-üretim-kararları-turu) ile birlikte ilk 116 ders hazır. Kalan 32 turda 384 ders var.
+
 1. [Veri ve Örnekleme: Betimsel İstatistik](https://serkanok1983.github.io/acelya-icin/veri-ve-ornekleme.html)
 2. [Ayrık Olasılık: Binom, Poisson ve Geometrik](https://serkanok1983.github.io/acelya-icin/ayrik-olasilik-dagilimlari.html)
 3. [Kuyruk Hangi Hızda Büyür?](https://serkanok1983.github.io/acelya-icin/kuyruk-kurami-ve-benzetim.html)

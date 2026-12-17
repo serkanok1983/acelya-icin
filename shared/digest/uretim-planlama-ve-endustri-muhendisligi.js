@@ -1,161 +1,304 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["uretim-planlama-ve-endustri-muhendisligi"] = {
-  "predict": "Raf bir kez dolup boşalırken ortalama kaç birim mal taşır?",
+  "predict": "32 birim tüketilene kadar seçtiğin planda kamyon kaç kez gelecek? Rafın bir çevrim boyunca ortalama doluluğu kaç birim olacak?",
   "transfer": {
-    "prompt": "Bir matbaa her siparişte sabit bir hazırlık gideri ödüyor. Yıllık kâğıt ihtiyacı sabitken her siparişte iki kat fazla kâğıt alırsa hazırlık gideri ile ortalama stok nasıl değişir?",
-    "answer": "Sipariş sayısı yarıya indiği için yıllık hazırlık gideri de yarıya düşer. Kâğıt düzenli tüketiliyor ve yeni sipariş tam stok bittiğinde geliyorsa ortalama stok sipariş miktarının yarısıdır. Böylece depoda bekleyen ortalama miktar iki katına çıkar."
+    "prompt": "Ayda 32 birim kullanan depoda kamyon artık sefer başına 4 lira alıyor. Elde tutma ayda birim başına 2 lira. Sekizer mi, on altışar mı getirtirdin?",
+    "answer": "Sekizer getirirsem 16 lira sefer, 8 lira raf gideri öderim. On altışar getirirsem kalemler yer değiştirir. İki plan da 24 liraya gelir. Depo en çok 10 birim alıyorsa eşit maliyetli planlardan yalnızca sekizer birimlik olan uygulanabilir."
   },
-  slug: "uretim-planlama-ve-endustri-muhendisligi",
-  title: "Üretim Planlama: Düz Eğriler, Dik Eğriler",
-  field: "Mühendislik",
-  level: "Lise–Lisans",
-  minutes: 40,
-  tagline: "Ne kadar sipariş vermeli, süreç bozulduğunu nasıl anlamalı, işler neden kuyrukta bekler? Üç eski fabrika sorusunu türevle, normal dağılımla ve kuyruk kuramıyla ölçerek yanıtla.",
-  hook: "Rafında 16 kutuluk yer var. Toplam 32 kutu satacağını biliyorsun. Rafı her seferinde tamamen doldurursan mı, yarısına kadar doldurursan mı daha fazla mal bekler? Bir teslimatın iki yanındaki stok düzeylerine bak.",
-  bigIdea: "Üretimde her karar bir dengedir: sık sipariş ile dolu depo, yanlış alarm ile geç fark etme, dolu makine ile kısa kuyruk arasında; iyi planlama, bu dengelerin eğrisinin nerede düz, nerede dik olduğunu bilmektir.",
-  story: [
-    "Şubat 1913'te Amerikan iş dergisi <em>Factory, The Magazine of Management</em>'ta kısa bir yazı çıktı: ‘How Many Parts to Make at Once’, yani bir seferde kaç parça yapmalı? Yazarı Ford Whitman Harris (1877–1962) üniversite okumamış, çıraklıktan yetişmiş bir mühendisti; 1904–1912 arasında Westinghouse'ta çalışmıştı. Harris bir partiyi başlatmanın sabit masrafını stok tutmanın masrafıyla aynı terazide tarttı ve bugün <strong>ekonomik sipariş miktarı</strong> dediğimiz karekök formülüne vardı. Sonra hukuka yöneldi, kendi kendini yetiştirip patent avukatı oldu. Formül ise yıllarca başkasının adıyla dolaştı: onu yaygın biçimde uygulayan danışman R. H. Wilson 1934'te kendi makalesini yayımladı ve karekök bugün de kimi dillerde, örneğin Fransızcada, ‘Wilson formülü’ diye anılır.",
-    "16 Mayıs 1924'te Western Electric'te çalışan fizikçi Walter Shewhart bir iç yazışma kaleme aldı. Yöneticisi George Edwards'ın sonradan anlattığına göre not bir sayfa kadardı ve üçte birini, bugün herkesin kontrol grafiği diye tanıyacağı basit bir çizim kaplıyordu. Fikir şuydu: her süreç biraz oynar; mesele, olağan oynamayı (<em>şans nedenleri</em>) aranıp bulunabilecek bir bozulmadan (<em>atanabilir neden</em>) ayırmaktır. Shewhart 1925'te Bell Laboratuvarları'na geçti, 1931'de yöntemin kitabını yazdı. Onunla 1927'de tanışan W. Edwards Deming, 1950 yazında Japonya'da yüzlerce mühendis ve yöneticiye bu düşünceyi anlattı; Japon Bilim İnsanları ve Mühendisleri Birliği (JUSE) kalite ödülüne onun adını verdi. Japon sanayisinin sonraki başarısını tek bir ders dizisine bağlamak ise abartı olur: grafikleri fabrikalara yerleştiren, onları her gün dolduran insanlardı.",
-    "Kuyrukların matematiği telefon santralinde doğdu. Danimarkalı Agner Krarup Erlang 1908'de Kopenhag Telefon Şirketi'ne girdi; 1909'da telefon görüşmelerine olasılık kuramını uygulayan makalesini, 1917'de kayıp ve bekleme formüllerini yayımladı. Telefon trafiğinin birimine 1946'da onun adı verildi. Kuyruktaki ortalama iş sayısının geliş hızı ile ortalama bekleme süresinin çarpımına eşit olduğu (L = λW) uzun süre kanıtsız kullanıldı; Philip Morse 1958 tarihli kitabında okurlarına, bu bağıntının tutmadığı bir durum bulmaları için meydan okudu. John D. C. Little 1961'de <em>Operations Research</em> dergisindeki beş sayfalık makalesiyle böyle bir durumun olmadığını kanıtladı.",
-    "Toyota'da mühendis Taiichi Ohno aynı soruya atölyeden baktı. Sıkça anlatılan esin kaynağı süpermarket rafıdır: müşteri aldıkça raf doldurulur, daha fazlası değil. Aktarıldığına göre bu mantık ilk kez 1953'te ana fabrikanın talaşlı imalat atölyesinde uygulandı: sonraki istasyon parça çektikçe öncekine ‘üret’ diyen kartlarla, yani <strong>kanban</strong>la (Japoncada tabela, işaret kartı). Mark Spearman, David Woodruff ve Wallace Hopp 1990 tarihli makalelerinde kanbana daha sade bir seçenek tanıttı: her istasyona ayrı kart yerine bütün hattaki iş sayısını sabit tut. Adı <strong>CONWIP</strong>. Bu sayfanın üçüncü sekmesi istasyon başına kanbanı değil, yalnız bu hat geneli sınırı modeller.",
+  "slug": "uretim-planlama-ve-endustri-muhendisligi",
+  "title": "Üretim Planlama: Düz Eğriler, Dik Eğriler",
+  "field": "Mühendislik",
+  "level": "Lise–Lisans",
+  "minutes": 40,
+  "tagline": "Bir depoda teslimat sayısını azaltmanın raf giderini nasıl değiştirdiğini gör. Sonra aynı atölyede üretimi yavaşlatan istasyonu ve değişimi haber veren ölçümleri bul.",
+  "hook": "Bir kerede daha çok malzeme almak ne zaman pahalıya gelir? Bir ayda 32 birim malzeme kullanıyorsun. Kamyon ayda iki kez gelirse her seferinde 16 birim bırakıyor. Dört kez gelirse 8 birim. İkinci planda yol masrafı artıyor. Peki depoda ne kadar yer açılıyor ve o yer ay boyunca ne kadar süre boş kalıyor?",
+  "bigIdea": "Bir siparişin iki ayrı gideri var. <strong>Sefer gideri</strong> kamyonun kaç kez geldiğine bağlı. <strong>Elde tutma gideri</strong> ise hem rafa koyduğun miktara hem de malzemenin beklediği süreye bağlı. Toplam gideri azaltmak için ikisini aynı zaman aralığında karşılaştır.",
+  "story": [
+    "Depoya iki fotoğraf geliyor. İkisinde de dört kutu var. İlk fotoğrafta raftaki kutular sabah gelen on altı kutudan geriye kalanlar. Ötekinde sekizer kutu getiren kamyonun ikinci seferinden kalanları görüyorsun. Tek bir fotoğraf o gün hangi planın uygulandığını söylemiyor.",
+    "Bu kez her teslimatı ve rafın boşaldığı anı bir kâğıda işaretle. Rafın doluluğunu gösteren çizgi alçaldıkça altında bir üçgen oluşur. Üçgenin yüksekliği gelen miktar, tabanı partinin tüketilme süresidir. Üçgenlerin alanlarını topladığında malzemenin depoda geçirdiği süre de hesaba girer.",
+    "Aynı işletmenin montaj bölümünde bir başka birikim görebilirsin. Kesim makinesi hızlandı diye montajcı daha hızlı çalışmaz. Şimdi raflarda bekleyen malzemenin yerini montaj sırasındaki yarı bitmiş işler alır. Sevk edilen ürünle içerideki iş sayısını ayrı kaydetmek bu farkı görünür kılar."
   ],
-  core: [
+  "core": [
     {
-      heading: "İki maliyetin terazisi",
-      body: "Yılda D adet satan bir depo her seferinde Q adet ısmarlasın. Yılda D/Q sipariş verir; her biri miktardan bağımsız S lira tutar (evrak, nakliye, tezgâh hazırlığı). Stok Q'dan sıfıra düzgün indiği için rafta ortalama Q/2 adet durur; bir adedi bir yıl tutmak H liradır. Toplam yıllık maliyet bu iki kalemin toplamıdır: biri Q büyüdükçe azalır, öteki artar. En küçük değeri bulmak için türevi sıfıra eşitle: dTC/dQ = −DS/Q² + H/2 = 0. İkinci türev 2DS/Q³ pozitif olduğundan bu nokta gerçekten bir çukurdur. Güzel bir ayrıntı: tam dipte iki kalem birbirine eşittir, DS/Q* = HQ*/2.",
-      formula: "TC(Q) = D·S/Q + H·Q/2<br>Q* = √(2DS/H)<br>TC(Q*) = √(2DSH)",
-      formulaNote: "D adet/yıl, S ₺, H ₺/adet·yıl ise Q* adet, TC ₺/yıl çıkar. Talebin sabit hızla aktığı, partinin tek seferde geldiği, indirim ve stoksuzluk olmadığı varsayılır. Malın kendi bedeli TC'de yoktur: indirim olmadıkça Q'ya bağlı değildir ve türevde düşer.",
+      "heading": "Kamyon kaç kez gelir?",
+      "body": "32 birimi 8’er birimlik partilere bölersen dört teslimat gerekir. Her sefer 2 lira ise ayda 8 lira ödersin. Parti 16 birime çıktığında sefer sayısı ve yol gideri yarıya iner. Bu hesapta malzemenin birim alış fiyatı sabittir.",
+      "more": "Sipariş miktarı formülü nereden gelir?",
+      "further": "Yıllık talebe D, her siparişin sabit bedeline S, bir birimin yıllık elde tutma giderine H diyelim. Parti Q ise yıl boyunca ortalama D/Q sipariş verilir. Tüketim sabit, yenileme anlık ve güvenlik stoku sıfırsa ortalama stok Q/2 olur. Bu iki giderin toplamını en aza indiren miktar ekonomik sipariş miktarıdır.",
+      "formula": "TC(Q) = D·S/Q + H·Q/2<br>Q* = √(2DS/H)<br>TC(Q*) = √(2DSH)",
+      "formulaNote": "D adet/yıl, S ₺, H ₺/adet·yıl ise Q* adet, TC ₺/yıl çıkar. Talebin sabit hızla aktığı, partinin tek seferde geldiği, indirim ve stoksuzluk olmadığı varsayılır. Malın kendi bedeli TC'de yoktur: indirim olmadıkça Q'ya bağlı değildir ve türevde düşer.",
+      "advancedFormula": true
     },
     {
-      heading: "Çanağın dibi neden düz?",
-      body: "TC(Q)'yu en küçük değerine böl; D, S ve H'nin hepsi sadeleşir, geriye yalnız x = Q/Q* oranı kalır. x = 2 ve x = ½ aynı sonucu verir: ½(2 + ½) = 1.25. Dibin yakınında x = 1 + ε yazarsan 1/(1 + ε) ≈ 1 − ε + ε² olduğundan birinci mertebe terimler birbirini götürür ve oran ≈ 1 + ε²/2 kalır. Yani sipariş miktarında yüzde 10'luk bir hata maliyeti yalnız yüzde yarım kadar artırır. Her türevlenebilir fonksiyon en küçük değerinin çevresinde böyle ikinci mertebeden düzdür; EOQ'da bu düzlük çok geniştir. Karekök de aynı hoşgörüyü taşır: talep tahminin dört kat şaşsa bile Q* yalnız iki kat değişir. Formülün yüz yılı aşkın süredir kullanılmasının nedeni kesinliği değil, kaba verilerle bile iyi iş çıkarmasıdır.",
-      formula: "TC(Q)/TC(Q*) = ½(Q/Q* + Q*/Q)<br>Q = (1 + ε)Q* için ≈ 1 + ε²/2",
-      formulaNote: "Oran yalnız Q/Q*'a bağlıdır; hangi ürün, hangi fiyat olduğu fark etmez. Dikkat: bu, sipariş ve elde tutma kalemlerinin toplamındaki artıştır; malın bedeli de eklenirse toplam harcamadaki yüzde çok daha küçük kalır.",
-    },
-    {
-      heading: "Üç sigma ve 370 sayısı",
-      body: "Bir süreçten her seferinde n parça alıp ortalamasını çizdiğini düşün; bu n'li örneğe <strong>alt grup</strong> denir. Tek ölçümün standart sapması σ₀ ise ortalamanınki σ₀/√n'dir. Shewhart'ın önerisi merkez çizgisinin 3 standart sapma uzağına birer sınır koymaktır. Süreç değişmemişken bir noktanın dışarı düşme olasılığı, normal dağılımda p = 2Φ(−3) = 0.0027'dir. Noktalar bağımsızsa ilk sinyale kadar geçen alt grup sayısı geometrik dağılır ve ortalaması 1/p olur: 370.4. Buna <strong>ortalama koşu uzunluğu</strong> (ARL) denir. Ortalama δ·σ₀ kadar kayarsa sınır artık 3 − δ√n standart sapma uzaktadır ve p hızla büyür. Sınırı daraltmak kaymayı çabuk yakalatır ama yanlış alarmı sıklaştırır; 3 sayısı bir doğa yasası değil, Shewhart'ın deneyimle seçtiği bir uzlaşmadır. Uygulamada σ₀ bilinmez; alt grupların ortalama açıklığından <span class=ov>R</span>/d₂ ile tahmin edilir, tablodaki A₂ = 3/(d₂√n) sabiti buradan gelir.",
-      formula: "Sınırlar: μ₀ ± 3σ₀/√n<br>p = Φ(−3 + δ√n) + Φ(−3 − δ√n)<br>ARL = 1/p",
-      formulaNote: "Φ standart normal birikimli dağılımdır. Formül yalnız ‘bir nokta sınırın dışında’ kuralı ve normal dağılımlı, bağımsız ölçümler için geçerlidir.",
-    },
-    {
-      heading: "ρ/(1 − ρ): kuyruk neden patlar?",
-      body: "Tek makineye işler saatte ortalama λ hızıyla rastgele gelsin, makine saatte ortalama μ = 1/t iş bitirsin. <strong>Doluluk</strong> ρ = λ/μ, makinenin meşgul olduğu zaman oranıdır. Geliş aralıkları ve işlem süreleri üstel dağılımlıysa (M/M/1 kuyruğu) kararlı durumda, sistemde n iş bulunan durumdan n + 1'e geçiş akışı ters yöndekine eşittir: λ·pₙ = μ·pₙ₊₁. Buradan pₙ = (1 − ρ)ρⁿ, ortalaması da L = ρ/(1 − ρ) çıkar. Paydaya dikkat: ρ = 0.5'te 1 iş, 0.8'de 4, 0.9'da 9, 0.95'te 19, 0.98'de 49. Eğrinin eğimi 1/(1 − ρ)²'dir: doluluğu 0'dan 0.5'e çıkarmak sisteme ortalama 1 iş ekler, 0.96'dan 0.98'e çıkarmak 25 iş. Kuyruğu büyüten yalnız ortalama yük değil, düzensizliktir: işlem süresinin değişkenlik katsayısının karesi c² ise genel formül (Pollaczek–Khinchine) bekleyen iş sayısının (1 + c²)/2 ile ölçeklendiğini söyler.",
-      formula: "M/M/1: L = ρ/(1 − ρ), CT = t/(1 − ρ)<br>M/G/1: L = ρ + ρ²(1 + c²)/(2(1 − ρ))",
-      formulaNote: "L sistemdeki ortalama iş (bekleyen + işlenen), CT ortalama çevrim süresi. ρ &lt; 1 olmalı; ρ ≥ 1 ise kararlı durum yoktur ve kuyruk sınırsız büyür.",
-    },
-    {
-      heading: "Little yasası: alanı iki kez say",
-      body: "Hattaki iş sayısını zamana karşı çiz ve uzun bir T süresi boyunca eğrinin altındaki alanı düşün. Bu alanı dikey dilimlerle sayarsan ‘ortalama iş sayısı × T’ bulursun. Aynı alanı yatay şeritlerle, yani her işin hatta geçirdiği süreleri toplayarak sayarsan ‘iş adedi × ortalama çevrim süresi’ elde edersin. İki sayımı eşitleyip T'ye böl: ortalama iş sayısı = (birim zamanda geçen iş) × (ortalama süre). Kanıtın inceliği pencerenin kenarlarında yarım kalan işlerin payının uzun vadede kaybolduğunu göstermektir. Yasa dağılımlara, işlerin sırasına, istasyon sayısına bakmaz; yalnız uzun dönem ortalamalarının var olmasını ister. Fabrika diliyle: hattaki iş (WIP) = çıktı hızı (TH) × çevrim süresi (CT). Üçünden ikisini bilen üçüncüsünü bilir; bu yüzden aynı çıktıyı daha az WIP ile veren hat, işi daha çabuk teslim eden hattır.",
-      formula: "L = λ·W<br>WIP = TH × CT",
-      formulaNote: "Birimler tutmalı: TH iş/saat ise CT saat olmalı. Sayfada 8.04 iş/saat × 1.165 saat = 9.37 iş.",
-    },
-  ],
-  lab: {
-    intro: "<a href='#darbogaz-atolyesi'>İki dakikayı hangi istasyondan kazanırsın?</a> Kesim ve montajı ayrı ayrı hızlandırdığında saatte kaç parçanın çıkacağını tahmin et. Sonra iki planı akış modelinde çalıştır. Sayfada üç sekme var; hiçbirinde canlandırma yok, her ayar değişikliği hesabı ve tohumlu benzetimi baştan çalıştırır. Aynı ayar ve aynı <strong>Tohum</strong> hep aynı sayıları verir; aşağıdaki değerlerin hepsi Tohum = 1 içindir ve sayfadaki gibi ondalık noktayla yazılmıştır. Kartlar ölçüleni kuramın yanına koyar; ‘±’ bir standart hatadır. Her deneye o sekmenin <strong>Sıfırla</strong> düğmesiyle başla. Tohumu değiştirip ölçümün ne kadar oynadığına bakmak her deneyin gizli beşinci adımıdır.",
-    experiments: [
-      {
-        title: "Çanağın dibi ve rafın sigortası",
-        predict: "Sipariş miktarını en iyinin yarısına ya da iki katına çekersen yıllık maliyet yüzde kaç artar? Emniyet stokunu neredeyse sıfıra indirirsen çevrimlerin kaçta kaçında raf boşalır, peki müşterilerin kaçta kaçı eli boş döner?",
-        do: "01 · Sipariş miktarı sekmesinde Sıfırla. Sırayla Q ≈ Q*/2 ve Q ≈ 2Q* düğmelerine bas; sonra Sipariş miktarı Q kaydırıcısını 450 ve 900 adede getir. Q ≈ Q* ile dibe dön, Hedef çevrim hizmet düzeyi menüsünü önce %95'te oku, sonra %50 (emniyet stoku ≈ 0) yap.",
-        observe: "Başta Q* = 600.0 adet, maliyet 2400 ₺/yıl (iki kalem 1200'er ₺). Q = 300'de 3000 ₺/yıl (sipariş 2400 ₺ + elde tutma 600 ₺), Q = 1200'de yine 3000 ₺/yıl (600 + 2400): ikisinde de bedel +25.00 %. Q = 450'de +4.17 %, 900'de +8.33 %. %95 hedefinde R = 83 adet, emniyet stoku 14.0 adet; stoksuz çevrim olasılığı kuramda %4.42, ölçümde %5.00 ± 0.44 (417 yıl, 2 501 çevrimin 125 tanesi); raftan karşılanan talep %99.963. %50'de R = 70 adet, emniyet stoku yalnız yukarı yuvarlamadan gelen 1.0 adet: kuram %42.27, ölçüm %42.14 ± 0.99, ama raftan karşılanan talep hâlâ %99.508.",
-        explain: "Maliyet oranı ½(x + 1/x) olduğundan yarı ile iki kat simetriktir; 0.75 ve 1.5 dibe yakın olduğu için ceza küçüktür. Tedarik süresindeki talep ortalama d·L = 69.0 adettir; Poisson talepte standart sapması √69.0 ≈ 8.3 adettir. R = ⌈d·L + z·√(d·L)⌉ kuralı z = 1.645 ile 83 verir; yukarı yuvarlama gerçek olasılığı hedefin (%5.0) biraz altına çeker. Ölçüm kuramdan 1.4 standart hata uzakta. Emniyet stoku sıfıra yakınken çevrimlerin yüzde 42'si açık verir, fakat açık 600 adetlik çevrimin sonundaki birkaç adettir: ‘çevrim hizmet düzeyi’ ile ‘karşılanan talep oranı’ ayrı sorulardır.",
-      },
-      {
-        title: "Bir sigmalık kayma kaç alt grupta yakalanır?",
-        predict: "Süreç hiç değişmezken ortalama kaç alt grupta bir yanlış alarm gelir? Ortalama 1σ₀ kayınca grafik bunu ilk alt grupta mı görür? Alt grup büyüklüğünü 2'ye indirmek ya da ek kurallar açmak neyi değiştirir?",
-        do: "02 · Kontrol grafikleri sekmesinde Sıfırla; ARL kartlarını oku. δ = 1 düğmesine bas; ilk sinyal, C<sub>p</sub> ve C<sub>pk</sub> kartlarına bak. Alt grup büyüklüğü n'yi 2, sonra 10 yap; 5'e geri getir. Dizi kurallarını da uygula kutusunu işaretle. Son olarak Sıfırla ve kutuyu, kayma yokken yeniden işaretle.",
-        observe: "Kayma yokken sinyal olasılığı %0.270, ARL kuram 370.4, ölçülen 360.1 ± 12.5 (833 koşu, 300 000 alt grup; fark −2.78 %, 0.8 standart hata). δ = 1'de olasılık %22.245, ARL 4.495, ölçülen 4.488 ± 0.015; grafikte ilk sinyal 26. alt grupta. C<sub>p</sub> 1.22 ve 1.33 olarak kalır, C<sub>pk</sub> 0.84 ve 1.00'a iner. n = 2'de ARL 17.73 (ölçülen 17.73 ± 0.13), n = 10'da 1.772 (1.771 ± 0.003). Dizi kuralları açıkken kuram kartı ‘kapalı formül yok’ der; ölçülen 2.627 ± 0.004. Kayma yokken aynı kurallar: kuram 91.75, ölçülen 88.75 ± 1.41; üstelik grafikte 35. alt grupta bir yanlış alarm belirir.",
-        explain: "δ = 1 ve n = 5 için üst sınır yeni ortalamadan 3 − √5 ≈ 0.76 standart sapma uzaktadır; Φ(−0.76) ≈ 0.222, tersi 4.5 alt grup. Bu tohumda ilk kaymış alt grubun yakalanması şanstır. Büyük alt grup ortalamayı keskinleştirir (σ₀/√n), ama her nokta daha çok ölçüme mal olur. Dört kural birlikte kaymayı 4.5 yerine 2.6 alt grupta yakalar; bedeli, yanlış alarmın 370'te birden yaklaşık 92'de bire çıkmasıdır. C<sub>p</sub> yalnız yayılıma bakar, kaymayı görmez; C<sub>pk</sub> yakın şartname sınırına uzaklığı ölçer. Tahminlerin (1.22, 0.84) gerçekten (1.33, 1.00) uzak durması 25 alt grubun azlığındandır.",
-      },
-      {
-        title: "Aynı ortalama, aynı doluluk, başka kuyruk",
-        predict: "Saatte 10 iş bitirebilen tek makineye saatte 8 iş geliyor. Makine zamanın beşte birinde boş; öyleyse kuyruk olmaz, değil mi? İşlem süreleri hep tam 6 dakika olsaydı ne değişirdi?",
-        do: "03 · Akış ve darboğaz sekmesinde Tek istasyon (M/M/1) düğmesine bas. Hattaki iş, Çevrim süresi ve Ham işlem süresi kartlarını oku. Sonra İşlem süresi değişkenliği menüsünü sırayla Sabit süre, Düşük (Erlang-4) ve Yüksek (hiperüstel) yap; başka hiçbir şeye dokunma.",
-        observe: "Orta (üstel) değişkenlikte hattaki iş 3.98 ve 4.00, çevrim süresi 29.7 ve 30.0 dk; ölçülen doluluk 0.804. Ham işlem süresi kartı ‘6.0 dk ve 4.94 kat’ der: bir iş ömrünün %80 kadarını bekleyerek geçirir. Sabit sürede hattaki iş 2.42 ve 2.40, Erlang-4'te 2.84 ve 2.80, hiperüstelde 5.95 ve 6.00. Dört durumda da ortalama süre 6.0 dk, doluluk yaklaşık 0.80.",
-        explain: "ρ = 8/10 = 0.8 için L = 0.8/0.2 = 4 ve CT = 6/(1 − 0.8) = 30 dk. Makine ‘ortalama’ olarak yetişir; fakat işler üst üste geldiğinde biriken kuyruk, boş kalınan anlarla geri alınamaz, çünkü boş zaman depolanamaz. Pollaczek–Khinchine formülü 0.8 + 1.6(1 + c²) verir: c² = 0, 0.25, 1 ve 2.25 için 2.4, 2.8, 4.0 ve 6.0. Sabit sürede bile kuyruk sıfırlanmaz; geriye gelişlerin düzensizliği kalır. Ortalamaları aynı iki atölyenin kuyruğu 2.5 kat farklı olabilir.",
-      },
-      {
-        title: "Kapasiteye yaklaşmak ve işi içeri saymak",
-        predict: "Beş istasyonlu hattın darboğazı saatte 10 iş çıkarabiliyor. Geliş hızını 8'den 9.8'e çıkarırsan (yüzde 22.5 artış) çevrim süresi yüzde kaç artar? Gelişi 12 yaparsan çıktı kaç olur? Kapıya ‘içeride 10 işten fazlası olmayacak’ kuralı koymak işe yarar mı?",
-        do: "03 sekmesinde Sıfırla. Kartları ve istasyon tablosunu oku. Geliş hızı λ'yı 9.0, 9.5, 9.8 ve 12.0 iş/saat yap; her birinde durum satırını oku. Sonra Sıfırla, İş salma kuralı menüsünden CONWIP: hattaki iş sayısı sabit seçeneğini seç (W = 10 iş). Karşılaştırmak için yeniden Açık hat seçip λ'yı 8.9 yap.",
-        observe: "λ = 8.0'da darboğaz 3. istasyon (10.00 iş/saat); hattaki iş 9.37 ve 9.29, çevrim süresi 69.9 ve 69.6 dk, T₀ kartı ‘23.0 dk ve 3.04 kat’. Çevrim süresi λ = 9.0'da 108.4 ve 107.7 dk, 9.5'te 179.6 ve 173.1 dk, 9.8'de 382.5 ve 357.0 dk. Son ikisinde durum satırı ‘benzetim kısa’ diye uyarır; 9.8'de pencerenin iki yarısı 335.5 ve 429.6 dk verir. λ = 12.0'da çıktı 10.03 ve 10.00 iş/saat, WIP ve CT ‘tanımsız’, Little kartı ‘uygulanamaz’. CONWIP, W = 10: çıktı 8.91 ve 8.92 iş/saat, çevrim süresi 67.3 ve 67.3 dk. Açık hat, λ = 8.9: hattaki iş 15.22 ve 15.02, çevrim süresi 102.1 ve 101.3 dk.",
-        explain: "Üstel sürelerle açık hattın her istasyonu bağımsız bir M/M/1 gibi davranır (Jackson ağı): λ = 8'de ρ/(1 − ρ) toplamı 9.29'dur. ρ → 1 iken darboğazın payı patlar, ölçüm de zorlaşır: 100 000 iş bile ortalamayı sabitlemez. Kapasitenin üstünde fazla iş kuyruğa eklenir; kararlı ortalama olmadığından Little yasası uygulanamaz. CONWIP saatte yaklaşık 8.9 işi içeride 10 işle çıkarır; açık hat aynı çıktı için ortalama 15 iş taşır ve işi 35 dakika geç bitirir. Ama CONWIP beklemeyi yok etmez, hattın dışına, henüz başlanmamış işlere taşır; o bekleme sayfadaki çevrim süresine dâhil değildir.",
-      },
-    ],
-  },
-  wow: [
-    { title: "İki kat yanlış, yüzde 25 ceza", body: "Klasik modelde en uygun sipariş miktarının iki katını ya da yarısını ısmarlamak, ürün ne olursa olsun sipariş ve elde tutma maliyetinin toplamını tam yüzde 25 artırır: ½(2 + ½) = 1.25. Yüzde 20 fazla ısmarlamanın bedeli yalnız yüzde 1.7'dir. Talep dört katına çıktığında ise en uygun miktar yalnız iki katına çıkar; sayfada D'yi 3600'den 14 400'e getirince Q* 600.0'dan 1200.0 adede yükselir." },
-    { title: "Bir sayfalık not", body: "İstatistiksel kalite kontrolün başlangıcı sayılan belge, Walter Shewhart'ın 16 Mayıs 1924 tarihli iç yazışmasıdır. Yöneticisi George Edwards'ın anlatımıyla yaklaşık bir sayfaydı ve üçte biri bir çizimdi: ilk kontrol grafiği. Bugünkü grafiklerde 3σ sınırının anlamı şudur: değişmeyen, normal dağılımlı bir süreçte ortalama 370 noktada bir yanlış alarm. Western Electric'in 1956 tarihli el kitabındaki dört kural birlikte uygulanınca bu sayı 91.75'e iner." },
-    { title: "Karşı örneği bulunamayan formül", body: "L = λW bağıntısı 1950'lerde kanıtsız kullanılıyordu. Philip Morse 1958'de okurlarını, tutmadığı bir kuyruk bulmaya çağırdı. John Little'ın 1961 tarihli kanıtı (Operations Research, cilt 9, s. 383–387) böyle bir kuyruk olmadığını gösterdi: geliş düzeni, işlem süresi dağılımı ve sıra kuralı ne olursa olsun, uzun dönem ortalamaları varsa eşitlik tutar. Sayfada dağılımı ve tohumu istediğin gibi değiştir; Little kartındaki iki sayı pencere kenarı etkisi dışında hep aynı çıkar." },
-  ],
-  worked: {
-    title: "Bir rulman deposu: parti, bedel ve sipariş noktası",
-    prompt: "Bir depo yılda D = 7200 adet rulman satıyor. Her sipariş miktardan bağımsız S = 100 ₺, bir rulmanı bir yıl tutmak H = 9.0 ₺/adet·yıl tutuyor; tedarik süresi L = 5 gün. (a) Ekonomik sipariş miktarını ve en küçük yıllık maliyeti bul. (b) Tedarikçi 500'lük kolilerle çalışıyorsa Q = 500 seçmenin bedeli nedir? (c) Talep Poisson dağılımlıysa %95 çevrim hizmet düzeyi için sipariş noktası kaç olmalı? Sonuçları 01 sekmesinde aynı değerleri girerek denetle.",
-    steps: [
-      "Maliyet fonksiyonu TC(Q) = (7200 adet/yıl)(100 ₺)/Q + (9 ₺/adet·yıl)·Q/2. Türevi sıfırla: −720 000/Q² + 4.5 = 0, Q*² = 160 000 adet², Q* = 400 adet. İkinci türev pozitif olduğundan bu en küçük değerdir.",
-      "En küçük maliyet: sipariş kalemi 720 000/400 = 1800 ₺/yıl, elde tutma kalemi 9 × 400/2 = 1800 ₺/yıl; toplam 3600 ₺/yıl. Denetim: √(2 × 7200 × 100 × 9) = √12 960 000 = 3600 ₺/yıl. Yılda 7200/400 = 18 sipariş, çevrim 365/18 ≈ 20.3 gün.",
-      "Q = 500 adet için: 720 000/500 + 9 × 500/2 = 1440 + 2250 = 3690 ₺/yıl. Oranla denetle: Q/Q* = 1.25, ½(1.25 + 0.8) = 1.025. Yüzde 25 büyük parti maliyeti yalnız yüzde 2.5, yani yılda 90 ₺ artırır.",
-      "Günlük talep d = 7200/365 ≈ 19.73 adet/gün; tedarik süresindeki ortalama talep d·L ≈ 98.63 adet. Poisson talepte varyans ortalamaya eşittir: standart sapma √98.63 ≈ 9.93 adet. %95 için z = 1.645; emniyet payı 1.645 × 9.93 ≈ 16.34 adet.",
-      "Sipariş noktası R = ⌈98.63 + 16.34⌉ = ⌈114.97⌉ = 115 adet; emniyet stoku 115 − 98.63 ≈ 16.4 adet, yıllık tutma bedeli yaklaşık 16.4 × 9 ≈ 147 ₺. Sayfa aynı ayarda R = 115 adet, kesin Poisson olasılığı %4.75 ve (Q = 500, Tohum = 1 için) ölçülen %4.78 ± 0.39 gösterir.",
-    ],
-    result: "400 adetlik siparişte yıllık sipariş ve çevrim stoku maliyetlerinin toplamı 3.600 TL’dir. 500’er adet almak bu maliyeti yılda 90 TL, yani %2,5 artırır. 115 adetlik sipariş noktası ayrı bir soruya yanıt verir. O değer, teslimat beklenirken elde kaç adet kaldığında yeni sipariş açılacağını belirtir.",
-  },
-  misconceptions: [
-    { myth: "Boş duran makine israftır; iyi fabrika her tezgâhı yüzde 100'e yakın çalıştırır.", truth: "Değişkenlik varken doluluk 1'e yaklaştıkça kuyruk 1/(1 − ρ) ile büyür. Sayfadaki hatta darboğazı %80'den %98 doluluğa çıkarmak, 23 dakikalık işin çevrim süresini 69.6 dakikadan 357.0 dakikaya taşır. Biraz boş kapasite, kısa ve öngörülebilir teslim süresinin fiyatıdır." },
-    { myth: "Kontrol sınırları, müşterinin istediği tolerans (şartname) sınırlarıdır.", truth: "Kontrol sınırları sürecin kendi verisinden hesaplanır ve ‘süreç değişti mi?’ sorusunu yanıtlar; şartname sınırlarını müşteri koyar ve ‘parça kullanılabilir mi?’ diye sorar. Sayfada ortalama grafiğinin sınırları 19.9869 – 20.0130 mm, şartname 19.960 – 20.040 mm'dir. Süreç sınır aşmadan hurda üretebilir, hurda üretmeden de sinyal verebilir." },
-    { myth: "%95 hizmet düzeyi, müşterilerin yüzde 5'inin eli boş dönmesi demektir.", truth: "Sayfadaki hedef çevrim hizmet düzeyidir: sipariş çevrimlerinin yüzde kaçında hiç açık verilmediği. Aynı ayarda raftan karşılanan talep oranı %99.963'tür, çünkü açık verilen çevrimde eksik kalan yalnız birkaç adettir. İki ölçüyü karıştırmak gereğinden çok ya da az stok tutmaya götürür." },
-    { myth: "Grafikte sınır dışı nokta yoksa süreç değişmemiştir; varsa mutlaka bir arıza vardır.", truth: "İkisi de olasılık meselesidir. Değişmeyen süreç ortalama 370 alt grupta bir yanlış alarm verir. Öte yandan yarım sigmalık bir kaymada (n = 5) ARL 33.40'tır: süreç bozulmuştur ama grafik ortalama otuz küsur alt grup boyunca susar." },
-  ],
-  glossary: [
-    { term: "Ekonomik sipariş miktarı (EOQ)", definition: "Yıllık sipariş ve elde tutma maliyetlerinin toplamını en küçük yapan parti büyüklüğü, Q* = √(2DS/H)." },
-    { term: "Emniyet stoku", definition: "Tedarik süresindeki talebin ortalamayı aşmasına karşı sipariş noktasına eklenen pay; sayfada R − d·L." },
-    { term: "Alt grup", definition: "Kısa aralıkta, aynı koşullarda art arda alınan n ölçümlük örnek; grafiğe ortalaması ve açıklığı işlenir." },
-    { term: "Kontrol sınırı", definition: "Sürecin kendi değişkenliğinden hesaplanan, merkez çizgisinin 3 standart sapma uzağındaki alarm eşiği." },
-    { term: "Ortalama koşu uzunluğu (ARL)", definition: "Grafiğin sinyal vermesine kadar çizilen alt grup sayısının beklenen değeri." },
-    { term: "Süreç yeterliliği (C<sub>p</sub>, C<sub>pk</sub>)", definition: "Şartname aralığının sürecin 6σ yayılımına oranı (C<sub>p</sub>) ve ortalamanın yakın şartname sınırına uzaklığının 3σ'ya oranı (C<sub>pk</sub>)." },
-    { term: "Darboğaz", definition: "Hatta kapasitesi en küçük, dolayısıyla doluluğu en yüksek olan istasyon; uzun dönem çıktı hızının üst sınırını o koyar." },
-    { term: "CONWIP", definition: "Hattaki toplam iş sayısını sabit tutan çekme kuralı: bir iş çıkmadan yenisi içeri alınmaz." },
-  ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "Endüstri mühendisliği programlarında bu üç sekme üç ayrı derse açılır. <strong>Üretim Planlama ve Stok Kontrol</strong> dersi EOQ'nun varsayımlarını tek tek gevşetir: miktar indirimi, sonlu üretim hızı, dönemden döneme değişen talep için Wagner–Whitin algoritması, rastgele talep için gazeteci çocuk problemi ve (R, Q) politikaları. Sayfa parti büyüklüğünü emniyet stokundan bağımsız seçer; derste ikisinin birlikte eniyilenmesini görürsün. <strong>İstatistiksel Kalite Kontrol</strong> dersinde Shewhart grafiğinin küçük kaymalardaki yavaşlığına karşı geçmişi biriktiren CUSUM ve EWMA grafikleri gelir; ölçümler birbirine bağımlıysa (otokorelasyon) buradaki ARL hesabı geçerliliğini yitirir ve zaman serisi modelleri gerekir. Normal dağılım varsayımı da sınanmalıdır: çarpık bir dağılımda 3σ dışına düşme olasılığı 0.0027 değildir.",
-      "<strong>Stokastik Süreçler</strong> ve <strong>Kuyruk Kuramı</strong> derslerinde M/M/1 bir doğum–ölüm Markov zinciri olarak kurulur; λpₙ = μpₙ₊₁ denklemi oradaki ayrıntılı denge koşuludur. Jackson'ın teoremi üstel hatlarda istasyonların neden bağımsız kuyruklar gibi davrandığını, ortalama değer çözümlemesi kapalı ağların (CONWIP) nasıl hesaplandığını gösterir. Genel dağılımlar için kesin sonuç çoğu zaman yoktur; Kingman yaklaşımı gibi formüller ve <strong>Benzetim</strong> dersinin araçları (ısınma dönemi, güven aralığı, tohum yönetimi) devreye girer. Sayfanın ‘yaklaşık’ etiketli kartları bu sınırı dürüstçe gösterir: düşük değişkenlikli (Erlang-4) açık hatta, kapasiteye yaklaştıkça yaklaşık değer ölçümün belirgin biçimde altında kalır. Sabit sürelerde ise şaşırtıcı bir kesin sonuç vardır (Friedman, 1965): seri hat işleri, darboğaz tek başına çalışıyormuş gibi bekletir; sayfa bu durumda toplamı ‘kesin’ diye verir. Hepsinin altında <strong>Olasılık ve İstatistik</strong> ile <strong>Kalkülüs</strong> yatar: Poisson süreci, merkezi limit teoremi, türevle eniyileme.",
-    ],
-    topics: ["Wagner–Whitin ve dinamik parti büyüklüğü", "Gazeteci çocuk problemi ve (R, Q) politikaları", "CUSUM ve EWMA grafikleri", "Doğum–ölüm süreçleri ve Markov zincirleri", "Jackson ağları ve ortalama değer çözümlemesi", "Pollaczek–Khinchine ve Kingman formülleri", "Ayrık olaylı benzetim"],
-  },
-  quiz: [
-    {
-      question: "Bir üründe sipariş başına sabit maliyet S dört katına çıkıyor; D ve H aynı kalıyor. Ekonomik sipariş miktarı ve en küçük yıllık maliyet nasıl değişir?",
-      options: ["İkisi de dört katına çıkar", "Q* iki katına çıkar, en küçük maliyet aynı kalır", "İkisi de iki katına çıkar", "Q* yarıya iner, en küçük maliyet iki katına çıkar"],
-      answer: 2,
-      explanation: "Q* = √(2DS/H) ve TC* = √(2DSH) ifadelerinin ikisinde de S karekökün içindedir; dört kat S, iki kat Q* ve iki kat maliyet verir. Sipariş pahalılaşınca daha seyrek ve daha büyük parti ısmarlarsın, ama fatura yine de büyür. Sayfada S'yi 200'den 800 ₺'ye çıkarırsan Q* 1200.0 adet, en küçük maliyet 4800 ₺/yıl olur.",
-    },
-    {
-      question: "Kontrol sınırları kurulduktan sonra sürecin ortalaması aynı kalıyor ama standart sapması 1.5 katına çıkıyor. Ortalama grafiğinde bir alt grubun sınır dışına düşme olasılığı ve ARL yaklaşık kaçtır? (Φ(−2) ≈ 0.0228)",
-      options: ["%0.27 ve 370", "%4.55 ve 22", "%2.28 ve 44", "%13.4 ve 7.5"],
-      answer: 1,
-      explanation: "Sınırlar eski standart sapmanın 3 katı uzakta duruyor; yeni standart sapma 1.5 kat büyük olduğundan aynı sınır artık 3/1.5 = 2 standart sapma uzaktadır. p = 2Φ(−2) ≈ 0.0455, ARL = 1/p ≈ 22. Sayfada k = 1.5 düğmesi ARL kuram 21.98 gösterir. Bu durumda açıklık grafiği çoğu zaman ortalama grafiğinden önce sinyal verir.",
-    },
-    {
-      question: "Ortalama işlem süresi 6 dakika olan tek makineye (M/M/1) saatte 8 yerine 9 iş gelmeye başlıyor. Ortalama çevrim süresi ne olur?",
-      options: ["30 dakikadan 33.75 dakikaya çıkar", "30 dakikadan 60 dakikaya çıkar", "6 dakikada kalır, çünkü makine hâlâ yetişiyor", "30 dakikadan 45 dakikaya çıkar"],
-      answer: 1,
-      explanation: "Kapasite 10 iş/saat. CT = t/(1 − ρ): ρ = 0.8 için 6/0.2 = 30 dk, ρ = 0.9 için 6/0.1 = 60 dk. Geliş yalnız yüzde 12.5 arttı, süre iki katına çıktı; çünkü belirleyici olan ρ değil, 1 − ρ'dur ve o yarıya indi. Little yasasıyla denetle: 9 iş/saat × 1 saat = 9 iş = 0.9/0.1.",
-    },
-  ],
-  next: [
-    { href: "yoneylem-arastirmasi.html", title: "Yöneylem Araştırması", why: "Buradaki tek değişkenli eniyilemeyi kısıtlı problemlere, doğrusal programlamaya ve karar modellerine genişlet." },
-    { href: "normal-dagilim.html", title: "Normal Dağılım ve Merkezi Limit Teoremi", why: "Alt grup ortalamasının neden σ/√n ile daraldığını ve 3σ dışındaki 0.0027'lik alanın nereden geldiğini gör." },
-    { href: "turev.html", title: "Türev", why: "Maliyet eğrisinin dibini bulan ‘türevi sıfırla’ adımının ve dipteki ikinci mertebe düzlüğün temelini kur." },
-    { href: "bayes-olasilik.html", title: "Bayes ve Koşullu Olasılık Laboratuvarı", why: "Bir sinyal geldiğinde ‘gerçek kayma mı, yanlış alarm mı?’ sorusunu koşullu olasılıkla tart." },
-  ],
-  sources: [
-    { title: "Wikipedia · Economic order quantity", url: "https://en.wikipedia.org/wiki/Economic_order_quantity", note: "Harris'in 1913 modeli, toplam maliyet fonksiyonu ve Q* türetimi; Wilson'ın 1934 makalesine gönderme." },
-    { title: "NIST/SEMATECH e-Handbook of Statistical Methods · 6.3.2 What are Variables Control Charts?", url: "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm", note: "3σ sınırları ve Western Electric (WECO) kuralları; yalnız 3σ kuralıyla ortalama 371 noktada bir, kurallar eklenince yaklaşık 91.75 noktada bir yanlış alarm." },
-    { title: "NIST/SEMATECH e-Handbook · 6.3.2.1 Shewhart X-bar and R and S Control Charts", url: "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm", note: "A₂, D₃, D₄ sabitlerinin tablosu (n = 2–10) ve A₂ = 3/(d₂√n) bağıntısı; sayfadaki tablo bununla aynıdır." },
-    { title: "Wikipedia · Little's law", url: "https://en.wikipedia.org/wiki/Little%27s_law", note: "Bağıntının tarihi (Morse 1958, Little 1961 ve sonraki kısa kanıtlar) ve dağılımdan bağımsızlığı." },
+      "heading": "Rafın yarısı neden ortalamadır?",
+      "body": "Bir partiyi sabit hızla tüketiyorsan raf doluyken geçen ilk bir saat ile boşalmadan önceki son bir saati eşleştir. İki saat boyunca ortalama doluluk yarım raftır. Aynı eşleştirmeyi kalan süreler için de yapabilirsin.",
+      "more": "Rulman deposunda koli büyüklüğü ve teslim süresi",
+      "further": [
+        "Çevrim stokunun ortalaması ile yeniden sipariş verme noktası farklı kararları yanıtlar. Teslimat zaman alıyorsa kamyonu stok bitmeden çağırırsın. İstenen hizmet düzeyi için ek stok gerekebilir. Aşağıdaki hesapta tedarik süresindeki talebin yüzdelik değeri normal yaklaşımla tahmin ediliyor.",
+        "<strong>Bir rulman deposu: parti, bedel ve sipariş noktası</strong>",
+        "Bir depo yılda D = 7200 adet rulman satıyor. Her sipariş miktardan bağımsız S = 100 ₺, bir rulmanı bir yıl tutmak H = 9,0 ₺/adet·yıl tutuyor, tedarik süresi L = 5 gün. (a) Ekonomik sipariş miktarını ve en küçük yıllık maliyeti bul. (b) Tedarikçi 500'lük kolilerle çalışıyorsa Q = 500 seçmenin bedeli nedir? (c) Talep Poisson dağılımlıysa %95 çevrim hizmet düzeyi için sipariş noktası kaç olmalı? Sonuçları sipariş modelinde aynı değerleri girerek denetle.",
+        "Maliyet fonksiyonu TC(Q) = (7200 adet/yıl)(100 ₺)/Q + (9 ₺/adet·yıl)·Q/2. Türevi sıfırla: −720 000/Q² + 4,5 = 0, Q*² = 160 000 adet², Q* = 400 adet. İkinci türev pozitif olduğundan bu en küçük değerdir.",
+        "En küçük maliyet: sipariş kalemi 720 000/400 = 1800 ₺/yıl, elde tutma kalemi 9 × 400/2 = 1800 ₺/yıl, toplam 3600 ₺/yıl. Denetim: √(2 × 7200 × 100 × 9) = √12 960 000 = 3600 ₺/yıl. Yılda 7200/400 = 18 sipariş, çevrim 365/18 ≈ 20,3 gün.",
+        "Q = 500 adet için: 720 000/500 + 9 × 500/2 = 1440 + 2250 = 3690 ₺/yıl. Oranla denetle: Q/Q* = 1,25, ½(1,25 + 0,8) = 1,025. Yüzde 25 büyük parti maliyeti yalnız yüzde 2,5, yani yılda 90 ₺ artırır.",
+        "Günlük talep d = 7200/365 ≈ 19,73 adet/gün, tedarik süresindeki ortalama talep d·L ≈ 98,63 adet. Poisson talepte varyans ortalamaya eşittir: standart sapma √98,63 ≈ 9,93 adet. %95 için z = 1,645, emniyet payı 1,645 × 9,93 ≈ 16,34 adet.",
+        "Sipariş noktası R = ⌈98,63 + 16,34⌉ = ⌈114,97⌉ = 115 adet, emniyet stoku 115 − 98,63 ≈ 16,4 adet, yıllık tutma bedeli yaklaşık 16,4 × 9 ≈ 147 ₺. Sayfa aynı ayarda R = 115 adet, kesin Poisson olasılığı %4,75 ve (Q = 500, Tohum = 1 için) ölçülen %4,78 ± 0,39 gösterir.",
+        "400 adetlik siparişte yıllık sipariş ve çevrim stoku maliyetlerinin toplamı 3,600 TL’dir. 500’er adet almak bu maliyeti yılda 90 TL, yani %2,5 artırır. 115 adetlik sipariş noktası ayrı bir soruya yanıt verir. O değer, teslimat beklenirken elde kaç adet kaldığında yeni sipariş açılacağını belirtir."
       ],
-  revision: "Aralık 2026",
+      "formula": "TC(Q)/TC(Q*) = ½(Q/Q* + Q*/Q)<br>Q = (1 + ε)Q* için ≈ 1 + ε²/2",
+      "formulaNote": "Oran yalnız Q/Q*'a bağlıdır, hangi ürün, hangi fiyat olduğu fark etmez. Dikkat: bu, sipariş ve elde tutma kalemlerinin toplamındaki artıştır, malın bedeli de eklenirse toplam harcamadaki yüzde çok daha küçük kalır.",
+      "advancedFormula": true
+    },
+    {
+      "heading": "Üretim ayarı değişti mi?",
+      "body": "Malzeme geldiğinde üretim başlar. Bir grup parçanın çapını ölçüp ortalamasını izlediğinde küçük bir kaymayı tek ölçüme göre daha kolay fark edebilirsin. Uyarı alana kadar kaç grup gördüğün, seçtiğin kurala ve kaymanın büyüklüğüne bağlıdır.",
+      "more": "Ortalama koşu uzunluğunu oku",
+      "further": "Birbirinden bağımsız alt gruplarda her seferinde aynı p olasılığıyla sinyal alıyorsan ilk sinyale kadar geçen grup sayısı geometrik dağılım gösterir. Ortalaması 1/p olur. Dizi kuralları ardışık grupları birlikte değerlendirdiği için bu kısa hesap her kurala uygulanamaz.",
+      "formula": "Sınırlar: μ₀ ± 3σ₀/√n<br>p = Φ(−3 + δ√n) + Φ(−3 − δ√n)<br>ARL = 1/p",
+      "formulaNote": "Φ standart normal birikimli dağılımdır. Formül yalnız ‘bir nokta sınırın dışında’ kuralı ve normal dağılımlı, bağımsız ölçümler için geçerlidir.",
+      "advancedFormula": true
+    },
+    {
+      "heading": "En yavaş istasyon hangisi?",
+      "body": "Bir parçayı kesmek 4, monte etmek 6, paketlemek 5 dakika sürsün. Her iş için ayrı bir makine var. Hat dolduğunda her 6 dakikada bir ürün çıkarabilir. Kesimi 2 dakikaya indirmek montajın kapasitesini artırmaz.",
+      "more": "Kapasiteye yaklaşırken bekleme",
+      "further": "Geliş ve işlem süreleri rastgeleyse kısa süreli yığılmalar oluşur. Tek istasyonda gerçekleşen ortalama yük 1’e yaklaşırken yığılmaları temizleyecek boş zaman azalır. İşlem süresinin ortalaması aynı kaldığında bile oynaklığı değiştirmek beklemeyi değiştirir.",
+      "formula": "M/M/1: L = ρ/(1 − ρ), CT = t/(1 − ρ)<br>M/G/1: L = ρ + ρ²(1 + c²)/(2(1 − ρ))",
+      "formulaNote": "L sistemdeki ortalama iş (bekleyen + işlenen), CT ortalama çevrim süresi. ρ &lt, 1 olmalı, ρ ≥ 1 ise kararlı durum yoktur ve kuyruk sınırsız büyür.",
+      "advancedFormula": true
+    },
+    {
+      "heading": "İçeride kaç iş var?",
+      "body": "Dengeli çalışan bir atölyeden saatte 8 iş çıkıyor ve bir iş ortalama yarım saat içeride kalıyorsa içeride ortalama 4 iş vardır. Bitmiş ürün sayısını artırmadan daha fazla işi aynı anda başlatırsan kuyruk uzayabilir.",
+      "more": "Little yasasını kullanırken",
+      "further": "Giriş ve çıkışı aynı sistem sınırında say. Atölyede kalış süresine işlemle birlikte beklemeyi katıyorsan içerideki iş sayısına makinede işlem görenler de girer. Kararlı bir akışta aynı dönem ve tutarlı birimlerle çalış.",
+      "formula": "L = λ·W<br>WIP = TH × CT",
+      "formulaNote": "Birimler tutmalı: TH iş/saat ise CT saat olmalı. Sayfada 8,04 iş/saat × 1,165 saat = 9,37 iş.",
+      "advancedFormula": true
+    }
+  ],
+  "lab": {
+    "intro": "<a href='#darbogaz-atolyesi'>İki dakikayı hangi istasyondan kazanırsın?</a> Tahminini kaydet ve iki planı karşılaştır. Aşağıdaki deneylerde her modelin başlangıç ayarlarına dön. Aynı rastgele sayı tohumu, sonuçlarını yeniden incelemeni sağlar.",
+    "experiments": [
+      {
+        "title": "En iyi partinin iki yanı",
+        "id": "deney-canagin-dibi-ve-rafin-sigortasi",
+        "predict": "İdeal parti miktarının yarısını ve iki katını seçersen hangi hata daha pahalı olur?",
+        "do": "Sipariş miktarı bölümünü sıfırla. Önce hesaplanan miktarın yarısını, sonra iki katını seç. Gider kalemlerini ayrı oku.",
+        "observe": "600 adette yıllık gider 2.400 lira. Hem 300 hem 1.200 adette 3.000 liraya yükseliyor.",
+        "explain": "Başlangıçta iki kalem de 1.200 lira. Birini ikiye katlayınca öteki yarıya iner. İki planda kalemler yer değiştirir."
+      },
+      {
+        "title": "Sinyal kaç grupta gelir?",
+        "id": "deney-bir-sigmalik-kayma-kac-alt-grupta-yakalanir",
+        "predict": "Ortalama bir standart sapma kayarsa ilk uyarıya kadar ortalama kaç grup beklersin?",
+        "do": "Kontrol grafiklerini sıfırla. Tek nokta kuralında kayma yokken ve kayma 1 iken kuramsal ortalama koşu uzunluğunu oku.",
+        "observe": "Başlangıçtaki yaklaşık 370 grup, kayma sonrası yaklaşık 4,5 gruba düşüyor. Çizimdeki ilk sinyal farklı bir sırada olabilir.",
+        "explain": "Ortalama çok sayıda koşudan gelir. Tek bir grafiğin beşinci grubunda uyarı çıkması gerekmez."
+      },
+      {
+        "title": "Aynı hızda farklı bekleme",
+        "id": "deney-ayni-ortalama-ayni-doluluk-baska-kuyruk",
+        "predict": "Bir makinenin ortalama işlem süresi 6 dakika kalırsa kuyruğu da aynı mı kalır?",
+        "do": "Akış bölümünde tek istasyonu seç. Saatte 8 gelişte önce üstel, sonra sabit hizmet süresini dene.",
+        "observe": "Kuramsal ortalama iş sayısı üstel sürede 4, sabit sürede 2,4. Doluluk iki durumda da %80.",
+        "explain": "Bazı işlerin beklenenden uzun sürmesi sonradan gelenleri de bekletir. Süreleri sabitleyince bu dalgalanma azalır."
+      },
+      {
+        "title": "Hattın sınırı",
+        "id": "deney-kapasiteye-yaklasmak-ve-isi-iceri-saymak",
+        "predict": "Saatte 10 iş yapabilen en yavaş istasyona gelişleri 8’den 9,5’e çıkarırsan ne olur?",
+        "do": "Akış bölümünü sıfırla. Darboğazı bul, sonra geliş hızını saatte 9,5 işe çıkar. İstasyonların önündeki birikimi karşılaştır.",
+        "observe": "Üçüncü istasyonun kuramsal doluluğu %80’den %95’e çıkar. Kuyruk uzunluğu geliş hızından çok daha hızlı artar.",
+        "explain": "Boş zaman payı %20’den %5’e düştü. Birikimin erimesi uzadığı için kısa bir benzetimin sonucu kuramsal ortalamadan uzak kalabilir."
+      }
+    ]
+  },
+  "wow": [
+    {
+      "title": "Aynı raftan iki hikâye",
+      "body": "On iki birim kullandığın anda iki planda da rafta dört birim var. Birinde kamyon bir kez, diğerinde iki kez geldi."
+    },
+    {
+      "title": "Bir dakikanın yeri",
+      "body": "Altı dakikalık montajı bir dakika kısaltmak, dört dakikalık kesimi iki dakika kısaltmaktan daha fazla bitmiş ürün sağlayabilir."
+    },
+    {
+      "title": "Yarım saati doğru say",
+      "body": "Yarım saatlik beklemeyi saatteki üretimle çarpmadan önce 0,5 saate çevir. Zaman birimini değiştirmek iş sayısını değiştirmemeli."
+    }
+  ],
+  "worked": {
+    "title": "İki sefer mi, dört sefer mi?",
+    "prompt": "Ayda 32 birim kullanan atölyede bir sefer 2 lira. Bir birimi bir ay tutmak 2 lira. 16’lık ve 8’lik partiler için aylık toplam gideri bul.",
+    "steps": [
+      "16 birimlik iki teslimat 4 lira tutar. Stok 16’dan sıfıra inerken ortalama 8 birimdir. Raf gideri 8 × 2 = 16 lira.",
+      "İlk planın toplamı 4 + 16 = 20 lira. Şimdi aynı talebi 8 birimlik dört partiyle karşıla.",
+      "Dört teslimat 8 lira tutar. Rafta ortalama 4 birim kaldığından elde tutma gideri de 8 liradır. Toplam 16 liraya iner."
+    ],
+    "result": "Küçük partiyle seferlere 4 lira fazla ödedin ama raftan 8 lira kazandın. Aylık gider 4 lira azaldı. Sefer başına ücret değişirse kararı yeniden hesapla."
+  },
+  "misconceptions": [
+    {
+      "myth": "Büyük sipariş her zaman ucuzdur.",
+      "truth": "Sefer sayısı azalırken raftaki ortalama miktar ve elde tutma gideri artabilir."
+    },
+    {
+      "myth": "Yüzde 95 hizmet düzeyi talebin yüzde 95’ini karşılamaktır.",
+      "truth": "Bu modelde çevrim hizmet düzeyi bir çevrim içinde stok tükenmemesi olasılığıdır. Karşılanan talep payı ayrı bir ölçüdür."
+    },
+    {
+      "myth": "Her istasyonu hızlandırmak aynı kazancı getirir.",
+      "truth": "Hattın çıkışını en yavaş istasyon sınırlıyorsa bir başka istasyon hızlandığında yalnızca bekleyen iş sayısı değişebilir."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Ekonomik sipariş miktarı (EOQ)",
+      "definition": "Yıllık sipariş ve elde tutma maliyetlerinin toplamını en küçük yapan parti büyüklüğü, Q* = √(2DS/H)."
+    },
+    {
+      "term": "Emniyet stoku",
+      "definition": "Tedarik süresindeki talebin ortalamayı aşmasına karşı sipariş noktasına eklenen pay; sayfada R − d·L."
+    },
+    {
+      "term": "Alt grup",
+      "definition": "Kısa aralıkta, aynı koşullarda art arda alınan n ölçümlük örnek; grafiğe ortalaması ve açıklığı işlenir."
+    },
+    {
+      "term": "Kontrol sınırı",
+      "definition": "Sürecin kendi değişkenliğinden hesaplanan, merkez çizgisinin 3 standart sapma uzağındaki alarm eşiği."
+    },
+    {
+      "term": "Ortalama koşu uzunluğu (ARL)",
+      "definition": "Grafiğin sinyal vermesine kadar çizilen alt grup sayısının beklenen değeri."
+    },
+    {
+      "term": "Süreç yeterliliği (C<sub>p</sub>, C<sub>pk</sub>)",
+      "definition": "Şartname aralığının sürecin 6σ yayılımına oranı (C<sub>p</sub>) ve ortalamanın yakın şartname sınırına uzaklığının 3σ'ya oranı (C<sub>pk</sub>)."
+    },
+    {
+      "term": "Darboğaz",
+      "definition": "Hatta kapasitesi en küçük, dolayısıyla doluluğu en yüksek olan istasyon; uzun dönem çıktı hızının üst sınırını o koyar."
+    },
+    {
+      "term": "CONWIP",
+      "definition": "Hattaki toplam iş sayısını sabit tutan çekme kuralı: bir iş çıkmadan yenisi içeri alınmaz."
+    }
+  ],
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Sipariş giderinin en küçük olduğu noktanın çevresi görece düzdür. Koli büyüklüğüne uymak için miktarı değiştirirken önce yıllık farkı hesaplayabilir, sonra taşıma ve yer kısıtlarını ekleyebilirsin.",
+      "Birden çok istasyonun ortak hat oluşturduğu modellerde işlerin bir istasyondan çıkış biçimi ötekine geliş biçimini etkiler. Benzetim yaparken tek tek ortalamaların yanında bu bağımlılıkları da izle."
+    ],
+    "topics": [
+      "Wagner–Whitin ve dinamik parti büyüklüğü",
+      "Gazeteci çocuk problemi ve (R, Q) politikaları",
+      "CUSUM ve EWMA grafikleri",
+      "Doğum–ölüm süreçleri ve Markov zincirleri",
+      "Jackson ağları ve ortalama değer çözümlemesi",
+      "Pollaczek–Khinchine ve Kingman formülleri",
+      "Ayrık olaylı benzetim"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "32 birimi sekizer getiriyorsun. Sefer 2 lira, bir birimi bir ay tutmak 2 lira. Aylık toplam nedir?",
+      "options": [
+        "8 lira",
+        "16 lira",
+        "24 lira"
+      ],
+      "answer": 1,
+      "explanation": "Dört sefer 8, ortalama dört birimin raf gideri de 8 lira. İkisini topla."
+    },
+    {
+      "question": "Ayrı makinelerde 4, 6 ve 5 dakikalık işlemler var. Montajı 6’dan 4’e indirince düzenli işleyen hattın saatlik kapasitesi kaç olur?",
+      "options": [
+        "10 parça",
+        "15 parça",
+        "12 parça"
+      ],
+      "answer": 2,
+      "explanation": "Yeni en uzun işlem beş dakikalık paketleme. Bir saatte 60/5 = 12 parça çıkar."
+    },
+    {
+      "question": "Kararlı bir hatta saatte sekiz iş çıkıyor ve içeride ortalama iki iş var. Ortalama kalış nedir?",
+      "options": [
+        "15 dakika",
+        "30 dakika",
+        "4 saat"
+      ],
+      "answer": 0,
+      "explanation": "İki işi saatte sekiz işe bölersen 0,25 saat, yani 15 dakika bulursun."
+    }
+  ],
+  "next": [
+    {
+      "href": "yoneylem-arastirmasi.html",
+      "title": "Yöneylem Araştırması",
+      "why": "Sefer ve depo sınırlamalarını birlikte içeren bir karar modeli kur."
+    },
+    {
+      "href": "normal-dagilim.html",
+      "title": "Normal Dağılım ve Merkezi Limit Teoremi",
+      "why": "İzleme sınırlarının altında yatan alan hesabını incele."
+    },
+    {
+      "href": "turev.html",
+      "title": "Türev",
+      "why": "Maliyet eğrisinin en düşük noktasında eğimin neden sıfır olduğunu göster."
+    },
+    {
+      "href": "bayes-olasilik.html",
+      "title": "Bayes ve Koşullu Olasılık Laboratuvarı",
+      "why": "Bir uyarı aldığında gerçekten bir değişim olma olasılığını değerlendir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MIT OpenCourseWare · Deterministic-demand Inventory Models",
+      "url": "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/b0b41cc09a83ffa4cf1335ac65f5f9ab_MIT15_772JF14_Lec13.pdf",
+      "note": "Sabit tüketimde sipariş büyüklüğü, çevrim stoku ve maliyet."
+    },
+    {
+      "title": "Wikipedia · Economic order quantity",
+      "url": "https://en.wikipedia.org/wiki/Economic_order_quantity",
+      "note": "Harris'in 1913 modeli, toplam maliyet fonksiyonu ve Q* türetimi; Wilson'ın 1934 makalesine gönderme."
+    },
+    {
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods · 6.3.2 What are Variables Control Charts?",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+      "note": "3σ sınırları ve Western Electric (WECO) kuralları; yalnız 3σ kuralıyla ortalama 371 noktada bir, kurallar eklenince yaklaşık 91.75 noktada bir yanlış alarm."
+    },
+    {
+      "title": "NIST/SEMATECH e-Handbook · 6.3.2.1 Shewhart X-bar and R and S Control Charts",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm",
+      "note": "A₂, D₃, D₄ sabitlerinin tablosu (n = 2–10) ve A₂ = 3/(d₂√n) bağıntısı; sayfadaki tablo bununla aynıdır."
+    },
+    {
+      "title": "Wikipedia · Little's law",
+      "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+      "note": "Bağıntının tarihi (Morse 1958, Little 1961 ve sonraki kısa kanıtlar) ve dağılımdan bağımsızlığı."
+    }
+  ],
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir kerede daha çok malzeme almak ne zaman pahalıya gelir?",
+    "intro": "Bir ayda 32 birim malzeme kullanıyorsun. Kamyon ayda iki kez gelirse her seferinde 16 birim bırakıyor. Dört kez gelirse 8 birim. İkinci planda yol masrafı artıyor. Peki depoda ne kadar yer açılıyor ve o yer ay boyunca ne kadar süre boş kalıyor?",
+    "lens": "İlk teslimattan sonra rafı izle. Çizgi her sıçradığında yeni bir parti geliyor. Satış 12 birime ulaştığında rafta kalanı ve o ana kadarki teslimat sayısını ayrı ayrı oku.",
+    "practice": "Sefer gideriyle raf giderini karşılaştır",
+    "takeaway": "Parti büyüklüğünü seçerken sefer sayısını ve ortalama stoku birlikte hesapla. Bir üretim kararının işe yarayıp yaramadığını da hattın tamamında sına. Tek bir istasyonu hızlandırmak her zaman daha çok bitmiş ürün vermez."
+  },
+  "moments": {
+    "16 birim": {
+      "at": 375,
+      "question": "12 birim satıldı. Geriye kaç birim kaldı ve kaç teslimat gördün?",
+      "description": "İlk parti 16 birimdi. Rafta 4 birim var. İlk teslimatın ardından henüz yeni bir kamyon gelmedi."
+    },
+    "8 birim": {
+      "at": 375,
+      "question": "12 birim satıldı. Rafın aynı seviyeye daha önce de geldiği bir an bulabilir misin?",
+      "description": "İkinci teslimattan sonra rafta yine 4 birim var. Birinci partinin yarısı da toplam satış 4 birime ulaştığında kalmıştı."
+    }
+  }
 };

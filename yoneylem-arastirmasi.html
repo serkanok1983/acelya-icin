@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Yöneylem Araştırması: Doğrusal Programlama, Simpleks ve Kritik Yol</title>
-  <meta name="description" content="İki boyayı üretmek için beş saatin var. Kâr hedefini yükseltirken hangi planın en son elendiğini bul. Saatlik kârları eşitlediğinde kaç farklı plan işe yarar?">
+  <meta name="description" content="İki boya için beş saati paylaştır. Bir saat daha çalışmanın değerini hesapla, getiriler eşitlendiğinde kaç farklı planın aynı sonucu verdiğini gör.">
   <style>
     .or-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .or-tabs button { flex: 1 1 0; padding: 13px 8px; font: inherit; font-size: 0.88rem; min-height: 44px; cursor: pointer; }
@@ -85,8 +86,88 @@
 <body class="app-page" data-page="yoneylem-arastirmasi">
 
 <div class="app-content">
-  <h1>Yöneylem Araştırması: Doğrusal Programlama, Simpleks ve Kritik Yol</h1>
-  <p class="hint">Boya örneklerinden birini seçip en iyi köşeyi bul. Sonra iki boya için de saatlik kârı eşitle. Aynı kârı veren iki farklı plan bulabilir misin? İkinci bölümde aynı hesabı simpleks tablosunda adım adım izle.</p>
+  <header class="lesson-intro">
+    <h1>Yöneylem Araştırması: Doğrusal Programlama, Simpleks ve Kritik Yol</h1>
+    <p>İki boya için beş saati paylaştır. Bir saat daha çalışmanın değerini hesapla, getiriler eşitlendiğinde kaç farklı planın aynı sonucu verdiğini gör.</p>
+  </header>
+  <section class="field-study" id="boya-saati" data-after-concepts aria-labelledby="boya-soru">
+    <h3 id="boya-soru">Bir saat daha açarsan hangi rengi üretirsin?</h3>
+    <p>Günde en çok dört saat mavi, üç saat yeşil boya hazırlayabilirsin. Mavinin saatlik getirisi 2, yeşilinki 3 birim. Toplam süreyi artır. Sonra getirileri eşitle. Hangi saatlerin değeri değişti?</p>
+    <svg viewBox="0 0 340 242" role="img" aria-labelledby="boya-soru" aria-describedby="boya-yorum">
+      <defs>
+        <linearGradient id="boya-cila" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#162433" stop-opacity=".25"/></linearGradient>
+      </defs>
+      <g id="boya-vardiya"></g>
+    </svg>
+    <div class="field-row">
+      <label for="boya-sure">Açık süre <strong id="boya-saat"></strong></label>
+      <input id="boya-sure" type="range" min="5" max="8" value="5">
+    </div>
+    <div class="field-row">
+      <label for="boya-mavi">Maviye ayrılan süre <strong id="boya-pay"></strong></label>
+      <input id="boya-mavi" type="range" min="0" max="4" value="2">
+    </div>
+    <div class="field-row">
+      <label for="boya-getiri">Saatlik getiri</label>
+      <select id="boya-getiri">
+        <option value="2,3">Mavi 2, yeşil 3</option>
+        <option value="3,2">Mavi 3, yeşil 2</option>
+        <option value="2,2">İki renk de 2</option>
+      </select>
+    </div>
+    <output id="boya-yorum" for="boya-sure boya-mavi boya-getiri" aria-live="polite"></output>
+    <p>Burada süreyi tam saatlerle seçiyorsun. Önce maviye ayırdığın saatler kullanılır, sonra kalan sürede en çok üç saat yeşil üretilir. Aşağıdaki modelde bir saati iki renk arasında bölebilirsin.</p>
+  </section>
+  <script>
+  (() => {
+    const get = id => document.getElementById(id);
+    const hours = get("boya-sure"), blue = get("boya-mavi"), reward = get("boya-getiri");
+    function paint() {
+      const total = +hours.value, selected = +blue.value, [a, b] = reward.value.split(",").map(Number);
+      const plans = time => Array.from({ length: 5 }, (_, x) => {
+        const y = Math.min(3, time - x);
+        return { x, y, gain: a*x + b*y };
+      });
+      const rows = plans(total), { x, y, gain } = rows[selected];
+      const best = Math.max(...rows.map(p => p.gain));
+      const count = rows.filter(p => p.gain === best).length;
+      const extra = best - Math.max(...plans(total - 1).map(p => p.gain));
+      get("boya-saat").textContent = total + " saat";
+      get("boya-pay").textContent = x + " saat";
+      hours.setAttribute("aria-valuetext", total + " saat");
+      blue.setAttribute("aria-valuetext", x + " saat");
+      const sky = "#8dc4fd", sea = "#70e6c4";
+      let marks = '<text x="170" y="22">Vardiya · ' + x + ' mavi, ' + y + ' yeşil, ' + (total-x-y) + ' boş</text>';
+      for (let i=0; i<total; i++) {
+        const color = i<x ? sky : i<x+y ? sea : "#536078";
+        marks += '<g transform="translate(' + (170+(i-(total-1)/2)*39) + ' 53)">' +
+          '<rect x="-17" y="-17" width="34" height="34" rx="6" fill="' + color + '"/>' +
+          '<rect x="-17" y="-17" width="34" height="34" rx="6" fill="url(#boya-cila)"/>' +
+          '<text y="5" fill="' + (i<x+y ? "#122237" : "#fff") + '">' + (i<x ? "M" : i<x+y ? "Y" : "–") + '</text></g>';
+      }
+      marks += '<text x="70" y="98">Mavi + yeşil</text><text x="229" y="98">Toplam getiri</text>';
+      rows.forEach(p => {
+        marks += '<g transform="translate(0 ' + (117 + p.x*26) + ')">' +
+          (p.x===x ? '<rect x="9" y="-12" width="322" height="24" rx="5" stroke="#ffd579" fill="#293d55"/>' : "") +
+          '<text x="69" y="5">' + p.x + ' + ' + p.y + ' saat</text>' +
+          '<rect x="123" y="-6" width="' + (a*p.x*9) + '" height="12" fill="' + sky + '"/>' +
+          '<rect x="' + (123+a*p.x*9) + '" y="-6" width="' + (b*p.y*9) + '" height="12" fill="' + sea + '"/>' +
+          '<text x="307" y="5" fill="' + (p.gain===best ? "#ffd579" : "#ffffff") + '">' + p.gain + '</text></g>';
+      });
+      get("boya-vardiya").innerHTML = marks;
+      get("boya-yorum").textContent = x + " × " + a + " + " + y + " × " + b + " = " + gain + " birim. " +
+        (gain < best ? "En iyi plandan " + (best-gain) + " birim geridesin. " :
+          count > 1 ? "Aynı en yüksek getiriyi veren " + count + " plan var. " : "En iyi planı buldun. ") +
+        (extra ? "En iyi planları karşılaştırırsan " + total + ". saatin katkısı " + extra + " birim." :
+          "Sekizinci saatin katkısı sıfır. İki renk için de günlük sınır yedi saatte dolabiliyor.");
+    }
+    hours.addEventListener("input", paint);
+    blue.addEventListener("input", paint);
+    reward.addEventListener("change", paint);
+    paint();
+  })();
+  </script>
+
 
   <div class="or-tabs" role="tablist" aria-label="Yöneylem araştırması deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-lp" role="tab" aria-controls="panel-lp" aria-selected="true" tabindex="0">01 · Doğrusal programlama</button>
@@ -310,7 +391,7 @@
     </div>
   </section>
 
-  <details class="or-sources">
+  <details class="or-sources" data-reading-sources>
     <summary>Model sınırları ve kaynaklar</summary>
     <p><strong>Doğrusal programlama.</strong> Değişkenler süreklidir: 2.5 parti kapı üretilebilir. Tamsayı zorunluluğu (dal-sınır, kesme düzlemleri) bu sayfada yoktur ve tamsayılı optimum, sürekli optimumun yuvarlanmasıyla bulunamaz. Amaç ve kısıtlar doğrusaldır; ölçek ekonomisi, sabit kurulum maliyeti gibi etkiler modelin dışındadır. Sağ taraflar hiç negatif olmadığı için (0, 0) her zaman uygundur; bu yüzden bu sayfada olursuz bir sorun kurulamaz ve simpleks iki evreye gerek duymadan başlar. Gölge fiyat yerel bir türevdir: yalnız optimum taban değişmediği sürece geçerlidir. Ölçüm, sağ tarafı h = 0.01 oynatıp sorunu köşe sayımıyla yeniden çözer.</p>
     <p><strong>Simpleks.</strong> Tablo, 3 kısıtlı ve 2 değişkenli bu aile için tam kesirlerle yürür. Bland kuralı döngüye girmeyi her doğrusal programda önler ama büyük sorunlarda yavaştır; gerçek çözücüler başka kurallar ve seyrek matris yöntemleri kullanır.</p>
@@ -1161,7 +1242,12 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "r" || e.key === "R") resetTab(active);
   else if (e.code === "Space" && active === "simplex") { e.preventDefault(); spMove(1); }
 });
-new ResizeObserver(render).observe(document.querySelector(".app-content"));
+let lastWidth = 0;
+  new ResizeObserver(([entry]) => {
+    if (lastWidth === entry.contentRect.width) return;
+    lastWidth = entry.contentRect.width;
+    requestAnimationFrame(render);
+  }).observe(document.querySelector(".app-content"));
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 render();
 })();

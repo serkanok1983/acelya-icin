@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**17 Aralık 2026 · 104/500 ders tamamlandı.** İlk sekiz dersin ardından sekiz turda 96 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada olasılık, istatistik ve üretim kararları var. Kalan 396 ders 33 tura ayrıldı.
+**17 Aralık 2026 · 116/500 ders tamamlandı.** İlk sekiz dersin ardından dokuz turda 108 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada sayılar, cebir, ispat ve geometri var. Kalan 384 ders 32 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -192,6 +192,29 @@ Bu turda öğrenci, “Aynı sonucu başka nasıl elde edebilirim?” sorusunu o
 390 × 844 piksel Chromium görünümünde `e3a9890` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığı 11,35 ekran aşağıdan 1,70 ekrana, çözümlü örnek başlığı 22,56 ekrandan 3,84 ekrana geldi. Bağışıklık dersinde örneğin sayfa başına uzaklığı 23.738 pikselden 3.267 piksele indi. Tamamlama düğmesi sınamanın ardından geldiği için ortalama uzaklığı 11,40 ekrandan 18,58 ekrana çıktı. Öğrencinin gerekçesini değerlendirmek için tablodaki soruları kullanabiliriz.
 
 48 deneyin kayıt kimliklerini koruduk. Her dersin iki animasyon koşuluna gözlem sorusu ve o anda görülen durumu açıklayan bir ara kare ekledik ya da mevcut kareyi yeniledik. Fosil kaydı dersinde nadir türün bekleme süresi hesabını ekranda yazan 20 bireye göre düzelttik. Yaş sürgüsünün başı üstteki genç küle, sonu alttaki yaşlı küle karşılık geliyor.
+
+## Olasılık, istatistik ve üretim kararları turu
+
+Altı yolcu da öğle molasından önce gişeden geçti. Peki sırada kaç dakika beklediler? Öğrenci son yolcunun çıkış saati aynı kalacak şekilde geliş saatlerini değiştiriyor. Diğer alıştırmalarda da “İki sonucu karşılaştırırken neyi sabit tuttun, neyi değiştirdin?” sorusunun peşinden gidiyoruz.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Veri ve örnekleme](https://serkanok1983.github.io/acelya-icin/veri-ve-ornekleme.html#eksik-yanitlar) | Önce uzun, sonra kısa yolculukları gizleyip bölge paylarına göre ortalamayı yeniden hesaplıyor. | İki bölgede yolcu sayılarını doğru tahmin etsen bile hangi eksik yanıtlar sonucu değiştirir? |
+| [Ayrık olasılık dağılımları](https://serkanok1983.github.io/acelya-icin/ayrik-olasilik-dagilimlari.html#on-alti-sira) | Dört atışın on altı olası sırasından bir olaya uyanları seçiyor, sonra yazı olasılığını değiştiriyor. | Altı kart yine aynı altı kartken tam iki yazı gelme olasılığı neden azaldı? |
+| [Kuyruk kuramı ve benzetim](https://serkanok1983.github.io/acelya-icin/kuyruk-kurami-ve-benzetim.html#alti-yolcu) | Altı yolcunun geliş düzenini ve gişedeki işlem süresini değiştiriyor. | Son çıkış 12. dakikada kalırken toplam bekleme nasıl 30 dakikaya çıkabildi? |
+| [Kalite kontrol](https://serkanok1983.github.io/acelya-icin/kalite-kontrol-ve-istatistiksel-surec-kontrolu.html#iki-sinir) | Aynı oyun pulunu üretim geçmişine ve iki farklı siparişe göre değerlendiriyor. | Siparişi değiştirince hangi karar değişti? Diğerini hangi kayıt belirledi? |
+| [Bayes ve koşullu olasılık](https://serkanok1983.github.io/acelya-icin/bayes-olasilik.html#dugme-denetimi) | Aynı düğmeleri önce uyarı alanlar, sonra kusurlular içinde sayıyor. | Kutudaki sekiz düğmeyi bir soruda 17’ye, ötekinde 10’a neden böldün? |
+| [Hipotez testi ve güven aralığı](https://serkanok1983.github.io/acelya-icin/hipotez-testi-ve-guven-araligi.html#aralik-hedefi) | Ortalama aynıyken kesim sayısını ve güven düzeyini değiştiriyor. | Daha çok kesimi inceleyince aralık daraldı. Güven düzeyini yükseltince neden genişledi? |
+| [Regresyon ve korelasyon](https://serkanok1983.github.io/acelya-icin/regresyon-ve-korelasyon.html#besinci-nokta) | Bir serginin beşinci gününü satış hesabına katıp çıkarıyor. | İlk dört gün satışlar artarken beş günün doğrusu nasıl yatay oldu? |
+| [Kombinatorik ve sayma](https://serkanok1983.github.io/acelya-icin/kombinatorik-ve-sayma.html#iki-karo) | İki karonun yerini değiştiriyor, aynı deseni iki kez kullanmaya izin veriyor. | On altı dizilişi ikiye bölmek neden bu kez doğru sayıyı vermedi? |
+| [Normal dağılım](https://serkanok1983.github.io/acelya-icin/normal-dagilim.html#olcum-penceresi) | Bir çubuğu daha çok kez ölçüyor, sonra cetvele sabit bir hata ekliyor. | Eğri daralırken ortalamanın hedef aralığa düşme olasılığı nasıl azalabilir? |
+| [Rastgele yürüyüş](https://serkanok1983.github.io/acelya-icin/rastgele-yuruyus.html#on-alti-yol) | On altı yolu adım adım izleyip dönüş koşulunu değiştiriyor. | Dördüncü adımda evde olan altı kişiden yalnız ikisinin ilk kez döndüğünü nereden anladın? |
+| [Yöneylem araştırması](https://serkanok1983.github.io/acelya-icin/yoneylem-arastirmasi.html#boya-saati) | İki boyaya ayrılan saatleri ve saatlik getirileri değiştirip en iyi planları karşılaştırıyor. | Yedinci saat kazandırırken sekizinci saat neden kazandırmadı? |
+| [Üretim planlama](https://serkanok1983.github.io/acelya-icin/uretim-planlama-ve-endustri-muhendisligi.html#parti-bedeli) | Bir aylık talebi farklı partilere bölüp raf ve taşıma giderlerini karşılaştırıyor. | Kamyonun gelişi 4 lirayken hangi iki parti büyüklüğü aynı maliyeti verdi? |
+
+390 × 844 piksel Chromium görünümünde `803870d` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına uzaklığı ortalama 6,4 ekrandan 1,7 ekrana, çözümlü örnek başlığının uzaklığı 15,9 ekrandan 3,7 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için ortalama uzaklığı 6,5 ekrandan 13,8 ekrana çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrencinin akıl yürütmesini değerlendirmek için tablodaki soruları kullanabiliriz.
+
+46 deneyin kayıt kimliklerini koruduk. Normal dağılım ve rastgele yürüyüşte aynı çizim alanını paylaşan deneylerden yalnızca açık olanın devam düğmesi görünüyor. Ayrık olasılık dersinde aynı ortalamaya sahip binom ve Poisson dağılımlarının varyanslarını ayrı ayrı hesapladık. Grafik artık seçilebilen değerlerin tamamını kapsıyor.
 
 ## Her ders için çalışma biçimi
 

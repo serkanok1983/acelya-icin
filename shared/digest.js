@@ -733,6 +733,7 @@
     tabs.before(guide);
     guide.append(tabs);
     const items = [...tabs.querySelectorAll('[role="tab"]')];
+    const panels = new Map();
     items.forEach((tab, i) => {
       const panel = document.getElementById(tab.getAttribute("aria-controls"));
       const next = items[i + 1];
@@ -750,8 +751,29 @@
         button.href = "#defter-laboratuvar";
         button.textContent = "Gözlemlerini yorumla →";
       }
-      panel.append(button);
+      if (!panels.has(panel)) panels.set(panel, new Map());
+      panels.get(panel).set(tab, button);
     });
+    // Aynı çizim alanını kullanan deneylerde yalnız etkin adımın devamını göster.
+    for (const [panel, actions] of panels) {
+      if (actions.size === 1) {
+        panel.append(actions.values().next().value);
+        continue;
+      }
+      let current;
+      const sync = () => {
+        const action = actions.get(tabs.querySelector('[role="tab"][aria-selected="true"]'));
+        if (!action || current === action) return;
+        if (current) current.replaceWith(action);
+        else panel.append(action);
+        current = action;
+      };
+      // Tıklama tamamlandığında sıradaki düğme hazır olsun. Klavye ve bağlantıyla
+      // yapılan seçimleri de aria-selected üzerinden izle.
+      tabs.addEventListener("click", sync);
+      new MutationObserver(sync).observe(tabs, { subtree: true, attributes: true, attributeFilter: ["aria-selected"] });
+      sync();
+    }
   }
 
   function organizeReading(d, section, native, opening) {
