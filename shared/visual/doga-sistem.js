@@ -202,10 +202,13 @@
       const X = i => 94 + 68*i;
       const elapsed = 9*t, n = Math.floor(elapsed), x = X(elapsed);
       const value = v => (v>0 ? "+" : "−") + Math.abs(v);
+      const recent = d.slice(5, n+1);
+      const count = recent.filter(v => v > 0).length;
       p.box(60,139,680,19,stone,null,8);
       for (const i of seq(10)) {
         const r = 20 + d[i];
         p.dot(X(i),139-r,r,i<=n ? sky : deep,dim,2);
+        p.arc(X(i),139-r,r-4,3.45,5.12,i<=n ? white : dim,2);
         p.dot(X(i),139-r,6,deep);
       }
       p.line(60,99,740,99,sun,2);
@@ -215,6 +218,10 @@
       p.line(x-9,65,x,78,sea,2);
       p.line(x+9,65,x,78,sea,2);
       const Y = v => 251 - 6*v;
+      if (recent.length) {
+        p.box(X(5)-26,Y(8),X(n)-X(5)+52,48,sea+"24");
+        p.box(X(5)-26,Y(0),X(n)-X(5)+52,48,red+"19");
+      }
       for (const v of [-8,0,8]) {
         if (v) p.dash(63,Y(v),737,Y(v),faint);
         else p.line(63,Y(v),737,Y(v),sun,2);
@@ -224,9 +231,11 @@
       for (const i of seq(n+1)) {
         const color = i<5 ? sky : sea;
         if (i>0) p.line(X(i-1),Y(d[i-1]),X(i),Y(d[i]),color,3);
-        p.dot(X(i),Y(d[i]),7,color,white);
+        p.dot(X(i),Y(d[i]),8,color,white);
+        if (i>=5) p.text(X(i), d[i]>0 ? 182 : 321, value(d[i]), 21, white);
       }
-      p.text(400,29,"Şartname  ·  hedef ±8 µm",20,faint);
+      p.text(55,29,"Şartname  ·  hedef ±8 µm",21,faint,"left");
+      p.text(740,29, recent.length ? "Hedef üstünde  " + count + " / " + recent.length : "Son beş parçayı izle",21,sea,"right");
       p.text(400,352,(n+1)+". parça   ·   Hedeften sapma  "+value(d[n])+" µm",23,white);
     },
     {
@@ -330,8 +339,15 @@
         prev = start + dur[i];
         return { a, start, end: prev };
       });
+      const active = records.find(r => r.start <= sim && sim < r.end);
+      // İşlem sürerken gişenin üzerinde kalan süreyi göster.
+      p.box(493,32,94,10,dim);
+      if (active) p.box(493,32,94*(active.end-sim)/(active.end-active.start),10,sea);
       p.box(491, 88, 97, 127, stone, faint, 6);
+      p.box(501,98,77,52,deep);
+      p.text(540,124,active ? fmt(active.end-sim)+" dk" : "Boş",19,sea);
       p.text(540, 68, "Gişe", 21);
+      p.text(675, 112, "Çıkış", 20, sky);
       p.line(77, 221, 715, 221, dim, 3);
       let queue = 0;
       records.forEach((r, i) => {
@@ -361,6 +377,13 @@
         xAt = (minute) => 85 + 42 * minute;
       p.text(80, 70, "Zaman  " + fmt(sim) + " dk", 24, white, "left");
       p.text(80, 108, "Sırada  " + queue, 22, faint, "left");
+      if (sim >= fifth.a) {
+        const until = Math.max(0, fifth.start-sim);
+        p.text(80,32,until > 0 ? "5. yolcunun önünde  "+fmt(until)+" dk iş" :
+          sim < fifth.end ? "5. yolcu gişede" : "5. yolcu ayrıldı",22,sun,"left");
+        p.line(xAt(fifth.a),246,xAt(fifth.a),281,sun,2);
+        if (sim >= fifth.start) p.line(xAt(fifth.start),246,xAt(fifth.start),281,sea,2);
+      }
       p.line(85, 273, 715, 273, dim, 9);
       for (let i = 0; i <= 15; i++) {
         p.line(xAt(i), 282, xAt(i), 289, faint);
@@ -368,6 +391,8 @@
       }
       if (wait) p.line(xAt(fifth.a), 273, xAt(fifth.a + wait), 273, sun, 12);
       if (service) p.line(xAt(fifth.start), 273, xAt(fifth.start + service), 273, sea, 12);
+      if (sim >= fifth.a) p.text(400,241,"Geliş  5,5" + (sim >= fifth.start ? "    ·    Başlangıç  "+fifth.start : "") +
+        (sim >= fifth.end ? "    ·    Çıkış  "+fifth.end : ""),20,white);
       p.dot(xAt(sim), 273, 8, white);
       p.text(400, 358, "5. yolcu   ·   " + (sim < fifth.a ? "Henüz gelmedi" : "Bekleme  " + fmt(wait) + " dk"), 25, sun);
     },
@@ -736,7 +761,10 @@
         const x = 66 + (i % 4) * 59, y = 234 - Math.floor(i / 4) * 48;
         p.box(x,y,48,41,deep,dim);
         const height = 41 * phase(stock,i,i+1);
-        if (height > 0) p.box(x,y + 41 - height,48,height,sun);
+        if (height > 0) {
+          p.box(x,y + 41 - height,48,height,sun);
+          if (height>8) p.line(x+24,y+43-height,x+24,y+38,"#c18742",5);
+        }
       }
       p.line(57,280,306,280,faint,3);
       const X = val => 379 + 10.8 * val, Y = count => 280 - 12 * count;
@@ -745,13 +773,23 @@
       for (const level of [0,8,16]) p.text(354,Y(level),level,18,faint);
       p.dash(X(0),Y(batch/2),X(32),Y(batch/2),sky);
       const path = [[X(0),Y(batch)]];
+      for (let v=0; v<used; v+=batch) {
+        const end = Math.min(v+batch,used);
+        p.path([[X(v),Y(0)],[X(v),Y(batch)],[X(end),Y(batch-end+v)],[X(end),Y(0)]],null,0,sun+"30");
+      }
       for (let v=batch; v<=used && v<32; v+=batch) path.push([X(v),Y(0)],[X(v),Y(batch)]);
       path.push([X(used),Y(stock)]);
       p.path(path,sea,4);
       p.dot(X(used),Y(stock),6,sun);
+      const shipments = Math.min(32/batch,1+Math.floor(used/batch));
+      for (const i of seq(shipments)) {
+        p.dot(X(i*batch),Y(batch),6,sky,white);
+        p.text(X(i*batch),302,i*batch,18,faint);
+      }
+      p.text(X(32),302,"32",18,faint);
       p.text(182,54,"Stok  " + fmt(stock),21,sun);
       p.text(563,54,"Toplam satış  " + fmt(used),21);
-      p.text(400, 337, "Parti " + batch + "     ·     Ortalama stok " + batch / 2, 22);
+      p.text(400, 354, "Parti  " + batch + "     ·     Teslimat  " + shipments + "     ·     Çevrim ortalaması  " + batch / 2, 22);
     },
     {
       label: "Sipariş partisi",
@@ -859,6 +897,19 @@
       for(let i=0;i<6;++i) p.line(X(i),Y(0),X(i),Y(4),dim,1);
       for(let i=0;i<5;++i) p.line(X(0),Y(i),X(5),Y(i),dim,1);
       p.path(corners.map(project),faint,2,water);
+      // Eş kâr doğrusu ilerlerken hedefi hâlâ karşılayan planlar aydınlık kalır.
+      const viable = [];
+      corners.forEach((point,i) => {
+        const j = (i+1)%corners.length;
+        if (z[i] >= target) viable.push(project(point));
+        if ((z[i]-target)*(z[j]-target) < 0) {
+          const f = (target-z[i])/(z[j]-z[i]);
+          viable.push(project(point.map((v,k) => mix(v,corners[j][k],f))));
+        }
+      });
+      p.path(viable,null,0,sea+"40");
+      for (let x=0; x<=4; x++) for (let y=0; y<=Math.min(3,5-x); y++)
+        p.dot(X(x),Y(y),4, value([x,y]) >= target ? white : faint+"66");
       p.line(X(4),Y(0),X(4),Y(1),sky,4);
       p.line(X(0),Y(3),X(2),Y(3),sea,4);
       p.line(X(2),Y(3),X(4),Y(1),white,3);

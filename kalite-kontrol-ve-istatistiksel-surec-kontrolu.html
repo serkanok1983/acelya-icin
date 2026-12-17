@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kalite Kontrol ve İstatistiksel Süreç Kontrolü</title>
-  <meta name="description" content="Bir parçanın ölçüsü şartnameye uyarken süreç değişmiş olabilir. Aynı yapay ölçümleri hem kontrol limitleriyle hem ürün şartnamesiyle inceleyin.">
+  <meta name="description" content="Bir oyun pulunun çapını ölç. Aynı ölçümün müşteri açısından uygunken üretim ekibi için neden uyarı verebildiğini iki ayrı sınırla incele.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/workshop-response.css">
@@ -17,8 +17,72 @@
   <main class="app-content lesson">
     <header class="lesson-intro">
       <h1>Kalite Kontrol ve İstatistiksel Süreç Kontrolü</h1>
-      <p>Bir parçanın ölçüsü şartnameye uyarken süreç değişmiş olabilir. Aynı yapay ölçümleri hem kontrol limitleriyle hem ürün şartnamesiyle inceleyin.</p>
+      <p>Bir oyun pulunun çapını ölç. Aynı ölçümün müşteri açısından uygunken üretim ekibi için neden uyarı verebildiğini iki ayrı sınırla incele.</p>
     </header>
+    <section id="iki-sinir" class="field-study" data-after-concepts aria-labelledby="sinir-soru">
+      <h3 id="sinir-soru">Aynı pulu iki kez değerlendir</h3>
+      <p>Bir oyun pulunun çapı hedefi 7 µm aşıyor. Önceki üretim kayıtlarından hesaplanan kontrol limitleri −6 ile +6 µm. Müşteri ise her iki yönde 8 µm sapmayı kabul ediyor. Pulu kutuya koyar mısın? Tezgâhı inceler misin?</p>
+      <svg viewBox="0 0 340 224" role="img" aria-labelledby="sinir-soru" aria-describedby="sinir-yorum">
+        <defs>
+          <radialGradient id="pul-parlak" cx=".32" cy=".27" r=".78">
+            <stop stop-color="#dbffff"/><stop offset=".55" stop-color="#67c5df"/><stop offset="1" stop-color="#22507b"/>
+          </radialGradient>
+        </defs>
+        <circle cx="52" cy="46" r="33" fill="none" stroke="#ffd777" stroke-width="2" stroke-dasharray="3 3"/>
+        <circle cx="52" cy="46" id="sinir-pul" r="33" fill="url(#pul-parlak)" opacity=".8"/>
+        <circle cx="52" cy="46" r="12" fill="#102032" stroke="#dbefff" stroke-width="2"/>
+        <text x="212" y="34">Çapın hedeften sapması</text>
+        <text x="212" y="67" font-size="26" id="sinir-olcu"></text>
+        <text x="20" y="104" text-anchor="start">Üretim geçmişi</text>
+        <text x="320" y="104" text-anchor="end" id="sinir-sinyal"></text>
+        <text x="20" y="167" text-anchor="start">Sipariş</text>
+        <text x="320" y="167" text-anchor="end" id="sinir-kabul"></text>
+        <g id="sinir-bant"></g>
+      </svg>
+      <div class="field-row">
+        <label for="sinir-sapma">Sapma (µm)</label>
+        <input type="range" min="-10" max="10" step="1" value="7" id="sinir-sapma">
+      </div>
+      <div class="field-row">
+        <label for="sinir-tolerans">İzin verilen sapma</label>
+        <select id="sinir-tolerans"><option value="8">±8 µm</option><option value="4">±4 µm</option></select>
+      </div>
+      <output id="sinir-yorum" for="sinir-sapma sinir-tolerans" aria-live="polite"></output>
+      <p>Siparişi ±4 µm’ye daralt. Kontrol sinyali vermeyen ama siparişe de uymayan bir pul bul. Şekilde boyut farkı büyütüldü. Bu örnekte yalnızca sınırı aşan tekil ölçümler sinyal veriyor.</p>
+    </section>
+    <script>
+    (() => {
+      const get = id => document.getElementById(id);
+      const change = get("sinir-sapma"), order = get("sinir-tolerans");
+      function render() {
+        const value = +change.value, tolerance = +order.value;
+        const signal = Math.abs(value) > 6, failed = Math.abs(value) > tolerance;
+        const label = (value > 0 ? "+" : "") + String(value).replace("-", "−") + " µm";
+        get("sinir-pul").setAttribute("r", 33 + .8 * value);
+        change.setAttribute("aria-valuetext", label);
+        get("sinir-olcu").textContent = label;
+        get("sinir-sinyal").textContent = signal ? "Sinyal var" : "Sinyal yok";
+        get("sinir-kabul").textContent = failed ? "Uygun değil" : "Uygun";
+        get("sinir-bant").innerHTML = [6, tolerance].map((limit, i) => {
+          const x = 15 * limit, ink = i ? "#ffd777" : "#bda4ff";
+          const marker = Math.abs(value) > limit ? "#ff9989" : "#6de1d4";
+          return '<g transform="translate(170 ' + (124+i*63) + ')">' +
+            '<path d="M-150 0H150" stroke="#365069" stroke-width="10" stroke-linecap="round"/>' +
+            '<rect x="-' + x + '" y="-5" width="' + 2*x + '" height="10" fill="' + ink + '"/>' +
+            '<path d="M0 -9V9" stroke="#fff" stroke-width="2"/>' +
+            '<path d="M0 -11L8 0L0 11L-8 0Z" transform="translate(' + value*15 + ')" fill="' + marker + '" stroke="#081626" stroke-width="2"/>' +
+            '<text x="-' + x + '" y="25">−' + limit + '</text><text y="25">0</text><text x="' + x + '" y="25">+' + limit + '</text></g>';
+        }).join("");
+        get("sinir-yorum").textContent = label + " · " + (failed ? "Bu siparişe ayırma." : "Çap ölçüsü siparişe uygun.") +
+          (signal ? " Ölçüm geçmişteki kontrol aralığının dışında. Ölçümü ve üretim koşullarını incele." :
+          " Bu nokta kontrol sinyali vermiyor. Sürecin kararlı olduğuna karar vermek için dizinin geri kalanına da bak.");
+      }
+      change.addEventListener("input", render);
+      order.addEventListener("change", render);
+      render();
+    })();
+    </script>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#kalite">Ölçüm dizisi ve iki farklı sınır</a>
       <a href="#sinama">Kendini sına</a>
@@ -26,7 +90,7 @@
 
     <section id="kalite" class="lesson-lab" aria-labelledby="kalite-title">
       <h2 id="kalite-title">Ölçüm dizisi ve iki farklı sınır</h2>
-      <p>İlk 12 ölçümden bireysel kontrol grafiğinin merkezini ve limitlerini öğrenin. Son 8 ölçüme bir ayar kayması ekleyin. Şartname, hedef 10 mm çevresinde simetriktir.</p>
+      <p>İlk 12 ölçüm merkez çizgisini ve kontrol limitlerini belirliyor. Son 8 ölçümü birlikte kaydır. Ardından yalnızca müşterinin 10 mm hedeften ne kadar sapmaya izin verdiğini değiştir.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -85,34 +149,35 @@
         <button type="button" class="app-btn-ghost" data-pul-siparisi="dar">Dar aralıklı siparişin ölçüm tablosunu aç</button>
       </div>
     </section>
-    <section class="lesson-explanation">
-      <h2>Modeli okumak</h2>
+    <details class="lesson-explanation reading-further"><summary>Kontrol limitlerinin hesabı</summary>
       <h3>Süreci ölç, sonra izle</h3>
       <p>Ardışık iki ölçümün mutlak farkı hareketli aralıktır. Bu farkların ortalaması MR<sub>ort</sub> için σ ≈ MR<sub>ort</sub>/1,128 kestirimi kullanılır. Bireysel grafiğin limitleri başlangıç ortalamasının üç σ altı ve üstüdür. İzleme döneminde limitleri sabit tutmak, yeni bir kaymanın merkez çizgisine karışmasını önler.</p>
       <h3>İki soru, iki limit</h3>
-      <p>Kontrol limitleri süreç verisinden gelir ve olağandışı davranışı araştırmaya çağırır. Şartname sınırları ürünün gereklerinden gelir ve ölçülen parçanın uygunluğunu değerlendirir. Sinyal alınca önce ölçüm sistemini ve süreç koşullarını araştırın.</p>
+      <p>Kontrol limitleri süreç verisinden gelir ve olağandışı davranışı araştırmaya çağırır. Şartname sınırları ürünün gereklerinden gelir ve ölçülen parçanın uygunluğunu değerlendirir. Sinyal alınca önce ölçüm sistemini ve süreç koşullarını araştır.</p>
       <h3>Yayılım ve merkezlenme</h3>
       <p>Cp şartname genişliğini 6σ ile kıyaslar. Cpk ortalamanın en yakın şartname sınırına uzaklığını 3σ ile kıyaslar. Ortalama tam ortadaysa eşittirler. Merkez kaydıkça Cpk düşer. Durağanlık ve dağılım koşulları anlaşılmadan bu oranı kusurlu parça yüzdesi gibi okumak yanıltır.</p>
-    </section>
+    </details>
 
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question">
         <summary>Şartnameyi daraltınca kontrol limitleri neden yerinde kalır?</summary>
         <p>Kontrol limitleri başlangıç dizisiyle hesaplanıyor. Şartname değişikliği bu diziyi değiştirmez.</p>
       </details>
       <details class="lesson-question">
-        <summary>Son 8 ölçümü başlangıç hesabına katsaydınız ne kaybolabilirdi?</summary>
+        <summary>Son 8 ölçümü başlangıç hesabına katsaydın ne kaybolabilirdi?</summary>
         <p>Kaymış ölçümler ortalamayı kaydırır, geçişteki fark da yayılım tahminine girer. Daha geniş veya kaymış limitler değişimi gizleyebilir.</p>
       </details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="hipotez-testi-ve-guven-araligi.html">Hipotez Testi ve Güven Aralığı</a></li>
         <li><a href="normal-dagilim.html">Normal Dağılım</a></li>
         <li><a href="kuyruk-kurami-ve-benzetim.html">Kuyruk Kuramı ve Benzetim</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm">NIST/SEMATECH · Bireysel kontrol grafikleri</a></li>

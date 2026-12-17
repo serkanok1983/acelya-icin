@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Rastgele Yürüyüş: √N Yasası, Difüzyon ve Geri Dönüş</title>
-  <meta name="description" content="İki adımda eve dönmek mümkün. Üçüncü adımda neden imkânsız? Yolları say ve yürüyüşçülerin oluşturduğu bulutun ne hızla genişlediğini ölç.">
+  <meta name="description" content="On altı kısa yolu izle. Son adımda evde olmakla eve ilk kez dönmeyi ayır. Binlerce adım attığında yürüdüğün yolla başlangıca uzaklığını karşılaştır.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -150,8 +151,75 @@
 <body class="app-page" data-page="rastgele-yuruyus">
 
 <div class="app-content">
-  <h1>Rastgele Yürüyüş: √N Yasası, Difüzyon ve Geri Dönüş</h1>
-  <p class="hint">Önce bir yürüyüşçünün başlangıca dönüp dönmediğine bak. Sonra aynı deneyi binlerce yürüyüşçüyle tekrarla. Gruptaki ortalama konumla grubun yayıldığı uzaklık neden farklı büyür?</p>
+  <div class="lesson-intro">
+<h1>Rastgele Yürüyüş: √N Yasası, Difüzyon ve Geri Dönüş</h1>
+<p class="hint">On altı kısa yolu izle. Son adımda evde olmakla eve ilk kez dönmeyi ayır. Binlerce adım attığında yürüdüğün yolla başlangıca uzaklığını karşılaştır.</p>
+</div>
+<section class="field-study" id="on-alti-yol" data-after-concepts aria-labelledby="yollar-soru">
+  <h3 id="yollar-soru">Hangi yolları dönüş sayarsın?</h3>
+  <p>Her kart dört adımlık bir yürüyüş. Kartı soldan sağa oku. Yükselen çizgi sağa, alçalan çizgi sola bir adım demek. Kesikli yatay çizgi evin. Ona her dönüşünde sarı bir halka belirir.</p>
+  <svg viewBox="0 0 340 294" role="img" aria-labelledby="yollar-soru" aria-describedby="yollar-yorum">
+    <g id="yollar-kart"></g>
+    <text x="170" y="279" id="yollar-toplam" fill="#ffe28b"></text>
+  </svg>
+  <div class="field-row">
+    <label for="yollar-an">Adım <strong id="yollar-no"></strong></label>
+    <input id="yollar-an" type="range" min="1" max="4" value="4">
+  </div>
+  <label for="yollar-kural">Hangi kartlar aydınlansın?</label>
+  <select id="yollar-kural">
+    <option value="son">Şu anda evde</option>
+    <option value="ilk">İlk kez şimdi döndü</option>
+    <option value="ugra">En az bir kez döndü</option>
+  </select>
+  <output id="yollar-yorum" for="yollar-an yollar-kural" aria-live="polite"></output>
+  <p>Dördüncü adımda üç seçeneği karşılaştır. Üçüncü adıma dön. Kimse evde olmadığı hâlde daha önce eve uğramış olanların sayısı neden sıfıra inmiyor?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById("yollar-"+id);
+  const paths = Array.from({length:16}, (_,i) => {
+    const positions = [0];
+    for (let j=3; j>=0; j--) positions.push(positions.at(-1) + ((i >> j) & 1 ? 1 : -1));
+    return positions;
+  });
+  const x = i => 9+14.5*i, y = k => 30-6*k;
+  function draw() {
+    const step = Number(get("an").value), rule = get("kural").value;
+    const match = path => {
+      const first = path.indexOf(0,1);
+      return rule==="son" ? path[step]===0 : rule==="ilk" ? first===step : first>0 && first<=step;
+    };
+    const count = paths.filter(match).length;
+    get("no").textContent = step + " / 4";
+    get("an").setAttribute("aria-valuetext",step+". adım");
+    get("kart").innerHTML = paths.map((path,i) => {
+      const hit = match(path);
+      const points = path.map((k,j) => x(j)+","+y(k));
+      const returns = path.slice(1,step+1).map((k,j) => k!==0 ? "" :
+        '<circle cx="'+x(j+1)+'" cy="30" r="3.4" fill="#142437" stroke="#ffda81" stroke-width="2"/>').join("");
+      return '<g transform="translate('+(8+82*(i%4))+' '+(6+63*Math.floor(i/4))+')">'+
+        '<rect width="77" height="60" rx="8" fill="'+(hit?"#174654":"#172a3d")+'" stroke="'+(hit?"#75e5cf":"#345064")+'"/>'+
+        '<path d="M5 30H72" stroke="#ffe28b" stroke-opacity=".7" stroke-dasharray="3 3"/>'+
+        '<polyline points="'+points.join(" ")+'" fill="none" stroke="#586778" stroke-dasharray="2 3"/>'+
+        '<polyline points="'+points.slice(0,step+1).join(" ")+'" fill="none" stroke="'+(hit?"#75e5cf":"#96a9c1")+'" stroke-width="'+(hit?3:2)+'" stroke-linejoin="round"/>'+
+        '<circle cx="'+x(step)+'" cy="'+y(path[step])+'" r="3" fill="#fff"/>'+returns+
+        (hit?'<path d="M6 9l3 3 5 -6" fill="none" stroke="#75e5cf" stroke-width="2"/>':"")+'</g>';
+    }).join("");
+    const percent = (100*count/16).toLocaleString("tr-TR");
+    get("toplam").textContent = count+" / 16 kart   ·   %"+percent;
+    const explanation = rule==="son" ? "Yalnız son konuma bak. Daha önce de dönmüş olabilirsin." :
+      rule==="ilk" ? "İlk sarı halka tam bu adımda olmalı. İkinci dönüşleri sayma." :
+      "En az bir sarı halka yeter. İki kez dönen bir yolu da bir kez say.";
+    get("yorum").textContent = step+". adımda "+count+" kart koşulu sağlıyor (%"+percent+"). "+explanation+
+      (step===4 ? "" : " Sönük kesikli izler ilerideki adımlar. Aynı "+step+" adımlık başlangıç "+2**(4-step)+" kartta görülür.");
+  }
+  get("an").addEventListener("input",draw);
+  get("kural").addEventListener("change",draw);
+  draw();
+})();
+</script>
+
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-duzlemde" data-tab="duzlemde" aria-selected="true" aria-controls="labPanel">Düzlemde</button>
@@ -2626,7 +2694,7 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "duzlemde", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   [stage, chartA, chartB].forEach((c) => ro.observe(c));
   resize();
   requestAnimationFrame(frame);

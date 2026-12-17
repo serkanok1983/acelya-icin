@@ -1,144 +1,257 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["veri-ve-ornekleme"] = {
-  "predict": "On ölçümün ortalaması gölün genel ortalamasından hangi yönde ve yaklaşık kaç derece sapar?",
+  "predict": "Seçtiğin güzergâhta on ölçümün ortalaması göl ortalamasının altında mı kalır, üstüne mi çıkar? Arada yaklaşık kaç derece olmasını beklersin?",
   "transfer": {
-    "prompt": "Bir okul kantininde öğle yemeği memnuniyetini ölçmek için her gün aynı saatte sıradaki ilk 100 öğrenciye soruyorsun. Bir ay sonunda bütün öğrencilerin görüşünü öğrenmiş olur musun?",
-    "answer": "Kantine hiç gelmeyenler ve geç gelenler yanıtlarda görünmeyebilir. Aynı öğrencilerden her gün yanıt almak da yeni kişilere ulaşmakla aynı bilgiyi sağlamaz. Okul listesinden rastgele seçim yapıp kantini kullanmayanlara da nedenini sorabilirsin."
+    "prompt": "Kütüphanede hafta içi 90, hafta sonu 10 ziyaretçinin kaldığı süreyi ölçtün. Günlükte bu iki grubun ortalaması sırasıyla 20 ve 60 dakika. Bir görevli her grubun süresini eşit ağırlıkla hesaba kattı. Ziyaret başına süreyi arıyorsan hangi değeri rapor edersin?",
+    "answer": "Hafta içi 1.800, hafta sonu 600 dakika kaydedildi. Yüz ziyaretin ortalaması 24 dakika. Grupları eşit ağırlıkla birleştirmek 40 dakika verirdi. Uzun süren ziyaretlere kayıtlardaki paylarından daha fazla ağırlık tanımış olurdum."
   },
-  slug: "veri-ve-ornekleme",
-  title: "Veri ve Örnekleme: Betimsel İstatistik",
-  field: "Matematik",
-  level: "Lise",
-  minutes: 30,
-  tagline: "Veri türlerini tanı, aynı evrenden farklı yöntemlerle örneklem çek ve dağılımı histogram, ortalama ve ortancayla özetle.",
-  hook: "Bir gölün sıcaklığını ölçmek için on hakkın var. Hepsini kıyıda mı kullanırsın, yoksa gölün içlerine doğru da ilerler misin? Bu seçimle kent merkezindeki tek bir durakta yolculuk sürelerini sormak arasında nasıl bir benzerlik var?",
-  bigIdea: "Bir <strong>örneklem</strong> seçerken ilk soru, kimi ya da nereyi dışarıda bıraktığındır. Sürekli aynı sıcak kıyıda ölçüm yaparsan daha çok ölçüm almak, uzaktaki serin suyun ortalamaya katkısını göstermez.",
-  story: [
-    "Kurgusal bir kent, ulaşım süresini ölçmek için önce merkezdeki duraklara anketör gönderiyor. Merkezde daha kısa yolculuklar var. İlk ölçüm merkezdeki yolcular için işe yarayabilir. Kentin bütünü hakkında aynı güvenle konuşmak için çeperdeki yolcuların da ölçüme girme şansı olmalı.",
-    "Bu atölyede 120 yolculuğun tamamını görebiliyoruz. Bu yüzden örneklem ortalamasını gerçek evren ortalamasıyla karşılaştırmak mümkün. Saha araştırmasında evrenin ortalaması genellikle bilinmez. Araştırmayı okurken önce kimi saymak istediklerine, sonra kayıtlara kimlerin girebildiğine bak.",
+  "slug": "veri-ve-ornekleme",
+  "title": "Veri ve Örnekleme: Betimsel İstatistik",
+  "field": "Matematik",
+  "level": "Lise",
+  "minutes": 30,
+  "tagline": "Gölün sıcaklığını ölç, sonra kentte yolculuk sürelerini karşılaştır. Yanıt vermeyenler bir uçta toplanırsa tahminin hangi yöne kayar?",
+  "hook": "Kıyıda on kez ölçersen gölün sıcaklığını öğrenir misin? Bir yaz sabahı iki ekip aynı gölü ölçüyor. Biri sığ kıyıdan ayrılmıyor. Diğeri kayıkla açığa da gidiyor. İkisinin de termometresi doğru, ikisinin de on ölçüm hakkı var. Raporlarını okumadan önce sana birer harita verseler neye bakardın?",
+  "bigIdea": "Hakkında konuşmak istediğin bütün, <strong>evren</strong>. Ölçtüğün parça, <strong>örneklem</strong>. Gölün her karesi aynı alanı kaplıyor. Bir kentte ise iki bölgede eşit sayıda insan yaşamayabilir. Ortalamayı alırken hangi birime eşit söz hakkı tanıyacaksın?",
+  "story": [
+    "Gölün kıyısındaki ekip defterini sana uzatıyor. Bütün sayılar 22 ile 22,6 derece arasında. “Bak, ölçümlerimiz birbirini doğruluyor” diyorlar. Termometrelerin hepsi düzgün çalışıyor olabilir. Yine de defterde açık sudan tek satır yok. Kaydın kendi içindeki tutarlılığı, kapsadığı alanı genişletmiyor.",
+    "Kente döndüğünde belediyenin işe gidiş sürelerini merak ettiğini öğreniyorsun. Bu kez haritaya termometrelerin yerini yazmak yerine görüşme yapılan durakları işaretle. Merkezde on durak, çeperde bir durak işaretlemiş olabilirsin. İşaret sayısı sana kaç yolcunun nerede oturduğunu söylemez.",
+    "Kayıtları açınca başka bir boşluk görüyorsun. Uzakta oturanların bir bölümüne anket ulaşmış ama o kişiler yanıt vermemiş. Belki en uzun yolculukları yapanlar aktarmaya yetişmek için acele etti. Belki kısa yolculuğu olanlar soruyu okumadan otobüsten indi. İki durumda da eksik satır sayısı aynı. Tahminini sınamak için bu olasılıkları ayrı ayrı dene."
   ],
-  core: [
+  "core": [
     {
-      heading: "Bir sayı ölçüm mü, kod mu?",
-      body: "Bir satırın birimini ve her sütunun türünü yaz. Mahalle adı <strong>kategorik</strong>, memnuniyetteki beş seçenek <strong>sıralı kategorik</strong> veridir. Aktarma sayısı sayılarak bulunur ve kesiklidir. Yolculuk süresi ölçülür ve sürekli bir niceliktir. Mahalle kodlarının ortalamasını almak, mahalleler arasındaki farkı anlamlı biçimde ölçmez.",
+      "heading": "Bir satır neyi temsil ediyor?",
+      "body": "Göldeki bir kareyi ya da kentte tek bir yolculuğu seç. Bu, <strong>gözlem birimi</strong>. Bir kişiyi beş gün izlersen beş yolculuk kaydedersin. Kaç farklı yolcu gördüğünü sorarsam yanıtın yine birdir.",
+      "more": "Gözlem birimine karar verince hangi işlemlerin anlamlı olduğunu kontrol et. Mahalle numarası bir kod, aktarma sayısı sayılarak bulunan bir nicelik, süre ise ölçülen bir niceliktir.",
+      "further": "Dakikayı tam sayıya yuvarlasan bile süre sürekli bir değişkendir. İki aktarma sayısının arasında ise her değeri alamazsın. Bir aktarmayla iki aktarma arasında bir buçuk aktarma yoktur.",
+      "advancedFormula": false
     },
     {
-      heading: "Örneklemi yöntem belirler",
-      body: "<strong>Basit rastgele</strong> seçimde aynı büyüklükteki bütün alt kümeler eşit olasılıklıdır. <strong>Orantılı tabakalı</strong> seçim her bölgenin örneklemde evrendeki payı kadar yer almasını sağlar ve kişiler kendi bölgeleri içinde rastgele seçilir. <strong>Kolayda</strong> seçim erişimi kolay kişilerden yapılır. Bu atölyede bu kişiler merkezde yaşayanlarla sınırlı.",
+      "heading": "Kimler seçilebilir?",
+      "body": "Kente ait bir yolcu listesi <strong>örnekleme çerçevesi</strong> olabilir. Listede yalnız merkezde oturanlar varsa çeperdekilerin seçilme olasılığı sıfırdır. Listedeki herkesi arasan bile bu boşluk kalır.",
+      "more": "Basit rastgele seçimde, aynı büyüklükteki her alt kümenin seçilme şansı eşittir. Orantılı tabakalı seçimde önce her gruptan kaç kişinin seçileceğine karar verir, sonra grupların içinde ayrı ayrı rastgele seçim yaparsın.",
+      "further": "Kura çekilişten çekilişe değişir. Bu, örnekleme değişkenliğidir. Seçtiğin yöntem birçok tekrarın ortalamasında da seni sistemli biçimde hedeften uzak tutuyorsa yanlılık vardır.",
+      "advancedFormula": false
     },
     {
-      heading: "Ortalama, ortanca ve açıklık",
-      body: "<strong>Ortalama</strong> her gözlemin değerine duyarlıdır. Bir değer 70 dakika artarsa beş gözlemli listenin ortalaması 14 dakika artar. <strong>Ortanca</strong> sıralamanın ortasından hesaplanır. Beş yolculuğun en uzunu daha da uzadığında ortadaki değer aynı kalabilir. <strong>Açıklık</strong> iki uca bakar ve aradaki yığılmanın şeklini göstermez.",
-      formula: "Ortalama = toplam / gözlem sayısı · Açıklık = en büyük − en küçük",
+      "heading": "Ortalama kime ne kadar ağırlık veriyor?",
+      "body": "Bir bölgeden 84, öbüründen 36 yolculuk geliyor. İki bölgenin ortalamasını doğrudan toplar ve ikiye bölersen her bölgeye aynı ağırlığı verirsin. Her yolculuğa eşit ağırlık vermek için önce iki bölgenin toplam sürelerini bul.",
+      "more": "Bu ağırlıkları kullanmak için bölgelerin kaç kişi içerdiğini bilmen gerekir. Üstelik örneklediğin yolculukların süreleri her bölgenin kendi içindeki süreleri yansıtmalı.",
+      "further": "Bir bölgede yalnızca kısa yolculuklar kayda girdiyse bölgenin gerçek nüfus payını kullansan bile o bölgeye ait ortalaman düşük kalır.",
+      "formula": "Kent ortalaması = merkez payı × merkez ortalaması + çeper payı × çeper ortalaması",
+      "formulaNote": "Payların toplamı 1. İki bölge kentin tamamını kapsıyor ve her yolculuk yalnız bir bölgeye ait.",
+      "advancedFormula": true
     },
     {
-      heading: "Dağılıma frekansla bak",
-      body: "<strong>Histogram</strong>, nicel değerleri komşu aralıklarda toplar. Atölyede 20 dakikalık bir gözlem 20–&lt;30 aralığına girer. Her aralığın kişi sayısını kendi grubunun büyüklüğüne bölerek örneklemi ve evreni aynı yüzde ölçeğinde karşılaştırabilirsin.",
-      formula: "Göreli frekans = aralıktaki gözlem sayısı / gruptaki gözlem sayısı",
-    },
-    {
-      heading: "Yanlılık ve değişkenlik",
-      body: "Bir yöntem farklı çekilişlerde farklı tahminler verebilir. Aynı tasarımı çok kez tekrarladığında tahminlerin ortalaması hedef değerden sistematik olarak ayrılıyorsa yöntem bu hedef için yanlıdır. Merkezden rastgele seçmek merkez ortalaması için işe yarar. Bütün kent için beklenen tahmin 14, hedef ise 19,4 dakikadır.",
-    },
+      "heading": "Yolculuklar nerede yığılıyor?",
+      "body": "Süreleri kısadan uzuna sırala. Ortadaki değer <strong>ortanca</strong>, en uzunla en kısa arasındaki fark <strong>açıklık</strong>. Bir uçtaki süre çok uzayınca ortalama ve açıklık artar. Sıra değişmediyse ortanca yerinde kalabilir.",
+      "more": "Gözlem sayısı çiftse ortanca için ortadaki iki sayının ortalamasını al. Çok sayıda süreyi her biri on dakika genişliğindeki komşu aralıklara ayırarak dağılımın şeklini bir histogramda gösterebilirsin.",
+      "further": "Farklı büyüklükteki grupları karşılaştırırken her aralıktaki sayıyı o grubun toplamına böl. Bu oran göreli frekanstır. Aralıklar eşit genişlikteyse histogramda yükseklikleri doğrudan karşılaştırabilirsin.",
+      "advancedFormula": false
+    }
   ],
-  lab: {
-    intro: "<a href='#durak-anketi'>Duraktaki anket bütün kenti temsil eder mi?</a> Örnekleme yöntemini ve büyüklüğünü değiştir. Yeni çekilişin merkez ile çeper bileşimini ve dağılım tablosunu karşılaştır.",
-    experiments: [
+  "lab": {
+    "intro": "<a href='#durak-anketi'>Duraktaki ankete dön</a>. Bir tahminde bulunmadan önce hangi yolculara ulaşabildiğini söyle. Aşağıdaki dört denemede her seferinde tek bir koşulu değiştir.",
+    "experiments": [
       {
-        title: "Daha çok kişiye sor, aynı bölgeye bağlı kal",
-        predict: "Merkezle sınırlı bir örneklemde büyüklüğü 10’dan 80’e çıkarınca çeperin payı ne olur?",
-        do: "Kolayda · sadece merkez seç. Örneklem büyüklüğünü 10’dan 80’e çıkar. Birkaç kez “Yeni örneklem çek” düğmesine bas.",
-        observe: "Çeper payı her seferinde %0. 80 kişilik çekilişte ortalama 13,7 ile 14,3 dakika arasındadır. Kent ortalaması 19,4 dakikadır.",
-        explain: "80 kaydı seçmek, merkezdeki 84 kayıttan dördünü dışarıda bırakır. En kısa dördünü çıkarmak ortalamayı 14,3’e, en uzun dördünü çıkarmak 13,7’ye getirir. Çeperdeki 36 kişi hiçbir çekilişe girmez.",
+        "title": "Aynı bölge, daha çok kişi",
+        "id": "deney-daha-cok-kisiye-sor-ayni-bolgeye-bagli-kal",
+        "predict": "Yalnız merkezden 80 kişiye ulaştığında kent ortalamasını yakalayabilir misin?",
+        "do": "Örnekleme atölyesinde “Kolayda · sadece merkez” yöntemini seç. Önce 10, sonra 80 kişiyle birkaç kez yeni örneklem çek.",
+        "observe": "Çeperin payı her defasında sıfır. 80 kişi seçtiğinde süre ortalaması 13,7 ile 14,3 dakika arasında kalıyor.",
+        "explain": "Merkezde toplam 1.176 dakika var. En kısa dört yolculuğu çıkarsan bile 1.144 / 80 = 14,3 dakika bulursun. Çeperi kapsamadığın için 19,4 dakikaya ulaşamazsın."
       },
       {
-        title: "Bölge payını sabitle",
-        predict: "Orantılı tabakalı yöntemde her yeni çekilişin ortalaması da aynı olur mu?",
-        do: "Orantılı tabakalı seç. Büyüklüğü 20 yap. “Yeni örneklem çek” ile birkaç çekilişi ve dağılım tablosunu karşılaştır.",
-        observe: "14 merkez ve 6 çeper kaydı her seferinde korunur. Ortalama ile aralıklardaki kişi sayıları değişebilir.",
-        explain: "Tabakalı tasarım grupların sayılarını belirler. Her grubun içindeki yolculuk süreleri yine örneklenen kişilere bağlıdır.",
+        "title": "Sayıları sabit tut",
+        "id": "deney-bolge-payini-sabitle",
+        "predict": "Çeperdeki yolcu payı her çekilişte aynıysa ortalamalar da aynı çıkar mı?",
+        "do": "Orantılı tabakalı seçimle 20 yolcu çek. Çeperdeki kişi sayısını ve ortalamayı kaydet. İki yeni çekiliş yap.",
+        "observe": "Her çekilişte merkezden 14, çeperden 6 yolcu var. Süre aralıklarındaki sayılar değişebiliyor.",
+        "explain": "Her gruptan kaç yolcu alacağın belli. Kısa ve uzun yolculuklardan hangilerinin seçileceğini ise kura belirliyor."
       },
       {
-        title: "Rastgele örneklemin bileşimini izle",
-        predict: "Basit rastgele çekilen 20 kişinin tam altısının çeperden gelmesi gerekir mi?",
-        do: "Yöntemi Basit rastgele yap. Örneklem büyüklüğünü 20’de tut ve “Yeni örneklem çek” ile çeper sayısına bak.",
-        observe: "Çeper sayısı çekilişler arasında değişebilir. Bazı çekilişlerin bileşimi evrendeki %30’a daha yakındır.",
-        explain: "Bu tasarım her kişiye aynı seçilme olasılığını verir. Bölge payını her çekilişte sabitleyen ayrı bir kural yoktur.",
+        "title": "Kura hangi sayıyı serbest bırakır?",
+        "id": "deney-rastgele-orneklemin-bilesimini-izle",
+        "predict": "Yirmi kişiyi bütün listeden çekince çeperden her seferinde altı kişi gelir mi?",
+        "do": "Bu kez basit rastgele seçime geç. Yirmi kişilik çekilişlerde çeperin payını izle.",
+        "observe": "Çeperdeki yolcuların sayısı altının üstüne çıkabilir ya da altına inebilir. Altı gelmesi de mümkün.",
+        "explain": "Her çekilişte beklenen sayı 20 × 0,30 = 6. Çekilişteki yerler bölgelere önceden ayrılmadı."
       },
       {
-        title: "Bir uç değerin etkisini ayır",
-        predict: "Dört yolculuk aynı kalırken beşinci yolculuğu 20’den 90 dakikaya çıkarınca hangi özet değişmez?",
-        do: "Bir yolculuk uzarsa bölümünde Son yolculuk kaydırıcısını 20’den 90 dakikaya getir.",
-        observe: "Ortalama 16’dan 30’a ve açıklık 8’den 78’e çıkar. Ortanca 16 dakika kalır.",
-        explain: "Son gözlem 70 dakika arttığı için ortalama 70 / 5 = 14 artar. Sıralamanın ortasındaki gözlem yerinden oynamaz.",
-      },
+        "title": "Bir yolculuğu uzat",
+        "id": "deney-bir-uc-degerin-etkisini-ayir",
+        "predict": "Beşinci yolculuk 70 dakika uzayınca ortalama da 70 dakika mı artar?",
+        "do": "Son yolculuğu 20 dakikadan 90 dakikaya çıkar. Üç özetten hangilerinin yer değiştirdiğini yaz.",
+        "observe": "Ortalama 16’dan 30’a, açıklık 8’den 78’e çıktı. Ortanca yine 16 dakika.",
+        "explain": "Artan toplam süre beş yolculuğa bölündüğü için ortalama 14 dakika arttı. Sıralamada üçüncü yolcu yerini korudu."
+      }
+    ]
+  },
+  "wow": [
+    {
+      "title": "Dört sıra, iki ziyaret",
+      "body": "Göl boyunca sekiz ölçümde her sıraya iki kez uğradın. İki ölçüm daha yaptığında üst sıralar daha çok temsil edildi. Ek bilgi bazen o çekilişin hatasını artırabilir."
+    },
+    {
+      "title": "Kentte aynı süreyi kimse yaşamamış olabilir",
+      "body": "Yolculukların tümü tam dakika olarak kaydedilmişken ortalama 19,4 dakika çıkabiliyor. Ortalamanın listede bizzat bulunması gerekmez."
+    },
+    {
+      "title": "Kişi sayısından fazlası",
+      "body": "Günde beş yolculuk yapan birine yol üstünde rastlama şansın, günde yalnız bir yolculuk yapan birine göre daha yüksek olabilir. Nerede durduğun kadar kimi kaç kez saydığın da önemli."
+    }
+  ],
+  "worked": {
+    "title": "İki bölgenin ortalaması",
+    "prompt": "Kentte her yolcunun bir işe gidişini kaydettin. Merkezdeki 84 yolculuk ortalama 14 dakika, çeperdeki 36 yolculuk ortalama 32 dakika. Bir arkadaşın “İkisinin ortası 23 dakika” diyor. Kentteki tek bir yolculuğun ortalama süresini nasıl bulursun?",
+    "steps": [
+      "Önce merkezde geçen zamanı topla. 84 × 14 = 1.176 dakika.",
+      "Çeperde daha az yolcu var ama yolda geçirdikleri toplam süre neredeyse aynı. 36 × 32 = 1.152 dakika.",
+      "İki toplamı birleştir. 2.328 dakikayı 120 yolculuğa böldüğünde 19,4 dakika bulursun.",
+      "Şekilde merkezin payını %70’ten %50’ye indir. İki bölgede eşit sayıda yolculuk olsaydı 23 dakikayı bulurdun."
     ],
+    "result": "Gerçek paylar %70 ve %30. Bu yüzden sonuç 14 dakikaya daha yakın. Göl ölçümünde gördüğün 19,4 sayısı da burada karşına çıktı ama biri sıcaklık, öbürü süre."
   },
-  wow: [
-    { title: "Daha büyük örneklem aynı açığı taşıyabilir", body: "Merkezden çekilen 80 kişi merkez için iyi bir özet verebilir. Çeper bu çekilişe hiç katılamadığı için bütün kent hakkında aynı yorum yapılamaz." },
-    { title: "Bölge ortalamalarına eşit ağırlık vermek", body: "14 ve 32 dakikayı doğrudan ortalarsan 23 dakika bulursun. Çeper kent nüfusunun %30’unu oluşturduğu için kent ortalaması 19,4 dakikadır." },
-    { title: "Aynı ortalama, başka bir dağılım", body: "10, 10, 30, 30 ile 20, 20, 20, 20 dizilerinin ortalaması 20’dir. İlk dizinin açıklığı 20, ikincinin açıklığı 0’dır. Frekans tablosu aradaki farkı görünür kılar." },
+  "misconceptions": [
+    {
+      "myth": "On ölçüm, her koşulda sekiz ölçümden daha yakındır.",
+      "truth": "Göl boyunca sekiz ölçümden sonra üst sıralara dönüş ortalamayı hedeften biraz uzaklaştırdı."
+    },
+    {
+      "myth": "Bölge payını bilirsem her yanlılığı düzeltirim.",
+      "truth": "Bölge içindeki en uzun süreleri kaçırdıysan bölge ortalaman eksiktir. Payı değiştirmek tek başına yetmez."
+    },
+    {
+      "myth": "Mahalle numarasının ortalaması tipik mahalleyi verir.",
+      "truth": "Mahallelerin kodlarını değiştirirsen aynı kayıtların ortalaması değişebilir. Bölge başına yolcu sayısını kullan."
+    }
   ],
-  worked: {
-    title: "Bir kent ortalaması",
-    prompt: "84 merkez yolculuğunun ortalaması 14 dakika ve 36 çeper yolculuğunun ortalaması 32 dakika. Kentin 120 yolculuğunun ortalamasını bul.",
-    steps: [
-      "Merkezdeki toplam süre 84 × 14 = 1176 dakika.",
-      "Çeperdeki toplam süre 36 × 32 = 1152 dakika.",
-      "Toplam süreyi 120 yolculuğa böl. (1176 + 1152) / 120 = 19,4 dakika.",
+  "glossary": [
+    {
+      "term": "Gözlem birimi",
+      "definition": "Veri tablosundaki bir satırın anlattığı kişi, nesne ya da olay."
+    },
+    {
+      "term": "Evren",
+      "definition": "Araştırmanın sonucu hakkında konuşmayı hedeflediği birimlerin tamamı."
+    },
+    {
+      "term": "Örnekleme çerçevesi",
+      "definition": "Örnekleme katılabilecek birimlere erişmek için kullanılan liste ya da başka bir kaynak."
+    },
+    {
+      "term": "Tabaka",
+      "definition": "Örneklem seçiminde önceden tanımlanan ve diğer gruplarla örtüşmeyen alt grup."
+    },
+    {
+      "term": "Ortanca",
+      "definition": "Sıralanmış değerlerde ortadaki sayı veya iki orta sayının ortalaması."
+    },
+    {
+      "term": "Göreli frekans",
+      "definition": "Bir aralığa ya da kategoriye giren gözlemlerin bütün içindeki payı."
+    },
+    {
+      "term": "Örnekleme yanlılığı",
+      "definition": "Bir seçim yönteminin ortalama tahminini hedeften sistemli olarak uzaklaştırması."
+    },
+    {
+      "term": "Örneklem",
+      "definition": "Evren içinden veri toplamak üzere seçilen birimler."
+    }
+  ],
+  "bridge": {
+    "heading": "Araştırma tasarımına köprü",
+    "body": [
+      "Kentte tek bir örneklem seçmek yerine çok sayıda olası seçimin ortalamalarını yan yana koy. Bu ortalamaların nasıl dağıldığını incelemek tek bir çekilişin bize ne kadar bilgi verdiğini anlamaya yardım eder.",
+      "Bir yanıt eksikse süre ile eksiklik arasındaki bağı sorgula. Örneğin yanıtlayanlarla yanıtlamayanların yolculuklarını karşılaştırmak için anket dışındaki hangi bağımsız bilgiye başvurabilirsin?"
     ],
-    result: "Kent ortalaması 0,70 × 14 + 0,30 × 32 = 19,4 dakikadır. İki grup ortalamasına eşit ağırlık versen 23 dakika bulurdun. Bu sonuç, yolculukların yarısının çeperde olduğunu varsayar. Oysa sayımda 120 yolculuğun yalnızca 36’sı çeperdedir.",
+    "topics": [
+      "Örnekleme dağılımı",
+      "Anket tasarımı ve ağırlıklar",
+      "Çeyrekler arası açıklık",
+      "Standart hata"
+    ]
   },
-  misconceptions: [
-    { myth: "Büyük örneklem temsil gücünü garanti eder.", truth: "Örneklem büyüklüğü değişkenliği azaltabilir. Çeper örnekleme listesinde yoksa kişi sayısını artırmak eksik kapsamı gidermez." },
-    { myth: "Bir sayı biçimindeki her veri niceldir.", truth: "Mahalle kodlarının değerleri yalnız kategori adlarının yerini tutar. Kodlar değiştiğinde mahallelerin sıklığı değişmez." },
-    { myth: "Ortalama dağılımı tek başına gösterir.", truth: "Aynı ortalamaya sahip listelerin yayılımı ve biçimi çok farklı olabilir. Ortancayı, açıklığı ve dağılımı da incele." },
+  "quiz": [
+    {
+      "question": "Yalnız kıyıdan ölçüm yapan ekip, aynı noktalara bir kez daha gidiyor. Ne öğrenebilir?",
+      "options": [
+        "Kıyı ölçümlerinin ne kadar değiştiğini",
+        "Açık suyun gerçek ortalamasını",
+        "Gölün bütün karelerinin aynı sıcaklıkta olduğunu"
+      ],
+      "answer": 0,
+      "explanation": "Tekrarlar kıyıdaki değişimi gösterir. Açık sudaki hiçbir kareye uğranmadı."
+    },
+    {
+      "question": "Kentte 120 yolcunun 60’ı, örneklemde 20 yolcunun 8’i aynı süre aralığında. Hangi paylar doğru?",
+      "options": [
+        "%60 ve %8",
+        "%50 ve %40",
+        "%40 ve %50"
+      ],
+      "answer": 1,
+      "explanation": "Kenti 60 / 120, örneklemi 8 / 20 ile özetlersin. İki paydanın farklı olduğuna dikkat et."
+    },
+    {
+      "question": "Beş yolculuğun en uzunu 40 dakika daha sürdü. Öbür süreler değişmedi. Ortalama nasıl değişir?",
+      "options": [
+        "Aynı kalır.",
+        "40 dakika artar.",
+        "8 dakika artar."
+      ],
+      "answer": 2,
+      "explanation": "Toplam 40 dakika artar. Beş gözleme bölünce ortalamadaki artış 8 dakikadır."
+    }
   ],
-  glossary: [
-    { term: "Gözlem birimi", definition: "Bir veri satırının ait olduğu kişi, nesne ya da olay." },
-    { term: "Evren", definition: "Sonucun genellenmek istendiği bütün birimler." },
-    { term: "Örnekleme çerçevesi", definition: "Örnekleme girebilme olasılığı olan birimlerin listesi veya kaynağı." },
-    { term: "Tabaka", definition: "Örneklem seçiminden önce tanımlanan ve başka tabakayla örtüşmeyen evren grubu." },
-    { term: "Ortanca", definition: "Sıralı verinin ortasındaki değer veya çift sayıda gözlemde ortadaki ikisinin ortalaması." },
-    { term: "Göreli frekans", definition: "Belirli bir değer ya da aralıktaki gözlemlerin gruptaki payı." },
-    { term: "Örnekleme yanlılığı", definition: "Seçim biçiminin tahminleri hedef değerden sistematik biçimde uzaklaştırması." },
+  "next": [
+    {
+      "href": "kombinatorik-ve-sayma.html",
+      "title": "Kombinatorik ve Sayma",
+      "why": "Belirli sayıda kaydı kaç farklı biçimde seçebileceğini say."
+    },
+    {
+      "href": "normal-dagilim.html",
+      "title": "Normal Dağılım",
+      "why": "Bir dağılımda merkez aynı kalırken yayılım değiştiğinde ne olduğunu gör."
+    },
+    {
+      "href": "hipotez-testi-ve-guven-araligi.html",
+      "title": "Hipotez Testi ve Güven Aralığı",
+      "why": "Örneklem ortalamasını hangi belirsizlikle rapor edeceğini araştır."
+    }
   ],
-  bridge: {
-    heading: "Araştırma tasarımına köprü",
-    body: [
-      "Halk sağlığında araştırmanın kimlere genellenebildiği, psikometride ölçme aracının hangi grupta sınandığı ve iktisatta anketin hangi işletmeleri kapsadığı aynı soruyla başlar. Örnekleme planı, sonuç tablosunu okumadan önce incelenir.",
-      "Olasılık ve istatistik derslerinde örneklemler arasındaki değişimi örnekleme dağılımıyla, tahminin belirsizliğini standart hata ve güven aralığıyla incelersin. Çeyrekler arası açıklık ve kutu grafiği de dağılımın ortadaki yarısını karşılaştırmanı sağlar.",
-    ],
-    topics: ["Örnekleme dağılımı", "Anket tasarımı ve ağırlıklar", "Çeyrekler arası açıklık", "Standart hata"],
+  "sources": [
+    {
+      "title": "OpenStax · Introductory Statistics 2e",
+      "url": "https://openstax.org/details/books/introductory-statistics-2e",
+      "note": "Bölüm 1.2–1.3 veri türleri, örnekleme ve frekans. Bölüm 2.2 ve 2.5 histogram ile merkez ölçüleri."
+    },
+    {
+      "title": "NIST/SEMATECH · Histogram",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda33e.htm",
+      "note": "Eşit genişlikli aralıklar, göreli frekans ve dağılım biçiminin yorumlanması."
+    }
+  ],
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Kıyıda on kez ölçersen gölün sıcaklığını öğrenir misin?",
+    "intro": "Bir yaz sabahı iki ekip aynı gölü ölçüyor. Biri sığ kıyıdan ayrılmıyor. Diğeri kayıkla açığa da gidiyor. İkisinin de termometresi doğru, ikisinin de on ölçüm hakkı var. Raporlarını okumadan önce sana birer harita verseler neye bakardın?",
+    "lens": "Altın çemberin geçtiği kareleri izle. Sekizinci ölçümde turu durdur. Beyaz çizgi gölün ortalamasını, sarı nokta o ana kadarki ölçümlerin ortalamasını gösteriyor. Son iki ölçümün noktayı nereye taşıyacağını düşün.",
+    "practice": "Ankette eksik kalan yolcuları bul",
+    "takeaway": "Önce sonucun kimleri kapsayacağını söyle. Sonra örneğe kimlerin girebildiğini, kimlerin yanıt verdiğini ve her yanıta ne kadar ağırlık tanıdığını sor. Aynı sayıda gözlem, farklı seçim yollarında farklı hikâyeler anlatabilir."
   },
-  quiz: [
-    {
-      question: "Bir kent, çalışanlarının yol süresini tahmin etmek için yalnız arabayla gelen 200 kişiyi ölçüyor. Çalışanların tamamı için en güçlü ilk itiraz hangisi?",
-      options: ["200 sayısının çift olması", "Yolculuk süresinin nicel olması", "Diğer ulaşım biçimlerinin örnekleme girememesi", "Aynı mahalleden birden çok kişinin seçilmesi"],
-      answer: 2,
-      explanation: "Örnekleme çerçevesi yalnız sürücülerden oluşuyor. Diğer çalışanların yolculuk süreleri farklıysa daha çok sürücüye ulaşmak kapsama sorununu gidermez.",
+  "moments": {
+    "Sığ kıyı": {
+      "at": 780,
+      "question": "Sekiz ölçümün hiçbiri 22 °C’nin altına inmedi. Son iki ölçüm de aynı sıradaysa ortalama beyaz çizgiye ulaşabilir mi?",
+      "description": "Sekiz karenin sekizi de ilk sırada. Örneklem ortalaması yaklaşık 22,3 °C. Gölün kırk karesinin ortalaması yaklaşık 19,4 °C."
     },
-    {
-      question: "Bir dağılım tablosunda 10–<20 dakikalık aralıkta evrenden 60, 20 kişilik örneklemden 8 gözlem var. Bu aralığın payları nedir?",
-      options: ["Evren %50, örneklem %40", "Evren %60, örneklem %8", "İki grupta da %50", "Evren %40, örneklem %50"],
-      answer: 0,
-      explanation: "Her grubu kendi büyüklüğüne böl. Evrende 60 / 120 = 0,50 ve örneklemde 8 / 20 = 0,40.",
-    },
-    {
-      question: "11, 13, 15, 17 ve 19 dakikalık beş teslimatın sonuncusu 59 dakika sürmüş olsaydı ortalama ve ortanca nasıl değişirdi?",
-      options: ["İkisi de 8 artardı", "Ortalama 8 artar, ortanca aynı kalırdı", "Ortalama 40 artar, ortanca aynı kalırdı", "Ortalama aynı kalır, ortanca 8 artardı"],
-      answer: 1,
-      explanation: "Toplam süre 40 dakika, ortalama 40 / 5 = 8 dakika artar. Sıralamanın ortasındaki 15 dakika değişmez.",
-    },
-  ],
-  next: [
-    { href: "kombinatorik-ve-sayma.html", title: "Kombinatorik ve Sayma", why: "Geri koymadan seçimde kaç farklı alt küme olduğunu say." },
-    { href: "normal-dagilim.html", title: "Normal Dağılım", why: "Merkez ve yayılımın bir dağılım modelini nasıl değiştirdiğini gör." },
-    { href: "hipotez-testi-ve-guven-araligi.html", title: "Hipotez Testi ve Güven Aralığı", why: "Bir örneklemden yapılan tahminin belirsizliğini hesapla." },
-  ],
-  sources: [
-    { title: "OpenStax · Introductory Statistics 2e", url: "https://openstax.org/details/books/introductory-statistics-2e", note: "Bölüm 1.2–1.3 veri türleri, örnekleme ve frekans. Bölüm 2.2 ve 2.5 histogram ile merkez ölçüleri." },
-    { title: "NIST/SEMATECH · Histogram", url: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda33e.htm", note: "Eşit genişlikli aralıklar, göreli frekans ve dağılım biçiminin yorumlanması." },
-  ],
-  revision: "Aralık 2026",
+    "Göl boyunca": {
+      "at": 780,
+      "question": "Her sıradan iki ölçüm aldın. Son iki ölçüm daha sıcak olan üst sıralardan gelecek. Sarı nokta beyaz çizgiyi geçer mi?",
+      "description": "Sekizinci ölçümle ortalama 19,3 °C oldu. Göle ait 19,4 °C çizgisinin biraz solundasın. Şimdi sıra yukarıdaki iki karede."
+    }
+  }
 };
