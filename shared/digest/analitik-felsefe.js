@@ -5,66 +5,74 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.",
-  "hook": "Bir kilit ve iki anahtar var. Paslı anahtarı çevirdin, kapı açıldı. “Bu kilidi açan tek anahtar paslıdır” diyen birini doğruladın mı? Cümlede ikinci bir denemeyi gerektiren sözcüğü bul.",
-  "predict": "İkinci anahtarı denediğinde ilk gözlemin değişmeden kalacak. Peki “tek” sözcüğünü hangi sonuçtan sonra kullanabilirsin?",
+  "tagline": "Aynı kilidi iki kez açtın. Kaç farklı anahtar kullandın? Frege’nin özdeşlik sorusunu ve Russell’ın teklik koşulunu kapı defterindeki kayıtlarla incele.",
+  "hook": "Kapı iki kez açıldı. İki anahtar mı kullanıldı? Atölyede bir paslı, bir de parlak anahtar var. Paslı olanın numarası 17, parlak olanınki 42. Sabah ve öğlen kapı açılmış. Deftere “Birden çok anahtar işe yarıyor” yazmadan önce hangi ayrıntıyı kontrol edersin?",
+  "predict": "Öğlen ikinci açılış kaydedilince kaç farklı anahtar saymış olacaksın? Akşam hangi sonuç bu sayıyı artırır?",
   "transfer": {
-    "prompt": "Bir okur, romanın yazarıyla gazetede her hafta okuduğu eleştirmenin aynı kişi olduğunu yeni öğreniyor. İki ad da aynı kişiyi gösteriyorsa okur ne öğrendi?",
-    "answer": "Okur bu kişiyi iki ayrı yönüyle tanıyordu. Frege’nin ayrımıyla, adların gönderimi aynı olsa da kişiyi sunuş biçimleri farklıydı. Özdeşlik cümlesi, okurun ayrı tuttuğu iki bilgiyi birbirine bağladı."
+    "prompt": "Sergide iki fotoğrafın altında “sabah ağı kuran balıkçı” ve “akşam tekneyi bağlayan balıkçı” yazıyor. Bir ziyaretçi o gün en az iki balıkçının çalıştığını söylüyor. Onun çıkarımını nasıl sınarsın?",
+    "answer": "İki işi sayabilirim. Aynı kişi ikisini de yapmış olabilir. Fotoğraflardaki kişilerin o gün kullandıkları benzersiz kimlik numaralarını karşılaştırırım. Aynı numara iki tarifin tek kişiye gittiğini gösterir. Bu, iskelede başka kimsenin çalışmadığını kanıtlamaz."
   },
-  "bigIdea": "Bir cümlenin doğru sayılması için dünyada neler olması gerektiğini sor. “Bir anahtar açtı” diyebilmek için bir başarı yeter. “Tek anahtar açtı” diyebilmek için başka hiçbir adayın kilidi açmadığını da göstermen gerekir. İncelediğin adayları baştan belirle.",
+  "bigIdea": "Analitik felsefede bir cümleyi anlamanın yollarından biri onu doğru kılacak koşulları tek tek yazmaktır. “Kapıyı iki kez açtık” derken olayları, “Kapıyı iki anahtarla açtık” derken farklı nesneleri sayarsın. Aynı defterde iki soruya farklı yanıt bulabilirsin.",
   "story": [
-    "Bir arkadaşın kapıya şöyle bir not bırakmış. “Sana verdiğim iki anahtardan bu kapıyı açan tek anahtar paslıdır.” Paslı anahtarla ilk denemede kapıyı açıyorsun. Telaşın varsa içeri girersin. Amacın notu sınamaksa kapıyı yeniden kilitleyip parlak anahtarı da denersin. Aynı yerde, aynı nesnelerle, iki ayrı işi tamamlamak için gereken kanıt farklı.",
-    "Kapıyı açınca masada iki fotoğraf buldun. Birinde gün doğmadan önce, öbüründe gün battıktan sonra gökte parlak bir nokta görünüyor. İki fotoğrafın da Venüs’ü gösterdiğini öğrendiğinde gökyüzüne bir gezegen eklemedin. Zihninde ayrı duran iki kaydı birleştirdin. Frege’nin sorduğu soru tam burada doğuyor. Aynı şeyi gösteren iki ifade nasıl olur da sana yeni bir bilgi verir?",
-    "Şimdi kapının önündeki arkadaşın elini uzatıp “Anahtar!” diye sesleniyor. Sözcüğün hangi nesneyi gösterdiğini bildiğin hâlde, ona bir şey uzatman mı yoksa elindekini tanıtman mı gerektiğini nereden biliyorsun? Wittgenstein’ın geç döneminde üzerinde durduğu kullanım sorusu, konuşmanın geçtiği etkinliğe bakmanı gerektiriyor."
+    "İlk vardiyada görevli olan kişi kapı defterine “çekmeceden aldığım anahtar” diye yazmış. Öğle vardiyasındaki kişi ise “ustanın bana verdiği anahtar” demiş. İkisi de kilidi açtığına göre atölyenin bir yedeği mi var? Numaraları görmeden yedek anahtar sözü vermek istemiyorsun.",
+    "İki satırda da 17 yazdığını fark edince önemli bir bilgi edindin. Ustanın verdiği anahtarla çekmeceden alınanın aynı nesne olduğunu öğrendin. Frege’nin özdeşlik sorusu burada karşına çıkar. Bir nesneyi iki ayrı yoldan tanıyorsan bu yolların aynı nesneye çıktığını öğrenmen dünyaya ilişkin bilgini genişletebilir.",
+    "Kapıya bir not asacaksın. “Bu kilidi açan tek anahtar paslıdır.” Russell’ın çözümlemesini denemek için önce kaç adayın olduğunu yaz. İki anahtardan parlak olanı da denemeden notu asar mısın? Akşam 42 de açarsa sabahki kaydı silmen gerekmez. Değişmesi gereken cümle kapıya asmayı düşündüğün nottur.",
+    "Usta elini uzatıp “Anahtar!” diye sesleniyor. Sözcüğü duydun, hangi aleti kastettiğini biliyorsun. Karşılık olarak aletin adını tekrarlamak yerine onu uzatıyorsun. Wittgenstein’ın dil oyunlarını incelerken bu kez aynı sözcüğün farklı işlerin içinde nasıl kullanıldığını izle."
   ],
   "core": [
     {
-      "heading": "Aynı gezegeni iki kez tanımak",
-      "body": "“Sabah yıldızı sabah yıldızıdır” sözünü duyan biri için araştıracak pek bir şey kalmaz. “Sabah yıldızı akşam yıldızıdır” sözü ise gökyüzündeki iki gözlemi birbirine bağlar. Frege’nin terimleriyle iki ifadenin <strong>gönderimi</strong> aynı, nesneyi <strong>sunuş biçimleri</strong> farklıdır. Bu yüzden iki cümlenin bilgi değeri farklı olabilir."
+      "heading": "İki kayıt, tek nesne",
+      "body": "Her anahtarın kendine özgü bir numarası var. Sabah açan ile öğlen açanın numarası 17 ise iki ifade aynı anahtarı gösteriyor. Frege’nin terimiyle <strong>gönderimleri</strong> aynı. Biri onu sabahki işiyle, öteki öğlenki işiyle tanıtıyor.",
+      "more": "Venüs’ü iki kez tanımak",
+      "further": "“Sabah yıldızı sabah yıldızıdır” sözünü duyan biri için araştıracak pek bir şey kalmaz. “Sabah yıldızı akşam yıldızıdır” sözü ise gökyüzündeki iki gözlemi birbirine bağlar. Frege’nin terimleriyle iki ifadenin <strong>gönderimi</strong> aynı, nesneyi <strong>sunuş biçimleri</strong> farklıdır. Bu yüzden iki cümlenin bilgi değeri farklı olabilir."
     },
     {
-      "heading": "Üç ayrı sınama",
-      "body": "Russell’ın belirli betimlemeler için önerdiği çözümlemeyi anahtarlara uygula. Birincisi, kilidi açan en az bir anahtar var mı? İkincisi, kilidi açan her anahtar az önce bulduğun anahtarla aynı mı? Üçüncüsü, bu anahtar paslı mı? İlk iki soruya evet diyebildiğinde özellik yükleyeceğin tek bir aday kalır. Parlak anahtar da açarsa ikinci koşul aksar."
+      "heading": "“Tek” sözü ne gerektirir?",
+      "body": "Russell’ın çözümlemesini “Bu kilidi açan tek anahtar paslıdır” cümlesine uygula. Kilidi açan en az bir anahtar bul. Başka bir anahtarın açmadığını göster. Son olarak bulduğun anahtarın paslı olup olmadığına bak.",
+      "more": "Listeyi nasıl kapatırsın?",
+      "further": "İki anahtarın olduğu atölyede ikisini de denemek mümkün. Bir üçüncüsünü bulduğunda önceki gözlemlerin hâlâ doğru olabilir. Teklik hakkında genişleyen liste için yeniden karar vermelisin. Gündelik konuşmada konuşanların hangi listeyi kastettiği çoğu zaman bağlamdan anlaşılır."
     },
     {
-      "heading": "Bir sözcük, birkaç iş",
-      "body": "Bir çocuk aletin adını öğrenirken “Anahtar” deyip doğru nesneyi gösterir. Bir usta aynı sözcükle yardımcısından aleti ister. İlkinde sözcüğün uygunluğunu işaret edilen nesneden, ikincisinde işin nasıl sürdüğünden anlayabilirsin. Wittgenstein bu tür ortak etkinliklere bağlı dil kullanımlarını <strong>dil oyunları</strong> olarak ele alır."
+      "heading": "Denemenin varsayımları",
+      "body": "42 öğlen açtı, akşam açmadı. Defterde yanlış numara mı yazıyor? Kilit arada sıkışmış olabilir mi? Quine’ın bütüncül sınama düşüncesini bu örnekte dene. Başarısızlık, beklediğin sonucu çıkarırken kullandığın birkaç varsayımla birden ilgili olabilir.",
+      "more": "Hangi deneyi tekrarlarsın?",
+      "further": "17’yi hemen tekrar dene. O da dönmezse kilidin sıkışmış olabileceğini araştır. 17 açarsa 42’nin dişlerine ve öğle kaydına yeniden bak. Bir varsayımı sınarken ötekileri nasıl denetlediğini açıkla."
     },
     {
-      "heading": "Bir savın sınanması",
-      "body": "“Bu kutudaki her anahtar kilidi açar” diyen birinin savını, kapıyı açmayan tek örnek çürütebilir. Bir tek başarılı deneme bütün kutu için yeterli mi? Kutudaki sayıyı biliyorsan kalanları deneyebilirsin. Kapsamı bütün zamanlara yayılan bir yasada listeyi böyle tüketemezsin. Viyana Çevresi’nde sınanabilirlik üzerine tartışmalar bu güçlüğü de kapsıyordu."
-    },
-    {
-      "heading": "Denemeyi neye dayanarak yorumladın?",
-      "body": "Parlak anahtar kapıda dönmedi. Dişleri uyumsuz olabilir. Kilit de sıkışmış olabilir. Aynı anda birden çok varsayıma dayanarak “anahtar yanlış” sonucuna vardın. Quine’ın <strong>bütüncül sınama</strong> düşüncesini burada dene. Az önce çalışan paslı anahtarı yeniden çevirmek iki olasılığı ayırmana nasıl yardım eder?"
+      "heading": "Sözcükle yapılan iş",
+      "body": "Bir çocuk aletin adını öğrenirken “Anahtar” deyip doğru nesneyi gösterir. Bir usta aynı sözcükle yardımcısından aleti ister. İlkinde sözcüğün uygunluğunu işaret edilen nesneden, ikincisinde işin nasıl sürdüğünden anlayabilirsin. Wittgenstein bu tür ortak etkinliklere bağlı dil kullanımlarını <strong>dil oyunları</strong> olarak ele alır.",
+      "more": "Bir kuralı hangi kayıt sınar?",
+      "further": "“Bu kutudaki her anahtar kilidi açar” diyen birinin savını, kapıyı açmayan tek örnek çürütebilir. Bir tek başarılı deneme bütün kutu için yeterli mi? Kutudaki sayıyı biliyorsan kalanları deneyebilirsin. Kapsamı bütün zamanlara yayılan bir yasada listeyi böyle tüketemezsin. Viyana Çevresi’nde sınanabilirlik üzerine tartışmalar bu güçlüğü de kapsıyordu."
     }
   ],
   "lab": {
     "experiments": [
       {
-        "title": "Frege ve aynı gönderim",
-        "predict": "Akşam ve sabah görülen iki parlak noktanın aynı gezegen olduğunu bilmeyen biri, iki adı da doğru kullanabilir mi?",
-        "do": "“Frege ve aynı gönderim” kartını aç. İki gözlemi saatlerine göre kaydet. Sonra iki kaydın da Venüs’e ait olduğunu düşün.",
-        "observe": "Saatler ayrı kalır. İki gözlemin aynı gezegeni izlediğini öğrendiğinde, birindeki konum bilgisini ötekine bağlayabilirsin.",
-        "explain": "Bir özdeşliği öğrenmek, iki ayrı betimlemeyi aynı nesnenin kaydı olarak okuyabilmeni sağlar."
+        "title": "İki tarif aynı şeyi gösterirse",
+        "predict": "Sabah açanla öğlen açanın aynı nesne olduğunu öğrenince hangi yeni bağlantıyı kurarsın?",
+        "do": "Öğle kaydında önce okunmayan numarayı, sonra 17’yi seç. Akşam denemesini yapma. Haritada Frege’nin Venüs örneğini oku.",
+        "observe": "Açılış sayısı değişmedi. İkinci seçimde iki kaydın aynı anahtardan söz ettiğini biliyorsun. 42’nin çalışıp çalışmadığı hâlâ belirsiz.",
+        "explain": "Adları veya tarifleri saymak nesneleri saymaya yetmez. İki tarifin aynı nesneye gittiğini öğrenmek başlı başına bilgi olabilir.",
+        "id": "deney-frege-ve-ayni-gonderim"
       },
       {
-        "title": "Russell ve belirli betimleme",
-        "predict": "Parlak anahtar da kapıyı açarsa paslı anahtarla ilgili kurduğun cümlelerden hangisi değişir?",
-        "do": "“İki anahtarı sına” bölümünde önce yalnız paslı anahtarı seç. Sonra parlak olanı da işaretle. İki cümlenin doğruluk değerlerini izle.",
-        "observe": "Paslı bir anahtarın kapıyı açtığı her iki durumda da doğru. Kilidi açanların sayısı birden ikiye çıkınca yalnız ikinci cümle değişir.",
-        "explain": "“Bir” sözüne uygun tek tanık yeter. “Tek” dediğinde aynı işi gören ikinci bir tanığı da dışlamış olursun."
+        "title": "Üç koşulu ayır",
+        "predict": "Yalnız 42 açarsa “Kilidi açan tek anahtar paslıdır” cümlesinin hangi parçası aksar?",
+        "do": "İki anahtarı sına bölümünde yalnız parlak anahtarı işaretle. Sonra paslı olanı da işaretle. Her durumda başarının hangi anahtara ait olduğunu yaz.",
+        "observe": "Önce yalnız parlak anahtar açıyor. Sonra iki anahtar da açıyor. İkinci cümle iki durumda da yanlış kalıyor.",
+        "explain": "İlkinde teklik sağlanır ama paslılık koşulu bozulur. İkincisinde paslı bir anahtar açar ama artık tek değildir.",
+        "id": "deney-russell-ve-belirli-betimleme"
       },
       {
-        "title": "Quine ve önermelerin ağı",
-        "predict": "Parlak anahtar dönmediyse anahtarın kapıya uymadığını kesin söyleyebilir misin?",
-        "do": "“Quine ve önermelerin ağı” kartında itirazı aç. Anahtarları değiştirmeden önce yalnız kilidin durumunu değiştirip başka bir açıklama kur.",
-        "observe": "Sıkışmış bir kilit de farklı dişleri olan bir anahtar da aynı sonucu verebilir.",
-        "explain": "Az önce işe yarayan anahtarı tekrar denemek, kilidin hâlâ çalıştığı varsayımını ayrıca sınamana yardım eder."
+        "title": "Tutarsız bir kayıt",
+        "predict": "Aynı numarayla çelişen iki kayıt görsen önce neyi yeniden denersin?",
+        "do": "Kapı defterinde öğleye 42 yaz. Akşam 42’nin açmadığını seç. Haritada Quine’ın savını aç. Başka bir anahtarla yapabileceğin bir deneme öner.",
+        "observe": "Aynı anahtarın aynı koşullarda her seferinde aynı sonucu vereceği kabulü bu iki kayıtla bağdaşmıyor.",
+        "explain": "Kayıt hatası, kilidin durumu ve anahtarın durumu ayrı ayrı sınanabilir. Çelişki tek başına hatanın yerini belirlemez.",
+        "id": "deney-quine-ve-onermelerin-agi"
       }
     ],
-    "intro": "<a href=\"#kilit\">İki anahtarı sına</a> İki anahtarın hangilerinin kapıyı açacağını seç. Sonra <a href=\"#argumanlar\">argüman haritasında</a> savı ve itirazı karşılaştır."
+    "intro": "<a href=\"#anahtar-kaydi\">Kapı defterini</a> ve <a href=\"#kilit\">iki anahtarın sonuçlarını</a> ayrı ayrı değiştir. Ardından <a href=\"#argumanlar\">argüman haritasında</a> bir itirazı incele."
   },
   "wow": [
     {
@@ -81,14 +89,15 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
     }
   ],
   "worked": {
-    "title": "Yedek anahtar gelince",
-    "prompt": "Tek aday paslı bir anahtar ve kilidi açıyor. Aday listesine parlak bir anahtar ekledin. Onu denemeden önce bildiklerinle denedikten sonra bildiklerini ayır.",
+    "title": "İki satırdan yedek anahtar çıkar mı?",
+    "prompt": "Defterde iki başarılı açılış var. Sabah satırında 17 yazıyor. Öğle satırındaki numara okunmuyor. Kilit sağlam ve her anahtar her seferinde aynı sonucu veriyor. Yalnız 17 ile 42 var. Bir yedek bulunduğunu söyleyebilir misin?",
     "steps": [
-      "Paslı anahtarın açtığını kaydet. Yeni aday gelince bu gözlem kaybolmadı.",
-      "İkinci adayın açıp açmadığı henüz bilinmiyor. Teklik hakkında kararını beklet.",
-      "Parlak anahtarın da kapıyı açtığını görürsen kilidi açanların sayısını ikiye çıkar. Açmadıysa birde tut."
+      "Önce kesin bildiğini yaz. Sabah 17 açtı. Demek ki paslı bir anahtar bu kilidi açıyor.",
+      "Öğleye 17 yazmayı dene. İki başarılı açılış kaydın var. İkisi de aynı anahtara ait. 42’nin açıp açmadığını hâlâ bilmiyorsun.",
+      "Şimdi öğleye 42 yaz. Açılış sayısı yine iki. Bu kez iki ayrı anahtar da açtı. Artık bir yedek var.",
+      "İki ihtimali ayırmak için 42’yi dene. Açmazsa öğlen 17 kullanılmış olmalı. Açarsa bir yedek olduğunu bilirsin ama öğlen hangisinin kullanıldığı yine belirsiz kalabilir."
     ],
-    "result": "Yeni bir adayın varlığı tek başına teklik koşulunu bozmaz. O adayın da kilidi açması gerekir. İki adayı denediğinde sonucu bu liste için söyleyebilirsin."
+    "result": "İki açılış kaydı yedek bulunduğunu göstermeye yetmez. Akşam 42’yi deneyerek yedek sorusunu çözebilirsin. Öğlen gerçekte hangi anahtarın kullanıldığını sormak ise ayrı bir araştırma gerektirebilir."
   },
   "misconceptions": [
     {
@@ -124,7 +133,7 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
   ],
   "bridge": {
     "body": [
-      "Kanıt ve anlam ayrımları hem mantık araştırmalarında hem bilimsel ölçümde karşına çıkar. Pragmatizm, bir kavramın uygulanabilir sonuçlarını ayrı bir gerekçeyle araştırır."
+      "Mantıkta bir varlık iddiası ile bir teklik iddiasını farklı niceleyicilerle yazabilirsin. Dil felsefesinde aynı soruya geri dönüp konuşanın tekliği açıkça ileri sürüp sürmediğini, yoksa dinleyicinin zaten bildiğini mi varsaydığını tartışabilirsin."
     ],
     "topics": [
       "Dil",
@@ -134,34 +143,34 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
   },
   "quiz": [
     {
-      "question": "İki gezegen adı aynı nesneye aitse bilgi hangi bakımdan değişebilir?",
+      "question": "Bir defterde “17 açtı, 17 açtı, 42 açmadı” yazıyor. Hangi iki sayıyı raporlarsın?",
       "options": [
-        "Sunuş biçimi",
-        "Gezegen sayısı",
-        "Çekim yasası"
+        "İki açılış ve bir başarılı anahtar",
+        "İki açılış ve iki başarılı anahtar",
+        "Üç açılış ve bir başarılı anahtar"
       ],
       "answer": 0,
-      "explanation": "Frege aynı gönderimin farklı biçimlerde sunulabileceğini ileri sürer."
+      "explanation": "Üç denemenin ikisi başarılı. İki başarı da aynı numaraya ait."
     },
     {
-      "question": "Betimlemenin nesnesinden iki tane varsa hangi koşul aksar?",
+      "question": "Kilit yalnız parlak anahtarla açılıyor. “Kilidi açan tek anahtar paslıdır” cümlesinde hangi koşul aksıyor?",
       "options": [
-        "Geçmiş zaman",
+        "Varlık",
         "Teklik",
-        "Sözcük sayısı"
-      ],
-      "answer": 1,
-      "explanation": "Russell’ın çözümlemesinde yalnız bir nesne betimlemeyi karşılamalıdır."
-    },
-    {
-      "question": "Tek tahmin sapmasıyla aşağıdakilerden hangisi otomatik belirlenmez?",
-      "options": [
-        "Kayıt alınan saat",
-        "Gözlenen değer",
-        "Hangi varsayımın değiştirileceği"
+        "Paslı olma"
       ],
       "answer": 2,
-      "explanation": "Sapma tahmin ağındaki birçok etkenle bağlantılı olabilir. Bağımsız ölçüm gerekir."
+      "explanation": "Bir anahtar var ve başka hiçbiri açmıyor. Bu tek adayın özelliği cümledekiyle uyuşmuyor."
+    },
+    {
+      "question": "Öğle kaydı okunmuyor. Akşam 42 de açtı. Koşullar sabitken hangi soru hâlâ açık?",
+      "options": [
+        "Yedek var mı?",
+        "Öğlen hangi anahtar kullanıldı?",
+        "17 bu kilidi açabiliyor mu?"
+      ],
+      "answer": 1,
+      "explanation": "İki anahtarın da işe yaradığını bildiğinde öğlen ikisinden biri kullanılmış olabilir. Hangisinin kullanıldığını gösteren bir kayda ihtiyacın var."
     }
   ],
   "next": [
@@ -183,9 +192,9 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
       "note": "Anlam ve gönderim ayrımı."
     },
     {
-      "title": "Stanford Encyclopedia of Philosophy, Bertrand Russell",
-      "url": "https://plato.stanford.edu/entries/russell/",
-      "note": "Belirli betimlemeler ve mantıksal çözümleme."
+      "title": "Stanford Encyclopedia of Philosophy · Descriptions",
+      "url": "https://plato.stanford.edu/entries/descriptions/",
+      "note": "Russell’ın varlık ve teklik çözümlemesi ile gündelik kullanıma dayalı itirazları karşılaştır."
     },
     {
       "title": "Stanford Encyclopedia of Philosophy, Ludwig Wittgenstein",
@@ -206,14 +215,21 @@ window.ACELYA_DIGEST["analitik-felsefe"] = {
   "revision": "Aralık 2026",
   "moments": {
     "İki anahtar": {
-      "at": 920,
-      "question": "İkinci kapının eşiğinde gördüğün ışık, ilk anahtarla ilgili hangi cümleyi değiştirdi?",
-      "description": "İki kapı da açık. Paslı anahtarın kilidi açtığı hâlâ doğru, üstelik parlak anahtar da kilidi açtı. Teklik koşulu bozuldu."
+      "at": 914,
+      "question": "Kapının üçüncü kez açılmasıyla hangi numara ilk kez başarı hanesine girdi?",
+      "description": "Sabah ve öğlen 17, akşam 42 açtı. Üç açılışın ikisini aynı anahtar sağladı. Farklı anahtarların sayısı ancak akşam ikiye çıktı."
     },
     "Yalnız paslı anahtar": {
-      "at": 840,
-      "question": "İki adaydan birini elemek için neyi görmen gerekti?",
-      "description": "Sağdaki parlak anahtar denendi ve kapı kapalı kaldı. Solda ise aynı kilit paslı anahtarla açılmıştı. Bu ikisi arasında bir tek paslı anahtar işe yarıyor."
+      "at": 914,
+      "question": "İki başarılı kaydın hangi ayrıntısı “tek” sözüyle bağdaşıyor?",
+      "description": "Sabah ve öğlen aynı 17 numarası var. Akşam 42 numara denendi ve kapı kapalı kaldı. Bu iki adaydan yalnızca biri açtı."
     }
+  },
+  "reading": {
+    "question": "Kapı iki kez açıldı. İki anahtar mı kullanıldı?",
+    "intro": "Atölyede bir paslı, bir de parlak anahtar var. Paslı olanın numarası 17, parlak olanınki 42. Sabah ve öğlen kapı açılmış. Deftere “Birden çok anahtar işe yarıyor” yazmadan önce hangi ayrıntıyı kontrol edersin?",
+    "lens": "Her denemeden sonra sağdaki kayda bak. Aynı numara yeniden göründüğünde alttaki iki sayaçtan hangisi ilerliyor? Akşam 42 numaranın ne yaptığına dikkat et.",
+    "practice": "Kapı defterindeki eksik bilgiyi tamamla",
+    "takeaway": "Sabah ve öğlen kapı iki kez açıldı ama iki kayıtta da 17 yazıyordu. “Bir anahtar açtı” demek için bu yeter. “Tek anahtar açtı” diyebilmek için listedeki öteki adayın ne yaptığını da bilmen gerekir. Bir cümleyi sınarken önce neyi saydığını, sonra hangi adayları kapsadığını söyle."
   }
 };

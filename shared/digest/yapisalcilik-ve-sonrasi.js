@@ -1,70 +1,81 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yapisalcilik-ve-sonrasi"] = {
-  "predict": "Kartlar değişmeden kalırsa kaç ses izi görmeyi bekliyorsun? Yalnız kartlara bakarak konuşma sırasını çıkarabilir misin?",
+  "predict": "İlk iki kişiden sonra mikrofon nereye gidecek? Üçüncü kişi konuşmazsa kayıttan hangi sonucu çıkarabilirsin?",
   "transfer": {
-    "prompt": "Bir okul dergisinde bütün öğrenciler “yazar” olarak listelenmiş. Üç sayıda da yalnız aynı dört kişinin yazısı var. Hangi iki belge, öteki öğrencilerin yazılarının geri çevrilip çevrilmediğini anlamana yardım eder?",
-    "answer": "Gönderilen yazıların listesini ve editörlerin karar kayıtlarını karşılaştır. Öğrenciler hiç yazı göndermemiş de olabilir. İsim listesi rolü, yayımlanan sayılar sonucu gösteriyor. İki aşama arasındaki seçimi değerlendirmek için başvuru ve karar bilgisine ihtiyacın var."
+    "prompt": "Okul sergisinin çağrısında “Herkese açık” yazıyor. Duvarlarda yalnız son sınıfların işleri var. Alt sınıfların dışlandığı iddiasını hangi kayıtlarla sınarsın?",
+    "answer": "Çağrının kime ulaştığını, kimlerin başvurduğunu ve her başvuruya hangi kararın verildiğini karşılaştırırım. Başvurularla sergilenen işler arasındaki fark seçimi gösterir. Başvurmayan öğrencilerin nedenlerini anlamak için de onlara sorarım."
   },
   "slug": "yapisalcilik-ve-sonrasi",
   "title": "Yapısalcılık ve Sonrası",
   "field": "Felsefe ve Mantık",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Aynı kartı taşıyan üç kişinin söz sırasını izle. Bir işaretin anlamını, bir kurumun kuralını ve o kuralın nasıl uygulandığını farklı kanıtlarla araştır.",
-  "hook": "Üç kartta da “katılımcı” yazıyor. Toplantının ses kaydında iki kişi var. Üçüncü kişi söz istemedi mi, yoksa ona sıra mı gelmedi? Kartlara, konuşma kayıtlarına ve yönetmeliğe ayrı sorular sormayı dene.",
-  "bigIdea": "Bir işaretin değerini araştırırken onu öteki işaretlerle karşılaştır. Bir kurumda <strong>kimin söz alabildiğini</strong> anlamak için yönetmeliği, kayıtları ve zaman içinde değişen uygulamaları incele. Hangi kanıtı arayacağını sorduğun soru belirler.",
+  "tagline": "Bir toplantıda üç kart, iki ses var. Can söz istemedi mi, isteği geri mi çevrildi? Aynı sessizliğe iki açıklama getirip kurulun kayıtlarıyla sına.",
+  "hook": "Kayıtta Can’ın sesi yok. Söz talebi mi reddedildi? Toplantıya üç kişi geldi. Üçünün de kartında “katılımcı” yazıyor. Ada ile Ece’yi kayıtta duyuyorsun. Can’ın sessizliğini açıklamadan önce hangi belgeyi açardın?",
+  "bigIdea": "Bir sözcüğün değerini, aynı yerde kullanabileceğin başka sözcüklerle karşılaştırarak araştır. Sonra o adla anılan kişilerin neler yapabildiğine bak. <strong>Kartın adı, söz hakkı ve söz alma</strong> birbirinden ayrı üç bilgi verir.",
   "story": [
-    "Bir toplantıda herkesin kartına aynı adı yazmak eşitlik izlenimi verebilir. Toplantı bitince kartları bir yana, söz isteyenlerin listesini bir yana koy. Bu kez başka bir soru belirecek. Kart üzerindeki adın toplantıda ne işe yaradığını anlamak için başka hangi kayıtları görmelisin?",
+    "İki toplantıdan da birer ses dosyası kaldığını düşün. Salı günü kulüp sekreteri yalnız konuşanları not etmiş. Cuma günü ise başvuruları ve kurulun her başvuruya verdiği yanıtı da yazmış. Elli yıl sonra bir araştırmacı iki defteri açtığında ikinci gün çok daha fazla anlaşmazlık yaşandığını sanabilir. Oysa belki de yeni olan, insanların itirazlarını saklayan bir sütundur.",
     "Saussure’ün ders notlarından öğrencilerinin katkısıyla derlenen Genel Dilbilim Dersleri (1916), dil göstergelerinin değerini sistemdeki farklarla ilişkilendirir. Lévi-Strauss 1955 tarihli Mitlerin Yapısal İncelemesi’nde farklı anlatı sürümlerinde yer değiştiren ve dönüşen ilişkileri karşılaştırdı. Dil modeli antropolojiye taşındığında yöntem de uyarlanır.",
     "Foucault Hapishanenin Doğuşu’nda (1975) kurumların gözetim ve sınıflandırma pratiklerini tarihsel olarak araştırdı. Derrida Gramatoloji Üzerine’de (1967) bir metinde ayrıcalıklı görülen terimin dışladığı terime bağımlılığını sorguladı. Deleuze, özellikle Guattari’yle birlikte yazdığı Bin Yayla’da (1980), merkezsiz bağlantıların nasıl kurulabileceğine ilişkin kavramlar önerdi."
   ],
   "core": [
     {
-      "heading": "Saussure ile kartları yan yana getir",
-      "body": "Bir kulüpte konuk kartı taşıyanlar yalnızca toplantıyı izleyebiliyor. Üye kartı oy vermeye de yarıyor. Şimdi “oy hakkı olmayan üye” diye üçüncü bir kart ekle. Üye sözcüğü aynı kaldığı hâlde onu anlamak için yeni bir ayrım öğrenmen gerekiyor. Saussure’ün <strong>değer</strong> kavramını düşünürken bu örnekten yararlanabilirsin. Dil göstergesinin dizgede hangi başka göstergelerden nasıl ayrıldığını sor."
+      "heading": "Kart neyi ayırıyor?",
+      "body": "Bir kulüpte herkes dinleyebilir ama yalnız katılımcılar söz isteyebilir. Konuklara da aynı hak verilirse “katılımcı” sözcüğü kartta durur. İki kartın ayırt ettiği yetkilerden biri kaybolur. Saussure’ün <strong>değer</strong> fikrine buradan yaklaşabilirsin.",
+      "more": "Bir dilde tek sözcük, ötekinde iki sözcük",
+      "further": [
+        "Saussure Fransızca <em>mouton</em> ile İngilizce <em>sheep</em> sözcüklerini karşılaştırır. Çayırda aynı hayvanı gösterebilirler. Sofrada İngilizce <em>mutton</em> devreye girer. Bir sözcüğün dil içinde kapladığı alanı, komşu sözcüklerin nerede kullanıldığı da belirler. Kulüp kartları bu ilişkiyi düşünmek için kurduğumuz bir benzetme.",
+        "Bir anlatıda kurulu kurtaran kişi kapıdan çevrilmiş bir konuk olsun. İkinci anlatıda kurul aynı konuğu tehlikeden kurtarsın. Kişi listesi benzer, ama kimin kime yardım ettiği tersine döndü. İki anlatıyı yan yana yazıp içerisi ile dışarısı ve yardım eden ile yardım alan arasındaki bağı izle. Bu, anlatı çeşitlerini dönüşümleri üzerinden karşılaştırmaya küçük bir örnek."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Lévi-Strauss ile anlatıyı tersine çevir",
-      "body": "Bir anlatıda kurulu kurtaran kişi kapıdan çevrilmiş bir konuk olsun. İkinci anlatıda kurul aynı konuğu tehlikeden kurtarsın. Kişi listesi benzer, ama kimin kime yardım ettiği tersine döndü. İki anlatıyı yan yana yazıp içerisi ile dışarısı ve yardım eden ile yardım alan arasındaki bağı izle. Bu, anlatı çeşitlerini dönüşümleri üzerinden karşılaştırmaya küçük bir örnek."
+      "heading": "Defterde kime yer var?",
+      "body": "Kulüp ilk yıl yalnız konuşanların adlarını, ikinci yıl söz isteyen herkesi ve kurul kararını yazıyor. Eski defterde reddedilenleri nasıl sayarsın? Foucault’nun kurum tarihine yönelttiği sorulardan biri burada işe yarar. Kim, hangi işlemle <strong>kayda değer</strong> sayıldı?",
+      "more": "Kayıt düzeni davranışı da değiştirebilir",
+      "further": [
+        "Eski bir yoklama cetvelinde yalnız ad ve imza bulunuyor. Yeni cetvelde konuşma süresi, uyarı sayısı ve bir sonraki toplantıda söz hakkı da kaydediliyor. Hangi davranışlar artık ölçülebiliyor? Bu kayıtları kim tutuyor ve kim karar vermek için kullanıyor? Foucault’dan hareketle sınıflandırmanın tarihini araştırırken formu yazanların yanı sıra formun kurum içindeki dolaşımını da incele.",
+        "Kayda geçen başvuruların artması, talebin arttığını tek başına göstermez. İki defterin hangi tarihte tutulduğunu ve boş bırakılan satırların nasıl yorumlandığını da araştır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Foucault ile kayıtlara dön",
-      "body": "Eski bir yoklama cetvelinde yalnız ad ve imza bulunuyor. Yeni cetvelde konuşma süresi, uyarı sayısı ve bir sonraki toplantıda söz hakkı da kaydediliyor. Hangi davranışlar artık ölçülebiliyor? Bu kayıtları kim tutuyor ve kim karar vermek için kullanıyor? Foucault’dan hareketle sınıflandırmanın tarihini araştırırken formu yazanların yanı sıra formun kurum içindeki dolaşımını da incele."
-    },
-    {
-      "heading": "Derrida ile bir cümlenin içini aç",
-      "body": "Kuralı oku. “Yalnız bağımsız konuşmacılar söz alabilir. Bağımsızlığı kurul onaylar.” Metin bağımsızlığa üstünlük veriyor, ama bu sıfatın tanınması kurulun yetkisine bağlı. Bu iki cümlenin birbirini nasıl gerektirdiğini göster. Yapısökümde böyle bir bağımlılığın izini sürerken yorumu metnin sözcüklerine ve dışarıda bıraktığı olanaklara dayandırırsın."
-    },
-    {
-      "heading": "Deleuze ve Guattari ile başka bir yol çiz",
-      "body": "Bir öneri başkandan sekretere, oradan üyelere gidiyor. Aynı önerinin okuma grupları, arkadaşlıklar ve ortak projeler boyunca dolaştığını düşün. Bir bağ koptuğunda öneri başka bir yoldan ulaşabiliyor mu? <strong>Köksap</strong> fikrini tartışmak için farklı giriş noktaları olan bu ağı çiz. Birden çok yol bulunması, herkesin eşit etkiye sahip olduğunu göstermez."
+      "heading": "Kural kendi sınırını nasıl kuruyor?",
+      "body": "“Bağımsız konuşmacılar önceliklidir. Bağımsızlığı kurul onaylar.” İkinci cümleyi sil. İlk cümleye göre kime öncelik vereceğini hâlâ biliyor musun? Derrida’dan esinlenen bu okuma, bağımsızlığın tanınmasının bir onaya nasıl bağlandığını izliyor.",
+      "more": "Metindeki gerilimden yeni bağlantılara",
+      "further": [
+        "Kuralı oku. “Yalnız bağımsız konuşmacılar söz alabilir. Bağımsızlığı kurul onaylar.” Metin bağımsızlığa üstünlük veriyor, ama bu sıfatın tanınması kurulun yetkisine bağlı. Bu iki cümlenin birbirini nasıl gerektirdiğini göster. Yapısökümde böyle bir bağımlılığın izini sürerken yorumu metnin sözcüklerine ve dışarıda bıraktığı olanaklara dayandırırsın.",
+        "Bir öneri başkandan sekretere, oradan üyelere gidiyor. Aynı önerinin okuma grupları, arkadaşlıklar ve ortak projeler boyunca dolaştığını düşün. Bir bağ koptuğunda öneri başka bir yoldan ulaşabiliyor mu? <strong>Köksap</strong> fikrini tartışmak için farklı giriş noktaları olan bu ağı çiz. Birden çok yol bulunması, herkesin eşit etkiye sahip olduğunu göstermez.",
+        "Deleuze ve Guattari’nin rizom kavramıyla aynı önerinin birden çok yoldan dolaşımını izleyebilirsin. Beş düşünürün yanıtlarını tek bir görüş saymak yerine her biriyle hangi ilişkiyi araştırdığına dikkat et."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
     "experiments": [
       {
         "title": "Saussure ve göstergenin değeri",
-        "predict": "Üye kartı aynı kalsa da konukların oy kullanabilmesi üye olmanın anlamını nasıl etkiler?",
+        "predict": "Konuklara da oy hakkı verirsek üye kartının hangi işlevi kaybolur? Üyeler hâlâ hangi yetkiyle ayrılabilir?",
         "do": "Saussure’ü seç. Önce yalnız üyelerin, sonra herkesin oy kullandığı iki toplantı düşün. Kartların artık ayırt edemediği yetkiyi yaz.",
         "observe": "İlk toplantıda karttan oy hakkını çıkarabiliyorsun. İkincisinde iki kart da aynı oylamaya katılmayı sağlıyor.",
         "explain": "Kartın hangi farkı taşıdığını bulabilmek için diğer kartların işlevini de bilmen gerekiyor."
       },
       {
         "title": "Foucault ve sınıflandırmanın tarihi",
-        "predict": "Söz sürelerini kaydetmeye başlayan bir kurul, eskiden veremediği hangi kararı artık verebilir?",
-        "do": "Foucault’yu seç. Eski imza çizelgesiyle yeni konuşma süresi cetvelini karşılaştır. Bir sonraki oturumun sırasını bu sürelerin belirlediğini varsay.",
-        "observe": "Yeni cetvelle en az söz alan kişiyi öne alabilirsin. Yalnız imzalara bakarak aynı kararı veremezsin.",
-        "explain": "Sınıflandırmanın etkisini göstermek için bir kaydın kim tarafından, hangi tarihte, hangi kararda kullanıldığını araştır."
+        "predict": "İlk yıl yalnız konuşanları kaydedenler, ikinci yıl reddedilenleri de yazarsa iki yılı nasıl karşılaştırırsın?",
+        "do": "Foucault’yu seç. Ardından cuma gününün yalnız ses kaydına bak. Talep ve karar satırlarını teker teker aç.",
+        "observe": "Üçüncü kişinin konuşmadığını baştan biliyordun. Ret kararı ancak yeni satır açılınca göründü.",
+        "explain": "Kurumun kimi nasıl kaydettiği, araştırmacının hangi soruyu yanıtlayabileceğini değiştiriyor. Cuma günkü kararın geçmiş yıllarda ne sıklıkta alındığını henüz bilmiyoruz."
       },
       {
         "title": "Derrida ve metnin gerilimi",
-        "predict": "“Bağımsızlığını kurulun onayladığı kişiler konuşur” ifadesinde kimin yetkisine ihtiyaç var?",
+        "predict": "Kurulun onay cümlesini silince “bağımsız konuşmacı” sözü öncelik sırasını tek başına belirler mi?",
         "do": "Derrida’yı seç. “Bağımsızlık” ile “onay” sözcüklerini işaretle. Onayı kaldırırsan kuralın hangi adımının belirsizleştiğini yaz.",
         "observe": "Kurul, konuşmacının bağımsız sayılmasına karar veriyor. Üstün tutulan niteliğin tanınması bir başkasının yetkisine bağlı.",
         "explain": "Gerilimi yorumlarken metindeki iki ifadeyi birlikte göster. Bu ilişkiyi saptamak, kurulun niyetini de bildiğin anlamına gelmez."
       }
     ],
-    "intro": "Argüman haritasında önce kartların işlevlerini karşılaştır. Sonra aynı olayı bir yönetmelik maddesi ve bir toplantı tutanağı üzerinden oku. Başka bir yaklaşım seçtiğinde araştırma sorununun nasıl değiştiğini yaz."
+    "intro": "İki toplantıyı <a href='#soz-defteri'>söz defterinde</a> karşılaştırdın. Şimdi <a href='#argumanlar'>sav haritasından</a> bir yaklaşım seç. İtirazı okumadan önce o yaklaşımın hangi soruyu açık bıraktığını düşün."
   },
   "wow": [
     {
@@ -81,15 +92,15 @@ window.ACELYA_DIGEST["yapisalcilik-ve-sonrasi"] = {
     }
   ],
   "worked": {
-    "title": "Kayıtta iki ses var. Üçüncü kişi susturuldu mu?",
-    "prompt": "Ada, Ece ve Can’ın kartlarında “katılımcı” yazıyor. İlk oturumun kaydında yalnız Ada ve Ece’yi duyuyorsun. Can’ın konuşmasının engellendiği sonucuna varabilir misin?",
+    "title": "Üç imza, iki konuşmacı",
+    "prompt": "İmza kâğıdında Ada, Ece ve Can var. Eksiksiz ses kaydında yalnız Ada ile Ece konuşuyor. Bir arkadaşın “Başkan Can’ın söz talebini reddetti” diyor. Bu savı sınayacak en küçük kayıt ne olur?",
     "steps": [
-      "Kartlarla kayıtların yanıt verdiği soruları ayır. Adlandırmayı karttan, duyulan sesleri kayıttan öğrenirsin.",
-      "İki açıklama yaz. Oturum başkanı ilk iki kişiden sonra toplantıyı kapatmış olabilir. Can o gün konuşmak istememiş de olabilir.",
-      "Söz isteyenlerin listesini ve oturum tutanağını ara. Can’ın talebinin kaydedilmesi ve reddedilmesi açıklamalardan birini güçlendirir.",
-      "İkinci koşulda aynı üç kartın altında üç ses izi bul. Bu karşılaştırma kart üzerindeki sözcüğün konuşma sırasını tek başına belirlemediğini gösteriyor."
+      "Üç imza katılımı, iki ses kimin konuştuğunu gösteriyor. Can’ın başvurusu hakkında henüz hiçbir satır okumadın.",
+      "Aynı iki sesle biten iki olay kur. Can söz istemedi. Ya da istedi ve kurul geri çevirdi.",
+      "Söz isteyenler listesinde Can’ın adını bulmak ilk açıklamayı eler. Fakat başvuruyu kendisi de geri çekmiş olabilir.",
+      "Toplantı tarihi, Can’ın adı ve talebine verilen yanıt aynı satırda yazıyorsa o satırı kontrol et. “Ret” yazarsa ikinci açıklama desteklenir. Kararı kimin verdiğini ayrıca oku."
     ],
-    "result": "İlk kayıtta Can’ın sesi yok. Söz isteyip istemediğini ve varsa talebine ne yanıt verildiğini öğrenmeden nedenini bilemezsin. Söz verilmesi ile alınan kararı etkileyebilmek de iki ayrı sorudur."
+    "result": "Kurulun ret kaydı, talebin reddedildiğini gösterir. Kararı başkanın tek başına verdiğini ileri sürmek için yetki ve imza bilgisi de gerekir."
   },
   "misconceptions": [
     {
@@ -135,34 +146,34 @@ window.ACELYA_DIGEST["yapisalcilik-ve-sonrasi"] = {
   },
   "quiz": [
     {
-      "question": "Konuk kartı değişmedi ama yeni görevli kartı, konuğun eskiden girebildiği arşive özel erişim sağlıyor. Hangi ilişkiyi karşılaştırırsın?",
+      "question": "Yeni kuralda hem konuklar hem üyeler konuşabilir. Yalnız üyeler oy veriyor. Kartların hangi ayrımı sürüyor?",
       "options": [
-        "Kartların basıldığı kâğıtları",
-        "İki kartı birbirinden ayıran yetkileri",
-        "Görevlilerin yaşlarını"
+        "Söz isteyebilme",
+        "Oy kullanma yetkisi",
+        "Oturumu dinleyebilme"
       ],
       "answer": 1,
-      "explanation": "Konuk ve görevli kartlarının açtığı kapıları karşılaştır. İşaretlerin birbirine göre değerini bu farktan okuyabilirsin."
+      "explanation": "Artık iki grup da söz alabiliyor. Oylama başladığında kartlar farklı iş görüyor."
     },
     {
-      "question": "“Bağımsız konuşmacıların kuruldan onay alması gerekir” cümlesinin içindeki gerilim nerede?",
+      "question": "Bir öneri başkana uğramadan iki ayrı okuma grubundan bütün üyelere ulaştı. Hangi kaydı incelersen bu bağlantıları sınarsın?",
       "options": [
-        "Bağımsızlığın tanınması onaya bağlı.",
-        "Konuşmacı sayısı belirtilmemiş.",
-        "Toplantı yeri belirtilmemiş."
+        "İletilerin göndericilerini, alıcılarını ve zamanlarını",
+        "Kulübün üye sayısını",
+        "Başkanın görev süresini"
       ],
       "answer": 0,
-      "explanation": "Cümle bağımsız konuşmacıyı öne çıkarırken bağımsız sayılmayı kurulun yetkisine bağlıyor. Gerilimi bu iki koşul birlikte yaratıyor."
+      "explanation": "Birden fazla yol olduğunu göstermek için önerinin izlediği adımları karşılaştırırsın. Üye sayısı bu yolları göstermez."
     },
     {
-      "question": "Can’ın sesini kayıtta duymadın. Söz talebinin reddedildiği savını hangi kayıt en güçlü biçimde destekler?",
+      "question": "Karar defterinde Can’ın talebinin reddedildiği yazılı. Hangi sonuç için ek kanıt gerekir?",
       "options": [
-        "Katılımcı listesindeki imzası",
-        "Toplantının başlangıç saati",
-        "Talebi ve başkanın yanıtını içeren tutanak"
+        "Can’ın söz istediği",
+        "Talebin kabul edilmediği",
+        "Kararı başkanın tek başına verdiği"
       ],
       "answer": 2,
-      "explanation": "İmza katılımı gösterebilir. Talebi ve yanıtı içeren tutanak ise Can’ın söz isteyip istemediği ve bu isteğe nasıl karşılık verildiği hakkında kanıt sunar."
+      "explanation": "Ret satırı talebi ve yanıtı gösterir. Kararı kimin aldığını ve hangi yetkiyle imzaladığını ayrıca araştırırsın."
     }
   ],
   "next": [
@@ -216,5 +227,12 @@ window.ACELYA_DIGEST["yapisalcilik-ve-sonrasi"] = {
       "question": "Can’ın altında şimdilik düz bir çizgi var. Bu kareden sıranın ona hiç gelmeyeceğini çıkarabilir misin?",
       "description": "Ece konuşurken iki ses izi var. Can hâlâ bekliyor. Bu ana kadar üç kart da aynı kaldı."
     }
+  },
+  "reading": {
+    "question": "Kayıtta Can’ın sesi yok. Söz talebi mi reddedildi?",
+    "intro": "Toplantıya üç kişi geldi. Üçünün de kartında “katılımcı” yazıyor. Ada ile Ece’yi kayıtta duyuyorsun. Can’ın sessizliğini açıklamadan önce hangi belgeyi açardın?",
+    "lens": "Mikrofon el değiştirirken alttaki ses izlerini say. İki oturumun hangi ana kadar aynı göründüğünü bul.",
+    "practice": "İki toplantının kayıtlarını karşılaştır",
+    "takeaway": "Kart üç kişiye aynı adı veriyor. Ses kaydı ikisini duyuruyor. Talep listesiyle karar defterini birleştirince Can’ın salı günü söz istemediğini, cuma günü ise isteğinin reddedildiğini gördün. Bir sınıflandırmanın neyi ayırdığını ve uygulamada neleri görünmez bıraktığını birlikte sor."
   }
 };

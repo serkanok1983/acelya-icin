@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bilim Felsefesi: Sınır Çizme, Duhem–Quine, Kuhn, Lakatos, Gerçekçilik</title><meta name="description" content="İki model ilk üç geçitte aynı hızı öngörüyor. Tek ölçümle aralarındaki farkı bul ve beklenmeyen bir sonuçta hangi varsayımları sorgulayacağını seç."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bilim Felsefesi: Sınır Çizme, Duhem–Quine, Kuhn, Lakatos, Gerçekçilik</title><meta name="description" content="Bir radarın okuduğu hızı iki modelin öngörüleriyle karşılaştır. Aynı ölçümde hata sınırı daralınca iki öngörüyü birden nasıl eleyebilirsin?"><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .bf-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.bf-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.bf-intro h2{font-size:.95rem;margin:0 0 6px}.bf-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .bf-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.bf-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.bf-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .bf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}.bf-grid>div,.bf-grid>aside{min-width:0}
@@ -43,12 +43,37 @@ body.app-page svg.bf-svg{display:block;width:100%;height:auto;border:1px solid v
 .bf-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.bf-sources summary{cursor:pointer;color:var(--accent);min-height:36px}.bf-sources a{color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.bf-intro,.bf-grid,.bf-cards{grid-template-columns:1fr}.bf-panel{padding:14px}.bf-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.bf-item{grid-template-columns:1fr 1fr}.bf-item p{grid-column:1/-1}.bf-ps{grid-template-columns:1fr}.bf-quad{grid-template-columns:1fr 1fr}}
-</style><script defer src="shared/visual/player.js"></script>
+</style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
-<body class="app-page" data-page="bilim-felsefesi"><main class="app-content"><h1>Bilim Felsefesi: Bilim Nedir, Nasıl Değişir?</h1><p class="hint">Bir araç ilk üç geçitten saatte 10, 20 ve 30 km hızla geçiyor. Bundan sonra hızlanmayı sürdürecek mi, aynı hızda mı gidecek? İki araştırmacının elinde aynı üç kayıt var. Yeni bir ölçüm hakkını nerede kullanırsın?</p>
-
-<section class="bf-intro" aria-label="Alanın temel soruları"><article><h2>Bilim felsefesi ne sorar?</h2><p>Bilimi bilim olmayandan ne ayırır, bir kanıt bir kuramı ne zaman çürütür, kuramlar tarih içinde nasıl yer değiştirir, başarılı kuramların gözlenemeyen şeyler (elektron, alan, gen) hakkında söylediklerine inanmalı mıyız? Bu sayfa bu dört soruyu ve onlara verilen yarışan yanıtları ele alır.</p></article><article><h2>Bir tarihsel vaka ne öğretir?</h2><p>Bir gezegen beklenen yerde görünmezse önce hesabı mı, gözlemi mi, kuramı mı sorgularsın? Uranüs ile Merkür’ün yörüngelerindeki sapmalara verilen farklı yanıtları incele. Tarihte hangi seçimin yapıldığını öğrendikten sonra o günün bilgileriyle neyi savunabileceğini tart.</p></article><article><h2>Komşu sayfalar</h2><p>Hume'un tümevarım sorunu, yeşmavi, kuzgun paradoksu ve Bayesçi doğrulama <a href="epistemoloji.html">epistemoloji</a> sayfasında. Ölçme ve belirsizlik için <a href="bilimsel-yontem-olcme-ve-belirsizlik.html">bilimsel yöntem</a>, sıklıkçı sınama için <a href="hipotez-testi-ve-guven-araligi.html">hipotez testi</a>, geçerli çıkarım için <a href="mantik-ve-argumantasyon.html">mantık</a>, tarihsel ölçümler için <a href="bilim-tarihinden-deneyler.html">bilim tarihinden deneyler</a>.</p></article></section>
+<body class="app-page" data-page="bilim-felsefesi"><main class="app-content"><h1>Bilim Felsefesi: Bilim Nedir, Nasıl Değişir?</h1>
+<section class="field-study" id="radar-araligi" data-after-concepts aria-labelledby="radar-baslik">
+  <h3 id="radar-baslik">Tek ölçümle kaç model elenir?</h3>
+  <p>Beşinci geçitte artış modeli 50, sabit hız modeli 30 km/sa öngörüyor. Radar 40 gösterirken iki öngörüyü de içine alan en dar aralığı bul. Önce hata sınırını tahmin et.</p>
+  <svg viewBox="0 0 340 168" role="img" aria-label="Radarın olası hız aralığı ile 30 ve 50 kilometre bölü saat öngörüleri" aria-describedby="radar-sonuc">
+    <text x="110" y="25" fill="#ffc46d">Sabit · 30</text>
+    <text x="230" y="25" fill="#65dfce">Artış · 50</text>
+    <path d="M110 32V104M230 32V104" stroke="#829aaf" stroke-dasharray="4 4"/>
+    <g id="radar-olcum"></g>
+    <path d="M20 103H320" stroke="#c6d2de" stroke-width="2"/>
+    <rect x="103" y="96" width="14" height="14" fill="#ffc46d"/>
+    <circle cx="230" cy="103" r="8" fill="#65dfce"/>
+    <g id="radar-olcek"></g>
+    <text x="170" y="157">Hız (km/sa)</text>
+  </svg>
+  <div class="field-row"><label for="radar-hata">En büyük hata <b id="radar-sinir"></b></label>
+    <input type="range" id="radar-hata" min="0" max="15" step="1" value="2">
+  </div>
+  <div class="field-row"><label for="radar-hiz">Gösterge <b id="radar-deger"></b></label>
+    <input type="range" id="radar-hiz" min="30" max="50" step="1" value="40">
+  </div>
+  <output id="radar-sonuc" for="radar-hiz radar-hata"></output>
+  <p>Hata sınırını 2’ye geri getir. Göstergeyi 48’den 47’ye çekince hangi öngörüyü neden eledin? Yeni bir ölçümden önce cihazda neyi denetlerdin?</p>
+</section>
+<p class="lab-note">Radarın hata sınırını doğru kabul ettin. Şimdi başka bir gözlemle çelişen bir savı incele. Hangi yardımcı varsayımlara güvendiğini bul.</p>
+<details class="bf-sources"><summary>Bilim felsefesinin soruları ve ilgili dersler</summary><section class="bf-intro" aria-label="Alanın temel soruları"><article><h2>Bilim felsefesi ne sorar?</h2><p>Bilimi bilim olmayandan ne ayırır, bir kanıt bir kuramı ne zaman çürütür, kuramlar tarih içinde nasıl yer değiştirir, başarılı kuramların gözlenemeyen şeyler (elektron, alan, gen) hakkında söylediklerine inanmalı mıyız? Bu sayfa bu dört soruyu ve onlara verilen yarışan yanıtları ele alır.</p></article><article><h2>Bir tarihsel vaka ne öğretir?</h2><p>Bir gezegen beklenen yerde görünmezse önce hesabı mı, gözlemi mi, kuramı mı sorgularsın? Uranüs ile Merkür’ün yörüngelerindeki sapmalara verilen farklı yanıtları incele. Tarihte hangi seçimin yapıldığını öğrendikten sonra o günün bilgileriyle neyi savunabileceğini tart.</p></article><article><h2>Komşu sayfalar</h2><p>Hume'un tümevarım sorunu, yeşmavi, kuzgun paradoksu ve Bayesçi doğrulama <a href="epistemoloji.html">epistemoloji</a> sayfasında. Ölçme ve belirsizlik için <a href="bilimsel-yontem-olcme-ve-belirsizlik.html">bilimsel yöntem</a>, sıklıkçı sınama için <a href="hipotez-testi-ve-guven-araligi.html">hipotez testi</a>, geçerli çıkarım için <a href="mantik-ve-argumantasyon.html">mantık</a>, tarihsel ölçümler için <a href="bilim-tarihinden-deneyler.html">bilim tarihinden deneyler</a>.</p></article></section></details>
 
 <div class="bf-tabs" role="tablist" aria-label="Bilim felsefesi bölümleri"><button type="button" class="app-btn-ghost" id="tab-sinir" role="tab" aria-controls="panel-sinir" aria-selected="true" tabindex="0">01 · Sınır çizme</button><button type="button" class="app-btn-ghost" id="tab-dq" role="tab" aria-controls="panel-dq" aria-selected="false" tabindex="-1">02 · Duhem–Quine</button><button type="button" class="app-btn-ghost" id="tab-kuhn" role="tab" aria-controls="panel-kuhn" aria-selected="false" tabindex="-1">03 · Kuhn ve devrimler</button><button type="button" class="app-btn-ghost" id="tab-lakatos" role="tab" aria-controls="panel-lakatos" aria-selected="false" tabindex="-1">04 · Lakatos ve programlar</button><button type="button" class="app-btn-ghost" id="tab-gercek" role="tab" aria-controls="panel-gercek" aria-selected="false" tabindex="-1">05 · Gerçekçilik tartışması</button></div>
 
@@ -231,7 +256,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div></section>
 </section>
 
-<details class="bf-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
+<details class="bf-sources" data-reading-sources><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/pseudo-science/" rel="noopener">Science and Pseudo-Science</a>, <a href="https://plato.stanford.edu/entries/popper/" rel="noopener">Karl Popper</a>, <a href="https://plato.stanford.edu/entries/vienna-circle/" rel="noopener">Vienna Circle</a>, <a href="https://plato.stanford.edu/entries/scientific-underdetermination/" rel="noopener">Underdetermination of Scientific Theory</a>, <a href="https://plato.stanford.edu/entries/thomas-kuhn/" rel="noopener">Thomas Kuhn</a>, <a href="https://plato.stanford.edu/entries/lakatos/" rel="noopener">Imre Lakatos</a>, <a href="https://plato.stanford.edu/entries/feyerabend/" rel="noopener">Paul Feyerabend</a>, <a href="https://plato.stanford.edu/entries/scientific-realism/" rel="noopener">Scientific Realism</a>, <a href="https://plato.stanford.edu/entries/structural-realism/" rel="noopener">Structural Realism</a>.</li>
 <li>Internet Encyclopedia of Philosophy: <a href="https://iep.utm.edu/pseudoscience-demarcation/" rel="noopener">Pseudoscience and the Demarcation Problem</a>, <a href="https://iep.utm.edu/sci-real/" rel="noopener">Scientific Realism and Antirealism</a>.</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/The_Logic_of_Scientific_Discovery" rel="noopener">The Logic of Scientific Discovery</a>, <a href="https://en.wikipedia.org/wiki/Discovery_of_Neptune" rel="noopener">Discovery of Neptune</a>, <a href="https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)" rel="noopener">Vulcan (hypothetical planet)</a>, <a href="https://en.wikipedia.org/wiki/Copernican_Revolution" rel="noopener">Copernican Revolution</a>, <a href="https://en.wikipedia.org/wiki/Tycho_Brahe" rel="noopener">Tycho Brahe</a>, <a href="https://en.wikipedia.org/wiki/Astronomia_nova" rel="noopener">Astronomia nova</a>, <a href="https://en.wikipedia.org/wiki/Phases_of_Venus" rel="noopener">Phases of Venus</a>, <a href="https://en.wikipedia.org/wiki/Stellar_parallax" rel="noopener">Stellar parallax</a>, <a href="https://en.wikipedia.org/wiki/Chemical_revolution" rel="noopener">Chemical revolution</a>, <a href="https://en.wikipedia.org/wiki/Phlogiston_theory" rel="noopener">Phlogiston theory</a>, <a href="https://en.wikipedia.org/wiki/Antoine_Lavoisier" rel="noopener">Antoine Lavoisier</a>, <a href="https://en.wikipedia.org/wiki/Pessimistic_induction" rel="noopener">Pessimistic induction</a>, <a href="https://en.wikipedia.org/wiki/McLean_v._Arkansas" rel="noopener">McLean v. Arkansas</a>.</li>
@@ -609,4 +634,31 @@ function reset(k){({sinir:resetDm,dq:resetDq,kuhn:resetKu,lakatos:resetLk,gercek
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
 buildDm();buildKv();buildRl();buildPs();
 resetDm();resetDq();resetKu();resetLk();resetRe();
-})();</script></body></html>
+})();</script>
+<script>
+(() => {
+  const byId = id => document.getElementById("radar-" + id);
+  const x = speed => 170 + 6 * (speed - 40);
+  byId("olcek").innerHTML = [20, 30, 40, 50, 60].map(v => `<text x="${x(v)}" y="130">${v}</text>`).join("");
+  function readRadar() {
+    const speed = Number(byId("hiz").value), error = Number(byId("hata").value);
+    const low = speed - error, high = speed + error;
+    byId("sinir").textContent = error + " km/sa";
+    byId("deger").textContent = speed + " km/sa";
+    byId("hiz").setAttribute("aria-valuetext", "Saatte " + speed + " kilometre");
+    byId("hata").setAttribute("aria-valuetext", "Saatte " + error + " kilometre");
+    byId("olcum").innerHTML = `
+      <rect x="${x(low)}" width="${x(high)-x(low)}" y="40" height="71" fill="#bcd9ff" opacity=".19"/>
+      <path d="M${x(low)} 105V76H${x(high)}V105" stroke="#f3f8ff" fill="none" stroke-width="2"/>
+      <path d="M${x(speed)-6} 65h12l-6 10Z" fill="#f28c79"/>
+      <text x="${x(speed)}" y="58">${speed} ± ${error}</text>`;
+    const up = high >= 50, flat = low <= 30;
+    const result = up && flat ? "İki öngörü de uyuyor." : up ? "Yalnız artış modeli uyuyor." :
+      flat ? "Yalnız sabit hız modeli uyuyor." : "İki öngörü de dışarıda.";
+    byId("sonuc").textContent = `Olası hız ${low}–${high} km/sa. Gösterge ile 30 arasındaki fark ${speed-30}, 50 arasındaki fark ${50-speed} km/sa. ${result}`;
+  }
+  byId("araligi").addEventListener("input", readRadar);
+  readRadar();
+})();
+</script>
+</body></html>

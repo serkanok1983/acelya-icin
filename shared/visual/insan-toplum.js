@@ -315,6 +315,7 @@
     ],
     (g, t) => {
       const x = 307, y = 214;
+      g.rect(0,0,800,400,"#0e1c28");
       const edge = (u, j) => 93 + 53 * j + Math.sin(u / 37 + j) * 6;
       const coal = () => g.path([[x-15,y+2],[x-7,y-9],[x+9,y-6],[x+14,y+5],[x-5,y+9]], paper, 2, "#221f20", true);
       function section() {
@@ -355,10 +356,32 @@
           }
           ctx.restore();
         }
-        if (t >= (g.choice ? 0.76 : 0.24)) coal();
+        const arrival = g.choice ? .76 : .24;
+        if(t>=arrival){
+          coal();
+          const wave=g.phase(t,arrival,arrival+.10);
+          if(wave<1)g.circle(x,y,18+wave*21,null,"#ffca76",2.3);
+        }
+        // İzlenen üst sınır, geç açılmış çukurda iki parçaya ayrılır.
+        const stop=52+432*g.phase(t,.52,.91);
+        const run=(start,limit) => {
+          if(stop<=start)return;
+          const points=[];
+          for(let u=start;u<Math.min(limit,stop);u+=3)points.push([u,edge(u,2)]);
+          points.push([Math.min(limit,stop),edge(Math.min(limit,stop),2)]);
+          g.path(points,"#ffcf82",3.8);
+          if(stop<limit)g.circle(stop,edge(stop,2),5,"#ffcf82");
+        };
+        if(g.choice){run(52,252);run(362,484);}
+        else run(52,484);
       }
       section();
       const focus = g.phase(t, 0.48, 0.92);
+      g.ctx.save();
+      g.ctx.setLineDash([5,6]);
+      g.line(53,y,x-42,y,"#bdebeb",2);
+      g.line(x+42,y,478,y,"#bdebeb",2);
+      g.ctx.restore();
       g.circle(x,y,42,null,p,2);
       g.line(x+28,y-32,544,121,p,1.5);
       g.line(x+36,y+22,544,269,p,1.5);
@@ -373,9 +396,14 @@
       section();
       g.ctx.restore();
       g.circle(634,195,107,null,p,4);
+      if(t>.90){
+        const cut=g.choice;
+        g.text(268,343,cut?"Sınır kesildi":"Sınır kesintisiz",22,"#ffcf82","center");
+        g.text(634,343,cut?"Yeni dolgu":"Eski tabaka",22,"#bdebeb","center");
+      }
       word(g,263,57,t < 0.51 ? "Katmanların oluşumu" : g.choice ? "Sonradan açılan çukur" : "Kesintisiz tabakalar",22);
       word(g,634,57,"Yakın plan",22);
-      cap(g,t < 0.76 ? "Kömürü çevreleyen sınırları izle" : g.choice ? "Kömür çukurun dolgusunda" : "Kömür kesintisiz tabakanın içinde");
+      cap(g,t < 0.76 ? "Yatay kılavuzla toprak sınırını karşılaştır" : g.choice ? "Kömür çukurun dolgusunda" : "Kömür kesintisiz tabakanın içinde");
     },
   );
   scenes["arkeoloji-ve-tarihleme"].choices = {
@@ -467,10 +495,25 @@
       points.push([q, y(x)]);
       g.path(points, teal, 3.6);
       g.circle(q, y(x), 7, teal, paper);
+      // Dönüş izlerini ve o andaki hareket yönünü ayrı göster.
+      const half = Math.PI/Math.sqrt((2*Math.PI/450)**2-1/(6*450)**2);
+      const turns = Math.floor((elapsed+.5)/half);
+      for(let j=1;j<=turns;j++){
+        const xx=445+320*j*half/900, yy=y(balanceReading(j*half,sign));
+        g.circle(xx,yy,6,gold,"#122b37",2);
+      }
+      const speed=balanceReading(elapsed+.2,sign)-balanceReading(elapsed-.2,sign);
+      const direction=Math.abs(speed)<.00008 ? 0 : Math.sign(speed);
+      if(direction) {
+        const tip=194-dy-direction*(12+Math.abs(speed)*4300);
+        g.line(386,194-dy,386,tip,teal,3);
+        g.line(379,tip+direction*9,386,tip,teal,3);
+        g.line(393,tip+direction*9,386,tip,teal,3);
+      }else g.circle(386,194-dy,6,gold);
       g.text(606, 194+sign*68, mm(x) + " mm", 26, teal, "center");
       g.text(606, 194+sign*68+34, "Denge  " + mm(equilibrium) + " mm", 20, gold, "center");
-      g.text(209, 373, "Açı 100 kat büyütüldü", 20, muted, "center");
-      g.text(605, 373, Math.round(elapsed) + " saniye", 22, paper, "center");
+      g.text(209, 373, "Açı ×100   ·   Sağ uç "+(direction===0?"duruyor":direction>0?"yukarı":"aşağı"), 21, paper, "center");
+      g.text(605, 373, Math.round(elapsed)+" sn   ·   "+turns+" dönüş", 22, paper, "center");
     },
     ["Birinci konum", "Ters konum"],
     [

@@ -17,14 +17,14 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Terazinin ilk dönüşünü yakala. Bir gölgeden Dünya’nın çevresine, salınan bir çubuktan Dünya’nın yoğunluğuna giderken hangi bilgiyi eklediğini bul.",
-  "hook": "Bir fotoğrafta terazinin sağ ucu 2 milimetre aşağıda. Çubuğun dengesi de orası mı? Dönüş anını bul. Sonra aynı deneyi büyük kürelerin yerini değiştirerek tekrarla.",
-  "predict": "Çubuğa üstten bak. İlk dönüşte sol uç yukarıda mı, aşağıda mı kalacak? Sağ ucun izi bu sırada sarı denge çizgisini geçmiş olur mu?",
+  "tagline": "Çubuk bir an durduğunda dengeyi geçmiş olabilir mi? Cavendish’in üç ölçümünü cetvelde dene. Beş tarihî deneyde gözlemden sonuca giden adımları izle.",
+  "hook": "Çubuk bir an durdu. Dengeyi bulduk mu? Bir telin ucunda asılı çubuğun iki ucunda küçük küreler var. Yakınlarına iki büyük küre getiriyorsun. Çubuk ağır ağır dönüyor. Cetveli okumak için hangi anı seçersin?",
+  "predict": "Sağ uç sarı çizgiye geldiğinde hemen geri mi dönecek? İlk dönüş noktasını çizginin hangi yanında bekliyorsun?",
   "transfer": {
-    "prompt": "Eski bir gözlem defterinde iki kentin gölge açıları arasındaki fark 9° yazıyor. Kentler aynı meridyen üzerindeyse bu açı Dünya’nın çevresini bulmaya nasıl yardım eder?",
-    "answer": "Güneş ışınlarını paralel, Dünya’yı küre kabul edelim ve ölçümler aynı gün yerel öğlede yapılmış olsun. İşaretli açıların 9° farkı bir tam dönüşün kırkta biridir. İki kent arasındaki meridyen yayını 40 ile çarparak çevreyi tahmin edebilirsin."
+    "prompt": "Bir laboratuvar defterinde 32, 12 ve 27 bölmede art arda üç dönüş kaydı var. Arkadaşın ibreyi ilk durduğu anda fotoğraflayıp “Denge 32” yazmış. Hangi hesabı gösterirsin? Fotoğraftan tek başına ne öğrenebilirsin?",
+    "answer": "Aynı yöndeki iki ucu ortalayınca (32 + 27) ÷ 2 = 29,5 bulurum. Karşı uçla birleştirince (29,5 + 12) ÷ 2 = 20,75 bölme çıkar. Bu bir denge tahminidir. Fotoğraf tek bir konum gösterir. Hızın o anda sıfır olduğunu bile anlamak için komşu anları görmem gerekir."
   },
-  "bigIdea": "Bir sayı gördüğünde üç şeyi ayır. Gözlemci ne okudu, bu okumayı hangi varsayımla başka bir büyüklüğe çevirdi, bize hangi belge kaldı? Beş deneyde de bu soruların yanıtı, sonucun ne kadarını yeniden sınayabildiğini belirliyor.",
+  "bigIdea": "Dönüş noktasında çubuğun <strong>hızı</strong> bir an sıfır olur. Dengede ise iki yöndeki döndürme etkileri birbirini götürür. Çubuk hız kazanmışsa bu noktadan geçip yoluna devam eder. Cetvelde gördüğün durakla aradığın dengeyi nasıl ayırırsın?",
   "story": [
     "Bir kitabın son sayfasında tek sayı kaldığını düşün. Hesap doğru mu, ölçü birimi neydi, gözlemci hangi ayrıntıyı atladı? Eratosthenes’in Dünya’nın çevresini nasıl bulduğunu araştırırken daha da zor bir durumla karşılaşıyoruz. Kendi kitabı kayıp. En ayrıntılı anlatımlardan birini yüzyıllar sonra yazan Kleomedes’ten okuyoruz. Aktardığı açı bir tam dönüşün ellide biri. Kentler arasındaki uzaklığı elliyle çarpmak kolay. Peki o hesabın birimi olan stadion tam olarak kaç metreydi? Birinci deneyde aynı hesabı sekiz farklı uzunlukla yapınca bu sorunun neden önemli olduğunu göreceksin.",
     "Galileo'nun eğik düzlemi ise yayımlanmış bir metne dayanır. Engizisyon eserlerinin basılmasını yasaklamıştı; <em>İki Yeni Bilim</em> 1638'de Leiden'de Elzevir'in baskısıyla çıktı. Orada 12 kubitlik bir kalas, parşömenle kaplı bir oluk, sert ve yuvarlak bir tunç top ve suyu tartarak çalışan bir saat anlatılır. Alexandre Koyré bu deneylerin çoğunu süs sayıp yasanın akıl yoluyla kurulduğunu düşündü. Thomas Settle 1961'de düzeneği tarife göre yeniden kurdu ve sonuçların Galileo'nun anlattığıyla tutarlı çıktığını gösterdi. Stillman Drake de 1973'ten başlayarak Galileo'nun 1604 dolaylarına tarihlenen yayımlanmamış çalışma kâğıtlarını çözümledi ve içlerinde gerçek ölçüm kayıtları buldu. Tartışma \"yaptı mı?\" sorusundan \"hangi doğrulukla?\" sorusuna kaydı.",
@@ -33,63 +33,93 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
   ],
   "core": [
     {
-      "heading": "Bir deneyi yeniden kurmak neyi kanıtlar?",
-      "body": "Bir müze vitrininin önündesin. Eğik düzlemde beş çan var. Top her çana eşit zaman aralıklarıyla çarpıyor. Galileo da bu sesi duymuş olabilir mi? Museo Galileo bu düzeneği 19. yüzyılın başına tarihlendiriyor. Alet, böyle bir düzenekle hareketin nasıl ölçülebileceğini gösterir. Galileo’nun ne yaptığını araştırırken onun notlarına ve yayımladığı metne de bakmak gerekir. Buradaki benzetimlere aynı soruyla yaklaş. Ekranda üretilen bir gözlemi tarihî bir defterden alınmış kayıt gibi okuma.",
-      "formula": "Gözlem → varsayım → çıkarım",
-      "formulaNote": "Önce hangi iddiayı sınadığını yaz. Sonra her adımın dayandığı belgeyi ya da hesabı göster."
-    },
-    {
-      "heading": "Eratosthenes: yöntem kesin, birim belirsiz",
-      "body": "Güneş ışınları paralel sayılırsa, İskenderiye'de gölgenin dik çubukla yaptığı açı, iki kenti Dünya'nın merkezinden gören açıya eşittir. Oran kurmak yeter: açı tam çemberin kaçta biriyse uzaklık da çevrenin o kadarıdır. Sorun ölçeğin öteki ucundadır. Stadion için önerilen değerler 157,2 m'den 210 m'ye uzanır. Aynı 250 000 stadion, birim seçimine göre 39 300 km de olabilir, 52 500 km de. Açıdaki bir yay dakikalık hata ise sonucu yalnız % 0,23 değiştirir. \"Eratosthenes ne kadar doğru buldu?\" sorusunun yanıtı ölçümden çok birim tartışmasına bağlıdır. MacTutor'un aktardığına göre Rawlins, Eratosthenes'in kendi ölçtüğü tek değerin 7°12′ olduğunu ve bunun 16′ hatalı olduğunu savunur.",
-      "formula": "C = d · 360° / θ",
-      "formulaNote": "d iki kent arası uzaklık, θ gölge açısı. θ'daki göreli hata C'ye aynı oranda geçer: Δθ/θ = 1′/432′ ≈ % 0,23."
-    },
-    {
-      "heading": "Galileo: düşmeyi seyreltmek ve 5/7 çarpanı",
-      "body": "Serbest düşmede iki metre saniyenin altında biter; su saatiyle bölünemez. Eğik düzlem ivmeyi küçültür ama yasanın biçimini korur: d = a t²/2 olduğundan yol dört katına çıkınca süre iki katına çıkar. Galileo'nun bilmediği bir ayrıntı var. Yuvarlanan top enerjisinin bir kısmını dönmeye harcar. Dolu kürede eylemsizlik momenti (2/5) m r² olduğundan ivme g sin θ değil, (5/7) g sin θ olur. Bu çarpan t² yasasını değiştirmez, yalnız doğrunun eğimini değiştirir. Galileo'nun deneyi yasanın biçimini sınar; g'nin değerini ölçmez.",
-      "formula": "a = g sin θ / (1 + I/(m r²)) = (5/7) g sin θ",
-      "formulaNote": "Dolu küre için I = (2/5) m r². Sayfada kalas 6,7 m, yükseltilen uç 60 cm: a = 0,627 m/s², tam yol için t = √(2d/a) = 4,62 s."
-    },
-    {
-      "heading": "Kepler: sekiz dakika neden ikinci mertebe?",
-      "body": "Ekuant modelinde gezegen bir çemberde döner, ama düzgün hız yalnız ekuant denen ayrı bir noktadan bakınca görünür. Bu düzenek, elipsin ve alan yasasının verdiği boylamı dış merkezliğin birinci kuvvetine kadar doğru taklit eder. Fark ikinci mertebede kalır ve küçük e için yaklaşık e²/4 radyandır. Mars için (e = 0,0935) bu 7,5′ eder, üst terimlerle birlikte yaklaşık 9′. Hata e² ile ölçeklendiği için dış merkezliği yarı olan bir yörüngede dörtte bire iner. Kepler'in kararını iki şey birlikte zorladı: Mars'ın görece basık yörüngesi ve Tycho'nun iki yay dakikalık verisi. Biri eksik olsaydı ekuant yeterli görünürdü.",
-      "formula": "Δλ<sub>ekuant</sub> ≈ e²/4 rad  (e = 0,0935 → 7,5′)",
-      "formulaNote": "1 rad = 3437,7′. Sayfanın üretilmiş verisinde, eşit kaymalı modelin yörünge boyunca en büyük boylam hatası 8,98′ çıkar."
-    },
-    {
-      "heading": "Çubuğun ilk dönüşü ile dengeyi ayır",
-      "body": "Çubuk durgunken büyük küreleri yerlerine getir. Uçlar hızlanır. Denge konumunda telin geri çeviren etkisi ile çekim dengelense de çubuk o sırada hareket ettiği için yoluna devam eder. Uç ilk kez geri döndüğünde kısa bir an durur. Orada ise telin etkisi daha büyüktür.<br><br>İzden iki bilgi çıkarabilirsin. Salınımın merkezi denge konumunu, aynı yöndeki iki tepe arasında geçen süre periyodu verir. Bu bilgiler ve düzeneğin boyutlarıyla bugünkü gösterimde G’yi hesaplarız. Cavendish’in kendi sorusu Dünya’nın yoğunluğu hakkındaydı. Rømer’in süre ölçümünden hız çıkarmak da benzer biçimde ek bir hesap gerektirir.",
+      "heading": "Cetveldeki iki komşu iz",
+      "body": "Salıncakta en yükseğe çıktığın anı düşün. Bir an durur, sonra hızlanarak geri gelirsin. Terazinin çubuğu da böyle yön değiştirir. Ardışık iki dönüş noktasının ortasını bulmak, dengeyi kestirmek için iyi bir ilk denemedir.",
       "formula": "G = 2π² L r² θ / (M T²)   ·   ρ<sub>Dünya</sub> = 3g / (4π R G)   ·   c = 1 AB / τ",
-      "formulaNote": "Burulma formülü bugünkü bir yeniden kuruluştur; Cavendish'in hesap yolu farklıydı. τ, ışığın 1 AB'yi geçme süresidir: bugün 499,0 s, Rømer'in 22 dakikasıyla 660 s."
+      "formulaNote": "Burulma formülü bugünkü bir yeniden kuruluştur; Cavendish'in hesap yolu farklıydı. τ, ışığın 1 AB'yi geçme süresidir: bugün 499,0 s, Rømer'in 22 dakikasıyla 660 s.",
+      "more": "Tel, çekim ve denge açısı",
+      "further": [
+        "Çubuk durgunken büyük küreleri yerlerine getir. Uçlar hızlanır. Denge konumunda telin geri çeviren etkisi ile çekim dengelense de çubuk o sırada hareket ettiği için yoluna devam eder. Uç ilk kez geri döndüğünde kısa bir an durur. Orada ise telin etkisi daha büyüktür.<br><br>İzden iki bilgi çıkarabilirsin. Salınımın merkezi denge konumunu, aynı yöndeki iki tepe arasında geçen süre periyodu verir. Bu bilgiler ve düzeneğin boyutlarıyla bugünkü gösterimde G’yi hesaplarız. Cavendish’in kendi sorusu Dünya’nın yoğunluğu hakkındaydı. Rømer’in süre ölçümünden hız çıkarmak da benzer biçimde ek bir hesap gerektirir.",
+        "Tork dengesini yaz. Her küçük küreye F = GMm/r² kuvveti L/2 kolla etki eder; iki küre birlikte F·L torku yapar. Tel κθ ile karşı koyar: κθ = GMmL/r². Periyot ise T = 2π√(I/κ) ve I = 2·m(L/2)² = mL²/2 ile κ = 2π²mL²/T² verir. Bunları birleştirince küçük kürenin kütlesi m sadeleşir: θ = GMT²/(2π²Lr²).",
+        "Sayıları koy: θ = 6,674 × 10⁻¹¹ · 158 · 450² / (2π² · 1,8288 · 0,225²) ≈ 1,17 × 10⁻³ rad = 0,0669°. Deneydeki \"Sapma açısı\" okumasının altındaki model değeri budur.",
+        "Çubuk ucunun yer değiştirmesi x = θ·L/2 ≈ 1,17 × 10⁻³ · 0,914 m ≈ 1,068 mm olur, yani 0,254 mm'lik bölmenin ancak 4,2 katı. Küreler A'dan B'ye çevrilince denge 2θ kadar kayar, bu da yaklaşık 2,14 mm ya da 8,4 bölme eder. Tek bir okumadaki bir bölmelik hata kaymanın yaklaşık % 12'sidir; denge bu yüzden ardışık uç noktaların ortalamasıyla bulunur. İlk tel (T = 900 s) θ'yı T² ile 4 kat büyütür ve ucu 4,27 mm oynatır."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Üçüncü iz neden işe yarar?",
+      "body": "Her salınımda çubuk biraz enerji kaybeder. İlk sapma ikincisinden büyükse iki ucun ortası ilk uca yakın kalır. Cavendish aynı taraftaki birinci ve üçüncü uçları önce kendi aralarında ortaladı. Böylece ortadaki ölçümü zaman bakımından iki yandan çevreledi.",
+      "more": "Kalan hatayı hesapla",
+      "further": [
+        "Dengeye göre ilk sapma A olsun. Her yarım salınımda genliğin r kadarı kalıyorsa ilk üç sapma A, −Ar ve Ar² olur. İki uçlu tahmin A(1 − r)/2 kadar yanılır. Üç ölçümü 1, 2, 1 ağırlıklarıyla birleştirince hata A(1 − r)²/4 olur. Sönüm varsa bu hata küçülür ama genel olarak sıfıra inmez.",
+        "Yoğunluğu G'ye çevir. Yüzeyde g = GM<sub>D</sub>/R² ve M<sub>D</sub> = (4/3)πR³ρ olduğundan g = (4/3)πGRρ. Buradan G = 3g/(4πRρ) çıkar. g = 9,80665 m/s², R = 6,371 × 10⁶ m, ρ = 5448 kg/m³ ile G ≈ 6,745 × 10⁻¹¹ m³ kg⁻¹ s⁻², yani CODATA değerinden yaklaşık % 1 büyük.",
+        "İki konumun dengesini tek deneyde ölçmek için Cavendish adımını sıfırla. Küreleri A konumuna getir. En az üç dönüş kaydedilince B’ye geç. Üç dönüş daha bekle. Ölçülen periyodu yaklaşık 7,5 dakika bulursun. G ve yoğunluk için bulacağın değerler, geçiş anına ve okuma gürültüsüne göre biraz değişir.",
+        "Tek yönde denge açısı yaklaşık 0,067° ve uçtaki kayma yaklaşık 1,068 mm. İki denge arası yaklaşık 2,14 mm, yani 8,4 bölme. Cavendish’in makalesinde verilen oran 5,48’di. Tabloların düzeltilmiş ortalaması 5,448 kullanıldığında G yaklaşık 6,74 × 10⁻¹¹ m³ kg⁻¹ s⁻² çıkıyor."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Bir ölçüm, bir varsayım",
+      "body": "Çubuğun kaç bölme döndüğünden Dünya’nın yoğunluğuna geçmek için düzeneğin boyutları ve telin davranışı da gerekir. Eratosthenes’in gölge açısından Dünya’nın çevresine geçerken iki kent arasındaki uzaklığa ihtiyaç duyması da aynı türden bir adımdır.",
+      "formula": "C = d · 360° / θ",
+      "formulaNote": "d iki kent arası uzaklık, θ gölge açısı. θ'daki göreli hata C'ye aynı oranda geçer: Δθ/θ = 1′/432′ ≈ % 0,23.",
+      "more": "Gölgenin açısını uzunluğa çevir",
+      "further": [
+        "Güneş ışınları paralel sayılırsa, İskenderiye'de gölgenin dik çubukla yaptığı açı, iki kenti Dünya'nın merkezinden gören açıya eşittir. Oran kurmak yeter: açı tam çemberin kaçta biriyse uzaklık da çevrenin o kadarıdır. Sorun ölçeğin öteki ucundadır. Stadion için önerilen değerler 157,2 m'den 210 m'ye uzanır. Aynı 250 000 stadion, birim seçimine göre 39 300 km de olabilir, 52 500 km de. Açıdaki bir yay dakikalık hata ise sonucu yalnız % 0,23 değiştirir. \"Eratosthenes ne kadar doğru buldu?\" sorusunun yanıtı ölçümden çok birim tartışmasına bağlıdır. MacTutor'un aktardığına göre Rawlins, Eratosthenes'in kendi ölçtüğü tek değerin 7°12′ olduğunu ve bunun 16′ hatalı olduğunu savunur."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Bir gösterim, bir tarihî belge",
+      "body": "Bugün çanlı bir eğik düzlem kurup eşit aralıklarla ses duyabilirsin. Bu, düzeneğin çalıştığını gösterir. Galileo’nun hangi düzeneği kullandığını öğrenmek için kendi metninde suyu nasıl ölçtüğünü anlattığı bölüme bakarsın.",
+      "formula": "a = g sin θ / (1 + I/(m r²)) = (5/7) g sin θ",
+      "formulaNote": "Dolu küre için I = (2/5) m r². Sayfada kalas 6,7 m, yükseltilen uç 60 cm: a = 0,627 m/s², tam yol için t = √(2d/a) = 4,62 s.",
+      "more": "Topun dönmesi sonucu nasıl etkiler?",
+      "further": [
+        "Bir müze vitrininin önündesin. Eğik düzlemde beş çan var. Top her çana eşit zaman aralıklarıyla çarpıyor. Galileo da bu sesi duymuş olabilir mi? Museo Galileo bu düzeneği 19. yüzyılın başına tarihlendiriyor. Alet, böyle bir düzenekle hareketin nasıl ölçülebileceğini gösterir. Galileo’nun ne yaptığını araştırırken onun notlarına ve yayımladığı metne de bakmak gerekir. Buradaki benzetimlere aynı soruyla yaklaş. Ekranda üretilen bir gözlemi tarihî bir defterden alınmış kayıt gibi okuma.",
+        "Serbest düşmede iki metrelik yol bir saniyeden kısa sürer. Bu süreyi su saatiyle ölçmek zordur. Eğik düzlem ivmeyi küçültür ama yasanın biçimini korur: d = a t²/2 olduğundan yol dört katına çıkınca süre iki katına çıkar. Galileo'nun bilmediği bir ayrıntı var. Yuvarlanan top enerjisinin bir kısmını dönmeye harcar. Dolu kürede eylemsizlik momenti (2/5) m r² olduğundan ivme g sin θ değil, (5/7) g sin θ olur. Bu çarpan t² yasasını değiştirmez, yalnız doğrunun eğimini değiştirir. Galileo'nun deneyi yasanın biçimini sınar; g'nin değerini ölçmez."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Hata hangi örüntüyü bırakır?",
+      "body": "Kepler’in Mars modelindeki açı farklarının ve Rømer’in tutulma saatlerindeki gecikmelerin bir düzeni vardı. Sen de aşağıdaki modelleri değiştir. Farkın yalnız büyüklüğünü değil, ne zaman artıp ne zaman azaldığını da izle.",
+      "formula": "Δλ<sub>ekuant</sub> ≈ e²/4 rad  (e = 0,0935 → 7,5′)",
+      "formulaNote": "1 rad = 3437,7′. Sayfanın üretilmiş verisinde, eşit kaymalı modelin yörünge boyunca en büyük boylam hatası 8,98′ çıkar.",
+      "more": "Mars’ın boylam farkını yakından incele",
+      "further": [
+        "Ekuant modelinde gezegen bir çemberde döner, ama düzgün hız yalnız ekuant denen ayrı bir noktadan bakınca görünür. Bu düzenek, elipsin ve alan yasasının verdiği boylamı dış merkezliğin birinci kuvvetine kadar doğru taklit eder. Fark ikinci mertebede kalır ve küçük e için yaklaşık e²/4 radyandır. Mars için (e = 0,0935) bu 7,5′ eder, üst terimlerle birlikte yaklaşık 9′. Hata e² ile ölçeklendiği için dış merkezliği yarı olan bir yörüngede dörtte bire iner. Kepler'in kararını iki şey birlikte zorladı: Mars'ın görece basık yörüngesi ve Tycho'nun iki yay dakikalık verisi. Biri eksik olsaydı ekuant yeterli görünürdü."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "<strong>Teraziden başla.</strong> “Birinci konum · B” ve “Ters konum · A” düğmeleri aynı düzeneği durgun hâlden kurar ve 225. saniyede durdurur. İki okumanın işaretini ve büyüklüğünü karşılaştır. “Devam et” ile çubuğun geri dönüşünü izle. Animasyonda açıyı 100, atölyede 30 kat büyüttük. İki çizimi karşılaştırırken cetveldeki milimetre değerini kullan.<br><br>Diğer adımlarda Eratosthenes’in birimini, Galileo’nun su saatini, Kepler’in yörünge modelini ve Rømer’in ışık süresini değiştirebilirsin. Galileo, Kepler, Cavendish ve Rømer için ekrandaki sayılar öğretim amacıyla üretilir. Aynı başlangıç ve tohumla hesabı tekrarlayabilirsin. R tuşu açık adımı sıfırlar.",
+    "intro": "Terazide <a href='#uc-donus'>hangi anı okuduğun</a> sonucu değiştirdi. Diğer dört deneyde birimi, süreyi, yörüngeyi ve ışığın yolculuk süresini sırayla değiştir. Sayıların hangileri gözlem, hangileri modelden geliyor?",
     "experiments": [
       {
         "title": "Aynı ölçüm, sekiz farklı Dünya",
-        "predict": "Bir açıyı yeniden ölçmeden, aynı uzaklığın iki farklı yorumuyla Dünya’nın çevresini kaç kilometre değiştirebilirsin?",
+        "predict": "İki kent arasındaki yol 5.000 stadion. Yalnız bir stadionun metre karşılığını değiştirirsen hangi iki sonuçtan biri aynı kalır?",
         "do": "Eratosthenes adımında Kleomedes’in sayılarını seç. Açıyı 7,2° ve uzaklığı 5.000 stadionda tut. Bir stadionun uzunluğunu önce 157,2 m, sonra 210 m seç. İki çevre değerini hem stadion hem kilometre cinsinden yaz.",
         "observe": "Her iki durumda da sonuç 250.000 stadion. İlk yorumla 39.300 km, ikinciyle 52.500 km buluyorsun. Bir gölgeyi bile oynatmadan iki sonuç arasında 13.200 km fark oluştu.",
         "explain": "Bir tam dönüşte 7,2°’lik elli açı var. Bu yüzden iki hesapta da 5.000 sayısını 50 ile çarptın. Fark metreye çevirirken ortaya çıktı. Şimdi birimi sabitle ve “Gerçek açılar” seçeneğini dene. Bu kez değişen varsayımı ve etkilenen sonucu ayrı ayrı yaz."
       },
       {
         "title": "Yol zamanın karesiyle mi büyüyor?",
-        "predict": "Dörtte bir yol ile tam yol arasında süre kaç katına çıkar? Yuvarlanan topla \"saf\" g hesabı 9,81 m/s²'ye yakın mı çıkar?",
+        "predict": "Topu durgun hâlden bıraktığında süre iki katına çıkarsa yol kaç katına çıkar? Topun dönmesi bu oranı değiştirir mi?",
         "do": "Galileo sekmesinde önce topu kendin bırak: \"Topu bırak ve musluğu aç\", top durağa çarpınca \"Musluğu kapat\". Sonra \"Tabloyu temizle\" ile başla ve varsayılan 0,1 s dağınıklıkla \"4 yol × 3 otomatik deneme\"ye bir kez bas. Ardından tabloyu temizle, dağınıklığı \"0 s (kusursuz)\" yap ve yeniden bas.",
         "observe": "Tam yolun kuramsal süresi 4,62 s'dir; elle zamanlamada birkaç onda bir saniye şaşmak olağandır. İlk otomatik turda son deneme 99,2 g su, yani 4,96 s olur. Uydurulan üs 1,81 ± 0,09 çıkar ve durum satırı \"2'den biraz uzak; deneme sayısını artır\" der. Süre oranı 2,134, saf g 7,05 m/s²'dir. Kusursuz zamanlamada üs 2,00, oran 2,000, saf g 7,00 m/s² olur.",
         "explain": "Su saatinin hatası açarken ve kapatırken gelen tepki gecikmesidir. Bu gecikme kısa yollarda oransal olarak daha büyüktür, bu yüzden 12 deneme üssü birkaç onda bir oynatabilir. Saf g'nin 9,81 yerine 7'ye yakın çıkması ölçüm hatası değildir; 5/7 = 0,714 çarpanıdır. \"Top\" menüsünde \"Sürtünmesiz kayan cisim\" seçince tam yolun kuramsal süresi 3,91 s'ye iner ve saf g, tohuma göre birkaç onda bir oynayarak 9,8 m/s² dolayına çıkar; t² yasası iki durumda da aynı kalır."
       },
       {
         "title": "Kepler'in ikilemi: boylam mı, uzaklık mı?",
-        "predict": "Eşit kaymalı ekuant modelini en iyi c değerine uydurursan boylam hatası iki yay dakikasının altına iner mi? Kaymaları serbest bırakınca ne kazanır, ne kaybedersin?",
+        "predict": "Mars için boylam farkını küçülten her model Güneş’e uzaklığı da aynı başarıyla verebilir mi?",
         "do": "Kepler sekmesinde model \"Çember + ekuant, kaymalar eşit\" iken okumalara bak ve \"12 gözleme uydur\"a bas. Sonra modeli \"Çember + ekuant, kaymalar serbest\" yapıp yeniden uydur. En son \"Elips + alan yasası\" ile aynısını yap.",
         "observe": "Varsayılan durumda (c = 0,0935) en büyük boylam hatası 8,98′ olur ve 12 gözlemin 12'si de ±2′ bandının dışındadır, uzaklık hatası ise yalnız % 0,43. Uydurma c'yi 0,0940'a taşır; hata 8,54′ değerine iner ve 11 gözlem hâlâ dışarıdadır. Serbest kaymalarda c = 0,1165, q = 0,0710 olur. Boylam hatası 0,80′, karekök ortalama artık 1,05′ olur ve yalnız 1 gözlem dışarıda kalır. Buna karşılık uzaklık hatası % 2,54'e çıkar. Elips (e = 0,0935) 0,79′ artık, 0 dışarıda ve % 0,00 uzaklık hatası verir.",
         "explain": "Ekuant ailesi bir şeyi tutturunca öbürünü kaçırır: boylamı tutan model uzaklığı bozar. Kepler'in \"yerine geçen hipotezi\"nin durumu buydu. Elipsin kusursuz uyması bu sayfada bir kanıt değildir, çünkü veriler elipsten üretildi. Kepler'in elinde gürültülü gerçek gözlemler vardı. Üstelik Mars'ın uzaklığını doğrudan değil, Dünya'nın yörüngesini de bilerek üçgenlemeyle bulmak zorundaydı."
       },
       {
         "title": "Rømer'in 22 dakikası",
-        "predict": "Işığın anlık yayıldığını varsayarsan artıklar nasıl bir desen çizer? Rømer'in değeri (çap için 22 dk) artıkları sıfıra indirir mi?",
+        "predict": "Dünya uzaklaşırken Io’nun tutulması tablodan geç görünüyorsa aradaki fark her tutulmada aynı mı kalır?",
         "do": "Rømer sekmesinde sırayla \"Işık anlık (0 s)\", \"Rømer: 22 dk / çap\" ve \"En iyi uydurma\" düğmelerine bas. Sonra \"Zamanlama gürültüsü\"nü 2 dk yap, tohumu değiştir ve en iyi uydurmanın nasıl oynadığına bak.",
         "observe": "Tohum 1 ile 84 gözlem vardır. Işık anlıkken artıkların karekök ortalaması 5,60 dk'dır ve Dünya–Jüpiter uzaklığını izleyen dalga 8,8 dakikaya varır. Rømer'in 660 s'si bunu 2,13 dk'ya indirir; bu değer bugünkü yörünge büyüklüğüyle 226 663 km/s eder, gerçeğin −24,4 % altında. \"En iyi uydurma\" düğmesi kaydırıcıyı 491 s'ye getirir (± 10 s); yörünge çapı için bu 16,4 dk ± 0,3 eder. Artıklar 0,97 dk'ya, yani gürültü düzeyine iner ve c = 304 680 km/s okunur, gerçeğin % 1,6 üstünde.",
         "explain": "Gecikmenin en büyük olduğu kavuşum çevresi gözlenemez, çünkü Jüpiter Güneş'e çok yakın görünür. Büyüklük eğrinin kanatlarından çıkarılır ve gürültü ile seyrek gözlem bunu kolayca kaydırır. Bu, 22 ile 16,6 dakika arasındaki farkın olası nedenlerinden biridir. Sayfa Rømer'in gerçek hata bütçesini kurmaz. Rømer'in verdiği şeyin bir süre olduğuna dikkat et: km/s'ye çeviren biziz."
@@ -111,16 +141,15 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
     }
   ],
   "worked": {
-    "title": "Cavendish'in terazisi ne kadar döner?",
-    "prompt": "Büyük küreleri bir yandan ötekine taşıdığında denge kaç ölçek bölmesi kayar? L = 1,8288 m, M = 158 kg, r = 0,225 m, T = 450 s ve G ≈ 6,674 × 10⁻¹¹ m³ kg⁻¹ s⁻² kullan. Denge açısını ve uçtaki kaymayı bul. Bir bölme 0,254 mm. Sonra düzeltilmiş 5,448 yoğunluk oranını G’ye çevir.",
+    "title": "Üç dönüş noktasıyla dengeyi bul",
+    "prompt": "Bir örnek cetvelde çubuk önce 28, sonra 14, sonra 24,5 bölmede yön değiştiriyor. İlk iki okumadan ve ardından üç okumadan tahmin ettiğin denge neresi?",
     "steps": [
-      "Tork dengesini yaz. Her küçük küreye F = GMm/r² kuvveti L/2 kolla etki eder; iki küre birlikte F·L torku yapar. Tel κθ ile karşı koyar: κθ = GMmL/r². Periyot ise T = 2π√(I/κ) ve I = 2·m(L/2)² = mL²/2 ile κ = 2π²mL²/T² verir. Bunları birleştirince küçük kürenin kütlesi m sadeleşir: θ = GMT²/(2π²Lr²).",
-      "Sayıları koy: θ = 6,674 × 10⁻¹¹ · 158 · 450² / (2π² · 1,8288 · 0,225²) ≈ 1,17 × 10⁻³ rad = 0,0669°. Sekmenin \"Sapma açısı\" okumasının altındaki model değeri budur.",
-      "Çubuk ucunun yer değiştirmesi x = θ·L/2 ≈ 1,17 × 10⁻³ · 0,914 m ≈ 1,068 mm olur, yani 0,254 mm'lik bölmenin ancak 4,2 katı. Küreler A'dan B'ye çevrilince denge 2θ kadar kayar, bu da yaklaşık 2,14 mm ya da 8,4 bölme eder. Tek bir okumadaki bir bölmelik hata kaymanın yaklaşık % 12'sidir; denge bu yüzden ardışık uç noktaların ortalamasıyla bulunur. İlk tel (T = 900 s) θ'yı T² ile 4 kat büyütür ve ucu 4,27 mm oynatır.",
-      "Yoğunluğu G'ye çevir. Yüzeyde g = GM<sub>D</sub>/R² ve M<sub>D</sub> = (4/3)πR³ρ olduğundan g = (4/3)πGRρ. Buradan G = 3g/(4πRρ) çıkar. g = 9,80665 m/s², R = 6,371 × 10⁶ m, ρ = 5448 kg/m³ ile G ≈ 6,745 × 10⁻¹¹ m³ kg⁻¹ s⁻², yani CODATA değerinden yaklaşık % 1 büyük.",
-      "İki konumun dengesini tek deneyde ölçmek için Cavendish adımını sıfırla. Küreleri A konumuna getir. En az üç dönüş kaydedilince B’ye geç. Üç dönüş daha bekle. Ölçülen periyodu yaklaşık 7,5 dakika bulursun. G ve yoğunluk için bulacağın değerler, geçiş anına ve okuma gürültüsüne göre biraz değişir."
+      "İlk iki ucun ortası (28 + 14) ÷ 2 = 21 bölme. Şimdilik buraya bir kurşun kalem işareti koy.",
+      "Birinci ve üçüncü okumalar aynı tarafta. Ortaları (28 + 24,5) ÷ 2 = 26,25. Böylece ilk büyük sapmanın etkisini biraz azalttın.",
+      "Şimdi 26,25 ile karşı uçtaki 14’ün ortasını bul. (26,25 + 14) ÷ 2 = 20,125 bölme.",
+      "Örnek veriyi kurarken dengeyi 20’ye koyduk. Sapmalar sırayla +8, −6 ve +4,5 bölme. Her dönüşte önceki genliğin dörtte üçü kaldı."
     ],
-    "result": "Tek yönde denge açısı yaklaşık 0,067° ve uçtaki kayma yaklaşık 1,068 mm. İki denge arası yaklaşık 2,14 mm, yani 8,4 bölme. Cavendish’in makalesinde verilen oran 5,48’di. Tabloların düzeltilmiş ortalaması 5,448 kullanıldığında G yaklaşık 6,74 × 10⁻¹¹ m³ kg⁻¹ s⁻² çıkıyor."
+    "result": "İlk tahmin 1 bölme, ikinci tahmin 0,125 bölme yanıldı. Üçüncü okuma bu örnekte hatayı sekizde birine indirdi. Bunlar yöntemi denemek için seçilen cetvel değerleri."
   },
   "misconceptions": [
     {
@@ -192,29 +221,29 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
   },
   "quiz": [
     {
-      "question": "Eratosthenes'in uzaklığı 5000 stadion kalsın, ama açıyı 7,2° yerine o gün İskenderiye'deki gerçek değer olan yaklaşık 7,47° ölçmüş olsun. Çevre ne olurdu?",
+      "question": "Denge çizgisini geçerken çubuk hâlâ hareket ediyor. Bu nasıl mümkün?",
       "options": [
-        "Yaklaşık 259 000 stadion, % 3,6 daha büyük",
-        "Yaklaşık 241 000 stadion, % 3,6 daha küçük",
-        "Yine 250 000 stadion, çünkü açı sonucu etkilemez",
-        "Yaklaşık 125 000 stadion, yarıya iner"
+        "Çubuk yalnız dönüş noktasında hareket eder.",
+        "Döndürme etkileri dengelendiğinde çubuk daha önce kazandığı hızla ilerler.",
+        "İbre hareket ediyorsa tel hiç kuvvet uygulamıyordur.",
+        "Denge çizgisinin her geçişte yer değiştirmesi gerekir."
       ],
       "answer": 1,
-      "explanation": "C = d·360°/θ olduğundan çevre açıyla ters orantılıdır: 5000 · 360 / 7,47 ≈ 240 964 stadion. Açı 7,47/7,2 ≈ 1,0375 kat büyüyünce çevre aynı oranda küçülür. Sayfada açı kaydırıcısını 7,47°'ye getirerek bunu görebilirsin. Stadion seçimi ise sonucu % 30'dan fazla oynatır."
+      "explanation": "Çubuğun konumu tek başına hızını belirlemez. Denge çizgisinden geçer, ileride yön değiştirir."
     },
     {
-      "question": "Galileo yuvarlanan topun dönme enerjisini hesaba katmadı. Bu ihmal onun vardığı sonucu nasıl etkiler?",
+      "question": "Eğik düzlemde kaymadan yuvarlanan türdeş, dolu bir kürenin ivmesi sabit. Durgunluktan başlayarak aldığı yol, süre iki katına çıkınca ne olur?",
       "options": [
-        "t² yasası bozulur; yol zamanın küpüyle büyür",
-        "Yasa aynı kalır; yalnız ivme g sin θ yerine (5/7) g sin θ olur",
-        "Ağır toplar hafiflerden hızlı yuvarlanır",
-        "Eğim ne olursa olsun süre değişmez"
+        "İki katına çıkar.",
+        "Dört katına çıkar.",
+        "Sekiz katına çıkar.",
+        "Aynı kalır."
       ],
       "answer": 1,
-      "explanation": "Dolu kürede ivme sabit bir çarpanla küçülür, ama hareket yine düzgün hızlanmalıdır ve d = a t²/2 geçerliliğini korur. Galileo'nun deneyi yasanın biçimini sınadığı için ihmal sonucunu bozmaz. Yalnız bu düzenekten g'yi hesaplamaya kalkarsan yaklaşık 7 m/s² bulursun; sayfanın \"saf g\" okuması tam bunu gösterir."
+      "explanation": "Yol sabit ivmeyle zamanın karesiyle büyür. Dönme, ivmeyi (5/7) g sin θ değerine düşürür. Süreyi iki katına çıkarınca iki yolun oranı yine 4 olur."
     },
     {
-      "question": "Ekuant modelinin Mars'ta bıraktığı boylam hatası yaklaşık 8 yay dakikasıdır. Dış merkezliği Mars'ınkinin yarısı olan bir gezegende aynı model yaklaşık ne kadar hata bırakırdı?",
+      "question": "Mars için eşit kaymalı ekuant modelinin boylam hatası yaklaşık 8 yay dakikası. Hata dış merkezliğin karesiyle orantılıysa dış merkezliği yarıya indirdiğinde kaç yay dakikası beklersin?",
       "options": [
         "Yaklaşık 16′",
         "Yaklaşık 8′, değişmez",
@@ -222,7 +251,7 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
         "Yaklaşık 2′"
       ],
       "answer": 3,
-      "explanation": "Hata ikinci mertebedir ve e²/4 ile ölçeklenir. e yarıya inince hata dörtte bire, yaklaşık 2 yay dakikasına iner. Bu Tycho'nun ölçüm doğruluğu düzeyindedir. Böyle bir gezegenin verisiyle Kepler ekuantı reddetmek için bir neden bulamazdı. Mars'ın görece basık yörüngesi bu yüzden şanslı bir seçimdi."
+      "explanation": "Hata ikinci mertebedir ve e²/4 ile ölçeklenir. e yarıya inince hata dörtte bire, yaklaşık 2 yay dakikasına iner. Bu Tycho'nun ölçüm doğruluğu düzeyindedir. Böyle küçük bir farkı ölçüm hatasından ayırmak güçleşirdi. Mars’ın görece büyük dış merkezliği model farkını daha görünür kılar."
     }
   ],
   "next": [
@@ -269,5 +298,12 @@ window.ACELYA_DIGEST["bilim-tarihinden-deneyler"] = {
       "note": "1676 duyurusu ve öngörüsü, 22 dakika, Huygens'in 1690 örneği, Cassini'nin itirazı ve Bradley'nin sapınçlık ölçümü (İngilizce)."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Çubuk bir an durdu. Dengeyi bulduk mu?",
+    "intro": "Bir telin ucunda asılı çubuğun iki ucunda küçük küreler var. Yakınlarına iki büyük küre getiriyorsun. Çubuk ağır ağır dönüyor. Cetveli okumak için hangi anı seçersin?",
+    "lens": "Sağ uçtaki küçük küreyle grafikteki noktayı birlikte izle. Sarı çizgiyi geçtiği an ile geri döndüğü anı karşılaştır.",
+    "practice": "Üç ölçümle dengeyi ara",
+    "takeaway": "Dönüş anında hız sıfır olsa da tel çubuğu geri çevirebiliyor. Üç ölçümle dengeye daha çok yaklaştın. Her deney için cetvelden okuduğun değeri, ondan hesapladığın sonucu ve geçmişten kalan belgeyi ayrı ayrı adlandır."
+  }
 };
