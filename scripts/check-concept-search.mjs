@@ -54,6 +54,13 @@ async function checkSearch(browser, width, height) {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
+    if (mobile) await page.addInitScript(() => {
+      // Safari'deki form sıfırlamasını, sayfanın kendi ilk çiziminden önce yinele.
+      window.addEventListener("pageshow", () => {
+        if (history.state?.acelyaMenu?.query !== "otonom") return;
+        requestAnimationFrame(() => { document.querySelector("#searchInput").value = ""; });
+      });
+    });
     await page.goto(home);
     const search = page.getByRole("search", { name: "Katalog" }).getByRole("searchbox");
     const body = page.locator("#menuBody");
@@ -120,6 +127,7 @@ async function checkSearch(browser, width, height) {
     if (mobile) await back.tap();
     else await back.click();
     await page.waitForURL(home, { timeout: 6000 });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.equal(await search.inputValue(), "otonom");
     await page.waitForFunction(() => document.activeElement?.getAttribute("href") === "otonom-araclar-ve-iha.html");
 
