@@ -97,6 +97,8 @@ body.app-page table.nt-table td,body.app-page table.nt-table th{padding:8px 7px}
 .nt-bits em{min-width:100%}
 }
 </style>
+
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
@@ -104,7 +106,32 @@ body.app-page table.nt-table td,body.app-page table.nt-table th{padding:8px 7px}
 <body class="app-page" data-page="internet-ve-ag-teknolojileri">
 <main class="app-content">
 <h1>İnternet ve Ağ Teknolojileri</h1>
-<p class="hint">Dört deney, dört soru: paket yolunu nasıl bulur, kaybolan veri nasıl tamamlanır, bir adres hangi ağa aittir, bir ad nasıl sayıya dönüşür? Buradaki bütün ağlar, adresler ve gecikmeler öğretim amaçlı bir modeldir.</p>
+<section class="field-study" id="kartal-iletisi" data-after-concepts aria-labelledby="kartal-baslik">
+  <h3 id="kartal-baslik">KARTAL’ın hangi harfleri okunabilir?</h3>
+  <p>KAR, T ve AL üç ayrı kartta. Kartlardan biri iki kez geliyor. Varışları tek tek ilerlet. Hangi adımda alıcının elinde beş harf varken uygulama yalnız üçünü okuyabilir?</p>
+  <svg viewBox="0 0 336 218" role="img" aria-label="Kartların varış sırası ve altı baytlık alıcı belleği" aria-describedby="kartal-sonuc">
+    <text x="168" y="24" fill="#bbd3e9">Varış sırası</text>
+    <g id="kartal-gelen"></g>
+    <text x="168" y="99" fill="#bbd3e9">Baytın iletideki yeri</text>
+    <g id="kartal-bellek"></g>
+    <text x="168" y="202" id="kartal-metin" fill="#88ead8"></text>
+  </svg>
+  <div class="field-row">
+    <label for="kartal-sira">Varış planı</label>
+    <select id="kartal-sira">
+      <option value="0221">KAR → AL → AL → T</option>
+      <option value="1210">T → AL → T → KAR</option>
+      <option value="2012">AL → KAR → T → AL</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <label for="kartal-adim">Gelen kart sayısı <span id="kartal-sayac"></span></label>
+    <input id="kartal-adim" type="range" min="0" max="4" value="2" step="1">
+  </div>
+  <output id="kartal-sonuc" for="kartal-sira kartal-adim"></output>
+  <p>Bu modelde her harf bir bayt, ilk konum 1. Sarı çerçeve ilk eksik baytı gösterir. Aynı konuma aynı veri bir daha gelirse ikinci kopyayı sayma. Son iki planda teslimin tamamlandığı adımları karşılaştır.</p>
+</section>
+<p class="hint">Şimdi kartların yolculuğuna dön. Aşağıdaki öğretim ağında bir bağlantıyı kapatınca paketin geçtiği duraklar ve varış süresi nasıl değişiyor?</p>
 
 <div class="nt-tabs" role="tablist" aria-label="Ağ deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-yol" role="tab" aria-controls="panel-yol" aria-selected="true" tabindex="0">01 · Paketin yolculuğu</button>
@@ -362,7 +389,7 @@ body.app-page table.nt-table td,body.app-page table.nt-table th{padding:8px 7px}
 </div>
 </section>
 
-<details class="nt-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details data-reading-sources class="nt-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Bu sayfadaki ağ, bütün adresler, adlar, gecikmeler ve kayıp olasılıkları öğretim değerleridir; gerçek bir ağın ölçümü değildir. Sayılar Türkçe biçimde yazılır: ondalık ayırıcı virgül, binlik ayırıcı nokta (IP adreslerindeki noktalar adresin parçasıdır). Başlık boyları seçeneksiz TCP (20 bayt), seçeneksiz IPv4 (20 bayt), IPv6 (40 bayt) ve Ethernet II (14 bayt başlık + 4 bayt FCS, en az 46 bayt yük) içindir. Ethernet sayıları (ayrıca 8 bayt önsöz ve 12 bayt çerçeveler arası boşluk) yaygın ders kitabı değerleridir; aşağıdaki RFC’lerden değil, Ethernet standardından gelir ve bu sayfa için ayrıca doğrulanmamıştır.</p>
 <ul id="sourceList">
 <li><a href="https://www.rfc-editor.org/rfc/rfc791">RFC 791 · Internet Protocol</a> — IPv4 başlığı ve TTL alanı.</li>
@@ -1214,9 +1241,62 @@ document.addEventListener('keydown',e=>{
   else if(e.key===' '&&active==='yol'){e.preventDefault();sendPacket();}
 });
 buildZoneRows();dnsResolve();
-new ResizeObserver(redraw).observe(document.querySelector('.app-content'));
+
+// Metin satırları değişince yeniden çizme. Tuvali yeni genişliğe sonraki karede uyarla.
+let contentWidth;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (width === contentWidth) return;
+  contentWidth = width;
+  requestAnimationFrame(redraw);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
+})();
+</script>
+
+<script>
+(() => {
+  const field = id => document.getElementById("kartal-" + id);
+  const parts = ["KAR", "T", "AL"];
+  const starts = [0, 3, 4];
+  function draw() {
+    const count = Number(field("adim").value);
+    const arrivals = Array.from(field("sira").value, Number).slice(0, count);
+    const bytes = Array(6).fill("");
+    field("sayac").textContent = count + " / 4";
+    field("gelen").innerHTML = Array.from({ length: 4 }, (_, i) => {
+      const part = arrivals[i], seen = i < count && arrivals.indexOf(part) < i;
+      if (i < count) [...parts[part]].forEach((letter, j) => { bytes[starts[part] + j] = letter; });
+      const label = i === count ? "?" : i > count ? "·" : parts[part] + (seen ? " ×2" : "");
+      const color = seen ? "#ffda82" : i < count ? "#a2d8ff" : "#98afc5";
+      return `<g transform="translate(${54 + 76 * i} 54)">
+        <rect x="-33" y="-18" width="66" height="36" rx="8" fill="#1c3951" stroke="${color}"/>
+        <text y="6" fill="${color}">${label}</text></g>`;
+    }).join("");
+    const gap = bytes.indexOf("");
+    const text = bytes.slice(0, gap < 0 ? bytes.length : gap).join("");
+    const waiting = bytes.filter(Boolean).length - text.length;
+    field("bellek").innerHTML = bytes.map((letter, i) => {
+      const color = i === gap ? "#ffda82" : i < text.length ? "#88ead8" : letter ? "#a2d8ff" : "#98afc5";
+      return `<g transform="translate(${38 + 52 * i} 152)">
+        <text y="-30" fill="${color}">${i + 1}</text>
+        <rect x="-22" y="-21" width="44" height="42" rx="6" fill="${i < text.length ? "#164341" : "#1c3951"}"
+          stroke="${color}" stroke-width="${i === gap ? 3 : 1}"/>
+        <text y="7" font-size="20" fill="${color}">${letter || "—"}</text></g>`;
+    }).join("");
+    field("metin").textContent = "Uygulamaya teslim · " + (text || "—");
+    const last = arrivals.at(-1);
+    const duplicate = count > 0 && arrivals.indexOf(last) < count - 1;
+    field("sonuc").textContent = (duplicate ? parts[last] + " tekrar geldi. Aynı baytlar zaten yerinde. " : "") +
+      (gap < 0 ? "KARTAL tamamlandı. Altı harf birer kez teslim edildi." :
+      (text ? text + " teslim edildi. " : "Henüz harf teslim edilemedi. ") +
+      "İlk eksik bayt " + (gap + 1) + ". sırada. " +
+      (waiting ? "Boşluğun ötesinde " + waiting + " harf bekliyor." : "Boşluğun ötesinde bekleyen harf yok."));
+  }
+  field("sira").addEventListener("change", draw);
+  field("adim").addEventListener("input", draw);
+  draw();
 })();
 </script>
 </body>

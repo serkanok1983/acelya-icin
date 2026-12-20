@@ -26,10 +26,45 @@ body.app-page canvas.bd-canvas{display:block;width:100%;height:auto;aspect-ratio
 button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.bd-grid,.bd-bottom{grid-template-columns:1fr}.bd-panel{padding:15px}.bd-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.bd-stat strong{font-size:.95rem}body.app-page canvas.bd-canvas{aspect-ratio:1.15}body.app-page canvas.bd-low{aspect-ratio:1.7}.bd-table{font-size:.76rem}.bd-table td,.bd-table th{padding:8px 7px}}
 @media(pointer:coarse){body.app-page #dfaEdit input[type=checkbox]{width:32px;height:32px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
-</head><body class="app-page" data-page="bicimsel-diller-ve-otomata-teorisi"><main class="app-content"><h1>Biçimsel Diller ve Otomata Teorisi</h1><p class="hint">Dört daire bir dizgiyi yargılayabilir; parantez saymak içinse bir yığın gerekir. Makineyi kendin kur, çalıştır ve her iddiayı bütün kısa dizgileri tek tek deneyerek sına.</p>
+</head><body class="app-page" data-page="bicimsel-diller-ve-otomata-teorisi"><main class="app-content"><h1>Biçimsel Diller ve Otomata Teorisi</h1>
+<section class="field-study" id="cift-sayac" data-after-concepts aria-labelledby="cift-baslik">
+  <h3 id="cift-baslik">Hangi ek iki makineden de geçer?</h3>
+  <p>İlk makine yalnız 1’lerin çift sayıda olmasını istiyor. İkincisi 0’ları da denetliyor. 101’in sonuna tek bir simge ekleyerek ikisinden de kabul alabilir misin?</p>
+  <svg viewBox="0 0 340 222" role="img" aria-label="Okunan her simgeden sonra sıfırların ve birlerin tek ya da çift oluşu" aria-describedby="cift-sonuc">
+    <g fill="#bbd3e9" text-anchor="start">
+      <text x="12" y="34">Simge</text>
+      <text x="12" y="81">0’lar</text>
+      <text x="12" y="128">1’ler</text>
+      <text x="12" y="170">Yalnız 1’ler</text>
+      <text x="12" y="204">0’lar ve 1’ler</text>
+    </g>
+    <g id="cift-iz"></g>
+    <text x="253" y="170" id="cift-bir"></text>
+    <text x="253" y="204" id="cift-ikisi"></text>
+  </svg>
+  <div class="field-row">
+    <label for="cift-kok">Başlangıç dizgisi</label>
+    <select id="cift-kok">
+      <option value="101">101</option><option value="10">10</option><option value="00">00</option>
+      <option value="011">011</option><option value="">ε · boş dizgi</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <label for="cift-ek">Sağa ekle</label>
+    <select id="cift-ek">
+      <option value="">ε · ekleme yapma</option><option>0</option><option>1</option>
+      <option>00</option><option>01</option><option>10</option><option>11</option>
+    </select>
+  </div>
+  <output id="cift-sonuc" for="cift-kok cift-ek"></output>
+  <p>İlk sütundaki ε, henüz hiçbir simge okunmadığını gösteriyor. Ç çift, T tek demek. 10 ile başla. Ek olarak önce 01’i, sonra 10’u dene. Yolda hangi sütun değişti, son sütun aynı mı kaldı?</p>
+</section>
+<p>Aşağıdaki ilk makine iki satırdaki bilgiyi tek bir durumda saklıyor. Dört daireden hangisi iki satırda da Ç yazdığı ana karşılık gelir?</p>
 <div class="bd-tabs" role="tablist" aria-label="Biçimsel diller deneyleri"><button type="button" class="app-btn-ghost" id="tab-dfa" role="tab" aria-controls="panel-dfa" aria-selected="true" tabindex="0">01 · DFA</button><button type="button" class="app-btn-ghost" id="tab-nfa" role="tab" aria-controls="panel-nfa" aria-selected="false" tabindex="-1">02 · NFA → DFA</button><button type="button" class="app-btn-ghost" id="tab-re" role="tab" aria-controls="panel-re" aria-selected="false" tabindex="-1">03 · Düzenli ifadeler</button><button type="button" class="app-btn-ghost" id="tab-cfg" role="tab" aria-controls="panel-cfg" aria-selected="false" tabindex="-1">04 · Bağlamdan bağımsız diller</button></div>
 <section id="panel-dfa" role="tabpanel" aria-labelledby="tab-dfa"><div class="bd-grid"><div>
 <div class="bd-plate"><h2>Durum diyagramı</h2><canvas class="bd-canvas" id="dfaCanvas" role="img" aria-label="Belirlenimci sonlu otomatın durum diyagramı"></canvas><p class="bd-caption">Çift halka: kabul durumu. Soldan gelen kısa ok: başlangıç durumu q0. Dolu daire: makinenin şu an bulunduğu durum; turuncu ok: son izlenen geçiş. Karşılıklı iki geçiş, ayrı iki eğri ok olarak çizilir.</p></div>
@@ -121,7 +156,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <tr><th scope="row">0 · özyinelemeli sayılabilir</th><td class="bd-mono">α → β (kısıtsız)</td><td>Turing makinesi</td><td>Duran makine–girdi çiftleri: tanınır ama karar verilemez</td><td><a href="hesaplama-teorisi.html">Hesaplama Teorisi laboratuvarı</a></td></tr></tbody></table></div>
 <p>Her sınıf bir üsttekinin içindedir ve içerme katıdır: aⁿbⁿ bağlamdan bağımsızdır ama düzenli değildir (sekme 03'te pompalayarak gördün); aⁿbⁿcⁿ bağlama duyarlıdır ama bağlamdan bağımsız değildir. Tip 2'de bir ayrıntı daha var: belirlenimci yığınlı otomatlar belirlenimsizlerden zayıftır. Dengeli parantez için belirlenimci makine yeter; palindromlarda ortanın nerede olduğunu tahmin etmek gerekir. Sonlu otomatlarda böyle bir fark yoktur: sekme 02'deki kurulum her NFA'yı bir DFA'ya çevirir, bedeli durum sayısıdır.</p>
 <p>Bandı sınırsız olan makine, çözülemeyen problemler ve λ hesabı için: <a href="hesaplama-teorisi.html">Hesaplama Teorisi: Turing Makineleri, Lambda Hesabı ve Çözülemezlik</a>.</p>
-<details class="bd-sources"><summary>Model, sınırlar ve başvuru kitapları</summary><p>Bu sayfadaki bütün sayılar tarayıcıda, o anda kurulan makineden hesaplanır; hazır tablo yoktur. Sayılar Türkçe biçimde yazılır: binlik ayırıcı nokta, ondalık ayırıcı virgül, yüzde işareti sayının önünde. Alfabeler iki simgeyle sınırlıdır (aritmetik gramerinde beş); DFA en çok 6 durumludur; kaba kuvvet karşılaştırmaları sekmelerde yazan L uzunluğunda durur ve kanıt yerine geçmez. Tanımlar ve kurulumlar şu ders kitaplarındaki standart biçimleriyle uygulanmıştır: M. Sipser, <i>Introduction to the Theory of Computation</i> (alt küme kurulumu, pompalama lemması, Chomsky normal biçimi ve CYK); J. E. Hopcroft, R. Motwani, J. D. Ullman, <i>Introduction to Automata Theory, Languages, and Computation</i> (ε-kapanış, durum küçültme, yığınlı otomatlar); K. Thompson, “Regular expression search algorithm”, <i>Communications of the ACM</i> 11 (1968) (ifadeden NFA'ya kurulum). Sayfa bu kaynaklardan sayısal veri almaz.</p></details></section>
+<details data-reading-sources class="bd-sources"><summary>Model, sınırlar ve başvuru kitapları</summary><p>Bu sayfadaki bütün sayılar tarayıcıda, o anda kurulan makineden hesaplanır; hazır tablo yoktur. Sayılar Türkçe biçimde yazılır: binlik ayırıcı nokta, ondalık ayırıcı virgül, yüzde işareti sayının önünde. Alfabeler iki simgeyle sınırlıdır (aritmetik gramerinde beş); DFA en çok 6 durumludur; kaba kuvvet karşılaştırmaları sekmelerde yazan L uzunluğunda durur ve kanıt yerine geçmez. Tanımlar ve kurulumlar şu ders kitaplarındaki standart biçimleriyle uygulanmıştır: M. Sipser, <i>Introduction to the Theory of Computation</i> (alt küme kurulumu, pompalama lemması, Chomsky normal biçimi ve CYK); J. E. Hopcroft, R. Motwani, J. D. Ullman, <i>Introduction to Automata Theory, Languages, and Computation</i> (ε-kapanış, durum küçültme, yığınlı otomatlar); K. Thompson, “Regular expression search algorithm”, <i>Communications of the ACM</i> 11 (1968) (ifadeden NFA'ya kurulum). Sayfa bu kaynaklardan sayısal veri almaz.</p></details></section>
 </main>
 <script>
 (()=>{'use strict';
@@ -364,5 +399,54 @@ $('cykStep').onclick=cykStep;$('cykAll').onclick=()=>{C.done=Infinity;render();}
 $('pdaInput').oninput=()=>{P.pos=Infinity;pdaStop();render();};$('pdaStep').onclick=()=>{pdaStop();pdaStep();};$('pdaRewind').onclick=()=>{pdaStop();P.pos=0;render();};
 $('pdaRun').onclick=()=>{if(P.timer){pdaStop();return;}const r=K.pdaBalanced($('pdaInput').value);if(!r.valid){render();return;}P.pos=0;render();if(r.steps.length<2)return;put('pdaRun','Durdur');P.timer=setInterval(()=>{if(!pdaStep())pdaStop();},450);};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary,[role=tab]'))return;if(e.key.toLowerCase()==='r')reset(active);else if(e.key===' '){e.preventDefault();if(active==='dfa'){dfaStop();dfaStep();}else if(active==='nfa')$('subStep').click();else if(active==='cfg')cykStep();}});
-dfaLoad('even');blowTable();new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
-})();</script></body></html>
+dfaLoad('even');blowTable();
+// Metin satırları değişince yeniden çizme. Tuvali yeni genişliğe sonraki karede uyarla.
+let contentWidth;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (width === contentWidth) return;
+  contentWidth = width;
+  requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
+})();</script>
+<script>
+(() => {
+  const field = id => document.getElementById("cift-" + id);
+  const { makeDfa, dfaRun, DFA_PRESETS } = window.AutomataLab;
+  const preset = DFA_PRESETS.even;
+  const both = makeDfa(["0", "1"], preset.delta, preset.accept);
+  const ones = makeDfa(["0", "1"], [[0, 1], [1, 0]], [true, false]);
+  function draw() {
+    const start = field("kok").value, suffix = field("ek").value;
+    const word = start + suffix;
+    const pair = dfaRun(both, word), single = dfaRun(ones, word);
+    const color = accepted => accepted ? "#88ead8" : "#ffda82";
+    const verdict = accepted => accepted ? "Kabul" : "Ret";
+    field("iz").innerHTML = pair.trace.map((state, i) => {
+      // Hazır makinede q1 tek sayıda 0, q2 tek sayıda 1, q3 her ikisini tutar.
+      const rows = [state === 1 || state === 3, state === 2 || state === 3];
+      return `<g transform="translate(${91 + i * 44} 0)">
+        ${i === word.length ? '<rect x="-20" y="10" width="40" height="132" rx="9" fill="#24435c" stroke="#a2d8ff"/>' : ""}
+        <text y="34" fill="${i > start.length ? "#ffda82" : "#f3f8ff"}">${word[i - 1] || "ε"}</text>
+        ${rows.map((odd, row) => `<g transform="translate(0 ${75 + row * 47})">
+          <circle r="16" fill="#102032" stroke="${color(!odd)}"/>
+          <text y="6" fill="${color(!odd)}">${odd ? "T" : "Ç"}</text></g>`).join("")}</g>`;
+    }).join("");
+    for (const [key, run] of [["bir", single], ["ikisi", pair]]) {
+      field(key).textContent = verdict(run.accepted);
+      field(key).setAttribute("fill", color(run.accepted));
+    }
+    const n = [...word].filter(bit => bit === "1").length;
+    const why = pair.accepted ? "İki sayı da çift. İki makine de kabul etti." :
+      single.accepted ? "İlk makine kabul etti. Sıfırlar tek sayıda olduğu için ikinci makine reddetti." :
+      "Birler tek sayıda olduğu için iki makine de reddetti.";
+    field("sonuc").textContent = (word || "ε") + " dizgisinde " + (word.length - n) + " tane 0 ve " +
+      n + " tane 1 var. " + why;
+  }
+  field("kok").addEventListener("change", draw);
+  field("ek").addEventListener("change", draw);
+  draw();
+})();
+</script>
+</body></html>

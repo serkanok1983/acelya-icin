@@ -72,6 +72,7 @@ body.app-page .ar-bits button.f-exp[aria-pressed=true]{background:#c98420;color:
 @media(max-width:760px){#wheelCanvas{aspect-ratio:1.4}#ulpCanvas{aspect-ratio:1.35}#amdahlChart{aspect-ratio:1.4}#cacheChart{aspect-ratio:1.5}#perfBars{aspect-ratio:1.8}#cacheLines{aspect-ratio:2.2}.ar-grid{grid-template-columns:1fr}.ar-stats{grid-template-columns:1fr 1fr}.ar-tabs button{min-width:40%}}
 @media(max-width:420px){.ar-bitrow{grid-template-columns:1fr}.ar-regs{grid-template-columns:repeat(2,minmax(0,1fr))}.ar-stage{padding:6px 3px}.ar-stage b{font-size:max(11px,.66rem)}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
@@ -79,7 +80,26 @@ body.app-page .ar-bits button.f-exp[aria-pressed=true]{background:#c98420;color:
 <body class="app-page" data-page="bilgisayar-sistemleri-ve-mimarisi">
 <main class="app-content">
 <h1>Bilgisayar Mimarisi Laboratuvarı</h1>
-<p class="hint">Dört deney, tek soru: bir komut bitlerden başlayıp saat çevrimlerine nasıl dönüşür? Her sekmede önce tahmin et, sonra sayfanın saydığı değeri kuramın verdiği değerle karşılaştır.</p>
+<section class="field-study" id="komut-sirasi" data-after-concepts aria-labelledby="komut-baslik">
+  <h3 id="komut-baslik">Dört komutu bekletmeden çalıştır</h3>
+  <p>İlk komut 3 + 2 işlemini yapıyor. “Kullan” komutu bu sonuca 1 ekleyecek. A ve B ise başka sayılarla çalışıyor. A ve B’yi iki işlem arasına alarak sarı bekleme kutularını kaldırabilir misin?</p>
+  <svg viewBox="0 0 356 222" role="img" aria-label="Dört komutun saat çevrimlerine göre aşamaları ve beklemeleri" aria-describedby="komut-sonuc">
+    <text x="177" y="22" fill="#b4cce0">Saat çevrimi</text>
+    <g id="komut-takvim"></g>
+    <text x="178" y="208" id="komut-toplam" fill="#ffdc8a"></text>
+  </svg>
+  <div class="field-row">
+    <label for="komut-ara">İki işlem arasına</label>
+    <select id="komut-ara">
+      <option value="0">Komut koyma</option>
+      <option value="1">Yalnız A’yı koy</option>
+      <option value="2">A ve B’yi koy</option>
+    </select>
+  </div>
+  <label for="komut-ilet"><input type="checkbox" id="komut-ilet">Ara sonucu doğrudan ilet (ileri besleme)</label>
+  <output for="komut-ara komut-ilet" id="komut-sonuc"></output>
+  <p>Her satırı getir (G), çöz (Ç), işle (İ), bellek (B), yaz (Y) sırasıyla oku. Çizgi, çözme aşamasında geçen fazladan bir çevrim. İleri beslemeyi açıp “Kullan” komutunu yeniden ilk işlemin hemen arkasına getir.</p>
+</section>
 
 <section id="ikinci-tarama-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="ikinci-tarama-baslik">
   <h2 id="ikinci-tarama-baslik">Bir simgeyi ikinci kez okurken önbellekte ne kalır?</h2>
@@ -345,6 +365,9 @@ body.app-page .ar-bits button.f-exp[aria-pressed=true]{background:#c98420;color:
 </aside>
 </div>
 </section>
+<details data-reading-sources><summary>Zaman çizelgesinin varsayımları</summary>
+  <p>Bu örnekte sıralı çalışan tek bir komut hattı var. “Kullan” veriyi beklerken yeni komut almıyoruz. İlk komut sonucunu 3. çevrimin sonunda üretir. İleri besleme varsa diğer komut sonucu en erken 4. çevrimde işlem girişinden alabilir. Yoksa 5. çevrimde önce yazmaç yazılır, sonra okunur. Bellek erişiminden veya dallanmadan gelen ek bekleme yoktur.</p>
+</details>
 </main>
 
 <script src="shared/workshop-response.js"></script>
@@ -1083,6 +1106,43 @@ buildIntBits();syncIntText();resetFloat();
 $('pCode').value=PROGRAMS[0][2].join('\n');buildPipe();
 rebuildCache();
 render();requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(() => {
+  const part = name => document.getElementById("komut-" + name);
+  function schedule() {
+    const between = Number(part("ara").value), forward = part("ilet").checked;
+    const wait = forward ? 0 : 2 - between, user = 1 + between;
+    const order = ["Üret", "A", "B"];
+    order.splice(user, 0, "Kullan");
+    const x = col => 75 + col * 29;
+    let cells = "";
+    for (let i = 0; i < 10; i++) {
+      cells += '<text x="' + x(i) + '" y="47" fill="' +
+        (i < 8 + wait ? "#f3f8ff" : "#8ba2b7") + '">' + (i + 1) + '</text>';
+    }
+    order.forEach((name, i) => {
+      const start = i + (i > user ? wait : 0), y = 70 + 33 * i;
+      const stages = "G" + (i === user ? "–".repeat(wait) : "") + "ÇİBY";
+      const hue = i === 0 ? "#8be5cc" : i === user ? "#97cdff" : "#c5cde0";
+      cells += '<text x="29" y="' + (y + 5) + '" fill="' + hue + '">' + name + '</text>';
+      for (let j = 0; j < stages.length; j++) {
+        const col = x(start + j);
+        cells += '<g transform="translate(' + col + ' ' + y + ')">' +
+          '<rect x="-13" y="-14" width="26" height="28" rx="5" fill="' +
+          (stages[j] === "–" ? "#ffdc8a" : hue) + '"/><text y="5" fill="#102032">' + stages[j] + '</text></g>';
+      }
+    });
+    part("takvim").innerHTML = cells;
+    part("toplam").textContent = "4 komut  ·  " + (8 + wait) + " çevrim";
+    part("sonuc").textContent = wait + " çevrim bekleme. " +
+      (forward ? "İlk komutun ürettiği 5 değeri, yazma aşamasını beklemeden iletilebilir."
+        : "İlk komut 5. çevrimde 5 yazar. “Kullan” aynı çevrimde bu değeri okur.") +
+      " “Kullan” sonucu " + (user + wait + 5) + ". çevrimde yazar. Sonuç her sırada 6.";
+  }
+  for (const id of ["ara", "ilet"]) part(id).addEventListener("change", schedule);
+  schedule();
 })();
 </script>
 </body>

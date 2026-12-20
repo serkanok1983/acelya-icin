@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
-  "predict": "Sarı çerçeveden başlayıp sadece ok yönünde ilerle. Değişen parça dışında kaç parçaya ulaşabilirsin? Hangi ekranda neyi sınarsın?",
+  "predict": "Sarı kutudaki değişiklik hangi ekranlara doğrudan, hangilerine başka bir parça üzerinden ulaşır? Giriş ekranını da sınaman gerekir mi?",
   "transfer": {
-    "prompt": "Bir uygulama 12 yaşından küçük okurlara farklı bir kitap listesi öneriyor. Testlerde 8 ve 16 yaşlarını denedin. Karşılaştırmadaki “küçüktür” işareti yanlışlıkla “küçük veya eşittir” olursa hatayı hangi örnekle yakalarsın?",
-    "answer": "Tam 12 yaşındaki bir okurun hangi listeyi gördüğünü denetle. Önceki iki örnek iki kuralda da aynı sonucu verir. Her iki kod dalını çalıştırmış olman yaş sınırının doğru uygulandığını tek başına göstermez."
+    "prompt": "Kütüphanede ödünç alma süresi 14 gün. İlk gecikme bildirimi 15. günde gitmeli. Gönderim hizmeti çalışıyor. Hangi üç günde ne beklediğini ve bir kitabın iki kez bildirilmediğini nasıl denetleyeceğini yaz.",
+    "answer": "13. ve 14. günlerde bu kitap için bildirim beklemem. 15. günde bir tane beklerim. Aynı günlük işi yeniden çalıştırıp kitap ve ödünç kaydı için toplam sayının yine bir kaldığını kontrol ederim. Hizmetin açık olması bu üç koşulu sınamaz."
   },
   "slug": "yazilim-muhendisligi",
   "title": "Yazılım Mühendisliği: Kodun Ötesindeki Zanaat",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Biletin üzerindeki tek bir harf hangi ekranları etkiler? Müze uygulamasında değişikliği izle, sonra fiş basıldığı hâlde girişin neden reddedilebildiğini araştır.",
-  "hook": "Müze gişesi artık 053 yerine M053 yazan bir bilet basıyor. Satış tamamlandı, fiş elinde. Görevli bileti kapıda okutunca okuyucu numarayı bulamıyor. Bu hatayı müze açılmadan yakalamak için hangi iki parçayı birlikte denerdin?",
-  "bigIdea": "Bir değişiklik, o bilgiyi kullanan parçalar boyunca yayılabilir. Bağlantıları izleyerek nereleri sınayacağını belirlersin. Bir test yazarken de giriş verisini, yaptığın işlemi ve sonunda hangi davranışı beklediğini açıkça tarif edersin.",
+  "tagline": "M053 bileti kasada satılıyor ama kapıda okunmuyor. Değişikliği iki koldan izle, sonra gece yarısındaki hatayı ortaya çıkaran testi kur.",
+  "hook": "Fiş doğru basıldıysa müzenin kapısı neden açılmadı? Bu sabah müze biletlerinin başına bir M eklendi. İlk ziyaretçinin elinde M053 yazılı bir fiş var. Kasiyerin ekranında satış başarılı görünüyor. Kapıdaki görevli aynı numarayı bulamıyor. İlk hangi iki kaydı yan yana koyarsın?",
+  "bigIdea": "Fişteki numara doğru kalırken kayıt son üç karakteri saklamış olabilir. Okuyucu M053 ararken listede 053 bulur. Parçaları ayrı ayrı çalıştırmakla, aynı bileti satıştan girişe kadar izlemek farklı soruları yanıtlar.",
   "story": [
     "Terim bir kışkırtma olarak doğdu. 1968 Ekim'inde NATO Bilim Komitesi, Almanya'nın Garmisch kasabasında elli kadar uzmanı topladı. Toplantının başlığına o günlerde pek bilinmeyen 'yazılım mühendisliği' sözü konmuştu; başlık Friedrich L. Bauer'e bağlanır ve toplantının raporu adın bile bile kışkırtıcı seçildiğini yazar: köprü yapan mühendisler gibi hesaplı, ölçülü ve sorumlu çalışmayı yazılımda henüz kimse beceremiyordu. O toplantıdan bugüne kalan bir deyim de var: <strong>yazılım krizi</strong>. Projeler bütçesini aşıyor, gecikiyor, teslim edildiğinde de beklenen işi görmüyordu. Söz büsbütün yeni değildi: ACM başkanı Anthony Oettinger 1966'da üyelere yazdığı bir mektupta kullanmıştı; aynı yıllarda MIT'de Apollo uçuş yazılımı üzerinde çalışan, sonra o ekibin başına geçen Margaret Hamilton da işine 'yazılım mühendisliği' diyordu, yapılan iş donanım mühendisliği kadar ciddiye alınsın diye.",
     "Krizin en ünlü anatomisini Fred Brooks yazdı. IBM'in OS/360 işletim sistemi projesini yönetmiş, geciken projeye adam ekledikçe daha da geciktiğini görmüştü. 1975'te yayımladığı <em>The Mythical Man-Month</em> (Efsanevi Adam-Ay) bu gözlemi bir yasaya çevirdi: 'Geç kalmış bir yazılım projesine insan eklemek onu daha da geciktirir.' Nedeni basit aritmetikti: n kişilik bir ekipte n(n−1)/2 iletişim yolu vardır; beş kişide 10, yirmi kişide 190. Yeni gelenlerin eğitimi ve çoğalan konuşmalar, eklenen iş gücünü yer. 1970'te Winston Royce'un yayımladığı bir makale, gereksinimden işletime uzanan yedi sıralı aşamayı çizmişti. Makalede 'şelale' sözcüğü geçmez; ad sonradan takıldı. Daha ironik olan, Royce'un bu düz akış için aynı makalede 'risklidir ve başarısızlığa davet çıkarır' demesi, aşamalar arasında geri dönüşler ve işin iki kez yapılmasını (önce bir deneme sürümü) önermesidir. Yıllarca yalnızca ilk şema hatırlandı, uyarı unutuldu.",
@@ -21,63 +21,91 @@ window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
   ],
   "core": [
     {
-      "heading": "Geçmiş bir graftır, dal bir etiket",
-      "body": "Git'te her <strong>commit</strong>, dosyaların o anki tam fotoğrafı artı 'ebeveyn' commit'inin kimliğidir. Kimlik, içeriğin SHA-1 özetinden türeyen 40 karakterlik bir onaltılık sayıdır (yeni depolarda SHA-256 da seçilebilir); tek bir harf değişse kimlik değişir. Her commit ebeveyninin kimliğini de içerdiğinden eski bir commit'i değiştirmek ondan sonraki bütün kimlikleri değiştirir; geçmişle fark edilmeden oynanamaz. Bir <strong>dal</strong> yalnızca bir commit'i gösteren hareketli bir etikettir. Birleştirirken üç durum vardır. HEAD öteki ucun atasıysa etiketi kaydırmak yeter (<strong>ileri sarma</strong>). Dallar ayrışmışsa ortak ataların en yenisi, yani <strong>birleştirme tabanı</strong> bulunur ve dosyanın üç hâli karşılaştırılır; sonuç iki ebeveynli bir commit'tir. İki yan aynı satırı farklı değiştirdiyse hangi niyetin geçerli olduğunu yalnız insan söyleyebilir: çakışma. Sayfadaki model bu kuralı dört satırlık bir dosyada satır satır uygular ve kimlikleri 32 bitlik bir özetten üretir; gerçek Git komşu satırlara da bakan bir fark algoritması kullanır.",
+      "heading": "Önce değişikliğin sınırını bul",
+      "body": "Dünkü sürümde bir biletin 053 olarak basıldığını ve okunduğunu biliyorsun. Bugün hangi satırlar değişti? Sürüm denetimi, iki kaydın ayrıldığı noktayı ve sonradan eklenenleri bulmanı sağlar. İki ekip aynı kuralı farklı dosyalarda değiştirdiyse dosyalar sorunsuz birleşebilir. Yine de birlikte çalıştıklarını denemelisin.",
       "formula": "önde = |ata(HEAD) − ata(öteki)|<br>geride = |ata(öteki) − ata(HEAD)|<br>satır: bizimki = taban ise onlarınki; onlarınki = taban ise bizimki; ikisi de ayrı ayrı değiştiyse çakışma",
-      "formulaNote": "ata(x), x'ten ebeveyn oklarını izleyerek ulaşılan commit'lerin kümesidir (x dahil). Oklar hep geçmişe baktığı için döngü oluşamaz: geçmiş yönlü ve çevrimsiz bir graftır. Sayfa önde ve gerideyi iki ayrı yoldan sayar ve ikisinin tuttuğunu gösterir."
+      "formulaNote": "ata(x), x'ten ebeveyn oklarını izleyerek ulaşılan commit'lerin kümesidir (x dahil). Oklar hep geçmişe baktığı için döngü oluşamaz: geçmiş yönlü ve çevrimsiz bir graftır. Sayfa önde ve gerideyi iki ayrı yoldan sayar ve ikisinin tuttuğunu gösterir.",
+      "more": "Sürüm geçmişini dallar üzerinden oku",
+      "further": [
+        "Git'te her <strong>commit</strong>, dosyaların o anki tam fotoğrafı artı 'ebeveyn' commit'inin kimliğidir. Kimlik, içeriğin SHA-1 özetinden türeyen 40 karakterlik bir onaltılık sayıdır (yeni depolarda SHA-256 da seçilebilir); tek bir harf değişse kimlik değişir. Her commit ebeveyninin kimliğini de içerdiğinden eski bir commit'i değiştirmek ondan sonraki bütün kimlikleri değiştirir; geçmişle fark edilmeden oynanamaz. Bir <strong>dal</strong> yalnızca bir commit'i gösteren hareketli bir etikettir. Birleştirirken üç durum vardır. HEAD öteki ucun atasıysa etiketi kaydırmak yeter (<strong>ileri sarma</strong>). Dallar ayrışmışsa ortak ataların en yenisi, yani <strong>birleştirme tabanı</strong> bulunur ve dosyanın üç hâli karşılaştırılır; sonuç iki ebeveynli bir commit'tir. İki yan aynı satırı farklı değiştirdiyse hangi niyetin geçerli olduğunu yalnız insan söyleyebilir: çakışma. Sayfadaki model bu kuralı dört satırlık bir dosyada satır satır uygular ve kimlikleri 32 bitlik bir özetten üretir; gerçek Git komşu satırlara da bakan bir fark algoritması kullanır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Test geçtiğinde ne öğrenirsin?",
-      "body": "M053 için yalnızca fişin basıldığını doğruladın. Numarayı üç karaktere indiren bir değişiklik bu testten geçebilir. Bu kez kayda yazılan numaranın M053 olduğunu da doğrula. İki test aynı satırları çalıştırsa bile ikinci testin yakalayabileceği bir fark var. <strong>Kapsama</strong> hangi satırların ya da koşul sonuçlarının denendiğini ölçer. <strong>Mutasyon testinde</strong> programın her seferinde küçük bir noktası değiştirilir. Testlerden biri bu değişikliği fark ederse o sürüm yakalanmış sayılır.",
+      "heading": "Bir işlem için beklenen sonucu yaz",
+      "body": "Yeni kuralı yazıya dök. M053 basıldığında kayıtta da M053 tutulmalı ve okuyucu o kaydı bulmalı. Bir parçanın çıktısı diğerinin girdisidir. Bu ikisinin anlaşmasına <strong>arayüz sözleşmesi</strong> denir. Satış işlevinin çalıştığını görmek ayrı, numaranın bütün yol boyunca korunduğunu doğrulamak ayrıdır.",
       "formula": "Kapsama = denenen öğe sayısı / toplam öğe sayısı<br>Mutasyon skoru = yakalanan değişiklik sayısı / denenen değişiklik sayısı",
-      "formulaNote": "Atölyedeki üçgen işlevinde 37 küçük değişiklik deneniyor. Beklenen sonucu kontrol etmeyi bıraktığında aynı satırlar çalışmaya devam eder. Değişikliği ayırt eden bir karşılaştırma kalmaz."
+      "formulaNote": "Atölyedeki üçgen işlevinde 37 küçük değişiklik deneniyor. Beklenen sonucu kontrol etmeyi bıraktığında aynı satırlar çalışmaya devam eder. Değişikliği ayırt eden bir karşılaştırma kalmaz.",
+      "more": "Dal kapsamı ve küçük kod değişiklikleriyle testleri sınama",
+      "further": [
+        "M053 için yalnızca fişin basıldığını doğruladın. Numarayı üç karaktere indiren bir değişiklik bu testten geçebilir. Bu kez kayda yazılan numaranın M053 olduğunu da doğrula. İki test aynı satırları çalıştırsa bile ikinci testin yakalayabileceği bir fark var. <strong>Kapsama</strong> hangi satırların ya da koşul sonuçlarının denendiğini ölçer. <strong>Mutasyon testinde</strong> programın her seferinde küçük bir noktası değiştirilir. Testlerden biri bu değişikliği fark ederse o sürüm yakalanmış sayılır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Tahmin bir sayı değil, bir dağılımdır",
-      "body": "'Bu iş kaç gün sürer?' sorusuna tek sayıyla cevap veren kişi çoğu zaman en olası süreyi söyler. Oysa işler erken bitmekten çok geç biter: iyimser süre a ile en olası süre m birbirine yakın, kötümser süre b uzaktadır. <strong>Üç noktalı tahmin</strong> bu çarpıklığı hesaba katar: m'ye dört, uçlara birer ağırlık verir. Görevler art arda yapılıyor ve süreleri birbirinden bağımsızsa ortalamalar da varyanslar da toplanır; standart sapmalar değil. Bu yüzden benzer büyüklükte görevlerde toplamın belirsizliği görev sayısının kareköküyle büyür; uzun bir zincirde tek tek sapmalar birbirini kısmen götürür. Sayfadaki altı görevde en olası sürelerin toplamı 31 gün, ortalama ise 35,33 gündür; 31 günde bitirme olasılığı Monte Carlo ölçümünde yalnızca %16,3 çıkar. Formülün iki varsayımı var: σ = (b − a)/6 bir yaklaşımdır (beta-PERT dağılımının gerçek varyansı (μ − a)(b − μ)/7'dir) ve toplamın normal dağıldığı kabulü altı görevle kabadır. Sayfa ikisinin de bedelini ölçülen değerin yanına yazar.",
+      "heading": "Sınırdaki tek dakikayı dene",
+      "body": "Bir satışın hangi güne ait olduğunu belirleyen kuralı düşün. “Gece yarısından sonra” ile “gece yarısından itibaren” günün neredeyse tamamında aynı sonucu verir. Tam 00.00’da ayrılırlar. <strong>Sınır değeri</strong> testinde sınırın kendisini ve hemen iki yanını bu yüzden birlikte seçersin."
+    },
+    {
+      "heading": "Düzeltmeye ne kadar süre ayırmalı?",
+      "body": "Kapıdaki deneme için hem okuyucu hem örnek kayıt hazır olmalı. İki çalışma aynı anda başlarsa erken biten ekip diğerini bekler. Teslim gününü belirlerken aynı anda yürüyen süreleri üst üste ekleme. Bitişi belirleyen en uzun bağımlı görev zincirini, yani <strong>kritik yolu</strong> ara.",
       "formula": "μ = (a + 4m + b)/6,  σ = (b − a)/6<br>μ<sub>proje</sub> = Σμ<sub>i</sub>,  σ<sub>proje</sub> = √(Σσ<sub>i</sub>²)<br>P(T ≤ hedef) ≈ Φ((hedef − μ<sub>proje</sub>)/σ<sub>proje</sub>)",
-      "formulaNote": "a, m, b gün cinsinden; Φ standart normal dağılımın birikimli işlevi. Bağımsızlık gerçek projelerde çoğu kez bozulur: aynı yanlış anlama birkaç görevi birden uzatır, o zaman gerçek σ bu formülün verdiğinden büyüktür."
+      "formulaNote": "a, m, b gün cinsinden; Φ standart normal dağılımın birikimli işlevi. Bağımsızlık gerçek projelerde çoğu kez bozulur: aynı yanlış anlama birkaç görevi birden uzatır, o zaman gerçek σ bu formülün verdiğinden büyüktür.",
+      "more": "Üç süre tahminiyle altı görevlik planı kur",
+      "further": [
+        "'Bu iş kaç gün sürer?' sorusuna tek sayıyla cevap veren kişi çoğu zaman en olası süreyi söyler. Oysa işler erken bitmekten çok geç biter: iyimser süre a ile en olası süre m birbirine yakın, kötümser süre b uzaktadır. <strong>Üç noktalı tahmin</strong> bu çarpıklığı hesaba katar: m'ye dört, uçlara birer ağırlık verir. Görevler art arda yapılıyor ve süreleri birbirinden bağımsızsa ortalamalar da varyanslar da toplanır; standart sapmalar değil. Bu yüzden benzer büyüklükte görevlerde toplamın belirsizliği görev sayısının kareköküyle büyür; uzun bir zincirde tek tek sapmalar birbirini kısmen götürür. Sayfadaki altı görevde en olası sürelerin toplamı 31 gün, ortalama ise 35,33 gündür; 31 günde bitirme olasılığı Monte Carlo ölçümünde yalnızca %16,3 çıkar. Formülün iki varsayımı var: σ = (b − a)/6 bir yaklaşımdır (beta-PERT dağılımının gerçek varyansı (μ − a)(b − μ)/7'dir) ve toplamın normal dağıldığı kabulü altı görevle kabadır. Sayfa ikisinin de bedelini ölçülen değerin yanına yazar.",
+        "Altı iş sırayla yapılıyor. İyimser, en olası ve kötümser süreler gün cinsinden şöyle verilmiş. Gereksinim (2, 4, 8), tasarım (3, 5, 10), kodlama (6, 10, 22), birim testi (3, 6, 14), bütünleştirme (2, 4, 12), yayın (1, 2, 5). Süreleri bağımsız kabul et. Beklenen toplamı ve standart sapmayı bul. 31 gün ya da 38 gün sözü vermek hangi olasılığı göze almak demek?",
+        "Her görev için μ = (a + 4m + b)/6. Gereksinim: (2 + 16 + 8)/6 = 4,33 gün. Ötekiler aynı yolla 5,5; 11,33; 6,83; 5 ve 2,33 gün. Toplam: μ = 212/6 = 35,33 gün. En olası sürelerin toplamı ise 4 + 5 + 10 + 6 + 4 + 2 = 31 gündür: ortalama, kötümser uçlar uzakta olduğu için 4,33 gün daha uzundur.",
+        "Her görev için σ = (b − a)/6: sırasıyla 1; 1,17; 2,67; 1,83; 1,67 ve 0,67 gün. Bağımsız sürelerde varyanslar toplanır: σ² = (36 + 49 + 256 + 121 + 100 + 16)/36 = 578/36 = 16,06 gün². Buradan σ = 4,01 gün. Sapmaları doğrudan toplasaydın 9 gün bulur, belirsizliği iki katından fazla abartırdın.",
+        "Toplamı normal dağılımlı say. Hedef 38 gün için z = (38 − 35,33)/4,01 ≈ 0,666 ve Φ(0,666) ≈ 0,747: projenin 38 günde bitme olasılığı yaklaşık %74,7'dir. Dört projeden biri bu tarihi kaçırır.",
+        "Aynı hesabı 31 gün için yap: z = (31 − 35,33)/4,01 = −1,08 ve Φ(−1,08) ≈ 0,14. Herkesin 'en olası' dediği sürelerin toplamı, yedi projeden ancak birinde tutar. %80 güven için μ + 0,84σ = 35,33 + 3,37 ≈ 38,7 gün söz vermek gerekir.",
+        "Sayfada sına: varsayılan ayarda kartlar PERT 35,33 ve 4,01; 'PERT + normal yaklaşım %74,7' yazar. 20.000 koşuluk Monte Carlo ölçümü %73,9, 31 gün için %16,3, %80 güvenli süre için 38,9 gün verir; ölçülen σ 4,27 gündür. Farkın kaynağı benzetim değil, σ = (b − a)/6 kuralının ve normal eğrinin yaklaşık oluşudur.",
+        "Bağımsız görevler için beklenen toplam süre 35,33 gün, standart sapma 4,01 gündür. Yaklaşık modele göre 38 günde bitme olasılığı %75, 31 günde bitme olasılığı %14’tür. Benzetimde yaklaşık %73,9 ve %16,3 gözlenir. En olası görev sürelerini toplamak, projenin o tarihte bitme olasılığını vermez.",
+        "Tek başına yazdığın bir programda bütün bilgi kafandadır. İkinci kişi gelince bir iletişim yolu açılır; üçüncüde üç, onuncuda kırk beş. Madalyonun öteki yüzünü Melvin Conway 1968'de yayımladı: bir kurumun tasarladığı sistem, o kurumun iletişim yapısının kopyası olur. Bu gözlem bugün 'Conway yasası' diye anılır. Sayfa, Brooks'un gözlemini sınanabilir bir <strong>öğretim modeline</strong> çevirir: n kişilik ekibe bugün k kişi eklenir; herkes zamanının c kadarını her bir iş arkadaşıyla eşgüdüme harcar; yeni gelen r gün boyunca doğrusal hızlanır ve bu sürede eski ekipten e kişilik emek alır. Hızın zamana göre integrali kalan işe eşitlendiğinde bitiş günü çıkar. Kalan iş azsa proje, yeni gelenler daha alışırken biter: eğitim yükü ödenmiş, karşılığı alınamamıştır. Bu bir ölçüm değil, bir düşünme aracıdır: katsayılar uydurmadır, iş kusursuz bölünebilir sayılır; Brooks da kendi yasasını aşırı bir basitleştirme diye niteler.",
+        "yol = n(n − 1)/2;  N = n + k;  verim = 1 − c·(N − 1)<br>t &lt; r: hız = verim·[(n − e·k) + k·t/r];  t ≥ r: hız = verim·N<br>∫<sub>0</sub><sup>T</sup> hız dt = R",
+        "R kalan iş (kişi-gün), T bitiş (gün). Alışma içinde biten iş için integral ikinci derece bir denklem verir: verim·[(n − e·k)T + kT²/(2r)] = R. Varsayılan katsayılarla (n = 5, k = 3, r = 15 gün, e = 0,5, c = %2) başa baş noktası R ≈ 78 kişi-gündür."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Brooks yasası: yollar karesel büyür, alışma peşin ödenir",
-      "body": "Tek başına yazdığın bir programda bütün bilgi kafandadır. İkinci kişi gelince bir iletişim yolu açılır; üçüncüde üç, onuncuda kırk beş. Madalyonun öteki yüzünü Melvin Conway 1968'de yayımladı: bir kurumun tasarladığı sistem, o kurumun iletişim yapısının kopyası olur. Bu gözlem bugün 'Conway yasası' diye anılır. Sayfa, Brooks'un gözlemini sınanabilir bir <strong>öğretim modeline</strong> çevirir: n kişilik ekibe bugün k kişi eklenir; herkes zamanının c kadarını her bir iş arkadaşıyla eşgüdüme harcar; yeni gelen r gün boyunca doğrusal hızlanır ve bu sürede eski ekipten e kişilik emek alır. Hızın zamana göre integrali kalan işe eşitlendiğinde bitiş günü çıkar. Kalan iş azsa proje, yeni gelenler daha alışırken biter: eğitim yükü ödenmiş, karşılığı alınamamıştır. Bu bir ölçüm değil, bir düşünme aracıdır: katsayılar uydurmadır, iş kusursuz bölünebilir sayılır; Brooks da kendi yasasını aşırı bir basitleştirme diye niteler.",
-      "formula": "yol = n(n − 1)/2;  N = n + k;  verim = 1 − c·(N − 1)<br>t &lt; r: hız = verim·[(n − e·k) + k·t/r];  t ≥ r: hız = verim·N<br>∫<sub>0</sub><sup>T</sup> hız dt = R",
-      "formulaNote": "R kalan iş (kişi-gün), T bitiş (gün). Alışma içinde biten iş için integral ikinci derece bir denklem verir: verim·[(n − e·k)T + kT²/(2r)] = R. Varsayılan katsayılarla (n = 5, k = 3, r = 15 gün, e = 0,5, c = %2) başa baş noktası R ≈ 78 kişi-gündür."
-    },
-    {
-      "heading": "Little yasası: eldeki iş, bekleyişin ta kendisidir",
-      "body": "Bir panoya günde ortalama λ iş giriyor, her iş içeride ortalama W gün kalıyorsa içeride ortalama L = λW iş bulunur. <strong>Little yasası</strong> bir sayım özdeşliğidir: işlerin içeride geçirdiği günleri bir kez iş iş, bir kez gün gün toplarsın. Bu yüzden geliş ya da işlem sürelerinin dağılımı hakkında hiçbir şey varsaymaz; yalnız uzun dönem ortalamalarının var olmasını ister. Çıktı hızı sabitken eldeki işi (<strong>WIP</strong>) yarıya indirmek teslim süresini yarıya indirir. WIP sınırı buna bir ek yapar: sayfanın modelinde bir sütun aynı anda k iş yürütürse işler arası gidip gelme yüzünden hızı μ/[1 + s·(k − 1)] olur. Bu <strong>geçiş kaybı</strong> s bir öğretim varsayımıdır. Sınır yoksa ve hız λ'nın altına düşerse biriken iş hızı daha da düşürür; modelin kararlı durumu kalmaz. Bu modelde s = 0 ise sınırın teslim süresine faydası yoktur; bekleyiş yalnızca panodan Hazır kuyruğuna taşınır. Sınır fazla sıkıysa da bitmiş iş devredilemez, sütunlar birbirini bloke eder.",
+      "heading": "Düzeltme nerede bekliyor?",
+      "body": "Bir ekip kodu bir saatte değiştirse bile kapıdaki deneme ertesi haftaya kalabilir. Başladığın iş sayısıyla gerçekten tamamladığın iş sayısını ayır. Uzun dönemde girişle çıkış dengeliyse aynı hızla iş bitiren iki ekipten daha çok işi açık tutan ekipte ortalama bekleyiş daha uzun sürer.",
       "formula": "L = λ · W<br>sütun hızı = μ / [1 + s·(k − 1)]<br>hız ≥ λ için: k ≤ 1 + (μ/λ − 1)/s",
-      "formulaNote": "λ iş/gün, W gün, L iş. Son satır kaba bir eşiktir (bloke olmayı saymaz): varsayılan ayarda Geliştirme için 1 + (1,2/0,7 − 1)/0,1 ≈ 8,1. Benzetim bunu doğrular: sınır 8'de pano zar zor kararlıdır, sınır 9'da kuyruk durmadan büyür ve durum satırı nedenini yazar. Sınırsız ve kayıpsız durumda kuram kapalı biçimlidir: W = Σ 1/(μ<sub>i</sub> − λ)."
+      "formulaNote": "λ iş/gün, W gün, L iş. Son satır kaba bir eşiktir (bloke olmayı saymaz): varsayılan ayarda Geliştirme için 1 + (1,2/0,7 − 1)/0,1 ≈ 8,1. Benzetim bunu doğrular: sınır 8'de pano zar zor kararlıdır, sınır 9'da kuyruk durmadan büyür ve durum satırı nedenini yazar. Sınırsız ve kayıpsız durumda kuram kapalı biçimlidir: W = Σ 1/(μ<sub>i</sub> − λ).",
+      "more": "İş sayısı, çıkış hızı ve çevrim süresi",
+      "further": [
+        "Bir panoya günde ortalama λ iş giriyor, her iş içeride ortalama W gün kalıyorsa içeride ortalama L = λW iş bulunur. <strong>Little yasası</strong> bir sayım özdeşliğidir: işlerin içeride geçirdiği günleri bir kez iş iş, bir kez gün gün toplarsın. Bu yüzden geliş ya da işlem sürelerinin dağılımı hakkında hiçbir şey varsaymaz; yalnız uzun dönem ortalamalarının var olmasını ister. Çıktı hızı sabitken eldeki işi (<strong>WIP</strong>) yarıya indirmek teslim süresini yarıya indirir. WIP sınırı buna bir ek yapar: sayfanın modelinde bir sütun aynı anda k iş yürütürse işler arası gidip gelme yüzünden hızı μ/[1 + s·(k − 1)] olur. Bu <strong>geçiş kaybı</strong> s bir öğretim varsayımıdır. Sınır yoksa ve hız λ'nın altına düşerse biriken iş hızı daha da düşürür; modelin kararlı durumu kalmaz. Bu modelde s = 0 ise sınırın teslim süresine faydası yoktur; bekleyiş yalnızca panodan Hazır kuyruğuna taşınır. Sınır fazla sıkıysa da bitmiş iş devredilemez, sütunlar birbirini bloke eder."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "<strong>Test ve kapsama</strong> bölümünde önce müze biletini dene. Fişin basılması, kapının açılması ve satışın doğru güne yazılması için ayrı kontroller var. Bilet biçimini değiştirip üç kontrolü de çalıştır. Sonra kayıt modülüne geç. Aynı testin bir sürümde hatayı bulup diğerinde kaçırmasını nasıl açıklarsın? Alttaki üçgen örneğinde bu kez hangi kontrolleri çalıştıracağına kendin karar ver.",
+    "intro": "Bir değişikliği geçmişte bul, ardından kasada ve kapıda dene. Son iki deneyde düzeltmenin hangi ekibi beklediğini ve aynı anda kaç işi açık tutmanın yararlı olduğunu araştır.",
     "experiments": [
       {
         "title": "İleri sarma, üç yollu birleştirme, rebase",
-        "predict": "main öteki dalın atasıysa birleştirme yeni bir commit üretir mi? İki dal ayrışmışsa doğan commit'in kaç ebeveyni olur? Rebase aynı değişiklikleri başka bir ucun üstüne taşıdığına göre commit kimlikleri aynı kalır mı?",
+        "predict": "İki ekip aynı başlangıçtan ayrılıp farklı satırlara birer kayıt ekledi. Birleşmeden sonra iki ekibin eski kayıtları hangi yöntemde aynı kimlikle kalır?",
         "do": "01 · Sürüm denetimi sekmesinde <strong>Hazır: ileri sarma</strong>'ya, sonra <strong>Öteki dalı birleştir (merge)</strong>'e bas. <strong>Depoyu sıfırla</strong> ve yeniden birleştir. Son olarak <strong>Hazır: rebase</strong>'e, ardından <strong>Öteki dalın ucuna taşı (rebase)</strong>'e bas. Her adımda 'Ölçülen: boyalı grafik yürüyüşü' ile 'Erişilebilen / toplam commit' kartlarını oku.",
         "observe": "İleri sarmada önce 0 önde · 2 geride; birleştirince main etiketi 34d0b8b'den 30267f4'e kayar, sayaç 4 / 4 kalır. Varsayılan depoda 1 önde · 1 geride, taban 34d0b8b; birleştirince içi boş halkalı 5e4d7a3 doğar, sayaç 5 / 5, okuma 2 önde · 0 geride olur. Rebase hazırında 2 önde · 1 geride; taşıyınca 3730df1 → 157e153, 30267f4 → 9ebd18f, sayaç 5 / 7 · 2 erişilemez.",
         "explain": "İleri sarmada yapılacak tek iş etiketi kaydırmaktır. Ayrışmış dallarda tablo satır satır karar verir: 2. satırı yalnız özellik, 3. satırı yalnız main değiştirmiştir, ikisi de korunur. Birleştirmeden sonra main iki commit öndedir: kendi commit'i ve yeni birleştirme commit'i. Rebase dosyada aynı sonucu verir ama kimlik ebeveyne de bağlı olduğundan iki commit yeniden yazılır; eskileri grafikte soluk, sahipsiz kalır. <strong>Hazır: çakışma</strong> ile dördüncü durumu da gör: 2. satırın üç sütunu da farklıdır, Sonuç '?' yazar."
       },
       {
         "title": "Yüzde yüz kapsama, yüzde sıfır güvence",
-        "predict": "Bir üçgeni sınıflandıran kodun bütün dallarından geçen beş testin var. Sonucun doğru sınıfla eşleşmesini kontrol etmeyi bırakırsan kapsama ve mutasyon skoru nasıl değişir?",
+        "predict": "Aynı beş girdiyi kullanıp bu kez yalnız programın çalıştığını denetle. Kaç satırdan geçtiğin ve kaç hatayı yakaladığın birlikte değişmek zorunda mı?",
         "do": "Test ve kapsama bölümünde <strong>Testleri sıfırla</strong> ile başla. Beş testin sonuçlarını oku. <strong>Aynı beş test · sonucu denetleme</strong> düğmesine bas. Ardından sınır değerlerini ekle. T6, T7 ve T11’i de seçip her adımda mutasyon skorunu ve koşul kapsamasını karşılaştır.",
         "observe": "İlk beş test 37 değişikliğin 29’unu yakalar. Sonucu denetlemezsen bu sayı sıfıra düşer. İki durumda da sekiz dal sonucunun sekizi görülür. Sınır değerleriyle 32, son üç testle 37 değişiklik yakalanır. Son durumda 22 koşul sonucunun 20’si denenmiştir.",
         "explain": "Örneğin üç eşit kenarlı bir üçgeni yalnızca geçerli bir üçgen olarak denetlersen türün yanlış yazıldığını göremezsin. Diğer yandan 37 değişikliğin tamamını yakalamak, yazılabilecek her hatayı yakalayacağını garanti etmez. Sayı, seçtiğin hata örneklerine bağlıdır."
       },
       {
         "title": "Aynı üç kişi bir projeyi geciktirir, ötekini kurtarır",
-        "predict": "Beş kişilik ekibe bugün üç kişi ekleniyor; alışma 15 gün sürüyor. Kalan iş 60 kişi-günse bitiş öne mi gelir, geriye mi gider? 300 kişi-günse? Eklemenin zarardan kâra döndüğü iş miktarı 60 ile 300'ün neresindedir?",
+        "predict": "Ekibe üç kişi katılıyor. Alışma süresini hesaba kattığında hangi büyüklükteki işte teslim tarihinin gecikmesini beklersin?",
         "do": "03 · Tahmin ve ekip dinamiği sekmesinin alt yarısında <strong>Hazır: son düzlükte ekle</strong>'ye bas, 'Kimse eklenmezse bitiş' ile 'Seçili eklemeyle bitiş' kartlarını oku. Sonra <strong>Hazır: erken ekle</strong>. Ardından Kalan iş kaydırıcısını önce 70, sonra 80 kişi-güne getir.",
         "observe": "İletişim yolu kartı hep 5 kişi: 10 → 8 kişi: 28 der. 60 kişi-günde 13,04 gün 14,18 güne uzar ('Eklemek geciktiriyor: 3 kişiyle bitiş 1,14 gün uzuyor'), en erken bitiren ekleme k = 0'dır ve grafikteki on noktanın hepsi kesikli çizginin üstündedir. 300 kişi-günde 65,22 gün 49,23 güne iner. 70'te hâlâ zarar var (15,22 → 15,8 gün), 80'de kâr başlar (17,39 → 17,25 gün).",
         "explain": "Eklemenin bedeli peşindir: verim %92'den %86'ya düşer ve alışma boyunca eski ekipten işe 3,5 kişilik emek kalır. Kazancı ise sonradan gelir. 60 kişi-günlük iş, yeni gelenler daha alışırken biter. İki bitiş süresini eşitlersen R/4,6 = 15 + (R − 64,5)/6,88, buradan R ≈ 78 kişi-gün çıkar; kaydırıcıdaki 70 ile 80 bu eşiğin iki yanıdır. Sayıların hepsi senin seçtiğin katsayılara bağlıdır: bu bir öğretim modelidir, ölçülmüş bir yasa değil. Gerçek projelerde iş çoğu zaman böyle kusursuz bölünmez."
       },
       {
         "title": "WIP sınırı ne zaman işe yarar?",
-        "predict": "Aynı anda yürütülen iş sayısını sınırlamak teslim süresini her zaman kısaltır mı? İşler arasında gidip gelmenin hiçbir bedeli yoksa sınır neyi değiştirir? Bedel varken sınırı tümden kaldırırsan ne olur?",
+        "predict": "İşler arasında geçiş zaman almıyorsa aynı anda açık tutulan iş sayısını azaltmak, tamamlanan iş sayısını her zaman artırır mı?",
         "do": "04 · Akış sekmesinde <strong>Hazır: sınırsız, kayıpsız</strong>'a bas. Geçiş kaybı %0'da kalsın; üç WIP sınırını 3'e indir. <strong>Panoyu sıfırla</strong> (sınır 3, kayıp %10). Üç sınırı önce 6'ya, sonra 9'a çıkar. Son olarak <strong>Hazır: sınırsız, kayıplı</strong>'ya bas. Her adımda 'Ortalama teslim süresi W' ve 'Little yasası' kartlarını oku.",
         "observe": "Sınırsız, kayıpsız: W 4,49 gün; kuram kartı W = 4,5 gün · L = 3,15 der. Kayıpsız, sınır 3: 4,51 gün; yalnız yer değişir (Hazır kuyruğu 0,21 + pano 2,92). Varsayılan: 6,4 gün, L 4,46 iş, Little kartı 4,46 ile 4,46. Sınır 6: 11,24 gün. Sınır 9: durum satırı 'Kararsız' der ve nedenini yazar: Geliştirme sınırına dayandığında hızı 0,667 iş/gün, λ = 0,7'nin altında; pencerede 27.000 iş gelir, 26.040 iş biter. Sınırsız, kayıplı: çıktı hızı 0,01 iş/gün, L ve W yerine 'kararlı değer yok', Little 'uygulanamaz'.",
         "explain": "Dört kararlı ayarın dördünde de çıktı hızı × W ile L iki ondalığa kadar tutar: Little yasası dağılım sormaz. Sınırın faydası yalnız geçiş kaybından gelir: kayıp yokken 4,49 ile 4,51 gün arasında fark yoktur. Kayıp varken sınır 6 sütunları daha çok işe böler, süre uzar; sınır 9'da Geliştirme'nin hızı 1,2/1,8 ≈ 0,667 iş/güne iner (karttaki kaba eşik: k ≤ 8,1). Sınır kalkınca biriken iş hızı düşürür, düşen hız işi biriktirir: kararlı durum kalmaz. Kapasite geliş hızına yaklaştıkça sayılar tohumla oynar (ilk on tohumda sınır 1'de 10,5 ile 14,8, sınır 8'de 32 ile 77 gün); orada tek koşuya güvenme."
@@ -99,16 +127,14 @@ window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
     }
   ],
   "worked": {
-    "title": "Altı görev, bir teslim tarihi: 38 günde biter mi?",
-    "prompt": "Altı iş sırayla yapılıyor. İyimser, en olası ve kötümser süreler gün cinsinden şöyle verilmiş. Gereksinim (2, 4, 8), tasarım (3, 5, 10), kodlama (6, 10, 22), birim testi (3, 6, 14), bütünleştirme (2, 4, 12), yayın (1, 2, 5). Süreleri bağımsız kabul et. Beklenen toplamı ve standart sapmayı bul. 31 gün ya da 38 gün sözü vermek hangi olasılığı göze almak demek?",
+    "title": "İki başarılı testin kaçırdığı satış",
+    "prompt": "Rapor 1 Mayıs’a tam 00.00’da geçmeli. Yazılım günü yalnız saat 00.00’ı geçince değiştiriyor. 23.59 ve 00.01 testleri geçti. Üçüncü testin ne olur?",
     "steps": [
-      "Her görev için μ = (a + 4m + b)/6. Gereksinim: (2 + 16 + 8)/6 = 4,33 gün. Ötekiler aynı yolla 5,5; 11,33; 6,83; 5 ve 2,33 gün. Toplam: μ = 212/6 = 35,33 gün. En olası sürelerin toplamı ise 4 + 5 + 10 + 6 + 4 + 2 = 31 gündür: ortalama, kötümser uçlar uzakta olduğu için 4,33 gün daha uzundur.",
-      "Her görev için σ = (b − a)/6: sırasıyla 1; 1,17; 2,67; 1,83; 1,67 ve 0,67 gün. Bağımsız sürelerde varyanslar toplanır: σ² = (36 + 49 + 256 + 121 + 100 + 16)/36 = 578/36 = 16,06 gün². Buradan σ = 4,01 gün. Sapmaları doğrudan toplasaydın 9 gün bulur, belirsizliği iki katından fazla abartırdın.",
-      "Toplamı normal dağılımlı say. Hedef 38 gün için z = (38 − 35,33)/4,01 ≈ 0,666 ve Φ(0,666) ≈ 0,747: projenin 38 günde bitme olasılığı yaklaşık %74,7'dir. Dört projeden biri bu tarihi kaçırır.",
-      "Aynı hesabı 31 gün için yap: z = (31 − 35,33)/4,01 = −1,08 ve Φ(−1,08) ≈ 0,14. Herkesin 'en olası' dediği sürelerin toplamı, yedi projeden ancak birinde tutar. %80 güven için μ + 0,84σ = 35,33 + 3,37 ≈ 38,7 gün söz vermek gerekir.",
-      "Sayfada sına: varsayılan ayarda kartlar PERT 35,33 ve 4,01; 'PERT + normal yaklaşım %74,7' yazar. 20.000 koşuluk Monte Carlo ölçümü %73,9, 31 gün için %16,3, %80 güvenli süre için 38,9 gün verir; ölçülen σ 4,27 gündür. Farkın kaynağı benzetim değil, σ = (b − a)/6 kuralının ve normal eğrinin yaklaşık oluşudur."
+      "23.59’da iki kural da 30 Nisan’ı seçer. Bu satış için rapor doğru görünür.",
+      "00.01’de iki kural da 1 Mayıs’ı seçer. İkinci başarılı test de kuralları birbirinden ayırmadı.",
+      "Tam 00.00’ı dene. Yeni gün başlamıştır ama saat henüz 00.00’ı geçmemiştir. Fişteki tarihle raporun tarihini ayrı ayrı oku."
     ],
-    "result": "Bağımsız görevler için beklenen toplam süre 35,33 gün, standart sapma 4,01 gündür. Yaklaşık modele göre 38 günde bitme olasılığı %75, 31 günde bitme olasılığı %14’tür. Benzetimde yaklaşık %73,9 ve %16,3 gözlenir. En olası görev sürelerini toplamak, projenin o tarihte bitme olasılığını vermez."
+    "result": "Rapor bu satışı 30 Nisan’a yazıyor. “Saat 00.00’a eşit veya daha geç” kuralına dönüp üç testi de yeniden çalıştır. Böylece dünkü son satışı da koruduğunu sınarsın."
   },
   "misconceptions": [
     {
@@ -180,15 +206,15 @@ window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
   },
   "quiz": [
     {
-      "question": "main ve özellik ortak bir commit'ten ayrılmış, ikisi de birer commit ilerlemiş: main 1 önde · 1 geride. HEAD main'deyken özellik dalını çakışmasız birleştirirsen, main'in özelliğe göre yeni durumu ne olur?",
+      "question": "Kapıda M053 arandığı hâlde kayıt yalnızca 053 saklıyor. Hangi test bu farkı doğrudan gösterir?",
       "options": [
-        "0 önde · 0 geride",
-        "1 önde · 0 geride",
-        "2 önde · 0 geride",
-        "2 önde · 1 geride"
+        "Yazıcıdan bir fiş çıktığını saymak",
+        "Gün sonundaki toplam satış tutarını denetlemek",
+        "Aynı biletin basılan numarasını kayıtla karşılaştırıp girişte okutmak",
+        "Sürüm geçmişindeki kayıt sayısını bulmak"
       ],
       "answer": 2,
-      "explanation": "Üç yollu birleştirme iki ebeveynli yeni bir commit oluşturur ve özellik ucunu main'in atası yapar: geride kalan kalmaz. main'de olup özellikte olmayanlar ise ikidir: main'in kendi commit'i ve birleştirme commit'i. özellik etiketi yerinden kıpırdamaz. Sayfanın varsayılan deposunda birleştirince tam bunu okursun."
+      "explanation": "Sorun numaranın saklanma biçiminde. Aynı biletin her duraktaki değerini izlersen ilk değiştiği yeri de bulabilirsin."
     },
     {
       "question": "Bir mutant, üçgen eşitsizliği denetimindeki a + b <= c koşulunu a + b < c yapıyor. Aşağıdaki testlerden hangisi bu mutantı yakalar?",
@@ -270,9 +296,16 @@ window.ACELYA_DIGEST["yazilim-muhendisligi"] = {
       "description": "Kayıt ve Okuma numarayı doğrudan alıyor. Gün sonu, Kasa ve Giriş ekranlarına giden yolların her birinde bir ara modül var."
     },
     "Kayıt modülü": {
-      "at": 500,
-      "question": "İki paket yoldayken Okuma kolunun rengine bak. Giriş ekranına giden bir yol var mı?",
-      "description": "Paketler Kayıt’tan Gün sonu ve Kasa’ya gidiyor. Bilet’ten Kayıt’a gelen oku ters yönde izleyemezsin. Bu şemada Giriş’e ulaşılamıyor."
+      "at": 680,
+      "question": "Kayıttan çıkan iki paket hangi ekranlara yaklaşıyor? Üçüncü ekran bu bilgiyi alabilecek mi?",
+      "description": "Paketler gün sonu raporuna ve kasaya gidiyor. Bu çizimde kayıt modülünden okuma modülüne bir bağlantı yok. Giriş ekranına ulaşmak için oku ters yönde izlemen gerekirdi."
     }
+  },
+  "reading": {
+    "question": "Fiş doğru basıldıysa müzenin kapısı neden açılmadı?",
+    "intro": "Bu sabah müze biletlerinin başına bir M eklendi. İlk ziyaretçinin elinde M053 yazılı bir fiş var. Kasiyerin ekranında satış başarılı görünüyor. Kapıdaki görevli aynı numarayı bulamıyor. İlk hangi iki kaydı yan yana koyarsın?",
+    "lens": "Sarı kutudan yola çık. İlk durakta hangi iki parça aynı bilet numarasını alıyor? Bu kez yalnız kayda saat ekle. Kapıya giden yolun rengine bak.",
+    "practice": "Gece yarısındaki satışı sına",
+    "takeaway": "Bir testin geçmesi, yalnız denediğin koşulda denetlediğin sonucun tuttuğunu gösterir. M053’ü kapıda okutmak bir veri yolunu, 00.00 satışını gün sonu raporunda aramak başka bir yolu sınar. Değişikliğin ulaştığı her yerde hangi sonucu beklediğini önceden yaz."
   }
 };

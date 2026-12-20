@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 15).flat()];
+const lessons = [...pilots, ...groups.slice(0, 16).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -2661,6 +2661,288 @@ const clicks = async (page, slug) => {
       assert.equal(await text("#seri-secim"),"%78,4");
       break;
     }
+    case "mantik-devresi": {
+      await checkExperimentIds([
+        "deney-fazladan-bir-terim-once-tabloya-sonra-haritaya-sor",
+        "deney-iki-nor-ve-bir-dongu-ayni-giris-iki-farkli-cikis",
+        "deney-elde-zinciri-bit-sayisini-ikiye-katla-sureyi-olc",
+        "deney-kilit-mi-flip-flop-mu-kenara-fazla-yaklasan-veri"
+      ]);
+      const birds = async (n, seen) => {
+        assert.equal(await el("#tunek-kuslar use").count(), n);
+        assert.equal(await text("#tunek-sayi"), ["00₂ = 0", "01₂ = 1", "10₂ = 2"][n]);
+        assert.equal(await text("#tunek-bit"), String(seen));
+        assert.equal(await text("#tunek-durum"), seen ? "Evet" : "Hayır");
+        assert.ok((await text("#tunek-sonuc")).includes(n + " kuş var. Bellek " + seen));
+      };
+      await birds(1, 0);
+      for (const [name, count, seen] of [
+        ["a", 0, 0], ["b", 1, 0], ["a", 2, 1], ["yeni", 2, 1],
+        ["b", 1, 1], ["a", 0, 1], ["yeni", 0, 0], ["a", 1, 0],
+        ["b", 2, 1], ["a", 1, 1], ["yeni", 1, 0]
+      ]) {
+        await el("#tunek-" + name).press(name === "yeni" ? "Enter" : "Space");
+        await birds(count, seen);
+      }
+      break;
+    }
+    case "mantik-kapilari": {
+      await checkExperimentIds([
+        "deney-iki-tane-1-iki-farkli-veya",
+        "deney-bir-ornek-onaylar-karsi-ornek-curutur",
+        "deney-toplam-biti-sifir-olsa-da-toplam-sifir-degil",
+        "deney-tasimanin-dort-basamaklik-yolculugu"
+      ]);
+      await el("#puan-ilk").press("ArrowRight");
+      assert.match(await text("#puan-sonuc"), /8 \+ 1 = 9.*1 ışık değişti.*Elde oluşmadı/);
+      for (const width of [4, 5]) {
+        await el("#puan-bes").setChecked(width === 5);
+        for (let n = 0; n <= 15; n++) {
+          await range("#puan-ilk", n);
+          const end = (n + 1) % (2 ** width);
+          const changed = (n ^ end).toString(2).split("1").length - 1;
+          assert.equal(await text("#puan-ekran"), "Tabelada " + end.toString(2).padStart(width, "0") + "₂ = " + end);
+          assert.equal(await el("#puan-iz circle").count(), 2 * width);
+          assert.equal(await el("#puan-iz path[stroke-linecap]").count(), n.toString(2).match(/1*$/)[0].length);
+          const note = await text("#puan-sonuc");
+          assert.ok(note.includes(changed + " ışık değişti"));
+          assert.equal(note.includes("Son elde dışarı çıktı"), end === 0);
+        }
+      }
+      break;
+    }
+    case "bilgisayar-sistemleri-ve-mimarisi": {
+      await checkExperimentIds([
+        "deney-0-1-0-2-neden-0-3-degil",
+        "deney-bekleme-kac-cevrim-tutar-tahminci-donguyu-ogrenir-mi",
+        "deney-satir-satir-mi-sutun-sutun-mu",
+        "deney-cekirdek-eklemek-ne-zaman-zarar-eder"
+      ]);
+      for (const forward of [false, true]) {
+        await el("#komut-ilet").setChecked(forward);
+        for (const m of [0, 1, 2]) {
+          await el("#komut-ara").selectOption(String(m));
+          const wait = forward ? 0 : 2 - m;
+          assert.equal(await text("#komut-toplam"), "4 komut  ·  " + (8 + wait) + " çevrim");
+          const sequence = await el("#komut-takvim g text").allTextContents();
+          assert.equal(sequence.filter(c => c === "–").length, wait);
+          assert.equal(sequence.filter(c => c !== "–").join(""), "GÇİBY".repeat(4));
+          const labels = (await el("#komut-takvim > text").allTextContents()).slice(-4);
+          assert.equal(labels.indexOf("Kullan"), m + 1);
+          const note = await text("#komut-sonuc");
+          assert.ok(note.includes(wait + " çevrim bekleme"));
+          assert.ok(note.includes("sonucu " + (forward ? m + 6 : 8) + ". çevrimde yazar"));
+        }
+      }
+      await el("#komut-ara").selectOption("0");
+      break;
+    }
+    case "makine-dili-assembly-c": {
+      await checkExperimentIds(["deney-dongunun-bedeli-5n-6", "deney-bir-c-satiri-kac-komut-eder",
+        "deney-yigin-ne-kadar-derine-iner-ne-zaman-tasar", "deney-elde-ile-tasma-ayni-sey-degil"]);
+      await el("#topla-sayi").press("ArrowRight");
+      assert.equal(await text("#topla-deger"), "5");
+      await el("#topla-sayi").press("Home");
+      assert.ok(await el("#topla-azalt").isDisabled());
+      await el("#topla-artir").click();
+      assert.equal(await text("#topla-deger"), "1");
+      await el("#topla-sayi").press("End");
+      assert.ok(await el("#topla-artir").isDisabled());
+      await el("#topla-azalt").click();
+      await el("#topla-azalt").click();
+      assert.equal(await text("#topla-deger"), "253");
+      for (const dest of [1, 2]) {
+        await el("#topla-hedef").selectOption(String(dest));
+        assert.equal(await text("#topla-c"), dest === 1 ? "x = x + y" : "y = y + x");
+        assert.equal(await text("#topla-hedef-bit"), dest === 1 ? "001" : "010");
+        assert.equal(await text("#topla-kaynak-bit"), dest === 1 ? "00000010" : "00000001");
+        for (const n of [0, 4, 124, 252, 254, 255, 253]) {
+          await range("#topla-sayi", n);
+          const v = (3 + n) % 256, x = dest === 1 ? v : 3, y = dest === 1 ? n : v;
+          assert.deepEqual(await el("#topla-yazmaclar text").allTextContents(), ["R1 = " + x, "R2 = " + y]);
+          assert.equal(await text("#topla-islem"), "3 + " + n + " = " + (3 + n) + "   ·   elde " + Number(n >= 253));
+          const note = await text("#topla-sonuc");
+          assert.ok(note.includes("R1 = " + x + ", R2 = " + y));
+          assert.equal(note.includes("İkisini de başardın"), dest === 2 && n === 253);
+        }
+      }
+      break;
+    }
+    case "isaretciler-ve-bellek-yonetimi": {
+      await checkExperimentIds(["deney-adim-turun-boyu-kadardir", "deney-bellek-var-ama-bitisik-degil",
+        "deney-sekiz-baytlik-diziye-dokuzuncu-harf", "deney-dongu-sayaci-sifira-indirmez"]);
+      await el("#olcum-adim").press("End");
+      assert.match(await text("#olcum-sonuc"), /adres 108.*bir ötesindesin/);
+      for (const [type, width] of [["char", 1], ["short", 2], ["int", 4]]) {
+        await el("#olcum-tur").selectOption(type);
+        assert.equal(await el("#olcum-dizi rect").count(), width * 4);
+        for (const k of [0, 1, 3, 4, 2]) {
+          await range("#olcum-adim", k);
+          const addr = 100 + width * k;
+          assert.equal(await text("#olcum-hesap"), "100 + " + k + " × " + width + " = " + addr);
+          assert.equal(await text("#olcum-deger"), k === 4 ? "Dizinin sonu  ·  okuma yok" : "a[" + k + "] = " + (k + 1) * 10);
+          const note = await text("#olcum-sonuc");
+          assert.ok(note.includes("adres " + addr + "."));
+          assert.equal(note.includes("Buldun"), width === 4 && k === 2);
+          assert.equal(note.includes("Okunan değer"), k < 4);
+        }
+      }
+      break;
+    }
+    case "isletim-sistemleri-ve-linux": {
+      await checkExperimentIds(["deney-konvoy-uzun-is-ondeyse-herkes-bekler", "deney-belady-bir-cerceve-fazla-bir-hata-fazla",
+        "deney-kayip-guncelleme-6-beklerken-2", "deney-adi-sildim-veri-duruyor"]);
+      await el("#gecis-dilim").press("ArrowRight");
+      assert.equal(await text("#gecis-sure"), "2 birim");
+      for (const [order, runs] of [["ABC", ["ABCABA", "AABBCA", "AAABBC"]], ["CBA", ["CBABAA", "CBBAAA", "CBBAAA"]]]) {
+        await el("#gecis-sira").selectOption(order);
+        for (const [index, run] of runs.entries()) {
+          await range("#gecis-dilim", index + 1);
+          const paid = [...run].map((job, i) => (i && job !== run[i - 1] ? "G" : "") + job).join("");
+          assert.equal((await el("#gecis-sifir g text").allTextContents()).join(""), run);
+          assert.equal((await el("#gecis-bir g text").allTextContents()).join(""), paid);
+          const note = await text("#gecis-sonuc");
+          assert.ok(note.includes("Alt sırada C " + paid.indexOf("C") + " anında"));
+          assert.ok(note.includes((paid.length - 6) + " birim geçiş = " + paid.length + " birim"));
+          assert.equal(note.includes("Hedefe ulaştın"), order === "CBA" && index > 0);
+        }
+      }
+      assert.equal(await el('#defter-laboratuvar a[href="#uc-cizim-atolyesi"]').count(), 1);
+      break;
+    }
+    case "internet-ve-ag-teknolojileri": {
+      await checkExperimentIds(["deney-kopan-baglanti-biten-omur", "deney-ayni-kanal-uc-protokol",
+        "deney-onek-uzadikca-ag-daralir", "deney-onbellek-isininca-kac-soru-kalir"]);
+      await el("#kartal-adim").press("ArrowRight");
+      assert.match(await text("#kartal-sonuc"), /AL tekrar geldi.*4\. sırada.*2 harf/);
+      for (const [order, prefixes, repeat] of [
+        ["0221", ["—", "KAR", "KAR", "KAR", "KARTAL"], 3],
+        ["1210", ["—", "—", "—", "—", "KARTAL"], 3],
+        ["2012", ["—", "—", "KAR", "KARTAL", "KARTAL"], 4]
+      ]) {
+        await el("#kartal-sira").selectOption(order);
+        for (const [step, prefix] of prefixes.entries()) {
+          await range("#kartal-adim", step);
+          assert.equal(await text("#kartal-metin"), "Uygulamaya teslim · " + prefix);
+          assert.equal((await text("#kartal-sonuc")).includes("tekrar geldi"), step === repeat);
+          assert.equal(await el('#kartal-bellek rect[stroke-width="3"]').count(), prefix === "KARTAL" ? 0 : 1);
+        }
+      }
+      break;
+    }
+    case "bicimsel-diller-ve-otomata-teorisi": {
+      await checkExperimentIds(["deney-dort-daire-neyi-hatirliyor-kac-dizgiyi-geciriyor", "deney-bir-durum-ekle-dfa-ikiye-katlansin",
+        "deney-dort-daireyi-tek-satira-sigdir-sonra-siniri-as", "deney-ayni-dizgi-kac-agac"]);
+      for (const base of ["", "00", "10", "011", "101"]) {
+        await el("#cift-kok").selectOption(base);
+        for (const suffix of ["", "0", "1", "00", "01", "10", "11"]) {
+          await el("#cift-ek").selectOption(suffix);
+          const word = base + suffix;
+          const ones = word.replaceAll("0", "").length;
+          const zeros = word.length - ones;
+          assert.equal(await text("#cift-bir"), ones % 2 ? "Ret" : "Kabul");
+          assert.equal(await text("#cift-ikisi"), ones % 2 || zeros % 2 ? "Ret" : "Kabul");
+          assert.equal(await el("#cift-iz circle").count(), 2 * (word.length + 1));
+          assert.ok((await text("#cift-sonuc")).startsWith((word || "ε") + " dizgisinde " + zeros + " tane 0 ve " + ones + " tane 1"));
+        }
+      }
+      break;
+    }
+    case "hesaplama-teorisi": {
+      await checkExperimentIds(["deney-palindrom-makinesi-girdi-iki-katina-cikinca-adim-kac-katina-cikar",
+        "deney-mesgul-kunduz-durmadi-ile-durmaz-ayni-sey-mi", "deney-ayni-terim-iki-sira-fact-3-ve-atilan-arguman",
+        "deney-kosegen-tablosu-butceyi-buyutunce-soru-isaretleri-biter-mi"]);
+      await el("#hucre-adim").press("ArrowRight");
+      assert.match(await text("#hucre-sonuc"), /1111.*4\. adımda durdu/);
+      for (const n of [1, 3, 5]) {
+        await el("#hucre-girdi").selectOption("1".repeat(n));
+        for (const mode of ["yaz", "don"]) {
+          await el("#hucre-secim").selectOption(mode);
+          for (const limit of [0, n - 1, n, n + 1, 8]) {
+            await range("#hucre-adim", limit);
+            const halted = mode === "yaz" && limit > n;
+            const steps = halted ? n + 1 : limit;
+            assert.equal(await text("#hucre-durum"), "Adım " + steps + " · Durum " + (halted ? "dur" : "tara"));
+            const head = steps <= n ? steps : halted ? n : n - ((steps - n) % 2);
+            assert.equal(await text("#hucre-iz g:last-child text"), String(head));
+            const feedback = await text("#hucre-sonuc");
+            assert.equal(feedback.includes("sonsuza kadar"), mode === "don" && limit > n);
+            if (mode === "don" && limit > n) {
+              const earlier = limit === 2 ? "Başlangıçta" : (limit - 2) + ". adımın sonunda";
+              assert.ok(feedback.includes(earlier + " ve " + limit + ". adımın sonunda"));
+            }
+            assert.ok(feedback.startsWith("Bant " + "1".repeat(n + Number(halted)) + ","));
+          }
+        }
+      }
+      break;
+    }
+    case "yazilim-muhendisligi": {
+      const middle = el("#gece-ekle"), day = el("#gece-tarih");
+      await middle.press("Space");
+      assert.match(await text("#gece-sonuc"), /2\/3.*00\.00 satışı/);
+      for (const [rule, wrong] of [["gec",1],["tam",-1],["erken",0]]) {
+        await el("#gece-kural").selectOption(rule);
+        for (const include of [true,false]) {
+          await middle.setChecked(include);
+          for (const check of [true,false]) {
+            await day.setChecked(check);
+            const outcomes = await el("#gece-satislar g text:last-child").allTextContents();
+            const expected = [0,1,2].map(i => !include && i===1 ? "Atlandı" : check && wrong===i ? "Hata" : "Geçti");
+            assert.deepEqual(outcomes, expected);
+            const msg = await text("#gece-sonuc");
+            assert.ok(msg.startsWith(expected.filter(x=>x==="Geçti").length + "/" + (include?3:2)));
+            assert.equal(msg.includes("hiç bakmadın"),!check);
+          }
+        }
+      }
+      await day.check();
+      await middle.check();
+      await el("#gece-kural").selectOption("gec");
+      break;
+    }
+    case "siber-guvenlik": {
+      await el("#arsiv-ac").press("Space");
+      assert.match(await text("#arsiv-sonuc"),/3\/3.*Dünkü/);
+      for (const copy of ["eksik","dun","bugun"]) {
+        await el("#arsiv-kopya").selectOption(copy);
+        for (const ref of ["dun","bugun","yok"]) {
+          await el("#arsiv-kayit").selectOption(ref);
+          const matches = ref==="yok" ? 0 : ref===copy ? 3 : copy==="eksik" && ref==="dun" ? 1 : 2;
+          const symbols = await el("#arsiv-liste g text:nth-of-type(2)").allTextContents();
+          assert.equal(symbols.filter(x=>x==="=").length, matches);
+          for (const open of [false,true]) {
+            await el("#arsiv-ac").setChecked(open);
+            const note = await text("#arsiv-sonuc");
+            assert.ok(note.startsWith(ref==="yok"?"Karşılaştırma kaydı yok":matches+"/3"));
+            assert.equal(note.includes("C satırı eksik"),copy==="eksik");
+            assert.equal(note.includes("program doğrulandı"),open && copy==="bugun" && copy===ref);
+          }
+        }
+      }
+      await el("#arsiv-kayit").selectOption("dun");
+      break;
+    }
+    case "kuantum-hesaplama": {
+      await el("#evre-aci").press("ArrowRight");
+      assert.equal(await text("#evre-oku"),"15°");
+      for (const measured of [true,false]) {
+        await el("#evre-ara").setChecked(measured);
+        for (let a = 0; a <= 180; a += 15) {
+          await range("#evre-aci",a);
+          const values = (await el("#evre-toplam g text:last-child").allTextContents()).map(s=>Number(s.slice(1).replace(",",".")));
+          const p = measured ? 50 : 50 + 50*Math.cos(a*Math.PI/180);
+          assert.ok(Math.abs(values[0]-p)<0.051 && Math.abs(values[1]-100+p)<0.051);
+          const bars = await el("#evre-toplam g rect:last-of-type").evaluateAll(nodes=>nodes.map(n=>Number(n.getAttribute("width"))));
+          assert.ok(Math.abs(bars[0]+bars[1]-138)<1e-6);
+          assert.equal(await el("#evre-toplam line").count(),measured ? 0 : 4);
+        }
+      }
+      await range("#evre-aci",90);
+      assert.match(await text("#evre-sonuc"),/İki sonuç da %50/);
+      assert.equal(await el('#defter-laboratuvar a[href="#ara-olcum-atolyesi"]').count(),1);
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -2767,7 +3049,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(11, 15).some(group => group.includes(slug)) && width === 390) {
+        if (groups.slice(11, 16).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -2789,7 +3071,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 15).some(group => group.includes(slug))) {
+        if (groups.slice(1, 16).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

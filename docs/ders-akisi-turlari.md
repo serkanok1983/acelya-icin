@@ -269,6 +269,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 16. tur · Bilgisayar sistemleri ve hesaplama
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#bilgisayar-sistemleri-ve-hesaplama-turu) ile birlikte 200 ders hazır. Kalan 25 turda 300 ders var.
+
 1. [Mantık Devresi: Kapılardan Hesaplamaya](https://serkanok1983.github.io/acelya-icin/mantik-devresi.html)
 2. [Mantık Kapıları: Karardan Hesaba](https://serkanok1983.github.io/acelya-icin/mantik-kapilari.html)
 3. [Bilgisayar Mimarisi: Bir Saat Çevriminin İçi](https://serkanok1983.github.io/acelya-icin/bilgisayar-sistemleri-ve-mimarisi.html)
@@ -279,7 +281,7 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 8. [Otomatlar: Dört Daireyle Düşünen Makine](https://serkanok1983.github.io/acelya-icin/bicimsel-diller-ve-otomata-teorisi.html)
 9. [Hesaplama Teorisi: Makinelerin Yapamayacağı Şeyler](https://serkanok1983.github.io/acelya-icin/hesaplama-teorisi.html)
 10. [Yazılım Mühendisliği: Kodun Ötesindeki Zanaat](https://serkanok1983.github.io/acelya-icin/yazilim-muhendisligi.html)
-11. [Siber Güvenlik: Tersi Zor Olan İşlemler](https://serkanok1983.github.io/acelya-icin/siber-guvenlik.html)
+11. [Siber Güvenlik: Yedeğe Ne Zaman Güvenirsin?](https://serkanok1983.github.io/acelya-icin/siber-guvenlik.html)
 12. [Kuantum Hesaplama: Kübit, Dolanıklık ve Girişim](https://serkanok1983.github.io/acelya-icin/kuantum-hesaplama.html)
 
 ## 17. tur · Yerküre, gökyüzü ve zaman

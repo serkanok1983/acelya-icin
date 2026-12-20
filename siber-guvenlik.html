@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Siber Güvenlik Laboratuvarı: Şifre, Özet ve Anahtar</title><meta name="description" content="Herkesin dinlediği hatta iki yabancı nasıl ortak sır kurar? Parola neden bitle ölçülür, tek bitlik değişiklik özetin yarısını neden çevirir? Hepsi tek fikre dayanır: bir yönde kolay, tersi zor işlem."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Siber Güvenlik: Yedeğe Ne Zaman Güvenirsin?</title><meta name="description" content="Konser programının üç belgesi de geri geldi. Kopyayı başka bir tarihin kaydıyla karşılaştır, eksik satırı ve eski sürümü birbirinden ayır."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .sg-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.sg-tabs button{flex:1 1 160px;padding:14px 8px;font:inherit;font-size:.86rem}.sg-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .sg-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:20px;align-items:start}.sg-grid>div,.sg-grid>aside{min-width:0}
 .sg-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:18px;display:grid;gap:14px}.sg-panel h2,.sg-plate h2,.sg-sec>h2,.sg-panel h3{font-size:1.05rem;margin:0}
@@ -23,10 +23,29 @@ body.app-page canvas.sg-canvas{display:block;width:100%;height:auto;border:0;bor
 .sg-sources{margin-top:22px;font-size:.85rem;line-height:1.9}.sg-sources summary{cursor:pointer;color:var(--accent)}.sg-sources a{overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.sg-table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.sg-grid,.sg-bottom{grid-template-columns:1fr}.sg-panel{padding:14px}.sg-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.sg-stats{grid-template-columns:1fr 1fr}.sg-stat strong{font-size:.95rem}body.app-page canvas.sg-canvas{aspect-ratio:1.45}#avGrid{aspect-ratio:3.6!important}.sg-table{font-size:.76rem}.sg-table td,.sg-table th{padding:7px 7px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
-</head><body class="app-page" data-page="siber-guvenlik"><main class="app-content"><h1>Siber Güvenlik Laboratuvarı: Şifre, Özet ve Anahtar</h1><p class="hint">Güvenliğin dayandığı matematiği küçük sayılarla kendin ölç: eski şifreler harf sıklığına yenilir, bir parolanın gücü bitle sayılır, açık bir hatta ortak sır kurulur ve tek bitlik değişiklik özetin yarısını çevirir. Her sekmede ölçülen değer kuramın yanında durur.</p>
+</head><body class="app-page" data-page="siber-guvenlik"><main class="app-content"><h1>Siber Güvenlik: Yedeğe Ne Zaman Güvenirsin?</h1><section class="field-study" data-after-concepts id="arsiv-provasi" aria-labelledby="arsiv-baslik">
+  <h3 id="arsiv-baslik">Konser hangi saatte?</h3>
+  <p>Bugün dağıtılacak programın B satırında konser saati var. Dün 18.00 yazıyordu. Bu sabah salon değişti, saat 19.00 oldu. Bir kopyayı boş bir klasöre getirip bugünkü programı yayımlamaya hazır olup olmadığına karar ver.</p>
+  <svg viewBox="0 0 352 208" role="img" aria-label="Programın üç satırını bağımsız kayıt ve geri gelen kopyada karşılaştırma" aria-describedby="arsiv-sonuc">
+    <text x="91" y="25" fill="#a9d2f8">Güvenilir kayıt</text>
+    <text x="261" y="25" fill="#ffda8e">Gelen kopya</text>
+    <g id="arsiv-liste"></g>
+  </svg>
+  <div class="field-row"><label for="arsiv-kopya">Kopya</label>
+    <select id="arsiv-kopya"><option value="dun">Dünkü yedek</option><option value="bugun">Bugünkü yedek</option><option value="eksik">Kesilen aktarım</option></select>
+  </div>
+  <div class="field-row"><label for="arsiv-kayit">Karşılaştırma</label>
+    <select id="arsiv-kayit"><option value="dun">Dünkü kayıt</option><option value="bugun">Bugünkü kayıt</option><option value="yok">Kayıt yok</option></select>
+  </div>
+  <label for="arsiv-ac"><input type="checkbox" id="arsiv-ac">Programı açıp üç satırı da oku</label>
+  <output id="arsiv-sonuc" for="arsiv-kopya arsiv-kayit arsiv-ac"></output>
+  <p>Saatin neden farklı olduğunu yalnızca karşılaştırmadan anlayabilir misin? Kopyayı değiştirmeden kaydın tarihini değiştir. Bu küçük örnekte doğrudan satırları karşılaştırıyoruz.</p>
+</section>
+<p>Şimdi binlerce dosya düşün. Güvendiğin kaydı nasıl saklar, her dosyanın beklediğin sürüme ait olup olmadığını nasıl denetlersin?</p>
 <div class="sg-tabs" role="tablist" aria-label="Siber güvenlik deneyleri"><button type="button" class="app-btn-ghost" id="tab-klasik" role="tab" aria-controls="panel-klasik" aria-selected="true" tabindex="0">01 · Klasik şifreler ve frekans analizi</button><button type="button" class="app-btn-ghost" id="tab-parola" role="tab" aria-controls="panel-parola" aria-selected="false" tabindex="-1">02 · Parolalar ve özetler</button><button type="button" class="app-btn-ghost" id="tab-acik" role="tab" aria-controls="panel-acik" aria-selected="false" tabindex="-1">03 · Açık anahtar: Diffie–Hellman ve RSA</button><button type="button" class="app-btn-ghost" id="tab-butunluk" role="tab" aria-controls="panel-butunluk" aria-selected="false" tabindex="-1">04 · Bütünlük: özet, çığ etkisi, doğum günü</button></div>
 
 <section id="panel-klasik" role="tabpanel" aria-labelledby="tab-klasik"><div class="sg-grid"><div>
@@ -178,7 +197,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <li><strong>Acele ettiren iletiden kuşkulan.</strong> Kriptografi kanalı korur, karşıdakinin kim olduğuna dair yargını değil. Parola, kod ya da para isteyen beklenmedik bir iletide adresi ve göndereni başka bir yoldan doğrula.</li>
 </ul><p class="sg-note" style="margin-top:14px">Ağların nasıl çalıştığı, paketlerin yolu ve katmanlar için: <a href="internet-ve-ag-teknolojileri.html">İnternet ve Ağ Teknolojileri</a>. Bu sayfadaki bütün deneyler kendi tarayıcında, senin yazdığın verilerle çalışır; hiçbir şey başka bir yere gönderilmez.</p></section>
 
-<details class="sg-sources"><summary>Doğrulama ve kaynaklar</summary><p>SHA-256, HMAC ve PBKDF2 bu sayfada sıfırdan yazılmıştır ve kalıcı sınama betiği onları hem yayımlanmış vektörlerle hem de Node.js'in <code>crypto</code> modülüyle karşılaştırır. Açılan belgeler: SHA-256 sınama vektörleri için <a href="https://www.rfc-editor.org/rfc/rfc6234" rel="noopener">RFC 6234</a>; HMAC-SHA-256 vektörleri için <a href="https://www.rfc-editor.org/rfc/rfc4231" rel="noopener">RFC 4231</a>; PBKDF2-HMAC-SHA-256 vektörleri için <a href="https://www.rfc-editor.org/rfc/rfc7914" rel="noopener">RFC 7914, bölüm 11</a>; Diffie–Hellman grup boyları için <a href="https://www.rfc-editor.org/rfc/rfc7919" rel="noopener">RFC 7919</a>; en küçük anahtar uzunlukları için <a href="https://www.rfc-editor.org/rfc/rfc9325" rel="noopener">RFC 9325, bölüm 4.5</a>; RSA şemaları için <a href="https://www.rfc-editor.org/rfc/rfc8017" rel="noopener">RFC 8017</a>. Harf sıklıkları yayımlanmış bir derlemden değil, sayfaya gömülü örnek metinden hesaplanmıştır. Tahmin hızları, parolalar, iletiler ve anahtarlar öğretim değeridir.</p><p>Sayı yazımı: ondalık ayırıcı nokta; 10 000 ve üstündeki tam sayılarda üçlü gruplar boşlukla ayrılır; çok büyük sayılar a × 10ⁿ biçimindedir. Kısayol: form alanı dışında <kbd>R</kbd> açık sekmeyi sıfırlar; sekmeler arasında ok tuşları, Home ve End ile gezilir.</p></details>
+<details data-reading-sources class="sg-sources"><summary>Doğrulama ve kaynaklar</summary>
+<p><a href="https://csrc.nist.gov/glossary/term/digital_signature">NIST · Sayısal imza ve kaynağın doğrulanması</a></p>
+<p><a href="https://www.cisa.gov/sites/default/files/2023-10/StopRansomware-Guide-508C-v3_1.pdf#page=5">CISA · Çevrimdışı yedeklerin saklanması ve geri yükleme provaları, s. 5 (PDF)</a></p><p>SHA-256, HMAC ve PBKDF2 bu sayfada sıfırdan yazılmıştır ve kalıcı sınama betiği onları hem yayımlanmış vektörlerle hem de Node.js'in <code>crypto</code> modülüyle karşılaştırır. Açılan belgeler: SHA-256 sınama vektörleri için <a href="https://www.rfc-editor.org/rfc/rfc6234" rel="noopener">RFC 6234</a>; HMAC-SHA-256 vektörleri için <a href="https://www.rfc-editor.org/rfc/rfc4231" rel="noopener">RFC 4231</a>; PBKDF2-HMAC-SHA-256 vektörleri için <a href="https://www.rfc-editor.org/rfc/rfc7914" rel="noopener">RFC 7914, bölüm 11</a>; Diffie–Hellman grup boyları için <a href="https://www.rfc-editor.org/rfc/rfc7919" rel="noopener">RFC 7919</a>; en küçük anahtar uzunlukları için <a href="https://www.rfc-editor.org/rfc/rfc9325" rel="noopener">RFC 9325, bölüm 4.5</a>; RSA şemaları için <a href="https://www.rfc-editor.org/rfc/rfc8017" rel="noopener">RFC 8017</a>. Harf sıklıkları yayımlanmış bir derlemden değil, sayfaya gömülü örnek metinden hesaplanmıştır. Tahmin hızları, parolalar, iletiler ve anahtarlar öğretim değeridir.</p><p>Sayı yazımı: ondalık ayırıcı nokta; 10 000 ve üstündeki tam sayılarda üçlü gruplar boşlukla ayrılır; çok büyük sayılar a × 10ⁿ biçimindedir. Kısayol: form alanı dışında <kbd>R</kbd> açık sekmeyi sıfırlar; sekmeler arasında ok tuşları, Home ve End ile gezilir.</p></details>
 </main>
 <script>
 /* KERNEL-BEGIN */
@@ -552,8 +573,52 @@ $('buReset').addEventListener('click',()=>{buDefaults();renderers.butunluk();});
 const RESET={klasik:'klReset',parola:'pwReset',acik:'akReset',butunluk:'buReset'};
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea,button,[contenteditable],summary,a'))return;if(e.key==='r'||e.key==='R'){e.preventDefault();$(RESET[active]).click();}});
 const redraw=()=>{if(active==='klasik')klDraw();else if(active==='parola'){pwDraw();kdfDraw();}else if(active==='acik')dhDraw();else{avDraw();bdDraw();}};
-if('ResizeObserver'in window){const ro=new ResizeObserver(redraw);for(const cv of document.querySelectorAll('canvas.sg-canvas'))ro.observe(cv);}else window.addEventListener('resize',redraw);
+if ('ResizeObserver' in window) {
+  let resizeFrame;
+  const ro = new ResizeObserver(() => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(redraw);
+  });
+  for (const cv of document.querySelectorAll('canvas.sg-canvas')) ro.observe(cv);
+} else window.addEventListener('resize',redraw);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 klDefaults();pwDefaults();akDefaults();buDefaults();showTab('klasik');
 })();
-</script></body></html>
+</script>
+<script>
+(() => {
+  const get = name => document.getElementById("arsiv-" + name);
+  const programs = {
+    dun: ["A · Açılış", "B · 18.00", "C · Söyleşi"],
+    bugun: ["A · Açılış", "B · 19.00", "C · Söyleşi"],
+    eksik: ["A · Açılış", "B · 19.00", null]
+  };
+  function restore() {
+    const source = get("kopya").value, target = get("kayit").value;
+    const data = programs[source], reference = programs[target], opened = get("ac").checked;
+    const matches = data.filter((line, i) => line && line === reference?.[i]).length;
+    get("liste").innerHTML = data.map((line, i) => {
+      const same = reference && line === reference[i];
+      const color = !line ? "#ffab98" : !reference ? "#b6c9df" : same ? "#70e4c9" : "#ffab98";
+      const mark = !line ? "×" : !reference ? "?" : same ? "=" : "≠";
+      return '<g transform="translate(0 ' + (39 + i*55) + ')">' +
+        '<rect x="13" width="142" height="43" rx="6" fill="#183951" stroke="#83b6dc"/>' +
+        '<rect x="197" width="142" height="43" rx="6" fill="#193041" stroke="' + color + '"/>' +
+        '<text x="84" y="27">' + (reference?.[i] || "Kayıt yok") + '</text>' +
+        '<text x="176" y="29" font-size="22" fill="' + color + '">' + mark + '</text>' +
+        '<text x="268" y="27">' + (line || "C · Eksik") + '</text></g>';
+    }).join("");
+    const count = reference ? matches + "/3 satır eşleşti. " : "Karşılaştırma kaydı yok. ";
+    const state = !data[2] ? "C satırı eksik. Tam bir kopya bulmadan yayımlama."
+      : !reference ? "İçerik tam görünebilir. Bugünkü onaylı programı bağımsız bir kaynaktan edin."
+      : matches !== 3 ? "B satırında bir saat fark var. Önce iki kaydın tarihini denetle."
+      : target === "dun" ? "Dünkü programı eksiksiz geri aldın. Bugünkü saati doğrulamak için bugünün kayıt ve kopyası gerekiyor."
+      : !opened ? "Bugünkü kayıtla uyumlu. Açılıp okunabildiğini de sınayabilir misin?"
+      : "Bugünkü program doğrulandı. Konser 19.00’da.";
+    get("sonuc").textContent = count + (opened ? data[2] ? "Üç satır okunuyor. " : "İki satır okunuyor. " : "") + state;
+  }
+  get("provasi").addEventListener("change", restore);
+  restore();
+})();
+</script>
+</body></html>

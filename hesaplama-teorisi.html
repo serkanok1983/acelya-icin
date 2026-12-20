@@ -31,10 +31,43 @@ mark.rx{background:rgba(118,216,204,.16);color:inherit;border-radius:4px;padding
 .ht-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.ht-sources summary,.ht-lib summary{cursor:pointer;color:var(--accent)}.ht-sources a{overflow-wrap:anywhere}.ht-lib{font-size:.85rem}.ht-lib .ht-field{margin-top:10px}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.ht-table-wrap:focus-visible,.ht-trace:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ht-grid,.ht-bottom{grid-template-columns:1fr}.ht-panel{padding:14px}.ht-tabs button{font-size:.76rem;padding:12px 6px}.ht-stats{grid-template-columns:1fr 1fr}.ht-stat strong{font-size:.95rem}#tmTape{aspect-ratio:2.6}#tmHistory{aspect-ratio:1.4}#scaleChart,#lamChart{aspect-ratio:1.5}#hpCanvas{aspect-ratio:1.25}.ht-table{font-size:.75rem}.ht-map{grid-template-columns:1fr 1fr}.ht-line{grid-template-columns:2.6em minmax(0,1fr);padding:5px 10px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
-</head><body class="app-page" data-page="hesaplama-teorisi"><main class="app-content"><h1>Hesaplama Teorisi: Turing Makineleri, Lambda Hesabı ve Çözülemezlik</h1><p class="hint">Bir şerit, bir kafa ve birkaç satır kural: hesaplamanın tamamı bu kadar. Kuralları kendin yaz, makineyi adım adım yürüt; sonra aynı gücü yalnız λ işaretiyle kur ve hiçbir makinenin cevaplayamayacağı soruya, köşegende, kendi gözünle bak.</p>
+</head><body class="app-page" data-page="hesaplama-teorisi"><main class="app-content"><h1>Hesaplama Teorisi: Turing Makineleri, Lambda Hesabı ve Çözülemezlik</h1>
+<section class="field-study" id="bos-hucre" data-after-concepts aria-labelledby="hucre-baslik">
+  <h3 id="hucre-baslik">Boş hücrede sola dönersen ne olur?</h3>
+  <p>Her 1 için bir sağa git. İlk boşlukta durmak yerine sola dönmeyi dene. Hangi iki adımın sonunda aynı bant, aynı kafa konumu ve aynı durumu görüyorsun?</p>
+  <svg viewBox="0 0 336 230" role="img" aria-label="Banttaki simgeler, okuma kafası ve adım adım kafa konumu" aria-describedby="hucre-sonuc">
+    <text x="168" y="26" id="hucre-durum"></text>
+    <g id="hucre-bant"></g>
+    <text x="168" y="135" fill="#bbd3e9">Kafanın izlediği hücreler</text>
+    <g id="hucre-iz"></g>
+    <text x="168" y="215" id="hucre-kural" fill="#88ead8"></text>
+  </svg>
+  <div class="field-row">
+    <label for="hucre-girdi">Başlangıç bandı</label>
+    <select id="hucre-girdi">
+      <option value="1">1</option><option value="111" selected>111</option><option value="11111">11111</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <label for="hucre-secim">Boş hücrede</label>
+    <select id="hucre-secim">
+      <option value="yaz">1 yaz ve dur</option>
+      <option value="don">Boş bırak, sola dön</option>
+    </select>
+  </div>
+  <div class="field-row">
+    <label for="hucre-adim">Adım sınırı <span id="hucre-sinir"></span></label>
+    <input type="range" id="hucre-adim" min="0" max="8" value="3" step="1">
+  </div>
+  <output id="hucre-sonuc" for="hucre-girdi hucre-secim hucre-adim"></output>
+  <p>Hücreler 0’dan başlar. İlk iz başlangıç konumudur. Alt çizgi boşluğu gösterir. Makine durduğunda sınırı artır. Gerçekleşen adım sayısı artıyor mu?</p>
+</section>
+<p>Aşağıdaki Turing makinesinde bir geçişi sen yazabilirsin. İlk kuralı <code>tara 1 → 1 R tara</code> yap. Boş hücre kuralını üstteki şekilden al ve aynı girdiyi tek tek ilerlet.</p>
 <div class="ht-tabs" role="tablist" aria-label="Hesaplama teorisi deneyleri"><button type="button" class="app-btn-ghost" id="tab-tm" role="tab" aria-controls="panel-tm" aria-selected="true" tabindex="0">01 · Turing makinesi</button><button type="button" class="app-btn-ghost" id="tab-lam" role="tab" aria-controls="panel-lam" aria-selected="false" tabindex="-1">02 · Lambda hesabı</button><button type="button" class="app-btn-ghost" id="tab-und" role="tab" aria-controls="panel-und" aria-selected="false" tabindex="-1">03 · Çözülemezlik</button></div>
 
 <section id="panel-tm" role="tabpanel" aria-labelledby="tab-tm"><div class="ht-grid"><div>
@@ -125,7 +158,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <p class="ht-note">Rice teoremi bu haritanın genellemesidir: bir Turing makinesinin tanıdığı dile ilişkin her önemsiz olmayan özellik (boş mu, sonlu mu, düzenli mi…) çözülemezdir.</p></aside></div></div>
 </section>
 
-<details class="ht-sources"><summary>Model sınırları ve kaynaklar</summary><p>Sayı biçimi: binlik ayırıcı nokta, ondalık ayırıcı virgül (47.176.870; 1,874). Turing makinesi tek bantlı ve belirlenimcidir; bant, bilgisayarın belleği kadar uzayabilir. “Kullanılan hücre”, girdinin yazıldığı ve kafanın uğradığı hücrelerin kapladığı aralıktır. Köşegen tablosundaki S işareti yalnızca konfigürasyon tekrarını yakalar; bantta iz bırakarak sonsuza kaçan bir makine “?” olarak kalır, oysa onun da durmadığı başka bir yolla kanıtlanabilir. Tek tek makineler için kanıt bulunabilmesi, bütün makineler için işleyen bir yöntemin olmamasıyla çelişmez.</p><ul><li><a href="https://en.wikipedia.org/wiki/Busy_beaver">Wikipedia · Busy beaver</a> — şampiyon tablolar, S(n) ve Σ(n) değerleri, 2024 kanıtı, n = 6 alt sınırı (11 Kasım 2026'da açıldı).</li><li><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT OCW · 18.404J Theory of Computation</a> — Turing makineleri, köşegen yöntemi, indirgemeler, Rice teoremi.</li><li><a href="https://en.wikipedia.org/wiki/Lambda_calculus">Wikipedia · Lambda calculus</a> — β-indirgeme, Church sayıları, indirgeme sıraları, Y birleştiricisi.</li></ul><p>Radó'nun 1962 tarihli “On Non-Computable Functions” makalesindeki kanıt, ders kitaplarındaki anlatımıyla ve öğretim amaçlı özetlenmiştir. Palindrom makinesinin (n+1)(n+2)/2 adım sayısı bu sayfadaki tablo için elle sayılmış ve simülatörle doğrulanmıştır; tek bantlı makinelerin tümü için bir alt sınır bu sayfada öne sürülmez.</p></details>
+<details data-reading-sources class="ht-sources"><summary>Model sınırları ve kaynaklar</summary><p>Sayı biçimi: binlik ayırıcı nokta, ondalık ayırıcı virgül (47.176.870; 1,874). Turing makinesi tek bantlı ve belirlenimcidir; bant, bilgisayarın belleği kadar uzayabilir. “Kullanılan hücre”, girdinin yazıldığı ve kafanın uğradığı hücrelerin kapladığı aralıktır. Köşegen tablosundaki S işareti yalnızca konfigürasyon tekrarını yakalar; bantta iz bırakarak sonsuza kaçan bir makine “?” olarak kalır, oysa onun da durmadığı başka bir yolla kanıtlanabilir. Tek tek makineler için kanıt bulunabilmesi, bütün makineler için işleyen bir yöntemin olmamasıyla çelişmez.</p><ul><li><a href="https://en.wikipedia.org/wiki/Busy_beaver">Wikipedia · Busy beaver</a> — şampiyon tablolar, S(n) ve Σ(n) değerleri, 2024 kanıtı, n = 6 alt sınırı (11 Kasım 2026'da açıldı).</li><li><a href="https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/">MIT OCW · 18.404J Theory of Computation</a> — Turing makineleri, köşegen yöntemi, indirgemeler, Rice teoremi.</li><li><a href="https://en.wikipedia.org/wiki/Lambda_calculus">Wikipedia · Lambda calculus</a> — β-indirgeme, Church sayıları, indirgeme sıraları, Y birleştiricisi.</li></ul><p>Radó'nun 1962 tarihli “On Non-Computable Functions” makalesindeki kanıt, ders kitaplarındaki anlatımıyla ve öğretim amaçlı özetlenmiştir. Palindrom makinesinin (n+1)(n+2)/2 adım sayısı bu sayfadaki tablo için elle sayılmış ve simülatörle doğrulanmıştır; tek bantlı makinelerin tümü için bir alt sınır bu sayfada öne sürülmez.</p></details>
 </main>
 <script>
 (()=>{'use strict';
@@ -885,5 +918,65 @@ document.addEventListener('keydown',e=>{if(inForm(e)||e.ctrlKey||e.metaKey||e.al
   if(e.key===' '||e.code==='Space'){if(active==='tm'){e.preventDefault();tmToggle();}else if(active==='lam'){e.preventDefault();lamToggle();}}
   else if(e.key.toLowerCase()==='r'){if(active==='tm')tmResetAll();else if(active==='lam')$('lamReset').click();else undReset();}});
 tmLoadPreset();$('lamPreset').value='0';$('lamDefs').value=K.LAM_LIBRARY;lamLoadPreset();dgCompute();
-new ResizeObserver(render).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
-})();</script></body></html>
+
+// Metin satırları değişince yeniden çizme. Tuvali yeni genişliğe sonraki karede uyarla.
+let contentWidth;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (width === contentWidth) return;
+  contentWidth = width;
+  requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
+})();</script>
+<script>
+(() => {
+  const field = id => document.getElementById("hucre-" + id);
+  const { tmInit, tmAdvance, tmCompile, tmParse, tmSnapshot } = window.ComputeLab;
+  function draw() {
+    const input = field("girdi").value;
+    const limit = Number(field("adim").value);
+    const turn = field("secim").value === "don";
+    const blank = turn ? "tara _ → _ L tara" : "tara _ → 1 N dur";
+    const table = tmCompile(tmParse("tara 1 → 1 R tara\n" + blank));
+    const machine = tmInit(table, input);
+    const trace = [tmSnapshot(machine)];
+    while (machine.status === "run" && machine.steps < limit) {
+      tmAdvance(machine);
+      trace.push(tmSnapshot(machine));
+    }
+    const last = trace.at(-1);
+    const repeated = trace.slice(0, -1).reverse().find(s => s.state === last.state && s.head === last.head &&
+      s.tapeStart === last.tapeStart && s.tape === last.tape);
+    field("sinir").textContent = limit;
+    field("durum").textContent = "Adım " + last.steps + " · Durum " + last.state;
+    field("kural").textContent = blank;
+    field("bant").innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const active = i === last.head, color = active ? "#ffda82" : "#a2d8ff";
+      return `<g transform="translate(${33 + 45 * i} 69)">
+        ${active ? '<path d="M-9 -33 H9 L0 -25 Z" fill="#ffda82"/>' : ""}
+        <rect x="-20" y="-21" width="40" height="42" rx="5" fill="#1c3951" stroke="${color}" stroke-width="${active ? 3 : 1}"/>
+        <text y="6" font-size="20" fill="${color}">${last.tape[i] || "_"}</text>
+        <text y="39" fill="${color}">${i}</text></g>`;
+    }).join("");
+    field("iz").innerHTML = trace.map((s, i) => {
+      const color = s === last || s === repeated ? "#ffda82" : "#bbd3e9";
+      return `<g transform="translate(${168 + (i - last.steps / 2) * 36} 166)">
+        ${i ? '<path d="M-22 0 H-14" stroke="#bbd3e9" stroke-width="2"/>' : ""}
+        <circle r="14" fill="#1c3951" stroke="${color}"/>
+        <text y="5" fill="${color}">${s.head}</text></g>`;
+    }).join("");
+    const outcome = last.status === "halt" ? "Boşluğa 1 yazdı ve " + last.steps + ". adımda durdu." :
+      repeated ? (repeated.steps ? repeated.steps + ". adımın sonunda" : "Başlangıçta") + " ve " + last.steps +
+        ". adımın sonunda bant, kafa konumu ve durum aynı. Makine bu iki adımı sonsuza kadar yineler." :
+      last.tape[last.head] ? "Kafa bir 1 okuyor. Sıradaki adımda bir sağa gidecek." :
+      "Kafa ilk boşluğa geldi. Bir adım daha vererek boş hücre kuralını uygula.";
+    field("sonuc").textContent = "Bant " + last.tape + ", kafa " + last.head + " numaralı hücrede. " + outcome;
+  }
+  field("girdi").addEventListener("change", draw);
+  field("secim").addEventListener("change", draw);
+  field("adim").addEventListener("input", draw);
+  draw();
+})();
+</script>
+</body></html>

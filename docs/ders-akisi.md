@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 188/500 ders tamamlandı.** İlk sekiz dersin ardından on beş turda 180 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada bilgisayar sistemleri ve hesaplama var. Kalan 312 ders 26 tura ayrıldı.
+**20 Aralık 2026 · 200/500 ders tamamlandı.** İlk sekiz dersin ardından on altı turda 192 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada yerküre, gökyüzü ve zaman var. Kalan 300 ders 25 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -355,6 +355,31 @@ Ocakta kasabada aynı yaşta on bir kişi yaşıyordu. Aralıkta da on bir kişi
 390 × 844 piksel Chromium görünümünde `050da75` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 7,14 ekrandan 1,64 ekrana, çözümlü örneğinki 19,92 ekrandan 3,71 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için uzaklığı 7,20 ekrandan 16,40 ekrana çıktı. Bu ölçümler sayfa yerleşimini gösteriyor. Öğrenmeyi değerlendirmek için öğrencinin yeni bir örnekte sonucu hangi gözlemle açıkladığına bakmak gerekiyor.
 
 48 deneyin kayıt kimliğini koruduk. Bu deneylere ve 12 yorum sorusuna eski sürümdeki sorularla deneme yanıtları girdik. Sorular yenilendikten sonra her birine farklı bir yanıt yazdık. 60 kaydın tamamını eski soruyla, dayandığı gözlemle ve her iki yanıtla birlikte defterde açtık.
+
+## Bilgisayar sistemleri ve hesaplama turu
+
+İki tünek de boş. Biraz önce iki kuş aynı anda konmuş olabilir mi? Öğrenci önce yalnızca tüneklerdeki kuşları sayıyor. Sonra devreye bir bellek ışığı ekliyor. Kuşlar uçup gittiğinde aynı görüntünün ardında iki farklı geçmiş olabileceğini görüyor.
+
+Bu ayrım ağdaki eksik harfi ararken de bant makinesini izlerken de işe yarıyor. Beş harfin gelmiş olması hangi harflerin okunabileceğini söylemiyor. Makinenin okuma kafasının eski yerine dönmesi de tek başına döngüyü kanıtlamıyor. Her derste öğrenci, karar verebilmek için başka hangi bilginin gerektiğini kendi denemesinde gösteriyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Mantık devresi](https://serkanok1983.github.io/acelya-icin/mantik-devresi.html#tunekteki-iz) | İki tüneği sırayla doldurup boşaltıyor, kuş sayısıyla daha önce bir çift görülüp görülmediğini karşılaştırıyor. | İki tünek de boşken bellek ışığı hangi durumda yanık kalır? |
+| [Mantık kapıları](https://serkanok1983.github.io/acelya-icin/mantik-kapilari.html#puan-tabelasi) | Bir puan ekleyip eldenin yolunu izliyor, tabelaya beşinci bir ışık bağlıyor. | 7 ve 15 puanda dört ışık da değişti. Neden yalnız birinde beşinci ışık gerekiyor? |
+| [Bilgisayar sistemleri ve mimarisi](https://serkanok1983.github.io/acelya-icin/bilgisayar-sistemleri-ve-mimarisi.html#komut-sirasi) | Dört komutun sırasını değiştirip ileri beslemeyi açıyor ve çizelgedeki beklemeleri sayıyor. | İki bağımsız komutu araya almak hangi durumda iki çevrim kazandırır? |
+| [Makine dili, assembly ve C](https://serkanok1983.github.io/acelya-icin/makine-dili-assembly-c.html#toplamin-hedefi) | İki yazmacı topluyor, hedefi değiştiriyor ve aynı işlemi C ifadesi, assembly komutu ve iki bayt olarak okuyor. | 3 ile 253’ü toplayınca hangi üç bit 3’ün korunmasını sağlıyor? Dokuzuncu bit nereye gidiyor? |
+| [İşaretçiler ve bellek yönetimi](https://serkanok1983.github.io/acelya-icin/isaretciler-ve-bellek-yonetimi.html#olcum-adresi) | Dört ölçümü farklı boylarda saklayıp başlangıçtan kaç öğe ilerlediğini değiştiriyor. | 108 adresi iki baytlık dizinin sonunu gösterirken dört baytlık dizide neden 30 okunuyor? |
+| [İşletim sistemleri ve Linux](https://serkanok1983.github.io/acelya-icin/isletim-sistemleri-ve-linux.html#gecislerin-suresi) | Üç işin başlangıç sırasını ve zaman dilimini seçip aynı çizelgeye geçiş sürelerini ekliyor. | C hemen çalışırken bütün işler 8 birimde bitebilir mi? Aynı iş iki dilim üst üste çalıştığında kaç geçiş sayarsın? |
+| [İnternet ve Ağ Teknolojileri](https://serkanok1983.github.io/acelya-icin/internet-ve-ag-teknolojileri.html#kartal-iletisi) | KARTAL’ın parçalarını üç farklı sırada alıyor ve yinelenen kartı ayırıyor. | Beş harf ulaşmışken uygulama neden yalnız KAR okuyabiliyor? |
+| [Biçimsel Diller ve Otomata Teorisi](https://serkanok1983.github.io/acelya-icin/bicimsel-diller-ve-otomata-teorisi.html#cift-sayac) | Dizginin sonuna simge ekleyip iki kabul kuralının izini karşılaştırıyor. | 101’in sonuna hangi simgeyi eklerse iki makine de kabul eder? |
+| [Hesaplama Teorisi](https://serkanok1983.github.io/acelya-icin/hesaplama-teorisi.html#bos-hucre) | Boş hücre kuralını değiştirip okuma kafasını adım adım izliyor. | Hangi iki adımda aynı bant, aynı kafa konumu ve aynı durum tekrar ediyor? |
+| [Yazılım mühendisliği](https://serkanok1983.github.io/acelya-icin/yazilim-muhendisligi.html#gece-yarisi) | Gece yarısındaki satışı teste ekleyip fiş ve rapor denetimini ayrı ayrı deniyor. | 23.59 ve 00.01 testleri geçtiği hâlde 00.00 satışı nasıl yanlış güne yazılabilir? |
+| [Siber güvenlik](https://serkanok1983.github.io/acelya-icin/siber-guvenlik.html#arsiv-provasi) | Konser programının iki yedeğini ve eksik bir kopyayı ayrı tarihlerdeki onay kayıtlarıyla karşılaştırıyor. | Üç satır da eşleştiği hâlde konser saati neden yanlış olabilir? |
+| [Kuantum hesaplama](https://serkanok1983.github.io/acelya-icin/kuantum-hesaplama.html#evre-oklari) | İki H kapısı arasındaki evreyi değiştirip ara ölçümü açıyor. | 90° ayarında aynı dağılımı veren iki devreyi hangi açıyla ayırırsın? |
+
+390 × 844 piksel Chromium görünümünde `10318c0` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına ortalama uzaklığı 7,15 ekrandan 1,66 ekrana, çözümlü örneğinki 21,17 ekrandan 3,79 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Sayfa başından ortalama uzaklığı 7,21 ekrandan 16,78 ekrana çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrenmeyi değerlendirmek için öğrencinin yeni bir durumda hangi bilgiyi aradığını ve o bilgiyi nasıl kullandığını gözlemlemek gerekiyor.
+
+48 deneyin ve 12 yorum sorusunun kayıt kimliklerini koruduk. Eski sorulara deneme yanıtları ve gözlemler kaydettik. Yeni soruları yanıtladıktan sonra 60 kaydın tamamında önceki sorunun, yanıtın ve gözlemin korunduğunu kontrol ettik. Defterde eski ve yeni yanıtları birlikte açtık.
 
 ## Her ders için çalışma biçimi
 
