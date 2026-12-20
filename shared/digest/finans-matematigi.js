@@ -1,10 +1,10 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["finans-matematigi"] = {
   "slug": "finans-matematigi",
-  "predict": "Üçüncü yılın ödemesini bugüne taşıyınca değerinden kaç birim eksilecek?",
+  "predict": "Üçüncü yılın 600 birimi iki adım geri gelince hangi yılda durur? O anda gördüğün üç tutarı toplayabilir misin?",
   "transfer": {
-    "prompt": "Bir kurmaca oyunda bugün 100 puan ya da iki tur sonra 120 puan alabiliyorsun. Eldeki puanlar her tur yüzde 10 artıyorsa hangi seçeneğin ikinci tur sonundaki değeri daha yüksek?",
-    "answer": "Bugünkü 100 puan ilk turda 110’a, ikinci turda 121’e çıkar. Aynı tarihteki 120 puanla karşılaştırınca erken ödeme bir puan öndedir. Aradaki fark, ilk turdaki artışın da ikinci turda büyümesinden gelir."
+    "prompt": "Bir oyunda bugün 200 puan alabilirsin. Öteki seçenek bir tur sonra 110, iki tur sonra 120 puan. Eldeki puanlar her tur %10 büyüyor. İkinci turun sonunda kaç puan fark olur?",
+    "answer": "İlk seçenek iki kez büyür. 200 × 1,10² = 242 puan. İkinci seçenekte ilk 110 puan bir turda 121 olur. Son 120 puan o anda geldiği için toplam 241 puan. Aynı tur sonunda ilk seçenek bir puan önde."
   },
   "title": "Faiz ve Paranın Zamanı",
   "field": "Toplum ve Ekonomi",
@@ -12,50 +12,69 @@ window.ACELYA_DIGEST["finans-matematigi"] = {
   "minutes": 22,
   "tagline": "Bileşik faiz, iskonto ve net bugünkü değerle farklı tarihlerdeki kurgusal ödemeleri karşılaştırın.",
   "hook": "Bugün 500 birim almakla üç yıl sonra 600 birim almak arasında seçim yapacaksın. Kararını vermeden önce bu iki tutarı hangi tarihte karşılaştırırsın?",
-  "bigIdea": "Bugünkü bir ödemeyle bir yıl sonraki ödemeyi nasıl karşılaştırırsın? Önce bir tarih seçer, her tutarın o tarihteki değerini hesaplarsın. Böylece zamanın ve faiz oranının sonucu nasıl değiştirdiğini görebilirsin.",
+  "bigIdea": "Bir yıl boyunca %10 büyüyen 100 PB, yıl sonunda 110 PB olur. O hâlde bir yıl sonraki 110 PB’nin bugünkü karşılığını bulmak için 1,10’a böl. Zamanı bir yıl daha geriye alacaksan aynı işlemi tekrarla. Buna iskonto denir.",
   "story": [
     "Bir takvim üzerinde bugünkü bir tutarı ileri taşırsanız bileşik büyümeyi görürsünüz. Aynı yoldan geriye döndüğünüzde iskonto yaparsınız. Her adım bir çarpan kullanır ve iki işlemin birbirinin tersi olması birimlerin eşleşmesine bağlıdır.",
     "Proje değerlendirmesinde bütün giderler aynı anda çıkmaz ve bütün gelirler aynı gün tahsil edilmez. Bir takvim, gelecekteki safi para akışını düşünmeye yardım eder. İşletmenin muhasebe kârı ve projeden gelen net nakit akışı iki ayrı kavramdır."
   ],
   "core": [
     {
-      "heading": "Basit ve bileşik faiz",
-      "body": "Basit faiz her yıl anapara üzerinde hesaplanır. Bileşik faizde önceki dönemin faizi de sonraki dönemin hesabına girer. Aynı nominal yıllık oran farklı bileşik dönemlerle farklı etkin oran verir.",
-      "formula": "GD = BD(1 + j/m)<sup>mt</sup>"
+      "heading": "İkinci yılın fazladan bir birimi",
+      "body": "100 PB ilk yıl 10 PB faiz getiriyor. Basit faizde ikinci yıl da başlangıçtaki 100 PB üzerinden 10 PB gelir. Bileşik faizde ilk yılın faizi de bakiyeye girer. İkinci yıl 110 PB’nin %10’u olan 11 PB eklenir. İki yılın sonunda 120 ve 121 PB görürsün.",
+      "more": "Yıllık orandan dönemlik orana geç",
+      "formula": "GD = BD(1 + j/m)<sup>mt</sup>",
+      "advancedFormula": true,
+      "further": [
+        "BD başlangıçtaki bugünkü değeri, GD gelecekteki değeri gösterir. Yıllık nominal oran j, yıl içinde m eşit döneme bölünüyor. Her dönemde j/m oranı uygulanıyor. t yılda mt dönem var.",
+        "Yıllık nominal %12 aylık bileşirse her ay %1 eklenir. Bir yıldaki toplam artış 1,01¹² − 1 ≈ %12,68 olur. Bu, etkin yıllık orandır. Oran sabit, kesinti ve ek ödeme yok."
+      ]
     },
     {
-      "heading": "Net bugünkü değer",
-      "body": "Her akışa yılına göre iskonto uygulayın. Bugünkü gideri işaretini koruyarak toplamda tutun. Pozitif net değer seçili oran ve nakit akışı varsayımı altında bir model sonucudur.",
-      "formula": "NBD = ∑ C<sub>t</sub>/(1 + r)<sup>t</sup>"
+      "heading": "Takvimde geri yürü",
+      "body": "İki yıl sonraki 121 PB’yi her yıl için 1,10’a böl. Önce 110, sonra 100 PB’ye dönersin. Aynı oranla bir yıl sonraki 121 PB için tek bölme yeter. Ödeme aynı olsa da bugünkü karşılığı 110 PB olur.",
+      "more": "Fiyatlarla oranın dönemini eşleştir",
+      "further": [
+        "Yıllık akışlara yıllık oran uygula. Ay ay hesap yaparken aylık oran gerekir. Sabit fiyatlarla yazdığın reel tutarları reel oranla, o yılın fiyatlarıyla yazdığın nominal tutarları nominal oranla eşleştir."
+      ]
     },
     {
-      "heading": "Oran ve tutarlılık",
-      "body": "Bileşik dönem ile faiz oranının dönemi uyumlu olmalıdır. Yıl sonu ödeme yıllık oranla indirgenir. Sabit fiyatlarla ifade edilen reel akışlar için reel iskonto oranı gerekir."
+      "heading": "Bugünün giderini hesaba kat",
+      "body": "Gelirleri artı, giderleri eksi işaretiyle yaz. Her satırı bugüne taşı ve topla. Bu toplam net bugünkü değerdir (NBD). Bugün ödenen 1.000 PB bir yıl bile beklemediği için hesapta −1.000 olarak kalır.",
+      "more": "Her satır için aynı kuralı yaz",
+      "formula": "NBD = ∑ C<sub>t</sub> / (1 + r)<sup>t</sup>",
+      "advancedFormula": true,
+      "further": [
+        "C, ilgili tarihin işaretli nakit akışı. t, bugünle o tarih arasındaki yıl sayısı. r, ondalık biçimde sabit yıllık iskonto oranı. Bugün t = 0 ve bölen 1. Ödemeler yıl sonunda yapılıyor.",
+        "Bu örnekte gelecek akışların hepsi pozitif olduğu için oran yükselince NBD düşer. İleride giderler de varsa her satırın işaretini yeniden incele. Hesabın sonucu seçtiğin oran ve kurmaca ödemeler için geçerli."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#sahne-perdesi-atolyesi'>Tiyatro kulübünün birikimi perdeye yetecek mi?</a> İki plan için tahminini kaydet ve yıl sonu bakiyelerini karşılaştır.",
+    "intro": "<a href='#sahne-perdesi-atolyesi'>Kulübün perdesi için iki birikim planını karşılaştır.</a> İlk yıl oluşan farkı bul. Sonra bugünkü gideri ve gelecekteki gelirleri <a href='#nbd'>aynı takvimde</a> incele.",
     "experiments": [
       {
-        "title": "Faiz üzerinde faiz",
-        "predict": "Aynı nominal oranla dönem sayısını artırınca beş yıl sonunda tutar artar mı?",
-        "do": "Yıllık nominal faiz % 10 ve Vade 5 yıl iken Yıldaki bileşik dönem seçimini yıllıktan aylığa alın.",
-        "observe": "Bileşik tutar ilk durumda 1610,51 PB, aylıkta yaklaşık 1645,31 PB. Basit değer 1500 PB olarak kalır.",
-        "explain": "Faiz daha erken bakiyeye katılır ve sonraki dönemlerde onun üzerinden de faiz hesaplanır."
+        "title": "Faiz ne zaman yeniden büyür?",
+        "predict": "Yıllık nominal oran %10 kalırken aylık bileştirmeye geçersen ilk fark beşinci yılda mı, daha önce mi görünür?",
+        "do": "Bileşik faizin zaman çizgisinde vadeyi beş yıl seç. Yıllık ve aylık bileştirmede ilk ve son satırları karşılaştır.",
+        "observe": "İlk yılın sonunda yıllık bileştirmede 1.100, aylıkta yaklaşık 1.104,71 PB var. Beşinci yılda tutarlar yaklaşık 1.610,51 ve 1.645,31 PB. Basit faizle ikisinde de 1.500 PB birikir.",
+        "explain": "Aylık bileştirmede ocak sonunda eklenen faiz şubat hesabına girer. Yıllık bileştirmede ilk faiz ancak ikinci yılda yeniden faiz kazanır.",
+        "id": "deney-faiz-uzerinde-faiz"
       },
       {
-        "title": "İskonto sıfır",
-        "predict": "Sıfır oranla net bugünkü değer hangi toplama eşit olur?",
-        "do": "Yıllık iskonto oranı'nı % 0 yapın. Üçüncü yıl geliri 600 PB kalsın.",
-        "observe": "İskontosuz toplam ve NBD 300 PB. Son akışın bugünkü değeri 600 PB.",
-        "explain": "Bütün tarih çarpanları 1 olur ve nakit akışları nominal tutarlarıyla toplanır."
+        "title": "Takvim ne zaman fark yaratmaz?",
+        "predict": "600 PB’yi ilk yıla taşıdığında net değerin değişmemesi için hangi oranı seçerdin?",
+        "do": "Ödeme sırasını değiştirdiğin alıştırmada oranı sıfırla. Kutuyu işaretle ve kaldır. İkinci grafikte de yıllık iskontoyu %0, son geliri 600 PB yap.",
+        "observe": "İki takvimde de gelirlerin bugünkü toplamı 1.300 PB, net değer 300 PB. İkinci grafikte iki çizgi üst üste geliyor.",
+        "explain": "Her tarih için bölen 1. Sıfır oranlı bu hesapta aynı tutarın tarihi sonucu etkilemiyor.",
+        "id": "deney-iskonto-sifir"
       },
       {
-        "title": "Aynı akış, daha yüksek oran",
-        "predict": "Pozitif gelecek ödemelerinde iskonto oranı yükselince NBD düşer mi?",
-        "do": "Üçüncü yıl geliri 600 PB iken Yıllık iskonto oranı'nı % 10'dan % 30'a çıkarın.",
-        "observe": "NBD pozitif değerden negatif değere geçer. Yıl 0 gideri tablonun iki sütununda da aynı.",
-        "explain": "Bugünkü gider sabit. Gelecekteki pozitif tutarların bugünkü karşılığı küçülür."
+        "title": "Hangi satır sabit kalır?",
+        "predict": "Yalnız yıllık iskonto oranını üç katına çıkarırsan net değer hangi yönde değişir?",
+        "do": "İkinci grafikte son geliri 600 PB tut. İskontoyu %10’dan %30’a çıkar. Bugünkü gideri ve üçüncü yılın gelirini tabloda karşılaştır.",
+        "observe": "Net değer yaklaşık 54,09 PB’den −259,44 PB’ye düşüyor. Son ödemenin karşılığı 450,79 PB’den 273,10 PB’ye iniyor. Bugünkü gider iki durumda da −1.000 PB.",
+        "explain": "Oran yükselince gelecekteki üç geliri de daha büyük sayılara böldün. Bugünün gideri için geçen süre sıfır olduğu için bölen değişmedi.",
+        "id": "deney-ayni-akis-daha-yuksek-oran"
       }
     ]
   },
@@ -74,14 +93,15 @@ window.ACELYA_DIGEST["finans-matematigi"] = {
     }
   ],
   "worked": {
-    "title": "Yıl sonu akışlarını indirge",
-    "prompt": "Bugün 1.000 para birimi ödeyen bir proje yıl sonlarında sırasıyla 300, 400 ve 600 birim getiriyor. Yıllık iskonto oranı %10. Her geliri bugüne taşıdığında toplam ne kadar? Üçüncü yılın 600 birimini neden ilk yılın geliriyle aynı katsayıya bölmüyorsun?",
+    "title": "Sahnenin gideri bugün, bilet gelirleri üç yılda",
+    "prompt": "Kulüp bugün 1.000 PB harcıyor. İlk yıl sonunda 300, ikinci yıl sonunda 400, üçüncü yıl sonunda 600 PB alıyor. Yıllık %10 iskonto ile gelirlerin bugünkü değeri gideri ne kadar aşar?",
     "steps": [
-      "300/1,1 ≈ 272,73 PB.",
-      "400/1,1² ≈ 330,58 PB.",
-      "600/1,1³ ≈ 450,79 PB. Yuvarlamadan önce üç tutarı toplayıp 1000'i çıkarın."
+      "İlk geliri bir yıl geri getir. %10 için çarpan 1 + 0,10 = 1,10. Bugünkü karşılık 300 ÷ 1,10 ≈ 272,73 PB.",
+      "İkinci geliri iki yıl geri getir. 400 ÷ 1,10² ≈ 330,58 PB. İlk gelirden bir kez fazla böldün.",
+      "Son geliri önce iki yıl geri getir. 600 ÷ 1,10² ≈ 495,87 PB hâlâ birinci yılda. Bugün için toplam üç adım gerekir. 600 ÷ 1,10³ ≈ 450,79 PB.",
+      "Gelirleri ara değerleri yuvarlamadan topla. Sonucu iki ondalığa yuvarlayınca 1.054,09 PB bulursun. Bugünkü gideri çıkar. 1.054,09 − 1.000 = 54,09 PB."
     ],
-    "result": "Gelecekte alınacak üç tutarın bugünkü değeri birlikte yaklaşık 1.054,09 para birimidir. Başlangıçtaki 1.000 birimi çıkarınca net bugünkü değer 54,09 kalır. Üç geliri doğrudan toplamak, üçüncü yıldaki 600 birimle bugünkü paraya aynı ağırlığı vermek olurdu."
+    "result": "Bu takvim ve oranla net bugünkü değer yaklaşık 54,09 PB. Ekrandaki yuvarlanmış üç satırı doğrudan toplarsan 0,01 PB’lik fark görürsün. Şimdi en büyük ödeme iki yıl erken gelirse ne olacağını düşün."
   },
   "misconceptions": [
     {
@@ -127,34 +147,34 @@ window.ACELYA_DIGEST["finans-matematigi"] = {
   },
   "quiz": [
     {
-      "question": "Bir dönem önceki değer için gelecek tutara ne yapılır?",
+      "question": "İki yıl sonraki 242 PB’nin yıllık %10 iskonto ile bugünkü karşılığı nedir?",
       "options": [
-        "(1 + r) ile bölünür",
-        "r ile çarpılır",
-        "r çıkarılır"
-      ],
-      "answer": 0,
-      "explanation": "İskonto bileşik büyümenin tersidir. Bir dönem için çarpanın tersi gerekir."
-    },
-    {
-      "question": "Yıllık nominal j, m kez bileşiyorsa dönem oranı nedir?",
-      "options": [
-        "jm",
-        "j/m",
-        "j + m"
+        "220 PB",
+        "200 PB",
+        "193,60 PB"
       ],
       "answer": 1,
-      "explanation": "Yıllık nominal oran eşit bileşik dönemlerin sayısına bölünür."
+      "explanation": "İlk bölme 220 PB’yi birinci yıla, ikincisi 200 PB’yi bugüne getirir. Her adımda 1,10’a böldün."
     },
     {
-      "question": "% 0 iskonto altında NBD hangi değerdir?",
+      "question": "100 PB yılda %10 ile bir kez bileşiyor. İki yılın sonunda basit faiz hesabına göre fazladan kaç PB var?",
       "options": [
-        "Yalnız gider",
-        "Yalnız son ödeme",
-        "İşaretli toplam"
+        "1 PB",
+        "10 PB",
+        "21 PB"
+      ],
+      "answer": 0,
+      "explanation": "Basit faizle 120 PB, bileşik faizle 121 PB var. İlk yılın 10 PB faizinin %10’u aradaki 1 PB’yi oluşturur."
+    },
+    {
+      "question": "Bugün 500 PB gider, ilk yıl 200 ve ikinci yıl 350 PB gelir var. %0 iskonto ile net bugünkü değer kaçtır?",
+      "options": [
+        "550 PB",
+        "−500 PB",
+        "50 PB"
       ],
       "answer": 2,
-      "explanation": "Bütün iskonto çarpanları 1 olur. Gelirleri ve giderleri işaretiyle toplayın."
+      "explanation": "Her bölen 1 olduğu için −500 + 200 + 350 = 50 PB. Sıfır iskonto gideri ortadan kaldırmaz."
     }
   ],
   "next": [
@@ -181,5 +201,24 @@ window.ACELYA_DIGEST["finans-matematigi"] = {
       "note": "Nakit akışlarını iskonto etme."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Üç yılın geliri 1.300 birim. Bugün harcanan 1.000 birimi karşılıyor mu?",
+    "intro": "Bir tiyatro kulübünün kurmaca bütçesine bakıyorsun. Kulüp bugün sahne kuruyor. Yıl sonlarında 300, 400 ve 600 para birimi (PB) alacak. Her ödemeyi bugünkü karşılığına çevirip giderle öyle karşılaştır.",
+    "lens": "En alttaki 600 birimi izle. İlk iki adımda hangi yıla geldi? Üç parayı ancak aynı tarihe ulaştıklarında topla.",
+    "practice": "Kulübün ödeme takvimini değiştir",
+    "takeaway": "Yıllık %10 iskonto ile gelirlerin bugünkü toplamı yaklaşık 1.054,09 PB. Bugün harcanan 1.000 PB’yi 54,09 PB aşıyor. Aynı toplam gelirin yeterli olup olmadığını sınarken ödeme tarihlerini ve kullandığın oranı da belirt."
+  },
+  "moments": {
+    "%10": {
+      "at": 620,
+      "question": "İki ödeme bugüne geldi. En alttaki 495,87 birimi onlarla toplayabilmek için hangi işlemi bir kez daha yapacaksın?",
+      "description": "İlk iki tutar bugün 272,73 ve 330,58 PB. En alttaki para üçüncü yıldan birinci yıla geldi. Karşılığı yaklaşık 495,87 PB."
+    },
+    "%0": {
+      "at": 620,
+      "question": "En alttaki para henüz bugüne ulaşmadı. Bir durak daha ilerlediğinde değeri neden aynı kalacak?",
+      "description": "İlk iki ödeme bugün 300 ve 400 PB. En alttaki 600 PB birinci yılda. İki kez 1’e bölündü."
+    }
+  }
 };

@@ -274,7 +274,7 @@ if (process.argv.includes("--browser")) {
       await sel("wtOrder", "strong"); await range("wtB", 80); await range("wtPin", 0.8); await settle(); ok(!(await page.locator("#panel-wt").textContent()).includes("NaN"), "zayıf bağlar NaN yok");
       await pressR(); await has("wtFOut", "%0"); ok(await page.locator("#jobRes").isHidden(), "R sıfırlar (5)");
       await labels();
-      await page.locator(".digest").scrollIntoViewIfNeeded(); ok(await page.locator(".digest").isVisible() && (await page.locator(".digest").textContent()).includes("Granovetter"), "Keşif Defteri yüklendi ve görünür");
+      await page.locator("#kesif-defteri").scrollIntoViewIfNeeded(); ok(await page.locator("#kesif-defteri").isVisible() && (await page.locator("#kesif-defteri").textContent()).includes("Granovetter"), "Keşif Defteri yüklendi ve görünür");
       for (const t of ["sch", "gr", "ws", "ba", "wt"]) { await page.click("#tab-" + t); await settle(); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px ${t}: yatay taşma yok`); ok(await page.evaluate(() => [...document.querySelectorAll("main canvas")].filter((c) => c.offsetParent).every((c) => c.width > 0)), `${t}: görünür tuvaller çizildi`); }
       ok(await page.evaluate(() => Object.isFrozen(SocialModelsLab) && !Object.getOwnPropertyDescriptor(window, "SocialModelsLab").writable), "çekirdek salt okunur");
       ok(!(await page.locator("main").textContent()).includes("NaN") && !(await page.locator("main").textContent()).includes("undefined"), "NaN ya da undefined yok");

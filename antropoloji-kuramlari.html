@@ -19,6 +19,33 @@
       <h1>Antropoloji Kuramları ve Etnografik Yöntem</h1>
       <p>Bir kap iki kişi arasında el değiştiriyor. Hediyeyi ödünçten ayırmak için son karede gördüklerine hangi bilgiyi eklersin?</p>
     </header>
+    <section class="field-study" id="avlu-notlari" data-after-concepts aria-labelledby="avlu-baslik">
+      <h3 id="avlu-baslik">Yarınki aşçıyı kap mı, anahtar mı gösteriyor?</h3>
+      <p>Avluda akşam iki eşya el değiştiriyor. Mutfağı Ece, Can ve Nil paylaşıyor. Bir arkadaşın “Kabı alan pişirir” diyor, diğeri “Anahtarı alan pişirir”. Hangi akşamın ardından geri gelirsen iki tahmini ayırabilirsin?</p>
+      <div class="field-row">
+        <label for="avlu-gun">Akşam kaydı</label>
+        <select id="avlu-gun">
+          <option value="0">Pazartesi</option>
+          <option value="1">Salı</option>
+          <option value="2">Çarşamba</option>
+          <option value="3">Perşembe</option>
+        </select>
+      </div>
+      <svg viewBox="0 0 340 192" role="img" aria-label="Akşam iki eşyayı alanlar ve sabah yemeği pişiren kişi" aria-describedby="avlu-sonuc">
+        <text x="94" y="26">Akşam alan</text>
+        <text x="264" y="26">Sabah pişiren</text>
+        <path d="M13 58H63L53 79H23Z" fill="#ffcd82"/>
+        <path d="M18 67H58" stroke="#102032" stroke-width="4"/>
+        <g stroke="#92ded4" stroke-width="5" fill="none">
+          <circle cx="24" cy="145" r="9"/>
+          <path d="M33 145H62M49 145V155M59 145V155"/>
+        </g>
+        <g id="avlu-iz"></g>
+      </svg>
+      <label for="avlu-sabah"><input type="checkbox" id="avlu-sabah">Ertesi sabahın notunu aç</label>
+      <output id="avlu-sonuc" for="avlu-gun avlu-sabah" aria-live="polite"></output>
+    </section>
+
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
@@ -28,7 +55,7 @@
 
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Kurgusal bir avlu töreninde elden ele dolaşan bir nesne var. Kimin ne yaptığını, olayın geçmişini, değişen anlatıları ve kişilerin yorumunu ayır.</p>
+      <p>Aynı avludaki kap için dört farklı soru sorabilirsin. Kimin ne yaptığını, olayın geçmişini, değişen anlatıları ve kişilerin yorumunu ayır.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -91,19 +118,21 @@
       <h3>Yapı ve yorum</h3>
       <p>Lévi-Strauss 1955 tarihli Mitlerin Yapısal İncelemesi’nde anlatıların farklı sürümleri arasındaki ilişkileri karşılaştırdı. Geertz, 1972’de yayımlanan Bali üzerine makalesinde belirli bir pratiğin nasıl anlam kazandığını inceledi. Gündelik söz ve davranışların kaydı araştırmacının seçtiği yorumlardan ayrılabilir. Katılım izni ve kişilerin bilgilerinin korunması alan çalışmasının koşullarındandır.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Benzer törenler farklı geçmişlerden gelmiş olabilir. Hangi yaklaşım bunu temel soru yapar?</summary><p>Boas benzer bir görünümün her yerde aynı tarihsel yoldan oluştuğu çıkarımını sorgular.</p></details>
-      <details class="lesson-question"><summary>Bir hareketin kimler için farklı anlam taşıdığını anlamak için hangi veri gerekir?</summary><p>Katılanların kendi yorumu ve eylemin bağlamı, gözlenen biçimi tamamlar.</p></details>
+      <details class="lesson-question"><summary>Bir hareketin farklı kişiler için ne anlama geldiğini nasıl araştırırsın?</summary><p>Katılanların kendi yorumu ve eylemin bağlamı, gözlenen biçimi tamamlar.</p></details>
       <details class="lesson-question"><summary>Bir öykünün birkaç sürümünü karşılaştırmak neyi görünür yapabilir?</summary><p>Yapısal karşılaştırma, sürümlerde dönüşen ve korunan ilişki öğelerini ayırır.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="yapisalcilik-ve-sonrasi.html">Lévi-Strauss’un ilişkiler yaklaşımını gösterge ve metin çözümlemesiyle karşılaştır</a></li>
         <li><a href="yirminci-yuzyil-sosyal-kurami.html">Goffman ve Bourdieu’nün gündelik yaşama sorduğu sorulara bak</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.gutenberg.org/ebooks/55822">B. Malinowski, Batı Pasifik Argonautları (1922)</a></li>
@@ -171,6 +200,43 @@
         return { readouts: window.LessonModel.read(argument) };
       },
     });
+
+    const evening = document.getElementById("avlu-gun");
+    const morning = document.getElementById("avlu-sabah");
+    const visits = [
+      ["Ece", "Ece", "Ece"], ["Can", "Ece", "Ece"],
+      ["Ece", "Can", "Ece"], ["Can", "Ece", "Nil"]
+    ];
+    function compareVisits() {
+      const [bowl, key, cook] = visits[evening.value];
+      const open = morning.checked;
+      const match = who => open && who === cook;
+      const names = [bowl, key].map((name, i) => {
+        const y = i ? 145 : 68;
+        const color = i ? "#92ded4" : "#ffcd82";
+        return `<path d="M150 ${y} Q191 ${y} 216 106" fill="none" stroke="${match(name) ? color : "#899cb2"}"
+          stroke-width="${match(name) ? 4 : 2}" ${match(name) ? "" : 'stroke-dasharray="5 5"'}/>
+          <rect x="77" y="${y-20}" width="73" height="40" rx="8" fill="#1d3449" stroke="${color}"/>
+          <text x="114" y="${y+6}">${name}</text>`;
+      });
+      document.getElementById("avlu-iz").innerHTML = names.join("") +
+        `<rect x="216" y="81" width="96" height="50" rx="10" fill="#ecf3ff"/>
+         <text x="264" y="113" font-size="20" fill="#102032">${open ? cook : "?"}</text>`;
+      const record = evening.selectedOptions[0].text + " akşamı kabı " + bowl + ", anahtarı " + key + " aldı. ";
+      const result = bowl === key ? "İki tahmin de tuttu. Eşyaların ayrı kişilere gittiği bir akşam ara." :
+        match(key) ? "Yalnız anahtar tahmini tuttu. Kap tahmini hangi gözlemle çelişti?" :
+        match(bowl) ? "Yalnız kap tahmini tuttu. Bu sonuç salı akşamının ardından gördüğünle uyuşuyor mu?" :
+        "İki tahmin de tutmadı. Üçüne de yemek sırasını nasıl belirlediklerini sorardın. Peki ya hiç sıra yoksa?";
+      document.getElementById("avlu-sonuc").textContent = record + (open ?
+        "Sabah yemeği " + cook + " pişirdi. " + result :
+        "İki açıklamaya göre de yarınki aşçının adını söyle. Aynı kişiyi mi bekliyorsun?");
+    }
+    evening.addEventListener("change", () => {
+      morning.checked = false;
+      compareVisits();
+    });
+    morning.addEventListener("change", compareVisits);
+    compareVisits();
 
     const fieldNotes = {
       anlati: {

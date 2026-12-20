@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Oyun Kuramı: Nash Dengesi, Minimaks ve İşbirliğinin Evrimi</title>
-<meta name="description" content="Sola vurulan aynı penaltının iki olasılığını karşılaştır. Kalecinin yönü değişince tablodan ne okuyabileceğini ve iki köşeyi eşit seçmenin bedelini hesapla.">
+<meta name="description" content="Kaleci topun gideceği köşeyi tutsa bile gol olabilir mi? Yön kartlarını karıştır. Kalecinin iki yana da aynı şansı verdiği karışımı bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -78,13 +78,31 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .gk-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
 <body class="app-page" data-page="oyun-kurami">
 <main class="app-content">
 <h1>Oyun Kuramı</h1>
-<p class="hint">Atıcı hep sola vursa kaleci bunu nasıl kullanırdı? Her eşleşmenin getirisini oku, ardından iki yönü farklı olasılıklarla seçmeyi dene. Penaltıda bulduğun denge fikrini tekrarlanan oyunlarda işbirliğini ve rekabeti incelerken kullan.</p>
+
+<section class="field-study" id="on-bir-kart" data-after-concepts aria-labelledby="yon-baslik">
+  <h3 id="yon-baslik">Hangi karışım rakibin seçimini etkisiz kılar?</h3>
+  <p>Bir torbada 11 yön kartı var. Her şutta seçtiğin oyuncu bir kart çekip geri koyuyor. Rakibi torbanın içeriğini biliyor ama çekilen kartı göremiyor.</p>
+  <label for="yon-rol">Kartı kim çekiyor?</label>
+  <select id="yon-rol"><option value="at">Atıcı</option><option value="tut">Kaleci</option></select>
+  <div class="field-row">
+    <label for="yon-sol">Sol kart sayısı <b id="yon-adet"></b></label>
+    <input type="range" id="yon-sol" step="1" min="0" max="11" value="2">
+  </div>
+  <svg viewBox="0 0 344 208" role="img" aria-label="Kartlardaki yönler ve rakibin iki seçimi için gol olasılıkları" aria-describedby="yon-sonuc">
+    <g id="yon-ciz"></g>
+  </svg>
+  <output id="yon-sonuc" for="yon-sol yon-rol"></output>
+  <p>İki çubuğu eşitle. Sonra torbayı öteki oyuncuya ver. Aynı kartlarla yine eşitlik sağlanıyor mu?</p>
+</section>
+<p class="lab-note">Şimdi aynı hesabı kazanç tablosunda gör. İlk deneyde bir hücre seçtiğinde kimin başka hamleye geçmek isteyeceğini araştır. İkinci deneyde “Penaltı”yı açarak kartlarla bulduğun oranları sınayabilirsin.</p>
+
 
 <div class="gk-tabs" role="tablist" aria-label="Oyun kuramı deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ne" role="tab" aria-controls="panel-ne" aria-selected="true" tabindex="0">01 · Nash dengesi</button>
@@ -106,7 +124,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="gk-stat"><small>Bütün dengeler: destek sayımı</small><strong id="neSupp"></strong><em id="neSuppE"></em></div>
 <div class="gk-stat"><small>İki yolun farkı</small><strong id="neDiff"></strong><em id="neDiffE"></em></div>
 <div class="gk-stat"><small>Pareto etkin sonuçlar</small><strong id="nePar"></strong><em id="neParE"></em></div>
-<div class="gk-stat"><small>Denge sayısı ve Wilson'ın teklik kuralı</small><strong id="neOdd"></strong><em id="neOddE"></em></div>
+<div class="gk-stat"><small>Denge sayısı ve Wilson’ın tek sayı kuralı</small><strong id="neOdd"></strong><em id="neOddE"></em></div>
 <div class="gk-stat"><small>Karma dengede beklenen kazançlar</small><strong id="nePay"></strong><em id="nePayE"></em></div>
 </div>
 <p class="gk-status" id="neStatus" role="status" tabindex="-1"></p>
@@ -276,17 +294,18 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
 </section>
 
-<details class="gk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="gk-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok küçük sayılar a × 10ᵇ biçimindedir. Rastgele bütün çekilişler tohumlu bir üreteçle (mulberry32) yapılır: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.GameLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Varsayımlar: iki oyuncu; kazançlar herkesçe bilinir ve oyuncunun tercihlerini ölçen fayda sayılarıdır; oyuncular akılcıdır ve bunu da herkes bilir (ortak bilgi). Destek sayımı dejenere olmayan oyunlar için bütün dengeleri bulur; dejenere oyunlarda denge kümeleri sürekli olabilir ve sayfa bunu durum satırında söyler. Turnuva ve evrim sekmelerindeki stratejiler öğretim için seçilmiştir. Bu sayfadaki hiçbir sonuç gerçek bir siyasi, askerî ya da ekonomik durum hakkında bir yargı değildir. Tavuk oyunu, örneğin, Bertrand Russell tarafından nükleer kenara itme siyasetine benzetilmiş ve karşılıklı caydırmayı anlatmak için kullanılmıştır; bu kullanımın ne kadar yerinde olduğu tartışmalıdır, çünkü gerçek bunalımlarda kazançlar, oyuncu sayısı ve bilgi modeldeki kadar açık değildir.</p>
 <ul>
-<li>J. F. Nash, "Equilibrium points in n-person games", <i>PNAS</i> 36(1), 48–49 (1950); "Non-Cooperative Games", <i>Annals of Mathematics</i> 54(2), 286–295 (1951). Wilson'ın teklik kuralı (1971): hemen her sonlu oyunda denge sayısı sonlu ve tektir. Wikipedia, "Nash equilibrium" (açıldı: 12 Kasım 2026).</li>
+<li>J. F. Nash, "Equilibrium points in n-person games", <i>PNAS</i> 36(1), 48–49 (1950); "Non-Cooperative Games", <i>Annals of Mathematics</i> 54(2), 286–295 (1951). Wilson’ın tek sayı kuralı (1971) hemen her sonlu oyunda Nash dengelerinin sayısının 1, 3, 5 gibi bir tek sayı olduğunu söyler. Wikipedia, "Nash equilibrium" (açıldı: 12 Kasım 2026).</li>
 <li>J. von Neumann, "Zur Theorie der Gesellschaftsspiele", <i>Mathematische Annalen</i> 100, 295–320 (1928). Wikipedia, "Minimax theorem" (açıldı: 12 Kasım 2026).</li>
 <li>G. W. Brown (1951) hayali oyunu önerdi; Robinson (1951) sıfır toplamlı oyunlarda yakınsadığını kanıtladı; L. Shapley (1964) genel oyunlarda döngü örneği verdi. Wikipedia, "Fictitious play" (açıldı: 12 Kasım 2026).</li>
 <li>R. Axelrod ve W. D. Hamilton, "The Evolution of Cooperation", <i>Science</i> 211, 1390–1396 (1981); R. Axelrod, <i>The Evolution of Cooperation</i> (1984). Wikipedia, "The Evolution of Cooperation" (açıldı: 12 Kasım 2026).</li>
 <li>"Prisoner's Dilemma", <i>Stanford Encyclopedia of Philosophy</i>: kazanç koşulları, Flood–Dresher deneyi, turnuva eleştirileri, gürültü, cömert kısas, Pavlov (Nowak ve Sigmund, 1993) ve sıfır belirleyicili stratejiler (Press ve Dyson, 2012). <a href="https://plato.stanford.edu/entries/prisoner-dilemma/">plato.stanford.edu/entries/prisoner-dilemma</a> (açıldı: 12 Kasım 2026).</li>
 <li>J. Maynard Smith ve G. R. Price, "The logic of animal conflict", <i>Nature</i> 246, 15–18 (1973); şahin–güvercin kazanç tablosu ve Russell'ın benzetmesi: Wikipedia, "Chicken (game)" (açıldı: 12 Kasım 2026). P. D. Taylor ve L. Jonker, "Evolutionary Stable Strategies and Game Dynamics", <i>Mathematical Biosciences</i> 40, 145–156 (1978).</li>
 <li>Penaltı oyunu, rastgele oyunlar ve bütün başka sayılar bu sayfanın öğretim değerleridir.</li>
+<li><a href="https://users.ssc.wisc.edu/~whs/gtie.pdf#page=47">Oyun kuramı ders notları</a> · Wisconsin Üniversitesi ders notlarında denge sayısı ve Wilson’ın tek sayı kuralı (İngilizce).</li>
 </ul></details>
 </main>
 <script src="shared/workshop-response.js"></script>
@@ -1435,6 +1454,46 @@ for (const button of catalogWorkshop.querySelectorAll('[data-katalog-oyunu]')) {
 }
 neLoad('pd'); setVals(ZS_DEF); zsLoad('mp'); pdApplyPreset(); pdCompute(); evCompute();
 setTab('ne');
+})();
+</script>
+<script>
+(() => {
+  const count = document.getElementById("yon-sol");
+  const role = document.getElementById("yon-rol");
+  function compare() {
+    const n = count.valueAsNumber, m = 11 - n;
+    const kicker = role.value === "at";
+    const rival = kicker ? "Kaleci" : "Atıcı";
+    const rates = kicker ? [[60, 90], [95, 70]] : [[60, 95], [90, 70]];
+    // İki ağırlıklı toplamın paydası aynı. Eşitliği yuvarlamadan denetle.
+    const sums = rates.map(([a, b]) => n * a + m * b);
+    const percent = sum => "%" + (sum / 11).toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+    document.getElementById("yon-adet").textContent = n;
+    count.setAttribute("aria-valuetext", `${n} sol, ${m} sağ`);
+    const tiles = Array.from({ length: 11 }, (_, i) => `
+      <g transform="translate(${22+30*i} 48) scale(${i<n?1:-1} 1)">
+        <rect x="-12" y="-15" width="24" height="31" rx="5" fill="${i<n?"#72e3d6":"#ffce82"}"/>
+        <path d="M8 0H-7L-1 -6M-7 0L-1 6" stroke="#132638" fill="none" stroke-width="2.5"/>
+      </g>`).join("");
+    document.getElementById("yon-ciz").innerHTML = `
+      <text x="172" y="22">${n} sol  ·  ${m} sağ</text>${tiles}
+      ${sums.map((sum, i) => `<g transform="translate(14 ${91 + 64*i})">
+        <text x="0" y="0" style="text-anchor:start">${rival} ${i?"sağa":"sola"}</text>
+        <text x="316" y="0" style="text-anchor:end">${percent(sum)} gol</text>
+        <rect width="316" height="18" y="10" rx="4" fill="#284156"/>
+        <rect width="${316 * sum / 1100}" data-total="${sum}" height="18" y="10" rx="4" fill="${i?"#ffce82":"#72e3d6"}"/>
+      </g>`).join("")}`;
+    const best = sums[0] === sums[1] ? "İki yön de aynı sonucu veriyor." :
+      rival + (kicker ? " gol olasılığını azaltmak" : " gol olasılığını artırmak") +
+      " için " + ((sums[0] < sums[1]) === kicker ? "solu" : "sağı") + " seçer.";
+    const calc = i => `(${n} × ${rates[i][0]} + ${m} × ${rates[i][1]}) ÷ 11`;
+    const action = kicker ? "atlarsa" : "vurursa";
+    document.getElementById("yon-sonuc").textContent =
+      `${best} ${rival} sola ${action} ${calc(0)} ile ${percent(sums[0])}, sağa ${action} ${calc(1)} ile ${percent(sums[1])} gol olasılığı bulursun.`;
+  }
+  count.addEventListener("input", compare);
+  role.addEventListener("change", compare);
+  compare();
 })();
 </script>
 </body>

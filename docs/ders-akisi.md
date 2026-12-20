@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 152/500 ders tamamlandı.** İlk sekiz dersin ardından on iki turda 144 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada iktisat, nüfus ve toplumsal ilişkiler var. Kalan 348 ders 29 tura ayrıldı.
+**20 Aralık 2026 · 164/500 ders tamamlandı.** İlk sekiz dersin ardından on üç turda 156 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada bilgi, inanç ve kanıt var. Kalan 336 ders 28 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -284,6 +284,31 @@ Bir tahtadan iki kare çıkarınca geriye 34 kare kalıyor. İki farklı kesim i
 390 × 844 piksel Chromium görünümünde `5e9a5fb` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,20 ekrandan 1,60 ekrana, çözümlü örnek başlığının uzaklığı 20,75 ekrandan 3,64 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Sayfa başına uzaklığı 8,26 ekrandan 17,46 ekrana çıktı. Bu sayılar yerleşimi ölçüyor. Öğrenmeyi değerlendirmek için öğrencinin ikinci örnekte hangi ara adımı seçtiğini ve gerekçesini dinlemek gerekiyor.
 
 Önceki sürümdeki 48 deneyin kayıt kimliklerini koruduk. Bu deneyler ile 12 yorum sorusuna deneme yanıtları girdik. Yanıtları güncelledikten sonra 60 kaydın her iki yanıtını da defterde açtık. Metni değişen 55 soruda önceki soru ve gözlem de saklandı.
+
+<a id="iktisat-turu"></a>
+
+## İktisat, nüfus ve toplumsal ilişkiler turu
+
+Ocakta kasabada aynı yaşta on bir kişi yaşıyordu. Aralıkta da on bir kişi var. Bir öğrenci “Kimse taşınmamış” diyor. İlk listedeki hangi numaralar son listede de var? Öğrenci önce iki kişinin ayrılıp iki kişinin geldiği bir yıl kuruyor. Sonra yıl sonu sayısını koruyarak daha çok kişinin taşındığı bir yıl buluyor. Bu turda bir sonucu açıklarken hangi kayda bakmak gerektiğini soruyoruz. Derse göre bu kayıt bir kişinin kayıt numarası, bir haftanın raporu ya da elden ele geçen bir banknotun karşılığında kesilen makbuz oluyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Klasik iktisat](https://serkanok1983.github.io/acelya-icin/klasik-iktisat.html#tahil-teklifi) | Bir top kumaş karşılığında kaç ölçü tahıl vereceğini seçiyor. B’nin dokuma süresini kısaltıp pazarlığı yeniliyor. | Önce iki tarafa da kazandıran 9 ölçü şimdi B’ye neden kaybettiriyor? Hangi tam sayı iki tarafa da kazandırır? |
+| [Marx ve Marksist gelenek](https://serkanok1983.github.io/acelya-icin/marx-ve-marksist-gelenek.html#iki-vardiya) | Artı emeği iki saat artırıyor. Birinde günü uzatıyor, diğerinde gerekli süreyi kısaltıyor. | İki çizelgede de altı saat artı emek varken artı-değer oranı nasıl birinde %150, diğerinde %300 oldu? |
+| [Neoklasik iktisat, Keynes ve karşıtları](https://serkanok1983.github.io/acelya-icin/neoklasik-iktisat-keynes-ve-karsitlari.html#kasaba-siniri) | Beş fişi sırayla açıyor. Yeni harcamaların yarısını kasaba dışına taşıyor. | Terzi yine 12 birim harcadığı hâlde üçüncü turun sonunda yerel gelir toplamı neden 39,2’den 27,8’e indi? |
+| [Antropoloji kuramları](https://serkanok1983.github.io/acelya-icin/antropoloji-kuramlari.html#avlu-notlari) | Akşam kabı ve anahtarı alan kişilerin adlarını sabah yemek yapanın adıyla karşılaştırıyor. | İki sabah da yemeği Ece pişirdi. Hangi akşamın kaydı iki tahmini ayırdı? Perşembe notu yorumunu nasıl değiştirdi? |
+| [Finans matematiği](https://serkanok1983.github.io/acelya-icin/finans-matematigi.html#odeme-sirasi) | Tiyatro kulübünün ilk ve son gelirlerinin tarihlerini değiştirip bugünkü karşılıklarını hesaplıyor. | %15 iskonto ile 600 birimi ilk yıla taşımak net değeri nasıl artıya geçirdi? Hangi oranda sıranın etkisi kayboldu? |
+| [Uluslararası ilişkiler](https://serkanok1983.github.io/acelya-icin/uluslararasi-iliskiler.html#liman-kaydi) | İki limanın altı haftalık raporlarını izliyor. Tek gecikmeye verilen karşılığı değiştiriyor. | A ikinci hafta raporunu gönderemedi. Beşinci hafta B’nin raporu neden gelmedi? B hangi hafta bu zinciri kırabilirdi? |
+| [Mikroekonomi](https://serkanok1983.github.io/acelya-icin/mikro-ekonomi-ve-uretim-faktorleri.html#altinci-isci) | İki top kumaşı yan yana serip son işçinin dokuduğu fazladan kumaşın satış gelirini ücretiyle karşılaştırıyor. | Hazırlık ekibini dörtten ikiye indirince toplam kumaş uzadı. Altıncı işçinin eklediği parça neden kısaldı? |
+| [Makroekonomi](https://serkanok1983.github.io/acelya-icin/makro-ekonomi-ve-para-politikalari.html#son-makbuz) | Saç kesimi ücretini eski bir borç ödemesiyle değiştirip yıl boyu bekleyen ikinci bir banknot ekliyor. | Banknot dört kez el değiştirirken gelir dolaşım hızı nasıl 1,5 devir oldu? |
+| [İşletme bilimi](https://serkanok1983.github.io/acelya-icin/isletme-bilimi-ve-yonetim.html#canta-iadesi) | Şenlikte satılmayan çantaları matbaaya iade edince on olası satış sonucunda kârın nasıl değiştiğini inceliyor. | On karttan sekizinde hâlâ zarar yazarken beklenen kâr nasıl −60 TL’den +20 TL’ye çıktı? |
+| [Oyun kuramı](https://serkanok1983.github.io/acelya-icin/oyun-kurami.html#on-bir-kart) | On bir kartın kaçına “sol” yazacağını seçiyor. Torbayı önce atıcıya, sonra kaleciye veriyor. | Atıcıya dört sol kart yettiği hâlde kalecinin iki şutu eşitlemesi için neden beş sol kart gerekiyor? |
+| [Demografi ve nüfus](https://serkanok1983.github.io/acelya-icin/demografi-ve-nufus.html#goc-kaydi) | Bir kasabaya aynı yaştan kaç kişinin taşındığını ve kaç kişinin ayrıldığını değiştirip kayıtları eşleştiriyor. | İlk listede de son listede de on bir kişi var. Sekiz kişinin adres değiştirdiğini nasıl gösterebilirsin? |
+| [Sosyal modeller ve ağlar](https://serkanok1983.github.io/acelya-icin/sosyal-modeller-ve-aglar.html#tribun-gecidi) | Bir aynayla dördüncü koltuktaki işareti perdenin ötesine taşıyor. Her adımda kimlerin kalktığını izliyor. | Aynayı altıncı kişiden yedinciye verince dalga devam ediyor. Altıncı kişi neden hâlâ oturuyor? |
+
+390 × 844 piksel Chromium görünümünde `e2fcfb7` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 7,86 ekrandan 1,61 ekrana, çözümlü örneğin uzaklığı 17,23 ekrandan 3,51 ekrana indi. Tamamlama düğmesini sınamanın sonuna taşıdık. Düğmenin sayfa başına uzaklığı 7,92 ekrandan 15,80 ekrana çıktı. Öğrenmeyi değerlendirmek için öğrencinin aynı sonucu veren iki durumu hangi gözleme dayanarak ayırdığını dinlemek gerekiyor.
+
+43 deneyin kayıt kimliğini koruduk. Bu deneylere ve 12 yorum sorusuna iki kez yanıt verdik. Defterde 55 kaydın tamamında her iki yanıtı açtık. Metni değişen 53 soruda önceki soru ve gözlem de saklandı.
 
 ## Her ders için çalışma biçimi
 

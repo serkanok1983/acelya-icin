@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 12).flat()];
+const lessons = [...pilots, ...groups.slice(0, 13).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -1861,6 +1861,281 @@ const clicks = async (page, slug) => {
       }
       break;
     }
+    case "klasik-iktisat": {
+      const fast = el("#tahil-hiz");
+      const offer = el("#tahil-olcu");
+      assert.equal(await offer.inputValue(), "9");
+      assert.match(await text("#tahil-sonuc"), /3 ölçü kazanç.*3 ölçü kazanç.*İkisi de kazanır/);
+      await fast.press("Space");
+      assert.match(await text("#tahil-sonuc"), /8 − 9 → 1 ölçü kayıp/);
+      for (const quick of [true, false]) {
+        await fast.setChecked(quick);
+        const max = quick ? 8 : 12;
+        for (let n = 4; n <= 12; n++) {
+          await range("#tahil-olcu", n);
+          const rows = await el("#tahil-kaplar > g").evaluateAll(nodes =>
+            nodes.map(node => node.querySelectorAll('g > path[fill][stroke]:not([fill="none"])').length));
+          assert.deepEqual(rows, [6, max, n]);
+          assert.equal(await offer.getAttribute("aria-valuetext"), n + " ölçü tahıl");
+          const result = await text("#tahil-sonuc");
+          assert.ok(result.includes(n + " − 6") && result.includes(max + " − " + n));
+          assert.equal(result.includes("İkisi de kazanır"), 6 < n && n < max);
+          assert.equal(result.includes("başa baş"), n === 6 || n === max);
+        }
+      }
+      await range("#firsat-maliyeti-bCloth", 3);
+      assert.match(await text("#firsat-maliyeti dl"), /Karşılıklı kazanç aralığı yok/);
+      await range("#firsat-maliyeti-bCloth", 6);
+      await range("#tahil-olcu", 9);
+      break;
+    }
+    case "marx-ve-marksist-gelenek": {
+      await el("#vardiya-ek").press("ArrowRight");
+      assert.match(await text("#vardiya-sonuc"), /6\/10 \(%60\).*6\/4 \(%150\)/);
+      await el("#vardiya-sabit").press("Space");
+      assert.match(await text("#vardiya-sonuc"), /6\/8 \(%75\).*6\/2 \(%300\)/);
+      for (const fixed of [false, true]) {
+        await el("#vardiya-sabit").setChecked(fixed);
+        for (const extra of [0, 1, 2]) {
+          await range("#vardiya-ek", extra);
+          const days = el("#vardiya-gunler > g");
+          const needed = fixed ? 4 - extra : 4;
+          const surplus = 4 + extra;
+          const day = needed + surplus;
+          assert.deepEqual(await days.first().locator("g text").allTextContents(), [..."GGGGAAAA"]);
+          assert.deepEqual(await days.last().locator("g text").allTextContents(),
+            [..."G".repeat(needed), ..."A".repeat(surplus)]);
+          const output = await text("#vardiya-sonuc");
+          assert.ok(output.includes(surplus + "/" + day) && output.includes(surplus + "/" + needed));
+          const ratio = fixed ? ["%100", "≈ %166,7", "%300"] : ["%100", "%125", "%150"];
+          assert.ok(output.endsWith("(" + ratio[extra] + ")."));
+        }
+      }
+      assert.deepEqual(await el("#is-gunu [data-result]").allTextContents(), ["9 saat", "% 50", "% 33,33"]);
+      break;
+    }
+    case "neoklasik-iktisat-keynes-ve-karsitlari": {
+      await el("#kasaba-tur").press("ArrowRight");
+      assert.match(await text("#kasaba-sonuc"), /3\. tur sonundaki toplam 39,2 birim/);
+      await el("#kasaba-dis").press("Space");
+      assert.match(await text("#kasaba-sonuc"), /3\. tur sonundaki toplam 27,8 birim/);
+      for (const outside of [false, true]) {
+        await el("#kasaba-dis").setChecked(outside);
+        const sales = outside ? ["20", "6", "1,8", "0,54", "0,162"] : ["20", "12", "7,2", "4,32", "2,592"];
+        const sums = outside ? ["20", "26", "27,8", "28,34", "28,502"] : ["20", "32", "39,2", "43,52", "46,112"];
+        for (let n = 1; n <= 5; n++) {
+          await range("#kasaba-tur", n);
+          assert.deepEqual(await el("#kasaba-fis text").allTextContents(), sales.flatMap((sale, i) =>
+            [String(i+1), i < n ? sale : "…", i < n ? sums[i] : "…"]));
+          assert.equal(await el("#kasaba-fis path").count(), 2 * n);
+          assert.ok((await text("#kasaba-sonuc")).includes("toplam " + sums[n-1] + " birim"));
+          assert.match(await text("#kasaba-sonuc"), outside ? /yaklaşık 28,57 birim/ : /sınır 50 birim/);
+        }
+      }
+      assert.equal(await el("#harcama-carpani-spending").inputValue(), "60");
+      break;
+    }
+    case "antropoloji-kuramlari": {
+      const open = el("#avlu-sabah");
+      const map = await el("#arguman-sec").inputValue();
+      const days = [
+        ["Ece","Ece","Ece",2,"İki tahmin de tuttu"],
+        ["Can","Ece","Ece",1,"Yalnız anahtar tahmini tuttu"],
+        ["Ece","Can","Ece",1,"Yalnız kap tahmini tuttu"],
+        ["Can","Ece","Nil",0,"İki tahmin de tutmadı"]
+      ];
+      for (const [i,[bowl,key,cook,count,verdict]] of days.entries()) {
+        await el("#avlu-gun").selectOption(String(i));
+        assert.equal(await open.isChecked(), false);
+        assert.deepEqual(await el("#avlu-iz text").allTextContents(), [bowl,key,"?"]);
+        assert.equal(await el("#avlu-iz path[stroke-dasharray]").count(), 2);
+        await open.press("Space");
+        assert.deepEqual(await el("#avlu-iz text").allTextContents(), [bowl,key,cook]);
+        assert.equal(await el("#avlu-iz path[stroke-dasharray]").count(), 2-count);
+        const outcome = await text("#avlu-sonuc");
+        assert.ok(outcome.includes("kabı "+bowl+", anahtarı "+key+" aldı. Sabah yemeği "+cook+" pişirdi."));
+        assert.ok(outcome.includes(verdict));
+      }
+      await open.uncheck();
+      assert.match(await text("#avlu-sonuc"), /Aynı kişiyi mi/);
+      assert.equal(await el("#arguman-sec").inputValue(),map);
+      break;
+    }
+    case "finans-matematigi": {
+      const order = el("#odeme-erken");
+      const amount = v => v.toFixed(2).replace(".",",").replace("-","−");
+      await el("#odeme-oran").press("ArrowRight");
+      assert.equal(await text("#odeme-yuzde"),"%11");
+      for (const rate of [0,10,15,20]) {
+        await range("#odeme-oran",rate);
+        for (const early of [false,true]) {
+          await order.setChecked(early);
+          const flows = early ? [600,400,300] : [300,400,600];
+          const pv = flows.map((v,i) => v/(1+rate/100)**(i+1));
+          const net = pv.reduce((sum,v)=>sum+v,-1000);
+          assert.equal(await text("#odeme-net"),amount(net)+" PB");
+          assert.deepEqual(await el("#odeme-iz text").allTextContents(),flows.flatMap((v,i)=>[String(i+1),String(v),amount(pv[i])]));
+          const widths = await el("#odeme-iz rect").evaluateAll(rects => rects.map(rect=>Number(rect.getAttribute("width"))));
+          pv.forEach((v,i) => {
+            assert.equal(widths[2*i]*4,flows[i]);
+            assert.ok(Math.abs(widths[2*i+1]*4-v)<1e-6);
+          });
+          if (rate===0) assert.match(await text("#odeme-sonuc"),/sıranın etkisi yok/);
+          if (rate===15) assert.match(await text("#odeme-sonuc"),early ? /21,45 PB.*63,61 PB/ : /−42,16 PB/);
+        }
+      }
+      assert.equal(await el("#nbd-discount").inputValue(),"10");
+      break;
+    }
+    case "uluslararasi-iliskiler": {
+      const bypass = el("#liman-istisna");
+      await bypass.press("Space");
+      assert.match(await text("#liman-sonuc"),/B için yok.*hafta sayısı 5/);
+      for (const late of [0,1,2,3,4,5,6]) {
+        await el("#liman-hafta").selectOption(String(late));
+        for (const forgive of [false,true]) {
+          await bypass.setChecked(forgive);
+          const marks = Array(12).fill("✓");
+          const misses = [[],[]];
+          for (let j=late; j>0 && j<=6; j++) {
+            const side = (j-late)%2;
+            marks[2*(j-1)+side]="×";
+            misses[side].push(j);
+            if (forgive) break;
+          }
+          const lost = misses.flat().length;
+          const report = await text("#liman-sonuc");
+          assert.deepEqual(await el("#liman-iz text[font-size]").allTextContents(),marks);
+          assert.equal(await el("#liman-iz path").count(),Math.max(0,lost-1));
+          assert.ok(report.includes("A için "+(misses[0].join(", ")||"yok")+", B için "+(misses[1].join(", ")||"yok")));
+          assert.ok(report.includes("hafta sayısı "+(6-lost)));
+          if (late===6) assert.match(report,/yedinci haftaya/);
+        }
+      }
+      assert.equal(await el("#pdNoise").inputValue(),"0");
+      break;
+    }
+    case "mikro-ekonomi-ve-uretim-faktorleri": {
+      assert.match(await text("#dokuma-sonuc"),/1,66 metre.*24,85 TL.*4,85 TL artıyor/);
+      await el("#dokuma-ekip").press("ArrowRight");
+      assert.match(await text("#dokuma-sonuc"),/TL azalıyor/);
+      for (const prep of [4,2]) {
+        await el("#dokuma-hazir").setChecked(prep === 2);
+        for (let n=5;n<=9;n++) {
+          await range("#dokuma-ekip",n);
+          const extra = 4*(Math.sqrt(n-prep)-Math.sqrt(n-prep-1));
+          const width = Number(await el("#dokuma-ek").getAttribute("width"));
+          assert.ok(Math.abs(width/28-extra)<1e-9);
+          const change = extra*15-20;
+          const signed = Math.abs(change).toLocaleString("tr-TR",{maximumFractionDigits:2});
+          assert.ok((await text("#dokuma-sonuc")).includes("kâr "+signed+" TL "+(change>0?"artıyor":"azalıyor")));
+        }
+      }
+      await range("#dokuma-ekip",6);
+      assert.match(await text("#dokuma-sonuc"),/6,93 metreden 8 metreye.*1,07 metre.*3,92 TL azalıyor/);
+      break;
+    }
+    case "makro-ekonomi-ve-para-politikalari": {
+      for (const more of [false,true]) {
+        await el("#makbuz-ikinci").setChecked(more);
+        for (const t of ["ders","borc"]) {
+          await el("#makbuz-tur").selectOption(t);
+          const entries = await el("#makbuz-kayit [data-uretim]").allTextContents();
+          assert.deepEqual(entries.map(Number),[200,200,200,t==="borc"?0:200]);
+          const stock = more ? 400 : 200, total = t==="borc" ? 600 : 800;
+          assert.equal(await el("#makbuz-para g").count(),stock/200);
+          assert.ok((await text("#makbuz-sonuc")).includes(total+" ÷ "+stock+" = "+(total/stock).toLocaleString("tr-TR")+" devir"));
+        }
+      }
+      assert.match(await text("#makbuz-sonuc"),/800 birim.*üç hizmet.*1,5 devir/);
+      break;
+    }
+    case "isletme-bilimi-ve-yonetim": {
+      assert.match(await text("#canta-sonuc"),/4 kazanç, 6 zarar.*= \+30 TL/);
+      for (const accept of [false,true]) {
+        await el("#canta-iade").setChecked(accept);
+        for (let n=0;n<=10;n++) {
+          await range("#canta-talep",10*n);
+          const cards = await el("#canta-kartlar [data-kar]").allTextContents();
+          assert.deepEqual(cards,Array.from({length:10},(_,i)=>i<n?"+300":accept?"−50":"−150"));
+          const ev = n*30-(10-n)*(accept?5:15);
+          const marker = await el("#canta-isaret").evaluate(p=>p.transform.baseVal[0].matrix.e);
+          assert.ok(Math.abs(marker-(130+ev*2/3))<0.001);
+          assert.ok((await text("#canta-sonuc")).includes("= "+(ev<0?"−":"+")+Math.abs(ev)+" TL"));
+        }
+      }
+      await range("#canta-talep",20);
+      assert.match(await text("#canta-sonuc"),/8 zarar.*= \+20 TL/);
+      await el("#canta-iade").uncheck();
+      assert.match(await text("#canta-sonuc"),/8 zarar.*= −60 TL/);
+      break;
+    }
+    case "oyun-kurami": {
+      const count = el("#yon-sol");
+      await count.press("ArrowRight");
+      assert.equal(await count.inputValue(), "3");
+      for (const role of ["at","tut"]) {
+        await el("#yon-rol").selectOption(role);
+        for (let n=0; n<=11; n++) {
+          await range("#yon-sol",n);
+          const [left,right] = role==="at" ? [990-30*n,770+25*n] : [1045-35*n,770+20*n];
+          const sums = await el("#yon-ciz [data-total]").evaluateAll(nodes => nodes.map(node => +node.dataset.total));
+          assert.deepEqual(sums,[left,right]);
+          const note = await text("#yon-sonuc");
+          for (const v of sums) assert.ok(note.includes("%"+(v/11).toLocaleString("tr-TR",{maximumFractionDigits:1})));
+          if (n===(role==="at"?4:5)) assert.ok(note.startsWith("İki yön de aynı"));
+          else assert.ok(note.includes((left<right)===(role==="at")?"solu seçer":"sağı seçer"));
+        }
+      }
+      await range("#yon-sol",5);
+      await el("#neGame").selectOption("bos");
+      assert.match(await text("#neSupp"),/3 denge/);
+      break;
+    }
+    case "demografi-ve-nufus": {
+      await el("#goc-gelen").press("ArrowRight");
+      assert.match(await text("#goc-sonuc"),/10 kişi.*Net göç -1/);
+      for (let exits=0; exits<=4; exits++) {
+        await range("#goc-giden",exits);
+        for (let entries=0; entries<=4; entries++) {
+          await range("#goc-gelen",entries);
+          const result = await text("#goc-sonuc");
+          assert.ok(result.includes("= "+(11+entries-exits)+" kişi"));
+          assert.ok(result.includes("Toplam "+(entries+exits)+" kişi taşındı."));
+          assert.equal(result.includes("kişiler değişti"),exits>0 && entries===exits);
+          const moves = await el("#goc-iz [data-move]").evaluateAll(nodes => nodes.map(node=>node.dataset.move));
+          assert.deepEqual(moves, [...Array(11-exits).fill("stay"),...Array(exits).fill("exit"),...Array(entries).fill("enter")]);
+        }
+      }
+      await range("#goc-gelen",2);
+      await range("#goc-giden",2);
+      break;
+    }
+    case "sosyal-modeller-ve-aglar": {
+      await el("#tribun-adim").press("ArrowLeft");
+      assert.match(await text("#tribun-sonuc"),/^9\. adımda 5 kişi/);
+      for (const mirror of [0,6,7,8,9,10]) {
+        await el("#tribun-ayna").selectOption(String(mirror));
+        for (const t of [1,4,5,6,10]) {
+          await range("#tribun-adim",t);
+          const expected = Array.from({length:10},(_,i)=> {
+            const seat=i+1;
+            const turn = seat<=5?seat:mirror && seat>=mirror?seat-mirror+5:0;
+            return turn<=t?turn:0;
+          });
+          const trace = await el("#tribun-iz [data-seat]").evaluateAll(nodes=>nodes.map(node=>+node.dataset.step));
+          assert.deepEqual(trace,expected);
+          const result = await text("#tribun-sonuc");
+          assert.ok(result.startsWith(t+". adımda "+expected.filter(Boolean).length+" kişi ayakta."));
+          if (t===5 && mirror) assert.ok(result.includes("5 ve "+mirror+" numaralı"));
+        }
+      }
+      await el("#tribun-ayna").selectOption("6");
+      await range("#tribun-adim",5);
+      await el("#smStep").click();
+      assert.equal(await text("#smSweeps"),"1");
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -1967,7 +2242,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups[11].includes(slug) && width === 390) {
+        if (groups.slice(11, 13).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -1989,7 +2264,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 12).some(group => group.includes(slug))) {
+        if (groups.slice(1, 13).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

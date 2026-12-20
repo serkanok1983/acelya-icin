@@ -143,7 +143,7 @@ if (process.argv.includes("--browser")) {
           }
           if (slug === "marx-ve-marksist-gelenek") {
             eq(await values("is-gunu"), ["9 saat", "% 50", "% 33,33"], `${id} ayrı paydalar`);
-            await page.getByLabel("Artı emek").fill("0");
+            await page.getByRole("slider", { name: "Artı emek", exact: true }).fill("0");
             eq(await values("is-gunu"), ["6 saat", "% 0", "% 0"], `${id} sıfır artı emek`);
           }
           if (slug === "neoklasik-iktisat-keynes-ve-karsitlari") {

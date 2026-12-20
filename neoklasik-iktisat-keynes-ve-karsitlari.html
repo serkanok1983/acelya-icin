@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Neoklasik İktisat, Keynes ve Karşıtları</title>
-  <meta name="description" content="Fiyat, toplam harcama, dağınık bilgi ve kurumlar hangi sorulara yanıt verir? Yedi iktisadi yaklaşımı ve basit bir çarpanı incele.">
+  <meta name="description" content="Bir terziye verilen siparişi beş dükkânda izle. Fiyat, toplam talep, beklentiler ve alışveriş kuralları hakkında yedi iktisatçının sorularını karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,7 +16,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Neoklasik İktisat, Keynes ve Karşıtları</h1>
-      <p>Fiyat, toplam harcama, dağınık bilgi ve kurumlar hangi sorulara yanıt verir? Yedi iktisadi yaklaşımı ve basit bir çarpanı incele.</p>
+      <p>Bir terziye verilen siparişi beş dükkânda izle. Fiyat, toplam talep, beklentiler ve alışveriş kuralları hakkında yedi iktisatçının sorularını karşılaştır.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
@@ -26,9 +26,28 @@
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="field-study" id="kasaba-siniri" data-after-concepts aria-labelledby="kasaba-baslik">
+      <h3 id="kasaba-baslik">İkinci fişte 12 mi, 6 mı yazacak?</h3>
+      <p>İlk 20 birimin tamamı terzinin geliri. Herkes ek gelirinin %60’ını harcıyor. Önce üç turun yerel gelirini topla. Sonra alışverişin yarısını kasaba dışına taşı. Dışarı giden tutar bu örnekte geri dönmüyor.</p>
+      <svg viewBox="0 0 340 246" role="img" aria-label="Her turda kasabaya kalan ek gelir ve o tur dâhil biriken yerel gelir" aria-describedby="kasaba-sonuc">
+        <text x="35" y="26">Tur</text>
+        <text x="137" y="26">Yerel gelir</text>
+        <text x="285" y="26">Toplam</text>
+        <path d="M12 37H328M12 231H328" stroke="#90adbf" stroke-dasharray="4 5"/>
+        <g id="kasaba-fis"></g>
+      </svg>
+      <div class="field-row">
+        <label for="kasaba-tur">Son fiş <b id="kasaba-sayi"></b></label>
+        <input type="range" id="kasaba-tur" min="1" max="5" value="2" step="1">
+      </div>
+      <label for="kasaba-dis"><input type="checkbox" id="kasaba-dis">Her yeni harcamanın yarısı kasaba dışına gitsin</label>
+      <output id="kasaba-sonuc" for="kasaba-tur kasaba-dis" aria-live="polite" aria-atomic="true"></output>
+      <p>İki durumda da terzi 12 birim harcıyor. Beşinci fişteki toplamlar neden farklı? Bir sonraki yerel geliri hesaplarken hangi tutardan başlamalısın?</p>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Kurgusal bir kasabada mal kıtlığı ile harcama düşüşünü ayrı düşün. Her yaklaşımda açıklanan büyüklüğü ve modelin dışarıda bıraktığı koşulu seç.</p>
+      <p>Terzinin alışverişinde önce ek bir ekmeğin değerini, sonra kasabanın toplam gelirini düşün. Menger ile Keynes’i sırayla seç. Diğer beş yaklaşım bu iki hesapta görünmeyen hangi bilgileri istiyor?</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -65,7 +84,7 @@
 
     <section class="lesson-lab" id="harcama-carpani" aria-labelledby="harcama-carpani-title">
       <h2 id="harcama-carpani-title">Basit harcama çarpanı</h2>
-      <p>Her ek gelirin ne kadarının yeniden harcandığını ve ilk yatırım değişimini seç. Model, sabit fiyatlar altında birbirini izleyen harcama turlarını toplar.</p>
+      <p>Burada ilk siparişin yerine yatırım değişimi koyuyoruz. Yeni harcamanın tamamı içeride kalıyor. İlk değeri eksiye getirirsen göstergeler eski duruma göre gelir azalışını da izliyor.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -97,19 +116,21 @@
       <h3>Toplam talep, para ve kurumlar</h3>
       <p>Keynes Genel Teori’de (1936) harcama, yatırım ve istihdamın birlikte nasıl belirlendiğini araştırdı. Friedman’ın 1968’de yayımlanan Para Politikasının Rolü yazısı, beklenti ayarlaması ve para politikasının uzun dönem sınırları hakkındadır. Veblen ile Commons, tüketim ve değişimde alışkanlıkların, statünün, hakların ve işleyen kuralların rolünü ayrı yollarla ele aldı.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>İlk yatırım 20, yeniden harcama payı yüzde 50 ise toplam model sonucu kaç birim?</summary><p>Çarpan 1 ÷ (1 − 0,5) = 2’dir. 20 birimin iki katı 40’tır.</p></details>
-      <details class="lesson-question"><summary>İki mağaza aynı fiyatla konuşup farklı iade koşulları koyuyor. Hangi ek düzey öne çıkar?</summary><p>İşlem fiyatın yanında değiştirilen hak ve sorumluluklarla oluşur.</p></details>
-      <details class="lesson-question"><summary>Friedman kartında kısa ve uzun dönemi ne ayırır?</summary><p>Beklentiler ve nominal sözleşmeler ayarlandığında başlangıçtaki tepki aynı biçimde sürmeyebilir.</p></details>
+      <details class="lesson-question"><summary>Beş dükkân 46,112 birim kazanmışken 50 nereden geliyor?</summary><p>Her yeni gelirin %60’ı harcandığında beşinci dükkândan sonraki bütün fişler 3,888 birim daha ekler. 50, sonsuz toplamın değeridir.</p></details>
+      <details class="lesson-question"><summary>Aynı alışveriş kasabadan çıkıp ülke içinde kalabilir mi?</summary><p>Evet. Komşu kasabadan alınan bir hizmet yerel gelire dâhil olmaz. Ülkenin gelirini hesaplarken komşu kasabadaki üretimi de sayarsın.</p></details>
+      <details class="lesson-question"><summary>Pahalı bir palto seçmek gösterişin kanıtı mı?</summary><p>Kumaş daha dayanıklı olabilir. Aynı kalitedeki iki paltonun logosunu gizleyince seçimin değişip değişmediğine bakarak görünürlüğün rolünü araştırabilirsin.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="makro-ekonomi-ve-para-politikalari.html">Basit çarpan ile para ve büyüme modellerinin koşullarını incele</a></li>
         <li><a href="klasik-iktisat.html">Klasik bölüşüm ve ticaret sorularını tarihsel olarak karşılaştır</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://www.econlib.org/library/Marshall/marP.html">Alfred Marshall, İktisadın İlkeleri</a></li>
@@ -211,6 +232,41 @@
         ) };
       },
     });
+
+    (() => {
+      const byId = id => document.getElementById(id);
+      const receipts = byId("kasaba-tur"), outside = byId("kasaba-dis");
+      const amount = value => format(value, 4);
+      function compare() {
+        const n = Number(receipts.value), local = outside.checked ? 30 : 60;
+        const [first, second, , limit] = window.LessonModel.multiplier(20, local);
+        let income = first, sum = 0;
+        byId("kasaba-fis").innerHTML = Array.from({ length: 5 }, (_, i) => {
+          const seen = i < n;
+          if (seen) sum += income;
+          const row = `<g transform="translate(0 ${62 + 38 * i})">
+            <text x="35" y="0" fill="${seen ? '#73e7d1' : '#b5c3d1'}">${i+1}</text>
+            <text x="137" y="0">${seen ? amount(income) : "…"}</text>
+            <text x="285" y="0" fill="#ffcf83">${seen ? amount(sum) : "…"}</text>
+            ${seen ? `<path d="M65 9h${income * 7.2}" stroke="#73e7d1" stroke-width="4"/>
+              <path d="M239 9h${sum * 1.84}" stroke="#ffcf83" stroke-width="4"/>` : ""}
+          </g>`;
+          income *= local / 100;
+          return row;
+        }).join("");
+        byId("kasaba-sayi").textContent = n + " / 5";
+        receipts.setAttribute("aria-valuetext", n + ". tur");
+        const step = n === 1 ? "İlk fiş iki durumda da 20 birim." :
+          "Terzinin harcadığı 12 birimin " + second + " birimi kasabada kaldı.";
+        const boundary = outside.checked ? "yaklaşık " + format(limit) : format(limit);
+        byId("kasaba-sonuc").textContent = step + " Her turda gelirin %" + local +
+          (outside.checked ? "’u" : "’ı") + " yeni yerel gelire dönüşür. " + n + ". tur sonundaki toplam " + amount(sum) +
+          " birim. Turlar sürerse toplamın yaklaşacağı sınır " + boundary + " birim.";
+      }
+      receipts.addEventListener("input", compare);
+      outside.addEventListener("change", compare);
+      compare();
+    })();
   </script>
 </body>
 </html>

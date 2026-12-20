@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Demografi: Doğurganlık, Yaşam Tablosu, Nüfus Piramidi ve Projeksiyon</title><meta name="description" content="Aynı yıl doğan on bir çocuğu otuz yıl izle. Göçün nüfus sayımını nasıl değiştirdiğini gör, sonra iki ülkenin nüfus piramitlerinden geleceğe ilişkin bir tahmin yap."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Demografi: Doğurganlık, Yaşam Tablosu, Nüfus Piramidi ve Projeksiyon</title><meta name="description" content="Doğum defterindeki on bir çocuğu otuz yıl izle. Kasabaya yeni gelenlerle ayrılanları değiştir. Toplam aynı kalırken listedeki kişiler nasıl değişiyor?"><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .dm-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.dm-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.dm-intro h2{font-size:.95rem;margin:0 0 6px}.dm-intro p{font-size:.84rem;line-height:1.7;margin:0 0 6px}.dm-intro p:last-child{margin:0}
 .dm-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.dm-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.dm-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .dm-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:18px;align-items:start}.dm-grid>div,.dm-grid>aside{min-width:0}
@@ -36,12 +36,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:760px){.dm-intro,.dm-grid,.dm-cards,.dm-pyrs{grid-template-columns:1fr}.dm-panel{padding:14px}.dm-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.dm-sliders{grid-template-columns:1fr 1fr}body.app-page canvas.dm-canvas{aspect-ratio:1.35}body.app-page canvas.dm-canvas.pyr{aspect-ratio:1.05}}
 </style>
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
-<body class="app-page" data-page="demografi-ve-nufus"><main class="app-content"><h1>Demografi: İnsan Nüfusunun Bilimi</h1><p class="hint">Otuz yıl önce burada doğanlar şimdi nerede? Önce bir doğum kuşağını izle. Sonra ülke ölçeğine geçip yaşa özel hızlardan yaşam tablosu kur, nüfus piramitlerini karşılaştır ve göç varsayımını değiştirerek projeksiyonu yeniden çalıştır.</p>
+<body class="app-page" data-page="demografi-ve-nufus"><main class="app-content"><h1>Demografi: İnsan Nüfusunun Bilimi</h1>
+<section class="field-study" id="goc-kaydi" data-after-concepts aria-labelledby="goc-baslik">
+  <h3 id="goc-baslik">Aynı toplam, aynı kişiler mi?</h3>
+  <p>İlk listedeki iki kişi taşındı. Başka bir bölgeden aynı yaşta kaç kişi gelirse sayım yeniden on bir olur? Kimse ölmedi ve her kişi en fazla bir kez taşındı.</p>
+  <svg viewBox="0 0 344 205" role="img" aria-label="İlk listeden kalanlar, ayrılanlar ve yeni gelenler" aria-describedby="goc-sonuc">
+    <g id="goc-iz"></g>
+  </svg>
+  <div class="field-row"><label for="goc-gelen">Yeni gelenler <b id="goc-geldi"></b></label>
+    <input type="range" step="1" min="0" max="4" id="goc-gelen" value="0">
+  </div>
+  <div class="field-row"><label for="goc-giden">Ayrılanlar <b id="goc-gitti"></b></label>
+    <input type="range" step="1" min="0" max="4" id="goc-giden" value="2">
+  </div>
+  <output id="goc-sonuc" for="goc-gelen goc-giden"></output>
+  <p>Önce iki sürgüyü de sıfıra, sonra dörde getir. Yalnız son toplamı bilen biri hangi bilgiyi kaçırır?</p>
+</section>
+<p class="lab-note">Kasabadaki hesapta aynı yaşın izini sürdün. Aşağıdaki deneylerde yaş gruplarını birleştireceksin. Önce yaş yapısının doğum sayısını nasıl etkilediğini araştır.</p>
 
-<section class="dm-intro" aria-label="Alanın temel soruları"><article><h2>Alan ne sorar?</h2><p>Demografi bir nüfusun büyüklüğünü, yaş ve cinsiyet yapısını ve bunların nasıl değiştiğini inceler. Temel muhasebe denklemi basittir: gelecek yılın nüfusu = bu yılın nüfusu + doğumlar − ölümler + gelen göç − giden göç. Zor olan, bu akışları yaşa göre ölçmek ve yorumlamaktır.</p></article><article><h2>Alan nasıl bilir?</h2><p>Kaynaklar nüfus sayımları, doğum ve ölüm kayıtları, örneklem araştırmaları ve göç istatistikleridir. Kaydın eksik olduğu yerlerde dolaylı yöntemler ve modeller boşluğu doldurur. Bu sayfadaki ülke verileri, BM Nüfus Bölümü'nün <em>World Population Prospects 2024</em> (WPP 2024) tahminleridir; her yeni revizyon geçmiş yılların değerlerini de değiştirebilir ve ulusal istatistik kurumlarının (Türkiye için TÜİK) kayıt temelli rakamları bunlardan farklı olabilir.</p></article><article><h2>Komşu sayfalar</h2><p>Hayvan nüfuslarında lojistik büyüme ve Leslie matrisinin kuramı <a href="nufus-ekolojisi.html">nüfus ekolojisi</a> sayfasında; salgınların ölüm hızlarına etkisinin modeli <a href="salgin-modelleri-sir.html">SIR</a> sayfasında; sayımlardan önceki dünya nüfusu tahminleri ve belirsizlikleri <a href="tarihsel-veri-ve-haritalar.html">tarihsel veri</a> sayfasında; iki değişken arasındaki ilişkinin ölçülmesi <a href="regresyon-ve-korelasyon.html">regresyon</a> sayfasında.</p><p>Sayfa nüfus politikası önermez: hangi doğurganlık ya da göç düzeyinin “iyi” olduğu demografinin ölçebileceği bir şey değil, değerlere bağlı bir sorudur.</p></article></section>
+
+<details class="dm-sources"><summary>Yaş grupları, veri kaynakları ve nüfus hesabı</summary><div class="dm-intro"><article><h2>Alan ne sorar?</h2><p>Demografi bir nüfusun büyüklüğünü, yaş ve cinsiyet yapısını ve bunların nasıl değiştiğini inceler. Temel muhasebe denklemi basittir: gelecek yılın nüfusu = bu yılın nüfusu + doğumlar − ölümler + gelen göç − giden göç. Zor olan, bu akışları yaşa göre ölçmek ve yorumlamaktır.</p></article><article><h2>Alan nasıl bilir?</h2><p>Kaynaklar nüfus sayımları, doğum ve ölüm kayıtları, örneklem araştırmaları ve göç istatistikleridir. Kaydın eksik olduğu yerlerde dolaylı yöntemler ve modeller boşluğu doldurur. Bu sayfadaki ülke verileri, BM Nüfus Bölümü'nün <em>World Population Prospects 2024</em> (WPP 2024) tahminleridir; her yeni revizyon geçmiş yılların değerlerini de değiştirebilir ve ulusal istatistik kurumlarının (Türkiye için TÜİK) kayıt temelli rakamları bunlardan farklı olabilir.</p></article><article><h2>Komşu sayfalar</h2><p>Hayvan nüfuslarında lojistik büyüme ve Leslie matrisinin kuramı <a href="nufus-ekolojisi.html">nüfus ekolojisi</a> sayfasında; salgınların ölüm hızlarına etkisinin modeli <a href="salgin-modelleri-sir.html">SIR</a> sayfasında; sayımlardan önceki dünya nüfusu tahminleri ve belirsizlikleri <a href="tarihsel-veri-ve-haritalar.html">tarihsel veri</a> sayfasında; iki değişken arasındaki ilişkinin ölçülmesi <a href="regresyon-ve-korelasyon.html">regresyon</a> sayfasında.</p><p>Sayfa nüfus politikası önermez: hangi doğurganlık ya da göç düzeyinin “iyi” olduğu demografinin ölçebileceği bir şey değil, değerlere bağlı bir sorudur.</p></article></div></details>
 
 <div class="dm-tabs" role="tablist" aria-label="Demografi bölümleri"><button type="button" class="app-btn-ghost" id="tab-dog" role="tab" aria-controls="panel-dog" aria-selected="true" tabindex="0">01 · Hızlar ve doğurganlık</button><button type="button" class="app-btn-ghost" id="tab-yasam" role="tab" aria-controls="panel-yasam" aria-selected="false" tabindex="-1">02 · Yaşam tablosu</button><button type="button" class="app-btn-ghost" id="tab-piramit" role="tab" aria-controls="panel-piramit" aria-selected="false" tabindex="-1">03 · Nüfus piramitleri</button><button type="button" class="app-btn-ghost" id="tab-gecis" role="tab" aria-controls="panel-gecis" aria-selected="false" tabindex="-1">04 · Demografik geçiş</button><button type="button" class="app-btn-ghost" id="tab-proj" role="tab" aria-controls="panel-proj" aria-selected="false" tabindex="-1">05 · Projeksiyon</button></div>
 
@@ -178,7 +196,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="dm-sources"><summary>Kaynaklar, veri sürümleri ve sınırlar</summary><ul>
+<details class="dm-sources" data-reading-sources><summary>Kaynaklar, veri sürümleri ve sınırlar</summary><ul>
 <li>Ülke verileri: United Nations, Department of Economic and Social Affairs, Population Division (2024), <em>World Population Prospects 2024</em>, tahmin dizisi 1950–2023; Our World in Data'nın işlediği biçimiyle (OWID'in WPP sürümü 12 Temmuz 2024). Kullanılan göstergeler: cinsiyet ve 5 yaşlık gruplara göre nüfus (1 Temmuz), yaşa ve cinsiyete göre ölümler, yaşa özel doğurganlık hızları, toplam doğurganlık, kaba doğum ve ölüm hızları, doğumda yaşam beklentisi, bebek ölüm hızı, doğumda cinsiyet oranı, bağımlılık oranları, ortanca yaş, net göç hızı. <a href="https://ourworldindata.org/explorers/population-and-demography">OWID nüfus ve demografi gezgini</a>, <a href="https://ourworldindata.org/grapher/population-by-five-year-age-group">yaş gruplarına göre nüfus</a>, <a href="https://ourworldindata.org/grapher/children-per-woman-un">kadın başına çocuk</a>, <a href="https://ourworldindata.org/grapher/birth-rate-vs-death-rate">doğum ve ölüm hızı</a>, <a href="https://ourworldindata.org/grapher/life-expectancy">yaşam beklentisi</a>.</li>
 <li>Uzun seriler: İsveç (1751–2023) ve Fransa (1816–2023) kaba ölüm hızı Human Mortality Database (2025), OWID'in işlediği biçimiyle (<a href="https://ourworldindata.org/grapher/crude-death-rate-hmd">kaba ölüm hızı, HMD</a>); kaba doğum hızı 1950 öncesi HMD, 1950'den sonra WPP 2024 (<a href="https://ourworldindata.org/grapher/long-run-birth-rate">uzun dönem doğum hızı</a>). 1950 sonrasında iki kaynağın değerleri küçük farklarla birleşir.</li>
 <li>Kavramlar ve tartışmalar: Wikipedia, <a href="https://en.wikipedia.org/wiki/Demographic_transition">Demographic transition</a> (Thompson, Landry, Notestein, Fransa, eleştiriler, Caldwell, ikinci demografik geçiş), <a href="https://en.wikipedia.org/wiki/Total_fertility_rate">Total fertility rate</a> (5 yaşlık formül, tempo etkisi, NRR), <a href="https://en.wikipedia.org/wiki/Sub-replacement_fertility">Sub-replacement fertility</a>, <a href="https://en.wikipedia.org/wiki/Life_expectancy">Life expectancy</a> (dönem ve kuşak), <a href="https://en.wikipedia.org/wiki/Life_table">Life table</a>, <a href="https://en.wikipedia.org/wiki/Population_pyramid">Population pyramid</a>, <a href="https://en.wikipedia.org/wiki/Dependency_ratio">Dependency ratio</a>, <a href="https://en.wikipedia.org/wiki/Population_momentum">Population momentum</a>.</li>
@@ -535,6 +553,54 @@ function reset(k){({dog:resetDog,yasam:resetYasam,piramit:resetPy,gecis:resetTr,
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
 buildFx();buildLt();buildTr();$('pyA').innerHTML=opts(D.KEYS);$('pyB').innerHTML=opts(D.KEYS);
 resetDog();resetYasam();resetPy();resetTr();resetPj();
-const ro=new ResizeObserver(()=>drawAll());['cvF','cvL','cvPA','cvPB','cvQ','cvT','cvJ','cvJP'].forEach(id=>ro.observe($(id)));
+let frame;
+const ro = new ResizeObserver(() => {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(() => drawAll());
+});
+['cvF','cvL','cvPA','cvPB','cvQ','cvT','cvJ','cvJP'].forEach(id=>ro.observe($(id)));
 new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});drawAll();
-})();</script></body></html>
+})();</script><script>
+(() => {
+  const arrivals = document.getElementById("goc-gelen");
+  const exits = document.getElementById("goc-giden");
+  function census() {
+    const a = arrivals.valueAsNumber, b = exits.valueAsNumber;
+    const left = 11 - b, size = left + a, net = a - b;
+    document.getElementById("goc-geldi").textContent = a;
+    document.getElementById("goc-gitti").textContent = b;
+    const x = i => 18 + 30.8*i;
+    const rows = Array.from({length:11}, (_,i) => {
+      const stays = i < left, to = stays ? 135 : 86;
+      const color = stays ? "#63dbce" : "#ff9a8d";
+      return `<g data-move="${stays?"stay":"exit"}">
+        <path d="M${x(i)} 49V${to}" stroke="${color}" stroke-width="2" ${stays?"":'stroke-dasharray="4 3"'}/>
+        <circle cx="${x(i)}" cy="49" r="13" fill="#d0dfef"/>
+        <text x="${x(i)}" y="54" fill="#142538">${i+1}</text>
+        <circle cx="${x(i)}" cy="${to}" r="13" fill="${color}"/>
+        <text x="${x(i)}" y="${to+5}" fill="#142538">${stays?i+1:"×"}</text>
+      </g>`;
+    });
+    // Yeni kimlikleri sayılardan ve dairelerden ayır. En kalabalık satır 15 kişi.
+    const newcomers = Array.from({length:a}, (_,i) => {
+      const pos = left + i;
+      const cx = x(pos % 11), cy = pos < 11 ? 135 : 174;
+      return `<g data-move="enter"><rect x="${cx-13}" y="${cy-13}" width="26" height="26" rx="5" fill="#ffcf7d"/>
+        <text x="${cx}" y="${cy+5}" fill="#142538">${"ABCD"[i]}</text></g>`;
+    });
+    document.getElementById("goc-iz").innerHTML = `
+      <text x="172" y="22">İlk liste · 11 kişi</text>
+      <rect x="2" y="110" width="340" height="90" rx="10" fill="#1d3748"/>
+      ${rows.join("")}${newcomers.join("")}
+      <text x="249" y="180">Son liste · ${size} kişi</text>`;
+    const change = net ? `Net göç ${net>0?"+":""}${net}.` :
+      b ? "Sayı aynı, kişiler değişti." : "İki listede de aynı kişiler var.";
+    document.getElementById("goc-sonuc").textContent =
+      `11 − ${b} + ${a} = ${size} kişi. ${change} İlk listeden ${left} kişi kaldı. Toplam ${a+b} kişi taşındı.` +
+      (a ? " Harfli kareler yeni gelenleri gösteriyor." : "") + (b ? " Çarpı işaretleri ayrılanlara ait." : "");
+  }
+  for (const input of [arrivals, exits]) input.addEventListener("input", census);
+  census();
+})();
+</script>
+</body></html>

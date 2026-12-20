@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mikro Ekonomi: Piyasa Dengesi, Tüketici ve Firma</title>
-<meta name="description" content="Arz ve talep doğrularını kaydır, artıkları ve vergi kamasını ölç; bütçe doğrusu üzerinde en iyi sepeti ara, fiyat değişimini ikame ve gelir etkisine ayır; üretim fonksiyonundan maliyet eğrilerini türet ve kapanma fiyatını bul.">
+<meta name="description" content="Dokuma atölyesinde bir kişilik farkı ölç. Hazırlık ekibi küçüldüğünde aynı kişinin eklediği kumaş neden azalıyor? Fiyat, ücret ve kâr arasındaki bağı sınayabilirsin.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -63,13 +63,35 @@ body.app-page canvas.mk-canvas.mk-tall{aspect-ratio:.85}
 .mk-table th:first-child,.mk-table td:first-child{min-width:7.2em}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
 <body class="app-page" data-page="mikro-ekonomi-ve-uretim-faktorleri">
 <main class="app-content">
 <h1>Mikro Ekonomi: Piyasa Dengesi, Tüketici ve Firma</h1>
-<p class="hint">Üç model, üç soru: fiyat nerede durur, tüketici hangi sepeti seçer, firma ne kadar üretir? Her sayıyı önce kaba kuvvetle ölç, sonra formülle karşılaştır; varsayımı değiştirince sonucun nasıl değiştiğine bak.</p>
+<section class="field-study" id="altinci-isci" data-after-concepts aria-labelledby="dokuma-baslik">
+  <h3 id="dokuma-baslik">Son işçinin dokuduğu pay</h3>
+  <p>Altıncı işçi geldiğinde altın renkli parçayı satıp 20 TL ücretini ödeyebilir misin? Metresi 15 TL olan kumaşın tamamı satılıyor. İlk hesapta dört hazırlık işçisi zaten vardiyada. Şimdi ipliği iki kişi hazırlasın.</p>
+  <div class="field-row">
+    <label for="dokuma-ekip">Ekipteki kişi sayısı <b id="dokuma-sayi">6</b></label>
+    <input type="range" min="5" max="9" step="1" value="6" id="dokuma-ekip">
+  </div>
+  <label for="dokuma-hazir"><input type="checkbox" id="dokuma-hazir">Hazırlığa dört yerine iki kişi ayır</label>
+  <svg viewBox="0 0 360 203" role="img" aria-label="Önce ve sonra dokunan kumaşın uzunluğu. İkinci kumaşın çizgili ucu son kişinin eklediği miktar." aria-describedby="dokuma-sonuc">
+    <defs>
+      <pattern id="dokuma-desen" width="10" height="10" patternUnits="userSpaceOnUse">
+        <rect width="10" height="10" fill="#ffd081"/>
+        <path d="M-2 2L2 -2M0 10L10 0M8 12L12 8" stroke="#8a531e" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <g id="dokuma-bez"></g>
+    <path d="M26 162H334" stroke="#bbd2e0"/>
+    <g id="dokuma-olcek"></g>
+  </svg>
+  <output id="dokuma-sonuc" for="dokuma-ekip dokuma-hazir" aria-live="polite"></output>
+  <p>Hazırlık ekibini dörde döndür. Kaçıncı işçide ek gelir ilk kez ücretin altında kaldı? Hesapta uzunlukları yalnızca gösterirken yuvarlıyoruz.</p>
+</section>
 
 <div class="mk-tabs" role="tablist" aria-label="Mikro ekonomi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-market" role="tab" aria-controls="panel-market" aria-selected="true" tabindex="0">01 · Arz, talep ve refah</button>
@@ -251,16 +273,49 @@ body.app-page canvas.mk-canvas.mk-tall{aspect-ratio:.85}
   </div>
 </section>
 
-<details class="mk-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details class="mk-sources" data-reading-sources><summary>Model sınırları ve kaynaklar</summary>
 <p>Bu sayfadaki üç sekme de neoklasik ders kitabı modelleridir: tam rekabet, tam bilgi, kendi faydasını ya da kârını en büyük yapan karar vericiler. Modeller bir düşünme aracıdır; gerçek piyasalarda piyasa gücü, eksik bilgi, dışsallıklar, işlem maliyetleri ve davranışsal sapmalar sonucu değiştirebilir. Davranışsal iktisat, kurumsal iktisat ve başka okullar bu varsayımları farklı ölçülerde eleştirir. Sayfa hiçbir politika için “doğru” ya da “yanlış” hükmü vermez; yalnız modelin kendi içinde ne söylediğini ölçer. Bütün sayılar öğretim değeridir; hiçbir ülkenin ya da tarihin verisi değildir.</p>
 <p>Sayı biçimi: ondalık virgül, binlik ayırıcı nokta (1.250,5), eksi değerlerde eksi işareti (−60). Farklar kurama göre yüzde olarak yazılır. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <ul>
 <li><a href="https://openstax.org/books/principles-microeconomics-3e/pages/3-4-price-ceilings-and-price-floors">OpenStax · Principles of Microeconomics 3e, 3.4 Price Ceilings and Price Floors</a>: tavan ve taban fiyatın, kıtlığın ve fazlanın tanımları.</li>
 <li><a href="https://en.wikipedia.org/wiki/Endowment_effect">Wikipedia · Endowment effect</a>: Thaler (1980); Kahneman, Knetsch ve Thaler (1990), Journal of Political Economy 98(6); Plott ve Zeiler'in eleştirisi.</li>
 <li><a href="https://en.wikipedia.org/wiki/Cobb%E2%80%93Douglas_production_function">Wikipedia · Cobb–Douglas production function</a>: fonksiyonun biçimi, üslerin toplamı ile ölçeğe göre getiri, eleştiriler.</li>
+<li><a href="https://live.ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_full.pdf#page=10">MIT OpenCourseWare · Production and Costs</a> · Kısa dönemde sabit sermaye ve emeğin marjinal ürünü için 3.1.2 bölümüne bak.</li>
 </ul>
 </details>
 </main>
+<script>
+(() => {
+  const get = id => document.getElementById("dokuma-" + id);
+  const metres = n => 4 * Math.sqrt(n);
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits:2});
+  get("olcek").innerHTML = Array.from({length:12}, (_, n) =>
+    `<path d="M${26+28*n} 162v7" stroke="#bbd2e0"/>
+     ${n%2 ? "" : `<text x="${26+28*n}" y="190">${n}</text>`}`).join("") + '<text x="334" y="190">m</text>';
+  function weave() {
+    const n = +get("ekip").value, prep = get("hazir").checked ? 2 : 4;
+    const before = metres(n-1-prep), after = metres(n-prep);
+    const gain = after-before, revenue = gain*15, delta = revenue-20;
+    get("sayi").textContent = n;
+    get("bez").innerHTML = [before,after].map((q,i) => {
+      const y = 42+72*i, x = 26+28*q;
+      return `<g>
+        <text x="26" y="${y-13}" text-anchor="start">${n-1+i} kişi · ${n-1+i-prep} dokumacı</text>
+        <text x="334" y="${y-13}" text-anchor="end">${fmt(q)} m</text>
+        <rect x="26" y="${y}" width="${28*before}" height="32" fill="#64dbc3"/>
+        ${i ? `<rect id="dokuma-ek" x="${26+28*before}" y="${y}" width="${28*gain}" height="32" fill="url(#dokuma-desen)"/>` : ""}
+        <path d="M26 ${y+4}H${x}M26 ${y+28}H${x}" stroke="#19465a" stroke-dasharray="4 4"/>
+        <path d="M${x} ${y}V162" stroke="#bbd2e0" stroke-dasharray="3 4"/>
+        <rect x="17" y="${y-3}" width="10" height="38" rx="4" fill="#c8dfed"/>
+      </g>`;
+    }).join("");
+    get("sonuc").textContent = `${prep} kişi hazırlıkta. Kumaş ${fmt(before)} metreden ${fmt(after)} metreye çıktı. Ek ${fmt(gain)} metre ${fmt(revenue)} TL getiriyor. 20 TL ücreti düşünce kâr ${fmt(Math.abs(delta))} TL ${delta>0 ? "artıyor" : "azalıyor"}.`;
+  }
+  get("ekip").addEventListener("input", weave);
+  get("hazir").addEventListener("change", weave);
+  weave();
+})();
+</script>
 <script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
@@ -543,7 +598,12 @@ $('fClose').onclick=()=>values({...defaults.firm,fP:15});
 $('fPure').onclick=()=>values({...defaults.firm,fL0:0});
 $('fIncr').onclick=()=>values({...defaults.firm,fBeta:.8});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset(active);});
-new ResizeObserver(render).observe(document.querySelector('.app-content'));
+let previousWidth;
+new ResizeObserver(([entry])=>{
+  if (previousWidth === entry.contentRect.width) return;
+  previousWidth = entry.contentRect.width;
+  requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
 })();</script>

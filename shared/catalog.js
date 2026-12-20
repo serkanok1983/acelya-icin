@@ -1907,7 +1907,7 @@ window.ACELYA_CATALOG = {
   },
   "demografi-ve-nufus": {
     "title": "Demografi: Nüfusu Ölçmek, Anlamak, Öngörmek",
-    "tagline": "Aynı yıl doğan on bir çocuğu otuz yıl izle. Göçün nüfus sayımını nasıl değiştirdiğini gör, sonra iki ülkenin nüfus piramitlerinden geleceğe ilişkin bir tahmin yap.",
+    "tagline": "Doğum defterindeki on bir çocuğu otuz yıl izle. Kasabaya yeni gelenlerle ayrılanları değiştir. Toplam aynı kalırken listedeki kişiler nasıl değişiyor?",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4544,7 +4544,7 @@ window.ACELYA_CATALOG = {
   },
   "isletme-bilimi-ve-yonetim": {
     "title": "İşletme Bilimi: Dört Model, Dört Soru",
-    "tagline": "Kaç adette zarar biter, yarınki para bugün ne eder, kâr neden kasadaki para değildir, belirsizken hangi dal seçilir? Dört model, her biri kendi varsayımlarıyla: önce say, sonra formülle karşılaştır.",
+    "tagline": "Şenlikte çanta satışı için iki olası kârı tart. Gün sonunda 30 TL kazanma ihtimali yokken beklenen kârın nasıl 30 TL çıktığını on kartla göster.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5242,7 +5242,7 @@ window.ACELYA_CATALOG = {
   },
   "klasik-iktisat": {
     "title": "Klasik İktisat: Üretim, Ticaret ve Bölüşüm",
-    "tagline": "Üretkenlik ile fırsat maliyeti aynı şeyi mi ölçer? Smith, Ricardo, Malthus ve Mill’i okuyup iki üreticinin ticaret koşullarını hesapla.",
+    "tagline": "Bir top kumaş için tahıl teklif et. Smith’in iş bölümünden Ricardo’nun göreli maliyetine, Malthus’un nüfus varsayımından Mill’in bölüşüm sorusuna geç.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -6052,7 +6052,7 @@ window.ACELYA_CATALOG = {
   },
   "makro-ekonomi-ve-para-politikalari": {
     "title": "Makroekonomi: Çarpan, Para, Faiz ve Büyüme Modelleri",
-    "tagline": "Dört makbuzun hepsi aynı banknotla ödenebilir mi? Para stokunu yıllık harcamadan ayır, fiyatlarla üretimin farklı koşullarda nasıl değiştiğini hesapla.",
+    "tagline": "Bir banknotun izini dört makbuz boyunca sür. Son makbuzdaki hizmeti eski bir borç ödemesiyle değiştir. Gelir dolaşım hızını yeniden hesapla.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6194,7 +6194,7 @@ window.ACELYA_CATALOG = {
   },
   "marx-ve-marksist-gelenek": {
     "title": "Marx ve Marksist Gelenek",
-    "tagline": "Bir dokuma tezgâhında sekiz saatlik iş gününü iki ayrı paydayla oku. Marx’ın değer hesabını, Engels’in üretim ilişkilerini ve Gramsci’nin rıza sorusunu aynı atölyede sına.",
+    "tagline": "Marx’ın iş günü hesabında dört saatin nasıl hem %50 hem %100 olabildiğini bul. Tezgâhın başında Engels’in sahiplik ve Gramsci’nin rıza sorularını sına.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -6439,7 +6439,7 @@ window.ACELYA_CATALOG = {
   },
   "mikro-ekonomi-ve-uretim-faktorleri": {
     "title": "Mikroekonomi: Kıtlık, Fiyat ve Seçim",
-    "tagline": "Su hayat kurtarır ama ucuzdur; elmas kimseyi kurtarmaz ama pahalıdır. Üç sekmede denge fiyatını, vergi yükünü, tüketicinin sepetini ve firmanın maliyet eğrilerini önce ölç, sonra formülle karşılaştır.",
+    "tagline": "Dokuma atölyesinde bir kişilik farkı ölç. Hazırlık ekibi küçüldüğünde aynı kişinin eklediği kumaş neden azalıyor? Fiyat, ücret ve kâr arasındaki bağı sınayabilirsin.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6770,7 +6770,7 @@ window.ACELYA_CATALOG = {
   },
   "neoklasik-iktisat-keynes-ve-karsitlari": {
     "title": "Neoklasik İktisat, Keynes ve Karşıtları",
-    "tagline": "Fiyat, toplam harcama, dağınık bilgi ve kurumlar hangi sorulara yanıt verir? Yedi iktisadi yaklaşımı ve basit bir çarpanı incele.",
+    "tagline": "Bir terziye verilen siparişi beş dükkânda izle. Fiyat, toplam talep, beklentiler ve alışveriş kuralları hakkında yedi iktisatçının sorularını karşılaştır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -7157,7 +7157,7 @@ window.ACELYA_CATALOG = {
   },
   "oyun-kurami": {
     "title": "Oyun Kuramı: Denge, Minimaks ve İşbirliği",
-    "tagline": "Sola vurulan aynı penaltının iki olasılığını karşılaştır. Kalecinin yönü değişince tablodan ne okuyabileceğini ve iki köşeyi eşit seçmenin bedelini hesapla.",
+    "tagline": "Kaleci topun gideceği köşeyi tutsa bile gol olabilir mi? Yön kartlarını karıştır. Kalecinin iki yana da aynı şansı verdiği karışımı bul.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -8669,7 +8669,7 @@ window.ACELYA_CATALOG = {
   },
   "sosyal-modeller-ve-aglar": {
     "title": "Sosyal Modeller ve Ağlar: Basit Kurallar, Şaşırtıcı Toplumlar",
-    "tagline": "Tribünün yarısı neden oturuyor? Tek bir bağlantıyı kapatıp dalgayı izle. Bir kalabalıkta kimin kimi gördüğünü ve kaç kişi beklediğini ayrı ayrı değiştir.",
+    "tagline": "Tribünde bir perde dalgayı durduruyor. İşareti aynayla başka bir koltuğa ulaştır. Kimlerin kalktığını ve dalganın neden geriye dönemediğini izle.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 40,

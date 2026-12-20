@@ -218,6 +218,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 13. tur · İktisat, nüfus ve toplumsal ilişkiler
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#iktisat-turu) ile birlikte ilk 164 ders hazır. Kalan 28 turda 336 ders var.
+
 1. [Klasik İktisat: Üretim, Ticaret ve Bölüşüm](https://serkanok1983.github.io/acelya-icin/klasik-iktisat.html)
 2. [Marx ve Marksist Gelenek](https://serkanok1983.github.io/acelya-icin/marx-ve-marksist-gelenek.html)
 3. [Neoklasik İktisat, Keynes ve Karşıtları](https://serkanok1983.github.io/acelya-icin/neoklasik-iktisat-keynes-ve-karsitlari.html)
