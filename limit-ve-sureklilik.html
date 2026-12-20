@@ -6,6 +6,7 @@
 <title>Limit ve Süreklilik: Yaklaşmak, ε–δ, Asimptot ve Ara Değer</title>
 <meta name="description" content="Bir hata payı ε seç, sayfa onu tutturan N'yi ya da δ'yı bulsun; bulunamıyorsa nedenini görsün. Diziler, tek taraflı ve sonsuz limitler, 0/0, sıkıştırma, süreklilik ve ikiye bölme yöntemi.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .lm-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}
@@ -86,8 +87,87 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </head>
 <body class="app-page" data-page="limit-ve-sureklilik">
 <main class="app-content">
+<div class="lesson-intro">
 <h1>Limit ve Süreklilik</h1>
-<p class="hint">Limit, bir niceliğin bir yere değip değmediğini değil, ona istediğin kadar yaklaşıp yaklaşamadığını söyler. Burada bu fikri sayıya dökeceksin: bir hata payı ε seçeceksin, sayfa o payı tutturan N'yi ya da δ'yı bulacak; bulunamıyorsa nedenini gösterecek. Sonra tek taraflı ve sonsuz limitlere, 0/0 biçimlerine, sürekliliğe ve ara değer teoremine geçeceksin. Bu sayfa <a href="onsart.html#uygulamali-matematik">Uygulamalı Matematik</a> önşartında Analiz basamağının ilk durağıdır; ardından <a href="turev.html">türev</a> gelir.</p>
+<p class="hint">Bir grafikteki tek noktayı taşı. Çevresindeki değerleri sabit tutunca limitin ve sürekliliğin nasıl etkilendiğini incele.</p>
+</div>
+
+<section data-after-concepts class="field-study" id="kayip-kare" aria-labelledby="kare-soru">
+  <h3 id="kare-soru">Topun yolunu birleştirebilir misin?</h3>
+  <p>İkinci saniyeden önce topun yüksekliği x + 1. Sonrası için bir kural seç. İki görüntüyü merkeze yaklaştır, sonra tam ikinci saniyedeki kareyi değiştir. Hangi sayılar yerinde kaldı?</p>
+  <svg viewBox="0 0 336 265" role="img" aria-labelledby="kare-soru" aria-describedby="kare-sonuc">
+    <text x="70" y="22" fill="#9bcaff">Önce</text>
+    <text x="168" y="22" fill="#ffda7c">Tam 2’de</text>
+    <text x="266" y="22" fill="#74ecce">Sonra</text>
+    <text id="kare-sol" x="70" y="44" fill="#9bcaff"></text>
+    <text id="kare-orta" x="168" y="44" fill="#ffda7c"></text>
+    <text id="kare-sag" x="266" y="44" fill="#74ecce"></text>
+    <path stroke="#39556b" d="M35 96H300M35 127H300M35 158H300M35 189H300"/>
+    <path stroke="#96acba" d="M36 57V220H300" fill="none"/>
+    <path d="M168 56V220" stroke="#ffda7c" stroke-dasharray="4 6"/>
+    <text x="20" y="101">5</text><text x="20" y="132">4</text><text x="20" y="163">3</text><text x="20" y="194">2</text>
+    <text x="102" y="240">1</text><text x="168" y="240">2</text><text x="234" y="240">3</text>
+    <text x="168" y="259" fill="#c3cedd">Zaman (saniye)</text>
+    <path d="M36 220L168 158" stroke="#9bcaff" stroke-width="3"/>
+    <g id="kare-sag-dal" stroke="#74ecce" stroke-width="3">
+      <path d="M168 158L300 96"/>
+      <circle cx="168" cy="158" r="6" fill="#102032"/>
+    </g>
+    <circle cx="168" cy="158" r="6" fill="#102032" stroke-width="2" stroke="#9bcaff"/>
+    <g id="kare-isaretler"></g>
+  </svg>
+  <label for="kare-kural">İkinci saniyeden sonraki yükseklik</label>
+  <select id="kare-kural">
+    <option value="1">x + 2</option>
+    <option value="0">x + 1</option>
+  </select>
+  <div class="field-row">
+    <label for="kare-adim">Zaman farkı <strong id="kare-fark"></strong></label>
+    <input id="kare-adim" type="range" min="0" max="4" value="1"/>
+  </div>
+  <label for="kare-merkez">Tam ikinci saniyede yükseklik</label>
+  <select id="kare-merkez">
+    <option value="">Kare eksik</option>
+    <option value="3">3</option>
+    <option value="3.5">3,5</option>
+    <option value="4">4</option>
+  </select>
+  <output id="kare-sonuc" for="kare-kural kare-adim kare-merkez" aria-live="polite"></output>
+  <p>Sağdaki kuralı değiştir. İki görüntü arasındaki farkı 0,1’den küçük yapabilir misin? Yalnızca ortadaki kareyi değiştirerek aynı sonucu alabilir misin?</p>
+</section>
+<script>
+(() => {
+  const get = name => document.getElementById("kare-" + name);
+  const format = value => value.toLocaleString("tr-TR", {maximumFractionDigits:2});
+  function draw() {
+    const h = [1, 0.5, 0.25, 0.1, 0.01][+get("adim").value];
+    const jump = +get("kural").value, center = get("merkez").value;
+    const left = 3 - h, right = 3 + jump + h;
+    const dx = 66 * h, y = v => 251 - 31 * v;
+    get("fark").textContent = format(h) + " s";
+    get("adim").setAttribute("aria-valuetext",format(h) + " saniye");
+    get("sol").textContent = format(left);
+    get("sag").textContent = format(right);
+    get("orta").textContent = center ? format(+center) : "Eksik";
+    get("sag-dal").setAttribute("transform","translate(0 " + (-31 * jump) + ")");
+    const dots = [[168 - dx, left, "#9bcaff"], [168 + dx, right, "#74ecce"]];
+    const guides = dots.map(([x, value, color]) =>
+      '<path d="M' + x + ' 220V' + y(value) + '" stroke="' + color + '" stroke-dasharray="3 3"/>'
+      + '<circle cx="' + x + '" cy="' + y(value) + '" r="5" fill="' + color + '"/>'
+    );
+    if (center) guides.push('<circle cx="168" cy="' + y(+center) + '" r="5" fill="#ffda7c" stroke="#102032" stroke-width="1.5"/>');
+    get("isaretler").innerHTML = guides.join("");
+    const verdict = jump ? "Sol limit 3, sağ limit 4. Tek kare bu sıçramayı gideremez."
+      : +center === 3 ? "İki yan da 3’e yaklaşıyor. Ortada da 3 var, hareket sürekli."
+      : "İki yan da 3’e yaklaşıyor. " + (center ? "Ortadaki değer farklı." : "Ortadaki değer eksik.") + " 3 seçersen delik kapanır.";
+    get("sonuc").textContent = format(2 - h) + " ve " + format(2 + h) + " saniyelerindeki yükseklikler "
+      + format(left) + " ve " + format(right) + ". Aradaki fark " + format(right - left) + ". " + verdict;
+  }
+  for (const name of ["kural","adim","merkez"]) get(name).addEventListener("input",draw);
+  draw();
+})();
+</script>
+
 
 <div class="lm-tabs" role="tablist" aria-label="Limit ve süreklilik bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-seq" role="tab" aria-controls="panel-seq" aria-selected="true" tabindex="0">01 · Diziler ve ε–N</button>
@@ -125,7 +205,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="lm-field" id="seqLField"><label for="seqL">Denediğin limit adayı L <output id="seqLOut"></output></label><input id="seqL" type="range" min="-15" max="15" step="1" value="0"></div>
 <div class="lm-formula">aₙ → L ⟺ her ε &gt; 0 için öyle bir N vardır ki<br>n ≥ N olan her n için |aₙ − L| &lt; ε</div>
 <p class="lm-note" id="seqWhy"></p>
-<div class="lm-row"><button type="button" class="app-btn-ghost" id="seqReset">Sekmeyi sıfırla</button></div>
+<div class="lm-row"><button type="button" class="app-btn-ghost" id="seqReset">Deneyi sıfırla</button></div>
 </aside></div>
 
 <h2 class="lm-block">Kayan nokta (1 + 1/n)ⁿ'yi nerede bozar?</h2>
@@ -165,7 +245,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <label class="lm-check"><input type="checkbox" id="edZoom" checked> a çevresine yakınlaştır</label>
 <div class="lm-formula">0 &lt; |x − a| &lt; δ ⇒ |f(x) − L| &lt; ε</div>
 <p class="lm-note" id="edWhy"></p>
-<div class="lm-row"><button type="button" class="app-btn-ghost" id="edReset">Sekmeyi sıfırla</button></div>
+<div class="lm-row"><button type="button" class="app-btn-ghost" id="edReset">Deneyi sıfırla</button></div>
 </aside></div>
 <details class="lm-why"><summary>En büyük δ nasıl hesaplanıyor: kesin mi, sayısal mı?</summary>
 <p>2x + 1, x², (x² − 1)/(x − 1) ve √x için en büyük δ kapalı bir formüldür: |f(x) − L| &lt; ε eşitsizliği x için tam çözülür ve a'ya en yakın sınır alınır. Bu bir <strong>kesin</strong> sonuçtur.</p>
@@ -196,7 +276,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="lm-field"><label for="osK">Grafikte işaretli yaklaşma adımı h <output id="osKOut"></output></label><input id="osK" type="range" min="1" max="6" step="1" value="1"></div>
 <p class="lm-note" id="osWhy"></p>
 <div class="lm-formula">lim<sub>x→a</sub> f(x) = L ⟺ sol limit = sağ limit = L<br>lim<sub>x→a⁺</sub> f(x) = +∞: her M için öyle bir δ var ki a &lt; x &lt; a + δ ⇒ f(x) &gt; M</div>
-<div class="lm-row"><button type="button" class="app-btn-ghost" id="osReset">Sekmeyi sıfırla</button></div>
+<div class="lm-row"><button type="button" class="app-btn-ghost" id="osReset">Deneyi sıfırla</button></div>
 </aside></div>
 </section>
 
@@ -246,7 +326,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="lm-field"><label for="szK">Pencerenin yarı genişliği w <output id="szKOut"></output></label><input id="szK" type="range" min="0" max="30" step="1" value="0"></div>
 <div class="lm-formula">g(x) ≤ f(x) ≤ h(x) ve lim g = lim h = L ⇒ lim f = L<br>−|x| ≤ x·sin(1/x) ≤ |x|, ±|x| → 0 ⇒ x·sin(1/x) → 0</div>
 <p class="lm-note">sin(1/x)'in 0'da limiti yoktur, bu yüzden "lim (x · sin(1/x)) = lim x · lim sin(1/x)" yazılamaz: çarpım kuralı iki limitin de var olmasını ister. Sınırlı bir fonksiyonla 0'a giden bir fonksiyonun çarpımı ise her zaman 0'a gider; sıkıştırma bunu söyler.</p>
-<div class="lm-row"><button type="button" class="app-btn-ghost" id="inReset">Sekmeyi sıfırla</button></div>
+<div class="lm-row"><button type="button" class="app-btn-ghost" id="inReset">Deneyi sıfırla</button></div>
 </aside></div>
 </section>
 
@@ -269,7 +349,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="lm-field"><label for="ctV">f(1) değeri <output id="ctVOut"></output></label><input id="ctV" type="range" min="-10" max="40" step="1" value="30"></div>
 <label class="lm-check"><input type="checkbox" id="ctDef" checked> f(1) tanımlı</label>
 <div class="lm-formula">g(x) = 1,5 + 0,5(x − 1) − 0,15(x − 1)²<br>f sürekli ⟺ f(1) tanımlı ve lim<sub>x→1</sub> f(x) = f(1)</div>
-<div class="lm-row"><button type="button" class="app-btn-ghost" id="ctReset">Sekmeyi sıfırla</button></div>
+<div class="lm-row"><button type="button" class="app-btn-ghost" id="ctReset">Deneyi sıfırla</button></div>
 </aside></div>
 
 <h2 class="lm-block">Ara değer teoremi ve ikiye bölme yöntemi</h2>
@@ -335,7 +415,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="lm-field"><label for="prSeed">Soru numarası (tohum)</label><input id="prSeed" type="text" inputmode="numeric" autocomplete="off" value="1"></div>
 <div class="lm-formula">Yanıt biçimleri: 2 · −3 · 1,5 ya da 1.5 · 3/4 · ∞ (ya da “sonsuz”) · −∞ · “yok”<br>Kesirli bir sonucu ondalıkla yazarsan en az üç ondalık yaz (1/3 için 0,333).</div>
 <p class="lm-note">Sorular tohumdan üretilir: aynı numara aynı soruyu verir, bir arkadaşınla aynı soruyu çözebilirsin. Yanıtların ve puanın hiçbir yere kaydedilmez ve gönderilmez; sayfayı kapatınca silinir.</p>
-<div class="lm-row"><button type="button" class="app-btn-ghost" id="prReset">Sekmeyi sıfırla</button></div>
+<div class="lm-row"><button type="button" class="app-btn-ghost" id="prReset">Deneyi sıfırla</button></div>
 </aside></div>
 </section>
 
@@ -366,17 +446,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="lm-wrong">aₙ = 1/n terimleri −1'e her adımda biraz daha yaklaşıyor (uzaklık 1 + 1/n azalıyor) <span class="bad">⇒ aₙ → −1</span></div>
 <p>“Yaklaşmak” yetmez, <em>istendiği kadar</em> yaklaşmak gerekir: uzaklık her ε'un altına inmeli. 1/n ile −1 arasındaki uzaklık hiç 1'in altına inmez; ε = 1/2 için hiçbir N yoktur. 01 sekmesinde (−1)ⁿ dizisiyle aynı oyunu oynayabilirsin.</p></details>
 
+<section data-reading-next>
 <h2 class="lm-block">Bundan sonra</h2>
-<p class="lm-text">Limit, Analiz basamağının geri kalanının dilidir. Sıradaki duraklar:</p>
-<div class="lm-next">
-<a href="turev.html"><strong>Türev</strong>Kesenden teğete: h → 0 limitinin kendisi ve kayan noktanın çok küçük h'de neden yanıldığı.</a>
-<a href="riemann-toplamlari.html"><strong>Riemann toplamları</strong>Alanı dikdörtgenlerle doldurmak: n → ∞ iken toplamın limiti.</a>
-<a href="integral.html"><strong>İntegral</strong>Birikim, temel teorem ve has olmayan integraller: sonsuza giden sınırlar.</a>
-<a href="taylor-serisi.html"><strong>Taylor serisi</strong>Bir fonksiyonu polinomlarla yaklaştırmak; sin x ≈ x − x³/6 bu sayfada da kullanıldı.</a>
-<a href="sayisal-analiz.html"><strong>Sayısal analiz</strong>Kök bulma (ikiye bölme, Newton), yakınsama hızı ve kayan nokta hatası.</a>
-</div>
-<p class="lm-text">Üniversitede bu konu Analiz I (Calculus I) dersinin ilk haftalarıdır; ε–δ tanımı Reel Analiz'de dizilerin Cauchy ölçütü ve reel sayıların tamlığıyla birlikte yeniden kurulur. Süreklilik ve ara değer teoremi sayısal analizde kök bulmanın, diferansiyel denklemlerde çözümün varlığının dayanağıdır; olasılıkta "büyük sayılar yasası" da bir limit cümlesidir.</p>
-<p class="lm-note" style="margin-top:16px">Bu sayfadaki bütün sayılar sayfanın kendi hesabıdır ve 64 bitlik kayan noktayla yapılır; kayan noktanın yanıldığı yerler tablolarda ayrıca işaretlenmiştir. Sayı biçimi: ondalık virgül (2,5), eksi işareti “−”, 10 000'den büyük sayılarda binlik ayırıcı olarak ince boşluk.</p>
+<p class="lm-text"><a href="integral.html">İntegralde</a> bir alanı gitgide daha ince dilimlerle hesapla. <a href="taylor-serisi.html">Taylor serisinde</a> ise sinüsün bir polinoma ne kadar yaklaştığını izle. İki durumda da istediğin doğruluğu baştan seç. Sonuca ne kadar yaklaştığını nasıl gösterebilirsin?</p>
+</section>
 </main>
 
 <script>

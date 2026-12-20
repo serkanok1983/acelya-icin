@@ -849,7 +849,8 @@ const targets = [
   { name: "masaüstü", width: 1280, height: 900, mobile: false },
 ];
 const queue = targets.flatMap((profile) =>
-  slugs.map((slug, index) => ({ slug, profile, sample: index === 0 })),
+  // Bir ders listesi verildiğinde yön değişimini her seçili derste sına.
+  slugs.map((slug, index) => ({ slug, profile, sample: !!opts.slug || index === 0 })),
 );
 const failures = [];
 let server,
@@ -889,6 +890,7 @@ try {
             reducedMotion: "reduce",
             serviceWorkers: "block",
           });
+          await context.addInitScript(() => localStorage.setItem("acelya-sound-muted", "1"));
           // WebKit'te hızlandırılmış tuvalden üst üste okuma, aynı kenarın birkaç
           // pikselini farklı yuvarlayabiliyor. Yalnızca kareleri taranan tuvali sık
           // okumaya ayarla. Her RGBA değerini yine tam çözünürlükte karşılaştır.

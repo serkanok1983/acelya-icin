@@ -1371,7 +1371,7 @@ window.ACELYA_CATALOG = {
   },
   "birim-cember": {
     "title": "Birim Çember: Dönen Bir Noktanın Gölgeleri",
-    "tagline": "Çemberin sağ ucundan iki yönde yola çık. Hangi iz yön değiştiriyor? 60°’yi güneş paneline taşı ve ışınımın hangi oranda azaldığını ölç.",
+    "tagline": "Bir kabinin yerini yalnız yüksekliğinden kestir. Çemberde iki yönü izle, sinüs ve kosinüsün işaretlerini ve dönmenin nasıl bir dalgaya dönüştüğünü gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4585,7 +4585,7 @@ window.ACELYA_CATALOG = {
   },
   "ispat-yontemleri": {
     "title": "İspat Yöntemleri: Örnekten Kesinliğe",
-    "tagline": "Kenarında tek sayıda hücre olan bir kareyi iki hücrelik taşlarla doldurmayı dene. Karşıt tersin nasıl çalıştığını gör, örneğin nerede bittiğini ve ispatın nerede başladığını araştır.",
+    "tagline": "İki köşesi eksik bir tahtayı taşlarla örtmeyi dene. Bir örneğin neyi kanıtlayabileceğini ve tüm dizilişleri nasıl eleyebileceğini keşfet.",
     "field": "Matematik",
     "level": "Lise",
     "minutes": 45,
@@ -5363,7 +5363,7 @@ window.ACELYA_CATALOG = {
   },
   "konik-kesitler": {
     "title": "Konik Kesitler: Bir Koni, Bir Düzlem, Üç Eğri",
-    "tagline": "Gergin bir iple elips çiz. Çivileri yaklaştırınca neyin sabit kaldığını bul. Sonra kesme düzlemini eğerek elipsin hangi anda açıldığını izle.",
+    "tagline": "Bir ip ve iki çiviyle elips çiz. Çivileri uzaklaştırıp son biçimi bul. Bir düzlemin koniyi hangi açıda kestiğine göre parabol ve hiperbolün nasıl ortaya çıktığını gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -5700,7 +5700,7 @@ window.ACELYA_CATALOG = {
   },
   "kumeler-bagintilar-ve-fonksiyonlar": {
     "title": "Kümeler, Bağıntılar ve Fonksiyonlar: Matematiğin Ortak Dili",
-    "tagline": "∅ ile {∅} neden farklıdır, simetrik ve geçişken bir bağıntı neden yansıyan olmayabilir, gerçek sayılar neden kesirlerden “daha çok”tur? Venn şemasını tara, okları çiz, köşegeni kendin kur.",
+    "tagline": "Bir kütüphanede üç kitabı raflara yerleştir. Okları ters çevirince raf numarasının kitabı bulmaya ne zaman yettiğini keşfet.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5868,7 +5868,7 @@ window.ACELYA_CATALOG = {
   },
   "limit-ve-sureklilik": {
     "title": "Limit ve Süreklilik: İstediğin Kadar Yaklaşmak",
-    "tagline": "Limit, bir sayıya değip değmemekle değil, ona istediğin kadar yaklaşabilmekle ilgilidir. Bir hata payı seç, sayfa N'yi ya da δ'yı bulsun; bulamıyorsa nedenini görürsün.",
+    "tagline": "Bir grafikte tek bir noktayı taşı. İki yandan yaklaşan değerleri izleyerek deliği kapatmakla sıçramayı gidermek arasındaki farkı keşfet.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -7445,7 +7445,7 @@ window.ACELYA_CATALOG = {
   },
   "pisagor": {
     "title": "Pisagor: Kare, Üçlü ve Küre",
-    "tagline": "Dört eş üçgeni bir karenin içinde kaydır. Ortadaki tek kare iki ayrı kareye ayrıldığında aynı alanı neden iki farklı toplamla yazabildiğini gör.",
+    "tagline": "Dört üçgeni kaydırıp Pisagor eşitliğini alanla kanıtla. İki çıtanın arasındaki açıyı uçlarının uzaklığından tanı. Aynı hesabı kürede sına.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9591,7 +9591,7 @@ window.ACELYA_CATALOG = {
   },
   "vektorler": {
     "title": "Vektörler: Yönü Olan Sayıların Aritmetiği",
-    "tagline": "Bir salı karşı iskeleye doğru sür. Akıntıyı tersine çevirip kıyıya varış süresini ve yana kaymayı karşılaştır. İki hareketten tek bir rota çiz.",
+    "tagline": "Salı tam karşıya sürerken kıyıdan bakınca neden çapraz gittiğini izle. Dümeni çevir, varış yerini ve geçiş süresini karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,

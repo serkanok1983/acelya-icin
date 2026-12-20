@@ -164,7 +164,7 @@ if(process.argv.includes('--browser')){
       eq(await page.evaluate(()=>/[̀-ͯ]/.test(document.body.innerHTML)),false,'birleşik aksan işareti yok');
       eq(await page.evaluate(()=>document.querySelectorAll('input[type=number]').length),0);
       eq(await page.evaluate(()=>document.title.length<=80),true);
-      eq(await page.evaluate(()=>[...document.querySelectorAll('.app-content a[href]')].map(a=>a.getAttribute('href')).filter(h=>/kumeler-bagintilar-ve-fonksiyonlar\.html/.test(h)).length),1,'kümeler sayfasına bağlantı');eq(await page.evaluate(()=>document.body.textContent.includes('hazırlanıyor')),false,'hazırlanıyor ibaresi kalmadı');
+      eq(await page.evaluate(()=>[...document.querySelectorAll('#defter-sonraki a[href]')].map(a=>a.getAttribute('href')).filter(h=>/kumeler-bagintilar-ve-fonksiyonlar\.html/.test(h)).length),1,'kümeler sayfasına bağlantı');eq(await page.evaluate(()=>document.body.textContent.includes('hazırlanıyor')),false,'hazırlanıyor ibaresi kalmadı');
       // 01
       await is('qc-orig','0');await is('qc-karsit','25');await is('qc-kt','0');await is('qc-ters','25');await has('qStatus','aynı 25 sayıda');
       await set('qStmt','asal');await set('qN','1000');await is('qc-orig','1');await is('qc-kt','1');{let c=0;for(let n=1;n<=1000;n++)if(n%2&&!tdPrime(n))c++;await is('qc-karsit',c.toLocaleString('tr-TR').replace('.',' '));}await has('qStatus','2 hem asal hem çifttir');

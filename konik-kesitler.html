@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Konik Kesitler: Elips, Parabol ve Hiperbol</title>
-  <meta name="description" content="Gergin bir iple elips çiz. Çivileri yaklaştırınca neyin sabit kaldığını bul. Sonra kesme düzlemini eğerek elipsin hangi anda açıldığını izle.">
+  <meta name="description" content="Bir ip ve iki çiviyle elips çiz. Çivileri uzaklaştırıp son biçimi bul. Bir düzlemin koniyi hangi açıda kestiğine göre parabol ve hiperbolün nasıl ortaya çıktığını gör.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
@@ -164,8 +165,91 @@
 <body class="app-page" data-page="konik-kesitler">
 
 <div class="app-content">
+  <div class="lesson-intro">
   <h1>Konik Kesitler: Elips, Parabol ve Hiperbol</h1>
   <p class="hint">İki çivinin yerini değiştirirken ipi aynı uzunlukta tut. Çizdiğin elipsin enini ve yüksekliğini ölç. Sonra aynı eğriyi bir koniyi keserek elde et.</p>
+  </div>
+
+<section class="field-study" id="ipin-siniri" data-after-concepts aria-labelledby="ip-soru">
+  <h3 id="ip-soru">Çivileri ne kadar ayırabilirsin?</h3>
+  <p>Uçlarını iki çiviye bağlayacağın ipin boyu 20 cm. Kalemi hareket ettirip ipin iki kolunu izle. Çivileri ayırdıkça kalemin ulaşabileceği en yüksek nokta nasıl değişiyor?</p>
+  <svg viewBox="0 0 344 277" role="img" aria-labelledby="ip-soru" aria-describedby="ip-yorum">
+    <path d="M37 109H307M172 7V211" stroke="#7494ae" stroke-dasharray="4 4"/>
+    <circle cx="172" cy="109" r="94" fill="none" stroke="#486783" stroke-dasharray="3 4"/>
+    <ellipse id="ip-elips" cx="172" cy="109" rx="94" fill="#75e4cf" fill-opacity=".09" stroke="#75e4cf" stroke-width="2.5"/>
+    <path id="ip-sol" stroke="#ffce75" stroke-width="4"/>
+    <path id="ip-sag" stroke="#96bdff" stroke-width="4"/>
+    <path id="ip-acik" stroke="#ff9b86" stroke-width="4" stroke-dasharray="3 2"/>
+    <circle id="ip-bir" cy="109" r="5" fill="#ffce75" stroke="#102032"/>
+    <circle id="ip-iki" cy="109" r="5" fill="#96bdff" stroke="#102032"/>
+    <circle id="ip-uc" r="7" stroke="#fff" stroke-width="2.5" fill="#102032" fill-opacity=".45"/>
+    <text x="12" y="23" text-anchor="start" fill="#75e4cf">Yarı</text>
+    <text x="12" y="41" text-anchor="start" fill="#75e4cf">yükseklik</text>
+    <text x="12" y="62" text-anchor="start" id="ip-boy"></text>
+    <rect id="ip-sol-olcu" x="42" y="219" height="15" fill="#ffce75"/>
+    <rect id="ip-sag-olcu" y="219" height="15" fill="#96bdff"/>
+    <text id="ip-pay" x="172" y="259"></text>
+  </svg>
+  <label for="ip-mesafe">Çivilerin arası <strong id="ip-deger"></strong></label>
+  <input id="ip-mesafe" type="range" min="0" max="22" step="2" value="12">
+  <label for="ip-kalem">Kalemi gezdir</label>
+  <input id="ip-kalem" type="range" min="0" max="360" step="15" value="90">
+  <output id="ip-yorum" for="ip-mesafe ip-kalem" aria-live="polite"></output>
+  <p>Kesik çizgili çember, çiviler aynı yerdeyken çizdiğin yolu gösteriyor. 18, 20 ve 22 cm aralıkları dene. Hangi durumda ip ancak dümdüz uzanır?</p>
+</section>
+<script>
+(() => {
+  const el = key => document.getElementById("ip-" + key);
+  const fmt = v => v.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+  function trace() {
+    const d = Number(el("mesafe").value), c = d / 2;
+    const u = Number(el("kalem").value) * Math.PI / 180;
+    const L = 172 - c * 9.4, R = 172 + c * 9.4;
+    el("deger").textContent = d + " cm";
+    el("mesafe").setAttribute("aria-valuetext", d + " santimetre");
+    el("bir").setAttribute("cx", L);
+    el("iki").setAttribute("cx", R);
+    el("kalem").disabled = d > 20;
+    el("uc").setAttribute("visibility", d > 20 ? "hidden" : "visible");
+    el("elips").setAttribute("visibility", d >= 20 ? "hidden" : "visible");
+    if (d > 20) {
+      el("sol").setAttribute("d", `M${L} 109h188`);
+      el("sag").setAttribute("d", "");
+      el("acik").setAttribute("d", `M${L + 188} 109H${R}`);
+      el("boy").textContent = "—";
+      el("kalem").setAttribute("aria-valuetext", "İp yetişmiyor");
+      el("sol-olcu").setAttribute("width", 260);
+      el("sag-olcu").setAttribute("width", 0);
+      el("pay").textContent = "20 cm ip · 2 cm eksik";
+      el("yorum").textContent = "Çiviler arası 22 cm. İpi dümdüz uzatsan bile 2 cm açık kalır. İki çiviyi bu iple birleştiremezsin.";
+      return;
+    }
+    const b = Math.sqrt(100 - c*c);
+    const X = 172 + 94 * Math.cos(u), Y = 109 - 9.4 * b * Math.sin(u);
+    const left = 10 + c * Math.cos(u), right = 20 - left;
+    el("acik").setAttribute("d", "");
+    el("elips").setAttribute("ry", 9.4 * b);
+    el("uc").setAttribute("cx", X);
+    el("uc").setAttribute("cy", Y);
+    el("sol").setAttribute("d", `M${L} 109L${X} ${Y}`);
+    el("sag").setAttribute("d", `M${R} 109L${X} ${Y}`);
+    el("sol-olcu").setAttribute("width", 13 * left);
+    el("sag-olcu").setAttribute("x", 42 + 13 * left);
+    el("sag-olcu").setAttribute("width", 13 * right);
+    el("boy").textContent = fmt(b) + " cm";
+    el("pay").textContent = `${fmt(left)} + ${fmt(right)} = 20 cm`;
+    el("kalem").setAttribute("aria-valuetext", `Sol kol ${fmt(left)}, sağ kol ${fmt(right)} santimetre`);
+    const shape = d === 20 ? "İp dümdüz. Kalem yalnızca çiviler arasındaki doğru parçası üzerinde gezebilir."
+      : d === 0 ? "Çiviler çakıştı. Her iki kol da 10 cm. Kalemin yolu bir çember."
+      : `Elipsin eni 20 cm, merkezden tepeye uzaklığı ${fmt(b)} cm. İpin iki kolu birlikte 20 cm.`;
+    el("yorum").textContent = `Sol kol ${fmt(left)} cm, sağ kol ${fmt(right)} cm. ${shape}`;
+  }
+  el("mesafe").addEventListener("input", trace);
+  el("kalem").addEventListener("input", trace);
+  trace();
+})();
+</script>
+
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-kes" data-tab="kes" aria-selected="true" aria-controls="labPanel">Koniyi kes</button>
@@ -2068,7 +2152,7 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "kes", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();

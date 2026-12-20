@@ -6,6 +6,7 @@
 <title>Üstel Fonksiyon ve Logaritma: Büyüme, Yarılanma ve Logaritmik Ölçek</title>
 <meta name="description" content="Bir kâğıdın kenarında 32 katman saydın. Başta bir yerine iki yaprak olsaydı kâğıdı kaç kez katlaman gerekirdi?">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .ul-intro{font-size:.9rem;line-height:1.85;margin:0 0 6px}
@@ -99,8 +100,76 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </head>
 <body class="app-page" data-page="us-ve-logaritma">
 <main class="app-content">
-<h1>Üstel Fonksiyon ve Logaritma: Büyüme, Yarılanma ve Logaritmik Ölçek</h1>
-<p class="hint">Toplayarak büyüyen ile çarparak büyüyen arasındaki fark, bilimin en çok kullanılan iki fonksiyonunu doğurur: üstel fonksiyon ve onun tersi logaritma. Her adımda önce bir model kur, kuralı sayıyla sına, sonra alıştırmalarla pekiştir. Sayfa hiçbir cevabını saklamaz ya da göndermez.</p>
+<div class="lesson-intro">
+<h1>Üs ve Logaritma</h1>
+<p class="hint">Bir kâğıdın kenarında 32 katman saydın. Başta bir yerine iki yaprak olsaydı kâğıdı kaç kez katlaman gerekirdi?</p>
+</div>
+
+<section class="field-study" data-after-concepts id="baski-hedefi" aria-labelledby="baski-soru">
+  <h3 id="baski-soru">24 afiş için yazıcıyı ne zaman durdurursun?</h3>
+  <p>Elindeki her afişin bir kopyasını basıp eskileri de saklıyorsun. Her turda sayı ikiye katlanıyor. Önce 2, sonra 3 afişle başla. 24’e tam ulaşmak hangisinde mümkün?</p>
+  <svg viewBox="0 0 336 245" role="img" aria-labelledby="baski-soru" aria-describedby="baski-sonuc">
+    <defs>
+      <pattern id="baski-afis" width="14" height="18" patternUnits="userSpaceOnUse">
+        <rect x="1" y="1" width="12" height="16" rx="2" fill="white"/>
+        <path d="M3 12l3-6 2 3 1-2 2 5Z" fill="#102032"/><circle cx="9" cy="5" r="1.4" fill="#102032"/>
+      </pattern>
+      <mask id="baski-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="224" height="144"><rect width="224" height="144" fill="url(#baski-afis)"/></mask>
+    </defs>
+    <text x="168" y="24" id="baski-formul"></text>
+    <g transform="translate(56 36)">
+      <rect width="224" height="144" fill="#465c72" mask="url(#baski-mask)"/>
+      <g id="baski-desteler"></g>
+      <path d="M0 36V0H224V18H112V36Z" fill="none" stroke="#ffdc8a" stroke-width="2.5"/>
+    </g>
+    <text x="168" y="202" fill="#ffdc8a">Çerçeve · 24 afiş</text>
+    <g id="baski-iz"></g>
+  </svg>
+  <div class="field-row">
+    <label for="baski-ilk">İlk afiş sayısı <strong id="baski-adet"></strong></label>
+    <input id="baski-ilk" type="range" min="1" max="4" value="2"/>
+    <label for="baski-tur">Tur sayısı <strong id="baski-adim"></strong></label>
+    <input id="baski-tur" type="range" min="0" max="5" value="3"/>
+  </div>
+  <label for="baski-tam"><input id="baski-tam" type="checkbox">Tam 24 afiş istiyorum. Fazlası olmasın.</label>
+  <output for="baski-ilk baski-tur baski-tam" id="baski-sonuc" aria-live="polite"></output>
+  <p>Başlangıçta 4 afiş varken 24’ü geçmek için gereken turu bul. 24 ÷ 4 = 6 hangi iki komşu kuvvetin arasında kalıyor?</p>
+</section>
+<script>
+(() => {
+  const get = name => document.getElementById("baski-" + name);
+  function draw() {
+    const first = +get("ilk").value, n = +get("tur").value;
+    const count = first * 2 ** n, exact = get("tam").checked;
+    get("adet").textContent = first;
+    get("adim").textContent = n;
+    get("formul").textContent = first + " × 2" + "⁰¹²³⁴⁵"[n] + " = " + count + " afiş";
+    const strips = [];
+    for (let start = 0; start < count;) {
+      const end = Math.min((Math.floor(start / 16) + 1) * 16, count, start < 24 ? 24 : count);
+      const color = start < 24 ? "#6ae0ce" : "#ffa58d";
+      strips.push('<rect x="' + start % 16 * 14 + '" y="' + Math.floor(start / 16) * 18 +
+        '" width="' + (end - start) * 14 + '" height="18" fill="' + color + '" mask="url(#baski-mask)"/>');
+      start = end;
+    }
+    get("desteler").innerHTML = strips.join("");
+    get("iz").innerHTML = Array.from({length: 6}, (_, i) =>
+      '<text x="' + (30 + i * 55) + '" y="231" fill="' + (i === n ? "#ffdc8a" : i < n ? "#ecf6ff" : "#a2b4c6") +
+      '">' + (i <= n ? first * 2 ** i : "·") + '</text>').join("");
+    const firstHit = Math.ceil(Math.log2(24 / first));
+    let verdict;
+    if (count < 24) verdict = (24 - count) + " afiş daha gerekiyor. Bir tur daha yaparsan " + count * 2 + " afişin olur.";
+    else if (count === 24) verdict = "Sayı tam 24 oldu. 24 ÷ " + first + " = " + (24 / first) + " = 2" + "⁰¹²³⁴⁵"[n] + ".";
+    else if (!exact) verdict = "En az 24 afiş koşulu ilk kez " + firstHit + ". turda sağlandı. Şu anda " + (count - 24) + " afiş fazla.";
+    else if (first * 2 ** firstHit === 24) verdict = "Fazla bastın. Tam 24 afiş için " + firstHit + ". turda durmalıydın.";
+    else verdict = "Tam 24 mümkün değil. " + (first * 2 ** (firstHit - 1)) + " afişten doğrudan " + (first * 2 ** firstHit) + " afişe geçtin.";
+    get("sonuc").textContent = (n ? n + ". turda " : "Başlangıçta ") + count + " afiş var. " + verdict;
+  }
+  for (const name of ["ilk","tur","tam"]) get(name).addEventListener("input", draw);
+  draw();
+})();
+</script>
+
 
 <div class="ul-tabs" role="tablist" aria-label="Üs ve logaritma bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-t1" role="tab" aria-controls="panel-t1" aria-selected="true" tabindex="0">01 · Üsler ve kökler</button>
@@ -473,17 +542,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 </section>
 
-<section class="ul-bridge" aria-labelledby="bridgeH">
+<section data-reading-next class="ul-bridge" aria-labelledby="bridgeH">
 <h2 id="bridgeH">Bundan sonra</h2>
-<p class="ul-note">Bu sayfa, Uygulamalı Matematik önşart dizisinin "Sayılar ve işlemler" basamağını kapatır. Sıradaki basamaklar:</p>
-<ul>
-<li><a href="geometrinin-temelleri.html">Geometrinin Temelleri</a> ve <a href="fonksiyon-grafigi.html">Fonksiyon grafikleri</a>: dizinin sonraki basamakları; logaritmanın üstelin tersi olması orada ters fonksiyon ve grafik dönüşümleriyle genelleşir.</li>
-<li><a href="limit-ve-sureklilik.html">Limit ve Süreklilik</a>: (1 + 1/n)ⁿ → e, limitin ilk büyük örneğidir.</li>
-<li><a href="turev.html">Türev</a>: eˣ'in türevi eˣ, ln x'in türevi 1/x; bu sayfadaki teğet deneyinin tam hâli.</li>
-<li><a href="taylor-serisi.html">Taylor serisi</a>: eˣ = 1 + x + x²/2! + x³/3! + …; ln(1 + x) ≈ x yaklaşımının nereden geldiği.</li>
-<li><a href="diferansiyel-denklemler.html">Diferansiyel denklemler</a>: "değişim hızı miktarla orantılı" denkleminin çözümü üsteldir: büyüme, soğuma, bozunma.</li>
-</ul>
-<p class="ul-note" style="margin-top:12px">Üniversitede yeniden karşına çıktığı yerler: kalkülüste ∫(1/x)dx = ln|x|; olasılıkta <a href="normal-dagilim.html">normal dağılım</a> (e<sup>−x²/2</sup>); bilgisayar biliminde <a href="algoritma-karmasikligi.html">algoritma karmaşıklığı</a> (log n adımda arama) ve <a href="bilgi-kurami-ve-sikistirma.html">bilgi kuramı</a> (bit = log₂); kimyada <a href="ph-indikator.html">pH</a> ve <a href="kimyasal-kinetik.html">tepkime hızı</a>; yer biliminde <a href="depremler-ve-sismik-dalgalar.html">deprem büyüklüğü</a>; fizikte <a href="radyoaktif-bozunma.html">radyoaktif bozunma</a>; müzikte <a href="muzik-kurami-ve-akort.html">akort</a> (her oktav frekansı ikiye katlar).</p>
+<p class="ul-note">Bir azalma eğrisinde de sabit bir oranı arayabilirsin. <a href="diferansiyel-denklemler.html">Diferansiyel denklemlerde</a> bir miktarın değişim hızıyla nasıl ilişkili olduğunu incele. <a href="muzik-kurami-ve-akort.html">Müzikte</a> iki sesi bir oktav ayırdığında frekanslarının oranına bak. <a href="bilgi-kurami-ve-sikistirma.html">Bilgi kuramında</a> ise seçenek sayısı iki katına çıkınca kararı vermek için kaç bit daha gerektiğini düşün.</p>
 </section>
 </main>
 <script>

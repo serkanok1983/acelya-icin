@@ -34,7 +34,7 @@ ok(title.startsWith("Geometrinin Temelleri: ") && title.length <= 80, "başlık 
 ok(/<body class="app-page" data-page="geometrinin-temelleri">/.test(html) && /<meta name="description" content="[^"]{80,}"/.test(html), "kabuk ve açıklama");
 ok(/<link rel="stylesheet" href="shared\/theme\.css">/.test(html) && /<script src="shared\/app\.js"><\/script>/.test(html), "theme.css ve app.js");
 ok(/viewport-fit=cover/.test(html) && /<html lang="tr" class="app-root">/.test(html), "viewport ve kök");
-ok((html.match(/<p class="hint">/g) || []).length === 1 && (html.match(/<h1>/g) || []).length === 1, "tek h1 ve tek hint");
+ok((html.match(/data-after-concepts/g) || []).length === 1 && (html.match(/<h1>/g) || []).length === 1, "tek h1 ve örnekten sonra tek pano uygulaması");
 ok(!/[̀-ͯ]/.test(html), "birleşik işaret yok");
 ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u.test(html), "emoji yok");
 ok(!/body\s*\{[^}]*overflow\s*:\s*hidden/.test(html) && !/type="number"/.test(html), "overflow:hidden ve type=number yok");
@@ -383,7 +383,11 @@ if (process.argv.includes("--browser")) {
       const det = page.locator(".gt-mistake details").first(); await det.locator("summary").click(); ok(await det.evaluate((d) => d.open), "hata kartı açılır");
       // taşma
       for (const t of ["ac", "es", "al", "or", "ha"]) { await page.click("#tab-" + t); await settle(); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px ${t}: yatay taşma yok`); }
-      if (digestExists) { await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür"); }
+      if (digestExists) {
+        await page.locator("#defter-kavramlar").waitFor({ state: "visible", timeout: 15000 });
+        ok(await page.locator(".lesson-opening .reading-intro").isVisible(), "Tek giriş görünür");
+        ok(await page.locator("#kesif-defteri").isVisible() && await page.locator("#defter-laboratuvar").isVisible(), "Konu anlatımı ve deney defteri görünür");
+      }
       ok(!(await page.locator("main").textContent()).includes("NaN"), "NaN yok");
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));
       await ctx.close();

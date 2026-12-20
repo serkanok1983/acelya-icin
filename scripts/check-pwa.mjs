@@ -192,9 +192,46 @@ async function checkMobileLaunch(browser) {
   }
 }
 
+async function checkGameAudio(browser) {
+  const context = await browser.newContext({ serviceWorkers: "block", hasTouch: true });
+  try {
+    await context.addInitScript(() => {
+      window.effects = [];
+      // Ses aygıtını kullanmadan çağrının kendisini izle. Sessiz hazırlık da bir çağrıdır.
+      HTMLMediaElement.prototype.play = async function () {
+        window.effects.push({ file: new URL(this.src).pathname.split("/").pop(), muted: this.muted });
+      };
+    });
+    const page = await context.newPage();
+    for (const file of ["index.html", "ispat-yontemleri.html", "atislar.html"]) {
+      await page.goto(url(file));
+      await page.keyboard.press("Tab");
+      await page.touchscreen.tap(2, 3);
+      assert.deepEqual(await page.evaluate(() => window.effects), [], file + " oyun efekti başlattı");
+    }
+    await page.evaluate(() => localStorage.setItem("acelya-sound-muted", "1"));
+    await page.goto(url("pong.html"));
+    await page.keyboard.press("Tab");
+    await page.evaluate(() => window.AcelyaSounds.hit());
+    assert.deepEqual(await page.evaluate(() => window.effects), []);
+    await page.locator("#appSoundBtn").click();
+    await page.keyboard.press("Tab");
+    await page.evaluate(() => window.AcelyaSounds.hit());
+    assert.ok(await page.evaluate(() => window.effects.some(e => e.file === "hit.m4a" && !e.muted)));
+    await page.locator("#appSoundBtn").click();
+    const count = await page.evaluate(() => window.effects.length);
+    await page.evaluate(() => window.AcelyaSounds.hit());
+    assert.equal(await page.evaluate(() => window.effects.length), count);
+    console.log("Ana sayfa ve derslerde sessiz açılış, oyunda ses tercihi PASS.");
+  } finally {
+    await context.close();
+  }
+}
+
 let browser;
 try {
   browser = await chromium.launch();
+  await checkGameAudio(browser);
   if (server) await checkMobileLaunch(browser);
   const context = await browser.newContext({ serviceWorkers: "allow" });
   const page = await context.newPage();

@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vektörler: Bileşenler, Çarpımlar ve Bağıl Hareket</title>
-<meta name="description" content="Bir salı karşı iskeleye doğru sür. Akıntıyı tersine çevirip kıyıya varış süresini ve yana kaymayı karşılaştır. İki hareketten tek bir rota çiz.">
+<meta name="description" content="Salı tam karşıya sürerken kıyıdan bakınca neden çapraz gittiğini izle. Dümeni çevir, varış yerini ve geçiş süresini karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
+
 <script src="shared/app.js"></script>
 <style>
 .vk-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -78,7 +80,70 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="vektorler">
 <main class="app-content">
 <h1>Vektörler: Bileşenler, Çarpımlar ve Bağıl Hareket</h1>
-<p class="hint">Bir oku salın suya göre hareketi, ikinciyi akıntı için çiz. İkisini uç uca ekle. Karşı kıyıda hangi noktaya ulaşacağını bul.</p>
+<section id="iskeleye-don" class="field-study" data-after-concepts aria-labelledby="dumen-soru">
+  <h3 id="dumen-soru">En hızlı geçiş mi, iskeleye varış mı?</h3>
+  <p>Karşı kıyı 100 m ötede. Teknenin suya göre hızı 5 m/s. Dümeni çevirdiğinde bu hızın bir kısmını akıntıya karşı kullanabilirsin. İskeleyi tutturmanın sana kaç saniyeye mal olacağını tahmin et.</p>
+  <svg viewBox="0 0 340 238" role="img" aria-labelledby="dumen-soru" aria-describedby="dumen-yorum">
+    <defs>
+      <linearGradient id="su-tonu" x2="0" y2="1"><stop stop-color="#245469"/><stop offset=".45" stop-color="#163952"/><stop offset="1" stop-color="#245469"/></linearGradient>
+      <marker id="su-ok" orient="auto" markerWidth="5" markerHeight="6" refX="4" refY="3"><path d="M0 0L5 3L0 6Z" fill="#ffcf79"/></marker>
+    </defs>
+    <path d="M12 19h23" stroke="#7ee7d3" stroke-width="4"/><text x="86" y="24">Suya göre</text>
+    <path d="M148 19h22" stroke="#ffcf79" stroke-width="4"/><text x="203" y="24">Akıntı</text>
+    <path d="M251 19h20" stroke="#fc9b8b" stroke-width="4"/><text x="304" y="24">Rota</text>
+    <g id="dumen-iz"></g>
+  </svg>
+  <div class="field-row">
+    <label for="dumen-su">Akıntı</label>
+    <select id="dumen-su"><option value="3">Sağa 3 m/s</option><option value="-3">Sola 3 m/s</option><option value="0">Durgun su</option><option value="6">Sağa 6 m/s</option></select>
+  </div>
+  <div class="field-row">
+    <label for="dumen-pay">Teknenin yana hızı <strong id="dumen-yan"></strong></label>
+    <input id="dumen-pay" type="range" min="-4" max="4" step="1" value="0">
+  </div>
+  <output id="dumen-yorum" for="dumen-su dumen-pay" aria-live="polite"></output>
+  <p>Kıyıdaki sarı ok, suyun tekneyi geçiş boyunca ne kadar taşıdığını gösteriyor. Akıntıyı sola çevirip yeniden iskeleye var. Sonra sağa 6 m/s seç. Dümeni istediğin kadar çevirebilsen bile iskeleye ulaşabilir misin?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById("dumen-"+id);
+  const fmt = n => Math.abs(n).toLocaleString("tr-TR",{maximumFractionDigits:1});
+  const side = n => n<0 ? "sola" : n>0 ? "sağa" : "tam karşıya";
+  function render() {
+    const water = Number(get("su").value), across = Number(get("pay").value);
+    const up = Math.sqrt(25-across*across), t = 100/up;
+    const aim = across*t, drift = (across+water)*t;
+    const min = Math.min(0,aim,drift), max = Math.max(0,aim,drift);
+    const k = Math.min(1.42,270/(max-min || 1)), x0 = 170-k*(min+max)/2;
+    const y0 = 125+50*k, y1 = 125-50*k, x1 = x0+k*aim, x2 = x0+k*drift;
+    const coord = (x,y) => x+" "+y;
+    const path = (x,y,X,Y,color,width) => '<path d="M'+coord(x,y)+'L'+coord(X,Y)+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+    const tag = (x,y,s) => '<text x="'+x+'" y="'+y+'">'+s+'</text>';
+    const start = side(across)+(across ? " "+fmt(across)+" m/s" : "");
+    get("yan").textContent = start;
+    get("pay").setAttribute("aria-valuetext",start);
+    let map = '<rect x="8" y="'+y1+'" width="324" height="'+(100*k)+'" fill="url(#su-tonu)"/>';
+    map += path(8,y0,332,y0,"#bfa680",4)+path(8,y1,332,y1,"#bfa680",4)+
+      tag(x0,y1-9,"İskele")+tag(x0,y0+20,"Çıkış")+
+      '<rect x="'+(x0-10)+'" y="'+(y1-4)+'" width="20" height="10" fill="#f2e5ca"/>'+
+      '<path d="M'+coord(x0,y0)+'V'+y1+'" stroke="#cfdae8" stroke-dasharray="4 5"/>';
+    map += path(x0,y0,x1,y1,"#7ee7d3",7);
+    if(water) map += '<path d="M'+coord(x1,y1)+'H'+x2+'" marker-end="url(#su-ok)" stroke-width="4" stroke="#ffcf79"/>';
+    map += path(x0,y0,x2,y1,"#fc9b8b",3);
+    for(let j=1;j<=4;j++) map += '<circle cx="'+(x0+(x2-x0)*j/4)+'" cy="'+(y0-(y0-y1)*j/4)+'" r="'+(j===4?5:3)+'" fill="#fc9b8b" stroke="#102032"/>';
+    map += '<g transform="translate('+coord(x0,y0)+') rotate('+(Math.asin(across/5)*180/Math.PI)+')"><path d="M0 -17L7 -4L5 4H-5L-7 -4Z" fill="#fff" stroke="#163549" stroke-width="2"/></g>';
+    get("iz").innerHTML = map;
+    const result = drift ? "İskelenin "+fmt(drift)+" m "+(drift<0?"solunda":"sağında")+" kıyıya vardın." : "Tam iskeleye vardın.";
+    const reason = Math.abs(water)>5 ? " Akıntının hızı teknenin bütün hızından büyük. Yana kaymayı sıfırlayamazsın." :
+      across===0 ? " Karşıya hızın en yüksek değerinde." : " Tam karşıya yönelmeye göre "+fmt(t-20)+" s daha uzun sürdü.";
+    get("yorum").textContent = "Karşıya "+fmt(up)+" m/s, kıyı boyunca "+(water+across===0?"0":side(water+across)+" "+fmt(water+across))+" m/s. Geçiş "+fmt(t)+" s sürdü. "+result+reason;
+  }
+  document.getElementById("iskeleye-don").addEventListener("input",render);
+  render();
+})();
+</script>
+
+
 
 <div class="vk-tabs" role="tablist" aria-label="Vektör deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-vec" role="tab" aria-controls="panel-vec" aria-selected="true" tabindex="0">01 · Toplama ve bileşenler</button>
@@ -324,7 +389,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 </section>
 
-<details class="vk-sources">
+<details class="vk-sources" data-reading-sources>
 <summary>Model sınırları ve kaynaklar</summary>
 <p>Sayı biçimi: ondalık ayırıcı noktadır, negatif sayılar − işaretiyle yazılır; uzunluk, hız, süre ve çarpımlar iki, farklar üç ondalıkla yazılır. Birinci sekmede vektörler birimsizdir. İkinci sekmede iş ve tork örnekleri SI birimlerindedir; g = 9.81 m/s² alınır (öğretim değeri, standart yerçekimi 9.80665 m/s²'nin yuvarlanmışı). Eğik düzlem sürtünmesizdir, blok noktasal kütledir.</p>
 <p>Üçüncü sekmede araç noktasaldır, hızını ve yönünü anında alır, ortama göre hızı ve dümen açısı yol boyunca sabittir; ortamın hızı kıyıya paraleldir ve zamanla değişmez. Gerçek bir nehirde akıntı derinliğe ve kıyı biçimine göre değişir, gerçek bir uçak rüzgâr düzeltmesini yol boyunca günceller. Uçak senaryosu aynı denklemleri başka birimlerle okur: kaydırıcıdaki 1 uzunluk birimi 1 km, 1 hız birimi 10 m/s sayılır; rüzgâr hızları öğretim değerleridir. Konum, sabit 1/60 s'lik adımlarla dördüncü mertebe Runge–Kutta yöntemiyle ilerletilir; karşı kıyıya varış anı adımın içinde bulunur. Tarama, −85° ile 85° arasındaki açıları 0.5° adımla, en iyinin çevresini 0.01° adımla aynı simülasyonla dener.</p>
@@ -577,7 +642,15 @@ function reset(name){if(name==='vec')setVec({});else if(name==='prod'){setIds(PD
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 for(const e of document.querySelectorAll('.app-content input,.app-content select')){const panel=e.closest('[role=tabpanel]')?.id;e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{if(panel==='panel-vec')vecInput(e.id);else if(panel==='panel-prod'){outputs();updateProd();}else if(panel==='panel-river'){if(e.id==='rvThetaBox')return;if(e.id==='rvRate'){RV.rate=num('rvRate');return;}rvRestart();}});}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);else if(e.code==='Space'&&active==='river'){e.preventDefault();$('rvToggle').click();}});
-new ResizeObserver(()=>{if(active!=='river')updateAll();}).observe(document.querySelector('.app-content'));
+// Ek açıklamaları açıp kapatmak okların ölçeğini değiştirmez.
+window.addEventListener("load", () => requestAnimationFrame(() => {
+  let width = 0;
+  new ResizeObserver(([entry]) => {
+    if (width === entry.contentRect.width) return;
+    width = entry.contentRect.width;
+    requestAnimationFrame(() => { if (active !== "river") updateAll(); });
+  }).observe(document.querySelector(".vk-tabs"));
+}), {once:true});
 new MutationObserver(()=>{if(active!=='river')updateAll();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 outputs();updateAll();requestAnimationFrame(frame);
 })();

@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**17 Aralık 2026 · 116/500 ders tamamlandı.** İlk sekiz dersin ardından dokuz turda 108 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada sayılar, cebir, ispat ve geometri var. Kalan 384 ders 32 tura ayrıldı.
+**20 Aralık 2026 · 128/500 ders tamamlandı.** İlk sekiz dersin ardından on turda 120 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada dil, metin, zaman ve ritim var. Kalan 372 ders 31 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -215,6 +215,29 @@ Altı yolcu da öğle molasından önce gişeden geçti. Peki sırada kaç dakik
 390 × 844 piksel Chromium görünümünde `803870d` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına uzaklığı ortalama 6,4 ekrandan 1,7 ekrana, çözümlü örnek başlığının uzaklığı 15,9 ekrandan 3,7 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için ortalama uzaklığı 6,5 ekrandan 13,8 ekrana çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrencinin akıl yürütmesini değerlendirmek için tablodaki soruları kullanabiliriz.
 
 46 deneyin kayıt kimliklerini koruduk. Normal dağılım ve rastgele yürüyüşte aynı çizim alanını paylaşan deneylerden yalnızca açık olanın devam düğmesi görünüyor. Ayrık olasılık dersinde aynı ortalamaya sahip binom ve Poisson dağılımlarının varyanslarını ayrı ayrı hesapladık. Grafik artık seçilebilen değerlerin tamamını kapsıyor.
+
+## Sayılar, cebir, ispat ve geometri turu
+
+Bir tahtadan iki kare çıkarınca geriye 34 kare kalıyor. İki farklı kesim için de aynı sayıda domino taşına ihtiyacın var. Peki neden yalnız birinde taşlar tam oturuyor? Bu turda örneklerin ortak sorusu “Sonucu değiştiren koşulu nasıl bulursun?” Her derste öğrencinin bir gözlemden hareketle kendi gerekçesini kurmasını istiyoruz.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Aritmetik ve sayılar](https://serkanok1983.github.io/acelya-icin/aritmetik-ve-sayilar.html#ortak-damga) | İki kurdeleye aynı damgayı basıp açıkta kalan uçları karşılaştırıyor. | 18 ve 10 birimlik kurdelelerde 8 birimlik damga neden işe yaramadı? 2’den daha geniş bir damgayı nasıl elersin? |
+| [Cebirin temelleri](https://serkanok1983.github.io/acelya-icin/cebirin-temelleri.html#kayip-kok) | İki tarafı bilinmeyene bölünce ya da karelerini alınca sayı doğrusunda hangi çözümlerin değiştiğini izliyor. | Bir işlem sıfırı silerken öteki nasıl negatif bir çözüm ekledi? |
+| [Üs ve logaritma](https://serkanok1983.github.io/acelya-icin/us-ve-logaritma.html#baski-hedefi) | Baskı sayısını her turda ikiye katlayıp başlangıçtaki afiş sayısını değiştiriyor. | Neden üç afişle başlayınca tam 24’e ulaşabildin de iki afişle başlayınca 24’ü geçtin? |
+| [Geometrinin temelleri](https://serkanok1983.github.io/acelya-icin/geometrinin-temelleri.html#egik-cerceve) | Bir panonun üst kenarını kaydırıp sonra panoyu büyütüyor. | Hangi adımda daha uzun çerçeve gerektiği hâlde aynı miktar boya yetti? |
+| [Limit ve süreklilik](https://serkanok1983.github.io/acelya-icin/limit-ve-sureklilik.html#kayip-kare) | Topun hareketini iki yandan izleyip filmin eksik karesini yerine koyuyor. | İki yan arasında bir birimlik açıklık kalıyorsa ortadaki kareyi değiştirmek neden yetmiyor? |
+| [İspat yöntemleri](https://serkanok1983.github.io/acelya-icin/ispat-yontemleri.html#iki-kose) | Tahtanın iki köşesini kesip renkleri sayıyor, aynı alanı farklı biçimlerde kaplamayı deniyor. | 34 kare için 17 taşın bir tahtada yettiğini, ötekinde hiç yetmeyeceğini nasıl gösterdin? |
+| [Kümeler, bağıntılar ve fonksiyonlar](https://serkanok1983.github.io/acelya-icin/kumeler-bagintilar-ve-fonksiyonlar.html#ters-katalog) | Kitapları raflara yerleştirip okları ters çeviriyor. | Boş bir raf ile iki kitaplı bir raf, ters yönde hangi iki farklı soruna yol açtı? |
+| [Fonksiyon grafikleri](https://serkanok1983.github.io/acelya-icin/fonksiyon-grafigi.html#sari-raptiye) | Parabolü taşıyor, sıkıştırıyor ve tepenin iki yanını yer değiştiriyor. | Sarı raptiye öteki tarafa geçerken eğri ve kökleri nasıl aynı kaldı? |
+| [Pisagor](https://serkanok1983.github.io/acelya-icin/pisagor.html#menteseli-citalar) | İki çıtanın uçlarını ayırıyor ve üç kare alanını karşılaştırarak menteşedeki açının türünü buluyor. | 5 birimlik uzaklığı iki yönde de yarım birim değiştirince alan neden bir yönde daha fazla değişti? |
+| [Birim çember](https://serkanok1983.github.io/acelya-icin/birim-cember.html#kabin-yuksekligi) | Dönme dolapta aynı yüksekliğe karşılık gelen iki konumu seçip koordinatlarını karşılaştırıyor. | Yerden 17 m yüksekte iki konum buldun. 22 m’de neden tek konum kaldı? |
+| [Konik kesitler](https://serkanok1983.github.io/acelya-icin/konik-kesitler.html#ipin-siniri) | İpin boyunu sabit tutup çivileri ayırıyor. Kalemin izini ve ipin iki kolunu birlikte okuyor. | Çiviler arasında 20 cm varken kalemi oynatabiliyorsun. Neden bir elips çizemiyorsun? |
+| [Vektörler](https://serkanok1983.github.io/acelya-icin/vektorler.html#iskeleye-don) | Suya göre hızı sabit tutuyor, dümeni ve akıntıyı değiştirerek rotaları karşılaştırıyor. | Akıntı sağa doğru 3 m/s iken tam iskeleye varış neden beş saniye daha uzun sürdü? |
+
+390 × 844 piksel Chromium görünümünde `b214e5c` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,85 ekrandan 1,66 ekrana, çözümlü örnek başlığının uzaklığı 20,06 ekrandan 3,65 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için 8,91 ekrandan 17,21 ekrana taşındı. Bu sayılar yerleşimi ölçüyor. Öğrencinin sonucu açıklayıp açıklayamadığını anlamak için tablodaki sorulardan yararlanabiliriz.
+
+48 deneyin kayıt kimliklerini koruduk. Önceki sürümün 48 deney sorusuna ve 12 yeni örnek sorusuna deneme yanıtları yazdık. Aynı yerlere yeniden yanıt verdiğimizde defterde 60 kaydın hem eski hem yeni yanıtlarını doğruladık. Metni değişen 37 soruda önceki sorunun da saklandığını kontrol ettik.
 
 ## Her ders için çalışma biçimi
 

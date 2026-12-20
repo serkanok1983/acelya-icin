@@ -1,131 +1,144 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["konik-kesitler"] = {
-  "predict": "Çivilerin her birini merkeze aynı miktarda yaklaştırıyorsun. İpi kısaltmazsan elipsin en sağdaki noktası mı, en üstteki noktası mı yer değiştirir?",
+  "predict": "Seçtiğin çivi düzeninde kalem en sağa geldiğinde uzun ve kısa kolun farkı kaç milimetre olur? İpin tamamı 360 mm olduğuna göre her bir kol ne kadar uzundur?",
   "transfer": {
-    "prompt": "Bir bahçıvan iki kazığa bağladığı ipi gergin tutup kalemi gezdirerek çiçeklik çiziyor. İpin uzunluğunu koruyup kazıkları birbirine yaklaştırırsa biçim nasıl değişir?",
-    "answer": "Kalemin iki kazığa uzaklıkları toplamı sabit kaldığından büyük eksenin uzunluğu korunur. Odaklar yaklaşırken küçük eksen uzar, elips yuvarlaklaşır. Kazıklar çakıştığında çizgi bir çember olur."
+    "prompt": "Bir bahçıvan yatay bir çizgideki iki kazığa bağladığı 30 m’lik iple elips çiziyor. Kazıkların arasını 18 m’den 24 m’ye çıkarırsa çiçekliğin eni ve tam yüksekliği nasıl değişir? Hangi uzunluğu sabit tuttuğunu da açıkla.",
+    "answer": "Büyük eksen her iki çizimde de 30 m. Tepede ipin her kolu 15 m. Kazıklar merkezden önce 9 m, sonra 12 m uzakta. Yarı yükseklik √(15² − 9²) = 12 m’den √(15² − 12²) = 9 m’ye iner. Çiçekliğin tam yüksekliği 24 m’den 18 m’ye düşer."
   },
   "slug": "konik-kesitler",
   "title": "Konik Kesitler: Bir Koni, Bir Düzlem, Üç Eğri",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 30,
-  "tagline": "Gergin bir iple elips çiz. Çivileri yaklaştırınca neyin sabit kaldığını bul. Sonra kesme düzlemini eğerek elipsin hangi anda açıldığını izle.",
-  "hook": "Bir masaya iki çivi çakıp aralarına 36 santimetrelik bir ip bağladın. Kalemi ipe dayayıp boşluğu al. Kalemin bir çiviye yaklaşırken ötekinden tam olarak ne kadar uzaklaşması gerekir? Şimdi çivileri birbirine yaklaştır. Kalemin sağa doğru erişebildiği son nokta da yer değiştirir mi?",
-  "bigIdea": "Çiviler elipsin iki odağıdır. Gergin ipin boyu, kalemin bu odaklara uzaklıklarının toplamıdır. Bu toplam elipsin büyük eksen uzunluğunu verir. Çivileri yaklaştırdığında genişlik aynı kalır, yükseklik artar.",
+  "tagline": "Bir ip ve iki çiviyle elips çiz. Çivileri uzaklaştırıp son biçimi bul. Bir düzlemin koniyi hangi açıda kestiğine göre parabol ve hiperbolün nasıl ortaya çıktığını gör.",
+  "hook": "İpi kısaltmadan daha basık bir elips çizebilir misin? Bir ipin iki ucunu iki çiviye bağladın. Kalemi ipe dayayıp ipi gergin tutarak çevir. Kalem bir çividen uzaklaşırken ötekine yaklaşır. Şimdi çivileri birbirinden uzaklaştır. Çizginin eni mi değişir, yüksekliği mi?",
+  "bigIdea": "Elips üzerindeki her noktanın iki <strong>odağa</strong> uzaklıkları toplamı aynıdır. İp bu toplamı sabit tutar. Aynı eğriyi bir koninin yüzeyini düzlemle keserek de elde edebilirsin.",
   "story": [
-    "Bir küpün hacmini iki katına çıkarmak için kenarını kaç katına çıkarırdın? İki katına çıkarırsan sekiz küp elde edersin. Aradığın oran ∛2, yaklaşık 1,26. Eski bir anlatıda Delos halkının küp biçimli sunağını büyütmek için bu soruyla karşılaştığı söylenir. Sorunun çözümünde konik kesitlere nasıl yer açıldığını ise bir hesapla görebiliriz. <strong>Menaechmus</strong>’a atfedilen çözümlerden birinde bir parabolle bir hiperbol kesişir. Eski kenara a, yeni kenara x diyelim. Eğrilerin denklemlerini bugün x² = ay ve xy = 2a² diye yazarız. Birinci eşitliği x ile çarp. Sağ tarafta beliren xy yerine 2a² koyduğunda x³ = 2a³ elde edersin. Aradığın uzunluk, iki eğrinin kesiştiği noktanın yatay koordinatıdır.",
-    "Bugünkü adları, MÖ 190 dolaylarında ölen Pergeli <strong>Apollonius</strong> kullandı; Perge, bugün Antalya'nın Aksu ilçesindeki antik kenttir. Sekiz kitaplık <em>Konikler</em> bilinenleri toplayıp çok ileri taşıdı ve bugünkü tanımın yolunu açtı: sabit bir çift koniyi hangi açıyla keserse kessin, her düzlem bir konik verir. Üç ayrı koniye artık gerek yoktu; eğriyi yalnızca düzlemin eğimi seçiyordu, Menaechmus'un yolunun veremediği çember de böylece aileye katıldı ve çift koni hiperbolün ikinci kolunu gösterdi. Adları Apollonius, Pisagorcuların alanlar üzerine eski çalışmalarından ödünç aldı. Parabolde ordinatın karesi, kenarları sabit bir uzunluk ile tepeden uzaklık olan dikdörtgene tam eşittir (<em>parabolē</em>, yan yana koyma); elipste ondan eksik kalır (<em>elleipsis</em>, eksiklik), hiperbolde onu aşar (<em>hyperbolē</em>, aşma). Edebiyattaki 'abartma' anlamıyla hiperbol de aynı Yunanca sözcükten gelir. Kitapların ilk dördü Yunanca, sonraki üçü yalnızca 9. yüzyılda Sabit bin Kurra'nın yaptığı Arapça çeviriyle bize ulaştı; sekizincisi kayıptır. Arapça çeviriler yeni işlere de yol açtı: Ömer Hayyam 11. yüzyılda üçüncü dereceden denklemleri konikleri kesiştirerek geometrik yoldan çözdü.",
-    "Odak fikri daha yavaş olgunlaştı. Apollonius elipsin ve hiperbolün odaklarıyla ilgili özellikleri biliyordu, ama parabolün odağı onun bilinen eserlerinde yoktur; odağın önemini vurgulayan ve doğrultmanı parabol dahil ayrıntılandıran kişi, MS 4. yüzyılda İskenderiyeli <strong>Pappus</strong>'tur. Ad ise çok sonra geldi: Johannes Kepler 1604'te bu noktalara <em>focus</em> dedi. Sözcük Latincede 'ocak' demektir; yakıcı aynaların güneş ışığını toplayıp ateş yaktığı nokta için yerinde bir ad. Kepler, bugün 'süreklilik ilkesi' denen ve limit kavramının habercisi sayılan bir düşünceyle eğrileri kesintisiz bir aile olarak da gördü: elipsin bir odağı sonsuza uzaklaştıkça eğri parabole, oradan hiperbole geçer. Beş yıl sonra Mars'ın, Güneş bir odakta duran bir elips çizdiğini yayımladı. Ardından cebir sahneye girdi: Descartes ve Fermat'nın koordinat geometrisinden sonra John Wallis 1655'te konikleri ikinci dereceden denklemlerin eğrileri olarak tanımladı; konu üzerine ilk ders kitabı sayılan eseri yazan ve 'doğrultman' (directrix) terimini icat eden ise Hollandalı devlet adamı Jan de Witt oldu.",
-    "Kepler'in elipslerinin nedenini Newton buldu: 1687'de ters kare çekim altında hareket eden bir cismin yolunun bir konik olduğunu gösterdi. Hikâyenin en güzel düğümü Edmond Halley'dedir. Newton'un yasalarıyla kuyruklu yıldız yörüngeleri hesaplayan Halley, 1710'da Apollonius'un <em>Konikler</em>'inin tamamını Latinceye çevirip yayımladı: ilk dört kitabı Yunancasıyla yan yana, sonraki üçünü Arapçadan; kayıp sekizinci kitabı da Pappus'un özetinden yeniden kurmayı denedi. Koniyle odak arasındaki bağın en kısa kanıtı ise 1822'de geldi: Germinal Pierre Dandelin koninin içine hem koniye hem kesen düzleme değen iki küre yerleştirdi ve kürelerin düzleme değdiği noktaların tam da odaklar olduğunu gösterdi. Kanıt bir defter sayfasına sığar; sayfanın ilk sekmesindeki pembe noktalar o değme noktalarıdır. Bir küp sorusu için kesilen koni, gezegenlerin, kuyruklu yıldızların, çanak antenlerin ve teleskop aynalarının ortak geometrisine dönüşmüştü."
+    "Bir bahçe planında, kenarları eğri bir çiçekliğin iki ucunu işaretlediğini düşün. Başka biri aynı iki uçtan geçen, çok daha basık bir çiçeklik çizebilir. İpin boyunu söylemek de tek başına yeterli olmaz. Aynı şekli bir arkadaşının yeniden kurabilmesi için ona çivileri nereye çakacağını da anlatman gerekir.",
+    "Peki elindeki şey bir çizimse odakları bulabilir misin? Elipsin uzun ekseninin yarısını pergele al. Kısa eksenin bir ucunu merkez seçip uzun eksen üzerinde iki kesişim işaretle. Bu işaretler odaklardır. Çünkü tepede iki kol eşittir ve her birinin boyu, uzun eksenin tam yarısıdır.",
+    "Şimdi bir karton koniyi eğik bir maket bıçağıyla kestiğini hayal et. Kesilen yüzü tam karşıdan görsen yine iki odak bulabilirsin. İki çivinin yerini koninin içine koyduğun iki kürenin kesme düzlemine değdiği noktalar alır. Elindeki ip görünmez ama uzunlukların toplamını koruyan geometrik ilişki sürer."
   ],
   "core": [
     {
-      "heading": "Elips nerede açılır?",
-      "body": "Bir dik üçgeni dik kenarlarından biri çevresinde döndür. Hipotenüsün taradığı yüzeyi tepenin ötesine uzatırsan iki parçalı bir koni elde edersin. Yüzeyde tepeden geçen doğrulara <strong>doğuran</strong> denir. Her biri eksenle α açısı yapar. Şimdi tepeden geçmeyen bir düzlemle kes. Düzlem eksene dikken kesit çemberdir. Düzlemin eksenle yaptığı β açısını küçülttükçe çember uzar. β hâlâ α’dan büyükken kalemle çizebildiğin kapalı elipsi görürsün. β = α anında düzlem bir doğurana paralel olur. Kesit artık kapanmaz ve bir parabol elde edersin. Biraz daha eğersen düzlem koninin iki parçasına da ulaşır. Hiperbolün iki kolu buradan gelir. Düzlem tam tepeden geçerse ayrıca bakmak gerekir. Kesit bir nokta, bir doğru ya da kesişen iki doğru olabilir.",
-      "formula": "β = 90° çember · α < β < 90° elips · β = α parabol · β < α hiperbol",
-      "formulaNote": "α’yı sabit tut. β küçülürken e = cos β / cos α oranı 0’dan 1’e doğru büyür. 1 eşiğinde parabol, 1’in ötesinde hiperbol vardır."
+      "heading": "Elipsin eni neden değişmiyor?",
+      "body": "İp 20 cm, çivilerin arası 12 cm olsun. Merkez, iki çivinin tam ortası. Kalem sağ uçtayken merkeze uzaklığına a diyelim. İpin kollarından biri a + 6, öteki a − 6 cm olur. Toplayınca 6’lar birbirini götürür. Böylece 2a = 20 ve a = 10 cm bulursun.",
+      "more": "Peki yüksekliği hangi üçgen belirler?",
+      "further": [
+        "En üstte iki kol eşit uzunluktadır. Merkezle tepe arasındaki uzaklığa b, merkezin tek bir çiviye uzaklığına c diyelim. Bu iki doğru parçası birbirine dik, eğik ip parçasının uzunluğu a. Pisagor’u uygularsan b² = a² − c² çıkar.",
+        "İp uzunluğu çiviler arasındaki uzaklığı aşmalıdır. Eşitlikte b sıfır olur. Çiviler daha uzaksa karekökün içi negatiftir. Hiçbir kalem konumu bu koşulu sağlayamaz."
+      ],
+      "formula": "a² = b² + c²",
+      "formulaNote": "Yatay duran elipsin eni 2a, yüksekliği 2b, odaklar arasındaki uzaklık 2c olur.",
+      "advancedFormula": false
     },
     {
-      "heading": "Dandelin küreleri: toplam neden sabit?",
-      "body": "Koninin içine, hem koniye hem kesen düzleme değen iki küre sığar: biri düzlemin üstünde, biri altında. Küreler koniye birer çember boyunca, düzleme ise F₁ ve F₂ noktalarında değer. Kesitin bir P noktasını al. Bir noktadan bir küreye çizilen bütün teğet parçaları eşit uzunluktadır: P'den F₁'e giden parça da, P'den geçen doğuran boyunca aynı kürenin değme çemberine uzanan PK₁ parçası da bu küreye teğettir, yani PF₁ = PK₁. Öbür küre aynı yoldan PF₂ = PK₂ verir. Böylece PF₁ + PF₂, doğuranın iki değme çemberi arasındaki K₁K₂ parçasına eşit olur. Çemberler eksene dik, birbirine paralel düzlemlerde durduğu için bu parça her doğuranda aynıdır: toplam sabittir ve elipsin 2a'sıdır. Hiperbolde küreler ayrı yarı konilerdedir ve sabit kalan fark olur: |PF₁ − PF₂| = 2a.",
-      "formula": "PF₁ + PF₂ = PK₁ + PK₂ = K₁K₂ = 2a",
-      "formulaNote": "K₁ ve K₂, P'den geçen doğuranın değme çemberlerini kestiği noktalar. Sayfada α = 30°, β = 60°, d = 0.80 br iken 2a = 1.385641 br."
+      "heading": "Kesme düzlemini ne kadar yatırdın?",
+      "body": "Tepeleri birleşik iki koni hayal et. Düzlemi önce eksene dik tut. Bir çember çıkar. Düzlemi yatırdığında kesit kapalı kaldığı sürece bir elips görürsün. Tepeden geçen ve koninin yüzeyini oluşturan düz çizgilerin her birine <strong>doğuran</strong> denir.",
+      "more": "Kapalı eğriden iki açık kola",
+      "further": [
+        "Doğuranın eksenle açısı α, düzlemin eksenle açısı β olsun. Düzlem tepe noktasından geçmesin. β açısını 90°’den azaltırken β = α olduğunda düzlem koninin bir doğuranına paralel olur. Kesit bir paraboldür ve tek yönde açılır.",
+        "β açısını daha da küçültürsen düzlem iki koniyi de keser. Hiperbolün iki kolu böyle oluşur. Düzlemi tepe noktasından geçirirsen kesit artık iki kesişen doğrudur."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Odak, doğrultman ve tek sayı: e",
-      "body": "Değme çemberinin düzlemi kesen düzlemi bir doğruda keser: <strong>doğrultman</strong>. P bu çember düzleminden h kadar yukarıdaysa, doğuran eksenle α açısı yaptığı için PF = h / cos α olur; kesen düzlem çember düzlemiyle 90° − β açısı yaptığından P'nin doğrultmana uzaklığı PD = h / cos β'dır. Oran h'yi götürür: PF/PD = cos β / cos α, kesitin her noktasında aynı sayı. Bu oran dışmerkezliktir ve dört eğriyi tek tanımda toplar: e < 1 elips, e = 1 parabol, e > 1 hiperbol. Çemberde (β = 90°) iki düzlem paraleldir, doğrultman sonsuza kaçar ve oran 0'a iner. Tepeye uzaklık d formülde yoktur; d'yi değiştirmek kesiti büyütür ama biçimini değiştirmez. Odaktan eksene dik çıkan yarı kiriş ise yalnız d'ye ve α'ya bağlıdır: ℓ = d·tan α. Tepe noktasını orijine koyunca Apollonius'un adlandırdığı ilişki ortaya çıkar.",
-      "formula": "y² = 2ℓx − (1 − e²)·x²",
-      "formulaNote": "e < 1'de y², 2ℓx'ten eksik kalır (elips), e = 1'de ona eşittir (parabol), e > 1'de onu aşar (hiperbol). ℓ yarı latus rectum."
+      "heading": "İpi koninin içinde nasıl bulursun?",
+      "body": "Elips kesitinin iki yanına, hem koninin içine hem kesen düzleme değen birer küre yerleştir. Bunlara <strong>Dandelin küreleri</strong> denir. Kürelerin düzleme değdiği iki nokta, ip deneyindeki çivilerin yerini tutar.",
+      "more": "Uzaklık toplamını teğetlerle kanıtla",
+      "further": [
+        "Kesit üzerinde P noktasını seç. P’den geçen doğuranın iki küreye değdiği yerlere K₁ ve K₂, kürelerin kesen düzleme değdiği noktalara F₁ ve F₂ diyelim.",
+        "Aynı dış noktadan bir küreye uzanan teğet parçalarının uzunlukları eşittir. Bu nedenle PF₁ = PK₁ ve PF₂ = PK₂. P noktası K₁ ile K₂ arasındadır. Topladığında K₁K₂ uzunluğunu bulursun. İki temas çemberinin arasındaki bu mesafe her doğuranda aynıdır."
+      ],
+      "formula": "PF₁ + PF₂ = PK₁ + PK₂ = K₁K₂",
+      "formulaNote": "Kalem P’nin yerini değiştirsen de ipin iki kolu aynı toplamı verir.",
+      "advancedFormula": true
     },
     {
-      "heading": "Kutupsal denklem: yörüngelerin dili",
-      "body": "Odağı orijine, doğrultmanı x = k doğrusuna koy. P, odaktan r uzaklıkta ve θ açısında ise PD = k − r cos θ olur; PF = e·PD koşulu r = e(k − r cos θ) verir ve düzenlenince tek satırlık bir denklem çıkar. Fizikte aynı denklem hareket yasasından doğar: ters kare çekimde u = 1/r değişkeniyle Newton'un ikinci yasası d²u/dθ² + u = GM/h² doğrusal denklemine iner (h = r²·dθ/dt, birim kütle başına açısal momentum). Çözümü u = (GM/h²)(1 + e cos θ), yani tam bu koniktir: ℓ = h²/GM, Güneş odakta, θ = 0 günberidir. Günberi q = ℓ/(1 + e), günöte Q = ℓ/(1 − e) uzaklığındadır: Dünya'da (e = 0.0167) ikisi yalnızca yüzde 3.4 farklıdır, Halley'de (e = 0.967) oran altmışa yakındır. Eğrinin türünü enerji seçer: birim kütle başına ε = v²/2 − GM/r eksiyse elips, sıfırsa parabol, artıysa hiperbol; e'nin değerine açısal momentum da girer, e² = 1 + 2εh²/(GM)². Model iki küresel cisim ve Newton çekimi varsayar: öbür gezegenlerin çekimi yörüngeyi yavaşça döndürür, genel görelilik de Merkür'ün günberisini yüzyılda fazladan 43 yay saniyesi kaydırır.",
-      "formula": "r = ℓ / (1 + e cos θ), ℓ = e·k = h²/GM",
-      "formulaNote": "Elips ve hiperbolde ℓ = a·|1 − e²|. e > 1 iken 1 + e cos θ < 0 olan yönlerde r eksi çıkar: nokta öbür koldadır; 1 + e cos θ = 0 asimptot doğrultusudur."
-    },
-    {
-      "heading": "Yansıma ve eşit yollar",
-      "body": "Elipsin bir P noktasındaki teğetini düşün. Teğetin P dışındaki her noktası elipsin dışındadır, bu yüzden iki odağa uzaklıklarının toplamı 2a'dan büyüktür. Demek ki F₁'den teğete dokunup F₂'ye giden en kısa yol P'den geçer; İskenderiyeli Heron, düz aynadan yansıyan ışığın en kısa yolu izlediğini ve bunun eşit açılar demek olduğunu göstermişti. Sonuç: F₁'den çıkan her ışın aynadan yansıyıp F₂'den geçer ve hepsi aynı 2a yolunu alır. Parabolde ikinci odak sonsuzdadır: eksene paralel gelen ışınlar odakta toplanır ve PF = PD olduğu için eksene dik bir giriş doğrusundan odağa bütün yollar eşittir. Hiperbolde F₁'e doğru giden ışınlar dış bükey koldan yansıyıp F₂'ye yönelir. Elips ayna, Fermat ilkesinin bugünkü biçimini de gösterir: ilke 'en kısa' değil 'durağan' yol der. P'deki teğet doğru en kısa yolu, elipsin kendisi eşit yolları, P'de elipse içten değen daha kavisli bir ayna ise en uzun yolu verir; yansıma yasası üçünde de aynıdır, çünkü yalnızca P'deki teğet önemlidir. Eşit yol, dalga cephesinin odağa tek parça, aynı evrede varması demektir; kaynak odaktan çıkınca eşitlik bozulur.",
-      "formula": "y² = 4px · PF = PD ⇒ yol = sabit",
-      "formulaNote": "Tepe orijinde, p tepe–odak uzaklığı. Sayfada p = 1.20 br iken giriş doğrusundan odağa her ışının yolu 8.200 br."
+      "heading": "Bir odak ve bir doğru yeter mi?",
+      "body": "Eğri üzerindeki bir noktadan odağa ve sabit bir doğruya olan uzaklıkları ölç. Doğruya en kısa yoldan, dik git. Bu doğruya <strong>doğrultman</strong> denir. Odağa uzaklığı doğrultmana uzaklığa böldüğünde her noktada aynı sayıyı bulursan bu sayı dışmerkezliktir.",
+      "more": "Üç eğriyi tek oranla ayır",
+      "further": [
+        "Dışmerkezliğe e diyelim. Pozitif e değeri 1’den küçükse elips, 1’e eşitse parabol, 1’den büyükse hiperbol elde edersin. Elipste e = c/a. Çiviler çakıştığında e = 0 olur. Çemberi bu sınırdan elde edersin. Bu durumda sonlu bir doğrultman yoktur.",
+        "Parabolde odağı (p, 0), doğrultmanı x = −p seç. Noktanın odağa uzaklığının karesi (x − p)² + y², doğrultmana uzaklığının karesi (x + p)² olur. Eşitleyip sadeleştirirsen y² = 4px kalır."
+      ],
+      "formula": "e = PF / PD = cos β / cos α",
+      "formulaNote": "P eğri üzerindeki nokta, F odak, D doğrultmana inilen dikin ayağıdır. Açıları koninin eksenine göre ölç.",
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Kalemle çizdiğin kapalı eğriden başla. <strong>Koniyi kes</strong> bölümünde koninin yarı açısını 30°’de tut. Düzlemi eğip sahneyi sürükle. Kesitin arkada kalan kısmı gerçekten kapanıyor mu? Emin olmak için dışmerkezlik değerini oku. Sonra odaklarla uzaklıkları ölç ve yansıma deneyinde bir odaktan çıkan ışının öbürüne nasıl ulaştığını izle.",
+    "intro": "<a href=\"#ipin-siniri\">İp deneyinde</a> eni değişmeden kalan bir elipsin nasıl basıklaştığını gördün. Aşağıdaki kesitlerde de biçim ile boyutu ayrı ayrı izle.",
     "experiments": [
       {
-        "title": "Düzlemi yatır: dışmerkezlik nasıl büyür?",
-        "predict": "Koninin yarı açısı 30°. Düzlemi 45°’den 25°’ye yatırırsan hangi anda kapalı eğriyi kaybedersin? İki uçta da e = cos β / cos α oranını tahmin et.",
-        "do": "<strong>Sıfırla</strong>'ya bas (α = 30°, d = 0.80 br). Sırayla <strong>Çember · β = 90°</strong>, <strong>Elips · β = 60°</strong>, <strong>Parabol · β = 30°</strong>, <strong>Hiperbol · β = 15°</strong> ve <strong>Hiperbol · β = 0°</strong> düğmelerine bas; aralara β kutusuna 75, 45, 35 ve 25 yazarak ara değerleri ekle. Her seferinde tablonun e, a ve ℓ satırlarını oku.",
-        "observe": "Ölçülen e: β = 90°'de 0.0000, 75°'te 0.2989, 60°'ta 0.5774, 45°'te 0.8165, 35°'te 0.9459, 30°'da 1.0000, 25°'te 1.0465, 15°'te 1.1154, 0°'da 1.1547. e satırının Fark sütunu çoğu kesitte 10⁻¹⁵ düzeyindedir, yani yalnızca yuvarlamadır; çembere yaklaştıkça büyür ve tam β = 90°'de 10⁻⁸ dolayına çıkar. Büyük yarı eksen 0.6928 br'den (60°) 1.3856 br'ye (45°), oradan 4.3855 br'ye (35°) fırlar; ℓ satırı ise her kesitte 0.4619 br'de kalır.",
-        "explain": "β küçüldükçe cos β büyür; β = α'da oran tam 1 olur, β < α'da 1'i aşar. a = d sin α cos α / (sin²β − sin²α)'nın paydası β → α iken sıfıra gider: elips parabole yaklaşırken boyu sonsuza uzar. ℓ = d·tan α'da β yoktur: d aynı kaldıkça bütün kesitlerin odaktaki yarı kirişi aynıdır. Tam çemberde gerçek e sıfırdır; uydurma önce e²'yi bulur ve karekök sıfır yakınında hatayı büyütür: e²'deki 10⁻¹⁶'lık yuvarlama 10⁻⁸'lik bir e olur. β = 45°'te ikinci Dandelin küresinin merkezi çizilen koninin dışına çıkar (z = 3.86 br), 35°'te z = 10.87 br'ye kaçar; durum satırı bunu yazar ve küreyi çizmez."
+        "title": "Bir doğurana paralel kesim",
+        "predict": "Koninin yarı açısı 30° iken eksenle yaptığı açıyı 60°’den 15°’ye indirdiğin düzlem hangi anda kapalı kesit vermeyi bırakır?",
+        "do": "Koniyi kes bölümünde sırasıyla çember, elips, parabol ve 15°’lik hiperbol düğmelerini seç. Düzlemle eksen arasındaki β açısını ve dışmerkezlik satırını izle.",
+        "observe": "β sırasıyla 90°, 60°, 30° ve 15° olur. Dışmerkezlik sıfırdan yaklaşık 0,577’ye, ardından 1’e ve yaklaşık 1,115’e çıkar.",
+        "explain": "Eksenle yapılan açı 30° olduğunda kesit parabole dönüşür. Daha küçük açılarda düzlem artık karşı koniyi de kestiği için ikinci kol belirir.",
+        "id": "deney-duzlemi-yatir-dismerkezlik-nasil-buyur"
       },
       {
-        "title": "Düzlemi tepeye kaydır: biçim mi değişir, boyut mu?",
-        "predict": "Elips · β = 60° kesitinde d'yi 0.80 br'den 0.40 br'ye indirirsen elips daha mı basıklaşır, daha mı yuvarlaklaşır, yoksa yalnızca küçülür mü? Düzlem tepeden geçince ne kalır?",
-        "do": "<strong>Elips · β = 60°</strong>'ye bas; d kutusuna önce 0.4, sonra 1.5 yaz ve a, b, ℓ, e satırlarını karşılaştır. Ardından <strong>Düzlemi tepeden geçir · d = 0</strong>'a bas. Aynısını <strong>Hiperbol · β = 15°</strong> ile yap: önce d = 0.80 br'de asimptot kartını oku, sonra düzlemi tepeden geçir.",
-        "observe": "d = 0.40, 0.80 ve 1.50 br için a = 0.3464, 0.6928 ve 1.2990 br; b = 0.2828, 0.5657 ve 1.0607 br; ℓ = 0.2309, 0.4619 ve 0.8660 br; e üçünde de 0.5774. d = 0'da kart 'nokta (dejenere)' yazar, ölçülen e 'tanımsız: kesit tek nokta' olur. Hiperbolün asimptotları arasındaki açı 52.58°'dir; düzlem tepeden geçince kesit 'kesişen iki doğru (dejenere)' olur ve doğrular arası açı yine 52.58°'dir.",
-        "explain": "Tepeyi merkez alan bir büyütme koniyi kendine, düzlemi kendine paralel başka bir düzleme götürür. Bu yüzden d'yi değiştirmek kesiti yalnızca ölçekler: uzunluklar d ile orantılıdır, oranlar ve e değişmez. d → 0'da elips biçimini koruyarak noktaya büzülür; hiperbol ise asimptotlarına paralel iki doğruya, yani düzlemde yatan iki doğurana çöker."
+        "title": "Küçülmek mi, yuvarlaklaşmak mı?",
+        "predict": "Düzlemi eğmeden koninin tepesine doğru kaydırırsan elipsin boyutları ve dışmerkezliği nasıl değişir?",
+        "do": "60°’lik elipsi seç. Tepenin düzleme uzaklığını önce 0,8 sonra 0,4 birim yap. Son olarak düzlemi tepeden geçir.",
+        "observe": "Büyük yarı eksen yaklaşık 0,693’ten 0,346 birime indi. Dışmerkezlik her ikisinde de yaklaşık 0,577. Düzlem tepeden geçtiğinde kesit tek noktaya düştü.",
+        "explain": "Aynı açılarla elde edilen iki kesit birbirine benzerdir. Bütün uzunluklar aynı oranda küçülür. Tek noktaya indiğinde uzunlukları bölerek dışmerkezlik hesaplayamazsın.",
+        "id": "deney-duzlemi-tepeye-kaydir-bicim-mi-degisir-boyut-mu"
       },
       {
-        "title": "Tek kural, üç tanım",
-        "predict": "Varsayılan elipste e = 0.6 ve k = 1.5 br. r = ℓ/(1 + e cos θ) ile θ = 60° için r'yi hesapla. P'yi θ = −153°'ye taşırsan PF/PD ve PF₁ + PF₂ değişir mi?",
-        "do": "<strong>Odak ve doğrultman</strong> sekmesinde <strong>Sıfırla</strong>'ya bas ve tablonun ilk üç satırını oku; sonra P'yi sahnede sürükle ya da θ kaydırıcısını −153°'ye getir. Ardından <strong>e = 1.5</strong> düğmesine bas. Son olarak <strong>Dünya · e = 0.0167</strong> ve <strong>Halley · e = 0.967</strong> düğmeleriyle iki biçimi sahnede karşılaştır ve alttaki yörünge tablosunu oku.",
-        "observe": "θ = 60°'de 'P'nin uzaklıkları' kartı PF = 0.692308 br · PD = 1.153846 br, tablo PF/PD = 0.600000 yazar; elle ℓ = 0.9 br, r = 0.9/(1 + 0.6 × 0.5) = 0.692 br. θ = −153°'de PF = 1.933837 br, PD = 3.223061 br olur ama oran yine 0.600000, PF₁ + PF₂ yine 2.812500 br = 2a. e = 1.5'te hiperbol: ℓ = 2.2500 br, a = 1.8000 br, |PF₁ − PF₂| = 3.600000 br, asimptotlar ±131.81°. Dünya düğmesinde a = 1.5004 br, b = 1.5002 br, c = 0.0251 br; Halley'de a = 18.5643 br ve elipsin çoğu sahneden taşar. Yörünge tablosu: Dünya q = 0.9833 AU, Q = 1.0167 AU; Halley q = 0.5860 AU, Q = 35.08 AU.",
-        "explain": "Kutupsal denklem PF = e·PD'nin kendisidir: r = e(k − r cos θ) düzenlenince r = ek/(1 + e cos θ) çıkar. Elipsin iki doğrultmanı arasındaki uzaklık 2a/e olduğu için PF₁ + PF₂ = e·PD₁ + e·PD₂ = e·(2a/e) = 2a. Asimptot, 1 + e cos θ = 0'dan gelir: cos θ = −1/1.5. Dünya'da odağın merkezden kayması c, basıklık a − b'den yaklaşık 120 kat büyüktür; çizim bu yüzden çembere benzer. Yörünge tablosunun son sütunu (Q − q)/(Q + q) oranıyla katalogdaki e'yi (0.01671 ve 0.96714) çizilen eğriden geri bulur."
+        "title": "Oranı sabit tutan uzaklıklar",
+        "predict": "Eğri üzerindeki nokta odaktan uzaklaşırken doğrultmana yaklaşır mı? Uzaklıkların oranı değişebilir mi?",
+        "do": "Odak ve doğrultman bölümünü sıfırla. Açıyı 60°’den −153°’ye taşı. İki uzaklığı ve oranlarını karşılaştır. Sonra e = 1 ve e = 1,5 örneklerini dene.",
+        "observe": "Elipste odağa uzaklık yaklaşık 0,692’den 1,934’e, doğrultmana uzaklık 1,154’ten 3,223’e çıktı. Oran 0,6 kaldı. Parabolde iki uzunluk eşit, hiperbol örneğinde ilki ikincinin 1,5 katı.",
+        "explain": "Uzaklıkların oranını noktanın konumu belirlemez. Aynı konik üzerinde ikisi de değişirken oran korunur. Hiperbolde bir başka değişmez de iki odağa olan uzaklıkların mutlak farkıdır.",
+        "id": "deney-tek-kural-uc-tanim"
       },
       {
-        "title": "Odak özelliği yalnız odağa aittir",
-        "predict": "Elips aynada F₁'den çıkan 13 ışın F₂'de buluşur ve hepsi 2a = 6 br yol alır. Kaynağı F₁'den merkeze doğru 0.5 br kaydırırsan en kısa yol hangi ışının olur ve kaç br'dir? Yansıyanlar F₂'yi ne kadar ıskalar?",
-        "do": "<strong>Yansıma özellikleri</strong> sekmesinde <strong>Sıfırla</strong>'ya bas (elips, a = 3 br, e = 0.60, 13 ışın) ve kaçırma ile yol satırlarını oku. Sonra <strong>Kaynağı F₁'den merkeze doğru kaydır δ</strong> kaydırıcısını 0.50 br'ye getir. Ardından <strong>Ayna</strong> menüsünden <strong>Parabol: çanak anten ve far</strong>'ı seç ve <strong>Demetin eksenle açısı τ</strong>'yu 5°'ye çıkar; son olarak <strong>Hiperbol: Cassegrain teleskobu</strong>'nu seç.",
-        "observe": "Kaynak odaktayken en büyük kaçırma 10⁻¹⁵ br düzeyinde, her ışının yolu 6.000000 br'dir. δ = 0.50 br'de durum satırının çerçevesi kırmızıya döner ve en büyük kaçırmayı 1.082 br yazar; yol satırı en çok sapan ışın için 5.500000 br gösterir. Grafikteki yol eğrisi kenardaki ışınlarda +0.46 br'den ortadaki ışında −0.50 br'ye iner: eksen boyunca sağa giden ışın 4.3 br gidip 1.2 br geri döner. Parabolde τ = 0°'de her yol 8.200000 br'dir, τ = 5°'de en büyük kaçırma 0.284 br olur. Hiperbolde F₁'e yönelen ışınlar F₂'den geçer; yol hep 7.750000 br = R₀ + 2a (R₀ = 5 br, a = 1.375 br).",
-        "explain": "Odak özelliği PF₁ + PF₂ = 2a'nın sonucudur: F₁'den çıkıp aynaya dokunan her yol F₂'ye aynı uzunlukta varır ve her P'de yansıma yasası tam bu yolu seçer. Kaynak odaktan çıkınca eşitlik bozulur: yollar farklılaşır, ışınlar tek noktada buluşmaz ve bir yakıcı eğri (kostik) boyunca yoğunlaşır. Parabolün eğik demette bulanıklaşması, teleskoplardaki eksen dışı görüntü kusurunun (koma) basit bir örneğidir. θ<sub>y</sub> ile θ<sub>g</sub> arasındaki 10⁻⁹–10⁻⁸°'lik fark, açıların yansıtmada kullanılan normalden bağımsız olarak, çizilen eğriden sonlu farkla ölçülmesinden gelir."
+        "title": "Işık kaynağını yerinden oynat",
+        "predict": "Bir elipsin odağından çıkan ışınlar aynı yolu mu alır? Kaynağı merkeze yaklaştırırsan ikinci odakta yine buluşurlar mı?",
+        "do": "Yansıma özelliklerinde elipsi sıfırla. Işın yollarını karşılaştır. Kaynağın odaktan uzaklığını 0,5 birime getir. Hedefi en fazla kaçıran ışını incele.",
+        "observe": "Kaynak ilk odaktayken ışık ikinci odağa toplam 6 birim yol alarak ulaştı. Kaynak kayınca yansıyan ışınlar ikinci odakta buluşmadı.",
+        "explain": "Elipsin teğeti odaklara giden doğrularla eşit açılar yapar. Bu yüzden ilk odaktan çıkan ışın yansıyınca ikinci odağa gider. İp kuralı da toplam yolu verir. Kaynağı kaydırınca bu iki gerekçe ortadan kalkar.",
+        "id": "deney-odak-ozelligi-yalniz-odaga-aittir"
       }
     ]
   },
   "wow": [
     {
-      "title": "Çiviler birleşince",
-      "body": "İki çiviyi tek bir çivi gibi düşün. Kalemden çıkıp aynı noktaya giden iki ip kolu artık hep eşit. 360 mm ipte her biri 180 mm. Kalemin ucu merkezden sabit uzaklıkta dolandığı için elinle bir çember çizmiş olursun."
+      "title": "Düz bir ip nasıl iki ölçü birden verir?",
+      "body": "Kalemi elipsin sağ ucuna getir. Kolların toplamı elipsin enini, farkı çivilerin arasını verir. Kollar 16 ve 4 cm ise en 20 cm, çiviler arası 12 cm olur. Kalem sağ uçtan ayrılınca toplam korunur ama fark küçülür."
     },
     {
-      "title": "Hiperbolle yön bulmak",
-      "body": "İkinci Dünya Savaşı sırasında ABD'de geliştirilen LORAN seyir sisteminde birbirine eşlenmiş iki kıyı istasyonu radyo darbeleri yayar; gemi darbelerin varış zamanları arasındaki farkı ölçer. Zaman farkı sabitse iki istasyona uzaklıkların farkı da sabittir: gemi, odakları istasyonlar olan bir hiperbolün üzerindedir. İkinci bir istasyon çifti ikinci bir hiperbol verir; iki hiperbol çoğu zaman iki noktada kesişir ve hangisinin doğru olduğunu kaba bir konum tahmini seçer. Radyo dalgası bir mikrosaniyede yaklaşık 300 metre yol aldığı için bir mikrosaniyelik zamanlama hatası 300 metrelik bir yol farkı hatası demektir."
+      "title": "Çanak antenin alıcısı nereye gelir?",
+      "body": "Bir parabolün tepe noktasıyla odağı arasındaki uzaklığa p de. Çanağın ağzı 60 cm, derinliği 6 cm ise y = 30 ve x = 6 alırsın. y² = 4px denkleminden p = 900 / 24 = 37,5 cm çıkar. Eksene paralel gelen ışınlar burada toplanır."
     },
     {
-      "title": "Parabol sanılan elips: Halley'in tahmini",
-      "body": "Newton kuyruklu yıldız yollarını parabol olarak hesaplamıştı; günberi yakınında çok basık bir elips, parabolden neredeyse ayırt edilemez. Edmond Halley 1705'te 24 kuyruklu yıldızın yörüngesini Newton'un yasalarıyla hesapladı ve 1531, 1607 ile 1682'dekilerin neredeyse aynı yolu izlediğini fark etti: aynı cisim kapalı bir elips üzerinde yaklaşık 76 yılda bir dönüyordu. Dönüşü 1758'e öngördü, ama 1742'de öldü. Kuyruklu yıldız 25 Aralık 1758 gecesi görüldü ve günberiden 13 Mart 1759'da geçti; Jüpiter ile Satürn'ün çekimi onu 618 gün geciktirmişti ve Clairaut, Lalande ve Lepaute bunu önceden, bir aylık hatayla hesaplamıştı. Gezegen olmayan bir cismin Güneş'i dolandığı ilk kez böyle kanıtlandı."
+      "title": "Hiperbolün kolları neden birbirine değmez?",
+      "body": "İki sabit noktaya uzaklıkların farkı, bir kolda pozitif, diğerinde aynı büyüklükte negatiftir. Bir koldan diğerine kesintisiz geçseydin bir yerde fark sıfır olurdu. Oysa hiperbolde mutlak fark hep aynı pozitif sayıdır."
     }
   ],
   "worked": {
-    "title": "Halley’in Güneş’e en yakın ve en uzak konumları",
-    "prompt": "Halley Kuyruklu Yıldızı’nın yörüngesinde büyük yarı ekseni 17,834 astronomi birimi (AU), dışmerkezliği 0,96714 al. Günberi ve günöte uzaklıklarını, yarı odak kirişini (ℓ) ve küçük yarı ekseni bul. Günberiden sonra Güneş’e uzaklığın 1 AU’ya çıktığı açıyı r = ℓ/(1 + e cos θ) denklemiyle hesapla.",
+    "title": "Bir rafın üstüne sığan kemer",
+    "prompt": "20 cm’lik ipin uçlarını aralarında 12 cm olan iki çiviye bağladın. Çiviler yatay bir çizgi üzerinde. Bu elipsin üst yarısını bir kemer gibi çizeceksin. Çivilerin 7 cm yukarısındaki rafa çarpar mısın?",
     "steps": [
-      "Uç uzaklıklar: q = a(1 − e) = 17.834 AU × 0.03286 ≈ 0.586 AU; Q = a(1 + e) = 17.834 AU × 1.96714 ≈ 35.08 AU. Günberi Venüs'ün yörüngesinin (0.72 AU) içinde, günöte Neptün'ünkünün (30.1 AU) ötesindedir.",
-      "Yarı latus rectum: ℓ = a(1 − e²) = 17.834 AU × (1 − 0.93536) = 17.834 AU × 0.06464 ≈ 1.153 AU. Denetim: ℓ = q(1 + e) = 0.586 AU × 1.967 ≈ 1.153 AU.",
-      "Küçük yarı eksen: b = a√(1 − e²) = 17.834 AU × √0.06464 = 17.834 AU × 0.2542 ≈ 4.53 AU. Elips, eninden yaklaşık 3.9 kat uzundur.",
-      "r = 1 AU koy: 1 + e cos θ = ℓ/r = 1.1528, buradan cos θ = 0.1528/0.96714 ≈ 0.158 ve θ ≈ 80.9°. Kuyruklu yıldız, günberinin iki yanında 80.9°'lik açılar boyunca Güneş'e 1 AU'dan yakındır. Bu, 360°'nin yarısına yakın bir açıdır, ama karşılık gelen yay yalnızca 2.2 AU uzunluğundadır: yaklaşık 77 AU'luk yörünge çevresinin yüzde üçü. Eşit alanlar yasası (Kepler denklemiyle) bu yayın yalnızca yaklaşık 78 günde geçildiğini verir: 75 yıllık turun binde üçü.",
-      "Sayfada dene: <strong>Odak ve doğrultman</strong> sekmesinin yörünge tablosu, çizilen eğrinin 3600 noktasından Halley için q = 0.5860 AU, Q = 35.08 AU ve (Q − q)/(Q + q) = 0.96714 bulur. Sağdaki büyütülmüş panelde Halley'in günberi yayı Dünya'nın yörüngesinin içine girer; sayfa iki yörüngeyi aynı düzlemde çizer, gerçekte Halley'in yörünge düzlemi ekliptiğe yaklaşık 162° eğiktir, yani kuyruklu yıldız gezegenlere ters yönde dolanır."
+      "En yüksek nokta iki çiviye eşit uzaklıkta. İpin her bir kolu 20 / 2 = 10 cm.",
+      "Merkezden bir çiviye kadar 12 / 2 = 6 cm git. Tepeden merkeze inen dikmeyle birlikte bir dik üçgen oluşur.",
+      "Yüksekliğin karesi 10² − 6² = 64 cm². Karekök aldığında 8 cm bulursun."
     ],
-    "result": "Modelde Halley’in Güneş’e uzaklığı yaklaşık 0,586 ile 35,08 astronomik birim arasında değişir. Yarı odak kirişi 1,153, küçük yarı eksen 4,53 astronomik birimdir. Günberi doğrultusundan yaklaşık +80,9° ve −80,9° sapınca uzaklık 1 astronomik birim olur. Aynı Güneş uzaklığına ulaşmak, Dünya’yla aynı anda aynı noktada bulunmayı gerektirmez."
+    "result": "Kemer rafı 1 cm aşar. İpi değiştirmeden yüksekliği azaltmak için çivileri birbirinden uzaklaştırabilirsin. Aşağıda kemeri sığdıran ilk aralığı bul."
   },
   "misconceptions": [
     {
-      "myth": "Atılan bir topun yolu tam bir paraboldür.",
-      "truth": "Parabol, yerçekiminin her yerde aynı büyüklükte ve yönde olduğu, havasız bir modelin cevabıdır. Gerçekte yerçekimi Dünya'nın merkezine yönelir; dönmeyen bir Dünya'da havasız atış, bir odağı Dünya'nın merkezinde olan, dışmerkezliği 1'e çok yakın bir elipsin küçük bir yayıdır. 25 m/s'lik vuruşta bu elips parabolden milimetrenin altında ayrılır; Dünya'nın dönüşü (Coriolis etkisi) düşme yerini bundan çok daha fazla, santimetre düzeyinde kaydırır. Asıl bozucu havadır: Eğik Atış sayfasında 45° ile 25 m/s'lik vuruşta futbol topu havasız 63.7 m, havalı 42.8 m gider ve yolu hiçbir koniğe benzemez."
+      "myth": "İp uzamadığı sürece elipsin yüksekliği değişemez.",
+      "truth": "İpin uzunluğu büyük ekseni belirler. İki çivi birbirinden uzaklaştıkça tepedeki eşit kollar daha yatık durur. Yükseklik azalır."
     },
     {
-      "myth": "Elipste odak merkeze yakın bir yerdedir; Dünya'nın yörüngesi de belirgin biçimde basıktır.",
-      "truth": "Odaklar büyük eksen üzerinde, merkezden c = ae uzaklıktadır ve küçük e'de iki etki çok farklı büyür: odağın kayması e ile, basıklık (a − b)/a ise yaklaşık e²/2 ile orantılıdır. Dünya'da (e = 0.0167) Güneş merkezden 0.0167 AU, yaklaşık 2.5 milyon km kayıktır; yörünge ise yalnızca 0.00014 AU basıktır, yani kayma basıklıktan yaklaşık 120 kat büyüktür. Sayfanın yörünge panelinde Dünya'nın yörüngesi Güneş merkezli kesikli çemberden zor ayırt edilir; Dünya düğmesinde de kartlar a = 1.5004 br, b = 1.5002 br ama c = 0.0251 br yazar."
+      "myth": "Bir elipsin iki ucundan biri diğerinden daha geniştir.",
+      "truth": "Bir noktayı elipsin merkezine göre yansıtırsan iki odağa olan uzaklıkları yer değiştirir. Aynı toplam elde edildiği için yeni nokta da elips üzerindedir."
     },
     {
-      "myth": "Hiperbol, sırt sırta konmuş iki paraboldür.",
-      "truth": "Tepe yakınında gerçekten benzerler: tepe orijindeyken y² = 2ℓx − (1 − e²)x²'de x küçükken son terim önemsizdir ve kol, aynı ℓ'li parabole yapışır. Uzakta x² terimi baskın çıkar: hiperbolün kolları iki doğruya, asimptotlarına yaklaşır; parabolün asimptotu yoktur, kolları gitgide eksene paralel döner ama hiçbir doğruya yaklaşmaz. Bütün paraboller birbirine benzer (y = cx², y = x²'nin 1/c kat büyütülmüşüdür), hiperbollerin biçimi ise e ile değişir. Sayfada e = 1 iken k'yi değiştir: eğri yalnızca büyür; e = 1.5 ve e = 2 ise farklı asimptot doğrultuları verir: ±131.81° ve ±120.00°."
-    },
-    {
-      "myth": "Koni aşağı doğru genişlediği için eğik kesit yumurta biçimlidir: tepeden uzak ucu daha geniştir.",
-      "truth": "Kesit tam bir elipstir ve iki eksenine göre de simetriktir. Dandelin kanıtı bunu gösterir: PF₁ + PF₂ her noktada aynı olduğu için eğri, F₁F₂'nin orta dikmesine göre kendi aynasıdır. Asimetri başka yerde saklıdır: koninin ekseni kesiti merkezinden geçmez, tepeye yakın uca doğru kaymış bir noktadan deler. Sayfanın gerçek biçim grafiği bu noktayı çarpıyla (eksen) gösterir: varsayılan kesitte (α = 30°, β = 60°, d = 0.80 br) M merkezinden 0.23 br uzaktadır, M'nin iki yanında ise iki odak ve iki yarı eşit durur."
+      "myth": "Hiperbolün her bir kolu bir paraboldür.",
+      "truth": "Bir kolu yakından izlersen parabolü andırabilir. Hiperbolün kolları uzaklaştıkça birer doğruya yaklaşır. Parabolün böyle bir doğrusu yoktur."
     }
   ],
   "glossary": [
@@ -163,55 +176,47 @@ window.ACELYA_DIGEST["konik-kesitler"] = {
     }
   ],
   "bridge": {
-    "heading": "Üniversiteye köprü",
     "body": [
-      "Üniversitede konikler önce <strong>Analitik Geometri</strong> ve Kalkülüs'ün kutupsal koordinatlar bölümünde karşına çıkar: her konik ikinci dereceden bir denklemdir, Ax² + Bxy + Cy² + Dx + Ey + F = 0. Türünü ayırıcı söyler: B² − 4AC < 0 elips (ya da çember), = 0 parabol, > 0 hiperbol. Bxy terimi eğrinin eksenlere göre döndüğünü anlatır; eksenleri uygun açıyla döndürmek onu yok eder. <strong>Lineer Cebir</strong>'de aynı soru bir <em>kuadratik form</em> olur: ikinci dereceden kısım, S = [A B/2; B/2 C] simetrik matrisiyle xᵀSx biçiminde yazılır. S'nin özvektörleri koniğin ana eksenleri, özdeğerlerinin işaretleri türüdür: aynı işaret elips, zıt işaret hiperbol, biri sıfırsa parabol. Sayfanın ölçümü de bir özdeğer problemidir: kesitten alınan en çok 720 noktaya en iyi oturan altı katsayıyı, 6×6 bir matrisin en küçük özdeğerine ait özvektör olarak bulur.",
-      "<strong>Klasik Mekanik</strong>'te konikler Kepler probleminin çözümüdür: ters kare kuvvet altında yörünge r = ℓ/(1 + e cos θ) olur, ℓ açısal momentumdan, e enerji ile açısal momentumdan hesaplanır; korunan Laplace–Runge–Lenz vektörü günberiye işaret eder ve büyüklüğü e ile orantılıdır. <strong>Optik</strong>'te konik aynalar, Fermat ilkesi ve görüntü kusurları (küresel sapınç, eksen dışı koma) işlenir; Cassegrain düzenindeki teleskoplar parabolik bir ana ayna ile hiperbolik bir ikincil aynayı birlikte kullanır, Hubble Uzay Teleskobu'nun Ritchey–Chrétien düzeninde ise iki ayna da hiperboliktir. Daha ileride <em>projektif geometri</em> dejenere olmayan bütün konikleri tek bir eğrinin farklı görünüşleri sayar: koninin her kesiti, taban çemberinin tepeden yapılan bir izdüşümüdür. Tür, eğrinin sonsuzdaki doğruyla ilişkisine indirgenir: elips onu hiç kesmez, parabol ona değer, hiperbol onu asimptot doğrultularında iki noktada keser. Üç boyutta elipsoit, paraboloit ve hiperboloit gibi <em>kuadrik yüzeyler</em> çıkar; bilgisayar grafiğinde ikinci dereceden Bézier eğrileri parabol yaylarıdır, rasyonel biçimleri çember yayı dahil her konik yayını tam olarak çizer."
+      "Odağı başlangıç alıp doğrultman yönünden θ açısını ölç. Doğrultmanın odağa uzaklığı k, noktanın odağa uzaklığı r olsun. Odağın bulunduğu tarafta doğrultmana uzaklık k − r cos θ olur. r = e(k − r cos θ) denklemini çözersen r = ℓ/(1 + e cos θ) sonucuna ulaşırsın. Burada ℓ = ek.",
+      "İki cisimli bir yörünge modelinde Halley Kuyruklu Yıldızı için a = 17,834 astronomik birim ve e = 0,96714 al. Büyük eksenin iki ucunda Güneş’e uzaklıklar a(1 − e) ≈ 0,586 ve a(1 + e) ≈ 35,08 astronomik birimdir. Küçük yarı eksen b = a√(1 − e²) ≈ 4,53 astronomik birim. Bu iki uzaklıktan dışmerkezliği geri bulmak için farkı toplama böl.",
+      "Burada ℓ = a(1 − e²) ≈ 1,153 astronomik birimdir. Kutupsal denklemde r = 1 alırsan cos θ ≈ 0,158 ve θ ≈ 80,9° elde edersin. Dünya ile Güneş’e aynı uzaklıkta olmak, uzayda aynı noktada olmak anlamına gelmez."
     ],
     "topics": [
-      "Eksen döndürme ve ayırıcı",
-      "Kuadratik formlar ve özdeğerler",
       "Kutupsal koordinatlar",
-      "Kepler problemi ve Binet denklemi",
-      "Fermat ilkesi ve konik aynalar",
-      "Projektif geometri",
-      "Kuadrik yüzeyler",
-      "Bézier eğrileri ve konik spline'lar"
+      "Yörünge mekaniği",
+      "Konik aynalar"
     ]
   },
   "quiz": [
     {
-      "question": "Menaechmus koniyi bir doğurana dik bir düzlemle keserdi. Tepe açısı dik olan bir koniden (yarı açı α = 45°) bu yolla hangi eğri çıkar?",
+      "question": "İpin boyu 26 cm, çivilerin arası 10 cm. Kalem merkezden en çok kaç santimetre yukarı çıkabilir?",
       "options": [
-        "Çember",
+        "12 cm",
+        "13 cm",
+        "16 cm"
+      ],
+      "answer": 0,
+      "explanation": "En üstte kol 13 cm, merkezin bir çiviye uzaklığı 5 cm. Yükseklik √(13² − 5²) = 12 cm."
+    },
+    {
+      "question": "Tepeden geçmeyen bir düzlemin eksenle açısı 35°. Koninin yarı açısı da 35°. Kesit hangisidir?",
+      "options": [
         "Elips",
+        "Hiperbol",
+        "Parabol"
+      ],
+      "answer": 2,
+      "explanation": "Açılar eşit olduğundan düzlem bir doğurana paraleldir. Kesit tek yönde açılan paraboldür."
+    },
+    {
+      "question": "Bir eğrinin her noktasının odağa uzaklığı, doğrultmana uzaklığının iki katı. Hangi eğriyi inceliyorsun?",
+      "options": [
         "Parabol",
-        "Hiperbol"
-      ],
-      "answer": 2,
-      "explanation": "Doğurana dik düzlem eksenle β = 90° − α açısı yapar. α = 45° için β = 45° = α: düzlem karşı yandaki doğurana paraleldir ve e = cos 45° / cos 45° = 1, yani parabol. Genel olarak e = sin α / cos α = tan α: dar açılı koni (α < 45°) elips, geniş açılı koni hiperbol verir. Sayfada α = 60°, β = 30° yaparsan e = 1.7321 çıkar."
-    },
-    {
-      "question": "Bir elips kesitinde α ile β'yı sabit tutup düzlemi koninin tepesine yaklaştırıyorsun (d küçülüyor). Dışmerkezliğe ne olur?",
-      "options": [
-        "Büyür; elips d → 0'da parabole dönüşür",
-        "Küçülür; elips çembere yaklaşır",
-        "Değişmez; elips biçimini koruyarak küçülür, d = 0'da noktaya büzülür",
-        "Önce büyür, sonra küçülür"
-      ],
-      "answer": 2,
-      "explanation": "e = cos β / cos α'da d yoktur. Tepe merkezli bir büyütme koniyi kendine, düzlemi de paralel bir düzleme götürdüğü için d'yi değiştirmek kesiti yalnızca ölçekler: a, b ve ℓ = d·tan α, d ile orantılıdır. Sayfada d = 0.40, 0.80 ve 1.50 br'de e hep 0.5774'tür; d = 0'da kesit tek nokta olur ve sayfa e'yi 'tanımsız' yazar."
-    },
-    {
-      "question": "Çapı 60 cm, derinliği 6 cm olan parabolik bir çanak antenin alıcısı, çanağın tepe noktasından ne kadar uzağa konmalıdır?",
-      "options": [
-        "6 cm",
-        "37.5 cm",
-        "75 cm",
-        "150 cm"
+        "Hiperbol",
+        "Çember"
       ],
       "answer": 1,
-      "explanation": "Tepe orijinde, eksen x yönündeyken parabol y² = 4px'tir. Kenar noktası (6 cm, 30 cm): 900 = 4p × 6, p = 37.5 cm. 75 cm yarı latus rectum ℓ = 2p'dir; 150 cm, 4'ü unutmaktan ya da yarıçap yerine çapı kullanmaktan çıkar; 6 cm odağı çanağın ağzında sanmaktır. Denetim: ağız düzleminden odağa yol, tepeye çarpan ışın için 6 + 37.5 = 43.5 cm, kenara çarpan için √(31.5² + 30²) = 43.5 cm."
+      "explanation": "Uzaklıkların oranı e = 2 olur. Bu sayı 1’den büyük olduğu için eğri hiperboldür."
     }
   ],
   "next": [
@@ -262,13 +267,20 @@ window.ACELYA_DIGEST["konik-kesitler"] = {
   "moments": {
     "125 mm": {
       "at": 600,
-      "question": "Kalem sol uçta. Kısa kol kaç milimetre?",
-      "description": "Sol kol 55 mm, sağ kol 305 mm. İkisi arasındaki 250 mm fark tam iki çivi arasındaki uzaklık."
+      "question": "Kalem soldaki çiviyi ne kadar geçti? Sağ kola ulaşmak için bu uzunluğa ne eklemelisin?",
+      "description": "Sol kol 55 mm. Sağ çivi 250 mm daha uzakta. İpin sağ kolu 305 mm olduğundan iki kolun toplamı 360 mm."
     },
     "52 mm": {
-      "at": 600,
-      "question": "Kalem soldaki çivinin ötesine geçti. İpin iki kolu arasındaki fark ne kadar?",
-      "description": "Sol kol 128 mm, sağ kol 232 mm. Fark 104 mm. Cetvelde iki rengin kapladığı toplam uzunluk hâlâ 360 mm."
+      "at": 400,
+      "question": "Kalem şimdi çivilerin altında. İki kolun da uzunluğunu çivilerin aralığını bilmeden bulabilir misin?",
+      "description": "Kalem iki çiviye eşit uzaklıkta. 360 mm’lik ip, her biri 180 mm uzunluğunda iki kola ayrılıyor."
     }
+  },
+  "reading": {
+    "question": "İpi kısaltmadan daha basık bir elips çizebilir misin?",
+    "intro": "Bir ipin iki ucunu iki çiviye bağladın. Kalemi ipe dayayıp ipi gergin tutarak çevir. Kalem bir çividen uzaklaşırken ötekine yaklaşır. Şimdi çivileri birbirinden uzaklaştır. Çizginin eni mi değişir, yüksekliği mi?",
+    "lens": "Önce ipi iki eş parçaya bölen konuma bak. Sonra kalem en sağa gittiğinde sarı ve turkuaz parçaların farkını çiviler arasındaki uzaklıkla karşılaştır.",
+    "practice": "İpin çizebildiği son şekli bul",
+    "takeaway": "Çiviler uzaklaştıkça ip aynı uzunlukta kalır, elips basıklaşır. İpin boyu çiviler arasındaki uzaklığa eşit olduğunda geriye bir doğru parçası kalır. Bir şekli tanımlayan kuralın hangi koşullarda çalıştığını da belirt."
   }
 };

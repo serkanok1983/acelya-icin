@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
   "slug": "fonksiyon-grafigi",
-  "predict": "Parabol sola iki birim kayınca (1, 1) noktasının yeni yatay koordinatı ne olur? Bu koordinata hangi işlemi uygulayınca eski girdi 1’e dönersin?",
+  "predict": "Seçtiğin yönde iki birim kayınca sarı nokta hangi yatay konuma gelir? O sayıdan başlayarak eski girdiyi nasıl bulursun?",
   "transfer": {
-    "prompt": "Bir grafik üzerinde (6, 4) noktası işaretli. Yeni grafiğin kuralı g(x) = f(2x) − 1 olursa o işaret nereye taşınır?",
-    "answer": "Eski grafikteki 6 girdisini yeniden elde etmek için yeni girdinin 3 olması gerekir. Çıktıdan da 1 çıkarılır. Böylece işaret (3, 3) noktasına taşınır."
+    "prompt": "Bir parkın yol profilinde 6. metrede 4 metre yüksekliğinde bir zirve var. Yeni çizimde her yatay uzaklığı yarıya indirip her yüksekliğe 1 metre ekliyorsun. Zirvenin yeni konumu ve yeni fonksiyonun kuralı ne olur?",
+    "answer": "Eski 6 girdisi yeni çizimde 3’e, yükseklik ise 4’ten 5’e gider. Eski kural f ise yeni kural g(x) = f(2x) + 1 olur. Geriye doğru denetlersen g(3) = f(6) + 1 = 5 bulursun."
   },
   "title": "Fonksiyon Grafikleri: Bir Kuralın Portresi",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 35,
   "tagline": "Bir parabolü iki birim sağa taşı. Çizimde sağa giderken formülde neden çıkarma yaptığını tek bir noktanın izini sürerek keşfet.",
-  "hook": "Bir saydam kâğıda parabol çizip (1, 1) noktasını sarıya boyadın. Kâğıdı iki birim sağa kaydır. Sarı noktayı yeniden bulmak için gözünü sağa götürdün. Peki yeni grafiğin kuralını yazarken neden x’ten 2 çıkarıyorsun? Bir yanıtı cetvelle, ötekini eski girdinin izini sürerek bulabilirsin.",
-  "bigIdea": "Grafiği taşırken bir noktanın yeni yerini ararsın. Yeni grafikte bir değer hesaplarken bu kez geriye doğru gidersin. Önce yeni konuma hangi eski girdinin taşındığını bulursun. Formüldeki işaret bu yüzden hareket yönünün tersini düşündürür.",
+  "hook": "Parabol sağa giderken formülde neden çıkarma yapıyorsun? Saydam bir kâğıda y = x² eğrisini çizdin. En alt noktasına ve onun bir kare sağına iki raptiye taktın. Şimdi kâğıdı sağa kaydır. Raptiyelerin yeni yerlerini bulmak kolay. Peki yeni çizimi elde etmek için hangi eski girdiyi kullanacaksın?",
+  "bigIdea": "Bir noktanın yeni yerini bulmakla yeni grafiği çizmek aynı yolun iki yönü. Sarı işareti iki birim sağa taşırsan 1’den 3’e gidersin. Yeni grafikte 3’ün üzerindeki yüksekliği hesaplamak içinse <strong>iki birim geri dönüp</strong> eski grafikte 1’in üzerindeki yüksekliği okursun.",
   "story": [
     "Bir gün boyunca sıcaklığın değişimini çizmek istesen her saatin üzerine bir yükseklik işaretleyebilirsin. Aynı çizgiyi, zamanı yatayda ve hızı düşeyde göstererek de kurabilirsin. 14. yüzyılda Paris’te çalışan Nicole Oresme, değişen bir niceliği temsil etmek için bir doğru üzerine farklı uzunluklarda dikmeler yerleştiriyordu. Aynı yüksekliğe çıkan iki dikme eşit şiddeti gösteriyordu. Bugün o iki dikmenin uçlarına bakıp “İki farklı girdinin çıktısı aynı olabilir mi?” diye sorabiliyoruz. Bu soru birazdan bir grafiğin tersini çizmeye çalıştığında yeniden karşına çıkacak.",
     "Asıl sıçrama 1630'larda geldi. René Descartes, 1637'de <em>Yöntem Üzerine Konuşma</em>'nın eki olarak yayımladığı <em>La Géométrie</em>'de bir eğriyi bir denkleme, bir denklemi bir eğriye çevirmenin yolunu gösterdi. Pierre de Fermat aynı fikre bağımsız olarak ulaşmıştı; kısa metni 1630'ların ikinci yarısından itibaren elden ele dolaştı ama ancak ölümünden sonra, 1679'da basıldı. Descartes'ın yatağında tavandaki bir sineği izlerken koordinat fikrini bulduğu anlatılır; bu hikâyenin belgesi yoktur. İşin ironisi şu: <em>La Géométrie</em>'de bugün alıştığımız, iki dik ekseni ve eksi sayıları olan kareli düzlem yoktur. 'Kartezyen düzlem' adını Descartes'ın Latince adı Cartesius'tan alır, bugünkü biçimini ise sonraki kuşaklar verdi.",
@@ -21,66 +21,99 @@ window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
   ],
   "core": [
     {
-      "heading": "Grafik bir nokta kümesidir",
-      "body": "<strong>Fonksiyon</strong>, bir girdi kümesindeki her x'e <em>tek bir</em> y atayan kuraldır. Grafik, bu eşleşmelerin hepsini (x, f(x)) noktaları olarak düzleme dökmektir. Her x'e tek y düştüğü için dikey bir çizgi grafiği en çok bir kez keser; buna <strong>dikey çizgi testi</strong> denir. Çember bu testten geçemez: x² + y² = 1'de x = 0'a hem y = 1 hem y = −1 düşer. Fonksiyonun değer üretebildiği x'lerin kümesine <strong>tanım kümesi</strong>, ürettiği y'lerin kümesine <strong>görüntü kümesi</strong> denir. Sayfanın ifade kutusu tanım kümesini sana sormaz, her x'te ifadeyi gerçekten hesaplar: sonuç tanımsız ya da sonsuz çıkan noktaları çizmez. sqrt(x) bu yüzden 0'ın solunda boş kalır; (−8)^(1/3) da tanımsız sayılır, küp kök için cbrt(x) yazılır.",
-      "formula": "Grafik(f) = { (x, f(x)) : x ∈ tanım kümesi }",
-      "formulaNote": "Grafik, kuralın kendisi kadar bilgi taşır: grafiği tam bilen, fonksiyonu da bilir. Ekran ise grafiğin yalnızca bir dikdörtgenini gösterir."
+      "heading": "Bir noktayı iki sayıyla oku",
+      "body": "Yatay konum girdiyi, düşey konum kuralın verdiği çıktıyı gösterir. f(x) = x² ise f(1) = 1 ve f(−1) = 1. İki farklı girdi aynı yüksekliğe gelebilir. Buna karşılık her girdi için tek çıktı olmalı.",
+      "more": "Hangi çizimler fonksiyon grafiğidir?",
+      "further": [
+        "Düşey bir doğru seç. Bir fonksiyonun grafiğini en çok bir noktada kesebilir. Hiç kesmiyorsa o girdi tanım kümesinde yoktur.",
+        "Bir çemberi ortasından düşey olarak kesersen iki nokta bulursun. Çemberin yalnız üst yarısını alırsan içerideki her girdiye tek bir yükseklik karşılık gelir."
+      ],
+      "formula": "Grafik = { (x, f(x)) ∣ x tanım kümesinde }",
+      "formulaNote": "Bir ekrandaki pencere bu noktaların ancak bir bölümünü gösterebilir.",
+      "advancedFormula": true
     },
     {
-      "heading": "Noktayı ileri taşı, girdiyi geriye doğru ara",
-      "body": "Önce y = x² eğrisini sağa h kadar kaydır. Eski u girdisi artık x = u + h konumunda. Yüksekliği bulmak için u = x − h yaz. Yeni kural (x − h)² olur. h = 2 iken x = 3 seçersen parantezin içi 1 çıkar. Şimdi dönüşümü genişletip g(x) = a·f(b(x − h)) + k yazalım. Eski (u, v) noktası için b(x − h) = u olmalı. b sıfırdan farklıysa x = u/b + h elde edersin. Düşeyde ise eski çıktı önce a ile çarpılır, ardından k kadar kayar. Yatay çarpanı büyüttüğünde noktaların niçin birbirine yaklaştığını iki ayrı u değeriyle deneyebilirsin.",
-      "formula": "(u, v) ↦ (u/b + h, a·v + k)",
-      "formulaNote": "b = 2 iken iki eski girdi arasındaki dört birimlik aralık iki birime iner. b negatifse noktaların soldan sağa sırası da ters döner. b = 0 için bölme yapılamaz."
+      "heading": "Girdiyi geri al, çıktıyı taşı",
+      "body": "Sağa iki birim kaydırınca kural g(x) = f(x − 2) olur. Eski 0 girdisini bulmak için parantezin içini sıfır yap. x = 2 bulursun. Grafiği ayrıca üç birim yukarı kaldırırsan her sonuca 3 eklersin.",
+      "more": "Genişliği yarıya indirmek için ne yaparsın?",
+      "further": [
+        "g(x) = f(2x) için eski girdin 6 olsun. 2x = 6 eşitliğini çözersen yeni girdi 3 olur. Eski 0 yine 0’da kaldığı için aradaki uzaklık yarıya iner.",
+        "Genel olarak g(x) = a · f(b(x − h)) + k olsun. Eski (u, v) noktası için b(x − h) = u denklemini çöz. Yeni yatay konum u/b + h, yükseklik a · v + k olur. b negatifse noktaların soldan sağa sırası tersine döner."
+      ],
+      "formula": "(u, v) ↦ (u/b + h, a · v + k)",
+      "formulaNote": "b sıfırdan farklıdır. Önce eski yatay konumu b’ye böl, sonra h ekle.",
+      "advancedFormula": true
     },
     {
-      "heading": "Sıfırlar taşınmaz, yeniden çözülür",
-      "body": "Tepeler ve çukurlar doğrudan taşınır, çünkü 'yerel en büyük' olmak yükseklikten bağımsız bir özelliktir. Sıfır ise bir yüksekliktir: g(x) = 0 demek a·f(u) + k = 0, yani f(u) = −k/a demektir. k = 0 değilse g'nin sıfırları f'nin sıfırlarından değil, f'nin −k/a yüksekliğini kestiği yerlerden gelir. 'Germe ve kaydırma' hazırında (a = 2, b = 0.5, h = 1, k = −2) −k/a = 1'dir: x² = 1'in çözümleri u = ±1, buradan x = u/0.5 + 1 = −1 ve 3. x²'nin tek sıfırı olan 0'ı taşısaydın x = 1 bulurdun; orası g'nin çukurudur, sıfırı değil. y-kesişimi için de aynı mantık: x = 0'da f'nin içine u = −b·h girer, g(0) = a·f(−b·h) + k = 2·(−0.5)² − 2 = −1.5.",
-      "formula": "g(x) = 0  ⇔  f(u) = −k/a,  x = u/b + h",
-      "formulaNote": "−k/a yüksekliği f'nin görüntü kümesinin dışındaysa g'nin hiç sıfırı yoktur: x² için −k/a < 0 olması parabolün x eksenine hiç değmemesi demektir."
+      "heading": "Kökleri yeniden ara",
+      "body": "Bir kök, grafiğin yatay eksene değdiği ya da onu kestiği girdidir. x² eğrisini bir birim aşağı indir. Eskiden sıfır olan yükseklik şimdi −1. Ekseni bu kez eski yüksekliği 1 olan iki nokta kesiyor.",
+      "more": "Aynı eğriyi farklı ayarlarla elde et",
+      "further": [
+        "a ≠ 0 için yeni yükseklik sıfırsa eski yükseklik −k/a olmalı. Önce f(u) = −k/a eşitliğini çöz, sonra her u için x = u/b + h bul.",
+        "Kare fonksiyonunda a · [b(x − h)]² + k ifadesinin genişliğini a · b² çarpanının mutlak değeri belirler. h ve k sabitken a = 2 ve b = 1 seçimi ile a = 0,5 ve b = 2 seçimi aynı eğriyi verir. b’nin işareti değişirse eğri aynı kalabilir ama raptiyelerin yeri değişir."
+      ],
+      "formula": "g(x) = 0 ⇔ f(u) = −k/a, x = u/b + h",
+      "formulaNote": "Bu formülde a ve b sıfırdan farklıdır.",
+      "advancedFormula": true
     },
     {
-      "heading": "Ters fonksiyon: ayna ve birebirlik",
-      "body": "f⁻¹, f'nin yaptığını geri alır: f(a) = b ise f⁻¹(b) = a. Koordinatlar yer değiştirdiği için f⁻¹'in grafiği, f'ninkinin y = x doğrusuna göre aynasıdır; eˣ ile ln x bunun en tanıdık örneğidir: (0, 1) ↔ (1, 0), (1, e) ↔ (e, 1). Ama ayna her zaman bir fonksiyon vermez. Bir yatay doğru grafiği iki kez kesiyorsa iki farklı x aynı y'ye gider ve o y'den geriye tek bir x seçilemez; buna <strong>yatay çizgi testi</strong> denir. Çare tanım kümesini fonksiyonun <strong>kesin monoton</strong> olduğu bir aralığa kısıtlamaktır: x² için x ≥ 0 seçilince ters √y, sin için [−π/2, π/2] seçilince arcsin olur. Sayfa tersi formülsüz, f(x) = y denklemini ikiye bölmeyle çözerek hesaplar. Sürekli ve kesin artan bir f için ara değer teoremi çözümün var ve tek olduğunu söyler; her adım aralığı yarıya indirdiğinden 8 birimlik bir aralık 53 adımda çift duyarlıklı sayıların çözünürlüğüne iner.",
-      "formula": "f⁻¹(f(x)) = x  ve  f(f⁻¹(y)) = y",
-      "formulaNote": "Tepeye yakın yerde ters kötü koşulludur: sin x ≈ 1 − (x − π/2)²/2 olduğundan y'deki δy kadar bir yuvarlama x'te yaklaşık √(2δy) kadar hataya dönüşür. 10⁻¹⁶ düzeyindeki bir δy bu yüzden x'te 10⁻⁸ düzeyinde görünür."
+      "heading": "Grafikten geriye dönebilir misin?",
+      "body": "Bir yatay çizgi x² eğrisini iki noktada kesebilir. Çıktının 4 olduğunu bilsen bile girdinin 2 mi, −2 mi olduğunu söyleyemezsin. Yalnız x ≥ 0 tarafını seçersen 4’ten 2’ye tek bir dönüş yolu kalır.",
+      "more": "Karekök grafiğinde işlemleri tersine çevir",
+      "further": [
+        "Farklı girdiler farklı çıktılar veriyorsa fonksiyon birebirdir. Görüntü kümesindeki her y için tek bir x bulursun. Koordinatların yerini değiştirdiğinde ters fonksiyonun grafiği, ilk grafiğin y = x doğrusuna göre yansımasıdır.",
+        "g(x) = −2√(1 − x) + 3 için x ≤ 1 olmalı. Karekökün sıfır olduğu uç nokta (1, 3). Sola ilerledikçe karekök büyüyor, dolayısıyla g küçülüyor. Görüntü kümesi y ≤ 3 oluyor.",
+        "√(1 − x) = (3 − y)/2. İki taraf da negatif olamaz. y ≤ 3 koşulunu koruyup karelerini alırsan x = 1 − (3 − y)²/4 bulursun. Böylece y = 0 için x = −1,25, y = 1 için x = 0 elde edersin. Koşulu unutursan y = 5 için de x = 0 bulursun. Oysa g(0) = 1."
+      ],
+      "formula": "f⁻¹(f(x)) = x ve f(f⁻¹(y)) = y",
+      "formulaNote": "x tanım kümesinden, y görüntü kümesinden seçilir.",
+      "advancedFormula": true
     },
     {
-      "heading": "Ekran neyi gösterir: örnekleme ve kopmalar",
-      "body": "Sayfa eğriyi her yerde aynı sıklıkta değil, büküldüğü yerde sıklaşarak örnekler. İki komşu örnek arasında hâlâ büyük bir fark kalırsa aralığı göreli 10⁻¹² genişliğe kadar daraltır ve kopmayı sınıflandırır: değerler sınırsız büyüyorsa <strong>kutup</strong> (düşey asimptot), sonlu bir fark kapanmıyorsa <strong>sıçrama</strong> (floor(x) gibi), sayılar bir yanda tanımsızlaşıyorsa <strong>tanım sınırı</strong> (√x'in 0'ı gibi), iki yanın değeri birleşip ortadaki nokta tanımsızsa <strong>delik</strong>. Kutbun iki yanı ayrı parçalar olarak çizilir; tan x'te sahte dikey çizgi bu yüzden çıkmaz. Bu yöntemin dürüst sınırları da var. Bütün sayımlar yalnız görünür pencerede yapılır; pencerenin dışındaki sıfır ya da tepe sayılmaz. Delik, bir örnek noktasına ya da yuvarlak bir sayıya denk gelirse bulunur; irrasyonel bir konumdaki tek bir delik çizimde görünmeyebilir. ln|x| gibi yavaş büyüyen bir tekillik kutup eşiğine ulaşmayabilir.",
-      "formula": "kutup: |f| → ∞  ·  sıçrama: lim<sub>x→c⁻</sub> f ≠ lim<sub>x→c⁺</sub> f  ·  delik: iki limit eşit, f(c) tanımsız",
-      "formulaNote": "Rasyonel ailede asimptotlar ayrıca ölçülür: f, x = ±10⁵, ±2·10⁵, ±4·10⁵'te hesaplanır ve f ≈ m·x + c + β/x modelinin üç katsayısı çözülür; böylece 1/x gibi sönen artık eğim ve kesişimden ayrılır."
+      "heading": "Çizimde görünen boşluğu sorgula",
+      "body": "Ekran, sınırlı sayıda noktadan bir eğri oluşturur. (x² − 1)/(x − 1) ifadesi x = 1 dışında x + 1’e eşittir. Noktaları düz bir çizgiyle birleştirirsen tam (1, 2) konumundaki deliği gözden kaçırabilirsin.",
+      "more": "Delik, kutup ve sıçramayı ayır",
+      "further": [
+        "Merkezin iki yanına daha yakın girdiler seç. İki yandan aynı sonlu yüksekliğe yaklaşıyorsan ama merkez tanımsızsa delik vardır. 1/x örneğinde ise sıfıra yaklaşırken büyüklük sınırsız artar. Böyle bir kopmada iki dalı birleştirmemelisin.",
+        "Soldaki ve sağdaki yükseklikler iki ayrı sonlu sayıya yaklaşıyorsa sıçrama vardır. Birkaç örnek nokta farkı sezdirir. Kararı verirken kuralın tanım kümesini ve iki yandaki limitleri incele."
+      ],
+      "advancedFormula": false
     }
   ],
   "lab": {
-    "intro": "Animasyondaki kaymayı yeniden kurmak için x² seç. İki çarpanı 1’de bırak, <strong>Dikey kayma k</strong> değerini 0 yap. Yatay kaymayı 2 ile −2 arasında değiştir. Tepe hep yatay eksende mi kalıyor? Sonra k’yı −3 yaparak aşağı kaymanın kökleri nasıl değiştirdiğini incele. İkinci grafikte kopmaları, ters fonksiyon deneyinde ise aynı yükseklikteki noktaları ara.",
+    "intro": "Önce tepeyi, sonra ikinci bir noktayı izle. Dönüşümü bu iki noktadan kestir. Şimdi seçtiğin kuralın bütün eğriye uyup uymadığını sınayabilirsin.",
     "experiments": [
       {
-        "title": "Sağa mı, sola mı; geniş mi, dar mı?",
-        "predict": "Yatay kayma 2, düşey kayma −3. Parabolün tepesi nerede? Tepeyle birlikte eski kökü de taşırsan elde ettiğin nokta hâlâ yatay eksende mi?",
-        "do": "01 sekmesini varsayılanında bırak (x², a = 1, b = 1, h = 2, k = −3). 'Dönüşmüş fonksiyon' kartını, durum satırını ve tablodaki Çukur satırını oku. Sonra 'sin: periyodu yarıla' düğmesine bas ve tablodaki ilk pozitif Tepe'ye bak. En son 'Yatay kayma h' kaydırıcısını 1'e getir.",
-        "observe": "Kart 'f(x − 2) − 3' yazar; çukur g'de ölçülen ve f'den tahmin edilen olarak (2, −3)'tedir, durum satırı '2 birim sağa kayar; 3 birim aşağı kayar' der. Sıfırlar (0.267949, 0) ve (3.73205, 0). sin düğmesinden sonra kart 'f(2·x)' olur, durum satırı 'yatayda 2 kat sıkışır' der; ilk tepe (0.785398, 1)'dedir, sıfır sayısı 11 / 11, tepe + çukur 10 / 10. h = 1 iken kart 'f(2·(x − 1))' yazar ve tablonun Sıfır satırlarından biri tam (1, 0) olur.",
-        "explain": "f(x − 2), f'nin 0'da yaptığını x = 2'de yapar; eksi işareti grafiği sağa götürür. b = 2 iken f'nin içine 2x girer, f'nin π/2'de ulaştığı tepeye g x = π/4 ≈ 0.785398'de ulaşır: yatay uzaklıklar 1/b katına iner. h b'nin içinde olduğu için kayma h kadardır, h/b kadar değil: sin(2(x − 1))'in sıfırı x = 1'dedir. Aynı dalgayı sin(2x − 1) diye yazsaydın kayma 0.5 olurdu. Sıfırlar 2 ± √3'tür, çünkü (x − 2)² = 3 çözülür; 0'ın taşınmışı değildir."
+        "id": "deney-saga-mi-sola-mi-genis-mi-dar-mi",
+        "title": "Eski kökün yeni yeri",
+        "predict": "Parabolü sağa iki, aşağı üç birim kaydırdın. Tepe hâlâ bir kök mü? İki yeni kök arasındaki uzaklık kaç?",
+        "do": "Çizici ve dönüşümlerde x² seç. İki çarpanı 1, yatay kaymayı 2, düşey kaymayı −3 yap. Ardından sinüsün periyodunu yarıya indiren ayarı seç.",
+        "observe": "Tepe (2, −3) oldu. Yeni kökler yaklaşık 0,268 ve 3,732. Aralarında yaklaşık 3,464 birim var. Sinüs deneyinde ilk pozitif tepe π/4 civarında.",
+        "explain": "Yeni kökler (x − 2)² = 3 denklemini sağlar. 2 − √3 ile 2 + √3 arasındaki fark 2√3. Sinüste ise eski tepe girdisi π/2 olduğundan 2x = π/2 eşitliğini çözer ve x = π/4 bulursun."
       },
       {
-        "title": "Delik mi, asimptot mu?",
-        "predict": "(x² − 1)/(x² − x − 2)'nin paydası x = −1 ve x = 2'de sıfırdır. İkisi de düşey asimptot mu olur? x büyüdükçe kesir neye yaklaşır?",
-        "do": "02 sekmesinde 'Fonksiyon ailesi' menüsünden 'Rasyonel: P(x)/Q(x)' seç; kaydırıcılar kendiliğinden bu fonksiyona kurulur. Düşey asimptot, delik ve yatay asimptot kartlarını oku. Sonra 'Eğik asimptot' hazırına bas.",
-        "observe": "Düşey asimptot formülden 'x = 2', kutba yaklaşma ölçümünden 'x = 2', fark 0. Delik formülden (−1, 0.666667), limit ölçümünden (−1, 0.666667), fark 1.9·10⁻¹¹; grafikte x = −1'de boş bir daire var. Yatay asimptot formülden ve iki yönden ölçülen olarak 'y = 1', fark 6.7·10⁻¹⁶. 'Eğik asimptot' hazırında (x² + 1)/(x − 1) için üç kart da 'y = 1x + 1' yazar, fark 2.3·10⁻¹⁰; düşey asimptot x = 1'dir.",
-        "explain": "Pay (x − 1)(x + 1), payda (x − 2)(x + 1) olarak çarpanlarına ayrılır. x + 1 sadeleşir: x = −1'de fonksiyon tanımsızdır ama limiti (x − 1)/(x − 2)'nin oradaki değeri, −2/−3 = 2/3'tür. Pay ve payda aynı derecede olduğu için x → ±∞'da kesir baş katsayıların oranına, 1/1'e gider. (x² + 1)/(x − 1) = x + 1 + 2/(x − 1) olduğundan grafik y = x + 1 doğrusuna yaklaşır. Delikteki küçük fark, sıfıra yakın pay ile paydanın bölünmesindeki yuvarlamadan gelir: ikisi de 10⁻⁶ ölçeğinde olunca 10⁻¹⁶'lık yuvarlama oranı çok daha kaba bozar."
+        "id": "deney-delik-mi-asimptot-mu",
+        "title": "Paydanın iki sıfırı",
+        "predict": "(x² − 1)/(x² − x − 2) ifadesinin paydası −1 ve 2’de sıfır olur. İki yerde de düşey asimptot bekler misin?",
+        "do": "Fonksiyon ailesi menüsünden rasyonel fonksiyonu seç. Her iki tarafta yaklaşan sayıları kartlardan oku. Sonra eğik asimptot örneğine geç.",
+        "observe": "İlk grafikte x = 2’de düşey asimptot, x = −1’de yüksekliği 2/3 olan bir delik var. Uzaklarda eğri y = 1’e yaklaşıyor. İkinci grafiğin asimptotu y = x + 1.",
+        "explain": "Pay ve paydadaki x + 1 çarpanı sadeleşince (x − 1)/(x − 2) kalır. İlk kural −1’i dışarıda tutar. İkinci örnekte (x² + 1)/(x − 1) = x + 1 + 2/(x − 1). Son terim uzaklarda sıfıra yaklaşır."
       },
       {
-        "title": "Sıra ve birebirlik",
-        "predict": "f = √x ve g = 4 − x² için f(g(x)) ile g(f(x)) aynı fonksiyon mu? g(f(x)) = 4 − x diye sadeleşince her x için tanımlı olur mu? x² neden tersi olmayan bir fonksiyondur?",
-        "do": "03 sekmesini varsayılanında bırak (hazır çift f = √x, g = 4 − x², x₀ = 1). Bileşke kartlarını oku. Sonra aşağıdaki ters fonksiyon bölümünde f = x² iken yatay çizgi testine bak; 'x² için x ≥ 0' düğmesine, ardından 'sin için [−π/2, π/2]' düğmesine bas.",
-        "observe": "g(x₀) = 3, (f∘g)(x₀) = 1.73205, (g∘f)(x₀) = 3, fark 1.3. f∘g'nin pencerede ölçülen tanım kümesi [−2, 2], g∘f'ninki [0, …); formülden [−2, 2] / [0, ∞). Ortak tanım kümesinde en büyük fark 2. Ters bölümünde x² için en çok kesişim '2 (y = 2.008)', birebir mi: 'hayır'. x ≥ 0 kısıtlamasıyla seçilen aralık '[0, 4] artan', f⁻¹(2) ikiye bölmeyle 1.41421, kapalı biçim √y ile fark 2.2·10⁻¹⁶. sin düğmesiyle aralık '[−1.571, 1.571] artan', en büyük |f⁻¹(f(x)) − x| 5.9·10⁻⁹.",
-        "explain": "f(g(x)) = √(4 − x²) bir yarım çemberdir ve yalnız −2 ≤ x ≤ 2'de vardır. g(f(x)) = 4 − (√x)² = 4 − x sadeleşir, ama √x önce hesaplandığı için yalnız x ≥ 0'da anlamlıdır: sadeleştirmek tanım kümesini değiştirmez. En büyük fark 2'dir: x = 0'da 4 − 2, x = 2'de 2 − 0. x², 2 ile −2'yi aynı 4'e götürür; tek bir ters seçebilmek için x ≥ 0 parçası seçilir ve ters √y olur. sin'in ucundaki 5.9·10⁻⁹ bir hata değil, koşullanma sorunudur: tepede eğim sıfıra gider, y'deki yuvarlama x'te karekök kadar büyür."
+        "id": "deney-sira-ve-birebirlik",
+        "title": "Hangi işlemi önce yaptın?",
+        "predict": "f(x) = √x ve g(x) = 4 − x² olsun. f(g(x)) ile g(f(x)) aynı girdileri kabul eder mi? x = 1 için sonuçları eşit mi?",
+        "do": "Bileşke deneyinde karekök ve 4 − x² çiftini seç. x = 1 için iki sırayı karşılaştır. Ters fonksiyon bölümünde x² için önce bütün grafiği, sonra x ≥ 0 kısmını incele.",
+        "observe": "f(g(1)) = √3 ve g(f(1)) = 3. İlk bileşke [−2, 2] içinde, öteki x ≥ 0 için tanımlı. Kare fonksiyonunu yalnız sağ yarıyla sınırladığında tersin 2’ye karşılık verdiği sayı yaklaşık 1,414.",
+        "explain": "İlk durumda 4 − x² negatif olamaz. İkinci sırada önce √x hesaplayabilmelisin. Sonucu 4 − x biçiminde yazınca da x ≥ 0 koşulu kalır. Ters işlemde de hangi yarıyı seçtiğin önemlidir."
       },
       {
-        "title": "Bulmaca 1: ayırt edici noktadan başla",
-        "predict": "Hedef bir parabol. Önce hangi noktasını okumalısın, h ve k'yi oradan nasıl bulursun? Aynı parabolü veren tek bir (a, b, h, k) mi vardır?",
-        "do": "04 sekmesini varsayılanında aç (Bulmaca numarası 1, kaydırıcılar a = 1, b = 1, h = 0, k = 0). RMS kartını oku. Turuncu hedefin tepesini bul ve 'Yatay kayma h' ile 'Dikey kayma k'yi ona göre kur; sonra hedefin tepeden 2 birim sağdaki yüksekliğini oku ve 'Dikey çarpan a'yı ayarla. En son 'Çözümü göster'e bas.",
-        "observe": "Başta RMS fark 4.28, en büyük nokta farkı 9.32, tanım kümesi uyuşmazlığı 0 %, sonuç 'Henüz değil'. Tepe (2, 0)'dadır; h = 2 ile RMS 2.14'e iner. Tepeden 2 birim sağda hedef 2 yüksekliğindedir, yani a·2² = 2 ve a = 0.5: sonuç 'Eşleşti', durum satırı 'aynı grafiği veren başka bir dörtlü buldun' der. 'Çözümü göster' ise (0.5, −1, 2, 0) yazar; b = −1 olsa da grafik aynıdır. h'yi 2.1'e kaydırırsan RMS 0.204'e çıkar ve sonuç yeniden 'Henüz değil' olur.",
-        "explain": "x² için a·(b(x − h))² = a·b²·(x − h)²: yalnız a·b² çarpımı ve h önemlidir, b'nin işareti hiç görünmez. Bu yüzden puan katsayıları değil, iki grafiğin −6 ≤ x ≤ 6'daki 1201 noktasındaki farkını karşılaştırır; tolerans RMS ≤ 0.05 ve tanım uyuşmazlığı ≤ %0.5'tir. Ayırt edici nokta, ana fonksiyondaki karşılığını bildiğin noktadır: parabolün tepesi (0, 0)'dan (h, k)'ye taşınır, |x|'in köşesi de öyle; √x'in başladığı yer ve 1/x'in kutbu yatay kaymayı doğrudan verir. Değerler ±10'da kırpıldığından 2ˣ gibi hızla büyüyen hedeflerde ekranın çok dışındaki farklar puana tam yansımaz."
+        "id": "deney-bulmaca-1-ayirt-edici-noktadan-basla",
+        "title": "Aynı parabolü veren iki ayar",
+        "predict": "İlk bulmacadaki tepenin yerini buldun. Parmağınla iki birim sağa ilerlediğinde gördüğün yükseklik çarpanları belirlemeye yeter mi?",
+        "do": "İlk bulmacada yatay kaymayı 2 ve düşey kaymayı 0 yap. Dikey çarpanı 0,5 seç. Yatay çarpanı sırayla 1 ve −1 yap. Her iki puanı hedefle karşılaştır.",
+        "observe": "Tepe (2, 0) konumunda. İki birim sağda yükseklik 2. Yatay çarpanı 1’den −1’e değiştirince de iki grafik çakışıyor ve eşleşme korunuyor.",
+        "explain": "Parantezin içine eksi işareti eklesen de karesini aldığında sonuç aynıdır. Ekrandaki örnek noktalara göre verilen eşleşme puanı tek başına eşitliği kanıtlamaz. Burada iki ifadenin aynı olduğunu cebirle de görebilirsin."
       }
     ]
   },
@@ -99,16 +132,15 @@ window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
     }
   ],
   "worked": {
-    "title": "Karekök eğrisinin ucunu bulup işlemleri geri al",
-    "prompt": "g(x) = −2√(−(x − 1)) + 3 için önce √x eğrisinin başlangıç noktasını taşı. Tanım ve görüntü kümelerini, iki eksenle kesişimleri ve ters fonksiyonu bul. Atölyede √x seçip a = −2, b = −1, h = 1 ve k = 3 ile denetle.",
+    "title": "Tepe ve iki eski komşusu",
+    "prompt": "f(x) = x² eğrisini iki birim sağa, sonra bir birim aşağı taşı. Tepe nereye gelir? Yeni eğri yatay ekseni nerelerde keser?",
     "steps": [
-      "Kalıbı oku: a = −2, b = −1, h = 1, k = 3. √ yalnız negatif olmayan sayılarda tanımlıdır, öyleyse −(x − 1) ≥ 0, yani x ≤ 1. Tanım kümesi (−∞, 1]'dir: b < 0 grafiği y eksenine göre aynaladığı için eğri sağdan sola uzanır.",
-      "√x'in bilinen noktalarını (u, v) ↦ (u/b + h, a·v + k) kuralıyla taşı: (0, 0) ↦ (0/(−1) + 1, 3) = (1, 3) başlangıç noktası; (1, 1) ↦ (0, 1), bu y-kesişimidir; (4, 2) ↦ (−3, −1). Kontrol: g(0) = −2·√1 + 3 = 1 ve g(−3) = −2·√4 + 3 = −1.",
-      "Sıfır bir yüksekliktir, taşınmaz: g(x) = 0 ⇔ √u = −k/a = 1.5 ⇔ u = 2.25, buradan x = 2.25/(−1) + 1 = −1.25. √x'in tek sıfırı olan 0'ı taşısaydın (1, 3) noktasına varırdın; orası sıfır değil, başlangıç noktasıdır.",
-      "Görüntü kümesi: √ her negatif olmayan değeri alır; −2 ile çarpmak bunu (−∞, 0]'a, 3 eklemek (−∞, 3]'e taşır. g kesin artandır (x 1'e yaklaştıkça √(1 − x) küçülür, −2 ile çarpılınca büyür), dolayısıyla birebirdir ve tersi vardır.",
-      "Tersi bul: y = −2√(1 − x) + 3 ⇒ √(1 − x) = (3 − y)/2 ⇒ x = 1 − (3 − y)²/4, y ≤ 3. Örnek: y = 3 − √5 ≈ 0.7639 için x = 1 − 5/4 = −0.25. 03 sekmesinde ters bölümünün f(x) kutusuna -2sqrt(1-x)+3 yazıp tek monoton aralığı seçersen sayfa f⁻¹(0.7639)'u ikiye bölmeyle −0.25 bulur."
+      "Sağa iki birim taşımak için x yerine x − 2 yaz. Bir birim aşağı inmek için sonuçtan 1 çıkar. Yeni kural g(x) = (x − 2)² − 1.",
+      "Tepe eskiden (0, 0) noktasındaydı. Sağa iki, aşağı bir birim ilerlersen (2, −1) noktasına gelirsin. g(2) = −1 çıkar.",
+      "Yüksekliği 1 olan iki eski komşuyu bul. (−1, 1) ve (1, 1) noktalarını aynı şekilde taşı. (1, 0) ve (3, 0) elde edersin.",
+      "Kuralda dene. g(1) = (−1)² − 1 = 0 ve g(3) = 1² − 1 = 0. İki nokta da yeni tepeye yatayda birer birim uzaklıkta."
     ],
-    "result": "g’nin tanım kümesi x ≤ 1, görüntü kümesi y ≤ 3’tür. Uç nokta (1; 3), eksen kesişimleri (0; 1) ile (−1,25; 0) olur. Ters bağıntı x = 1 − (3 − y)²/4 yalnız y ≤ 3 için geçerlidir. Örneğin y = 5’i bu ifadeye koymak x = 0 verir, fakat g(0) = 1’dir. Kare alma sırasında y’nin alabileceği değerleri korumak gerekir. Sayfanın tepe sayacı iç noktaları sayar, en büyük değer ise uçta alınır."
+    "result": "Tepeyi (2, −1) noktasına taşıdın. Eski kök eksenin altına indi. Yeni kökler 1 ve 3 oldu."
   },
   "misconceptions": [
     {
@@ -180,7 +212,7 @@ window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
   },
   "quiz": [
     {
-      "question": "f'nin grafiğinde (6, 4) noktasında bir tepe var. g(x) = f(3(x + 2)) − 1 grafiğinde bu tepe nereye gider?",
+      "question": "f eğrisinde (6, 4) konumunda bir tepe var. g(x) = f(3(x + 2)) − 1 eğrisinde bu tepe nereye gider?",
       "options": [
         "(16, 3)",
         "(0, 3)",
@@ -188,46 +220,46 @@ window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
         "(6, 1)"
       ],
       "answer": 1,
-      "explanation": "g(x) = f(3(x − (−2))) − 1 olduğundan b = 3, h = −2, k = −1. Kural (u, v) ↦ (u/b + h, a·v + k): (6/3 − 2, 4 − 1) = (0, 3). Kontrol: x = 0'da f'nin içine 3·(0 + 2) = 6 girer, çıkan 4'ten 1 çıkar. (16, 3) b ile bölmek yerine çarpmanın, (4, 3) h'nin işaretini ters okumanın sonucudur."
+      "explanation": "Eski girdiyi bulmak için 3(x + 2) = 6 olmalı. Buradan x = 0 gelir. Yükseklik 4 − 1 = 3 olur."
     },
     {
-      "question": "f(x) = x² için g(x) = 2·f(x − 1) − 2'nin sıfırları nerededir? (01 sekmesinde a = 2, b = 1, h = 1, k = −2 ile sınayabilirsin.)",
+      "question": "g(x) = 2(x − 1)² − 2 eğrisi yatay ekseni nerelerde keser?",
       "options": [
-        "Yalnız x = 1",
-        "x = 0 ve x = 2",
-        "x = −2 ve x = 0",
-        "x = 1 − √2 ve x = 1 + √2"
+        "Yalnız x = 1’de",
+        "x = 0 ve x = 2’de",
+        "x = −2 ve x = 0’da",
+        "x = 1 − √2 ve x = 1 + √2’de"
       ],
       "answer": 1,
-      "explanation": "Sıfırlar taşınmaz, f(u) = −k/a denkleminden gelir: −k/a = 2/2 = 1, u² = 1, u = ±1, x = u + 1 = 0 ve 2. 'Yalnız x = 1', x²'nin sıfırını taşımaktır; orası g'nin çukurudur, (1, −2). 1 ± √2, a ile bölmeyi unutup (x − 1)² = 2 çözmekten çıkar; −2 ve 0 ise kaymayı sola yapmaktır."
+      "explanation": "2(x − 1)² = 2 koşulunu çöz. (x − 1)² = 1 olduğu için x − 1 ya 1 ya da −1 olmalı."
     },
     {
-      "question": "Bulmacada hedef x² ailesinden ve senin a = 2, b = 1 seçimin hedefle 'Eşleşti' veriyor. h ve k'yi değiştirmeden hangi seçim de 'Eşleşti' verir?",
+      "question": "y = a · [b(x − h)]² + k için a = 2 ve b = 1 seçtin. h ve k aynı kalırsa hangi ayar yine aynı eğriyi verir?",
       "options": [
-        "a = 1, b = 2",
-        "a = 0.5, b = 2",
-        "a = 4, b = 0.5",
-        "a = 2, b = −2"
+        "a = 1 ve b = 2",
+        "a = 0,5 ve b = 2",
+        "a = 4 ve b = 0,5",
+        "a = 2 ve b = −2"
       ],
       "answer": 1,
-      "explanation": "a·(b(x − h))² = a·b²·(x − h)², yani grafiği yalnız a·b² belirler. Eşleşen seçimde a·b² = 2·1 = 2. Seçenekler: 1·4 = 4, 0.5·4 = 2, 4·0.25 = 1, 2·4 = 8; yalnız a = 0.5, b = 2 aynı parabolü çizer. Dikey germe ile yatay sıkıştırma parabolde birbirinin yerine geçebilir; puanın katsayıları değil grafikleri karşılaştırmasının nedeni budur."
+      "explanation": "Aranan çarpım a · b² = 2. İkinci seçenekte 0,5 × 2² = 2 olur. Ötekilerde çarpım sırasıyla 4, 1 ve 8 çıkar."
     }
   ],
   "next": [
     {
       "href": "matris-donusumleri.html",
       "title": "Matris Dönüşümleri: Düzlemi Dört Sayıyla Yeniden Çizmek",
-      "why": "Buradaki nokta kuralının bütün düzleme genişlemiş hâli: iki birim oku sürükleyerek alanın kaç kat büyüdüğünü ölç; 'Bileşke ve ters' sekmesinde dönüşümlerin sırasının neden önemli olduğunu matrislerle gör."
+      "why": "Bir noktanın hareketini bütün düzleme genişlet. Dönüşümlerin sırasını değiştirince aynı yere varıp varmadığını kontrol et."
     },
     {
       "href": "birim-cember.html",
       "title": "Birim Çember: Sinüs, Kosinüs ve Dönmeler",
-      "why": "Trigonometrik ailenin kökü: 'Dalgalar ve faz' sekmesinde dönen bir nokta sinüs eğrisini çizer; burada 2π/B ve faz kayması olarak ölçtüğün şeyin çemberdeki karşılığını izle."
+      "why": "Çember üzerinde hareket eden bir nokta ile sinüs eğrisinin tepesini aynı anda izle."
     },
     {
       "href": "turev.html",
       "title": "Türev: Kesenden Teğete (Limit Laboratuvarı)",
-      "why": "Tepe aramanın ve tersin kötü koşullanmasının arkasındaki eğim: x², x³, sin x, eˣ ve ln x üzerinde kesen doğrunun h küçüldükçe teğete dönüşmesini izle, çok küçük h'de yuvarlama hatasını da gör."
+      "why": "Tepenin iki yanında eğimin işaretine bak. Eğimi sıfır olan her noktanın tepe olup olmadığını x³ ile sına."
     },
     {
       "href": "taylor-serisi.html",
@@ -261,13 +293,20 @@ window.ACELYA_DIGEST["fonksiyon-grafigi"] = {
   "moments": {
     "Sağa 2": {
       "at": 500,
-      "question": "Sarı nokta şimdi x = 2’de. Bu konuma hangi eski girdi geldi?",
-      "description": "Bir birim sağa kaydın. 2’den 1 çıkarınca eski girdi 1’i bulursun. Yükseklik yine 1."
+      "question": "Yolun yarısında sarı raptiye x = 2’ye geldi. Eski çizimde o yükseklikte iki nokta vardı. Hangisini izliyorsun?",
+      "description": "Turkuaz tepe x = 1’de. Sarı raptiye, tepenin hâlâ bir birim sağında. Bu yüzden eski girdisi 1, eski yüksekliği de 1."
     },
     "Sola 2": {
       "at": 500,
-      "question": "Sarı nokta düşey eksene geldi. Tepe de aynı eksende mi?",
-      "description": "Sarı nokta (0, 1) konumunda. Tepe ondan bir birim solda, (−1, 0) noktasında. İkisi de aynı miktarda sola kaydı."
+      "question": "Sarı raptiye düşey ekseni tam şimdi kesiyor. Tepe de bu eksende mi?",
+      "description": "Tepe (−1, 0) konumunda. Sarı raptiye ise (0, 1) noktasında. İki işaretin de yatay konumu bir birim azaldı, aralarındaki uzaklık korundu."
     }
+  },
+  "reading": {
+    "question": "Parabol sağa giderken formülde neden çıkarma yapıyorsun?",
+    "intro": "Saydam bir kâğıda y = x² eğrisini çizdin. En alt noktasına ve onun bir kare sağına iki raptiye taktın. Şimdi kâğıdı sağa kaydır. Raptiyelerin yeni yerlerini bulmak kolay. Peki yeni çizimi elde etmek için hangi eski girdiyi kullanacaksın?",
+    "lens": "Önce turkuaz tepeyi izle. Ardından sarı noktanın yeni yatay konumundan başla. Eski çizimde bu işaretin hangi sayının üzerinde olduğunu bulmaya çalış.",
+    "practice": "Eğriyi ve üzerindeki işareti ayrı ayrı izle",
+    "takeaway": "Grafiği sağa iki birim taşıdığında eski 1 girdisi yeni 3 konumuna gelir. Yeni çizimi hesaplarken bu yolu geri yürürsün. 3’ten 2 çıkararak eski girdiyi bulursun. Bir de yüksekliği değiştirirsen eksenle kesişimleri yeniden aramayı unutma."
   }
 };

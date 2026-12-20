@@ -167,6 +167,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 10. tur · Sayılar, cebir, ispat ve geometri
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#sayılar-cebir-ispat-ve-geometri-turu) ile birlikte ilk 128 ders hazır. Kalan 31 turda 372 ders var.
+
 1. [Aritmetik ve Sayılar: Kuralların Arkasındaki Neden](https://serkanok1983.github.io/acelya-icin/aritmetik-ve-sayilar.html)
 2. [Cebirin Temelleri: Bilinmeyene Ad Vermek](https://serkanok1983.github.io/acelya-icin/cebirin-temelleri.html)
 3. [Üs ve Logaritma: Çarparak Büyümenin Dili](https://serkanok1983.github.io/acelya-icin/us-ve-logaritma.html)

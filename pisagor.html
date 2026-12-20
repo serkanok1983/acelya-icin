@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pisagor Teoremi: Kanıtlar, Üçlüler ve Eğri Yüzey</title>
-  <meta name="description" content="Dört eş üçgeni bir karenin içinde kaydır. Ortadaki tek kare iki ayrı kareye ayrıldığında aynı alanı neden iki farklı toplamla yazabildiğini gör.">
+  <meta name="description" content="Dört üçgeni kaydırıp Pisagor eşitliğini alanla kanıtla. İki çıtanın arasındaki açıyı uçlarının uzaklığından tanı. Aynı hesabı kürede sına.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
@@ -159,8 +160,81 @@
 <body class="app-page" data-page="pisagor">
 
 <div class="app-content">
+  <div class="lesson-intro">
   <h1>Pisagor Teoremi: Kanıtlar, Üçlüler ve Eğri Yüzey</h1>
   <p class="hint">Önce boşlukların alanını hesapla. Sonra dik açıyı değiştir, iki karenin toplamıyla üçüncü karenin alanının nasıl ayrıştığını izle.</p>
+  </div>
+
+<section class="field-study" id="menteseli-citalar" data-after-concepts aria-labelledby="cita-soru">
+  <h3 id="cita-soru">İki çıta ne zaman dik durur?</h3>
+  <p>3 ve 4 birim uzunluğunda iki çıtayı bir uçlarından birleştirdin. Serbest uçları ayır. Sarı çizgi bu iki uç arasındaki uzaklığı gösteriyor. Açıyı ölçmeden dik konumu bulabilir misin?</p>
+  <svg viewBox="0 0 344 254" role="img" aria-labelledby="cita-soru" aria-describedby="cita-yorum">
+    <defs>
+      <pattern id="cita-izgara" x="18" y="14" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" stroke="#3e5870" fill="none"/>
+      </pattern>
+    </defs>
+    <rect x="18" y="14" width="308" height="150" fill="url(#cita-izgara)"/>
+    <path d="M146 142H242 M146 142V14" stroke="#cad9ee" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M146 130h12v12" stroke="#b6c5d4" fill="none"/>
+    <path id="cita-alan" fill="#4388be" fill-opacity=".18"/>
+    <path d="M146 142H242" stroke="#85bfff" stroke-width="7" stroke-linecap="round"/>
+    <path id="cita-kol" stroke="#75e4cf" stroke-width="7" stroke-linecap="round"/>
+    <path id="cita-uc" stroke="#ffdc88" stroke-width="3" stroke-dasharray="6 3"/>
+    <g fill="#102032" stroke="#eef6ff" stroke-width="3">
+      <circle cx="146" cy="142" r="5"/><circle cx="242" cy="142" r="5"/>
+      <circle id="cita-oynar" r="5"/>
+    </g>
+    <text x="194" y="163" fill="#85bfff">3</text>
+    <text id="cita-boy" fill="#75e4cf">4</text>
+    <text id="cita-metre" fill="#ffdc88"></text>
+    <text x="14" y="199" text-anchor="start">3² + 4²</text>
+    <rect x="93" y="183" width="45" height="19" fill="#85bfff"/><rect x="138" y="183" width="80" height="19" fill="#75e4cf"/>
+    <text x="329" y="199" text-anchor="end">25</text>
+    <text x="14" y="234" text-anchor="start">Uzaklık²</text>
+    <rect id="cita-cubuk" x="93" y="218" height="19" fill="#ffdc88"/>
+    <path d="M218 176V244" stroke="#f6faff" stroke-dasharray="3 3"/>
+    <text id="cita-kare" x="329" y="234" text-anchor="end"></text>
+  </svg>
+  <label for="cita-aralik">Uçlar arası uzaklık <strong id="cita-deger"></strong></label>
+  <input id="cita-aralik" type="range" min="2" max="6" step="0.5" value="4">
+  <output id="cita-yorum" for="cita-aralik" aria-live="polite"></output>
+  <p>Uzaklığı önce 4,5 sonra 5,5 birim yap. İki durumda da yarım birim oynadın. Alan farklarının büyüklükleri neden eşit çıkmadı?</p>
+</section>
+<script>
+(() => {
+  const el = key => document.getElementById("cita-" + key);
+  const fmt = n => n.toLocaleString("tr-TR");
+  function compare() {
+    const d = Number(el("aralik").value);
+    // Uçların arası d ise dönen ucun yatay bileşeni (3² + 4² − d²)/(2 · 3).
+    const x = (25 - d*d) / 6;
+    const X = 146 + x * 32, Y = 142 - Math.sqrt(16 - x*x) * 32;
+    el("alan").setAttribute("d", `M146 142L${X} ${Y}L242 142Z`);
+    el("kol").setAttribute("d", `M146 142L${X} ${Y}`);
+    el("uc").setAttribute("d", `M${X} ${Y}L242 142`);
+    el("oynar").setAttribute("cx", X);
+    el("oynar").setAttribute("cy", Y);
+    el("boy").setAttribute("x", (X + 146) / 2 - 19);
+    el("boy").setAttribute("y", (Y + 142) / 2 + 4);
+    el("metre").setAttribute("x", (X + 242) / 2 + 24);
+    el("metre").setAttribute("y", (Y + 142) / 2 - 7);
+    el("metre").textContent = fmt(d);
+    el("cubuk").setAttribute("width", 5 * d*d);
+    el("kare").textContent = fmt(d*d);
+    el("deger").textContent = fmt(d) + " birim";
+    el("aralik").setAttribute("aria-valuetext", el("deger").textContent);
+    const diff = fmt(Math.abs(25 - d*d));
+    el("yorum").textContent = `${fmt(d)}² = ${fmt(d*d)}. ` + (d === 5
+      ? "İki çubuk eşitlendi. Menteşedeki açı tam 90°."
+      : d < 5 ? `Sarı çubuk ${diff} birimkare eksik. Menteşedeki açı dar.`
+      : `Sarı çubuk ${diff} birimkare fazla. Menteşedeki açı geniş.`);
+  }
+  el("aralik").addEventListener("input", compare);
+  compare();
+})();
+</script>
+
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-kanitlar" data-tab="kanitlar" aria-selected="true" aria-controls="labPanel">Kanıtlar</button>
@@ -179,9 +253,9 @@
         <!-- (a) Kanıtlar -->
         <div class="group" data-for="kanitlar">
           <div class="cards">
-            <div class="readout is-highlight"><small>Hipotenüs c: A ile B arası (ölçülen)</small><strong id="kC">—</strong><em id="kCSub">—</em></div>
+            <div class="readout is-highlight"><small><span id="kAd">Hipotenüs c</span> · A ile B arası</small><strong id="kC">—</strong><em id="kCSub">—</em></div>
             <div class="readout"><small>a² ve b²: karelerin çokgen alanı</small><strong id="kAB">—</strong><em id="kABSub">—</em></div>
-            <div class="readout is-highlight"><small>c²: hipotenüs karesinin çokgen alanı</small><strong id="kC2">—</strong><em id="kC2Sub">—</em></div>
+            <div class="readout is-highlight"><small>c² · AB üzerine kurulan karenin alanı</small><strong id="kC2">—</strong><em id="kC2Sub">—</em></div>
             <div class="readout"><small>γ açısı ve üçgenin türü</small><strong id="kType">—</strong><em id="kTypeSub">—</em></div>
           </div>
           <div class="table-wrap">
@@ -242,18 +316,18 @@
       <div class="panel" data-for="kanitlar" role="group" aria-labelledby="ttlK1">
         <h2 id="ttlK1">Üçgen</h2>
         <div class="field">
-          <label for="kA"><span class="lt">Dik kenar a</span><output id="kAOut" for="kA kANum">3.00 br</output></label>
+          <label for="kA"><span class="lt">Kenar a</span><output id="kAOut" for="kA kANum">3.00 br</output></label>
           <div class="pair">
             <input type="range" id="kA" min="0.5" max="15" step="0.01" value="3">
-            <label class="visually-hidden" for="kANum">Dik kenar a, birim (0.5 ile 15 arası)</label>
+            <label class="visually-hidden" for="kANum">Kenar a, birim (0.5 ile 15 arası)</label>
             <input type="text" id="kANum" data-min="0.5" data-max="15" value="3" inputmode="decimal" autocomplete="off" spellcheck="false">
           </div>
         </div>
         <div class="field">
-          <label for="kB"><span class="lt">Dik kenar b</span><output id="kBOut" for="kB kBNum">4.00 br</output></label>
+          <label for="kB"><span class="lt">Kenar b</span><output id="kBOut" for="kB kBNum">4.00 br</output></label>
           <div class="pair">
             <input type="range" id="kB" min="0.5" max="15" step="0.01" value="4">
-            <label class="visually-hidden" for="kBNum">Dik kenar b, birim (0.5 ile 15 arası)</label>
+            <label class="visually-hidden" for="kBNum">Kenar b, birim (0.5 ile 15 arası)</label>
             <input type="text" id="kBNum" data-min="0.5" data-max="15" value="4" inputmode="decimal" autocomplete="off" spellcheck="false">
           </div>
         </div>
@@ -1206,6 +1280,7 @@
   function readoutsK() {
     const T = KA.T, U = KA.ui, d4 = (v) => fix(v, 4), c = T.c;
     const a2 = M.area(T.sqA), b2 = M.area(T.sqB), c2 = M.area(T.sqC);
+    setText($("kAd"), T.right ? "Hipotenüs c" : "γ açısının karşısındaki kenar c");
     setText(U.c, len(c, "br"));
     setText(U.cSub, `kuram ${T.right ? "√(a² + b²)" : "√(a² + b² − 2ab cos γ)"} = ${len(T.cLaw, "br")} · fark ${diff(c - T.cLaw, 6, "br")}`);
     setText(U.ab, `${d4(a2)} + ${d4(b2)} br²`);
@@ -1213,7 +1288,9 @@
     setText(U.c2, `${d4(c2)} br²`);
     setText(U.c2Sub, T.right ? `a² + b² ile fark ${diff(c2 - (a2 + b2), 4, "br²")}` : `a² + b² − 2ab cos γ = ${d4(T.c2Law)} · fark ${diff(c2 - T.c2Law, 4, "br²")}`);
     const angs = [T.angA, T.angB, T.angC].map((r) => rnd(r * R2D, 2));
-    const gk = KIND(T.gDeg), big = Math.max(...angs), triK = big > 90 ? "geniş açılı" : big === 90 ? "dik" : "dar açılı";
+    // Bir açının ekranda 90,00° görünmesi, dik olduğunu göstermez.
+    const gk = KIND(T.gDeg), big = Math.max(T.angA, T.angB, T.angC) * R2D;
+    const triK = Math.abs(big - 90) < 1e-9 ? "dik" : big > 90 ? "geniş açılı" : "dar açılı";
     setText(U.type, `${gk} (γ = ${fix(T.gDeg, 1)}°)`);
     setText(U.typeSub, `üçgen ${triK} · A = ${fix(angs[0], 2)}°, B = ${fix(angs[1], 2)}°, C = ${fix(angs[2], 2)}°`);
     let rows = "", st = "", kind = "good";
@@ -2015,7 +2092,7 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "kanitlar", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();

@@ -6,6 +6,7 @@
 <title>Geometrinin Temelleri: Açı, Üçgen, Alan, Benzerlik ve Hacim</title>
 <meta name="description" content="Bir karınca eğik kenarı izliyor, bir damla tabana dik düşüyor. Paralelkenarın alanını hangi yol belirler? Üçgeni taşı ve kareleri say.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .gt-tabs{display:flex;gap:8px;margin:22px 0 20px;flex-wrap:wrap}
@@ -95,7 +96,69 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="geometrinin-temelleri">
 <main class="app-content">
 <h1>Geometrinin Temelleri</h1>
-<p class="hint">Aynı köşeden tabana iki yol çiz. Birini kesik çizgi boyunca izle, diğerini kenarın üzerinde ölç. Kareleri sayarken hangisini kullandığını araştır.</p>
+<section data-after-concepts class="field-study" id="egik-cerceve" aria-labelledby="cerceve-soru">
+  <h3 id="cerceve-soru">Aynı boya, daha uzun çerçeve mi?</h3>
+  <p>4 × 3 metrelik bir panonun üst kenarını sağa kaydır. Taban ve yükseklik sabit. Kesikli çizgi ilk biçimi gösteriyor. Sonra eğimi koruyarak panoyu büyüt.</p>
+  <svg viewBox="0 0 340 248" role="img" aria-label="Kayma ve ölçekle değişen pano, tabanı, yüksekliği ve eğik kenarı" aria-describedby="cerceve-sonuc">
+    <defs>
+      <pattern id="cerceve-izgara" x="26" y="59" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M0 12V0H12" fill="none" stroke="#294158" stroke-width="1.2"/>
+      </pattern>
+    </defs>
+    <rect x="26" y="59" width="289" height="109" fill="url(#cerceve-izgara)"/>
+    <g id="cerceve-sekil"></g>
+    <text id="cerceve-en" x="170" y="202" fill="#8cbfff"></text>
+    <text id="cerceve-olcu" x="170" y="230"></text>
+  </svg>
+  <div class="field-row">
+    <label for="cerceve-kayma">Üst kenarın kayması <strong id="cerceve-deger"></strong></label>
+    <input id="cerceve-kayma" type="range" min="0" max="4" step="1" value="0">
+  </div>
+  <label for="cerceve-kat">Kaydırdıktan sonra bütün uzunlukları</label>
+  <select id="cerceve-kat">
+    <option value="1">Aynı bırak</option>
+    <option value="2">2 katına çıkar</option>
+    <option value="3">3 katına çıkar</option>
+  </select>
+  <output id="cerceve-sonuc" for="cerceve-kayma cerceve-kat" aria-live="polite"></output>
+  <p>Önce 4 m kaydır. Ölçeği değiştirmeden eğik kenarın 5 m olduğunu nasıl doğrularsın? Sonra uzunlukları iki katına çıkar. Yeni panoda ilk panodan kaç tane saydın?</p>
+</section>
+<script>
+(() => {
+  const el = name => document.getElementById("cerceve-" + name);
+  const num = x => x.toLocaleString("tr-TR",{maximumFractionDigits:2});
+  function draw() {
+    const d = +el("kayma").value, k = +el("kat").value;
+    const side = Math.hypot(d,3), perimeter = 2*k*(4+side), area = 12*k*k;
+    const approx = Number.isInteger(side) ? "" : "≈ ";
+    el("deger").textContent = d + " m";
+    const u = 12, base = 4*u*k, h = 3*u*k, shift = d*u*k, x = 170 - base;
+    const cells = [];
+    for (let j = 0; j < k; j++) {
+      for (let i = 0; i < k; i++) {
+        const px = x+(4*i+d*j)*u, py = 167-3*j*u;
+        cells.push('<path d="M'+px+' '+py+'h48l'+d*u+' -36h-48Z" fill="'+((i+j)%2?"#1e5363":"#286f6d")+'" stroke="#adf5ed" stroke-width="1.5"/>');
+      }
+    }
+    const top = 167 - h, ax = x + shift;
+    const pane = '<path d="M'+x+' 167l'+shift+' '+(-h)+'h'+base+'l-'+shift+' '+h+'Z" fill="none" stroke="#ffce7f" stroke-width="3"/>';
+    const vertical = '<path d="M'+(x-5)+' 167h-5V'+top+'h5" stroke="#91c9ff" fill="none" stroke-width="2"/>';
+    const height = '<text x="'+(x-19)+'" y="'+((top+167)/2+5)+'" fill="#91c9ff">'+(3*k)+'</text>';
+    const lines = shift ? '<path d="M'+ax+' '+top+'V167h-9v-9h9" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="5 3"/>' : "";
+    const label = '<text x="170" y="26" fill="#ffce7f">Yan kenar '+approx+num(side*k)+' m</text>';
+    const original = '<path d="M'+x+' 167v-'+h+'h'+base+'v'+h+'" stroke="#ffb9a7" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>';
+    const marker = '<path d="M'+x+' 45h'+shift+'" stroke="#ffb9a7" stroke-width="2.5"/><circle cx="'+ax+'" cy="45" r="4" fill="#ffb9a7"/>';
+    el("sekil").innerHTML = cells.join("")+pane+vertical+height+lines+original+label+marker;
+    el("en").textContent = "Taban "+4*k+" m · Yükseklik "+3*k+" m";
+    el("olcu").textContent = "Alan "+area+" m² · Çevre "+approx+num(perimeter)+" m";
+    el("sonuc").textContent = "Kaydırınca alan 12 m² kalır. Yan kenar "+approx+num(side)+" m, çevre "+approx+num(2*(4+side))+
+      " m olur."+(k===1 ? " Çerçevenin uzunluğunu değiştiren iki kenarı bul." :
+      " Büyütünce çerçeve "+k+" katına, boyanacak yüzey "+k*k+" katına çıkar. "+area+" m² yüzey için "+approx+num(perimeter)+" m çerçeve gerekir.");
+  }
+  for (const id of ["kayma", "kat"]) el(id).addEventListener("input",draw);
+  draw();
+})();
+</script>
 
 <div class="gt-tabs" role="tablist" aria-label="Geometrinin temelleri bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-ac" role="tab" aria-controls="panel-ac" aria-selected="true" tabindex="0">01 · Açılar ve paralellik</button>
@@ -395,7 +458,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </section>
 
 <!-- ═══ Bundan sonra ═══ -->
-<section class="gt-wide" aria-labelledby="nxTitle">
+<section data-reading-next class="gt-wide" aria-labelledby="nxTitle">
 <h2 id="nxTitle">Bundan sonra</h2>
 <p>Bu sayfa Önşart yolunun "Geometri ve trigonometri" basamağının ilk adımıdır. Sıradakiler:</p>
 <ul>
@@ -408,7 +471,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p>Üniversitede bu konular şuralarda yeniden karşına çıkar: <b>analitik geometri ve lineer cebirde</b> (bir dönüşümün alanı ve hacmi determinantı kadar büyütmesi, k² ve k³'ün genellemesi), <b>kalkülüste</b> (Cavalieri ilkesinin kesit integraline dönüşmesi, dönel cisimlerin hacmi), <b>diferansiyel geometride</b> (kürede açı fazlasının eğrilikle açıklanması, Gauss–Bonnet), <b>fizik ve mühendislikte</b> (ölçekleme yasaları: bir yapının ağırlığı k³, taşıyan kesiti k² ile büyür; teknik çizim ve yer ölçmeciliği).</p>
 </section>
 
-<details class="gt-sources"><summary>Kaynaklar ve notlar</summary>
+<details data-reading-sources class="gt-sources"><summary>Kaynaklar ve notlar</summary>
 <ul>
 <li>Öklid, <i>Öğeler</i>, I. kitap: postulatlar ve I.4, I.8, I.26, I.29, I.32; VI.2; XII.10 (D. E. Joyce'un çevrimiçi baskısı, Clark Üniversitesi): <a href="https://mathcs.clarku.edu/~djoyce/java/elements/bookI/bookI.html">mathcs.clarku.edu/~djoyce/java/elements</a>.</li>
 <li>Hilbert'in üçüncü problemi, Dehn (1901) ve Bolyai–Gerwien teoremi: <a href="https://en.wikipedia.org/wiki/Hilbert%27s_third_problem">Wikipedia, "Hilbert's third problem"</a>.</li>

@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
   "level": "Lise hazırlık",
   "minutes": 40,
   "tagline": "İki kurdeleye aynı damgayı boşluksuz bas. Kalan parça seni en büyük ortak bölene götürsün. Aynı ölçü fikrini kesirlerde ve yüzdelerde sına.",
-  "hook": "Bir damga yaptıracaksın. Desen, biri 18 birimlik iki kurdelenin de ucunda tam bitecek. İkinci kurdeleyi biraz uzatırsan daha geniş bir damga kullanabilir misin?",
-  "predict": "İki kurdelenin de üzerine boşluksuz sığan en geniş damga kaç birim olur? Daha genişinin sığamayacağını nasıl gösterirsin?",
+  "hook": "Daha uzun bir kurdele nasıl daha dar bir damga gerektirebilir? 18 ve 12 santimetrelik iki kurdeleye aynı deseni basıyorsun. 6 santimetrelik desen uzun kurdeleye üç, kısa kurdeleye iki kez tam sığıyor. Şimdi kısa kurdeleyi 15 santimetreye uzat. Yarım desen ve boşluk kalmasın. Hangi damgayı seçersin?",
+  "predict": "Seçtiğin iki uzunluk için en geniş damga kaç birim olur? İki kurdeledeki toplam baskı sayısını nasıl bulursun?",
   "transfer": {
-    "prompt": "Bir tiyatroda zil 12 dakikada bir çalıyor, fuayedeki ışık 18 dakikada bir yanıp sönüyor. İkisi saat 19.00’da birlikte işaret verdiyse bir sonraki ortak işaret ne zaman gelir?",
-    "answer": "Birlikte geçen süre hem 12’nin hem 18’in katı olmalı. En küçük ortak kat 36 olduğundan üçüncü zil ile ikinci ışık işareti saat 19.36’da çakışır."
+    "prompt": "Festival için 20 sarı ve 12 mor feneri hiç artırmadan birbirinin aynı demetlere ayır. Her demette iki renk de olacak. En çok kaç demet elde edersin? Bir demetin içeriğini ve neden bir demet daha yapamadığını açıkla.",
+    "answer": "Demet sayısı hem 20’yi hem 12’yi tam bölmeli. Farkları 8, 12’yi 8’e böldüğünde kalan 4. Ortak bölen 4’ü de bölmelidir. Dört demet yapılabilir ve her birinde beş sarı ile üç mor fener olur. Daha büyük bir ortak bölen 4’ü ölçemez."
   },
-  "bigIdea": "İki uzunluğu da tam ölçen bir damga aralarındaki farkı da tam ölçer. Fark kısa kurdeleyi tam ölçmezse da işine yarar. Artanı yeniden ölçü yapıp hiç parça kalmayana kadar devam edebilirsin.",
+  "bigIdea": "İki kurdeleyi tam dolduran bir damga, aralarındaki <strong>farkı</strong> da tam doldurur. Kısa kurdeledeki desenleri uzun kurdeledeki eşleriyle kapat. Uzun uçta geriye yine tam desenler kalır. Şimdi farkın kendisini damga olarak dene.",
   "story": [
     "İki kurdelenin başlangıçlarını üst üste getir. Uçları aynı yerde bitmiyor. Bir arkadaşın, “En geniş damganın boyu şu dışarıda kalan parça kadar olmalı” diyor. Elindeki iki kurdelede işe yarıyor. Peki her kurdele çiftinde böyle olacağından nasıl emin olabilirsin?",
     "Uzunlukları 18 ve 10 birim seç. Açıkta kalan 8 birim, kısa kurdeleye bir kez sığıyor ama 2 birim artıyor. Bu kez elinde yeni bir aday var. İki birimle hem 8’i hem 10’u ölçebiliyorsan onları uç uca eklediğinde oluşan 18’i de ölçebilirsin. Öklid algoritmasının adımlarını şimdi hem ileri hem geri izledin.",
@@ -21,34 +21,52 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
   ],
   "core": [
     {
-      "heading": "Her sayıya bir yer bul",
-      "body": "Doğal sayılarla kaç damga bastığını sayabilirsin. 3’ten 5 çıkarınca sayı doğrusunda sıfırın soluna geçer, −2’ye ulaşırsın. Negatif sayıları da katarak <strong>tam sayıları</strong> elde ederiz. Üç birimi ikiye bölünce 3/2 bulursun. İki tam sayının oranı olarak yazılabilen sayılar <strong>rasyoneldir</strong>. Payda sıfır olamaz. Kenarı 1 olan karenin köşegenini doğruya taşı. Bu uzunluğun karşılığı √2. Yeri belli ama onu tam veren bir kesir yok. √2 ve π gibi irrasyonel sayılarla rasyonel sayılar birlikte <strong>gerçel sayıları</strong> oluşturur.",
-      "formula": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ",
-      "formulaNote": "√2 rasyonel olsaydı bir p/q için p² = 2q² olurdu; sayfa bu eşitliğin denediğiniz hiçbir kesirde tutmadığını gösterir, her kesir için geçerli olduğunun ispatı ise ispat yöntemleri dersinin konusudur."
+      "heading": "Kalan parçayı yeniden kullan",
+      "body": "18 ve 10 birimi karşılaştır. Fark 8 birim. Ama 10 birime bir kez 8 sığdırınca 2 artar. İkisini de ölçen damga bu 2 birimi de ölçmeli. 2 hem 18’i hem 10’u böler. Daha genişi 2’yi ölçemez. Böylece <strong>en büyük ortak böleni</strong>, kısaca EBOB’u buldun.",
+      "more": "Her adımda aynı adaylar mı kalır?",
+      "further": [
+        "Bir damga 18 ve 10’u ölçüyorsa 18 − 10 = 8’i de ölçer. Tersine, 10 ve 8’i ölçüyorsa toplamları olan 18’i de ölçer. Çifti değiştirirken tek bir ortak bölen bile kazanmadın ya da kaybetmedin.",
+        "Aynı çıkarma işlemini defalarca yapmak yerine bölmeden kalanı alabilirsin. Örneğin 38’den üç kez 10 çıkınca 8 kalır. Ortak bölenler yine 10 ve 8’in ortak bölenleridir. Öklid algoritmasında kalanlar küçüldükçe sonunda sıfıra ulaşırsın. Son pozitif kalan ya da ilk bölme kalansızsa ilk bölen aradığın ölçüdür."
+      ]
     },
     {
-      "heading": "Eksiyle eksiyi çarpmak ve bir ifadeyi okumak",
-      "body": "−3 ile 4’ü çarpınca −12 bulursun. Peki −3 ile −4’ün çarpımı ne olmalı? 4 ile −4’ün toplamı sıfır. Dağılma özelliği gereği (−3) × (4 + (−4)) = −12 + (−3) × (−4) de sıfır olmalı. Bunun için son çarpımın 12 etmesi gerekir. Bir de −3² ile (−3)²’yi oku. İlkinde üs yalnız 3’e, ikincisinde parantez içindeki sayının tamamına uygulanır. Burada sonuçları ayıran, yazıyı okuma sırası. Parantez ve üslerden sonra çarpma ve bölmeyi, en son toplama ve çıkarmayı kendi içlerinde soldan sağa yaparız.",
-      "formula": "(−a)·(−b) = ab  ·  −3² = −(3²) = −9",
-      "formulaNote": "Sayfadaki desen tablosu aynı şeyi sayılarla gösterir: −3 × 3, −3 × 2, … satırlarında sonuç her adımda +3 artar ve desen sıfırın öbür yanında da sürer."
+      "heading": "Aynı noktaya ne zaman varırlar?",
+      "body": "Biri 12, öteki 18 birimlik adımlarla ilerleyen iki işaretçi düşün. İlki 12, 24, 36 noktalarına, diğeri 18 ve 36’ya iz bırakır. Başlangıçtan sonraki ilk ortak iz 36’dadır. Bu kez aradığın sayı iki uzunluğun <strong>en küçük ortak katı</strong>, yani EKOK’tur.",
+      "more": "Asal çarpanlar ölçüyü nasıl verir?",
+      "further": [
+        "Birden büyük her doğal sayı asal çarpanlarının çarpımı olarak yazılır. Sıra dışında bu ayrışım tektir. 12 = 2² × 3 ve 18 = 2 × 3² için ortak çarpanlar bir tane 2 ve bir tane 3. Ortak bölenin en büyüğü 6’dır. Ortak kat ise her iki sayıyı da taşımalı. İki tane 2 ve iki tane 3 alınca 36’yı bulursun.",
+        "Her asalın üslerinden küçüğü EBOB’a, büyüğü EKOK’a gider. İkisini çarptığında üslerin toplamı ilk iki sayıdaki toplamla aynıdır. Bu yüzden pozitif tam sayılar için EBOB ile EKOK’un çarpımı iki sayının çarpımına eşittir.",
+        "Bölen sayısını da bulabilirsin. 360 = 2³ × 3² × 5 için 2’nin üssünü 0, 1, 2, 3 arasından, 3’ün üssünü 0, 1, 2 arasından, 5’in üssünü 0 veya 1 arasından seç. Böylece 4 × 3 × 2 = 24 pozitif bölen elde edersin."
+      ]
     },
     {
-      "heading": "Ölçüyü mü, buluşma anını mı arıyorsun?",
-      "body": "<strong>En büyük ortak bölen</strong> iki pozitif tam sayıyı da kalansız bölen en büyük sayıdır. 18 = 2 × 3² ve 12 = 2² × 3. Ortak olarak birer tane 2 ve 3 seçebilirsin. EBOB böylece 6 olur. En küçük ortak kat içinse iki sayının da asal çarpanlarını eksiksiz taşıyan en küçük pozitif sayıyı ara. İki tane 2 ve iki tane 3 gerekir. EKOK = 2² × 3² = 36. Buradaki seçimleri güvenle yapabilmemiz <strong>aritmetiğin temel teoremine</strong> dayanır. Birden büyük her doğal sayının asal çarpanları, sıraları dışında tek türlü belirlenir.",
-      "formula": "n = p₁<sup>e₁</sup> · p₂<sup>e₂</sup> ⋯  ⇒  bölen sayısı = (e₁ + 1)(e₂ + 1)⋯",
-      "formulaNote": "360 = 2³ × 3² × 5. Bir bölen oluştururken 2’nin üssünü 0 ile 3 arasında dört, 3’ün üssünü üç, 5’inkini iki farklı yolla seçebilirsin. Toplam 4 × 3 × 2 = 24 pozitif bölen var."
+      "heading": "Yarım ile üçte biri toplamak",
+      "body": "Yarım metreyle üçte bir metreyi toplarken iki parçayı da aynı birimle say. 2 ile 3’ün en küçük ortak katı 6. Metreyi altı eş parçaya bölersen yarım metre üç parça, üçte bir metre iki parça eder. Toplam uzunluk 5/6 metredir.",
+      "more": "Bir kesri başka bir kesirle ölç",
+      "further": [
+        "3/4’ün içinde altı tane 1/8 var. 3/4 ÷ 1/8 = 6. Bir parçanın kaç kez sığdığını bulmak, o parçanın tersini kullanmayı açıklar. Her payı sekizle çarparsan birim artık sekizde birdir.",
+        "Bölmede ölçü olarak aldığın sayı sıfır olamaz. 3/4’ü sıfır uzunluğundaki parçalarla kaplayamazsın. Pozitif bir sayıyı 0 ile 1 arasındaki bir kesre böldüğünde sonuç başlangıçtan büyük olur. Örneğin 3/4 ÷ 1/3 = 9/4."
+      ]
     },
     {
-      "heading": "Kesir toplarken ölçüyü eşitle",
-      "body": "Aynı bütünün yarısı ile üçte birini toplamak için kurdelede yaptığını tekrarla. İkisine de sığan en büyük parçayı bul. Altıda bir böyle bir parça. Yarımda üç tane, üçte birde iki tane var. Toplam 5/6 eder. Çarpmadaysa bir parçanın içinden yeni bir pay alırsın. 3/4’ün 2/3’ü bir bütünün yarısıdır. Bölmede ölçüyü sorarsın. 3/4’ün içine altı tane 1/8 sığar. Böldüğün sayının tersini neden kullandığını da sonucu bölenle çarparak kontrol edebilirsin.",
-      "formula": "a/b + c/d = (ad + cb)/bd  ·  a/b ÷ c/d = a/b × d/c",
-      "formulaNote": "1'den küçük bir sayıya bölmek büyütür (3/4 ÷ 1/3 = 9/4), 1'den küçük bir sayıyla çarpmak küçültür (2/3 × 3/4 = 1/2)."
+      "heading": "Yüzde hangi bütüne ait?",
+      "body": "100 santimetrelik kurdeleyi %20 uzatıp ardından %20 kısalt. Önce 20 santimetre ekledin. Sonra 120’nin beşte birini, yani 24 santimetreyi kestin. Sonuç 96 santimetre. İkinci değişimde ölçtüğün bütün büyümüştü.",
+      "more": "Ondalık yazım neden bazen bitmez?",
+      "further": [
+        "Yüzde 20, 20/100 = 1/5 = 0,2 demektir. Sadeleşmiş payda yalnız 2 ve 5 asal çarpanlarını içeriyorsa paydası 10’un bir kuvveti olan eşdeğer bir kesir yazabilirsin. 3/8 = 375/1000 = 0,375. Paydada başka bir asal kalırsa ondalık yazım bitmez.",
+        "Uzun bölmede pozitif payda q için kalan, 0 ile q − 1 arasında bir tam sayıdır. Sıfıra ulaşmazsan aynı kalanı yeniden görürsün. O andan sonra aynı rakamlar tekrarlanır. Örneğin 1/7’de 142857 dizisi yinelenir.",
+        "Bir oranın %10’dan %12’ye yükselmesi 2 yüzde puanlık farktır. Artışı ilk değere bölersen göreli değişimi 2/10 = %20 bulursun."
+      ]
     },
     {
-      "heading": "Bir kalan yeniden karşına çıkarsa",
-      "body": "Uzun bölmede q pozitifse her kalan 0 ile q − 1 arasında. Sıfıra gelirsen durursun. Gelmezsen bir süre sonra aynı kalanla karşılaşırsın. O noktadan sonra aynı rakamları aynı sırayla yazarsın. Sadeleşmiş paydanın asal çarpanları yalnız 2 ve 5 ise kesri paydası 10’un bir kuvveti olacak şekilde genişletebilirsin. Örneğin 3/8 = 375/1000. Paydada 7 varsa bu yol işlemez. 1/7’nin 142857 dizisi tekrar eder. Bir oranı yüzde olarak yazarken paydasını 100 alırsın. Birbirini izleyen iki yüzde değişiminde ise ikinci oranın hangi bütüne uygulandığını ayrıca belirle.",
-      "formula": "%r artış: × (1 + r/100)  ·  1,2 × 0,8 = 0,96",
-      "formulaNote": "İki yüzdenin farkı yüzde puanla söylenir: %10'dan %12'ye çıkış +2 yüzde puandır, oransal olarak ise +%20'lik bir artıştır."
+      "heading": "Her boy bir kesirle yazılır mı?",
+      "body": "3 birimi ikiye bölünce 3/2 birim bulursun. İki tam sayının oranıyla yazılabilen böyle sayılar <strong>rasyoneldir</strong>. Payda sıfır olamaz. Kenarı 1 olan karenin köşegeni √2 birimdir. Sayı doğrusunda bir yeri var, ama hiçbir kesir bu uzunluğu tam vermez.",
+      "more": "Sayı doğrusunun iki yanı ve işlem sırası",
+      "further": [
+        "Sıfırdan başlayıp sağa doğru birer birim ilerlersen 0, 1, 2, 3… doğal sayılarını bulursun. Sola da ilerleyip negatifleri eklediğinde tam sayıları elde edersin. Rasyonel sayılarla √2 ve π gibi irrasyonel sayılar birlikte gerçel sayıları oluşturur. √2 bir p/q kesrine eşit olsaydı p² = 2q² olurdu. Örneklerde bu eşitliği bulamamak tek başına ispat sayılmaz.",
+        "Bir işlemde önce parantezleri ve üsleri, ardından çarpma ve bölmeleri, son olarak toplama ve çıkarmaları oku. Aynı düzeydeki dört işlemden önce soldakini yap. −3² yazısında üs yalnız 3’e uygulanır, sonuç −9. (−3)² yazarsan sayı −3’tür, sonuç 9.",
+        "Eksiyle eksinin çarpımını dağılma özelliğiyle denetleyebilirsin. (−3) × (4 + (−4)) sıfırdır. Çarpımı açınca −12 + (−3) × (−4) elde edersin. Toplamın sıfır olması için son çarpım 12 etmelidir."
+      ]
     }
   ],
   "lab": {
@@ -103,15 +121,15 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
     }
   ],
   "worked": {
-    "title": "Aynı iki sayıdan iki ayrı cevap",
-    "prompt": "84 cm × 60 cm boyutlarındaki tezgâha eş kare karolar döşeyeceksin. Kesmeden döşeyebileceğin en büyük karonun kenarını bul. Tezgâhın üzerindeki iki ışık da 84 ve 60 saniyede bir yanıyor. Bu kez 84 ile 60 için hangi ortak özelliği ararsın?",
+    "title": "Karo döşeyen ustayla ışıkçının ortak hesabı",
+    "prompt": "24 × 18 santimetrelik bir panoyu eş karelerle kapla. Karelerin kenarları panonun kenarlarına paralel olsun. Kesmeden kullanabileceğin en büyük karenin kenarı kaç santimetredir? Pano üzerindeki iki ışık 24 ve 18 saniyede bir yanıyor. Birlikte yandıktan kaç saniye sonra yine birlikte yanarlar?",
     "steps": [
-      "Kısa kenarı uzun kenardan çıkar. 84 − 60 = 24. Bu ilk fark 60’ı tam bölmüyor. 60 = 2 × 24 + 12 ve 24 = 2 × 12. Son pozitif kalan 12 iki kenarı da tam ölçer.",
-      "84 ÷ 12 = 7 ve 60 ÷ 12 = 5. Beş sırada yedişer karodan toplam 35 karo gerekiyor. Sağlaması 35 × 12² = 5.040 cm².",
-      "Şimdi birlikte yanan ışıkların bir sonraki buluşmasını ara. İki aralığın da tam katı olan en kısa süre EKOK’tur. 84 × 60 ÷ 12 = 420 saniye.",
-      "420’yi önce 84’e, sonra 60’a böl. Beş ve yedi tam aralık geçti. Katlar şeridinde ilk ortak işareti bul."
+      "Panonun iki kenarının farkı 24 − 18 = 6 santimetre. Her iki kenarı da ölçen kare bu farkı da ölçmek zorunda.",
+      "6 santimetreyi dene. Uzun kenara 4, kısa kenara 3 kare sığıyor. 4 × 3 = 12 kare yeter. Daha büyük bir kare farkı tam ölçemez.",
+      "Işıkların aralıklarını say. İlk ışık 24, 48 ve 72. saniyelerde, ikincisi 18, 36, 54 ve 72. saniyelerde yanar. İlk ortak sayı 72.",
+      "Birimleri kontrol et. 6 santimetre bir kenar uzunluğu, 72 saniye iki ortak işaret arasında geçen süredir."
     ],
-    "result": "Karo kenarı 12 cm, ortak bekleme süresi 7 dakika. İlkinde her iki büyüklüğün içine sığan en uzun parçayı buldun. İkincisinde iki büyüklüğün de sığdığı en kısa süreyi aradın."
+    "result": "Panonun kenarlarını 6’ya böldün. Işıklarda bunun tersini yapıp 72’yi 24’e ve 18’e böldün. İlkinde ortak bir birim, ikincisinde iki düzenin de tekrarlandığı en kısa süre gerekiyordu."
   },
   "misconceptions": [
     {
@@ -146,11 +164,11 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
     },
     {
       "term": "EBOB",
-      "definition": "En büyük ortak bölen: iki ya da daha çok sayının hepsini kalansız bölen en büyük doğal sayı."
+      "definition": "Pozitif tam sayıların hepsini kalansız bölen en büyük pozitif sayı. 12 ve 18 için EBOB 6’dır."
     },
     {
       "term": "EKOK",
-      "definition": "En küçük ortak kat: verilen sayıların hepsinin katı olan en küçük pozitif doğal sayı; iki sayı için EBOB × EKOK = a × b."
+      "definition": "Pozitif tam sayıların hepsinin katı olan en küçük pozitif sayı. 12 ve 18 için EKOK 36’dır."
     },
     {
       "term": "Payda",
@@ -193,7 +211,7 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
       "explanation": "100 puanın 50’ye indiğini düşün. Yeniden 100’e ulaşmak için elindeki 50 kadar daha puan eklemen gerekir. Bu, kalan puanın %100’üdür."
     },
     {
-      "question": "Aşağıdaki kesirlerden hangisinin ondalık açılımı sonludur (devirli değildir)?",
+      "question": "Hangi kesri virgülden sonra sonlu sayıda basamakla tam olarak yazabilirsin?",
       "options": [
         "1/6",
         "5/12",
@@ -201,18 +219,18 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
         "2/7"
       ],
       "answer": 2,
-      "explanation": "Sade bir kesrin ondalığı, paydasında 2 ve 5'ten başka asal yoksa sonludur. 40 = 2³ × 5 olduğundan 7/40 = 0,175. 6 ve 12'nin paydasında 3, 7'nin paydasında 7 vardır: 1/6 = 0,1(6), 5/12 = 0,41(6), 2/7 = 0,(285714). Neden? 10 = 2 × 5; ancak bu asallardan oluşan bir payda 10'un bir kuvvetine genişletilebilir."
+      "explanation": "40 = 2³ × 5. Kesri 25 ile genişletince 7/40 = 175/1000 = 0,175 olur. Diğer kesirler sade hâldeler ve paydalarında 3 ya da 7 bulunuyor. Bu paydaları bir tam sayıyla çarparak 10’un bir kuvvetine ulaşamazsın."
     },
     {
-      "question": "144 = 2⁴ × 3² sayısının kaç pozitif böleni vardır?",
+      "question": "Üçgen bayraklar 8, yuvarlak bayraklar 12 metrede bir asılıyor. Başlangıçta iki tür bir arada. Sonraki kaçıncı metrede iki türü yine bir arada görürsün?",
       "options": [
-        "6 bölen",
-        "8 bölen",
-        "12 bölen",
-        "15 bölen"
+        "4. metrede",
+        "16. metrede",
+        "20. metrede",
+        "24. metrede"
       ],
       "answer": 3,
-      "explanation": "Bir bölen 2'yi 0'dan 4'e kadar (5 seçenek), 3'ü 0'dan 2'ye kadar (3 seçenek) kullanabilir; seçimler bağımsız olduğundan 5 × 3 = 15 bölen vardır: 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48, 72, 144. 02 sekmesine 144 yazarsanız formülle ve tek tek sayarak bulunan değerin ikisi de 15 çıkar."
+      "explanation": "8, 16, 24 ile 12, 24 dizilerinde ilk ortak konum 24’tür. Ortak bölen 4 ise iki aralığı da ölçebildiğin birimdir. 4. metrede henüz hiçbir bayrak yok."
     }
   ],
   "next": [
@@ -268,13 +286,20 @@ window.ACELYA_DIGEST["aritmetik-ve-sayilar"] = {
   "moments": {
     "12 birim": {
       "at": 650,
-      "question": "Alttaki iki baskıya bakarak üste bir desen daha sığacağını nasıl anlarsın?",
-      "description": "12 birimlik kurdele iki altılık baskıyla doldu. Üst kurdele alttakinden tam bir baskı boyu daha uzun."
+      "question": "Alttaki iki tam baskıyı üst sıraya kopyalasan açıkta kalan uç kaç baskı daha alır?",
+      "description": "Alt kurdelede iki altılı desen tamamlandı. Kesikli çizgi sağdaki 6 birimlik farkı işaretliyor."
     },
     "15 birim": {
       "at": 650,
-      "question": "Beş baskıdan oluşan alt sıra sana üstteki boş uç hakkında ne söylüyor?",
-      "description": "Altta beş tam desen var. Üstteki fazlalık bir desenin genişliği kadar, yani üç birim."
+      "question": "Alttaki beş baskıdan her birini bir birim genişletirsen iki kurdele de tam dolar mı?",
+      "description": "Alt sıra beş üçlük desenle doldu. Üstteki 18 birimlik kurdele alttakinden bir desen daha uzun."
     }
+  },
+  "reading": {
+    "question": "Daha uzun bir kurdele nasıl daha dar bir damga gerektirebilir?",
+    "intro": "18 ve 12 santimetrelik iki kurdeleye aynı deseni basıyorsun. 6 santimetrelik desen uzun kurdeleye üç, kısa kurdeleye iki kez tam sığıyor. Şimdi kısa kurdeleyi 15 santimetreye uzat. Yarım desen ve boşluk kalmasın. Hangi damgayı seçersin?",
+    "lens": "İki sol uç birleşince sağda açıkta kalan parçayı izle. Bu parçayı aşağı taşıyınca tam kaç desen sığıyor? Son karede iki sıradaki desenleri eşleştir.",
+    "practice": "Önce damgayı, sonra kurdeleyi değiştir",
+    "takeaway": "İkisini de tam ölçen bir parça arıyorsan bölenleri, ikisinin de tam sığdığı bir uzunluk arıyorsan katları karşılaştır. İki kurdelenin boy farkı ilk ipucundur. Kısa kurdeleye de tam sığıp sığmadığını dene."
   }
 };

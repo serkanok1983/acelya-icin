@@ -108,6 +108,25 @@
         }
         ink(g, 727, y + 39, length, 25, color);
       }
+      if (align === 1) {
+        // Farktan kopyalanan damganın izini, iki şerit dolduğunda da koru.
+        g.rect(split + 1, 95, w - 2, 60, t < 0.95 ? "#ffc46d22" : "#ffc46d44", C.sun, 3);
+        if (transfer === 1) {
+          for (let j = 1; j < n / width; j++) {
+            const u = x + j * w;
+            dash(g, u, 156, u, 174, C.ice);
+            dash(g, u, 216, u, 235, C.ice);
+          }
+          if (t >= 0.95) {
+            for (let j = 0; j < n / width; j++) {
+              const a = x + (j + 0.5) * w;
+              g.line(a, 160, a, 230, C.ice, 2);
+              token(g, a, 195, C.ice, 6);
+            }
+            ink(g, start, 202, "+1", 25, C.sun);
+          }
+        }
+      }
       if (align === 1 && t < 0.43) {
         const X = L(start, x + w / 2, transfer);
         const Y = L(94, 235, transfer) - 12 * Math.sin(transfer * pi);
@@ -119,7 +138,11 @@
         const [left, y, size, f] = ribbons[upper ? 0 : 1];
         const u = left + size * s * f;
         g.line(u, y - 7, u, y + 69, C.white, 3);
-        if (t < 0.95) ink(g, 400, 204, (upper ? "Üst" : "Alt") + " kurdeleye kaç baskı sığar?", 21);
+        if (t < 0.95) {
+          const stamped = Math.floor((size / width) * f);
+          ink(g, 400, 204, (upper ? "Üst" : "Alt") + " kurdele  ·  " + stamped +
+            " tam baskı  ·  " + stamped * width + " birim", 23);
+        }
       }
       ink(g, 400, 367, t >= 0.95 ? "18 = " + (18 / width) + " × " + width + "     ·     " +
         n + " = " + (n / width) + " × " + width : "Her iki uçta da desen tam olmalı", 23, C.sun);
@@ -211,12 +234,12 @@
   define(
     b,
     "birim-cember",
-    "İki yönde dön, iki izi karşılaştır",
+    "Hangi iki açı aynı yüksekliği verir?",
     "Yarıçapı 1 olan çemberin en sağından başla. Aynı büyüklükte iki açıdan biri yukarı, diğeri aşağı açılsın. Hangi koordinatlar eşit kalır?",
     [
-      ["İki uç", "Parlak nokta seçtiğin yönde gidiyor. İçi boş halka ters yönde aynı yolu alıyor. İkisini birleştiren düşey çizginin yatay ekseni kestiği yere bak."],
-      ["60°’de dur", "Yolun yarısında yatay koordinat 0,5. Yönü şimdi değiştir. Sarı çizgi yerinde kalırken turkuaz çizginin ucuna ne oldu?"],
-      ["Dik açıyı geç", "90°’de yatay bileşen sıfır. Dönmeyi sürdürünce nokta merkezin soluna geçiyor. 120°’nin sinüsünü 60°’ninkiyle karşılaştır."],
+      ["İki uç", "Parlak nokta seçtiğin yönde gidiyor. İçi boş halka ters yönde aynı açıyı tarıyor. İkisini birleştiren düşey çizginin yatay ekseni kestiği yere bak."],
+      ["Yarı yolda dur", "Yolun yarısında yatay koordinat 0,5. Yönü değiştirince turkuaz çizginin hangi tarafı işaret ettiğine bak. Sarı çizginin yönü de değişiyor mu?"],
+      ["Dik açıyı geç", "Dik açıda yatay bileşen sıfır. Son çeyrekteki kesik çizgi aynı yükseklikteki iki konumu birleştiriyor. Hareketin sonunda yatay bileşenlerin işaretlerini karşılaştır."],
     ],
     (g,t) => {
       const ox = 198, oy = 191, r = 139;
@@ -233,7 +256,13 @@
       g.line(36,oy,365,oy,C.dim,1.5);
       g.line(ox,30,ox,349,C.dim,1.5);
       g.path([[ox,oy],[X,oy],[X,Y]],null,0,"#316b6977",true);
+      // Seçilen yönün izini, ters yöndeki noktanın yolundan ayır.
+      pathFn(g,point,0,-angle*sign,C.sky,2,64);
       pathFn(g,point,0,angle*sign,C.ice,4,64);
+      if (t > 0.75) {
+        dash(g,X,Y,2*ox-X,Y,C.white);
+        g.circle(2*ox-X,Y,6,C.night,C.ice,2);
+      }
       dash(g,X,Y,X,2*oy-Y,C.sky);
       g.line(ox,oy,X,2*oy-Y,C.grid,2);
       g.line(ox,oy,X,oy,C.sun,6);
@@ -248,6 +277,12 @@
         g.line(left,cy,right,cy,C.grid,2);
         for (let k=0;k<=4;k++) g.line(left+k*width/4,cy-51,left+k*width/4,cy+51,C.grid,1);
         pathFn(g,u=>[left+width*u,cy-48*fn(u*2*pi/3)],0,t,col,4,60);
+        if (col === C.ice && t > 0.75) {
+          // sin(θ) = sin(π − θ). İki ölçü eş zamanlı okunabilir.
+          const previous = left + (1.5 - t)*width;
+          dash(g,previous,cy-v*48,left+t*width,cy-v*48,C.white);
+          g.circle(previous,cy-v*48,6,C.night,C.ice,2);
+        }
         token(g,left+t*width,cy-v*48,col,7);
       }
       for (let k=0;k<=4;k++) ink(g,left+k*width/4,375,F(sign*k*30)+"°",18,C.dim);
@@ -255,6 +290,7 @@
     {
       label: "Dönme yönü",
       options: ["Saat yönünün tersi", "Saat yönü"],
+      captions: [null, [null, null, "−90°’de nokta en altta. Geriye kalan yolda çizilen yatay kesik çizgi iki noktayı birleştiriyor. −120° ile −60° arasında hangi bileşen aynı kaldı?"]],
       results: [
         "90°’de nokta tam tepede. 120°’ye geldiğinde yatay koordinat −0,5, düşey koordinat yaklaşık 0,866. İlk 60°’deki yüksekliğe yeniden ulaştı.",
         "−90°’de nokta en altta. −120°’de yatay koordinat −0,5, düşey koordinat yaklaşık −0,866. Ters yöndeki noktaya göre yalnız düşey işaret değişti.",
@@ -332,10 +368,28 @@
         const y = j < 3 ? 199 : 169;
         token(g, L(x - 33 * settle, 593 + ((j % 3) * (answer === 5 ? 2 : 1) + Math.floor(j / 3) - (answer - 1) / 2) * 37, spread), L(y, 199, spread), C.ice, 12);
       }
-      if (lift === 1 && taken < 3) ink(g, 400, 90, "Çıkan pul çiftleri   " + taken + " / 3", 21, C.ice);
+      if (lift === 1 && taken < 3) {
+        // Terazinin iki yanından aynı anda çıkan pulları birbirine bağla.
+        const f = ease(clamp(pairs - taken)), offset = (2 - taken) * 29;
+        const cx = 270 + offset, cy = 199 - 87 * f, rx = L(560, 513, settle) + offset;
+        if (f < 0.88) {
+          dash(g, cx, cy - 19, cx, cy - 35, C.ice);
+          dash(g, cx, cy - 35, rx, cy - 35, C.ice);
+          dash(g, rx, cy - 35, rx, cy - 19, C.ice);
+        }
+        ink(g, 400, 77, "Kaldırılan çift sayısı   " + taken + " / 3", 22, C.ice);
+      }
       if (verify) {
         g.rect(119, 336, 562 * verify, 44, "#244b50");
-        ink(g, 400, 366, "2 × " + answer + " + 3 = " + answer + " + " + count, 23);
+        ink(g, 400, 366, "2 × " + answer + " + 3 = " + answer + " + " + count + " = " + (answer + count), 24);
+        const unit = 14, span = unit * (answer + count);
+        for (const [x, bags] of [[207, 2], [593, 1]]) {
+          for (let j = 0; j < answer + count; j++) {
+            const filled = clamp(verify * (answer + count) - j);
+            g.rect(x - span / 2 + j * unit, 91, 12, 14 * filled, j < answer * bags ? C.sun : C.ice);
+          }
+        }
+        ink(g, 400, 104, "İlk denge", 22, C.dim);
       } else ink(g, 400, 366, lift < 1 ? "Her iki kefeden birer kese" :
         "Her iki kefeden üçer pul", 22, C.sun);
     },
@@ -424,7 +478,21 @@
           const X = u + (j % 6) * s, Y = top + Math.floor(j / 6) * s;
           const filled = ease(clamp(reveal * (n * 6 + 1) - j));
           g.rect(X, Y, s, s, null, "#e8f3e48c", 1.5);
-          if (filled) g.circle(X + s / 2, Y + s / 2, 5 * filled, C.white);
+          if (filled) {
+            const row = Math.floor(j / 6);
+            g.rect(X + 2, Y + 2, (s - 4) * filled, s - 4, row % 2 ? "#142d3980" : "#a7ecff20");
+            g.circle(X + s / 2, Y + s / 2, 5 * filled, C.white);
+          }
+        }
+      }
+      if (move === 1) {
+        // Her tamamlanan sırayı, o ana dek sayılan bütün karelerle ilişkilendir.
+        for (let row = 1; row <= n; row++) {
+          const f = ease(clamp(reveal * (n * 6 + 1) - row * 6));
+          if (!f) continue;
+          const r = top + (row - .5) * s;
+          g.line(u - 13, r, u - 69 * f, r, C.ice, 2);
+          ink(g, u - 83, r + 8, row + " × 6 = " + row * 6, 21, C.ice, "right");
         }
       }
       const start = x + d * move;
@@ -632,10 +700,10 @@
   define(
     b,
     "konik-kesitler",
-    "Bir ip iki çivi arasında ne çizer?",
+    "İpin hangi kolu uzuyor?",
     "İpin uçlarını iki çiviye bağla. Toplam uzunluk 360 mm. Kalemi elipsin tepesinden sağa doğru gezdir. İki kol ne zaman eşit olur?",
     [
-      ["Eşit iki kol", "Başlangıçta kalem çivilerin tam ortasının üzerinde. İpin uzunluğu iki kola eşit bölündü. Çivileri yakınlaştırınca kalemin yüksekliği ne oluyor?"],
+      ["Eşit iki kol", "Başlangıçta kalem çivilerin tam ortasının üzerinde. İp iki eş kola ayrılıyor. Kesik çizgili diğer elipsi karşılaştırma için ekledik. Hangi noktada iki elips birbirine değiyor?"],
       ["İpi paylaştır", "Kalemin sol çiviye uzaklığı arttıkça sağ çiviye uzaklığı kısalıyor. Sağdaki iki renk arasında hareket eden çizginin nerede yön değiştirdiğini izle."],
       ["Sağ uca var", "Kalem iki çivinin hizasına döndü. Uzun koldan kısa kolu çıkar. Sonucu çivilerin arasındaki uzaklıkla karşılaştır."],
     ],
@@ -653,6 +721,12 @@
       g.ctx.fillStyle="#1b3742";
       g.ctx.fill();
       g.ctx.restore();
+      // Aynı ipin diğer çivi düzeninde çizdiği elips de aynı iki uçtan geçer.
+      const other = g.choice ? 125 : 52;
+      g.ctx.save();
+      g.ctx.setLineDash([6,6]);
+      pathFn(g,u=>[ox+k*a*Math.cos(u),oy-k*Math.sqrt(a*a-other*other)*Math.sin(u)],0,U,C.sky,2,124);
+      g.ctx.restore();
       dash(g,ox-k*a,oy,ox+k*a,oy);
       dash(g,ox,oy-k*h,ox,oy+k*h);
       pathFn(g,f,first,angle,C.white,3,156);
@@ -669,8 +743,9 @@
       g.line(cut,139,cut,182,C.white,4);
       for(let j=0;j<=12;j++) g.line(432+j*26.4,174,432+j*26.4,179+(j%3===0?6:0),C.dim,2);
       ink(g,590,221,"Sağ kol   "+F(right,1)+" mm",23,C.ice);
-      ink(g,590,288,"Uzunluk farkı",20,C.dim);
-      ink(g,590,331,F(Math.abs(left-right),1)+" mm",29);
+      ink(g,590,270,"Fark   "+F(Math.abs(left-right),1)+" mm",24);
+      ink(g,590,331,"Yarı yükseklik",21,C.dim);
+      ink(g,590,370,F(h,1)+" mm",26,C.ice);
       ink(g,218,378,"İki çivinin arası   "+2*c+" mm",21,C.sky);
       g.ctx.save();
       g.ctx.translate(x,y);
@@ -717,7 +792,10 @@
           [554, 251],
         ],
         edges = [[0, 0], [1, 0], [2, 1], ...(g.choice ? [[2, 0]] : [])];
-      const counts = [0, 0, 0];
+      const counts = [0, 0, 0], shelves = [[], []];
+      ink(g, 236, 37, "Kitap kodu", 22);
+      ink(g, 554, 37, "Raf", 22);
+      ink(g, 685, 37, "Kayıtlar", 22);
       edges.forEach(([i, j], n) => {
         const k = ease(part(t, n * 0.21, n * 0.21 + 0.29)),
           [x, y] = left[i],
@@ -726,18 +804,31 @@
         const color = n === 3 ? C.red : C.ice;
         arrow(g, x + 24, y, endX, endY, color, n === 3 ? 5 : 3);
         if (k > 0 && k < 1) token(g, endX, endY, color, 8);
-        if (k === 1) counts[i]++;
+        if (k === 1) {
+          counts[i]++;
+          shelves[j].push(i);
+        }
       });
       left.forEach(([x, y], i) => {
         const color = counts[i] > 1 ? C.red : counts[i] ? C.ice : C.dim;
         node(g, x, y, 21, "ABC"[i], color);
         ink(g, 114, y + 7, counts[i] + " adres", 22, color);
       });
-      right.forEach(([x, y], i) => node(g, x, y, 23, i + 1, C.sun));
+      right.forEach(([x, y], i) => {
+        node(g, x, y, 23, i + 1, C.sun);
+        g.rect(612, y+29, 146, 8, "#b98a67");
+        shelves[i].forEach((book, slot) => {
+          const u=624+slot*42, h=62+book*7;
+          const tone=counts[book]>1 ? C.red : [C.ice,C.sky,C.sun][book];
+          g.rect(u,y+29-h,35,h,tone);
+          g.rect(u+4,y+20-h,27,2,C.night);
+          ink(g,u+17,y+8,"ABC"[book],22,C.night);
+        });
+      });
       note(
         g,
         "Her girdinin çıkış sayısına bak",
-        t < 0.92 ? "" : g.choice ? "C’nin iki adresi var" : "Her kitabın tek adresi var",
+        t < 0.92 ? "" : g.choice ? "C iki rafta kayıtlı" : "Her kitabın tek adresi var",
       );
     },
     {
@@ -863,7 +954,7 @@
   define(
     b,
     "pisagor",
-    "Bir kare nasıl iki kareye dönüşür?",
+    "Tek boşluktan iki kareye",
     "Soldaki düzeni sağa kopyaladık. Dört üçgenden hiçbirini kesmeden kaydıracağız. Geriye kalan yerin biçimi değişince alanı da değişir mi?",
     [
       [
@@ -872,7 +963,7 @@
       ],
       [
         "Çapraz kaydır",
-        "Sağ alttaki üçgeni izle. İki ucu komşu üçgenlerin kenarlarını takip ediyor. Sol üstteki eşine ulaşınca birlikte bir dikdörtgen kuruyorlar.",
+        "Sağ alttaki üçgeni izle. Köşeleri komşu üçgenlerin kenarları boyunca ilerliyor. Sol üstteki eşiyle birleşince çerçevesi çizilen dikdörtgenin alanını oku.",
       ],
       [
         "İki kareyi topla",
@@ -915,6 +1006,11 @@
             const [X, Y] = ring[(j + 1) % 4], a = clamp(count - j);
             if (a > 0) g.line(u, v, L(u, X, a), L(v, Y, a), C.sun, 4);
           });
+          // Hipotenüsler arasındaki açının dik olduğunu göster.
+          if (count >= 1) {
+            const [u,v] = ring[0], k = 16 / Math.hypot(a,h);
+            g.path([[u+h*k,v+a*k],[u+(h-a)*k,v+(a+h)*k],[u-a*k,v+h*k]],C.white,2.5);
+          }
           ink(g, x + 3.5 * s, top + 3.5 * s + 11, "c²", 37, C.sun);
           ink(g, x + 3.5 * s, 372, "49 − 4 × " + (a * h / 2) + (t >= 0.94 ? " = " + (a * a + h * h) : ""), 24, C.sun);
         } else if (q === 1) {
@@ -928,6 +1024,17 @@
             g.rect(u + n * s / 2 - 22, v + n * s / 2 - 20, 44, 40, "#463927");
             ink(g, u + n * s / 2, v + n * s / 2 + 9, n + "²", 26, C.sun);
           }
+        }
+        if (k && f === 1) {
+          const stamp = (dx,dy,w,vh) => {
+            const [u,v] = point(k,dx,dy);
+            g.rect(u,v,w*s,vh*s,null,C.ice,2);
+            const mx = u+w*s/2, my = v+vh*s/2;
+            g.rect(mx-22,my-19,44,38,C.night);
+            ink(g,mx,my+9,String(a*h),25,C.ice);
+          };
+          stamp(0,0,a,h);
+          if (q === 1) stamp(a,h,h,a);
         }
       });
       ink(g, 400, 205, "=", 38, C.white);
@@ -958,7 +1065,7 @@
     [
       ["İskeleyi hedefle", "Turkuaz ok durgun suda ne kadar ilerleyeceğini gösteriyor. Kıyıda suya bıraktığın yeşil yaprağa bak. Sal hangi yönde yaprağı geride bırakıyor?"],
       ["Akıntıyı ekle", "Altın ok suyun seni aynı sürede yana taşıdığı mesafe. Saldan aşağı inen kesikli çizgi yaprağa ulaşıyor. Sal ile yaprak aynı miktarda yana kayıyor."],
-      ["İki rotayı karşılaştır", "Akıntıyı tersine çevirince ulaştığın yer iskelenin öbür yanına geçti. Varış süresi ile kıyı boyunca sürüklenme miktarını karşılaştır."],
+      ["İki rotayı karşılaştır", "Soluk iz, aynı hızdaki akıntı ters yönde olsaydı izleyeceğin yolu gösteriyor. İki rotanın aynı anda karşı kıyıya varmasını hangi bileşen açıklıyor?"],
     ],
     (g,t) => {
       const d=g.choice?-1:1, x=397, y=295, dx=138*t*d, dy=-230*t;
@@ -983,6 +1090,19 @@
       ink(g,654,34,g.choice?"Akıntı   ←   3 m/s":"Akıntı   3 m/s   →",22,C.sun);
       dash(g,x,65,x,y);
       dash(g,cx,cy,cx,y,C.dim);
+      // Aynı anda ters akıntıdaki konumu ve beşer saniyelik izleri göster.
+      const mirror = x-dx;
+      dash(g,x,y,mirror,cy,"#a5d5e6");
+      for(let i=1;i<=4*t;i++) g.circle(x-d*i*34.5,y-57.5*i,4,C.night,"#a5d5e6",1.5);
+      if(t>.14) {
+        g.circle(mirror,cy,8,C.night,"#a5d5e6",3);
+        dash(g,mirror,cy,x,cy,"#a5d5e6");
+      }
+      for(let i=1;i<=3;i++) {
+        const mark=y-57.5*i;
+        g.line(22,mark,38,mark,C.dim,2);
+        ink(g,47,mark+6,(25*i)+" m",19,C.white,"left");
+      }
       arrow(g,x,y,x,cy,C.ice,5);
       arrow(g,x,cy,cx,cy,C.sun,5);
       arrow(g,x,y,cx,cy,C.red,4);

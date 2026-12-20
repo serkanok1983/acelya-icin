@@ -353,7 +353,7 @@
   );
   add(
     "ispat-yontemleri",
-    "Bir kareden kaç çift çıkar?",
+    "Son kareye bir eş bulabilir misin?",
     "“n² çiftse n çifttir.” Bu cümleyi sınamak için ters yönden yaklaş. Kenardaki hücre sayısı tek olsaydı bütün kareyi ikişer ikişer kaplayabilir miydin?",
     [
       ["Satırları kapla", "İki hücrelik yatay taşları soldan sağa koy. İlk satır bitince bir sonraki satırın da aynı biçimde biteceğini nasıl anlarsın?"],
@@ -388,6 +388,14 @@
       };
       for (let i=0; i<n*k; i++) domino(2*(i%k),Math.floor(i/k),false,g.phase(along-i,0,1));
       for (let j=0; j<k; j++) domino(n-1,2*j,true,g.phase(down-j,0,1));
+      // Her yeni taşın iki farklı renkten birer kare örttüğünü görünür kıl.
+      // Aynı renk düzeni iki köşesi eksik tahta alıştırmasında da kullanılır.
+      for (let row=0; row<n; row++) for (let col=0; col<n; col++) {
+        const inPair = col < n-1 ? row*k+Math.floor(col/2) < horizontal : row < 2*vertical;
+        const x=x0+(col+.5)*size, y=y0+(row+.5)*size;
+        if ((row+col)%2) g.circle(x,y,size*.095,inPair?ink:gold);
+        else if(inPair) g.circle(x,y,size*.067,col===n-1?gold:jade);
+      }
       center(g, 572, 55, "Yerleşen taşlar", 25);
       for (const [label,c,y,count] of [["Yatay",jade,112,horizontal],["Dikey",gold,178,vertical]]) {
         g.text(419,y,label,23,c);
@@ -402,10 +410,11 @@
       } else {
         const x = 328-size/2, y=340-size/2;
         g.rect(x-size/2+3,y-size/2+3,size-6,size-6,clay);
-        g.circle(x,y, size*.13,ink);
+        g.circle(x,y,size*.26,ink);
+        center(g,x,y+6,"1",18,paper);
         // Önce köşeyi sayaca bağla. Ardından aynı sayımı her tek kenar için yaz.
         const u = g.phase(p,0,.57);
-        const route = [[x,y],[377,y],[377,265],[718,265],[718,258]];
+        const route = [[x+size*.26,y],[377,y],[377,265],[718,265],[718,258]];
         for (let j=0; j<4; j++) {
           const [a,b] = route[j], [c,d] = route[j+1];
           const q = g.phase(u, j/4, (j+1)/4);
