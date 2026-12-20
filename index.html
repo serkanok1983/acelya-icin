@@ -1792,6 +1792,14 @@
         } else if (progressChanged) {
           renderMenu();
         }
+        // iOS, geçmişten dönerken otomatik doldurması kapalı alanı pageshow
+        // sonrasında boşaltabiliyor. Sonuçlar değişmediyse sorguyu geri koy.
+        const status = searchStatus.textContent;
+        if (menu.query) requestAnimationFrame(() => {
+          if (!searchInput.value && searchStatus.textContent === status && document.activeElement !== searchInput) {
+            searchInput.value = menu.query;
+          }
+        });
         window.scrollTo(0, menu.scrollTop);
         if (menu.openedCardHref) {
           document.querySelector(`#menuBody a.menu-card[href="${CSS.escape(menu.openedCardHref)}"]`)?.focus({ preventScroll: true });
