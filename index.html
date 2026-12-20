@@ -1670,6 +1670,9 @@
         const body = document.getElementById("menuBody");
         const category = MENU.find(({ id }) => id === activeCategory);
         const visibleCategories = category ? [category] : MENU;
+        // Safari geçmişten dönerken alanı varsayılan değerine sıfırlayabilir.
+        // Okurun silmesi de dahil, en son işlenen sorguyu bu sekmede koru.
+        searchInput.defaultValue = searchInput.value;
         const rawQuery = searchInput.value.trim();
         const query = normalizeSearch(rawQuery);
 
@@ -1792,14 +1795,20 @@
         } else if (progressChanged) {
           renderMenu();
         }
-        // iOS, geçmişten dönerken otomatik doldurması kapalı alanı pageshow
-        // sonrasında boşaltabiliyor. Sonuçlar değişmediyse sorguyu geri koy.
-        const status = searchStatus.textContent;
-        if (menu.query) requestAnimationFrame(() => {
-          if (!searchInput.value && searchStatus.textContent === status && document.activeElement !== searchInput) {
-            searchInput.value = menu.query;
-          }
-        });
+        // iOS ilk çizimden sonra da alanı boşaltabiliyor. Yeni bir arama
+        // yapılmışsa veya okur kutuyu temizlemişse eski metni geri yazma.
+        if (menu.query) {
+          const restore = () => {
+            if (!searchInput.value && searchInput.defaultValue === menu.query && document.activeElement !== searchInput) {
+              searchInput.value = menu.query;
+            }
+          };
+          requestAnimationFrame(() => {
+            restore();
+            requestAnimationFrame(restore);
+          });
+          setTimeout(restore, 350);
+        }
         window.scrollTo(0, menu.scrollTop);
         if (menu.openedCardHref) {
           document.querySelector(`#menuBody a.menu-card[href="${CSS.escape(menu.openedCardHref)}"]`)?.focus({ preventScroll: true });

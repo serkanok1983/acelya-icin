@@ -55,10 +55,14 @@ async function checkSearch(browser, width, height) {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     if (mobile) await page.addInitScript(() => {
-      // Safari'deki form sıfırlamasını, sayfanın kendi ilk çiziminden önce yinele.
+      // Safari alanı hem ilk çizimde hem de daha sonra boşaltabiliyor.
       window.addEventListener("pageshow", () => {
         if (history.state?.acelyaMenu?.query !== "otonom") return;
-        requestAnimationFrame(() => { document.querySelector("#searchInput").value = ""; });
+        const input = document.querySelector("#searchInput");
+        requestAnimationFrame(() => {
+          input.value = "";
+          requestAnimationFrame(() => { input.value = ""; });
+        });
       });
     });
     await page.goto(home);
@@ -130,6 +134,12 @@ async function checkSearch(browser, width, height) {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     assert.equal(await search.inputValue(), "otonom");
     await page.waitForFunction(() => document.activeElement?.getAttribute("href") === "otonom-araclar-ve-iha.html");
+    assert.equal(await search.evaluate(input => input.defaultValue), "otonom");
+    await search.press("Escape");
+    await search.press("Tab");
+    assert.equal(await search.evaluate(input => input.defaultValue), "");
+    await page.waitForTimeout(400);
+    assert.equal(await search.inputValue(), "", "Okurun sildiği sorgu geri gelmemeli");
 
     await search.fill("boş iskele");
     if (mobile) await page.getByRole("combobox", { name: "Kategori", exact: true }).selectOption("mat");
