@@ -1726,13 +1726,13 @@ requestAnimationFrame(frame);
       band.setAttribute("width", 44 * sigma);
     });
     const offset = estimate - 6, error = Math.abs(estimate-7);
-    get("sonuc").textContent = "Kameranın ağırlığı %" + fmt(100*gain) + ". " +
-      (offset === 0 ? "İki okuma aynı. Yalnızca belirsizlik azaldı." :
-       "6 metreden " + fmt(Math.abs(offset)) + " m " + (offset>0 ? "ileri" : "geri") + " kaydık. Yeni tahmin " + fmt(estimate) + " m.") +
-      (known ? " Zemin kaydıyla fark " + fmt(error) + " m. " +
-        (error > uncertainty ? "Gerçek konum turkuaz aralığın dışında. Küçük bir hata payı doğruluğu garanti etmez." :
-         "Tek bir kayıt, hata payının her denemede doğru hesaplandığını göstermeye yetmez.") :
-        "Okumayı sabit tutup kameranın hata payını değiştir. Tahmin hangi uca yaklaşıyor?");
+    const change = offset === 0 ? "İki okuma aynı. Yalnızca belirsizlik azaldı." :
+      "6 metreden " + fmt(Math.abs(offset)) + " m " + (offset>0 ? "ileri" : "geri") + " kaydık. Yeni tahmin " + fmt(estimate) + " m.";
+    const comparison = known ? "Zemin kaydıyla fark " + fmt(error) + " m. " +
+      (error > uncertainty ? "Gerçek konum turkuaz aralığın dışında. Küçük bir hata payı doğruluğu garanti etmez." :
+       "Tek bir kayıt, hata payının her denemede doğru hesaplandığını göstermeye yetmez.") :
+      "Okumayı sabit tutup kameranın hata payını değiştir. Tahmin hangi uca yaklaşıyor?";
+    get("sonuc").textContent = ["Kameranın ağırlığı %" + fmt(100*gain) + ".", change, comparison].join(" ");
   }
   get("okuma").closest("section").addEventListener("input", render);
   render();
