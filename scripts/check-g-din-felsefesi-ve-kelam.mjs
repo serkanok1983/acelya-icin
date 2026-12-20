@@ -143,7 +143,7 @@ if(process.argv.includes('--browser')){
     eq(await page.evaluate(()=>document.title.length<=80),true);
     /* Keşif Defteri yüklenip görünür olmalı */
     await page.waitForFunction(()=>{const d=document.querySelector('.digest');return !!d&&d.getBoundingClientRect().height>0&&getComputedStyle(d).display!=='none';},null,{timeout:8000});checks++;
-    { const d=await page.evaluate(()=>document.querySelector('.digest').textContent);ok(d.includes('Aynı kanıt, farklı sonsallar')&&d.includes('karma strateji'),'defter içeriği'); }
+    { const d=await page.evaluate(()=>document.querySelector('#kesif-defteri').textContent);ok(d.includes('Aynı kanıt, farklı sonsallar')&&d.includes('karma strateji'),'defter içeriği'); }
     await page.locator('#pStepNote').waitFor({state:'attached'});checks++;
     /* 1. sekme */
     eq(await page.locator('#aSel').inputValue(),'kalam');await has('aValid','Geçerli · 8 satır');await has('aSupport','1 / 8');await has('aCount','0 kabul · 3 askıda · 0 ret');await has('aFollow','Hayır');await has('aStatus','Henüz hiçbir öncüle');

@@ -269,7 +269,7 @@ window.ACELYA_CATALOG = {
   },
   "analitik-felsefe": {
     "title": "Analitik Felsefe: Dil, Mantık ve Kanıt",
-    "tagline": "Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.",
+    "tagline": "Aynı kilidi iki kez açtın. Kaç farklı anahtar kullandın? Frege’nin özdeşlik sorusunu ve Russell’ın teklik koşulunu kapı defterindeki kayıtlarla incele.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -512,7 +512,7 @@ window.ACELYA_CATALOG = {
   },
   "arkeoloji-ve-tarihleme": {
     "title": "Arkeoloji ve Tarihleme: Geçmişin Sırası ve Yaşı",
-    "tagline": "Bir çukurun dolgusu kestiği tabakadan neden gençtir, bir radyokarbon yaşı neden tek bir yıl değil de birkaç aralık verir? Arkeoloji geçmişin önce sırasını, sonra yaşını bulur; yöntemler birbirini denetler.",
+    "tagline": "1250’de döşenen taşların altında 1320 tarihli bir sikke buldun. Çukurun kenarını izle ve sikkenin hangi olayın tarihini sınırladığını keşfet.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1244,7 +1244,7 @@ window.ACELYA_CATALOG = {
   },
   "bilim-felsefesi": {
     "title": "Bilim Felsefesi: Sınır, Sınama, Devrim ve Gerçeklik",
-    "tagline": "İki model ilk üç geçitte aynı hızı öngörüyor. Tek ölçümle aralarındaki farkı bul ve beklenmeyen bir sonuçta hangi varsayımları sorgulayacağını seç.",
+    "tagline": "Bir radarın okuduğu hızı iki modelin öngörüleriyle karşılaştır. Aynı ölçümde hata sınırı daralınca iki öngörüyü birden nasıl eleyebilirsin?",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -1261,7 +1261,7 @@ window.ACELYA_CATALOG = {
   },
   "bilim-tarihinden-deneyler": {
     "title": "Bilim Tarihinden Beş Deney: Ölçüm, Belge ve Efsane",
-    "tagline": "Terazinin ilk dönüşünü yakala. Bir gölgeden Dünya’nın çevresine, salınan bir çubuktan Dünya’nın yoğunluğuna giderken hangi bilgiyi eklediğini bul.",
+    "tagline": "Çubuk bir an durduğunda dengeyi geçmiş olabilir mi? Cavendish’in üç ölçümünü cetvelde dene. Beş tarihî deneyde gözlemden sonuca giden adımları izle.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2112,7 +2112,7 @@ window.ACELYA_CATALOG = {
   },
   "din-felsefesi-ve-kelam": {
     "title": "Din Felsefesi ve Kelâm: Argümanı Öncül Öncül Okumak",
-    "tagline": "Tanrı’nın varlığına ve yokluğuna dair argümanların neredeyse hepsi biçimce geçerlidir; bin yıllık tartışma öncüllerde sürer. Hangi öncülü kabul ettiğine göre neyin çıktığını gör; kazanan ilan edilmez.",
+    "tagline": "Yıldızlı bir taş hangi kutudan gelmiş olabilir? Bir gözlemin bir görüşü desteklemesiyle öncüllerin bir sonucu zorunlu kılmasını ayır.",
     "field": "Din ve İnanç",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2826,7 +2826,7 @@ window.ACELYA_CATALOG = {
   },
   "epistemoloji": {
     "title": "Epistemoloji: Bilmek, Şans ve Şüphe",
-    "tagline": "Doğru ve gerekçeli bir inanç bile bilgi olmayabilir. Gettier vakalarını yargıla, şüphecinin üç öncülünden birini bırak, gerekçe zincirini kur, beyaz ayakkabının kuzgunlar hakkında ne söylediğini Bayes kuralıyla ölç.",
+    "tagline": "Aynı siyah kuzgunu dört kez görmekle dört ayrı kuzgun görmek ne zaman farklı kanıt sağlar? İki adanın kayıtlarını karşılaştır. Bilmekle doğru tahmin etmeyi ayır.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -2922,7 +2922,7 @@ window.ACELYA_CATALOG = {
   },
   "etik-ve-ahlak-felsefesi": {
     "title": "Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem",
-    "tagline": "Belediye planı, kapıdaki katil ve tramvay makası aynı sayfada: toplam fayda, evrensellik sınavı ve altın orta yan yana; hangi kuramın kazandığını ilan etmiyor, sen kaydırıcı ve vakalarla görüyorsun.",
+    "tagline": "Bir otobüs hattında elli kişinin yolu kısalıyor, diğerinde otuz kişinin yolu uzuyor. Aktarmayı kaçıranların gerekçelerini dinleyip yeni tarifeyi savun.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -3152,7 +3152,7 @@ window.ACELYA_CATALOG = {
   },
   "felsefi-dusunce-deneyleri": {
     "title": "Felsefi Düşünce Deneyleri: Hayal Edilen Durum, Gerçek Sorun",
-    "tagline": "Kendi yerini bilmeden beş payı karşılaştır. Bir geminin parçaları yenilenince kimliğine ne olduğunu düşün. Her kararda hangi varsayıma güvendiğini sına.",
+    "tagline": "Aynı oyu veren iki arkadaşın gerekçelerini beş payı yeniden dağıtarak sına. Sonra geminin kalaslarını değiştir ve hangi ilkeye bağlı kaldığını düşün.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4958,7 +4958,7 @@ window.ACELYA_CATALOG = {
   },
   "karsilastirmali-dinler-tarihi": {
     "title": "Karşılaştırmalı Dinler Tarihi: Tanımdan Sayıma",
-    "tagline": "Din araştırması inançların doğru olup olmadığını sormaz; insanların neye inandığını, metinlerini nasıl aktardığını ve kendilerini nasıl saydırdığını sorar. Tanımları, tarihleri ve sayımları kendin sına.",
+    "tagline": "Ramazan ve Pesah’ın tarihlerini belirleyen iki takvimde ayları say. Bir el yazmasının tarihini ve bir sayımın sonucunu hangi kaynaklarla yorumlayabilirsin?",
     "field": "Din ve İnanç",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6137,7 +6137,7 @@ window.ACELYA_CATALOG = {
   },
   "mantik-ve-argumantasyon": {
     "title": "Mantık ve Argümantasyon: Biçim, Kanıt ve Paradoks",
-    "tagline": "Doğru bir sonuç, iyi bir argüman demek değildir. Doğruluk tablosu kur, karşı model ara, kuralları tek tek uygulayarak kanıt yaz; sonra safsatalara ve iki bin yılı aşkın paradokslara bak.",
+    "tagline": "Limanın ışığı yandığında alarm çalmış mıdır? Kuledeki iki denemeyi karşılaştır. Bir kuralı tersine çevirince hangi olasılığın elendiğini bul.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7567,7 +7567,7 @@ window.ACELYA_CATALOG = {
   },
   "pragmatizm": {
     "title": "Pragmatizm: Peirce, James ve Dewey",
-    "tagline": "İki düşünce doğruysa uygulamada ne farklı olur? Peirce’ın ölçütünü, James’in doğruluk tartışmasını ve Dewey’nin araştırma anlayışını karşılaştır.",
+    "tagline": "Dört fidana sekiz birim su yetebilir mi? Sulama düzenini değiştirerek Peirce’ın anlam, James’in doğruluk ve Dewey’nin araştırma sorularını birbirinden ayır.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9746,7 +9746,7 @@ window.ACELYA_CATALOG = {
   },
   "yapisalcilik-ve-sonrasi": {
     "title": "Yapısalcılık ve Sonrası",
-    "tagline": "Aynı kartı taşıyan üç kişinin söz sırasını izle. Bir işaretin anlamını, bir kurumun kuralını ve o kuralın nasıl uygulandığını farklı kanıtlarla araştır.",
+    "tagline": "Bir toplantıda üç kart, iki ses var. Can söz istemedi mi, isteği geri mi çevrildi? Aynı sessizliğe iki açıklama getirip kurulun kayıtlarıyla sına.",
     "field": "Felsefe ve Mantık",
     "level": "Lise–Lisans",
     "minutes": 45,

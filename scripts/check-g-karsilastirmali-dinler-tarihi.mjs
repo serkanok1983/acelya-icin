@@ -136,7 +136,7 @@ if(process.argv.includes('--browser')){
     const click=sel=>page.locator(sel.startsWith('[')||sel.startsWith('#')?sel:'#'+sel).first().click(),read=id=>page.locator('#'+id).textContent(),has=async(id,text)=>{const t=(await read(id)).replace(/[  ]/g,' ');assert(t.includes(text),`${id}: “${t}” içinde “${text}” yok (${width})`);checks++;},
       range=(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v),sel=(id,v)=>page.locator('#'+id).selectOption(String(v)),check=(id,v)=>page.locator('#'+id).setChecked(v),
       noflow=async tag=>{eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'yatay taşma: '+tag+' '+width);};
-    await page.locator('.digest .digest-core').first().waitFor({state:'visible',timeout:8000});ok(await page.locator('.digest').isVisible(),'defter görünür '+width);
+    await page.locator('.digest .digest-core').first().waitFor({state:'visible',timeout:8000});ok(await page.locator('#kesif-defteri').isVisible(),'defter görünür '+width);
     eq(await page.evaluate(()=>document.title.length<=80&&document.title.startsWith('Karşılaştırmalı Dinler Tarihi: ')),true,'başlık');eq(await page.locator('[role=tab]').count(),5);
     /* 1. sekme */
     await has('defIn','4');await has('defOut','3');await has('defEdge','3');await has('cmpN','9 / 10');await has('cmpStatus','Yolculuktan önce');await has('bd-navajo','İçeride');await has('bd-theravada','Sınırda');

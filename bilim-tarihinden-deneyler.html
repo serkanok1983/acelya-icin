@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bilim Tarihinden Deneyler: Eratosthenes, Galileo, Kepler, Cavendish, Rømer</title>
-<meta name="description" content="Terazinin ilk dönüşünü yakala. Bir gölgeden Dünya’nın çevresine, salınan bir çubuktan Dünya’nın yoğunluğuna giderken hangi bilgiyi eklediğini bul.">
+<meta name="description" content="Çubuk bir an durduğunda dengeyi geçmiş olabilir mi? Cavendish’in üç ölçümünü cetvelde dene. Beş tarihî deneyde gözlemden sonuca giden adımları izle.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -75,13 +75,27 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page .bt-table td,body.app-page .bt-table th{padding:7px 5px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
 <body class="app-page" data-page="bilim-tarihinden-deneyler">
 <main class="app-content">
 <h1>Bilim Tarihinden Deneyler</h1>
-<p class="hint">Beş deneyden birini seç ya da animasyondaki teraziyi burada yeniden kur. Aşağıdaki iki düğme teraziyi sıfırlar ve 225. saniyede durdurur. Başlangıçta çubuk hareketsizdir.</p>
+<section class="field-study" id="uc-donus" data-after-concepts aria-labelledby="donus-baslik">
+  <h3 id="donus-baslik">Terazinin cetvelini sen oku</h3>
+  <p>Çubuğun salınımı giderek küçülüyor. Birinci ve ikinci uçların tam ortasına bir işaret koydun. Üçüncü ucu da hesaba katınca işaret hangi yana kayar?</p>
+  <svg viewBox="0 0 352 202" role="img" aria-label="Cetvelde art arda üç dönüş noktası ve hesaplanan denge" aria-describedby="donus-sonuc">
+    <g id="donus-iz"></g>
+  </svg>
+  <div class="field-row"><label for="donus-oran">Kalan genlik <b id="donus-yuzde"></b></label>
+    <input type="range" id="donus-oran" min="50" max="100" step="5" value="75">
+  </div>
+  <label><input id="donus-uc" type="checkbox">Üçüncü dönüşü de hesaba kat</label>
+  <output id="donus-sonuc" for="donus-uc donus-oran"></output>
+  <p>Her yarım salınımda genliğin %100’ü kalırsa iki yöntem neden aynı sonucu verir? Buradaki sayılar yöntemleri karşılaştırmak için üretildi.</p>
+</section>
+<p class="lab-note">Şimdi beş deneyden birini seç. Teraziyi kaldığın yerden incelemek için aşağıdaki konum düğmelerini kullan. Her biri deneyi yeniden başlatıp 225. saniyede durdurur.</p>
 <div class="bt-row" role="group" aria-label="Terazinin ilk dönüşünü karşılaştır">
   <button class="app-btn-ghost" type="button" data-cav-position="-1">Birinci konum · B</button>
   <button class="app-btn-ghost" type="button" data-cav-position="1">Ters konum · A</button>
@@ -336,7 +350,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </ul>
 </section>
 
-<details class="bt-sources"><summary>Tarihçiler nereden biliyor? Sayı biçimi, modeller ve komşu sayfalar</summary>
+<details data-reading-sources class="bt-sources"><summary>Tarihçiler nereden biliyor? Sayı biçimi, modeller ve komşu sayfalar</summary>
+<p><a href="https://upload.wikimedia.org/wikipedia/commons/0/0b/Cavendish-Experiments_to_Determine_the_Density_of_the_Earth..pdf#page=6">Henry Cavendish, Experiments to Determine the Density of the Earth (1798)</a> · Üç dönüş noktasından denge hesabı, özgün makalenin altıncı sayfası.</p>
 <p>Bu beş deneyin kanıtı aynı türden değildir. Eratosthenes için yalnız yüzyıllar sonra yazılmış aktarımlar vardır; sayılar yuvarlak ve yorumlar birbirini tutmaz. Galileo için yayımlanmış bir anlatım ile yayımlanmamış çalışma notları vardır ve ikisi her zaman aynı şeyi söylemez. Kepler kendi yanlış denemelerini kitabına yazmıştır. Cavendish ham ölçüm tablolarını yayımlamıştır; Baily'nin hatayı yıllar sonra bulabilmesi bu sayededir. Rømer için akademi kayıtları ve çağdaşların mektupları vardır. Bir iddianın gücü, arkasındaki belgenin türüne bağlıdır.</p>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir, on bin ve üstündeki sayılarda binler dar boşlukla ayrılır. Benzetimlerdeki rastgele süreçler tohumlu bir üreteçle çalışır: aynı tohum aynı sonucu verir. R tuşu (bir form denetiminde değilken) etkin sekmeyi sıfırlar; boşluk tuşu Cavendish sekmesinde zamanı duraklatır. Modellerin varsayımları her sekmenin denetim kutusunda yazılıdır.</p>
 <p>Komşu sayfalar: <a href="serbest-dusme.html">Serbest Düşme</a> (Galileo'nun yasasının fiziği), <a href="kepler-yasalari.html">Kepler Yasaları</a>, <a href="gunes-sistemi.html">Güneş Sistemi</a>, <a href="bilimsel-yontem-olcme-ve-belirsizlik.html">Bilimsel Yöntem, Ölçme ve Belirsizlik</a> (belirsizlik yayılımı ve uydurma).</p>
@@ -1091,6 +1106,49 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 eraGeoTable(); eraUpdate(); galUpdate(); kepObs(); cavStart(); romObs();
 setTab('era');
 requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(() => {
+  const ratio = document.getElementById("donus-oran");
+  const third = document.getElementById("donus-uc");
+  const fmt = v => v.toLocaleString("tr-TR", {maximumFractionDigits:3});
+  function readScale() {
+    const r = Number(ratio.value)/100;
+    const a=28, b=20-8*r, c=20+8*r*r;
+    const high=third.checked ? (a+c)/2 : a;
+    const estimate=(high+b)/2;
+    const x = value => 176 + 16*(value-20);
+    const mark = (pos,y,s,color) => '<text fill="'+color+'" x="'+x(pos)+'" y="'+y+'">'+s+'</text>';
+    const line = (pos,y,end,z,color,width=2) =>
+      '<line x1="'+x(pos)+'" y1="'+y+'" x2="'+x(end)+'" y2="'+z+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+    let draw = line(11,50,29,50,"#c6d6ec")+mark(20,24,"Cetvel · bölme","#f3f8ff");
+    for(let i=11;i<=29;i++){
+      draw+=line(i,50,i,i%4?44:38,"#c6d6ec");
+      if(i%4===0) draw+=mark(i,69,i,"#c6d6ec");
+    }
+    draw+=line(20,76,20,169,"#ffc572",2);
+    [a,b,c].forEach((value,i) => {
+      const y=87+33*i, color=i===2&&!third.checked?"#9aadc4":"#79e3d1";
+      if(i) draw+=line(i===1?a:b,y-33,value,y,color);
+      draw+='<circle cx="'+x(value)+'" cy="'+y+'" r="6" fill="'+color+'"/>';
+      draw+=mark(i===1?26:14,y+5,(i+1)+". uç · "+fmt(value),color);
+    });
+    draw+=line(estimate,79,estimate,169,"#fc9188",3);
+    draw+=mark(20,191,"Denge 20    ·    Tahmin "+fmt(estimate),"#fff1d2");
+    document.getElementById("donus-iz").innerHTML = draw;
+    document.getElementById("donus-yuzde").textContent = "%"+ratio.value;
+    ratio.setAttribute("aria-valuetext","%"+ratio.value);
+    document.getElementById("donus-sonuc").textContent =
+      (third.checked ? "İlk ve son ucun ortalaması "+fmt(high)+". " : "")+
+      "("+fmt(high)+" + "+fmt(b)+") ÷ 2 = "+fmt(estimate)+". "+
+      (estimate===20 ? "Salınım küçülmüyor. İki yöntem de dengeyi bulur." :
+        "Dengenin "+fmt(estimate-20)+" bölme sağındasın. "+
+        (third.checked ? "Üçüncü ölçüm hatayı küçülttü. Küçük fark nereden geliyor?" : "İlk sapma daha büyük olduğu için orta nokta sağa kaydı."));
+  }
+  ratio.addEventListener("input",readScale);
+  third.addEventListener("change",readScale);
+  readScale();
 })();
 </script>
 </body>

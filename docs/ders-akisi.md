@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 164/500 ders tamamlandı.** İlk sekiz dersin ardından on üç turda 156 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada bilgi, inanç ve kanıt var. Kalan 336 ders 28 tura ayrıldı.
+**20 Aralık 2026 · 176/500 ders tamamlandı.** İlk sekiz dersin ardından on dört turda 168 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada kimyasal tepkimeler ve çözümleme var. Kalan 324 ders 27 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -309,6 +309,29 @@ Ocakta kasabada aynı yaşta on bir kişi yaşıyordu. Aralıkta da on bir kişi
 390 × 844 piksel Chromium görünümünde `e2fcfb7` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 7,86 ekrandan 1,61 ekrana, çözümlü örneğin uzaklığı 17,23 ekrandan 3,51 ekrana indi. Tamamlama düğmesini sınamanın sonuna taşıdık. Düğmenin sayfa başına uzaklığı 7,92 ekrandan 15,80 ekrana çıktı. Öğrenmeyi değerlendirmek için öğrencinin aynı sonucu veren iki durumu hangi gözleme dayanarak ayırdığını dinlemek gerekiyor.
 
 43 deneyin kayıt kimliğini koruduk. Bu deneylere ve 12 yorum sorusuna iki kez yanıt verdik. Defterde 55 kaydın tamamında her iki yanıtı açtık. Metni değişen 53 soruda önceki soru ve gözlem de saklandı.
+
+## Bilgi, inanç ve kanıt turu
+
+İki toplantının ses kaydını dinledik. Can ikisinde de sessizdi. Bir arkadaşımız “Can’a söz vermemişler” dedi. Bu açıklamayı sınamak için bir belge açma hakkın olsa hangisini seçerdin? Önce talep listesini açan öğrenci, Can’ın yalnız cuma günü söz istediğini görüyor. Neden konuşmadığını anlamak için kurul kararını da okuması gerekiyor. Bu turda öğrenciden her yeni gözlemin hangi olasılığı elediğini ve hangi soruyu açık bıraktığını anlatmasını istiyoruz.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Mantık ve argümantasyon](https://serkanok1983.github.io/acelya-icin/mantik-ve-argumantasyon.html#liman-isigi) | Kıyıdan gördüğü ışığı değiştirip limandaki alarm kuralının tersini de şart koşuyor. | Işık yanarken üçüncü satırı hangi kural eledi? Işık sönükken aynı kurala neden ihtiyaç duymadın? |
+| [Epistemoloji](https://serkanok1983.github.io/acelya-icin/epistemoloji.html#kus-halkalari) | Dört fotoğraftaki siyah kuzgunların ayak halkalarını karşılaştırıyor. | Fotoğraf sayısı aynı kaldı. Hangi numaraları görünce beyaz bir kuzgunun yaşadığı adayı eledin? |
+| [Etik ve ahlak felsefesi](https://serkanok1983.github.io/acelya-icin/etik-ve-ahlak-felsefesi.html#aktarma-saati) | Otobüs yolcularının kaybettiği 120 dakikayı önce otuz, sonra on kişiye paylaştırıyor. | İlk yolculukların net kazancı hâlâ 130 dakika. On kişi aktarmayı kaçırınca hangi ek bilgiyi istedin? |
+| [Felsefi düşünce deneyleri](https://serkanok1983.github.io/acelya-icin/felsefi-dusunce-deneyleri.html#besinci-pay) | Beşinci kapıdan birinciye pul taşıyor. En küçük payı gözeten kişiyle toplamı gözeten arkadaşının oylarını karşılaştırıyor. | Aktarılan payı 30’dan 120’ye çıkarınca ilk kapının payı büyüdü. En küçük pay nasıl 50’den 40’a indi? |
+| [Bilim felsefesi](https://serkanok1983.github.io/acelya-icin/bilim-felsefesi.html#radar-araligi) | Radarın gösterdiği hız ile hata sınırını değiştirip iki modelin öngörülerini sınıyor. | Gösterge 40’ta kaldığı hâlde hata sınırını 10’dan 2’ye indirince iki öngörüyü de neden eledin? |
+| [Karşılaştırmalı dinler tarihi](https://serkanok1983.github.io/acelya-icin/karsilastirmali-dinler-tarihi.html#ek-ay) | Ayları sayıp takvime ek aylar koyuyor. Mevsim döngüsüne göre kaç gün erken ya da geç kaldığını izliyor. | Üç yılda bir ay eklemek farkı yaklaşık üç güne indirdi. On dokuz yılda kaç ek ayla bir günün altına indin? |
+| [Din felsefesi ve kelâm](https://serkanok1983.github.io/acelya-icin/din-felsefesi-ve-kelam.html#yildizli-taslar) | İlk türden kutuları çoğaltıyor, ikinci kutudaki yıldız sayısını değiştiriyor. | Yıldız ikinci türü desteklediği hâlde taşın ilk tür kutudan gelme olasılığı nasıl daha yüksek kalabilir? |
+| [Analitik felsefe](https://serkanok1983.github.io/acelya-icin/analitik-felsefe.html#anahtar-kaydi) | Öğle kaydındaki anahtar numarasını ve akşam denemesinin sonucunu değiştiriyor. | İki açılış ne zaman iki farklı anahtarın çalıştığını gösterir? |
+| [Pragmatizm](https://serkanok1983.github.io/acelya-icin/pragmatizm.html#su-paylari) | Dört kaptaki toplam suyu koruyarak dağılımı ve fidan başına hedefi değiştiriyor. | Sekiz birim su hangi durumda eşit dağılmadan da dört fidana yeter? |
+| [Yapısalcılık ve sonrası](https://serkanok1983.github.io/acelya-icin/yapisalcilik-ve-sonrasi.html#soz-defteri) | İki toplantının ses kayıtlarının yanına önce söz taleplerini, sonra kurul kararlarını koyuyor. | İki kayıtta da Can’ın sesi yok. Yalnız cuma günü söz talebinin reddedildiğini hangi satırlardan anladın? |
+| [Bilim tarihinden beş deney](https://serkanok1983.github.io/acelya-icin/bilim-tarihinden-deneyler.html#uc-donus) | Terazinin salınımını değiştirip iki ve üç dönüş noktasıyla dengeyi hesaplıyor. | Genliğin dörtte üçü kaldığında üçüncü ölçüm hatayı nasıl 1 bölmeden 0,125 bölmeye indirdi? |
+| [Arkeoloji ve tarihleme](https://serkanok1983.github.io/acelya-icin/arkeoloji-ve-tarihleme.html#sikke-kesiti) | Bir sikkenin tarihini ve bulunduğu dolguyu değiştiriyor. Sonra buluntu etiketini kaldırıyor. | 1320 tarihli sikke hangi dolguda 1250’de yapılmış döşemeyle çelişiyor? Yeri bilinmediğinde hangi sınır hâlâ geçerli? |
+
+390 × 844 piksel Chromium görünümünde `1d405b3` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına ortalama uzaklığı 8,00 ekrandan 1,61 ekrana, çözümlü örneğin uzaklığı 17,98 ekrandan 3,36 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için uzaklığı 8,06 ekrandan 15,20 ekrana çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrenmeyi değerlendirirken öğrencinin başka bir örnekte hangi kanıtı istediğine ve bu seçimi nasıl gerekçelendirdiğine bakacağız.
+
+Önceki 45 deneyin kayıt kimliğini koruduk. Bu deneylere ve 12 yorum sorusuna önceki sürümün sorularıyla deneme yanıtları girdik. Yenilenen sorulara yanıt verdikten sonra 57 kaydın tamamında eski soru ve gözlemlerle birlikte her iki yanıtı defterde açtık.
 
 ## Her ders için çalışma biçimi
 

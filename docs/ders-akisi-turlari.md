@@ -235,6 +235,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 14. tur · Bilgi, inanç ve kanıt
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#bilgi-inanç-ve-kanıt-turu) ile birlikte ilk 176 ders hazır. Kalan 27 turda 324 ders var.
+
 1. [Mantık ve Argümantasyon: Biçim, Kanıt ve Paradoks](https://serkanok1983.github.io/acelya-icin/mantik-ve-argumantasyon.html)
 2. [Epistemoloji: Bilmek, Şans ve Şüphe](https://serkanok1983.github.io/acelya-icin/epistemoloji.html)
 3. [Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem](https://serkanok1983.github.io/acelya-icin/etik-ve-ahlak-felsefesi.html)

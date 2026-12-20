@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mantık ve Argümantasyon: Geçerlilik, Kanıt, Safsatalar ve Paradokslar</title><meta name="description" content="Doğru bir sonuç, iyi bir argüman demek değildir. Doğruluk tablosu kur, karşı model ara, kuralları tek tek uygulayarak kanıt yaz; sonra safsatalara ve iki bin yılı aşkın paradokslara bak."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mantık ve Argümantasyon: Geçerlilik, Kanıt, Safsatalar ve Paradokslar</title><meta name="description" content="Limanın ışığı yandığında alarm çalmış mıdır? Kuledeki iki denemeyi karşılaştır. Bir kuralı tersine çevirince hangi olasılığın elendiğini bul."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .ma-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.ma-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.ma-intro h2{font-size:.95rem;margin:0 0 6px}.ma-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .ma-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.ma-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.ma-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .ma-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}.ma-grid>div,.ma-grid>aside{min-width:0}
@@ -52,11 +52,27 @@ body.app-page .ma-proof td{border:0!important;border-bottom:1px solid var(--bord
 body.app-page .ma-proof td.n{color:var(--text-muted)!important;text-align:right}body.app-page .ma-proof td.f{text-align:left}body.app-page .ma-proof td.j,body.app-page .ma-proof td.s{text-align:left}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ma-intro,.ma-grid,.ma-cards{grid-template-columns:1fr}.ma-panel{padding:14px}.ma-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.ma-table{font-size:.8rem}.ma-table td,.ma-table th{padding:7px 6px}body.app-page canvas.ma-canvas{aspect-ratio:1.5}.ma-proof{font-size:.84rem}.ma-proof td.s{min-width:7em}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
-</head><body class="app-page" data-page="mantik-ve-argumantasyon"><main class="app-content"><h1>Mantık ve Argümantasyon</h1><p class="hint">Mantık, bir sonucun öncüllerden gerçekten çıkıp çıkmadığını sorar. Formülünü yaz, bütün olasılıkları dene, karşı örnek ara ya da adım adım kanıtla; sonra günlük tartışmalardaki safsataları ve yüzyıllardır çözülemeyen paradoksları kendi gözünle sına.</p>
+</head><body class="app-page" data-page="mantik-ve-argumantasyon"><main class="app-content"><h1>Mantık ve Argümantasyon</h1>
+<section class="field-study" id="liman-isigi" data-after-concepts aria-labelledby="liman-baslik">
+  <h3 id="liman-baslik">Hangi satırda alarm sessiz kalabilir?</h3>
+  <p>“Alarm çalarsa ışık yanar” kuralı geçerli. Işığın yandığını gördün. Dört olasılıktan hangileri hem kurala hem de gözlemine uyuyor?</p>
+  <svg viewBox="0 0 340 220" role="img" aria-label="Dört olası alarm ve ışık durumu" aria-describedby="liman-sonuc">
+    <text x="75" y="25">Alarm</text><text x="168" y="25">Işık</text><text x="269" y="25">Karar</text>
+    <g id="liman-tablo"></g>
+  </svg>
+  <div class="field-row"><label for="liman-gozlem">Gözlemin</label>
+    <select id="liman-gozlem"><option value="1">Işık yanıyor</option><option value="0">Işık sönük</option></select>
+  </div>
+  <label><input type="checkbox" id="liman-ters">Tersini de şart koş. Işık yanarsa alarm çalar.</label>
+  <output id="liman-sonuc" for="liman-gozlem liman-ters"></output>
+  <p>Işık yanarken ters koşulu ekle, sonra kaldır. Hangi satır geri geldi? Aynı işlemi ışık sönükken yap. İkinci kural o zaman gerekli mi?</p>
+</section>
+<p class="lab-note">Tabloda “çalar” yerine <b>p</b>, “yanar” yerine <b>q</b> yazabilirsin. İlk sekmede “Evrik” ile “Karşıt ters” düğmelerini sırayla dene. Sonra ikinci sekmede üçüncü satıra bak.</p>
 
-<section class="ma-intro" aria-label="Alanın temel kavramları"><article><h2>Geçerlilik biçime bağlıdır</h2><p>Bir argüman, öncülleri doğruyken sonucunun yanlış olduğu hiçbir durum yoksa geçerlidir. Bu, cümlelerin konusuna değil biçimine bakar: “Pil bittiyse telefon açılmaz” ile “Göl donduysa kayılır” aynı kalıptadır.</p></article><article><h2>Sağlamlık: geçerli ve doğru</h2><p>Geçerli bir argümanın öncülleri yanlış olabilir; “Bütün kuşlar uçar, penguen kuştur, öyleyse penguen uçar” geçerlidir ama sağlam değildir. Sağlam argüman, geçerli olup öncülleri gerçekten doğru olandır; sonucu da zorunlu olarak doğrudur.</p></article><article><h2>Mantık nasıl bilir?</h2><p>İki yoldan: anlamdan (bütün durumları tarayıp bir karşı model aramak) ve söz diziminden (kurallarla adım adım kanıt yazmak). Önermeler mantığında bu iki yol aynı argümanları onaylar; bu, mantığın en önemli teoremlerinden biridir.</p></article></section>
+
 
 <div class="ma-tabs" role="tablist" aria-label="Mantık ve argümantasyon bölümleri"><button type="button" class="app-btn-ghost" id="tab-tablo" role="tab" aria-controls="panel-tablo" aria-selected="true" tabindex="0">01 · Önermeler ve doğruluk tabloları</button><button type="button" class="app-btn-ghost" id="tab-gecerlilik" role="tab" aria-controls="panel-gecerlilik" aria-selected="false" tabindex="-1">02 · Geçerlilik ve karşı model</button><button type="button" class="app-btn-ghost" id="tab-kanit" role="tab" aria-controls="panel-kanit" aria-selected="false" tabindex="-1">03 · Doğal çıkarımla kanıt</button><button type="button" class="app-btn-ghost" id="tab-safsata" role="tab" aria-controls="panel-safsata" aria-selected="false" tabindex="-1">04 · Safsatalar</button><button type="button" class="app-btn-ghost" id="tab-paradoks" role="tab" aria-controls="panel-paradoks" aria-selected="false" tabindex="-1">05 · Paradokslar</button></div>
 
@@ -224,7 +240,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="ma-sources"><summary>Kaynaklar, ilişkili sayfalar ve sayı biçimi</summary>
+<details class="ma-sources" data-reading-sources><summary>Kaynaklar, ilişkili sayfalar ve sayı biçimi</summary>
 <p>Açılan kaynaklar: <a href="https://plato.stanford.edu/entries/liar-paradox/" rel="noopener">SEP, Liar Paradox</a> (Beall, Glanzberg, Ripley, Rossi) · <a href="https://plato.stanford.edu/entries/sorites-paradox/" rel="noopener">SEP, Sorites Paradox</a> · <a href="https://plato.stanford.edu/entries/paradox-zeno/" rel="noopener">SEP, Zeno's Paradoxes</a> · <a href="https://plato.stanford.edu/entries/curry-paradox/" rel="noopener">SEP, Curry's Paradox</a> · <a href="https://plato.stanford.edu/entries/natural-deduction/" rel="noopener">SEP, Natural Deduction Systems in Logic</a> · <a href="https://plato.stanford.edu/entries/logic-classical/" rel="noopener">SEP, Classical Logic</a> · <a href="https://plato.stanford.edu/entries/fallacies/" rel="noopener">SEP, Fallacies</a> · <a href="https://iep.utm.edu/fallacy/" rel="noopener">IEP, Fallacies</a> · <a href="https://iep.utm.edu/val-snd/" rel="noopener">IEP, Validity and Soundness</a> · <a href="https://iep.utm.edu/prop-log/" rel="noopener">IEP, Propositional Logic</a>.</p>
 <p>İlişkili sayfalar: aynı Boole cebirinin kapılarla devreye dönüşmesi <a href="mantik-devresi.html">Mantık Devreleri</a> ve <a href="mantik-kapilari.html">Mantık Kapıları</a> sayfalarında; kendinden söz etmenin hesaplamadaki karşılığı (köşegen yöntemi, durma problemi) <a href="hesaplama-teorisi.html">Hesaplama Teorisi</a> sayfasında; biçimsel dillerin dil bilgisi <a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel Diller ve Otomata</a> sayfasında.</p>
 <p>Model sınırları: bu sayfa klasik, iki değerli önermeler mantığını işler (en çok altı değişken, 64 satır); niceleyici bölümü üç öğrenci ve üç kitaplık sonlu bir dünyadır. Safsata örneklerinin hepsi bu sayfa için yazılmıştır. Sayılar Türkçe yazılır: ondalık ayırıcı virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı ince boşluktur. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
@@ -682,4 +698,33 @@ for (const button of bookWorkshop.querySelectorAll('[data-okuma-haftasi]')) {
 buildQGrid();buildFallacies();fillInit();
 updateTablo();setG('ac');updateQ();kLoad('mt',true);updateSafsata();updateLiar();updateSorites();updateSoritesChain();updateAch();updateCurry();
 new ResizeObserver(()=>{if(active==='paradoks')updateAch();}).observe(document.querySelector('.app-content'));new MutationObserver(()=>{if(active==='paradoks')updateAch();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-})();</script></body></html>
+})();</script><script>
+
+(() => {
+  const observed = document.getElementById("liman-gozlem");
+  const converse = document.getElementById("liman-ters");
+  function compareRules() {
+    const light = Number(observed.value), possible = [];
+    document.getElementById("liman-tablo").innerHTML = [[1,1],[1,0],[0,1],[0,0]].map(([p,q], i) => {
+      const reason = p && !q ? "İlk kural" : q !== light ? "Gözlem" :
+        converse.checked && q && !p ? "Ters kural" : "";
+      if (!reason) possible.push(i+1);
+      const color = reason ? "#ffa899" : "#70eee0";
+      return `<g data-fits="${!reason}" transform="translate(0,${59+44*i})">
+        <rect x="7" y="-24" width="326" height="38" rx="8" fill="${reason ? "#1e3349" : "#16454a"}"/>
+        <text x="22">${i+1}</text><text x="75">${p ? "Çalar" : "Sessiz"}</text>
+        <circle cx="128" cy="-6" r="7" fill="${q ? "#ffc46d" : "#102032"}" stroke="#ffc46d" stroke-width="2"/>
+        <text x="175">${q ? "Yanıyor" : "Sönük"}</text>
+        <text x="269" fill="${color}">${reason ? "× " + reason : "✓ Uyar"}</text>
+      </g>`;
+    }).join("");
+    document.getElementById("liman-sonuc").textContent = !light ?
+      "Yalnız 4. satır kaldı. Alarm çalsaydı ışık yanardı. Demek ki çalmadı." : possible.length === 2 ?
+      "1. ve 3. satır kaldı. Üçüncüde ışık yanıyor ama alarm sessiz. Alarmın çaldığını kesin olarak söyleyemezsin." :
+      "Yalnız 1. satır kaldı. Ters kural, alarm çalmadan ışığın yanabildiği 3. satırı eledi.";
+  }
+  for (const input of [observed, converse]) input.addEventListener("change", compareRules);
+  compareRules();
+})();
+</script>
+</body></html>

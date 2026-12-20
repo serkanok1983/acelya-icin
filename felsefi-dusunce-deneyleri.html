@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Felsefi Düşünce Deneyleri: Tramvay, Theseus, Çin Odası, Mary ve Peçe</title><meta name="description" content="Kendi yerini bilmeden beş payı karşılaştır. Bir geminin parçaları yenilenince kimliğine ne olduğunu düşün. Her kararda hangi varsayıma güvendiğini sına."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Felsefi Düşünce Deneyleri: Tramvay, Theseus, Çin Odası, Mary ve Peçe</title><meta name="description" content="Aynı oyu veren iki arkadaşın gerekçelerini beş payı yeniden dağıtarak sına. Sonra geminin kalaslarını değiştir ve hangi ilkeye bağlı kaldığını düşün."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .dd-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.dd-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.dd-intro h2{font-size:.95rem;margin:0 0 6px}.dd-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .dd-privacy{font-size:.84rem;line-height:1.7;border:1px dashed var(--border);border-radius:10px;padding:10px 13px;margin:14px 0 0;color:var(--text-muted)}
 .dd-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.dd-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem;min-height:44px}.dd-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
@@ -50,12 +50,28 @@ body.app-page .dd-table td.is-you{outline:2px solid var(--accent-warm);outline-o
 .dd-profile{display:grid;gap:8px}.dd-profile div{border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--bg-card);font-size:.85rem;line-height:1.65}.dd-profile b{display:block;font-size:.8rem;color:var(--text-muted);font-weight:600}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.dd-intro,.dd-grid,.dd-cards{grid-template-columns:1fr}.dd-panel{padding:14px}.dd-tabs button{font-size:.8rem;padding:11px 6px;flex-basis:30%}.dd-ships{grid-template-columns:1fr}.dd-mary{grid-template-columns:90px minmax(0,1fr)}.dd-mary svg{width:90px;height:90px}body.app-page .dd-table td,body.app-page .dd-table th{padding:7px 3px;font-size:.78rem}}
-</style><script defer src="shared/visual/player.js"></script>
+</style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
-</head><body class="app-page" data-page="felsefi-dusunce-deneyleri"><main class="app-content"><h1>Felsefi Düşünce Deneyleri</h1><p class="hint">Herkesin eşit pay aldığı bir düzenden, en az alanın bile daha fazlasını aldığı bir düzene geçebilirsin. Bu kez paylar eşit olmayacak. Hangi kesimde yaşayacağını öğrenmeden önce karar vermen gerekse hangi ilkeyi savunurdun?</p>
-
-<section class="dd-intro" aria-label="Düşünce deneyinin temel kavramları"><article><h2>Önce kararını yaz</h2><p>Herkesin payı artsa ama aradaki fark büyüse yeni düzeni kabul eder miydin? En az alan kişinin payı ile dağılımın eşitliğinden hangisini gözettiğini belirt.</p></article><article><h2>Bir ayrıntıyı değiştir</h2><p>Şimdi toplam miktarı sabit tut. Birine daha çok verdiğinde başka birinden alman gerekiyor. İlk gerekçen bu kez de seni aynı karara götürüyor mu?</p></article><article><h2>İtirazı dinle</h2><p>Arkadaşın seninle aynı sonuca varıp bambaşka bir ilke benimsemiş olabilir. İki gerekçenin birbirinden ayrılacağı yeni bir örnek bul. Sonraki denemede önce o örneği tartış.</p></article></section>
-<p class="dd-privacy">Yanıtların yalnız bu sayfa açıkken tarayıcının belleğinde tutulur. Hiçbir yere gönderilmez, tarayıcıya ya da başka bir yere kaydedilmez; sayfayı yenilediğinde ya da “Sıfırla” dediğinde silinir.</p>
+</head><body class="app-page" data-page="felsefi-dusunce-deneyleri"><main class="app-content"><h1>Felsefi Düşünce Deneyleri</h1>
+<section class="field-study" id="besinci-pay" data-after-concepts aria-labelledby="besinci-baslik">
+  <h3 id="besinci-baslik">En küçük pay hep ilk kapının mı?</h3>
+  <p>B’de en küçük pay 45, toplam 330. C’de beşinci kapıdan birinciye pul taşı. C’nin en küçük payını önce 45’e eşitle, sonra 45’in üzerine çıkar. Toplamı değiştirmeden bunu yapabilir misin?</p>
+  <svg viewBox="0 0 340 205" role="img" aria-label="C düzeninde beş kapının payları ve B’nin en küçük payı" aria-describedby="besinci-sonuc">
+    <g id="besinci-kapilar"></g>
+    <path d="M12 139H328" stroke="#f3f8ff" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="170" y="194">Kesikli çizgi · B’de en az 45</text>
+  </svg>
+  <div class="field-row">
+    <label for="besinci-miktar">Taşınan pay <b id="besinci-sayi"></b></label>
+    <input type="range" id="besinci-miktar" min="0" max="140" step="5" value="0">
+  </div>
+  <output for="besinci-miktar" id="besinci-sonuc"></output>
+  <p>Aktardığın payı 30’dan 120’ye çıkar. İlk kapıdaki yığın büyürken en küçük pay nasıl olur da azalır? Bu iki durumda toplamı gözeten arkadaşın hangi düzene oy verir?</p>
+</section>
+<p class="lab-note">Adalet sekmesinde dört düzeni karşılaştırabilirsin. Önce tramvay örneğinde kararınla gerekçenin nasıl ayrılabileceğine bak.</p>
+<p class="dd-privacy">Beş sekmedeki seçimlerin sayfayı yenilediğinde silinir. Deftere kaydettiğin tahmin ve gözlemler ise bu tarayıcıda kalır.</p>
 
 <div class="dd-tabs" role="tablist" aria-label="Düşünce deneyi bölümleri"><button type="button" class="app-btn-ghost" id="tab-ahlak" role="tab" aria-controls="panel-ahlak" aria-selected="true" tabindex="0">01 · Ahlak: tramvay</button><button type="button" class="app-btn-ghost" id="tab-kimlik" role="tab" aria-controls="panel-kimlik" aria-selected="false" tabindex="-1">02 · Kimlik: gemi ve ışınlama</button><button type="button" class="app-btn-ghost" id="tab-zihin" role="tab" aria-controls="panel-zihin" aria-selected="false" tabindex="-1">03 · Zihin: Çin odası ve Mary</button><button type="button" class="app-btn-ghost" id="tab-adalet" role="tab" aria-controls="panel-adalet" aria-selected="false" tabindex="-1">04 · Adalet: cehalet peçesi</button><button type="button" class="app-btn-ghost" id="tab-yontem" role="tab" aria-controls="panel-yontem" aria-selected="false" tabindex="-1">05 · Yöntem: sezgi kanıt mı?</button></div>
 
@@ -225,7 +241,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="dd-note" style="margin-top:12px">Bu sayfada senaryolar hep aynı sırayla sorulur (makas, döngü, köprü gibi). Sıra etkisi bulguları düşünülürse, farklı bir sıra senin yanıtlarını da değiştirebilirdi. Argümanların biçimsel yapısı ve geçerliliği için <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfasına bakabilirsin.</p></div>
 </section>
 
-<details class="dd-sources"><summary>Kaynaklar, ilişkili sayfalar ve sayı biçimi</summary>
+<details class="dd-sources" data-reading-sources><summary>Kaynaklar, ilişkili sayfalar ve sayı biçimi</summary>
 <p>Açılan kaynaklar: <a href="https://plato.stanford.edu/entries/thought-experiment/" rel="noopener">SEP, Thought Experiments</a> · <a href="https://plato.stanford.edu/entries/double-effect/" rel="noopener">SEP, Doctrine of Double Effect</a> · <a href="https://plato.stanford.edu/entries/identity-personal/" rel="noopener">SEP, Personal Identity</a> · <a href="https://plato.stanford.edu/entries/chinese-room/" rel="noopener">SEP, The Chinese Room Argument</a> · <a href="https://plato.stanford.edu/entries/qualia-knowledge/" rel="noopener">SEP, Qualia: The Knowledge Argument</a> · <a href="https://plato.stanford.edu/entries/original-position/" rel="noopener">SEP, Original Position</a> · <a href="https://plato.stanford.edu/entries/experimental-philosophy/" rel="noopener">SEP, Experimental Philosophy</a> · <a href="https://en.wikipedia.org/wiki/Trolley_problem" rel="noopener">Wikipedia, Trolley problem</a> · <a href="https://en.wikipedia.org/wiki/Ship_of_Theseus" rel="noopener">Wikipedia, Ship of Theseus</a> · <a href="https://en.wikipedia.org/wiki/Teletransportation_paradox" rel="noopener">Wikipedia, Teletransportation paradox</a> · <a href="https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F" rel="noopener">Wikipedia, What Is It Like to Be a Bat?</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7007553" rel="noopener">Awad ve ark. 2020, PNAS 117(5)</a>.</p>
 <p>İlişkili sayfalar: <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> (geçerlilik, safsatalar, paradokslar) · <a href="karar-ve-bilissel-yanliliklar.html">Karar ve Bilişsel Yanlılıklar</a> (beklenen fayda, risk, çerçeveleme) · <a href="oyun-kurami.html">Oyun Kuramı</a> · <a href="makine-ogrenmesi-derin-ogrenme-llm.html">Makine Öğrenmesi ve Dil Modelleri</a>.</p>
 <p>Sınırlar: Bu sayfa her alandan yalnız birkaç klasik durumu işler; her tartışmanın literatürü burada özetlenenden çok daha geniştir. Durumların Türkçe anlatımları bu sayfa için yazılmıştır; özgün metinlerden alıntı yoktur. Theseus'un gemisindeki 30 kalas ve peçe bölümündeki dört toplumun değerleri öğretim değeridir. Çin odasındaki kural kitabı sayfa için yazılmıştır. Sayılar Türkçe yazılır: ondalık ayırıcı virgül, eksi işareti “−”, yüzde işareti sayıdan önce (%81). R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
@@ -454,4 +470,39 @@ $('allReset').onclick=()=>{tabs.forEach(reset);};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
 /* başlangıç */
 buildQuiz();updateAhlak();updateShip();updateTele();updateRoom();updateMary();updateVeil();updateYontem();
-})();</script></body></html>
+})();</script>
+<script>
+(() => {
+  const { DISTS, stats } = window.ThoughtExp;
+  const target = stats(DISTS.find(d => d.id === "B").v);
+  const original = DISTS.find(d => d.id === "C").v;
+  const slider = document.getElementById("besinci-miktar");
+  function compareShares() {
+    const moved = Number(slider.value);
+    const values = [...original];
+    values[0] += moved;
+    values[4] -= moved;
+    const { min, sum } = stats(values);
+    document.getElementById("besinci-sayi").textContent = moved;
+    slider.setAttribute("aria-valuetext", moved + " birim");
+    document.getElementById("besinci-kapilar").innerHTML = values.map((value, i) => {
+      const x = 46 + i * 62, y = 175 - value * .8;
+      const color = value === min ? "#64dfce" : "#ffc46d";
+      return `<g data-share="${value}">
+        <rect x="${x - 24}" y="8" width="48" height="167" rx="5" stroke="#63798b" fill="#192e40"/>
+        <text x="${x}" y="28">${value}</text>
+        <rect x="${x - 20}" y="${y}" width="40" height="${175 - y}" fill="${color}"/>
+        ${Array.from({length:value / 5}, (_, j) => `<path d="M${x - 20} ${175 - 4*j}h40" stroke="#192e40"/>`).join("")}
+      </g>`;
+    }).join("");
+    const door = values.flatMap((v, i) => v === min ? [i + 1 + "."] : []).join(" ve ");
+    const verdict = min === target.min ? "En düşük paylar eşit." : min > target.min ?
+      "İki ölçüt de C’yi seçtiriyor." : "En düşük paya göre B, toplama göre C önde.";
+    document.getElementById("besinci-sonuc").textContent =
+      `C’de paylar ${values.join(", ")}. Toplam ${sum}. En küçük pay ${min} birim (${door} kapı). ${verdict}`;
+  }
+  slider.addEventListener("input", compareShares);
+  compareShares();
+})();
+</script>
+</body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Epistemoloji: Bilgi, Gettier, Şüphecilik, Gerekçe ve Tümevarım</title><meta name="description" content="Bilmek, doğru bir inanca sahip olmaktan fazlası mı? Gettier vakalarında kendi yargını ver, şüpheci argümanın öncüllerini seç, gerekçe zincirini kur, kuzgun paradoksunu Bayes kuralıyla sına."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Epistemoloji: Bilgi, Gettier, Şüphecilik, Gerekçe ve Tümevarım</title><meta name="description" content="Aynı siyah kuzgunu dört kez görmekle dört ayrı kuzgun görmek ne zaman farklı kanıt sağlar? İki adanın kayıtlarını karşılaştır. Bilmekle doğru tahmin etmeyi ayır."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .ep-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.ep-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.ep-intro h2{font-size:.95rem;margin:0 0 6px}.ep-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .ep-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.ep-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.ep-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .ep-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}.ep-grid>div,.ep-grid>aside{min-width:0}
@@ -42,12 +42,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:760px){.ep-intro,.ep-grid,.ep-cards,.ep-nodes{grid-template-columns:1fr}.ep-panel{padding:14px}.ep-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.ep-prop{grid-template-columns:auto minmax(0,1fr)}.ep-prop select{grid-column:1/-1}.ep-tri{grid-template-columns:1fr}body.app-page canvas.ep-canvas{aspect-ratio:1.45}}
 </style>
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
 </head>
-<body class="app-page" data-page="epistemoloji"><main class="app-content"><h1>Epistemoloji: Bilgi Felsefesi</h1><p class="hint">Bir şeyi bildiğini ne zaman söyleyebilirsin? Doğru tahmin etmek yetmez, iyi gerekçe de her zaman yetmez. Vakaları kendin yargıla, şüphecinin argümanında hangi öncülü bırakacağını seç, gerekçe zincirini kur ve tümevarımın bilmecelerini Bayes kuralıyla sına.</p>
+<body class="app-page" data-page="epistemoloji"><main class="app-content"><h1>Epistemoloji: Bilgi Felsefesi</h1>
+<section class="field-study" id="kus-halkalari" data-after-concepts aria-labelledby="halka-baslik">
+  <h3 id="halka-baslik">Dört fotoğraf, kaç ayrı kuş?</h3>
+  <p>Her fotoğrafta siyah bir kuzgun görüyorsun. Ayak halkaları 1’den 4’e kadar numaralı. B adasındaysan beyaz kuş hangi numarayı taşıyor olabilir? İlk satırda fotoğrafları, altta beyaz kuş için kalan adayları izle.</p>
+  <svg viewBox="0 0 336 192" role="img" aria-label="Siyah kuşların halka numaraları ve B adasındaki beyaz kuşun olası numaraları" aria-describedby="halka-sonuc">
+    <text x="168" y="23">Fotoğraftaki halkalar</text>
+    <text x="168" y="116">Beyaz kuşun halkası</text>
+    <g id="halka-iz"></g>
+  </svg>
+  <div class="field-row">
+    <label for="halka-sayi">Fotoğraf sayısı <b id="halka-adet"></b></label>
+    <input type="range" min="1" max="4" value="2" step="1" id="halka-sayi">
+  </div>
+  <label><input type="checkbox" id="halka-ayri">Her karede farklı bir kuş olsun.</label>
+  <output id="halka-sonuc" for="halka-sayi halka-ayri"></output>
+  <p>Fotoğraf sayısını dörtte tutup kutuyu işaretle. Hangi bilginin kaybolması hâlinde B adasını yeniden hesaba katman gerekir?</p>
+</section>
+<p class="lab-note">Bir fotoğrafı dört kez görmekle dört kuşu görmek arasındaki farkı buldun. Şimdi bir saat doğruyu gösterdiğinde ona bakarak zamanı bilip bilemeyeceğini düşün. İlk sekmede “Durmuş saat” vakasını aç.</p>
 
-<section class="ep-intro" aria-label="Alanın temel soruları"><article><h2>Üç soru</h2><p>Epistemoloji bilginin ne olduğunu, herhangi bir şey bilip bilmediğimizi ve inançlarımızın nasıl gerekçelendiğini sorar. “Bilgi” burada bir öğrenme ürünü değil, bir kişiyle bir önerme arasındaki ilişkidir: “Ayşe yağmur yağdığını biliyor.”</p></article><article><h2>Alan nasıl bilir?</h2><p>Kavram çözümlemesi önerir (“bilgi = …”), karşı örnek çürütür. Düşünce deneyleri ve onlar hakkındaki sezgiler veri gibi kullanılır; olasılık kuramı gibi biçimsel araçlar da kanıtın inancı nasıl değiştirmesi gerektiğini modeller. Sezgilerin ne kadar güvenilir olduğu ise ayrı bir tartışmadır.</p></article><article><h2>Bir ad karışıklığı</h2><p>Bu sayfadaki bilgi, Shannon'ın <a href="bilgi-kurami-ve-sikistirma.html">bilgi kuramındaki</a> ölçülebilir bilgi (entropi, bit) değildir. Argümanların biçimi için <a href="mantik-ve-argumantasyon.html">mantık</a>, Bayes kuralının hesabı için <a href="bayes-olasilik.html">Bayes ve koşullu olasılık</a> sayfasına bak.</p></article></section>
+
 
 <div class="ep-tabs" role="tablist" aria-label="Epistemoloji bölümleri"><button type="button" class="app-btn-ghost" id="tab-bilgi" role="tab" aria-controls="panel-bilgi" aria-selected="true" tabindex="0">01 · Bilgi nedir? Gettier</button><button type="button" class="app-btn-ghost" id="tab-supheci" role="tab" aria-controls="panel-supheci" aria-selected="false" tabindex="-1">02 · Şüphecilik</button><button type="button" class="app-btn-ghost" id="tab-gerekce" role="tab" aria-controls="panel-gerekce" aria-selected="false" tabindex="-1">03 · Gerekçenin yapısı</button><button type="button" class="app-btn-ghost" id="tab-tumevarim" role="tab" aria-controls="panel-tumevarim" aria-selected="false" tabindex="-1">04 · Tümevarım ve Bayes</button><button type="button" class="app-btn-ghost" id="tab-taniklik" role="tab" aria-controls="panel-taniklik" aria-selected="false" tabindex="-1">05 · Tanıklık ve anlaşmazlık</button></div>
 
@@ -236,11 +254,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="ep-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
+<details class="ep-sources" data-reading-sources><summary>Vaka metinlerinin dayanakları ve kaynaklar</summary><ul>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/knowledge-analysis/" rel="noopener">The Analysis of Knowledge</a>, <a href="https://plato.stanford.edu/entries/skepticism/" rel="noopener">Skepticism</a>, <a href="https://plato.stanford.edu/entries/justep-foundational/" rel="noopener">Foundationalist Theories of Epistemic Justification</a>, <a href="https://plato.stanford.edu/entries/justep-coherence/" rel="noopener">Coherentist Theories of Epistemic Justification</a>, <a href="https://plato.stanford.edu/entries/justep-intext/" rel="noopener">Internalist vs. Externalist Conceptions of Epistemic Justification</a>, <a href="https://plato.stanford.edu/entries/induction-problem/" rel="noopener">The Problem of Induction</a>, <a href="https://plato.stanford.edu/entries/confirmation/" rel="noopener">Confirmation</a>, <a href="https://plato.stanford.edu/entries/epistemology-bayesian/" rel="noopener">Bayesian Epistemology</a>, <a href="https://plato.stanford.edu/entries/testimony-episprob/" rel="noopener">Epistemological Problems of Testimony</a>, <a href="https://plato.stanford.edu/entries/disagreement/" rel="noopener">Disagreement</a>.</li>
 <li>Internet Encyclopedia of Philosophy: <a href="https://iep.utm.edu/gettier/" rel="noopener">Gettier Problems</a>, <a href="https://iep.utm.edu/brainvat/" rel="noopener">Brains in Vats</a>.</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Raven_paradox" rel="noopener">Raven paradox</a>, <a href="https://en.wikipedia.org/wiki/New_riddle_of_induction" rel="noopener">New riddle of induction</a>, <a href="https://en.wikipedia.org/wiki/Here_is_one_hand" rel="noopener">Here is one hand</a>, <a href="https://en.wikipedia.org/wiki/M%C3%BCnchhausen_trilemma" rel="noopener">Münchhausen trilemma</a>, <a href="https://en.wikipedia.org/wiki/Dream_argument" rel="noopener">Dream argument</a>.</li>
-</ul><p class="ep-note">Vaka metinleri sayfanın kendi anlatımıdır. Durmuş saat, piyango ve kavanoz beyni vakaları ile tanıklık vakalarındaki özellik atamaları (gerekçeli mi, güvenli mi…) literatürde tartışılan yorumların sayfa tarafından seçilmiş bir okumasıdır; tartışmalı olanlar vakada belirtilir. Kuzgun dünyalarındaki sayılar öğretim değerleridir; Good'un 1967 örneğindeki kuzgun sayıları kaynaktaki gibidir; kaynağın renk belirtmediği “bir milyon başka kuş” sayfada siyah olmayan, kuzgun olmayan hücreye konmuştur.</p></details>
+</ul><p>Bilginin bit cinsinden ölçümünü <a href="bilgi-kurami-ve-sikistirma.html">bilgi kuramı</a>, çıkarım biçimlerini <a href="mantik-ve-argumantasyon.html">mantık</a>, yeni kanıtla olasılık hesabını <a href="bayes-olasilik.html">Bayes kuralı</a> dersinde inceleyebilirsin.</p><p class="ep-note">Vaka metinleri sayfanın kendi anlatımıdır. Durmuş saat, piyango ve kavanoz beyni vakaları ile tanıklık vakalarındaki özellik atamaları (gerekçeli mi, güvenli mi…) literatürde tartışılan yorumların sayfa tarafından seçilmiş bir okumasıdır; tartışmalı olanlar vakada belirtilir. Kuzgun dünyalarındaki sayılar öğretim değerleridir; Good'un 1967 örneğindeki kuzgun sayıları kaynaktaki gibidir; kaynağın renk belirtmediği “bir milyon başka kuş” sayfada siyah olmayan, kuzgun olmayan hücreye konmuştur.</p></details>
 </main>
 <script src="shared/workshop-response.js"></script>
 <script>
@@ -623,4 +641,36 @@ buildGt();buildRg();buildIe();buildTs();
 $('ieCases').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;ieAns[+b.dataset.i]=b.dataset.v;updateIe();});
 ['rgN0','rgN1','rgN2','rgN3','rgN4','rgN5'].forEach(id=>$(id).addEventListener('change',updateRg));
 resetBilgi();resetSk();resetRg();resetTv();resetTs();
-})();</script></body></html>
+})();</script><script>
+
+(() => {
+  const count = document.getElementById("halka-sayi");
+  const distinct = document.getElementById("halka-ayri");
+  function inspectBands() {
+    const n = count.valueAsNumber;
+    const bands = Array.from({length:n}, (_,i) => distinct.checked ? i+1 : 1);
+    const candidates = [1,2,3,4].filter(id => !bands.includes(id));
+    document.getElementById("halka-adet").textContent = n;
+    document.getElementById("halka-iz").innerHTML = [1,2,3,4].map((id,i) => {
+      const x = 45 + i*82, eligible = candidates.includes(id);
+      return `<g transform="translate(${x},0)" data-candidate="${eligible}">
+        <rect x="-32" y="32" width="64" height="61" rx="6" fill="${i<n ? "#a9cfdd" : "#1e374c"}"/>
+        ${i<n ? `<path d="M-29 74L9 39L19 43L29 51L16 51Q12 76 -8 65Z" fill="#101925"/>
+          <circle cx="12" cy="45" r="2" fill="white"/><path d="M1 60V87" stroke="#101925" stroke-width="4"/>
+          <rect x="-12" y="66" width="24" height="22" rx="4" fill="#ffcc78"/><text y="83" fill="#15232f">${bands[i]}</text>` : ""}
+        <circle cy="154" r="23" stroke="${eligible ? "#7ee6d8" : "#ffa899"}" stroke-width="3" fill="${eligible ? "#1f5558" : "#233344"}"/>
+        <text y="160" font-size="18">${id}</text>
+        ${eligible ? "" : '<path d="M-20 174L20 134" stroke="#ffa899" stroke-width="4"/>'}
+      </g>`;
+    }).join("");
+    document.getElementById("halka-sonuc").textContent =
+      `${n} fotoğrafta ${new Set(bands).size} ayrı siyah kuş var. ` +
+      (candidates.length ? `B hâlâ mümkün. Beyaz kuş için kalan numaralar ${candidates.join(", ")}.` :
+        "B’de beyaz kuşa yer kalmadı. İki adadan yalnız A bu kayıtlara uyuyor.");
+  }
+  count.addEventListener("input", inspectBands);
+  distinct.addEventListener("change", inspectBands);
+  inspectBands();
+})();
+</script>
+</body></html>

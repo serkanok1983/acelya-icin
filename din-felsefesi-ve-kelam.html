@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Din Felsefesi ve Kelâm: Tanrı Argümanları, Kötülük, İman ve Akıl</title><meta name="description" content="Tanrı’nın varlığına ve yokluğuna dair argümanları öncül öncül haritalandır: kabul ettiğin öncüllerden neyin çıktığını denetle, her itirazın hangi öncülü hedeflediğini gör. Kötülük sorunu, Pascal’ın bahsi, Clifford ile James, kelâm okulları ve felsefe; sayfa hiçbir tarafı kazanan ilan etmez."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Din Felsefesi ve Kelâm: Tanrı Argümanları, Kötülük, İman ve Akıl</title><meta name="description" content="Yıldızlı bir taş hangi kutudan gelmiş olabilir? Bir gözlemin bir görüşü desteklemesiyle öncüllerin bir sonucu zorunlu kılmasını ayır."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/lesson-lab.css"><script src="shared/app.js"></script><style>
 .df-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.df-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.df-intro h2{font-size:.95rem;margin:0 0 6px}.df-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .df-privacy{font-size:.84rem;line-height:1.7;border:1px dashed var(--border);border-radius:10px;padding:10px 13px;margin:14px 0 0;color:var(--text-muted)}
 .df-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.df-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem;min-height:44px}.df-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
@@ -51,10 +51,36 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:760px){.df-intro,.df-grid,.df-cards,.df-cols,.df-sel3{grid-template-columns:1fr}.df-panel{padding:14px}.df-tabs button{font-size:.8rem;padding:11px 6px;flex-basis:40%}body.app-page .df-table td,body.app-page .df-table th{padding:7px 4px;font-size:.76rem}.df-time li{grid-template-columns:6.8em minmax(0,1fr)}}
 </style><script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dusunce.js"></script>
-</head><body class="app-page" data-page="din-felsefesi-ve-kelam"><main class="app-content"><h1>Din Felsefesi ve Kelâm</h1><p class="hint">Din felsefesi, dinî inançları akılla inceler: Tanrı’nın varlığına ve yokluğuna dair argümanları, kötülük sorununu, iman ile aklın ilişkisini. Kelâm, İslam düşüncesinde din esaslarını aklî ve naklî delillerle temellendiren disiplindir. Bu sayfada argümanları öncül öncül kurar, hangi öncülü kabul ettiğine göre neyin çıktığını denetler ve her itirazın nereye yöneldiğini görürsün. Sayfa hiçbir argümanı kazanan, hiçbir inancı doğru ya da yanlış ilan etmez.</p>
-
-<section class="df-intro" aria-label="Sayfanın yöntemi"><article><h2>Haritalamak, karar vermek değil</h2><p>Her argüman burada öncüllerine ayrılır. Teistik, ateistik ve bilinemezci konumlar en güçlü itirazları ve yanıtlarıyla birlikte verilir. Bir öncülü kabul edip etmemek sana kalır; sayfa yalnız bunun mantıksal sonucunu gösterir.</p></article><article><h2>Geçerli olmak yetmez</h2><p>Geçerli bir argümanda öncüllerin hepsi doğruysa sonuç da doğrudur. Bütün tartışma öncüllerdedir: sağlam bir argüman hem geçerli hem de öncülleri doğru olandır. Ayrıntı için <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a>.</p></article><article><h2>Kanıt ve olasılık</h2><p>Kimi argümanlar kesinlik değil olasılık iddia eder: tasarım, ince ayar, kanıtsal kötülük sorunu. Bunları tartmanın bir yolu Bayesçi düşünmedir; bkz. <a href="bayes-olasilik.html">Bayes ve Koşullu Olasılık</a> ve <a href="epistemoloji.html">Epistemoloji</a>.</p></article></section>
-<p class="df-privacy">Seçimlerin yalnız bu sayfa açıkken tarayıcının belleğinde tutulur; hiçbir yere gönderilmez ve kaydedilmez. Sayfayı yenilediğinde ya da “Sıfırla” dediğinde silinir.</p>
+</head><body class="app-page" data-page="din-felsefesi-ve-kelam"><main class="app-content"><h1>Din Felsefesi ve Kelâm</h1>
+<section class="field-study" id="yildizli-taslar" data-after-concepts aria-labelledby="tas-baslik">
+  <h3 id="tas-baslik">Yıldızı görünce hangi tür daha olası?</h3>
+  <p>Her satır on taşlık bir kutuyu gösteriyor. I. türde kutu başına iki yıldız var. II. türde yıldız sayısını sen seç. Bütün taşları bir torbaya boşaltıp rastgele bir taş çektiğini düşün.</p>
+  <svg viewBox="0 0 330 184" role="img" aria-label="Kutular ve yıldızlı taşların dağılımı" aria-describedby="tas-sonuc">
+    <defs>
+      <path id="tas-yildiz" d="M0 -11L3 -7L8 -8L7 -3L11 0L7 3L8 8L3 7L0 11L-3 7L-8 8L-7 3L-11 0L-7 -3L-8 -8L-3 -7Z"/>
+      <circle id="tas-halka" r="8" stroke="#76909e" stroke-width="1.5" fill="none"/>
+    </defs>
+    <g id="tas-dizisi"></g>
+    <rect x="12" y="148" width="306" height="7" fill="#61d8cd"/>
+    <rect id="tas-pay" x="12" y="148" height="7" fill="#ffca74"/>
+    <text x="165" y="176" id="tas-sayisi"></text>
+  </svg>
+  <div class="field-row">
+    <label for="tas-ikinci">II. kutudaki yıldızlar <b id="tas-adet">6</b></label>
+    <input type="range" min="0" max="10" value="6" id="tas-ikinci">
+  </div>
+  <label><input type="checkbox" id="tas-cogalt">I. türden dört kutu kullan</label>
+  <output id="tas-sonuc" for="tas-cogalt tas-ikinci" aria-atomic="true"></output>
+  <p>II. kutuda altı yıldız varken I. türden dört kutu kullan. Ardından yıldız sayısını ikiye indir. Hangi ayarda yıldızı görmek ilk tahminini hiç değiştirmiyor?</p>
+</section>
+<p class="hint">Şimdi kutular için yaptığın ayrımı din felsefesine taşı. Kötülük sorunu sekmesinde iki görüşü varsayımsal sayılarla karşılaştırabilirsin. Argüman haritasında ise önce kabul ettiğin öncüllerden ne çıktığına bak.</p>
+<details class="df-sources"><summary>Harita neyi denetliyor?</summary>
+<section class="df-intro" aria-label="Sayfanın yöntemi">
+<article><h2>Din felsefesi ve kelâm</h2><p>Din felsefesi dinî inançların gerekçelerini inceler. Kelâm, İslam düşüncesinde dinin esaslarını akla ve aktarılan dinî kaynaklara dayanarak temellendirir. Sayfa hiçbir argümanı kazanan, hiçbir inancı doğru ya da yanlış ilan etmez.</p></article>
+<article><h2>Öncülünü seç</h2><p>Bir öncülü askıda bıraktığında harita o öncülü gerekçe saymaz. Karşı modelde geri kalan öncüllerin doğru, sonucun yanlış olduğu durumu ara. Bunu <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> dersinde de deneyebilirsin.</p></article>
+<article><h2>Gözlemden sonra</h2><p>Kanıtsal kötülük sorununda gözlemin iki görüş altında ne kadar beklenir olduğunu tartışacaksın. Hesabı <a href="bayes-olasilik.html">Bayes ve Koşullu Olasılık</a>, gerekçenin rolünü <a href="epistemoloji.html">Epistemoloji</a> dersinde inceleyebilirsin.</p></article>
+</section></details>
+<p class="df-privacy">Sekmelerdeki seçimlerin sayfayı yenilediğinde silinir. Defterine kaydettiğin yanıtlar tarayıcında kalır.</p>
 
 <div class="df-tabs" role="tablist" aria-label="Din felsefesi bölümleri"><button type="button" class="app-btn-ghost" id="tab-harita" role="tab" aria-controls="panel-harita" aria-selected="true" tabindex="0">01 · Argüman haritası</button><button type="button" class="app-btn-ghost" id="tab-kotuluk" role="tab" aria-controls="panel-kotuluk" aria-selected="false" tabindex="-1">02 · Kötülük sorunu</button><button type="button" class="app-btn-ghost" id="tab-iman" role="tab" aria-controls="panel-iman" aria-selected="false" tabindex="-1">03 · İman ve akıl</button><button type="button" class="app-btn-ghost" id="tab-kelam" role="tab" aria-controls="panel-kelam" aria-selected="false" tabindex="-1">04 · Kelâm ve felsefe</button></div>
 
@@ -214,11 +240,41 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div></div>
 </section>
 
-<details class="df-sources"><summary>Kaynaklar, ilişkili sayfalar ve sayı biçimi</summary>
+<details class="df-sources" data-reading-sources><summary>Kaynaklar, ilişkili sayfalar ve sayı biçimi</summary>
 <p>Açılan kaynaklar: <a href="https://plato.stanford.edu/entries/ontological-arguments/" rel="noopener">SEP, Ontological Arguments</a> · <a href="https://plato.stanford.edu/entries/cosmological-argument/" rel="noopener">SEP, Cosmological Argument</a> · <a href="https://plato.stanford.edu/entries/teleological-arguments/" rel="noopener">SEP, Teleological Arguments for God’s Existence</a> · <a href="https://plato.stanford.edu/entries/moral-arguments-god/" rel="noopener">SEP, Moral Arguments for the Existence of God</a> · <a href="https://plato.stanford.edu/entries/religious-experience/" rel="noopener">SEP, Religious Experience</a> · <a href="https://plato.stanford.edu/entries/evil/" rel="noopener">SEP, The Problem of Evil</a> · <a href="https://plato.stanford.edu/entries/skeptical-theism/" rel="noopener">SEP, Skeptical Theism</a> · <a href="https://plato.stanford.edu/entries/pascal-wager/" rel="noopener">SEP, Pascal’s Wager</a> · <a href="https://plato.stanford.edu/entries/religion-epistemology/" rel="noopener">SEP, Epistemology of Religion</a> · <a href="https://plato.stanford.edu/entries/fideism/" rel="noopener">SEP, Fideism</a> · <a href="https://plato.stanford.edu/entries/al-ghazali/" rel="noopener">SEP, al-Ghazali</a> · <a href="https://plato.stanford.edu/entries/ibn-sina-metaphysics/" rel="noopener">SEP, Ibn Sina’s Metaphysics</a> · <a href="https://plato.stanford.edu/entries/ibn-rushd/" rel="noopener">SEP, Ibn Rushd</a> · <a href="https://iep.utm.edu/evil-log/" rel="noopener">IEP, The Logical Problem of Evil</a> · <a href="https://islamansiklopedisi.org.tr/mutezile" rel="noopener">TDV İA, Mu‘tezile</a> · <a href="https://islamansiklopedisi.org.tr/esariyye" rel="noopener">TDV İA, Eş‘ariyye</a> · <a href="https://islamansiklopedisi.org.tr/maturidiyye" rel="noopener">TDV İA, Mâtürîdiyye</a> · <a href="https://islamansiklopedisi.org.tr/husun-ve-kubuh" rel="noopener">TDV İA, Hüsün ve Kubuh</a> · <a href="https://islamansiklopedisi.org.tr/hudus" rel="noopener">TDV İA, Hudûs</a> · <a href="https://en.wikipedia.org/wiki/Five_Ways_(Aquinas)" rel="noopener">Wikipedia, Five Ways</a> · <a href="https://en.wikipedia.org/wiki/Kalam_cosmological_argument" rel="noopener">Wikipedia, Kalam cosmological argument</a> · <a href="https://en.wikipedia.org/wiki/Problem_of_evil" rel="noopener">Wikipedia, Problem of evil</a> · <a href="https://en.wikipedia.org/wiki/The_Will_to_Believe" rel="noopener">Wikipedia, The Will to Believe</a> · <a href="https://en.wikipedia.org/wiki/W._K._Clifford" rel="noopener">Wikipedia, W. K. Clifford</a> · <a href="https://en.wikipedia.org/wiki/Faith_and_rationality" rel="noopener">Wikipedia, Faith and rationality</a> · <a href="https://en.wikipedia.org/wiki/Occasionalism" rel="noopener">Wikipedia, Occasionalism</a> · <a href="https://en.wikipedia.org/wiki/Udayana" rel="noopener">Wikipedia, Udayana</a> · <a href="https://en.wikipedia.org/wiki/God_in_Buddhism" rel="noopener">Wikipedia, God in Buddhism</a> · <a href="https://en.wikipedia.org/wiki/Atheism_in_Hinduism" rel="noopener">Wikipedia, Atheism in Hinduism</a>.</p>
 <p>İlişkili sayfalar: <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> (geçerlilik, doğruluk tablosu, karşı model) · <a href="epistemoloji.html">Epistemoloji</a> (gerekçelendirme, Bayesçi epistemoloji) · <a href="bayes-olasilik.html">Bayes ve Koşullu Olasılık</a> · <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a> · <a href="bilim-felsefesi.html">Bilim Felsefesi</a> (yanlışlanabilirlik, en iyi açıklamaya çıkarım).</p>
 <p>Sınırlar: Argümanların Türkçe anlatımları ve önermeler mantığına indirgenmiş biçimleri bu sayfa için yazılmıştır; özgün metinlerden uzun alıntı yoktur. Her tartışmanın literatürü burada özetlenenden çok daha geniştir; itiraz ve yanıtlar kaynakların aktardığı başlıcalardır, tam liste değildir. Bayes oyuncağındaki ve Pascal matrisindeki sonlu sayılar öğretim değeridir. Advaita Vedānta gibi bazı geleneklerin Tanrı argümanlarına bakışı açılan kaynaklarda bulunamadığı için işlenmedi. Sayılar Türkçe yazılır: ondalık ayırıcı virgül, eksi işareti “−”, yüzde işareti sayıdan önce (%50). Hicrî/milâdî yıllar “324/935-36” biçimindedir. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar.</p></details>
-</main><script>
+</main>
+<script>
+(() => {
+  const input = document.getElementById("tas-ikinci");
+  const extra = document.getElementById("tas-cogalt");
+  function updateEvidence() {
+    const copies = extra.checked ? 4 : 1;
+    const second = Number(input.value), first = 2 * copies, total = first + second;
+    document.getElementById("tas-adet").textContent = second;
+    document.getElementById("tas-dizisi").innerHTML = Array.from({ length: copies + 1 }, (_, i) => {
+      const last = i === copies;
+      const y = 17 + (copies === 1 ? 30 + 50*i : i*28);
+      const stones = Array.from({ length: 10 }, (_, k) =>
+        '<use x="' + (51 + k*28) + '" href="#tas-' + (k < (last ? second : 2) ? "yildiz" : "halka") + '"/>');
+      return '<g transform="translate(0 ' + y + ')" fill="' + (last ? "#61d8cd" : "#ffca74") +
+        '"><text x="21" y="5">' + (last ? "II" : "I") + '</text>' + stones.join("") + '</g>';
+    }).join("");
+    document.getElementById("tas-pay").setAttribute("width", 306 * first / total);
+    document.getElementById("tas-sayisi").textContent = "I. türde " + first + "    ·    II. türde " + second + " yıldız";
+    const odds = second === 2 ? "değişmedi" : second > 2 ? "arttı" : "azaldı";
+    const verdict = second === 0 ? "Yalnız I. tür mümkün." : first === second ? "İki tür eşit olasılıklı." :
+      first > second ? "Yıldızlı taşların çoğu I. türden." : "Yıldızlı taşların çoğu II. türden.";
+    document.getElementById("tas-sonuc").textContent = "II. türün başlangıçtaki payı 1/" + (copies + 1) +
+      ". Yıldızı görünce bu pay " + second + "/" + total + " oldu. II. türün olasılığı " + odds + ". " + verdict;
+  }
+  input.addEventListener("input", updateEvidence);
+  extra.addEventListener("change", updateEvidence);
+  updateEvidence();
+})();
+</script>
+<script>
 /* KERNEL-BEGIN */
 (function(){
 const deep=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v))deep(v);});return Object.freeze(o);};

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Analitik Felsefe: Dil, Mantık ve Kanıt</title>
-  <meta name="description" content="Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.">
+  <meta name="description" content="Aynı kilidi iki kez açtın. Kaç farklı anahtar kullandın? Frege’nin özdeşlik sorusunu ve Russell’ın teklik koşulunu kapı defterindeki kayıtlarla incele.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -26,7 +26,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Analitik Felsefe: Dil, Mantık ve Kanıt</h1>
-      <p>Tek bir kapı iki anahtarla açılabilir. “Bir” ile “tek” arasındaki farkı dene, sonra aynı gezegenin iki adından neler öğrenebileceğini araştır.</p>
+      <p>Aynı kilidi iki kez açtın. Kaç farklı anahtar kullandın? Frege’nin özdeşlik sorusunu ve Russell’ın teklik koşulunu kapı defterindeki kayıtlarla incele.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#kilit">İki anahtarı sına</a>
@@ -36,9 +36,40 @@
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="field-study" id="anahtar-kaydi" data-after-concepts aria-labelledby="kayit-baslik">
+      <h3 id="kayit-baslik">Öğle kaydındaki numara silinmiş</h3>
+      <p>Yalnız iki aday var. Paslı anahtarın numarası 17, parlak olanınki 42. Kilit ve anahtarlar gün boyunca aynı şekilde çalışıyor. Öğlen kullanılan anahtarı değiştir. Akşam denemesi hangi durumda gereksiz?</p>
+      <svg viewBox="0 0 324 149" role="img" aria-label="Sabah, öğle ve akşam kayıtlarındaki anahtarlar" aria-describedby="kayit-sonuc">
+        <defs><g id="kayit-anahtar" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none">
+          <circle cx="-22" r="10"/><path d="M-12 0H30M14 0V10M25 0V6"/>
+        </g></defs>
+        <path d="M108 15V134M216 15V134" stroke="#476578"/>
+        <g transform="translate(54 0)"><text y="26">Sabah</text><use href="#kayit-anahtar" y="56" color="#f39b81"/>
+          <text y="99" font-size="23" fill="#f39b81">17</text><text y="130">Açtı</text></g>
+        <g transform="translate(162 0)"><text y="26">Öğle</text><use id="kayit-simge" href="#kayit-anahtar" y="56"/>
+          <text y="99" font-size="23" id="kayit-numara">?</text><text y="130">Açtı</text></g>
+        <g transform="translate(270 0)"><text y="26">Akşam</text><use href="#kayit-anahtar" y="56" color="#ffcc72"/>
+          <text y="99" font-size="23" fill="#ffcc72">42</text><text y="130" id="kayit-durum">Sırada</text></g>
+      </svg>
+      <label for="kayit-ogle">Öğle kaydında hangi numara var?</label>
+      <select id="kayit-ogle">
+        <option value="?">Okunmuyor</option>
+        <option value="17">17 · Paslı anahtar</option>
+        <option value="42">42 · Parlak anahtar</option>
+      </select>
+      <label for="kayit-aksam">Akşam 42 numarayı denedin mi?</label>
+      <select id="kayit-aksam">
+        <option value="bekle">Henüz denemedim</option>
+        <option value="evet">Evet, kilidi açtı</option>
+        <option value="hayir">Evet, kilidi açmadı</option>
+      </select>
+      <output id="kayit-sonuc" for="kayit-ogle kayit-aksam" aria-atomic="true"></output>
+      <p>Öğle kaydına 42 yaz. Akşam aynı anahtarın açmadığını kaydet. Hangi bilgiyi yeniden kontrol edersin?</p>
+    </section>
+
     <section class="lesson-lab" id="kilit" aria-labelledby="kilit-baslik">
       <h2 id="kilit-baslik">İki anahtarı sına</h2>
-      <p>Masada yalnızca bu iki anahtar var. Kilidi açanları işaretle. Birinci cümle doğru kalırken ikinciyi yanlış yapan durumu bulabilir misin?</p>
+      <p>Şimdi defteri kapat. Paslı ve parlak anahtarın açıp açmadığına kendin karar ver. Yalnızca bir anahtarın açtığı hâlde aşağıdaki iki cümlenin de yanlış olduğu durumu bul.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <label><input type="checkbox" name="rusty" checked> Paslı anahtar açıyor</label>
@@ -114,19 +145,21 @@
       <h3>Birbirinden ayrılan sorular</h3>
       <p>Viyana Çevresi’nin üyeleri 1920’ler ve 1930’larda bilim dilinin deneyimle nasıl ilişkilendiğini tartıştı. Wittgenstein’ın 1953’te yayımlanan Felsefi Soruşturmalar’ında dilin gündelik etkinliklerdeki kullanımını izleriz. Quine 1951’de, önermeleri birbirinden bağımsız olarak doğrulayabileceğimiz düşüncesine itiraz etti.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>İki gezegen adı niçin iki gezegen gerektirmez?</summary><p>Bir nesneye farklı zamanlarda karşılaştığın iki özelliğiyle ad verebilirsin.</p></details>
       <details class="lesson-question"><summary>Paslı anahtar yoksa tek bir anahtar yine de kilidi açabilir mi?</summary><p>Evet. Yalnız parlak anahtar açıyorsa teklik sağlanır, paslı olma koşulu aksar.</p></details>
       <details class="lesson-question"><summary>Bir anahtarın dönmemesi hangi iki açıklamaya uyabilir?</summary><p>Dişleri uymayabilir ya da kilit sıkışmış olabilir. Daha önce çalışan bir anahtarı yeniden dene.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="mantik-ve-argumantasyon.html">Gündelik önermeleri ve çıkarımları biçimsel olarak sına</a></li>
         <li><a href="pragmatizm.html">Bir kavramın pratik sonuçları üzerinden nasıl açıklığa kavuştuğuna bak</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/descriptions/">Stanford Encyclopedia of Philosophy, Descriptions</a></li>
@@ -169,14 +202,14 @@
         "cevre": [
           "Wissenschaftliche Weltauffassung (1929) · Bilimsel dünya görüşü",
           "Bir iddianın deneyimle nasıl karşılaşacağını açıklamak, bilimsel bir savı incelemeyi kolaylaştırır.",
-          "Bir ses kuralı öne sürülüyorsa hangi kayıtların onu destekleyip hangilerinin zayıflatacağı sorulur. Çevre üyeleri doğrulama ölçütü hakkında farklı görüşler geliştirdi.",
+          "İki anahtarlık bir listedeki her adayı deneyebilirsin. Bütün zamanlarda geçerli bir yasayı sınarken listeyi nasıl tamamlarsın? Çevre üyeleri doğrulama ölçütü hakkında farklı görüşler geliştirdi.",
           "Evrensel bir yasa sonlu sayıda gözlemle kesin biçimde doğrulanabilir mi?",
           "Doğrudan kesin doğrulama ile kısmi destek veya sınanabilirlik arasında çeşitli ayrımlar önerilmiştir."
         ],
         "quine": [
           "Empirizmin İki Dogması (1951) · Bütüncül sınama",
           "Bir gözlem, tek bir önermeden çok birbirine bağlı varsayımlar kümesiyle karşılaştırılabilir.",
-          "Bir sıcaklık tahmini tutmazsa model, başlangıç verisi veya ölçüm aracının ayarı sorgulanabilir. Gözlem tek başına onarımın yerini göstermez.",
+          "Anahtarın dişlerinin kilide uyduğunu, sürgünün sıkışmadığını ve defterin doğru tutulduğunu varsaydın. Son deneme beklediğin gibi gitmediğinde bu varsayımların her birini sorgulayabilirsin.",
           "Birkaç önerme her zaman gözden geçirilebiliyorsa nesnel sınama nasıl mümkün?",
           "Yinelenebilir veri, bağımsız ölçüm ve başka başarılı tahminler hangi değişikliklerin daha makul olduğunu belirlemeye yardım eder."
         ]
@@ -190,6 +223,33 @@
       return Object.freeze({ read });
       /* KERNEL-END */
     })();
+
+    const noon = document.getElementById("kayit-ogle");
+    const evening = document.getElementById("kayit-aksam");
+    function readKeyLog() {
+      const id = noon.value, outcome = evening.value;
+      const number = document.getElementById("kayit-numara");
+      number.textContent = id;
+      const color = id === "17" ? "#f39b81" : id === "42" ? "#ffcc72" : "#c1dae8";
+      number.setAttribute("fill", color);
+      document.getElementById("kayit-simge").setAttribute("color", color);
+      document.getElementById("kayit-durum").textContent = {bekle:"Sırada", evet:"Açtı", hayir:"Açmadı"}[outcome];
+      let result;
+      if (id === "42" && outcome === "hayir") {
+        result = "Kayıtlar çelişiyor. 42 öğlen açtı, akşam açmadı. Numarayı, kilidi ve koşulların sabit kaldığı varsayımını denetle.";
+      } else if (id === "42" || outcome === "evet") {
+        result = "İki farklı anahtar açtı. 17 sabah, 42 " + (id === "42" ? "öğlen" : "akşam") + " açtı. Teklik bu ikinci anahtarla bozuldu.";
+      } else if (outcome === "hayir") {
+        result = "Yalnız 17 açtı. 42 akşam açmadığına göre aynı koşullarda öğlen de açamazdı. İki açılışı tek anahtar sağladı.";
+      } else {
+        result = id === "17" ? "İki açılış da 17’ye ait. 42 henüz denenmedi. Teklik için karar vermek erken." :
+          "17 sabah açtı. Öğlen aynı anahtar da kullanılmış olabilir, 42 de. İkinci bir anahtarın açıp açmadığı belirsiz.";
+      }
+      document.getElementById("kayit-sonuc").textContent = result;
+    }
+    noon.addEventListener("change", readKeyLog);
+    evening.addEventListener("change", readKeyLog);
+    readKeyLog();
 
     const select = document.getElementById("arguman-sec");
     const selection = new URLSearchParams(location.search).get("sav");

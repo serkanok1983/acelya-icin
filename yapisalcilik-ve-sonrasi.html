@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yapısalcılık ve Sonrası</title>
-  <meta name="description" content="Aynı kartı taşıyan üç kişinin söz sırasını izle. Bir işaretin anlamını, bir kurumun kuralını ve o kuralın nasıl uygulandığını farklı kanıtlarla araştır.">
+  <meta name="description" content="Bir toplantıda üç kart, iki ses var. Can söz istemedi mi, isteği geri mi çevrildi? Aynı sessizliğe iki açıklama getirip kurulun kayıtlarıyla sına.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -18,6 +18,19 @@
       <h1>Yapısalcılık ve Sonrası</h1>
       <p>Üç kartta da “katılımcı” yazıyor. Toplantının ses kaydında iki kişi var. Üçüncü kişi söz istemedi mi, yoksa ona sıra mı gelmedi? Kartlara, konuşma kayıtlarına ve yönetmeliğe ayrı sorular sormayı dene.</p>
     </header>
+    <section class="field-study" id="soz-defteri" data-after-concepts aria-labelledby="soz-baslik">
+  <h3 id="soz-baslik">İki ses, iki ayrı toplantı</h3>
+  <p>Ada ve Ece’yi duyduğun iki kayıtta da Can sessiz. Her söz talebinin ve yanıtın kayda geçtiğini biliyorsun. “Can’a söz vermediler” diyebilmek için hangi belgeyi istersin?</p>
+  <svg viewBox="0 0 352 190" role="img" aria-label="Can’ın iki toplantıdaki söz talebi, kurul yanıtı ve ses kaydı" aria-describedby="soz-sonuc">
+    <text x="54" y="29">Can</text><text x="159" y="29">Salı</text><text x="279" y="29">Cuma</text>
+    <g id="soz-satir"></g>
+  </svg>
+  <label><input type="checkbox" id="soz-istek">Söz isteyenlerin listesini aç</label>
+  <label><input type="checkbox" id="soz-karar">Kurulun karar defterini aç</label>
+  <output id="soz-sonuc" for="soz-istek soz-karar"></output>
+  <p>İki belgeyi de kapat. Can’ın salı günü neden konuşmadığını yalnızca ses kaydından anlayabilir miydin?</p>
+</section>
+<p class="lab-note">Şimdi sav haritasında Foucault’yu seç. Kulüp yalnız konuşanları kaydetseydi hangi kararın izini kaybederdik?</p>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
       <a href="#baglam">Tarihsel bağlam</a>
@@ -67,21 +80,24 @@
       <h3>Yapının sınırları ve tarih</h3>
       <p>Foucault Hapishanenin Doğuşu’nda (1975) kurumların gözetim ve sınıflandırma pratiklerini tarihsel olarak araştırdı. Derrida Gramatoloji Üzerine’de (1967) bir metinde ayrıcalıklı görülen terimin dışladığı terime bağımlılığını sorguladı. Deleuze, özellikle Guattari’yle birlikte yazdığı Bin Yayla’da (1980), merkezsiz bağlantıların nasıl kurulabileceğine ilişkin kavramlar önerdi.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
       <details class="lesson-question"><summary>Konuk kartı değişmedi ama yeni görevli kartı, konuğun eskiden girebildiği arşive özel erişim sağlıyor. Hangi ilişkiyi karşılaştırırsın?</summary><p>Konuk ve görevli kartlarının açtığı kapıları karşılaştır. İşaretlerin birbirine göre değerini bu farktan okuyabilirsin.</p></details>
       <details class="lesson-question"><summary>“Bağımsız konuşmacıların kuruldan onay alması gerekir” cümlesinin içindeki gerilim nerede?</summary><p>Cümle bağımsız konuşmacıyı öne çıkarırken bağımsız sayılmayı kurulun yetkisine bağlıyor. Gerilimi bu iki koşul birlikte yaratıyor.</p></details>
       <details class="lesson-question"><summary>Can’ın sesini kayıtta duymadın. Söz talebinin reddedildiği savını hangi kayıt en güçlü biçimde destekler?</summary><p>İmza katılımı gösterebilir. Talebi ve yanıtı içeren tutanak ise Can’ın söz isteyip istemediği ve bu isteğe nasıl karşılık verildiği hakkında kanıt sunar.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="lacan-fromm-ve-horney.html">Dil ve toplumsal rollerin psikanalizdeki ayrı kullanımlarını gör</a></li>
         <li><a href="anlati-yapisi-ve-edebiyat-cozumlemesi.html">Bir anlatının yapılarını başka çözümleme araçlarıyla karşılaştır</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
+        <li><a href="https://fr.wikisource.org/wiki/Page%3ASaussure_-_Cours_de_linguistique_g%C3%A9n%C3%A9rale%2C_%C3%A9d._Bally_et_Sechehaye%2C_1971.djvu/161">Saussure’ün mouton ile sheep örneği · Fransızca metin</a></li>
         <li><a href="https://fr.wikisource.org/wiki/Cours_de_linguistique_g%C3%A9n%C3%A9rale/Premi%C3%A8re_partie">Ferdinand de Saussure, Genel Dilbilim Dersleri (1916)</a></li>
         <li><a href="https://www.jstor.org/stable/536768">Claude Lévi-Strauss, The Structural Study of Myth (1955)</a></li>
         <li><a href="https://plato.stanford.edu/entries/foucault/">Stanford Encyclopedia of Philosophy, Michel Foucault</a></li>
@@ -153,5 +169,36 @@
       },
     });
   </script>
+<script>
+(() => {
+  const asked = document.getElementById("soz-istek");
+  const ruled = document.getElementById("soz-karar");
+  function compare() {
+    const data = [
+      ["Talep", ...(asked.checked ? ["Yok","Var"] : ["Kapalı","Kapalı"])],
+      ["Karar", ...(ruled.checked ? ["Kayıt yok","Ret"] : ["Kapalı","Kapalı"])],
+      ["Ses", "Sessiz", "Sessiz"]
+    ];
+    document.getElementById("soz-satir").innerHTML = data.map(([label,...days],i) => {
+      const y=60+i*49;
+      return '<text x="54" y="'+(y+5)+'">'+label+'</text>'+days.map((value,j) => {
+        const x=159+j*120;
+        const color=value==="Kapalı"?"#1e3248":value==="Ret"?"#7c3944":value==="Var"?"#17685f":"#304961";
+        return '<rect x="'+(x-53)+'" y="'+(y-19)+'" width="106" height="38" rx="8" fill="'+color+'"/>'+
+          '<text x="'+x+'" y="'+(y+5)+'">'+value+'</text>';
+      }).join("");
+    }).join("");
+    const first = asked.checked ? "Salı günü Can söz istemedi. " :
+      ruled.checked ? "Salı için karar kaydı yok. Can’ın söz isteyip istemediğini listeden denetle. " : "";
+    const second = ruled.checked ? "Cuma günü kurul talebi reddetti." :
+      asked.checked ? "Cuma günü söz istedi. İsteğini geri mi çekti, kurul mu reddetti? Karar defterine bak." :
+      "İki kayıtta da Can’ın sesi yok. Henüz söz isteyip istemediğini bilmiyorsun.";
+    document.getElementById("soz-sonuc").textContent = first+second+
+      (asked.checked && ruled.checked ? " Ses kaydı iki olayı aynı gösteriyor. Aradaki farkı hangi iki satırda gördün?" : "");
+  }
+  [asked,ruled].forEach(input => input.addEventListener("change",compare));
+  compare();
+})();
+</script>
 </body>
 </html>

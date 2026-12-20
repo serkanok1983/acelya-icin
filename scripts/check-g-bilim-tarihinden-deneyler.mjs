@@ -248,9 +248,9 @@ if (process.argv.includes("--browser")) {
       await page.keyboard.press("r"); await has("cavRun", "Duraklat"); await has("cavMOut", "158 kg");
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px yatay taşma yok`);
       ok(await page.evaluate(() => Object.isFrozen(HistoryLab) && !Object.getOwnPropertyDescriptor(window, "HistoryLab").writable), "çekirdek salt okunur");
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator(".digest").scrollIntoViewIfNeeded();
-      ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür");
-      ok((await page.locator(".digest").textContent()).includes("Bilim Tarihinden Beş Deney"), "defter başlığı");
+      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator("#kesif-defteri").scrollIntoViewIfNeeded();
+      ok(await page.locator("#kesif-defteri").isVisible(), "Keşif Defteri görünür");
+      ok((await page.locator("#kesif-defteri").textContent()).includes("Bilim Tarihinden Beş Deney"), "defter başlığı");
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));
       await ctx.close();
     }

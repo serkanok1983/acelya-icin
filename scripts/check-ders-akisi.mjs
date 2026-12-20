@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 13).flat()];
+const lessons = [...pilots, ...groups.slice(0, 14).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -2136,6 +2136,249 @@ const clicks = async (page, slug) => {
       assert.equal(await text("#smSweeps"),"1");
       break;
     }
+    case "mantik-ve-argumantasyon": {
+      // Tablonun yanı sıra fenerlerin altına çizilen iki kararı da oku.
+      const verdicts = await el("acelya-sahne").evaluate(async host => {
+        const root = host.shadowRoot, rail = root.querySelector(".time");
+        const ctx = root.querySelector(".frame canvas").getContext("2d");
+        const drawText = ctx.fillText, labels = [];
+        ctx.fillText = function (s, ...args) {
+          if (s === "Elendi" || s === "Gözleme uyuyor") labels.push(s);
+          return drawText.call(this, s, ...args);
+        };
+        try {
+          const pairs = [];
+          for (const choice of root.querySelectorAll(".scenarios input")) {
+            labels.length = 0;
+            choice.click();
+            rail.value = "1000";
+            rail.dispatchEvent(new Event("input"));
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            pairs.push(labels.slice(-2));
+          }
+          return pairs;
+        } finally {
+          delete ctx.fillText;
+        }
+      });
+      assert.deepEqual(verdicts, [["Elendi","Gözleme uyuyor"],["Gözleme uyuyor","Gözleme uyuyor"]]);
+      const remaining = () => el("#liman-tablo [data-fits=true]").evaluateAll(rows =>
+        rows.map(row => +row.querySelector("text").textContent));
+      assert.deepEqual(await remaining(), [1,3]);
+      await el("#liman-ters").press("Space");
+      assert.deepEqual(await remaining(), [1]);
+      assert.match(await text("#liman-sonuc"), /3\. satırı eledi/);
+      await el("#liman-gozlem").selectOption("0");
+      assert.deepEqual(await remaining(), [4]);
+      await el("#liman-ters").uncheck();
+      assert.deepEqual(await remaining(), [4]);
+      assert.match(await text("#liman-sonuc"), /çalmadı/);
+      await el("#liman-gozlem").selectOption("1");
+      assert.deepEqual(await remaining(), [1,3]);
+      break;
+    }
+    case "epistemoloji": {
+      await el("#halka-sayi").press("ArrowRight");
+      assert.match(await text("#halka-sonuc"), /3 fotoğrafta 1 ayrı/);
+      for (const distinct of [true,false]) {
+        await el("#halka-ayri").setChecked(distinct);
+        for (let count=1; count<=4; count++) {
+          await range("#halka-sayi", count);
+          const seen = distinct ? count : 1;
+          const ids = await el("#halka-iz [data-candidate=true]").evaluateAll(nodes =>
+            nodes.map(node => +node.lastElementChild.textContent));
+          assert.deepEqual(ids, [1,2,3,4].slice(seen));
+          const sentence = await text("#halka-sonuc");
+          assert.ok(sentence.includes(count+" fotoğrafta "+seen+" ayrı"));
+          assert.equal(sentence.includes("yalnız A"), seen===4);
+        }
+      }
+      break;
+    }
+    case "etik-ve-ahlak-felsefesi": {
+      await el("#aktarma-pay").press("ArrowLeft");
+      assert.equal(await text("#aktarma-dakika"),"5 dk");
+      for (const count of [10,15,20,30]) {
+        await el("#aktarma-kisi").selectOption(String(count));
+        const lost = 120/count;
+        for (const gap of [0,lost-1,lost,12]) {
+          await range("#aktarma-pay",gap);
+          const result = await text("#aktarma-sonuc");
+          assert.ok(result.includes(count+" × "+lost+" = 120"));
+          assert.ok(result.includes("net kazanç 130 dakika"));
+          assert.equal(result.includes(count+" kişi aktarmayı"), gap<lost);
+          assert.equal(await el("#aktarma-cubuk [data-missed=true]").count(),gap<lost ? count/5 : 0);
+        }
+      }
+      await range("#aktarma-pay",6);
+      await el("#aktarma-kisi").selectOption("10");
+      assert.match(await text("#utBars"), /D.*−150/);
+      await range("#utB2d",-9);
+      assert.match(await text("#utBest"), /C · 60/);
+      await el("#utReset").click();
+      break;
+    }
+    case "felsefi-dusunce-deneyleri": {
+      await el("#besinci-miktar").press("ArrowRight");
+      assert.match(await text("#besinci-sonuc"), /25, 55, 80, 110, 155/);
+      for (let n = 0; n <= 140; n += 5) {
+        await range("#besinci-miktar", n);
+        const expected = [20+n,55,80,110,160-n];
+        const shares = await el("#besinci-kapilar [data-share]").evaluateAll(nodes => nodes.map(node => +node.dataset.share));
+        assert.deepEqual(shares, expected);
+        const note = await text("#besinci-sonuc");
+        assert.ok(note.includes("Toplam 425. En küçük pay " + Math.min(...expected) + " birim"));
+        assert.equal(note.includes("paylar eşit"), n === 25 || n === 115);
+        assert.equal(note.includes("İki ölçüt de"), n > 25 && n < 115);
+      }
+      await range("#besinci-miktar", 120);
+      break;
+    }
+    case "bilim-felsefesi": {
+      await el("#radar-hata").press("ArrowRight");
+      assert.match(await text("#radar-sonuc"), /37–43 km/);
+      for (const speed of [30,32,39,40,41,47,48,50]) {
+        await range("#radar-hiz", speed);
+        for (const error of [0,2,9,10,15]) {
+          await range("#radar-hata", error);
+          const note = await text("#radar-sonuc");
+          assert.ok(note.includes((speed-error) + "–" + (speed+error) + " km/sa"));
+          const fits = [30,50].filter(v => Math.abs(v-speed) <= error);
+          assert.ok(note.endsWith(fits.length === 2 ? "İki öngörü de uyuyor." : fits.length === 0 ?
+            "İki öngörü de dışarıda." : fits[0] === 50 ? "Yalnız artış modeli uyuyor." : "Yalnız sabit hız modeli uyuyor."));
+        }
+      }
+      await range("#radar-hiz", 40);
+      await range("#radar-hata", 10);
+      break;
+    }
+    case "karsilastirmali-dinler-tarihi": {
+      await el("#ek-miktar").press("ArrowRight");
+      assert.match(await text("#ek-sonuc"), /37 ay.*3,09 gün erken/);
+      for (const years of [1,3,8,19]) {
+        await range("#ek-yil", years);
+        for (let extra = 0; extra <= 7; extra++) {
+          await range("#ek-miktar", extra);
+          const months = 12 * years + extra;
+          const delta = months * 29.530588861 - years * 365.2421897;
+          const note = await text("#ek-sonuc");
+          assert.ok(note.startsWith(months + " ay"));
+          assert.ok(note.endsWith(Math.abs(delta).toFixed(2).replace(".", ",") + " gün " + (delta < 0 ? "erken" : "geç") + " bitti."));
+        }
+      }
+      assert.match(await text("#ek-sonuc"), /235 ay.*0,09 gün geç/);
+      break;
+    }
+    case "din-felsefesi-ve-kelam": {
+      await el("#tas-ikinci").press("ArrowRight");
+      assert.match(await text("#tas-sonuc"), /7\/9/);
+      for (const copies of [1,4]) {
+        await el("#tas-cogalt").setChecked(copies===4);
+        for (let n=0; n<=10; n++) {
+          await range("#tas-ikinci",n);
+          const line = await text("#tas-sonuc");
+          assert.ok(line.includes("payı 1/"+(copies+1)+"."));
+          assert.ok(line.includes("pay "+n+"/"+(copies*2+n)+" oldu"));
+          assert.ok(line.includes(n===2 ? "değişmedi" : n>2 ? "arttı" : "azaldı"));
+          assert.equal(await el('#tas-dizisi use[href="#tas-yildiz"]').count(),copies*2+n);
+          assert.equal(await el("#tas-dizisi use").count(),10*(copies+1));
+        }
+      }
+      await range("#tas-ikinci",6);
+      assert.match(await text("#tas-sonuc"), /6\/14.*arttı.*çoğu I\. türden/);
+      break;
+    }
+    case "analitik-felsefe": {
+      for (const noon of ["?", "17", "42"]) {
+        await el("#kayit-ogle").selectOption(noon);
+        for (const evening of ["bekle", "evet", "hayir"]) {
+          await el("#kayit-aksam").selectOption(evening);
+          assert.equal(await text("#kayit-numara"),noon);
+          const result = evening==="hayir" ? noon==="42" ? /çelişiyor/ : /Yalnız 17/ :
+            evening==="evet" || noon==="42" ? /İki farklı/ : noon==="?" ? /belirsiz/ : /erken/;
+          assert.match(await text("#kayit-sonuc"),result);
+        }
+      }
+      await el('#kilit [name="bright"]').uncheck();
+      assert.equal(await el("#kilit [data-result]").nth(1).textContent(),"Doğru");
+      await el('#kilit [name="bright"]').check();
+      assert.equal(await el("#kilit [data-result]").nth(1).textContent(),"Yanlış");
+      break;
+    }
+    case "pragmatizm": {
+      await el("#su-aktar").press("ArrowRight");
+      assert.match(await text("#su-sonuc"), /2 \+ 2 \+ 2 \+ 2/);
+      for (const [n,cups] of [[0,[1,2,2,3]],[1,[2,2,2,2]],[2,[3,2,2,1]]]) {
+        await range("#su-aktar",n);
+        for (const target of [1,2,3]) {
+          await range("#su-sinir",target);
+          const result = await text("#su-sonuc");
+          assert.ok(result.startsWith(cups.join(" + ")+" = 8"));
+          assert.ok(result.includes("kap sayısı "+cups.filter(x=>x>=target).length+"."));
+          assert.equal(result.includes("en az 12"),target===3);
+          assert.deepEqual(await el("#su-kaplar rect").evaluateAll(nodes=>nodes.map(e=>Number(e.getAttribute("height"))/30)),cups);
+        }
+      }
+      await range("#su-sinir",2);
+      await range("#su-aktar",1);
+      break;
+    }
+    case "yapisalcilik-ve-sonrasi": {
+      const evidence = () => el("#soz-satir text").allTextContents();
+      assert.deepEqual((await evidence()).slice(-3),["Ses","Sessiz","Sessiz"]);
+      await el("#soz-istek").press("Space");
+      assert.deepEqual((await evidence()).slice(0,3),["Talep","Yok","Var"]);
+      assert.match(await text("#soz-sonuc"),/geri mi çekti/);
+      await el("#soz-karar").check();
+      assert.match(await text("#soz-sonuc"),/Salı günü Can söz istemedi.*Cuma günü kurul talebi reddetti/);
+      await el("#soz-istek").uncheck();
+      assert.match(await text("#soz-sonuc"),/Salı için karar kaydı yok/);
+      assert.deepEqual((await evidence()).slice(3,9),["Karar","Kayıt yok","Ret","Ses","Sessiz","Sessiz"]);
+      await el("#soz-istek").check();
+      await el("#arguman-sec").selectOption("foucault");
+      assert.match(await text("#argumanlar .lesson-output"),/Disiplin ve kayıt/);
+      break;
+    }
+    case "bilim-tarihinden-deneyler": {
+      await el("#donus-oran").press("ArrowRight");
+      assert.equal(await text("#donus-yuzde"),"%80");
+      for (const three of [false,true]) {
+        await el("#donus-uc").setChecked(three);
+        for (let r=50; r<=100; r+=5) {
+          await range("#donus-oran",r);
+          const error=three ? 2*(1-r/100)**2 : 4*(1-r/100);
+          const str=(20+error).toLocaleString("tr-TR",{maximumFractionDigits:3});
+          assert.ok((await text("#donus-sonuc")).includes("= "+str+"."));
+          assert.ok((await text("#donus-iz")).includes("Tahmin "+str));
+          assert.equal((await text("#donus-sonuc")).includes("İki yöntem"), r===100);
+        }
+      }
+      await range("#donus-oran",75);
+      assert.match(await text("#donus-sonuc"),/20,125.*0,125/);
+      break;
+    }
+    case "arkeoloji-ve-tarihleme": {
+      const status = () => text("#sikke-sonuc");
+      await el("#sikke-yil").press("ArrowRight");
+      assert.equal(await text("#sikke-damga"),"1190");
+      for (const site of ["zemin","kuyu","belirsiz"]) {
+        await el("#sikke-konum").selectOption(site);
+        for (const y of [1150,1180,1250,1320,1350]) {
+          await range("#sikke-yil",y);
+          assert.equal(await text("#sikke-damga"),String(y));
+          assert.equal(await el("#sikke-iz").getAttribute("visibility"), site==="belirsiz"?"hidden":"visible");
+          const note=await status();
+          if(site==="belirsiz") assert.match(note,/yer bilgisi kaybolunca/);
+          else if(site==="kuyu") assert.ok(note.includes(y>1250?"en erken "+y:"Sikke döşemeden önce"));
+          else if(y<1250) assert.match(note,/bu yıldan önce kapanmış olamaz/);
+          else assert.ok(note.includes(y===1250?"O yıl":"bozulma ara"));
+        }
+      }
+      await range("#sikke-yil",1320);
+      await el("#sikke-konum").selectOption("kuyu");
+      assert.match(await status(),/1320.*en geç 1250/);
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -2242,7 +2485,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(11, 13).some(group => group.includes(slug)) && width === 390) {
+        if (groups.slice(11, 14).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -2264,7 +2507,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 13).some(group => group.includes(slug))) {
+        if (groups.slice(1, 14).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

@@ -218,7 +218,7 @@ if(process.argv.includes('--browser')){
     eq(await page.evaluate(()=>/\d\.\d/.test([...document.querySelectorAll('.ma-stat strong,.ma-status,output,#acRows,#sorViews')].map(e=>e.textContent).join(' '))),false,'ondalık nokta');
     /* Keşif Defteri yüklenmiş ve görünür olmalı */
     await page.locator('.digest').first().waitFor({state:'attached',timeout:8000});await page.locator('.digest').first().scrollIntoViewIfNeeded();
-    eq(await page.locator('.digest').first().isVisible(),true,'defter görünür');ok((await page.locator('.digest').first().textContent()).includes('Khrysippos'),'defter içeriği');
+    eq(await page.locator('.digest').first().isVisible(),true,'defter görünür');ok((await page.locator('#kesif-defteri').textContent()).includes('Khrysippos'),'defter içeriği');
     /* doğrulayıcı düzeltmeleri: Curry'de doğruluk şeması, safsatada "hafif"in iki anlamı */
     await click('tab-paradoks');await has('cuIntro','doğruluk şeması');await click('tab-safsata');eq((await page.locator('#sCard11 blockquote').textContent()).includes('ağırlığını'),true);
     assert.deepEqual(errors,[]);checks++;await page.close();

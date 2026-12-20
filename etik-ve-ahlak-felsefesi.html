@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem</title>
-<meta name="description" content="Sonuççu hesap tahtası, ödev etiğinde evrensellik sınaması, Aristotelesçi erdem ve altın orta, vagon ikilemi atölyesi: üç büyük ahlak kuramını karşılaştırarak uygula; sayfa hangi görüşün doğru olduğuna karar vermez.">
+<meta name="description" content="Bir otobüs hattında elli kişinin yolu kısalıyor, diğerinde otuz kişinin yolu uzuyor. Aktarmayı kaçıranların gerekçelerini dinleyip yeni tarifeyi savun.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
@@ -64,14 +64,26 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
 <main class="app-content lesson">
 <header class="lesson-intro">
 <h1>Etik ve Ahlak Felsefesi: Ödev, Sonuç ve Erdem</h1>
-<p>Sonuççu hesap tahtası, Kantçı evrensellik sınaması, Aristotelesçi altın orta ve vagon ikilemi atölyesi: üç büyük ahlak kuramını yan yana uygula. Hiçbir bölüm hangi görüşün doğru olduğunu ilan etmez; açık sorular öyle kalır.</p>
+<p>Aynı yolculuğu sonuç, ödev ve erdem açısından değerlendir. Sayfa hangi görüşün doğru olduğunu ilan etmez.</p>
 </header>
 
-<section class="ef-intro" aria-label="Üç ahlak kuramı">
-<article><h2>Sonuççuluk</h2><p>Doğru eylem, sonuçları en iyi olan eylemdir. Klasik utilitarizmde bu çoğu zaman etkilenenlerin refah toplamını en büyütmek olarak okunur; eşitlik ve özgürlük için sonuççu kuramlar da vardır.</p></article>
-<article><h2>Ödev etiği</h2><p>Kant: eylemin ahlaki değeri niyetten ve üstün ilkeye uygundan gelir. Evrensellenebilir bir azim (maxim) kurup bunu herkesin serbest iradesini bir araç olarak kullanmadan uygulamak ödev sınamasının öğretim özeti sayılır.</p></article>
-<article><h2>Erdem etiği</h2><p>Aristoteles: erdem alışkanlık halinde bir ortadır; her iki aşırıdan uzaklaşmayı öğrenmek gerektirir. Güncel çalışmalar erdemleri karakter gücü ve pratik bilgelik üzerinden tartışır.</p></article>
+<section class="field-study" id="aktarma-saati" data-after-concepts aria-labelledby="aktarma-baslik">
+  <h3 id="aktarma-baslik">Aktarmaya kim yetişebildi?</h3>
+  <p>Üst hattaki 50 yolcu yine beşer dakika kazanıyor. Alt hatta eklenen toplam 120 dakikayı seçtiğin yolcular eşit paylaşıyor. Diğerleri zaman kaybetmiyor. Tam vaktinde gelen yetişiyor.</p>
+  <svg viewBox="0 0 336 195" role="img" aria-label="Otuz yolcunun gecikmeleri ve aktarmaya kalan süre" aria-describedby="aktarma-sonuc">
+    <text x="168" y="23">Her çubuk 5 yolcu</text>
+    <g id="aktarma-cubuk"></g>
+  </svg>
+  <div class="field-row"><label for="aktarma-kisi">Yolu uzayanlar</label>
+    <select id="aktarma-kisi"><option value="30">30 kişi</option><option value="20">20 kişi</option><option value="15">15 kişi</option><option value="10">10 kişi</option></select>
+  </div>
+  <div class="field-row"><label for="aktarma-pay">Aktarma payı <b id="aktarma-dakika"></b></label>
+    <input id="aktarma-pay" type="range" min="0" max="12" step="1" value="6">
+  </div>
+  <output id="aktarma-sonuc" for="aktarma-kisi aktarma-pay"></output>
+  <p>Aktarmaya altı dakika kala önce 30, sonra 10 kişinin yolu uzasın. İki tarifeyi yalnız ilk yolculuğun toplam süresine bakarak karşılaştırırsan neyi kaçırırsın? Bir sonraki aracın saatini öğrenmek kararını nasıl etkiler?</p>
 </section>
+
 
 <nav class="lesson-nav" aria-label="Ders bölümleri">
 <a href="#sonucculuk">Sonuççu hesap tahtası</a>
@@ -82,7 +94,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
 
 <section id="sonucculuk" class="lesson-lab" aria-labelledby="sonucculuk-title">
 <h2 id="sonucculuk-title">Sonuççu hesap tahtası</h2>
-<p>Belediye, salgın döneminde sınırlı aşıyı dört politikayla dağıtmayı düşünüyor. Her seçenek için etkilenen kişi sayısını ve kişi başına refah değişimini (−10 ile +10 arası öğretim birimi) ayarla; toplam fayda otomatik hesaplanır.</p>
+<p>Şimdi zamanı ölçmekten refahı tahmin etmeye geç. Bir belediyenin dört dağıtım planında iki grubun kazancını ve kaybını karşılaştır. Her grupta en çok 100 kişi var. Sayılar, düşünce deneyine ait varsayımlar.</p>
 <div class="ef-grid">
 <div>
 <div class="ef-stats" aria-live="polite">
@@ -91,7 +103,7 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
 </div>
 <div class="ef-bars" id="utBars" aria-live="polite"></div>
 <figure><canvas class="ef-canvas" id="utChart" role="img" aria-label="Seçeneklerin toplam fayda karşılaştırması"></canvas>
-<figcaption class="ef-note ef-muted">Çubuklar toplam faydayı gösterir. En yüksek değer vurgulanır; eşitlikte birden çok seçenek işaretlenir.</figcaption></figure>
+<figcaption class="ef-note ef-muted">Kesik çizginin üzerindeki çubuklar kazancı, altındakiler kaybı gösterir. En yüksek toplamı paylaşan bütün seçenekler vurgulanır.</figcaption></figure>
 </div>
 <aside class="ef-panel">
 <h3>Seçenek A · Mevcut programa devam</h3>
@@ -112,43 +124,43 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
 <h3>Seçenek D · Az sayıda yoğun fayda</h3>
 <div class="ef-field"><label for="utD1c">Grup 1 kişi <output id="utD1cOut" for="utD1c"></output></label><input id="utD1c" type="range" min="0" max="100" step="1" value="5" data-opt="D" data-g="0" data-kind="count"></div>
 <div class="ef-field"><label for="utD1d">Grup 1 refah <output id="utD1dOut" for="utD1d"></output></label><input id="utD1d" type="range" min="-10" max="10" step="1" value="10" data-opt="D" data-g="0" data-kind="delta"></div>
-<div class="ef-field"><label for="utD2c">Grup 2 kişi <output id="utD2cOut" for="utD2c"></output></label><input id="utD2c" type="range" min="0" max="100" step="1" value="200" data-opt="D" data-g="1" data-kind="count"></div>
+<div class="ef-field"><label for="utD2c">Grup 2 kişi <output id="utD2cOut" for="utD2c"></output></label><input id="utD2c" type="range" min="0" max="100" step="1" value="100" data-opt="D" data-g="1" data-kind="count"></div>
 <div class="ef-field"><label for="utD2d">Grup 2 refah <output id="utD2dOut" for="utD2d"></output></label><input id="utD2d" type="range" min="-10" max="10" step="1" value="-2" data-opt="D" data-g="1" data-kind="delta"></div>
 <button type="button" class="app-btn-ghost" id="utReset">Başlangıç değerleri</button>
 </aside>
 </div>
-<p class="lesson-limit">Kişiler arası refah karşılaştırmasının anlamlı ve ölçülebilir olduğu varsayılır; bu, sonuççuluğun en çok tartışılan öncüllerinden biridir. Birimler öğretim değeridir, gerçek refah ölçüsü değildir. Hukuk, hak ve adalet tartışmaları bu tabloda yoktur.</p>
+<p class="lesson-limit">Her planda aynı kişileri karşılaştırdığını ve tabloda yer almayanların refahının değişmediğini varsay. Puanları −10 ile +10 arasında seçiyorsun. Bir kişinin kazandığı bir puan başka birinin kaybettiği bir puanı karşılar mı?</p>
 </section>
 
 <section id="odev" class="lesson-lab" aria-labelledby="odev-title">
 <h2 id="odev-title">Ödev etiği ve kural tutarlılığı</h2>
-<p>Bir üstün ilke adayı (azim) seç ve üç vakada ne yapacağını işaretle. Sayfa, azmin evrensellik sınamasını ve ödev çatışmasını gösterir; çatışma çıktığında tek doğru çözüm sunmaz.</p>
+<p>Üç durumda ne yapacağını seç. Ardından eylem ilkeni değiştir ve tablonun yorumuna itiraz edebileceğin bir satır ara. Her durumda aynı ilkeyi sınamak anlamlı mı?</p>
 <div class="ef-grid">
 <div id="odevCases"></div>
 <aside class="ef-panel">
-<h3>Azimini seç</h3>
-<div class="ef-field"><label for="odevMaxim">Üstün ilke adayı</label>
+<h3>Eylem ilkeni seç</h3>
+<div class="ef-field"><label for="odevMaxim">Kişisel ilke (maksim)</label>
 <select id="odevMaxim">
 <option value="soz">Verdiğim sözü her zaman yerine getiririm.</option>
 <option value="yalan">Hayat kurtarmak için gerektiğinde yalan söylerim.</option>
 <option value="zimmet">İşime yaradığı sürece tutmayacağımı bildiğim halde söz veririm.</option>
 </select></div>
-<p class="ef-status" id="odevStatus" role="status">Azimi seçip vakaları işaretle.</p>
+<p class="ef-status" id="odevStatus" role="status">İlkeni seçip vakaları işaretle.</p>
 <div class="ef-stats" aria-live="polite">
-<div class="ef-stat"><small>Evrensellik: geçen / işaretlenen</small><strong id="odevUni">—</strong></div>
-<div class="ef-stat"><small>Tutarlılık puanı</small><strong id="odevCons">—</strong></div>
+<div class="ef-stat"><small>Tablodaki olumlu yorumlar</small><strong id="odevUni">—</strong></div>
+<div class="ef-stat"><small>Olumlu yorum oranı</small><strong id="odevCons">—</strong></div>
 <div class="ef-stat"><small>Ödev çatışması</small><strong id="odevConf">—</strong></div>
 </div>
 <div class="ef-list" id="odevChecks" aria-live="polite"></div>
 <button type="button" class="app-btn-ghost" id="odevReset">Bu bölümü sıfırla</button>
-<p class="ef-note ef-muted">Evrensellik sınaması bu sayfada öğretim amaçlıdır; tam Kant yorumları (ör. mükemmel ve mükemmel olmayan ödevler) basitleştirilmiştir.</p>
+<p class="ef-note ef-muted">Oran, seçtiğin ilke için önceden yazılmış üç yorumu özetler. Kant’ın evrensellik sınaması yüzdeyle ölçülmez. Eylem seçimlerin yalnızca çatışma sayacını etkiler.</p>
 </aside>
 </div>
 </section>
 
 <section id="erdem" class="lesson-lab" aria-labelledby="erdem-title">
 <h2 id="erdem-title">Erdem etiği ve altın orta</h2>
-<p>Üç erdem ekseninde konumunu kaydır: aşırılık ve eksiklik arasında Aristotelesçi orta öğretim modeli olarak 50 işaretlenir. Bu bir kişilik testi değildir; hiçbir yanıt kaydedilmez veya gönderilmez.</p>
+<p>Cesaret ekseninde iki uca bak. Tehlikeyi görmezden gelen birinin davranışı ile korkusuna rağmen ölçülü bir risk alanın davranışı nasıl ayrılır? 50 yalnızca çizimin ortasını gösterir.</p>
 <div class="ef-grid">
 <div>
 <canvas class="ef-canvas" id="vdCanvas" role="img" aria-label="Cesaret, dürüstlük ve cömertlik eksenlerinde konumun: eksiklik ile aşırılık arasında nokta"></canvas>
@@ -164,21 +176,21 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
 
 <section class="workshop-response" id="vagon-ikilemi-atolyesi" data-lesson-workshop aria-labelledby="vagon-baslik">
 <h2 id="vagon-baslik">Vagon ikilemi atölyesi: makas ve köprü</h2>
-<p>Freni boşalmış tramvay beş işçiye doğru gidiyor. Makas başında kolu çekerek birini öldürüp beşi kurtarabilirsin; köprüde yanındaki birini iterek de aynı sonucu elde edebilirsin. İki durumu ayrı ayrı değerlendir; sayfa seni bir görüşe zorlamaz. Ayrıntılı çeşitlemeler <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a> sayfasındadır; burada yalnız makas ile köprü karşıtlığı.</p>
+<p>Bir tramvay beş işçiye doğru gidiyor. İlk durumda makası değiştirirsen tramvay öbür hattaki tek kişiye çarpacak. İkinci durumda köprüde duran birini itersen bedeni tramvayı durduracak. İki durumda da müdahale edince bir kişi ölecek, beş kişi kurtulacak. Müdahale etmezsen beş kişi ölecek. Başka seçenek olmadığını varsay. Diğer örnekleri <a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a> dersinde bulabilirsin.</p>
 <form>
-<label for="vgMakas">Makas: kolu çeker misin?</label>
+<label for="vgMakas">Makasın kolunu çeker misin?</label>
 <select id="vgMakas" name="makas" data-answer-label="Makas yanıtın" required>
 <option value="">Seç</option>
 <option value="evet">Evet, çekerim</option>
 <option value="hayir">Hayır, çekmem</option>
 </select>
-<label for="vgKopru">Köprü: kişiyi itersen</label>
+<label for="vgKopru">Köprüdeki kişiyi iter misin?</label>
 <select id="vgKopru" name="kopru" data-answer-label="Köprü yanıtın" required>
 <option value="">Seç</option>
 <option value="evet">Evet, iterim</option>
 <option value="hayir">Hayır, itmem</option>
 </select>
-<label for="vgGerekce">Kişiyi araç olarak kullanmak ile yan etki olarak öldürmek arasında (öğretim özetiyle) fark görüyor musun? Gerekçeni yaz.</label>
+<label for="vgGerekce">Tek kişi son anda kurtulsa beş işçiyi kurtarma planın hâlâ işe yarar mı? İki durumda da bu soruyu yanıtla ve seçimini gerekçelendir.</label>
 <textarea id="vgGerekce" name="gerekce" rows="3" maxlength="900" data-answer-label="Gerekçen" required></textarea>
 <button type="submit" class="app-btn-primary">Yanıtımı kaydet ve okumaları aç</button>
 </form>
@@ -187,9 +199,9 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
 </div>
 </section>
 
-<section class="lesson-explanation">
+<section class="lesson-explanation" data-reading-next>
 <h2>Karşılaştırma okuması</h2>
-<p>Sonuççuluk sonuçları sayar; ödev etiği niyet ve evrensellik sınavına odaklanır; erdem etiği karakter ve alışkanlığa. Çoğu filozof bunlardan yalnız birini savunmaz; hibrit kuramlar (ör. kural-utilitarizm, erdem sonuççuluğu) tartışmada kalır. Vagon ikileminde makas ile köprü yanıtlarının sıkça ayrılması, kişiyi araç olarak kullanma yasağı ile sonuçları sayma arasındaki gerilimi göstermek için kullanılır; bu tek başına bir kuramı kanıtlamaz.</p>
+<p>Sonuçları karşılaştırırken kimin hangi bedeli ödediğini, bir ilkeyi savunurken de hangi varsayımlara dayandığını açıkla. Aşağıdaki derslerde bu iki soruyu yeniden sorabilirsin.</p>
 <ul>
 <li><a href="felsefi-dusunce-deneyleri.html">Felsefi Düşünce Deneyleri</a></li>
 <li><a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a></li>
@@ -198,8 +210,8 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
 </ul>
 </section>
 
-<details class="ef-sources">
-<summary>Kaynaklar (açılıp okunanlar)</summary>
+<details class="ef-sources" data-reading-sources>
+<summary>Kuramlar hakkında ek okumalar</summary>
 <ul>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/consequentialism/" rel="noopener">Consequentialism</a>, <a href="https://plato.stanford.edu/entries/kant-moral/" rel="noopener">Kant's Moral Philosophy</a>, <a href="https://plato.stanford.edu/entries/aristotle-ethics/" rel="noopener">Aristotle's Ethics</a>.</li>
 <li>Internet Encyclopedia of Philosophy: <a href="https://iep.utm.edu/consequen/" rel="noopener">Consequentialism</a>.</li>
@@ -240,7 +252,7 @@ const UTIL_DEFAULTS = {
   A: [{ count: 80, delta: -3 }, { count: 0, delta: 0 }],
   B: [{ count: 50, delta: 5 }, { count: 30, delta: -4 }],
   C: [{ count: 20, delta: 8 }, { count: 100, delta: -1 }],
-  D: [{ count: 5, delta: 10 }, { count: 200, delta: -2 }],
+  D: [{ count: 5, delta: 10 }, { count: 100, delta: -2 }],
 };
 function rankUtilities(byOption) {
   const rows = UTIL_OPTIONS.map((o) => ({
@@ -261,7 +273,7 @@ const DUTY_CASES = [
   {
     id: "vaat",
     title: "Randevuya geç kalacaksın",
-    story: "Arkadaşına saat 18.00'de buluşacağını söyledin. İş uzadı; geç kalmadan önce bir bahaneyle yalan söyleyip sonra özür dileyebilir ya da doğrudu söyleyip geç kalabilirsin.",
+    story: "Arkadaşına saat altıda buluşma sözü verdin. İş uzadı. Gerçeği anlatabilir ya da gecikmeni yoğun trafiğe bağlayabilirsin.",
     duties: ["soz", "dogruluk"],
   },
   {
@@ -280,18 +292,18 @@ const DUTY_CASES = [
 /* Öğretim evrensellik tablosu: pass = herkesin benzer eylemi mümkün, undermine = azim kendi amacını imkansız kılar */
 const UNI = {
   soz: {
-    vaat: { pass: true, undermine: false, note: "Söz tutma azmi, vaadet kültürünü sürdürür." },
-    yalan_can: { pass: false, undermine: true, note: "Herkes yalan söylese güven kırılır; yine de can kurtarma baskısı kalır." },
-    sahte_vaat: { pass: false, undermine: true, note: "Herkes sahte vaat verse vaatler işlevsizleşir." },
+    vaat: { pass: true, undermine: false, note: "Sözünü ciddiye alan biri, gecikeceğini haber verip yeni bir saat önerebilir." },
+    yalan_can: { pass: false, undermine: true, note: "Tablo bu eşleşmeye itiraz ediyor. Ortada verilmiş bir söz yoksa bu ilke kararı aydınlatıyor mu?" },
+    sahte_vaat: { pass: false, undermine: true, note: "En başta tutulmayacağı bilinen bir söz vermek, sözü tutma ilkesine ters düşer." },
   },
   yalan: {
-    vaat: { pass: false, undermine: true, note: "Yalan azmi vaadi sürdürmez." },
-    yalan_can: { pass: true, undermine: false, note: "Tehlike anında yalan öğretim modelinde evrenselleşebilir görünür; güven sorunu sürer." },
-    sahte_vaat: { pass: true, undermine: false, note: "Aynı azim sahte vaatte de tekrarlanır." },
+    vaat: { pass: false, undermine: true, note: "Randevuya geç kalmak yaşamsal bir tehlike doğurmuyor." },
+    yalan_can: { pass: true, undermine: false, note: "Tablo yaşamı korumaya öncelik veriyor. Doğruluk ödevini savunan biri bu yoruma itiraz edebilir." },
+    sahte_vaat: { pass: true, undermine: false, note: "Bu yorum, kredinin can kurtaracağını varsayıyor. Öyküde bu varsayımı destekleyen bir bilgi var mı?" },
   },
   zimmet: {
-    vaat: { pass: false, undermine: true, note: "Zimmetli vaat azmi söz tutmayı imkansız kılar." },
-    yalan_can: { pass: false, undermine: true, note: "Bu azim hem yalan hem sahtecilik içerir." },
+    vaat: { pass: false, undermine: true, note: "Tutmayacağını bilerek söz vermek buluşma saatine duyulan güveni sarsar." },
+    yalan_can: { pass: false, undermine: true, note: "Bu durumda saldırgana verilmiş bir söz var mı? İlkenin burada neyi açıklayabildiğini tartış." },
     sahte_vaat: { pass: false, undermine: true, note: "Herkes böyle vaat verse sözün değeri kalmaz." },
   },
 };
@@ -397,7 +409,7 @@ function buildDutyCases() {
 <h3>${c.title}</h3>
 <p class="ef-note">${c.story}</p>
 <div class="ef-row" role="group" aria-label="${c.title}: eylem">
-<button type="button" class="app-btn-ghost" data-case="${c.id}" data-act="a">${c.id === "sahte_vaat" ? "Dürüst kal" : c.id === "yalan_can" ? "Yalan söyle" : "Sözü bozma"}</button>
+<button type="button" class="app-btn-ghost" data-case="${c.id}" data-act="a">${c.id === "sahte_vaat" ? "Dürüst kal" : c.id === "yalan_can" ? "Yalan söyle" : "Gerçeği anlat"}</button>
 <button type="button" class="app-btn-ghost" data-case="${c.id}" data-act="b">${c.id === "sahte_vaat" ? "Sahte vaat" : c.id === "yalan_can" ? "Doğruyu söyle" : "Yalan söyle"}</button>
 </div></article>`).join("");
 }
@@ -488,7 +500,7 @@ function updateDuty() {
   let conf = 0;
   M.DUTY_CASES.forEach((c) => {
     const u = M.universalTest(maxim, c.id);
-    checks.push(`<div class="ef-item"><strong>${c.title}</strong> · Evrensellik: <em class="${u.pass ? "ok" : "no"}">${u.pass ? "geçer (öğretim)" : "kalmaz"}</em> · ${u.undermine ? "Kendi amacını zayıflatır" : "Kendini zayıflatmaz"}<br><span class="ef-muted">${u.note}</span></div>`);
+    checks.push(`<div class="ef-item"><strong>${c.title}</strong> · <em class="${u.pass ? "ok" : "no"}">${u.pass ? "Olumlu yorum" : "İtiraz"}</em><br><span class="ef-muted">${u.note}</span></div>`);
     const act = { ...caseAns, _maxim: maxim };
     const dc = M.dutyConflict(c.id, act);
     if (dc.conflict) conf++;
@@ -565,7 +577,7 @@ function drawVirtue() {
   });
   const meanCount = pts.filter((p) => p.side === "mean").length;
   $("vdStatus").textContent = meanCount === M.VIRTUES.length
-    ? "Üç eksende de öğretim ortasına yakınsın; bu bir karakter profili değildir."
+    ? "Üç eksendeki noktalar da çizimin ortasına yakın. Davranışın uygunluğunu değerlendirmek için koşulları bilmen gerekir."
     : `${meanCount} / ${M.VIRTUES.length} eksen orta bölgede. Bu yalnızca şu anki kaydırıcı konumunu gösterir.`;
 }
 
@@ -628,6 +640,34 @@ buildDutyCases();
 updateUtil();
 updateDuty();
 drawVirtue();
+})();
+</script>
+<script>
+
+(() => {
+  const count = document.getElementById("aktarma-kisi");
+  const buffer = document.getElementById("aktarma-pay");
+  function connection() {
+    const n = Number(count.value), delay = 120/n, gap = buffer.valueAsNumber;
+    const y = minutes => 148-8*minutes;
+    document.getElementById("aktarma-dakika").textContent = gap+" dk";
+    document.getElementById("aktarma-cubuk").innerHTML = Array.from({length:6},(_,i) => {
+      const x = 28+45*i, d = i*5<n ? delay : 0, missed = d>gap;
+      return `<g transform="translate(${x},0)" data-missed="${missed}">
+        <rect x="-15" y="${y(d)}" width="30" height="${8*d}" fill="${missed ? "#ff9d90" : "#63dbce"}"/>
+        <text y="${y(d)-7}">${d}</text><text y="178" font-size="20">${missed ? "×" : "✓"}</text>
+      </g>`;
+    }).join("")+`<path d="M5 148H276" stroke="#abc0d2" stroke-width="2"/>
+      <path d="M4 ${y(gap)}H276" stroke="#ffcc78" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="304" y="${y(gap)+5}" fill="#ffcc78">${gap} dk</text>`;
+    const missed = delay > gap ? n : 0;
+    document.getElementById("aktarma-sonuc").textContent =
+      `${n} × ${delay} = 120 dakika kayıp. İlk yolculuklarda net kazanç 130 dakika. ` +
+      (missed ? `${missed} kişi aktarmayı ${delay-gap} dakika farkla kaçırdı (×).` : "Alt hattaki 30 kişi de aktarmaya yetişti (✓).");
+  }
+  count.addEventListener("change", connection);
+  buffer.addEventListener("input", connection);
+  connection();
 })();
 </script>
 </body>
