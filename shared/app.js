@@ -1112,7 +1112,7 @@ window.AcelyaTouch = (function () {
       const lessons = route.stages.flatMap((stage) => stage.items);
       const position = lessons.indexOf(pageId);
       if (position < 0) return useDigestSuggestion();
-      loadScriptOnce("shared/catalog.js?v=31f1c7ab0310cdad", () => {
+      loadScriptOnce("shared/catalog.js?v=638a00cad8f586b5", () => {
         const catalog = window.ACELYA_CATALOG;
         const nav = document.createElement("nav");
         nav.className = "app-route";

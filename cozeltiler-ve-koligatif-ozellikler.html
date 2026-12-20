@@ -62,6 +62,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .ck-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -69,7 +70,25 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="cozeltiler-ve-koligatif-ozellikler">
 <main class="app-content">
 <h1>Çözeltiler ve Koligatif Özellikler</h1>
-<p class="hint">Suya bir şey çözünce buhar basıncı düşer, donma noktası iner, kaynama noktası çıkar ve yarı geçirgen bir zarın iki yanında bir basınç farkı doğar. Seyreltik çözeltide dördü de çözünenin kimliğine değil, tanecik sayısına bağlıdır. Dört deneyde her etkiyi bir benzetimle ölçüyorsun; her kartta ölçülen değer kuramın yanında durur.</p>
+<section class="field-study" id="iki-donma-noktasi" data-after-concepts aria-labelledby="donma-baslik">
+  <h3 id="donma-baslik">İki kabı aynı sıcaklıkta dondur</h3>
+  <p>Solda 1 kg suda 0,10 mol şeker, sağda 0,05 mol tuz var. Sağdaki çözüneni değiştirmeden ne kadar suyla iki donma noktasını eşitleyebilirsin? Önce NaCl, sonra MgCl₂ ile dene.</p>
+  <svg viewBox="0 0 340 200" role="img" aria-label="Kaplardaki su kütlesi, çözünmüş tanecik miktarı ve donma sıcaklıkları" aria-describedby="donma-sonuc">
+    <g id="donma-kaplar"></g>
+  </svg>
+  <div class="field-row">
+    <label for="donma-su">Sağdaki su <b id="donma-kutle"></b></label>
+    <input type="range" id="donma-su" min="0.5" max="2" step="0.25" value="0.75">
+  </div>
+  <label for="donma-tur">Sağdaki çözünen</label>
+  <select id="donma-tur">
+    <option value="2">NaCl · 0,05 mol</option>
+    <option value="3">MgCl₂ · 0,05 mol</option>
+    <option value="1">Şeker · 0,05 mol</option>
+  </select>
+  <output id="donma-sonuc" for="donma-su donma-tur"></output>
+  <p>Her simge 0,025 mol taneciği temsil ediyor. Seyreltik ideal modelde tuzlar tamamen ayrışıyor. Gerçek çözeltide iyonlar birbirini etkilediği için ölçüm biraz farklı çıkabilir.</p>
+</section>
 
 <div class="ck-tabs" role="tablist" aria-label="Koligatif özellik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-raoult" role="tab" aria-controls="panel-raoult" aria-selected="true" tabindex="0">01 · Raoult yasası ve buhar basıncı</button>
@@ -324,7 +343,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
-<details class="ck-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ck-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bütün yasalar seyreltik, ideal çözelti içindir: çözünen tanecikleri birbirini görmez, çözeltinin hacmi çözücününkine eşit alınır, molalite ile molarite seyreltik suda yaklaşık eşittir. Elektrolitlerde gerçek i derişime bağlıdır; burada iki seçenek var: iyon sayısı ya da OpenStax'in 0,050 m'de ölçtüğü değer. R = 8,314462618 J/(mol·K), g = 9,80665 m/s², 1 atm = 1,01325 bar.</p>
 <p>Sayı biçimi: ondalık virgül, eksi işareti −, 10 000 ve üstünde binler dar boşlukla; çok büyük ya da küçük sayılar a × 10ᵇ. Yüzde farkları "+1,23 %" biçimindedir. R tuşu etkin sekmeyi sıfırlar; Boşluk 1. sekmede buharlaşma benzetimini, 3. sekmede U borusunu duraklatır.</p>
 <ul>
@@ -972,6 +991,44 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 t1Start(); t1Mix(); t2Update(); t3Restart(); t3RO(); t3CellUpdate(); t4Table(); t4MassUpdate(); t4SensUpdate();
 setTab('raoult');
 requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 3});
+  function freeze() {
+    const water = +get("donma-su").value, type = +get("donma-tur").value;
+    const particles = type / 20, m = particles / water;
+    const temp = molality => "−" + fmt(molality * 1.86) + " °C";
+    get("donma-kutle").textContent = fmt(water) + " kg";
+    get("donma-kaplar").innerHTML = [1, water].map((mass, j) => {
+      const count = j ? type * 2 : 4, height = 54 * mass;
+      const solute = j ? ["", "Şeker", "NaCl", "MgCl₂"][type] : "Şeker";
+      const symbols = Array.from({length:count}, (_, idx) => {
+        const x = 68 + (idx % 3 - 1) * 37;
+        const y = 144 - height * (idx < 3 ? .75 : .25);
+        if (!j || type === 1) return `<path d="M${x} ${y-6}l6 6-6 6-6-6z" fill="#6de1d4"/>`;
+        return `<circle cx="${x}" cy="${y}" r="6" fill="${idx < 2 ? "#ffd77a" : "#ff9989"}"/>`;
+      });
+      return `<g transform="translate(${j ? 188 : 16} 0)">
+        <text x="68" y="23">${solute} · ${fmt(mass)} kg su</text>
+        <path d="M4 ${144-height}h128v${height}H4Z" fill="#214c65"/>
+        <path d="M4 ${144-height}h128" stroke="#8dbeff" stroke-width="2"/>
+        <path d="M4 30V144H132V30" stroke="#dbeafe" fill="none" stroke-width="2"/>
+        <path d="M4 63h8M4 90h13M4 117h8" stroke="#dbeafe" fill="none" stroke-width="2"/>
+        ${symbols.join("")}
+        <text x="68" y="179" fill="#ffd77a" font-size="21">${temp(j ? m : .1)}</text>
+      </g>`;
+    }).join("");
+    const note = water === type / 2 ? "Eşitledin. İki kapta da kilogram başına 0,1 mol tanecik var."
+      : m > .1 ? "Sağdaki daha düşük sıcaklıkta donar. Su eklemeyi dene."
+      : "Soldaki daha düşük sıcaklıkta donar. Sağdaki suyu azaltmayı dene.";
+    get("donma-sonuc").textContent = "Sağda " + fmt(particles) + " mol ÷ " + fmt(water) + " kg ≈ " +
+      fmt(m) + " mol/kg tanecik var. Donma noktası solda " + temp(.1) + ", sağda " + temp(m) + ". " + note;
+  }
+  get("iki-donma-noktasi").addEventListener("input", freeze);
+  freeze();
 })();
 </script>
 </body>

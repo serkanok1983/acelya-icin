@@ -300,7 +300,7 @@
     [
       [
         "Dolu tankla başla",
-        "Tankın hacmi V, ilk debi Q. Bu örnekte karışım her yerde aynı derişimde. Giren ve çıkan su miktarları eşit olduğu için seviye değişmiyor.",
+        "Tank 100 litre, ilk debi dakikada 10 litre. Bu örnekte karışım her yerde aynı derişimde. Giren ve çıkan su miktarları eşit olduğu için seviye değişmiyor.",
       ],
       [
         "İzi yıka",
@@ -308,32 +308,50 @@
       ],
       [
         "Bir kalış süresini oku",
-        "İlk debiyle bir tank hacmi suyun geçme süresi V/Q. O zaman bile tankta ilk boyanın yaklaşık %37’si kalır. Çıkıştan yalnız boya değil, eklediğin su da gidiyor.",
+        "İlk debiyle bir tank hacmi su 10 dakikada geçer. O zaman bile tankta ilk boyanın yaklaşık %37’si kalır. Çıkıştan yalnız boya değil, eklediğin su da gidiyor.",
       ],
     ],
     (p, t) => {
-      p.tank(228, 87, 344, 185, 0.81);
-      p.arrow(90, 125, 223, 125, sky, p.choice ? 10 : 6);
-      p.arrow(573, 233, 710, 233, sea, p.choice ? 10 : 6);
-      const u = (p.choice ? 4 : 2) * t,
-        count = Math.round(90 * Math.exp(-u));
-      seq(count).forEach((i) => {
-        const x = 251 + ((i * 67 + 18 * Math.sin(t * tau + i)) % 291),
-          y = 145 + ((i * 41 + 9 * Math.cos(t * tau + i)) % 112);
-        p.dot(x, y, 3.6, sun);
-      });
-      p.line(400, 65, 400, 194, faint, 4);
-      p.line(400 - 34 * Math.cos(9 * t), 194, 400 + 34 * Math.cos(9 * t), 194, white, 6);
-      for (const j of seq(4)) {
-        p.box(197 + j * 103, 290, 95, 13, dim);
-        const fraction = phase(u, j, j+1);
-        if (fraction) p.box(197 + j * 103, 290, 95 * fraction, 13, sky);
+      const q = p.choice ? 20 : 10, u = q * t / 5;
+      const fraction = Math.exp(-u);
+      const color = "rgba(255,180,66," + fraction + ")";
+      p.text(400, 33, "100 L      ·      " + q + " L/dk      ·      " + fmt(20*t) + " dk", 25);
+      p.box(203, 89, 302, 197, deep, sky, 15);
+      p.box(209, 128, 290, 152, water, null, 10);
+      p.box(209, 128, 290, 152, color, null, 10);
+      p.path([[57, 94], [267, 94], [267, 133]], sky, 11);
+      p.text(117, 65, "Temiz su", 20, sky);
+      p.line(500, 244, 740, 244, water, 16);
+      p.line(500, 244, 740, 244, color, 16);
+      for (const i of seq(5)) {
+        const a = ((i + 9*u) % 5) / 5;
+        p.dot(60 + 201*a, 94, 3, white);
+        p.dot(506 + 230*a, 244, 3, white);
       }
-      p.text(400, 38, "Geçen süre  " + fmt(2*t, 2) + " × V/Q", 21);
-      p.text(400, 348, "Geçen su  " + fmt(u,2) + " tank hacmi    ·    Kalan boya ≈ %" + fmt(100 * Math.exp(-u),0),21);
+      p.line(354, 71, 354, 214, deep, 8);
+      p.line(354, 71, 354, 214, white, 4);
+      p.ellipse(354, 214, 58, 14, null, "#ffffff77");
+      const cos = Math.cos(13*t), sin = Math.sin(13*t);
+      p.line(354 - 58*cos, 214 - 14*sin, 354 + 58*cos, 214 + 14*sin, deep, 12);
+      p.line(354 - 58*cos, 214 - 14*sin, 354 + 58*cos, 214 + 14*sin, white, 5);
+      for (const i of seq(Math.round(80*fraction))) {
+        const x = 229 + (i*73 % 243) + 12 * wave(t * 2 + i / 80);
+        const y = 145 + (i*37 % 116) + 8 * wave(t * 2 - i / 80);
+        p.dot(x, y, 3, "#693d19");
+      }
+      p.text(625, 99, "Kalan boya", 23);
+      p.arc(628, 166, 49, -tau/4, 3*tau/4, dim, 10);
+      p.arc(628, 166, 49, -tau/4, tau*(fraction-0.25), sun, 10);
+      p.text(628, 166, "%" + fmt(100 * fraction, 0), 26, sun);
+      p.text(625, 278, "Çıkan karışım", 20, faint);
+      for (const i of seq(4)) {
+        p.box(144 + i*130, 314, 121, 12, dim);
+        if (u > i) p.box(144 + i*130, 314, 121 * phase(u,i,i+1), 12, sky);
+      }
+      p.text(400, 360, "Giren su    " + fmt(100*u,0) + " L     ·     " + fmt(u,2) + " tank hacmi", 24, sky);
     },
     {
-      label: "Sabit hacimde giriş ve çıkış debisi",
+      label: "Sabit hacimde giriş ve çıkış debisi (Q = 10 L/dk)",
       options: ["Q", "2Q"],
       results: [
         "Gösterilen sürede iki tank hacmi temiz su geçer. Başlangıç boyasının yaklaşık %14’ü tankta kalır.",
@@ -343,7 +361,7 @@
         null,
         [
           "Tank hacmi ve ilk boya miktarı değişmiyor. Giriş ve çıkış debileri birlikte iki katına çıkar.",
-          "V/Q süresinde iki tank hacmi su geçiyor. Tek bir tank hacmini doldurmak artık V/(2Q) kadar sürüyor.",
+          "On dakikada iki tank hacmi su geçiyor. Bir tank hacmi su artık beş dakikada geçiyor.",
           "Süre aynıyken iki kat debiyle dört tank hacmi su geçer. Başlangıç boyasının yaklaşık %2’si kalır.",
         ],
       ],

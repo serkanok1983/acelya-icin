@@ -1,199 +1,302 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["denklem-denklestirme"] = {
-  slug: "denklem-denklestirme",
-  title: "Denklem Denkleştirme: Atom Sayımından Sıfır Uzayına",
-  field: "Kimya",
-  level: "Lise–Lisans",
-  minutes: 35,
-  tagline:
-    "Lavoisier'nin terazisinden lineer cebire: her atomu ve yükü iki tarafta eşitleyen katsayılar, A·v = 0 sisteminin çözümüdür. Elektronları say, sınırlayıcı gireni bul, verimi hesapla.",
-  hook:
-    "Bir su molekülüne iki hidrojen ile bir oksijen atomu gerekiyor. Oksijen ise elinde ikili hâlde, O₂ olarak duruyor. Bir O₂ molekülündeki iki atomu da kullanmak istersen kaç hidrojen molekülüne ihtiyacın olur? Elindeki hidrojenlerden biri artarsa bu hesabı nasıl gösterirsin?",
-  predict: "Bir oksijen molekülüyle kaç su molekülü oluşur, hangi tanecik artabilir?",
-  transfer: {
-    prompt: "Bir çizimde solda üç su molekülü var. Sağda yalnız ayrı ayrı hidrojen ve oksijen molekülleri göstereceksin. Molekülleri bölmeden aynı atom sayılarını elde edebilir misin?",
-    answer: "Üç su molekülünde üç oksijen atomu bulunur. Oksijen moleküllerinin her biri iki atom içerdiğinden üç atomu çiftler hâlinde yerleştiremezsin. Çizimi iki katına çıkarırsan altı su molekülüne altı hidrojen ve üç oksijen molekülü karşılık gelir."
+  "slug": "denklem-denklestirme",
+  "title": "Denklem Denkleştirme: Atom Sayımından Sıfır Uzayına",
+  "field": "Kimya",
+  "level": "Lise–Lisans",
+  "minutes": 35,
+  "tagline": "Oksijen çiftini iki su molekülünde yeniden bul. Katsayıları değiştirerek atomları ve elektrik yükünü iki tarafta eşitle.",
+  "hook": "Üç molekülden iki molekül oluştu. Bir şey kayboldu mu? İki hidrojen molekülüyle bir oksijen molekülünü çizdin. Son karede iki su molekülü var. Çizimin doğru olduğunu göstermek için her iki karede neyi sayarsın?",
+  "predict": "Seçtiğin başlangıçta bir O₂ var. Kaç su molekülü oluşabilir ve sonda kaç H₂ molekülü bulursun?",
+  "transfer": {
+    "prompt": "Bir çizimde üç H₂O₂ molekülü tamamen su ve oksijen moleküllerine ayrılıyor. Çizimi yapan kişi son kareye üç su koydu. Bütün atomları koruyarak yalnız tam O₂ molekülleri ekleyebilir mi? En küçük uygun çizimi tarif et.",
+    "answer": "Üç H₂O₂ içinde altı H ile altı O var. Üç su bütün H’leri ve üç O’yu kullanır. Kalan üç O’yu ikili gruplara ayıramam. İki H₂O₂ ile başlarsam iki su ve bir O₂ çizebilirim. Her iki tarafta dört H ve dört O olur."
   },
-  bigIdea:
-    "Denklemin iki yanında her elementin <strong>atom sayısı</strong> ve toplam elektrik yükü korunur. H₂O’daki küçük 2, bir moleküldeki hidrojenleri sayar. Formülün önüne yazdığın 2 ise bütün molekülü iki kez saymanı ister. Bu yüzden 2 H₂O, dört H ile iki O atomu içerir.",
-  story: [
-    "1673'te Robert Boyle kitabına eklediği bölüme iddialı bir ad verdi: ateşi ve alevi tartılabilir kılmak için yeni deneyler. Kalayı ağzı eritilerek kapatılmış bir cam kapta ısıttı, sonra kabı kırıp metali tarttı ve ağırlaştığını gördü; ateşin parçacıklarının camdan geçip metale yapıştığına karar verdi. Yüz yıl sonra, 1774 baharında, Antoine Lavoisier aynı deneyi tek bir farkla tekrarladı: kabı açmadan tarttı. Kalayın bir kısmı toza, bugünkü adıyla kalay okside dönmüştü, ama kapalı kabın kütlesi değişmemişti. Ağzı açınca içeri hava doldu ve kap, metalin kazandığı kadar ağırlaştı: fazla kütle ateşten değil, kabın içindeki havadan gelmişti. Lavoisier ilkeyi 1789'daki <em>Traité élémentaire de chimie</em>'de, mayalanmayı anlattığı bölümde bir cümlenin ortasında yazdı: hiçbir şey yaratılmaz ve her işlemde, işlemden önce ve sonra eşit miktarda madde vardır. Ona atfedilen 'Hiçbir şey kaybolmaz, hiçbir şey yaratılmaz, her şey dönüşür' cümlesi kitapta bu biçimde geçmez; sonradan yapılmış bir özettir. Beş yıl sonra Lavoisier, vergi toplayan Ferme générale'in ortaklarından biri olduğu için giyotinle idam edildi.",
-    "Kütle korunuyorsa maddeler birbirine hangi oranlarda girer? Jeremias Benjamin Richter, belli bir asidi doyurmak için hangi bazdan ne kadar gerektiğini tartan ilk kimyacılardandı. Sayılara öyle tutkundu ki kimyanın uygulamalı matematiğin bir dalı olduğuna karar verdi ve aynı asidi doyuran baz miktarlarında bir aritmetik dizi bile aradı. 1792'de yayımlamaya başladığı üç ciltlik kitabında bu ölçme sanatına Yunanca <em>stoikheion</em> (öğe) ve <em>metron</em> (ölçü) sözcüklerinden bir ad verdi: <strong>stokiyometri</strong>. Üslubu öyle karışıktı ki fikirleri, Ernst Gottfried Fischer 1802'de verilerini sülfürik asidi 1000 alan tek bir tabloda toplayana kadar pek ilgi görmedi. Oranların neden düzenli olduğunu John Dalton'un 1808'de kitaplaştırdığı atom kuramı açıkladı: her element kendine özgü kütlede atomlardan oluşur, bileşikler bu atomların tam sayılı birleşimleridir. Kuramın en güçlü kanıtı <strong>katlı oranlar yasasıydı</strong> ve en bilinen örneği bu sayfadaki iki gazdır: 12 g karbon CO'da 16 g, CO₂'de 32 g oksijenle birleşir; oran tam 1:2. Sayfanın C + O₂ → CO + CO₂ denkleminin tek bir denk biçimi olmaması da bu iki bileşiğin ayrı ayrı var olmasından gelir.",
-    "Sayım için bir dil de gerekiyordu. Birkaç yıl sonra Jöns Jacob Berzelius elementleri Latince adlarının bir ya da iki harfiyle yazmayı önerdi (demir, <em>ferrum</em>: Fe); atom sayılarını bugünkü gibi alt simge değil, üst simge olarak yazıyordu. Harfler hazırdı, ama sayılar tartışmalıydı. Dalton 'en büyük basitlik' kuralıyla suyu HO sanmıştı; aynı kural ona karbonun iki oksidi için doğru formülleri, CO ve CO₂'yi vermişti. 1860'a kadar kimyacıların çoğu oksijeni 16 değil 8 sayan 'eşdeğerler' kullandı ve aynı maddeye farklı formüller yazdı. O yıl 140 kimyacı Karlsruhe'de ilk uluslararası kimya kongresinde buluştu; asıl etkiyi ise son gün dağıtılan küçük bir broşür yaptı. Stanislao Cannizzaro, Avogadro'nun 'eşit hacimlerde eşit sayıda molekül' varsayımından tutarlı atom ağırlıkları çıkarıyordu. Lothar Meyer broşürü dönüş yolunda okudu ve sonradan 'gözlerimden perde kalkmış gibiydi; kuşkular dağıldı' diye yazdı. Sayfanın Stokiyometri sekmesinde kullandığı IUPAC 2021 atom ağırlıkları bu çizginin bugünkü hâlidir.",
-    "Denkleştirmenin kendisi ise uzun süre bir el becerisi sayıldı. İlk kimyasal denklem sayılan diyagramı Jean Beguin 1615'te çizmişti; ders kitapları 'önce metaller, sonra ametaller, en son hidrojen ve oksijen' gibi kurallar öğretti, elektron alışverişi olan zor tepkimeler için yarı tepkime yöntemi yerleşti. Oysa iş baştan bir doğrusal cebir sorusudur: her element bir denklem, her madde bir bilinmeyen getirir. Bu bakış kimya eğitimi yazınında da yer buldu: Lawrence R. Thorne 2010'da <em>The Chemical Educator</em>'da katsayıları bileşim matrisinin sıfır uzayından okumanın pratik bir yolunu anlattı ve sıfır uzayının, bir denklemi denkleştirmek hakkında bilinmesi gereken her şeyi içerdiğini yazdı. Bu bakış deneme-yanılmanın fark etmediği iki durumu da görünür kılar: denk biçimi tek olmayan denklemler ve hiç denkleşmeyenler. Sayfanın Matris yöntemi sekmesi bu yöntemi adım adım ve kesirleri hiç yuvarlamadan uygular.",
+  "bigIdea": "Kimyasal tepkimede atomlar yeni gruplar kurar. Her elementin atom sayısı korunurken molekül sayısı değişebilir. <strong>Denkleştirme</strong>, formüllerin önüne iki tarafta da aynı atom sayılarını ve aynı toplam yükü veren katsayıları yazmaktır.",
+  "story": [
+    "Isıtılan kalayın kütlesi arttı. Teraziye yalnız metali koyduysan bu artışın nereden geldiğini nerede ararsın? Lavoisier 1774’te kabı açmadan tartarak metalin yanında gazı da hesaba kattı. Metalin kazandığı kütlenin kaynağı kapta zaten vardı. Bugün aynı olayı yazarken oksijen atomlarını denklemin soluna eklemek gerekir.",
+    "Bu sayımı kâğıtta yapabilmek için önce formül üzerinde anlaşmak gerekiyordu. Dalton su için HO yazmıştı. Berzelius elementleri harflerle gösteren bir yazım geliştirdi. Avogadro’nun gaz hacimleriyle molekül sayılarını ilişkilendiren önerisi ve Cannizzaro’nun 1858’de yayımladığı açıklama, atom kütlesi ile molekül kütlesini ayırt etmeye yardım etti.",
+    "Bir atomu daha eklemek kimi zaman bambaşka bir madde verir. Aynı 12 g karbon, CO içinde yaklaşık 16 g oksijenle, CO₂ içinde 32 g oksijenle birleşir. Bu, katlı oranlar yasasına bir örnektir. İki gaz birlikte oluşuyorsa toplam karbonu bilmek her birinden ne kadar oluştuğunu söylemeye yetmez.",
+    "Bu son soruyu Matris yöntemi bölümüne taşı. C + O₂ → CO + CO₂ için birden çok katsayı dizisi çalışıyor. Tabloda her element bir satır ve her madde bir sütun. Lawrence Thorne’un anlattığı yöntem, hangi sayıları seçmekte serbest olduğunu bu tablodan görmeni sağlıyor. İki ürün arasındaki oranı bulmak için ek bir ölçüm gerekecek."
   ],
-  core: [
+  "core": [
     {
-      heading: "Her atom kendi defterini tutar",
-      body:
-        "Tepkimede atomlar yok olmaz, yoktan da var olmaz; yalnızca ortak değiştirir. Bu yüzden her element için ayrı bir sayım yapılır: bir maddenin katkısı <strong>katsayı</strong> × formüldeki atom sayısıdır. 3CO₂'de 3 karbon ve 6 oksijen vardır; Ca(OH)₂'de parantezin içi 2 ile çarpılır, CuSO₄·5H₂O'da su beş kez sayılır. Katsayı 'bu maddeden kaç tane' der; <strong>alt indis</strong> ise maddenin kimliğidir: H₂O'yu H₂O₂ yapmak suyu başka bir maddeye çevirir. İyonlar varsa bir sayım daha eklenir: toplam yük, elektron −1 sayılarak. Sayfanın Atom sayımı tablosu tam bu satırları tutar; denklem ancak bütün Fark hücreleri 0 iken denktir.",
-      formula: "Σ<sub>giren</sub> ν<sub>j</sub>·a<sub>ij</sub> = Σ<sub>ürün</sub> ν<sub>j</sub>·a<sub>ij</sub> (her element i) · Σ<sub>giren</sub> ν<sub>j</sub>·z<sub>j</sub> = Σ<sub>ürün</sub> ν<sub>j</sub>·z<sub>j</sub>",
-      formulaNote: "ν<sub>j</sub>: j maddesinin katsayısı; a<sub>ij</sub>: o maddenin formülündeki i atomu sayısı; z<sub>j</sub>: maddenin yükü.",
+      "heading": "Küçük sayı nereye ait?",
+      "body": "H₂O içindeki küçük 2 bir molekülde kaç H olduğunu söyler. Formülün önündeki <strong>katsayı</strong> bütün molekülü çoğaltır. 2 H₂O yazınca dört H ile iki O sayarsın. H₂O₂ yazarsan bu kez hidrojen peroksit elde edersin.",
+      "more": "Parantezleri ve kristal suyunu say",
+      "further": [
+        "Ca(OH)₂’deki son 2, hem O hem H için geçerlidir. Bu yüzden 3 Ca(OH)₂ toplam üç Ca, altı O ve altı H içerir.",
+        "CuSO₄·5H₂O formülünde sülfattan dört, sudan beş oksijen gelir. Bir formül biriminde dokuz O ve on H vardır. Dışarıdaki katsayı hepsini aynı oranda çarpar."
+      ],
+      "formula": "Atom sayısı = katsayı × formüldeki sayı",
+      "formulaNote": "Yazılmayan katsayı 1’dir.",
+      "advancedFormula": false
     },
     {
-      heading: "Denkleştirme bir doğrusal sistemdir: A·v = 0",
-      body:
-        "Sayımı bir tabloya dök: satırlar elementler, sütunlar maddeler; girenlerin atom sayıları artı, ürünlerinki eksi yazılır. Bu <strong>bileşim matrisi</strong> A'dır; katsayı vektörü v ile çarpımı her element için 'giren − çıkan'ı verir. Denk denklem A·v = 0 demektir: sağ tarafı sıfır olan, yani <em>homojen</em> bir doğrusal sistem. Gauss–Jordan eliminasyonu A'yı indirgenmiş basamak biçimine (RREF) getirir; pivot sayısı <strong>rank</strong> r'dir. Pivotsuz sütunlar serbest değişkendir ve çözümlerin oluşturduğu <strong>sıfır uzayının</strong> boyutu n − r'dir (rank–sıfırlık teoremi). Propanda n = 4, r = 3: tek serbest değişken x₄ için x₁ = (1/4)·x₄, x₂ = (5/4)·x₄, x₃ = (3/4)·x₄ çıkar; paydaların en küçük ortak katı olan x₄ = 4 seçilince 1, 5, 3, 4 bulunur.",
-      formula: "A·v = 0 · boyut N(A) = n − rank A",
-      formulaNote: "n madde (sütun) sayısı. Boyut 1 ise bütün denk katsayılar tek bir vektörün katlarıdır; en küçük tam sayılar, ortak böleni 1 olan kattır.",
+      "heading": "Kaptakilerle harcananları ayır",
+      "body": "Üç H₂ ile bir O₂ varsa iki su oluşur ve bir H₂ artar. Önce kapta gördüğün her şeyi yaz. Her iki taraftan da aynı H₂’yi çıkarınca yalnız değişime katılanlar kalır.",
+      "more": "Aynı denklemi farklı ölçeklerde oku",
+      "further": [
+        "2 H₂ + O₂ → 2 H₂O ve 4 H₂ + 2 O₂ → 4 H₂O aynı oranı verir. En küçük tam sayı dizisini ortak bölenle sadeleştirerek bulursun. Mol cinsinden H₂ + ½ O₂ → H₂O yazılabilir. Tek tek molekül çizerken yarım O₂ yerine bütün diziyi iki katına çıkar.",
+        "Bir mol H₂ yaklaşık 2 g, bir mol O₂ yaklaşık 32 g gelir. İki mol H₂ ile bir mol O₂ yaklaşık 36 g su verir. Katsayıları molar kütlelerle çarpınca toplam kütlenin de korunduğunu görebilirsin.",
+        "Miktarlar eşleşmiyorsa her girenin mol miktarını denklemdeki pozitif katsayısına böl. En küçük bölüm tepkime ilerlemesinin üst sınırını verir. Örneğin 3 mol H₂ ve 1 mol O₂ için 3 ÷ 2 = 1,5 ve 1 ÷ 1 = 1 mol bulursun. En çok 2 × 1 = 2 mol su oluşabilir. Bir mol H₂ artar."
+      ],
+      "formula": "3 H₂ + O₂ → 2 H₂O + H₂",
+      "formulaNote": "Değişimi gösteren denklem 2 H₂ + O₂ → 2 H₂O olur.",
+      "advancedFormula": false
     },
     {
-      heading: "Bir, sonsuz ya da hiç",
-      body:
-        "Çözüm uzayının boyutu denklemin karakterini söyler. <strong>Boyut 1</strong>: denk biçim ölçek dışında tektir; çoğu tepkime böyledir. <strong>Boyut 0</strong>: tek çözüm v = 0'dır, denklem imkânsızdır; CH₄ + O₂ → CO₂'de hidrojen yalnız soldadır ve hiçbir katsayı onu sağda bulamaz. <strong>Boyut 2 ya da daha fazla</strong>: denklem aslında birden çok bağımsız tepkimenin toplamıdır. C + O₂ → CO + CO₂'de dört bilinmeyene yalnız iki koşul düşer; eksi olmayan çözümler, her biri bir maddeyi sıfırlayan iki kenar ışınının birleşimleridir. Tek boyutta da tuzak vardır: çözüm vektöründe eksi bir bileşen o maddenin yanlış tarafa yazıldığını, sıfır bileşen tepkimeye hiç katılmadığını söyler. Satırlar da gereksiz olabilir: CuSO₄·5H₂O → CuSO₄ + 5H₂O'nun 4 satırından yalnız 2'si bağımsızdır.",
-      formula: "v = p·(2, 1, 2, 0) + q·(1, 1, 0, 1), p, q ≥ 0",
-      formulaNote: "Sıra C, O₂, CO, CO₂. p = q = 1 için 3C + 2O₂ → 2CO + CO₂; p = 2, q = 1 için 5C + 3O₂ → 4CO + CO₂.",
+      "heading": "Farkları tek tek sıfırla",
+      "body": "Sağdaki atom sayısından soldakini çıkar. Sıfır bulduğun satır denktir. Bir katsayıyı değiştirince o maddedeki bütün elementleri yeniden denetle. İyonlar varsa aynı işlemi toplam elektrik yükü için de yap.",
+      "more": "Elektronları yarı tepkimelerle izle",
+      "further": [
+        "Fe²⁺ → Fe³⁺ yazınca demir sayısı eşit ama sağda bir birim fazla pozitif yük var. Sağ tarafa bir elektron ekleyince +3 − 1 = +2 olur. Bu yükseltgenme yarı tepkimesidir.",
+        "Asidik çözeltide permanganatın indirgenme yarı tepkimesinde dört oksijen için dört su, sekiz hidrojen için sekiz H⁺ yaz. Sol yükü sağdaki +2’ye indirmek için sola beş elektron ekle. Bir demir iyonu bir elektron verdiğinden demir satırını beşle çarp.",
+        "Yükseltgenme basamaklarının ortalaması farklı atomları gizleyebilir. Propanda iki uçtaki karbon −3, ortadaki −2 düzeyindedir. Tablodaki −8/3 bu üç değerin ortalamasıdır."
+      ],
+      "formula": "MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O",
+      "formulaNote": "Beş Fe²⁺ iyonunun verdiği beş elektronu eklediğinde elektronlar iki taraftan silinir.",
+      "advancedFormula": true
     },
     {
-      heading: "Elektron defteri: yükseltgenme basamakları ve yarı tepkimeler",
-      body:
-        "Redoks tepkimelerinde atomların yanında elektronlar da sayılır. <strong>Yükseltgenme basamağı</strong>, farklı atomlar arasındaki bağ elektronları hep daha elektronegatif atoma verilmiş gibi yapılan resmî bir hesaptır: O çoğunlukla −2, H +1, alkali metaller +1; bir maddedeki basamakların toplamı yüküne eşittir. KMnO₄'te Mn +7, MnCl₂'de +2'dir. Aynı formüldeki atomlar farklı basamaklarda olabilir ve formülden yalnız ortalama çıkar: propanda uçtaki iki karbon −3, ortadaki −2'dir; sayfa −8/3 yazar. Ortalama bazen bir redoksu bütünüyle gizler: NH₄NO₃'te azotun ortalaması +1'dir, oysa NH₄⁺'daki azot −3, NO₃⁻'teki +5'tir. Verilen elektron alınan elektrona eşit olmalıdır. <strong>Yarı tepkime yöntemi</strong> bunu düzenli yapar: indirgenme ve yükseltgenme ayrı yazılır; asidik ortamda O'lar H₂O, H'ler H⁺, yük e⁻ ile eşitlenir; sonra iki yarı tepkime elektronlar eşit olacak sayılarla çarpılıp toplanır.",
-      formula: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O · Fe²⁺ → Fe³⁺ + e⁻ (×5)",
-      formulaNote: "Yük denetimi: solda −1 + 8 − 5 = +2, sağda +2. Toplam: MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O; 5 elektron el değiştirir.",
-    },
-    {
-      heading: "Mol köprüsü: sınırlayıcı giren, verim ve gaz hacmi",
-      body:
-        "Katsayılar mol oranıdır, kütle oranı değil. Kütleyi n = m/M ile mole çevir ve her girenin n/ν oranını hesapla: en küçüğü <strong>sınırlayıcı giren</strong>dir ve <strong>tepkime ilerlemesi</strong> ξ'yi belirler. Her ürün ν·ξ mol oluşur, her girenden ν·ξ mol harcanır; gerisi artar. Kütlenin korunması bu hesaptan kendiliğinden çıkar: molar kütle atom ağırlıklarının toplamı olduğu için Σν·M, A·v = 0 ise iki tarafta eşittir; hangi atom ağırlıkları kullanılırsa kullanılsın. İyonlarda elektronun kütlesi de girer (M = Σ atom ağırlığı − z·M<sub>e</sub>) ve onu yük denkliği eşitler. Gazlarda ideal gaz yasası V = nRT/p'dir; molar hacim koşula bağlıdır: 0 °C ve 1 bar'da 22.711, 0 °C ve 1 atm'de 22.414, 25 °C ve 1 bar'da 24.790 L/mol. Bu hesap tepkimenin sınırlayıcı giren bitene kadar yürüdüğünü varsayar; gerçekte ξ'nin nerede durduğunu kimyasal denge belirler.",
-      formula: "ξ = min<sub>i</sub>(n<sub>i</sub>/ν<sub>i</sub>) · n<sub>j</sub> = ν<sub>j</sub>·ξ · V<sub>m</sub> = RT/p",
-      formulaNote: "Yüzde verim = gerçek kütle / kuramsal kütle × 100. Gerçek gazlar ideal değerden biraz sapar.",
-    },
+      "heading": "Birden fazla doğru oran olabilir mi?",
+      "body": "Karbon yanarken hem CO hem CO₂ oluşuyorsa atomları koruyan birden fazla ürün dağılımı bulabilirsin. Tersine, CH₄ + O₂ → CO₂ yazımında sağda hiç H yok. Eksik ürünü bulmadan katsayılarla sorunu çözemezsin.",
+      "more": "Bileşim matrisinden sıfır uzayına",
+      "further": [
+        "Bileşim matrisi A’da girenlerin atom sayıları artı, ürünlerinki eksi yazılır. Katsayı vektörü v ile çarpınca soldan sağı çıkarmış olursun. Bu, Fark sütununun ters işaretlisidir. İkisinde de hedef sıfır.",
+        "Gauss–Jordan yöntemiyle indirgenmiş basamak biçimini bul. Pivot sayısı rank r, madde sayısı n ise sıfır uzayının boyutu n − r olur. Boyut sıfırsa yalnız sıfır vektörü kalır. Bir boyutta varsa pozitif çözüm ölçek dışında tektir. Tüm maddeleri kullanmak için her katsayı pozitif olmalıdır.",
+        "Propanda n = 4 ve r = 3. Son katsayıyı 4 seçince ilk üçü 1, 5 ve 3 olur. C + O₂ → CO + CO₂ örneğinde n = 4 ve r = 2 olduğundan iki serbest değişken kalır. İki temel tepkimenin farklı katlarını toplayabilirsin."
+      ],
+      "formula": "A·v = 0<br>v = p·(2, 1, 2, 0) + q·(1, 1, 0, 1)",
+      "formulaNote": "İkinci satır yalnız C, O₂, CO, CO₂ sırası içindir. p ve q pozitifse iki ürün de yer alır.",
+      "advancedFormula": true
+    }
   ],
-  lab: {
-    intro:
-      "Üç sekmenin üstünde ortak bir <strong>Denklem</strong> paneli durur; birinde yaptığın değişiklik üçünde birden görünür. <strong>Tepkime</strong> menüsünde 19 hazır tepkime var; <strong>Kendi denklemin</strong> kutusu gerçek bir formül okuyucudur (Enter ya da <strong>Uygula</strong>; yük ^ ile yazılır: <code>Fe^3+</code>). Menüden seçim bütün katsayıları 1 yapar. Katsayılar 0–999 arasıdır; + ve − düğmeleri, kutuya yazmak, ↑/↓ tuşları ya da kutuyu yukarı-aşağı sürüklemek değiştirir. Durum satırı <strong>Denk</strong> rozetini yalnız her element ve toplam yük eşitken ve hiçbir katsayı 0 değilken gösterir; yoksa Denk değil, Eksik, İmkânsız ya da Okunamadı yazar. Sayfa iki tür sayı gösterir: senin katsayılarından <em>ölçülenler</em> (<strong>Atom sayımı (ölçülen)</strong> tablosu, A·v sütunu, elektron kartı) ve en küçük tam sayılı çözümden gelen <em>kuram</em> (<strong>Çözümü göster</strong> ile açılır). <strong>Atomları say</strong> sekmesinde atom resmi, Fark sütunu ve Yük satırı olan sayım tablosu ve yükseltgenme basamakları; <strong>Matris yöntemi</strong>'nde bileşim matrisi, <strong>Adım</strong> kaydırıcısıyla tam kesirli Gauss–Jordan ve n, r, n − r kartları; <strong>Stokiyometri</strong>'de kütle kutuları, <strong>Gaz hacmi koşulu</strong>, <strong>Gerçek verim (tartılan)</strong> ve sınırlayıcı giren, verim ve kütle korunumu kartları var.",
-    experiments: [
+  "lab": {
+    "intro": "<a href='#ders-atolye'>Ortak denklem paneline dön</a>. Önce katsayıları değiştir ve Fark sütununa bak. Ardından aynı tepkimeyi Matris yöntemi ve Stokiyometri bölümlerinde incele. Kendi denklemini yazarken iyon yükü için <code>Fe^3+</code> biçimini kullan.",
+    "experiments": [
       {
-        title: "Propanı elle denkleştir",
-        predict: "C₃H₈ + O₂ → CO₂ + H₂O'da hangi katsayıdan başlarsın? O₂'nin katsayısı kaç çıkar? Bütün katsayıları ikiye katlarsan denklem hâlâ denk midir?",
-        do: "Tepkime menüsünden 'C₃H₈ + O₂: propanın yanması'nı seç. Tabloyu oku; sonra sırayla CO₂'yi 3, H₂O'yu 4, O₂'yi 5 yap ve her adımda Fark sütununa bak. En sonda dört kutuyu 2, 10, 6, 8 yap.",
-        observe: "Başta tablo girenlerde ve ürünlerde C 3 ve 1, H 8 ve 2, O 2 ve 3 sayar (Fark −2, −6, +1); durum satırı 'C 3 ≠ 1, H 8 ≠ 2, O 2 ≠ 3' der. CO₂ = 3 ve H₂O = 4'ten sonra yalnız O kalır: 2 ≠ 10. O₂ = 5 ile bütün farklar 0 olur, rozet Denk. 2, 10, 6, 8 de Denk, ama sayfa 'bütün katsayılar 2'ye bölünür' diye ekler. Yükseltgenme tablosunda C₃H₈ için C −8/3 yazar; elektron kartı 1, 5, 3, 4'te 20 e⁻, 2, 10, 6, 8'de 40 e⁻ gösterir.",
-        explain: "C ve H yalnız birer giren ve birer üründe geçtiği için önce onlar sabitlenir; O₂ en sona kalır, çünkü serbest element olarak katsayısı başka hiçbir atomu bozmaz. −8/3 bir ortalamadır: uçtaki iki karbon −3, ortadaki −2. Üç karbonun her biri +4'e çıkar: 3 × (4 + 8/3) = 20 elektron verir; on oksijen atomu ikişer elektron alır: yine 20.",
+        "title": "Propanda son katsayı",
+        "predict": "Bir C₃H₈ için önce üç CO₂ ve dört H₂O yazdın. Hangi satır açık kaldı?",
+        "do": "Propanın yanmasını seç. CO₂’yi 3, H₂O’yu 4 ve O₂’yi 5 yap. Sonra aynı sırayla tüm katsayıları iki katına çıkar.",
+        "observe": "İlk iki düzeltmeden sonra solda 2, sağda 10 oksijen var. O₂ katsayısı 5 olunca farklar sıfırlanır. 2, 10, 6, 8 dizisi de denktir.",
+        "explain": "Üç CO₂ için altı, dört H₂O için dört O atomu gerekir. Beş O₂ bunu sağlar. Katsayılar iki katına çıkınca aktarılan elektron sayısı da 20’den 40’a çıkar.",
+        "id": "deney-propani-elle-denklestir"
       },
       {
-        title: "Atomlar tamam, yük değil",
-        predict: "MnO₄⁻ + Fe²⁺ + 8H⁺ → Mn²⁺ + Fe³⁺ + 4H₂O'da her elementten iki tarafta eşit sayıda var. Denklem denk mi? Değilse kaç Fe²⁺ gerekir?",
-        do: "'MnO₄⁻ + Fe²⁺ + H⁺: asidik ortamda'yı seç. H⁺ kutusunu 8, H₂O kutusunu 4 yap; ötekiler 1 kalsın. Tablonun Yük satırını oku. Sonra Fe²⁺ ve Fe³⁺ kutularını birlikte artır.",
-        observe: "Bütün element satırlarında Fark 0, ama Yük satırı girenlerde +9, ürünlerde +5 (Fark −4) ve durum 'Atomlar denk ama yük denk değil: yük +9 ≠ +5'; elektron kartı '—' ve 'yük denk değil' yazar. İki demir kutusunu birlikte artırdıkça Yük Farkı −4, −3, −2, −1 diye sıfıra yaklaşır; ikisi de 5 olunca yük +17 = +17 ve rozet Denk. Elektron panelinde 'Mn: +7 → +2, atom başına 5 e⁻ alır (indirgenir)' ve 'Fe: +2 → +3, atom başına 1 e⁻ verir (yükseltgenir)'; aktarılan elektron 5 e⁻.",
-        explain: "Yük korunumu elektronların korunumudur: manganın aldığı 5 elektronu beş demir iyonu birer birer verir. Fe²⁺ → Fe³⁺ değişimi iki tarafta aynı demir atomunu sayar; atom satırları eşitken yük satırı her demir için bir birim kayar. İyonik denklemlerde yük ayrı bir korunum satırıdır; Matris yöntemi sekmesinde 'yük' adlı bir satır olarak görünür.",
+        "title": "Atomlar eşitken yükler",
+        "predict": "Bir MnO₄⁻, bir Fe²⁺ ve sekiz H⁺ iyonundan bir Mn²⁺, bir Fe³⁺ ve dört su yazarsan hangi satırda fark kalır?",
+        "do": "Asidik ortamda permanganat ve demir tepkimesini seç. H⁺ için 8, su için 4 yaz. İki demir katsayısını birlikte artır.",
+        "observe": "Atomların farkları sıfır. Başta yükler +9 ve +5. Demir katsayıları 5 olduğunda iki yük de +17 ve elektron sayısı 5 olur.",
+        "explain": "Her ek Fe²⁺ ve Fe³⁺ çifti sağdaki yükü soldakine göre bir birim artırır. Dört çift daha gerektiğinden toplam beş demir iyonu kullanırsın.",
+        "id": "deney-atomlar-tamam-yuk-degil"
       },
       {
-        title: "Bir denklem, iki tepkime",
-        predict: "C + O₂ → CO + CO₂'de 4 madde ama yalnız 2 element var. Çözüm uzayı kaç boyutlu olmalı? 5, 3, 4, 1 denk mi? CH₄ + O₂ → CO₂ için ne beklersin?",
-        do: "'C + O₂ → CO + CO₂: iki bağımsız tepkime'yi seç, Matris yöntemi sekmesine geç ve Sona'ya bas. Kartları ve tabanı oku. Katsayıları 5, 3, 4, 1 yap; sonra <strong>r₂'yi katsayılara yaz</strong> düğmesine bas (1, 1, 0, 1). En son 'CH₄ + O₂ → CO₂: eksik ürün'ü seç.",
-        observe: "n = 4, r = 2, n − r = 2. RREF x₁ = x₃ + x₄, x₂ = (1/2)·x₃ + x₄ verir; kenar ışınları r₁ = (2, 1, 2, 0), yani 2C + O₂ → 2CO, ve r₂ = (1, 1, 0, 1), yani C + O₂ → CO₂. 5, 3, 4, 1 Denk ve sayfa 'v = 2·r₁ + 1·r₂' yazar. 1, 1, 0, 1'de A·v = 0 ama rozet Eksik: CO tepkimeye katılmıyor. Eksik ürünlü denklemde n = r = 3, n − r = 0, rozet İmkânsız: 'H yalnız girenlerde var'.",
-        explain: "Her element bir denklem, her madde bir bilinmeyen getirir; dört bilinmeyene iki denklem iki serbest değişken bırakır. Bu yüzden denkleştirme burada belirsizdir: CO ile CO₂'nin oranını atomlar değil, oksijen miktarı ve sıcaklık seçer. Sıfır boyutta ise tek çözüm v = 0'dır: hiçbir pozitif katsayı soldaki hidrojeni sağda bulamaz.",
+        "title": "Aynı elementlerle iki ürün",
+        "predict": "C + O₂ → CO + CO₂ için iki farklı katsayı dizisi bulabilir misin? CO katsayısı sıfır olursa ne değişir?",
+        "do": "İki bağımsız tepkime örneğini aç. Matris yönteminde Sona’ya bas. 5, 3, 4, 1 dizisini dene. Ardından ikinci ışının katsayılarını uygula.",
+        "observe": "İki bağımsız satır ve dört sütun var. 5, 3, 4, 1 dizisi denk. 1, 1, 0, 1 dizisinde atomlar korunuyor ama CO yer almadığından Eksik yazıyor.",
+        "explain": "İlk çizim iki kez 2 C + O₂ → 2 CO ile bir kez C + O₂ → CO₂ toplamıdır. İkinci çizimde tek başına karbondioksit oluşumunu yazdın.",
+        "id": "deney-bir-denklem-iki-tepkime"
       },
       {
-        title: "Hafif olan mı önce biter?",
-        predict: "Termit karışımında 50 g Fe₂O₃ ve 25 g Al var. Kütlesi küçük olan Al mi önce biter? Kaç gram demir oluşur, ne kadar giren artar?",
-        do: "'Fe₂O₃ + Al: termit'i seç ve Stokiyometri sekmesine geç; kütleler 50 ve 25 g gelir. Girenler tablosunun n/ν sütununu ve kartları oku. Sonra Gerçek verim (tartılan) kutusuna 30.5 yaz.",
-        observe: "n/ν: Fe₂O₃ 0.3131, Al 0.4633 mol; sınırlayıcı Fe₂O₃, ξ = 0.3131 mol. Kuramsal verim Fe 34.97 g (0.6262 mol), Al₂O₃ 31.93 g, artan Al 8.103 g; giren 75.00 g = çıkan 75.00 g, fark 0.000 g. 30.5 g ile yüzde verim 87.2 %, kayıp 4.472 g. Katsayılar 1 iken Σν·M kartı 186.669'a karşı 157.806 g/mol der; hesap en küçük tam sayılı çözümle (1, 2 → 1, 2) yapılır.",
-        explain: "Tepkime gramla değil mol ile tartar: bir mol Fe₂O₃ iki mol Al ister. 50 g Fe₂O₃ için 2 × 0.3131 mol × 26.982 g/mol = 16.90 g Al yeter; 25 g'ın 8.10 g'ı artar. Sınırlayıcıyı n/ν'nün en küçüğü seçer, kütle değil. Çıkan kütlenin girene eşit çıkması şans değildir: denk denklemde Σν·M iki tarafta da 213.651 g/mol'dür.",
-      },
+        "title": "Artan alüminyum",
+        "predict": "50 g Fe₂O₃ ile 25 g Al için alüminyumun hepsine ihtiyaç var mı?",
+        "do": "Termit tepkimesini seç. Stokiyometri bölümünde n/ν sütununu oku. Tartılan demir kütlesi için 30,5 g değerini gir.",
+        "observe": "Bölümler 0,3131 mol ve 0,4633 mol. 8,103 g Al artar. Kuramsal demir 34,97 g, tartılanın buna oranı %87,2 çıkar.",
+        "explain": "Bir mol Fe₂O₃ iki mol Al ister. 0,3131 mol Fe₂O₃ için yaklaşık 16,90 g Al yeter. Tepkimeyi demir oksit miktarı sınırlar.",
+        "id": "deney-hafif-olan-mi-once-biter"
+      }
+    ]
+  },
+  "wow": [
+    {
+      "title": "Kütle aslında azıcık azalır",
+      "body": "Bir mol metan yandığında yaklaşık 890 kJ ısı açığa çıkar. Einstein'ın E = mc² bağıntısına göre bu enerji Δm = E/c² ≈ 9.9·10⁻¹² kg, yani yaklaşık 10 nanogramlık bir kütleye karşılık gelir: 80 gramlık CH₄ + 2O₂ karışımının on milyarda biri mertebesi (1.2·10⁻¹⁰). Isı kaptan çıkıp gidince ürünler gerçekten bu kadar hafifler, ama kimyacının terazisi bunu göremez; tam olarak korunan kütle-enerjidir. Güneş'te hidrojeni helyuma çeviren füzyonda kaybolan kütlenin payı binde 7'ye çıkar."
+    },
+    {
+      "title": "Toplamı 1028 eden dokuz katsayı",
+      "body": "Sayfanın 'zor örnek'i: 10 K₄[Fe(CN)₆] + 122 KMnO₄ + 299 H₂SO₄ → 162 KHSO₄ + 5 Fe₂(SO₄)₃ + 122 MnSO₄ + 60 HNO₃ + 60 CO₂ + 188 H₂O. Dokuz katsayının toplamı 1028, her iki tarafta 2995 atom var. Demir (+2 → +3), karbon (+2 → +4) ve azot (−3 → +5) aynı anda yükseltgenir, mangan (+7 → +2) indirgenir: 610 elektron el değiştirir. Matris yöntemi 8 × 9'luk matrisi 43 adımda çözer ve x₉ = 188 seçer, çünkü 188 bütün kesirlerin paydalarının en küçük ortak katıdır."
+    },
+    {
+      "title": "22.4 litre artık standart değil",
+      "body": "Okulda ezberlenen '1 mol gaz 22.4 L' değeri 0 °C ve 1 atm (101.325 kPa) içindir. IUPAC 1982'de standart basıncı yuvarlak 1 bar'a (100 kPa) çekti ve eski değerin bırakılmasını önerdi; ideal gazın molar hacmi böylece 22.711 L/mol oldu. Fizik değişmedi, yalnızca tanım değişti: iki değerin oranı tam 1.01325'tir. Sayfanın Gaz hacmi koşulu menüsü üç tanım arasında seçim yaptırır (25 °C ve 1 bar'da 24.790 L/mol); bir kitaptan aldığın sayının hangi koşula ait olduğunu sormak gerekir."
+    }
+  ],
+  "worked": {
+    "title": "Oksijen çiftleri üçlü gruplara nasıl dağılır?",
+    "prompt": "Al + O₂ → Al₂O₃ denkleminde oksijen solda ikişer, sağda üçer sayılıyor. Formülleri değiştirmeden en küçük tam sayı katsayılarını bul. Sonra kütleyle denetle. Al için 27 g/mol, O için 16 g/mol kullan.",
+    "steps": [
+      "Bir Al₂O₃ için üç O gerekir. Bir O₂ yetmez, iki O₂ ise dört O verir. İkişer ve üçer sayarken ilk ortak toplam 6 olur.",
+      "Altı O için solda 6 ÷ 2 = 3 tane O₂, sağda 6 ÷ 3 = 2 tane Al₂O₃ yaz.",
+      "Sağdaki iki formül biriminde 2 × 2 = 4 Al var. Sol tarafta Al’nin katsayısını 4 yap. Şimdi her iki tarafta da dört Al ve altı O bulunuyor.",
+      "Mol hesabıyla denetle. Solda 4 × 27 + 3 × 32 = 204 g var. Sağdaki bir mol Al₂O₃ için 2 × 27 + 3 × 16 = 102 g bulursun. İki molü 204 g eder."
     ],
+    "result": "4 Al + 3 O₂ → 2 Al₂O₃. Oksijen sayısını altıda eşitlemek, alüminyumun katsayısını da belirledi. Bu üç katsayıyı aynı tam sayıya bölerek daha küçük pozitif tam sayılar elde edemezsin."
   },
-  wow: [
+  "misconceptions": [
     {
-      title: "Kütle aslında azıcık azalır",
-      body:
-        "Bir mol metan yandığında yaklaşık 890 kJ ısı açığa çıkar. Einstein'ın E = mc² bağıntısına göre bu enerji Δm = E/c² ≈ 9.9·10⁻¹² kg, yani yaklaşık 10 nanogramlık bir kütleye karşılık gelir: 80 gramlık CH₄ + 2O₂ karışımının on milyarda biri mertebesi (1.2·10⁻¹⁰). Isı kaptan çıkıp gidince ürünler gerçekten bu kadar hafifler, ama kimyacının terazisi bunu göremez; tam olarak korunan kütle-enerjidir. Güneş'te hidrojeni helyuma çeviren füzyonda kaybolan kütlenin payı binde 7'ye çıkar.",
+      "myth": "Denkleştirirken formüldeki küçük sayıları (alt indisleri) de değiştirebilirim.",
+      "truth": "Alt indis maddenin kimliğidir: H₂O'yu H₂O₂ yapmak suyu hidrojen peroksite çevirir. Yalnız katsayılar değişir. Matematik bile tek başına yetmez: sayfadaki 'H₂O₂ → H₂O + O₂ + H₂' denklemi 3H₂O₂ → 2H₂O + 2O₂ + H₂ diye 'denk' yazılabilir, ama hidrojen peroksit bozunurken hidrojen gazı vermez. Denklem, gerçekte olan tepkimenin kaydıdır."
     },
     {
-      title: "Toplamı 1028 eden dokuz katsayı",
-      body:
-        "Sayfanın 'zor örnek'i: 10 K₄[Fe(CN)₆] + 122 KMnO₄ + 299 H₂SO₄ → 162 KHSO₄ + 5 Fe₂(SO₄)₃ + 122 MnSO₄ + 60 HNO₃ + 60 CO₂ + 188 H₂O. Dokuz katsayının toplamı 1028, her iki tarafta 2995 atom var. Demir (+2 → +3), karbon (+2 → +4) ve azot (−3 → +5) aynı anda yükseltgenir, mangan (+7 → +2) indirgenir: 610 elektron el değiştirir. Matris yöntemi 8 × 9'luk matrisi 43 adımda çözer ve x₉ = 188 seçer, çünkü 188 bütün kesirlerin paydalarının en küçük ortak katıdır.",
+      "myth": "Denkleştirmek, iki tarafın kütlelerini eşitlemek demektir.",
+      "truth": "Sıra tersidir: her element ayrı ayrı eşitlenince kütle eşitliği kendiliğinden gelir, çünkü molar kütleler atom ağırlıklarının toplamıdır. Tek bir kütle eşitliği, element sayısı kadar koşulun yerini tutamaz. Sayfada H₂SO₄ + NaOH'u bütün katsayılar 1 iken bırak: Stokiyometri sekmesindeki Σν·M kartı girenler 138.069, ürünler 160.051 g/mol der; 1, 2, 1, 2'de iki taraf da 178.066 g/mol olur."
     },
     {
-      title: "22.4 litre artık standart değil",
-      body:
-        "Okulda ezberlenen '1 mol gaz 22.4 L' değeri 0 °C ve 1 atm (101.325 kPa) içindir. IUPAC 1982'de standart basıncı yuvarlak 1 bar'a (100 kPa) çekti ve eski değerin bırakılmasını önerdi; ideal gazın molar hacmi böylece 22.711 L/mol oldu. Fizik değişmedi, yalnızca tanım değişti: iki değerin oranı tam 1.01325'tir. Sayfanın Gaz hacmi koşulu menüsü üç tanım arasında seçim yaptırır (25 °C ve 1 bar'da 24.790 L/mol); bir kitaptan aldığın sayının hangi koşula ait olduğunu sormak gerekir.",
+      "myth": "Her kimyasal denklemin tek bir denk biçimi vardır.",
+      "truth": "Çözüm uzayı bir boyutlu ve bütün katsayılar pozitifse en küçük tam sayı oranı tektir. C + O₂ → CO + CO₂ içinse iki bağımsız tepkime var. Hem 3 C + 2 O₂ → 2 CO + CO₂ hem de 5 C + 3 O₂ → 4 CO + CO₂ atomları korur. İki olasılığı ayırt etmek için ürünlerin oranını ölçmek gerekir."
     },
+    {
+      "myth": "Hiçbir elementin yükseltgenme basamağı değişmiyorsa tepkime redoks değildir.",
+      "truth": "Yalnız ortalamalara baktıysan önemli bir ayrıntıyı kaçırabilirsin. NH₄NO₃ içinde amonyumun azotu −3, nitratın azotu +5 düzeyindedir. Ortalamaları +1 olur. N₂O’da da ortalama +1 çıkar. Bu eşitlik tek tek azotların yükseltgenme basamaklarının korunduğunu göstermez."
+    }
   ],
-  worked: {
-    title: "Alüminyum oksitte atom sayısı ve kütle",
-    prompt:
-      "Alüminyum oksit oluşumunu Al + O₂ → Al₂O₃ ile gösteriyoruz. En küçük pozitif tam sayı katsayılarını bul. Al için yaklaşık 27 g/mol ve O için 16 g/mol kullanarak iki taraftaki kütleyi bağımsız olarak denetle.",
-    steps: [
-      "x Al + y O₂ → z Al₂O₃ yaz. Alüminyum satırı x = 2z, oksijen satırı 2y = 3z koşulunu verir. Formüllerdeki alt sayılar maddeyi tanımlar ve bu işlemde değişmez.",
-      "z = 1 seçimi oksijen katsayısını 1,5 yapar. Bütün katsayıları ikiyle çarpınca en küçük pozitif tam sayı çözümü olan (4, 3, 2) elde edilir.",
-      "4 mol Al yaklaşık 108 g’dır. 3 mol O₂ ise 3 × 32 = 96 g’dır. Ürün tarafında bir mol Al₂O₃ yaklaşık 102 g olduğundan 2 mol ürün 204 g eder.",
-      "Sekmelerdeki denklem girişine Al + O2 -> Al2O3 ifadesini gir. Atom sayımında her iki tarafın oksijen toplamını ve katsayılar ikiye katlandığında korunan oranı incele.",
-    ],
-    result:
-      "4 Al + 3 O₂ → 2 Al₂O₃ eşitliğinin iki yanında da dört alüminyum ve altı oksijen atomu vardır. Yaklaşık molar kütlelerle 108 g alüminyum ve 96 g oksijen, 204 g alüminyum okside karşılık gelir. Atom sayımıyla kütle hesabı aynı katsayıları iki yoldan denetler.",
-  },
-  misconceptions: [
+  "glossary": [
     {
-      myth: "Denkleştirirken formüldeki küçük sayıları (alt indisleri) de değiştirebilirim.",
-      truth:
-        "Alt indis maddenin kimliğidir: H₂O'yu H₂O₂ yapmak suyu hidrojen peroksite çevirir. Yalnız katsayılar değişir. Matematik bile tek başına yetmez: sayfadaki 'H₂O₂ → H₂O + O₂ + H₂' denklemi 3H₂O₂ → 2H₂O + 2O₂ + H₂ diye 'denk' yazılabilir, ama hidrojen peroksit bozunurken hidrojen gazı vermez. Denklem, gerçekte olan tepkimenin kaydıdır.",
+      "term": "Stokiyometri",
+      "definition": "Tepkimeye giren ve çıkan maddelerin miktarları arasındaki nicel ilişkilerin hesabı; adı Yunanca 'öğe' ve 'ölçü' sözcüklerinden gelir."
     },
     {
-      myth: "Denkleştirmek, iki tarafın kütlelerini eşitlemek demektir.",
-      truth:
-        "Sıra tersidir: her element ayrı ayrı eşitlenince kütle eşitliği kendiliğinden gelir, çünkü molar kütleler atom ağırlıklarının toplamıdır. Tek bir kütle eşitliği, element sayısı kadar koşulun yerini tutamaz. Sayfada H₂SO₄ + NaOH'u bütün katsayılar 1 iken bırak: Stokiyometri sekmesindeki Σν·M kartı girenler 138.069, ürünler 160.051 g/mol der; 1, 2, 1, 2'de iki taraf da 178.066 g/mol olur.",
+      "term": "Bileşim matrisi (A)",
+      "definition": "Satırları elementler (ve gerekirse yük), sütunları maddeler olan, girenler için artı, ürünler için eksi atom sayılarını tutan tablo."
     },
     {
-      myth: "Her kimyasal denklemin tek bir denk biçimi vardır.",
-      truth:
-        "Bu, çözüm uzayı bir boyutluysa doğrudur (katları saymazsak). C + O₂ → CO + CO₂'de uzay iki boyutludur: 2C + O₂ → 2CO ile C + O₂ → CO₂'nin eksi olmayan her birleşimi, örneğin 3C + 2O₂ → 2CO + CO₂ ya da 5C + 3O₂ → 4CO + CO₂, denktir. Hangisinin gerçekleştiğini atom sayımı değil, ürünlerin ölçülen oranı söyler.",
+      "term": "Rank",
+      "definition": "Bir matrisin doğrusal bağımsız satır (ya da sütun) sayısı; eliminasyonda pivot sayısına eşittir."
     },
     {
-      myth: "Hiçbir elementin yükseltgenme basamağı değişmiyorsa tepkime redoks değildir.",
-      truth:
-        "Basamaklar formülden ortalama olarak bulunduysa bu yargı yanıltabilir. NH₄NO₃ → N₂O + 2H₂O'da azotun ortalaması iki tarafta da +1'dir; oysa NH₄⁺'daki azot −3'ten +1'e çıkıp 4 elektron verir, NO₃⁻'teki azot +5'ten +1'e inip 4 elektron alır. Bu bir iç redokstur ve güldürücü gaz N₂O sanayide amonyum nitratı 250 °C dolayında dikkatle ısıtarak üretilir. Sayfada kutuya <code>NH4NO3 -> N2O + 2H2O</code> yazıp Uygula'ya bas: basamak tablosu N +1 gösterir, ama elektron paneli tepkimenin yine de redoks olabileceğini söyler. <code>CH3COOH + NaOH -> CH3COONa + H2O</code> gibi bir nötrleşmede ise 'Redoks değil' yazar.",
+      "term": "Sıfır uzayı (çekirdek)",
+      "definition": "A·v = 0'ı sağlayan bütün v vektörlerinin kümesi; boyutu sütun sayısı eksi rank'tır ve denk katsayıların hepsi bu uzaydadır."
     },
+    {
+      "term": "Yükseltgenme basamağı",
+      "definition": "Farklı atomlar arasındaki bağ elektronları daha elektronegatif atoma verilmiş, aynı atomlar arasındakiler eşit bölünmüş sayılınca bir atoma düşen resmî yük; elektron alışverişini saymak için kullanılır."
+    },
+    {
+      "term": "Yarı tepkime",
+      "definition": "Bir redoks tepkimesinin yalnız yükseltgenme ya da yalnız indirgenme kısmı; elektronlar madde gibi yazılır (MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O)."
+    },
+    {
+      "term": "Sınırlayıcı giren",
+      "definition": "Mol sayısının katsayısına oranı (n/ν) en küçük olan, bu yüzden ilk tükenen ve ürün miktarını belirleyen giren."
+    },
+    {
+      "term": "Tepkime ilerlemesi (ξ)",
+      "definition": "Tepkimenin kaç 'mol tepkime' yürüdüğü; her madde ν·ξ mol harcanır ya da oluşur, tam dönüşümde ξ = min(n/ν)."
+    }
   ],
-  glossary: [
-    { term: "Stokiyometri", definition: "Tepkimeye giren ve çıkan maddelerin miktarları arasındaki nicel ilişkilerin hesabı; adı Yunanca 'öğe' ve 'ölçü' sözcüklerinden gelir." },
-    { term: "Bileşim matrisi (A)", definition: "Satırları elementler (ve gerekirse yük), sütunları maddeler olan, girenler için artı, ürünler için eksi atom sayılarını tutan tablo." },
-    { term: "Rank", definition: "Bir matrisin doğrusal bağımsız satır (ya da sütun) sayısı; eliminasyonda pivot sayısına eşittir." },
-    { term: "Sıfır uzayı (çekirdek)", definition: "A·v = 0'ı sağlayan bütün v vektörlerinin kümesi; boyutu sütun sayısı eksi rank'tır ve denk katsayıların hepsi bu uzaydadır." },
-    { term: "Yükseltgenme basamağı", definition: "Farklı atomlar arasındaki bağ elektronları daha elektronegatif atoma verilmiş, aynı atomlar arasındakiler eşit bölünmüş sayılınca bir atoma düşen resmî yük; elektron alışverişini saymak için kullanılır." },
-    { term: "Yarı tepkime", definition: "Bir redoks tepkimesinin yalnız yükseltgenme ya da yalnız indirgenme kısmı; elektronlar madde gibi yazılır (MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O)." },
-    { term: "Sınırlayıcı giren", definition: "Mol sayısının katsayısına oranı (n/ν) en küçük olan, bu yüzden ilk tükenen ve ürün miktarını belirleyen giren." },
-    { term: "Tepkime ilerlemesi (ξ)", definition: "Tepkimenin kaç 'mol tepkime' yürüdüğü; her madde ν·ξ mol harcanır ya da oluşur, tam dönüşümde ξ = min(n/ν)." },
-  ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
       "Lisede denkleştirme bir bulmacadır; üniversitede bir <strong>doğrusal cebir</strong> problemi ve bir muhasebe ilkesidir. <strong>Genel Kimya</strong>'da stokiyometri, sınırlayıcı giren ve redoks denkleştirme ilk haftaların konusudur. <strong>Analitik Kimya</strong>'da aynı hesaplar ölçüme döner: permanganatla demir tayininde MnO₄⁻ + 5Fe²⁺ + 8H⁺ oranı, büretten harcanan her mililitreyi demir miligramına çevirir; KMnO₄ kendi indikatörüdür, ilk fazla damla çözeltiyi pembeye boyar. <strong>Lineer Cebir</strong> dersinde A·v = 0'ın çözüm kümesi bir alt uzaydır; boyutunu rank–sıfırlık teoremi verir, tabanını sayfanın kullandığı indirgenmiş basamak biçimi (RREF) yazar.",
-      "<strong>Kimya Mühendisliği</strong>'nin temel derslerinden kütle ve enerji denkliklerinde bir reaktöre giren ve çıkan akımlar element element ya da tepkime ilerlemesi ξ ile yazılır. Kaç bağımsız tepkime gerektiğini yine n − rank A söyler: C, O₂, CO ve CO₂ için iki. Yüksek fırınların Boudouard tepkimesi C + CO₂ → 2CO yeni bir tepkime değil, sayfadaki iki ışının farkıdır (r₁ − r₂). <strong>Fizikokimya</strong>'da ξ'nin nerede durduğunu sınırlayıcı giren değil, kimyasal denge belirler. Biyokimya ve sistem biyolojisinde binlerce tepkimeli metabolik ağlar bir <em>stokiyometrik matris</em> S ile yazılır ve kararlı durumda akılar S·v = 0'ı sağlar: aynı sıfır uzayı fikri, bu kez hücre ölçeğinde. Her tepkime atomları koruduğu için, maddelerin atom sayılarını tutan işaretsiz matris E ile E·S = 0'dır.",
+      "<strong>Kimya Mühendisliği</strong>'nin temel derslerinden kütle ve enerji denkliklerinde bir reaktöre giren ve çıkan akımlar element element ya da tepkime ilerlemesi ξ ile yazılır. Kaç bağımsız tepkime gerektiğini yine n − rank A söyler: C, O₂, CO ve CO₂ için iki. Yüksek fırınların Boudouard tepkimesi C + CO₂ → 2CO yeni bir tepkime değil, sayfadaki iki ışının farkıdır (r₁ − r₂). <strong>Fizikokimya</strong>'da ξ'nin nerede durduğunu sınırlayıcı giren değil, kimyasal denge belirler. Biyokimya ve sistem biyolojisinde binlerce tepkimeli metabolik ağlar bir <em>stokiyometrik matris</em> S ile yazılır ve kararlı durumda akılar S·v = 0'ı sağlar: aynı sıfır uzayı fikri, bu kez hücre ölçeğinde. Her tepkime atomları koruduğu için, maddelerin atom sayılarını tutan işaretsiz matris E ile E·S = 0'dır."
     ],
-    topics: ["Rank–sıfırlık teoremi", "Stokiyometrik matris ve tepkime ağları", "Bağımsız tepkime sayısı", "Tepkime ilerlemesi (ξ)", "Kütle denklikleri", "Kimyasal denge", "Redoks titrasyonları", "Metabolik akı analizi"],
+    "topics": [
+      "Rank–sıfırlık teoremi",
+      "Stokiyometrik matris ve tepkime ağları",
+      "Bağımsız tepkime sayısı",
+      "Tepkime ilerlemesi (ξ)",
+      "Kütle denklikleri",
+      "Kimyasal denge",
+      "Redoks titrasyonları",
+      "Metabolik akı analizi"
+    ]
   },
-  quiz: [
+  "quiz": [
     {
-      question: "C + O₂ → CO + CO₂ denkleminde 4 madde ama yalnız 2 element var; bileşim matrisinin rankı en fazla 2'dir. Bu ne demektir?",
-      options: ["Denklem imkânsızdır", "Denk biçim ölçek dışında tektir", "Çözüm uzayı en az 2 boyutludur; tek bir denk biçim yoktur", "Katsayılar kesirli olmak zorundadır"],
-      answer: 2,
-      explanation: "Rank–sıfırlık: boyut = n − r = 4 − 2 = 2. İki bağımsız tepkime (2C + O₂ → 2CO ve C + O₂ → CO₂) vardır ve eksi olmayan her birleşimleri denktir. Hangi oranın gerçekleştiğini oksijen miktarı ve sıcaklık seçer; atom sayımı söyleyemez.",
+      "question": "2 H₂O içindeki atomları hangi sayım doğru gösterir?",
+      "options": [
+        "2 H ve 2 O",
+        "4 H ve 1 O",
+        "4 H ve 2 O"
+      ],
+      "answer": 2,
+      "explanation": "Katsayı hem iki H’yi hem de bir O’yu ikiyle çarpar. Yalnız ilk atoma uygularsan bir oksijeni kaçırırsın."
     },
     {
-      question: "Kapalı bir kapta 16 g CH₄ (M = 16.043 g/mol) ile 48 g O₂ (M = 31.998 g/mol) yakılıyor: CH₄ + 2O₂ → CO₂ + 2H₂O. Tepkime durunca kapta ne vardır?",
-      options: ["Yalnız CO₂ ve H₂O", "CO₂, H₂O ve bir miktar artan CH₄", "CO₂, H₂O ve bir miktar artan O₂", "CO₂ ve H₂O, toplam kütle 64 g'dan az"],
-      answer: 1,
-      explanation: "n(CH₄) = 0.9973 mol, n(O₂) = 1.500 mol. Katsayılara bölünce 0.9973 ve 0.7500: kütlesi büyük olan O₂ önce biter, çünkü her CH₄ iki O₂ ister; ξ = 0.7500 mol. 33.01 g CO₂ ve 27.02 g H₂O oluşur, 0.2473 mol (3.967 g) CH₄ artar; 64.00 g girer, 64.00 g çıkar. Sayfanın Stokiyometri sekmesi açılışta tam bu durumu gösterir.",
+      "question": "2 N₂ + 6 H₂ → 4 NH₃ için hangi yorum doğru?",
+      "options": [
+        "H atomları eşitlenmemiş.",
+        "Denk ve bütün katsayılar ikiye bölünebilir.",
+        "Azotun alt indisini değiştirmek gerekir."
+      ],
+      "answer": 1,
+      "explanation": "İki tarafta da dört N ve on iki H var. Katsayıları ikiye bölünce iki N ve altı H kalır. Oran korunur."
     },
     {
-      question: "3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O tepkimesinde toplam kaç elektron aktarılır?",
-      options: ["2 e⁻", "3 e⁻", "6 e⁻", "8 e⁻"],
-      answer: 2,
-      explanation: "Her Cu 0'dan +2'ye çıkar: 3 × 2 = 6 e⁻ verilir. 8 azotun yalnız NO'ya giden 2'si +5'ten +2'ye iner: 2 × 3 = 6 e⁻ alınır; öteki 6 azot nitratta +5 kalır. Nitrik asit, KMnO₄ + HCl'deki HCl gibi iki iş görür: hem yükseltgen hem asit. Sayfada 'Cu + seyreltik HNO₃'ü seçip Çözümü göster'e basınca çözüm kartı 6 e⁻ yazar.",
+      "question": "Fe²⁺ → Fe³⁺ yarı tepkimesinde bir elektron nereye eklenmeli?",
+      "options": [
+        "Sağa",
+        "Sola",
+        "İki tarafa da"
+      ],
+      "answer": 0,
+      "explanation": "Sağ tarafta +3 ve −1 toplanınca +2 kalır. Bu, soldaki demir iyonunun yüküne eşittir."
+    }
+  ],
+  "next": [
+    {
+      "href": "asit-baz-titrasyonu.html",
+      "title": "Asit-Baz Titrasyonu Laboratuvarı",
+      "why": "Stokiyometri çözeltide: Çok protonlu asitler sekmesinde H₂C₂O₄'ü seç; iki protonun her biri bir mol NaOH istediği için ikinci eşdeğerlik noktası birincinin tam iki katı hacimde gelir."
     },
+    {
+      "href": "elektrokimya.html",
+      "title": "Elektrokimya Laboratuvarı: Hücre, Nernst, Faraday",
+      "why": "Yarı tepkimeleri iki ayrı kaba koy: Daniell pilinde çinkonun verdiği elektronlar telden bakıra akar ve voltmetre bu alışverişin itici gücünü ölçer."
+    },
+    {
+      "href": "matris-donusumleri.html",
+      "title": "Matris Dönüşümleri: Düzlemi Dört Sayıyla Yeniden Çizmek",
+      "why": "Determinant sıfıra inince bir 2×2 matris düzlemi bir çizgiye ezer: bir doğrultudaki bütün vektörler sıfıra gider. Sıfır uzayı ve rankın gözle görülen hâli."
+    },
+    {
+      "href": "fotosentez-solunum.html",
+      "title": "Fotosentez ve Solunum Laboratuvarı: Enerji, Işık, Proton",
+      "why": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O'yu burada denkleştirdin; hücrenin onu Krebs döngüsü ve ATP üretimiyle nasıl adım adım yürüttüğünü orada izle."
+    }
   ],
-  next: [
-    { href: "asit-baz-titrasyonu.html", title: "Asit-Baz Titrasyonu Laboratuvarı", why: "Stokiyometri çözeltide: Çok protonlu asitler sekmesinde H₂C₂O₄'ü seç; iki protonun her biri bir mol NaOH istediği için ikinci eşdeğerlik noktası birincinin tam iki katı hacimde gelir." },
-    { href: "elektrokimya.html", title: "Elektrokimya Laboratuvarı: Hücre, Nernst, Faraday", why: "Yarı tepkimeleri iki ayrı kaba koy: Daniell pilinde çinkonun verdiği elektronlar telden bakıra akar ve voltmetre bu alışverişin itici gücünü ölçer." },
-    { href: "matris-donusumleri.html", title: "Matris Dönüşümleri: Düzlemi Dört Sayıyla Yeniden Çizmek", why: "Determinant sıfıra inince bir 2×2 matris düzlemi bir çizgiye ezer: bir doğrultudaki bütün vektörler sıfıra gider. Sıfır uzayı ve rankın gözle görülen hâli." },
-    { href: "fotosentez-solunum.html", title: "Fotosentez ve Solunum Laboratuvarı: Enerji, Işık, Proton", why: "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O'yu burada denkleştirdin; hücrenin onu Krebs döngüsü ve ATP üretimiyle nasıl adım adım yürüttüğünü orada izle." },
+  "sources": [
+    {
+      "title": "OpenStax · Chemistry 2e, 4.1 Writing and Balancing Chemical Equations",
+      "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations",
+      "note": "Atom sayım tablolarıyla denkleştirme, alt indisin neden değiştirilemeyeceği, iyonik ve net iyonik denklemler; bölümün devamı stokiyometri ve verim (İngilizce, açık ders kitabı)."
+    },
+    {
+      "title": "Wikipedia · Chemical equation",
+      "url": "https://en.wikipedia.org/wiki/Chemical_equation",
+      "note": "Denkleştirme bölümü: deneme yöntemi, homojen doğrusal sistem, bileşim matrisinin çekirdeği (sıfır uzayı) ve yükün ek satır olarak eklenmesi (İngilizce)."
+    },
+    {
+      "title": "L. R. Thorne · An Innovative Approach to Balancing Chemical-Reaction Equations (arXiv)",
+      "url": "https://arxiv.org/abs/1110.4321",
+      "note": "Chem. Educator 15, 304–308 (2010) makalesinin arşiv sürümü: katsayıları bileşim matrisinin sıfır uzayından bulmanın hesap makinesiyle bile yapılabilen bir yolu (İngilizce)."
+    },
+    {
+      "title": "Wikipedia · Stoichiometry",
+      "url": "https://en.wikipedia.org/wiki/Stoichiometry",
+      "note": "Terimin kökeni (Richter, 1792), sınırlayıcı giren ve yüzde verim, tepkime ilerlemesi ve stokiyometrik matris (İngilizce)."
+    }
   ],
-  sources: [
-    { title: "OpenStax · Chemistry 2e, 4.1 Writing and Balancing Chemical Equations", url: "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations", note: "Atom sayım tablolarıyla denkleştirme, alt indisin neden değiştirilemeyeceği, iyonik ve net iyonik denklemler; bölümün devamı stokiyometri ve verim (İngilizce, açık ders kitabı)." },
-    { title: "Wikipedia · Chemical equation", url: "https://en.wikipedia.org/wiki/Chemical_equation", note: "Denkleştirme bölümü: deneme yöntemi, homojen doğrusal sistem, bileşim matrisinin çekirdeği (sıfır uzayı) ve yükün ek satır olarak eklenmesi (İngilizce)." },
-    { title: "L. R. Thorne · An Innovative Approach to Balancing Chemical-Reaction Equations (arXiv)", url: "https://arxiv.org/abs/1110.4321", note: "Chem. Educator 15, 304–308 (2010) makalesinin arşiv sürümü: katsayıları bileşim matrisinin sıfır uzayından bulmanın hesap makinesiyle bile yapılabilen bir yolu (İngilizce)." },
-    { title: "Wikipedia · Stoichiometry", url: "https://en.wikipedia.org/wiki/Stoichiometry", note: "Terimin kökeni (Richter, 1792), sınırlayıcı giren ve yüzde verim, tepkime ilerlemesi ve stokiyometrik matris (İngilizce)." },
-  ],
-  revision: "Aralık 2026",
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Üç molekülden iki molekül oluştu. Bir şey kayboldu mu?",
+    "intro": "İki hidrojen molekülüyle bir oksijen molekülünü çizdin. Son karede iki su molekülü var. Çizimin doğru olduğunu göstermek için her iki karede neyi sayarsın?",
+    "lens": "Ortadaki O₂’nin iki atomunu izle. Üst sırada bir su molekülü tamamlanınca alttaki O için hangi H çifti kalıyor? Üçüncü H₂’yi ekleyince ortadaki çifte bak.",
+    "practice": "Amonyak denklemindeki iki farkı kapat",
+    "takeaway": "Üç molekül ikiye indi. Dört hidrojen ve iki oksijen atomu yer değiştirdi ve hepsi yeni çizimde yerini buldu. Kapta üçüncü bir H₂ varsa o aynı kaldı. Bir denklemi denetlerken her elementi ayrı say, iyon varsa toplam yüke de bak."
+  },
+  "moments": {
+    "2 H₂": {
+      "at": 500,
+      "question": "Üstteki su tamamlandı. İkinci su için geride hangi atomlar var?",
+      "description": "Sol altta bir O ile iki H kaldı. Hepsi ikinci suya katılabilir. Üstteki suyla birlikte dört H ve iki O sayarsın."
+    },
+    "3 H₂": {
+      "at": 500,
+      "question": "Bir O kaldı. İki H₂ çiftinden kaçı daha suya katılabilir?",
+      "description": "Alttaki çift bir O ile suyu tamamlar. Çerçevedeki iki H aynı H₂ molekülünde kalır. O çift de başlangıçtaki altı H’nin bir parçasıdır."
+    }
+  }
 };

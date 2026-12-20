@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kimya Mühendisliği: Reaktör, Damıtma ve Isı Değiştirici</title>
-  <meta name="description" content="Üç birim işlem laboratuvarı: CSTR ile PFR'yi Levenspiel grafiğinde karşılaştır, McCabe–Thiele basamaklarıyla damıtma kolonunun kademelerini say, ısı değiştiricide karşı akımla paralel akımın sıcaklık profillerini izle.">
+  <meta name="description" content="Yüz litrelik tanktan yüz litre temiz su geçir. Kalan boyayı izle, sonra aynı hacmi seri bağlı reaktörlere bölerek istediğin dönüşüme ulaş.">
   <style>
     .ke-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .ke-tabs button { flex: 1 1 0; min-width: 0; padding: 13px 8px; font: inherit; font-size: 0.88rem; }
@@ -69,6 +69,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-muhendislik.js"></script>
@@ -77,7 +78,29 @@
 
 <div class="app-content ke-root">
   <h1>Kimya Mühendisliği: Reaktör, Damıtma ve Isı Değiştirici</h1>
-  <p class="hint">Bir tesisin üç temel sorusu: tepkime için ne kadar hacim, ayırma için kaç kademe, ısıtma için ne kadar yüzey gerekir? Her sekmede kaydırıcıları değiştir; sayısal çözümle kapalı formülün aynı sonuca varıp varmadığına bak.</p>
+  <section class="field-study" data-after-concepts id="seri-tanklar" aria-labelledby="seri-baslik">
+  <h3 id="seri-baslik">Yüz litreyi nasıl paylaştırırsın?</h3>
+  <p>Giren A maddesinin en az %80’i ürüne dönüşsün. Debiyi 10 L/dk’da tut. Aynı hacmi kaç eşit tanka bölersen hedefe ulaşırsın?</p>
+  <svg viewBox="0 0 352 213" role="img" aria-label="Seri bağlı her tankın çıkışında kalan A ile tek tank ve ideal borudaki dönüşüm karşılaştırması" aria-describedby="seri-sonuc">
+    <text x="176" y="22">Girişteki A’nın kalan yüzdesi</text>
+    <path d="M5 69H347m-7 -6 7 6 -7 6" stroke="#b0d7ed" fill="none" stroke-width="3"/>
+    <g id="seri-kaplar"></g>
+    <text x="176" y="138">Ürüne dönüşen pay</text>
+    <text x="58" y="166">Tek tank</text><text x="176" y="166">Seçimin</text><text x="294" y="166">İdeal boru</text>
+    <g fill="#ffdb84" font-size="18">
+      <text x="58" y="194" id="seri-tek"></text><text x="176" y="194" id="seri-secim"></text><text x="294" y="194" id="seri-boru"></text>
+    </g>
+  </svg>
+  <div class="field-row"><label for="seri-sayi">Tank sayısı <b id="seri-adet"></b></label>
+    <input type="range" min="1" max="4" step="1" value="1" id="seri-sayi">
+  </div>
+  <div class="field-row"><label for="seri-debi">Debi <b id="seri-akis"></b></label>
+    <input type="range" min="5" max="20" step="5" value="10" id="seri-debi">
+  </div>
+  <output id="seri-sonuc" for="seri-sayi seri-debi"></output>
+  <p>Her tank tam karışıyor. Mavi alan, ilk A miktarının hangi kesrinin kaldığını gösteriyor. Sıvı seviyesi sabit. Sıcaklık ve yoğunluk değişmiyor. A’nın tüketim hızı derişimiyle orantılı ve hız sabiti 0,2 dk⁻¹.</p>
+</section>
+<p>Şimdi alttaki reaktör deneyinde üç tankı 10 L/dk’da çalıştır. Boru ile tanklar arasındaki farkı eğrinin üstünde kalan basamaklarda bul.</p>
 
   <div class="ke-tabs" role="tablist" aria-label="Kimya mühendisliği deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-rx" role="tab" aria-controls="panel-rx" aria-selected="true" tabindex="0">01 · Reaktörler</button>
@@ -370,8 +393,9 @@
     </div>
   </section>
 
-  <details class="ke-sources">
+  <details data-reading-sources class="ke-sources">
     <summary>Model sınırları ve kaynaklar</summary>
+<p><a href="https://websites.umich.edu/~elements/7e/powerpoints/2022lectures/Lecture%20Summaries_ChE%20344%20W2022.pdf#page=7">Michigan Üniversitesi · Eşit hacimli reaktörlerin seri bağlanması, ders 7 (PDF)</a></p>
     <p>Üç sekme de ideal, kararlı hâl modelleridir. Reaktörlerde sıcaklık ve yoğunluk sabittir, tek ve tersinmez bir tepkime vardır; gerçek tanklardaki ölü bölgeler, borulardaki eksenel karışma ve tepkime ısısı yoktur. Damıtmada bağıl uçuculuk sabit alınır ve kademeler tam dengeye ulaşır; gerçek rafların verimi 1'den küçüktür, azeotrop yapan karışımlar bu eğriyle anlatılamaz. Isı değiştiricide U boru boyunca sabittir; kirlenme, basınç düşüşü ve faz değişimi hesaba girmez. <kbd>R</kbd> tuşu, bir form denetiminin içinde değilken açık sekmeyi sıfırlar.</p>
     <ul>
       <li><a href="https://en.wikipedia.org/wiki/Damk%C3%B6hler_numbers">Wikipedia · Damköhler numbers</a>: Da = k·C₀ⁿ⁻¹·τ tanımı ve CSTR için X = Da(1 − X)ⁿ.</li>
@@ -1263,6 +1287,39 @@
   new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
   render();
+})();
+</script>
+<script>
+(() => {
+  const el = id => document.getElementById("seri-" + id);
+  const number = n => n.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+  const percent = f => "%" + number(100 * f);
+  function update() {
+    const n = +el("sayi").value, q = +el("debi").value;
+    const time = 100 / q, kTime = 0.2 * time;
+    const retained = 1 / (1 + kTime / n), conversion = 1 - retained ** n;
+    const pipe = 1 - Math.exp(-kTime), step = 324 / n;
+    el("adet").textContent = n;
+    el("akis").textContent = q + " L/dk";
+    el("kaplar").innerHTML = Array.from({length: n}, (_, i) => {
+      const x = 14 + i * step + 7, width = step - 14, fraction = retained ** (i + 1);
+      return '<g transform="translate(' + x + ' 35)"><rect width="' + width +
+        '" height="66" rx="8" fill="#233950" stroke="#b0d7ed" stroke-width="2"/>' +
+        '<rect x="4" y="5" rx="3" width="' + (width - 8) * fraction +
+        '" height="56" fill="#216688"/><text x="' + width / 2 + '" y="39">' + percent(fraction) + '</text></g>';
+    }).join("");
+    el("tek").textContent = percent(kTime / (1 + kTime));
+    el("secim").textContent = percent(conversion);
+    el("boru").textContent = percent(pipe);
+    el("sonuc").textContent = "Her tank yaklaşık " + number(100 / n) + " L. Ortalama toplam kalış süresi " +
+      number(time) + " dk. Dönüşüm " + percent(conversion) + ". " +
+      (pipe < 0.8 ? "Bu debide ideal boru bile hedefe ulaşamıyor. Debiyi azaltınca kalış süresi nasıl değişiyor?"
+      : conversion < 0.8 ? "Hedefin altındasın. İlk tankta daha çok A kalsın diye hacmi bir tanka daha paylaştır."
+      : n === 1 ? "Tek tank yetti. Daha çok ürün elde etmekle dakikada daha fazla sıvı işlemek arasında nasıl seçim yaparsın?"
+      : "Hedefe ulaştın. İlk tankta A daha derişik, dolayısıyla orada tepkime daha hızlı. Bir tankı kaldırırsan hedefi koruyabilir misin?");
+  }
+  el("tanklar").addEventListener("input", update);
+  update();
 })();
 </script>
 </body>

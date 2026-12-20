@@ -88,6 +88,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .ms-svg .el-N{fill:var(--accent-2);stroke:var(--text)}.ms-svg .el-Cl{fill:var(--accent);stroke:var(--text)}.ms-svg .el-X{fill:var(--accent-warm);stroke:var(--text)}
 @media(max-width:760px){.ms-grid{grid-template-columns:1fr}.ms-panel{padding:15px}.ms-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:40%}.ms-eq{font-size:1.02rem}.ms-mistakes{grid-template-columns:1fr}.ms-table{font-size:.76rem}.ms-wide{display:none}.ms-table td,.ms-table th{padding:7px 5px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -95,8 +96,28 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="mol-ve-stokiyometri">
 <main class="app-content">
 <h1>Mol ve Stokiyometri</h1>
-<p class="hint">Bir bardak suda kaç molekül var? Atomlar tek tek sayılamaz, ama bir avuç vidayı saymadan sayabildiğimiz gibi tartarak sayılabilir. Mol, bu sayımın birimidir. Bölümler sırayla tartarak saymayı, formülden molar kütleyi, analiz verisinden formülü, tepkimede kimin önce biteceğini ve çözeltide ya da gazda mol hesabını kurar. En altta üç seviyeli alıştırmalar, adım adım çözümler ve en sık yapılan sekiz hata var. Bu sayfa hiçbir şey kaydetmez, hiçbir yere göndermez.</p>
-<div class="ms-tabs" role="tablist" aria-label="Mol ve stokiyometri bölümleri">
+<section class="field-study" id="su-verimi" data-after-concepts aria-labelledby="su-baslik">
+  <h3 id="su-baslik">Üç damlayı dört yap</h3>
+  <p>Bir damla 1 mol suyu gösteriyor. 6 g H₂ ile 64 g O₂ var. Dördüncü damla için hangi gazı artırmalısın? Önce birini seç, sonra yalnız onun sürgüsünü oynat.</p>
+  <svg viewBox="0 0 344 202" role="img" aria-label="Su miktarına her gazın koyduğu sınır ve oluşan su" aria-describedby="su-sonuc">
+    <defs>
+      <linearGradient id="su-isik" x2="0" y2="1">
+        <stop stop-color="#a8eee8"/><stop offset="1" stop-color="#47a8ed"/>
+      </linearGradient>
+    </defs>
+    <g id="su-iz"></g>
+  </svg>
+  <div class="field-row"><label for="su-h">Hidrojen <b id="su-h-deger"></b></label>
+    <input id="su-h" type="range" min="0" max="12" step="2" value="6">
+  </div>
+  <div class="field-row"><label for="su-o">Oksijen <b id="su-o-deger"></b></label>
+    <input id="su-o" type="range" min="0" max="96" step="16" value="64">
+  </div>
+  <output id="su-sonuc" for="su-h su-o"></output>
+  <p>2 H₂ + O₂ → 2 H₂O. Yuvarlanmış kütlelerle bir sütuna 2 g H₂ ve 16 g O₂ düşer. Bunlar 1 mol H₂ ile yarım mol O₂ eder. İki satırın da dolduğu sütunları say. Dört damlayı korurken artan gazın türünü değiştirebilir misin?</p>
+</section>
+<p class="lab-note">Tartarak saymayı kavanozla dene. Tepkime hesabında aynı yöntemi daha hassas molar kütlelerle suya uygula. Gram tablosuyla molekül çiziminin başlangıç miktarları birbirinden bağımsız.</p>
+<div class="ms-tabs" id="ders-atolye" role="tablist" aria-label="Mol ve stokiyometri bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-tartma" role="tab" aria-controls="panel-tartma" aria-selected="true" tabindex="0">01 · Tartarak saymak</button>
 <button type="button" class="app-btn-ghost" id="tab-molar" role="tab" aria-controls="panel-molar" aria-selected="false" tabindex="-1">02 · Molar kütle</button>
 <button type="button" class="app-btn-ghost" id="tab-formul" role="tab" aria-controls="panel-formul" aria-selected="false" tabindex="-1">03 · Analizden formül</button>
@@ -380,9 +401,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="ms-lead">Her kartta, gerçek bir hesapta sık görülen yanlış bir adım var. Sayılar sayfanın hesap çekirdeğinden gelir: yanlış adım ile doğrusu aynı veriyle yan yana durur.</p>
 <div class="ms-mistakes" id="mistakes"></div>
 
-<!-- Bundan sonra -->
-<h2 class="ms-block-title" id="bundan-sonra">Bundan sonra</h2>
-<p class="ms-lead">Bu sayfa “Temel Kimya” önşart dizisinin “Madde miktarı ve tepkime” basamağının ilk sayfasıdır. Öncesinde atom ve bağ gelir: <a href="atom-orbitalleri.html">Atom orbitalleri</a>, <a href="periyodik-tablo.html">Periyodik tablo</a>, <a href="molekul-sekli.html">Molekül şekli</a>. <a href="onsart.html">Önşart dizilerinin tamamı</a>.</p>
+<details data-reading-next>
+<summary id="bundan-sonra">Temel Kimya dizisinde önceki ve sonraki adımlar</summary>
+<p class="ms-lead">Bu ders Temel Kimya dizisinde madde miktarı ve tepkime konusunu açıyor. Önce atomları ve bağları gözden geçirmek için <a href="atom-orbitalleri.html">Atom orbitalleri</a>, <a href="periyodik-tablo.html">Periyodik tablo</a> ve <a href="molekul-sekli.html">Molekül şekli</a> derslerine ya da <a href="onsart.html">önşart dizilerinin tamamına</a> bakabilirsin.</p>
 <div class="ms-next">
 <div><b><a href="denklem-denklestirme.html">Denklem denkleştirme</a></b> Dizinin sonraki basamağı: buradaki katsayılar nereden gelir? Atom sayımından lineer cebire, yükü olan iyonik denklemlere kadar.</div>
 <div><b><a href="ideal-gaz.html">İdeal gaz</a></b> V<sub>m</sub> = RT/p’nin arkasındaki moleküller: basınç, duvara çarpan moleküllerin momentumundan doğar.</div>
@@ -390,9 +411,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div><b><a href="asit-baz-titrasyonu.html">Asit-baz titrasyonu</a></b> Molarite ve mol oranı bir bürette buluşur: bilinmeyen derişimi eşdeğerlik noktasından ölçmek.</div>
 <div><b><a href="termokimya-ve-hess-yasasi.html">Termokimya ve Hess yasası</a></b> Tepkime ısısı mol başına verilir; kaç gram yakarsan o kadar ısı, stokiyometriyle hesaplanır.</div>
 </div>
-<p class="ms-note">Üniversitede bu hesaplar her yerde yeniden karşına çıkar: analitik kimyada gravimetri ve titrimetri bu sayfanın yöntemleridir (yakma analizi bugün otomatik CHN analizörlerinde yapılır); <a href="kimya-muhendisligi.html">kimya mühendisliğinde</a> kütle dengeleri ve reaktör verimi; <a href="kimyasal-denge-ve-gibbs-enerjisi.html">kimyasal dengede</a> tepkime sonuna kadar gitmez ve “ilerleme derecesi” ξ burada n/ν diye gördüğün niceliğin ta kendisidir; <a href="elektrokimya.html">elektrokimyada</a> Faraday yasası elektronları mol olarak sayar.</p>
-
-<details class="ms-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p class="ms-note"><a href="kimya-muhendisligi.html">Kimya mühendisliğinde</a> reaktör verimini hesapla. <a href="kimyasal-denge-ve-gibbs-enerjisi.html">Kimyasal dengede</a> tepkimenin kuramsal sınıra ulaşmadan nasıl durabildiğini incele. <a href="elektrokimya.html">Elektrokimyada</a> Faraday yasasıyla elektronları mol olarak say.</p>
+</details>
+<details class="ms-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Atom ağırlıkları CIAAW’ın 2024 kısaltılmış standart atom ağırlıkları tablosundandır (H 1,0080, C 12,011, N 14,007, O 15,999, S 32,06, Cl 35,45, Cu 63,546 …); tabloda olmayan bir element yazılırsa hesap yapılmaz. Bağıl atom kütlesi doğal izotop karışımının ortalamasıdır; tek bir atomun kütlesi değildir. Tepkime hesabında tepkime sonuna kadar yürür, yan tepkime ve denge yoktur. Gaz hesapları idealdir. “Tartarak saymak” ve “yakma analizi” verileri yapaydır (öğretim değeri), tohumlu rastgele sayılarla üretilir. Sayı biçimi: ondalık virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı dar boşluk; çok büyük ya da küçük sayılar 6,022 × 10²³ biçiminde; yüzdeler %40 biçiminde. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
 <li><a href="https://www.bipm.org/en/si-base-units/mole">BIPM · SI temel birimi: mol</a>: “bir mol tam olarak 6,022 140 76 × 10²³ temel tanecik içerir” tanımı.</li>
@@ -832,10 +853,59 @@ $('wNew').onclick=()=>{wSeed++;renderWeigh();};$('isoNew').onclick=()=>{isoSeed+
 ['H2O','C6H12O6','Ca(OH)2','Al2(SO4)3','CuSO4·5H2O','(NH4)3PO4'].forEach((f,i)=>{$('mmP'+(i+1)).onclick=()=>{$('mmIn').value=f;renderMolar();};});
 $('pCheck').onclick=pCheck;$('pHint').onclick=pHint;$('pStep').onclick=pStep;$('pNew').onclick=()=>{const e=$('pNo');e.value=String(num('pNo')>=999?1:num('pNo')+1);pLoad();};$('pAns').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pCheck();}});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key==='r'||e.key==='R')values(active,defaults[active]);});
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastW)<.5)return;lastW=w;renders[active]();}).observe(document.querySelector('.app-content'));
+let lastWidth = 0, resizeFrame;
+new ResizeObserver(([entry]) => {
+  const { width } = entry.contentRect;
+  if (Math.abs(width - lastWidth) < 0.5) return;
+  lastWidth = width;
+  // Çizim yüksekliği değişebildiği için ölçüm sırasında yerleşime yazma.
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => renders[active]());
+}).observe(document.querySelector('.app-content'));
 $('aEl').innerHTML=Object.keys(K.AW).map(el=>'<option value="'+el+'">'+el+' · '+esc(K.NAMES[el])+'</option>').join('');
 $('rxSel').innerHTML=K.REACTIONS.map(r=>'<option value="'+r.id+'">'+esc(r.name+': '+K.eqStr(r))+'</option>').join('');
 Object.entries(defaults).forEach(([t,v])=>setVals(v));rxSetup();outputs();buildMistakes();pTypes();pLoad();tab('tartma');
+})();
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const hydrogen = byId("su-h"), oxygen = byId("su-o");
+  function draw() {
+    const h = Number(hydrogen.value), o = Number(oxygen.value);
+    const water = Math.min(h / 2, o / 16);
+    const left = h + o - 18 * water;
+    const gas = h > 2 * water ? "H₂" : "O₂";
+    for (const el of [hydrogen, oxygen]) {
+      const label = el.value + " g";
+      byId(el.id + "-deger").textContent = label;
+      el.setAttribute("aria-valuetext", label);
+    }
+    let marks = '<text x="172" y="24">Bir sütun bir mol suya yeter</text>';
+    for (const [row, name, count, color] of [[54, "H₂", h/2, "#87ecdb"], [96, "O₂", o/16, "#ffac91"]]) {
+      marks += `<text x="26" y="${row + 5}" fill="${color}">${name}</text>`;
+      for (let i = 0; i < 6; i++) {
+        const x = 70 + 46 * i;
+        marks += `<rect x="${x-20}" y="${row-16}" width="40" height="32" rx="7"
+          fill="${i < count ? color : 'none'}" stroke="${i < count ? color : '#52718a'}"/>`;
+        if (i < count) marks += `<text x="${x}" y="${row+5}" fill="#102032" font-size="14">${name === "H₂" ? 2 : 16} g</text>`;
+      }
+    }
+    for (let i = 0; i < 6; i++) {
+      const x = 70 + 46 * i;
+      marks += `<g transform="translate(${x} 119)">
+        <path d="M0 0 Q-15 18 -15 26 A15 15 0 0 0 15 26 Q15 18 0 0Z"
+          fill="${i < water ? 'url(#su-isik)' : 'none'}" stroke="${i < water ? '#b0fcfd' : '#52718a'}"/>
+        ${i < water ? '<path d="M-10 27q0 6 6 8" fill="none" stroke="white" stroke-width="2.5"/>' : ''}
+      </g>`;
+    }
+    byId("su-iz").innerHTML = marks + `<text x="172" y="187">${water} mol su · ${water * 18} g</text>`;
+    const note = left ? `${left} g ${gas} arttı. Daha çok su için ${gas === "H₂" ? "O₂" : "H₂"} gerekir.` :
+      water ? "İki gaz da tam yetti. Ürünü artırmak için ikisini de artır." : "İki gaz da eksik.";
+    byId("su-sonuc").textContent = `H₂ en çok ${h/2} mol, O₂ en çok ${o/16} mol suya yeter. ${water} mol su elde edebilirsin. ${note}`;
+  }
+  for (const el of [hydrogen, oxygen]) el.addEventListener("input", draw);
+  draw();
 })();
 </script>
 </body>

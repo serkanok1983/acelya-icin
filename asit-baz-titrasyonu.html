@@ -76,6 +76,7 @@ body.app-page canvas.tt-deriv{aspect-ratio:2.2}
 }
 @media(max-width:520px){.tt-viz{grid-template-columns:1fr}body.app-page canvas.tt-stage{aspect-ratio:1.05}body.app-page canvas.tt-curve{aspect-ratio:1.1}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -83,7 +84,42 @@ body.app-page canvas.tt-deriv{aspect-ratio:2.2}
 <body class="app-page" data-page="asit-baz-titrasyonu">
 <main class="app-content">
 <h1>Asit-Baz Titrasyonu Laboratuvarı</h1>
-<p class="hint">Büretten NaOH ekle, eğriyi kendin kaydet ve eşdeğerlik noktasını eğrinin türevinden ölç. Her noktadaki pH yük denkliğinin tam çözümüdür; ders kitabı formülleri yalnız karşılaştırma için yanında durur. Kısayollar: <kbd>Boşluk</kbd> büreti açar ya da kapar, <kbd>R</kbd> sekmeyi sıfırlar.</p>
+<section class="field-study" id="dort-damla" data-after-concepts aria-labelledby="damla-baslik">
+  <h3 id="damla-baslik">Dört damlada neler değişir?</h3>
+  <p>25,00 mL HCl üzerine 24,90 mL NaOH ekledin. Bir damla 0,05 mL. İki çözeltiyi de yüz kat seyreltirsen kaçıncı damlada eşdeğerliğe ulaşırsın? İki deneyde de başlangıçtaki asit hacmi aynı.</p>
+  <svg viewBox="0 0 336 190" role="img" aria-label="Eklenen dört damlanın her birinden sonra pH ölçümleri" aria-describedby="damla-sonuc">
+    <path d="M34 20H211V84H34Z" fill="#183956"/>
+    <path d="M34 84H211V148H34Z" fill="#442f39"/>
+    <g fill="none" stroke="#8299ae" stroke-dasharray="3 4">
+      <path d="M34 20H211M34 148H211M34 84H211"/>
+      <path d="M122 20V148" stroke="#ffda83"/>
+    </g>
+    <g><text x="18" y="25">11</text><text x="18" y="89">7</text><text x="18" y="153">3</text></g>
+    <path id="damla-egri" fill="none" stroke="#7de8d1" stroke-width="3" stroke-linejoin="round"/>
+    <g id="damla-okumalar" fill="#7de8d1"></g>
+    <circle id="damla-imlec" r="7" stroke="#102032" stroke-width="2" fill="#ffda83"/>
+    <text x="34" y="175">0</text><text x="78" y="175">1</text><text x="122" y="175">2</text>
+    <text x="166" y="175">3</text><text x="210" y="175">4</text>
+    <g transform="translate(274 0)">
+      <rect x="-46" y="12" width="92" height="61" rx="10" fill="#233e4e" stroke="#648292"/>
+      <text y="32">pH</text><text y="59" id="damla-ph" font-size="22" fill="#ffda83"></text>
+      <path d="M-31 102V151Q-31 158 -24 158H24Q31 158 31 151V102" fill="#20394e" stroke="#9bb6cc" stroke-width="2"/>
+      <path d="M-30 117Q-10 113 0 117T30 117V151Q30 157 24 157H-24Q-30 157 -30 151Z" fill="#487f9c"/>
+      <path d="M0 73V138" stroke="#bdd3e5" stroke-width="8"/>
+      <circle cy="139" r="6" fill="#ffda83"/>
+      <text id="damla-hacim" y="180"></text>
+    </g>
+  </svg>
+  <div class="field-row"><label for="damla-sayi">Eklenen damla <b id="damla-adet"></b></label>
+    <input id="damla-sayi" type="range" min="0" max="4" step="1" value="0">
+  </div>
+  <div class="field-row"><label for="damla-derisim">HCl ve NaOH derişimi</label>
+    <select id="damla-derisim"><option value="0.1">0,100 M</option><option value="0.001">0,001 M</option></select>
+  </div>
+  <output id="damla-sonuc" for="damla-derisim damla-sayi"></output>
+  <p>Önce dört damlanın izini çıkar. Sonra sayıyı değiştirmeden derişimi değiştir. Eğrinin hangi noktası yerinde kaldı?</p>
+</section>
+<p class="hint">Şimdi HCl yerine aynı miktarda asetik asit koy. İki eğrinin hangi noktada ayrılacağını tahmin et. Laboratuvarda <kbd>Boşluk</kbd> büreti açıp kapatır, <kbd>R</kbd> etkin deneyi sıfırlar.</p>
 
 <section id="esdegerlik-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="esdegerlik-baslik">
   <h2 id="esdegerlik-baslik">İki asit aynı noktada mı biter?</h2>
@@ -339,7 +375,7 @@ body.app-page canvas.tt-deriv{aspect-ratio:2.2}
 </div>
 </section>
 
-<details class="tt-sources"><summary>Sabitler, kaynaklar ve sayı biçimi</summary>
+<details class="tt-sources" data-reading-sources><summary>Sabitler, kaynaklar ve sayı biçimi</summary>
 <p class="tt-note">K<sub>a</sub> değerleri (25 °C): OpenStax Chemistry 2e, Ek H, Tablo H1 (<a href="https://openstax.org/books/chemistry-2e/pages/h-ionization-constants-of-weak-acids">openstax.org</a>): asetik 1.8 × 10⁻⁵, formik 1.8 × 10⁻⁴, HF 6.4 × 10⁻⁴, HNO₂ 4.6 × 10⁻⁴, HClO 2.9 × 10⁻⁸, HCN 4.9 × 10⁻¹⁰, H₃BO₃ 5.4 × 10⁻¹⁰; H₂C₂O₄ 6.0 × 10⁻², 6.1 × 10⁻⁵; H₂CO₃ 4.3 × 10⁻⁷, 4.7 × 10⁻¹¹; H₃PO₄ 7.5 × 10⁻³, 6.2 × 10⁻⁸, 4.2 × 10⁻¹³. K<sub>w</sub> = 1.0 × 10⁻¹⁴ (25 °C).</p>
 <p class="tt-note">İndikatör renk aralıkları: OpenStax Chemistry 2e, Şekil 14.19 (<a href="https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations">Bölüm 14.7</a>): bromkrezol yeşili 3.8–5.4, metil kırmızısı 4.2–6.3, bromtimol mavisi 6.0–7.6, fenol kırmızısı 6.8–8.2, fenolftalein 8–10, alizarin sarısı R 10–12. Aynı şekil metil oranj için de 4.2–6.3 verir; bu metil kırmızısının aralığıdır ve aynı bölümün metniyle uyuşmaz. Metil oranj için sitenin <a href="ph-indikator.html">pH ve İndikatörler</a> sayfasındaki 3.1–4.4 aralığı kullanıldı (Lange's Handbook). Erlenin rengi temsilîdir: aralık boyunca iki biçimin rengi doğrusal karıştırılır; rengin soğurma tayfından hesabı o sayfadadır.</p>
 <p class="tt-note">Doğrulama: 0.100 M HCl ve 0.100 M asetik asidin 0.100 M NaOH ile titrasyonunda sayfanın tam çözümü, OpenStax Bölüm 14.7, Tablo 14.2'deki pH değerlerini iki ondalıkta verir (22.0 mL'deki 2.19 / 2.20 yuvarlama sınırıdır; asetik asidin 0 mL'deki 2.88 / 2.87 farkı tablonun yaklaşık formül kullanmasındandır).</p>
@@ -1008,6 +1044,35 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const drops = get("damla-sayi"), concentration = get("damla-derisim");
+  const fixed = value => value.toFixed(2).replace(".", ",");
+  function readDrops() {
+    const n = Number(drops.value), c = Number(concentration.value);
+    const sys = { acid: "hcl", Ca: c, Cb: c, Va: 25 };
+    const volume = i => 24.90 + i * .05;
+    const values = Array.from({ length: n + 1 }, (_, i) => window.TitrasyonLab.phAt(sys, volume(i)));
+    const x = i => 34 + 44 * i, y = i => 84 - 16 * (values[i] - 7);
+    get("damla-egri").setAttribute("d", values.map((_, i) => (i ? "L" : "M") + x(i) + " " + y(i)).join(" "));
+    get("damla-okumalar").innerHTML = values.map((_, i) => '<circle r="4" cx="' + x(i) + '" cy="' + y(i) + '"/>').join("");
+    get("damla-imlec").setAttribute("cx", x(n));
+    get("damla-imlec").setAttribute("cy", y(n));
+    get("damla-adet").textContent = n;
+    get("damla-hacim").textContent = fixed(volume(n)) + " mL";
+    get("damla-ph").textContent = fixed(values[n]);
+    drops.setAttribute("aria-valuetext", n + " damla");
+    const note = n < 2 ? "HCl hâlâ fazla." : n === 2 ? "Eşdeğerlikte iki madde de 1’e 1 oranında tepkimeye girdi." :
+      "NaOH fazla. Başlangıçtan bu yana pH " + fixed(values[n] - values[0]) + " birim arttı.";
+    get("damla-sonuc").textContent = fixed(volume(n)) + " mL baz eklendi. pH " + fixed(values[n]) + ". " + note;
+  }
+  drops.addEventListener("input", readDrops);
+  concentration.addEventListener("change", readDrops);
+  readDrops();
 })();
 </script>
 </body>
