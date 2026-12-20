@@ -222,7 +222,7 @@ console.log(`G programlamaya-giris: ${checks.toLocaleString('tr-TR')} bağımsı
 if(process.argv.includes('--browser')){
   const {chromium}=await import('playwright');const {createServer}=await import('node:http');const {join,extname}=await import('node:path');const {fileURLToPath}=await import('node:url');const root=fileURLToPath(new URL('../',import.meta.url));
   const server=createServer((req,res)=>{const file=join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!fs.existsSync(file)||fs.statSync(file).isDirectory()){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'})[extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const before=checks;
-  try{browser=await chromium.launch();
+  try{browser=await chromium.launch({args:['--mute-audio']});
     for(const[theme,width]of[['light',390],['dark',1280]]){
       const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:width===390?2:1});await page.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);page.setDefaultTimeout(6000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/digest\/programlamaya-giris\.js|404/.test(m.text()))errors.push(m.text());});
       const net=[];page.on('request',r=>{const u=new URL(r.url());if(u.hostname!=='127.0.0.1'&&!/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))net.push(r.url());});
@@ -285,9 +285,9 @@ if(process.argv.includes('--browser')){
       await page.locator('#mistakeNav button[data-m="2"]').click();await click('M-run');await hasT('M-status','Durduruldu');await click('mFix');await is('M-out','15');
       await page.locator('#mistakeNav button[data-m="1"]').click();await click('M-run');await hasT('M-status','Yazım hatası · 2. satır');
       await page.locator('#mistakeNav button[data-m="7"]').click();await click('M-run');await is('M-out','16');await hasT('M-status','değer yok');await fits();
-      // 04 · Bundan sonra
+      // 04 · Python ve JavaScript
       await page.keyboard.press('Tab');await page.locator('#tab-hata').focus();await page.keyboard.press('End');eq(await page.locator('#panel-sonra').isVisible(),true);
-      for(const href of['algoritmalar.html','veri-yapilari.html','mantik-kapilari.html','siralama-algoritmalari.html','programlama-paradigmalari.html','makine-dili-assembly-c.html'])eq(await page.locator(`#panel-sonra a[href="${href}"]`).count(),1,href);
+      for(const href of['algoritmalar.html','veri-yapilari.html','mantik-kapilari.html','siralama-algoritmalari.html','programlama-paradigmalari.html','makine-dili-assembly-c.html','derleyici-ve-yorumlayicilar.html'])eq(await page.locator(`#defter-sonraki a[href="${href}"]`).count(),1,href);
       await fits();await page.locator('#tab-sonra').focus();await page.keyboard.press('Home');eq(await page.locator('#panel-ders').isVisible(),true);
       eq(net.length,0,'sitenin yazı tipleri dışında ağ isteği yok: '+net.join());
       assert.deepEqual(errors,[]);checks++;await page.close();}

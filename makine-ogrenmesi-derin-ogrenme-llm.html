@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Makine Öğrenmesi: Gradyan İnişi, Sinir Ağları ve Dil Modelleri</title><meta name="description" content="Kayıp yüzeyinde gradyan inişini yürüt, küçük bir sinir ağını tarayıcıda eğit, softmax, dikkat ve harf düzeyinde bir dil modelini kur; her ölçümü kuramın verdiği sayıyla karşılaştır."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Makine Öğrenmesi: Gradyan İnişi, Sinir Ağları ve Dil Modelleri</title><meta name="description" content="Bir model hedefi aşınca hatası azalabilir mi? Öğrenme adımlarını karşılaştır, bir sinir ağını eğit ve dil modelinin bir sonraki sözcüğe verdiği olasılığı incele."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .ml-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.ml-tabs button{flex:1;padding:14px 8px;font:inherit;font-size:.86rem}.ml-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .ml-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start;margin-bottom:26px}.ml-grid>div,.ml-grid>aside{min-width:0}
 .ml-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ml-pair>div{min-width:0}
@@ -22,10 +22,31 @@ body.app-page canvas.ml-canvas{display:block;width:100%;height:auto;aspect-ratio
 button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ml-grid,.ml-pair{grid-template-columns:1fr}.ml-panel{padding:16px}.ml-tabs button{font-size:.76rem;padding:12px 6px}.ml-stat strong{font-size:.98rem}body.app-page canvas.ml-canvas{aspect-ratio:1.25}body.app-page canvas.ml-sq{aspect-ratio:1}body.app-page canvas.ml-wide{aspect-ratio:1.5}.ml-table{font-size:.76rem}}
 @media(pointer:coarse){body.app-page .ml-table.ml-in{min-width:300px}body.app-page .ml-table.ml-in td{padding:5px 3px}body.app-page .ml-table.ml-in th{padding:8px 3px}body.app-page .ml-table.ml-in th:first-child{padding-left:6px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
-</head><body class="app-page" data-page="makine-ogrenmesi-derin-ogrenme-llm"><main class="app-content"><h1>Makine Öğrenmesi: Gradyan İnişi, Sinir Ağları ve Dil Modelleri</h1><p class="hint">Bir makine nasıl “öğrenir”? Hatayı tek bir sayıya indir, o sayının eğimini hesapla, yokuş aşağı küçük bir adım at. Bu sayfada o adımı elinle atıyor, bir ağı gözünün önünde eğitiyor ve her ölçümü kuramın söylediğiyle karşılaştırıyorsun.</p>
+</head><body class="app-page" data-page="makine-ogrenmesi-derin-ogrenme-llm"><main class="app-content"><h1>Makine Öğrenmesi: Gradyan İnişi, Sinir Ağları ve Dil Modelleri</h1>
+<section class="field-study" id="hedefin-otesi" data-after-concepts aria-labelledby="hedef-baslik">
+  <h3 id="hedef-baslik">Çizginin hangi yanındasın?</h3>
+  <p>Bu kez hedef 4. İlk tahmin yine 0. Bir adım atıp 0,25 ile 0,75 oranlarını karşılaştır. İki tahminin hedefe uzaklıklarını çizgilerin boyundan okuyabilirsin.</p>
+  <label for="hedef-oran">Öğrenme oranı</label>
+  <select id="hedef-oran">
+    <option value="0.25">0,25</option><option value="0.5">0,5</option>
+    <option value="0.75">0,75</option><option value="1">1</option><option value="1.25">1,25</option>
+  </select>
+  <svg viewBox="0 0 360 250" role="img" aria-label="Her adımda tahminin hedefe uzaklığı" aria-describedby="hedef-sonuc">
+    <path d="M180 36V235" stroke="#67e1c7" stroke-dasharray="4 3" stroke-width="2"/>
+    <text x="180" y="25" fill="#67e1c7">Hedef 4</text>
+    <g id="hedef-iz"></g>
+  </svg>
+  <div class="field-row">
+    <label for="hedef-adim">Adım sayısı <b id="hedef-sayi"></b></label>
+    <input id="hedef-adim" type="range" min="0" max="3" step="1" value="0">
+  </div>
+  <output id="hedef-sonuc" for="hedef-oran hedef-adim" aria-live="polite"></output>
+  <p>Üç adıma çık. Önce 1, sonra 1,25 oranını seç. Tahminler her iki durumda da çizginin öbür yanına geçiyor. Hangisinde tahmin hedeften gittikçe uzaklaşıyor?</p>
+</section>
 <div class="ml-tabs" role="tablist" aria-label="Makine öğrenmesi deneyleri"><button type="button" class="app-btn-ghost" id="tab-gd" role="tab" aria-controls="panel-gd" aria-selected="true" tabindex="0">01 · Gradyan inişi</button><button type="button" class="app-btn-ghost" id="tab-nn" role="tab" aria-controls="panel-nn" aria-selected="false" tabindex="-1">02 · Sinir ağı</button><button type="button" class="app-btn-ghost" id="tab-lm" role="tab" aria-controls="panel-lm" aria-selected="false" tabindex="-1">03 · Softmax, dikkat, dil modeli</button></div>
 
 <section id="panel-gd" role="tabpanel" aria-labelledby="tab-gd">
@@ -162,7 +183,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <p class="ml-note">“Sıradaki simgeyi tahmin et” işinin dürüst minyatürü budur. Günümüzün büyük dil modelleri aynı kaybı (çapraz entropi) en aza indirir, ama aralarında uçurum vardır: onlar tek harfe değil binlerce simgelik bağlama bakar, sayım tablosu yerine dikkat katmanlarından oluşan derin bir ağ kullanır ve çok daha büyük metinlerle gradyan inişiyle eğitilir. Bu tablo yalnızca 31 × 31 = 961 sayıdır.</p></aside></div>
 </section>
 
-<details class="ml-sources"><summary>Model sınırları, kısa tarihçe ve kaynaklar</summary>
+<details class="ml-sources" data-reading-sources><summary>Model sınırları, kısa tarihçe ve kaynaklar</summary>
 <p><strong>Sınırlar.</strong> Bu sayfadaki her şey tarayıcında, birkaç yüz parametreyle çalışır. Veri kümeleri tohumlu üreteçle üretilen öğretim verileridir; logitler ve dikkat vektörleri elle seçilmiştir. Sinir ağı sekmesindeki sonuçlar tohuma bağlıdır: aynı ağ başka bir tohumla daha hızlı ya da daha yavaş öğrenebilir, hatta kötü bir çukurda kalabilir. Doğruluk ve kayıp yalnızca burada üretilen 200 test noktasında ölçülür; gerçek bir uygulamadaki başarıyı göstermez. Sayı biçimi: ondalık virgül, binlik nokta, eksi işareti “−”; çok küçük ve çok büyük sayılar a × 10ⁿ biçiminde yazılır.</p>
 <p><strong>Kısa tarihçe.</strong> 1958: Frank Rosenblatt ağırlıklarını veriden ayarlayan perceptron’u tanıttı. 1969: Minsky ile Papert, tek katmanlı algılayıcının XOR’u öğrenemeyeceğini gösterdi. 1986: Rumelhart, Hinton ve Williams geri yayılımı <em>Nature</em>’daki makaleleriyle yaygınlaştırdı. 2012: Krizhevsky, Sutskever ve Hinton’ın evrişimli ağı ImageNet yarışmasında ilk beş tahminde %15,3 hata yaptı; ikinci olan ekip %26,2’deydi. 2017: “Attention Is All You Need” makalesi Transformer mimarisini önerdi. Tarihler ve sayılar bu sayfanın Keşif Defteri’nde kaynaklarıyla verilir.</p>
 <ul><li><a href="https://arxiv.org/abs/1706.03762">Vaswani ve diğerleri (2017) · Attention Is All You Need</a> — ölçekli iç çarpım dikkati: softmax(QKᵀ/√d_k)·V.</li><li><a href="https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/">MIT OpenCourseWare · 6.036 Introduction to Machine Learning</a> — gradyan inişi, lojistik regresyon, sinir ağları ve geri yayılım ders notları.</li></ul></details>
@@ -371,9 +392,37 @@ function bgRender(){const AL=K.LM_ALPHABET,A=AL.length;if(!bg.cn){bg.text=K.lmNo
  put('bgStatus',(ceHe===null?'Ayrılmış cümlede en az iki geçerli karakter olmalı; çapraz entropi tanımsız. ':'Ayrılmış cümle (“'+held+'”, '+held.length+' karakter): karakter başına '+fmt(ceHe,3)+' bit; eğitim metninde '+fmt(ceTr,3)+' bit. '+(bg.text.includes(held)?(ceHe>ceTr?'Bu cümle eğitim metninde geçiyor; yine de metnin ortalamasından '+fmt(ceHe-ceTr,3)+' bit daha şaşırtıcı, çünkü içindeki harf ikilileri metnin genelinden daha seyrek. ':'Bu cümle eğitim metninde geçiyor: model onu sayarken gördü ve burada ortalamadan '+fmt(ceTr-ceHe,3)+' bit daha az şaşırıyor. '):(ceHe>ceTr?'Bu cümle eğitim metninde geçmiyor ve model burada daha çok şaşırıyor: fark '+fmt(ceHe-ceTr,3)+' bit. ':'Bu cümle eğitim metninde geçmiyor, ama model burada ortalamadan '+fmt(ceTr-ceHe,3)+' bit daha az şaşırıyor: içindeki harf ikilileri sık gördüğü türden. ')))+'α = '+fmt(alpha,3)+' her ikiliye küçük bir pay ekler; α = 0 olsaydı hiç görülmemiş bir ikili sonsuz kayıp verirdi.');
  const s=surface('bgHeat');if(!s)return;const L=16,T0=16,c=Math.min((s.w-L-4)/A,(s.h-T0-4)/A),b0=rgb(s.p.bg),ac=rgb(s.p.accent),fs=Math.max(7,Math.min(11,c*.9));for(let i=0;i<A;i++){text(s,chName(AL[i]),L+c*(i+.5),T0-4,s.p.ink,'center',fs);text(s,chName(AL[i]),L-3,T0+c*(i+.5)+fs*.35,i===row?s.p.warm:s.p.ink,'right',fs);for(let j=0;j<A;j++){s.g.fillStyle=mix(b0,ac,Math.sqrt(P[i*A+j]));s.g.fillRect(L+c*j,T0+c*i,c-.5,c-.5);}}s.g.strokeStyle=s.p.warm;s.g.lineWidth=1.5;s.g.strokeRect(L,T0+c*row,c*A,c);}
 
+function showUpdates(){
+  const rate = num('hedef-oran'), steps = num('hedef-adim');
+  const guesses = [0], rows = [];
+  for (let i = 0; i <= 3; i++){
+    const y = 74 + 51*i;
+    rows.push(`<path d="M64 ${y}H344" stroke="#627b95"/>
+      <text x="30" y="${y+5}" fill="#bdcde0">${i ? i+'.' : 'İlk'}</text>`);
+    if (i > steps) continue;
+    const w = guesses[i], x = 180 + 11*(w-4);
+    const color = w === 4 ? '#67e1c7' : '#ffd081';
+    rows.push(`<g data-guess="${w}">
+      <path d="M180 ${y}H${x}" stroke="${color}" stroke-width="5"/>
+      <circle cx="${x}" cy="${y}" r="6" fill="${color}" stroke="#102032" stroke-width="2"/>
+      <text x="${x}" y="${y-12}" fill="${color}" font-size="17" stroke="#102032" stroke-width="4" paint-order="stroke">${fmt(w)}</text></g>`);
+    if (i < steps) guesses.push(w - rate * 2 * (w - 4));
+  }
+  const distance = Math.abs(guesses[steps]-4), loss = distance**2;
+  const previous = steps ? (guesses[steps-1]-4)**2 : loss;
+  const change = loss === 0 ? 'Hedefe ulaştın.' : !steps ? 'Bir adım ilerle.' :
+    loss < previous ? 'Kayıp azaldı.' : loss > previous ? 'Kayıp arttı.' : 'Kayıp aynı kaldı.';
+  $('hedef-iz').innerHTML = rows.join('');
+  put('hedef-sayi',String(steps));
+  put('hedef-sonuc',`Tahminler ${guesses.map(v=>fmt(v)).join(' → ')}. Hedefe uzaklık ${fmt(distance)}. Kayıp ${fmt(distance)}² = ${fmt(loss,6)}. ${change}`);
+}
+$('hedef-oran').addEventListener('change', showUpdates);
+$('hedef-adim').addEventListener('input', showUpdates);
+showUpdates();
+
 /* ================= Ortak ================= */
 const OUTF={gdW:v=>fmt(v,2),gdB:v=>fmt(v,2),gdEta:v=>fmt(v,2),ncX0:v=>fmt(v,2),ncEta:v=>fmt(v,3),nnEta:v=>fmt(ETAS[v],3),nnL2:v=>fmt(L2S[v],4),nnNoise:v=>fmt(v,2),nnPx:v=>fmt(v,2),nnPy:v=>fmt(v,2),lmT:v=>fmt(v,2),lmK:v=>v>=6?'6 (kapalı)':String(v),lmP:v=>v>=1?'1 (kapalı)':fmt(v,2),atDk:v=>String(2**v),bgAlpha:v=>fmt(ALPHAS[v],3),bgT:v=>fmt(v,1),nnParam:null};
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{const f=OUTF[e.id];if(f===null)return;put(e.id+'Out',f?f(+e.value):fmt(+e.value,0)+(e.dataset.unit||''));});}
+function outputs(){document.querySelectorAll('[role=tabpanel] input[type=range]').forEach(e=>{const f=OUTF[e.id];if(f===null)return;put(e.id+'Out',f?f(+e.value):fmt(+e.value,0)+(e.dataset.unit||''));});}
 function render(){outputs();if(active==='gd'){gdAll();ncRender();}else if(active==='nn')nnFrame(true);else{lmRender();atRender();bgRender();}}
 const DEF={gd:{gdW:-.5,gdB:2.5,gdEta:.1,gdBeta:'0',gdBatch:'24',gdSeed:1,gdSpeed:20,ncX0:.5,ncEta:.02},nn:{nnData:'xor',nnN:80,nnNoise:.1,nnSeed:1,nnLayers:'1',nnWidth:4,nnAct:'tanh',nnOpt:'adam',nnEta:3,nnL2:0,nnSpeed:100,nnParam:1,nnPx:.5,nnPy:.5},lm:{lmT:1,lmK:6,lmP:1,lmN:'1000',lmSeed:1,lmTarget:'0',atDk:6,atSeed:1,bgAlpha:2,bgT:1,bgSeed:1,bgRow:'1'}};
 function setVals(v){Object.entries(v).forEach(([id,x])=>{$(id).value=x;});}
@@ -389,7 +438,7 @@ const tabs=['gd','nn','lm'];
 function tab(name){active=name;gd.running=false;nn.running=false;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});render();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 function onCtl(e){const id=e.id;outputs();if(id==='gdSpeed'||id==='nnSpeed')return;if(id.startsWith('gd')){gdCompute();gdAll();}else if(id.startsWith('nc'))ncRender();else if(id==='nnParamVal')nnApplyParam();else if(id==='nnParam'){nnParamBox();nnFrame(true);}else if(id==='nnPx'||id==='nnPy'||id==='nnShowTest')nnFrame(true);else if(id.startsWith('nn')){nnBuild();nnFrame(true);}else if(id.startsWith('lm')){if(e.classList.contains('ml-box'))boxParse(e);lmRender();}else if(id.startsWith('at')){if(e.classList.contains('ml-box'))boxParse(e);atRender();}else if(id.startsWith('bg'))bgRender();}
-for(const e of document.querySelectorAll('.app-content input,.app-content select'))e.addEventListener(e.type==='range'?'input':e.id==='bgHeldIn'?'input':'change',()=>onCtl(e));
+for(const e of document.querySelectorAll('[role=tabpanel] input,[role=tabpanel] select'))e.addEventListener(e.type==='range'?'input':e.id==='bgHeldIn'?'input':'change',()=>onCtl(e));
 $('nnParamVal').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nnApplyParam();}});
 $('gdRun').onclick=gdToggle;$('gdStep').onclick=()=>{gd.running=false;gd.k=Math.min(gd.run.count,gd.k+1);gdFrame();};$('gdEnd').onclick=()=>{gd.running=false;gd.k=gd.run.count;gdFrame();};$('gdRestart').onclick=()=>{gd.running=false;gd.k=0;gdFrame();};
 const GP={gdSeed:1,gdW:-.5,gdB:2.5,gdBeta:'0',gdBatch:'24'};$('gdPreOsc').onclick=()=>apply('gd',{...GP,gdEta:.25});$('gdPreDiv').onclick=()=>apply('gd',{...GP,gdEta:.3});$('gdPreSgd').onclick=()=>apply('gd',{...GP,gdBatch:'1',gdEta:.05});
@@ -406,5 +455,15 @@ function frame(now){const el=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
  if(active==='nn'&&nn.running){nn.acc+=el*num('nnSpeed');const n=Math.min(25,Math.floor(nn.acc));if(n>0){nn.acc=Math.min(nn.acc-n,25);nnAdvance(n);nnFrame(false);}}
  requestAnimationFrame(frame);}
 lmDefaults();setVals(DEF.gd);setVals(DEF.nn);$('nnShowTest').checked=true;gdCompute();nnBuild();render();
-new ResizeObserver(render).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});requestAnimationFrame(frame);
+// Çizim tabloyu veya tuval boyutunu değiştirebilir. Aynı ölçüm turunda
+// yerleşime yazma, yalnız genişlik değiştiğinde sonraki karede çiz.
+let layoutWidth = 0, layoutFrame = 0;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (Math.abs(width - layoutWidth) < 0.5) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});requestAnimationFrame(frame);
 })();</script></body></html>

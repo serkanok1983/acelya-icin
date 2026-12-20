@@ -169,7 +169,7 @@ window.ACELYA_CATALOG = {
   },
   "algoritma-karmasikligi": {
     "title": "Algoritma Karmaşıklığı: Büyüme, NP ve Yaklaşık Çözümler",
-    "tagline": "Bir eşyayı ekle ya da dışarıda bırak. Dört karardan beşe geçince aday sayısını izle, ardından bütün adayları saymakla bir çözümü doğrulamayı karşılaştır.",
+    "tagline": "Bir sandviçin içini seçerken kaç karar verirsin? Her tarifi menüye yazınca iş yükünün nasıl büyüdüğünü hesapla. Bir malzemeyi zorunlu tutup tahminini sına.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -204,7 +204,7 @@ window.ACELYA_CATALOG = {
   },
   "algoritmalar": {
     "title": "Algoritmalar: Adımları Sayma Sanatı",
-    "tagline": "Aynı 32 sayıyı bir yöntem 496, bir başkası 123 karşılaştırmayla sıralar. Bu laboratuvar saniye ölçmez, işlem sayar ve her sayacın yanına kuramın o girdi için söylediği değeri koyar.",
+    "tagline": "Sıralı kartlarda ikili aramayı adım adım izle. İki kartın yerini değiştirince aramanın neden yanlış sonuç verebildiğini bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2039,8 +2039,8 @@ window.ACELYA_CATALOG = {
     }
   },
   "derleyici-ve-yorumlayicilar": {
-    "title": "Derleyici ve Yorumlayıcı: Kodun Makineye Yolculuğu",
-    "tagline": "Küçük bir dilde yazdığın program gözünün önünde tokenlara, ağaca, ara koda ve bytecode'a dönüşür; dört ayrı yürütücü aynı sonucu bulup bulmadığını komut komut sayarak gösterir.",
+    "title": "Derleyici ve Yorumlayıcılar",
+    "tagline": "2 + 3 × 4 ifadesini bir ağaca dönüştür. Tek bir parantez çiftinin işlem sırasını, yığındaki sayıları ve programın çıktısını nasıl değiştirdiğini bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -6035,7 +6035,7 @@ window.ACELYA_CATALOG = {
   },
   "makine-ogrenmesi-derin-ogrenme-llm": {
     "title": "Makine Öğrenmesi: Hatadan Öğrenen Makineler",
-    "tagline": "Tahmin et, hatayı ölç, her sayıyı eğimin tersine azıcık kaydır. Sayfadaki 17 parametreli ağ da, 2020'de 175 milyar parametreli GPT-3 de böyle eğitildi. Üç sekmede bu adımı kendin atıp kuramla karşılaştırıyorsun.",
+    "tagline": "Bir model hedefi aşınca hatası azalabilir mi? Öğrenme adımlarını karşılaştır, bir sinir ağını eğit ve dil modelinin bir sonraki sözcüğe verdiği olasılığı incele.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -7580,8 +7580,8 @@ window.ACELYA_CATALOG = {
     ]
   },
   "programlama-paradigmalari": {
-    "title": "Programlama Paradigmaları: Aynı İş, Farklı Kafalar",
-    "tagline": "Aynı işi üç küçük yorumlayıcıda adım adım çalıştır; atamaları, fonksiyon uygulamalarını, yığın derinliğini ve birleştirmeleri say. Sonuç hep aynı çıkar; sayılar ise her düşünme biçiminin bedelini gösterir.",
+    "title": "Programlama Paradigmaları",
+    "tagline": "Aynı sayıları bir döngüyle ve özyinelemeyle topla. Ara sonuçları karşılaştır, sonra toplamayı çıkarmaya çevirip parantezin yerini değiştir.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -7597,8 +7597,8 @@ window.ACELYA_CATALOG = {
     ]
   },
   "programlamaya-giris": {
-    "title": "Programlamaya Giriş: Makineye Adım Adım Anlatmak",
-    "tagline": "Değişken, koşul, döngü, fonksiyon ve liste: Türkçe anahtar sözcüklü küçük bir dilde gerçek programlar yaz, çalıştır, satır satır izle ve gizli testlerle sına.",
+    "title": "Programlamaya Giriş",
+    "tagline": "Bir kart oyununda her turdan sonra puanı hesapla. Basit bir program yaz, atamayı değiştir ve iki programın aynı puanı gösterdiği yanıltıcı turu bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise hazırlık",
     "minutes": 60,
@@ -8557,7 +8557,7 @@ window.ACELYA_CATALOG = {
   },
   "siralama-algoritmalari": {
     "title": "Sıralama: Sonucun Sakladığı Bilgi",
-    "tagline": "İki eş puanlı biletin izini sür. Eklemeli, seçmeli ve kabarcık sıralamalarında aynı sayıları elde edince harflerin de aynı sırada kalıp kalmadığına bak.",
+    "tagline": "Aynı puanı alan iki kişinin başvuru sırasını sakla. Puanlara bakınca aynı görünen iki sıralamada biletlerin izlediği yolları karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -8573,7 +8573,7 @@ window.ACELYA_CATALOG = {
   },
   "siralama-yarisi": {
     "title": "Sıralama: Yarışın Ölçüsü Ne?",
-    "tagline": "Aynı sekiz kayıt, üç yöntem ve üç ayrı iş sayacı. Karşılaştırma ile yazmayı ayır; pivot seçiminin, tamponun ve girdi boyutunun sonucu nasıl değiştirdiğini hesapla.",
+    "tagline": "Aynı kartları iki yoldan sırala. Her takasta kaç yuvaya yazıldığını say. Sonra yazmanın bedelini değiştirip daha az karşılaştırma yapan yöntemin ne zaman geride kaldığını bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -9043,8 +9043,8 @@ window.ACELYA_CATALOG = {
     }
   },
   "tasarim-desenleri": {
-    "title": "Tasarım Desenleri: Her Çözümün Bir Bedeli",
-    "tagline": "Dokuz tasarım deseni bu sayfada gerçekten çalışıyor: çağrıları, sınıfları ve dokunulan birimleri say, formülle karşılaştır. Her desen bir şey verip bir şey alır; 23 desenlik katalog bedeli de yazar.",
+    "title": "Tasarım Desenleri",
+    "tagline": "Aynı termometreye bağlı üç birimin bildirimlerini izle. Bir abone ayrılırken başka birinin nasıl atlanabildiğini gör ve listeyi kopyalayarak sonucu sına.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9643,7 +9643,7 @@ window.ACELYA_CATALOG = {
   },
   "veri-yapilari": {
     "title": "Veri Yapıları: Doğru Rafı Seçmek",
-    "tagline": "Aynı veriyi beş farklı rafa diz ve her işlemin bedelini say: kopyalanan eleman, izlenen işaretçi, yoklanan yuva, yapılan karşılaştırma. Sayacın yanında kuramın söylediği sayı durur.",
+    "tagline": "Çalma listene bir şarkı ekle. Dizide kaç kaydı kaydırdığını, bağlı listede kaç bağlantıyı izleyip değiştirdiğini karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9659,8 +9659,8 @@ window.ACELYA_CATALOG = {
     ]
   },
   "veritabanlari": {
-    "title": "Veritabanları: Soruyu Sor, Yolu Bilme",
-    "tagline": "1970'te bir IBM araştırmacısı, verinin diskte nerede durduğunu bilmeden soru sorulabileceğini öne sürdü. Burada o fikri çalıştırırsın: sorgu yaz, motorun okuduğu satırları say, indeksi aç ve farkı gör.",
+    "title": "Veritabanları",
+    "tagline": "Kütüphanede iki kitap varken bir sorgunun nasıl üç satır getirdiğini bul. Sonra hiç ödünç verilmeyen kitabı da rapora kat ve hangi sayacın değiştiğini izle.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -9956,7 +9956,7 @@ window.ACELYA_CATALOG = {
   },
   "yol-bulma-algoritmalari": {
     "title": "Yol Bulma: En Kısa Neyin Kısası?",
-    "tagline": "Aynı ızgarada adımları ve giriş bedellerini say. İki adım daha uzun bir yolun nasıl 34 birim daha ucuza geldiğini BFS, Dijkstra ve A* ile sına.",
+    "tagline": "Köprüden geçmek mi, kıyıyı dolaşmak mı? İki yolun adımlarını ve geçiş bedellerini ayrı say. Haritayı değiştirerek en kısa ve en ucuz yolun ne zaman ayrıldığını bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 30,

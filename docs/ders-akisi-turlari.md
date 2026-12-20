@@ -201,6 +201,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 12. tur · Programlama, veri ve algoritmalar
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#programlama-veri-ve-algoritmalar-turu) ile birlikte ilk 152 ders hazır. Kalan 29 turda 348 ders var.
+
 1. [Programlamaya Giriş: Makineye Adım Adım Anlatmak](https://serkanok1983.github.io/acelya-icin/programlamaya-giris.html)
 2. [Veritabanları: Soruyu Sor, Yolu Bilme](https://serkanok1983.github.io/acelya-icin/veritabanlari.html)
 3. [Derleyici ve Yorumlayıcı: Kodun Makineye Yolculuğu](https://serkanok1983.github.io/acelya-icin/derleyici-ve-yorumlayicilar.html)

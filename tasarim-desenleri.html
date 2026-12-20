@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tasarım Desenleri: Say, Karşılaştır, Bedelini Gör</title>
-<meta name="description" content="Dokuz tasarım deseni bu sayfada gerçekten çalışıyor: çağrıları, sınıfları ve dokunulan birimleri say, formülle karşılaştır. Her desen bir şey verip bir şey alır; 23 desenlik katalog bedeli de yazar.">
+<meta name="description" content="Aynı termometreye bağlı üç birimin bildirimlerini izle. Bir abone ayrılırken başka birinin nasıl atlanabildiğini gör ve listeyi kopyalayarak sonucu sına.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -101,20 +101,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:900px){.td-two{grid-template-columns:1fr}}
 @media(max-width:760px){.td-grid{grid-template-columns:1fr}.td-panel{padding:15px}.td-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:130px}body.app-page canvas.td-canvas,body.app-page canvas.td-wide{aspect-ratio:1.35}.td-stats{grid-template-columns:1fr}.td-table{font-size:.78rem}.td-cat tbody th{white-space:normal}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
 </head>
 <body class="app-page" data-page="tasarim-desenleri">
 <main class="app-content">
-<h1>Tasarım Desenleri: Say, Karşılaştır, Bedelini Gör</h1>
-<p class="hint">Dokuz desen bu sayfanın içinde gerçekten çalışıyor. Gözlemcileri bağla, algoritmayı çalışırken değiştir, sarmalayıcıları sırala, sınıfları say; her sayının yanında formülünü, her desenin yanında bedelini gör.</p>
+<h1>Tasarım Desenleri</h1>
+<section class="field-study" id="alarm-sirasi" data-after-concepts aria-labelledby="alarm-baslik">
+  <h3 id="alarm-baslik">Alarm kimin önünde?</h3>
+  <p>Alarm ilk çağrıda ayrılıyor. Çizgileri izleyerek yer değiştiren aboneleri bul. Program her çağrıdan sonra bir sonraki sıra numarasına geçiyor.</p>
+  <div class="field-row"><label for="alarm-yer">Alarmın sırası <b id="alarm-sayi"></b></label>
+    <input type="range" id="alarm-yer" min="1" max="4" step="1" value="2"></div>
+  <svg viewBox="0 0 336 241" role="img" aria-label="Alarm ayrılınca abonelerin yeni sıraları ve ilk ölçümün alıcıları" aria-describedby="alarm-sonuc">
+    <g id="alarm-liste"></g>
+  </svg>
+  <label for="alarm-kopya"><input type="checkbox" id="alarm-kopya">Her ölçümün başında listeyi kopyala</label>
+  <output id="alarm-sonuc" for="alarm-yer alarm-kopya" aria-live="polite"></output>
+  <p>Alarmı en sona al. İki yöntem de aynı sayıda bildirim gönderdi mi? Öyleyse bir de alarmı başa alıp sonucu açıkla.</p>
+</section>
 
+<p><strong>Observer</strong> deneyinde “Kendini çıkaran” düğmesini kullan. Günlükteki çağrı sırasını yukarıdaki tahmininle karşılaştır. Sonraki deneylerde bir kuralın, bir işlemin ya da bir testin yeri değişecek.</p>
 <div class="td-tabs" role="tablist" aria-label="Tasarım deseni deneyleri">
-<button type="button" class="app-btn-ghost" id="tab-gozlemci" role="tab" aria-controls="panel-gozlemci" aria-selected="true" tabindex="0">01 · Observer</button>
-<button type="button" class="app-btn-ghost" id="tab-strateji" role="tab" aria-controls="panel-strateji" aria-selected="false" tabindex="-1">02 · Strategy ve State</button>
-<button type="button" class="app-btn-ghost" id="tab-sarmal" role="tab" aria-controls="panel-sarmal" aria-selected="false" tabindex="-1">03 · Decorator ve Composite</button>
-<button type="button" class="app-btn-ghost" id="tab-fabrika" role="tab" aria-controls="panel-fabrika" aria-selected="false" tabindex="-1">04 · Fabrika, Adapter, Singleton</button>
+<button type="button" class="app-btn-ghost" id="tab-gozlemci" role="tab" aria-controls="panel-gozlemci" aria-selected="true" tabindex="0"><span id="gozlemci">01 · Observer</span></button>
+<button type="button" class="app-btn-ghost" id="tab-strateji" role="tab" aria-controls="panel-strateji" aria-selected="false" tabindex="-1"><span id="strateji">02 · Strategy ve State</span></button>
+<button type="button" class="app-btn-ghost" id="tab-sarmal" role="tab" aria-controls="panel-sarmal" aria-selected="false" tabindex="-1"><span id="sarmal">03 · Decorator ve Composite</span></button>
+<button type="button" class="app-btn-ghost" id="tab-fabrika" role="tab" aria-controls="panel-fabrika" aria-selected="false" tabindex="-1"><span id="fabrika">04 · Fabrika, Adapter, Singleton</span></button>
 </div>
 
 <!-- ============ SEKME 1: OBSERVER ============ -->
@@ -444,13 +457,62 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="td-note" style="margin-top:14px">İki adlandırma notu. JavaScript'in <code>for…of</code> döngüsünün dayandığı yineleme protokolü, Iterator deseninin dile yerleşmiş bir biçimidir. Tarayıcıdaki <code>addEventListener</code>, Observer ile aynı fikri taşır: olay hedefi, dinleyicilerinin ne yaptığını bilmeden bildirir. Bunun ötesinde bir kitaplığı ya da çatıyı tek bir desene eşlemek çoğu zaman yanıltıcıdır; gerçek kod desenleri karıştırarak ve değiştirerek kullanır.</p>
 </section>
 
-<details class="td-sources"><summary>Kaynaklar ve modelin sınırları</summary>
+<details class="td-sources" data-reading-sources><summary>Kaynaklar ve modelin sınırları</summary>
 <p>Sayfadaki bütün sayılar, tarayıcıda çalışan küçük programlardan sayılır; işlemci süresi ya da bellek ölçülmez. «Sınıf» ve «birim» sayıları bu sayfanın ürettiği modellere aittir; gerçek bir projede aynı desen başka sayıda dosyaya yayılabilir. Fiyatlar, boyutlar, platformlar ve testler kurgudur. Şifre ve sıkıştırma öğretim amaçlıdır.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Design_Patterns">Wikipedia · Design Patterns</a> — kitabın yazarları, 1994 yayın yılı, 23 desenin üç aileye dağılımı (5, 7, 11) ve kitaba yöneltilen eleştiriler.</li>
 <li><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9">NIST SP 811 · Ek B.9</a> — fit → metre (0.3048, tam), mil/saat → km/saat (1.609344, tam) ve t/°C = (t/°F − 32)/1.8.</li>
 </ul></details>
 </main>
+<script>
+(() => {
+  const place = document.getElementById("alarm-yer");
+  const copy = document.getElementById("alarm-kopya");
+  function notify() {
+    const index = place.valueAsNumber-1;
+    const start = ["Ekran","Günlük","Grafik"];
+    start.splice(index,0,"Alarm");
+    const live = start.slice();
+    const current = copy.checked ? start : live;
+    const calls = [];
+    for (let i=0; i<current.length; i++) {
+      calls.push(current[i]);
+      if (current[i] === "Alarm") live.splice(i,1);
+    }
+    const missed = start.find(name => !calls.includes(name));
+    const x = i => 45 + 82*i;
+    const parts = ['<text x="168" y="24">İlk ölçümden önce</text>',
+      '<text x="168" y="166">Alarm ayrıldıktan sonra</text>',
+      '<text x="168" y="199" fill="#91f5dc">İlk ölçümü alanlar</text>'];
+    function box(name,i,y,color) {
+      return `<g transform="translate(${x(i)} ${y})">
+        <rect x="-38" y="-17" width="76" height="34" rx="6" fill="#233e50"/>
+        <text y="5" fill="${color}">${i+1} ${name}</text></g>`;
+    }
+    start.forEach((name,i) => {
+      const j = live.indexOf(name);
+      const color = name === "Alarm" ? "#ffd182" : name === missed ? "#ffab90" : "#91f5dc";
+      parts.push(box(name,i,54,color));
+      if (j >= 0) {
+        parts.push(`<path d="M${x(i)} 71 L${x(j)} 106" stroke="${color}" stroke-width="2"/>`,box(name,j,123,color));
+      } else {
+        parts.push(`<text x="${x(i)-6}" y="90" font-size="14" fill="${color}">Ayrıldı</text>`);
+      }
+    });
+    calls.forEach((name,i) => parts.push(`<text x="${x(i)}" y="225" data-alici="${name}">${name}</text>`));
+    document.getElementById("alarm-liste").innerHTML = parts.join("");
+    document.getElementById("alarm-sayi").textContent = index+1;
+    document.getElementById("alarm-sonuc").textContent = "Başlangıç sırası " + start.join(", ") +
+      ". İlk ölçümde " + calls.length + " bildirim gitti. " +
+      (missed ? missed + " " + (index+1) + ". sıraya kaydı ve atlandı." :
+        copy.checked ? "Kopyadaki dört ad da okundu." : "Alarm son sıradaydı. Kimse atlanmadı.") +
+      " İkinci ölçümde üçü de bildirim aldı. Sıra " + live.join(", ") + ".";
+  }
+  place.addEventListener("input",notify);
+  copy.addEventListener("change",notify);
+  notify();
+})();
+</script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -1386,7 +1448,7 @@ function tab(name,keepHash){
 }
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);
   $('tab-'+t).onkeydown=e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
-function fromHash(scroll){const h=decodeURIComponent(location.hash.slice(1));if(tabs.includes(h)){tab(h,true);if(scroll)document.querySelector('.td-tabs').scrollIntoView();}}
+function fromHash(scroll){const h=decodeURIComponent(location.hash.slice(1));if(tabs.includes(h)){tab(h,true);if(scroll){$('tab-'+h).focus({preventScroll:true});document.querySelector('.td-tabs').scrollIntoView({block:'center'});}}}
 addEventListener('hashchange',()=>fromHash(true));
 // sekme 1 olayları
 for(const id of GIDS)$('g-'+id).onchange=e=>{e.target.checked?G.attach(id):G.detach(id);render();};
@@ -1431,7 +1493,17 @@ document.addEventListener('keydown',e=>{
 put('konuKod',K.SOURCES.konu);put('sarmalKod',[K.SOURCES.sarmalayici,K.SOURCES.tampon,K.SOURCES.sikistir,K.SOURCES.sifrele].join('\n\n'));
 put('agacKod',K.SOURCES.dosya+'\n\n'+K.SOURCES.klasor);put('adaptorKod',K.SOURCES.adaptor);put('ayarlarKod',K.SOURCES.ayarlar);
 gPreset('varsayilan');newMachine();
-let lastW=0;new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==lastW){lastW=w;render();}}).observe(document.querySelector('.app-content'));
+
+// Açıklama satırları uzadığında aynı genişlikteki çizimi yeniden kurma.
+let layoutWidth = 0, layoutFrame;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (Math.abs(width - layoutWidth) < 0.5) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 if(tabs.includes(decodeURIComponent(location.hash.slice(1))))fromHash(false);else render();
 })();

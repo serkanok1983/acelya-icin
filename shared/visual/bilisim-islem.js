@@ -515,127 +515,120 @@
   );
   add(
     "programlamaya-giris",
-    "Döngünün taşıdığı küçük defter",
-    "Listeyi soldan sağa oku. Her adımda sıradaki sayıyı defterdeki toplama ekle. Son sayıya geldiğinde defterde ne yazıyor?",
+    "Puanı hangi sayıdan başlayarak güncellersin?",
+    "Her kart bir tur sürüyor. Üstte üç kartı, altta her turun sonunda kalan puanı görüyorsun.",
     [
-      ["Sıfırdan başla", "Listede 2, 5 ve 3 var. Defterdeki toplam şimdilik 0. İlk sayıyı eklediğinde iki nokta yanacak."],
-      [
-        "Sayıları sırayla ekle",
-        "Önce 0 + 2 işleminin sonucunu deftere yaz. İkinci sayıyı eklerken defterdeki bu 2’yi kullanırsın. 2 + 5 işlemiyle toplam 7’ye çıkar.",
-      ],
-      ["Son değeri oku", "Son karttan 3 gelir. Defterdeki 7’ye 3 eklenince 10 noktanın hepsi yanar. Baştaki üç kartın değerleri ise hiç değişmedi."],
+      ["İlk kartı aç", "Puan başlangıçta 0. İlk karttan gelen 2’yi ekle. Yeni puan 2 olunca iki nokta yanar."],
+      ["Yeni puanı bir sonraki tura taşı", "İkinci kartta 5 yazıyor. Önceki turdan kalan 2 ile 5’i topla. Bir sonraki turun başlangıç puanı 7 olur."],
+      ["Son kartın işaretine bak", "Son karttaki 3’ü, ikinci turdan kalan 7’ye ekle. Alttaki sırada üç nokta daha yanar."],
     ],
     (g, t) => {
-      const arr = [2, 5, g.choice ? -3 : 3],
-        sum = [0, 2, 7, g.choice ? 4 : 10],
-        n = Math.min(2, Math.floor(t * 3)),
-        u = t * 3 - n;
-      arr.forEach((v, i) => card(g, 106 + i * 85, 92, 68, 59, v < 0 ? "−3" : v, i === n ? amber : edge));
-      const pts = [
-        [139 + n * 85, 154],
-        [139 + n * 85, 211],
-        [487, 211],
-      ];
-      signal(g, pts, phase(u, 0, 0.63), amber);
-      const current = sum[n + (u >= 0.74 ? 1 : 0)];
-      chip(g, 496, 166, 129, 85, "Σ " + current, mint);
-      const filled = lerp(sum[n], sum[n + 1], smooth(phase(u, 0.42, 0.74)));
-      for (let i = 0; i < 10; i++) {
-        dot(g, 301 + i * 22, 280, 7, edge);
-        if (filled > i) dot(g, 301 + i * 22, 280, 7 * cap(filled - i), mint);
+      const cards = [2, 5, g.choice ? -3 : 3];
+      const scores = [0];
+      for (const value of cards) scores.push(scores.at(-1) + value);
+      const n = Math.min(2, Math.floor(t * 3)), u = t * 3 - n;
+      const ready = u >= 0.74, value = cards[n], color = value < 0 ? coral : amber;
+      const x = i => 282 + 118 * i;
+      for (let i = 0; i < cards.length; i++) {
+        card(g, x(i) - 44, 32, 88, 54, cards[i] < 0 ? "−3" : "+" + cards[i], i === n ? color : faint);
+        if (i === n) arrow(g, x(i), 95, x(i), 114, color);
       }
-      const term = arr[n] < 0 ? "(−3)" : arr[n];
-      caption(g, 400, 338, sum[n] + " + " + term + " = " + (u >= 0.74 ? current : "?"), paper, 26);
+      caption(g, 135, 68, "Kartlar", paper, 25);
+      caption(g, 650, 68, n + 1 + ". tur", paper, 25);
+
+      caption(g, 148, 143, "Önce", blue, 25);
+      caption(g, 652, 143, "Sonra", mint, 25);
+      chip(g, 89, 160, 118, 66, scores[n], blue);
+      chip(g, 593, 160, 118, 66, ready ? scores[n + 1] : "?", ready ? mint : faint);
+      const term = value < 0 ? "(−3)" : value;
+      caption(g, 400, 203, scores[n] + " + " + term, color, 32);
+      signal(g, [[218, 193], [299, 193]], phase(u, 0, 0.32), blue);
+      signal(g, [[501, 193], [582, 193]], phase(u, 0.32, 0.74), color);
+
+      const filled = lerp(scores[n], scores[n + 1], smooth(phase(u, 0.32, 0.74)));
+      for (let i = 0; i < 10; i++) {
+        const xx = 220 + 40 * i;
+        dot(g, xx, 271, 13, board, edge);
+        if (filled > i) dot(g, xx, 271, 13 * cap(filled - i), i >= scores[n] ? amber : mint);
+        if (value < 0 && i >= scores[n + 1] && i < scores[n] && filled <= i) {
+          g.line(xx - 8, 279, xx + 8, 263, coral, 4);
+        }
+      }
+      caption(g, 400, 355, "Puan     " + scores.map((v, i) => i <= n + Number(ready) ? v : "…").join("   →   "), paper, 28);
     },
     {
       label: "Listenin sonundaki değer",
       options: ["3", "−3"],
       results: [
-        "Ara toplamlar 2, 7, 10 olur. Üçüncü değer toplamı üç artırır.",
-        "Ara toplamlar 2, 7, 4 olur. Negatif sayı eklenince son üç birim toplamdan geri çıkar.",
+        "Puan 0’dan 2’ye, oradan 7’ye ve sonunda 10’a çıktı. Son kart üç puan kazandırdı.",
+        "Puan 0’dan 2’ye, sonra 7’ye çıktı. Son kart üç puan götürdü. Göstergede 4 kaldı.",
       ],
-      captions: [
-        [],
-        [
-          "Liste 2, 5 ve −3 içerir. Toplam değişkeni 0’dan başlar.",
-          "2’nin üzerine 5 ekleyince yedi nokta yanar. Şimdi son karttaki eksi işaretine dikkat et.",
-          "7 + (−3) = 4. Üç nokta söner ve defterde 4 kalır. Son sayının işareti, toplamın hangi yönde değişeceğini belirledi.",
-        ],
-      ],
+      captions: [[], [
+        null,
+        null,
+        "Son kartta −3 yazıyor. İkinci turdan kalan 7’ye −3 ekleyince üç nokta söner. Üzerlerini çizen çizgiler kaybettiğin puanları gösterir.",
+      ]],
     },
   );
   add(
     "algoritmalar",
-    "Aranacak kartlar nasıl azalır?",
-    "Sekiz kartın küçükten büyüğe dizildiğini biliyorsun. Ortadaki kartı açtığında hangi kartları tek tek incelemeden eleyebilirsin?",
+    "Hangi kartları açmaya gerek kalmadı?",
+    "Küçükten büyüğe dizilmiş sekiz kartı tara. İlk yoklamadan sonra hangi kartlar hâlâ aday?",
     [
-      [
-        "Ortadaki kartı aç",
-        "Ortada iki kart varsa soldakini seç. İlk baktığın kart 7. Hedef 13 olduğuna göre 7’yi ve solundaki tüm kartları birlikte eleyebilirsin.",
-      ],
-      ["Kalan aralığı böl", "Sağda 9, 11, 13 ve 15 kaldı. Ortadaki iki karttan soldakini aç. 11 de hedeften küçük. Arama şeridi şimdi nereye kadar daralacak?"],
-      [
-        "Hedefe ulaş",
-        "İki adaydan soldaki 13 çıktı. Sekiz kart arasından hedefi bulmak için yalnızca üç karşılaştırma yaptın.",
-      ],
+      ["İlk kartı aç", "İki orta kartın soldakini aç. Üzerinde 7 yazıyor. Hedef 13 daha büyük. 7 ile solundaki üç kartı birlikte ele."],
+      ["Daha dar bir aralıkta ara", "Sağda dört aday kaldı. Ortadaki iki karttan soldakinde 11 yazıyor. 11 de küçük. Adayların altındaki çizgi yine kısalıyor."],
+      ["Açtıklarını say", "İki adayın soldakinde 13 var. Sekiz karttan yalnız üçünü açtın. Hangi beşini kapalı bıraktın?"],
     ],
     (g, t) => {
-      const stages = g.choice
-          ? [
-              [0, 7, 3],
-              [0, 2, 1],
-            ]
-          : [
-              [0, 7, 3],
-              [4, 7, 5],
-              [6, 7, 6],
-            ],
-        k = Math.min(stages.length - 1, Math.floor(t * stages.length)),
-        [lo, hi, mid] = stages[k],
-        [nextLo, nextHi, nextMid] = stages[k + 1] || stages[k],
-        u = t * stages.length - k,
-        shrink = smooth(phase(u, 0.24, 1)),
-        focus = lerp(mid, nextMid, shrink),
-        X = (i) => 81 + 81 * i;
-      for (let i = 0; i < 8; i++) {
-        const lower = i < lo || i > hi ? 1 : i < nextLo || i > nextHi ? shrink : 0;
-        const lift = k === stages.length - 1 && i === mid ? 29 * smooth(u) : 0;
-        card(g, X(i), 158 + 26 * lower - lift, 66, 63, 2 * i + 1,
-          i === mid && shrink < 0.5 ? amber : lower > 0.5 ? edge : mint);
+      const target = g.choice ? 3 : 13;
+      const cards = [1,3,5,7,9,11,13,15], probes = [];
+      let lo = 0, hi = cards.length-1;
+      while (lo <= hi) {
+        const mid = Math.floor((lo+hi)/2);
+        probes.push({lo,hi,mid});
+        if (cards[mid] === target) break;
+        if (cards[mid] < target) lo = mid+1;
+        else hi = mid-1;
       }
-      const left = X(lerp(lo, nextLo, shrink)), right = X(lerp(hi, nextHi, shrink)) + 65;
-      g.path([[left, 265], [left, 276], [right, 276], [right, 265]], mint, 3);
-      const x = X(focus) + 33;
-      caption(g, 400, 47, "Aranan  " + (g.choice ? 3 : 13), paper, 22);
-      arrow(g, x, 76, x, 119, amber);
-      caption(
-        g,
-        400,
-        340,
-        k === stages.length - 1
-          ? g.choice
-            ? "3 bulundu"
-            : "13 bulundu"
-          : "Aday aralığı " + (hi - lo + 1) + " kayıt",
-        paper,
-        23,
-      );
+      const k = Math.min(probes.length-1,Math.floor(3*t));
+      const u = cap(3*t-k), turn = smooth(phase(u,0.07,0.4));
+      const now = probes[k], next = probes[k+1] || now;
+      const shrink = smooth(phase(u,0.5,0.87));
+      const x = i => 85 + i*90;
+      const hit = k===probes.length-1 && turn===1;
+      caption(g,400,47,"Aranan sayı "+target,paper,28);
+      for (const [i,v] of cards.entries()) {
+        const current = now.mid===i, opened = probes.slice(0,k).some(p=>p.mid===i);
+        const out = i<now.lo || i>now.hi ? 1 : i<next.lo || i>next.hi ? shrink : 0;
+        const width = current ? 10+62*Math.abs(2*turn-1) : 72;
+        const y = 129+out*35-(hit && current ? shrink*20 : 0);
+        const face = opened || (current && turn>=0.5);
+        const color = current ? amber : out>0.5 ? faint : mint;
+        if (width>21) card(g,x(i)-width/2,y,width,81,width<48 ? null : face ? v : "?",color);
+        else rect(g,x(i)-width/2,y,width,81,board,color);
+        if (out>0.5) g.line(x(i)-27,y+69,x(i)+27,y+69,coral,4);
+        if (current) arrow(g,x(i),72,x(i),y-10,amber,13);
+      }
+      const left = x(lerp(now.lo,next.lo,shrink))-36, right = x(lerp(now.hi,next.hi,shrink))+36;
+      if (hit) halo(g,x(now.mid),169-shrink*20,27,amber);
+      else g.path([[left,263],[left,275],[right,275],[right,263]],mint,4);
+      const count = (shrink===1 ? next : now);
+      const trail = probes.slice(0,k+Number(turn>=0.5)).map(p=>cards[p.mid]).join(" → ");
+      caption(g,400,315,hit ? target+" bulundu" : (count.hi-count.lo+1)+" aday",mint,27);
+      caption(g,400,368,"Açılan kartlar   "+(trail || "…"),amber,26);
     },
     {
       label: "Aranan tek sayı",
       options: ["13", "3"],
       results: [
-        "Ortadaki kartlar sırasıyla 7, 11 ve 13’tür. Hedef üç karşılaştırmada bulunur.",
-        "İlk kart 7’den küçük bir hedef aranır. Sol yarının ortasındaki 3 ile ikinci karşılaştırmada arama biter.",
+        "7 ve 11 hedeften küçüktü. Üçüncü yoklamada 13’ü buldun.",
+        "7 ve sağındaki dört kart elendi. Kalan üç kartın ortasında 3’ü buldun. İki yoklama yetti.",
       ],
-      captions: [
-        [],
-        [
-          "Sekiz sıralı kartın ilk orta değeri 7’dir. Aranan 3 daha küçüktür.",
-          "Sağ taraf elenir. Soldaki üç aday 1, 3 ve 5’tir.",
-          "Kalan aralığın orta kartı 3’tür. İkinci karşılaştırmada eşleşme bulunur.",
-        ],
-      ],
+      captions: [[], [
+        "İlk açılan kart yine 7. Aradığın 3 daha küçük. 7 ile sağındaki dört kartı birlikte ele.",
+        "Soldaki üç kartın ortasındakini aç. Hedefinle aynı değeri görünce arama biter.",
+        "İlk yoklamada 7’yi, ikinci yoklamada 3’ü gördün. Altı kart kapalı kaldı.",
+      ]],
     },
   );
   add(
@@ -645,7 +638,7 @@
     [
       ["İlk çifti dene", "Sayılar puanı, harfler bileti gösteriyor. Eklemeli sıralama önce A ve B’yi karşılaştırıyor. Sol puan daha büyükse yer değiştirecekler."],
       ["C’yi sıraya al", "C’yi solundaki biletle karşılaştır. Köprüden geçen bilet, yanındakiyle yer değiştiriyor. Eşitlikte ne oluyor?"],
-      ["Harfleri oku", "Puanları kapattığını düşün. A ile B’nin adlarını soldan sağa oku. İki biletin son yerlerini ve birbirlerine göre sıralarını ayrı ayrı söyle."],
+      ["Harfleri oku", "Puanları kapattığını düşün. A ile B’nin adlarını soldan sağa oku. Kesikli çizgileri ilk yerlere kadar izle. A ve B’nin izleri birbirini kesiyor mu?"],
     ],
     (g, t) => {
       const equal = g.choice === 1;
@@ -658,7 +651,12 @@
       const changed = swaps.filter(([,b]) => b <= t).length;
       const cols = [mint, amber, blue];
       g.rect(0, 0, 800, 400, ink);
-      caption(g, 400, 38, "İlk sıra     A     ·     B     ·     C", paper, 24);
+      // İlk sıra yukarıda sabit. İnce izler, iki eş puanlı biletin yolunu tutar.
+      for (let i=0;i<3;i++) {
+        const x = slot(i);
+        caption(g,x,34,"İlk yer · " + "ABC"[i],cols[i],22);
+        dot(g,x,48,5,cols[i]);
+      }
       for (let i = 0; i < 3; i++) {
         const x = slot(i);
         g.line(x - 78, 262, x + 78, 262, edge, 3);
@@ -677,12 +675,22 @@
           g.path(Array.from({length:37}, (_,j) => path(k,j/36,dir)), dir === 1 ? edge : blue, 3);
         }
       }
-      for (let i = 0; i < 3; i++) {
+      const tickets = [0,1,2].map(i => {
         let x = slot(i), y = 174;
         for (const [a,b,k] of swaps) {
           if (t < a || (i !== 2 && i !== k)) continue;
           [x,y] = path(k, smooth(phase(t,a,b)), i === 2 ? -1 : 1);
         }
+        if (now && now.slice(3).includes("ABC"[i])) y -= 14 * Math.sin(Math.PI * phase(t, now[0], now[1]));
+        const source = slot(i), s = y-43;
+        g.ctx.save();
+        g.ctx.globalAlpha = .78;
+        g.ctx.setLineDash([6,6]);
+        g.path([[source,48],[source,57],[x,s]],cols[i],3);
+        g.ctx.restore();
+        return [x,y];
+      });
+      for (const [i,[x,y]] of tickets.entries()) {
         const color = cols[i], score = i === 2 && !equal ? 1 : 2;
         const id = "ABC"[i];
         if (equal && t >= 0.42) {
@@ -690,7 +698,7 @@
           g.line(x-78,262,x-78+156*u,262,color,5);
           if (u===1) caption(g,x,286,"✓",color,21);
         }
-        if (now && now.slice(3).includes(id)) y -= 14 * Math.sin(Math.PI * phase(t, now[0], now[1]));
+
         g.rect(x-74, y-42, 148, 84, color);
         for (const shift of [-1,1]) dot(g, x+shift*74, y, 8, ink);
         for (let j = -3; j <= 3; j++) g.line(x+10, y+j*11-2, x+10, y+j*11+2, ink, 2);
@@ -731,56 +739,57 @@
       ],
     ],
     (g, t) => {
-      const sorted = [1, 2, 3],
-        almost = [2, 1, 3];
-      const seq = g.choice
-          ? [
-              [almost, sorted, sorted, sorted],
-              [almost, almost, sorted, sorted],
-            ]
-          : [
-              [
-                [3, 2, 1],
-                [2, 3, 1],
-                [2, 1, 3],
-                [1, 2, 3],
-              ],
-              [
-                [3, 2, 1],
-                [3, 2, 1],
-                [1, 2, 3],
-                [1, 2, 3],
-              ],
-            ],
-        k = Math.min(2, Math.floor(3 * t)),
-        u = smooth(3 * t - k);
-      for (let j = 0; j < 2; j++) {
-        const y = 74 + j * 193;
-        caption(g, 158, y + 25, j ? "Seçmeli" : "Komşu takası", faint, 19);
-        for (let i = 0; i < 3; i++) rect(g, 274 + i * 111, y, 83, 56, ink, edge);
-        for (let v = 1; v <= 3; v++) {
-          const from = seq[j][k].indexOf(v), to = seq[j][k + 1].indexOf(v);
-          const pos = lerp(from, to, smooth(phase(u, 0.17, 0.83)));
-          // Kartlar komşunun ya da ortada kalan kartın üstünü örtmeden geçsin.
-          const lift = Math.sign(to - from) * 65 * smooth(phase(Math.min(u, 1 - u), 0, 0.18));
-          card(g, 274 + pos * 111, y + lift, 83, 56, v, [null, mint, amber, blue][v]);
+      const initial = g.choice ? [2,1,3] : [3,2,1];
+      const step = Math.min(2, Math.floor(3*t)), clock = 3*t-step;
+      const shift = smooth(phase(clock, .35, .84));
+      const color = [null,mint,amber,blue];
+      const slot = i => 231 + 113*i;
+      g.rect(0,0,800,400,ink);
+      g.line(32,200,768,200,edge,1.5);
+      for (const [lane,title] of ["Komşu takası","Seçmeli"].entries()) {
+        const y = 99 + lane*200, cards = initial.slice();
+        const events = [];
+        let low = 0;
+        for (let k=0; k<3; k++) {
+          // İlk turda seçmeli sıralama iki adayı da görmeden takas yapmaz.
+          const a = lane ? low : k%2, b = k===2 ? (lane ? 2 : 1) : k+1;
+          if (lane && cards[b]<cards[a]) low=b;
+          const i = lane ? (k===2 ? 1 : 0) : a;
+          const j = lane ? (!k ? 0 : low) : (cards[a]>cards[b] ? b : a);
+          const before = cards.slice();
+          [cards[i],cards[j]]=[cards[j],cards[i]];
+          events.push({a,b,before,after:cards.slice(),swap:i!==j});
+          if (k===1) low=1;
         }
-        caption(
-          g,
-          661,
-          y + 30,
-          (j ? (t >= 2 / 3 ? 2 : 0) : 2 * Math.min(g.choice ? 1 : 3, Math.floor(3 * t))) + " yazma",
-          paper,
-          18,
-        );
+        const frame = events[step];
+        const seen = step + Number(clock>=.35);
+        const writes = 2*events.slice(0,step+Number(clock>=.84)).filter(e=>e.swap).length;
+        caption(g,111,y-17,title,paper,23);
+        caption(g,111,y+18,seen+" karşılaştırma",faint,20);
+        if (clock<.35) {
+          const left = slot(frame.a)+41, right = slot(frame.b)+41;
+          g.line(left,y-42,right,y-42,amber,3);
+          for(const x of [left,right]) dot(g,x,y-42,5,amber);
+        }
+        for (let i=0; i<3; i++) rect(g,slot(i),y-27,82,54,ink,edge);
+        for (let i=0; i<3; i++) {
+          const v = frame.before[i], to = frame.after.indexOf(v);
+          const lift = Math.sign(to-i)*60*Math.sin(Math.PI*shift);
+          const x = lerp(slot(i),slot(to),smooth(shift));
+          if (to!==i && clock>=.84) g.line(slot(i),y+36,slot(i)+82,y+36,mint,4);
+          if ((frame.a===i || frame.b===i) && clock<.35) rect(g,x-4,y-31,90,62,board,amber);
+          card(g,x,y-27+lift,82,54,v,color[v]);
+        }
+        caption(g,678,y-13,writes+" yazma",paper,25);
+        for (let i=0;i<6;i++) rect(g,597+28*i,y+11,21,18,i<writes?mint:ink,i<writes?mint:edge);
       }
     },
     {
       label: "Başlangıç dizilişi",
       options: ["3 · 2 · 1", "2 · 1 · 3"],
       results: [
-        "Komşu takasında üç yer değişimi altı yuva yazımı yapar. Seçmeli yöntemin tek takası iki yazımdır.",
-        "Tek ters çift vardır. Her iki yöntem yalnız 2 ile 1’i değiştirir ve ikişer yuva yazar.",
+        "Üstte üç takasla altı, altta tek takasla iki yazma yapıldı. İki yöntem de üç karşılaştırma yaptı.",
+        "Tek ters çift vardır. İki yöntem de yalnız 2 ile 1’i değiştirir. Üç karşılaştırma ve iki yazmayla sonuca varırlar.",
       ],
       captions: [
         [],
@@ -794,68 +803,59 @@
   );
   add(
     "veri-yapilari",
-    "Aynı harfi diziye ve listeye ekle",
-    "B harfi için bir yer seç. Üstteki dizide hangi harflerin kaydığını, alttaki listede hangi bağlantıların değiştiğini izle.",
+    "Sırayı ne belirliyor?",
+    "B’yi eklerken dizide kayan kayıtlarla listede yön değiştiren okları karşılaştır.",
     [
-      [
-        "İki temsil kur",
-        "Üstte A, C, D bitişik dizi yuvalarında. Altta her düğüm kendinden sonraki düğümü bir bağlantıyla gösterir.",
-      ],
-      [
-        "Dizide yer aç",
-        "Yeterli kapasite varsayımıyla önce D, sonra C birer yuva sağa kayar. Boşalan yuvaya B yazılabilir.",
-      ],
-      [
-        "Bağlantıları güncelle",
-        "Listedeki A düğümü zaten biliniyorsa yeni B önce C’ye, sonra A da B’ye bağlanır. C ve D’nin bellekteki yerleri değişmez.",
-      ],
+      ["Dizide yer aç", "Önce D sağa kayıp son yuvaya yerleşir. Sonra C onun boşalttığı yuvaya geçer. Böylece A’nın yanında B için yer açılır."],
+      ["Sonraki şarkıyı koru", "Listede A’nın oku hâlâ C’ye gidiyor. A’nın okunu değiştirmeden önce B’nin okunu C’ye bağla."],
+      ["Baştan oku", "A’nın oku artık B’yi gösteriyor. Okları izleyerek A, B, C, D sırasını oku. C ve D’yi taşımadın."],
     ],
     (g, t) => {
-      const xx = (i) => 127 + 136 * i,
-        y = 85;
-      for (let i = 0; i < 4; i++) rect(g, xx(i), y, 86, 57, ink, edge);
-      for (const [v, i, mv] of [
-        ["A", 0, 0],
-        ["C", 1, g.choice ? 0 : smooth(phase(t, 0.29, 0.56))],
-        ["D", 2, g.choice ? 0 : smooth(phase(t, 0.05, 0.33))],
-      ])
-        card(g, xx(i + mv), y, 86, 57, v, blue);
-      const destination = xx(g.choice ? 3 : 1);
-      const enter = smooth(phase(t, 0.02, g.choice ? 0.39 : 0.55));
-      const drop = smooth(phase(t, g.choice ? 0.39 : 0.55, g.choice ? 0.56 : 0.72));
-      card(g, lerp(47, destination, enter), lerp(13, y, drop), 86, 57, "B", amber);
-      const A = [157, 253],
-        B = g.choice ? [704, 310] : [320, 305],
-        C = [466, 230],
-        D = [627, 254];
-      g.line(C[0], C[1], D[0], D[1], edge, 2);
-      if (g.choice || t < 0.78) g.line(...A, ...C, mint, 2);
-      if (!g.choice && t > 0.56) signal(g, [B, C], phase(t, 0.56, 0.78), amber);
-      const connect = g.choice ? 0.57 : 0.78;
-      if (t > connect) signal(g, [g.choice ? D : A, B], phase(t, connect, 0.97), mint);
-      for (const [v, xy, col] of [
-        ["A", A, mint],
-        ["C", C, mint],
-        ["D", D, mint],
-        ["B", B, amber],
-      ])
-        if (v !== "B" || t > 0.56) card(g, xy[0] - 25, xy[1] - 19, 50, 38, v, col);
+      const end = Boolean(g.choice);
+      const x = i => 186 + 143 * i;
+      const d = end ? 0 : smooth(phase(t, 0.03, 0.18));
+      const c = end ? 0 : smooth(phase(t, 0.18, 0.33));
+      const fall = smooth(phase(t, 0.35, 0.49));
+      caption(g, 85, 125, "Dizi", blue, 27);
+      for (let i = 0; i < 4; i++) rect(g, x(i) - 4, 82, 108, 71, ink, edge);
+      for (const [letter, slot] of [["A",0],["C",1+c],["D",2+d]]) card(g, x(slot), 86, 100, 63, letter, blue);
+      card(g, x(end ? 3 : 1), lerp(11, 86, fall), 100, 63, "B", amber);
+      if (!end) {
+        for (const [slot, move] of [[1,c],[2,d]]) {
+          if (move > 0) arrow(g, x(slot) + 50, 169, x(slot) + 50 + 143 * move, 169, blue, 12);
+        }
+      }
+      caption(g, 85, 258, "Liste", mint, 27);
+      const a = 197, b = end ? 686 : 345, last = end ? 576 : 672;
+      const linked = t >= (end ? 0.66 : 0.76);
+      arrow(g, 491, 248, last - 38, 248, mint, 12);
+      if (end || !linked) arrow(g, a + 36, 248, 418, 248, mint, 13);
+      if (t >= 0.47) {
+        const link = (x1,y1,x2,y2,u) => {
+          if (u > 0) arrow(g,x1,y1,lerp(x1,x2,u),lerp(y1,y2,u),amber,13);
+        };
+        card(g,b-35,310,70,56,"B",amber);
+        if (end) link(last+25,278,b-33,308,phase(t,0.66,0.86));
+        else {
+          link(b+34,312,432,278,phase(t,0.5,0.65));
+          link(a+33,278,b-36,314,phase(t,0.76,0.96));
+        }
+      }
+      for (const [letter, pos] of [["A",a],["C",454],["D",last]]) card(g,pos-35,220,70,56,letter,mint);
+      caption(g,end ? 325 : 579,350,(Number(c===1)+Number(d===1))+" kaydırma",blue,25);
     },
     {
       label: "Yeni kaydın ekleneceği yer",
       options: ["A ile C arasına", "D’den sonra"],
       results: [
-        "Araya eklemede dizide C ve D kayar. A’nın düğümü biliniyorsa bağlı listede B önce C’ye bağlanır, sonra A’nın bağlantısı B’ye döner.",
-        "Sonda boş dizi kapasitesi varsa kaydırma gerekmez. Son düğüm D biliniyorsa bağlantısı B’ye çevrilir, B’nin ardılı boş kalır.",
+        "Dizide C ve D kaydı. Listede B önce C’ye bağlandı, ardından A’nın oku B’ye döndü.",
+        "Dizinin sonunda boş bir yuva vardı. Hiçbir kayıt kaymadı. Listede D’den B’ye bir ok çizildi.",
       ],
-      captions: [
-        [],
-        [
-          null,
-          "B, D’nin sağındaki boş dizi yuvasına yazılır. A, C ve D yerinde kalır.",
-          "Son düğümün adresi bilindiği için D’den B’ye tek bağlantı eklemek yeterlidir.",
-        ],
-      ],
+      captions: [[], [
+        "D’den sonraki yuva zaten boş. Bu kez C ve D yerlerinde kalıyor.",
+        "Dizinin sonuna B’yi yaz. Bağlı listede son düğüm D’nin adresi elimizde.",
+        "D’nin okunu B’ye bağla. B’den sonra şarkı yok. İki gösterimde de A, C, D, B sırasını oku.",
+      ]],
     },
   );
   add(
@@ -887,25 +887,36 @@
       }
       const route = path.map(([x,y]) => [x,y-15]);
       const q = point(route,t);
+      // Ödenen hücreleri işaretle. Fişteki son bölüm ancak girişte tamamlanır.
+      for (const [x,y] of route.slice(1,n+1)) g.rect(x-27,y-12,54,54,null,mint,2);
       g.path([...route.slice(0,n+1),q],mint,4);
       for (const p of route.slice(0,n)) dot(g,...p,4,mint);
       gem(g,...q,10,mint);
-      const total = entries.slice(0,n).reduce((a,b)=>a+b,0);
-      let x = 77;
+      const paid = entries.slice(0,n);
+      const total = paid.reduce((a,b)=>a+b,0);
+      const expensive = paid.filter(v=>v===5).length;
+      const pos = v => 77+v*14;
+      caption(g,400,267,"Fiş     "+expensive+" × 5     +     "+(n-expensive)+" × 1     =     "+total,paper,23);
+      let x = pos(0);
       for (const [j,fee] of entries.entries()) {
-        const w = fee * 14;
-        if (j <= n) {
-          g.rect(x,285,w-2,26, j < n ? (fee === 1 ? mint : amber) : board);
-          if (j === n) g.rect(x,285,(w-2) * (progress - n),26,edge);
+        const w = fee*14;
+        if (j<n) g.rect(x,280,w-2,23,fee===1?mint:amber);
+        else if (j===n) {
+          g.rect(x,280,w-2,23,board);
+          g.rect(x,280,(w-2)*(progress-n),23,edge);
         }
-        x += w;
+        x+=w;
       }
-      for (let i = 0; i <= 45; i+=5) g.line(77+i*14,315,77+i*14,321,edge,2);
-      caption(g,400,271,"Fiş   ·   bir kısa parça 1 birim",faint,21);
-      caption(g,400,370,n + " adım     ·     " + total + " birim",paper,29);
+      g.line(pos(0),308,pos(46),308,edge,2);
+      for (const v of [0,12,25,35,46]) {
+        g.line(pos(v),307,pos(v),315,faint,2);
+        caption(g,pos(v),335,v,faint,18);
+      }
+      const delta = total-n;
+      caption(g,400,379,n+" adım   ·   "+total+" birim   ·   Ek ücret "+delta,mint,24);
     },
     {
-      label: "Optimizasyon ölçüsü",
+      label: "Yolu neye göre seçiyorsun?",
       options: ["En az adım", "En düşük maliyet"],
       results: [
         "BFS on adımla karşıya geçti. Dokuz pahalı hücreye 45, hedefe 1 birim ödedi. Toplam maliyet 46.",
@@ -915,134 +926,108 @@
   );
   add(
     "algoritma-karmasikligi",
-    "Bir karara daha yer aç",
-    "Her yol bir alt kümeyi anlatıyor. Bir öğeyi dışarıda bırakmak için 0’a, almak için 1’e git. Turkuaz yoldaki seçimi sağdaki kutulardan okuyabilirsin.",
+    "Bir tariften iki tarif çıkar",
+    "Her kutu bir malzemeyi gösteriyor. 0 yazarsan o malzemeyi atla, 1 yazarsan ekle. Son malzemeye sıra geldiğinde eski menüye ne oluyor?",
     [
-      ["İki dalı ayır", "İlk öğe için iki olasılık var. Yukarıdaki dal 0, aşağıdaki dal 1. Birlikte kaç ayrı yol başlattılar?"],
-      ["Bir yolu büyüt", "Turkuaz yolun ilk üç seçimi 1, 0, 1. Farklı bir yolu izlesen de her yeni bit iki seçenek daha açar."],
-      ["Son düzeyi say", "Her eski uçtan iki yeni dal çıktı. Aday dizilerinin sayısını ağaçtaki bütün noktaları saymadan bul. Aradığın toplam daha erken tutarsa ne değişir?"],
+      ["Kutuları doldur", "Bir kutuya yazılan 0 ya da 1 bir bittir. Peynir, domates, zeytin ve marul için dört kutu doldur. Her seçimin ardından tarif sayısı ikiye katlanıyor."],
+      ["Son kutuda dur", "1011, domatessiz bir tarif. Son malzeme biber. Bu tarifin biberli ve bibersiz hâllerini ayrı satırlara yaz."],
+      ["İki grubu say", "Eski on altı tarifin her biri için aynı işlemi yap. Biberli ve bibersiz iki grubun neden eşit sayıda tarifi var?"],
     ],
     (g,t) => {
       const n = g.choice ? 4 : 5;
-      const level = t * n, done = Math.floor(level + 1e-8);
-      const bits = "10110".slice(0,n);
-      const prefix = d => parseInt(bits.slice(0,d) || "0",2);
-      const xy = (d,i) => [37 + d * 89, 61 + (i+0.5)*284 / 2**d];
-      g.rect(0,0,800,400,ink);
-      caption(g,236,33,"Üst dal  0      ·      Alt dal  1",paper,23);
-      dot(g,...xy(0,0),6,mint);
-      for (let d=1; d<=n; d++) {
-        const u = smooth(cap(level-d+1));
-        if (!u) break;
-        for (let i=0;i<2**d;i++) {
-          const a=xy(d-1,i>>1), b=xy(d,i);
-          const x=lerp(a[0],b[0],u), y=lerp(a[1],b[1],u);
-          const selected=i===prefix(d);
-          g.line(...a,x,y,selected?mint:edge,selected?4:2);
-          dot(g,x,y,selected?5:d===5?3:4,selected?mint:u===1?amber:faint);
-        }
+      const prefix = "1011".slice(0,n-1);
+      const clock = phase(t,0,0.4)*(n-1);
+      const done = Math.floor(clock);
+      const split = smooth(phase(t,0.53,0.88));
+      const count = 2**done;
+      for (let i=0; i<n; i++) {
+        const x = 400 + (i-(n-1)/2)*145;
+        const u = i===n-1 ? split : cap(clock-i);
+        const c = i===n-1 ? amber : mint;
+        caption(g,x,41,["Peynir","Domates","Zeytin","Marul","Biber"][i],paper,24);
+        card(g,x-44,58,88,52,u<1 ? "·" : i===n-1 ? "0 / 1" : prefix[i],u ? c : faint);
+        g.rect(x-44,118,88*u,5,c);
       }
-      caption(g,642,82,"Bir aday",paper,24);
-      for (let i=0;i<n;i++) {
-        const x=642+(i-(n-1)/2)*46;
-        const complete = i < done;
-        g.rect(x-20,108,40,54,complete ? mint : board,complete ? mint : edge);
-        caption(g,x,144,complete ? bits[i] : "·",complete?ink:faint,27);
+      const code = prefix.slice(0,done) || "—";
+      caption(g,168,186,"Bir tarif",paper,24);
+      card(g,80,199,176,62,code,mint);
+      for (let i=0; i<2; i++) {
+        const y = 181+i*100;
+        const path = [[267,230],[329,230],[433,y],[495,y]];
+        if (split>0) signal(g,path,split,i ? amber : mint);
+        else g.path(path,edge,3);
+        card(g,507,y-30,209,60,null,split ? (i ? amber : mint) : edge);
+        caption(g,594,y+9,split ? prefix : "·",split ? paper : faint,29);
+        caption(g,677,y+9,split===1 ? i : "?",i ? amber : mint,29);
       }
-      caption(g,642,213,"Aday sayısı",paper,24);
-      caption(g,642,268,"2" + "⁰¹²³⁴⁵"[done] + " = " + 2**done,amber,38);
-      const w = 220/n;
-      for (let j = 0; j<n; j++) {
-        g.rect(532+w*j,302,w-4,10,board);
-        g.rect(532+w*j,302,(w-4)*cap(level-j),10,mint);
-      }
-      caption(g,400,380, done < n ? done+" bit tamam   ·   "+2**done+" uç çatallanıyor" :
-        2**(n-1)+" eski uç   ×   2 dal   =   "+2**n+" yeni uç",paper,23);
+      const footer = split===1 ? count+" + "+count+" = "+2*count+" tarif" :
+        done===n-1 ? count+" tarif   ·   son kutu bekliyor" : done+" karar   ·   "+count+" tarif";
+      caption(g,400,371,footer,paper,28);
     },
     {
-      label: "İkili seçim sayısı",
+      label: "Malzeme başına bir bit",
       options: ["5 bit", "4 bit"],
       results: [
-        "Beşinci karardan önce 16 aday vardı. Her birine 0 ya da 1 ekleyince 32 dizi oluştu. Turkuaz yolun dizisi 10110.",
-        "Dördüncü karardan önce 8 aday vardı. Her biri ikiye ayrıldı. Oluşan 16 diziden biri turkuaz yolun gösterdiği 1011.",
+        "Dört malzemeyle 16 tarif vardı. 1011 satırı 10110 ve 10111 oldu. Beşinci malzemeyle 16 bibersiz ve 16 biberli tarif var.",
+        "Üç malzemeyle 8 tarif vardı. 101 satırı 1010 ve 1011 oldu. Dördüncü malzemeyle 8 marulsuz ve 8 marullu tarif var.",
       ],
+      captions: [[],[
+        "Peynir, domates ve zeytin için üç kutu doldur. Her kutuda 0 ya da 1 seçebilirsin. Bu iki değerden birini taşıyan işarete bit denir.",
+        "101, peynirli ve zeytinli bir tarif. Son malzeme marul. Bu tarifin marullu ve marulsuz hâllerini ayrı satırlara yaz.",
+        "Üç kararla oluşan sekiz tarifin her birine bir bit daha ekle. Kaç tarifte son bit 1 olur?",
+      ]],
     },
   );
   add(
     "veritabanlari",
-    "İki tabloyu anahtardan birleştir",
-    "Ödünç kayıtlarında yalnızca ad ve kitap kodu var. Her koddan ilgili kitap satırına, oradan da sağdaki sonuç satırına uzanan yolu izle.",
+    "İki kitap, üç ödünç kaydı",
+    "Ortadaki iki kitap satırına kaç çizgi geliyor? Her çizginin sağda hangi satıra ulaştığını izle.",
     [
-      [
-        "Ayrı tabloları kur",
-        "Ödünç tablosunda kişi ve kitap kodu vardır. Kitap tablosunda her kod bir kez geçer ve bir ad taşır.",
-      ],
-      [
-        "Kodları eşleştir",
-        "Duru ve Ekin aynı K2 kodunu taşıyabilir. İkisinin de çizgisi kitap tablosundaki aynı K2 satırında buluşur.",
-      ],
-      [
-        "Sonuç satırlarını oku",
-        "Eşitlik üzerinden iç birleştirme Duru–Ada, Ekin–Ada, Can–Göl satırlarını üretir. Kitap adını her ödünç kaydında ayrıca saklamak gerekmez.",
-      ],
+      ["Duru’nun kaydını bul", "Ödünç kaydında Duru’nun yanında K2 yazıyor. Ortadaki listede K2’yi bul. Kitabın adı Ada."],
+      ["Ekin’in kodunu izle", "Ekin de K2’yi ödünç almış. Aynı kitap satırına iki çizgi geliyor. Sağda Duru ve Ekin için birer satır açılıyor."],
+      ["Can’ın satırını ekle", "Can’ın K1 kodu Göl’e gidiyor. Ödünç listesindeki üç satırın her birinin katalogda bir karşılığı var."],
     ],
     (g, t) => {
-      const books = { K1: "Göl", K2: "Ada" };
-      const records = [
-        ["Duru", "K2"],
-        ["Ekin", g.choice ? "K1" : "K2"],
-        ["Can", "K1"],
-      ];
-      const counts = { K1: 0, K2: 0 };
-      for (let j = 0; j < 3; j++) {
-        const y = 94 + j * 68;
-        card(g, 79, y, 164, 49, records[j][0] + " · " + records[j][1], blue);
-        const dest = records[j][1] === "K1" ? 112 : 194,
-          u = phase(t, j * 0.16, 0.39 + j * 0.16);
-        signal(
-          g,
-          [
-            [248, y + 23],
-            [314 + j * 12, y + 23],
-            [337 + j * 13, dest],
-            [408, dest],
-          ],
-          u,
-          records[j][1] === "K1" ? amber : mint,
-        );
-        const code = records[j][1];
-        const col = code === "K1" ? amber : mint;
-        const returned = phase(t, 0.39 + j * 0.16, 0.68 + j * 0.16);
-        if (u === 1) {
-          counts[code]++;
-          signal(g, [[551, dest], [568 + 11 * j, dest], [600, y + 24]], returned, col);
+      const books = {K1: "Göl", K2: "Ada"};
+      const loans = [["Duru", "K2"], ["Ekin", g.choice ? "K1" : "K2"], ["Can", "K1"]];
+      const counts = {K1: 0, K2: 0};
+      const y = i => 104 + i * 93;
+      const active = Math.min(2, Math.floor(t * loans.length));
+      const color = key => key === "K1" ? amber : mint;
+      caption(g, 120, 43, "Ödünç", paper, 25);
+      caption(g, 400, 43, "Kitaplar", paper, 25);
+      caption(g, 679, 43, "Sonuç", paper, 25);
+      loans.forEach(([person, code], i) => {
+        const u = phase(t * loans.length, i, i + 1);
+        const cy = code === "K1" ? 133 : 260;
+        const col = color(code), ready = u >= 0.82;
+        if (ready) counts[code]++;
+        card(g, 34, y(i) - 28, 172, 56, person + " · " + code, i === active ? col : blue);
+        card(g, 590, y(i) - 28, 178, 56, ready ? person + " · " + books[code] : "…", ready ? col : faint);
+        if (u > 0) {
+          const from = [[209, y(i)], [241, y(i)], [289, cy + (i - 1) * 12], [317, cy + (i - 1) * 12]];
+          const to = [[483, cy + (i - 1) * 12], [513, cy + (i - 1) * 12], [556, y(i)], [586, y(i)]];
+          signal(g, from, phase(u, 0.04, 0.42), col);
+          if (u >= 0.42) signal(g, to, phase(u, 0.42, 0.82), col);
         }
-        card(g, 608, y, 123, 49, returned === 1 ? books[code] : "·", col);
-      }
-      card(g, 413, 91, 135, 45, "K1 · Göl", amber);
-      card(g, 413, 173, 135, 45, "K2 · Ada", mint);
-      caption(g, 481, 266, "Eşleşen kayıt sayısı", faint, 17);
-      caption(g, 435, 296, "K1 × " + counts.K1, amber, 19);
-      caption(g, 527, 296, "K2 × " + counts.K2, mint, 19);
-      caption(g, 165, 335, "Ödünç kayıtları", faint, 18);
-      caption(g, 478, 335, "Kitaplar", faint, 18);
-      caption(g, 670, 335, "Eşleşen ad", faint, 18);
+      });
+      card(g, 320, 105, 160, 56, "K1 · Göl", amber);
+      card(g, 320, 232, 160, 56, "K2 · Ada", mint);
+      caption(g, 400, 366, "K1 × " + counts.K1 + "      +      K2 × " + counts.K2 + "      →      " +
+        (counts.K1 + counts.K2) + " satır", paper, 26);
     },
     {
       label: "Ekin’in ödünç aldığı kitap",
       options: ["K2 · Ada", "K1 · Göl"],
       results: [
-        "Duru ve Ekin’in K2 kodları Ada satırına, Can’ın K1 kodu Göl satırına bağlanır. Üç sonuç satırı çıkar.",
-        "Ekin’in kodu K1 olunca onun çizgisi Göl’e döner. Sonuç adları sırasıyla Ada, Göl, Göl olur.",
+        "Duru ve Ekin, Ada’yı ayrı ayrı ödünç almış. Can’ın kitabı Göl. Katalogda iki kitap varken sonuçta üç satır var.",
+        "Ekin ve Can, Göl’ü ayrı ayrı ödünç almış. Duru’nun kitabı yine Ada. Sonuçta yine üç satır var.",
       ],
-      captions: [
-        [],
-        [
-          "Ödünç tablosunda Ekin’in kitap anahtarı K1’dir. Kitaplar tablosunda K1, Göl’ün kodudur.",
-          "Duru’nun çizgisi Ada’ya, Ekin ve Can’ın çizgileri Göl’e gider.",
-          "Göl iki kayıtta görünür. Aynı anahtarı iki kişinin kullanması iki ayrı ödünç satırı oluşturur.",
-        ],
-      ],
+      captions: [[], [
+        null,
+        "Ekin’in K1 kodu üstteki Göl satırına ulaşıyor. Ortadaki iki kitaba da şimdi birer çizgi geliyor.",
+        "Can da K1’i ödünç almış. Sonuçta Göl iki ayrı okuyucunun yanında yazıyor.",
+      ]],
     },
   );
   add(
@@ -1255,298 +1240,225 @@
   );
   add(
     "programlama-paradigmalari",
-    "Aynı toplam, iki ayrı yürütme izi",
-    "Solda tek bir kutudaki toplamı güncelle. Sağda her sayı, kalan listenin toplamını bekliyor. Bekleyen işlemler hangi sırayla tamamlanır?",
+    "Hazır toplamlar ve bekleyen işlemler",
+    "Solda kâğıttaki toplamı değiştir. Sağda ilk kartı ayır, kalan kartların toplamını bekle. Boş listenin değeri hangi toplama işlemini başlatıyor?",
     [
-      [
-        "İki yoldan başla",
-        "İki yöntem de 1, 2 ve 3’ü topluyor. Solda ilk sayıyı doğrudan sıfırla topla. Sağda ilk sayıyı bir karta yazıp kalan listenin toplamını iste.",
-      ],
-      [
-        "İçeri doğru git",
-        "Solda değerler birer kez toplanır. Sağda sonuca ulaşmadan önce 1 + (2 + (3 + 0)) biçiminde bekleyen işlemler birikir.",
-      ],
-      [
-        "Bekleyenleri tamamla",
-        "Boş listenin toplamı 0. Son kartta 3 + 0, altında 2 + 3, en altta 1 + 5 işlemlerini yap. Solda da sağda da 6 buldun. Ara toplamların sıraları aynı mı?",
-      ],
+      ["Kartı oku", "İki tarafta da kartları aynı sırayla oku. Solda sıradaki değeri toplama ekle. Sağda aynı değeri bir karta yaz ve listenin geri kalanını bekle."],
+      ["Sıfıra ulaş", "Solda 1, 3 ve 6 hazır. Sağda boş listeye kadar üç işlem birikti. Boş listenin toplamı 0 olduğuna göre en üstteki karta ne yazarsın?"],
+      ["Yığından dön", "En üstte 3 + 0 işlemiyle başla. Bulduğun 3’ü bir alt satıra aktar. İki tarafta da aynı ara sonuçları mı görüyorsun?"],
     ],
-    (g, t) => {
-      const len = g.choice ? 2 : 3,
-        part = 2 * len * phase(t, 0, 0.94),
-        n = Math.floor(part),
-        progress = smooth(part - n),
-        acc = [0, 1, 3, 6][Math.min(len, n)],
-        depth = n <= len ? n : 2 * len - n;
-      chip(g, 130, 168, 152, 80, "Σ " + acc, mint);
-      for (let i = 0; i < 3; i++) {
-        if (i < depth) card(g, 456, 252 - 52 * i, 170, 42, i + 1 + " + □", amber);
+    (g,t) => {
+      const n = g.choice ? 2 : 3;
+      const read = phase(t,0,0.44)*n;
+      const back = phase(t,0.56,0.95)*n;
+      const sum = k => k*(k+1)/2;
+      const total = sum(n);
+      caption(g,400,38,n===3 ? "Kartlar   1, 2, 3" : "Kartlar   1, 2",paper,27);
+      caption(g,196,91,"Döngü",mint,26);
+      caption(g,603,91,"Özyineleme",amber,26);
+      g.line(400,67,400,323,edge,2);
+      for (let i=0; i<n; i++) {
+        const y = 112 + 70*i + (3-n)*35;
+        const u = smooth(cap(read-i));
+        const j = n-1-i;
+        const v = smooth(cap(back-j));
+        const stackY = 112 + 70*j + (3-n)*35;
+        const left = sum(i)+" + "+(i+1)+" = "+(u===1 ? sum(i+1) : "…");
+        const right = (i+1)+" + "+(v===1 ? (total-sum(i+1))+" = "+(total-sum(i)) : "□");
+        card(g,65,y,265,52,u>0 ? left : "·",u>0 ? mint : edge);
+        card(g,470,stackY,265,52,u>0 ? right : "·",v===1 ? mint : u>0 ? amber : edge);
+        if (u>0) g.rect(65,y+56,u*265,4,mint);
+        if (v>0) g.rect(470,stackY+56,v*265,4,mint);
       }
-      if (n < len) {
-        card(g, lerp(292, 456, progress), 252 - 52 * n, 170, 42, n + 1 + " + □", amber);
-        caption(g, 206, 288, acc + " + " + (n + 1), mint, 22);
-      } else {
-        const result = (g.choice ? [0, 2, 3] : [0, 3, 5, 6])[n - len];
-        const offset = 155 * smooth(phase(progress, 0, 0.6));
-        const fall = 52 * smooth(phase(progress, 0.6, 1));
-        card(g, 478 + offset, 252 - 52 * depth + fall, 126, 40, String(result), blue);
-      }
-      caption(g, 211, 86, "Tek hücre", faint);
-      caption(g, 538, 86, "Çağrı yığını", faint);
-      caption(
-        g,
-        400,
-        350,
-        n === 2 * len ? "İki sonuç da " + acc : g.choice ? "Aynı girdi  [1, 2]" : "Aynı girdi  [1, 2, 3]",
-        paper,
-        21,
-      );
+      const current = sum(Math.floor(read));
+      const pending = Math.floor(read)-Math.floor(back);
+      caption(g,196,364,"Toplam   "+current,mint,27);
+      const status = back===n ? "Toplam   "+total :
+        read===n && back<1 ? "Boş liste   →   0" : pending+" işlem bekliyor";
+      caption(g,603,364,status,back===n ? mint : amber,27);
     },
     {
       label: "Toplanacak listenin uzunluğu",
       options: ["Üç öğe", "İki öğe"],
       results: [
-        "1, 2 ve 3 için tek hücrede biriken toplam 6’dır. Özyineleme boş listeye kadar üç ekleme çerçevesi kurar.",
-        "Son öğe çıkarılınca iki bekleyen ekleme kalır. Hem döngü hem özyineleme 1 + 2 = 3 sonucuna ulaşır.",
+        "Döngüde sırayla 1, 3 ve 6 çıktı. Bekleyen kartlar yukarıdan aşağı çözülürken önce 3, sonra 5 ve 6 bulundu.",
+        "İlk iki kartı kullandın. Döngü önce 1, sonra 3 buldu. Özyinelemede önce 2 + 0 = 2, sonra 1 + 2 = 3 tamamlandı.",
       ],
-      captions: [
-        [],
-        [
-          "Girdi [1, 2] listesidir. Bir yol tek toplam hücresini, öteki bekleyen çağrıları kullanır.",
-          "Özyineleme boş listeye indiğinde 1 ve 2 için iki ekleme işlemi bekler.",
-          "Boş listenin toplamı sıfırdır. Geri dönüşte önce 2, sonra 3 bulunur.",
-        ],
-      ],
+      captions: [[],[
+        null,
+        "Solda iki kartın toplamı hazır. Sağda 1 ve 2 ile başlayan iki işlem bekliyor. Boş listenin toplamını hangi karta vereceksin?",
+        "Önce 2 + 0 işlemini tamamla. Sonucu 1 ile başlayan karta götür. İlk işlemde iki taraf hangi değerleri buldu?",
+      ]],
     },
   );
   add(
     "derleyici-ve-yorumlayicilar",
-    "Bir ifadeyi ağaçtan çalıştır",
-    "İfadeyi önce simgelerine ayır, sonra dalları bağla. Hangi ara değerin önce hesaplanacağını ağacın yapısından oku.",
+    "Artı işareti ağacın neresinde?",
+    "Üstteki ifadeyi soldan sağa oku. Ağacı kurduğunda hangi iki sayı aynı dalın ucunda buluşuyor?",
     [
-      [
-        "Simgeleri ayır",
-        "Girdi sayılar ve iki işleçten oluşur. Karakter sırasındaki artı işareti ilk yapılacak işlemi tek başına belirlemez.",
-      ],
-      [
-        "Önceliği dala çevir",
-        "Çarpma daha sıkı bağlandığından 3 ve 4 aynı alt ağacın yapraklarıdır. Artı düğümü 2 ile bu alt ağacı birleştirir.",
-      ],
-      ["Alttan hesapla", "Çarpım 12’ye dönüşür. Son adımda 2 ve 12 kökte birleşir ve 14 çıkar."],
+      ["İşaretleri ayır", "Soldan sağa 2, artı, 3, çarpı ve 4 görüyorsun. Artı işareti çarpmadan önce yazılmış."],
+      ["İlk işlemi dalda bul", "Çarpma daha sıkı bağlanır. Bu yüzden 3 ve 4 aynı dalın uçlarında duruyor. En üstteki artı, çarpımın sonucunu bekliyor."],
+      ["Değerleri yukarı taşı", "Çarpma dalından 12 gelir. En üstteki artı, soldaki 2 ile sağdan gelen 12’yi toplar."],
     ],
     (g, t) => {
-      const tokens = ["2", "+", "3", "×", "4"],
-        dst = g.choice
-          ? [
-              [202, 280],
-              [282, 204],
-              [352, 280],
-              [400, 102],
-              [532, 212],
-            ]
-          : [
-              [270, 212],
-              [400, 102],
-              [446, 280],
-              [520, 204],
-              [602, 280],
-            ],
-        u = smooth(phase(t, 0.12, 0.61));
-      const root = g.choice ? 3 : 1;
-      const nested = g.choice ? 1 : 3;
-      for (const [a, b] of g.choice
-        ? [
-            [3, 1],
-            [3, 4],
-            [1, 0],
-            [1, 2],
-          ]
-        : [
-            [1, 0],
-            [1, 3],
-            [3, 2],
-            [3, 4],
-          ])
-        if (u > 0.25) {
-          const end = point([dst[a], dst[b]], u);
-          g.line(...dst[a], ...end, edge, 3);
-          const v = a === nested ? phase(t, 0.61, 0.75) : phase(t, 0.75, 0.9);
-          if (v > 0) signal(g, [dst[b], dst[a]], v, a === 1 ? mint : amber);
-        }
-      tokens.forEach((v, i) => {
-        const x = lerp(170 + i * 108, dst[i][0], u),
-          y = lerp(175, dst[i][1], u);
-        card(
-          g,
-          x - 27,
-          y - 22,
-          54,
-          44,
-          t >= 0.9 && i === root
-            ? g.choice
-              ? "20"
-              : "14"
-            : t >= 0.75 && i === nested
-              ? g.choice
-                ? "5"
-                : "12"
-              : v,
-          i === 1 ? mint : i === 3 ? amber : blue,
-        );
+      const grouped = Boolean(g.choice);
+      const symbols = ["2", "+", "3", "×", "4"];
+      const root = grouped ? 3 : 1, inner = grouped ? 1 : 3;
+      const paths = grouped ? [[3, 1], [3, 4], [1, 0], [1, 2]] : [[1, 0], [1, 3], [3, 2], [3, 4]];
+      const tree = grouped
+        ? [[102, 303], [185, 207], [265, 303], [280, 110], [386, 207]]
+        : [[106, 207], [212, 110], [225, 303], [306, 207], [388, 303]];
+      const move = smooth(phase(t, 0.16, 0.48));
+      const centers = tree.map(([x, y], i) => [lerp(110 + 68 * i, x, move), lerp(197, y, move)]);
+      const colors = [blue, mint, blue, amber, blue];
+      const first = grouped ? 5 : 12, result = grouped ? 20 : 14;
+      const lower = phase(t, 0.61, 0.77), upper = phase(t, 0.80, 0.94);
+      caption(g, 245, 48, grouped ? "(2 + 3) × 4" : "2 + 3 × 4", paper, 30);
+      if (grouped && t < 0.23) {
+        caption(g, 65, 207, "(", mint, 33);
+        caption(g, 280, 207, ")", mint, 33);
+      }
+      if (move > 0.5) for (const [a,b] of paths) {
+        const progress = a === inner ? lower : upper;
+        if (progress > 0) signal(g, [centers[b], centers[a]], progress, colors[a]);
+        else g.line(...centers[a], ...centers[b], edge, 4);
+      }
+      centers.forEach(([x, y], i) => {
+        const number = i === root && upper === 1 ? result : i === inner && lower === 1 ? first : symbols[i];
+        card(g, x - 28, y - 26, 56, 52, number, colors[i]);
       });
-      caption(
-        g,
-        400,
-        356,
-        g.choice
-          ? t >= 0.9 ? "5 × 4 = 20" : t >= 0.75 ? "2 + 3 = 5" : "(2 + 3) × 4"
-          : t >= 0.9 ? "2 + 12 = 14" : t >= 0.75 ? "3 × 4 = 12" : "2 + 3 × 4",
-        paper,
-        24,
-      );
+      g.line(465, 58, 465, 343, edge, 2);
+      caption(g, 620, 94, "Alt dal", colors[inner], 25);
+      caption(g, 620, 146, t < 0.48 ? "…" : (grouped ? "2 + 3" : "3 × 4") + " = " + (lower === 1 ? first : "?"), paper, 28);
+      caption(g, 620, 230, "Kök", colors[root], 25);
+      caption(g, 620, 282, lower < 1 ? "…" : (grouped ? "5 × 4" : "2 + 12") + " = " + (upper === 1 ? result : "?"), paper, 28);
+      caption(g, 400, 377, move < 1 ? "Simgelerden dallara" : "Kökteki işlem   " + symbols[root], paper, 24);
     },
     {
       label: "İfadenin gruplanışı",
       options: ["2 + 3 × 4", "(2 + 3) × 4"],
       results: [
-        "Çarpım alt ağaçta hesaplanır. Kök, 2 ile 12’yi toplar ve 14 verir.",
-        "Parantez toplamanın önce yapılmasını sağlar. Kök çarpma olur, 5 × 4 = 20 çıkar.",
+        "Önce 3 ile 4 çarpılır. Kök, 2 ile 12’yi toplar ve 14 verir.",
+        "Parantez 2 ile 3’ü aynı dala alır. Kök, 5 ile 4’ü çarpar ve 20 verir.",
       ],
-      captions: [
-        [],
-        [
-          "Parantez 2 ve 3’ü aynı alt ifadeye toplar. Alt satırda bu gruplanışı gör.",
-          "Artı, çarpmanın sol çocuğu olur. Sağ yaprak 4’tür.",
-          "Önce 2 + 3 = 5 hesaplanır. Son çarpım 5 × 4 = 20’dir.",
-        ],
-      ],
+      captions: [[], [
+        "Parantezler 2, artı ve 3’ü çevreliyor. Bu grup çarpmanın solunda tek bir değer verecek.",
+        "Şimdi artı bir alt dalda. 2 ile 3’ü birleştiriyor. Ağacın kökünde çarpma var.",
+        "Toplama dalından 5 gelir. En üstteki çarpma 5 ile 4’ü birleştirir.",
+      ]],
     },
   );
   add(
     "tasarim-desenleri",
-    "Bir olay kaç dinleyiciye ulaşır?",
-    "Gözlemci deseninde tek olay kaynağına üç dinleyici bağla. Bir abonelik kaldırıldığında hangi dinleyicinin yeni değeri aldığına bak.",
+    "Bir ölçümden kaç bildirim çıkar?",
+    "Her birimin son aldığı sıcaklığı ve iki ölçümün teslim işaretlerini izle. Defterin aboneliği iki ölçüm arasında değişebilir.",
     [
-      [
-        "Üç aboneyi bağla",
-        "Bir sıcaklık kaynağı ekran, kayıt ve uyarı birimlerine olay bildiriyor. Kaynak mevcut aboneleri üzerinden iletişim kurar.",
-      ],
-      ["İlk bildirimi yay", "20 derece olayı üç birime ulaşır. Her birim o anda kendi çıktısını günceller."],
-      [
-        "İkinci bildirimi karşılaştır",
-        "Kayıt birimi ayrıldıktan sonra 21 derece olayı kalan iki birime gider. Kayıt biriminde son alınan değer 20 olarak kalır.",
-      ],
+      ["Ölçümü gönder", "Ölçüm 20 derece. Ekran, defter ve uyarı birimi başlangıçta aynı listeye kayıtlı. Kaç bağlantı görüyorsun?"],
+      ["Aboneliğe bak", "Üç birim ilk bildirimi aldı. Defter şimdi listeden ayrılıyor. İlk ölçümün işaretine ve ikinci ölçüm için kalan bağlantılara bak."],
+      ["Teslimleri say", "Yeni ölçüm 21 derece. Defterin son aldığı değerle ikinci sütundaki teslim işaretlerini karşılaştır. Birinci sütunda kaç işaret kaldı?"],
     ],
-    (g, t) => {
-      const src = [227, 190],
-        ys = [83, 191, 297],
-        det = t > 0.55;
-      chip(g, 91, 159, 122, 65, det ? "21 °C" : "20 °C", paper);
-      caption(g, 152, 139, "Kaynak", faint, 18);
-      caption(g, 151, 248, det ? "2. olay" : "1. olay", det ? amber : mint, 18);
-      caption(g, 730, 37, "Alınan", faint, 16);
-      for (let i = 0; i < 3; i++) {
-        const y = ys[i],
-          active = !(!g.choice && i === 1 && det),
-          pts = [src, [322, 190], [376, y], [518, y]],
-          first = phase(t, 0.04, 0.45),
-          second = phase(t, 0.58, 0.93);
-        if (active) signal(g, pts, det ? second : first, det ? amber : mint);
+    (g,t) => {
+      const second = t>=0.55;
+      const removed = !g.choice && t>=0.44;
+      const first = phase(t,0.03,0.35);
+      const next = phase(t,0.56,0.90);
+      const delivered = first===1 ? 3 : 0;
+      const total = delivered + (next===1 ? (removed ? 2 : 3) : 0);
+      caption(g,128,139,"Ölçüm",paper,25);
+      chip(g,55,160,146,65,second ? "21 °C" : "20 °C",second ? amber : mint);
+      caption(g,128,264,second ? "2. olay" : "1. olay",paper,24);
+      caption(g,516,36,"Son değer",paper,23);
+      caption(g,680,36,"1.",mint,23);
+      caption(g,746,36,"2.",amber,23);
+      for (let i=0; i<3; i++) {
+        const y = 84+108*i;
+        const active = !(i===1 && removed);
+        const path = [[217,192],[260,192],[325,y],[395,y]];
+        if (active) signal(g,path,second ? next : first,second ? amber : mint);
         else {
-          g.ctx.setLineDash([5, 7]);
-          g.path(pts.slice(1), edge, 2);
+          g.ctx.setLineDash([5,7]);
+          g.path(path.slice(1),faint,2);
           g.ctx.setLineDash([]);
+          g.line(321,y-12,345,y+12,coral,4);
+          g.line(321,y+12,345,y-12,coral,4);
         }
-        const received = active && second === 1;
-        const val = first < 1 ? "·" : received ? "21" : "20";
-        dot(g, 716, y, 7, first === 1 ? mint : ink, mint);
-        dot(g, 742, y, 7, received ? amber : ink, active ? amber : edge);
-        card(g, 530, y - 23, 157, 48, ["Ekran", "Kayıt", "Uyarı"][i] + " · " + val, received ? amber : active ? mint : faint);
+        const received = active && next===1;
+        const value = received ? "21°" : first===1 ? "20°" : "·";
+        card(g,405,y-28,221,56,["Ekran","Defter","Uyarı"][i]+"   "+value,received ? amber : active ? mint : paper);
+        for (let j=0; j<2; j++) {
+          const ok = j ? received : first===1;
+          const color = j ? amber : mint;
+          const x = 680+66*j;
+          dot(g,x,y,18,ok ? color : ink,ok ? color : edge);
+          if (ok) g.path([[x-9,y],[x-2,y+7],[x+10,y-7]],ink,4);
+        }
       }
-      caption(
-        g,
-        400,
-        368,
-        det ? (g.choice ? "Kayıt aboneliği sürüyor" : "Kayıt birimi ayrıldı") : "Üç etkin abonelik",
-        faint,
-        19,
-      );
+      caption(g,400,375,(removed ? "2 abone" : "3 abone")+"    ·    "+total+" bildirim ulaştı",paper,27);
     },
     {
       label: "İlk olaydan sonra kayıt aboneliği",
       options: ["Abonelikten ayrıl", "Abone kal"],
       results: [
-        "Kayıt dinleyicisi ayrılınca sonraki olay yalnız Ekran ve Uyarı’ya ulaşır. Kayıt değeri 20’de kalır.",
-        "Üç dinleyici de bağlı kalırsa 21 değeri üç kola da yayılır. Kayıt ekranındaki değer de güncellenir.",
+        "Defter ilk bildirimi aldıktan sonra ayrıldı. Son aldığı ölçüm 20 derece. İkinci ölçüm yalnız ekrana ve uyarı birimine ulaştı. Toplam beş bildirim gitti.",
+        "Defter listede kaldığı için 21 derecelik ölçümü de aldı. İki ölçümde üçer bildirim gitti. İki sütunda toplam altı teslim işareti var.",
       ],
-      captions: [
-        [],
-        [null, null, "Kayıt aboneliğini açık bırak. İkinci olay üç dinleyicinin de değerini 21’e taşır."],
-      ],
+      captions: [[],[null,"İlk ölçüm üç birime de ulaştı. Defter abone kalınca ikinci ölçüm için kaç bağlantı açık?","Yeni ölçümün üç satıra da ulaşmasını bekle. İki ölçümün teslim işaretlerini say."]],
     },
   );
   add(
     "makine-ogrenmesi-derin-ogrenme-llm",
-    "Tahminin eğim boyunca düzelmesi",
-    "Doğrunun sabit terimini sıfırda tutup yalnız eğimini değiştir. Kayıp eğrisinde her adımı işaretle. Hedefe vardığını nasıl anlarsın?",
+    "Bir tahmin nasıl düzelir?",
+    "Sarı noktayı izle. Hedef 3. Model her adımda hedefe ne kadar yaklaşıyor?",
     [
-      [
-        "Örneği kur",
-        "Model ŷ = w · x, örnek x = 1 ve hedef 3. Kayıp (w − 3)² olduğundan en düşük değer w = 3’te elde edilir.",
-      ],
-      [
-        "Hatanın eğimini kullan",
-        "Öğrenme oranı 0,25 ile her adım w ← w − 0,25 × 2(w − 3) olur. Sıfırdan başlayan ağırlık ilk adımda 1,5’e ulaşır.",
-      ],
-      [
-        "Adımların küçülmesini izle",
-        "Üç güncelleme sonrasında w = 2,625’tir. Tahmin hedefe yaklaşırken eğim ve adım uzunluğu küçülür.",
-      ],
+      ["İlk tahmini düzelt", "Soldaki 0’dan başla. İlk adımda tahmin 1,5’e gelir. Hedefe kalan uzaklığı alttaki çizgide oku."],
+      ["Uzaklığı tekrar ölç", "Hedefe 1,5 birim kalmıştı. İkinci adımda bunun yarısı kadar ilerlersin. Tahmin 2,25 olur."],
+      ["Son adımı karşılaştır", "İlk adımda 1,5 birim ilerledin. Üçüncüde yalnızca 0,375 birim. Hedefe kalan uzaklık küçüldükçe düzeltme de küçülüyor."],
     ],
     (g, t) => {
-      const ws = g.choice ? [0, 3, 3, 3] : [0, 1.5, 2.25, 2.625],
-        k = Math.min(2, Math.floor(t * 3)),
-        w = lerp(ws[k], ws[k + 1], smooth(3 * t - k)),
-        X = (v) => 161 + 90 * v,
-        Y = (v) => 275 - 20 * (v - 3) ** 2,
-        pts = [];
-      for (let j = 0; j <= 75; j++) {
-        const x = j * 0.07;
-        pts.push([X(x), Y(x)]);
-      }
-      g.path(pts, edge, 3);
-      for (let j = 0; j <= k; j++) dot(g, X(ws[j]), Y(ws[j]), 5, blue);
-      // Adımlar yerinde kalsa bile modelin eğimi yeniden değerlendirdiği görülsün.
-      const slope = 2 * (w - 3);
-      g.line(X(w - 0.58), Y(w) + 11.6 * slope, X(w + 0.58), Y(w) - 11.6 * slope, amber, 2);
+      const rate = g.choice ? 0.5 : 0.25;
+      const guesses = [0];
       for (let i = 0; i < 3; i++) {
-        const start = 530 + 73 * i;
-        g.line(start, 302, start + 62, 302, edge, 5);
-        g.line(start, 302, start + 62 * cap(3 * t - i), 302, mint, 5);
+        const w = guesses[i];
+        guesses.push(w - rate * 2 * (w - 3));
       }
-      caption(g, 635, 335, "Adım " + (k + 1) + " · Eğim " + Number(slope.toFixed(2)).toLocaleString("tr-TR"), faint, 18);
-      dot(g, X(w), Y(w), 11, amber);
-      dot(g, X(3), Y(3), 5, mint);
-      g.line(X(3), Y(3) + 9, X(3), 303, edge, 2);
-      caption(g, X(3), 329, "w = 3", mint, 18);
-      caption(g, 400, 60, "Kayıp (w − 3)²", paper, 23);
-      caption(g, 400, 375, "Tahmin " + Number(w.toFixed(3)).toLocaleString("tr-TR"), amber, 21);
+      const step = Math.min(2, Math.floor(t * 3));
+      const u = phase(3 * t - step, 0.08, 0.8);
+      const w = lerp(guesses[step], guesses[step + 1], smooth(u));
+      const x = v => 70 + 91 * v, y = v => 257 - 18 * (v - 3) ** 2;
+      const tr = v => Number(v.toFixed(3)).toLocaleString("tr-TR");
+      caption(g, 337, 45, "Hedef 3", mint, 27);
+      for (let j = 61; j < 321; j += 14) g.line(x(3), j, x(3), j + 6, mint, 2);
+      g.path(Array.from({length: 61}, (_, i) => [x(i / 10), y(i / 10)]), faint, 3);
+      caption(g, 104, 58, "Kayıp", faint, 22);
+      for (let j = 0; j <= step; j++) dot(g, x(guesses[j]), y(guesses[j]), 6, blue);
+      halo(g, x(3), y(3), 16, mint);
+      g.line(x(w), y(w), x(w), 303, amber, 2);
+      dot(g, x(w), y(w), 10, amber);
+      g.line(70, 303, 616, 303, edge, 3);
+      g.line(x(w), 303, x(3), 303, amber, 7);
+      gem(g, x(w), 303, 10);
+      for (const v of [0, 3, 6]) caption(g, x(v), 338, v, v === 3 ? mint : paper, 23);
+      for (let i = 0; i < 3; i++) {
+        const at = 107 + i * 81, done = i < step || (i === step && u === 1);
+        caption(g, 704, at - 17, (i + 1) + ". adım", faint, 21);
+        caption(g, 704, at + 12, done ? tr(guesses[i + 1]) : "·", done ? paper : faint, 25);
+        g.line(647, at + 27, 761, at + 27, edge, 4);
+        g.line(647, at + 27, 647 + 114 * cap(3 * t - i), at + 27, mint, 4);
+      }
+      caption(g, 400, 379, "Tahmin " + tr(w) + "    ·    Uzaklık " + tr(3 - w), amber, 26);
     },
     {
       label: "Öğrenme oranı",
       options: ["0,25", "0,5"],
       results: [
-        "Kare kayıpta 0,25 oranı her güncellemede hatayı yarıya indirir. Üçüncü adımda tahmin 2,625’tir.",
-        "Bu tek ağırlıklı kare kayıpta 0,5 oranı tek adımda w = 3’e ulaşır. Eğim sıfırlandığından sonraki adımlar yerinde kalır.",
+        "Her adım uzaklığı yarıya indirdi. Üçüncü adımda tahmin 2,625 oldu. Hedefe 0,375 birim kaldı.",
+        "Bu modelde 0,5 oranı ilk adımda tam 3’e ulaştırdı. Kayıp sıfır olduğu için sonraki iki adım tahmini değiştirmedi.",
       ],
-      captions: [
-        [],
-        [
-          null,
-          "Öğrenme oranı 0,5 olunca ilk adım w = 0 − 0,5 × (−6) = 3 olur.",
-          "Ağırlık kayıp eğrisinin dibindedir. Yeni eğim sıfır olduğu için diğer iki güncelleme tahmini değiştirmez.",
-        ],
-      ],
+      captions: [[], [
+        "Bu kez ilk adım üç birim. Tahmin tam hedefte, kayıp eğrisinin en alt noktasında duruyor.",
+        "Şimdi düzeltilecek fark yok. İkinci adımın sonunda da tahmin 3.",
+        "Üçüncü adımda da tahmin değişmedi. Sağdaki üç değerin aynı kaldığını kontrol et.",
+      ]],
     },
   );
   add(

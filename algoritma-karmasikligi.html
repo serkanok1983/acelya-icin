@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Algoritma Karmaşıklığı ve Ölçeklenme: Sınıflar, NP ve Yaklaşık Çözümler</title>
-<meta name="description" content="Bir eşyayı ekle ya da dışarıda bırak. Dört karardan beşe geçince aday sayısını izle, ardından bütün adayları saymakla bir çözümü doğrulamayı karşılaştır.">
+<meta name="description" content="Bir sandviçin içini seçerken kaç karar verirsin? Her tarifi menüye yazınca iş yükünün nasıl büyüdüğünü hesapla. Bir malzemeyi zorunlu tutup tahminini sına.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -55,6 +55,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 [hidden]{display:none!important}
 @media(max-width:760px){.ak-grid,.ak-bottom{grid-template-columns:1fr}.ak-panel{padding:16px}.ak-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.ak-stat strong{font-size:.98rem}body.app-page canvas.ak-canvas{aspect-ratio:1.15}body.app-page canvas.ak-canvas.ak-sq{aspect-ratio:1}.ak-table{font-size:.76rem}.ak-table td,.ak-table th{padding:8px 7px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
@@ -63,7 +64,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="algoritma-karmasikligi">
 <main class="app-content">
 <h1>Algoritma Karmaşıklığı ve Ölçeklenme</h1>
-<p class="hint">Animasyondaki ağacı saymak için P ve NP bölümünde 4 bit ve 5 bit düğmelerini dene. Denenen aday sayısıyla en kötü durumdaki sayıyı ayır. Büyüme sınıflarında bir makineyi hızlandırmanın bu tabloyu nasıl değiştirdiğine bak.</p>
+<section class="field-study" id="sandvic-menusu" data-after-concepts aria-labelledby="menu-baslik">
+  <h3 id="menu-baslik">Büfede her tarife bir fiş</h3>
+  <p>Her fiş bir sipariş. Beşinci malzemeyi eklemeden önce kaç fişin olacağını tahmin et. Sonra her siparişte peynir bulunmasını şart koş.</p>
+  <div class="field-row"><label for="menu-adet">Malzeme sayısı <b id="menu-sayi"></b></label>
+    <input type="range" id="menu-adet" min="1" max="5" step="1" value="4"></div>
+  <p id="menu-sira"></p>
+  <svg viewBox="0 0 324 202" role="img" aria-label="Her sipariş için bir fiş. Üzeri çizili fişler koşulu sağlamıyor." aria-describedby="menu-sira menu-sonuc">
+    <g id="menu-fis"></g>
+  </svg>
+  <label for="menu-peynir"><input type="checkbox" id="menu-peynir">Peynir her siparişte olsun</label>
+  <output id="menu-sonuc" for="menu-adet menu-peynir" aria-live="polite"></output>
+  <p>Dört malzeme serbestken ve beş malzemeden biri zorunluyken menü aynı uzunlukta. Bir siparişi eksiksiz yazmak da aynı sayıda işaret ister mi?</p>
+</section>
+<p>Şimdi <strong>Büyüme sınıfları</strong> tablosunun 2ⁿ satırına bak. Bir tarifi denemek bir işlem sürerse kaç malzemelik bir menüyü bir saniyede tarayabilirsin? <strong>P ve NP</strong> deneyinde 4 bit ve 5 bit düğmelerini kullan. Aranan tutarı bulana kadar kaç tarif denenmiş?</p>
 <div class="ak-tabs" role="tablist" aria-label="Karmaşıklık deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-growth" role="tab" aria-controls="panel-growth" aria-selected="true" tabindex="0">01 · Büyüme sınıfları</button>
 <button type="button" class="app-btn-ghost" id="tab-np" role="tab" aria-controls="panel-np" aria-selected="false" tabindex="-1">02 · P ve NP</button>
@@ -242,7 +256,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <article><h2>Sezgiseller garanti vermez</h2><p class="ak-note">En yakın komşu yöntemi için sabit bir oran garantisi yoktur: üçgen eşitsizliğine uyan örneklerde bile oran log n ile büyüyebilir (Rosenkrantz ve arkadaşları). 2-opt bir yerel en iyidir; en kısa turu bulduğunun garantisi yoktur. Burada görülen küçük oranlar düzgün dağılmış küçük örneklerin ölçümüdür, en kötü durum değildir.</p><p class="ak-note">Held–Karp kesin sonucu Θ(n²·2ⁿ) zamanda ve Θ(n·2ⁿ) bellekte verir (Bellman; Held ve Karp, 1962). Bu, (n − 1)!/2 turu tek tek denemekten çok daha iyidir ama yine üsteldir.</p></article></div>
 </section>
 
-<details class="ak-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="ak-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bu laboratuvar saniye ölçmez; soyut adımları sayar (aday, toplama, literal değerlendirmesi, dinamik programlama geçişi). Gerçek çalışma süresini önbellek, derleyici ve paralellik değiştirir. Bütün örnekler tohumlu bir sözde rastgele üreteçle üretilir; aynı tohum aynı örneği verir. Ölçülen tabanlar ve oranlar seçilen örnek dağılımına aittir; en kötü durumu temsil etmez. Sayı biçimi: ondalık virgül, binlik ayırıcı bölünmez boşluk, eksi işareti “−”; 10⁷ ve üstü sayılar üç anlamlı basamakla a,bc × 10ᵏ biçiminde yazılır. Bir yıl 365,25 gün alınır. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Cook%E2%80%93Levin_theorem">Cook–Levin theorem</a>: Cook 1971 (STOC), Levin 1973.</li>
@@ -273,6 +287,44 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
   </div>
 </section>
 </main>
+<script>
+(() => {
+  const amount = document.getElementById("menu-adet");
+  const cheese = document.getElementById("menu-peynir");
+  const tickets = document.getElementById("menu-fis");
+  const names = ["peynir", "domates", "zeytin", "marul", "biber"];
+  function menu() {
+    const n = amount.valueAsNumber;
+    const free = n - Number(cheese.checked);
+    const rows = 2 ** free;
+    document.getElementById("menu-sayi").textContent = n;
+    document.getElementById("menu-sira").textContent = "Soldan sağa " + names.slice(0,n).join(", ") + ". 1 yazıyorsa ekle, 0 yazıyorsa atla.";
+    const count = 2 ** n;
+    const cols = Math.min(4,count);
+    const h = 54 + 37 * count / cols;
+    tickets.ownerSVGElement.setAttribute("viewBox", "0 0 324 " + h);
+    const parts = ['<text x="162" y="28" font-size="19">' + rows + ' geçerli fiş</text>'];
+    for (let i=0; i<count; i++) {
+      const bits = i.toString(2).padStart(n, "0");
+      const valid = !cheese.checked || bits[0] === "1";
+      const x = 162 + 78 * (i % cols - (cols-1)/2);
+      const y = 57 + 37 * Math.floor(i/cols);
+      parts.push(`<g transform="translate(${x} ${y})" data-tarif="${bits}" data-gecerli="${valid}">
+        <rect x="-35" y="-15" width="70" height="31" rx="5" fill="${valid ? "#234957" : "#243244"}"/>
+        <text y="6" font-family="monospace" font-size="19" fill="${valid ? "#91f5dc" : "#bcc7d0"}">${bits}</text>
+        ${valid ? "" : '<path d="M-32 8 L32 -7" stroke="#ffac90" stroke-width="2.5"/>'}
+      </g>`);
+    }
+    tickets.innerHTML = parts.join("");
+    document.getElementById("menu-sonuc").textContent =
+      n + " kutu, " + free + " serbest seçim. " + rows + " geçerli fişte toplam " + rows*n + " işaret var. " +
+      (cheese.checked ? "0 ile başlayan " + (count-rows) + " fişin üzerini çizdik." : "Sade ekmek de menüde.");
+  }
+  amount.addEventListener("input", menu);
+  cheese.addEventListener("change", menu);
+  menu();
+})();
+</script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -609,7 +661,7 @@ function values(tab,v){if(tab==='np'&&v.pProb){$('pProb').value=v.pProb;clampNp(
 const tabs=['growth','np','red','approx'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});outputs();renders[name]();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>values(t,defaults[t]);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
-for(const e of document.querySelectorAll('.app-content input,.app-content select')){const panel=e.closest('[role=tabpanel]').id.replace('panel-','');e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{outputs();renders[panel]();});}
+for(const e of document.querySelectorAll('[role=tabpanel] input,[role=tabpanel] select')){const panel=e.closest('[role=tabpanel]').id.replace('panel-','');e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{outputs();renders[panel]();});}
 $('gPresetSort').onclick=()=>values('growth',{gA:'n2',gCA:'1',gB:'nlogn',gCB:'30',gScale:'loglog',gMax:3});
 $('gPresetExp').onclick=()=>values('growth',{gA:'exp',gCA:'1',gB:'n3',gCB:'1000',gScale:'log',gMax:2});
 $('gPresetLog').onclick=()=>values('growth',{gA:'n',gCA:'1',gB:'log',gCB:'100',gScale:'loglog',gMax:4});
@@ -621,7 +673,17 @@ $('pSatEasy').onclick=()=>values('np',{...defaults.np,pProb:'sat',pN:14,pRatio:2
 $('pNo').onclick=()=>values('np',{...defaults.np,pMode:'random',pSeed:3});
 $('rTight').onclick=()=>values('red',{rMode:'tight'});$('rUnsat').onclick=()=>values('red',{rMode:'unsat'});$('vSparse').onclick=()=>values('approx',{vP:0.1});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')values(active,defaults[active]);});
-let lastWidth=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastWidth)<.5)return;lastWidth=w;renders[active]();}).observe(document.querySelector('.app-content'));
+
+// Açıklama satırları uzadığında aynı genişlikteki çizimi yeniden kurma.
+let layoutWidth = 0, layoutFrame;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (Math.abs(width - layoutWidth) < 0.5) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(() => renders[active]());
+}).observe(document.querySelector('.app-content'));
+
 new MutationObserver(()=>renders[active]()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 Object.values(defaults).forEach(v=>Object.entries(v).forEach(([id,x])=>{const e=$(id);if(e.type==='checkbox')e.checked=x;else e.value=x;}));clampNp();outputs();renderGrowth();
 })();

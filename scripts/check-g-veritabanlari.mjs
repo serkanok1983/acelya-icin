@@ -248,7 +248,7 @@ if(process.argv.includes('--browser')){
   assert(chromium,'playwright bulunamadı');
   const server=createServer((req,res)=>{const file=join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root)||!fs.existsSync(file)||fs.statSync(file).isDirectory()){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'})[extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const before=checks;
-  try{browser=await chromium.launch();
+  try{browser=await chromium.launch({args:['--mute-audio']});
     for(const[theme,width]of[['light',390],['dark',1280]]){const ctx=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:width<500?2:1});await ctx.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);
       const page=await ctx.newPage();page.setDefaultTimeout(6000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/404|Failed to load resource/.test(m.text()))errors.push(m.text());});
       await page.goto(`http://127.0.0.1:${server.address().port}/veritabanlari.html`);

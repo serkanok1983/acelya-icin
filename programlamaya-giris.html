@@ -78,7 +78,7 @@
 .pg-steps-list li{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;line-height:1.9;color:var(--text)}
 .pg-prec{margin:8px 0 0;padding-left:1.4em}
 .pg-prec li{line-height:1.8}
-.pg-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.pg-links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
 .pg-links a{display:block;border:1px solid var(--border);background:var(--bg-card);border-radius:10px;padding:14px;text-decoration:none;color:var(--text)}
 .pg-links a strong{display:block;margin-bottom:6px;color:var(--accent)}
 .pg-links a small{display:block;color:var(--text-muted);line-height:1.6;font-size:.8rem}
@@ -101,20 +101,37 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .pg-o1{order:1}.pg-o2{order:2}.pg-o3{order:3}.pg-o4{order:4}.pg-o5{order:5}.pg-o6{order:6}.pg-o7{order:7}.pg-o8{order:8}.pg-o9{order:9}.pg-o10{order:10}.pg-o11{order:11}.pg-o12{order:12}.pg-o13{order:13}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
 </head>
 <body class="app-page" data-page="programlamaya-giris">
 <main class="app-content">
-<h1>Programlamaya Giriş: Değişken, Koşul, Döngü, Fonksiyon ve Liste</h1>
-<p class="hint">Bu sayfada okuyarak değil yazarak öğrenirsin: her kavramın küçük bir programı var, onu değiştirip çalıştırabilir, satır satır izleyebilirsin. Programlar sayfanın içindeki küçük bir yorumlayıcıda çalışır; hiçbir şey saklanmaz ya da gönderilmez.</p>
+<h1>Programlamaya Giriş</h1>
+<section class="field-study" id="iki-puan" data-after-concepts aria-labelledby="puan-baslik">
+  <h3 id="puan-baslik">İki program ilk kez hangi turda ayrılıyor?</h3>
+  <p>İkisi de sıfır puanla başlıyor. A her kartı puana ekliyor. B yalnız karttaki sayıyı yazıyor. İkinci turu açmadan önce iki sonucu tahmin et.</p>
+  <svg viewBox="0 0 340 210" role="img" aria-label="Üç kart ve her turun sonunda A ile B programlarının gösterdiği puanlar" aria-describedby="puan-sonuc">
+    <text x="37" y="37">Kart</text>
+    <text x="12" y="84" text-anchor="start" fill="#73e7d1">A · puan = puan + kart</text>
+    <text x="12" y="157" text-anchor="start" fill="#ffcf83">B · puan = kart</text>
+    <g id="puan-iz"></g>
+  </svg>
+  <div class="field-row">
+    <label for="puan-tur">Tamamlanan tur <b id="puan-tur-no"></b></label>
+    <input type="range" id="puan-tur" min="0" max="3" value="1" step="1">
+  </div>
+  <label for="puan-sifir"><input type="checkbox" id="puan-sifir">İkinci kartı 5 yerine −2 yap</label>
+  <output id="puan-sonuc" for="puan-tur puan-sifir" aria-live="polite"></output>
+  <p>Son turda ikinci kartı değiştir. Yalnız bitiş puanına baksaydın B’deki hatayı hangi durumda gözden kaçırırdın?</p>
+</section>
 
 <div class="pg-tabs" role="tablist" aria-label="Programlamaya giriş bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-ders" role="tab" aria-controls="panel-ders" aria-selected="true" tabindex="0">01 · Kavramlar</button>
 <button type="button" class="app-btn-ghost" id="tab-alistirma" role="tab" aria-controls="panel-alistirma" aria-selected="false" tabindex="-1">02 · Alıştırmalar</button>
 <button type="button" class="app-btn-ghost" id="tab-hata" role="tab" aria-controls="panel-hata" aria-selected="false" tabindex="-1">03 · Sık yapılan hatalar</button>
-<button type="button" class="app-btn-ghost" id="tab-sonra" role="tab" aria-controls="panel-sonra" aria-selected="false" tabindex="-1">04 · Bundan sonra</button>
+<button type="button" class="app-btn-ghost" id="tab-sonra" role="tab" aria-controls="panel-sonra" aria-selected="false" tabindex="-1">04 · Python ve JavaScript</button>
 </div>
 
 <!-- ============ 01 · KAVRAMLAR ============ -->
@@ -281,19 +298,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </ul>
 </article>
 
-<article class="pg-block">
+<article class="pg-block" data-reading-next>
 <h2>Bundan sonra</h2>
-<p>Değişken, koşul, döngü, fonksiyon ve liste her programlama dilinin ortak çekirdeğidir. Sonraki adım, bu araçlarla <em>iyi</em> yöntemler kurmak ve veriyi doğru biçimde tutmaktır.</p>
-<div class="pg-links">
-<a href="algoritmalar.html"><strong>Algoritmalar</strong><small>Aynı işi yapan iki yöntemin attığı adımları saymak: sıralama, arama, çizgeler.</small></a>
-<a href="veri-yapilari.html"><strong>Veri Yapıları</strong><small>Liste, yığın, kuyruk, hash tablosu, ağaç: hangi iş için hangi raf.</small></a>
-<a href="siralama-algoritmalari.html"><strong>Sıralama Algoritmaları</strong><small>Bu sayfadaki döngü ve liste bilgisiyle yazılabilen ilk büyük konu.</small></a>
-<a href="programlama-paradigmalari.html"><strong>Programlama Paradigmaları</strong><small>Buyurgan, fonksiyonel, mantıksal: aynı problemi farklı düşünmek.</small></a>
-<a href="derleyici-ve-yorumlayicilar.html"><strong>Derleyici ve Yorumlayıcılar</strong><small>Bu sayfadaki yorumlayıcının yaptığı işin kendisi: sözcük çözümleme, ayrıştırma, yürütme.</small></a>
-<a href="mantik-kapilari.html"><strong>Mantık Kapıları</strong><small><code>ve</code>, <code>veya</code>, <code>değil</code> işlemlerinin donanımdaki karşılığı: bir bilgisayarın 0 ve 1'lerle nasıl hesap yaptığı.</small></a>
-<a href="makine-dili-assembly-c.html"><strong>Makine Dili → Assembly → C</strong><small>Bir döngünün ve fonksiyon çağrısının işlemcide neye dönüştüğü.</small></a>
-</div>
-<p>Üniversitede bu konular mühendislik ve fen fakültelerinin ilk yılındaki “Bilgisayar Programlama” ya da “Programlamaya Giriş” derslerinin konusudur; aynı araçlar sonra sayısal yöntemler, veri analizi, ölçüm verisini işleme ve benzetim derslerinde her gün kullanılır.</p>
+<ul class="pg-links">
+<li><a href="algoritmalar.html"><strong>Algoritmalar</strong><small>Aynı işi yapan iki yöntemin attığı adımları saymak: sıralama, arama, çizgeler.</small></a></li>
+<li><a href="veri-yapilari.html"><strong>Veri Yapıları</strong><small>Liste, yığın, kuyruk, hash tablosu, ağaç: hangi iş için hangi raf.</small></a></li>
+<li><a href="siralama-algoritmalari.html"><strong>Sıralama Algoritmaları</strong><small>Bu sayfadaki döngü ve liste bilgisiyle yazılabilen ilk büyük konu.</small></a></li>
+<li><a href="programlama-paradigmalari.html"><strong>Programlama Paradigmaları</strong><small>Buyurgan, fonksiyonel, mantıksal: aynı problemi farklı düşünmek.</small></a></li>
+<li><a href="derleyici-ve-yorumlayicilar.html"><strong>Derleyici ve Yorumlayıcılar</strong><small>Bu sayfadaki yorumlayıcının yaptığı işin kendisi: sözcük çözümleme, ayrıştırma, yürütme.</small></a></li>
+<li><a href="mantik-kapilari.html"><strong>Mantık Kapıları</strong><small><code>ve</code>, <code>veya</code>, <code>değil</code> işlemlerinin donanımdaki karşılığı: bir bilgisayarın 0 ve 1'lerle nasıl hesap yaptığı.</small></a></li>
+<li><a href="makine-dili-assembly-c.html"><strong>Makine Dili → Assembly → C</strong><small>Bir döngünün ve fonksiyon çağrısının işlemcide neye dönüştüğü.</small></a></li>
+</ul>
 <h3 class="pg-h3">Hangi gerçek dil?</h3>
 <p>Bir sıralama yok; seçim gideceğin bölüme ve yapmak istediğin işe bağlıdır. <strong>Python</strong> pek çok üniversitede giriş dili olarak ve bilimsel hesapta yaygındır; bu sayfadaki dile en yakın olanıdır. <strong>JavaScript</strong> her tarayıcıda çalışır; bu sayfa da onunla yazıldı. <strong>C</strong> bellek ve işlemciye yakındır, gömülü sistemlerde ve işletim sistemlerinde kullanılır. <strong>Java</strong> ve <strong>C#</strong> büyük yazılım projelerinde, nesne yönelimli tasarımla sık görülür. Değişkeni, koşulu, döngüyü ve fonksiyonu bir dilde kavrayan biri ikinci dili çok daha hızlı öğrenir: değişen çoğunlukla yazım biçimidir.</p>
 </article>
@@ -302,7 +317,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <h2>Programların nasıl çalıştırıldığı</h2>
 <p>Yazdığın program tarayıcının JavaScript motoruna kod olarak verilmez (<code>eval</code> kullanılmaz). Sayfadaki küçük yorumlayıcı metni önce sözcüklere ayırır, sonra bir söz dizimi ağacına çevirir, sonra ağacı satır satır yürütür. Programın erişebildiği tek şey kendi değişkenleri, girdi kutusu ve çıktı panelidir: ağa, sayfaya ya da tarayıcı belleğine ulaşamaz.</p>
 <p>Sınırlar: en çok 100&#8239;000 adım (her çalışan satır ve her döngü denetimi bir adım), 200 kat iç içe fonksiyon çağrısı, 2000 çıktı satırı, 100&#8239;000 elemanlı liste ya da metin. Bitmeyen bir döngü bu yüzden sayfayı kilitlemez; program durdurulur ve nedeni yazılır. Adım adım izleme ilk 2000 adımı kaydeder. Sayılar JavaScript'in 64 bitlik kayan noktalı sayılarıdır: 2<sup>53</sup>'ten büyük tam sayılar tam tutulmaz ve <code>0.1 + 0.2</code> → <code>0.30000000000000004</code> çıkar (Python ve JavaScript de aynı sonucu verir).</p>
-<p>Çeviriler, alıştırmaların örnek çözümleri üzerinde gerçek Python 3 ve Node.js ile çalıştırılıp aynı çıktıyı verdikleri sınanarak denetlendi. Sayfa hiçbir şey saklamaz ve hiçbir yere göndermez.</p>
+<p>Alıştırmaların örnek çözümlerini Python 3 ve Node.js ile de sınayabilirsin. Bu sayfadaki yorumlayıcı programını tarayıcıda çalıştırır. Deftere yazdığın tahmin ve gözlemleri aynı cihazda yeniden açabilirsin.</p>
 </article>
 </section>
 </main>
@@ -879,6 +894,41 @@ Object.defineProperty(window,'ProgLab',{value:ProgLab,writable:false,configurabl
 (()=>{
 'use strict';
 const K=window.ProgLab,$=id=>document.getElementById(id);
+function compareScores(){
+  const cards = [2, $('puan-sifir').checked ? -2 : 5, -3];
+  const turn = Number($('puan-tur').value);
+  const score = value => String(value).replace('-', '−');
+  function trace(expression) {
+    const source = `puan = 0
+her kart için [${cards.join(', ')}]
+  puan = ${expression}
+  yaz(puan)
+son`;
+    return [0, ...K.run(source).output.map(Number)];
+  }
+  const a = trace('puan + kart'), b = trace('kart');
+  const cell = (x, y, value, color, current) =>
+    `<rect x="${x-32}" y="${y-18}" width="64" height="36" rx="8" fill="#1e394d" stroke="${color}" stroke-width="${current ? 3 : 1}"/>
+     <text x="${x}" y="${y+6}" font-size="18" fill="${color}">${value}</text>`;
+  const rows = [a,b].map((values,r) => values.map((v,i) => {
+    const y = 112 + r * 73, x = 42 + 85*i;
+    const color = i > turn ? '#a1b3c2' : r ? '#ffcf83' : '#73e7d1';
+    return (i ? `<text x="${x-42}" y="${y+5}" fill="${color}">→</text>` : '') +
+      cell(x, y, i > turn ? '…' : score(v), color, i === turn);
+  }).join(''));
+  $('puan-iz').innerHTML = cards.map((c,i) => cell(127+85*i, 32, score(c), '#d5e9fa', i+1 === turn)).join('') + rows.join('');
+  $('puan-tur-no').textContent = turn + ' / 3';
+  const summary = `Kartlar ${cards.map(score).join(', ')}. `;
+  const line = turn ? `${turn}. turda A, ${score(a[turn-1])} + (${score(cards[turn-1])}) = ${score(a[turn])} hesabını yaptı. B, karttaki ${score(b[turn])} değerini yazdı. ` : '';
+  const reason = turn === 0 ? 'İki programda da puan 0.' :
+    turn === 1 ? 'Başlangıç puanı sıfır olduğu için ikisi aynı sonucu verdi.' :
+    a[turn] === b[turn] ? 'A ikinci turu 0 puanla bitirdi. İkinci turda ayrılan göstergeler şimdi yeniden aynı.' :
+    `A önceki turdan ${a[turn-1]} puan taşıdı. B bu puanı kullanmadı.`;
+  $('puan-sonuc').textContent = summary + line + reason;
+}
+$('puan-tur').addEventListener('input',compareScores);
+$('puan-sifir').addEventListener('change',compareScores);
+compareScores();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const KEYS=[['(','sol parantez'],[')','sağ parantez'],['[','sol köşeli parantez'],[']','sağ köşeli parantez'],['=','atama'],['==','eşit mi'],['<','küçük'],['>','büyük'],['"','tırnak'],[',','virgül'],['+','artı'],['-','eksi'],['*','çarpı'],['/','bölü'],['%','kalan'],['  ','iki boşluk girinti','⇥']];
 const KIND={'söz dizimi':'Yazım hatası','çalışma':'Çalışma hatası','sınır':'Durduruldu'};

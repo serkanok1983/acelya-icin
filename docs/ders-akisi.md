@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 140/500 ders tamamlandı.** İlk sekiz dersin ardından on bir turda 132 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada programlama, veri ve algoritmalar var. Kalan 360 ders 30 tura ayrıldı.
+**20 Aralık 2026 · 152/500 ders tamamlandı.** İlk sekiz dersin ardından on iki turda 144 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada iktisat, nüfus ve toplumsal ilişkiler var. Kalan 348 ders 29 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -261,6 +261,29 @@ Bir tahtadan iki kare çıkarınca geriye 34 kare kalıyor. İki farklı kesim i
 390 × 844 piksel Chromium görünümünde `82317c4` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,61 ekrandan 1,61 ekrana, çözümlü örnek başlığının uzaklığı 18,76 ekrandan 3,64 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için 8,67 ekrandan 17,36 ekrana taşındı. Bu değerler sayfadaki konumları gösteriyor. Öğrencinin ne öğrendiğini anlamak için yeni bir örnekte gerekçesini dinlemek gerekiyor.
 
 48 deneyin kayıt kimlikleri korundu. Önceki sürümün deneyleriyle 12 yeni örnek sorusuna birer deneme yanıtı girdik. Yanıtları güncelledikten sonra 60 kaydın her iki yanıtını defterde açtık. Metni değişen 22 soruda önceki sorunun ve ona ait gözlemin korunduğunu da denetledik.
+
+## Programlama, veri ve algoritmalar turu
+
+İki puan göstergesi de oyunun sonunda −3 yazıyor. Biri her kartı önceki puana ekledi, diğeri yalnızca son kartı gösterdi. Hangi turda birbirinden ayrıldılar? Bu derslerde öğrenciden bir ara adım seçmesini, orada neler olacağını tahmin etmesini ve sonucu değiştirmenin bir yolunu bulmasını istiyoruz. Bir kartın yerini değiştirmek, köprüyü kapatmak ya da alarmı listenin sonuna taşımak ilk açıklamasını sınamasına yardım ediyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Programlamaya giriş](https://serkanok1983.github.io/acelya-icin/programlamaya-giris.html#iki-puan) | Kartları tek tek açıp puanı toplayan programla yalnız son kartı gösteren programı karşılaştırıyor. | İki program da oyunu −3 puanla bitirdiğinde hangi tura bakarak hatayı yakaladın? |
+| [Veritabanları](https://serkanok1983.github.io/acelya-icin/veritabanlari.html#uc-kitap) | Ekin’in ödünç aldığı kitabı değiştirip hiç alınmayanları da rapora ekliyor. | K2 yerine K3 kodlu Ada’yı seçince üç ödünç kaydı durduğu hâlde sonuçtan neden bir satır eksildi? |
+| [Derleyici ve yorumlayıcılar](https://serkanok1983.github.io/acelya-icin/derleyici-ve-yorumlayicilar.html#ucuncu-komut) | Parantez ekleyip üçüncü komutun yığında bıraktığı sayıları inceliyor. | Son çarpan 1 olunca iki program da 5 yazdı. Üçüncü komuttan sonra gördüğün hangi sayı parantezin yerini ele verdi? |
+| [Makine öğrenmesi, derin öğrenme ve dil modelleri](https://serkanok1983.github.io/acelya-icin/makine-ogrenmesi-derin-ogrenme-llm.html#hedefin-otesi) | Öğrenme oranını değiştirip üç adım boyunca tahminin hedefe uzaklığını ve kaybı ölçüyor. | Hedef 4 iken ilk adımda 2 ve 6 tahminleri neden aynı kaybı verdi? |
+| [Veri yapıları](https://serkanok1983.github.io/acelya-icin/veri-yapilari.html#ekleme-yeri) | Bir şarkıyı iki kaydın arasına ekliyor. Önceki düğümün adresini bilince hangi işlemlerin değiştiğini sayıyor. | Hiçbir oku izlemen gerekmediği hâlde neden iki bağlantı yazdın? |
+| [Algoritmalar](https://serkanok1983.github.io/acelya-icin/algoritmalar.html#kayip-kart) | Yedi kartta ikili arama yapıp iki kartın yerini değiştiriyor. | 17 hâlâ masadayken arama neden “bulunamadı” dedi? İlk hangi adımda yanlış kartı eledin? |
+| [Sıralama yarışı](https://serkanok1983.github.io/acelya-icin/siralama-yarisi.html#yazma-bedeli) | Aynı dizide hızlı ve birleştirmeli sıralamanın karşılaştırma ve yazma giderlerini ayrı ayrı izliyor. | 32 kartta bir yazmanın bedelini 1’den 1,3’e çıkardığında yöntemler neden berabere kaldı? |
+| [Sıralama ve kararlılık](https://serkanok1983.github.io/acelya-icin/siralama-algoritmalari.html#gise-sirasi) | Dördüncü bileti iki farklı yoldan başa alıp eşit puanlı biletlerin izini sürüyor. | Puanlar aynı sırada göründüğü hâlde A nasıl B ve C’nin arkasına düştü? |
+| [Yol bulma](https://serkanok1983.github.io/acelya-icin/yol-bulma-algoritmalari.html#kopru-yolu) | Kıyı yolunu uzatıp köprüyü kapatıyor. En az adımla en düşük bedeli karşılaştırıyor. | İki yolun bedeli eşitken köprüyü kapatmak adım sayısını ve ödeyeceğin tutarı nasıl etkiliyor? |
+| [Algoritma karmaşıklığı](https://serkanok1983.github.io/acelya-icin/algoritma-karmasikligi.html#sandvic-menusu) | Büfeye beşinci malzemeyi ekleyip her sandviçte peynir olmasını şart koşuyor. | Dört malzeme serbestken de beş malzemeden biri zorunluyken de 16 fiş var. İkinci menüyü yazmak için neden daha çok işaret gerekti? |
+| [Programlama paradigmaları](https://serkanok1983.github.io/acelya-icin/programlama-paradigmalari.html#iki-parantez) | Üç kartı iki farklı sırayla grupluyor, toplamayı çıkarmaya çevirip son kartı değiştiriyor. | Son kart 0 olduğunda iki çıkarma işlemi de aynı sonucu verdi. Hangi ara değerler sana farklı yollar izlediğini gösterdi? |
+| [Tasarım desenleri](https://serkanok1983.github.io/acelya-icin/tasarim-desenleri.html#alarm-sirasi) | Tek seferlik alarmın abone listesindeki yerini değiştiriyor ve bildirimi listenin kopyasıyla yineliyor. | Alarm ikinci sıradan ayrılınca günlük ilk ölçümü kaçırdı. Alarm son sıradan ayrılınca neden kimse atlanmadı? |
+
+390 × 844 piksel Chromium görünümünde `5e9a5fb` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,20 ekrandan 1,60 ekrana, çözümlü örnek başlığının uzaklığı 20,75 ekrandan 3,64 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Sayfa başına uzaklığı 8,26 ekrandan 17,46 ekrana çıktı. Bu sayılar yerleşimi ölçüyor. Öğrenmeyi değerlendirmek için öğrencinin ikinci örnekte hangi ara adımı seçtiğini ve gerekçesini dinlemek gerekiyor.
+
+Önceki sürümdeki 48 deneyin kayıt kimliklerini koruduk. Bu deneyler ile 12 yorum sorusuna deneme yanıtları girdik. Yanıtları güncelledikten sonra 60 kaydın her iki yanıtını da defterde açtık. Metni değişen 55 soruda önceki soru ve gözlem de saklandı.
 
 ## Her ders için çalışma biçimi
 
