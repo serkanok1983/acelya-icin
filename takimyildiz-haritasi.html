@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Takımyıldız Haritası: Gökyüzünün Koordinatları</title>
-<meta name="description" content="Kutup Yıldızı'nın yüksekliği enlemini söyler, yıldız günü her gece 3 dk 56 s erken doğmayı açıklar, küresel trigonometri de bir yıldızın ne zaman nerede olacağını saniyesine kadar hesaplar.">
+<meta name="description" content="Aynı yıldızın izini iki enlemde çiz. Kutba uzaklığını ölç, sonra kuzeye gidince neden artık batmadığını göster.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -78,6 +78,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .tk-stat strong{font-size:.9rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  #kutup-yolcu, #kutup-yildizlar { transition: transform .22s ease-out; }
+}
+</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -85,7 +91,42 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="takimyildiz-haritasi">
 <main class="app-content">
 <h1>Takımyıldız Haritası: Gökyüzünün Koordinatları</h1>
-<p class="hint">Her yıldızın gökte değişmeyen bir adresi vardır: sağ açıklık α ve dik açıklık δ. Onu hangi yükseklikte ve yönde göreceğin ise yalnız enlemine, tarihe ve saate bağlıdır. Gökyüzünü kur ve döndür, Kutup Yıldızı'nın yüksekliğini enleminle karşılaştır, bir yıldızın her gün neden yaklaşık 4 dakika erken doğduğunu ölç.</p>
+<section class="field-study" data-after-concepts id="kutup-izi" aria-labelledby="kutup-baslik">
+  <h3 id="kutup-baslik">Yıldızın izini ufka değdir</h3>
+  <p>Kuzeye bakıyorsun. İlk yıldız kuzey gök kutbundan 30° uzakta. Sarı izi bir tam tur boyunca izle. Hangi enlemde en alt nokta tam ufka değer?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kuzey gök kutbuna bakış. Kesikli iz yıldızın ufkun altında kalan yolunu gösteriyor." aria-describedby="kutup-sonuc">
+    <defs>
+      <linearGradient id="kutup-gece" x2="0" y2="1"><stop stop-color="#09152d"/><stop offset="1" stop-color="#315b80"/></linearGradient>
+      <radialGradient id="kutup-isik"><stop stop-color="#fffdeb"/><stop offset=".18" stop-color="#ffe4a3"/><stop offset="1" stop-color="#ffb75b" stop-opacity="0"/></radialGradient>
+      <clipPath id="kutup-ust"><rect id="kutup-pencere" width="352" height="200"/></clipPath>
+    </defs>
+    <rect width="352" height="248" fill="url(#kutup-gece)"/>
+    <g id="kutup-yildizlar" fill="#daeaff"></g>
+    <g id="kutup-zemin">
+      <rect width="352" height="248" fill="#081528"/>
+      <path d="M0 0H352" stroke="#5ce4c3" stroke-width="2"/>
+      <text x="36" y="20" fill="#8af5d5">Ufuk</text>
+    </g>
+    <path d="M112 30V205" stroke="#a0c8e0" stroke-dasharray="3 5"/>
+    <g id="kutup-yol">
+      <circle cx="112" cy="116" r="60" stroke="#aebbcc" fill="none" stroke-width="2" stroke-dasharray="4 5"/>
+      <circle cx="112" cy="116" r="60" stroke="#ffcb78" fill="none" stroke-width="2.5" clip-path="url(#kutup-ust)"/>
+    </g>
+    <path d="M102 116h20M112 106v20" stroke="#a0ffef" stroke-width="2"/>
+    <g id="kutup-yolcu">
+      <circle r="23" fill="url(#kutup-isik)"/><path d="M0 -12L2 -2L10 0L2 2L0 12L-2 2L-10 0L-2 -2Z" fill="#fffbd5"/>
+    </g>
+    <rect x="209" y="12" width="132" height="224" rx="10" fill="#091626" opacity=".93"/>
+    <g fill="#c2dcec"><text x="275" y="37">Üst geçiş</text><text x="275" y="91">Gök kutbu</text><text x="275" y="145">Alt geçiş</text><text x="275" y="199">Şu an</text></g>
+    <g font-size="20"><text id="kutup-ust-deger" x="275" y="61"/><text id="kutup-enlem-deger" x="275" y="115" fill="#94ffee"/><text id="kutup-alt-deger" x="275" y="169"/><text id="kutup-an" x="275" y="223" fill="#ffd991"/></g>
+  </svg>
+  <div class="field-row"><label for="kutup-enlem">Kuzey enlemi <b id="kutup-yer"></b></label><input type="range" min="0" max="45" step="5" id="kutup-enlem" value="20"></div>
+  <div class="field-row"><label for="kutup-saat">Geçen yıldız saati <b id="kutup-sure"></b></label><input type="range" min="0" max="24" step="1" id="kutup-saat" value="12"></div>
+  <label><input type="checkbox" id="kutup-yakin">Kutba daha yakın bir yıldız seç (15°)</label>
+  <output id="kutup-sonuc" for="kutup-enlem kutup-saat kutup-yakin"></output>
+  <p>Bir tur 24 yıldız saati sürer. Görüntü gök kutbuna yöneltilmiş bir kameranın düzlemine düşüyor. Dereceleri sağdaki ölçekten oku. Kırılmayı, engebeleri ve gündüz aydınlığını hesaba katmıyoruz.</p>
+</section>
+<p>Şimdi gerçek yıldızlarla dene. Haritada Ankara’yı bul, ardından Kutup Yıldızı’nın iki geçişini incele. İki yüksekliğin ortalaması hangi değere yakın?</p>
 
 <div class="tk-tabs" role="tablist" aria-label="Gökyüzü deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-sky" role="tab" aria-controls="panel-sky" aria-selected="true" tabindex="0">01 · Gökyüzü haritası</button>
@@ -281,8 +322,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 </section>
 
-<details class="tk-sources">
+<details data-reading-sources class="tk-sources">
 <summary>Kaynaklar ve sayı biçimi</summary>
+<p><a href="https://astro.unl.edu/naap/motion3/meridian.html">Nebraska Üniversitesi · Meridyen geçişi</a> · Gök kutbu, enlem ve yıldızın üst geçişi arasındaki geometrik ilişki.</p>
 <ul>
 <li>Yıldız konumları, kadirler ve B−V: D. Hoffleit ve W. H. Warren Jr., <em>The Bright Star Catalogue</em>, 5. gözden geçirilmiş baskı (1991), VizieR V/50 (<a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/50">vizier.cfa.harvard.edu</a>). Koordinatlar J2000.0; katalog duyarlılığı sağ açıklıkta 0.1 s, dik açıklıkta 1″.</li>
 <li>Yıldız adları: IAU Yıldız Adları Çalışma Grubu'nun onayladığı adlar (Wikipedia, "List of proper names of stars"). Türkçe adlar yalnız yerleşik olanlar: Kutup Yıldızı, Akyıldız (Sirius).</li>
@@ -1091,6 +1133,51 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   for (const id of ["t1Canvas", "t2Side", "t2Chart", "t3Year", "t4Dome"]) ro.observe($(id));
   t1Reset(); t2Reset(); t3Reset(); t4Reset();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = name => document.getElementById("kutup-" + name);
+  const latitude = get("enlem"), hour = get("saat"), near = get("yakin");
+  const rad = Math.PI / 180, focus = 60 / Math.tan(30 * rad);
+  const degrees = value => Number(value.toFixed(1)).toLocaleString("tr-TR").replace("-","−") + "°";
+  const sky = get("yildizlar"), star = get("yolcu");
+  // İz üzerinde ilerlerken yıldızın yörüngesini kirişlerle kısaltma.
+  sky.style.transformOrigin = "112px 116px";
+  // Sabit yıldızların hepsi aynı gök kutbu çevresinde döner.
+  for (let i = 0; i < 85; i++) {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    const a = 2.4 * i, r = 18 * Math.sqrt(i + 1);
+    dot.setAttribute("cx",112 + r * Math.cos(a));
+    dot.setAttribute("cy",116 + r * Math.sin(a));
+    dot.setAttribute("r",i % 8 ? .8 : 1.6);
+    dot.setAttribute("opacity",.35 + .13 * (i % 5)); sky.append(dot);
+  }
+  function draw() {
+    const phi = +latitude.value, t = +hour.value, distance = near.checked ? 15 : 30;
+    const angle = rad * t * 15, upper = phi + distance, lower = phi - distance;
+    // Gök kutbu doğrultusundaki teğet düzlemde r = f tan(90° − δ).
+    const radius = focus * Math.tan(distance * rad), horizon = 116 + focus * Math.tan(phi * rad);
+    const altitude = Math.asin(Math.sin(rad*phi)*Math.cos(rad*distance) +
+      Math.cos(rad*phi)*Math.sin(rad*distance)*Math.cos(angle)) / rad;
+    const below = altitude < -1e-7;
+    const turn = "rotate(" + (-t * 15) + "deg)";
+    sky.style.transform = turn;
+    get("pencere").setAttribute("height",horizon);
+    get("zemin").setAttribute("transform","translate(0 " + horizon + ")");
+    for (const ring of get("yol").children) ring.setAttribute("r",radius);
+    star.style.transform = "translate(112px,116px) " + turn + " translateY(" + (-radius) + "px)";
+    get("yolcu").setAttribute("opacity",below ? .35 : 1);
+    for (const [name, value] of [["yer",phi],["alt-deger",lower],["ust-deger",upper],["enlem-deger",phi],["an",altitude]])
+      get(name).textContent = degrees(Math.abs(value) < 1e-7 ? 0 : value);
+    get("sure").textContent = t;
+    get("sonuc").textContent = "Alt geçiş " + phi + "° − " + distance + "° = " + degrees(lower) + ". " +
+      (lower === 0 ? "İz ufka teğet. Yıldız bir an ufka değiyor." : lower > 0 ? "Yıldız bütün tur boyunca ufkun üstünde." :
+      "Yıldız turun bir bölümünde ufkun altında. " + (below ? "Şu anda da görünmez." : Math.abs(altitude) < 1e-7 ? "Şu anda ufukta." : "Şu anda ufkun üstünde."));
+  }
+  get("izi").addEventListener("input",draw);
+  draw();
 })();
 </script>
 </body>

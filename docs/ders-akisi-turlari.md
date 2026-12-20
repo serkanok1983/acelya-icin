@@ -286,6 +286,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 17. tur · Yerküre, gökyüzü ve zaman
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#yerküre-gökyüzü-ve-zaman-turu) ile birlikte 212 ders hazır. Kalan 24 turda 288 ders var.
+
 1. [Derin Zaman: Kayaçların ve Yaşamın Yaşı](https://serkanok1983.github.io/acelya-icin/derin-zaman-ve-radyometrik-tarihleme.html)
 2. [Ay, Tutulmalar ve Mevsimler: Gölge Değil, Geometri](https://serkanok1983.github.io/acelya-icin/ay-evreleri.html)
 3. [Levha Tektoniği: Okyanus Tabanının Kayıt Bandı](https://serkanok1983.github.io/acelya-icin/levha-tektonigi.html)

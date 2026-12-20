@@ -692,7 +692,7 @@ window.ACELYA_CATALOG = {
   },
   "atmosfer-ve-hava": {
     "title": "Atmosfer ve Hava: Basınçtan Buluta, Buluttan Rüzgâra",
-    "tagline": "Bir litre kuru havayı yamaç boyunca izleyip hacmini ve sıcaklığını ölç. Hava genişlerken enerjisi nereye gidiyor? Bulut hangi yükseklikte başlıyor?",
+    "tagline": "Bir litre hava dağa tırmanırken neden genişleyip soğur? Vadideki çiğ noktasını değiştir, bulutun yamaçta nerede başladığını bul.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -767,7 +767,7 @@ window.ACELYA_CATALOG = {
   },
   "ay-evreleri": {
     "title": "Ay, Tutulmalar ve Mevsimler: Gölge Değil, Geometri",
-    "tagline": "Bir yanda Ay’ın yörüngesi, öte yanda Dünya’dan gördüğün disk. İki görünümü eşleştirip ilk dördünle son dördünü ayırt et.",
+    "tagline": "İki hilalin kalınlığı aynı. Hangisi büyüyor? Ay’ın yörüngesindeki konumunu değiştir, gökyüzündeki görünüşünü ve doğuş saatini karşılaştır.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -1965,7 +1965,7 @@ window.ACELYA_CATALOG = {
   },
   "depremler-ve-sismik-dalgalar": {
     "title": "Depremler ve Sismik Dalgalar: Kayaçtan Gelen Haber",
-    "tagline": "Bir sismogramdaki iki dalganın arasına kaç saniye sığar? Başlangıç saatini bilmediğin bir depremin uzaklığını ilk iki varıştan hesapla.",
+    "tagline": "Sismogramdaki iki başlangıçtan kaynak uzaklığını bul. İki istasyonun bıraktığı iki olasılığı üçüncü bir kayıtla sınayıp hız seçiminin sonuca etkisini gör.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2005,7 +2005,7 @@ window.ACELYA_CATALOG = {
   },
   "derin-zaman-ve-radyometrik-tarihleme": {
     "title": "Derin Zaman: Kayaçların ve Yaşamın Yaşı",
-    "tagline": "Bir kristalde iki farklı öyküsü olan sarı noktaları say. Başlangıçtan kalanlarla sonradan oluşanları ayırınca kayacın yaşı nasıl değişiyor?",
+    "tagline": "İlk günden kalan atomları ayır. Sonra iki volkanik kül katmanı arasındaki kabuk izine bir yaş öner ve üçüncü ölçüm gelince önerini yeniden sına.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3713,7 +3713,7 @@ window.ACELYA_CATALOG = {
   },
   "gorelilik-uzayzaman": {
     "title": "Özel Görelilik: Uzay-Zamanın Geometrisi",
-    "tagline": "İki aynadan bir saat yap. Işığın gidiş dönüşünü hem aynanın yanında hem de yerde ölç. Aynı iki olay arasında nasıl iki ayrı süre bulabilirsin?",
+    "tagline": "Bir ışık saatinin vuruşunu perondan ve gemiden izle. Aynı uçuşun süresini iki kez hesapla ve kimin hangi saatleri kullandığını bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3828,7 +3828,7 @@ window.ACELYA_CATALOG = {
   },
   "gunes-sistemi": {
     "title": "Güneş Sistemi: Ekrana Sığmayan Mahalle",
-    "tagline": "NASA verisiyle Güneş Sistemi: hiçbir resme sığmayan ölçek, kütle ve yarıçaptan çekim ve kaçış hızı, Venüs'ün 510 kelvinlik sıcaklık farkı ve Mars'ın gökte neden geri gittiği.",
+    "tagline": "Mars’a bir sinyal gönder. Gezegenler kendi yörüngelerinde yer değiştirince yolun ve yanıt süresinin nasıl değiştiğini ölç.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4310,7 +4310,7 @@ window.ACELYA_CATALOG = {
   },
   "iklim-ve-sera-etkisi": {
     "title": "İklim ve Sera Etkisi: Enerji Dengesinden Geri Beslemeye",
-    "tagline": "İki gezegen aynı miktarda güneş ışığı soğuruyor. Yüzeylerinden biri neden daha sıcak? Uzaya giden ve yüzeye dönen ışınımı ayrı ayrı ölç.",
+    "tagline": "İki gezegen uzaya aynı gücü yayıyor. Yüzeyleri neden farklı sıcaklıkta? Kızılötesi ışınımı katmandan geçir, uydu ile yüzeyin hesabını karşılaştır.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5044,7 +5044,7 @@ window.ACELYA_CATALOG = {
   },
   "kepler-yasalari": {
     "title": "Kepler Yasaları: Sekiz Yay Dakikalık İnat",
-    "tagline": "Bir gezegenin iki kaydını aynı anda başlat. Güneş’e yakın geçerken uzayan yolun, uzakta taranan alanla nasıl bağdaştığını ölç.",
+    "tagline": "Bir gezegenin uzun ve kısa iki izini incele. Alanı önce Güneş’ten, sonra elipsin merkezinden ölç. Hangi ölçüm geçen zamanı veriyor?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5828,7 +5828,7 @@ window.ACELYA_CATALOG = {
   },
   "levha-tektonigi": {
     "title": "Levha Tektoniği: Okyanus Tabanının Kayıt Bandı",
-    "tagline": "Okyanus tabanı, levhaların ne hızla ve hangi yöne gittiğini yazan bir kayıt bandıdır. Yaşından, derinliğinden, manyetik şeritlerinden ve volkan zincirlerinden hızı kendin ölç.",
+    "tagline": "Deniz tabanındaki manyetik şeritlerin iki yanında aynı anı bul. Kayalar arasındaki uzaklıktan levhaların bir yılda kaç santimetre ayrıldığını hesapla.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6882,7 +6882,7 @@ window.ACELYA_CATALOG = {
   },
   "okyanus-ve-gelgitler": {
     "title": "Okyanus ve Gelgitler: Çekim Farkından Tsunamiye",
-    "tagline": "Ay, Dünya’nın iki kıyısını da kendine çeker. Merkezin hareketini hesaba katınca oklardan biri neden tersine döner? Ay’ı uzaklaştırıp farkı ölç.",
+    "tagline": "Ay’a en uzak kıyıdaki ok neden ters dönüyor? Dünya’nın merkezine göre ivmeyi bul. Ay ile Güneş’in dizilişini değiştirip iskelede iki su izini ölç.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8913,7 +8913,7 @@ window.ACELYA_CATALOG = {
   },
   "takimyildiz-haritasi": {
     "title": "Takımyıldız Haritası: Gökyüzünün Adres Defteri",
-    "tagline": "Kutup Yıldızı'nın yüksekliği enlemini söyler, yıldız günü her gece 3 dk 56 s erken doğmayı açıklar, küresel trigonometri de bir yıldızın ne zaman nerede olacağını saniyesine kadar hesaplar.",
+    "tagline": "Aynı yıldızın izini iki enlemde çiz. Kutba uzaklığını ölç, sonra kuzeye gidince neden artık batmadığını göster.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9910,7 +9910,7 @@ window.ACELYA_CATALOG = {
   },
   "yildiz-yasam-dongusu": {
     "title": "Yıldızların Hayatı: Kaderi Kütle Yazar",
-    "tagline": "Bir yıldız büyürken yüzeyi soğuyor. Yine de daha çok enerji yayabilir mi? Büyüyen yüzeyi karelerle ölç, sıcaklığın etkisini her karenin içinde izle.",
+    "tagline": "Yüzeyi soğuyan bir yıldızı büyüt. Ne zaman daha çok enerji yaydığını bul, sonra büyük kütleli yıldızların yakıtını neden erken tükettiğini incele.",
     "field": "Yer ve Uzay",
     "level": "Lise–Lisans",
     "minutes": 35,

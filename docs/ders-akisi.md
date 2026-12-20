@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 200/500 ders tamamlandı.** İlk sekiz dersin ardından on altı turda 192 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada yerküre, gökyüzü ve zaman var. Kalan 300 ders 25 tura ayrıldı.
+**20 Aralık 2026 · 212/500 ders tamamlandı.** İlk sekiz dersin ardından on yedi turda 204 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada makineler, taşıtlar ve otomatik kontrol var. Kalan 288 ders 24 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -380,6 +380,31 @@ Bu ayrım ağdaki eksik harfi ararken de bant makinesini izlerken de işe yarıy
 390 × 844 piksel Chromium görünümünde `10318c0` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına ortalama uzaklığı 7,15 ekrandan 1,66 ekrana, çözümlü örneğinki 21,17 ekrandan 3,79 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Sayfa başından ortalama uzaklığı 7,21 ekrandan 16,78 ekrana çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrenmeyi değerlendirmek için öğrencinin yeni bir durumda hangi bilgiyi aradığını ve o bilgiyi nasıl kullandığını gözlemlemek gerekiyor.
 
 48 deneyin ve 12 yorum sorusunun kayıt kimliklerini koruduk. Eski sorulara deneme yanıtları ve gözlemler kaydettik. Yeni soruları yanıtladıktan sonra 60 kaydın tamamında önceki sorunun, yanıtın ve gözlemin korunduğunu kontrol ettik. Defterde eski ve yeni yanıtları birlikte açtık.
+
+## Yerküre, gökyüzü ve zaman turu
+
+Bir kayaç kesitinde iki kül katmanı arasına sıkışmış bir kabuk var. Öğrenci ölçümlerden yola çıkarak kabuğun 64 milyon yıllık olabileceğini düşünüyor. İnce bir kül çizgisinin yaşı da belirlenince aynı kesite yeniden bakıyor. İlk tahminini hangi gözlem yüzünden değiştirdiğini açıklayabilir mi?
+
+Gökyüzündeki iki hilal de aynı soruyu başka bir biçimde sorduruyor. Aydınlık alanları eşit. Birinin yarın büyüyeceğini, diğerinin küçüleceğini söylemek için öğrencinin bir ayrıntı daha bulması gerekiyor. Bu kez aradığı ipucu, Ay’ın yörüngesinde hangi yönde ilerlediği ve aydınlık kısmın hangi kenarda kaldığı.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Derin zaman ve radyometrik tarihleme](https://serkanok1983.github.io/acelya-icin/derin-zaman-ve-radyometrik-tarihleme.html#kul-katmanlari) | Bir kabuk izine yaş önerip iki kül katmanının verdiği sınırları üçüncü bir ölçümle daraltıyor. | 64 milyon yıl önerisi ilk iki ölçüme uyarken ince kül tarihlendiğinde neden elenir? |
+| [Ay, tutulmalar ve mevsimler](https://serkanok1983.github.io/acelya-icin/ay-evreleri.html#ay-ikizleri) | Dolunayın iki yanındaki konumlara geçerek görünen diskteki ışık yayını karşılaştırıyor. | İki karede de diskin %25’i aydınlık. Hangi hilalin büyüyeceğini bulmak için hangi bilgiye ihtiyacın var? |
+| [Levha tektoniği](https://serkanok1983.github.io/acelya-icin/levha-tektonigi.html#sirtin-kanatlari) | Okyanus sırtında toplam açılmayı sabit tutup iki kanadın hızlarını değiştiriyor. | 120 km arayla bulunan iki kaya neden sırta eşit uzaklıkta olmayabilir? |
+| [Depremler ve sismik dalgalar](https://serkanok1983.github.io/acelya-icin/depremler-ve-sismik-dalgalar.html#ucuncu-istasyon) | İstasyon kayıtlarını haritaya sırayla ekleyip üçüncü kaydın hangi adayları elediğini izliyor. | C istasyonunda iki dalga arasında 5 saniye ölçüldüğünde neden iki adayı da yeniden değerlendirmek gerekir? |
+| [Atmosfer ve hava](https://serkanok1983.github.io/acelya-icin/atmosfer-ve-hava.html#dagda-ilk-damla) | Vadideki çiğ noktasını ve dağın yüksekliğini değiştirip ilk damlanın nerede oluşacağını buluyor. | Aynı sıcaklıkta iki ayrı bulut tabanı nasıl oluşur? Dağı alçaltınca hangi durumda hava doygunluğa ulaşamaz? |
+| [İklim ve sera etkisi](https://serkanok1983.github.io/acelya-icin/iklim-ve-sera-etkisi.html#iki-enerji-hesabi) | Katmanın soğurduğu payı ayarlayıp yüzey ile uzayın enerji hesaplarını karşılaştırıyor. | Yüzey 320 W/m² yayarken bunun yalnızca 160 W/m²’si doğrudan uzaya geçiyorsa kalan güç nereye gidiyor? |
+| [Okyanus ve gelgitler](https://serkanok1983.github.io/acelya-icin/okyanus-ve-gelgitler.html#iskelede-iki-iz) | Ay’ı yeniaydan dolunaya taşıyıp iki su izi arasındaki farkı ölçüyor. Güneş’in gelgit etkisini kaldırıp yeniden deniyor. | İlk dördünde birbirine yaklaşan izler dolunayda neden yeniden uzaklaşıyor? |
+| [Güneş Sistemi](https://serkanok1983.github.io/acelya-icin/gunes-sistemi.html#mars-yaniti) | Mars’ın konumunu değiştirip sinyalin gidiş ve dönüş sürelerini ölçüyor. | Yörünge yarıçaplarının farkı hangi konumda sinyalin yolunu verir? |
+| [Kepler yasaları](https://serkanok1983.github.io/acelya-icin/kepler-yasalari.html#odagin-yeri) | Eşit süreli iki kayıtta alanı önce odaktan, sonra merkezden ölçüyor. | İpin ucunu yanlış yere bağladığını çember yörüngede neden fark edemezsin? |
+| [Takımyıldız haritası](https://serkanok1983.github.io/acelya-icin/takimyildiz-haritasi.html#kutup-izi) | Enlemi ve yıldızın gök kutbuna açısal uzaklığını seçip bir yıldız gününde çizdiği izi takip ediyor. | 30° kuzeyde ufka değen yıldız 40° kuzeyde en alçakta kaç dereceye iner? |
+| [Yıldızların hayatı](https://serkanok1983.github.io/acelya-icin/yildiz-yasam-dongusu.html#ikiz-isitma) | Yüzey sıcaklığını yarıya indirip yarıçapı değiştirerek iki yıldızın ışıtmasını eşitliyor. | Birim alandan çıkan güç 1/16’ya indiğinde yarıçapı neden dörtle çarptın? |
+| [Özel görelilik](https://serkanok1983.github.io/acelya-icin/gorelilik-uzayzaman.html#yolcu-saati) | Bir gemiyi iki gözlemcinin bakışından izliyor, istasyon ve gemi saatlerini aynı geçişlerde karşılaştırıyor. | 0,8 c hızla giden gemide 4,5 yıl geçtiğini hem uzaklıktan hem süre oranından nasıl bulursun? |
+
+390 × 844 piksel Chromium görünümünde `9d16b32` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 6,51 ekrandan 1,69 ekrana, çözümlü örneğinki 18,89 ekrandan 4,02 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Sayfa başından ortalama uzaklığı 6,57 ekrandan 16,59 ekrana çıktı. Bunlar yerleşim ölçümleri. Öğrenmeyi değerlendirirken öğrencinin tahminini değiştirip değiştirmediğine ve bunun nedenini hangi ölçümle açıkladığına bakacağız.
+
+48 deney ve 12 yorum sorusu için eski sürümdeki sorulara deneme yanıtları ve gözlemler kaydettik. Yeni sorulara farklı yanıtlar verdik. 60 kaydın her birinde önceki soru, yanıt ve gözlem korundu. Eski ve yeni yanıtları defterde birlikte açtık. Önceki sürümün önbelleğiyle başladığımız ayrı bir denemede 12 derse güncellemeden sonra çevrimdışıyken de eriştik.
 
 ## Her ders için çalışma biçimi
 

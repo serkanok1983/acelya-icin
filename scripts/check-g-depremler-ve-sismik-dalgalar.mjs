@@ -138,7 +138,7 @@ if (process.argv.includes("--browser")) {
       page.on("response", (r) => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
       await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
       const read = (id) => page.locator("#" + id).textContent();
-      await page.waitForSelector("section.digest", { timeout: 15000 }); ok(/Kayaçtan Gelen Haber/.test(await page.locator("section.digest").textContent()), "defter görünür");
+      await page.waitForSelector("section.reading-lesson .reading-theory", { timeout: 15000 }); ok(/Kayaçtan Gelen Haber/.test(await page.locator("section.reading-lesson .reading-theory").textContent()), "defter görünür");
       const has = async (id, t) => { const v = await read(id); assert(v.includes(t), `${id}: "${v}" içinde "${t}" yok`); checks++; };
       const range = (id, v) => page.locator("#" + id).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, String(v));
       const sel = (id, v) => page.locator("#" + id).selectOption(String(v));

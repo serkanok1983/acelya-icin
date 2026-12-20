@@ -69,6 +69,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
  .sz-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -76,7 +77,57 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="depremler-ve-sismik-dalgalar">
 <main class="app-content">
 <h1>Depremler ve Sismik Dalgalar</h1>
-<p class="hint">Aynı istasyonda iki dalganın varışını işaretle. İlk ve ikinci varışın arasını ölç, sonra kayaç modelini değiştir. Aynı süre farkının sana hangi koşullarda başka bir uzaklık verebileceğini bul.</p>
+<section class="field-study" id="ucuncu-istasyon" data-after-concepts aria-labelledby="ucuncu-baslik">
+  <h3 id="ucuncu-baslik">Üçüncü istasyon nerede fark yaratır?</h3>
+  <p>A ve B istasyonlarında S, P’den 5 saniye sonra geliyor. İki istasyon arası 48 km. A ile başla, B’yi ekle. Kuzeydeki C istasyonunda fark yalnız 2 saniye ise hangi aday kalır?</p>
+  <svg viewBox="0 0 360 300" role="img" aria-label="Kuzey yukarıda. A ve B istasyonlarının ortasından 18 kilometre kuzeyde ve güneyde iki olası kaynak bulunuyor. C ortadan 30 kilometre kuzeyde." aria-describedby="ucuncu-sonuc">
+    <defs>
+      <pattern id="ucuncu-ag" width="15" height="15" patternUnits="userSpaceOnUse">
+        <path d="M15 0H0V15" stroke="#8bcada" fill="none" stroke-opacity=".2"/>
+      </pattern>
+      <linearGradient id="ucuncu-kara" x1="0" y1="0" x2=".8" y2="1">
+        <stop stop-color="#254c50"/><stop offset="1" stop-color="#204054"/>
+      </linearGradient>
+      <path id="ucuncu-bolge" d="M0 0H235L265 30L258 49L290 77L309 92L294 115L270 111L255 124L265 152Q315 168 360 158V300H0Z"/>
+      <g id="ucuncu-simge"><path d="M-9 7L0-10L9 7Z" stroke="#102032" stroke-width="2"/></g>
+    </defs>
+    <rect width="360" height="300" fill="#133455"/>
+    <use href="#ucuncu-bolge" fill="url(#ucuncu-kara)" stroke="#709391" stroke-width="2"/>
+    <g stroke="#b8ded5" stroke-opacity=".17" fill="none">
+      <path d="M0 90Q23 123 67 94T141 38T154 0M0 62Q22 114 66 76T116 27T126 0M0 36Q41 121 97 0"/>
+      <path d="M360 218Q302 183 270 247T179 300M360 231Q317 204 279 263T237 300M360 259Q324 222 295 300"/>
+    </g>
+    <rect width="360" height="300" fill="url(#ucuncu-ag)"/>
+    <text x="26" y="27">K</text>
+    <path d="M26 33L18 56L26 51L34 56Z"/>
+    <text x="53" y="276">12 km</text>
+    <path d="M38 283V288H68V283" stroke="#fff" stroke-width="2" fill="none"/>
+    <g fill="none" stroke-width="2.5">
+      <circle cx="120" cy="205" r="75" stroke="#7cf6e5"/>
+      <circle id="ucuncu-b" cx="240" cy="205" r="75" stroke="#ffc47c" opacity="0"/>
+      <circle id="ucuncu-c" cx="180" cy="130" r="30" stroke="#ff99bb" opacity="0"/>
+    </g>
+    <g fill="#7cf6e5"><use href="#ucuncu-simge" x="120" y="205"/><text x="120" y="233">A</text></g>
+    <g fill="#ffc47c"><use href="#ucuncu-simge" x="240" y="205"/><text x="240" y="233">B</text></g>
+    <g fill="#ff99bb"><use href="#ucuncu-simge" x="180" y="130"/><text x="180" y="112">C</text></g>
+    <g id="ucuncu-aday" opacity="0" stroke="#0c1d2e" stroke-width="2">
+      <circle id="ucuncu-kuzey" cx="180" cy="160" r="6"/>
+      <circle id="ucuncu-guney" cx="180" cy="250" r="6"/>
+    </g>
+    <text id="ucuncu-etiket" x="180" y="61" stroke="#102032" stroke-width="4" paint-order="stroke"></text>
+  </svg>
+  <label for="ucuncu-veri">Haritaya eklediğin kayıtlar</label>
+  <select id="ucuncu-veri">
+    <option value="a">Yalnız A</option>
+    <option value="b">A ve B</option>
+    <option value="2">A, B ve C · C’de 2 saniye</option>
+    <option value="8">A, B ve C · C’de 8 saniye</option>
+    <option value="5">A, B ve C · C’de 5 saniye</option>
+  </select>
+  <output id="ucuncu-sonuc" for="ucuncu-veri"></output>
+  <p>Her küçük kare 6 km. Üçgenler istasyonları, çemberler olası kaynak uzaklıklarını gösteriyor. Derinliği ihmal ettik. Bütün yollarda P hızı 6 km/s, S hızı 3 km/s.</p>
+</section>
+<p>Bir sonraki deneyde dalgaların geçtiği maddeyi değiştir. Üç istasyondan merkez üssü bölümünde otomatik seçilen ilk varışlara yakından bak.</p>
 
 <div class="sz-tabs" role="tablist" aria-label="Deprem bilimi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-waves" role="tab" aria-controls="panel-waves" aria-selected="true" tabindex="0">01 · P ve S dalgaları</button>
@@ -249,7 +300,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
   </div>
 </section>
 
-<details class="sz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="sz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Rastgele süreçler tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; boşluk tuşu ilk sekmedeki benzetimi duraklatır.</p>
 <p>Kayaç hızları ve modülleri öğretim değerleridir: kaynaklar yer kabuğunda P hızlarının 6 km/s'nin biraz altında, deprem P dalgaları için tipik olarak 5–8 km/s olduğunu ve P'nin S'den yaklaşık 1,7 kat hızlı olduğunu söyler. Kayma modülü için kullanılan 30 GPa yaygın bir ders kitabı değeridir. Gerçek konum belirleme katmanlı hız modelleri, odak derinliği ve çok sayıda istasyonla yapılır.</p>
 <ul>
@@ -260,6 +311,39 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <li>USGS, "20 Largest Earthquakes in the World Since 1900" ve USGS olay sayfaları: 17 Ağustos 1999 Kocaeli (usp0009d4z, M 7,6), 6 Şubat 2023 Pazarcık (us6000jllz, M_ww 7,8) ve Elbistan (us6000jlqa, M_ww 7,5). Değerler 12 Kasım 2026'da okundu; kataloglar zamanla güncellenebilir.</li>
 </ul></details>
 </main>
+<script>
+(() => {
+const get = id => document.getElementById("ucuncu-" + id);
+  const select = get("veri"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function update() {
+    const key = select.value, delay = Number(key) || 0;
+    const radius = delay * 6;
+    get("b").setAttribute("opacity", key === "a" ? 0 : 1);
+    get("aday").setAttribute("opacity", key === "a" ? 0 : 1);
+    get("c").setAttribute("opacity", delay ? 1 : 0);
+    get("c").setAttribute("r", radius * 2.5);
+    get("kuzey").setAttribute("fill", !delay || radius === 12 ? "#fff" : "#33475c");
+    get("guney").setAttribute("fill", !delay || radius === 48 ? "#fff" : "#33475c");
+    get("etiket").textContent = delay ? "C’ye uzaklık  ·  " + radius + " km" : key === "a" ? "A’ya uzaklık  ·  30 km" : "İki kesişim";
+    if (key !== "a" && !reduced.matches) {
+      const circle = get(delay ? "c" : "b");
+      circle.getAnimations().forEach(a => a.cancel());
+      circle.animate([{strokeDasharray:"0 800"},{strokeDasharray:2*Math.PI*circle.r.baseVal.value+" 800"}],
+        { duration:650, easing:"ease-out" });
+    }
+    const reasoning = {
+      a:"A’ya 5 × 6 = 30 km uzaktaki her nokta ölçüme uyar. B’nin kaydını ekle. A’nın çemberi üzerinde hangi noktalar B’ye de 30 km uzakta?",
+      b:"İki aday var. Her biri A ve B’ye 30 km uzaklıkta. Kuzeydeki aday C’den iki kare, güneydeki sekiz kare uzakta.",
+      2:"C’ye uzaklık 2 × 6 = 12 km. Kuzeydeki aday üç çemberin üzerinde. Güneydeki nokta C’ye 48 km uzakta kalıyor.",
+      8:"C’ye uzaklık 8 × 6 = 48 km. Güneydeki aday üç çemberin üzerinde. Kuzeydeki nokta C’ye yalnızca 12 km uzakta.",
+      5:"C’ye uzaklık 5 × 6 = 30 km. İki aday da elendi. Ne 12 ne de 48 km bu kayda uyuyor. İlk varışları ve hız modelini yeniden incele."
+    };
+    get("sonuc").textContent = reasoning[key];
+  }
+  select.addEventListener("change", update);
+  update();
+})();
+</script>
 <script src="shared/workshop-response.js"></script>
 <script>
 (() => {

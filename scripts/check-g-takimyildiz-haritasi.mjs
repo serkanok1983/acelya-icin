@@ -157,6 +157,8 @@ if (process.argv.includes('--browser')) {
       // oynatma ve Boşluk/R
       await page.locator('h1').click(); await page.keyboard.press('Space'); await is('t1Play', 'Duraklat'); await page.waitForTimeout(400); await page.keyboard.press('Space'); await is('t1Play', 'Oynat'); ok((await read('t1TimeOut')) !== '22:00', 'oynatınca saat ilerler');
       await page.keyboard.press('r'); await is('t1TimeOut', '22:00'); await is('t1Count', '430 / 904'); eq(await page.locator('#t1Grid').isChecked(), false); eq(await page.locator('#t1Place').inputValue(), 'ankara');
+      // Dersin girişinden aşağıya, yıldızın konumunu ölçeceğimiz haritaya dön.
+      await page.locator('#t1Canvas').evaluate(c => c.scrollIntoView({ block: 'center', behavior: 'instant' }));
       // tıklayarak yıldız seçme
       { const pt = await page.evaluate(() => { const c = document.getElementById('t1Canvas'), r = c.getBoundingClientRect(), K = window.SkyLab, s = K.star(2491), jd = K.jdFromLocal('2026-12-21', 1320, 3), p = K.hor(s.ra, s.dec, 39.93, K.lstDeg(jd, 32.85)), R = r.width / 2 - 30, rr = R * (90 - p.alt) / 90; return [r.left + r.width / 2 - rr * Math.sin(p.az * Math.PI / 180), r.top + r.height / 2 - rr * Math.cos(p.az * Math.PI / 180)]; });
         await page.mouse.click(pt[0], pt[1]); await has('t1Sel', 'Akyıldız'); eq(await page.locator('#t1Star').inputValue(), '2491'); }

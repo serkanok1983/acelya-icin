@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İklim ve Sera Etkisi: Enerji Dengesi, Zorlama ve Geri Beslemeler</title>
-<meta name="description" content="İki gezegen aynı miktarda güneş ışığı soğuruyor. Yüzeylerinden biri neden daha sıcak? Uzaya giden ve yüzeye dönen ışınımı ayrı ayrı ölç.">
+<meta name="description" content="İki gezegen uzaya aynı gücü yayıyor. Yüzeyleri neden farklı sıcaklıkta? Kızılötesi ışınımı katmandan geçir, uydu ile yüzeyin hesabını karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -63,6 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .ik-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -70,7 +71,39 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="iklim-ve-sera-etkisi">
 <main class="app-content">
 <h1>İklim ve Sera Etkisi</h1>
-<p class="hint">Önce gezegene dışarıdan bakıp aldığı ve verdiği gücü karşılaştır. Sonra aynı hesabı yüzeyde yap. Katman sayısını değiştirince hangi sınırda ölçtüğün değer aynı kalıyor?</p>
+<section class="field-study" data-after-concepts id="iki-enerji-hesabi" aria-labelledby="aki-baslik">
+  <h3 id="aki-baslik">Uzaya iki ayrı yoldan</h3>
+  <p>Güneş’ten yüzeye 240 W/m² geliyor. Uzaya giden gücün 160 W/m²’si yüzeyden doğrudan, 80 W/m²’si katmandan gelsin. Katman, yüzeyin yaydığı kızılötesi ışınımın yüzde kaçını soğurmalı?</p>
+  <svg viewBox="0 0 354 268" role="img" aria-label="Yüzeyle uzay arasındaki akılar. Her okta metrekare başına watt cinsinden güç yazıyor." aria-describedby="aki-sonuc">
+    <defs>
+      <linearGradient id="aki-hava" x2="0" y2="1">
+        <stop stop-color="#112038"/><stop offset="1" stop-color="#294963"/>
+      </linearGradient>
+      <linearGradient id="aki-kara" x2="0" y2="1">
+        <stop stop-color="#339d90"/><stop offset="1" stop-color="#134655"/>
+      </linearGradient>
+    </defs>
+    <rect width="354" height="268" fill="url(#aki-hava)"/>
+    <path d="M0 53H354M0 105H354M0 210H354" stroke="#fff" opacity=".07"/>
+    <rect id="aki-bant" width="354" height="40" y="108" fill="#34668a"/>
+    <path d="M0 219Q170 205 354 219V268H0Z" fill="url(#aki-kara)"/>
+    <path d="M0 219Q170 205 354 219" stroke="#79ecd2" stroke-width="3" fill="none"/>
+    <g id="aki-oklar"></g>
+    <text x="47" y="25" fill="#ffda7d">Güneş</text>
+    <text x="136" y="25">Doğrudan</text>
+    <text x="221" y="25">Katmandan</text>
+    <text x="252" y="178">Dönüş</text>
+    <text x="163" y="133" id="aki-katman"></text>
+    <text x="177" y="237" id="aki-yuzey"></text>
+    <text x="177" y="257" id="aki-uzay"></text>
+  </svg>
+  <div class="field-row"><label for="aki-oran">Soğurma <b id="aki-oku"></b></label>
+    <input type="range" id="aki-oran" min="0" max="100" step="10" value="100"></div>
+  <label for="aki-az"><input type="checkbox" id="aki-az">Güneş’ten gelen gücü 180 W/m²’ye indir</label>
+  <output id="aki-sonuc" for="aki-oran aki-az"></output>
+  <p>Sarı ok, yansıma çıkarıldıktan sonra yüzeye ulaşan güneş ışığını gösterir. Turuncu yüzeyden, pembe katmandan çıkan kızılötesi ışınımdır. Her ayar yeni bir dengeyi gösteriyor. Akılar W/m² cinsinden ve yuvarlanmış.</p>
+</section>
+<p>Şimdi su derinliğini değiştirip bu dengeye ulaşmanın ne kadar sürdüğünü incele. Ardından katmanlı atmosferde katman sayısını artır.</p>
 <div class="ik-tabs" role="tablist" aria-label="İklim modeli deneyleri"><button type="button" class="app-btn-ghost" id="tab-enerji" role="tab" aria-controls="panel-enerji" aria-selected="true" tabindex="0">01 · Enerji dengesi</button><button type="button" class="app-btn-ghost" id="tab-katman" role="tab" aria-controls="panel-katman" aria-selected="false" tabindex="-1">02 · Katmanlı atmosfer</button><button type="button" class="app-btn-ghost" id="tab-zorlama" role="tab" aria-controls="panel-zorlama" aria-selected="false" tabindex="-1">03 · Radyatif zorlama ve duyarlılık</button><button type="button" class="app-btn-ghost" id="tab-geri" role="tab" aria-controls="panel-geri" aria-selected="false" tabindex="-1">04 · Geri beslemeler</button></div>
 <section id="panel-enerji" role="tabpanel" aria-labelledby="tab-enerji"><div class="ik-grid"><div>
 <div class="ik-plate"><h2>Gelen, yansıyan ve yayılan enerji</h2><canvas class="ik-canvas " id="e1Stage" role="img" aria-label="Gelen, yansıyan ve yayılan enerji"></canvas><p class="ik-caption">Sarı: güneş akısı (küre yüzeyine ortalanmış S/4); açık sarı: albedoyla yansıyan pay; turuncu: gezegenin kızılötesi yayımı εσT⁴. Sayılar W/m², gezegen yüzeyinin metrekaresi başına. Okların kalınlığı akıyla orantılıdır; çizim ölçeksizdir.</p></div>
@@ -162,7 +195,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 <hr class="ik-sep">
-<details class="ik-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary><p>Bu laboratuvar, iklim fiziğinin temel mekanizmalarını oyuncak modellerle gösterir. Modeller tek bir küresel ortalama sıcaklık (ya da birkaç kutu) kullanır; mevsimler, enlemler, okyanus ve atmosfer dolaşımı, bulutlar, tayfsal ayrıntı ve karbon döngüsü yoktur. Bu yüzden sayfanın sayıları gerçek iklimin tahmini değildir; yalnız varsayımları yazılmış modellerin sonucudur. Tam iklim modelleri aynı enerji korunumundan başlar, ama atmosferi ve okyanusu üç boyutlu ızgaralarda akışkanlar dinamiğiyle çözer. Sayfa hiçbir politika önermez.</p><p>Sayı biçimi: ondalık virgül, binlik nokta (tr-TR). Güncel ölçüm örneği, tarihiyle: NOAA’nın küresel aylık ortalama CO₂ değeri Temmuz 2026 için 426,10 ppm (sayfa 12 Kasım 2026’da okundu); sanayi öncesi değer olarak 1750 için 278 ppm kullanılır. Kısayollar: Boşluk duraklatır, R etkin sekmeyi sıfırlar (form denetimindeyken değil).</p><ul><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA NSSDC · Earth Fact Sheet</a> (güncelleme 15 Kasım 2024) — S = 1.361,0 W/m², Bond albedosu 0,294, kara cisim sıcaklığı 254,0 K, ortalama yüzey 288 K.</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html">NASA NSSDC · Venus Fact Sheet</a> (11 Ocak 2024) — S = 2.601,3 W/m², 0,77, 226,6 K, 737 K.</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">NASA NSSDC · Mars Fact Sheet</a> (19 Mayıs 2025) — S = 586,2 W/m², 0,250, 209,8 K, yaklaşık 214 K.</li><li><a href="https://en.wikipedia.org/wiki/Radiative_forcing">Wikipedia · Radiative forcing</a> — ΔF = 5,35 ln(C/C₀) (Myhre vd., 1998, Geophysical Research Letters), ikiye katlamada 3,71 W/m²; 1750 için 278 ppm.</li><li><a href="https://en.wikipedia.org/wiki/Climate_sensitivity">Wikipedia · Climate sensitivity</a> — IPCC AR6 (2021): denge iklim duyarlılığı için en iyi tahmin 3 °C; yüksek güvenle 2,5–4 °C aralığında (AR6’da “olası” aralık).</li><li><a href="https://en.wikipedia.org/wiki/Climate_change_feedbacks">Wikipedia · Climate change feedbacks</a> — geri beslemelerin W m⁻² K⁻¹ ile ayrı ayrı ifade edilmesi; Planck yanıtının Stefan–Boltzmann türevi olarak tanımı.</li><li><a href="https://gml.noaa.gov/ccgg/trends/global.html">NOAA GML · Trends in Atmospheric CO₂ (global)</a> — küresel aylık ortalama, Temmuz 2026: 426,10 ppm.</li></ul></details>
+<details data-reading-sources class="ik-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary><p>Bu laboratuvar, iklim fiziğinin temel mekanizmalarını oyuncak modellerle gösterir. Modeller tek bir küresel ortalama sıcaklık (ya da birkaç kutu) kullanır; mevsimler, enlemler, okyanus ve atmosfer dolaşımı, bulutlar, tayfsal ayrıntı ve karbon döngüsü yoktur. Bu yüzden sayfanın sayıları gerçek iklimin tahmini değildir; yalnız varsayımları yazılmış modellerin sonucudur. Tam iklim modelleri aynı enerji korunumundan başlar, ama atmosferi ve okyanusu üç boyutlu ızgaralarda akışkanlar dinamiğiyle çözer. Sayfa hiçbir politika önermez.</p><p>Sayı biçimi: ondalık virgül, binlik nokta (tr-TR). Güncel ölçüm örneği, tarihiyle: NOAA’nın küresel aylık ortalama CO₂ değeri Temmuz 2026 için 426,10 ppm (sayfa 12 Kasım 2026’da okundu); sanayi öncesi değer olarak 1750 için 278 ppm kullanılır. Kısayollar: Boşluk duraklatır, R etkin sekmeyi sıfırlar (form denetimindeyken değil).</p><ul>
+<li><a href="https://climate.ucdavis.edu/ATM241Spring2020/ATM241-Spring2020-Lecture02.pdf#page=46">UC Davis · Greenhouse Effect</a> — Tek katmanlı atmosferde kısmi soğurma ve yüzeyin enerji dengesi (İngilizce).</li>
+<li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA NSSDC · Earth Fact Sheet</a> (güncelleme 15 Kasım 2024) — S = 1.361,0 W/m², Bond albedosu 0,294, kara cisim sıcaklığı 254,0 K, ortalama yüzey 288 K.</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html">NASA NSSDC · Venus Fact Sheet</a> (11 Ocak 2024) — S = 2.601,3 W/m², 0,77, 226,6 K, 737 K.</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">NASA NSSDC · Mars Fact Sheet</a> (19 Mayıs 2025) — S = 586,2 W/m², 0,250, 209,8 K, yaklaşık 214 K.</li><li><a href="https://en.wikipedia.org/wiki/Radiative_forcing">Wikipedia · Radiative forcing</a> — ΔF = 5,35 ln(C/C₀) (Myhre vd., 1998, Geophysical Research Letters), ikiye katlamada 3,71 W/m²; 1750 için 278 ppm.</li><li><a href="https://en.wikipedia.org/wiki/Climate_sensitivity">Wikipedia · Climate sensitivity</a> — IPCC AR6 (2021): denge iklim duyarlılığı için en iyi tahmin 3 °C; yüksek güvenle 2,5–4 °C aralığında (AR6’da “olası” aralık).</li><li><a href="https://en.wikipedia.org/wiki/Climate_change_feedbacks">Wikipedia · Climate change feedbacks</a> — geri beslemelerin W m⁻² K⁻¹ ile ayrı ayrı ifade edilmesi; Planck yanıtının Stefan–Boltzmann türevi olarak tanımı.</li><li><a href="https://gml.noaa.gov/ccgg/trends/global.html">NOAA GML · Trends in Atmospheric CO₂ (global)</a> — küresel aylık ortalama, Temmuz 2026: 426,10 ppm.</li></ul></details>
 </main>
 <script>
 /* KERNEL-BEGIN */
@@ -508,7 +543,7 @@ function g4Draw(){const p=g4P(),S=num('g4S')*p.S0,eq=K.equilibria(S,p),s=surface
 /* ── Sekmeler, denetimler, döngü ── */
 const tabs=['enerji','katman','zorlama','geri'];let active='enerji';
 const defaults={enerji:{e1Planet:'earth',e1S:1361,e1Alpha:0.294,e1Eps:1,e1Depth:50,e1T0:200,e1Speed:'2'},katman:{k2Mode:'full',k2N:1,k2Eps:0.78,k2Alpha:0.294,k2Gamma:6.5},zorlama:{z3C0:278,z3C:556,z3Lambda:0.81,z3Scen:'step',z3Gamma:0.7,z3Cs:8,z3Cd:100,z3Speed:'100'},geri:{g4S:1,g4Eps:0.612,g4AIce:0.62,g4AWarm:0.28,g4T0:230,g4F:0.5,g4dF:3.71,g4N:5}};
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{const st=e.step.includes('.')?e.step.split('.')[1].length:0;let t=fmt(+e.value,st)+(e.dataset.unit||'');if(e.id==='g4S')t+=' · '+fmt(+e.value*1361,1)+' W/m²';if(e.id==='e1Depth')t+=' · '+sci(+e.value*K.RHO_CP_WATER,2)+' J m⁻² K⁻¹';put(e.id+'Out',t);});}
+function outputs(){document.querySelectorAll('[role=tabpanel] input[type=range]').forEach(e=>{const st=e.step.includes('.')?e.step.split('.')[1].length:0;let t=fmt(+e.value,st)+(e.dataset.unit||'');if(e.id==='g4S')t+=' · '+fmt(+e.value*1361,1)+' W/m²';if(e.id==='e1Depth')t+=' · '+sci(+e.value*K.RHO_CP_WATER,2)+' J m⁻² K⁻¹';put(e.id+'Out',t);});}
 function setVals(v){Object.entries(v).forEach(([id,x])=>$(id).value=x);}
 function reset(name){setVals(defaults[name]);if(name==='enerji'){e1Start();}else if(name==='zorlama'){z3Start();z3Table();}else if(name==='geri'){G.sweep=null;G.reveal=0;G.relax=null;g4StartRelax();}render();}
 function render(){outputs();if(active==='enerji'){e1Update();e1Draw();}else if(active==='katman')k2Update();else if(active==='zorlama'){z3Update();z3Draw();}else{g4Update();g4Draw();}}
@@ -542,9 +577,69 @@ let last=0;function frame(now){const el=last?Math.min(0.05,(now-last)/1000):0;la
   requestAnimationFrame(frame);}
 setVals(defaults.enerji);setVals(defaults.katman);setVals(defaults.zorlama);setVals(defaults.geri);
 e1Start();e1Table();z3Start();z3Table();g4StartRelax();
-new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));
+let ikFrame = 0;
+new ResizeObserver(() => {
+  cancelAnimationFrame(ikFrame);
+  ikFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const el = name => document.getElementById("aki-" + name);
+  const fmt = v => v.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+  const ns = "http://www.w3.org/2000/svg";
+  function shape(name, attrs) {
+    const node = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    el("oklar").append(node);
+    return node;
+  }
+  function arrow(x, start, end, power, color, labelY) {
+    const sign = Math.sign(end - start);
+    if (power > .01) {
+      const w = 2 + power / 40, stop = end - sign * 12;
+      const d = "M" + x + " " + start + " V" + stop;
+      shape("path", {d, stroke:color, "stroke-width":w});
+      shape("path", {d:"M" + x + " " + end + "l-10 " + (-12 * sign) + "h20Z", fill:color});
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        shape("path", { d, stroke:"#fff", "stroke-width":2, "stroke-dasharray":"4 12", fill:"none" })
+          .animate([{ strokeDashoffset: "0" }, { strokeDashoffset: "-64" }], {duration: 1200});
+    }
+    if (labelY) {
+      shape("rect",{x:x-30, y:labelY-17, width:60, height:23, fill:"#102032", rx:7});
+      shape("text",{x, y:labelY, fill:color}).textContent = fmt(power);
+    }
+  }
+  function draw() {
+    const percent = +el("oran").value, incoming = el("az").checked ? 180 : 240;
+    const eps = percent / 100;
+    // Katman soğurduğunun yarısını aşağı yayar. Yüzey bütçesi F + εY/2 = Y.
+    const surface = incoming / (1 - eps / 2);
+    const fromAir = surface * eps / 2, direct = surface * (1 - eps);
+    el("oran").setAttribute("aria-valuetext", "%" + percent);
+    el("oku").textContent = "%" + percent;
+    el("oklar").replaceChildren();
+    arrow(47, 36, 209, incoming, "#ffda7d", 80);
+    arrow(136, 207, 150, surface, "#ffac7a", 184);
+    arrow(136, 106, 35, direct, "#ffac7a", 80);
+    arrow(221, 106, 35, fromAir, "#ff9fc9", 80);
+    arrow(303, 148, 211, fromAir, "#ff9fc9", 197);
+    el("katman").textContent = "Katman " + fmt(2 * fromAir) + " soğuruyor";
+    el("yuzey").textContent = "Yüzeye gelen   " + incoming + " + " + fmt(fromAir) + " = " + fmt(surface);
+    el("uzay").textContent = "Uzaya çıkan   " + fmt(direct) + " + " + fmt(fromAir) + " = " + incoming;
+    const hint = percent === 0 ? "Katman tümünü geçiriyor. Yüzey ile uzayın hesabı aynı."
+      : percent === 100 ? "Yüzeyden uzaya doğrudan ışınım geçmiyor. Katmanın iki yönde yaydığı güçlere bak."
+      : percent === 50 && incoming === 240 ? "Hedefi buldun. Yüzeyin yaydığı 320’nin yarısını katman soğurdu. Bunun yarısı da yüzeye döndü."
+      : incoming === 180 ? "Güneş’ten gelen güç azaldı. Katmanı değiştirerek uzaya çıkan toplam gücü yeniden 240’a çıkarabilir misin?"
+      : "Katmanın uzaya yaydığı kadar enerji yüzeye de dönüyor. Dönüş okunun değeri 80’e ne kadar yakın?";
+    el("sonuc").textContent = "Yüzey " + fmt(surface) + " W/m² yayıyor. Uzaya doğrudan " + fmt(direct) + ", katmandan " + fmt(fromAir) + " W/m² gidiyor. " + hint;
+  }
+  el("oran").addEventListener("input", draw);
+  el("az").addEventListener("change", draw);
+  draw();
 })();
 </script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Atmosfer ve Hava: Basınç, Bulut Tabanı, Kararlılık ve Coriolis</title>
-<meta name="description" content="Bir litre kuru havayı yamaç boyunca izleyip hacmini ve sıcaklığını ölç. Hava genişlerken enerjisi nereye gidiyor? Bulut hangi yükseklikte başlıyor?">
+<meta name="description" content="Bir litre hava dağa tırmanırken neden genişleyip soğur? Vadideki çiğ noktasını değiştir, bulutun yamaçta nerede başladığını bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -64,6 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .at-table td,.at-table th{padding:7px 6px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -71,7 +72,47 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="atmosfer-ve-hava">
 <main class="app-content">
 <h1>Atmosfer ve Hava</h1>
-<p class="hint">Havanın ağırlığından başla: basınç yükseldikçe neden üstel düşer? Sonra bir hava parselini dağa tırmandır, bulutun nerede başladığını ve öbür yamaçta neden sıcak bir rüzgâr indiğini ölç. Kararlılık sekmesinde parseli it ve salınımını say; son sekmede dönen Dünya'nın rüzgârı izobarlara nasıl paralel çevirdiğini izle. Her kartta ölçülen değer kuramın yanında durur.</p>
+<section class="field-study" data-after-concepts id="dagda-ilk-damla" aria-labelledby="damla-baslik">
+  <h3 id="damla-baslik">Dağ buluta yetişir mi?</h3>
+  <p>Vadide hava 20 °C. Rüzgâr bu havayı zirveye taşıyor. Zirveyi 1.500 m’de tut. İlk damlaların zirvenin 500 m altında oluşması için vadideki çiğ noktası kaç derece olmalı?</p>
+  <svg viewBox="0 0 350 256" role="img" aria-label="Dağın kesiti ve yükselen havanın doyacağı yüksekliği gösteren kesikli çizgi" aria-describedby="damla-sonuc">
+    <defs>
+      <linearGradient id="damla-gok" x2="0" y2="1">
+        <stop stop-color="#10213c"/><stop offset="1" stop-color="#396989"/>
+      </linearGradient>
+      <linearGradient id="damla-kaya" x2="0" y2="1">
+        <stop stop-color="#769990"/><stop offset="1" stop-color="#1e514a"/>
+      </linearGradient>
+    </defs>
+    <rect width="350" height="256" fill="url(#damla-gok)"/>
+    <circle cx="49" cy="47" r="18" fill="#ffda92"/>
+    <circle cx="49" cy="47" r="24" stroke="#ffda92" stroke-opacity=".2" stroke-width="8" fill="none"/>
+    <path d="M0 180L61 145 89 168 162 106 237 184 310 89 350 127V231H0Z" fill="#4b7284"/>
+    <path d="M0 198L64 177 103 190 161 144 280 182 350 145V231H0Z" fill="#365762"/>
+    <path id="damla-yamac" fill="url(#damla-kaya)"/>
+    <path id="damla-golge" fill="#153c42"/>
+    <path id="damla-yol" stroke="#ffe7ac" stroke-width="3" fill="none"/>
+    <g id="damla-bulut">
+      <path d="M-58 0C-83 -5 -69 -32 -49 -24C-38 -57 2 -47 4 -28C26 -44 44 -21 41 -17C65 -27 71 -3 56 0Z" fill="#def5ff" opacity=".86"/>
+      <path d="M-60 0Q-54 -24 -32 -13Q-12 -39 10 -12Q29 -22 45 0Z" fill="white"/>
+    </g>
+    <path id="damla-sinir" stroke="#9dfffc" stroke-width="2" stroke-dasharray="5 4"/>
+    <g id="damla-etiket">
+      <rect x="5" y="-23" width="154" height="23" rx="6" fill="#0e2f42"/>
+      <text id="damla-taban" x="82" y="-6" fill="#a2fff5"></text>
+    </g>
+    <circle id="damla-paket" r="7" stroke="#132842" stroke-width="2.5" fill="#ffc65f"/>
+    <path d="M0 226H350V256H0Z" fill="#102032"/>
+    <text x="52" y="247">Vadi · 0 m</text><text id="damla-tepe" x="256" y="247"></text>
+  </svg>
+  <div class="field-row"><label for="damla-ciy">Çiğ noktası <b id="damla-ciy-oku"></b></label>
+    <input type="range" id="damla-ciy" min="4" max="18" step="2" value="6"></div>
+  <div class="field-row"><label for="damla-zirve">Zirve <b id="damla-zirve-oku"></b></label>
+    <input type="range" id="damla-zirve" min="250" max="2250" step="250" value="1500"></div>
+  <output id="damla-sonuc" for="damla-ciy damla-zirve"></output>
+  <p>Kesikli çizgi, hava paketinin doyacağı düzeyi gösterir. Sarı çizgi boyunca hava yamaçtan yukarı çıkıyor. Modelde çevredeki havayla karışmıyor. Çizime bakıp bulutun kalınlığını ya da yağış miktarını çıkaramazsın.</p>
+</section>
+<p>Şimdi dağın yüksekliğini sabit tutup başlangıç nemini değiştir. İkinci deneyde çiğ noktasını bağıl nemden hesaplayan daha ayrıntılı bir model var.</p>
 
 <div class="at-tabs" role="tablist" aria-label="Atmosfer deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-press" role="tab" aria-controls="panel-press" aria-selected="true" tabindex="0">01 · Basınç ve yükseklik</button>
@@ -234,10 +275,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
 </section>
 
-<details class="at-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="at-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük sayılarda binler dar boşlukla ayrılır; çok küçük sayılar a × 10ᵇ biçimindedir. Farklar (ölçülen − kuram)/|kuram| olarak yüzdeyle verilir. Sıcaklık farkları K ile yazılır (1 K = 1 °C fark). R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; boşluk tuşu canlı sekmeyi (3 ve 4) duraklatır.</p>
 <p>Modeller öğretim amaçlıdır. Hava kuru ideal gaz karışımı sayılır; nemin ısı sığasına ve yoğunluğa katkısı (sanal sıcaklık) atlanır. Bolton bağıntısı −30 °C ile 35 °C arasında %0,1 hata için verilmiştir; bu aralığın dışında, özellikle buz üstünde, doymuş buhar basıncı yaklaşık kalır. Yükseklikle g'nin değişimi, Dünya'nın eğriliği ve f'nin enlemle değişimi (β etkisi) yok sayılır. Hidrostatik basınç için <a href="basinc.html">Basınç</a>, gaz yasası için <a href="ideal-gaz.html">İdeal Gaz</a>, adyabatik süreçler için <a href="termodinamik.html">Termodinamik</a>, dönen çerçevede sözde kuvvetler için <a href="dairesel-hareket.html">Dairesel Hareket</a> sayfasına bak.</p>
 <ul>
+<li><a href="https://reef.atmos.colostate.edu/~rogers/at350/notes/Lecture_VerticalStability.pdf">Colorado State University · Vertical Stability</a> — Çiğ noktasından bulut tabanını kestirme, yamaç bulutları ve kararlılık (İngilizce).</li>
+
 <li>ABD Standart Atmosferi 1976, katman tablosu (taban yüksekliği, taban sıcaklığı, eğim, taban basıncı) ve sabitler g₀ = 9,80665 m/s², M = 28,9644 g/mol, R* = 8,31432 J/(mol·K): <a href="https://en.wikipedia.org/wiki/U.S._Standard_Atmosphere">Wikipedia, "U.S. Standard Atmosphere"</a>.</li>
 <li>Kuru ve nemli adyabatik oran formülleri, c<sub>pd</sub> = 1003,5 J/(kg·K), L<sub>v</sub> = 2 501 000 J/kg, R<sub>v</sub> = 461,5 J/(kg·K), ε = 0,622 ve kararlılık sınıfları: <a href="https://en.wikipedia.org/wiki/Lapse_rate">Wikipedia, "Lapse rate"</a>.</li>
 <li>Magnus biçimli doymuş buhar basıncı, Bolton (1980) sabitleri a = 6,112 hPa, b = 17,67, c = 243,5 °C: <a href="https://en.wikipedia.org/wiki/Dew_point">Wikipedia, "Dew point"</a>.</li>
@@ -985,6 +1028,43 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 lfUpdate(); stBuild(); coStart();
 setTab('press');
 requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(() => {
+  const el = name => document.getElementById("damla-" + name);
+  const height = z => 226 - z * .08;
+  const write = (name, text) => { el(name).textContent = text; };
+  const metres = value => value.toLocaleString("tr-TR") + " m";
+  const parcel = el("paket");
+  function draw() {
+    const dew = +el("ciy").value, top = +el("zirve").value;
+    const base = 125 * (20 - dew), extra = top - base;
+    const y = height(top), yBase = height(base);
+    const x = 26 + 219 * base / top;
+    write("ciy-oku", dew + " °C");
+    write("zirve-oku", metres(top));
+    write("taban", "Doyma · " + metres(base));
+    write("tepe", "Zirve · " + metres(top));
+    el("yamac").setAttribute("d", "M26 226L245 " + y + "L350 226Z");
+    el("golge").setAttribute("d", "M245 " + y + "L350 226H246L222 " + (y + 226) / 2 + "Z");
+    el("yol").setAttribute("d", "M26 226L245 " + y);
+    el("sinir").setAttribute("d", "M0 " + yBase + "H350");
+    el("etiket").setAttribute("transform", "translate(0 " + yBase + ")");
+    el("bulut").setAttribute("opacity", extra > 0 ? 1 : 0);
+    el("bulut").setAttribute("transform", "translate(" + Math.max(72, Math.min(245, x)) + " " + yBase + ")");
+    parcel.style.transform = "translate(245px," + y + "px)";
+    parcel.getAnimations().forEach(animation => animation.cancel());
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      parcel.animate([{ transform: "translate(26px,226px)" }, { transform: parcel.style.transform }], {duration: 950, easing: "ease-out"});
+    const status = extra === 0 ? "Tam zirvede doygunluğa ulaştın. Yamaçta bulut içinde gidecek yol kalmadı."
+      : extra < 0 ? "Doygunluğa ulaşmak için " + metres(-extra) + " daha yükselmek gerek. Yamaçta bulut oluşmaz."
+      : "Bulut tabanı zirvenin " + metres(extra) + " altında." + (extra === 500 && top === 1500
+        ? " Hedefi buldun. Şimdi çiğ noktasını koruyup zirveyi alçalt. Bulut hangi yükseklikte kaybolur?" : "");
+    write("sonuc", "Fark " + (20 - dew) + " °C. Doyma yüksekliği yaklaşık " + (20 - dew) + " × 125 = " + metres(base) + ". " + status);
+  }
+  for (const name of ["ciy", "zirve"]) el(name).addEventListener("input", draw);
+  draw();
 })();
 </script>
 </body>

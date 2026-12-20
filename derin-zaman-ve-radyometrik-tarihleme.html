@@ -74,6 +74,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 @media(max-width:760px){.dz-grid,.dz-bottom{grid-template-columns:1fr}.dz-panel{padding:15px}.dz-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:140px}body.app-page canvas.dz-canvas{aspect-ratio:1.3}body.app-page canvas.dz-canvas.is-time{height:250px}body.app-page canvas.dz-canvas.is-square{aspect-ratio:1}.dz-table{font-size:.78rem}.dz-table td,.dz-table th{padding:7px 6px}}
 </style>
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -81,7 +82,58 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="derin-zaman-ve-radyometrik-tarihleme">
 <main class="app-content">
 <h1>Derin Zaman ve Radyometrik Tarihleme</h1>
-<p class="hint">Bir kristalin içinde bulduğun ürün atomlarının hepsi aynı tarihten sonra mı oluştu? Çizimde ilk günden kalanları ayır. Ardından gerçek bir ölçümde bu ayrımı yapabilmek için birden fazla mineralin nasıl kullanıldığını araştır.</p>
+<section class="field-study" id="kul-katmanlari" data-after-concepts aria-labelledby="kul-baslik">
+  <h3 id="kul-baslik">64 milyon yıllık bir kabuk buraya sığar mı?</h3>
+  <p>Kesit devrilmemiş. Kabuk yaşadığı yerde gömülmüş. Önce iki külün yaşını kullan. Sonra ince külün ölçümünü aç ve hâlâ mümkün olan bir yaş seç.</p>
+  <svg viewBox="0 0 360 266" role="img" aria-label="Kabuk izinin altındaki kül 80, üstündeki kül 60 milyon yıllık. Aradaki ince kül de kabuğun üstünde." aria-describedby="kul-sonuc">
+    <defs>
+      <linearGradient id="kul-tas" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#c28556"/><stop offset="1" stop-color="#643d40"/>
+      </linearGradient>
+      <linearGradient id="kul-kabuk" x1="0" x2=".7" y1="0" y2="1">
+        <stop stop-color="#ffefb8"/><stop offset=".58" stop-color="#ffb777"/><stop offset="1" stop-color="#bd6c4e"/>
+      </linearGradient>
+      <pattern id="kul-kum" patternUnits="userSpaceOnUse" width="33" height="21">
+        <path d="M2 4h5m-1 9h2M15 7h7m-3 10h9" stroke="#ffe0a7" opacity=".44" stroke-linecap="round"/>
+        <path d="M8 16h4m5-7h1m8-6h4" stroke="#261224" opacity=".45" stroke-width="2"/>
+      </pattern>
+      <clipPath id="kul-kesit"><path d="M13 29Q43 11 82 18T159 11L197 19L211 40L205 72L218 99L215 143L201 184H13Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#kul-kesit)">
+      <rect width="225" height="187" fill="url(#kul-tas)"/>
+      <path d="M11 55Q85 60 149 43T233 44V82Q100 98 11 90Z" fill="#b06845"/>
+      <path d="M10 125Q88 139 168 128T232 128V185H10Z" fill="#734441"/>
+      <path d="M4 99Q75 112 225 91M0 111Q70 124 234 102M0 144Q73 152 225 138M0 175Q105 184 225 170" fill="none" stroke="#ffd999" stroke-opacity=".35"/>
+      <path d="M0 45Q73 52 152 37T224 37L224 49Q89 68 0 55Z M0 151Q90 162 224 148L224 161Q110 174 0 164Z" fill="#baeee8"/>
+      <path d="M0 78Q102 88 225 68V74Q113 95 0 84Z" fill="#c4b5ac"/>
+      <rect width="225" height="187" fill="url(#kul-kum)"/>
+      <path id="kul-ince" d="M0 78Q102 88 225 68V74Q113 95 0 84Z" fill="#7cf3de" opacity="0"/>
+      <g transform="translate(105 118) rotate(-17)">
+        <path d="M-20 18L-6 11Q-36 2-29-11Q-8-32 20-20Q50-6 7 11L20 18L5 17Q0 25-6 18Z" stroke="#613729" stroke-width="3" fill="url(#kul-kabuk)"/>
+        <path d="M-24-14Q-20-4-2 14M-16-18Q-14-6-1 14M-7-21Q-8-5 0 15M3-23Q5-8 1 15M13-20Q11-5 2 15M22-17Q19-4 3 14M29-10Q25 1 4 14" fill="none" stroke="#94552e" stroke-width="1.6"/>
+      </g>
+    </g>
+    <path d="M185 40H243M185 75H243M185 156H243" fill="none" stroke="#cdf5ed" stroke-dasharray="3 3"/>
+    <path d="M143 115H246" stroke="#ffd38e"/>
+    <g text-anchor="start">
+      <text x="251" y="45">60 Ma</text><text x="251" y="80" id="kul-tarih">? Ma</text>
+      <text x="251" y="120" fill="#ffd38e">Kabuk</text><text x="251" y="161">80 Ma</text>
+    </g>
+    <text x="180" y="207" id="kul-band">Olası yaş aralığı</text>
+    <rect x="27" y="221" width="306" height="9" rx="4" fill="#40576f"/>
+    <rect id="kul-olasi" y="221" height="9" rx="4" fill="#66e5cf"/>
+    <g id="kul-ok"><path d="M0 235L-8 216H8Z" fill="#ffd38e" stroke="#102032" stroke-width="1.5"/></g>
+    <text x="27" y="253">53</text><text x="90" y="253">60</text><text x="180" y="253">70</text><text x="270" y="253">80</text><text x="333" y="253">87</text>
+  </svg>
+  <div class="field-row">
+    <label for="kul-yas">Yaş önerin <b id="kul-deger"></b></label>
+    <input id="kul-yas" type="range" min="53" max="87" value="64">
+  </div>
+  <label for="kul-olc"><input id="kul-olc" type="checkbox"> İnce külün yaşını da kullan</label>
+  <output id="kul-sonuc" for="kul-yas kul-olc"></output>
+  <p>Ma, bir milyon yıl demek. Turkuaz çizgi iki sınırın arasını gösteriyor. Bu örnekte her külün oluşma anını tam olarak bildiğimizi varsaydık. Kesitteki kalınlıklar geçen süreyle orantılı olmayabilir.</p>
+</section>
+<p>Kesitteki olayları Göreli tarihleme bölümünde sırala. Ardından İzokron ve konkordiya bölümünde aynı kayacın minerallerine ait yaşları karşılaştır.</p>
 
 <div class="dz-tabs" role="tablist" aria-label="Derin zaman bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-scale" role="tab" aria-controls="panel-scale" aria-selected="true" tabindex="0">01 · Jeolojik zaman ölçeği</button>
@@ -285,7 +337,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <article><h2>Derin zaman fikri nereden geldi?</h2><p class="dz-note">18. yüzyılın sonunda James Hutton, katmanların bugün gördüğümüz yavaş süreçlerle oluştuğunu ileri sürdü; bunun için çok uzun bir zaman gerekiyordu. 1905'te Rutherford radyoaktivitenin jeolojik zamanı ölçmekte kullanılabileceğini önerdi; 1907'de Boltwood radyoaktiviteye dayalı ilk kayaç yaşlarını yayımladı. 1956'da Clair Patterson göktaşlarındaki kurşundan Yer'in yaşını 4,55 ± 0,07 milyar yıl buldu; bugünkü değer 4,54 ± 0,05 milyar yıldır.</p></article></div>
 </section>
 
-<details class="dz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="dz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; eksi işareti "−", 10 000 ve üstünde binlik ayırıcı ince boşluktur. Ma: milyon yıl önce. Farklar "ölçülen − kurulan" olarak verilir. Ölçülen değerler benzetimden (en küçük kareler uydurması, kesişim araması, sayma) gelir; kuram değerleri kapalı formüldendir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <p>Öğretim değerleri: 3. kesitteki kül, dayk ve lav yaşları; izokron örneklerinin Rb/Sr oranları ve "açık sistem" senaryosu; zirkon kurşun kaybı oranları; fosil benzetimindeki p ve sert/yumuşak çarpanları. Hepsi gerçek bir kayaç ya da kesitten değil, yöntemi göstermek için kurulmuştur.</p>
 <ul>
@@ -331,6 +383,40 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
   </div>
 </section>
 </main>
+<script>
+(() => {
+const get = id => document.getElementById("kul-" + id);
+  const trial = get("yas"), dated = get("olc");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function update(event) {
+    const age = Number(trial.value);
+    const low = dated.checked ? 66 : 60;
+    const scale = year => 180 + (year - 70) * 9;
+    get("deger").textContent = age + " Ma";
+    trial.setAttribute("aria-valuetext", age + " milyon yıl");
+    get("tarih").textContent = dated.checked ? "66 Ma" : "? Ma";
+    get("ince").setAttribute("opacity", dated.checked ? "1" : "0");
+    get("ok").setAttribute("transform", "translate(" + scale(age) + " 0)");
+    const bar = get("olasi");
+    bar.setAttribute("x", scale(low));
+    bar.setAttribute("width", scale(80) - scale(low));
+    get("band").textContent = "Aralık genişliği  ·  " + (80 - low) + " milyon yıl";
+    if (event?.target === dated && !reduced.matches) {
+      const factor = dated.checked ? 20/14 : 14/20;
+      bar.animate([{ transform: "scaleX(" + factor + ")", transformOrigin: "270px 0" },
+        { transform: "scaleX(1)", transformOrigin: "270px 0" }], { duration: 490, easing: "ease-out" });
+      if (dated.checked) get("ince").animate([{ opacity: 0 }, { opacity: 1 }], 550);
+    }
+    const reason = age <= low ? "Çok genç. Kabuk, üstündeki " + low + " milyon yıllık külden daha yaşlı olmalı."
+      : age >= 80 ? "Çok yaşlı. Kabuk, altındaki 80 milyon yıllık külden daha genç olmalı."
+      : "Sıraya uyuyor. Kabuğun yaşı " + low + " ile 80 milyon yıl arasında başka bir değer de olabilir.";
+    get("sonuc").textContent = age + " Ma. " + reason;
+  }
+  trial.addEventListener("input", update);
+  dated.addEventListener("change", update);
+  update();
+})();
+</script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -576,10 +662,18 @@ $('z1Reset').onclick=()=>reset('scale');$('r2Reset').onclick=()=>reset('rel');$(
 $('c3Reset').onclick=()=>{values({c3T1:2700,c3T2:500,c3F:60,c3N:6,c3Sig:0.3});render();};
 $('i3Best').onclick=()=>{const c=isoCfg(),f=K.isoFit(K.isoSamples(c),c.sigma);if(!f)return;values({i3M:Math.min(0.07,Math.max(0,Math.round(f.m/0.0001)*0.0001)),i3B:Math.min(0.725,Math.max(0.695,Math.round(f.b/0.0005)*0.0005))});render();};
 $('i3Mystery').onclick=()=>{const r=K.rng(Date.now()%100000+3);values({i3T:Math.round((300+4000*r())/10)*10,i3R0:Math.round((0.700+0.012*r())/0.0005)*0.0005,i3Seed:1+Math.floor(r()*99),i3M:0.02,i3B:0.71,i3Open:false});setIsoHidden(true);render();};
-for(const e of document.querySelectorAll('main input, main select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'||e.type==='radio'?'change':'input',()=>{if(e.id==='r2Scene'||e.id==='d5Map'||e.id==='d5Ev'||e.type==='radio')return;if(e.id==='f4Mode')endMystery();render();});
+for(const e of document.querySelectorAll('[role=tabpanel] input, [role=tabpanel] select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'||e.type==='radio'?'change':'input',()=>{if(e.id==='r2Scene'||e.id==='d5Map'||e.id==='d5Ev'||e.type==='radio')return;if(e.id==='f4Mode')endMystery();render();});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button,a,textarea,summary,canvas')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='r'||e.key==='R')reset(active);});
 buildScaleLists();buildDay();configDay();initOrder();
-new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// Bir çizimin yüksekliği değiştiğinde aynı ölçüyle yeniden çizme.
+let layoutFrame, lastWidth;
+new ResizeObserver(([entry]) => {
+  if (lastWidth === entry.contentRect.width) return;
+  lastWidth = entry.contentRect.width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
 })();
 </script>

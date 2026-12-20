@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ay Evreleri, Tutulmalar ve Mevsimler</title>
-  <meta name="description" content="Bir yanda Ay’ın yörüngesi, öte yanda Dünya’dan gördüğün disk. İki görünümü eşleştirip ilk dördünle son dördünü ayırt et.">
+  <meta name="description" content="İki hilalin kalınlığı aynı. Hangisi büyüyor? Ay’ın yörüngesindeki konumunu değiştir, gökyüzündeki görünüşünü ve doğuş saatini karşılaştır.">
   <style>
     .ay-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .ay-tabs button { flex: 1 1 140px; padding: 12px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; cursor: pointer; }
@@ -66,6 +66,7 @@
   </style>
   <script src="shared/app.js"></script>
   <script src="shared/workshop-response.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -73,7 +74,46 @@
 <body class="app-page" data-page="ay-evreleri">
 <main class="app-content">
   <h1>Ay Evreleri, Tutulmalar ve Mevsimler</h1>
-  <p class="hint">Ay’ın yörüngedeki yerini seç. Güneş’e göre konumundan diskin ne kadarının aydınlık görüneceğini tahmin et. Sonra ızgaradaki aydınlık kareleri sayan ölçümle geometrik hesabı karşılaştır.</p>
+  <section class="field-study" data-after-concepts id="ay-ikizleri" aria-labelledby="ikiz-baslik">
+  <h3 id="ikiz-baslik">Aynı aydınlık, başka bir gece</h3>
+  <p>Başlangıçta diskin dörtte biri aydınlık. Öbür geceye geçmeden önce tahmin et. Aydınlık bölüm hangi kenarda kalacak?</p>
+  <svg viewBox="0 0 356 220" role="img" aria-label="Solda Ay’ın yörüngesi, sağda Dünya’dan görülen disk. Güneş sağda, kuzey yukarıda." aria-describedby="ikiz-sonuc">
+    <defs>
+      <radialGradient id="ikiz-dunya" cx=".8" cy=".33" r=".8"><stop stop-color="#b0fff3"/><stop offset=".5" stop-color="#368bb3"/><stop offset="1" stop-color="#193759"/></radialGradient>
+      <linearGradient id="ikiz-isik"><stop stop-color="#ffd775" stop-opacity=".15"/><stop offset="1" stop-color="#ffd775"/></linearGradient>
+      <clipPath id="ikiz-kes"><path id="ikiz-aydinlik"/></clipPath>
+    </defs>
+    <text x="90" y="23">Yörünge</text><text x="268" y="23">Dünya’dan</text>
+    <circle cx="90" cy="110" r="65" fill="none" stroke="#67839d" stroke-dasharray="4 4"/>
+    <path d="M169 92H100m69 18H100m69 18H100" stroke="url(#ikiz-isik)" stroke-width="2"/>
+    <path d="M133 88l-6 4 6 4m0 10-6 4 6 4m0 10-6 4 6 4" stroke="#ffd775" stroke-width="2" fill="none"/>
+    <line id="ikiz-bakis" x1="90" y1="110" stroke="#88f2dd" stroke-width="2"/>
+    <circle cx="90" cy="110" r="13" fill="url(#ikiz-dunya)"/>
+    <g id="ikiz-uydu"><circle r="10" fill="#253853" stroke="#8ca0ba"/><path d="M0 -10 A10 10 0 0 1 0 10Z" fill="#fff4cb"/></g>
+    <path d="M178 37V182" stroke="#364e67"/>
+    <g transform="translate(268 110)">
+      <circle r="61" fill="#243754" stroke="#8095ac"/>
+      <g clip-path="url(#ikiz-kes)">
+        <circle r="61" fill="#fff5d8"/>
+        <g fill="#d5cbbe">
+          <circle cx="20" cy="-18" r="18"/><circle cx="36" cy="-7" r="12"/>
+          <circle cx="-33" cy="-12" r="19"/><circle cx="-18" cy="4" r="17"/>
+          <circle cx="-6" cy="-32" r="10"/><circle cx="8" cy="33" r="6"/>
+          <circle cx="42" cy="11" r="6"/><circle cx="-42" cy="20" r="7"/>
+        </g>
+      </g>
+    </g>
+    <text x="90" y="204" fill="#ffda8f">Güneş sağda</text>
+    <text id="ikiz-pay" x="268" y="204" fill="#8df6e2"></text>
+  </svg>
+  <div class="field-row"><label for="ikiz-aci">Yeniaydan bu yana <b id="ikiz-derece"></b></label>
+    <input id="ikiz-aci" type="range" min="0" max="360" step="15" value="60">
+  </div>
+  <button id="ikiz-cevir" class="app-btn-ghost" style="min-height:44px;margin-bottom:.6rem" type="button">Öbür geceye geç</button>
+  <output id="ikiz-sonuc" for="ikiz-aci"></output>
+  <p>Yönleri karşılaştırmak için diskte kuzeyi hep yukarıda tutuyoruz. Güneş ışınlarını paralel alıp tutulmaları dışarıda bırakıyoruz. Düğmeyle dolunayın iki yanındaki eş açılı konumlar arasında geçiş yapabilirsin.</p>
+</section>
+<p>Şimdi Güneş’i solda göreceksin. Aşağıdaki model gerçek uzaklıkları hesaba katıyor. 90° konumunda aydınlık payının %50’den ne kadar saptığını bul.</p>
 
   <div class="ay-tabs" role="tablist" aria-label="Ay deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-phase" role="tab" aria-controls="panel-phase" aria-selected="true" tabindex="0">01 · Evreler</button>
@@ -360,7 +400,7 @@
     </div>
   </section>
 
-  <details class="ay-sources">
+  <details data-reading-sources class="ay-sources">
     <summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
     <p>Sayılar Türkçe biçimde yazılır: ondalık virgül, binlik nokta (149,6 milyon km; 384.400 km). Saatler 24 saatlik ss.dd biçimindedir. Kısayollar: <kbd>Boşluk</kbd> 1. ve 2. sekmede oynatır ya da duraklatır, <kbd>R</kbd> etkin sekmeyi sıfırlar (5. sekmede artık yıl yok; tarih kaydırıcısı 1 Ocak = 1. gündür); ikisi de bir form denetimindeyken yok sayılır.</p>
     <p>Bütün sekmeler geometrik modeldir: Dünya ve Ay küre, yörüngeler dairesel (4. sekmedeki Ay uzaklığı değişimi ve 5. sekmedeki Kepler yörüngesi dışında). Gerçek tarihler, saat dilimleri, kırılma ve Ay'ın düzensiz hareketleri hesaplanmaz; bu sayfa tutulma tarihi öngörmek için kullanılamaz.</p>
@@ -1109,10 +1149,64 @@
     requestAnimationFrame(frame);
   }
   newRun();
-  new ResizeObserver(() => render()).observe(document.querySelector(".app-content"));
+  let lastLabWidth, labFrame;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastLabWidth) return;
+    lastLabWidth = entry.contentRect.width;
+    cancelAnimationFrame(labFrame);
+    labFrame = requestAnimationFrame(render);
+  }).observe(document.querySelector(".app-content"));
   new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   render();
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById("ikiz-" + id);
+  const slider = get("aci"), radians = Math.PI / 180;
+  function draw(angle) {
+    const t = angle * radians, c = Math.cos(t), s = Math.sin(t);
+    const x = 90 + 65 * c, y = 110 - 65 * s;
+    get("uydu").setAttribute("transform", "translate(" + x + " " + y + ")");
+    get("bakis").setAttribute("x2", x);
+    get("bakis").setAttribute("y2", y);
+    // Gece-gündüz sınırının izdüşümü, yatay yarıçapı R |cos E| olan yarım elips.
+    const right = angle <= 180;
+    const arc = Math.abs(c) < 1e-8 ? "L0 -61" :
+      "A" + 61 * Math.abs(c) + " 61 0 0 " + (right === (c < 0) ? 1 : 0) + " 0 -61";
+    get("aydinlik").setAttribute("d", "M0 -61 A61 61 0 0 " + (right ? 1 : 0) + " 0 61 " + arc + " Z");
+    get("pay").textContent = "%" + (50 * (1 - c)).toLocaleString("tr-TR", {maximumFractionDigits:1}) + " aydınlık";
+  }
+  function update() {
+    const a = Number(slider.value);
+    get("derece").textContent = a + "°";
+    const message = a % 360 === 0 ? "Yeniay. Dünya’ya bakan yüz doğrudan güneş ışığı almıyor." :
+      a === 180 ? "Dolunay. Aydınlık yüzü bütünüyle görüyorsun." :
+      (a < 180 ? "Sağ kenar aydınlık. Ay büyüyor." : "Sol kenar aydınlık. Ay küçülüyor.") +
+      " " + (360 - a) + "° konumunda aynı payı öbür kenarda bulursun.";
+    get("cevir").disabled = a % 180 === 0;
+    draw(a);
+    get("sonuc").textContent = get("pay").textContent + ". " + message +
+      (a % 180 === 0 ? " Bu evrenin aynı döngü içinde eşi yok. Başka bir açı seç." : "");
+  }
+  let frame;
+  slider.addEventListener("input", () => { cancelAnimationFrame(frame); update(); });
+  get("cevir").addEventListener("click", () => {
+    cancelAnimationFrame(frame);
+    const start = +slider.value, end = 360 - start;
+    slider.value = end;
+    update();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t0 = performance.now();
+    const next = now => {
+      const f = Math.max(0, Math.min(1, (now - t0) / 1050));
+      draw(start + (end - start) * (1 - Math.cos(f * Math.PI)) / 2);
+      if (f < 1) frame = requestAnimationFrame(next);
+    };
+    frame = requestAnimationFrame(next);
+  });
+  update();
 })();
 </script>
 </body>

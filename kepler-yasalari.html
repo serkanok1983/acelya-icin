@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kepler Yasaları — Gezegen Yörüngeleri</title>
-<meta name="description" content="Bir gezegenin iki kaydını aynı anda başlat. Güneş’e yakın geçerken uzayan yolun, uzakta taranan alanla nasıl bağdaştığını ölç.">
+<meta name="description" content="Bir gezegenin uzun ve kısa iki izini incele. Alanı önce Güneş’ten, sonra elipsin merkezinden ölç. Hangi ölçüm geçen zamanı veriyor?">
 <script src="shared/app.js"></script>
 <style>
 .kp-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -55,6 +55,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 @media(max-width:760px){.kp-grid,.kp-bottom{grid-template-columns:1fr}.kp-panel{padding:15px}.kp-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:40%}body.app-page canvas.kp-canvas{aspect-ratio:1.05}body.app-page canvas.kp-chart{aspect-ratio:1.8}.kp-table{font-size:.74rem}.kp-table td,.kp-table th{padding:7px 6px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -62,7 +63,36 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="kepler-yasalari">
 <main class="app-content">
 <h1>Kepler Yasaları Laboratuvarı</h1>
-<p class="hint">İkinci yasayı sınamak için sekiz dilimli yörüngelerden birini seç. Burada gezegenin hareketini Newton’un çekim yasasından adım adım hesaplıyoruz. Her dilimin alanını üçgenlere bölerek ölç. Üçgen sayısını azaltırsan hangi ölçüm daha çok şaşar?</p>
+<section class="field-study" data-after-concepts id="odagin-yeri" aria-labelledby="odak-baslik">
+  <h3 id="odak-baslik">Yanlış noktaya bağlanan ip</h3>
+  <p>Aynı gezegeni bir kez Güneş’e en yakın, bir kez en uzak noktadan başlayarak izle. Her kayıt bir turun sekizde biri kadar sürüyor. İpin sabit ucunu elipsin merkezine taşırsan boyalı alanlar yine eşit olur mu?</p>
+  <svg viewBox="0 0 356 336" role="img" aria-label="Elipsin iki ucunda aynı sürede taranan alanların çizimi ve yüzde karşılaştırması" aria-describedby="odak-sonuc">
+    <defs>
+      <radialGradient id="odak-isik"><stop stop-color="#fff6b2"/><stop offset=".38" stop-color="#ffc867"/><stop offset=".43" stop-color="#ffb959" stop-opacity=".43"/><stop offset="1" stop-color="#ffb959" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g transform="translate(178 145)">
+      <path d="M-130 0H130" stroke="#5b738d" stroke-dasharray="4 4"/>
+      <ellipse id="odak-elips" rx="130" fill="none" stroke="#7697b2" stroke-width="1.6"/>
+      <path id="odak-yakin" fill="#ffc67d" fill-opacity=".24" stroke="#ffc67d" stroke-width="2"/>
+      <path id="odak-uzak" fill="#69ebd1" fill-opacity=".24" stroke="#69ebd1" stroke-width="2"/>
+      <g id="odak-anlar"></g>
+      <circle r="4" fill="#b3c9f9"/><circle id="odak-gunes" r="15" fill="url(#odak-isik)"/>
+      <circle id="odak-uc" r="10" stroke="white" stroke-width="2" fill="none"/>
+    </g>
+    <text id="odak-sari" x="88" y="299" fill="#ffc67d"></text>
+    <text id="odak-yesil" x="268" y="299" fill="#69ebd1"></text>
+    <path id="odak-s1" stroke="#ffc67d" stroke-width="7" stroke-linecap="round"/>
+    <path id="odak-s2" stroke="#69ebd1" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div class="field-row"><label for="odak-e">Dışmerkezlik <b id="odak-deger"></b></label>
+    <input id="odak-e" type="range" min="0" max="0.7" step="0.1" value="0.5">
+  </div>
+  <label><input type="checkbox" id="odak-merkez">İpi elipsin merkezine bağla</label>
+  <button id="odak-izle" class="app-btn-ghost" style="min-height:44px;margin-bottom:.6rem" type="button">Dilimlerin oluşumunu izle</button>
+  <output id="odak-sonuc" for="odak-e odak-merkez"></output>
+  <p>Beyaz halka ipin sabit ucunu, küçük noktalar eşit zaman aralıklarını gösterir. Her yüzdeyi kendi elipsinin tüm alanına göre hesapladık. İpi taşımak gezegenin hareketini değiştirmez.</p>
+</section>
+<p>Burada konumları Kepler denklemiyle bulduk. Şimdi Newton’un çekim yasasından başlayarak yörüngeyi kendin oluştur. İkinci deneyde alanı üçgenlerle ölçüp sonucu karşılaştır.</p>
 
 <div class="kp-tabs" role="tablist" aria-label="Kepler deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ellipse" role="tab" aria-controls="panel-ellipse" aria-selected="true" tabindex="0">1 · Birinci yasa: elips</button>
@@ -244,7 +274,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <article><h2>Modelin sınırları</h2><p class="kp-note">Yalnız iki nokta kütle ve Newton kütleçekimi: gezegenlerin birbirini çekmesi, Güneş'in basıklığı, genel görelilik (Merkür'ün günberi kayması) ve gelgit yoktur. Güneş'e çok yakın geçen yollarda gerçek bir cisim Güneş'e çarpardı; model bunu bilmez ve uyarı verir. Animasyon, önceden integre edilmiş yolun yeniden oynatılmasıdır; ölçümler kare hızına bağlı değildir.</p></article>
 </div>
 
-<details class="kp-sources"><summary>Birimler, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="kp-sources"><summary>Birimler, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar Türkçe biçimde yazılır: ondalık ayırıcı virgül (1,4142), binlik ayırıcı nokta; çok küçük farklar 3,1·10⁻⁹ biçiminde. G = 4π² AU³/(M☉·yıl²) birim seçimidir: 1 M☉ çevresinde 1 AU yarıçaplı çembersel yörüngenin periyodu tam 1 "yıl" olur. Hızlar 1 AU/yıl = 4,74047 km/s ile çevrilir (1 AU = 149 597 870 700 m, 1 yıl = 365,25 gün). Kısayollar: <kbd>Boşluk</kbd> animasyonu duraklatır, <kbd>R</kbd> etkin sekmeyi sıfırlar (form denetimindeyken değil).</p>
 <ul>
 <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA NSSDCA · Planetary Fact Sheet</a> ve gezegen sayfaları (ör. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html">Satürn</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html">Neptün</a>) — yarı büyük eksen, yıldızıl ve tropik dönem, dışmerkezlik, kütle; <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html">tanımlar</a>.</li>
@@ -471,6 +501,80 @@ pre('l3PreHeavy',{l3M:4},'third');pre('l3PreLight',{l3M:0.25},'third');pre('l3Pr
 pre('l4PreJup',{l4m:0.01},'two');pre('l4PreTwin',{l4m:1},'two');
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea,button,a,summary'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='Space'){e.preventDefault();setRunning(!running);}else if(e.key==='r'||e.key==='R')reset(active);});
 outputs();compute1();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById("odak-" + id);
+  const slider = get("e"), center = get("merkez");
+  const label = n => n.toFixed(1).replace(".", ",");
+  let frame;
+  function draw(part) {
+    const e = Number(slider.value), h = 130 * Math.sqrt(1 - e * e);
+    const anchor = center.checked ? 0 : e;
+    const span = Math.PI / 4 * part;
+    get("elips").setAttribute("ry", h);
+    get("gunes").setAttribute("cx", 130 * e);
+    get("uc").setAttribute("cx", 130 * anchor);
+    let dots = "";
+    function sector(sign, name, caption, bar, left) {
+      // Eksantrik anomaliyi günberide 0, günötede π başlangıcına göre çöz.
+      function anomaly(m) {
+        let u = m;
+        for (let j = 0; j < 8; j++) {
+          u -= (u - sign * e * Math.sin(u) - m) / (1 - sign * e * Math.cos(u));
+        }
+        return u;
+      }
+      const point = u => [sign * 130 * Math.cos(u), -sign * h * Math.sin(u)];
+      const u = anomaly(span), [x, y] = point(u);
+      get(name).setAttribute("d", "M" + 130 * anchor + " 0H" + sign * 130 +
+        "A130 " + h + " 0 0 0 " + x + " " + y + " Z");
+      // Alan = ab/2 · (u − işaret · sabit ucun x/a değeri · sin u).
+      const percent = 100 * (u - sign * anchor * Math.sin(u)) / (2 * Math.PI);
+      get(caption).textContent = (sign > 0 ? "Yakın " : "Uzak ") + "%" + label(percent);
+      get(bar).setAttribute("d", "M" + left + " 318h" + 6 * percent);
+      for (let i = 0; i <= 8 * part; i++) {
+        const [px, py] = point(anomaly(i * Math.PI / 32));
+        dots += '<circle cx="' + px + '" cy="' + py + '" r="2.5"/>';
+      }
+      dots += '<circle cx="' + x + '" cy="' + y + '" r="5" stroke="#193049"/>';
+      return label(percent);
+    }
+    const near = sector(1, "yakin", "sari", "s1", 18);
+    const far = sector(-1, "uzak", "yesil", "s2", 196);
+    get("anlar").innerHTML = dots;
+    if (part === 1) {
+      get("sonuc").textContent = e === 0 ?
+        "Çemberde iki nokta çakışır. Her dilim %12,5. İpin hangi noktaya bağlı olduğunu ayırt etmek için dışmerkezliği artır." :
+        center.checked ? "Merkezden ölçtüğünde yakın tarafta %" + near + ", uzak tarafta %" + far + " buldun. İki kayıt da aynı süreyi kapsıyor. Farkı yaratan, ipin bağlandığı yer." :
+        "Güneş’ten ölçtüğünde her dilim %12,5. Yakında kısa ip daha geniş bir açı tarıyor. Uzakta uzun ip daha dar bir açı tarıyor.";
+    }
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    get("deger").textContent = label(Number(slider.value));
+    draw(1);
+  }
+  get("izle").addEventListener("click", () => {
+    cancelAnimationFrame(frame);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      draw(1);
+      get("sonuc").textContent += " Hareket azaltma açık. Sekiz eşit zaman aralığını beyaz noktalar arasında sayabilirsin.";
+      return;
+    }
+    const start = performance.now();
+    get("sonuc").textContent = "İki kayıtta eşit sürede açılan alanlara bak.";
+    function advance(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / 2400));
+      draw(t);
+      if (t < 1) frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  slider.addEventListener("input", update);
+  center.addEventListener("change", update);
+  update();
 })();
 </script>
 </body>

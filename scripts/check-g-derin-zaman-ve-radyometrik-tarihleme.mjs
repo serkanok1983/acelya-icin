@@ -265,7 +265,7 @@ if (process.argv.includes('--browser')) {
       await page.locator('#tab-day').focus(); await page.keyboard.press('Home'); eq(await page.locator('#tab-scale').getAttribute('aria-selected'), 'true'); await page.keyboard.press('ArrowLeft'); eq(await page.locator('#tab-day').getAttribute('aria-selected'), 'true'); await page.keyboard.press('ArrowRight'); eq(await page.locator('#tab-scale').getAttribute('aria-selected'), 'true'); await page.keyboard.press('End'); eq(await page.locator('#tab-day').getAttribute('aria-selected'), 'true');
       for (const t of ['scale', 'rel', 'iso', 'fos', 'day']) { await page.click('#tab-' + t); await page.waitForTimeout(150); eq(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true); for (const st of await canvasInkAll(page, '#panel-' + t + ' canvas')) assertCanvasDrawn(st, { minDistinct: 4, label: t + ' ' + st.id }); checks++; }
       eq(await page.evaluate(() => Object.isFrozen(window.DeepTimeLab) && !Object.getOwnPropertyDescriptor(window, 'DeepTimeLab').writable), true);
-      await page.waitForSelector('section.digest', { timeout: 8000 }); ok(await page.locator('.digest').first().isVisible(), 'Keşif Defteri görünür');
+      await page.waitForSelector('section.reading-lesson .reading-theory', { timeout: 8000 }); ok(await page.locator('.digest').first().isVisible(), 'Keşif Defteri görünür');
       assert.deepEqual(errors, []); checks++;
       await page.close();
     }

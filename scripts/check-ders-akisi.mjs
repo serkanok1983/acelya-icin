@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 16).flat()];
+const lessons = [...pilots, ...groups.slice(0, 17).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -2943,6 +2943,239 @@ const clicks = async (page, slug) => {
       assert.equal(await el('#defter-laboratuvar a[href="#ara-olcum-atolyesi"]').count(),1);
       break;
     }
+    case "derin-zaman-ve-radyometrik-tarihleme": {
+      await checkExperimentIds([
+        "deney-baslangic-orani-gerekmez",
+        "deney-acik-sistem-mswd-yi-patlatir",
+        "deney-konkordiya-kursun-kaybini-geri-sarar",
+        "deney-ani-yok-olus-kademeli-gorunum"
+      ]);
+      assert.match(await text("#kul-sonuc"), /64 Ma.*Sıraya uyuyor/);
+      await el("#kul-olc").press("Space");
+      assert.match(await text("#kul-sonuc"), /64 Ma.*Çok genç/);
+      for (const bound of [60, 66]) {
+        await el("#kul-olc").setChecked(bound === 66);
+        assert.equal(Number(await el("#kul-olasi").getAttribute("width")), (80-bound)*9);
+        for (const age of [59, 60, 64, 66, 67, 79, 80, 83, 72]) {
+          await range("#kul-yas", age);
+          assert.ok((await text("#kul-sonuc")).includes(age <= bound ? "Çok genç" : age >= 80 ? "Çok yaşlı" : "Sıraya uyuyor"));
+          assert.equal(await el("#kul-ok").getAttribute("transform"), "translate(" + (180 + (age - 70) * 9) + " 0)");
+        }
+      }
+      break;
+    }
+    case "levha-tektonigi": {
+      await checkExperimentIds([
+        "deney-yas-mi-uzaklik-mi-dikey-eksende-olmali",
+        "deney-derinlik-hiza-mi-bagli-yasa-mi",
+        "deney-asimetrik-sirt-ve-sirt-sicramasi",
+        "deney-hawaii-den-levha-hizi-dagdan-kok-buzdan-geri-sekme"
+      ]);
+      assert.equal(await el("#sirt-seritler rect").count(), 10);
+      await el("#sirt-hiz").press("ArrowLeft");
+      assert.match(await text("#sirt-sonuc"), /25 mm.*45 .*75 .*120 km/);
+      for (const age of [1, 4, 3]) {
+        await range("#sirt-yas", age);
+        for (const west of [10, 15, 20, 25, 30]) {
+          await range("#sirt-hiz", west);
+          const east = 40 - west;
+          assert.equal(Number(await el("#sirt-b").getAttribute("cx")), 180 - west * age * 1.25);
+          assert.equal(Number(await el("#sirt-d").getAttribute("cx")), 180 + east * age * 1.25);
+          assert.ok((await text("#sirt-sonuc")).includes(west*age + " + " + east*age + " = " + 40*age + " km"));
+        }
+      }
+      break;
+    }
+    case "depremler-ve-sismik-dalgalar": {
+      await checkExperimentIds([
+        "deney-sivida-s-dalgasi-ne-olur",
+        "deney-yaklasik-yuzde-bes-yanlis-hiz-modeli",
+        "deney-bir-birim-buyukluk-kac-kat",
+        "deney-eksik-katalog-egri-b-ve-olasilik"
+      ]);
+      assert.equal(await el("#ucuncu-aday").getAttribute("opacity"), "0");
+      await el("#ucuncu-veri").selectOption("b");
+      assert.equal(await el("#ucuncu-aday").getAttribute("opacity"), "1");
+      assert.match(await text("#ucuncu-sonuc"), /İki aday var/);
+      for (const [delay, result] of [[8, "Güneydeki aday"], [5, "İki aday da elendi"], [2, "Kuzeydeki aday"]]) {
+        await el("#ucuncu-veri").selectOption(String(delay));
+        assert.ok((await text("#ucuncu-sonuc")).includes(result));
+        assert.equal(Number(await el("#ucuncu-c").getAttribute("r")), delay*15);
+        assert.equal((await el("#ucuncu-kuzey").getAttribute("fill")) === "#fff", delay === 2);
+        assert.equal((await el("#ucuncu-guney").getAttribute("fill")) === "#fff", delay === 8);
+      }
+      break;
+    }
+    case "atmosfer-ve-hava": {
+      await checkExperimentIds(["deney-tek-sicaklik-neden-yetmez", "deney-fohn-ruzgar-altindaki-sicak-ruzgar",
+        "deney-kararli-hava-yaylanir-kararsiz-hava-kacar", "deney-ruzgar-alcaga-neden-esmez"]);
+      await el("#damla-ciy").press("ArrowRight");
+      assert.equal(await text("#damla-ciy-oku"), "8 °C");
+      for (const top of [250, 1000, 2250, 1500]) {
+        await range("#damla-zirve", top);
+        for (const dew of [4, 6, 8, 10, 14, 16, 18, 12]) {
+          await range("#damla-ciy", dew);
+          const base = 125 * (20 - dew);
+          const note = await text("#damla-sonuc");
+          assert.equal(await text("#damla-taban"), "Doyma · " + base.toLocaleString("tr-TR") + " m");
+          assert.equal(await el("#damla-bulut").getAttribute("opacity"), top > base ? "1" : "0");
+          assert.equal(note.includes("Tam zirvede"), top === base);
+          assert.equal(note.includes("Yamaçta bulut oluşmaz"), top < base);
+          assert.equal(note.includes("Hedefi buldun"), top === 1500 && dew === 12);
+        }
+      }
+      assert.equal(await el('#defter-laboratuvar a[href="#yamac-bulutu-atolyesi"]').count(), 1);
+      break;
+    }
+    case "iklim-ve-sera-etkisi": {
+      await checkExperimentIds(["deney-isi-sigasi-yolu-degistirir-dengeyi-degil", "deney-bir-katman-iki-katman-uydurma",
+        "deney-logaritma-ve-iki-zaman-olcegi", "deney-iki-iklim-tek-gunes"]);
+      await el("#aki-oran").press("ArrowLeft");
+      assert.equal(await text("#aki-oku"), "%90");
+      for (const incoming of [180, 240]) {
+        await el("#aki-az").setChecked(incoming === 180);
+        for (const percent of [0, 20, 40, 60, 80, 100, 50]) {
+          await range("#aki-oran", percent);
+          const [sun, surface, through, up, down] = (await el("#aki-oklar text").allTextContents())
+            .map(value => Number(value.replace(",", ".")));
+          assert.equal(sun, incoming);
+          assert.equal(up, down);
+          assert.ok(Math.abs(through + up - sun) < .11);
+          assert.ok(Math.abs(surface - down - sun) < .11);
+          assert.ok(Math.abs(percent * surface / 100 - 2 * down) < .16);
+          assert.equal((await text("#aki-sonuc")).includes("Hedefi buldun"), percent === 50 && incoming === 240);
+        }
+      }
+      assert.match(await text("#aki-uzay"), /160 \+ 80 = 240/);
+      break;
+    }
+    case "okyanus-ve-gelgitler": {
+      await checkExperimentIds(["deney-uzakligin-kupu", "deney-on-dort-bucuk-gunluk-vuru-ve-kayit-uzunlugu",
+        "deney-esit-yogunlukta-iki-su-karisinca-batar", "deney-tsunami-jet-hizinda-ruzgar-dalgasi-degil"]);
+      await el("#iskele-aci").press("ArrowRight");
+      assert.equal(await text("#iskele-derece"), "15°");
+      for (const [angle, gap] of [[0, "80"], [45, "63,2"], [90, "40"], [135, "63,2"], [180, "80"]]) {
+        await range("#iskele-aci", angle);
+        assert.equal((await text("#iskele-fark")).trim().split(/\s+/)[1], gap);
+        assert.equal((await text("#iskele-sonuc")).includes("En dar"), angle === 90);
+        await el("#iskele-yalniz").check();
+        assert.match(await text("#iskele-fark"), /60 cm/);
+        await el("#iskele-yalniz").uncheck();
+      }
+      assert.equal(await text("#iskele-evre"), "Dolunay");
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-limanda-gelgit-atolyesi"]').count(), 1);
+      break;
+    }
+    case "ay-evreleri": {
+      await checkExperimentIds(["deney-yarim-ay-ne-zaman-gercekten-yarim", "deney-ay-neden-her-gun-gec-kalir",
+        "deney-kac-yeni-ay-tutulma-olur", "deney-mevsimler-uzakliktan-mi"]);
+      for (const [a, percent] of [[0, 0], [180, 100], [360, 0], [90, 50], [120, 75], [60, 25]]) {
+        await range("#ikiz-aci", a);
+        assert.equal(await text("#ikiz-pay"), "%" + percent + " aydınlık");
+        assert.equal(await el("#ikiz-cevir").isDisabled(), a % 180 === 0);
+        if (a % 180 === 0) continue;
+        assert.match(await text("#ikiz-sonuc"), /Sağ kenar aydınlık/);
+        assert.ok(parseFloat(await el("#ikiz-bakis").getAttribute("y2")) < 110);
+        await el("#ikiz-cevir").press("Enter");
+        assert.equal(await el("#ikiz-aci").inputValue(), String(360 - a));
+        assert.match(await text("#ikiz-sonuc"), /Sol kenar aydınlık/);
+        assert.equal(await text("#ikiz-pay"), "%" + percent + " aydınlık");
+        assert.ok(parseFloat(await el("#ikiz-bakis").getAttribute("y2")) > 110);
+      }
+      break;
+    }
+    case "gunes-sistemi": {
+      await checkExperimentIds(["deney-bir-metrelik-gunes-ve-25-saniyelik-isik", "deney-ayni-formul-farkli-yaricap",
+        "deney-venus-un-510-kelvinlik-sirri", "deney-mars-neden-geri-gider"]);
+      await range("#mars-aci", 180);
+      assert.equal(await el("#mars-gonder").isDisabled(), true);
+      assert.match(await text("#mars-sonuc"), /Güneş yolu kapattığı/);
+      for (const [a, d, one, both] of [[0, "0,524", "4,4", "8,7"], [60, "1,341", "11,2", "22,3"], [90, "1,823", "15,2", "30,3"]]) {
+        await range("#mars-aci", a);
+        assert.equal(await text("#mars-mesafe"), "İki gezegen arası " + d + " AB");
+        for (const [echo, time] of [[false, one], [true, both]]) {
+          await el("#mars-donus").setChecked(echo);
+          assert.ok((await text("#mars-sonuc")).includes(time + " dakika"));
+          await el("#mars-gonder").press("Enter");
+          assert.equal(await text("#mars-saat"), time + " dk");
+          assert.equal(await el("#mars-sinyal").getAttribute("visibility"), "visible");
+        }
+      }
+      break;
+    }
+    case "kepler-yasalari": {
+      await checkExperimentIds(["deney-kacis-hizinin-sinirinda", "deney-esit-alanlar-ve-olcme-hatasi",
+        "deney-kutle-dogruyu-kaydirir-egimi-degil", "deney-ikiz-yildizlar-daha-hizli-doner"]);
+      for (const [e, near, far] of [[0, "12,5", "12,5"], [0.7, "23,6", "7,5"], [0.5, "20,1", "8,5"]]) {
+        await range("#odak-e", e);
+        await el("#odak-merkez").uncheck();
+        assert.equal(await text("#odak-sari"), "Yakın %12,5");
+        assert.equal(await text("#odak-yesil"), "Uzak %12,5");
+        const trace = await el("#odak-anlar").innerHTML();
+        await el("#odak-merkez").check();
+        assert.equal(await el("#odak-anlar").innerHTML(), trace);
+        assert.equal(await text("#odak-sari"), "Yakın %" + near);
+        assert.equal(await text("#odak-yesil"), "Uzak %" + far);
+      }
+      break;
+    }
+    case "takimyildiz-haritasi": {
+      await checkExperimentIds(["deney-kutup-yildizi-enlemini-soyler-02","deney-gokyuzu-saatten-hizli-doner-01",
+        "deney-her-gun-3-dk-56-s-erken-ve-gece-yarisi-gokyuzu-03","deney-formulle-tarama-ayni-saniyeyi-bulur-mu-04"]);
+      for (const distance of [30,15]) {
+        await el("#kutup-yakin").setChecked(distance === 15);
+        for (const lat of [0,15,20,30,40,45]) {
+          await range("#kutup-enlem", lat);
+          assert.equal(await text("#kutup-alt-deger"), String(lat-distance).replace("-","−") + "°");
+          assert.equal(await text("#kutup-ust-deger"), lat+distance + "°");
+          assert.match(await text("#kutup-sonuc"), lat === distance ? /teğet/ : lat < distance ? /bir bölümünde/ : /bütün tur/);
+          for (const hour of [0,6,12,18,24]) {
+            await range("#kutup-saat",hour);
+            const alt = parseFloat((await text("#kutup-an")).replace("−","-").replace(",","."));
+            if (hour % 12 === 0) assert.equal(alt, hour === 12 ? lat-distance : lat+distance);
+            const hidden = (await el("#kutup-yolcu").getAttribute("opacity")) !== "1";
+            assert.equal(hidden, alt < 0);
+          }
+        }
+      }
+      await range("#kutup-enlem",15);
+      await range("#kutup-saat",12);
+      break;
+    }
+    case "yildiz-yasam-dongusu": {
+      await checkExperimentIds(["deney-sicak-ama-sonuk-sirius-b-nin-boyu","deney-cetvelsiz-yaricap-h-r-diyagrami-ve-betelgeuse",
+        "deney-agir-yildiz-kisa-yasar-ama-tek-us-yetmez","deney-sinirda-dogmak-son-durak-ve-r-sub-s-sub"]);
+      await el("#ikiz-r").press("End");
+      assert.match(await text("#ikiz-sonuc"), /Güçler eşit/);
+      for (const t of [3000,4500,6000,7500,9000,10500,12000]) {
+        await range("#ikiz-t",t);
+        for (const r of [.25,.75,1,2,4]) {
+          await range("#ikiz-r",r);
+          const n = parseFloat((await text("#ikiz-toplam")).replace(",","."));
+          assert.ok(Math.abs(n - r*r*(t/6000)**4) < .000051);
+        }
+      }
+      await range("#ikiz-r",.25);
+      assert.match(await text("#ikiz-sonuc"), /Güçler eşit/);
+      break;
+    }
+    case "gorelilik-uzayzaman": {
+      await checkExperimentIds(["deney-bes-tika-karsi-dort-tik","deney-ayni-an-kime-gore","deney-ikizler-10-yila-karsi-6-yil","deney-aralik-degismez-sira-degisebilir"]);
+      const years = async sel => parseFloat((await text(sel)).replace(",","."));
+      for (const speed of [20,55,60,80,90]) {
+        await range("#yolcu-hiz",speed);
+        for (const pct of [0,25,50,100]) {
+          await range("#yolcu-konum",pct);
+          const t = await years("#yolcu-yer"), tau = await years("#yolcu-oz");
+          const x = 6*pct/100;
+          assert.ok(Math.abs(t - 100*x/speed) < .0051);
+          assert.ok(Math.abs(tau - x*Math.sqrt((100/speed)**2-1)) < .0051);
+        }
+      }
+      await range("#yolcu-hiz",80);
+      assert.match(await text("#yolcu-sonuc"), /7,5 yıl.*4,5 yıl/);
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -3049,7 +3282,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(11, 16).some(group => group.includes(slug)) && width === 390) {
+        if (groups.slice(11, 17).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -3071,7 +3304,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 16).some(group => group.includes(slug))) {
+        if (groups.slice(1, 17).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Özel Görelilik: Uzay-Zaman Diyagramı</title>
-  <meta name="description" content="İki aynadan bir saat yap. Işığın gidiş dönüşünü hem aynanın yanında hem de yerde ölç. Aynı iki olay arasında nasıl iki ayrı süre bulabilirsin?">
+  <meta name="description" content="Bir ışık saatinin vuruşunu perondan ve gemiden izle. Aynı uçuşun süresini iki kez hesapla ve kimin hangi saatleri kullandığını bul.">
   <style>
     .lab [hidden] { display: none !important; }
     .lab {
@@ -117,6 +117,12 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  #yolcu-alt, #yolcu-ucus { transition: transform .2s ease-out; }
+}
+</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -125,8 +131,37 @@
 
 <div class="app-content">
   <h1>Özel Görelilik: Uzay-Zaman Diyagramı</h1>
-  <p class="hint">Işık saatinin ilk gidiş dönüşünü incele. Düşey eksen zamanı ışığın aldığı yol cinsinden (ct), yatay eksen konumu (x) gösterir. Birimler ışık yılı. Eşit ölçekli bu eksenlerde ışığın x doğrultusundaki hareketi 45° eğimle çizilir.</p>
+  <section class="field-study" data-after-concepts id="yolcu-saati" aria-labelledby="yolcu-baslik">
+  <h3 id="yolcu-baslik">Bir yolculuk, iki süre</h3>
+  <p>Dünya ile yıldız arasındaki uzaklık 6 ışık yılı. İki uçta birbiriyle eşzamanlı çalışan saatler var. Gemi Dünya’dan geçerken hem gemideki saat hem de Dünya’daki saat sıfır. Gemi yıldıza vardığında oradaki saatle gemideki saat kaçı gösterir?</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Dünya ve gemi çerçevelerinde yol uzunlukları ve geçen süreler. İki çizimde gemi aynı istasyondan geçiyor." aria-describedby="yolcu-sonuc">
+    <defs>
+      <radialGradient id="yolcu-dunya" cx=".3" cy=".28" r=".76"><stop stop-color="#a6fff1"/><stop offset=".48" stop-color="#3592be"/><stop offset="1" stop-color="#103865"/></radialGradient>
+      <radialGradient id="yolcu-isik"><stop stop-color="#ffffef"/><stop offset=".25" stop-color="#ffdc8e"/><stop offset="1" stop-color="#ffbf42" stop-opacity="0"/></radialGradient>
+      <g id="yolcu-hedef"><circle r="23" fill="url(#yolcu-isik)"/><path d="M0 -17L2 -2L14 0L2 2L0 17L-2 2L-14 0L-2 -2Z" fill="#fff9d7"/></g>
+      <g id="yolcu-gemi">
+        <path d="M-13 -4L-25 0L-13 4Z" fill="#ff9e71"/><path d="M-14 -5L-10 -12L-1 -6L-1 6L-10 12L-14 5Z" fill="#41b8c8"/>
+        <path d="M-14 -5Q6 -10 18 0Q6 10 -14 5Z" fill="#fafafa"/><circle cx="4" r="4" fill="#19344c"/>
+      </g>
+    </defs>
+    <g fill="#cbe1ff" id="yolcu-fon"></g>
+    <path d="M0 129H352" stroke="#45617a"/>
+    <text x="16" y="25" text-anchor="start">İstasyon saatleri</text><text id="yolcu-yer" x="330" y="25" text-anchor="end" font-size="19" fill="#ffdc96"/>
+    <text x="16" y="154" text-anchor="start">Gemi saati</text><text id="yolcu-oz" x="330" y="154" text-anchor="end" font-size="19" fill="#88ffdd"/>
+    <g id="yolcu-ust"></g><g id="yolcu-alt"></g>
+    <text x="176" y="113" id="yolcu-ust-mesafe" fill="#ffdc96"/>
+    <text x="176" y="242" id="yolcu-alt-mesafe" fill="#88ffdd"/>
+    <use href="#yolcu-gemi" id="yolcu-ucus"/>
+    <use href="#yolcu-gemi" x="176" y="185"/>
+  </svg>
+  <div class="field-row"><label for="yolcu-hiz">Hız <b id="yolcu-beta"></b></label><input id="yolcu-hiz" type="range" min="20" max="90" step="5" value="60"></div>
+  <div class="field-row"><label for="yolcu-konum">Yolun yüzdesi <b id="yolcu-pay"></b></label><input id="yolcu-konum" type="range" min="0" max="100" step="5" value="100"></div>
+  <output id="yolcu-sonuc" for="yolcu-hiz yolcu-konum"></output>
+  <p>Her iki çizimde uzunluk ölçeği aynı. Üstte istasyonlar duruyor. Altta gemi dururken Dünya ve yıldız sola gidiyor. İki kareyi geminin geçtiği aynı işaretle eşleştiriyoruz. Gemi hızlanmadan ve durmadan yoluna devam ediyor.</p>
+</section>
+<p>Şimdi ışık saatini uzay-zaman diyagramında izle. Yatay eksen konumu, düşey eksen geçen sürede ışığın alacağı yolu gösterir. “İlk dönüş” düğmesiyle aynı olayın iki zaman koordinatını karşılaştır.</p>
 
+  <div data-reading-sources><p><a href="https://www.einstein-online.info/en/relativity_space_time/">Einstein Online · Uzayın ve zamanın göreliliği</a> · Max Planck Enstitüsünün zaman genişlemesi, uzunluk kısalması ve eşzamanlılık anlatımı.</p></div>
   <div class="lab">
     <div class="lab-stage">
       <canvas id="diagramCanvas" class="sim-canvas" width="720" height="720" role="img" aria-label="Minkowski diyagramı: S ve S′ eksenleri, ışık konisi, kalibrasyon hiperbolleri ve olaylar"></canvas>
@@ -1850,16 +1885,71 @@
     requestAnimationFrame(frame);
   }
 
-  window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  // Üç tuvalin ölçülerini aynı karede güncelle. Boyutları gözlemci
+  // çalışırken yazmak WebKit'te yeni bir boyut bildirimi oluşturuyor.
+  let layoutFrame = 0;
+  function scheduleResize() {
+    if (layoutFrame) return;
+    layoutFrame = requestAnimationFrame(() => {
+      layoutFrame = 0;
+      resize();
+    });
+  }
+  window.addEventListener("resize", scheduleResize);
+  const ro = new ResizeObserver(scheduleResize);
   [diagram, space, chart].forEach((c) => ro.observe(c));
   applyScenarioUI();
   resize();
   resetSim();
   syncTimeUI();
-  setRunning(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  setRunning(false);
   updateReadouts();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("yolcu-" + key);
+  const fmt = n => n.toLocaleString("tr-TR",{maximumFractionDigits:2});
+  // Alt çizim için de başlangıca ve hedefe yer bırak. 6 ışık yılı = 138 çizim birimi.
+  const scale = 23;
+  for (let i=0;i<48;i++) {
+    const pt = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    pt.setAttribute("cx", (i*71)%352);
+    pt.setAttribute("cy", 35 + (i*53)%84 + 129*(i%2));
+    pt.setAttribute("r",i%4 ? .7 : 1.1);
+    pt.setAttribute("opacity", .35);
+    get("fon").append(pt);
+  }
+  function track(name,y,x,len,color) {
+    const width = scale * len, right = x + width;
+    const ticks = Array.from({length:5},(_,i) => '<circle cx="' + (x + (i+1)*width/6) + '" cy="' + y + '" r="2.8" fill="' + color + '"/>').join("");
+    get(name).innerHTML = '<path d="M' + x + ' ' + y + 'h' + width + '" stroke="' + color + '"/>' + ticks +
+      '<circle cx="' + x + '" cy="' + y + '" r="11" fill="url(#yolcu-dunya)"/>' +
+      '<use href="#yolcu-hedef" x="' + right + '" y="' + y + '"/>';
+    get(name + "-mesafe").textContent = fmt(len) + " ışık yılı";
+  }
+  function render() {
+    const v = +get("hiz").value / 100, part = +get("konum").value / 100;
+    const factor = Math.sqrt(1 - v*v), length = 6 * factor;
+    const ground = 6 * part / v, onboard = ground * factor;
+    get("beta").textContent = fmt(v) + " c";
+    get("pay").textContent = "%" + Math.round(part * 100);
+    get("hiz").setAttribute("aria-valuetext","Işık hızının yüzde " + get("hiz").value + " kadarı");
+    get("yer").textContent = fmt(ground) + " yıl";
+    get("oz").textContent = fmt(onboard) + " yıl";
+    track("ust",78,107,6,"#ffdc96");
+    track("alt",207,176,length,"#88ffdd");
+    get("alt").style.transform = "translateX(" + (-part * length * scale) + "px)";
+    get("ucus").style.transform = "translate(" + (107 + 138*part) + "px,56px)";
+    get("sonuc").textContent = part === 0 ? "İki saat de sıfır. Gemiye göre yıldız " + fmt(length) + " ışık yılı uzakta. Varışta hangi saat daha az süre gösterecek?" :
+      (part === 1 ? "Varışta " : "Bu geçişte ") + "istasyon saati " + fmt(ground) + " yıl, gemi saati " + fmt(onboard) + " yıl gösteriyor. " +
+      "Gemiden ölçülen toplam yolu hıza böl. " + fmt(length) + " ÷ " + fmt(v) + " ≈ " + fmt(length/v) + " yıl. " +
+      (part === 1 ? "Böylece gemideki süreyi ikinci bir yoldan da buldun." : "Bu son değer bütün yolculuk için.");
+  }
+  get("saati").addEventListener("input",render);
+  render();
 })();
 </script>
 </body>
