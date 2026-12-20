@@ -836,64 +836,54 @@
   );
   add(
     "takimyildiz-haritasi",
-    "Bir deseni yandan görmek",
-    "İlk bakışta dört yıldız gökyüzünde bir desen oluşturuyor. Soluk çizgi başlangıçtaki deseni gösteriyor. Yandan bakarken hangi yıldızların birbirinin önüne geçtiğini bu çizgiden izle.",
+    "A ile B yer değiştirir mi?",
+    "Dört yıldızı karşıdan izliyorsun. İlk desenin noktalı izi kalsın. Şimdi yıldızların çevresinde dolanarak aynı desene yandan bak.",
     [
-      [
-        "Gökyüzüne izdüşür",
-        "Soldan sağa dört nokta, uzaktan bakıldığında tek bir kırık çizgiye benzer. Bağlantılar yalnızca deseni izlemeni kolaylaştırır.",
-      ],
-      [
-        "Bakışını döndür",
-        "Şematik dizilime yandan yaklaştıkça görüş çizgisi boyunca saklı uzaklıklar yatay konuma karışır.",
-      ],
-      [
-        "Kırık çizgiyi yeniden oku",
-        "Aynı takımyıldız doğrultusundaki yıldızlar çok farklı uzaklıklarda bulunabilir. Takımyıldız haritası öncelikle yön bildirir.",
-      ],
+      ["Deseni kaydet", "Soldan sağa A, B, C ve D. Karşıdan bakınca yıldızların derinliğini ayırt edemiyorsun. Alttaki cetvelde ilk iki harfi bul."],
+      ["Bakışını döndür", "B, A’nın soluna geçebiliyor. Yıldızlar yerlerinde duruyor. Değişen, onlara hangi doğrultudan baktığın."],
+      ["Sırayı oku", "Alttaki cetvelde B artık A’nın solunda. Gökte birbirine yakın gördüğün iki yıldızın uzayda da komşu olduğunu söylemek için uzaklıklarını bilmen gerekir."],
     ],
     (p, t) => {
       stars(p);
-      const a = 1.19 * t,
-        coords = [
-          [-190, 28, 84],
-          [-70, -41, -130],
-          [70, 19, 114],
-          [185, -48, -60],
-        ],
-        project = ([x, y, z]) => [
-          400 + x * Math.cos(a) + (p.choice ? 0 : z) * Math.sin(a),
-          174 + y + (p.choice ? 0 : z) * Math.sin(a) * 0.26,
-        ];
-      const points = coords.map(project);
-      const start = coords.map(([x, y]) => [400 + x, 174 + y]);
-      p.path(start, "#8dbeff55", 2);
-      start.forEach(([x, y], i) => {
-        p.dot(x, y, 4, deep, faint, 1);
-        p.dash(x, y, points[i][0], points[i][1], "#8dbeff77");
+      const angle = t * Math.PI / 3, c = Math.cos(angle), s = Math.sin(angle);
+      // Uzak gözlemci için paralel izdüşüm. Yatay düzlemde konumu döndür,
+      // yıldızın düşey koordinatını koru.
+      const dots = [[-120, 39, 80], [-40, -48, -80], [40, 46, 40], [120, -42, -40]];
+      const skyPos = dots.map(([x,y,z]) => [394 + 1.95 * (x*c + (p.choice ? 0 : z)*s), 160+y]);
+      const before = dots.map(([x,y]) => [394 + 1.95*x, 160+y]);
+      p.text(400, 41, "Bakış açısı  " + fmt(60*t, 0) + "°", 25, white);
+      p.path(before, "#96c4ff66", 2);
+      before.forEach(([x,y],i) => {
+        p.dot(x, y, 6, deep, faint, 2);
+        p.dash(x,y,...skyPos[i],"#9bbcdd99");
       });
-      p.text(400, 48, "İlk desen ve dönen görünüm", 20, faint);
-      p.path(points, dim, 2);
-      points.forEach((q, i) => {
-        p.glow(...q, [9, 7, 10, 8][i], i % 2 ? sky : sun);
-        p.text(q[0], q[1] + 27, String.fromCharCode(65 + i), 17);
+      p.path(skyPos, dim, 3);
+      skyPos.forEach(([x,y],i) => {
+        const tint = [sun,sea,pink,sky][i];
+        p.glow(x,y,11,tint);
+        p.dot(x,y,4,white);
+        p.text(x, y + (i%2 ? -22 : 39), "ABCD"[i], 25, tint);
       });
-      p.text(400, 344, "Dönüş açısı · " + fmt((a * 180) / Math.PI, 0) + "°", 22);
+      p.box(52,262,696,112,deep,dim,12);
+      p.text(185,302,"Soldan sağa",22,faint);
+      p.text(185,342,skyPos.map(([x],i) => ({x,id:"ABCD"[i]})).sort((a,b) => a.x - b.x).map(o => o.id).join("   "),26,white);
+      const xA = 520 + (skyPos[0][0]-394)*.68, xB = 520 + (skyPos[1][0]-394)*.68;
+      p.line(315,317,715,317,dim,3);
+      p.line(xA,317,xB,317,white,3);
+      p.dot(xA,308,7,sun); p.text(xA,294,"A",23,sun);
+      p.dot(xB,326,7,sea); p.text(xB,356,"B",23,sea);
     },
     {
       label: "Yıldızların görüş doğrultusundaki yerleri",
       options: ["Farklı derinlikler", "Aynı derinlik"],
-      captions: [
-        null,
-        [
-          "Dört nokta görüş doğrultusunda aynı uzaklıktadır. İlk görünümde aralarına çizilen çizgiye bak.",
-          "Yandan bakınca tek düzlem eğilir. Derinlik farkından kaynaklanan göreli yer değişimi görülmez.",
-          "Bütün noktalar bir düzlemdeyse yandan bakış deseni yatay doğrultuda birlikte daraltır. Derinlik farkından gelen göreli kayma kaybolur.",
-        ],
-      ],
+      captions: [null, [
+        "Dört yıldızı aynı düzlemde düşün. İlk bakışta desen öncekiyle aynı. Cetvelde A solda, B sağda.",
+        "Yıldızların yatay aralıkları birlikte daralıyor. Cetvelde iki noktayı ayıran çizgi kısaldı. Yönleri değişti mi?",
+        "İlk desen kısaldı ama harfler sırasını korudu. Dört yıldızın başlangıçtaki derinliği aynıydı.",
+      ]],
       results: [
-        "Bakış değiştiğinde farklı derinliklerdeki yıldızlar birbirlerine göre kayar.",
-        "Bütün noktalar bir düzlemdeyse yandan bakış deseni yatay doğrultuda birlikte daraltır. Derinlik farkından gelen göreli kayma kaybolur.",
+        "60° dönünce soldan sağa B, A, D, C sırasını gördün. Başta gizli kalan derinlik farkları yatay sırayı değiştirdi.",
+        "60° dönünce A, B, C, D sırası korundu. Yıldızlar aynı düzlemde. Yatay aralıklar başlangıçtakinin yarısı kadar.",
       ],
     },
   );

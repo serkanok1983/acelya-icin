@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
   "slug": "gorelilik-uzayzaman",
-  "predict": "Işık alttaki aynaya döndüğünde seçtiğin gözlemciye göre yatayda ne kadar yer değiştirmiş olur? Bir gidiş dönüş kaç yıl sürer?",
+  "predict": "Işık üst aynaya ulaştığında hangi gözlemci daha uzun bir yol ölçer? İki gözlemci ışık için aynı hızı buluyorsa süreler nasıl değişmeli?",
   "transfer": {
-    "prompt": "Bir uzay gemisinde aynı yerde gerçekleşen iki olay arasında geminin saati üç dakika ölçüyor. Gemiyi ışık hızının yüzde 80’iyle giderken gören istasyonun saatlerine göre aradan ne kadar süre geçer?",
-    "answer": "Gemideki tek saat iki olayı da kendi yanında kaydettiği için üç dakika öz zamandır. Bu bağıl hızda zaman genişlemesi çarpanı 5/3’tür. İstasyondaki eşzamanlanmış saatler beş dakikalık bir aralık ölçer."
+    "prompt": "Gemi 0,8 c hızla, Dünya’ya göre 8 ışık yılı uzaktaki bir istasyona gidiyor. Lorentz çarpanı 5/3. Bir öğrenci gemide de 8 ÷ 0,8 = 10 yıl geçeceğini söylüyor. Hangi uzaklığı hangi sistemden aldığını göster. Gemideki süreyi iki yoldan bul.",
+    "answer": "8 ışık yılı Dünya ile hedefin durduğu sistemdeki uzaklıktır. Bu sistemde 10 yıl geçer. Gemideki öz zaman 10 ÷ (5/3) = 6 yıldır. Gemiden ölçülen uzaklık ise 8 ÷ (5/3) = 4,8 ışık yılı. Hedef 0,8 c ile yaklaşınca 4,8 ÷ 0,8 = 6 yılda gemiye ulaşır."
   },
   "title": "Özel Görelilik: Uzay-Zamanın Geometrisi",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "İki aynadan bir saat yap. Işığın gidiş dönüşünü hem aynanın yanında hem de yerde ölç. Aynı iki olay arasında nasıl iki ayrı süre bulabilirsin?",
-  "hook": "Yan yana iki saat çalıştırdın. Birini ray boyunca sabit hızla uzaklaştırıyorsun. Bu saatin içinde bir ışık darbesi alttaki aynadan çıkıyor, üsttekinden yansıyor ve geri gelince saat bir kez tıklıyor. Yerdeki arkadaşın ışığın daha uzun bir yol aldığını söylüyor. İkiniz de aynı ışık hızını ölçtüyseniz aranızda hangi ölçü farklı çıkmalı?",
-  "bigIdea": "İki gözlemci de ışığın boşluktaki hızını c bulur. Işık, aynayla birlikte giden gözlemciye göre düşey bir yol izler. Yerdeki gözlemci için yol eğiktir. Yolu uzatan hareket, iki yansıma arasında yerdeki saatlerle ölçülen süreyi de aynı oranda uzatır.",
+  "tagline": "Bir ışık saatinin vuruşunu perondan ve gemiden izle. Aynı uçuşun süresini iki kez hesapla ve kimin hangi saatleri kullandığını bul.",
+  "hook": "Tek bir ışık vuruşuna nasıl iki farklı süre biçilir? Üst üste iki aynan var. Alt aynadan çıkan ışık üsttekine çarpıp geri geldiğinde saatin bir kez tıklıyor. Sen aynalarla birlikte gidiyorsun. Peronda seni izleyen bir arkadaşın var. İkiniz de aynı iki olayı, ışığın çıkışını ve dönüşünü kaydediyorsunuz.",
+  "bigIdea": "Gemide ışık yukarı çıkar ve aşağı iner. Perondaki arkadaşına göre ise ışık yoldayken aynalar ilerler. Işık daha uzun, eğik bir yol izler. İkiniz de ışığın boşluktaki hızını aynı ölçersiniz. Bu yüzden perondaki ölçümde aynı vuruş daha uzun sürer.",
   "story": [
     "Bir trenin geçtiği iki istasyonda birer saat olduğunu düşün. İlkinde trenin kalkışını, ikincisinde varışını kaydedeceksin. İki saatin aynı zamanı gösterdiğine nasıl karar verirsin? Birinden ötekine ışık gönderip geri yansımasını beklersin. Yol her iki yönde eşit süre alıyorsa uzaktaki saatin yansıma anında göstermesi gereken değer, gönderme ve geri alma zamanlarının tam ortasıdır.",
     "Einstein 1905’te saatleri bu yolla ayarlamayı bir fizik sorusuna dönüştürdü. Tren boyunca dizilmiş saatleri aynı yöntemle ayarlayan yolcu ile perondaki görevli, kendi saatlerinin uyumlu olduğunu doğrulayabilir. Peki hareket eden iki saat dizisi de uzaktaki aynı iki olaya aynı zamanı verir mi? Kuramın şaşırtıcı sonuçlarına giden yol bu basit ölçümden geçer.",
@@ -21,66 +21,102 @@ window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
   ],
   "core": [
     {
-      "heading": "İki olay için kaç saat gerekir?",
-      "body": "Işığın gönderildiği yerle geri geldiği yer aynanın yanında sana göre aynıdır. Bileğindeki saati iki kez okuman yeter. Peronda ise bu olaylar farklı yerlerde geçer. İki noktada duran ve önceden eşzamanlanmış iki saat gerekir. Bu yüzden yansımanın görüntüsünün sana ne zaman ulaştığını sormak başka bir deneydir. Uzaklaşan saatten gelen haberin yolda geçirdiği süreyi de ölçmüş olursun. Burada yalnızca olay yerlerindeki saatlerin kayıtlarını kullanıyoruz.",
+      "heading": "Olayın nerede gerçekleştiğini yaz",
+      "body": "Bir <strong>olay</strong> belli bir yerde ve anda gerçekleşir. Gemide çıkış ve dönüş alt aynanın yanında. Oradaki tek saat aradaki süreyi, yani <strong>öz zamanı</strong> ölçebilir. Peronda dönüş daha ileride gerçekleşir. Arkadaşın kendi sisteminde eşzamanlanmış iki saat kullanır. Işığın gözüne ne zaman ulaştığını saymak bu ölçümden farklıdır.",
       "formula": "c = 1/√(μ₀ε₀) = 299 792 458 m/s",
-      "formulaNote": "Boşlukta ışık saniyede tam 299 792 458 metre yol alır. Işık yılı bir uzaklıktır. Işık bu uzaklığı bir yılda alır."
+      "formulaNote": "Boşlukta ışık saniyede tam 299 792 458 metre yol alır. Işık yılı bir uzaklıktır. Işık bu uzaklığı bir yılda alır.",
+      "more": "Işık hızı ve saatleri eşzamanlama",
+      "further": [
+        "Işığın gönderildiği yerle geri geldiği yer aynanın yanında sana göre aynıdır. Bileğindeki saati iki kez okuman yeter. Peronda ise bu olaylar farklı yerlerde geçer. İki noktada duran ve önceden eşzamanlanmış iki saat gerekir. Bu yüzden yansımanın görüntüsünün sana ne zaman ulaştığını sormak başka bir deneydir. Uzaklaşan saatten gelen haberin yolda geçirdiği süreyi de ölçmüş olursun. Burada yalnızca olay yerlerindeki saatlerin kayıtlarını kullanıyoruz."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Yarım vuruştan tam süreye",
-      "body": "Üst aynaya varışta dur. Bir dik üçgenin düşey kenarı aynaların aralığı, yatay kenarı saatin o sürede aldığı yol. Yerdeki gözlemciye göre bu kenarlar sırasıyla 0,5 ve 0,375 ışık yılı. Karelerini toplayıp karekök aldığında 0,625 ışık yılı bulursun. Dönüş aynı uzunlukta. Böylece yerde 1,25 yıl, aynanın yanında 1 yıl geçer. Aynayla birlikte giden tek saatin ölçtüğü süreye <strong>öz zaman</strong> denir.",
+      "heading": "Işık yolunu tamamla",
+      "body": "Bir ışık yılı, ışığın bir yılda aldığı yoldur. Aynalar arası yarım ışık yılıysa gemide bir vuruş bir yıl sürer. Peronda üçgenin dik kenarları ayna aralığı ile geminin o sırada aldığı yoldur. Uzun kenarı bulduğunda ışığın gidiş süresini de bulursun. Perondaki sürenin öz zamana oranına <strong>Lorentz çarpanı</strong> denir.",
       "formula": "Δt = γ·Δτ,   γ = 1/√(1 − v²/c²)",
-      "formulaNote": "Yerdeki süreyi öz zamana bölersen γ çarpanını bulursun. Hız 0,6c iken γ = 1,25. Yerde geçen her beş yıla hareketli saatin dört yılı karşılık gelir."
+      "formulaNote": "Yerdeki süreyi öz zamana bölersen γ çarpanını bulursun. Hız 0,6c iken γ = 1,25. Yerde geçen her beş yıla hareketli saatin dört yılı karşılık gelir.",
+      "more": "Hız ile zaman genişlemesi arasındaki bağıntı",
+      "further": [
+        "Üst aynaya varışta dur. Bir dik üçgenin düşey kenarı aynaların aralığı, yatay kenarı saatin o sürede aldığı yol. Yerdeki gözlemciye göre bu kenarlar sırasıyla 0,5 ve 0,375 ışık yılı. Karelerini toplayıp karekök aldığında 0,625 ışık yılı bulursun. Dönüş aynı uzunlukta. Böylece yerde 1,25 yıl, aynanın yanında 1 yıl geçer. Aynayla birlikte giden tek saatin ölçtüğü süreye <strong>öz zaman</strong> denir."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Eşzamanlılık göreli: eğilen eksenler",
-      "body": "Einstein'ın tren deneyinde iki şimşek, S'de aynı anda ve duran gözlemciden eşit uzaklıkta çakar; ışıkları ona birlikte ulaşır. Trenin ortasındaki S′ gözlemcisi de kendi çerçevesinde iki çakma noktasına eşit uzaklıktadır, ama gittiği yöndeki şimşeğin ışığını önce görür. Işık onun için de c ile gittiğine göre tek tutarlı sonuç şudur: S′'ye göre öndeki şimşek önce çakmıştır. Diyagramda bu, S′'nün “aynı an” doğrularının yatay değil, eğimi β olan ct = βx + sabit doğruları olması demektir; ct′ ekseni de x = βct doğrusudur. İki eksen ışık konisine doğru makas gibi kapanır. <strong>Uzunluk kısalması</strong> buradan doğar: bir çubuğun boyunu ölçmek iki ucunu aynı anda işaretlemektir ve iki çerçeve “aynı an” konusunda anlaşmaz. Sayfanın Uzunluk kısalması senaryosunda 4 ı.y.'lik çubuk 0.6c'de S'de 3.20 ı.y. ölçülür; S'nin aynı anda yaptığı iki işaretten öndeki, çubuğun kendi çerçevesinde 2.40 yıl önce yapılmıştır.",
+      "heading": "İki ucu aynı anda işaretle",
+      "body": "Bir trenin boyunu bulmak için ön ve arka uçlarının konumlarını aynı anda kaydet. Trende aynı anda yapılan iki işaretleme peronda farklı zamanlara düşebilir. Bu yüzden uzunluk ölçerken hangi saatlerin eşzamanlı sayıldığını da belirtiriz. Hareket yönündeki uzunluk, cismin kendi sistemindeki uzunluğunun Lorentz çarpanına bölümü kadardır.",
       "formula": "cΔt′ = −γβ·Δx  (Δt = 0 iken),   L = L₀/γ",
-      "formulaNote": "S'de eşzamanlı ve Δx uzaklıktaki iki olay S′'de eşzamanlı değildir; 0.6c'de ve Δx = 6 ı.y.'de aradaki fark 4.5 yıldır."
+      "formulaNote": "S'de eşzamanlı ve Δx uzaklıktaki iki olay S′'de eşzamanlı değildir; 0.6c'de ve Δx = 6 ı.y.'de aradaki fark 4.5 yıldır.",
+      "more": "Şimşeklerle eşzamanlılığı sına",
+      "further": [
+        "Einstein'ın tren deneyinde iki şimşek, S'de aynı anda ve duran gözlemciden eşit uzaklıkta çakar; ışıkları ona birlikte ulaşır. Trenin ortasındaki S′ gözlemcisi de kendi çerçevesinde iki çakma noktasına eşit uzaklıktadır, ama gittiği yöndeki şimşeğin ışığını önce görür. Işık onun için de c ile gittiğine göre tek tutarlı sonuç şudur: S′'ye göre öndeki şimşek önce çakmıştır. Diyagramda bu, S′'nün “aynı an” doğrularının yatay değil, eğimi β olan ct = βx + sabit doğruları olması demektir; ct′ ekseni de x = βct doğrusudur. İki eksen ışık konisine doğru makas gibi kapanır. <strong>Uzunluk kısalması</strong> buradan doğar: bir çubuğun boyunu ölçmek iki ucunu aynı anda işaretlemektir ve iki çerçeve “aynı an” konusunda anlaşmaz. Sayfanın Uzunluk kısalması senaryosunda 4 ı.y.'lik çubuk 0.6c'de S'de 3.20 ı.y. ölçülür; S'nin aynı anda yaptığı iki işaretten öndeki, çubuğun kendi çerçevesinde 2.40 yıl önce yapılmıştır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Lorentz dönüşümü ve değişmez aralık",
-      "body": "İki ilkeyle uyumlu doğrusal koordinat dönüşümü Lorentz dönüşümüdür. Koordinatları karıştırır ama bir niceliği korur: iki olay arasındaki <strong>aralık</strong>, s² = (cΔt)² − Δx². Kanıtı tek satırdır: dönüşümü yerine koyunca (cΔt′)² − Δx′² = γ²(1 − β²)[(cΔt)² − Δx²] çıkar ve γ²(1 − β²) = 1'dir. s²'nin işareti olayların ilişkisini söyler. s² &gt; 0 ise çift <strong>zamansıdır</strong>: iki olayın aynı yerde olduğu bir çerçeve vardır, √s²/c orada geçen özzamandır ve sıra hiçbir çerçevede dönmez. s² &lt; 0 ise çift <strong>uzaysıdır</strong>: eşzamanlı oldukları bir çerçeve vardır ve hangisinin önce olduğu çerçeveye bağlıdır; bu yüzden aralarında hiçbir sinyal, hiçbir neden-sonuç bağı olamaz. s² = 0 ise <strong>ışıksıdır</strong>: onları bir ışık sinyali bağlar. Diyagramdaki mor hiperboller s²'nin sabit olduğu eğrilerdir, bu geometrinin “çemberleri”; S′'nün birim işaretleri tam onların eksenleri kestiği yerdedir.",
+      "heading": "Herkesin aynı bulduğu bir ölçü ara",
+      "body": "Zamanı ışığın o sürede aldığı yola çevir. Bu yolun karesinden iki olay arasındaki uzamsal uzaklığın karesini çıkar. Tek doğrultuda yaptığımız bu hesaba <strong>uzay-zaman aralığının karesi</strong> diyoruz. İki gözlemci farklı süre ve uzaklıklardan aynı sayıyı elde eder.",
       "formula": "ct′ = γ(ct − βx),   x′ = γ(x − βct)",
-      "formulaNote": "β = tanh φ yazılırsa γ = cosh φ ve γβ = sinh φ olur: dönüşüm, açısı hızlılık φ olan bir hiperbolik dönmedir; cosh²φ − sinh²φ = 1 olduğu için aralığı korur."
+      "formulaNote": "β = tanh φ yazılırsa γ = cosh φ ve γβ = sinh φ olur: dönüşüm, açısı hızlılık φ olan bir hiperbolik dönmedir; cosh²φ − sinh²φ = 1 olduğu için aralığı korur.",
+      "more": "Lorentz dönüşümü ve müon örneği",
+      "further": [
+        "İki ilkeyle uyumlu doğrusal koordinat dönüşümü Lorentz dönüşümüdür. Koordinatları karıştırır ama bir niceliği korur: iki olay arasındaki <strong>aralık</strong>, s² = (cΔt)² − Δx². Kanıtı tek satırdır: dönüşümü yerine koyunca (cΔt′)² − Δx′² = γ²(1 − β²)[(cΔt)² − Δx²] çıkar ve γ²(1 − β²) = 1'dir. s²'nin işareti olayların ilişkisini söyler. s² &gt; 0 ise çift <strong>zamansıdır</strong>: iki olayın aynı yerde olduğu bir çerçeve vardır, √s²/c orada geçen özzamandır ve sıra hiçbir çerçevede dönmez. s² &lt; 0 ise çift <strong>uzaysıdır</strong>: eşzamanlı oldukları bir çerçeve vardır ve hangisinin önce olduğu çerçeveye bağlıdır; bu yüzden aralarında hiçbir sinyal, hiçbir neden-sonuç bağı olamaz. s² = 0 ise <strong>ışıksıdır</strong>: onları bir ışık sinyali bağlar. Diyagramdaki mor hiperboller s²'nin sabit olduğu eğrilerdir, bu geometrinin “çemberleri”; S′'nün birim işaretleri tam onların eksenleri kestiği yerdedir.",
+        "Bir dağın zirvesinde saatte 563 müon sayılıyor. Deniz düzeyine kadar 1.900 metreyi sabit 0,995c hızıyla dikey geçtiklerini varsay. Müonun kendi saatindeki ortalama ömrü 2,2 mikrosaniye. Kalan pay exp(−Δτ / 2,2 µs) ise yerde kaç müon beklersin? Önce yerdeki uçuş süresini, sonra öz zamanı kullan.",
+        "Lorentz çarpanı: 1 − β² = 1 − 0.995² = 0.009975, γ = 1/√0.009975 ≈ 10.0. Müonun saati Dünya'daki saatlere göre on kat yavaş işler.",
+        "Dünya çerçevesinde iniş süresi: Δt = h/v = 1900 m / (0.995 × 3.00 × 10⁸ m/s) ≈ 6.37 × 10⁻⁶ s = 6.37 µs. Zaman genişlemesi olmasaydı müon da bu kadar yaşlanırdı: 6.37 / 2.2 ≈ 2.9 ortalama ömür, kalan kesir e<sup>−2.9</sup> ≈ 0.055. Deniz düzeyine saatte yalnızca 563 × 0.055 ≈ 31 müon ulaşırdı.",
+        "Görelilikte müonun saati özzamanı okur: Δτ = Δt/γ ≈ 6.37 µs / 10.0 ≈ 0.64 µs, yani yalnızca 0.29 ortalama ömür. Kalan kesir e<sup>−0.29</sup> ≈ 0.75; deniz düzeyinde saatte yaklaşık 563 × 0.75 ≈ 420 müon beklenir.",
+        "Müonun çerçevesinden: orada müon durur, dağ ona doğru 0.995c ile koşar ve yüksekliği L = L₀/γ ≈ 1900 m / 10.0 ≈ 190 m'ye kısalır. Bu yolun süresi 190 m / (0.995 × 3.00 × 10⁸ m/s) ≈ 0.64 µs: aynı sonuç. Bir gözlemci zaman genişlemesi, öteki uzunluk kısalması görür; ikisi de aynı sayıyı bulur.",
+        "Değişmez aralıkla üçüncü kez: zirveden geçiş ile deniz düzeyine varış olaylarının arasında Dünya çerçevesinde cΔt = h/β ≈ 1909.5 m ve Δx = 1900 m vardır. s² = (1909.5 m)² − (1900 m)² ≈ (190.7 m)², dolayısıyla müonun özzamanı Δτ = s/c ≈ 190.7 m / (3.00 × 10⁸ m/s) ≈ 0.64 µs.",
+        "Zirvedeki 563 müon/saat sayımıyla kurulan model deniz düzeyinde klasik süre hesabıyla yaklaşık 31, zaman genişlemesiyle yaklaşık 420 müon/saat öngörür. Ölçülen yaklaşık 410 müon/saat ikinci hesaba yakındır. Modelin hızın değişmediğini varsayması ve sayımların belirsizliği, 420 ile 410 arasındaki farkı yorumlarken önem taşır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Özzaman ve ikizler: en uzun yol düz olandır",
-      "body": "Bir saatin okuduğu süre, dünya çizgisi boyunca biriken aralıktır: her küçük adımda dτ = dt·√(1 − v²/c²). Tıpkı iki şehir arasındaki yolun uzunluğu gibi bu toplam da izlenen yola bağlıdır, ama bir farkla: Minkowski geometrisinde iki olay arasındaki en <em>uzun</em> özzaman düz, yani eylemsiz dünya çizgisindedir; kırık her yol daha kısadır. İkizler paradoksunun çözümü budur. Dünya'daki ikiz düz çizgide kalır, yolcunun çizgisi yıldızda kırılır. Simetri bozuktur, çünkü çerçeve değiştiren yalnızca yolcudur. Hesap onun gözünden de tutar: her ayakta Dünya saatinin 1/γ hızla işlediğini ölçer, ama dönüş anında “Dünya'da şimdi” dediği an, eşzamanlılık doğrusu değiştiği için 2βD/c kadar ileri sıçrar. İvmenin kendisi asıl neden değildir: yolcunun yerine yıldızda karşılaşıp saat okumasını birbirine aktaran iki ayrı gezgin konsa da sonuç aynı çıkar. Genel göreliliğe gerek yoktur.",
+      "heading": "Saatleri yeniden yan yana getir",
+      "body": "Gemi dönüp Dünya’ya gelirse iki saati doğrudan karşılaştırabilirsin. Geminin dönüşte yön değiştirmesi yolculuğun iki bölümünü farklı hareket sistemlerinde ele almayı gerektirir. Her bölümde gemide geçen süreleri ayrı bulup topla. Yön değişiminin çok kısa sürdüğü bir modelde bile toplam fark kalır.",
       "formula": "τ = ∫ √(1 − v²/c²) dt  ≤  t",
-      "formulaNote": "Eşitlik yalnızca o çerçevede hep durgun kalan saatte geçerlidir. 0.8c ile 4 ı.y. uzaktaki yıldıza gidip dönüşte t = 10 yıl, τ = 6 yıl, sıçrama 2βD/c = 6.4 yıl."
+      "formulaNote": "Eşitlik yalnızca o çerçevede hep durgun kalan saatte geçerlidir. 0.8c ile 4 ı.y. uzaktaki yıldıza gidip dönüşte t = 10 yıl, τ = 6 yıl, sıçrama 2βD/c = 6.4 yıl.",
+      "more": "Dünya çizgisi boyunca biriken öz zaman",
+      "further": [
+        "Bir saatin okuduğu süre, dünya çizgisi boyunca biriken aralıktır: her küçük adımda dτ = dt·√(1 − v²/c²). Tıpkı iki şehir arasındaki yolun uzunluğu gibi bu toplam da izlenen yola bağlıdır, ama bir farkla: Minkowski geometrisinde iki olay arasındaki en <em>uzun</em> özzaman düz, yani eylemsiz dünya çizgisindedir; kırık her yol daha kısadır. İkizler paradoksunun çözümü budur. Dünya'daki ikiz düz çizgide kalır, yolcunun çizgisi yıldızda kırılır. Simetri bozuktur, çünkü çerçeve değiştiren yalnızca yolcudur. Hesap onun gözünden de tutar: her ayakta Dünya saatinin 1/γ hızla işlediğini ölçer, ama dönüş anında “Dünya'da şimdi” dediği an, eşzamanlılık doğrusu değiştiği için 2βD/c kadar ileri sıçrar. İvmenin kendisi asıl neden değildir: yolcunun yerine yıldızda karşılaşıp saat okumasını birbirine aktaran iki ayrı gezgin konsa da sonuç aynı çıkar. Genel göreliliğe gerek yoktur."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "<strong>İlk dönüş · 0,6 c</strong> düğmesi ışığı tam alt aynaya vardığı anda durdurur. Olay tablosunda H1 satırını bul. Aynı satırdaki ct ve ct′ değerlerini karşılaştır. Zamanı yıl, uzunluğu ışık yılı cinsinden yazdığımız için bu iki sütundaki sayıları yıl olarak da okuyabilirsin. Sonra hızı 0,8c yap. Aynı ana bakarken ışık artık yolun neresinde?",
+    "intro": "Işık saatinin ilk dönüşünü olay tablosunda bul. Tek bir yolculukta kullandığın iki saat düzenini bu kez şimşeklere ve geri dönen bir yolcuya uygula.",
     "experiments": [
       {
-        "title": "Beş tıka karşı dört tık",
-        "predict": "Hareketli saat bir kez tıklarken yerde 1,25 yıl geçiyorsa yerdeki beşinci vuruşa kaç hareketli vuruş sığar? Tıklamanın ışığını bekleyen biri aynı aralığı mı ölçer?",
+        "title": "İlk dönüşten dördüncüye",
+        "predict": "H1 satırında geminin saati 1 yılı gösterirse H4 satırında yerdeki saat kaç yılı gösterir?",
         "do": "<strong>Işık saati</strong> senaryosunda <strong>İlk dönüş · 0,6 c</strong> düğmesine dokun. H1’i oku. Ardından S zamanı t değerini 5 yıla getir. D5 ve H4 satırlarında önce ct, sonra ct′ sütunlarını karşılaştır.",
         "observe": "İlk dönüşte yerdeki süre 1,25 yıl, hareketli saatteki süre 1 yıl. H4 ile D5 için ct aynı, ikisi de 5. Oysa ct′ değerleri sırasıyla 4 ve 6,25. Duran gözlemcinin yanına ulaşan ışık darbelerinin arası ise 2 yıl.",
-        "explain": "Her vuruşta hareketli saat 0,75 ışık yılı daha uzakta. Sinyal önceki sinyale göre 0,75 yıl daha fazla yol alıyor. Böylece yerdeki olaylar arasında 1,25 yıl, haberlerin ulaşması arasında 1,25 + 0,75 = 2 yıl geçiyor. İkinci ölçüm Doppler etkisini içeriyor."
+        "explain": "Her vuruşta hareketli saat 0,75 ışık yılı daha uzakta. Sinyal önceki sinyale göre 0,75 yıl daha fazla yol alıyor. Böylece yerdeki olaylar arasında 1,25 yıl, haberlerin ulaşması arasında 1,25 + 0,75 = 2 yıl geçiyor. İkinci ölçüm Doppler etkisini içeriyor.",
+        "id": "deney-bes-tika-karsi-dort-tik"
       },
       {
-        "title": "Aynı an, kime göre?",
-        "predict": "İki şimşek S'de aynı anda ve 6 ı.y. arayla çakıyor. Trenin ortasındaki S′ gözlemcisi 0.6c ile B'ye doğru gidiyor. Onun çerçevesinde hangi şimşek önce çakar ve aradaki süre kaç yıldır? β'nın işaretini çevirirsen ne değişir?",
+        "title": "Şimşeklerin sırasını bul",
+        "predict": "Yerde iki noktaya aynı anda yıldırım düşüyor. Sağa giden bir gözlemcinin eşzamanlanmış saatlerine göre hangi noktaya önce düşer?",
         "do": "Senaryo menüsünden Eşzamanlılık'ı seç; β = 0.600 ve Şimşekler arası uzaklık Δx (S) = 6.00 ı.y. olsun. Ölçüm ve teori tablosunu oku, oynatmanın sonuna kadar şeridi izle. Sonra β değerini yaz kutusuna −0.6 yazıp Enter'a bas ve tabloyu yeniden oku.",
         "observe": "S'de Δt = 0.00 yıl, ama S′'de Δt′ = −4.50 yıl: B, A'dan 4.5 yıl önce çakar. B'nin ışığı S′ gözlemcisine onun saatiyle 1.50 yılda, A'nınki 6.00 yılda ulaşır. Şerit, S gözlemcisinin iki ışığı t = 3.00 yılda birlikte gördüğünü, S′ gözlemcisinin ise B'yi t = 1.88, A'yı t = 7.50 yılda gördüğünü yazar. Bunlar S saatleridir ve S′ saatinin okuduğu 1.50 ile 6.00 yılın tam 1.25 katıdır. β = −0.6'da işaret döner: Δt′ = +4.50 yıl, bu kez A önce çakar.",
-        "explain": "S′'nün eşzamanlılık doğruları eğimi β olan ct = βx + sabit doğrularıdır; ct = 0 doğrusu onun için “aynı an” değildir. Lorentz dönüşümü Δt′ = −γβΔx/c = −1.25 × 0.6 × 6 = −4.5 yıl verir. S′ gözlemcisi kendi çerçevesinde iki çakma noktasına eşit uzaklıktadır (3.75 ı.y.); bu yüzden ışıkların 4.5 yıl arayla gelmesini yoldaki gecikmeye bağlayamaz: çakmaların kendisi 4.5 yıl arayla olmuştur."
+        "explain": "S′'nün eşzamanlılık doğruları eğimi β olan ct = βx + sabit doğrularıdır; ct = 0 doğrusu onun için “aynı an” değildir. Lorentz dönüşümü Δt′ = −γβΔx/c = −1.25 × 0.6 × 6 = −4.5 yıl verir. S′ gözlemcisi kendi çerçevesinde iki çakma noktasına eşit uzaklıktadır (3.75 ı.y.); bu yüzden ışıkların 4.5 yıl arayla gelmesini yoldaki gecikmeye bağlayamaz: çakmaların kendisi 4.5 yıl arayla olmuştur.",
+        "id": "deney-ayni-an-kime-gore"
       },
       {
-        "title": "İkizler: 10 yıla karşı 6 yıl",
-        "predict": "Yolcu 4 ı.y. uzaktaki bir yıldıza 0.8c ile gidip aynı hızla dönüyor. Varışta Dünya'da kaç yıl, yolcunun saatinde kaç yıl geçmiş olur? Dönüş anında yolcunun “Dünya'da şimdi” dediği an kaç yıl ileri sıçrar?",
+        "title": "Yolcunun gidişi ve dönüşü",
+        "predict": "Dünya’da her yol 5 yıl sürüyor. 0,8 c hızla giden yolcunun saatine göre her bir yol kaç yıl sürer?",
         "do": "Senaryo menüsünden İkizler paradoksu'nu seç ve <strong>0.8 c · γ = 5/3</strong> düğmesine bas; Yıldızın uzaklığı D 4.00 ı.y. kalsın. Koşunun bitmesini bekle (en çok 10 saniye). Olay tablosunda D, E₁ ve E₂ satırlarına bak; istersen diyagramda D olayını sürükleyerek başka yolculuklar dene.",
         "observe": "Şerit “Vardı: Dünya'da 10.00 yıl, yolcu için 6.00 yıl geçti” yazar; tablo da 10.00 ve 6.00 yıl gösterir. Dönüş olayı D'nin S′ koordinatları (3.00, 0.00): yolcunun saati dönüşte 3.00 yıldadır. Dönüşte Dünya saatinin sıçraması 6.40 yıl; E₁ = 1.80 ve E₂ = 8.20 yıl. Diyagramda kırmızı bölüm “sıçrama 6.40 yıl” etiketini taşır.",
-        "explain": "Her ayakta yolcu 3 yıl yaşar ve kendi çerçevesinde Dünya saatinin 1/γ = 0.6 hızla işlediğini ölçer: 3 × 0.6 = 1.8 yıl. İki ayak 3.6 yıl eder; eksik 6.4 yıl, dönüşte eşzamanlılık doğrusunun değişmesinden gelir: 2βD/c = 2 × 0.8 × 4 = 6.4 yıl. Toplam 1.8 + 6.4 + 1.8 = 10 yıl. Simetri bozuktur, çünkü çerçeve değiştiren yalnızca yolcudur."
+        "explain": "Her ayakta yolcu 3 yıl yaşar ve kendi çerçevesinde Dünya saatinin 1/γ = 0.6 hızla işlediğini ölçer: 3 × 0.6 = 1.8 yıl. İki ayak 3.6 yıl eder; eksik 6.4 yıl, dönüşte eşzamanlılık doğrusunun değişmesinden gelir: 2βD/c = 2 × 0.8 × 4 = 6.4 yıl. Toplam 1.8 + 6.4 + 1.8 = 10 yıl. Simetri bozuktur, çünkü çerçeve değiştiren yalnızca yolcudur.",
+        "id": "deney-ikizler-10-yila-karsi-6-yil"
       },
       {
-        "title": "Aralık değişmez, sıra değişebilir",
-        "predict": "Serbest kipteki A (ct = 1, x = 1) ile B (ct = 2, x = 4) arasında S'de cΔt = 1, Δx = 3 ı.y. var. β'yı 0'dan 0.95'e çıkarırken cΔt′, Δx′ ve s² nasıl değişir? Hangi β'da iki olay eşzamanlı olur? A ile C (ct = 4, x = 2) için cevabın aynı mı?",
+        "title": "Olay sırası ne zaman değişir?",
+        "predict": "Sırasını tersine çevirebildiğin iki olay arasında ışıkla haber göndermek mümkün mü? Aralık karesinin hangi işaretini beklersin?",
         "do": "Senaryo menüsünden Serbest'i seç; A ve B seçili gelir. β değerini yaz kutusuna sırayla 0, 0.2, 0.6 ve 0.95 yazıp her seferinde aralık kutusunu oku; ya da kaydırıcıyı yavaşça sürükle. Sonra olay tablosunda B'nin Seç kutusunu kaldır, C'ninkini işaretle ve aynı β'ları dene.",
         "observe": "s² her β'da −8.00 ı.y.² kalır: uzaysı. cΔt′ ise sırayla 1.00, 0.41, −1.00 ve −5.92 ı.y. olur; sıra β = 0.333 ile 0.334 arasında döner ve tablo sayısal kökü β* = 0.3333 bulur. β = 0.6'da kutu “S'de A önce, S′'de B önce” der. A → C zamansıdır: s² = 8.00, özzaman 2.83 yıl; iki olay β = 0.333'te aynı yerdedir ve S′'de hep A önce gelir.",
-        "explain": "Lorentz dönüşümü koordinatları karıştırır ama (cΔt)² − Δx²'yi korur, tıpkı dönmenin x² + y²'yi koruması gibi. Uzaysı çiftin sırası β* = cΔt/Δx = 1/3'ten sonra döner; bu yüzden aralarında hiçbir sinyal ya da neden-sonuç bağı olamaz. Zamansı çiftin sırası |β| &lt; 1 için hiç dönmez. B'yi yeniden işaretlersen en eski seçim düşer ve ışıksı C → B kalır: s² her çerçevede 0.00'dır."
+        "explain": "Lorentz dönüşümü koordinatları karıştırır ama (cΔt)² − Δx²'yi korur, tıpkı dönmenin x² + y²'yi koruması gibi. Uzaysı çiftin sırası β* = cΔt/Δx = 1/3'ten sonra döner; bu yüzden aralarında hiçbir sinyal ya da neden-sonuç bağı olamaz. Zamansı çiftin sırası |β| &lt; 1 için hiç dönmez. B'yi yeniden işaretlersen en eski seçim düşer ve ışıksı C → B kalır: s² her çerçevede 0.00'dır.",
+        "id": "deney-aralik-degismez-sira-degisebilir"
       }
     ]
   },
@@ -99,16 +135,14 @@ window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
     }
   ],
   "worked": {
-    "title": "Washington Dağı'ndan inen müonlar",
-    "prompt": "Bir dağın zirvesinde saatte 563 müon sayılıyor. Deniz düzeyine kadar 1.900 metreyi sabit 0,995c hızıyla dikey geçtiklerini varsay. Müonun kendi saatindeki ortalama ömrü 2,2 mikrosaniye. Kalan pay exp(−Δτ / 2,2 µs) ise yerde kaç müon beklersin? Önce yerdeki uçuş süresini, sonra öz zamanı kullan.",
+    "title": "Tek vuruşa iki yol çiz",
+    "prompt": "Gemi ışık hızının %60’ıyla gidiyor. İki ayna arası 0,5 ışık yılı. Işık üst aynaya varana kadar gemi perona göre 0,375 ışık yılı ilerledi. İki gözlemci bir tam vuruş için kaç yıl bulur?",
     "steps": [
-      "Lorentz çarpanı: 1 − β² = 1 − 0.995² = 0.009975, γ = 1/√0.009975 ≈ 10.0. Müonun saati Dünya'daki saatlere göre on kat yavaş işler.",
-      "Dünya çerçevesinde iniş süresi: Δt = h/v = 1900 m / (0.995 × 3.00 × 10⁸ m/s) ≈ 6.37 × 10⁻⁶ s = 6.37 µs. Zaman genişlemesi olmasaydı müon da bu kadar yaşlanırdı: 6.37 / 2.2 ≈ 2.9 ortalama ömür, kalan kesir e<sup>−2.9</sup> ≈ 0.055. Deniz düzeyine saatte yalnızca 563 × 0.055 ≈ 31 müon ulaşırdı.",
-      "Görelilikte müonun saati özzamanı okur: Δτ = Δt/γ ≈ 6.37 µs / 10.0 ≈ 0.64 µs, yani yalnızca 0.29 ortalama ömür. Kalan kesir e<sup>−0.29</sup> ≈ 0.75; deniz düzeyinde saatte yaklaşık 563 × 0.75 ≈ 420 müon beklenir.",
-      "Müonun çerçevesinden: orada müon durur, dağ ona doğru 0.995c ile koşar ve yüksekliği L = L₀/γ ≈ 1900 m / 10.0 ≈ 190 m'ye kısalır. Bu yolun süresi 190 m / (0.995 × 3.00 × 10⁸ m/s) ≈ 0.64 µs: aynı sonuç. Bir gözlemci zaman genişlemesi, öteki uzunluk kısalması görür; ikisi de aynı sayıyı bulur.",
-      "Değişmez aralıkla üçüncü kez: zirveden geçiş ile deniz düzeyine varış olaylarının arasında Dünya çerçevesinde cΔt = h/β ≈ 1909.5 m ve Δx = 1900 m vardır. s² = (1909.5 m)² − (1900 m)² ≈ (190.7 m)², dolayısıyla müonun özzamanı Δτ = s/c ≈ 190.7 m / (3.00 × 10⁸ m/s) ≈ 0.64 µs."
+      "Gemide gidiş 0,5 ve dönüş 0,5 ışık yılı. Toplam 1 ışık yılı, dolayısıyla süre 1 yıl.",
+      "Peronda gidiş yolunu bir dik üçgenin uzun kenarı olarak çiz. 0,5² + 0,375² = 0,390625. Karekökü 0,625 ışık yılı.",
+      "Dönüşte de aynı uzunluğu ekle. 2 × 0,625 = 1,25 ışık yılı. Peron saatlerinde 1,25 yıl geçiyor. Gidişte geminin aldığı yolu da doğrula. 0,6 × 0,625 = 0,375 ışık yılı."
     ],
-    "result": "Zirvedeki 563 müon/saat sayımıyla kurulan model deniz düzeyinde klasik süre hesabıyla yaklaşık 31, zaman genişlemesiyle yaklaşık 420 müon/saat öngörür. Ölçülen yaklaşık 410 müon/saat ikinci hesaba yakındır. Modelin hızın değişmediğini varsayması ve sayımların belirsizliği, 420 ile 410 arasındaki farkı yorumlarken önem taşır."
+    "result": "Lorentz çarpanı 1,25 ÷ 1 = 1,25. Peronda 5 yıl geçtiğinde gemi saati 4 yıl ilerler. Az sonra aynı oranı 6 ışık yılı uzaktaki bir yıldız için deneyeceksin."
   },
   "misconceptions": [
     {
@@ -181,26 +215,26 @@ window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
   },
   "quiz": [
     {
-      "question": "Üç kademeli bir roketin ilk kademesi Dünya'ya göre 0.6c ile gidiyor; her yeni kademe bir öncekinden ileri doğru, ona göre 0.6c ile ayrılıyor. Son kademe Dünya'ya göre hangi hızla gider?",
+      "question": "Gemideki tek bir saat iki olay arasında 8 yıl gösteriyor. Aynı olaylar için Dünya’nın saatlerinde 10 yıl geçiyor. Lorentz çarpanı nedir?",
       "options": [
-        "1.8c",
-        "Tam olarak c",
-        "Yaklaşık 0.88c",
-        "Yaklaşık 0.97c"
+        "0,8",
+        "2,00",
+        "1,08",
+        "1,25"
       ],
       "answer": 3,
-      "explanation": "Hızlar toplanmaz, hızlılıklar toplanır. 0.6c'nin hızlılığı ln 2'dir; üç kademede 3 ln 2 = ln 8 olur. Doppler çarpanları da çarpılır: k = 2 × 2 × 2 = 8 ve k² = (1 + β)/(1 − β) bağıntısından β = (k² − 1)/(k² + 1) = 63/65 ≈ 0.969. Adım adım da aynı çıkar: iki kademe (0.6 + 0.6)/(1 + 0.36) ≈ 0.882c, üçüncüsü (0.882 + 0.6)/(1 + 0.882 × 0.6) ≈ 0.969c. 0.88c yalnızca iki kademenin sonucudur. Kaç kademe eklenirse eklensin k sonlu kalır, hız c'ye ulaşmaz."
+      "explanation": "Dünya’daki süreyi öz zamana böl. 10 ÷ 8 = 1,25."
     },
     {
-      "question": "İkizler senaryosunda hız yine 0.8c ama yıldız 4 yerine 8 ı.y. uzakta olsaydı, dönüşte Dünya saatinin sıçraması kaç yıl olurdu?",
+      "question": "Dünya ile hedefin durduğu sistemde araları 5 ışık yılı. Lorentz çarpanı 1,25 ise gemi bu iki nokta arasını kaç ışık yılı ölçer?",
       "options": [
-        "6.4 yıl",
-        "12.8 yıl",
-        "3.2 yıl",
-        "Sıçrama olmazdı; yalnızca yolculuk uzardı"
+        "5 ışık yılı",
+        "4 ışık yılı",
+        "6,25 ışık yılı",
+        "3,75 ışık yılı"
       ],
       "answer": 1,
-      "explanation": "Sıçrama 2βD/c'dir ve uzaklıkla doğrusal büyür: 2 × 0.8 × 8 = 12.8 yıl. Yolculuk da iki katına çıkar: Dünya'da 20, yolcu için 12 yıl. Yolcunun hesabı yine tutar: her ayakta 6 yıl yaşar ve Dünya saatinin 0.6 hızla işlediğini ölçer (2 × 3.6 = 7.2 yıl); 7.2 + 12.8 = 20 yıl. Yıldızın uzaklığı D kaydırıcısını 8.00 ı.y.'ye getirip doğrulayabilirsin."
+      "explanation": "5 ÷ 1,25 = 4. Gemideki gözlemci iki ucun konumunu kendi saatlerine göre aynı anda belirler."
     },
     {
       "question": "A olayı (ct = 0, x = 0), B olayı ise (ct = 2 ı.y., x = 5 ı.y.) noktasında. Hangisi doğrudur?",
@@ -270,5 +304,12 @@ window.ACELYA_DIGEST["gorelilik-uzayzaman"] = {
       "question": "Zemin sola kayarken aynalar arasında ışığın yatay konumu ne kadar değişti?",
       "description": "Aynalar üst üste duruyor. Işık 0,5 ışık yılı boyunca düşey ilerledi. Yatay yer değiştirme sıfır, şeridin ucu beyaz çizginin hizasında."
     }
+  },
+  "reading": {
+    "question": "Tek bir ışık vuruşuna nasıl iki farklı süre biçilir?",
+    "intro": "Üst üste iki aynan var. Alt aynadan çıkan ışık üsttekine çarpıp geri geldiğinde saatin bir kez tıklıyor. Sen aynalarla birlikte gidiyorsun. Peronda seni izleyen bir arkadaşın var. İkiniz de aynı iki olayı, ışığın çıkışını ve dönüşünü kaydediyorsunuz.",
+    "lens": "Işığın üst aynaya vardığı anda dur. Arkadaşının çizdiği yolun hangi kenarı senin çiziminde kayboluyor? Gidiş şeridinin ucunu beyaz işaretle karşılaştır.",
+    "practice": "Yolculuğu iki gözlemciden izle",
+    "takeaway": "Önce hangi iki olayın arasını ölçtüğünü söyle. İki olay aynı saatin yanında gerçekleşiyorsa o saatin ölçtüğü süre öz zamandır. Peronda ise iki ayrı yerdeki saatlerin kayıtlarını karşılaştırırsın. Işık hızını aynı bulsanız da ölçtüğünüz yollar ve süreler farklı olabilir."
   }
 };

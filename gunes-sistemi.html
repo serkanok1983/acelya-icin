@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Güneş Sistemi Laboratuvarı</title>
-<meta name="description" content="NASA verisiyle Güneş Sistemi: hiçbir resme sığmayan ölçek, kütle ve yarıçaptan çekim ve kaçış hızı, Venüs'ün 510 kelvinlik sıcaklık farkı ve Mars'ın gökte neden geri gittiği.">
+<meta name="description" content="Mars’a bir sinyal gönder. Gezegenler kendi yörüngelerinde yer değiştirince yolun ve yanıt süresinin nasıl değiştiğini ölç.">
 <script src="shared/app.js"></script>
 <style>
 .gs-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -55,6 +55,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 @media(max-width:760px){.gs-grid,.gs-bottom{grid-template-columns:1fr}.gs-panel{padding:14px}.gs-tabs button{font-size:.78rem;padding:10px 6px;flex-basis:40%}body.app-page canvas.gs-canvas{aspect-ratio:1.45}body.app-page canvas.gs-canvas.tall{aspect-ratio:1.1}body.app-page canvas.gs-canvas.square{aspect-ratio:1}.gs-stat strong{font-size:.98rem}.gs-table{font-size:.74rem}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -62,7 +63,43 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="gunes-sistemi">
 <main class="app-content">
 <h1>Güneş Sistemi Laboratuvarı</h1>
-<p class="hint">Gezegenlerin bütün sayıları NASA'nın gezegen bilgi sayfalarından. Önce ölçeğin neden hiçbir resme sığmadığını gör; sonra yoğunluğu, yüzey çekimini ve kaçış hızını kütle ve yarıçaptan kendin hesapla, Güneş ışığının ısıttığı bir gezegenin sıcaklığını gözlemle karşılaştır, en sonda Dünya'dan bakınca bir gezegenin gökte neden geri geri gittiğini ölç.</p>
+<section class="field-study" data-after-concepts id="mars-yaniti" aria-labelledby="mars-baslik">
+  <h3 id="mars-baslik">Mars’tan yanıt beklerken</h3>
+  <p>Bir araç Dünya’dan gelen komutu alır almaz yanıt veriyor. Güneş’ten bakınca Dünya ile Mars arasındaki açıyı değiştir. Yanıtın 20 dakikadan kısa sürede döneceği bir konum bul.</p>
+  <svg viewBox="0 0 356 242" role="img" aria-label="Güneş merkezli iki çember üzerinde Dünya ile Mars ve aralarındaki sinyal yolu" aria-describedby="mars-sonuc">
+    <defs>
+      <radialGradient id="mars-gunes"><stop stop-color="#fff4af"/><stop offset=".35" stop-color="#ffae4c"/><stop offset=".38" stop-color="#fca147" stop-opacity=".4"/><stop offset="1" stop-color="#f29c48" stop-opacity="0"/></radialGradient>
+      <radialGradient id="mars-kure" cx=".32" cy=".3" r=".75"><stop stop-color="#ffd799"/><stop offset=".54" stop-color="#f58259"/><stop offset="1" stop-color="#8e3328"/></radialGradient>
+    </defs>
+    <g fill="none" transform="translate(178 116)">
+      <circle r="96" stroke="#ad645d"/>
+      <circle r="62.992" stroke="#4f88aa"/>
+      <path d="M0 -96V96M-96 0H96" stroke="#728399" stroke-dasharray="2 5"/>
+      <path id="mars-yaricap" stroke="#ffcaa1" stroke-dasharray="5 4"/>
+      <path id="mars-kama" fill="#ffb760" fill-opacity=".2" stroke="#ffb760"/>
+    </g>
+    <circle cx="178" cy="116" r="22" fill="url(#mars-gunes)"/>
+    <text x="178" y="147" fill="#ffdc8f">Güneş</text>
+    <g stroke-width="2.5"><line id="mars-yol" x1="240.992" y1="116"/></g>
+    <g transform="translate(240.992 116)">
+      <circle r="8" fill="#6bc8f8"/><path d="M-6 -3Q-4 -8 3 -6L2 0L-2 4Z" fill="#318c79"/>
+    </g>
+    <g id="mars-konum"><circle r="8.5" fill="url(#mars-kure)"/><path d="M-6 1L0 -1L5 1" stroke="#a23629" fill="none"/></g>
+    <circle id="mars-sinyal" r="4.5" fill="#fff" stroke="#73edd7" visibility="hidden"/>
+    <text id="mars-mesafe" x="178" y="232"></text>
+    <text x="36" y="24" fill="#ffaf8b">Mars</text>
+    <text x="312" y="24" fill="#81d6ff">Dünya</text>
+    <text id="mars-saat" x="178" y="190" fill="#96f7e4"></text>
+  </svg>
+  <div class="field-row"><label for="mars-aci">Güneş’teki açı <b id="mars-derece"></b></label>
+    <input id="mars-aci" type="range" min="0" max="180" value="90" step="15">
+  </div>
+  <label><input type="checkbox" id="mars-donus" checked>Yanıtın dönüşünü de say</label>
+  <button id="mars-gonder" type="button" class="app-btn-ghost" style="min-height:44px;margin-bottom:.6rem">Sinyali gönder</button>
+  <output id="mars-sonuc" for="mars-aci mars-donus"></output>
+  <p>Çemberlerin yarıçapları 1 ve 1,524 astronomik birim (AB). Gezegenleri sinyal yolculuğu boyunca sabit tuttuk, simgelerini büyüttük. Bir saniyede on dakikalık yolu gösteriyoruz. Hareket azaltma açıksa son konumu görürsün.</p>
+</section>
+<p>Bu kez cetveli Güneş’te başlat. Aşağıdaki ışık atımını Dünya ve Mars yörüngelerinde ayrı ayrı zamanla. İki süreyi çıkarmak yukarıdaki yolun hangi konumuna karşılık geliyor?</p>
 
 <div class="gs-tabs" role="tablist" aria-label="Güneş Sistemi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-scale" role="tab" aria-controls="panel-scale" aria-selected="true" tabindex="0">01 · Ölçek</button>
@@ -217,7 +254,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
-<details class="gs-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="gs-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Gezegen verileri NASA Goddard'ın Ulusal Uzay Bilimi Veri Merkezi (NSSDCA) bilgi sayfalarından 11 Kasım 2026'da alındı: kütle, GM, hacimsel ortalama ve ekvator yarıçapı, ortalama yoğunluk, ortalama yüzey çekimi (devlerde 1 bar düzeyi), kaçış hızı, Bond albedosu, Güneş ışınımı, kara cisim sıcaklığı, yarı büyük eksen, yıldız ve kavuşum dönemi, gün uzunluğu, eksen eğikliği, gözlenen ortalama sıcaklık. Güneş: hacimsel ortalama yarıçap 695 700 km, etkin sıcaklık 5772 K, ışınım gücü 382.8×10²⁴ W. Işık hızı ve Stefan–Boltzmann sabiti NIST CODATA değerleridir. 1 AU burada NASA sayfasındaki Dünya yarı büyük ekseni 149.598 milyon km alınır. Gözlenen sıcaklıklar: Merkür 440 K (gündüz–gece arası çok büyük fark), Venüs 737 K, Dünya 288 K, Mars yaklaşık 214 K; dev gezegenlerde katı yüzey olmadığından 1 bar basınç düzeyindeki sıcaklık (Jüpiter 165 K, Satürn 134 K, Uranüs 76 K, Neptün 72 K).</p>
 <p>Sayı biçimi: ondalık ayırıcı nokta; 10 000 ve üstündeki sayılarda binler boşlukla ayrılır. Fark yüzdesi (hesap − başvuru) / başvuru olarak verilir.</p>
 <ul>
@@ -867,7 +904,13 @@ function frame(now) {
   } else acc = 0;
   requestAnimationFrame(frame);
 }
-new ResizeObserver(() => renderActive()).observe(document.querySelector(".app-content"));
+let lastLabWidth, labFrame;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastLabWidth) return;
+    lastLabWidth = entry.contentRect.width;
+    cancelAnimationFrame(labFrame);
+    labFrame = requestAnimationFrame(renderActive);
+  }).observe(document.querySelector(".app-content"));
 new MutationObserver(() => renderActive()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 Object.values(DEFAULTS).forEach(applyValues);
 fillTempTable();
@@ -875,6 +918,61 @@ restartRelax();
 restartSky();
 selectTab("scale");
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById("mars-" + id);
+  const angle = get("aci"), echo = get("donus"), dot = get("sinyal");
+  const earth = 96 / 1.524;
+  const fmt = (x, digits) => x.toFixed(digits).replace(".", ",");
+  let frame;
+  function geometry() {
+    const a = Number(angle.value), t = a * Math.PI / 180;
+    const x = 96 * Math.cos(t), y = -96 * Math.sin(t);
+    const d = Math.hypot(x - earth, y) / earth;
+    return {a, x, y, d, minutes: d * 499 / 60 * (echo.checked ? 2 : 1)};
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    dot.setAttribute("visibility", "hidden");
+    get("saat").textContent = "";
+    const {a, x, y, d, minutes} = geometry();
+    get("konum").setAttribute("transform", "translate(" + (178 + x) + " " + (116 + y) + ")");
+    get("derece").textContent = a + "°";
+    get("yaricap").setAttribute("d", "M0 0L" + x + " " + y);
+    get("kama").setAttribute("d", "M0 0H26A26 26 0 0 0 " + x*26/96 + " " + y*26/96 + " Z");
+    get("yol").setAttribute("x2", 178 + x);
+    get("yol").setAttribute("y2", 116 + y);
+    get("yol").setAttribute("stroke", a === 180 ? "#ff9e88" : "#86efd6");
+    get("yol").setAttribute("stroke-dasharray", a === 180 ? "3 6" : "none");
+    get("mesafe").textContent = "İki gezegen arası " + fmt(d, 3) + " AB";
+    get("gonder").disabled = a === 180;
+    const why = a === 0 ? "Aynı yöndeler. Yarıçap farkı burada doğrudan yolun uzunluğudur." :
+      a === 90 ? "Sinyal dik üçgenin en uzun kenarı boyunca ilerler." :
+      "Açı büyüdükçe iki uç uzaklaşıyor. İki yörüngenin yarıçapıysa değişmiyor.";
+    get("sonuc").textContent = a === 180 ?
+      "Aralarındaki uzaklık iki yarıçapın toplamı. Güneş yolu kapattığı için bu doğrultuda komut gönderemezsin. Gerçekte Güneş’in sıcak gazı yakın doğrultularda da iletişimi bozabilir." :
+      (echo.checked ? "Gidiş ve dönüş " : "Tek yön ") + fmt(minutes, 1) + " dakika. " + why;
+  }
+  get("gonder").addEventListener("click", () => {
+    cancelAnimationFrame(frame);
+    const {x, y, minutes} = geometry(), start = performance.now();
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dot.setAttribute("visibility", "visible");
+    function advance(now) {
+      const time = reduced ? minutes : Math.min(minutes, Math.max(0, now - start) / 100);
+      const f = echo.checked ? 1 - Math.abs(1 - 2 * time / minutes) : time / minutes;
+      dot.setAttribute("cx", 178 + earth + f * (x - earth));
+      dot.setAttribute("cy", 116 + f * y);
+      get("saat").textContent = fmt(time, 1) + " dk";
+      if (time < minutes) frame = requestAnimationFrame(advance);
+    }
+    advance(start);
+  });
+  angle.addEventListener("input", update);
+  echo.addEventListener("change", update);
+  update();
 })();
 </script>
 </body>

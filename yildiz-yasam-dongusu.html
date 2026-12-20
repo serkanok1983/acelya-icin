@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Yıldız Yaşam Döngüsü (H-R Diyagramı)</title>
-  <meta name="description" content="Bir yıldız büyürken yüzeyi soğuyor. Yine de daha çok enerji yayabilir mi? Büyüyen yüzeyi karelerle ölç, sıcaklığın etkisini her karenin içinde izle.">
+  <meta name="description" content="Yüzeyi soğuyan bir yıldızı büyüt. Ne zaman daha çok enerji yaydığını bul, sonra büyük kütleli yıldızların yakıtını neden erken tükettiğini incele.">
   <style>
     .yy-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .yy-tabs button { flex: 1 1 140px; padding: 13px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -72,6 +72,8 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<style>@media(prefers-reduced-motion:no-preference){#ikiz-disk{transition:transform .25s ease-out} #ikiz-ton stop{transition:stop-color .25s}}</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -80,7 +82,39 @@
 
 <div class="app-content">
   <h1>Yıldız Yaşam Döngüsü (H-R Diyagramı)</h1>
-  <p class="hint">Bir yıldızın kaderini kütlesi yazar, onu okumak için ise üç sayı yeter: ışıtma, yüzey sıcaklığı ve yarıçap. Önce bu üçünü L = 4πR²σT⁴ ile birbirine bağla, sonra gerçek yıldızları H-R diyagramına yerleştir, kütleden ana dizi ömrünü hesapla ve yıldızın geride bıraktığı kalıntının ne kadar yoğun olduğunu gör. Sayılar ölçülmüş katalog değerleriyle yan yana durur.</p>
+<section class="field-study" data-after-concepts id="ikiz-isitma" aria-labelledby="ikiz-baslik">
+  <h3 id="ikiz-baslik">Soğuk yıldıza aynı gücü ver</h3>
+  <p>Soldaki yıldızın yüzeyi 6.000 K. Sağdaki yıldızın başlangıç sıcaklığı bunun yarısı. Sağdaki yıldızı ne kadar büyütürsen ikisi de uzaya saniyede aynı enerjiyi yayar?</p>
+  <svg viewBox="0 0 352 256" role="img" aria-label="Aynı ölçekte iki yıldız diski ve sağdaki yıldızın güç hesabı" aria-describedby="ikiz-sonuc">
+    <defs>
+      <radialGradient id="ikiz-ak" cx=".38" cy=".37" r=".66"><stop stop-color="#fff"/><stop offset=".72" stop-color="#ffefcd"/><stop offset="1" stop-color="#ffb35f"/></radialGradient>
+      <radialGradient id="ikiz-ton" cx=".38" cy=".37" r=".66"><stop stop-color="#fff"/><stop id="ikiz-ic" offset=".7"/><stop id="ikiz-dis" offset="1"/></radialGradient>
+      <radialGradient id="ikiz-hale"><stop stop-color="#ffe3a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffb65b" stop-opacity="0"/></radialGradient>
+      <clipPath id="ikiz-kure"><circle r="18"/></clipPath>
+    </defs>
+    <g id="ikiz-fon"></g>
+    <text x="85" y="24">Başlangıç</text><text x="264" y="24">Seçimin</text>
+    <path d="M174 14V198" stroke="#37526a"/>
+    <circle cx="85" cy="110" r="44" fill="url(#ikiz-hale)"/>
+    <circle cx="85" cy="110" r="18" fill="url(#ikiz-ak)"/>
+    <g transform="translate(264 110)">
+      <g id="ikiz-disk">
+        <circle r="25" fill="url(#ikiz-hale)"/>
+        <circle r="18" fill="url(#ikiz-ton)"/>
+        <g id="ikiz-tanecik" clip-path="url(#ikiz-kure)" fill="#541430" opacity=".12"></g>
+      </g>
+      <circle r="18" fill="none" stroke="#fff" stroke-dasharray="3 3"/>
+    </g>
+    <g font-size="17"><text x="85" y="203">1 birim güç</text><text id="ikiz-toplam" x="264" y="203" fill="#87ffdf"></text></g>
+    <rect x="8" y="216" width="336" height="32" rx="9" fill="#071626"/>
+    <text id="ikiz-carpim" x="176" y="237" fill="#ffdd99"></text>
+  </svg>
+  <div class="field-row"><label for="ikiz-r">Yarıçap oranı <b id="ikiz-boy"></b></label><input id="ikiz-r" type="range" min="0.25" max="4" value="1" step="0.25"></div>
+  <div class="field-row"><label for="ikiz-t">Yüzey sıcaklığı <b id="ikiz-sicak"></b></label><input type="range" id="ikiz-t" min="3000" max="12000" step="1500" value="3000"></div>
+  <output id="ikiz-sonuc" for="ikiz-r ikiz-t"></output>
+  <p>Kesikli çember ilk yarıçapı gösteriyor. Renkler temsili. Güçleri karşılaştırırken diskin ekrandaki parlaklığı yerine altındaki sayıyı kullan. Şimdi sıcaklığı 12.000 K’ye çıkarıp eşitliği yeniden kur.</p>
+</section>
+<p>Beyaz cüce Sirius B çok daha sıcak. Katalogda onu seç, sıcak yüzeyinin neden Güneş’ten daha az enerji yaydığını iki diskin boyutlarından açıkla.</p>
 
   <div class="yy-tabs" role="tablist" aria-label="Yıldız deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-lts" role="tab" aria-controls="panel-lts" aria-selected="true" tabindex="0">01 · Işıtma, sıcaklık, yarıçap</button>
@@ -384,7 +418,7 @@
     </div>
   </section>
 
-  <details class="yy-sources">
+  <details data-reading-sources class="yy-sources">
     <summary>Model sınırları ve kaynaklar</summary>
     <p>Bütün hesaplar kapalı biçimlidir; zaman adımı ya da sayısal tümlev yoktur, yalnız renk hesabında 5 nm adımlı toplam vardır. Sayılar ondalık noktayla yazılır, binlik ayırıcı kullanılmaz; çok büyük ve çok küçük sayılar a×10ⁿ biçimindedir. “Fark”, (hesap − kaynak) / kaynak oranıdır. Katalog değerlerinin kendi ölçüm belirsizlikleri vardır (örneğin Betelgeuse için kaynak 640–764 R☉ ve 65000–87100 L☉ aralıkları verir); yüzde birkaçlık farklar bu belirsizliklerin içindedir.</p>
     <ul>
@@ -1260,6 +1294,47 @@
   HR.rows();
   for (const t of TABS) LAB[t].reset();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = id => document.getElementById("ikiz-" + id);
+  const format = x => x.toLocaleString("tr-TR",{maximumFractionDigits:4});
+  const colors = [["#ff9e5f","#ad352a"],["#ffcd86","#c56c38"],["#ffefcd","#ffb35f"],
+    ["#e8f2ff","#88b9e5"],["#bfdbff","#6795ed"],["#afd5ff","#5192dc"],["#a2caff","#5581d0"]];
+  for (let i = 0; i < 95; i++) {
+    const speck = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    const grain = i < 67, r = Math.sqrt(i) * 2.15;
+    speck.setAttribute("cx",grain ? Math.cos(i * 2.4) * r : i * 131 % 350);
+    speck.setAttribute("cy",grain ? Math.sin(i * 2.4) * r : 40 + i * 71 % 148);
+    speck.setAttribute("r",grain ? .65 : .9);
+    get(grain ? "tanecik" : "fon").append(speck);
+  }
+  function render() {
+    const radius = +get("r").value, t = +get("t").value;
+    const area = radius ** 2, flux = (t / 6000) ** 4, total = area * flux;
+    const [inside,outside] = colors[(t - 3000) / 1500];
+    get("ic").setAttribute("stop-color",inside);
+    get("dis").setAttribute("stop-color",outside);
+    get("disk").style.transform = "scale(" + radius + ")";
+    get("boy").textContent = format(radius);
+    get("sicak").textContent = format(t) + " K";
+    get("t").setAttribute("aria-valuetext",format(t) + " kelvin");
+    get("toplam").textContent = format(total) + " birim güç";
+    const factor = x => x === 1/16 ? "1/16" : format(x);
+    get("carpim").textContent = "Güç oranı  ≈  " + factor(area) + " × " + factor(flux);
+    const match = (6000/t)**2;
+    const verdict = match*4 !== Math.round(match*4) ?
+      "Eşitlik için yarıçap oranı yaklaşık " + format(match) + " olmalı. Bu değer iki adım arasında. İki komşu ayarı dene ya da tam eşitlik için 3.000 K veya 12.000 K seç." :
+      total === 1 ? (t === 6000 ? "İki yıldızın boyu da sıcaklığı da aynı. Bu kez sıcaklığı değiştirip yeniden dene." :
+      "Güçler eşit. Küçük yıldızın her metrekaresi daha fazla enerji yayıyor. Büyük yıldız bu farkı yüzeyinin genişliğiyle kapatıyor.") :
+      total > 1 ? "Sağdaki yıldız daha çok güç yayıyor. Sıcaklığı sabit tutup yarıçapı küçültürsen ne olur?" :
+      "Sağdaki yıldız daha az güç yayıyor. Aynı sıcaklıkta daha geniş bir yüzey dene.";
+    get("sonuc").textContent = "İlk yıldızı ölçü alırsan alan oranı " + factor(area) + ", metrekare başına güç oranı " + factor(flux) + ". " + verdict;
+  }
+  get("isitma").addEventListener("input",render);
+  render();
 })();
 </script>
 </body>

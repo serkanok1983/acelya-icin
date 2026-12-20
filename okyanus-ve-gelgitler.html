@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Okyanus ve Gelgitler: Gelgit Kuvveti, Deniz Suyu ve Dalgalar</title>
-<meta name="description" content="Ay, Dünya’nın iki kıyısını da kendine çeker. Merkezin hareketini hesaba katınca oklardan biri neden tersine döner? Ay’ı uzaklaştırıp farkı ölç.">
+<meta name="description" content="Ay’a en uzak kıyıdaki ok neden ters dönüyor? Dünya’nın merkezine göre ivmeyi bul. Ay ile Güneş’in dizilişini değiştirip iskelede iki su izini ölç.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -59,6 +59,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 @media(max-width:760px){.og-grid,.og-bottom{grid-template-columns:1fr}.og-panel{padding:13px}.og-tabs button{font-size:.76rem;padding:11px 6px;flex-basis:140px}.og-stat strong{font-size:.92rem}.og-table{font-size:.74rem}.og-c-sq{aspect-ratio:1.1}.og-c-wide{aspect-ratio:1.5}.og-c-mid{aspect-ratio:1.3}.og-c-col{aspect-ratio:1.05}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -66,7 +67,49 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="okyanus-ve-gelgitler">
 <main class="app-content">
 <h1>Okyanus ve Gelgitler</h1>
-<p class="hint">Okyanus dört ayrı fizik sorusunun buluştuğu yerdir: Ay ile Güneş suyu nasıl çeker, bir limanın gelgit kaydı hangi dönemlerin toplamıdır, sıcaklık ile tuzluluk suyu nasıl katmanlara ayırır, dalganın hızı neden derinliğe bağlıdır? Her deneyde sayfanın ölçtüğü değer kuramın verdiği değerin yanında, farkıyla birlikte yazılır.</p>
+<section class="field-study" data-after-concepts id="iskelede-iki-iz" aria-labelledby="iskele-baslik">
+  <h3 id="iskele-baslik">İskeledeki iki su izi</h3>
+  <p>İskele direğinde bir yüksek, bir alçak su izi var. Ay’ı yeniaydan dolunaya doğru ilerlet. İzler hangi açıda en çok yaklaşır? Güneş’in gelgit etkisini kaldırınca aynı açıda ne olur?</p>
+  <svg viewBox="0 0 356 279" role="img" aria-label="Üstte Dünya’dan görülen Ay ile Güneş arasındaki açı, altta iskelenin yüksek ve alçak su izleri" aria-describedby="iskele-sonuc">
+    <defs>
+      <linearGradient id="iskele-su" x2="0" y2="1"><stop stop-color="#338fb4"/><stop offset="1" stop-color="#184265"/></linearGradient>
+      <radialGradient id="iskele-yer" cx=".78" cy=".3" r=".85"><stop stop-color="#4edbe6"/><stop offset="1" stop-color="#215281"/></radialGradient>
+    </defs>
+    <circle cx="311" cy="94" r="30" fill="#ffce74" opacity=".16"/>
+    <circle cx="311" cy="94" r="23" fill="#ffce74"/>
+    <text x="311" y="53">Güneş</text>
+    <path d="M70 94 A72 72 0 0 1 214 94" stroke="#8bacce" stroke-dasharray="4 6" fill="none"/>
+    <path id="iskele-gunes" d="M142 94H281" stroke="#ffce74" stroke-width="2"/>
+    <g id="iskele-ay">
+      <path d="M142 94H214" stroke="#edf5ff" stroke-width="2"/>
+      <circle cx="214" cy="94" r="12" fill="#637999"/>
+      <path d="M214 82A12 12 0 0 1 214 106Z" id="iskele-ay-isik" fill="#edf5ff"/>
+    </g>
+    <circle cx="142" cy="94" r="22" fill="url(#iskele-yer)"/>
+    <path d="M124 88L131 76 143 78 150 85 146 92 138 91 134 100 126 96ZM144 98L154 92 162 100 153 111 146 106Z" fill="#9ddd94"/>
+    <text x="142" y="137">Dünya</text>
+    <text x="30" y="27">Ay</text><text x="30" y="49" fill="#a6efff" id="iskele-derece"></text>
+    <path d="M0 149H356V279H0Z" fill="#345474"/>
+    <path d="M0 160H96V170H0ZM17 168H32V277H17ZM66 168H82V277H66Z" fill="#d6a273"/>
+    <rect x="0" y="0" width="356" height="120" id="iskele-deniz" fill="url(#iskele-su)" opacity=".83"/>
+    <path d="M0 212H356" stroke="#bceaf9" stroke-opacity=".7" stroke-dasharray="3 6"/>
+    <path id="iskele-ust" d="M0 0H143" stroke="#ffdc90" stroke-width="4"/>
+    <path id="iskele-alt" d="M0 0H143" stroke="#71f3de" stroke-width="4"/>
+    <path id="iskele-olcu" stroke="#edffff" stroke-width="2" fill="none"/>
+    <text x="250" y="188" id="iskele-yuksek" fill="#ffe7af"></text>
+    <text x="250" y="218" id="iskele-fark" stroke="#194463" stroke-width="5" paint-order="stroke"></text>
+    <text x="250" y="248" id="iskele-alcak" fill="#a1fff3"></text>
+  </svg>
+  <div class="field-row"><label for="iskele-aci">Ay ile Güneş <b id="iskele-evre"></b></label>
+    <input type="range" id="iskele-aci" min="0" max="180" step="15" value="0"></div>
+  <label for="iskele-yalniz"><input id="iskele-yalniz" type="checkbox">Yalnız Ay’ın gelgit etkisini göster</label>
+  <output id="iskele-sonuc" for="iskele-aci iskele-yalniz"></output>
+  <p>Bu hayalî limanda yarım günlük iki salınım var. Ay’ın payı 30 cm, Güneş’inki 10 cm genlikte. Her açı için dizilişi bir çevrim boyunca sabit sayıyoruz. Kesikli çizgi ortalama su düzeyi. Gerçek kıyılarda zamanlama da açıklık da değişebilir.</p>
+  <details><summary>Ara açılardaki izleri nasıl bulduk?</summary>
+    <p>Bir tam turda iki yüksek su olduğu için gökyüzündeki açıya θ dersek salınımların evre farkı 2θ olur. İki katkıyı aralarında bu açı bulunan oklar gibi topla. Toplam okun boyu, santimetre cinsinden √(30² + 10² + 2 × 30 × 10 × cos(2θ)). Açıklık bunun iki katıdır.</p>
+  </details>
+</section>
+<p>İlk deneyde Ay’ın uzaklığını değiştir. İkinci deneyde iki salınımın bir ay boyunca nasıl birleştiğini izle. Ardından iki limanda yüksek suları say.</p>
 <div class="og-tabs" role="tablist" aria-label="Okyanus deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-force" role="tab" aria-controls="panel-force" aria-selected="true" tabindex="0">01 · Gelgit kuvveti</button>
 <button type="button" class="app-btn-ghost" id="tab-cal" role="tab" aria-controls="panel-cal" aria-selected="false" tabindex="-1">02 · Ay, Güneş ve gelgit takvimi</button>
@@ -329,9 +372,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  <article><h2>Neden iki şişkinlik, neden iki dalga hızı?</h2><p class="og-note">Gelgiti yaratan çekimin kendisi değil, Dünya boyunca değişimidir: Ay, yakın yüzü merkezden biraz daha çok, uzak yüzü biraz daha az çeker. Merkezin ivmesini çıkarınca geriye iki yana doğru açılan bir alan kalır; bu yüzden iki şişkinlik vardır ve etki uzaklığın küpüyle azalır. Dalgalarda da benzer bir ayrım vardır: tek bir tepenin hızı (faz hızı) ile enerjinin taşındığı zarfın hızı (grup hızı) derin suda farklı, sığ suda eşittir. Tsunami okyanusta sığ su dalgasıdır, çünkü dalga boyu derinliğin onlarca katıdır.</p></article>
  <article><h2>Modelin sınırları</h2><p class="og-note">Denge gelgiti, gerçek gelgitin yalnız sürücüsüdür: okyanus havzalarının rezonansı, kıtalar ve Coriolis etkisi gerçek açıklığı yer yer on metreyi aşacak kadar değiştirir. Harmonik uyumda yalnız dört bileşen ve sıfır evre kullanılır; gerçek analizlerde düzinelerce bileşen ve yıllık kayıtlar gerekir. Deniz suyu yoğunluğu 1 atm'de hesaplanır, basınç ve sıcaklığın basınçla değişimi yoktur. Dalgalar doğrusal kuramla, düz ya da yavaş değişen dipte incelenir; kırılma, sürtünme ve doğrusal olmayan dalgalar yoktur.</p></article>
 </div>
-<details class="og-sources"><summary>Kısayollar, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="og-sources"><summary>Kısayollar, sayı biçimi ve kaynaklar</summary>
 <p>R tuşu (bir form denetiminde değilken) etkin sekmeyi sıfırlar; Boşluk dalga sekmesinde animasyonu duraklatır. Sekmeler arasında ok tuşları, Home ve End ile gezilir. Ondalık ayırıcı noktadır, eksi işareti "−" ile yazılır; çok küçük ve çok büyük sayılar a × 10ⁿ biçiminde gösterilir.</p>
 <ul>
+<li><a href="https://oceanservice.noaa.gov/facts/springtide.html">NOAA · What are spring and neap tides?</a> — Yeniay, dolunay ve dördünlerdeki dizilişlerin gelgit açıklığına etkisi (İngilizce).</li>
 <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">NASA NSSDC · Moon Fact Sheet</a> — Ay kütlesi 0.07346 × 10²⁴ kg; ortalama uzaklık 384 400 km, yerberi 363 300 km, yeröte 405 500 km.</li>
 <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">NASA NSSDC · Earth Fact Sheet</a> — kütle 5.9722 × 10²⁴ kg, ortalama yarıçap 6371 km, GM = 3.9860 × 10¹⁴ m³/s², Güneş'e ortalama uzaklık 149.598 × 10⁶ km, standart g = 9.80665 m/s².</li>
 <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html">NASA NSSDC · Sun Fact Sheet</a> — Güneş kütlesi 1 988 400 × 10²⁴ kg.</li>
@@ -793,6 +837,47 @@ tabs.forEach((t,i)=>{$('tab-'+t).addEventListener('click',()=>tab(t));$('tab-'+t
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,button,a,summary'))return;if(e.key==='r'||e.key==='R'){e.preventDefault();reset[active]();}else if(e.code==='Space'&&active==='wave'){e.preventDefault();wSetRun(!W.running);}});
 let rz=0;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(redraw);}).observe(document.querySelector('.app-content'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 fRender();cStation('sf');cRender();tSetCol('tropik');tRender();wRender();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const el = name => document.getElementById("iskele-" + name);
+  const fmt = value => value.toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " cm";
+  function position(name, transform, origin) {
+    const node = el(name);
+    const previous = node.style.transform;
+    if (origin) node.style.transformOrigin = origin;
+    node.style.transform = transform;
+    node.getAnimations().forEach(animation => animation.cancel());
+    if (previous && previous !== transform && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      node.animate([{transform: previous}, {transform}], {duration: 330, easing: "ease-out"});
+  }
+  function draw() {
+    const angle = Number(el("aci").value), solar = el("yalniz").checked ? 0 : 10;
+    const phase = angle === 0 ? "Yeniay" : angle === 90 ? "İlk dördün" : angle === 180 ? "Dolunay" : angle + "°";
+    const amplitude = Math.hypot(30 + solar * Math.cos(angle * Math.PI / 90), solar * Math.sin(angle * Math.PI / 90));
+    el("evre").textContent = phase;
+    el("derece").textContent = angle + "°";
+    position("ay", "rotate(" + -angle + "deg)", "142px 94px");
+    position("ay-isik", "rotate(" + angle + "deg)", "214px 94px");
+    el("gunes").setAttribute("opacity", solar ? 1 : .1);
+    const high = 212 - amplitude, low = 212 + amplitude;
+    position("deniz", "translateY(" + high + "px)");
+    position("ust", "translateY(" + high + "px)");
+    position("alt", "translateY(" + low + "px)");
+    el("olcu").setAttribute("d", "M130 " + high + "V" + low);
+    el("yuksek").textContent = "Yüksek   +" + fmt(amplitude);
+    el("alcak").textContent = "Alçak   −" + fmt(amplitude);
+    el("fark").textContent = "Açıklık   " + fmt(2 * amplitude);
+    const reason = !solar ? "Güneş’in katkısını kaldırdın. Ay’ın genliği 30 cm ve açıklık her açıda aynı."
+      : angle === 90 ? "En dar aralığı buldun. Biri tepedeyken öbürü çukurda. Genlik 30 − 10 = 20 cm."
+      : angle === 0 || angle === 180 ? "Aynı doğru üzerinde iki katkı güçleniyor. Genlik 30 + 10 = 40 cm."
+      : "İki salınımın tepeleri çakışmıyor. Ay ile Güneş arasındaki açıyı 90°’ye yaklaştırıp izleri karşılaştır.";
+    el("sonuc").textContent = angle + "° için yüksek ve alçak su arasında " + fmt(2 * amplitude) + " var. " + reason;
+  }
+  el("aci").addEventListener("input", draw);
+  el("yalniz").addEventListener("change", draw);
+  draw();
 })();
 </script>
 </body>

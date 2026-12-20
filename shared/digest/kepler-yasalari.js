@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kepler-yasalari"] = {
-  "predict": "İki kayıt da turun sekizde biri kadar sürecek. Yayların uzunluklarını ve dilimlerin alanlarını ayrı ayrı karşılaştırırsan ne beklersin?",
+  "predict": "Aynı sürede Güneş’e yakın iz ne kadar uzayacak? İki yayın arasındaki fark alan şeritlerine de yansıyacak mı?",
   "transfer": {
-    "prompt": "Aynı yıldızın çevresinde dolanan iki küçük gezegenin yörüngelerinin büyük eksenleri eşit. Biri yıldıza çok daha fazla yaklaşıyor. Hangisi turunu daha erken tamamlar?",
-    "answer": "İkisi de bir turu aynı sürede tamamlar. Kepler’in üçüncü yasasında dönemi belirleyen yarı büyük eksen ikisinde de aynıdır. Daha basık yörüngedeki gezegen, yıldızın yakınında hızlanır ve uzakta yavaşlar."
+    "prompt": "Bir arkadaşın yazılımını çember yörüngede sınadı. İpin ucunu yörüngenin merkezine sabitliyor ve eşit sürelerde aynı alanları ölçüyor. Bu sınama seni ikna eder mi? Hangi ikinci kaydı ister, hangi noktaları belirlerdin?",
+    "answer": "Çemberde merkez ve odak aynı noktadır. Belirgin bir elipste günberi ve günöteden başlayan eşit süreli iki kayıt isterim. Alanları önce odaktan, sonra merkezden ölçerim. Merkezden ölçümde yakın taraftaki alan daha büyük çıkar. Odaktan ölçümde ikisi eşit olmalı."
   },
   "slug": "kepler-yasalari",
   "title": "Kepler Yasaları: Sekiz Yay Dakikalık İnat",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir gezegenin iki kaydını aynı anda başlat. Güneş’e yakın geçerken uzayan yolun, uzakta taranan alanla nasıl bağdaştığını ölç.",
-  "hook": "Aynı gezegenin iki kısa filmi var. Biri Güneş’e en yakın olduğu anda, öteki en uzak olduğu anda başlıyor. Pozlama süreleri eşit. Fotoğrafları üst üste koyduğunda ışıklı izlerin biri çok daha uzun. Bu izlerin iki ucunu Güneş’e bağlasan hangi dilim daha çok yer kaplar?",
-  "bigIdea": "Güneş’ten gezegene uzanan çizgi eşit sürelerde eşit alanlar tarar. Güneş’e yakınken çizgi kısalır, gezegen hızlanır. Yay uzunluğu, taranan açı ve taranan alan üç ayrı ölçüdür. Eşit süre koşulunda hangisinin değişmediğini bu ayrım açıklar.",
+  "tagline": "Bir gezegenin uzun ve kısa iki izini incele. Alanı önce Güneş’ten, sonra elipsin merkezinden ölç. Hangi ölçüm geçen zamanı veriyor?",
+  "hook": "İki fotoğrafta izler farklı uzunlukta. Poz süreleri eşit olabilir mi? Bir gezegenin hareketini iki ayrı gecede kaydettin. Güneş’e yakın geçişinde uzun bir yay çizmiş. Uzakta bıraktığı iz çok daha kısa. Fotoğraflardaki tarih ve saatler silinmiş ama Güneş’in yerini biliyorsun. Süreleri karşılaştırmak için ne ölçerdin?",
+  "bigIdea": "Bir ipin ucunu Güneş’e, öbür ucunu gezegene bağladığını hayal et. İp gerilip kısalabiliyor. Gezegen ilerledikçe ip bir alanı süpürüyor. Aynı yörüngede bu alanın büyüme hızını bir saat gibi kullanabilirsin.",
   "story": [
     "Teleskop icat edilmeden önceki son büyük gözlemci, Danimarkalı soylu <strong>Tycho Brahe</strong>'ydi. 1576'dan sonra Ven adasında kurdurduğu Uraniborg gözlemevinde, dev duvar çeyrek daireleri ve sekstantlarla yirmi yılı aşkın süre gezegenlerin konumunu ölçtü. Ölçümleri bir-iki yay dakikası duyarlıktaydı; karşılaştırma için dolunayın gökteki genişliği yaklaşık otuz yay dakikasıdır. 1599'da İmparator II. Rudolf'un sarayına, Prag'a taşındı ve 1600'de yanına genç bir matematikçi aldı: <strong>Johannes Kepler</strong>. Tycho verilerini titizlikle koruyordu; Kepler'e çözmesi için tek bir gezegen verdi: yörüngesi, iyi gözlenebilen gezegenler arasında çemberden en belirgin biçimde sapan Mars. Tycho Ekim 1601'de öldü; Kepler imparatorluk matematikçisi oldu ve kayıtların tamamına ulaştı.",
     "Kepler'in işi sekiz günde bitireceğine dair iddiaya girdiği anlatılır; kendi deyişiyle 'Mars'la savaşı' yıllar sürdü. Önce çemberler ve eşit hız noktası (ekuant) üzerine kurulu, Tycho'nun karşı konum gözlemlerine iki yay dakikası içinde uyan bir model kurdu. Ama başka gözlemlerle arasında <strong>sekiz yay dakikalık</strong>, yani dolunayın dörtte biri kadar bir fark kaldı. Tycho'dan önceki gözlemlerle böyle bir fark ölçüm hatasının içinde kaybolurdu. Kepler farkı görmezden gelmeyi reddetti ve 1609'da yayımlanan <em>Astronomia Nova</em>'da (Yeni Astronomi), yalnızca bu sekiz dakikanın bütün astronominin yenilenmesine yol açtığını yazdı. Sonuç iki yasaydı ve tuhaf bir sırayla bulunmuştu: Kepler önce eşit alanlar kuralına, ancak daha sonra yörüngenin elips olduğuna ulaştı.",
@@ -21,66 +21,103 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
   ],
   "core": [
     {
-      "heading": "Birinci yasa: Güneş ortada değil, odakta",
-      "body": "Bir ipin iki ucunu iki raptiyeye bağla, ipi kalemle gergin tutup dolaş: çizdiğin eğri bir elipstir. Raptiyeler elipsin <strong>odaklarıdır</strong>; eğrinin her noktasından iki odağa uzaklıkların toplamı ipin boyuna, 2a'ya eşittir. Güneş bir odakta durur, öteki odak boştur. Basıklığı <strong>dışmerkezlik</strong> (eksantriklik, e) ölçer: e = 0 çemberdir, e 1'e yaklaştıkça elips incelir. Sayfanın ilk sekmesinde elips çizilmez; gezegen fırlatılır ve yol integre edilir. Sonra yolun en küçük ve en büyük uzaklığı ölçülür, a ile e bunlardan hesaplanır. Varsayılan <em>Elips</em> fırlatmasında r<sub>min</sub> = 1,0000 AU, r<sub>max</sub> = 2,5714 AU çıkar; Güneş elipsin merkezinden a·e = 0,7857 AU uzakta durur, boş odak ise tuvalde küçük bir halkadır.",
+      "heading": "İpin sabit ucunu nereye koyarsın?",
+      "body": "İki raptiyenin arasına gevşek bir ip bağla. Kalemle ipi gerip dolaştırdığında bir <strong>elips</strong> çizersin. Raptiyeler onun odaklarıdır. Güneş’i raptiyelerden birine yerleştir. Gezegen Güneş’e en çok günberide yaklaşır, günötede en uzağa gider. Bu iki uzaklığın ortalaması elipsin <strong>yarı büyük ekseni</strong>dir.",
       "formula": "a = (r<sub>min</sub> + r<sub>max</sub>)/2 · e = (r<sub>max</sub> − r<sub>min</sub>)/(r<sub>max</sub> + r<sub>min</sub>) · b = a√(1 − e²)",
-      "formulaNote": "Sayfanın ölçtüğü tam olarak budur: (1 + 2,5714)/2 = 1,7857 AU ve 1,5714/3,5714 = 0,4400."
+      "formulaNote": "Sayfanın ölçtüğü tam olarak budur: (1 + 2,5714)/2 = 1,7857 AU ve 1,5714/3,5714 = 0,4400.",
+      "more": "Elipsin dışmerkezliğini ölç",
+      "further": [
+        "Bir ipin iki ucunu iki raptiyeye bağla, ipi kalemle gergin tutup dolaş: çizdiğin eğri bir elipstir. Raptiyeler elipsin <strong>odaklarıdır</strong>; eğrinin her noktasından iki odağa uzaklıkların toplamı ipin boyuna, 2a'ya eşittir. Güneş bir odakta durur, öteki odak boştur. Basıklığı <strong>dışmerkezlik</strong> (eksantriklik, e) ölçer: e = 0 çemberdir, e 1'e yaklaştıkça elips incelir. Sayfanın ilk sekmesinde elips çizilmez; gezegen fırlatılır ve yol integre edilir. Sonra yolun en küçük ve en büyük uzaklığı ölçülür, a ile e bunlardan hesaplanır. Varsayılan <em>Elips</em> fırlatmasında r<sub>min</sub> = 1,0000 AU, r<sub>max</sub> = 2,5714 AU çıkar; Güneş elipsin merkezinden a·e = 0,7857 AU uzakta durur, boş odak ise tuvalde küçük bir halkadır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Enerji boyu, açısal momentum biçimi seçer",
-      "body": "Güneş'e r uzaklıkta v hızıyla fırlatılan bir cismin kütle başına enerjisi <strong>ε = v²/2 − GM/r</strong>, kütle başına açısal momentumu <strong>h = r·v·sin α</strong>'dır (α, hızın Güneş–gezegen doğrultusuyla açısı). İkisi de yol boyunca korunur ve yörüngeyi tümüyle belirler. ε < 0 ise cisim bağlıdır ve a = −GM/(2ε) olur; ε = 0 parabol, ε > 0 hiperboldür. Çember hızı v<sub>ç</sub> = √(GM/r) iken ε = 0 koşulu v = √2·v<sub>ç</sub> verir: <strong>kaçış hızı</strong>. Sayfa hızı bu yüzden (v₀/v<sub>ç</sub>)² olarak seçtirir: 2'nin altı elips, tam 2 parabol, üstü hiperbol. Enerjiyi a cinsinden yazınca <strong>vis-viva</strong> denklemi çıkar: v² = GM(2/r − 1/a). Biçimi ise ters kare kuvvete özgü bir korunan vektör verir: günberiyi gösteren, boyu e olan dışmerkezlik vektörü (Laplace–Runge–Lenz vektörüyle orantılıdır). Sayfanın 'Kuram' sütunu e'yi tam bu vektörden hesaplar.",
-      "formula": "a = −GM/(2ε) · e = √(1 + 2εh²/(GM)²) · <span class=vec>e</span> = [(v² − GM/r)<span class=vec>r</span> − (<span class=vec>r</span>·<span class=vec>v</span>)<span class=vec>v</span>]/GM",
-      "formulaNote": "Birimler AU, yıl ve Güneş kütlesi; GM = 4π² ≈ 39,478 AU³/yıl². Varsayılan elipste ε = −11,054 AU²/yıl², buradan a = 39,478/22,108 = 1,7857 AU."
-    },
-    {
-      "heading": "Yaya mı, alanına mı bakıyorsun?",
-      "body": "Gezegenin çok kısa bir sürede aldığı yolu, Güneş doğrultusundaki ve ona dik iki bileşene ayır. Güneş’e doğru hareket tek başına alan taramaz. Üçgenin tabanı uzaklık r, yüksekliği ise dik hızın bu sürede katettiği yoldur. Alanı süreye böldüğünde r·v⊥/2 çıkar. Çekim hep Güneş’e yöneldiğinden Güneş’e göre tork sıfırdır. Böylece birim kütle başına açısal momentum h = r·v⊥ sabit kalır. Animasyonda iki alan şeridinin baş başa ilerlemesinin nedeni bu.",
+      "heading": "Bir dilimin içini boya",
+      "body": "Aynı yörüngede eşit zaman aralıklarında Güneş’e bağlı ip eşit alanlar tarar. Bu Kepler’in <strong>ikinci yasası</strong>. Çok kısa bir aralıkta dilimi üçgen gibi düşün. Tabanı ipin uzunluğu, yüksekliği gezegenin ipe dik yönde aldığı yoldur. Taban yarıya düştüğünde aynı alan için yükseklik iki katına çıkmalı.",
       "formula": "dA/dt = h/2 = sabit ⇒ r<sub>p</sub>·v<sub>p</sub> = r<sub>a</sub>·v<sub>a</sub> ⇒ v<sub>p</sub>/v<sub>a</sub> = (1 + e)/(1 − e)",
-      "formulaNote": "En yakın ve en uzak noktada hızın tamamı yarıçapa diktir. Dışmerkezlik 0,5 iken bu iki andaki hızların oranı 3’tür. Sonlu bir süre boyunca alınan yolların oranı zamanla değişir."
+      "formulaNote": "En yakın ve en uzak noktada hızın tamamı yarıçapa diktir. Dışmerkezlik 0,5 iken bu iki andaki hızların oranı 3’tür. Sonlu bir süre boyunca alınan yolların oranı zamanla değişir.",
+      "more": "İpe dik hız neden önemli?",
+      "further": [
+        "Gezegenin çok kısa bir sürede aldığı yolu, Güneş doğrultusundaki ve ona dik iki bileşene ayır. Güneş’e doğru hareket tek başına alan taramaz. Üçgenin tabanı uzaklık r, yüksekliği ise dik hızın bu sürede katettiği yoldur. Alanı süreye böldüğünde r·v⊥/2 çıkar. Çekim hep Güneş’e yöneldiğinden Güneş’e göre tork sıfırdır. Böylece birim kütle başına açısal momentum h = r·v⊥ sabit kalır. Animasyonda iki alan şeridinin baş başa ilerlemesinin nedeni bu."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Üçüncü yasa: süreyi boyut ve merkez kütlesi belirler",
-      "body": "Çember yörüngede çekim merkezcil kuvveti sağlar: GM/a² = v²/a ve v = 2πa/T. Buradan T² = 4π²a³/(GM) çıkar; elipste de aynı bağıntı a ile geçerlidir. Formülde e yoktur: aynı a'lı bir çember ile basık bir elips aynı sürede dolanılır. Sayfanın birim seçimi G = 4π² AU³/(M☉·yıl²) olduğundan T²/a³ = 1/M olur (yıl²/AU³, M güneş kütlesi cinsinden). İki yanın logaritmasını alınca log T = (3/2)·log a + sabit: log–log grafikte <strong>eğimi 3/2 olan bir doğru</strong>. Merkez kütlesi doğruyu yukarı ya da aşağı kaydırır, eğimi değiştirmez. Newton'un kesin biçiminde M yerine M + m gelir; bu yüzden bir uydunun ya da çift yıldızın periyodu ile yörünge boyutu, kütleyi tartmanın yoludur.",
+      "heading": "Bir turu başka bir turla karşılaştır",
+      "body": "Gezegenin bir turuna <strong>dönem</strong> diyoruz. Aynı yıldızın çevresinde, kütleleri yıldızın yanında çok küçük iki gezegeni düşün. Yarı büyük eksenler eşitse dönemler de eşittir. Ekseni dört katına çıkarırsan dönemin karesi 4 × 4 × 4 = 64 katına çıkar. Dönem sekiz katına ulaşır. Bu üçüncü yasadır.",
       "formula": "T² = 4π²a³ / (G(M + m)) · log T = (3/2)·log a − ½·log(G(M + m)/4π²)",
-      "formulaNote": "m ≪ M ise M + m ≈ M ve Kepler'in 'her gezegende aynı oran' kuralı çıkar. Jüpiter'in kütlesi Güneş'inkinin yaklaşık binde biri olduğundan periyottaki düzeltme on binde beş civarındadır."
+      "formulaNote": "m ≪ M ise M + m ≈ M ve Kepler'in 'her gezegende aynı oran' kuralı çıkar. Jüpiter'in kütlesi Güneş'inkinin yaklaşık binde biri olduğundan periyottaki düzeltme on binde beş civarındadır.",
+      "more": "Yıldızın kütlesi değişirse dönem ne olur?",
+      "further": [
+        "Çember yörüngede çekim merkezcil kuvveti sağlar: GM/a² = v²/a ve v = 2πa/T. Buradan T² = 4π²a³/(GM) çıkar; elipste de aynı bağıntı a ile geçerlidir. Formülde e yoktur: aynı a'lı bir çember ile basık bir elips aynı sürede dolanılır. Sayfanın birim seçimi G = 4π² AU³/(M☉·yıl²) olduğundan T²/a³ = 1/M olur (yıl²/AU³, M güneş kütlesi cinsinden). İki yanın logaritmasını alınca log T = (3/2)·log a + sabit: log–log grafikte <strong>eğimi 3/2 olan bir doğru</strong>. Merkez kütlesi doğruyu yukarı ya da aşağı kaydırır, eğimi değiştirmez. Newton'un kesin biçiminde M yerine M + m gelir; bu yüzden bir uydunun ya da çift yıldızın periyodu ile yörünge boyutu, kütleyi tartmanın yoludur."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Yasaları ölçmek: sayısal integrasyon",
-      "body": "Sayfa hiçbir yasayı formül olarak kullanmaz; yalnız <span class=vec>a</span> = −GM<span class=vec>r</span>/r³ diferansiyel denklemini <strong>RK4</strong> (dördüncü mertebe Runge–Kutta) ile adım adım çözer. Adım her an η·r/√(v² + GM/r) seçilir: Güneş'e yaklaşınca küçülür, çünkü hareket orada hızlanır. Bir tur, gezegenin açısı 2π artınca biter; bitiş anı ve dönüm noktaları (radyal hızın sıfır olduğu anlar) adımın içinde bir kök bulma yöntemiyle yakalanır. Her ölçümün yanında ε ve h'den gelen kuram değeri ve farkı yazar. Fark, fiziğin değil integrasyonun kalitesini ölçer: ince adımda (η = 0,01) varsayılan elips 933 adımda kapanır, enerji sapması 1,1·10⁻¹⁰'dur; kaba adımda (η = 0,2) 46 adım yeter ama periyot farkı −3,8·10⁻⁵'e çıkar. RK4'ün hatası kabaca adımın dördüncü kuvvetiyle büyür.",
+      "heading": "Önce hızını, sonra yönünü değiştir",
+      "body": "Aynı yerden aynı süratle iki farklı yöne fırlatılan cisimler, yıldızın çevresinde kalırlarsa aynı sürede bir tur atabilir. Başlangıç enerjileri aynıdır. Ama yandan geçenle yıldıza doğru eğik gidenin en yakın geçiş uzaklıkları farklı olur. Sürati yeterince artırırsan artık ikinci bir tur bile gelmez.",
+      "formula": "a = −GM/(2ε) · e = √(1 + 2εh²/(GM)²) · <span class=vec>e</span> = [(v² − GM/r)<span class=vec>r</span> − (<span class=vec>r</span>·<span class=vec>v</span>)<span class=vec>v</span>]/GM",
+      "formulaNote": "Birimler AU, yıl ve Güneş kütlesi; GM = 4π² ≈ 39,478 AU³/yıl². Varsayılan elipste ε = −11,054 AU²/yıl², buradan a = 39,478/22,108 = 1,7857 AU.",
+      "more": "Eğik fırlatmanın yörüngesini hesapla",
+      "further": [
+        "Güneş'e r uzaklıkta v hızıyla fırlatılan bir cismin kütle başına enerjisi <strong>ε = v²/2 − GM/r</strong>, kütle başına açısal momentumu <strong>h = r·v·sin α</strong>'dır (α, hızın Güneş–gezegen doğrultusuyla açısı). İkisi de yol boyunca korunur ve yörüngenin boyutuyla biçimini belirler. ε < 0 ise cisim bağlıdır ve a = −GM/(2ε) olur; ε = 0 parabol, ε > 0 hiperboldür. Çember hızı v<sub>ç</sub> = √(GM/r) iken ε = 0 koşulu v = √2·v<sub>ç</sub> verir: <strong>kaçış hızı</strong>. Sayfa hızı bu yüzden (v₀/v<sub>ç</sub>)² olarak seçtirir: 2'nin altı elips, tam 2 parabol, üstü hiperbol. Enerjiyi a cinsinden yazınca <strong>vis-viva</strong> denklemi çıkar: v² = GM(2/r − 1/a). Biçimi ise ters kare kuvvete özgü bir korunan vektör verir: günberiyi gösteren, boyu e olan dışmerkezlik vektörü (Laplace–Runge–Lenz vektörüyle orantılıdır). Sayfanın 'Kuram' sütunu e'yi tam bu vektörden hesaplar.",
+        "<strong>Eğik fırlatmanın yörüngesi</strong>",
+        "Güneş kütleli bir yıldızdan 1 AU uzakta bir gezegen gözledin. Hızının karesi 1,2 GM/r₀, hız vektörüyle dışa doğru yarıçap arasındaki açı 60°. GM = 4π² AU³/yıl² ve 1 AU/yıl = 4,74047 km/s al. Yörüngenin yarı büyük eksenini, dönemini, dışmerkezliğini ve uçlardaki hareketini bul. Uzaklıklardan hangi sonucu denetleyebilirsin?",
+        "Enerji: ε = v₀²/2 − GM/r₀ = (0,6 − 1)·GM/r₀ = −0,4 × 39,478 = −15,791 AU²/yıl². ε < 0, yörünge bağlı bir elips. Yarı büyük eksen a = −GM/(2ε) = 1/(2 × 0,4) = 1,2500 AU; periyot T = a<sup>3/2</sup> = 1,25<sup>1,5</sup> = 1,3975 yıl. Bu iki sonuçta açı hiç geçmedi.",
+        "Açısal momentum: v₀ = √1,2 × 2π = 6,883 AU/yıl, h = r₀·v₀·sin 60° = 6,883 × 0,8660 = 5,961 AU²/yıl. Yarı-latus rectum p = h²/GM = 1,2 × sin²60° = 1,2 × 0,75 = 0,9000 AU.",
+        "Dışmerkezlik: p = a(1 − e²) olduğundan e = √(1 − p/a) = √(1 − 0,72) = √0,28 = 0,5292. (Aynı sonuç e = √(1 + 2εh²/(GM)²) = √(1 − 2 × 0,4 × 0,9) bağıntısından da çıkar.)",
+        "Uç noktalar: r<sub>p</sub> = a(1 − e) = 1,25 × 0,4708 = 0,5886 AU; r<sub>a</sub> = a(1 + e) = 1,25 × 1,5292 = 1,9114 AU. Günberi hızı h/r<sub>p</sub> = 5,961/0,5886 = 10,127 AU/yıl ≈ 48,01 km/s; fırlatma hızı ise 6,883 × 4,74047 ≈ 32,63 km/s.",
+        "Sayfada dene: ilk sekmede <strong>Eğik fırlatma</strong> düğmesine bas. Tablo günberiyi 0,5886, günöteyi 1,9114, a'yı 1,2500, e'yi 0,5292, periyodu 1,3975 yıl ve günberi hızını 48,01 km/s olarak verir. Sonra yalnız <strong>Fırlatma açısı</strong>nı 90°'ye çek: a ve T değişmez, e 0,2000'e iner, yol 1,0000 ile 1,5000 AU arasında gidip gelir.",
+        "Güneş’e en yakın uzaklık 0,5886 AU, en uzak uzaklık 1,9114 AU’dur. Ortalamaları 1,2500 AU eder ve elipsin büyük yarı eksenini bağımsız olarak verir. Buradan dönem 1,3975 yıldır. Aynı noktadan aynı süratle farklı yöne başlayan iki bağlı yörünge bu dönemi paylaşabilir, oysa en yakın geçiş uzaklıkları değişebilir."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Bir ölçüm hatasını ortaya çıkar",
+      "body": "İzin başını ve sonunu düz bir çizgiyle birleştir. Eğriyle bu çizgi arasında kalan alanı kaybettin. Aynı izi kısa parçalara bölüp her parça için yeni bir üçgen kurarsan eksik alan küçülür. <strong>Ölçümün çözünürlüğünü</strong> artırmak, görünen bir farkın nereden geldiğini anlamana yardım eder.",
       "formula": "d<span class=vec>r</span>/dt = <span class=vec>v</span> · d<span class=vec>v</span>/dt = −GM<span class=vec>r</span>/r³ · Δt = η·r/√(v² + GM/r)",
-      "formulaNote": "Model iki nokta kütleden ibarettir: gezegenlerin birbirini çekmesi, Güneş'in basıklığı ve genel görelilik yoktur."
+      "formulaNote": "Model iki nokta kütleden ibarettir: gezegenlerin birbirini çekmesi, Güneş'in basıklığı ve genel görelilik yoktur.",
+      "more": "Bilgisayar yörüngeyi hangi adımlarla kuruyor?",
+      "further": [
+        "Dört sayısal deneyde yörüngeyi hazır bir elips olarak çizmiyoruz. Bilgisayar <span class=vec>a</span> = −GM<span class=vec>r</span>/r³ diferansiyel denklemini <strong>RK4</strong> (dördüncü mertebe Runge–Kutta) ile adım adım çözer. Adım her an η·r/√(v² + GM/r) seçilir: Güneş'e yaklaşınca küçülür, çünkü hareket orada hızlanır. Bir tur, gezegenin açısı 2π artınca biter; bitiş anı ve dönüm noktaları (radyal hızın sıfır olduğu anlar) adımın içinde bir kök bulma yöntemiyle yakalanır. Her ölçümün yanında ε ve h'den gelen kuram değeri ve farkı yazar. Fark, fiziğin değil integrasyonun kalitesini ölçer: ince adımda (η = 0,01) varsayılan elips 933 adımda kapanır, enerji sapması 1,1·10⁻¹⁰'dur; kaba adımda (η = 0,2) 46 adım yeter ama periyot farkı −3,8·10⁻⁵'e çıkar. RK4'ün hatası kabaca adımın dördüncü kuvvetiyle büyür."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "<strong>İkinci yasa</strong> bölümünde önce <strong>Elips · 8 dilim</strong>, ardından <strong>Çember · 8 dilim</strong> seç. İki durumda da her dilim toplam alanın sekizde biri. Ancak yörüngenin çevrelediği toplam alan değişiyor. Dilim alanını AU² cinsinden karşılaştır. Bir astronomik birim (AU) Dünya ile Güneş arasındaki ortalama uzaklığa yakındır.",
+    "intro": "Önce elipsin kapanıp kapanmadığını kontrol et. Ardından aynı yolun alanını iki farklı duyarlıkla ölç. Son iki deneyde yıldızın ve eşlikçisinin kütlelerini ayrı ayrı değiştir. Tablolarda AU, Dünya ile Güneş arasındaki ortalama uzaklığa yakın olan astronomik birimi gösterir.",
     "experiments": [
       {
-        "title": "Kaçış hızının sınırında",
-        "predict": "Gezegeni 1 AU'dan teğet fırlatıyorsun. Hızın karesini çember hızının karesinin 1,44 katından 2 katına çıkarırsan yörünge ne olur: daha büyük bir elips mi, yoksa bambaşka bir eğri mi? 2,56 katında?",
+        "title": "Sonraki tur ne zaman gelmez?",
+        "predict": "Hızın karesini çember hızının karesinin iki katına çıkar. Gezegen daha uzun bir tur mu atar, yoksa yörünge artık kapanmaz mı?",
         "do": "<strong>1 · Birinci yasa: elips</strong> sekmesinde sırayla <strong>Elips</strong>, <strong>Parabol (v_k)</strong> ve <strong>Hiperbol</strong> düğmelerine bas. Her seferinde tablodaki dışmerkezlik ve periyot satırlarını, <strong>Özgül enerji</strong> kartını ve tablonun üstündeki durum satırını oku.",
-        "observe": "Elipste e = 0,4400, T = 2,3863 yıl, ε = −11,054 AU²/yıl². Parabolde v₀ = 42,12 km/s, e = 1,0000, ε = 0,000 ve periyot 'yok (kapanmaz)'; integrasyon r = 30,04 AU'da durur. Hiperbolde e = 1,5600, ε = +11,054 ve durum satırı çok uzaktaki hızı 22,29 km/s olarak verir.",
-        "explain": "Yörüngenin türünü ε'nin işareti belirler. (v₀/v<sub>ç</sub>)² = 2 iken v₀²/2 tam GM/r₀'a eşittir, ε = 0 olur: 42,12 = √2 × 29,79. Hiperbolde ε pozitiftir; sonsuzda potansiyel enerji sıfıra iner ve hız √(2ε)'a yaklaşır: √(2 × 11,054) = 4,702 AU/yıl, yani 22,29 km/s. Elips ve hiperbolde ε'nin büyüklüğünün aynı çıkması tesadüf değil: q = 1,44 ve q = 2,56, 2'den eşit uzaklıktadır."
+        "observe": "Elipste dönem 2,3863 yıl. Parabol ayarında sürat yaklaşık 42,12 km/s, dışmerkezlik 1 ve enerji sıfır. Hiperbol ayarında enerji pozitif, çok uzaktaki sürat yaklaşık 22,29 km/s.",
+        "explain": "Kaçış sınırında hızın karesi, çember hızının karesinin iki katıdır. Kütle başına toplam enerji sıfıra ulaşır. Tam sınırda parabol, üstünde hiperbol elde edilir. Bu iki durumda dönem tanımlanmaz.",
+        "id": "deney-kacis-hizinin-sinirinda"
       },
       {
-        "title": "Eşit alanlar ve ölçme hatası",
-        "predict": "e = 0,6'lık bir yörüngeyi eşit süreli 12 dilime böldün. Dilim alanlarını tek bir üçgenle ölçersen dilimler hâlâ eşit görünür mü? Görünmezse, hangi dilim en çok alan kaybeder?",
+        "title": "Bir üçgen hangi alanı kaçırır?",
+        "predict": "Her dilimin yayını tek kirişle değiştir. Günberiye yakın dilim mi, günöteye yakın dilim mi daha çok alan kaybeder?",
         "do": "İkinci yasa bölümünde <strong>Sıfırla</strong> ile e = 0,6 ve N = 12 ayarlarına dön. Ortalama alanı ve dilimler arası yayılımı yaz. <strong>Kaba üçgenler k = 1</strong> seç. İlk üçgenin düz kenarıyla yörüngedeki eğri arasındaki boşluğu bul. Sonra k değerini artırarak yayılımın nasıl değiştiğine bak.",
-        "observe": "Varsayılanda (dilim başına 1000 üçgen) dilim alanı 0,20944 / 0,20944 AU², yayılım 3,8·10⁻⁷. Günberide 0,4000 AU · 59,57 km/s, günötede 1,6000 AU · 14,89 km/s; oranlar 4,0000 / 4,0000. k = 1'de yayılım 0,358'e çıkar: en büyük dilim 6. (0,20707 AU²), en küçük 1. (0,13811 AU²). Durum satırı ikiz ölçümü (dilim başına 2 üçgen) 9,4·10⁻² olarak verir, oran 3,81; açısal momentumun yol boyunca sapması ise 1,8·10⁻¹².",
-        "explain": "Fizik değişmedi; h hâlâ 10⁻¹²'den iyi sabittir. Değişen ölçme yöntemidir: tek üçgen, yayın yerine kirişi kullanır ve eğrinin en çok büküldüğü günberi dilimi (1. dilim) en çok alanı kaybeder. Üçgen sayısını ikiye katlayınca hatanın yaklaşık dörtte birine inmesi (3,81 ≈ 4), hatanın k⁻² ile azalan kiriş hatası olduğunu gösterir."
+        "observe": "Dilim başına 1.000 üçgenle alan yaklaşık 0,20944 AU². Tek üçgenle birinci dilim 0,13811 AU², altıncı dilim 0,20707 AU² görünüyor.",
+        "explain": "İlk dilim günberide başlar. Hızlı geçişin uzun yayıyla uçları birleştiren doğru arasında daha büyük bir alan kalır. Daha çok üçgen kullanınca fark kapanır. Bu kez ölçme yöntemini değiştirdin, yörünge aynı kaldı.",
+        "id": "deney-esit-alanlar-ve-olcme-hatasi"
       },
       {
-        "title": "Kütle doğruyu kaydırır, eğimi değil",
-        "predict": "Merkezdeki yıldızın kütlesini 4 katına çıkarırsan a = 0,5 AU'daki gezegenin turu ne olur? log T – log a doğrusunun eğimi değişir mi?",
+        "title": "Aynı yörüngeyi daha ağır bir yıldızla dene",
+        "predict": "Merkezdeki yıldızın kütlesini dörde katla. 0,5 AU’luk yörüngenin dönemi ve grafikteki doğrunun eğimi nasıl değişir?",
         "do": "<strong>3 · Üçüncü yasa: T² ∝ a³</strong> sekmesinde varsayılanı oku: <strong>Uydurulan eğim</strong>, <strong>T²/a³ ortalaması</strong> ve beş yörüngenin tablosu. Sonra <strong>M = 4 M☉</strong>, ardından <strong>e = 0,6</strong> düğmesine bas. NASA kartlarına ve gezegen tablosuna da bak.",
-        "observe": "Varsayılanda eğim 1,500000, T²/a³ = 1,000000 yıl²/AU³; T'ler 0,35355; 0,71554; 1,48223; 2,82843 ve 5,72433 yıl. M = 4 M☉'de T²/a³ = 0,250000, ilk T 0,17678 yıl, eğim yine 1,500000. e = 0,6'da T'ler e = 0 ile aynıdır. NASA'nın sekiz gezegeni için eğim 1,4990 (R² = 0,999999); T²/a³ 0,9878 ile 1,0027 arasında. Merkür'den Mars'a dört gezegen 1,0000 ile 0,9998 arasında, Jüpiter 0,9985.",
-        "explain": "T²/a³ = 1/M olduğundan kütle dört katına çıkınca bütün periyotlar yarıya iner (√4 = 2); doğru aşağı kayar ama eğimi 3/2 kalır. Dışmerkezlik yasada yoktur. Gerçek gezegende M yerine M☉ + m gelir: Jüpiter'in kendi kütlesi beklenen değeri 0,9991'e indirir. Tablo yıldızlara göre (yıldızıl) dönemi kullanır; ilkbahar noktasına göre (tropik) dönem Neptün'ü % 1,3 daha aşağı çekerdi. Satürn, Uranüs ve Neptün'de kalan yüzde birlik fark bilgi sayfasının yarı büyük ekseninden gelir: JPL'nin 1800–2050 ortalama a değerleriyle hepsi 1/(1 + m/M☉) değerine binde 1,2 içinde oturur."
+        "observe": "İlk gezegenin dönemi 0,35355 yıldan 0,17678 yıla düşüyor. Tüm noktalar daha kısa dönemlere kayıyor. Logaritmik grafikte doğrunun eğimi yine 1,5.",
+        "explain": "Yarı büyük eksen aynı kaldığında dönemin karesi merkez kütlesiyle ters orantılıdır. Kütle dört katına çıktığında dönem yarıya iner. Her noktanın süresi aynı oranda değiştiği için logaritmik grafiğin eğimi korunur.",
+        "id": "deney-kutle-dogruyu-kaydirir-egimi-degil"
       },
       {
-        "title": "İkiz yıldızlar daha hızlı döner",
-        "predict": "1 M☉'lik bir yıldızın yanına 1 AU'luk yörüngede ikinci bir cisim koy. İkinci cismin kütlesi büyüdükçe periyot uzar mı, kısalır mı? Eşit kütlelerde ne olur?",
+        "title": "Eşlikçi yıldız kadar ağırlaşırsa",
+        "predict": "İki cismin kütlesi eşitlenince kütle merkezi nerede olur? Aralarındaki bağıl yörünge aynı boyda kalırsa dönem ne olur?",
         "do": "<strong>4 · İki cisim ve kütle merkezi</strong> sekmesinde varsayılanla (m = 0,3 M☉) başla. Tablodaki periyot ve yarı büyük eksen satırlarını, <strong>Yalnız M ile hesaplanan T</strong> ve <strong>a_M/a_m</strong> kartlarını oku. Sonra <strong>İkiz yıldız m = 1</strong> ve <strong>Küçük kütle m = 0,01</strong> düğmelerine bas.",
-        "observe": "m = 0,3'te ölçülen T = 0,87706 yıl; Kepler'in yalnız M ile verdiği değer 1,00000 yıl (fark +0,140). a_M = 0,23077 AU, a_m = 0,76923 AU, oranları 0,30000. m = 1'de T = 0,70711 yıl ve a_M = a_m = 0,50000 AU. m = 0,01'de T = 0,99504 yıl, a_M = 0,00990 AU.",
-        "explain": "Bağıl vektör tek cisim denklemine uyar, yalnız GM yerine G(M + m) gelir: T = 1/√1,3 = 0,87706 ve 1/√2 = 0,70711. Kütle merkezi durgun kalır ve her cisim ona, ötekinin kütlesiyle orantılı uzaklıkta döner: a_M/a_m = m/M. Küçük kütlede M neredeyse kıpırdamaz; Kepler'in sabit Güneş varsayımı tam bu sınırdır."
+        "observe": "İki cisim de birer Güneş kütlesindeyken kendi yörüngelerinin yarı büyük eksenleri 0,5 AU. Ortak dönem 0,70711 yıl.",
+        "explain": "Kütle merkezi iki eşit kütlenin tam ortasındadır. Üçüncü yasada iki kütlenin toplamı yer alır. İkinci cismi yok sayan bir yıllık tahmini √2’ye böldüğünde bu döneme ulaşırsın.",
+        "id": "deney-ikiz-yildizlar-daha-hizli-doner"
       }
     ]
   },
@@ -99,16 +136,14 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
     }
   ],
   "worked": {
-    "title": "Eğik fırlatmanın yörüngesi",
-    "prompt": "Güneş kütleli bir yıldızdan 1 AU uzakta bir gezegen gözledin. Hızının karesi 1,2 GM/r₀, hız vektörüyle dışa doğru yarıçap arasındaki açı 60°. GM = 4π² AU³/yıl² ve 1 AU/yıl = 4,74047 km/s al. Yörüngenin yarı büyük eksenini, dönemini, dışmerkezliğini ve uçlardaki hareketini bul. Uzaklıklardan hangi sonucu denetleyebilirsin?",
+    "title": "İki izden poz süresine",
+    "prompt": "Bir tur 80 gün sürüyor. Yörüngenin çevrelediği alan 40 birimkare. Uzun ve kısa izleri Güneş’e bağlayınca iki dilim de 4 birimkare çıkıyor. Kayıtlar kaç gün sürmüş?",
     "steps": [
-      "Enerji: ε = v₀²/2 − GM/r₀ = (0,6 − 1)·GM/r₀ = −0,4 × 39,478 = −15,791 AU²/yıl². ε < 0, yörünge bağlı bir elips. Yarı büyük eksen a = −GM/(2ε) = 1/(2 × 0,4) = 1,2500 AU; periyot T = a<sup>3/2</sup> = 1,25<sup>1,5</sup> = 1,3975 yıl. Bu iki sonuçta açı hiç geçmedi.",
-      "Açısal momentum: v₀ = √1,2 × 2π = 6,883 AU/yıl, h = r₀·v₀·sin 60° = 6,883 × 0,8660 = 5,961 AU²/yıl. Yarı-latus rectum p = h²/GM = 1,2 × sin²60° = 1,2 × 0,75 = 0,9000 AU.",
-      "Dışmerkezlik: p = a(1 − e²) olduğundan e = √(1 − p/a) = √(1 − 0,72) = √0,28 = 0,5292. (Aynı sonuç e = √(1 + 2εh²/(GM)²) = √(1 − 2 × 0,4 × 0,9) bağıntısından da çıkar.)",
-      "Uç noktalar: r<sub>p</sub> = a(1 − e) = 1,25 × 0,4708 = 0,5886 AU; r<sub>a</sub> = a(1 + e) = 1,25 × 1,5292 = 1,9114 AU. Günberi hızı h/r<sub>p</sub> = 5,961/0,5886 = 10,127 AU/yıl ≈ 48,01 km/s; fırlatma hızı ise 6,883 × 4,74047 ≈ 32,63 km/s.",
-      "Sayfada dene: ilk sekmede <strong>Eğik fırlatma</strong> düğmesine bas. Tablo günberiyi 0,5886, günöteyi 1,9114, a'yı 1,2500, e'yi 0,5292, periyodu 1,3975 yıl ve günberi hızını 48,01 km/s olarak verir. Sonra yalnız <strong>Fırlatma açısı</strong>nı 90°'ye çek: a ve T değişmez, e 0,2000'e iner, yol 1,0000 ile 1,5000 AU arasında gidip gelir."
+      "Önce ölçümleri kontrol et. İki dilimin de sivri ucu Güneş’te. Diğer kenarlar gerçek yörünge boyunca çizilmiş.",
+      "Uzun yayın dilimi tüm alanın 4 ÷ 40 = 1/10’unu kaplıyor. Eşit sürede eşit alan tarandığı için geçen süre de bir turun onda biri.",
+      "Bir turun onda biri 80 ÷ 10 = 8 gün. Kısa yayın alanı da 4 birimkare olduğu için onun süresi de 8 gün."
     ],
-    "result": "Güneş’e en yakın uzaklık 0,5886 AU, en uzak uzaklık 1,9114 AU’dur. Ortalamaları 1,2500 AU eder ve elipsin büyük yarı eksenini bağımsız olarak verir. Buradan dönem 1,3975 yıldır. Aynı noktadan aynı süratle farklı yöne başlayan iki bağlı yörünge bu dönemi paylaşabilir, oysa en yakın geçiş uzaklıkları değişebilir."
+    "result": "İki pozun da süresi 8 gün. Uzun izde gezegen aynı sürede daha çok yol almış. Dolayısıyla o kayıt boyunca ortalama sürati daha büyük."
   },
   "misconceptions": [
     {
@@ -181,15 +216,15 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
   },
   "quiz": [
     {
-      "question": "Üçüncü sekmede M = 1 M☉ iken a = 2 AU'luk yörüngenin periyodu 2,82843 yıldır. M = 4 M☉ yapınca aynı yörüngenin periyodu kaç olur?",
+      "question": "Bir gezegenin iki kaydında Güneş’e göre taranan alanları karşılaştırdın. Biri ötekinin üç katı. Kısa süreli kayıt 4 günse diğeri kaç gün?",
       "options": [
-        "0,70711 yıl",
-        "1,41421 yıl",
-        "2,82843 yıl",
-        "5,65685 yıl"
+        "4 gün",
+        "12 gün",
+        "8 gün",
+        "16 gün"
       ],
       "answer": 1,
-      "explanation": "T² = 4π²a³/(GM) olduğundan T ∝ 1/√M. Kütle 4 katına çıkınca periyot √4 = 2'ye bölünür: 2,82843/2 = 1,41421 yıl. 0,70711, periyodun kütleyle doğrudan (1/M) azaldığını sanmaktan gelir; 5,65685 ise ağır yıldızın gezegeni 'yavaşlattığını' düşünmekten. Log–log grafikte bu, doğrunun eğimi değişmeden aşağı kaymasıdır."
+      "explanation": "Alanla geçen süre aynı oranda artar. Üç kat alan için 3 × 4 = 12 gün gerekir."
     },
     {
       "question": "İlk sekmede r₀ = 1 AU ve (v₀/v_ç)² = 1,2 ile fırlatma açısını 60°'den 90°'ye çeviriyorsun. Hangisi değişmez?",
@@ -203,15 +238,15 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
       "explanation": "Hızın büyüklüğü aynı kaldığı için enerji ε = v₀²/2 − GM/r₀ aynıdır; a = −GM/(2ε) ve T = 2π√(a³/GM) yalnız ε'ye bağlıdır: ikisinde de a = 1,2500 AU, T = 1,3975 yıl. Açı açısal momentumu değiştirir: 60°'de e = 0,5292 ve r<sub>min</sub> = 0,5886 AU, 90°'de e = 0,2000 ve r<sub>min</sub> = 1,0000 AU. Günberi hızı da buna göre değişir."
     },
     {
-      "question": "İkinci sekmede e = 0,6 iken dilim başına 10 üçgenle yayılım 3,8·10⁻³ çıkıyor. Kiriş hatası tek başına belirleyiciyse, dilim başına 100 üçgende yaklaşık ne beklersin?",
+      "question": "Aynı yıldızın çevresinde kütleleri küçük iki gezegen dolanıyor. Dıştakinin yarı büyük ekseni içtekinin dört katı. Dıştaki bir tur attığında içteki kaç tur atmış olur?",
       "options": [
-        "3,8·10⁻⁴",
-        "3,8·10⁻⁵",
-        "3,8·10⁻⁶",
-        "3,8·10⁻³; fizik değişmediği için aynı"
+        "2 tur",
+        "8 tur",
+        "4 tur",
+        "64 tur"
       ],
       "answer": 1,
-      "explanation": "Δθ açılı bir yayı kirişle değiştirince kaybolan alan (Δθ)³ ile orantılıdır. Dilimi k üçgene bölünce her birinin açısı 1/k ile küçülür: k üçgen × k⁻³ = k⁻² toplam hata. k'yi 10 katına çıkarmak hatayı 100'e böler: 3,8·10⁻⁵, sayfanın gösterdiği değer. Aynı kural k = 1'den 2'ye geçişte yaklaşık 4 kat düşüş verir (sayfada 3,81)."
+      "explanation": "Dönemlerin oranının karesi 4³ = 64 eder. Karekökü 8’dir."
     }
   ],
   "next": [
@@ -237,6 +272,11 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
     }
   ],
   "sources": [
+    {
+      "title": "NASA Science · Orbits and Kepler’s Laws",
+      "url": "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/",
+      "note": "Odak, eşit sürelerde taranan alan ve dolanım dönemi arasındaki ilişkileri görsellerle açıklar. İngilizce."
+    },
     {
       "title": "OpenStax · University Physics Vol. 1, 13.5 Kepler's Laws of Planetary Motion",
       "url": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion",
@@ -265,5 +305,12 @@ window.ACELYA_DIGEST["kepler-yasalari"] = {
       "question": "Yörünge çember olduğunda karşılıklı beyaz noktaların aralıkları nasıl değişiyor?",
       "description": "Karşılıklı iki yay da yaklaşık 0,393 AU. Eşit zaman aralıklarında her noktada aynı yol alınıyor. İki dilim de dairenin %6,25’ini kaplıyor."
     }
+  },
+  "reading": {
+    "question": "İki fotoğrafta izler farklı uzunlukta. Poz süreleri eşit olabilir mi?",
+    "intro": "Bir gezegenin hareketini iki ayrı gecede kaydettin. Güneş’e yakın geçişinde uzun bir yay çizmiş. Uzakta bıraktığı iz çok daha kısa. Fotoğraflardaki tarih ve saatler silinmiş ama Güneş’in yerini biliyorsun. Süreleri karşılaştırmak için ne ölçerdin?",
+    "lens": "Önce beyaz noktaların arasını karşılaştır. Sonra her yayın iki ucunu Güneş’e bağla. Uzun yaylı dilim ötekinden hangi yönde daha dar kalıyor?",
+    "practice": "İki poz süresini alanla karşılaştır",
+    "takeaway": "Aynı yörünge üzerinde süreleri karşılaştırmak için her izin uçlarını Güneş’e bağla ve arada kalan eğriyi koru. Aynı alan aynı süre demektir. İpin ucunu elipsin merkezine taşırsan ölçtüğün alan değişir. Bir çember bu hatayı gizler, çünkü odak ile merkez orada çakışır."
   }
 };

@@ -52,6 +52,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 @media(max-width:760px){.lt-grid,.lt-bottom{grid-template-columns:1fr}.lt-panel{padding:15px}.lt-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:140px}body.app-page canvas.lt-canvas{aspect-ratio:1.3}body.app-page canvas.lt-canvas.is-tall{aspect-ratio:1.1}.lt-table{font-size:.74rem}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-gezegen.js"></script>
@@ -59,7 +60,47 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="levha-tektonigi">
 <main class="app-content">
 <h1>Levha Tektoniği</h1>
-<p class="hint">Okyanus tabanı bir kayıt bandıdır. Yaşı, derinliği, manyetik şeritleri ve üstündeki volkan zincirleri levhanın ne hızla ve hangi yöne gittiğini yazar. Dört sekmede bu kaydı ölç; her ölçümü modele verdiğin gerçek değerle karşılaştır.</p>
+<section class="field-study" id="sirtin-kanatlari" data-after-concepts aria-labelledby="sirt-baslik">
+  <h3 id="sirt-baslik">İki kaya, tek doğum günü</h3>
+  <p>Toplam açılma yılda 40 mm. Sarı işaretler aynı anda oluşmuş iki kaya. Kayaların yaşını sabit tutup batı kanadına daha az hız ayır. İki işaret birlikte hangi yöne kayıyor?</p>
+  <svg viewBox="0 0 360 246" role="img" aria-label="Deniz tabanının kesiti ve aynı tabanın üstten görünüşünde eş yaşlı iki kayacın sırt eksenine uzaklıkları" aria-describedby="sirt-sonuc">
+    <defs>
+      <linearGradient id="sirt-su" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#267e97"/><stop offset="1" stop-color="#143454"/></linearGradient>
+      <linearGradient id="sirt-lav" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffdd82"/><stop offset="1" stop-color="#c03932"/></linearGradient>
+      <pattern id="sirt-ters" width="6" height="6" patternUnits="userSpaceOnUse">
+        <rect width="6" height="6" fill="#31597c"/><path d="M-2 2L2-2M0 6L6 0M4 8L8 4" stroke="#87b2c8" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect y="28" width="360" height="70" fill="url(#sirt-su)"/>
+    <path d="M0 28H360" stroke="#6de1d6" stroke-width="2"/>
+    <path d="M98 17H130L123 28H101Z" fill="#ed8c70"/><path d="M104 16V9H116V16M119 16V5" stroke="#f8efdf" stroke-width="2"/>
+    <path d="M112 32L77 79H150Z" fill="#86f4e9" opacity=".25"/>
+    <path d="M0 82Q98 80 148 60L172 49L180 54L188 49L215 61Q260 78 360 82V98H0Z" fill="#6f5963" stroke="#c39c86" stroke-width="2"/>
+    <path d="M115 99Q169 94 180 50Q190 94 245 99Z" fill="url(#sirt-lav)"/>
+    <g stroke="#80f4ec" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="sirt-ok-b"/><path id="sirt-ok-d"/>
+    </g>
+    <text x="44" y="20">Batı</text><text x="315" y="20">Doğu</text>
+    <text x="180" y="122">Sırta üstten bakış</text>
+    <g id="sirt-seritler"></g>
+    <path d="M180 129V209" stroke="#ff976b" stroke-width="3"/>
+    <g id="sirt-iz">
+      <path id="sirt-cetvel" stroke="#ffdb75" stroke-width="2" fill="none"/>
+      <circle id="sirt-b" cy="164" r="6" fill="#ffdb75" stroke="#132236" stroke-width="2"/>
+      <circle id="sirt-d" cy="164" r="6" fill="#ffdb75" stroke="#132236" stroke-width="2"/>
+    </g>
+    <text id="sirt-sol" x="87" y="232" fill="#ffdb75"></text><text id="sirt-sag" x="273" y="232" fill="#ffdb75"></text>
+  </svg>
+  <div class="field-row">
+    <label for="sirt-yas">Kaya yaşı <b id="sirt-zaman"></b></label>
+    <input id="sirt-yas" type="range" min="1" max="4" value="3">
+    <label for="sirt-hiz">Batı hızı <b id="sirt-bati"></b></label>
+    <input id="sirt-hiz" type="range" min="10" max="30" step="5" value="20">
+  </div>
+  <output id="sirt-sonuc" for="sirt-yas sirt-hiz"></output>
+  <p>Turkuaz ve taralı şeritler karşıt manyetik yönleri gösteriyor. Her ayar, hızların baştan beri sabit kaldığı ayrı bir geçmiş. Yön değişimlerinin zamanlarını bu alıştırma için seçtik.</p>
+</section>
+<p>Şimdi geminin ölçtüğü desenden hızı geri bul. Manyetik şeritler bölümünde önce tek hızla, sonra her kanadı ayrı ayrı ölçerek dene.</p>
 
 <div class="lt-tabs" role="tablist" aria-label="Levha tektoniği deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-spread" role="tab" aria-controls="panel-spread" aria-selected="true" tabindex="0">01 · Yayılma hızı ve deniz tabanı yaşı</button>
@@ -266,7 +307,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
 </section>
 
-<details class="lt-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details data-reading-sources class="lt-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Bütün sayılar ondalık noktayla ve sabit basamakla yazılır; eksi işareti "−"dir. Farklar (ölçülen − kurulan)/kurulan olarak yüzde verilir. Ölçülen değerler benzetimden (uydurma, ilinti taraması, sayısal denge, sayısal integral) gelir; kuram değerleri kapalı formüldendir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; Boşluk sekme 3 ve 4'teki oynatmayı başlatır ya da durdurur.</p>
 <p>Kaynaklarda bulunmayan değerler öğretim değeri olarak işaretlidir: mıknatıslanma M = 5 A/m ve katman kalınlığı 0.5 km, Pratt dengelenme derinliği, buz geri sekmesinin gevşeme süresi τ, yüzen bloğun sönüm oranı ve sekme 3'ün varsayılan levha hızları.</p>
 <ul>
@@ -281,6 +322,58 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li><a href="https://en.wikipedia.org/wiki/Ice">Wikipedia · Ice</a>: 0 °C'de buz yoğunluğu 0.9167 g/cm³.</li>
 </ul></details>
 </main>
+<script>
+(() => {
+const get = id => document.getElementById("sirt-" + id);
+  const age = get("yas"), speed = get("hiz");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const boundaries = [0, .55, 1.5, 2.1, 3.2, 4];
+  const bands = [-1, 1].map(side => {
+    const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    get("seritler").append(group);
+    for (let i = 1; i < boundaries.length; i++) {
+      const start = boundaries[i-1], end = boundaries[i];
+      const band = document.createElementNS(group.namespaceURI, "rect");
+      band.setAttribute("x", side < 0 ? -end * 25 : start * 25);
+      band.setAttribute("width", (end - start) * 25);
+      band.setAttribute("y", 132);
+      band.setAttribute("height", 64);
+      band.setAttribute("fill", i % 2 ? "#56d4c8" : "url(#sirt-ters)");
+      group.append(band);
+    }
+    return group;
+  });
+  function update() {
+    const t = Number(age.value), west = Number(speed.value), east = 40 - west;
+    get("zaman").textContent = t + " Ma";
+    age.setAttribute("aria-valuetext", t + " milyon yıl");
+    get("bati").textContent = west + " mm/yıl";
+    speed.setAttribute("aria-valuetext", west + " mm/yıl");
+    const xs = [west, east].map((rate, i) => {
+      const side = i ? 1 : -1, key = i ? "d" : "b";
+      const tip = 180 + side * (14 + 4*rate);
+      get("ok-"+key).setAttribute("d", "M" + (180+side*14) + " 42H" + tip + "l" + (-side*6) + " -5m0 10L"+tip+" 42");
+      bands[i].setAttribute("transform", "translate(180 0) scale(" + rate/20 + " 1)");
+      const mark = get(key), x = 180 + side * rate*t*1.25;
+      const old = Number(mark.getAttribute("cx"));
+      mark.setAttribute("cx", x);
+      if (old && !reduced.matches) {
+        mark.getAnimations().forEach(a => a.cancel());
+        mark.animate([{transform:"translateX("+(old-x)+"px)"},{transform:"none"}], {duration:440, easing:"ease-out"});
+      }
+      return x;
+    });
+    get("cetvel").setAttribute("d", "M"+xs[0]+" 173V205H"+xs[1]+"V173");
+    get("sol").textContent = "Batı  ·  " + west*t + " km";
+    get("sag").textContent = "Doğu  ·  " + east*t + " km";
+    const relation = west === east ? "Sırt iki kayanın tam ortasında." : "Sırt " + (west < east ? "batıdaki" : "doğudaki") + " kayaya daha yakın.";
+    get("sonuc").textContent = "Doğu hızı " + east + " mm/yıl. İki kaya arası " + west*t + " + " + east*t + " = " + 40*t + " km. " + relation;
+  }
+  speed.addEventListener("input", update);
+  age.addEventListener("input", update);
+  update();
+})();
+</script>
 <script src="shared/workshop-response.js"></script>
 <script>
 (()=>{'use strict';
@@ -494,7 +587,15 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button
 let last=0;function frame(now){const el=Math.min(0.05,last?(now-last)/1000:0);last=now;const paused=window.AcelyaPause?.isPaused?.();if(!paused){if(active==='hot'&&hot.playing){const tMax=num('h3TMax'),DT=1/120;hot.acc+=el;let ch=false;while(hot.acc>=DT){hot.acc-=DT;hot.time=Math.min(tMax,(hot.time??0)+DT*tMax/15);ch=true;}if(hot.time>=tMax){hot.playing=false;put('h3Play','Oynat');}if(ch)updHot();}
 if(active==='iso'&&$('i4Model').value==='block'&&flt.running){const c=i4Cfg(),e=K.floatEq(c),T0=K.floatPeriod(c),DT=T0/200,speed=T0/3;flt.acc+=el*speed;let n=0;while(flt.acc>=DT&&n<2000){flt.acc-=DT;flt.st=K.floatStep(flt.st,DT,c);n++;const hh=flt.hist;if(!hh.length||flt.st.t-hh[hh.length-1][0]>=T0/60)hh.push([flt.st.t,flt.st.z]);const w0=2*Math.PI/T0;if(e.floats&&flt.st.t>T0&&Math.abs(flt.st.v)<1e-4*c.L*w0&&Math.abs(K.floatAccel(flt.st.z,flt.st.v,c))<1e-4*c.L*w0*w0){flt.settled=flt.st.z;flt.running=false;break;}if(!e.floats&&flt.st.z>=c.L*1.2){flt.running=false;break;}if(flt.st.t>400*T0){flt.running=false;break;}}if(n)updIso();}
 if(active==='iso'&&$('i4Model').value==='ice'&&ice.playing){const DT=1/60;ice.acc+=el;let ch=false;while(ice.acc>=DT){ice.acc-=DT;const v=Math.min(20000,num('i4T')+100);$('i4T').value=v;ch=true;if(v>=20000){ice.playing=false;break;}}if(ch){outputs();updIso();}}}requestAnimationFrame(frame);}
-new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+// Bir çizimin yüksekliği değiştiğinde aynı ölçüyle yeniden çizme.
+let layoutFrame, lastWidth;
+new ResizeObserver(([entry]) => {
+  if (lastWidth === entry.contentRect.width) return;
+  lastWidth = entry.contentRect.width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();requestAnimationFrame(frame);
 })();
 </script>
