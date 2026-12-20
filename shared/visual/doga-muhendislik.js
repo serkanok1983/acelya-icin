@@ -666,7 +666,7 @@
       ],
     ],
     (p, t) => {
-      const a = tau * t,
+      const a = -tau * t,
         r = p.choice ? 36 : 59,
         L = 222,
         cx = 290,

@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Hızın yarıya indiğinde hareket enerjisinin ne kadarı kalır? Fren sırasında bataryaya dönen payı ölç, sonra aynı aracın şehir ve otoyol tüketimini karşılaştır.",
-  "hook": "Hız göstergesi 80’den 40’a indi. Batarya, araç durana kadar geri kazanacağı enerjinin yarısını mı topladı, daha mı fazlasını? Hızın yanına bir de enerji sayacı koysaydın ne görürdün?",
-  "predict": "Araç 40 km/sa hıza indiğinde başlangıçtaki 100 birimin kaçı harekette kalır, kaçı bataryaya döner?",
+  "tagline": "Hız yarıya indiğinde azalan hareket enerjisini izle. Bataryanın boş yerini değiştir, aynı frenlemenin iki sürüşte neden farklı sonuç verdiğini bul.",
+  "hook": "Hız yarıya indiğinde enerjinin ne kadarı bataryaya döner? 80 km/sa hızla giden bir otomobil yavaşlıyor. Gösterge 40 km/sa değerini gösterdiğinde iki kişi de ekrana bakıyor. Biri “Enerjinin yarısı kaldı” diyor. Öteki “Geri kazanım %70 ise bataryaya 70 birim dönmüştür” diye düşünüyor. İkisinin de hesabını sınayalım.",
+  "predict": "İki saniye sonunda 80 km/sa hızla başlayan araç 40 km/sa hıza iner. Bu ana kadar 100 birimin ne kadarı bataryaya aktarılmış olabilir?",
   "transfer": {
-    "prompt": "Aynı otomobil ilk hızının dörtte birine indi. Başlangıçta 160 birim hareket enerjisi vardı. Eksilen enerjinin %60’ı geri kazanılırsa batarya kaç birim kazanır?",
-    "answer": "Hız oranını karesine yükselt. Hareket enerjisinin 1/16’sı, yani 10 birimi kalır. Azalan 150 birimin %60’ı 90 birim eder. Öteki 60 birim bataryaya dönmez."
+    "prompt": "72 km/sa hızla giden aynı otomobil bu kez tam duruyor. Bataryada 60 Wh boş yer var. Geri kazanım oranını %70’ten %90’a çıkarmak bu duruşta ne kazandırır? Sonucu gerçekten değiştirecek bir koşul öner.",
+    "answer": "Tam duruşta 100 Wh açığa çıkar. İlk ayarda 70 Wh, ikincide 90 Wh geri kazanılabilirdi. Ama ikisinde de yalnız 60 Wh sığar. Başlangıçta 80 Wh boşluk bırakırsam ilk ayarda 70, ikinci ayarda 80 Wh depolanır. Modelde aktarma gücünü ayrıca sınırlamadım."
   },
-  "bigIdea": "Hareket enerjisi hızın karesiyle değişir. Hız yarıya düşünce bu enerjinin dörtte biri kalır. Geri kazanım oranı, frenleme sırasında eksilen enerjinin ne kadarının yeniden bataryaya girdiğini söyler.",
+  "bigIdea": "Hız yarıya inince hareket enerjisinin dörtte biri kalır. İlk 100 birimin 75’i artık aracın hareketinde değil. Frenleme sırasında elektrik motoru bir <strong>üreteç</strong> gibi çalışır. Tekerlekler motoru döndürür ve azalan hareket enerjisinin bir bölümü bataryaya geri döner.",
   "story": [
     "Bir otomobili dört saniye boyunca izliyorsun. Hız göstergesindeki sayıyı her saniye yaz. Sırayla 80, 60, 40, 20 ve 0 görüyorsun. Her aralıkta aynı hız kaybı var. Enerji için de aynı aralıklarla eşit miktarlar yazabilir misin?",
     "Başlangıçtaki hareket enerjisini 100 birim say. İki saniye sonra araç ilk hızının yarısına düştü. Hız oranını kendisiyle çarpınca 1/4 bulursun. 25 birim hâlâ hareketi sürdürüyor. Geri kazanım için ilk iki saniyede 75, son iki saniyede ise 25 birim açığa çıkıyor.",
@@ -20,66 +20,101 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
   ],
   "core": [
     {
-      "heading": "Hızı korumanın enerji bedeli",
-      "body": "Düz yolda sabit hızla giderken hareket enerjin değişmez. Yine de hava ve lastikler yüzünden her metrede enerji harcarsın. Karşı rüzgâr yokken hız iki katına çıkarsa hava direnci yaklaşık dört katına çıkar. Yokuş yukarı giderken ağırlığın yol doğrultusundaki bileşeni de eklenir. Çekiş sırasında tekerleklere gereken gücü aktarma verimine bölüp yardımcı aygıtların gücünü ekleyince bataryadan çekilen gücü bulursun.",
-      "formula": "F = ½ρ·C<sub>d</sub>A·v² + C<sub>rr</sub>·m·g·cos θ + m·g·sin θ<br>P<sub>batarya</sub> = F·v/η + P<sub>y</sub><br>Tüketim = P<sub>batarya</sub>/v,  menzil = E/tüketim",
-      "formulaNote": "ρ = 1,225 kg/m³ havanın yoğunluğu, C_d·A sürükleme alanı, θ yol eğiminin açısı (tan θ = eğim/100), P_y yardımcı güç, E kullanılabilir batarya enerjisi. Hava direncini yenen güç F·v olduğundan v³ ile büyür."
+      "heading": "Hızdan enerjiye geç",
+      "body": "Aynı otomobil için hız oranını kendisiyle çarparsan hareket enerjilerinin oranını bulursun. 40 ÷ 80 = 1/2. Kalan pay 1/2 × 1/2 = 1/4. Bu yüzden 80’den 40’a inerken, 40’tan duruşa kadar olan bölümün üç katı kadar enerji açığa çıkar.",
+      "formula": "E = ½mv²",
+      "formulaNote": "Kütleyi kilogram, hızı metre bölü saniye alırsan enerjiyi joule cinsinden bulursun. 1 Wh = 3.600 J."
     },
     {
-      "heading": "Menzil hangi hızda en uzun?",
-      "body": "Sabit güçle çalışan bir ısıtıcı düşün. Bir kilometreyi iki kat uzun sürede gidersen ısıtıcı o kilometrede iki kat enerji tüketir. Daha hızlı gittiğinde bu pay azalır ama havanın direnci artar. Düz yolda ve sabit verim altında metre başına enerji c(v), bu etkileri aynı hesapta birleştirir. Burada A hava direnci katsayısını, B sabit yuvarlanma kuvvetini gösterir. Yardımcı güç pozitifken türevi sıfırlayarak en düşük tüketimi bulursun.",
-      "formula": "c(v) = (A·v² + B)/η + P<sub>y</sub>/v<br>dc/dv = 2A·v/η − P<sub>y</sub>/v² = 0<br>v* = ∛(η·P<sub>y</sub> / (ρ·C<sub>d</sub>A)),  P<sub>y</sub>/v* = 2·A·v*²/η",
-      "formulaNote": "c(v) newton cinsindendir (J/m); 3,6'ya bölününce Wh/km olur. İkinci türev 2A/η + 2P_y/v³ her zaman pozitiftir, yani bulunan nokta gerçekten en küçük tüketimdir. P_y = 0 ise dip kalmaz: tüketim hız düştükçe azalır."
-    },
-    {
-      "heading": "Aynı hücrelerle iki batarya",
-      "body": "Aynı hücreleri iki paralel kol yerine tek ve iki kat uzun bir seri kol olarak modelle. Paket gerilimi iki katına, aynı güç için toplam akım yarıya gelir. Dış kabloda ısınma gücü akımın karesiyle değişir. Her hücreden geçen akım ise eskisiyle aynıdır. Kablonun ve hücrelerin kayıplarını bu yüzden ayrı ölçeriz.",
-      "formula": "V = s·V<sub>hücre</sub>,  Q = p·Q<sub>hücre</sub>,  R = s·r/p<br>P = (V<sub>oc</sub> − I·R)·I  →  I = [V<sub>oc</sub> − √(V<sub>oc</sub>² − 4R·P)] / 2R<br>Isı = I²R,  C-oranı = I/Q",
-      "formulaNote": "V_oc paketin açık devre gerilimi, s seri hücre sayısı, p paralel kol sayısı. Kökün içi eksiye düşerse paket o gücü veremez; en büyük güç V_oc²/4R'dir (varsayılanda 567 kW) ve o noktada enerjinin yarısı ısıya gider."
-    },
-    {
-      "heading": "Şarjın son bölümünde akım",
-      "body": "Doluluk arttıkça hücrenin açık devre gerilimi yükselir. Modelin ilk bölümünde akım sabit tutulabiliyorsa doluluk eşit sürelerde eşit miktarda artar. İzin verilen gerilime ulaşıldığında gerilim sabit tutulur ve akım düşer. Son yüzde puanları biriktirmek daha uzun sürer. Şarj istasyonunun güç ve akım sınırları da geçiş anını etkiler.",
-      "formula": "Sabit akım: t = Q·Δs / I<br>Sabit gerilim: I = (s·4,20 V − V<sub>oc</sub>(SoC)) / R<br>Bitiş: I = 0,05 C",
-      "formulaNote": "Q paket kapasitesi (Ah), Δs doluluk farkı (0–1 arası), I akım (A); t saat çıkar. Yavaş şarjda I·R küçük kaldığından tavana çok geç varılır: 11 kW ile sabit gerilim evresi ancak yüzde 99,4'te başlar."
-    },
-    {
-      "heading": "Tekerlekte kuvvet ve güç",
-      "body": "Düşük hızda motorun sağlayabileceği en büyük tork, tekerlekteki çekiş kuvvetini sınırlar. Taban hızının üstünde en yüksek güç sabit kaldığı için hız büyüdükçe kuvvet azalır. Daha kısa dişli kalkışta kuvveti artırır ama motorun devir sınırına daha düşük araç hızında ulaşabilirsin. Frenlemede de motorun ve bataryanın alabileceği güç sınırlıdır.",
+      "heading": "Bataryanın payını ayır",
+      "body": "Elektrik enerjisini tekerleklerin hareketine çevirirken de geri alırken de kayıp olur. Örneğin eksilen 75 birimin %70’i depolanırsa bataryaya 52,5 birim gider. Geri kalan 22,5 birim sürtünme ve elektriksel kayıplar yoluyla çevreye dağılır.",
       "formula": "v<sub>taban</sub> = (P/T)·r/G<br>F = η·G·T/r  (v ≤ v<sub>taban</sub>),  F = η·P/v  (v &gt; v<sub>taban</sub>)<br>En yüksek hız: A·v³ + B·v = η·P",
-      "formulaNote": "T en yüksek tork, P en yüksek güç, G toplam dişli oranı, r tekerlek yarıçapı, A = ½ρ·C_dA, B hızdan bağımsız yol direnci. Motorun devir sınırı daha düşük bir hızda dolarsa en yüksek hızı o belirler."
+      "formulaNote": "T en yüksek tork, P en yüksek güç, G toplam dişli oranı, r tekerlek yarıçapı, A = ½ρ·C_dA, B hızdan bağımsız yol direnci. Motorun devir sınırı daha düşük bir hızda dolarsa en yüksek hızı o belirler.",
+      "more": "Motorun devir ve güç sınırları",
+      "further": [
+        "Düşük hızda motorun sağlayabileceği en büyük tork, tekerlekteki çekiş kuvvetini sınırlar. Taban hızının üstünde en yüksek güç sabit kaldığı için hız büyüdükçe kuvvet azalır. Daha kısa dişli kalkışta kuvveti artırır ama motorun devir sınırına daha düşük araç hızında ulaşabilirsin. Frenlemede de motorun ve bataryanın alabileceği güç sınırlıdır."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Boş yer ile dolma hızını ayır",
+      "body": "Bataryada 40 Wh yer kaldıysa ona 52,5 Wh ekleyemezsin. Yeterince yer olsa bile motorun ve bataryanın aktarabileceği <strong>güç</strong>, yani saniye başına enerji sınırlıdır. Aynı enerjiyi yarı sürede aktarmak iki kat ortalama güç ister.",
+      "formula": "Sabit akım: t = Q·Δs / I<br>Sabit gerilim: I = (s·4,20 V − V<sub>oc</sub>(SoC)) / R<br>Bitiş: I = 0,05 C",
+      "formulaNote": "Q paket kapasitesi (Ah), Δs doluluk farkı (0–1 arası), I akım (A); t saat çıkar. Yavaş şarjda I·R küçük kaldığından tavana çok geç varılır: 11 kW ile sabit gerilim evresi ancak yüzde 99,4'te başlar.",
+      "more": "Şarjın son kısmında akım neden azalır?",
+      "further": [
+        "Doluluk arttıkça hücrenin açık devre gerilimi yükselir. Modelin ilk bölümünde akım sabit tutulabiliyorsa doluluk eşit sürelerde eşit miktarda artar. İzin verilen gerilime ulaşıldığında gerilim sabit tutulur ve akım düşer. Son yüzde puanları biriktirmek daha uzun sürer. Şarj istasyonunun güç ve akım sınırları da geçiş anını etkiler."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Hangi kablo ısındı?",
+      "body": "Hücreleri art arda bağlayınca gerilimleri toplanır. Aynı güç için gerilim iki katına çıktığında kablodaki akım yarıya iner. Direnci değişmeyen kablo bu kez dörtte bir kadar ısınma gücü harcar. Hücre başına akımı bulmak içinse bu akımın kaç paralel kola bölündüğünü bilmelisin.",
+      "formula": "V = s·V<sub>hücre</sub>,  Q = p·Q<sub>hücre</sub>,  R = s·r/p<br>P = (V<sub>oc</sub> − I·R)·I  →  I = [V<sub>oc</sub> − √(V<sub>oc</sub>² − 4R·P)] / 2R<br>Isı = I²R,  C-oranı = I/Q",
+      "formulaNote": "V_oc paketin açık devre gerilimi, s seri hücre sayısı, p paralel kol sayısı. Kökün içi eksiye düşerse paket o gücü veremez; en büyük güç V_oc²/4R'dir (varsayılanda 567 kW) ve o noktada enerjinin yarısı ısıya gider.",
+      "more": "Akımı ve bataryanın iç direncini hesapla",
+      "further": [
+        "Aynı hücreleri iki paralel kol yerine tek ve iki kat uzun bir seri kol olarak modelle. Paket gerilimi iki katına, aynı güç için toplam akım yarıya gelir. Dış kabloda ısınma gücü akımın karesiyle değişir. Her hücreden geçen akım ise eskisiyle aynıdır. Kablonun ve hücrelerin kayıplarını bu yüzden ayrı ölçeriz."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Fren yokken tüketim neden sürer?",
+      "body": "Sabit hızda hava ve lastiklerin direncini yenmek için enerji harcarsın. Çok hızlı gidersen hava direnci büyür. Çok yavaş gidersen bir kilometrelik yol uzar mı? Mesafe aynı kalır ama ısıtıcı daha uzun süre çalışır. İki etki birlikte menzilin en uzun olduğu hızı belirler.",
+      "formula": "c(v) = (A·v² + B)/η + P<sub>y</sub>/v<br>dc/dv = 2A·v/η − P<sub>y</sub>/v² = 0<br>v* = ∛(η·P<sub>y</sub> / (ρ·C<sub>d</sub>A)),  P<sub>y</sub>/v* = 2·A·v*²/η",
+      "formulaNote": "c(v) newton cinsindendir (J/m); 3,6'ya bölününce Wh/km olur. İkinci türev 2A/η + 2P_y/v³ her zaman pozitiftir, yani bulunan nokta gerçekten en küçük tüketimdir. P_y = 0 ise dip kalmaz: tüketim hız düştükçe azalır.",
+      "more": "Yol dirençleri ve ısıtmalı araçta menzil hesabı",
+      "further": [
+        "Sabit güçle çalışan bir ısıtıcı düşün. Bir kilometreyi iki kat uzun sürede gidersen ısıtıcı o kilometrede iki kat enerji tüketir. Daha hızlı gittiğinde bu pay azalır ama havanın direnci artar. Düz yolda ve sabit verim altında metre başına enerji c(v), bu etkileri aynı hesapta birleştirir. Burada A hava direnci katsayısını, B sabit yuvarlanma kuvvetini gösterir. Yardımcı güç pozitifken türevi sıfırlayarak en düşük tüketimi bulursun.",
+        "Düz yolda sabit hızla giderken hareket enerjin değişmez. Yine de hava ve lastikler yüzünden her metrede enerji harcarsın. Karşı rüzgâr yokken hız iki katına çıkarsa hava direnci yaklaşık dört katına çıkar. Yokuş yukarı giderken ağırlığın yol doğrultusundaki bileşeni de eklenir. Çekiş sırasında tekerleklere gereken gücü aktarma verimine bölüp yardımcı aygıtların gücünü ekleyince bataryadan çekilen gücü bulursun.",
+        "F = ½ρ·C<sub>d</sub>A·v² + C<sub>rr</sub>·m·g·cos θ + m·g·sin θ<br>P<sub>batarya</sub> = F·v/η + P<sub>y</sub><br>Tüketim = P<sub>batarya</sub>/v,  menzil = E/tüketim",
+        "ρ = 1,225 kg/m³ havanın yoğunluğu, C_d·A sürükleme alanı, θ yol eğiminin açısı (tan θ = eğim/100), P_y yardımcı güç, E kullanılabilir batarya enerjisi. Hava direncini yenen güç F·v olduğundan v³ ile büyür.",
+        "<strong>Kışın en uzun menzil hızı kaça çıkar?</strong>",
+        "Düz yoldaki 1.800 kg aracın bataryası 60 kWh enerji sağlıyor. Sürükleme alanı 0,60 m², yuvarlanma katsayısı 0,010, verim %90. Yardımcı güç 500 W’tan 3.000 W’a çıkarsa kilometre başına tüketimin en düşük olduğu hız ve menzil nasıl değişir?",
+        "Hava yoğunluğu 1,225 kg/m³ iken A = 0,5 × 1,225 × 0,60 = 0,3675 kg/m. Yuvarlanma kuvveti B = 0,010 × 1.800 × 9,80665 ≈ 176,5 N.",
+        "Metre başına enerji c(v) = (Av² + B)/η + P<sub>y</sub>/v olur. Türevini sıfıra eşitle. 2Av/η = P<sub>y</sub>/v² olduğundan v³ = ηP<sub>y</sub>/(2A). İkinci türev pozitif olduğu için bu noktada tüketim en küçüktür.",
+        "500 W için v³ = 0,90 × 500 / 0,735 ≈ 612,2. Hız 8,491 m/s, yani yaklaşık 30,57 km/sa. Metre başına tüketim 284,5 J. 3,6’ya bölünce yaklaşık 79,0 Wh/km bulursun.",
+        "3.000 W için aynı işlem 15,43 m/s ve 487,8 J/m verir. Tüketim 135,5 Wh/km. Her iki durumda da 60.000 Wh değerini kilometre başına tüketimin yuvarlanmamış değerine böl.",
+        "Yeni güç ilkinin altı katı. En uygun hız da ∛6 ≈ 1,817 katı olmalı. İlk bölümde iki menzil tepesini bulup hız oranını kontrol et.",
+        "Modelde en uzun menzil ılıman havada 30,57 km/sa hızla 759 km, ısıtma açıkken 55,55 km/sa hızla 443 km’dir. Kilometre başına tüketimler sırasıyla 79,0 ve 135,5 Wh olur. Daha düşük hızda hava direnci azalır, fakat aynı kilometreyi almak daha uzun sürdüğü için ısıtıcıya daha çok enerji gider. Hesapta kış koşullarını temsil eden değişken ısıtıcının çektiği güçtür."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "İlk iki deneyde bir kilometre için harcadığın enerjiyi karşılaştır. Üçüncüde paketin içiyle dışındaki kayıpları ayır. Sonuncuda nasıl durduğunun bataryaya dönecek enerjiyi ne kadar değiştirdiğini ölç.",
+    "intro": "Kısa duruştan bir yolculuğa geç. Şehir ve otoyolda kaç kez yavaşladığını düşün. Isıtıcının ne kadar süre çalıştığını da hesaba kat. Son iki deneyde kablo kaybı ve motorun güç sınırı için ölçüm yap.",
     "experiments": [
       {
-        "title": "En uzun menzil hangi hızda, kış onu nereye taşır?",
-        "predict": "Isıtıcıyı açınca en uzun menzili veren hız artar mı, azalır mı?",
+        "title": "Isıtıcı menzili nasıl değiştirir?",
+        "predict": "Isıtıcıyı açtığında en uzun menzili sağlayan hız artabilir mi? Aynı anda toplam menzil hangi yönde değişir?",
         "do": "Direnç ve menzil bölümünde sürüşü sıfırla. 50, 90 ve 130 km/sa için tüketimi oku. Ardından kış ayarıyla en uzun menzil hızına bak.",
         "observe": "İlk üç tüketim sırasıyla 86,4, 130,9 ve 206,2 Wh/km. Isıtma açılınca en uzun menzil hızı 30,57’den 55,55 km/sa değerine yükseliyor. Menzil ise 759 km’den 443 km’ye iniyor.",
-        "explain": "Yavaş bir yolculukta ısıtıcı daha uzun süre çalışır. Bunun bedeli artınca en düşük tüketim daha yüksek bir hıza kayar. Bunlar sabit hızlı modelin sonuçlarıdır."
+        "explain": "Yavaş bir yolculukta ısıtıcı daha uzun süre çalışır. Bunun bedeli artınca en düşük tüketim daha yüksek bir hıza kayar. Bunlar sabit hızlı modelin sonuçlarıdır.",
+        "id": "deney-en-uzun-menzil-hangi-hizda-kis-onu-nereye-tasir"
       },
       {
-        "title": "Şehir mi pahalı, otoyol mu? Cevap mevsime bağlı",
-        "predict": "Şehir içinde geri kazanımı artırmak mı, otoyolda artırmak mı kilometre başına daha fazla enerji kazandırır?",
+        "title": "Şehir içi ile otoyolu karşılaştır",
+        "predict": "Geri kazanım oranını sıfırdan %70’e getir. Hangi sürüşte kilometre başına daha fazla enerji tasarrufu beklersin?",
         "do": "Sürüşü sıfırla. Sürüş çevrimi bölümünde rejeneratif fren payını sırasıyla %0, %70 ve %100 seç. Şehir ve otoyol tüketimlerini oku. %70’e dönüp kış ayarını dene.",
         "observe": "Şehir tüketimi 190,4’ten 137,5’e, sonra 114,9 Wh/km’ye iner. Otoyolda değerler 195,8, 188,7 ve 185,6 Wh/km. Kış ayarında şehir 228,2, otoyol 210,3 Wh/km olur.",
-        "explain": "Şehirde daha sık durduğun için geri alınabilecek fren enerjisi daha yüksek. Kışın ise düşük ortalama hız yüzünden ısıtıcı kilometre başına daha uzun süre çalışır."
+        "explain": "Şehirde daha sık durduğun için geri alınabilecek fren enerjisi daha yüksek. Kışın ise düşük ortalama hız yüzünden ısıtıcı kilometre başına daha uzun süre çalışır.",
+        "id": "deney-sehir-mi-pahali-otoyol-mu-cevap-mevsime-bagli"
       },
       {
-        "title": "Son yüzde 20 neden uzun sürer, 800 volt neyi değiştirir?",
-        "predict": "Gerilimi iki katına çıkarınca kablo ve hücrelerin ısınma güçleri aynı oranda mı azalır?",
+        "title": "Paket aynı, bağlantı farklı",
+        "predict": "Aynı gücü iki kat gerilimle alırsan kablodaki akım ve her bir hücreden geçen akım nasıl değişir?",
         "do": "Batarya ve şarj bölümünü sıfırla. 96s2p ve 192s1p düzenlerindeki akımı ve ısınma güçlerini karşılaştır. İlk düzene dönüp %80’in önce ve sonrasındaki süreleri oku.",
         "observe": "Akım 290,08 A’dan 145,04 A’ya iner. Kablo kaybı 1,68 kW’tan 0,42 kW’a düşer, hücre kaybı 4,85 kW kalır. İlk düzende %10’dan %80’e 21 dakika, oradan şarj sonuna 14,63 dakika gerekir.",
-        "explain": "Kablo akımı yarıya inince I²R dörtte bire düşer. Hücre başına akım değişmez. Son bölümün daha az yüzde puanı doldurduğunu düşünerek her iki süreyi kazanılan puan sayısına böl."
+        "explain": "Kablo akımı yarıya inince I²R dörtte bire düşer. Hücre başına akım değişmez. Son bölümün daha az yüzde puanı doldurduğunu düşünerek her iki süreyi kazanılan puan sayısına böl.",
+        "id": "deney-son-yuzde-20-neden-uzun-surer-800-volt-neyi-degistirir"
       },
       {
-        "title": "Dişli neyi değiştirir, fren enerjisinin ne kadarı geri gelir?",
-        "predict": "Aynı hızdan iki farklı sürede dururken batarya eşit enerji kazanır mı?",
+        "title": "Aynı hızdan iki farklı duruş",
+        "predict": "Tekerleklere daha büyük tork ileten bir dişli seçersen hızlanma süresi nasıl değişir? Aynı hızdan daha kısa sürede dururken ne kadar enerji geri alabilirsin?",
         "do": "Motor ve rejenerasyon bölümünü sıfırla. Önce uzun ve kısa dişli ayarında hızlanma süresine bak. Yeniden sıfırla. Yumuşak ve sert duruşta bataryaya dönen enerjiyi karşılaştır.",
         "observe": "Hızlanma uzun dişlide 11,88, kısa dişlide 9,18 saniye sürüyor. Duruşta başlangıç enerjisi 192,9 Wh. Yumuşak duruşta 135,0 Wh, sert duruşta 104,2 Wh geri geliyor.",
-        "explain": "Aynı enerjiyi daha kısa sürede almak daha çok güç ister. Modelde motorun ya da bataryanın sınırı devreye girdiğinde fren işinin daha büyük bir bölümünü diskler üstlenir. Açılış sahnesinde sabit tuttuğumuz oran burada değişebilir."
+        "explain": "Aynı enerjiyi daha kısa sürede almak daha çok güç ister. Modelde motorun ya da bataryanın sınırı devreye girdiğinde fren işinin daha büyük bir bölümünü diskler üstlenir. Açılış sahnesinde sabit tuttuğumuz oran burada değişebilir.",
+        "id": "deney-disli-neyi-degistirir-fren-enerjisinin-ne-kadari-geri-gelir"
       }
     ]
   },
@@ -98,16 +133,14 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
     }
   ],
   "worked": {
-    "title": "Kışın en uzun menzil hızı kaça çıkar?",
-    "prompt": "Düz yoldaki 1.800 kg aracın bataryası 60 kWh enerji sağlıyor. Sürükleme alanı 0,60 m², yuvarlanma katsayısı 0,010, verim %90. Yardımcı güç 500 W’tan 3.000 W’a çıkarsa kilometre başına tüketimin en düşük olduğu hız ve menzil nasıl değişir?",
+    "title": "Bir duruşta kaç vat saat geri gelir?",
+    "prompt": "1.800 kg kütleli bir araç 72 km/sa hızla gidiyor. Hız 36 km/sa değerine indiğinde eksilen enerjinin %70’i geri kazanılabiliyor. Bataryada yeterince yer varsa ne kadar enerji depolanır?",
     "steps": [
-      "Hava yoğunluğu 1,225 kg/m³ iken A = 0,5 × 1,225 × 0,60 = 0,3675 kg/m. Yuvarlanma kuvveti B = 0,010 × 1.800 × 9,80665 ≈ 176,5 N.",
-      "Metre başına enerji c(v) = (Av² + B)/η + P<sub>y</sub>/v olur. Türevini sıfıra eşitle. 2Av/η = P<sub>y</sub>/v² olduğundan v³ = ηP<sub>y</sub>/(2A). İkinci türev pozitif olduğu için bu noktada tüketim en küçüktür.",
-      "500 W için v³ = 0,90 × 500 / 0,735 ≈ 612,2. Hız 8,491 m/s, yani yaklaşık 30,57 km/sa. Metre başına tüketim 284,5 J. 3,6’ya bölünce yaklaşık 79,0 Wh/km bulursun.",
-      "3.000 W için aynı işlem 15,43 m/s ve 487,8 J/m verir. Tüketim 135,5 Wh/km. Her iki durumda da 60.000 Wh değerini kilometre başına tüketimin yuvarlanmamış değerine böl.",
-      "Yeni güç ilkinin altı katı. En uygun hız da ∛6 ≈ 1,817 katı olmalı. İlk bölümde iki menzil tepesini bulup hız oranını kontrol et."
+      "72 km/sa değerini 3,6’ya böl. İlk hız 20 m/s. Başlangıçtaki hareket enerjisi ½ × 1.800 × 20² = 360.000 J. Bunu 3.600’e bölersen 100 Wh bulursun.",
+      "Son hız ilk hızın yarısı. Enerjinin 1/4’ü kaldı. 100 − 25 = 75 Wh azaldı.",
+      "75 Wh’nin %70’ini al. 75 × 0,70 = 52,5 Wh bataryaya dönüyor. Geri alınamayan pay 75 − 52,5 = 22,5 Wh."
     ],
-    "result": "Modelde en uzun menzil ılıman havada 30,57 km/sa hızla 759 km, ısıtma açıkken 55,55 km/sa hızla 443 km’dir. Kilometre başına tüketimler sırasıyla 79,0 ve 135,5 Wh olur. Daha düşük hızda hava direnci azalır, fakat aynı kilometreyi almak daha uzun sürdüğü için ısıtıcıya daha çok enerji gider. Hesapta kış koşullarını temsil eden değişken ısıtıcının çektiği güçtür."
+    "result": "25 + 52,5 + 22,5 = 100 Wh. İlk enerjinin tamamını üç yerde izledik. Bir sonraki denemede bataryada yalnız 40 Wh boş yer bırakıp hangi iki sayının değiştiğine bak."
   },
   "misconceptions": [
     {
@@ -179,37 +212,37 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
   },
   "quiz": [
     {
-      "question": "Araç 80’den 40 km/sa hıza indi. Kayıpsız geri kazanım varsayarsan ilk 100 birimin en çok kaçı bataryaya dönmüş olabilir?",
+      "question": "Araç 100 Wh hareket enerjisiyle yola çıkıyor. Hızı yarıya düşünce açığa çıkan enerjinin %40’ı geri kazanılıyor. Yeterli boşluk varsa bataryaya kaç Wh döner?",
       "options": [
-        "25 birim",
-        "50 birim",
-        "75 birim",
-        "100 birim"
+        "20 Wh",
+        "40 Wh",
+        "30 Wh",
+        "75 Wh"
       ],
       "answer": 2,
-      "explanation": "Araç hâlâ ilk enerjisinin dörtte birini taşıyor. Bataryaya dönebilecek en büyük pay geriye kalan 75 birimdir."
+      "explanation": "75 Wh azaldı ve bunun %40’ı 30 Wh. Kalan 25 Wh hâlâ hareket enerjisi."
     },
     {
-      "question": "96s2p paket aynı hücrelerle 192s1p olarak yeniden diziliyor ve yine 100 kW veriyor. Direnci 20 mΩ olan kablodaki ısı ile hücrelerdeki ısı için hangisi doğrudur?",
+      "question": "Aynı 60 Wh enerjiyi 6 saniye yerine 3 saniyede aktarmak istersen ortalama güç nasıl değişir?",
       "options": [
-        "İkisi de dörtte bire iner",
-        "İkisi de yarıya iner",
-        "Kablo ısısı dörtte bire iner, hücre ısısı değişmez",
-        "Kablo ısısı değişmez, hücre ısısı dörtte bire iner"
+        "Sabit kalır",
+        "Yarıya iner",
+        "İki katına çıkar",
+        "Dört katına çıkar"
       ],
       "answer": 2,
-      "explanation": "Gerilim iki katına, akım yarıya iner. Kablonun direnci sabit olduğundan ısısı (½)² = ¼ olur: 1683 W'tan 421 W'a. Paketin iç direnci ise s·r/p kuralıyla dört katına çıkar (57,6 → 230,4 mΩ); (½)² × 4 = 1 ve hücre ısısı 4847 W olarak kalır. Hücre açısından bakarsan: her hücreden geçen akım aynıdır."
+      "explanation": "Güç, enerji bölü süredir. Süre yarıya inince güç iki katına çıkar."
     },
     {
-      "question": "Varsayılan motorda toplam dişli oranı 9'dan 6'ya indirilirse (Uzun dişli) en yüksek hız ve 0 → 100 km/sa süresi nasıl değişir?",
+      "question": "Isıtıcı sabit 2 kW güç çekiyor. Aynı rotayı 30 dakika yerine 45 dakikada tamamlarsan yalnızca ısıtıcı ne kadar ek enerji tüketir?",
       "options": [
-        "En yüksek hız değişmez, 0 → 100 süresi uzar",
-        "En yüksek hız 1,5 katına çıkar, süre değişmez",
-        "İkisi de değişmez",
-        "En yüksek hız üçte ikisine iner, süre kısalır"
+        "0,5 kWh",
+        "0,25 kWh",
+        "1 kWh",
+        "1,5 kWh"
       ],
       "answer": 0,
-      "explanation": "En yüksek hız sabit güç bölgesindedir; orada tekerleğe giden güç η·P'dir ve dişli oranını içermez, kök 216,03 km/sa olarak kalır. Dişli küçülünce kalkış kuvveti η·G·T/r 7364 N'dan 4909 N'a düşer ve 0 → 100 süresi 9,87 s'den 11,88 s'ye uzar. Devir sınırı 331,8 km/sa'e çıktığı için engel olmaz."
+      "explanation": "Ek süre 15 dakika, yani çeyrek saat. 2 kW × 0,25 saat = 0,5 kWh."
     }
   ],
   "next": [
@@ -268,5 +301,12 @@ window.ACELYA_DIGEST["elektrikli-araclar"] = {
       "question": "Kayıp şeridi batarya şeridinden kaç birim daha uzun? İki şeridin toplamının 75 olmasını nasıl açıklarsın?",
       "description": "İki saniye geçti. Hız 40 km/sa. Hareket enerjisi 25 birim, bataryaya dönen 30 birim, kayıp 45 birim."
     }
+  },
+  "reading": {
+    "question": "Hız yarıya indiğinde enerjinin ne kadarı bataryaya döner?",
+    "intro": "80 km/sa hızla giden bir otomobil yavaşlıyor. Gösterge 40 km/sa değerini gösterdiğinde iki kişi de ekrana bakıyor. Biri “Enerjinin yarısı kaldı” diyor. Öteki “Geri kazanım %70 ise bataryaya 70 birim dönmüştür” diye düşünüyor. İkisinin de hesabını sınayalım.",
+    "lens": "İkinci saniyede sarı şeridi oku. Eksilen kısmı turkuaz ve kırmızı şeritlere paylaştır. Geri kazanımı değiştirince aynı anda hangi değer yerinde kalıyor?",
+    "practice": "Frenlemeden sonra üç payı karşılaştır",
+    "takeaway": "Önce aracın hareket enerjisinin ne kadar azaldığını bul. Geri kazanım oranını bu azalmaya uygula. Sonra bataryanın ne kadar enerjiye yer açabildiğini ve bu enerjiyi ne kadar hızlı alabildiğini kontrol et."
   }
 };

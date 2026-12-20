@@ -2539,7 +2539,7 @@ window.ACELYA_CATALOG = {
   },
   "elektrikli-araclar": {
     "title": "Elektrikli Araçlar: Pilden Tekerleğe Enerji",
-    "tagline": "Hızın yarıya indiğinde hareket enerjisinin ne kadarı kalır? Fren sırasında bataryaya dönen payı ölç, sonra aynı aracın şehir ve otoyol tüketimini karşılaştır.",
+    "tagline": "Hız yarıya indiğinde azalan hareket enerjisini izle. Bataryanın boş yerini değiştir, aynı frenlemenin iki sürüşte neden farklı sonuç verdiğini bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2654,7 +2654,7 @@ window.ACELYA_CATALOG = {
   },
   "elektronik-muhendisligi": {
     "title": "Analog Elektronik: Kum Tanesinden Yükseltece",
-    "tagline": "Bir kum tanesine birkaç yabancı atom karıştır: önce akımı tek yöne geçiren bir kapı, sonra işareti iki yüz kat büyüten bir yükselteç çıkar. Dört analog devrede el hesabını ölçümle yarıştır.",
+    "tagline": "Diyotu ters çevir, gerilim dalgasının hangi yarısının dirençte kaldığını gör. Ardından 0,7 V yaklaşımını gerçekçi bir eğriyle karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3518,7 +3518,7 @@ window.ACELYA_CATALOG = {
   },
   "gemi-makineleri-isletme-muhendisligi": {
     "title": "Gemi Makineleri: Silindirden Pervaneye, Pervaneden Dengeye",
-    "tagline": "Silindirde ısının ne zaman verildiği verimi, pervanenin küp yasası hızın yakıt bedelini, metasantr da teknenin doğrulma gücünü belirler. Bir makine zabitinin üç hesabı, tek sayfada.",
+    "tagline": "Bir duba yana yatınca su altındaki alanı izle. Yükü yükseltip kuvvetlerin döndürme yönünü değiştir. Sonra aynı seferde hız ile yakıtı karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3994,7 +3994,7 @@ window.ACELYA_CATALOG = {
   },
   "hidrolik-sistemler": {
     "title": "Hidrolik Sistemler: Debi, Yük ve Güç",
-    "tagline": "Bir piston 8 cm inerken diğeri neden yalnız 4 cm yükseliyor? Yağı dilim dilim izle. Sonra silindir yavaşlarken motorun gücünün nasıl artabildiğini çöz.",
+    "tagline": "Tek bir pistonda içeri girenden daha fazla yağın nasıl çıkabildiğini izle. Milin alanını değiştir, hızı ölç ve pompanın verdiği gücün nereye gittiğini bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 28,
@@ -5380,7 +5380,7 @@ window.ACELYA_CATALOG = {
   },
   "kontrol-kurami": {
     "title": "Kontrol Kuramı: Kutuplar, Paylar ve PID",
-    "tagline": "Bir ibre hedefe hemen varıyor, öteki yavaşça yaklaşıyor. İki ibrenin bıraktığı izlerden hangisinin önce durulduğunu bul.",
+    "tagline": "Bir yük platformunu rafa getir. İlk geçişi son girişle karşılaştır, sönüm ve kabul aralığının yerleşme süresine etkisini ölç.",
     "field": "Mühendislik",
     "level": "Lisans",
     "minutes": 35,
@@ -6018,7 +6018,7 @@ window.ACELYA_CATALOG = {
   },
   "makine-muhendisligi": {
     "title": "Makine Mühendisliği: Çevrim, Dişli, Titreşim ve Isı",
-    "tagline": "Gaz türbininde verim neden sıcaklığa değil basınç oranına bakar, yay titreşimi ne zaman keser, beş santim köpük neden tuğla duvardan çok yalıtır? Dört deneyde önce ölç, sonra formülle karşılaştır.",
+    "tagline": "Titreşen bir kızağın üstünde kamerayı sabit tutmayı dene. Ardından türbinde, dişlide ve ısı geçişinde giriş ile çıkışın nasıl değiştiğini izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6259,7 +6259,7 @@ window.ACELYA_CATALOG = {
   },
   "mekatronik-muhendisligi": {
     "title": "Mekatronik: Kendi Hatasını Düzelten Makineler",
-    "tagline": "Motor, sensör ve denetleyici tek döngüde: DC motorun iki zaman sabiti, enkoderin sayım hatası, ADC'nin örtüşmesi, ayrık PID'nin kararlılık sınırı ve en iyi dişli oranı, hepsi ölçülüp kuramla karşılaştırılıyor.",
+    "tagline": "İbrenin döndüğünü görüyorsun ama sayaç aynı sayıda kalıyor. İki açıyı ayıran çizgiyi bul. Ardından motorun hatayı nasıl düzelttiğini izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7106,7 +7106,7 @@ window.ACELYA_CATALOG = {
   },
   "otomotiv-muhendisligi": {
     "title": "Otomotiv Mühendisliği: Pistondan Tekerleğe, Tekerlekten Yola",
-    "tagline": "Pistonun gidip gelişi nasıl dönüşe, dönüş çekiş kuvvetine, kuvvet hıza ve durma mesafesine dönüşür? Krank-biyeli, Otto çevrimini, vitesi, freni ve virajı üç sekmede ölç, formülle karşılaştır.",
+    "tagline": "Krank dönerken pistonun yarı yolu geçtiği anı bul. Biyelin eğimiyle başlayan farkı ölç ve tekerleğe iletilen kuvvetin izini sür.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7123,7 +7123,7 @@ window.ACELYA_CATALOG = {
   },
   "otonom-araclar-ve-iha": {
     "title": "Otonom Araçlar ve İHA: Ölçen, Kestiren, Düzelten Makineler",
-    "tagline": "Sürücüsüz araç da drone da aynı döngüyü döndürür: algıla, kestir, planla, denetle. Dört canlı deneyde PID'yi, Kalman süzgecini, yol izlemeyi ve durma mesafesini önce ölç, sonra kuramla karşılaştır.",
+    "tagline": "Bir müze arabasının tekerlekleri ve kamerası farklı konumlar bildiriyor. İki ölçümü birleştir, ardından bağımsız bir kayıtla tahminini sına.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7490,7 +7490,7 @@ window.ACELYA_CATALOG = {
   },
   "plc-hidrolik-pnomatik-cnc-cadcam": {
     "title": "Otomasyon: Beyin, Kas ve Dijital Köprü",
-    "tagline": "Bir parça algılayıcının önünden geçtiği hâlde kayıtta görünmeyebilir. Bantla denetleyicinin saatlerini karşılaştır, sonra hareket sıralarını ve takım yollarını incele.",
+    "tagline": "Banttan geçen iki kutunun tek kutu gibi görünmesine yol açan eksik kaydı bul. Tarama anını değiştir, sonra aynı mantığı hareket sırasına ve takım yoluna taşı.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -7965,7 +7965,7 @@ window.ACELYA_CATALOG = {
   },
   "robotik-ve-kinematik": {
     "title": "Robotik ve Kinematik: Eklem Açılarından Uç Noktaya ve Geri",
-    "tagline": "Açılardan uç noktaya gitmek tek satırlık bir hesap; geri dönmek ise iki, bir ya da hiç çözümü olan bir bulmaca. Jacobian bu iki yönü birbirine bağlar ve kolun nerede çaresiz kaldığını söyler.",
+    "tagline": "Kalem iki uca değebiliyor. Peki aradaki çizgiyi tamamlayabilir mi? İki çemberle dirseğin yerini bul, sonra robotun uzanamadığı bölgeyi keşfet.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9409,7 +9409,7 @@ window.ACELYA_CATALOG = {
   },
   "ucak-muhendisligi-ve-aerodinamik": {
     "title": "Aerodinamik: Havayı Aşağı İten Kanat",
-    "tagline": "Bir hava izinin kanattan sonra ne kadar aşağı saptığını ölç. Ardından kanadın yukarı doğru aldığı kuvveti hesapla ve basınç dağılımıyla karşılaştır.",
+    "tagline": "Hava aşağı saparken kanadın kazandığı kaldırmayı hesapla. İki bölgede basıncı değiştirip aynı kuvveti kanadın farklı yerlerine taşı.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,

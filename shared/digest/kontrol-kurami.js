@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kontrol-kurami"] = {
-  "predict": "Sol ibre en yüksekte hangi değeri gösterecek? Hangi ibre 98 ile 102 arasına girip orada daha önce kalacak?",
+  "predict": "Sol ibre ilk kez 100’e ulaştığında kutu aktarılabilir mi? Altıncı saniyede hangi ibrenin 98–102 aralığında kalmasını beklersin?",
   "transfer": {
-    "prompt": "Hedef 50, kabul aralığı %2. İbre 3. saniyede 50, 4. saniyede 52, 5. saniyede 50,5 gösteriyor. Bu üç ölçümden yerleşme anını tam olarak çıkarabilir misin?",
-    "answer": "Kabul aralığı 49 ile 51 arasındadır. İbre 4. saniyede aralığın dışına çıktığına göre 3. saniyede yerleşmemişti. Beşinci saniyede aralıkta olması da daha sonra dışarı çıkmayacağını kanıtlamaz."
+    "prompt": "Bir platforma ait fotoğrafta 100 mm hedef için göstergede 101 mm ve saatte 6 s görünüyor. Bir teknisyen, ±2 mm için yerleşme süresini 6 s diye yazıyor. Kaydın hangi iki bölümünü daha görmek istersin?",
+    "answer": "101 mm o anda bant içinde. Sonraki kayıtta 98–102 mm dışına çıkıp çıkmadığını ararım. Hep içeride kalıyorsa önceki kayda dönüp son kez ne zaman dışarıda kaldığını bulurum. Son giriş 6 saniyeden önce de gerçekleşmiş olabilir. Sonlu kayıtta sonrasını yorumlamak için modelin sınırlarını da bilmeliyim."
   },
   "slug": "kontrol-kurami",
   "title": "Kontrol Kuramı: Kutuplar, Paylar ve PID",
   "field": "Mühendislik",
   "level": "Lisans",
   "minutes": 35,
-  "tagline": "Bir ibre hedefe hemen varıyor, öteki yavaşça yaklaşıyor. İki ibrenin bıraktığı izlerden hangisinin önce durulduğunu bul.",
-  "hook": "İki ibreye de 100’ü göstermelerini söyledin. Birincisi 100’den geçtiğinde ikincisi hâlâ geride. Birinciyi daha başarılı saymak için birkaç saniye erken davranmış olabilir misin?",
-  "bigIdea": "Bir sistemin hedefi ilk kez yakaladığı an ile hedefe yakın kalmaya başladığı an farklı olabilir. Hız, aşım ve yerleşme süresini ayrı ölçtüğünde geri beslemenin neyi iyileştirdiğini görebilirsin.",
+  "tagline": "Bir yük platformunu rafa getir. İlk geçişi son girişle karşılaştır, sönüm ve kabul aralığının yerleşme süresine etkisini ölç.",
+  "hook": "Hedefe önce varan ibre neden daha geç durulur? Bir depoda iki platform kutuları aynı rafa taşıyor. İlk platform rafı hızla geçip geri dönüyor. İkincisi daha yavaş yaklaşıyor. Kutuyu kaydırmak için platformun raf hizasında kalması gerekiyor. Hangi kutu önce hazır olur?",
+  "bigIdea": "Bir makineye yeni bir hedef verdiğinde ilk hareketi sana ne kadar çabuk tepki verdiğini gösterir. Hedefin ötesine ne kadar geçtiğine <strong>aşım</strong> diyoruz. İzin verilen aralığa girip bir daha çıkmadığı ana kadar geçen süre ise <strong>yerleşme süresi</strong>.",
   "story": [
     "Bir müzik kaydını dinlemeye hazırlanıyorsun. Pikap tablası hızlanıp istediğin dönüş hızını buluyor. Tam o anda ibreye bakan biri her şeyin yolunda olduğunu söylüyor. Bir saniye sonra bakan ise ibrenin hedefin ötesine geçtiğini görüyor. İkisi de doğru bir gözlem yapmış olabilir.",
     "Tek bir fotoğraf yerine ibrenin ucuna bir kalem, altına da kayan bir kâğıt yerleştir. Kâğıtta biriken çizgi sana hem ilk geçişi hem de hareketin ne zaman durulduğunu gösterecek. Kadranın altındaki iki izi bu gözle oku.",
@@ -20,66 +20,102 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
   ],
   "core": [
     {
-      "heading": "Hareketi belirleyen kutuplar",
-      "body": "Sistem başlangıçta durgun olsun. Hedefi bir anda değiştirdiğinde aldığın cevaba basamak yanıtı denir. Doğrusal ve zamanla değişmeyen bir sistemde çıkışın Laplace dönüşümünü girişinkine bölerek transfer fonksiyonunu elde edersin. Sadeleştirilmiş paydanın kökleri kutuplardır. Kutupların gerçek kısmı hareketin ne kadar hızlı söndüğünü, sanal kısmı salınımın hızını belirler. Sahnede kazanç bir, doğal frekans saniyede bir radyandır.",
-      "formula": "G(s) = Kω<sub>n</sub>²/(s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²),  s = −ζω<sub>n</sub> ± jω<sub>n</sub>√(1 − ζ²)",
-      "formulaNote": "ζ sönüm oranı, ω<sub>n</sub> doğal frekans (rad/s); ζ < 1'de kutuplar karmaşık eşleniktir ve yanıt ω<sub>d</sub> = ω<sub>n</sub>√(1 − ζ²) ile salınır."
-    },
-    {
-      "heading": "İlk tepe ve yerleşme süresi",
-      "body": "Bir ibrenin son değerinin %10’undan %90’ına gelmesi yükselme süresidir. İlk tepeye kadar geçen süreyi ayrıca ölç. Tepenin son değeri yüzde kaç geçtiğine aşım deriz. Yerleşme için ibrenin %2’lik banda son kez girişine bak. Sıfırı olmayan, az sönümlü bu ikinci dereceden modelde aşım yalnız sönüm oranına bağlıdır. Yanıtı çevreleyen zarfın banda giriş zamanı, gerçek yerleşme süresine bir üst sınır verir.",
+      "heading": "İlk geçişle son girişi ayır",
+      "body": "Hedefi sıfırdan bir anda 100 mm’ye çıkarmak bir <strong>basamak</strong> komutudur. Platform 99 mm’ye varır, 110 mm’ye çıkar, sonra 101 mm’ye inip orada kalırsa ilk geçişte hazır değildi. 98–102 mm aralığı için son girişini ararsın. En büyük değer 110 mm ise aşım 10 mm, yani %10’dur.",
       "formula": "%OS = 100·e<sup>−πζ/√(1−ζ²)</sup> · t<sub>zarf</sub> = −ln(0,02·√(1 − ζ²))/(ζω<sub>n</sub>)",
-      "formulaNote": "ζ = 0,5 iken aşım %16,30 olur. Doğal frekans 2 rad/s ise zarf 4,056 saniyede banda girer. Sık kullanılan 4/(ζω<sub>n</sub>) yaklaşımı 4 saniye verir. Sağ yarı düzlem sıfırı eklediğinde yanıt önce ters yöne gider."
+      "formulaNote": "ζ = 0,5 iken aşım %16,30 olur. Doğal frekans 2 rad/s ise zarf 4,056 saniyede banda girer. Sık kullanılan 4/(ζω<sub>n</sub>) yaklaşımı 4 saniye verir. Sağ yarı düzlem sıfırı eklediğinde yanıt önce ters yöne gider.",
+      "more": "Tepe zamanını ve hata zarfını hesapla",
+      "further": [
+        "Bir ibrenin son değerinin %10’undan %90’ına gelmesi yükselme süresidir. İlk tepeye kadar geçen süreyi ayrıca ölç. Tepenin son değeri yüzde kaç geçtiğine aşım deriz. Yerleşme için ibrenin %2’lik banda son kez girişine bak. Sıfırı olmayan, az sönümlü bu ikinci dereceden modelde aşım yalnız sönüm oranına bağlıdır. Yanıtı çevreleyen zarfın banda giriş zamanı, gerçek yerleşme süresine bir üst sınır verir."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Kazanç değişince kutupların yolu",
-      "body": "Birim negatif geri beslemeli çevrimde kapalı çevrim kutupları 1 + K·G(s) = 0'ın kökleridir. K sıfırdan sonsuza giderken bu kökler açık çevrim kutuplarından çıkıp ya sıfırlara ya da asimptotlar boyunca sonsuza gider; çizilen yol <strong>kök yeridir</strong>. Birkaç kural yolu hesap yapmadan çizdirir: n − m dal sonsuza gider, asimptotlar tek bir merkezde buluşur ve eşit açılarla ayrılır; iki dalın gerçel eksenden ayrıldığı nokta dK/ds = 0 koşulundan çıkar. Kutupların sanal ekseni kestiği kazanç ise kök bulmadan Routh tablosundan okunur: ilk sütundaki işaret değişimi sayısı sağ yarı düzlemdeki kök sayısına eşittir, bir satırın sıfırlandığı K <strong>sınır kazancı</strong> K<sub>u</sub>'dur. Örneğin s³ + 3s² + 2s + K için s¹ satırı (6 − K)/3'tür: K<sub>u</sub> = 6, s² satırından 3s² + 6 = 0, yani ω = √2 rad/s.",
-      "formula": "σ = (Σp − Σz)/(n − m),  açılar = (2k + 1)·180°/(n − m)",
-      "formulaNote": "p kutuplar, z sıfırlar, n ve m sayıları. 1/[s(s + 1)(s + 2)] için merkez −1, açılar 60°, 180°, 300°."
+      "heading": "Hareketin izini oku",
+      "body": "Salıncaktan indiğinde boş salıncak bir süre gidip gelir. Her dönüşte salınımın küçülmesine <strong>sönüm</strong> denir. Filmde iki düzeneğin doğal frekansı aynı. Sönüm oranı 0,26 olan salınım büyük bir tepe yapıyor. Oran 1 olduğunda bu modelde hedefe alttan, aşmadan yaklaşıyorsun.",
+      "formula": "G(s) = Kω<sub>n</sub>²/(s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²),  s = −ζω<sub>n</sub> ± jω<sub>n</sub>√(1 − ζ²)",
+      "formulaNote": "ζ sönüm oranı, ω<sub>n</sub> doğal frekans (rad/s); ζ < 1'de kutuplar karmaşık eşleniktir ve yanıt ω<sub>d</sub> = ω<sub>n</sub>√(1 − ζ²) ile salınır.",
+      "more": "İkinci dereceden bir sistemin kutupları",
+      "further": [
+        "Sistem başlangıçta durgun olsun. Hedefi bir anda değiştirdiğinde aldığın cevaba basamak yanıtı denir. Doğrusal ve zamanla değişmeyen bir sistemde çıkışın Laplace dönüşümünü girişinkine bölerek transfer fonksiyonunu elde edersin. Sadeleştirilmiş paydanın kökleri kutuplardır. Kutupların gerçek kısmı hareketin ne kadar hızlı söndüğünü, sanal kısmı salınımın hızını belirler. Sahnede kazanç bir, doğal frekans saniyede bir radyandır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Gecikme kararlılık payını nasıl etkiler?",
-      "body": "Çevrimi s = jω boyunca incelemek kararlılığa başka bir kapıdan girer. Açık çevrim L(jω)'nın büyüklüğü 1 olduğu frekans <strong>kazanç kesişimi</strong> ω<sub>c</sub>'dir; orada faz −180°'den ne kadar yukarıdaysa o kadar <strong>faz payı</strong> vardır. Faz −180° olduğunda büyüklük 1'in ne kadar altındaysa o kadar <strong>kazanç payı</strong> vardır. Paylar açık çevrimi kararlı, tek kesişimli sistemlerde güvenilirdir; genel cevap <strong>Nyquist ölçütüdür</strong>: L(jω) eğrisinin −1 noktasını saat yönünde sarma sayısı N, açık çevrimdeki sağ yarı düzlem kutbu sayısı P ise kapalı çevrimde Z = N + P kararsız kutup vardır. Ölü zaman e<sup>−sT</sup> büyüklüğü değiştirmez, yalnız fazı ωT kadar düşürür; bu yüzden ω<sub>c</sub>'de faz payını sıfıra indiren gecikme doğrudan hesaplanır.",
-      "formula": "Z = N + P,  T* = PM₀/ω<sub>c</sub>",
-      "formulaNote": "PM₀ gecikmesiz faz payı (radyan). 1/[s(s + 1)(s + 2)], K = 1 için PM₀ = 53,411°, ω<sub>c</sub> = 0,44575 rad/s, T* = 2,0913 s."
-    },
-    {
-      "heading": "Hata, birikim ve değişim hızı",
-      "body": "Oransal terim hatayı şimdi düzeltir, ama tek başına kalıcı bir hata bırakır: düzeltme yapmak için hata gerekir. G(0) = 1 olan tesiste K<sub>p</sub> = 3 ile hata r/(1 + 3) = 0,25'te durur. İntegral terim geçmiş hataları biriktirir ve hata sıfır olmadan durulmaz; kalıcı hatayı yok eden odur. Türev terim eğilime bakar ve sönüm ekler; sayfada olduğu gibi hataya değil ölçülen çıkışa uygulanırsa hedef basamağında ani bir 'tekme' vermez. Gerçek eyleyicinin sınırı vardır: u doymada kaldıkça integral boşuna büyür ve hedef aşıldıktan sonra uzun süre geri itmeye devam eder. Buna <strong>integral şişmesi</strong> (windup) denir; doymadayken integrali durduran <strong>kenetleme</strong> bunun ilacıdır. Ziegler–Nichols tablosu yalnız K<sub>u</sub> ve T<sub>u</sub>'dan bir başlangıç ayarı verir; çeyrek sönüm hedeflediği için çoğu tesiste büyük aşma yapar.",
+      "heading": "Düzeltmeyi hangi bilgiye dayandırırsın?",
+      "body": "Bir pikabın hızı düşünce motoru hızlandırmak istersin. Oransal denetim (P) anlık hataya, integral (I) hatanın zamanla biriken toplamına, türev (D) değişim hızına bakar. Sabit bir yükte küçük bir hız farkı sürüyorsa, birikim bu farkı giderebilir. Aşırı birikim ise yük kalkınca gereğinden büyük bir düzeltmeye yol açabilir.",
       "formula": "u = K<sub>p</sub>e + K<sub>i</sub>∫e dt − K<sub>d</sub>·dy/dt,  e<sub>∞</sub> = (r − G(0)d)/(1 + K<sub>p</sub>G(0))",
-      "formulaNote": "İkinci formül yalnız P denetimi (K<sub>i</sub> = 0) içindir; d tesis girişine eklenen yük bozucusu. Ziegler–Nichols: K<sub>p</sub> = 0,6K<sub>u</sub>, T<sub>i</sub> = T<sub>u</sub>/2, T<sub>d</sub> = T<sub>u</sub>/8."
+      "formulaNote": "İkinci formül yalnız P denetimi (K<sub>i</sub> = 0) içindir; d tesis girişine eklenen yük bozucusu. Ziegler–Nichols: K<sub>p</sub> = 0,6K<sub>u</sub>, T<sub>i</sub> = T<sub>u</sub>/2, T<sub>d</sub> = T<sub>u</sub>/8.",
+      "more": "PID denetleyicisinin üç terimi",
+      "further": [
+        "Oransal terim hatayı şimdi düzeltir, ama tek başına kalıcı bir hata bırakır: düzeltme yapmak için hata gerekir. G(0) = 1 olan tesiste K<sub>p</sub> = 3 ile hata r/(1 + 3) = 0,25'te durur. İntegral terim geçmiş hataları biriktirir ve hata sıfır olmadan durulmaz; kalıcı hatayı yok eden odur. Türev terim eğilime bakar ve sönüm ekler; sayfada olduğu gibi hataya değil ölçülen çıkışa uygulanırsa hedef basamağında ani bir 'tekme' vermez. Gerçek eyleyicinin sınırı vardır: u doymada kaldıkça integral boşuna büyür ve hedef aşıldıktan sonra uzun süre geri itmeye devam eder. Buna <strong>integral şişmesi</strong> (windup) denir; doymadayken integrali durduran <strong>kenetleme</strong> bunun ilacıdır. Ziegler–Nichols tablosu yalnız K<sub>u</sub> ve T<sub>u</sub>'dan bir başlangıç ayarı verir; çeyrek sönüm hedeflediği için çoğu tesiste büyük aşma yapar."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Düzeltme büyüyünce ne değişir?",
+      "body": "Bir milimetrelik hataya verdiğin komutu iki katına çıkarırsan <strong>kazancı</strong> artırırsın. Başta daha hızlı yükselen bir sistem sonunda daha uzun süre sallanabilir. Denklemin doğal hareketi belirleyen köklerine kutup denir. Kök yeri çizimi, kazanç değiştikçe kutupların nereye gittiğini gösterir.",
+      "formula": "σ = (Σp − Σz)/(n − m),  açılar = (2k + 1)·180°/(n − m)",
+      "formulaNote": "p kutuplar, z sıfırlar, n ve m sayıları. 1/[s(s + 1)(s + 2)] için merkez −1, açılar 60°, 180°, 300°.",
+      "more": "Kazanç sınırı için ayrıntılı örnek",
+      "further": [
+        "Birim negatif geri beslemeli çevrimde kapalı çevrim kutupları 1 + K·G(s) = 0'ın kökleridir. K sıfırdan sonsuza giderken bu kökler açık çevrim kutuplarından çıkıp ya sıfırlara ya da asimptotlar boyunca sonsuza gider; çizilen yol <strong>kök yeridir</strong>. Birkaç kural yolu hesap yapmadan çizdirir: n − m dal sonsuza gider, asimptotlar tek bir merkezde buluşur ve eşit açılarla ayrılır; iki dalın gerçel eksenden ayrıldığı nokta dK/ds = 0 koşulundan çıkar. Kutupların sanal ekseni kestiği kazanç ise kök bulmadan Routh tablosundan okunur: ilk sütundaki işaret değişimi sayısı sağ yarı düzlemdeki kök sayısına eşittir, bir satırın sıfırlandığı K <strong>sınır kazancı</strong> K<sub>u</sub>'dur. Örneğin s³ + 3s² + 2s + K için s¹ satırı (6 − K)/3'tür: K<sub>u</sub> = 6, s² satırından 3s² + 6 = 0, yani ω = √2 rad/s.",
+        "Birim negatif geri beslemeli bir sistemde açık çevrim fonksiyonu L(s) = K/[s(s + 1)(s + 2)]. Hangi pozitif kazançlarda kapalı çevrim kararlıdır? K = 1 için kazanç payını, faz payını ve kritik gecikmeyi hesapla.",
+        "Karakteristik polinom s³ + 3s² + 2s + K olur. Routh tablosunun ilk sütununda 1, 3, (6 − K)/3 ve K bulunur. Hepsinin pozitif olması için 0 &lt; K &lt; 6 gerekir.",
+        "Sınırda K = 6 yaz. Polinom (s + 3)(s² + 2) olur. İki kök ±j√2 olduğundan sönmeyen salınımın açısal frekansı √2 rad/s. K = 1 iken sınıra ulaşmak için altı kat kazanç gerekir. Desibel cinsinden 20 log₁₀ 6 ≈ 15,56 dB.",
+        "K = 1 için genliğin 1 olduğu frekansı bul. ω²(ω² + 1)(ω² + 4) = 1 denkleminin pozitif kökü yaklaşık 0,44575 rad/s.",
+        "Faz payı 90° − arctan(0,44575) − arctan(0,222875) ≈ 53,41°. Radyana çevirince 0,9322 bulursun. Fazı bu kadar azaltan gecikme T = 0,9322 / 0,44575 ≈ 2,09 saniyedir.",
+        "Bode bölümünde kritik gecikmenin hemen altını ve üstünü dene. Faz payının işaretini, ardından sağ yarı düzlemdeki kutup sayısını kontrol et.",
+        "Sınır kazancı 6, sınırdaki açısal frekans √2 ≈ 1,414 rad/s’dir. K = 1 için kazanç payı 6 kat, faz payı 53,41° ve kritik gecikme yaklaşık 2,09 saniyedir. Gecikme kazancın genliğini değiştirmeden fazı geriye kaydırabilir. Bu yüzden yalnız kazanç payını okumak burada salınım eşiğini belirlemeye yetmez."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Gecikmeyi de hesaba kat",
+      "body": "Gördüğün konum biraz önce ölçüldüyse düzeltme de geçmişe aittir. Platform aşağıdayken hesaplanan yukarı komutu, rafı geçtikten sonra uygulanabilir. Böyle bir gecikme, düzeltmenin salınımı beslemesine yol açabilir. Faz payı ölçümü, bu riski incelemenin yollarından biridir.",
+      "formula": "Z = N + P,  T* = PM₀/ω<sub>c</sub>",
+      "formulaNote": "PM₀ gecikmesiz faz payı (radyan). 1/[s(s + 1)(s + 2)], K = 1 için PM₀ = 53,411°, ω<sub>c</sub> = 0,44575 rad/s, T* = 2,0913 s.",
+      "more": "Faz payından kritik gecikmeye",
+      "further": [
+        "Çevrimi s = jω boyunca incelemek kararlılığa başka bir kapıdan girer. Açık çevrim L(jω)'nın büyüklüğü 1 olduğu frekans <strong>kazanç kesişimi</strong> ω<sub>c</sub>'dir; orada faz −180°'den ne kadar yukarıdaysa o kadar <strong>faz payı</strong> vardır. Faz −180° olduğunda büyüklük 1'in ne kadar altındaysa o kadar <strong>kazanç payı</strong> vardır. Paylar açık çevrimi kararlı, tek kesişimli sistemlerde güvenilirdir; genel cevap <strong>Nyquist ölçütüdür</strong>: L(jω) eğrisinin −1 noktasını saat yönünde sarma sayısı N, açık çevrimdeki sağ yarı düzlem kutbu sayısı P ise kapalı çevrimde Z = N + P kararsız kutup vardır. Ölü zaman e<sup>−sT</sup> büyüklüğü değiştirmez, yalnız fazı ωT kadar düşürür; bu yüzden ω<sub>c</sub>'de faz payını sıfıra indiren gecikme doğrudan hesaplanır."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "<a href='#pikap-hizi-atolyesi'>Fırça plağa değdiğinde hangi ayar 45 devri korur?</a> P ve PI ayarlarının hız kayıtlarını karşılaştır. Ardından sönüm oranını sabit tutup hız ölçeğini değiştir. Kazancı ve gecikmeyi ayrı ayrı artırınca ibreyi izle.",
+    "intro": "<a href='#pikap-hizi-atolyesi'>Fırça plağa değdiğinde hangi ayar 45 devri korur?</a> Pikabın hızını izle. Ardından aynı soruyu konum için düşün. Tepkiyi hızlandırmak, kalıcı hatayı gidermek ve aşımı sınırlamak için hangi ayarları değiştirirsin?",
     "experiments": [
       {
-        "title": "Aşmayı yalnız açı belirler",
-        "predict": "Doğal frekansı iki katına çıkarırsan ilk tepe yükselir mi, yoksa yalnızca zamanı mı değişir?",
+        "title": "Zaman ölçeği değişince tepe",
+        "predict": "Sönüm aynıyken doğal frekansı iki katına çıkarırsan tepe yüksekliği ile tepe zamanı nasıl değişir?",
         "do": "Transfer fonksiyonu bölümünde sönüm oranını 0,2 seç. Doğal frekansı önce 2, sonra 4 rad/s yap. Aşım, tepe zamanı ve yerleşmeyi karşılaştır.",
         "observe": "Aşım iki durumda da %52,66. İlk tepe 1,603 saniyeden yaklaşık 0,802 saniyeye, yerleşme 9,801 saniyeden 4,900 saniyeye iner.",
-        "explain": "Sönüm oranı değişmediği için eğrinin biçimi korunur. Zaman ekseni yarıya sıkışır. Sağ yarı düzlem sıfırı örneğinde yeni bir terim eklenir ve bu basit karşılaştırmanın koşulları değişir."
+        "explain": "Sönüm oranı değişmediği için eğrinin biçimi korunur. Zaman ekseni yarıya sıkışır. Sağ yarı düzlem sıfırı örneğinde yeni bir terim eklenir ve bu basit karşılaştırmanın koşulları değişir.",
+        "id": "deney-asmayi-yalniz-aci-belirler"
       },
       {
-        "title": "Sanal ekseni hangi kazanç geçer?",
-        "predict": "Kazanç sınırına çok yaklaştığında hâlâ sönen bir yanıt görebilir misin?",
+        "title": "Kararlılığın sınırındaki iki kutup",
+        "predict": "Kazanç 6’ya yaklaşırken iki kutup hangi çizgiye yaklaşıyor? Zaman yanıtında bunun karşılığı ne olur?",
         "do": "Kök yeri bölümünde kazancı sınıra getir. K değerini ve kutupların gerçek kısmını oku. Sonra K = 10 yapıp sağdaki kutupları say.",
         "observe": "Kuramsal sınır 6. Sürgü yaklaşık 5,998’de kaldığı için iki kutup sanal eksenin hemen solunda. K = 10 olduğunda ikisi de sağda.",
-        "explain": "Gerçek kısım çok küçük ve negatifse sönüm çok yavaştır. Kısa bir zaman penceresinde sabit genlikli görünen salınımı sınıra tam ulaşmış sayma."
+        "explain": "Gerçek kısım çok küçük ve negatifse sönüm çok yavaştır. Kısa bir zaman penceresinde sabit genlikli görünen salınımı sınıra tam ulaşmış sayma.",
+        "id": "deney-sanal-ekseni-hangi-kazanc-gecer"
       },
       {
-        "title": "Gecikme faz payını yer, Nyquist sayar",
-        "predict": "İki saniyelik bir gecikmeye biraz daha süre eklediğinde kararlılık değişebilir mi?",
+        "title": "Düzeltme geç kalırsa",
+        "predict": "Kritik süreyi biraz aşan bir gecikme faz payının işaretini değiştirir mi? Salınımı hangi yönde etkiler?",
         "do": "Bode bölümünde başlangıç modeliyle kritik gecikme ayarını seç. Önce T = 2,05 sonra T = 2,20 saniye için faz payını ve kararsız kutup sayısını oku.",
         "observe": "Kritik süre yaklaşık 2,0913 saniye. İlk ayarda faz payı 1,055°, ikincide −2,776°. İkinci ayarda iki kutup sağ yarı düzlemde.",
-        "explain": "Saf gecikme genliği korurken fazı azaltır. Bu örnekte faz payının sıfıra indiği gecikmede iki kutup sanal ekseni geçip sağ yarı düzleme girer."
+        "explain": "Saf gecikme genliği korurken fazı azaltır. Bu örnekte faz payının sıfıra indiği gecikmede iki kutup sanal ekseni geçip sağ yarı düzleme girer.",
+        "id": "deney-gecikme-faz-payini-yer-nyquist-sayar"
       },
       {
-        "title": "Ziegler–Nichols ve şişen integral",
-        "predict": "Hedef değişince daha az taşan ayar, dış etki sonrasında da en hızlı toparlanan olur mu?",
+        "title": "Birikmiş hata yük kalkınca ne yapar?",
+        "predict": "Motor komutunu sınırlayıp integral birikimini serbest bıraktığında yük kalkınca hangi ayar hedefe daha geç döner?",
         "do": "PID bölümünde elle ayarı Ziegler–Nichols ayarıyla karşılaştır. Ardından doyma örneğinde integral kenetlemeyi açıp kapat.",
         "observe": "Aşım elle ayarda %2,43, diğerinde %52,20. Dış etki sonrasında toparlanma süreleri sırasıyla 10,16 ve 3,60 saniye. Doyma örneğinde kenetleme aşımı %55,69’dan %8,09’a indiriyor.",
-        "explain": "Hedefi izleme ve bozucu etkiyi giderme farklı ölçütlerdir. Kumanda sınırdayken aynı yönde biriken integral, daha sonra gereksiz bir tepkiye yol açabilir."
+        "explain": "Hedefi izleme ve bozucu etkiyi giderme farklı ölçütlerdir. Kumanda sınırdayken aynı yönde biriken integral, daha sonra gereksiz bir tepkiye yol açabilir.",
+        "id": "deney-ziegler-nichols-ve-sisen-integral"
       }
     ]
   },
@@ -98,16 +134,14 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
     }
   ],
   "worked": {
-    "title": "Sınır kazancı, faz payı ve kritik gecikme",
-    "prompt": "Birim negatif geri beslemeli bir sistemde açık çevrim fonksiyonu L(s) = K/[s(s + 1)(s + 2)]. Hangi pozitif kazançlarda kapalı çevrim kararlıdır? K = 1 için kazanç payını, faz payını ve kritik gecikmeyi hesapla.",
+    "title": "Altı saniyelik kaydı değerlendir",
+    "prompt": "Hedef 100 mm. Sönüm oranı 0,70 olan platform 2,90 saniyede 95 mm’yi geçiyor, 3,11 saniyede 98 mm’ye geliyor. İlk tepede 104,6 mm’ye çıkıyor. Sonra 5,98 saniyede 102 mm’ye inip 98–102 mm arasında kalıyor. ±5 mm ve ±2 mm için ne zaman hazırdır?",
     "steps": [
-      "Karakteristik polinom s³ + 3s² + 2s + K olur. Routh tablosunun ilk sütununda 1, 3, (6 − K)/3 ve K bulunur. Hepsinin pozitif olması için 0 &lt; K &lt; 6 gerekir.",
-      "Sınırda K = 6 yaz. Polinom (s + 3)(s² + 2) olur. İki kök ±j√2 olduğundan sönmeyen salınımın açısal frekansı √2 rad/s. K = 1 iken sınıra ulaşmak için altı kat kazanç gerekir. Desibel cinsinden 20 log₁₀ 6 ≈ 15,56 dB.",
-      "K = 1 için genliğin 1 olduğu frekansı bul. ω²(ω² + 1)(ω² + 4) = 1 denkleminin pozitif kökü yaklaşık 0,44575 rad/s.",
-      "Faz payı 90° − arctan(0,44575) − arctan(0,222875) ≈ 53,41°. Radyana çevirince 0,9322 bulursun. Fazı bu kadar azaltan gecikme T = 0,9322 / 0,44575 ≈ 2,09 saniyedir.",
-      "Bode bölümünde kritik gecikmenin hemen altını ve üstünü dene. Faz payının işaretini, ardından sağ yarı düzlemdeki kutup sayısını kontrol et."
+      "Önce geniş aralığın sınırlarını yaz. 95 ile 105 mm. İlk tepe 104,6 mm olduğundan platform üst sınırı geçmiyor. Daha sonraki salınımlar daha küçük.",
+      "Dar aralık 98–102 mm. İlk giriş 3,11 saniyede. 104,6 mm’lik tepe bu aralığın dışında kaldığı için saati burada durduramazsın.",
+      "Dönüşte platform 5,98 saniyede 102 mm’ye geliyor. Kayıtta bundan sonra aralığın dışına çıkmadığını görüyorsun."
     ],
-    "result": "Sınır kazancı 6, sınırdaki açısal frekans √2 ≈ 1,414 rad/s’dir. K = 1 için kazanç payı 6 kat, faz payı 53,41° ve kritik gecikme yaklaşık 2,09 saniyedir. Gecikme kazancın genliğini değiştirmeden fazı geriye kaydırabilir. Bu yüzden yalnız kazanç payını okumak burada salınım eşiğini belirlemeye yetmez."
+    "result": "Geniş aralıkta 2,90 s, dar aralıkta 5,98 s. Mekanizma aynı kaldı. Yalnızca kabul koşulunu değiştirerek 3,08 s fark elde ettin."
   },
   "misconceptions": [
     {
@@ -179,15 +213,15 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
   },
   "quiz": [
     {
-      "question": "Hedefi 100 olan bir gösterge ilk tepesinde 104,6’ya çıkıyor. Bu tepede aşım kaçtır?",
+      "question": "Hedef 100 mm, ilk tepe 104,6 mm. İz daha sonra 99 mm’nin altına düşmüyor ve yeni bir tepe ilkini aşmıyor. Hangi aralıkta ilk giriş aynı zamanda son giriştir?",
       "options": [
-        "%2",
-        "%4,6",
-        "%46",
-        "%104,6"
+        "98–102 mm",
+        "95–105 mm",
+        "97–103 mm",
+        "96–104 mm"
       ],
       "answer": 1,
-      "explanation": "Hedefin üzerindeki miktarı hedefe böl. (104,6 − 100) / 100 = 0,046. Bu da %4,6 eder."
+      "explanation": "Geniş bantta tepe bile 105 mm’nin altında. Diğer üç banttan ilk tepe sırasında çıkılır."
     },
     {
       "question": "Bir çevrimin faz payı 53,4°, kazanç kesişimi ω<sub>c</sub> = 0,446 rad/s. Çevrime 1 s ölü zaman eklenirse faz payı yaklaşık kaç olur?",
@@ -201,15 +235,15 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
       "explanation": "Gecikme ω<sub>c</sub>'yi değiştirmez ama orada fazı ω<sub>c</sub>T = 0,446 rad ≈ 25,5° düşürür: 53,4° − 25,5° ≈ 28°. Faz payını sıfıra indiren gecikme 0,932 rad / 0,446 rad/s ≈ 2,09 s'dir; Bode sekmesinde 1/[s(s + 1)(s + 2)], K = 1 ile dene."
     },
     {
-      "question": "1/(s + 1)³ tesisini yalnız P ile denetliyorsun; K<sub>p</sub> = 3'te kalıcı hata 0,25. Hatayı 0,05'e indirmenin yolu nedir?",
+      "question": "P denetimli bir motor sabit ek yük altında hedefin biraz altında kalıyor. Hata küçük ama hep aynı yönde. Hangi terim bu hatayı zamanla toplar?",
       "options": [
-        "K<sub>p</sub>'yi 19'a çıkarmak yeter",
-        "K<sub>p</sub>'yi 6'ya çıkarmak yeter",
-        "Bu tesiste P ile olmaz; gereken K<sub>p</sub> = 19 sınır kazancı 8'in üstünde, integral terim eklenmeli",
-        "Türev terimi eklemek kalıcı hatayı sıfırlar"
+        "Yalnız oransal terim",
+        "Türev terimi",
+        "İntegral terimi",
+        "Ölçüm gecikmesi"
       ],
       "answer": 2,
-      "explanation": "e<sub>∞</sub> = 1/(1 + K<sub>p</sub>) = 0,05 için K<sub>p</sub> = 19 gerekir. Ama (s + 1)³'ün fazı ω = √3'te −180°'dir ve orada |G| = 1/8: K<sub>p</sub> > 8'de çevrim kararsızdır. Kalıcı hatayı kararlılığı bozmadan sıfırlayan integral terimdir; türev terim s = 0'da sıfır olduğundan kalıcı hataya dokunmaz."
+      "explanation": "İntegral küçük de olsa süren hatanın etkisini biriktirir. Kararlı ve doyuma girmeyen uygun bir çevrimde kalıcı farkı giderebilir."
     }
   ],
   "next": [
@@ -268,5 +302,12 @@ window.ACELYA_DIGEST["kontrol-kurami"] = {
       "question": "İbreler altıncı saniyede birbirine yaklaştı. İkisinin de bantta olmasına rağmen hangisinin önceden hedefi aştığını nasıl anlarsın?",
       "description": "Altı saniyede sol ibre yaklaşık 102, sağ ibre 98,3 gösteriyor. Sol ibrenin ilk tepesi 104,6."
     }
+  },
+  "reading": {
+    "question": "Hedefe önce varan ibre neden daha geç durulur?",
+    "intro": "Bir depoda iki platform kutuları aynı rafa taşıyor. İlk platform rafı hızla geçip geri dönüyor. İkincisi daha yavaş yaklaşıyor. Kutuyu kaydırmak için platformun raf hizasında kalması gerekiyor. Hangi kutu önce hazır olur?",
+    "lens": "İbreler platformların konumunu milimetre cinsinden gösteriyor. Altta bıraktıkları izleri izle. İlk tepeyle sarı aralığa son girişi birbirinden ayır.",
+    "practice": "Rafın önünde hareketi durdur",
+    "takeaway": "Hedefe ilk varış ile yerleşme iki ayrı andır. Hangisini ölçeceğin, sistemin ne yapmasını istediğine bağlıdır. Yerleşme süresi verirken kabul ettiğin hata aralığını da söyle. Aynı hareket dar ve geniş aralıkta farklı sonuç verir."
   }
 };

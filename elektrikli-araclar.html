@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elektrikli Araçlar: Enerji, Batarya ve Menzil</title><meta name="description" content="Hızın yarıya indiğinde hareket enerjisinin ne kadarı kalır? Fren sırasında bataryaya dönen payı ölç, sonra aynı aracın şehir ve otoyol tüketimini karşılaştır."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elektrikli Araçlar: Enerji, Batarya ve Menzil</title><meta name="description" content="Hız yarıya indiğinde azalan hareket enerjisini izle. Bataryanın boş yerini değiştir, aynı frenlemenin iki sürüşte neden farklı sonuç verdiğini bul."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .ev-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.ev-tabs button{flex:1;padding:14px 8px;font:inherit;font-size:.86rem}.ev-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .ev-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start;margin-bottom:26px}.ev-grid>div,.ev-grid>aside{min-width:0}
 .ev-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:15px}.ev-panel h2,.ev-plate h2,.ev-bottom h2,.ev-sub{font-size:1.05rem;margin:0}.ev-sub{margin:6px 0 14px;padding-top:18px;border-top:1px solid var(--border)}
@@ -17,10 +17,55 @@ body.app-page .ev-flow span,body.app-page .ev-table .ev-chip{color:#10232a!impor
 .ev-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.ev-sources summary{cursor:pointer;color:var(--accent)}.ev-sources a{overflow-wrap:anywhere}
 button:focus-visible,input:focus-visible,summary:focus-visible,.ev-table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ev-grid,.ev-bottom{grid-template-columns:1fr}.ev-panel{padding:16px}.ev-tabs button{font-size:.76rem;padding:12px 6px}.ev-stats{grid-template-columns:1fr 1fr}.ev-stat strong{font-size:.95rem}body.app-page canvas.ev-canvas{aspect-ratio:1.25}.ev-table{font-size:.76rem}.ev-table td,.ev-table th{padding:8px 7px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
-</head><body class="app-page" data-page="elektrikli-araclar"><main class="app-content"><h1>Elektrikli Araçlar: Enerji, Batarya ve Menzil</h1><p class="hint">Aynı otomobili farklı hızlarda ve mevsimlerde karşılaştır. Fren sırasında bataryaya dönen enerjiyi izle. Sonra yol boyunca havaya, lastiklere ve araç içindeki aygıtlara giden payları hesaba kat.</p>
+</head><body class="app-page" data-page="elektrikli-araclar"><main class="app-content"><h1>Elektrikli Araçlar: Enerji, Batarya ve Menzil</h1><section class="field-study" data-after-concepts id="fren-paylari" aria-labelledby="fren-baslik">
+  <h3 id="fren-baslik">Bataryada yer kalmazsa</h3>
+  <p>1.800 kg’lık otomobil 72 km/sa hızla gidiyor. Geri kazanım oranı %70. Hız yarıya indiğinde bataryada yalnız 40 Wh yer varsa ne kadar enerji depolanır?</p>
+  <svg viewBox="0 0 352 244" role="img" aria-label="Frenleyen otomobilin anlık hızı, bataryadaki boş yerin dolması ve ilk 100 vat saatin dağılımı" aria-describedby="fren-sonuc">
+    <defs>
+      <linearGradient id="fren-gok" x2="0" y2="1"><stop stop-color="#12223d"/><stop offset="1" stop-color="#38688c"/></linearGradient>
+      <linearGradient id="fren-boya" x2="0" y2="1"><stop stop-color="#e3fffd"/><stop offset=".6" stop-color="#76d9ca"/><stop offset="1" stop-color="#389c99"/></linearGradient>
+    </defs>
+    <rect width="352" height="113" fill="url(#fren-gok)"/>
+    <path d="M0 79L54 52L92 72L161 49L242 78L306 58L352 74V108H0Z" fill="#294c68"/>
+    <path d="M0 83Q120 60 214 94Q275 69 352 81V108H0Z" fill="#132c43"/>
+    <path d="M0 103H352" stroke="#b3cfe9" stroke-width="2"/>
+    <text id="fren-hiz" x="62" y="31" font-size="19" fill="#ffdc95"></text>
+    <text x="252" y="23" id="fren-kalan"></text>
+    <rect x="184" y="31" width="136" height="19" rx="4" fill="#102135" stroke="#9cefe5" stroke-width="2"/>
+    <rect x="320" y="36" width="5" height="9" fill="#9cefe5"/>
+    <rect id="fren-dolgu" x="187" y="34" height="13" rx="2" fill="#59dec8"/>
+    <g id="fren-araba">
+      <path d="M-43 94V77L-31 75L-17 61H9L24 74L39 78L44 94Z" fill="url(#fren-boya)"/>
+      <path d="M-26 74L-16 64H-5V74ZM-2 64H8L20 74H-2Z" fill="#102033"/>
+      <rect x="-44" y="80" width="7" height="7" rx="2" fill="#ff7865"/>
+      <path d="M27 79H38L41 84H31Z" fill="#fff6cb"/>
+      <g fill="#102030" stroke="#e3f3ff" stroke-width="1.5"><circle cx="-26" cy="93" r="9"/><circle cx="26" cy="93" r="9"/></g>
+      <path d="M-31 93H-21M-26 88V98M21 93H31M26 88V98" stroke="#accada" stroke-width="3"/>
+    </g>
+    <text x="176" y="135">İlk 100 Wh nerede?</text>
+    <g stroke="#102032" stroke-width="1">
+      <rect id="fren-hareket" x="16" y="147" height="20" fill="#ffcf7a"/>
+      <rect id="fren-pil" y="147" height="20" fill="#59dec8"/>
+      <rect id="fren-kayip" y="147" height="20" fill="#ff938b"/>
+    </g>
+    <g font-size="14">
+      <text x="53" y="192" fill="#ffcf7a">Harekette</text><text x="161" y="192" fill="#59dec8">Depolanan</text><text x="280" y="192" fill="#ff938b">Geri alınamayan</text>
+    </g>
+    <text id="fren-a" x="53" y="219"></text><text id="fren-b" x="161" y="219"></text><text id="fren-c" x="280" y="219"></text>
+  </svg>
+  <label for="fren-son">Frenleme sonundaki hız</label>
+  <select id="fren-son"><option value="0">0 km/sa · Tam duruş</option><option value="36" selected>36 km/sa · Yarı hız</option><option value="54">54 km/sa · İlk hızın dörtte üçü</option></select>
+  <label for="fren-yer">Başlangıçta depolanabilecek ek enerji</label>
+  <select id="fren-yer"><option value="0">0 Wh · Batarya dolu</option><option value="40">40 Wh</option><option value="60">60 Wh</option><option value="100" selected>100 Wh</option></select>
+  <button class="app-btn-ghost" style="min-height:44px;margin:.3rem 0 .7rem" id="fren-oynat" type="button">Yavaşlamayı izle</button>
+  <output id="fren-sonuc" for="fren-son fren-yer"></output>
+  <p>Üstteki gösterge yalnızca başlangıçtaki boş bölümü temsil ediyor. Basitleştirilmiş modelde tek sınır bu boşluk. Motorun güç sınırını ve yol dirençlerini şimdilik dışarıda bıraktık.</p>
+</section>
+<p>Gerçek bir frenlemede enerjinin ne hızla aktarıldığı da önemli. Motor ve rejenerasyon bölümünde aynı hızdan iki farklı sürede durmayı dene.</p>
 <div class="ev-tabs" role="tablist" aria-label="Elektrikli araç deneyleri"><button type="button" class="app-btn-ghost" id="tab-drive" role="tab" aria-controls="panel-drive" aria-selected="true" tabindex="0">01 · Direnç ve menzil</button><button type="button" class="app-btn-ghost" id="tab-pack" role="tab" aria-controls="panel-pack" aria-selected="false" tabindex="-1">02 · Batarya ve şarj</button><button type="button" class="app-btn-ghost" id="tab-motor" role="tab" aria-controls="panel-motor" aria-selected="false" tabindex="-1">03 · Motor ve rejenerasyon</button></div>
 
 <section id="panel-drive" role="tabpanel" aria-labelledby="tab-drive">
@@ -183,7 +228,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible,.ev-table-wrap:fo
 <p class="ev-note">Tek pedal sürüşte gaz bırakılınca motor jeneratöre döner. Hava ve yuvarlanma direnci de aracı yavaşlatır; frenlere kalan iş kinetik enerjiden küçüktür. Güç sınırı, motorun ve bataryanın alabileceği en büyük güçtür; aşan kısım sürtünme frenine gider. Sürtünme sütununda sınır sıfırdır.</p></aside></div>
 </section>
 
-<details class="ev-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary><p>Bu laboratuvar bir öğretim modelidir. Araç kütlesi, sürükleme alanı, yuvarlanma katsayısı, verimler, hücre eğrisi, hücre direnci, motor ve şarj değerlerinin tümü öğretim değeridir; hiçbir marka ya da modelin ölçülmüş verisi değildir ve tarihle eskiyen bir ürün iddiası içermez. Rüzgâr, viraj, lastik kayması, dönen kütlelerin eylemsizliği, sıcaklık ve yaşlanma yoktur. Sayılar ondalık virgülle, binlik ayırıcı olmadan yazılır. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi varsayılanlarına döndürür.</p><ul><li><a href="https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed">OpenStax · University Physics 1, 6.4 Drag Force and Terminal Speed</a> — sürükleme kuvveti F = ½CρAv² (erişim: 11 Kasım 2026).</li><li><a href="https://en.wikipedia.org/wiki/International_Standard_Atmosphere">Wikipedia · International Standard Atmosphere</a> — deniz düzeyinde 15 °C ve 101 325 Pa için hava yoğunluğu 1,2250 kg/m³ (erişim: 11 Kasım 2026).</li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?gn">NIST · CODATA, standard acceleration of gravity</a> — g = 9,80665 m/s², tanım gereği kesin (erişim: 11 Kasım 2026).</li></ul><p>Sitede bu sayfanın üzerine oturduğu konular: <a href="elektrokimya.html">elektrokimya</a> (hücre gerilimi nereden gelir), <a href="alternatif-akim.html">alternatif akım</a> ve <a href="elektrik-muhendisligi.html">elektrik mühendisliği</a> (inverter ve motorun elektriği), <a href="termodinamik.html">termodinamik</a> (ısı ve verim).</p></details></main><script>
+<details data-reading-sources class="ev-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p><a href="https://afdc.energy.gov/files/u/publication/electric_vehicles.pdf" rel="noopener">ABD Enerji Bakanlığı · Elektrikli araçlar</a> · Frenleme sırasında motorun üreteç olarak çalışması ve bataryaya enerji dönüşü.</p>
+<p>Bu laboratuvar bir öğretim modelidir. Araç kütlesi, sürükleme alanı, yuvarlanma katsayısı, verimler, hücre eğrisi, hücre direnci, motor ve şarj değerlerinin tümü öğretim değeridir; hiçbir marka ya da modelin ölçülmüş verisi değildir ve tarihle eskiyen bir ürün iddiası içermez. Rüzgâr, viraj, lastik kayması, dönen kütlelerin eylemsizliği, sıcaklık ve yaşlanma yoktur. Sayılar ondalık virgülle, binlik ayırıcı olmadan yazılır. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi varsayılanlarına döndürür.</p><ul><li><a href="https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed">OpenStax · University Physics 1, 6.4 Drag Force and Terminal Speed</a> — sürükleme kuvveti F = ½CρAv² (erişim: 11 Kasım 2026).</li><li><a href="https://en.wikipedia.org/wiki/International_Standard_Atmosphere">Wikipedia · International Standard Atmosphere</a> — deniz düzeyinde 15 °C ve 101 325 Pa için hava yoğunluğu 1,2250 kg/m³ (erişim: 11 Kasım 2026).</li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?gn">NIST · CODATA, standard acceleration of gravity</a> — g = 9,80665 m/s², tanım gereği kesin (erişim: 11 Kasım 2026).</li></ul><p>Sitede bu sayfanın üzerine oturduğu konular: <a href="elektrokimya.html">elektrokimya</a> (hücre gerilimi nereden gelir), <a href="alternatif-akim.html">alternatif akım</a> ve <a href="elektrik-muhendisligi.html">elektrik mühendisliği</a> (inverter ve motorun elektriği), <a href="termodinamik.html">termodinamik</a> (ısı ve verim).</p></details></main><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 const G0=9.80665,RHO=1.225;
@@ -395,4 +442,56 @@ preset('gearLong',{gear:6});preset('gearShort',{gear:12});preset('brakeGentle',{
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)values(defaults[active]);});
 let tid=0;const later=()=>{clearTimeout(tid);tid=setTimeout(render,30);};
 new ResizeObserver(later).observe(document.querySelector('.app-content'));new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
-})();</script></body></html>
+})();</script>
+<script>
+(() => {
+  const el = id => document.getElementById("fren-" + id);
+  const fmt = v => v.toLocaleString("tr-TR",{maximumFractionDigits:3});
+  const speed = el("son"), space = el("yer");
+  let frame;
+  function draw(v) {
+    // 1.800 kg ve 72 km/sa için ilk enerji tam 100 Wh.
+    const moving = 100 * (v/72)**2, available = (100-moving)*.7;
+    const room = Number(space.value), stored = Math.min(room,available), lost = 100-moving-stored;
+    el("araba").setAttribute("transform","translate(" + (52 + 248 * (1-moving/100)) + ",0)");
+    el("hiz").textContent = Math.round(v) + " km/sa";
+    el("kalan").textContent = "Boş yer " + fmt(room-stored) + " Wh";
+    el("dolgu").setAttribute("width",room ? 130 * stored / room : 0);
+    let x = 16;
+    for (const [part,label,amount] of [["hareket","a",moving],["pil","b",stored],["kayip","c",lost]]) {
+      el(part).setAttribute("x",x);
+      el(part).setAttribute("width",3.2 * amount);
+      el(label).textContent = fmt(amount) + " Wh";
+      x += 3.2 * amount;
+    }
+    return {available,stored,lost,moving};
+  }
+  function finish() {
+    cancelAnimationFrame(frame);
+    const {available,stored,lost,moving} = draw(+speed.value);
+    el("sonuc").textContent = "Hareket enerjisi " + fmt(100-moving) + " Wh azaldı. Bunun %70’i " + fmt(available) + " Wh. " +
+      (stored < available ? "Bataryaya " + fmt(stored) + " Wh sığdı. Boş yer az olduğu için " + fmt(available-stored) + " Wh daha geri alınamadı." :
+      "Bataryada bu enerjinin tamamına yer var.") + " Geri alınamayan toplam enerji " + fmt(lost) + " Wh.";
+  }
+  for (const field of [speed,space]) field.addEventListener("change",finish);
+  el("oynat").addEventListener("click",() => {
+    cancelAnimationFrame(frame);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      el("sonuc").textContent += " Hareket azaltma açık. Son dağılımı şeritten okuyabilirsin.";
+      return;
+    }
+    const start = performance.now();
+    el("sonuc").textContent = "Önce sarı bölümü izle. Depolanan enerji artmayı bırakınca geri kalan pay hangi renge geçiyor?";
+    function advance(now) {
+      const v = Math.max(+speed.value,72 - Math.max(0,now-start)*72/3600);
+      draw(v);
+      if (v > +speed.value) frame = requestAnimationFrame(advance);
+      else finish();
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  finish();
+})();
+</script>
+</body></html>
