@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaldırımın En Dar Kesiti · Açelya’nın Yeri</title>
-  <meta name="description" content="Aynı iki donatının kaldırım boyunca yerini değiştirmek geçilebilir genişliği nasıl değiştirir? Bir güzergâhın kesintisiz genişliği en dar kesitinden okunur.">
+  <meta name="description" content="Pano taşındı ama kaldırım neden genişlemedi? Panonun taşmasını 1,2 metreye ayarla. İleri kaymayı 1’den 2 metreye çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="kaldirimda-kesintisiz-genislik">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kaldırımın En Dar Kesiti</h1><p>Aynı iki donatının kaldırım boyunca yerini değiştirmek geçilebilir genişliği nasıl değiştirir?</p></header>
+    <section class="field-study" data-after-concepts id="ortak-kesit" aria-labelledby="ortak-kesit-baslik">
+  <h3 id="ortak-kesit-baslik">Karşılıklı bölüm ne kadar uzun?</h3>
+  <p>Panonun taşmasını 1,2 metreye ayarla. İleri kaymayı 1’den 2 metreye çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üstten görülen kaldırımda saksı ile pano arasındaki paylaşılan boy ve en dar en" aria-describedby="ortak-kesit-sonuc">
+    <defs><linearGradient id="ortak-kesit-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ortak-kesit-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ortak-kesit-a">Panonun ileri kayması <b></b></label><input id="ortak-kesit-a" type="range" min="0" max="3" step="0.05" value="0.5" data-unit=" m"></div>
+  <div class="field-row"><label for="ortak-kesit-b">Panonun kaldırıma taşması <b></b></label><input id="ortak-kesit-b" type="range" min="0.5" max="2" step="0.1" value="1.2" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Panoyu ilerlet">Panoyu ilerlet</button>
+    <label for="ortak-kesit-hiz">Hız</label>
+    <select id="ortak-kesit-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ortak-kesit-sonuc" for="ortak-kesit-a ortak-kesit-b"></output>
+  <p>Basitleştirilmiş çizimde yalnızca pozitif uzunluktaki ortak bölümü sayıyoruz. Yolun yön değiştirdiği yerde gerekli dönüş alanını ayrıca incelemek gerekir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Panonun belirlediği kesit</h2>
       <p>Dört metre genişliğinde düz bir kaldırıma bir tarafta 0,8 metrelik saksı, öbür tarafta genişliği değişebilen bir pano yerleşiyor. Bunları karşı karşıya ya da yol boyunca birbirinden uzağa koymayı karşılaştır.</p>
@@ -45,5 +65,20 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Bir güzergâhın kesintisiz genişliği en dar kesitinden okunur. Ayrı kesitlerdeki engellerin genişlikleri aynı kesitte yer alıyormuş gibi toplanamaz.</p><p>Karşılıklı açıklık = 4 − 0,8 − x. Ayrı kesitlerde en dar açıklık = 4 − en büyük(0,8, x) metre.</p><p>Sadece enine açıklığı ölçüyoruz. Dönüş alanı, engeller arası mesafe, eğim ve kullanıcı gereksinimleri ayrıca değerlendirilir. Çizelge erişilebilirlik onayı vermez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ortak-kesit", ({box,line,label,path,mint,gold,fmt},d,w)=>{
+ const x=76+45*d,a=Math.max(0,1.5-d),G=a>0?4-.8-w:4-Math.max(.8,w);
+ box(20,41,312,152,"#31445d",1);
+ for(let j=0;j<7;j++)line(25+45*j,41,25+45*j,193);
+ box(76,41,67.5,.8*38,mint,1);box(x,193-38*w,67.5,38*w,gold,1);
+ if(a>0)for(let k=x;k<=143.5;k+=6)line(k,74,k,190-w*38,"#e9cc82",1);
+ const at=a?x+22.5*a:w>=.8?x+34:110,y0=a||w<.8?71.4:41,y1=a||w>=.8?193-w*38:193;
+ line(at,y0,at,y1,"white",3);for(let y of [y0,y1])line(at-6,y,at+6,y,"white");
+ label(176,26,"Ortak bölüm  "+fmt(a)+" m",gold);
+ label(176,225,"En dar açıklık  "+fmt(G)+" m",mint,18);
+ return "Saksı 0,8 m, pano "+fmt(w)+" m yer tutuyor. "+(a>0?"Aynı kesitte ikisi de var.":"Engeller ayrı kesitlerde.");
+});
+</script>
 </body>
 </html>

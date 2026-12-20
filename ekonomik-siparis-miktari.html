@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Kırtasiyenin bir yıllık dosya stokunu izle. Her teslimatta rafı doldur, dosyaların ne hızla tükendiğini ölç ve sipariş gideriyle stok giderini dengele.">
+  <meta name="description" content="Daha seyrek sipariş vermek hangi noktadan sonra pahalılaşır? Teslimatı 12’den 48 birime çıkar. Mavi eğrinin en alçak noktasını iki durumda da bul.">
   <title>Sipariş Sıklığı ile Stok Maliyetini Dengelemek</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="ekonomik-siparis-miktari">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Sipariş Sıklığı ile Stok Maliyetini Dengelemek</h1><p>Kırtasiyeye gelen kamyonun sefer sayısını yarıya indirdin. Yıl sonu gideri yine de arttı. Farkı bulmak için boşalan rafı ne zaman kontrol ederdin?</p></header>
+    <section class="field-study" data-after-concepts id="raf-gideri" aria-labelledby="raf-gideri-baslik">
+  <h3 id="raf-gideri-baslik">Teslimatla rafın dengesini kur</h3>
+  <p>Teslimatı 12’den 48 birime çıkar. Mavi eğrinin en alçak noktasını iki durumda da bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir yılda verilen siparişlerin ve rafta bekleyen dosyaların giderleri ile en düşük toplam" aria-describedby="raf-gideri-sonuc">
+    <defs><linearGradient id="raf-gideri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#raf-gideri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="raf-gideri-a">Parti büyüklüğü <b></b></label><input id="raf-gideri-a" type="range" min="40" max="400" step="10" value="120" data-unit=" dosya"></div>
+  <div class="field-row"><label for="raf-gideri-b">Bir teslimatın maliyeti <b></b></label><input id="raf-gideri-b" type="range" min="3" max="48" step="3" value="12" data-unit=" birim"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Partiyi büyüt">Partiyi büyüt</button>
+    <label for="raf-gideri-hiz">Hız</label>
+    <select id="raf-gideri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="raf-gideri-sonuc" for="raf-gideri-a raf-gideri-b"></output>
+  <p>Dosya başına alış bedeli sabit olduğu için karşılaştırmaya eklenmedi. Grafikteki sefer sayısı uzun dönem ortalamasıdır.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Sipariş başına miktar</h2>
       <p>Bir kırtasiye yılda 1.200 dosya satıyor. Her sipariş 12 birim, bir dosyayı bir yıl rafta tutmak 2 birim tutuyor. Bütün parti bir defada geliyor. Her seferinde kaç dosya almak istersin?</p>
@@ -43,5 +64,21 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("raf-gideri", ({path,label,line,dot,fmt,mint,gold,blue},q,k)=>{
+ const x=v=>27+.82*(v-40),y=v=>178-122*v/Math.max(470,30*k+40);
+ const opt=Math.sqrt(1200*k),order=1200*k/q;
+ for(const [c,f] of [[mint,v=>1200*k/v],[gold,v=>v],[blue,v=>1200*k/v+v]]){
+  path(Array.from({length:181},(_,j)=>[x(40+2*j),y(f(40+2*j))]),c,2.5);
+  dot(x(q),y(f(q)),5,c);
+ }
+ line(x(opt),y(2*opt)+9,x(opt),182,blue,2,"3 4");
+ label(176,28,"Sipariş "+fmt(order)+"   ·   Raf "+q);
+ label(176,208,"Toplam  "+fmt(q+order),blue,18);
+ label(176,233,"En düşük gider için  "+fmt(opt)+" dosya",mint,14);
+ return "Bir yılda ortalama "+fmt(1200/q)+" teslimat. Ortalama stok "+fmt(q/2)+" dosya. "+(Math.abs(opt-q)<.01?"İki gider eşit.":"Kesikli çizgi sürekli modelin en iyi parti büyüklüğünü gösterir.");
+});
+</script>
 </body>
 </html>

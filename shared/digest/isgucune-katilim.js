@@ -3,19 +3,20 @@ window.ACELYA_DIGEST["isgucune-katilim"] = {
   "slug": "isgucune-katilim",
   "predict": "Yeni katılanlardan sonra iş arayanlar işgücünün yüzde kaçını oluşturacak?",
   "transfer": {
-    "prompt": "Bir kasabada 90 kişi çalışıyor, 10 kişi iş arıyor. İş arayanlardan beşi aramayı bırakıyor. Kimse işe girmediği hâlde işsizlik oranı düşebilir mi?",
-    "answer": "Başta işgücündeki 100 kişinin 10’u işsizdir. Sonra işgücü 95 kişiye, işsiz sayısı beşe iner. İşsizlik oranı yüzde 10’dan yaklaşık yüzde 5,3’e düşerken çalışanların sayısı aynı kalır."
+    "prompt": "Başlangıçtaki on işsizden beşi işe girer, kimse yeni iş aramazsa katılım nasıl değişir?",
+    "answer": "İşgücü yine 70 kişi, katılım %70 kalır. İşsiz sayısı ise beş kişiye iner. İşsizlik oranı 5/70 ile yaklaşık %7,14 olur."
   },
   "title": "İşgücüne Katılım, İstihdam ve İşsizlik",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?",
-  "hook": "Bir kasabada 60 kişi çalışıyor, 10 kişi iş arıyor. İşgücüne on kişi daha katılacak. Bu kişilerin hemen işe başlamasıyla iş aramaya başlaması arasında işsizlik oranı bakımından nasıl bir fark beklersin? İki durumda da katılımın nereye ulaştığına bak.",
-  "bigIdea": "Çalışanlarla işsizler birlikte işgücünü oluşturur. İşsizlik oranı, işsizlerin işgücü içindeki payıdır. İstihdam oranını bulurken çalışanları, katılım oranını bulurken işgücünü çalışma çağındaki nüfusa bölersin.",
+  "tagline": "İş bulanların sayısı artarken işsizlik oranı nasıl yükselebilir? Önce iki sayıyı da sıfırla. Sonra beş kişiyi işe yerleştir ve on yeni iş arayan ekle.",
+  "hook": "İş bulanların sayısı artarken işsizlik oranı nasıl yükselebilir? Yüz yetişkinin yaşadığı bir yerde altmış kişi çalışıyor, on kişi iş arıyor ve çalışmaya hazır. Beş kişi işe başladı. Aynı sırada daha önce iş aramayan on kişi iş aramaya koyuldu. Sayılar ne anlatıyor?",
+  "bigIdea": "İşsizlik oranının paydası çalışanlarla işsizlerin toplamıdır. Katılım ve istihdam oranlarında ise çalışma çağındaki nüfusu kullanırız. Farklı paydalar nedeniyle oranlar aynı yönde değişebilir.",
   "story": [
     "Yüz çalışma çağındaki yetişkinin 60’ı çalışıyor, 10’u işsiz ve iş arıyor. Kalan 30 kişi başlangıçta işgücüne dahil değil. Bu son gruptan bazı kişiler çalışmaya hazır biçimde iş aramaya başladığında çalışan sayısı aynı kalır.",
-    "Bu örnek sabit çalışma çağındaki nüfus ve açıkça tanımlanmış üç durum kullanır. Bir anketin referans haftası, işe hazır olma ve aktif arama ölçütleri değişirse sınıflandırma da değişebilir. Çizelge kişilerin neden iş aramadığını açıklamaz."
+    "Bu örnek sabit çalışma çağındaki nüfus ve açıkça tanımlanmış üç durum kullanır. Bir anketin referans haftası, işe hazır olma ve aktif arama ölçütleri değişirse sınıflandırma da değişebilir. Çizelge kişilerin neden iş aramadığını açıklamaz.",
+    "Bir kursun son gününde altı mezun ertesi sabah iş aramaya başlayacağını söyledi. Hiçbiri önceki hafta çalışmıyordu. Bir hafta sonra görüşmeyi tekrarladığımızda yalnızca kimin çalıştığını sormak, mezunların işgücündeki yerini belirlememize yeter mi?"
   ],
   "core": [
     {
@@ -29,31 +30,54 @@ window.ACELYA_DIGEST["isgucune-katilim"] = {
     {
       "heading": "İşsizlik oranı",
       "body": "İşsiz sayısının işgücüne oranı. Yeni arayanlar iki oranın da payına girer, paydalar ise farklıdır. Bu örnek sabit çalışma çağındaki nüfus ve açıkça tanımlanmış üç durum kullanır. Bir anketin referans haftası, işe hazır olma ve aktif arama ölçütleri değişirse sınıflandırma da değişebilir. Çizelge kişilerin neden iş aramadığını açıklamaz."
+    },
+    {
+      "heading": "Noktalar hangi sınırı geçiyor?",
+      "body": "Mavi gruptan sarıya geçen biri hem işsiz sayısını hem işgücünü artırıyor. Sarıdan yeşile geçen biri işgücünün içinde yer değiştiriyor. İşsiz sayısı düşerken işgücünün büyüklüğü değişmiyor.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İş aramaya başlayan on kişi</strong>",
+        "İş aramaya on kişi daha başladığında üç oranı yan yana yaz.",
+        "İstihdam yine 60, işsiz sayısı 20 ve yeni işgücü 80 kişidir.",
+        "İstihdam oranı 60/100, katılım 80/100, işsizlik 20/80 hesabıyla bulunur.",
+        "Oranlar sırasıyla yüzde 60, yüzde 80 ve yüzde 25’tir. Kimsenin işini kaybetmesi gerekmedi."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. İş aramaya başlayan kişi ayarını değiştirince “Oran (%)” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "İlk denemede <a href=\"#isgucu-gecisi\">İki geçişi aynı anda izle</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "İki geçişi aynı anda izle",
+        "id": "deney-isgucu-gecisi",
+        "predict": "Aynı ay içinde hem istihdam oranı hem işsizlik oranı yükselebilir mi?",
+        "do": "Önce iki sayıyı da sıfırla. Sonra beş kişiyi işe yerleştir ve on yeni iş arayan ekle.",
+        "observe": "İlk geçiş yalnız sarı ile yeşili etkiler. İkincisinde mavi grup küçülür.",
+        "explain": "Örnekte yeni arayanların işi yok ve hepsi çalışmaya hazır. Mavi noktalar işgücünün dışında kalanları temsil ediyor."
+      },
       {
         "title": "İş aramaya başlayan kişi · 0 kişi",
         "predict": "Yeni katılımcı yokken hangi oran yalnız 70 kişiyi payda yapar?",
         "do": "“İş aramaya başlayan kişi” ayarını 0 kişi olarak seç. Bu durumu karşılaştırma için sabitle.",
         "observe": "İstihdam oranı = 60 / İşgücüne katılım = 70 / İşsizlik oranı = 14,285714. 100 yetişkin içinde çalışan 60 kişi, iş arayan 10 kişi.",
-        "explain": "İşsizler yalnız işgücüne bölünür, işgücü dışındaki 30 kişi bu paydada yer almaz."
+        "explain": "İşsizler yalnız işgücüne bölünür, işgücü dışındaki 30 kişi bu paydada yer almaz.",
+        "id": "deney-is-aramaya-baslayan-kisi-0-kisi"
       },
       {
         "title": "İş aramaya başlayan kişi · 10 kişi",
         "predict": "On yeni katılımcı çalışmaya başlamazsa istihdam oranı neden sabit?",
         "do": "“İş aramaya başlayan kişi” ayarını 10 kişi olarak seç. Sabit örnekle yan yana oku.",
         "observe": "İstihdam oranı = 60 / İşgücüne katılım = 80 / İşsizlik oranı = 25. 100 yetişkin içinde çalışan 60 kişi, iş arayan 20 kişi.",
-        "explain": "Çalışan sayısı ve çalışma çağındaki toplam nüfus değişmemiştir."
+        "explain": "Çalışan sayısı ve çalışma çağındaki toplam nüfus değişmemiştir.",
+        "id": "deney-is-aramaya-baslayan-kisi-10-kisi"
       },
       {
         "title": "İş aramaya başlayan kişi · 20 kişi",
         "predict": "Yirmi kişi iş aramaya geçtiğinde işsizlikle katılım aynı yönde mi hareket eder?",
         "do": "“İş aramaya başlayan kişi” ayarını 20 kişi olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
         "observe": "İstihdam oranı = 60 / İşgücüne katılım = 90 / İşsizlik oranı = 33,333333. 100 yetişkin içinde çalışan 60 kişi, iş arayan 30 kişi.",
-        "explain": "Yeni arayanlar iki oranın da payına girer, paydalar ise farklıdır."
+        "explain": "Yeni arayanlar iki oranın da payına girer, paydalar ise farklıdır.",
+        "id": "deney-is-aramaya-baslayan-kisi-20-kisi"
       }
     ]
   },
@@ -72,12 +96,14 @@ window.ACELYA_DIGEST["isgucune-katilim"] = {
     }
   ],
   "worked": {
-    "prompt": "İş aramaya on kişi daha başladığında üç oranı yan yana yaz.",
+    "title": "Beş işe giriş, on yeni başvuru",
+    "prompt": "On yeni kişi iş arıyor, önceki işsizlerin beşi işe başlıyor. Yeni oranlar nedir?",
     "steps": [
-      "İstihdam yine 60, işsiz sayısı 20 ve yeni işgücü 80 kişidir.",
-      "İstihdam oranı 60/100, katılım 80/100, işsizlik 20/80 hesabıyla bulunur."
+      "Çalışan sayısı 60 + 5 = 65 olur.",
+      "İşsiz sayısı 10 − 5 + 10 = 15’tir.",
+      "İşgücünde 65 + 15 = 80 kişi var. İşsizlik oranı 15/80 olur."
     ],
-    "result": "Oranlar sırasıyla yüzde 60, yüzde 80 ve yüzde 25’tir. Kimsenin işini kaybetmesi gerekmedi."
+    "result": "İşgücüne katılım %80, istihdam %65 ve işsizlik %18,75. Başlangıçta işsizlik yaklaşık %14,29’du."
   },
   "misconceptions": [
     {
@@ -121,34 +147,34 @@ window.ACELYA_DIGEST["isgucune-katilim"] = {
   },
   "quiz": [
     {
-      "question": "İş aramaya başlayan kişi → 0 kişi. “İşsizlik oranı” satırında hangi değeri bulursun?",
+      "question": "Yeni işe giren bir işsiz hangi iki grubun toplamını sabit bırakır?",
       "options": [
-        "%14,285714",
-        "%25",
-        "%33,333333"
+        "Çalışanlar ve işsizler",
+        "İşsizler ve işgücü dışındakiler",
+        "Çalışanlar ve işgücü dışındakiler"
       ],
       "answer": 0,
-      "explanation": "İşsizler yalnız işgücüne bölünür, işgücü dışındaki 30 kişi bu paydada yer almaz. 100 yetişkin içinde çalışan 60 kişi, iş arayan 10 kişi."
+      "explanation": "İşe başlayan kişi zaten işgücündeydi. İşgücünün yalnızca bileşimi değişir."
     },
     {
-      "question": "İşgücüne Katılım, İstihdam ve İşsizlik örneğinden hangi yorum çıkarılabilir?",
+      "question": "Çalışmayan birini işsiz olarak sınıflandırmak için neyi araştırırsın?",
       "options": [
         "İşsiz sayılmak için anketin arama ve çalışmaya hazır olma koşulları da değerlendirilir.",
         "Çalışmayan herkes işsiz sayılır.",
         "İşsizlik ve istihdam oranları toplamı yüzdür."
       ],
       "answer": 0,
-      "explanation": "İşsiz sayılmak için anketin arama ve çalışmaya hazır olma koşulları da değerlendirilir. Bu örnek sabit çalışma çağındaki nüfus ve açıkça tanımlanmış üç durum kullanır. Bir anketin referans haftası, işe hazır olma ve aktif arama ölçütleri değişirse sınıflandırma da değişebilir. Çizelge kişilerin neden iş aramadığını açıklamaz."
+      "explanation": "Çalışmayan kişi iş aramıyorsa ya da çalışmaya hazır değilse bu örnekte işgücünün dışında kalır. Bu yüzden çalışıp çalışmadığını sormak yetmez."
     },
     {
-      "question": "İş aramaya başlayan kişi → 20 kişi. “İşsizlik oranı” satırında hangi değeri bulursun?",
+      "question": "60 kişi çalışıyor, 10 kişi işsiz. Daha önce işgücünde olmayan 20 kişi çalışmaya hazır ve iş aramaya başladı. İşsizlik oranı ne olur?",
       "options": [
         "%14,285714",
         "%33,333333",
         "%25"
       ],
       "answer": 1,
-      "explanation": "Yeni arayanlar iki oranın da payına girer, paydalar ise farklıdır. 100 yetişkin içinde çalışan 60 kişi, iş arayan 30 kişi."
+      "explanation": "Yeni arayanlarla işsiz sayısı 10 + 20 = 30 olur. İşgücü 60 + 30 = 90 kişi. İşsizlerin bu gruptaki payı 30/90, yani yaklaşık %33,33’tür."
     }
   ],
   "next": [
@@ -175,5 +201,24 @@ window.ACELYA_DIGEST["isgucune-katilim"] = {
       "note": "İstihdam oranının hesaplanmasında kullanılan nüfus paydasını belirtir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İş bulanların sayısı artarken işsizlik oranı nasıl yükselebilir?",
+    "intro": "Yüz yetişkinin yaşadığı bir yerde altmış kişi çalışıyor, on kişi iş arıyor ve çalışmaya hazır. Beş kişi işe başladı. Aynı sırada daha önce iş aramayan on kişi iş aramaya koyuldu. Sayılar ne anlatıyor?",
+    "lens": "İşgücü dışından gelenlerin hangi bölüme geçtiğini izle. İşgücünün büyüklüğü aynı olduğunda bile işsiz sayısı nasıl değişiyor?",
+    "practice": "İki hareketi ayır",
+    "takeaway": "İşsizlik oranının paydası çalışanlarla işsizlerin toplamıdır. Katılım ve istihdam oranlarında ise çalışma çağındaki nüfusu kullanırız. Farklı paydalar nedeniyle oranlar aynı yönde değişebilir."
+  },
+  "moments": {
+    "İş aramaya başlıyor": {
+      "at": 960,
+      "question": "İşgücü seksen kişiye çıktığında iş arayanların payı ne oldu?",
+      "description": "Yirmi işsiz ve altmış çalışan var. Pay 20/80, yani %25."
+    },
+    "İşte çalışmaya başlıyor": {
+      "at": 960,
+      "question": "Bu kez işgücü yine seksen kişiyken işsizlik neden daha düşük?",
+      "description": "On kişi doğrudan çalışmaya başladı. On işsizin seksen kişilik işgücündeki payı %12,5."
+    }
+  }
 };

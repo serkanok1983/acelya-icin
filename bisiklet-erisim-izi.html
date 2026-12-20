@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bisikletle Erişim ve Yol Ağı · Açelya’nın Yeri</title>
-  <meta name="description" content="İki bisikletin sayacı da 2 km gösteriyor. Biri evden yalnız 1.250 metre uzaklaşmış. Sokakları izleyip farkın nereden geldiğini bul.">
+  <meta name="description" content="Karşı kıyıyı görüyorsun. Peki yedi dakikada oraya varabilir misin? Yedi dakikayı seç. Köprüyü 400 metreden 500 metreye kaydırıp yeşil noktayı izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="bisiklet-erisim-izi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Bisikletle Erişim ve Yol Ağı</h1><p>İki bisiklet aynı hızla yola çıkıyor. Gidilen yolu tekerlekten, başlangıçtan ne kadar uzaklaşıldığını haritadan oku.</p></header>
+    <section class="field-study" data-after-concepts id="kopruya-kadar" aria-labelledby="kopruya-kadar-baslik">
+  <h3 id="kopruya-kadar-baslik">Köprüye kadar pedalla</h3>
+  <p>Yedi dakikayı seç. Köprüyü 400 metreden 500 metreye kaydırıp yeşil noktayı izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Nehir boyunca iki kıyı yolu, köprü ve yolcunun süre dolduğunda vardığı nokta" aria-describedby="kopruya-kadar-sonuc">
+    <defs><linearGradient id="kopruya-kadar-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kopruya-kadar-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kopruya-kadar-a">Köprünün hizadan uzaklığı <b></b></label><input id="kopruya-kadar-a" type="range" min="0" max="800" step="10" value="300" data-unit=" m"></div>
+  <div class="field-row"><label for="kopruya-kadar-b">Süre bütçesi <b></b></label><input id="kopruya-kadar-b" type="range" min="3" max="12" step="0.5" value="7" data-unit=" dk"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Köprüyü ötele">Köprüyü ötele</button>
+    <label for="kopruya-kadar-hiz">Hız</label>
+    <select id="kopruya-kadar-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kopruya-kadar-sonuc" for="kopruya-kadar-a kopruya-kadar-b"></output>
+  <p>Şema güzergâhın parçalarını gösterir. Yatay ve düşey ölçekler farklı. Beklemeyi ve hız değişimini hesaba katmıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="dk" data-unit="km" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Yolu düzleştirince</h2>
       <p>Her iki bisiklet de dakikada 200 metre gidiyor. Rotaların uzunluğu, uçları arasındaki uzaklığın sırasıyla 1,2 ve 1,6 katı. Çizimde bir kilometre iki rota için de aynı uzunlukta.</p>
@@ -45,5 +65,21 @@
     </section>
     <section><h2>Yol mu, uzaklık mı?</h2><p>Sürüş süresini 0,2 km/dk ile çarparsan gidilen yolu bulursun. Sonucu seçtiğin rotanın dolambaç katsayısına bölerek başlangıçtan ne kadar uzaklaştığını hesapla.</p><p>Burada yolların eğimi, kavşaklarda bekleme ve bisikleti park etme süresi hesaba katılmıyor.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kopruya-kadar", ({box,line,path,dot,label,mint,gold,blue,fmt},d,t)=>{
+ const x=39+.34*d,D=600+2*d,b=t*200;
+ box(20,71,312,102,"#164f79",0);
+ for(let i=0;i<4;i++)line(28,85+24*i,325,85+24*i,blue,1,"5 16");
+ line(x,62,x,182,"#647693",14);
+ path([[39,182],[x,182],[x,62],[39,62]],gold,4);
+ const p=b<=d?[39+.34*b,182]:b<=d+600?[x,182-(b-d)*.2]:[39+.34*Math.max(0,D-b),62];
+ line(39,62,39,182,"#edf3ff",1,"4 5");
+ dot(39,62,5,gold);dot(39,182,5,gold);dot(...p,9,mint);
+ label(75,33,"Kütüphane",gold);label(46,208,"Ev");
+ label(200,231,"Rota  "+fmt(D)+" m",mint,18);
+ return "Dakikada 200 metreyle yol "+fmt(D/200)+" dakika. "+(b>=D?"Hedefe vardın. "+fmt(t-D/200)+" dakika arttı.":"Süre doldu. "+fmt(D-b)+" metre kaldı.");
+});
+</script>
 </body>
 </html>

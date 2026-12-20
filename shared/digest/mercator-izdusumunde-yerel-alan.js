@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
   "predict": "Seçtiğin enlemde mührün haritadaki çapı ekvatordaki çapının kaç katı olur? Aynı çarpanı alan için de kullanabilir misin?",
   "transfer": {
-    "prompt": "Bir Mercator haritasında küçük bir parkın bulunduğu yerde uzunluklar ekvator ölçeğine göre 1,5 kat büyük görünüyor. Haritadan aynı ölçekle 9 hektar okuduysan parkın gerçek alanı yaklaşık kaç hektardır?",
-    "answer": "Büyütme iki doğrultuda da etkili olduğundan alan çarpanı 1,5 × 1,5 = 2,25 olur. Haritada okuduğun 9 hektarı bu çarpana bölünce 4 hektar elde edersin. Hesap, park boyunca ölçeğin yaklaşık sabit olduğunu varsayar."
+    "prompt": "60°’deki hangi park ekvatordaki dört hektarlık parkla eşit iz bırakır?",
+    "answer": "60°’de uzunluk çarpanı 2, alan çarpanı 4’tür. Bir hektarlık park haritada dört hektarlık iz bırakır."
   },
   "slug": "mercator-izdusumunde-yerel-alan",
   "title": "Mercator İzdüşümünde Yerel Alan",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kürede aynı büyüklükteki iki parkın Mercator haritasındaki izlerini karşılaştır. Çapı iki katına çıkan izin alanı kaç kat büyür?",
-  "hook": "Ekvatorda ve 60° kuzeyde birer küçük, dairesel park var. İkisinin de çapı 100 metre. Aynı Mercator haritasında kuzeydeki parkın alanını ötekinin dört katı ölçtün. Park gerçekten daha mı büyük?",
-  "bigIdea": "Küresel Mercator haritasında ölçek enlemle değişir. Bir noktanın yakınında bütün doğrultulardaki uzunluklar aynı katsayıyla büyür. Küçük bir alanın kaç katına çıktığını bulmak için bu katsayının karesini alırsın.",
+  "tagline": "Küçük park haritada büyük parkı geçebilir mi? İkinci parkı 2 hektarda tut. Enlemi önce 45°, sonra 60° yap.",
+  "hook": "Küçük park haritada büyük parkı geçebilir mi? İki kare parkın izlerini saydam kâğıda çıkardın. Ekvator üzerindeki park dört hektar, kuzeydeki iki hektar. Haritanın altındaki aynı cetvelle bakınca eşit yer kaplıyorlar. Cetvel hangi farkı saklıyor?",
+  "bigIdea": "Küresel Mercator haritasında yerel uzunluk çarpanı 1/cos φ, alan çarpanı bunun karesidir. Farklı enlemlerdeki küçük alanları karşılaştırırken bu büyümeyi geri almak gerekir.",
   "story": [
     "Bir portakala iki meridyen çiz. Araları ekvatorda geniş. Aynı iki çizgiyi kuzeye doğru izlediğinde yaklaştıklarını görürsün. Şimdi bu meridyenleri bir kâğıtta birbirine paralel iki doğru olarak göster. Ekvatorda çizdiğin aralığı kuzeyde de korursan oradaki kısa mesafeleri gererek göstermen gerekir.",
     "Bu gerilme yalnız doğu ve batı yönünde olsaydı yuvarlak bir mühür kuzeyde yatay bir elipse dönüşürdü. Mercator çiziminde yakın çevrede kuzey ile güney doğrultusu da aynı oranda büyür. Bunu izlemek için mührün içine birbirine dik iki çap çiz ve her birinin büyümesini ayrı ayrı ölç."
@@ -32,31 +32,55 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
     {
       "heading": "Yerel sözcüğü neden önemli?",
       "body": "Yeterince küçük bir parkta kuzey ve güney uçları arasındaki ölçek farkı ihmal edilebilir. Bir ülkenin sınırlarıysa birçok enleme uzanabilir. Merkezdeki tek değeri ülkenin bütün alanına uygulamak yerine alanı küçük parçalara ayırmalı ya da alanı koruyan bir harita kullanmalısın."
+    },
+    {
+      "heading": "Ağdaki küçük kareler",
+      "body": "Parkın izi dört satır ve dört sütuna bölünmüş. Kenar iki katına çıktığında her küçük karenin hem eni hem boyu iki katına çıkar. Etkiyi bütün park boyunca aynı sayabilmek için parkın küçük olması gerekir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Haritadaki çemberden parka dön</strong>",
+        "Ekvatordaki ölçekle ölçtüğünde 60° kuzeydeki küçük bir parkın haritadaki çapı 200 m’ye denk geliyor. Gerçek çapını ve yaklaşık alanını bul.",
+        "60°’de cos φ = 1/2 olduğundan uzunluk çarpanı 2.",
+        "Gerçek çap 200/2 = 100 m. Yarıçap 50 m olmalı.",
+        "Gerçek alan π × 50² = 2.500π m². Haritada okuduğun çaptan doğrudan hesaplasaydın 10.000π m² bulurdun.",
+        "Parkın alanı yaklaşık 7.854 m². Haritadan ekvator ölçeğiyle hesapladığın alanı dörde bölerek de bu sonuca varırsın."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Ekvatordan başla. Enlemi değiştirip doğrusal ölçek ile alan ölçeğini yan yana oku. İkinci sayıyı birincinin karesinden yeniden hesapla. Son basamakta küçük bir fark görürsen ekrandaki yuvarlamayı hesaba kat.",
+    "intro": "İlk soruda <a href=\"#iki-park\">Parkları aynı ölçeğe getir</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Parkları aynı ölçeğe getir",
+        "id": "deney-iki-park",
+        "predict": "Gerçekte yarı büyüklükteki bir park haritada öteki parkı hangi enlemde yakalar?",
+        "do": "İkinci parkı 2 hektarda tut. Enlemi önce 45°, sonra 60° yap.",
+        "observe": "İzler önce eşitlenir. Sonra sarı izin alanı yeşil izin iki katına ulaşır.",
+        "explain": "Çizimin altındaki sayılar ekvator cetveliyle okunan değerlerdir. Parkların gerçek alanı enlemle değişmez."
+      },
       {
         "title": "Ekvator ölçeği",
         "predict": "Karşılaştırmayı ekvatorda başlatırken her iki değer de neden sıfırdan büyük olmalı?",
         "do": "Enlemi 0° yap. Mührün izini ve iki katsayıyı karşılaştır.",
         "observe": "Ekvatorda uzunluk ve alan için okuduğun değer 1. Başlangıç iziyle yeni iz aynı boyda.",
-        "explain": "Bir büyüklüğü kendisiyle karşılaştırınca oranı 1 çıkar. cos 0° = 1 olduğundan formül de aynı sonucu verir."
+        "explain": "Bir büyüklüğü kendisiyle karşılaştırınca oranı 1 çıkar. cos 0° = 1 olduğundan formül de aynı sonucu verir.",
+        "id": "deney-ekvator-olcegi"
       },
       {
         "title": "Yönler birlikte büyür",
         "predict": "45°’de uzunluk çarpanı 1 ile 2 arasında. Alan çarpanı 2’den küçük mü?",
         "do": "Enlemi 45° yap. Uzunluk çarpanını kendisiyle çarp. Sonucu tablodaki alan satırıyla karşılaştır.",
         "observe": "Doğrusal çarpan yaklaşık 1,4142. Alan çarpanı tam 2. Mührün iki çapı da aynı oranda uzadı.",
-        "explain": "cos 45° = √2/2. Bu sayının tersi √2 ve karesi 2. Yuvarlanmış 1,4142’yi iki kez çarpmak son basamakta küçük bir fark yaratabilir."
+        "explain": "cos 45° = √2/2. Bu sayının tersi √2 ve karesi 2. Yuvarlanmış 1,4142’yi iki kez çarpmak son basamakta küçük bir fark yaratabilir.",
+        "id": "deney-yonler-birlikte-buyur"
       },
       {
         "title": "Yüksek enlem",
         "predict": "60°’den 75°’ye gidince alan çarpanı 10’u aşar mı?",
         "do": "Önce 60°, sonra 75° seç. Uzunlukla alanın hangi hızla arttığını kaydet.",
         "observe": "60°’de çarpanlar 2 ve 4. 75°’de yaklaşık 3,8637 ile 14,9282. Uzunluk henüz dört katına bile ulaşmadı.",
-        "explain": "Kuzeye çıktıkça kosinüs küçülüyor. Tersi büyüyor ve alan hesabında bu büyüme iki kez etkili oluyor."
+        "explain": "Kuzeye çıktıkça kosinüs küçülüyor. Tersi büyüyor ve alan hesabında bu büyüme iki kez etkili oluyor.",
+        "id": "deney-yuksek-enlem"
       }
     ]
   },
@@ -75,14 +99,14 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
     }
   ],
   "worked": {
-    "title": "Haritadaki çemberden parka dön",
-    "prompt": "Ekvatordaki ölçekle ölçtüğünde 60° kuzeydeki küçük bir parkın haritadaki çapı 200 m’ye denk geliyor. Gerçek çapını ve yaklaşık alanını bul.",
+    "title": "İki hektar ne zaman dört görünür?",
+    "prompt": "Ekvatordaki dört hektarla aynı izi elde etmek için iki hektarlık parkın uzunluk çarpanı ne olmalı?",
     "steps": [
-      "60°’de cos φ = 1/2 olduğundan uzunluk çarpanı 2.",
-      "Gerçek çap 200/2 = 100 m. Yarıçap 50 m olmalı.",
-      "Gerçek alan π × 50² = 2.500π m². Haritada okuduğun çaptan doğrudan hesaplasaydın 10.000π m² bulurdun."
+      "İstenen alan oranı 4/2 = 2’dir.",
+      "Kenar için bu oranın karekökünü al. Çarpan √2 olur.",
+      "1/cos φ = √2 koşulu kuzeyde 45°’de sağlanır."
     ],
-    "result": "Parkın alanı yaklaşık 7.854 m². Haritadan ekvator ölçeğiyle hesapladığın alanı dörde bölerek de bu sonuca varırsın."
+    "result": "Parklar 45°’de aynı büyüklükte görünür. 60°’de ikinci parkın izi ekvator ölçeğiyle 8 hektara ulaşır."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
   },
   "quiz": [
     {
-      "question": "Küresel modelde ekvatorda alan büyütmesi kaçtır?",
+      "question": "Uzunluklar üç kat büyürse küçük bir karenin alanı kaç kat görünür?",
       "options": [
-        "2 kat",
-        "1 kat",
-        "0 kat"
+        "Üç kat",
+        "Dokuz kat",
+        "Altı kat"
       ],
       "answer": 1,
-      "explanation": "Sıfır derece enlemde kosinüs birdir. Doğrusal ölçek ve karesi yine birdir."
+      "explanation": "İki dik yönde de üçer kat büyüme olduğu için çarpan 3 × 3 olur."
     },
     {
       "question": "60° enleminde doğrusal çarpan 2 ise alan çarpanı neden 4'tür?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["mercator-izdusumunde-yerel-alan"] = {
       "question": "Mühür 22,5° kuzeyde. Başlangıç dairesinin dışındaki ince halka ne kadarlık alan artışı gösteriyor?",
       "description": "Çap yaklaşık 1,08 kat, alan yaklaşık 1,17 kat. Halka başlangıç alanının yaklaşık %17’si kadar."
     }
+  },
+  "reading": {
+    "question": "Küçük park haritada büyük parkı geçebilir mi?",
+    "intro": "İki kare parkın izlerini saydam kâğıda çıkardın. Ekvator üzerindeki park dört hektar, kuzeydeki iki hektar. Haritanın altındaki aynı cetvelle bakınca eşit yer kaplıyorlar. Cetvel hangi farkı saklıyor?",
+    "lens": "Mührün çapı genişlerken çevresindeki yeni halkayı izle. Alan artışının neden çap artışından büyük olduğunu düşün.",
+    "practice": "İki parkı karşılaştır",
+    "takeaway": "Küresel Mercator haritasında yerel uzunluk çarpanı 1/cos φ, alan çarpanı bunun karesidir. Farklı enlemlerdeki küçük alanları karşılaştırırken bu büyümeyi geri almak gerekir."
   }
 };

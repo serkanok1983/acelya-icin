@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Mahalle haritanı büyüt. Yolun kaç santimetre uzadığını ölç. Aynı yolun kaç kilometre olduğunu bulmak için baskıdaki çubuğu sınamayı unutma.">
+  <meta name="description" content="Haritayı büyütmek iki durağın arasını açar mı? Baskıyı %50’ye indir. Çubuğu eski boyda bırakıp iki sonucu karşılaştır.">
   <title>Baskı Boyutu Değişince Çizgi Ölçek</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="baski-boyutunda-cizgi-olcek">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Baskı Boyutu Değişince Çizgi Ölçek</h1><p>Bir arkadaşın küçük haritadan yürüyüş yolunu 3,5 km ölçtü. Sen daha rahat görmek için aynı haritayı büyüttün ve 4 km’den fazla buldun. Aynı iki durak arasındaki bu farkın sebebini cetvelle bulabilir misin?</p></header>
+    <section class="field-study" data-after-concepts id="olcek-kopyasi" aria-labelledby="olcek-kopyasi-baslik">
+  <h3 id="olcek-kopyasi-baslik">Bir yolu iki baskıda ölç</h3>
+  <p>Baskıyı %50’ye indir. Çubuğu eski boyda bırakıp iki sonucu karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Harita üzerindeki iki durak arası çizgi ve baskıdaki bir kilometreyi temsil eden ölçek" aria-describedby="olcek-kopyasi-sonuc">
+    <defs><linearGradient id="olcek-kopyasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#olcek-kopyasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="olcek-kopyasi-a">Baskı boyutu <b></b></label><input id="olcek-kopyasi-a" type="range" min="50" max="150" step="1" value="100" data-unit="%"></div>
+  <label for="olcek-kopyasi-b"><input type="checkbox" id="olcek-kopyasi-b">Çubuğu eski boyda bırak</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Baskıyı büyüt">Baskıyı büyüt</button>
+    <label for="olcek-kopyasi-hiz">Hız</label>
+    <select id="olcek-kopyasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="olcek-kopyasi-sonuc" for="olcek-kopyasi-a olcek-kopyasi-b"></output>
+  <p>Yeşil doğru parçası ölçülen yoldur. Mavi çizgi dereyi gösterir. Bu hesap baskının iki yönde eşit oranda değiştiğini varsayar.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="scalebar">
       <h2 id="inceleme-baslik">Yol çubuğun kaç katı?</h2>
       <p>İlk çizimde 4 cm uzunluğundaki çubuk 2 km’yi gösteriyor. Yol 7 cm. Sürgüyle ikisini birden büyütüp küçült.</p>
@@ -39,5 +59,21 @@
     </section>
     <section class="lesson-explanation"><h2>Hangi oranın korunduğunu bul</h2><p>Tabloda güzergâh uzunluğunu çubuğun uzunluğuna böl. En küçük ve en büyük baskıda da yolu 1,75 çubuk ölçmelisin.</p><p>Bir çubuk 2 km’yi temsil ettiği için bütün baskılarda sonuç 3,5 km. Çubuk eski boyunda kalsaydı her büyütmede farklı bir sayı okurdun.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("olcek-kopyasi", ({label,line,path,dot,box,mint,gold,blue,fmt},f,old)=>{
+ const k=f/100,w=60*k,c=old?60:w;
+ box(20,14,312,117,"#233e4c");
+ for(let i=0;i<=3;i++)line(37+i*w,29,37+i*w,113);
+ path([[37,27],[37+w*.4,45],[37+w,88],[37+w*2,101],[37+w*3,49]],blue,6);
+ line(37,67,37+3*w,67,mint,4);
+ for(let i=0;i<4;i++)dot(37+i*w,67,i===0||i===3?7:4,mint);
+ label(176,153,"Yol  "+fmt(6*k)+" cm",mint);
+ for(let j=0;j<2;j++)box(37+j*c/2,170,c/2,12,j?blue:gold,0);
+ label(236,182,"1 km  ·  "+fmt(c/30)+" cm",gold);
+ label(176,224,"Okunan yol  "+fmt(3*w/c)+" km",mint,18);
+ return "Çubuk yola "+fmt(3*w/c)+" kez sığıyor. "+(old&&f!==100?"Harita ve çubuk farklı oranlarda basıldı.":"Yol doğru uzunlukta okunuyor.");
+});
+</script>
 </body>
 </html>

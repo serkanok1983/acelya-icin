@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Otuz Yolculuk Kaç Yolcu-Kilometre Eder? · Açelya’nın Yeri</title>
-  <meta name="description" content="Biniş sayısı aynı olan iki hatta sunulan ulaşım miktarı hangi ölçüyle ayrışır? Yolcu-kilometre, her kesitin uzunluğuyla o kesitte taşınan yolcu sayısının çarpımlarını toplar.">
+  <meta name="description" content="Otuz yolcudan hangilerinin yolu durak değişince uzar? Devam edenlerin sayısını 15’e getir. Ara durağı 2’den 3’e kaydır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="yolcu-kilometre-ve-yolculuk">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Otuz Yolculuk Kaç Yolcu-Kilometre Eder?</h1><p>Biniş sayısı aynı olan iki hatta sunulan ulaşım miktarı hangi ölçüyle ayrışır?</p></header>
+    <section class="field-study" data-after-concepts id="yolcu-alani" aria-labelledby="yolcu-alani-baslik">
+  <h3 id="yolcu-alani-baslik">Sayıları yol boyunca topla</h3>
+  <p>Devam edenlerin sayısını 15’e getir. Ara durağı 2’den 3’e kaydır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Altı kilometrede yolcu sayısı grafiğinde alanları toplama karşılık gelen iki kesit" aria-describedby="yolcu-alani-sonuc">
+    <defs><linearGradient id="yolcu-alani-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#yolcu-alani-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="yolcu-alani-a">Ara durağın yeri <b></b></label><input id="yolcu-alani-a" type="range" min="1" max="5" step="0.5" value="2" data-unit=" km"></div>
+  <div class="field-row"><label for="yolcu-alani-b">Devam edenler <b></b></label><input id="yolcu-alani-b" type="range" min="0" max="30" step="1" value="15" data-unit=" kişi"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Ara durağı kaydır">Ara durağı kaydır</button>
+    <label for="yolcu-alani-hiz">Hız</label>
+    <select id="yolcu-alani-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="yolcu-alani-sonuc" for="yolcu-alani-a yolcu-alani-b"></output>
+  <p>Bu şemada bütün yolcular ilk durakta biniyor. Ara durakta yeni yolcu alınmadığı için ikinci bölüm ilkinden daha yüksek olamaz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="kişi" data-unit="yolcu·km" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">İkinci kesitte yarı doluluk</h2>
       <p>İki hatta da aynı anda otuz yolcu biniyor. İlk hatta herkes iki kilometre gidiyor, sonra seçtiğin sayıda yolcu dört kilometre daha devam ediyor. Karşılaştırma hattında otuz yolcunun her biri üç kilometre gidiyor.</p>
@@ -47,5 +67,20 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Yolcu-kilometre, her kesitin uzunluğuyla o kesitte taşınan yolcu sayısının çarpımlarını toplar. Biniş sayısı tek başına yolcuların ne kadar uzağa taşındığını vermez.</p><p>İlk hat = 30 × 2 + x × 4 yolcu·km. Karşılaştırma hattı = 30 × 3 yolcu·km.</p><p>Ayakta ve oturan yolcular eşit sayılır. Aktarma, konfor, gelir ve enerji bu büyüklükten doğrudan çıkarılamaz. İki kilometrelik ilk kesitte boş koltuklar hesaplanmaz.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("yolcu-alani", ({line,box,label,mint,gold,fmt},s,n)=>{
+ const x=40+46*s,u=30*s,v=n*(6-s);
+ box(40,52,46*s,108,"#1d776c",0);box(x,160-3.6*n,316-x,3.6*n,"#996430",0);
+ for(let j=0;j<=6;j++){
+  line(40+46*j,52,40+46*j,160,"#bfebfb",1,"2 5");label(40+46*j,180,j);
+ }
+ for(let k=0;k<=30;k+=10){line(40,160-3.6*k,316,160-3.6*k,"#aeccde",1);label(21,164-3.6*k,k,mint,13)}
+ line(x,46,x,164,gold,3);
+ label(176,27,"30 kişi     →     "+n+" kişi",gold,16);
+ label(176,219,fmt(u)+" + "+fmt(v)+" = "+fmt(u+v)+" yolcu·km",mint,17);
+ return "İlk kesit "+fmt(s)+" km, ikinci kesit "+fmt(6-s)+" km. Yolcu başına ortalama "+fmt((u+v)/30)+" km.";
+});
+</script>
 </body>
 </html>

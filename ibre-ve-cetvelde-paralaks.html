@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="İbre yerinden oynamıyor. Başını sağa eğince okuduğun değer hangi yöne kayar? Bakış çizgisini cetvele kadar izle.">
+  <meta name="description" content="İbre kımıldamadan cetveldeki sayı değişebilir mi? Açıyı 45° seç. İbreyi 5 mm’den sıfıra indir. Sonra gözü sola taşı.">
   <title>İbre ile Cetvel Arasında Paralaks</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="ibre-ve-cetvelde-paralaks">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İbre ile Cetvel Arasında Paralaks</h1><p>Önce cetvelin sıfırını bul. İbrenin konumunu değiştirmeden yalnızca bakış doğrultusunu değiştir.</p></header>
+    <section class="field-study" data-after-concepts id="goz-hizasi" aria-labelledby="goz-hizasi-baslik">
+  <h3 id="goz-hizasi-baslik">Bakış çizgisini cetvele uzat</h3>
+  <p>Açıyı 45° seç. İbreyi 5 mm’den sıfıra indir. Sonra gözü sola taşı.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Cetvele dik referans, sabit ibre ve bakış açısıyla yer değiştiren okuma noktası" aria-describedby="goz-hizasi-sonuc">
+    <defs><linearGradient id="goz-hizasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#goz-hizasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="goz-hizasi-a">Dikten sağa doğru açı <b></b></label><input id="goz-hizasi-a" type="range" min="-45" max="45" step="1" value="0" data-unit="°"></div>
+  <div class="field-row"><label for="goz-hizasi-b">İbre yüksekliği <b></b></label><input id="goz-hizasi-b" type="range" min="0" max="8" step="1" value="5" data-unit=" mm"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Soldan sağa bak">Soldan sağa bak</button>
+    <label for="goz-hizasi-hiz">Hız</label>
+    <select id="goz-hizasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="goz-hizasi-sonuc" for="goz-hizasi-a goz-hizasi-b"></output>
+  <p>Kesikli doğru cetvele diktir. Sarı çizgi gözü ibre ucuna bağlayıp cetvele uzatır. Sağdan bakış pozitif açıdır.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="parallax">
       <h2 id="inceleme-baslik">Göz nerede, cetveldeki iz nerede?</h2>
       <p>Çizime yandan bakıyorsun. Gözden ibreye inen doğrunun dikeyle yaptığı açıyı seç. İbrenin ötesinde sağa yönelen doğruya pozitif, sola yönelene negatif açı veriyoruz.</p>
@@ -39,5 +59,22 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Gözün sağdaysa ibreye doğru sola bakarsın. Bu yüzden sürgüde sağdan bakış için negatif açı seçersin. +30° ile −30° arasında geçiş yapıp kesişim noktasını karşılaştır. İbrenin çizgiye uzaklığı iki durumda da 5 mm kalır.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("goz-hizasi", ({line,dot,label,path,fmt,pi,gold,mint,blue},a,h)=>{
+ const m=Math.tan(a*pi/180),d=-m*h,y=169-9*h,x=176+(y-45)*m;
+ line(176,14,176,170,blue,2,"4 5");
+ line(30,169,322,169);
+ for(let j=-16;j<=16;j++){
+   const u=176+j*9;line(u,169,u,169+(j%4?5:10),blue);
+   if(j%8===0)label(u,197,fmt(j));
+ }
+ line(x,45,176+9*d,169,gold);
+ path([[x-19,45],[x,35],[x+19,45],[x,55],[x-19,45]],blue,2,"#e1f0ff");
+ dot(x,45,6,"#152538");dot(176,y,6,mint);dot(176+9*d,169,4,gold);
+ label(176,229,"Okuma  "+fmt(d)+" mm",mint,18);
+ return (a===0?"Dik":a>0?"Sağdan":"Soldan")+" bakış. "+(h===0?"İbre cetvel üzerinde.":"İbre ile cetvel arasında "+h+" mm var.")+" Sıfırdan uzaklık "+fmt(Math.abs(d))+" mm.";
+});
+</script>
 </body>
 </html>

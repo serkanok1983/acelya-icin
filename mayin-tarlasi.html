@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
     <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Her sayı sekiz komşu hakkında bir denklemdir. 16×16'lık tahtada 40 mayını bulmak; denklem çözmek, olasılığı sayarak hesaplamak ve bilgisayar biliminin bir milyon dolarlık sorusuna dokunmak demek.">
+  <meta name="description" content="İki kare belirsizken üçüncü kareden nasıl emin olursun? İkili toplamı birde tut. Üçlü toplamı birden üçe çıkarırken olasılık satırlarını say.">
   <title>Mayın Tarlası</title>
   <style>
     * { box-sizing: border-box; }
@@ -23,7 +23,7 @@
       padding: max(8px, env(safe-area-inset-top)) 12px 8px;
       text-align: center;
     }
-    .hud h1 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); }
+    .hud h2 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); }
     #status { font-size: clamp(0.85rem, 3.5vw, 1rem); }
     #probHint {
       margin-top: 6px;
@@ -65,14 +65,39 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="mayin-tarlasi">
+<body class="app-page game-lesson" data-page="mayin-tarlasi">
 
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="ortak-kareler" aria-labelledby="ortak-kareler-baslik">
+  <h3 id="ortak-kareler-baslik">İki ipucundan bir kareyi çıkar</h3>
+  <p>İkili toplamı birde tut. Üçlü toplamı birden üçe çıkarırken olasılık satırlarını say.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı iki hücreyi içeren iki ipucunun farkı ve üç hücre için tüm geçerli yerleşimler" aria-describedby="ortak-kareler-sonuc">
+    <defs><linearGradient id="ortak-kareler-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ortak-kareler-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ortak-kareler-a">A, B ve C’deki toplam <b></b></label><input id="ortak-kareler-a" type="range" min="0" max="3" step="1" value="1" data-unit=""></div>
+  <label for="ortak-kareler-b"><input type="checkbox" id="ortak-kareler-b">A ve B’de toplam iki işaret var</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Toplamı değiştir">Toplamı değiştir</button>
+    <label for="ortak-kareler-hiz">Hız</label>
+    <select id="ortak-kareler-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ortak-kareler-sonuc" for="ortak-kareler-a ortak-kareler-b"></output>
+  <p>Her satır ipuçlarıyla uyumlu bir yerleşimdir. Dolu daire işaretli, halka boş kareyi gösterir.</p>
+</section>
+
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-  <h1>Mayın Tarlası</h1>
+  <h2>Mayın Tarlası</h2>
   <div id="status">Mayın: <span id="minesLeft">40</span> · Süre: <span id="timer">0</span> sn</div>
   <p id="probHint">Olasılık ipucu: İmleç altındaki kapalı hücre için tahmini güvenli açılma yüzdesi gösterilir.</p>
   <div class="controls">
@@ -81,10 +106,13 @@
   <p class="hint">Sol tık: aç · Sağ tık / uzun bas: bayrak · İlk tık güvenli</p>
 </header>
 
+
 <div class="game-stage">
   <canvas id="gameCanvas" width="640" height="640" role="img" aria-label="Mayın tarlası"></canvas>
 </div>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
   const GAME_W = 640;
   const GAME_H = 640;
@@ -106,10 +134,10 @@
 
   function resizeGame() {
     const hud = document.querySelector(".hud");
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const padX = 20;
     const padY = 16;
-    const availW = window.innerWidth - padX;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
     const availH = Math.min(window.innerHeight - hudBottom - padY, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
     const scale = Math.min(availW / GAME_W, availH / GAME_H) * 0.98;
     const w = Math.max(260, GAME_W * scale);
@@ -391,6 +419,7 @@
       placeMines(r, c);
       firstClick = false;
       timerId = setInterval(() => {
+      if (!AcelyaPlay.active()) return;
         seconds++;
         timerEl.textContent = seconds;
       }, 1000);
@@ -447,6 +476,7 @@
       placeMines(r, c);
       firstClick = false;
       timerId = setInterval(() => {
+      if (!AcelyaPlay.active()) return;
         seconds++;
         timerEl.textContent = seconds;
       }, 1000);
@@ -461,5 +491,23 @@
 
   document.getElementById("btnNew").addEventListener("click", newGame);
   newGame();
-</script></body>
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ortak-kareler", ({label,box,dot,mint,gold,blue,grid,red},a,b)=>{
+ const n=b?2:1,c=a-n,rows=[];
+ for(let i=0;i<=1;i++)for(let j=0;j<=1;j++)if(i+j===n&&(c===0||c===1))rows.push([i,j,c]);
+ label(176,26,"A + B = "+n+"      A + B + C = "+a,blue,17);
+ ["A","B","C"].forEach((s,i)=>label(103+i*73,64,s,i===2?gold:mint));
+ if(rows.length)rows.forEach((row,j)=>row.forEach((v,i)=>{
+   const x=103+73*i,y=100+54*j;
+   box(x-31,y-23,62,46,grid);
+   dot(x,y,11,v?(i===2?gold:mint):"none",i===2?gold:mint);
+ }));
+ else label(176,130,"İpuçları çelişiyor",red,18);
+ label(176,218,rows.length?"C = "+a+" − "+n+" = "+c:"Geçerli yerleşim yok",rows.length?gold:red,17);
+ return rows.length?(c?"C işaretli.":"C boş.")+" "+rows.length+" olası yerleşim var.":"Fark "+c+" çıktı. Tek karede ancak sıfır ya da bir işaret bulunabilir.";
+});
+</script>
+</body>
 </html>

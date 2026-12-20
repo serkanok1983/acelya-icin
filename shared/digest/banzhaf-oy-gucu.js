@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Üç kişilik bir kurulda kabul eşiğini değiştir. Her üyenin gelişiyle oylama sonucunun kaç kez döndüğünü say, sayıları Banzhaf güç payına çevir.",
-  "hook": "A’nın dört oyu, C’nin yalnız iki oyu var. Hangi kararda ikisinin de sözü aynı ağırlıkta olabilir? Önce B ve C’nin beş oyunun tek başına yetip yetmediğine bak.",
+  "tagline": "Bir kurulda oy kullanıp hiçbir oylamada belirleyici olamamak mümkün mü? Eşiği 6’ya getir. C’nin ağırlığını ikiden bire düşürürken alt sıradaki yeşil kutuları izle.",
+  "hook": "Bir kurulda oy kullanıp hiçbir oylamada belirleyici olamamak mümkün mü? Üç temsilcinin dört, üç ve bir oyu var. Kararın geçmesi için altı oy gerekiyor. Son temsilcinin desteğini çekip vermeyi dene. Bir oyu sonucu değiştirecek kadar yakına gelebilen bir grup var mı?",
   "predict": "A, B ile C’nin oluşturduğu gruba katıldığında sonucu değiştirecek mi? A’nın toplam kaç kritik katılımı olacak?",
   "transfer": {
-    "prompt": "Bir kurulda üç üyenin oy ağırlıkları 4, 3 ve 2. Karar için 5 oy gerekiyor. Dört oyu olan üye kararları diğerlerinden daha sık değiştirebilir mi?",
-    "answer": "Hiçbir üye tek başına eşiği geçemez, her ikili ise geçer. Dolayısıyla her üye, öteki iki kişiden tam biri destek verdiğinde sonucu değiştirebilir. Üçünün de ikişer kritik katılımı ve eşit Banzhaf gücü vardır."
+    "prompt": "A 4, B 3, C 1 oy taşırken eşik 5’e inerse C hangi grupta sonucu değiştirir?",
+    "answer": "A tek başına dörtte kalır. C katılırsa beşe ulaşılır. B ile toplam dörtte kalır, A ile B ise zaten kazanır. Yalnız A’nın olduğu grup kritiktir."
   },
-  "bigIdea": "Bir üye ancak kendisi yokken kabul edilmeyen öneriyi katıldığında geçiriyorsa o grupta kritiktir. Banzhaf güç payı, üyeye ait bu geçişlerin sayısını bütün üyelerin kritik geçişleri toplamına böler.",
+  "bigIdea": "Normalleştirilmiş Banzhaf payı, bir üyenin ret kararını kabule çevirdiği grupların sayısını bütün üyelerin kritik katılım sayıları toplamına böler. Oy sayısı tek başına bu payı belirlemez.",
   "story": [
     "Mahallede boş bir dükkânın kütüphaneye dönüşmesi oylanıyor. A dört, B üç, C iki oy taşıyor. B ile C anlaştı. Öneri için beş oy gerekiyorsa A’nın desteğini almadan karar verebiliyorlar. Kuralı bir anlığına değiştir. Kabul için artık altı oy gereksin. B ve C’nin önünde nasıl bir engel doğdu?",
     "Önce A’yı dışarıda bırak. Geriye dört olasılık kalır. Kimse desteklemiyor, yalnız B destekliyor, yalnız C destekliyor ya da B ile C birlikte destekliyor. A her gruba dört oy getiriyor. Bazı gruplarda yetmiyor, bazılarında kararı değiştiriyor, bazılarında karar zaten çıkmış oluyor. Şimdi aynı sayımı B ve C ile tekrarla."
@@ -29,31 +29,56 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
     {
       "heading": "Güç payı nasıl elde edilir?",
       "body": "A üç, B bir ve C bir grupta kritikse toplam beş kritik katılım var. A’nın güç payı 3 / 5 = %60. Bu sayım her olası gruba eşit ağırlık verir. Gerçek bir toplantıda kimin kiminle oy kullanacağını ayrıca araştırman gerekir."
+    },
+    {
+      "heading": "İki sayının arasına bak",
+      "body": "Her satırdaki üye önce boş gruba, sonra diğer iki üyenin her birine, en sonunda ikisine birlikte katılıyor. Kutunun solunda önceki, sağında sonraki toplam var. Sola yazılan sayı eşiğin altındaysa ve sağdaki sayıyla eşik yakalanmış veya aşılmışsa kutu yeşile döner.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Eşik altıya çıkarsa</strong>",
+        "A’nın dört oyuyla kararı değiştirdiği grupları bul. B ve C’nin de kritik olduğu grupları sayarak A’nın güç payını hesapla.",
+        "A tek başına dörtte kalır. B’ye katılırsa yedi, C’ye katılırsa altı, ikisine katılırsa dokuz oy olur. Üçünde de önceki toplam altının altındadır.",
+        "B yalnız A’ya katıldığında karar değişir. C’nin iki oyu B ile beşe çıkar. A ile C zaten altı oydadır.",
+        "C için de yalnız A’nın bulunduğu grup kritiktir. A ile B zaten yedi oy taşır.",
+        "Üç sayıyı topla. 3 + 1 + 1 = 5 kritik katılım var.",
+        "A’nın payı 3 / 5 = %60. B ve C’nin payı ayrı ayrı %20."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Karşılaştırmayı aç</a>. Önce A satırında kararı değiştiren kutuları say. Ayarı bir oy artır, aynı satıra yeniden bak. Sonra üç üyenin güç paylarını karşılaştır.",
+    "intro": "İlk denemede <a href=\"#karar-kutulari\">Hangi oy kararı çevirir?</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Hangi oy kararı çevirir?",
+        "id": "deney-karar-kutulari",
+        "predict": "Bir üyenin oy hakkı olduğu hâlde ölçülen güç payı sıfır olabilir mi?",
+        "do": "Eşiği 6’ya getir. C’nin ağırlığını ikiden bire düşürürken alt sıradaki yeşil kutuları izle.",
+        "observe": "İki oyla C, A’nın dört oyunu altıya tamamlar. Bir oya inince son yeşil kutusu da söner.",
+        "explain": "Bu hesap tüm olası grupları tarar. Kurul üyelerinin hangi sıklıkla birlikte hareket ettiğini ölçmez."
+      },
       {
         "title": "Kabul için gereken oy · 4 oy",
         "predict": "Dört oy gereken kurulda A tek başına karar çıkarabilir mi?",
         "do": "Eşiği 4 yapıp bu durumu sabitle. A’nın katılabileceği dört grubu sırayla yaz.",
         "observe": "A boş grupta, yalnız B’nin ve yalnız C’nin bulunduğu gruplarda kritik. B ile C birlikte zaten beş oy taşıyor.",
-        "explain": "A’nın üç kritik katılımı var. B ve C’nin birer katılımıyla birlikte beş ediyor. A’nın güç payı %60."
+        "explain": "A’nın üç kritik katılımı var. B ve C’nin birer katılımıyla birlikte beş ediyor. A’nın güç payı %60.",
+        "id": "deney-kabul-icin-gereken-oy-4-oy"
       },
       {
         "title": "Kabul için gereken oy · 5 oy",
         "predict": "Kabul için beş oy gerekince üyelerin farklı oy ağırlıkları sonuçta nasıl görünür?",
         "do": "Eşiği 5’e getir. Herhangi iki üyenin toplamını ve tek tek ağırlıklarını kontrol et.",
         "observe": "Kimse tek başına beş oya ulaşamıyor. Üç olası ikilinin tamamı ise yeterli oya sahip.",
-        "explain": "Bir kişi destek verirken ikinci olarak katılan herkes kararı değiştirir. Üç üyenin de iki kritik katılımı var."
+        "explain": "Bir kişi destek verirken ikinci olarak katılan herkes kararı değiştirir. Üç üyenin de iki kritik katılımı var.",
+        "id": "deney-kabul-icin-gereken-oy-5-oy"
       },
       {
         "title": "Kabul için gereken oy · 8 oy",
         "predict": "Sekiz oy için üyelerden herhangi ikisi yeterli mi?",
         "do": "Eşiği 8’e çıkar. Önce en çok oyu olan ikiliyi, sonra üçlü grubu karşılaştır.",
         "observe": "En güçlü ikili yedi oyda kalıyor. Üç üye birlikte dokuz oya ulaşıyor.",
-        "explain": "Her üye ancak diğer ikisi birden destekliyorsa sonucu değiştiriyor. Kritik sayılar üçü için de bir."
+        "explain": "Her üye ancak diğer ikisi birden destekliyorsa sonucu değiştiriyor. Kritik sayılar üçü için de bir.",
+        "id": "deney-kabul-icin-gereken-oy-8-oy"
       }
     ]
   },
@@ -72,15 +97,14 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
     }
   ],
   "worked": {
-    "title": "Eşik altıya çıkarsa",
-    "prompt": "A’nın dört oyuyla kararı değiştirdiği grupları bul. B ve C’nin de kritik olduğu grupları sayarak A’nın güç payını hesapla.",
+    "title": "Bir oy nerede işe yarar?",
+    "prompt": "A 4, B 3, C 1 oy taşıyor. Altı oy gerekiyorsa C hangi grubu kazandırır?",
     "steps": [
-      "A tek başına dörtte kalır. B’ye katılırsa yedi, C’ye katılırsa altı, ikisine katılırsa dokuz oy olur. Üçünde de önceki toplam altının altındadır.",
-      "B yalnız A’ya katıldığında karar değişir. C’nin iki oyu B ile beşe çıkar. A ile C zaten altı oydadır.",
-      "C için de yalnız A’nın bulunduğu grup kritiktir. A ile B zaten yedi oy taşır.",
-      "Üç sayıyı topla. 3 + 1 + 1 = 5 kritik katılım var."
+      "C olmadan toplam 0, 4, 3 veya 7 olabilir.",
+      "Tek oyun kararı değiştirebilmesi için önce 5 oy gerekir.",
+      "Bu dört toplam arasında 5 yoktur."
     ],
-    "result": "A’nın payı 3 / 5 = %60. B ve C’nin payı ayrı ayrı %20."
+    "result": "C’nin kritik katılımı sıfırdır. A ve B ikişer grupta sonucu değiştirir. C’nin güç payı 0/4 olur."
   },
   "misconceptions": [
     {
@@ -124,17 +148,17 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
   },
   "quiz": [
     {
-      "question": "A, yalnız C’nin desteklediği öneriye katılıyor. Hangi eşik için bu katılım kritik?",
+      "question": "Bir üye gelmeden önce grup eşiğe tam ulaşmışsa yeni katılım nasıl sayılır?",
       "options": [
-        "6 oy",
-        "7 oy",
-        "8 oy"
+        "Kritik sayılmaz",
+        "İki kez sayılır",
+        "Üyenin oy sayısı kadar sayılır"
       ],
       "answer": 0,
-      "explanation": "C’nin iki oyuna dört eklenince altı olur. Bu üç eşikten yalnızca altısı sağlanır."
+      "explanation": "Öneri zaten kabul edilecektir. Yeni üyenin katılması kararın yönünü değiştirmez."
     },
     {
-      "question": "Eşik beş iken A’nın B ve C’ye birlikte katılması nasıl değerlendirilir?",
+      "question": "A, B ve C’nin sırasıyla dört, üç ve iki oyu var. Eşik beş iken A’nın B ve C’ye birlikte katılmasını nasıl değerlendirirsin?",
       "options": [
         "A tek başına kazanır.",
         "A’nın katılımı kritiktir.",
@@ -190,5 +214,12 @@ window.ACELYA_DIGEST["banzhaf-oy-gucu"] = {
       "question": "A satırının en sağındaki kutu neden bu kez belirleyici?",
       "description": "B ve C’nin beş oyu yeni eşikten küçük. A ile dokuz oya çıkınca üçüncü sarı kutu beliriyor."
     }
+  },
+  "reading": {
+    "question": "Bir kurulda oy kullanıp hiçbir oylamada belirleyici olamamak mümkün mü?",
+    "intro": "Üç temsilcinin dört, üç ve bir oyu var. Kararın geçmesi için altı oy gerekiyor. Son temsilcinin desteğini çekip vermeyi dene. Bir oyu sonucu değiştirecek kadar yakına gelebilen bir grup var mı?",
+    "lens": "A’nın dört gruba sırayla katılmasını izle. A gelmeden önce eşiğe ulaşmış grupları işaretli kutularla karşılaştır.",
+    "practice": "Kritik katılımları say",
+    "takeaway": "Normalleştirilmiş Banzhaf payı, bir üyenin ret kararını kabule çevirdiği grupların sayısını bütün üyelerin kritik katılım sayıları toplamına böler. Oy sayısı tek başına bu payı belirlemez."
   }
 };

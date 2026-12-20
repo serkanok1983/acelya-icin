@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı sıklıkta çalışan iki otobüsten birini bir dakika, ötekini yedi dakika bekleyebilirsin. İnişten kalkışa kadar geçen süreyi saat üzerinde izle.",
-  "hook": "Otobüsten iniyorsun. Karşı perondaki araç kapılarını kapatmak üzere. Arkadaşın “Merak etme, iki hat da on iki dakikada bir kalkıyor” diyor. Bu bilgi, orada kaç dakika bekleyeceğini söylemeye yeter mi?",
+  "tagline": "Aktarmada bir dakika kaybetmenin bedeli ne kadar? Gecikmeyi bir dakikada tut. Yürüyüşü beş dakikadan altıya çıkar.",
+  "hook": "Aktarmada bir dakika kaybetmenin bedeli ne kadar? Saat 08.00’de inmen gerekiyordu. İlk araç bir dakika gecikti. Diğer perona uzanan altgeçidi beş dakikada geçebiliyorsun. Asansörde bir dakika beklersen bineceğin araç değişir mi?",
   "predict": "Saat 08.03’te inip iki dakika yürürsen hangi araca yetişirsin? İnişten kalkışa kadar geçen sürenin kaç dakikasını peronda beklersin?",
   "transfer": {
-    "prompt": "Vapurdan 08.04’te iniyorsun. Tramvay durağına yürümek dört dakika sürüyor. Tramvay 08.07 ve 08.17’de kalkıyor. Vapuru iki dakika erkene almak varışına kaç dakika kazandırır?",
-    "answer": "İlk tarifede durağa 08.08’de varır, 08.17 seferine binersin. Yeni tarifede 08.06’da duraktasın ve 08.07 seferine yetişirsin. İki dakikalık kayma sana bir sefer aralığı, yani on dakika kazandırır."
+    "prompt": "İlk araçtan 08.02’de inip beş dakika yürüyorsun. Yürüyüşü iki dakika kısaltınca ne kazanırsın?",
+    "answer": "08.07 yerine 08.05’te gelirim. Böylece 08.12 yerine 08.06 aracını yakalarım. İki dakikalık kısalma kalkışımı altı dakika erkene çeker."
   },
-  "bigIdea": "Önce yürüyüşün bittiği saati bul. O anda ya da daha sonra kalkan ilk aracı seç. Bekleme, perona ulaştığın anla o kalkış arasındaki süredir. Aynı sıklıktaki iki tarifede bu süre farklı olabilir.",
+  "bigIdea": "Kalkış anına kadar perona ulaşırsan bağlantıyı yakalarsın. Sınır aşılırsa birkaç saniyelik bir gecikme bile sonraki aracın saatini belirleyici hâle getirir.",
   "story": [
     "İstasyonda iki duvar saati var. İlkine baktığında 08.03’ü görüyorsun. İki peron arasındaki yolu yürüyüp ikinci saate baktığında 08.05 olmuş. Şimdi bekleme süreni ölçmek için kronometreni başlatabilirsin. İlk iki dakika boyunca yürüyordun.",
     "İkinci hattın çizelgesinde 08.00, 08.12 ve 08.24 yazıyor. İlk araç sen daha istasyona gelmeden gitti. Önünde yedi dakika var. Çizelgeyi değiştirip bütün seferleri altışar dakika ileri alalım. Dün kaçırdığın ilk araç bugün 08.06’da, senin yürüyüşü bitirmenden yalnız bir dakika sonra kalkacak.",
@@ -31,11 +31,32 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
     {
       "heading": "En küçük gecikmenin büyük etkisi",
       "body": "Modelde tam kalkış anında perona varan kişi binebiliyor. İlk tarifede 12. dakikada yetişirsen hiç beklemezsin. Bir dakika daha geç gelirsen sonraki kalkış 24. dakikada. Bu kez on bir dakika beklersin. Gerçekte kapıların kapanması için ayrılan süre de hesaba girebilir."
+    },
+    {
+      "heading": "Beklemeden binme varsayımı",
+      "body": "İkinci araç bu alıştırmada 08.06, 08.12 ve 08.18’de kalkıyor. Tam kalkış anında varanların araca yetiştiğini kabul ediyoruz. Kapılar bir dakika önce kapanıyorsa son varış saatini de bir dakika erkene çekmen gerekir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Üç yolcu hangi tarifeyi seçer?</strong>",
+        "İki yolcu ilk araçtan saat 08.00’de, üçüncü yolcu 08.06’da iniyor. Her biri iki dakika yürürse hangi tarifede üçünün toplam bekleyişi daha kısa olur?",
+        "İlk tarifede ilk iki yolcu onar dakika, üçüncü yolcu dört dakika bekler. Toplam 10 + 10 + 4 = 24 kişi-dakika.",
+        "İkinci tarifede ilk ikisi dörder dakika, üçüncüsü on dakika bekler. Toplam 4 + 4 + 10 = 18 kişi-dakika.",
+        "Yolcu başına ortalamalar 24 / 3 = 8 ve 18 / 3 = 6 dakikadır.",
+        "İkinci tarife toplam bekleme süresini altı kişi-dakika azaltıyor. Üçüncü yolcu ise altı dakika daha uzun bekliyor."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#karsilastirma'>Farklı iniş dakikalarını dene</a>. Sürgüde ilk araçtan ne zaman indiğini seçiyorsun. İkinci perona ulaşmak için bu sayıya her seferinde iki dakika ekle. Çizelgede 0, saat 08.00’i gösteriyor.",
+    "intro": "İlk soruda <a href=\"#son-adim\">Bir dakika daha yürü</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Bir dakika daha yürü",
+        "id": "deney-son-adim",
+        "predict": "Bir dakika daha yürümek hangi durumda kalkışını altı dakika geciktirir?",
+        "do": "Gecikmeyi bir dakikada tut. Yürüyüşü beş dakikadan altıya çıkar.",
+        "observe": "Yeşil aracın yeri altı dakika ilerler. Sarı bekleme aralığı sıfırdan beş dakikaya çıkar.",
+        "explain": "Yeşil şerit peronlar arasındaki yürüyüşü gösteriyor. Beyaz nokta varış anın. Sarı şerit bir sonraki kalkışa kadar sürüyor."
+      },
       {
         "title": "İlk otobüs tam sekizde",
         "predict": "İstasyona tam sekizde gelirsen 08.00 kalkışını yakalayabilir misin?",
@@ -77,14 +98,14 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
     }
   ],
   "worked": {
-    "title": "Üç yolcu hangi tarifeyi seçer?",
-    "prompt": "İki yolcu ilk araçtan saat 08.00’de, üçüncü yolcu 08.06’da iniyor. Her biri iki dakika yürürse hangi tarifede üçünün toplam bekleyişi daha kısa olur?",
+    "title": "Asansörde bir dakika",
+    "prompt": "İlk araçtan 08.01’de iniyorsun. Beş ve altı dakikalık yürüyüşler hangi bağlantıya çıkar?",
     "steps": [
-      "İlk tarifede ilk iki yolcu onar dakika, üçüncü yolcu dört dakika bekler. Toplam 10 + 10 + 4 = 24 kişi-dakika.",
-      "İkinci tarifede ilk ikisi dörder dakika, üçüncüsü on dakika bekler. Toplam 4 + 4 + 10 = 18 kişi-dakika.",
-      "Yolcu başına ortalamalar 24 / 3 = 8 ve 18 / 3 = 6 dakikadır."
+      "Beş dakika yürürsen perona 08.06’da varırsın.",
+      "İlk kalkışla varışın çakışır. Beklemeden binersin.",
+      "Altı dakika yürürsen 08.07’de varıp 08.12’ye kadar beklersin."
     ],
-    "result": "İkinci tarife toplam bekleme süresini altı kişi-dakika azaltıyor. Üçüncü yolcu ise altı dakika daha uzun bekliyor."
+    "result": "Bir dakika fazladan yürüdün ve beş dakika bekledin. Kalkışın altı dakika gecikti."
   },
   "misconceptions": [
     {
@@ -131,14 +152,14 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
   },
   "quiz": [
     {
-      "question": "08.04’te ilk araçtan indin. Hangi kalkışa tam yetişirsin?",
+      "question": "Hangi durumda yürüyüş uzasa bile aynı araca yetişirsin?",
       "options": [
-        "08.04",
-        "08.05",
-        "08.06"
+        "Araç kalktıktan sonra gelirsen",
+        "Aracın kapıları zaten kapalıysa",
+        "Fazladan süre bekleyişin içinde kalırsa"
       ],
       "answer": 2,
-      "explanation": "İki dakikalık yürüyüşün sonunda saat 08.06 olur. Model aynı anda binmene izin veriyor."
+      "explanation": "Yürüyüşe eklenen süre bekleyişten düşer ve kalkış saati değişmez."
     },
     {
       "question": "08.08’de ikinci perondasın. İlk tarifedeki araç için kaç dakika beklersin?",
@@ -197,5 +218,12 @@ window.ACELYA_DIGEST["aktarma-penceresi-ve-esgudum"] = {
       "question": "Saat ilerlemeye devam ederken turkuaz çizgi neden 6. dakikada bitti?",
       "description": "Saat 08.08.30. Araç 08.06’da kalktı. Bekleyişin 08.05 ile 08.06 arasındaki bir dakikayla sınırlı."
     }
+  },
+  "reading": {
+    "question": "Aktarmada bir dakika kaybetmenin bedeli ne kadar?",
+    "intro": "Saat 08.00’de inmen gerekiyordu. İlk araç bir dakika gecikti. Diğer perona uzanan altgeçidi beş dakikada geçebiliyorsun. Asansörde bir dakika beklersen bineceğin araç değişir mi?",
+    "lens": "İlk araçtan iniş ile perona varış arasındaki sarı izi bul. İki tarifeyi karşılaştırırken hangi kısmın uzunluğu sabit kalıyor?",
+    "practice": "Kalkış eşiğini bul",
+    "takeaway": "Kalkış anına kadar perona ulaşırsan bağlantıyı yakalarsın. Sınır aşılırsa birkaç saniyelik bir gecikme bile sonraki aracın saatini belirleyici hâle getirir."
   }
 };

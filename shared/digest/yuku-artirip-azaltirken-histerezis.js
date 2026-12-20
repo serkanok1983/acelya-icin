@@ -1,21 +1,22 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yuku-artirip-azaltirken-histerezis"] = {
-  predict: "Yük 50 birimken artış ve azalış okumaları arasında ne kadar fark olacak?",
-  transfer: {
-    prompt: "Bir ölçümde yükü artırırken gösterge 18 mm, aynı yüke geri dönerken 22 mm okudun. Tabloya yalnızca 20 mm yazarsan hangi bilgiyi kaybedersin?",
-    answer: "Ortalama, iki okuma arasındaki 4 mm farkı gizler. Her iki yönde de 20 mm okuyan bir düzenek aynı ortalamayı verirdi. Yükü hangi yönde değiştirdiğini her okumayla birlikte kaydetmek bu iki durumu ayırır.",
+  "predict": "Yük 50 birimken artış ve azalış okumaları arasında ne kadar fark olacak?",
+  "transfer": {
+    "prompt": "Yalnız yükü artırırken ölçüm alırsan iki kolun açıklığını bulabilir misin?",
+    "answer": "Boşaltma sırasında aynı yüklere karşılık gelen okumalar eksik kalır. İki yönü karşılaştırmak için yükü geri azaltarak da ölçmeliyim."
   },
   "slug": "yuku-artirip-azaltirken-histerezis",
   "title": "Yükü Artırıp Azaltırken Histerezis",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?",
-  "hook": "Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?",
-  "bigIdea": "Aynı yük için artan ve azalan kollardaki okumaların ayrımı, gösterge yanıtının izlenen yola bağımlılığını ölçer.",
+  "tagline": "Terazi elli birime gelirken nereden geldiğini hatırlar mı? Yükü 50’ye ayarla. İki okumaya da 2 ekle. Ardından yükü 100’e çıkar.",
+  "hook": "Terazi elli birime gelirken nereden geldiğini hatırlar mı? Önce boş bir kefeyi doldurarak yükü elliye çıkar. Sonra tam dolu kefeden ağırlık alarak elliye dön. Aynı yükte farklı sayılar okuduğunda hangi bilgiyi defterine eklemelisin?",
+  "bigIdea": "Histerezis, aynı giriş değerinde okumanın izlenen yola bağlı olmasıdır. Etkisini ölçmek için aynı yükteki artış ve azalış okumalarını karşılaştırırsın.",
   "story": [
     "Bir yaylı göstergenin yükünü önce sıfırdan yüz newtona çıkarıyor, ardından yavaşça geri indiriyorsun. Aynı yükte iki okuma alıyorsun. Öğretim eğrilerinde okuma farkı uçlarda kapanıyor, arada açılıyor. Sürgü gerçek yükü seçiyor.",
-    "Bu denklem örnek göstergenin biçimini tanımlar. Başka bir yay farklı bir döngü çizebilir. Gerçek aygıtta yükleme hızı, bekleme süresi ve tepe yükü sonuçları değiştirebildiği için iki kol karşılaştırılırken izlenen yol da kaydedilir."
+    "Bu denklem örnek göstergenin biçimini tanımlar. Başka bir yay farklı bir döngü çizebilir. Gerçek aygıtta yükleme hızı, bekleme süresi ve tepe yükü sonuçları değiştirebildiği için iki kol karşılaştırılırken izlenen yol da kaydedilir.",
+    "Bir göstergenin iğnesi tam istediğim çizgiyi azıcık geçti. Vidayı geri çevirerek işarete döndüm. Yanımdaki usta daha geriye gidip işarete ilk yönden yaklaşmamı istedi. İki denemede de aynı sayıyı okudum. Fakat ayarın yapıldığı yönü yazmadıkça deneyin nasıl tekrar edileceği eksik kalıyordu."
   ],
   "core": [
     {
@@ -29,31 +30,56 @@ window.ACELYA_DIGEST["yuku-artirip-azaltirken-histerezis"] = {
     {
       "heading": "Boşaltma kolu",
       "body": "İkinci kol ölçülmeden aynı yükte yönün etkisini karşılaştıracak veri yoktur. İki kol örnek modelde gerçek yük çevresinde simetriktir. Bu denklem örnek göstergenin biçimini tanımlar."
+    },
+    {
+      "heading": "İki kol, iki sapma",
+      "body": "Her noktada okumadan uygulanan yükü çıkar. Artan yükteki sapmayı yeşil, azalandakini sarı çizgiyle izle. İkisi de aynı yükü çıkardığı için sapmaların arasındaki düşey uzaklık, okumaların arasındaki farkın büyüklüğüne eşittir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Yükü Artırıp Azaltırken Histerezis · hesabı kur</strong>",
+        "Ortadaki en büyük ayrım. Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?",
+        "50 N yükte ayrım 50 × 50 / 1000 = 2,5 N'dir.",
+        "Yarı ayrım 1,25 N olur.",
+        "Artan kolda 48,75 ve azalan kolda 51,25 N okunur.",
+        "Bu iki sayının farkı hesapladığın ayrımı verir.",
+        "Aynı yük için artan ve azalan kollardaki okumaların ayrımı, gösterge yanıtının izlenen yola bağımlılığını ölçer."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?",
+    "intro": "İlk soruda <a href=\"#iki-kol\">Yük aynıyken izleri ayır</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Yük aynıyken izleri ayır",
+        "id": "deney-iki-kol",
+        "predict": "İki okumaya aynı düzeltmeyi eklemek yükleme ile boşaltma arasındaki farkı giderebilir mi?",
+        "do": "Yükü 50’ye ayarla. İki okumaya da 2 ekle. Ardından yükü 100’e çıkar.",
+        "observe": "Ortak ekleme iki çizgiyi birlikte taşır. Tam yükte çizgiler birleşir.",
+        "explain": "Bu örnekte sapmaların ayrılığı orta yükte en büyük, uçlarda sıfır olacak şekilde modellenmiştir. Başka aygıtlarda biçim farklı olabilir."
+      },
       {
         "title": "Alt uçta buluşma",
         "predict": "“Uygulanan yük” için 0 N seçildiğinde aynı yükte gösterge farkı için hangi değeri beklersin?",
         "do": "“Uygulanan yük” sürgüsünü ilk konuma (0 N) al. Tablodaki girdileri incele ve sonucu hesapla.",
         "observe": "Yüke yaklaşım sırasıyla okunduğunda gösterilen yük (n) için tabloda şu değerler görülür: Artan yük → 0 N, Azalan yük → 0 N. Hesabın sonucu 0 N.",
-        "explain": "F(100 − F) çarpımı uçlarda sıfırdır ve ortada en büyük değerini alır. 50 N yükte ayrım 50 × 50 / 1000 = 2,5 N'dir. Yarı ayrım 1,25 N olur. Artan kolda 48,75 ve azalan kolda 51,25 N okunur. Bu iki sayının farkı hesapladığın ayrımı verir."
+        "explain": "F(100 − F) çarpımı uçlarda sıfırdır ve ortada en büyük değerini alır. 50 N yükte ayrım 50 × 50 / 1000 = 2,5 N'dir. Yarı ayrım 1,25 N olur. Artan kolda 48,75 ve azalan kolda 51,25 N okunur. Bu iki sayının farkı hesapladığın ayrımı verir.",
+        "id": "deney-alt-ucta-bulusma"
       },
       {
         "title": "Ortadaki en büyük ayrım",
         "predict": "Uygulanan yük 0 N yerine 50 N olduğunda aynı yükte gösterge farkı nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
         "do": "İlk ayarı (0 N) oku. Ardından 50 N seçerek aynı göstergeyi karşılaştır.",
         "observe": "Aynı yükte gösterge farkı ilk ayarda 0 N, 50 N seçildiğinde 2,5 N. İki durumda da hesap kuralı aynı.",
-        "explain": "F yükündeki iki kol arası farkı bu örnekte F(100 − F)/1000 olarak tanımladık. Artan yükte gösterge F'den farkın yarısı kadar aşağıda, azalan yükte aynı miktar yukarıdadır. Dikey ayrımı aynı F için oku."
+        "explain": "F yükündeki iki kol arası farkı bu örnekte F(100 − F)/1000 olarak tanımladık. Artan yükte gösterge F'den farkın yarısı kadar aşağıda, azalan yükte aynı miktar yukarıdadır. Dikey ayrımı aynı F için oku.",
+        "id": "deney-ortadaki-en-buyuk-ayrim"
       },
       {
         "title": "Üst uçta kapanma",
         "predict": "“Uygulanan yük” için 100 N seçildiğinde elde edeceğin aynı yükte gösterge farkı hangi varsayıma bağlı kalır?",
         "do": "“Uygulanan yük” sürgüsünde 100 N seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
         "observe": "100 N ayarında aynı yükte gösterge farkı 0 N olarak okunur. Başlangıç ayarındaki gösterge 2,5 N idi.",
-        "explain": "Bu denklem örnek göstergenin biçimini tanımlar. Başka bir yay farklı bir döngü çizebilir. Gerçek aygıtta yükleme hızı, bekleme süresi ve tepe yükü sonuçları değiştirebildiği için iki kol karşılaştırılırken izlenen yol da kaydedilir."
+        "explain": "Bu denklem örnek göstergenin biçimini tanımlar. Başka bir yay farklı bir döngü çizebilir. Gerçek aygıtta yükleme hızı, bekleme süresi ve tepe yükü sonuçları değiştirebildiği için iki kol karşılaştırılırken izlenen yol da kaydedilir.",
+        "id": "deney-ust-ucta-kapanma"
       }
     ]
   },
@@ -72,15 +98,14 @@ window.ACELYA_DIGEST["yuku-artirip-azaltirken-histerezis"] = {
     }
   ],
   "worked": {
-    "title": "Yükü Artırıp Azaltırken Histerezis · hesabı kur",
-    "prompt": "Ortadaki en büyük ayrım. Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?",
+    "title": "Tek düzeltme neden yetmedi?",
+    "prompt": "Elli birimlik yükte 47,5 ve 52,5 okudun. İkisine de iki eklemek aradaki farkı giderir mi?",
     "steps": [
-      "50 N yükte ayrım 50 × 50 / 1000 = 2,5 N'dir.",
-      "Yarı ayrım 1,25 N olur.",
-      "Artan kolda 48,75 ve azalan kolda 51,25 N okunur.",
-      "Bu iki sayının farkı hesapladığın ayrımı verir."
+      "Başta iki okuma arasındaki fark 52,5 − 47,5 = 5.",
+      "Yeni değerler 49,5 ve 54,5 olur.",
+      "Farkı yeniden al. 54,5 − 49,5 = 5."
     ],
-    "result": "Aynı yük için artan ve azalan kollardaki okumaların ayrımı, gösterge yanıtının izlenen yola bağımlılığını ölçer."
+    "result": "Okumaların ortalaması 50’den 52’ye çıktı. Ortak düzeltme iki kolu birbirine yaklaştırmadı."
   },
   "misconceptions": [
     {
@@ -127,14 +152,14 @@ window.ACELYA_DIGEST["yuku-artirip-azaltirken-histerezis"] = {
   },
   "quiz": [
     {
-      "question": "Bu modelde iki kolun en fazla ayrıldığı yük hangisidir?",
+      "question": "Histerezisi hangi iki okumayla incelersin?",
       "options": [
-        "50 N",
-        "0 N",
-        "100 N"
+        "Aynı yükte iki farklı yönden alınanlarla",
+        "Sıfır yük ve tam yükle",
+        "İki farklı yükte artış yönündekilerle"
       ],
       "answer": 0,
-      "explanation": "F(100 − F) çarpımı uçlarda sıfırdır ve ortada en büyük değerini alır."
+      "explanation": "Yükü eşit tutarak artış ve azalış yolunun etkisini karşılaştırırsın."
     },
     {
       "question": "Tek bir yükleme kolunu kaydetmek hangi bilgiyi eksik bırakır?",
@@ -181,5 +206,24 @@ window.ACELYA_DIGEST["yuku-artirip-azaltirken-histerezis"] = {
       "note": "Karşılaştırma ölçümleriyle bir ölçüm sisteminin kalibrasyonunu ele alır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Terazi elli birime gelirken nereden geldiğini hatırlar mı?",
+    "intro": "Önce boş bir kefeyi doldurarak yükü elliye çıkar. Sonra tam dolu kefeden ağırlık alarak elliye dön. Aynı yükte farklı sayılar okuduğunda hangi bilgiyi defterine eklemelisin?",
+    "lens": "İki ibrenin tam yükte buluştuğu anı yakala. Yük yeniden azalırken aralarındaki açıklık ne zaman en çok büyüyor?",
+    "practice": "Aynı yüke iki yönden yaklaş",
+    "takeaway": "Histerezis, aynı giriş değerinde okumanın izlenen yola bağlı olmasıdır. Etkisini ölçmek için aynı yükteki artış ve azalış okumalarını karşılaştırırsın."
+  },
+  "moments": {
+    "Dar": {
+      "at": 250,
+      "question": "Yük 50 iken iki okuma neden 50’nin iki yanına düştü?",
+      "description": "Bu modelde artış okuması 48,75 ve azalış okuması 51,25. Eşit büyüklükte zıt sapmalar 2,5 birim ayrılık verir."
+    },
+    "İki kat geniş": {
+      "at": 250,
+      "question": "Aynı 50 birimlik yükte açıklık iki katına çıkınca hangi değer aynı kaldı?",
+      "description": "47,5 ve 52,5 okumalarının ortalaması yine 50. İki okuma arasındaki fark artık 5 birim."
+    }
+  }
 };

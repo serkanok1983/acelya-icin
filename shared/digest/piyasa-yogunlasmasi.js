@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
   "predict": "Seçtiğin aktarımda A’nın kazandığı alan B’nin kaybettiği alanı kaç birim aşacak?",
   "transfer": {
-    "prompt": "İki kasabada da en büyük fırın ekmeğin yarısını satıyor. Kalan yarıyı birinde tek fırın, ötekinde eşit paylı beş fırın satıyor. Yoğunlaşma endeksleri aynı çıkar mı?",
-    "answer": "İlk kasabada iki tane 50’nin karesini topladığında 5.000 bulursun. İkincide 50’nin karesine beş tane 10’un karesini eklersin ve sonuç 3.000 olur. En büyük fırının payı aynı kalsa da küçük payların dağılımı endeksi değiştirir."
+    "prompt": "Dört yayınevi de yirmi beşer kitap satıyorsa endeks neden 2.600’ün de altında kalır?",
+    "answer": "Bu kez dört pay da eşittir. Dört tane 25² toplarım. Endeks 2.500 çıkar. Önceki denemede C ve D yirmişer kitapta sabitti."
   },
   "slug": "piyasa-yogunlasmasi",
   "title": "Pazar Payları ve Yoğunlaşma Endeksi",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir yayınevi diğerinden satış kazandığında pazarın toplamı değişmiyor. Peki payları temsil eden karelerin toplam alanı nasıl değişiyor?",
-  "hook": "Dört yayınevi yıl boyunca eşit sayıda kitap satıyor. Ertesi yıl B’nin kaybettiği bütün satışları A kazanıyor. Toplam satış aynı kaldıysa pazarın yoğunlaşma endeksi niçin değişsin? Cevap için iki karenin kenarlarına ve alanlarına ayrı ayrı bak.",
-  "bigIdea": "Bir pazar payını karenin kenarı olarak düşün. Herfindahl–Hirschman endeksi (HHI) bu karelerin alanlarını toplar. İki eşit payın birine x puan ekleyip ötekinden x puan çıkarırsan payların toplamı değişmez. Karelerin toplamı ise <strong>2x²</strong> kadar artar. Aktarımı iki katına çıkarınca endeksteki artış dört katına çıkar.",
+  "tagline": "Satışlar el değiştirirken yoğunlaşma hangi noktada en düşük olur? Satışları sıfırdan yirmiye taşı. Sonra C ile D’yi birleştirip aynı yolu izle.",
+  "hook": "Satışlar el değiştirirken yoğunlaşma hangi noktada en düşük olur? Yüz ders kitabının kırkını A, yirmişer tanesini B, C ve D satıyor. A’dan B’ye on kitaplık sipariş geçtiğinde ikisinin payı eşitleniyor. Aynı yönde on kitaplık bir sipariş daha geçerse endeks nereye döner?",
+  "bigIdea": "Herfindahl–Hirschman endeksi yüzdelik payların karelerini toplar. İki payın toplamını sabit tutarsak karelerinin toplamı paylar eşitlendiğinde en küçük değerini alır.",
   "story": [
     "Bir kasabada geçen yıl satılan 100 ders kitabının her yayınevine 25’i düşmüş. Bu yıl on öğrenci B yerine A’nın kitabını alırsa paylar %35, %15, %25 ve %25 olur. Aynı 100 kitap şimdi daha az dengeli dağılmıştır.",
     "Karşılaştırmanın geçerli olması için iki yılda da aynı pazarı saymak gerekir. Kasabadaki bütün kitapları hesaba katarsan her yayınevinin satış sayısı ve toplam satış değişebilir. Bu durumda endeksteki farkın ne kadarının okurların tercihinden geldiğini nasıl anlarsın?"
@@ -29,11 +29,31 @@ window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
     {
       "heading": "Puan mı, yüzde mi?",
       "body": "%25’ten %35’e çıkan pay 10 yüzde puan artar. Başlangıç payına göre artışı bulmak için 10’u 25’e bölersin. Aynı değişikliği bu kez %40 artış diye anlatırsın. Hesaba hangi sayının girdiğini birimiyle birlikte yaz."
+    },
+    {
+      "heading": "Aynı pazar, farklı sayım",
+      "body": "İki yayınevini tek kuruluş olarak sayarsak önce paylarını toplar, sonra kare alırız. Bu durumda endekse 20² + 20² yerine 40² eklenir. Çubukların toplamı değişmeden alanların toplamı değişebilir. Hangi kuruluşları ayrı saydığımızı belirtmeliyiz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki karenin farkı</strong>",
+        "B, pazarın 10 yüzde puanını A’ya bıraktığında HHI’yi dört kareyi yeniden hesaplamadan bulabilir misin?",
+        "Başlangıç endeksi 4 × 25² = 2.500. C ve D’nin payı aynı kaldığı için değişikliği A ile B üzerinden hesaplamak yeterli.",
+        "A’nın alanı 35² − 25² = 600 artar. B’nin alanı 25² − 15² = 400 azalır. Net değişim 600 − 400 = 200 puandır.",
+        "2.500 + 200 = 2.700. Başlangıçta aktarıma katılan iki pay eşit olduğu için kısa yoldan 2 × 10² = 200 artış da bulabilirsin."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce dört eşit payı sabitle. Sonra B’nin payından A’ya aktardığın her puanın endekse etkisini izle. İlk puanla son puan aynı katkıyı mı yapıyor?",
+    "intro": "İlk denemede <a href=\"#pay-kareleri\">Satışları A’dan B’ye aktar</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Satışları A’dan B’ye aktar",
+        "id": "deney-pay-kareleri",
+        "predict": "Bir yayınevinden ötekine satış geçtikçe yoğunlaşma endeksi önce düşüp sonra yükselebilir mi?",
+        "do": "Satışları sıfırdan yirmiye taşı. Sonra C ile D’yi birleştirip aynı yolu izle.",
+        "observe": "İki durumda da en düşük değer onuncu satışta. Birleştirme bütün değerleri 800 puan yükseltir.",
+        "explain": "Karelerin kenarı yüzde payını, alttaki sayı o payın endekse katkısını gösterir."
+      },
       {
         "id": "deney-b-den-a-ya-gecen-yuzde-puan-0-puan",
         "title": "Başlangıçta dört eşit pay",
@@ -75,12 +95,14 @@ window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
     }
   ],
   "worked": {
-    "prompt": "B, pazarın 10 yüzde puanını A’ya bıraktığında HHI’yi dört kareyi yeniden hesaplamadan bulabilir misin?",
+    "title": "Ortada en küçük",
+    "prompt": "A’dan B’ye sırasıyla 0, 10 ve 20 satış geçtiğinde endeks ne olur?",
     "steps": [
-      "Başlangıç endeksi 4 × 25² = 2.500. C ve D’nin payı aynı kaldığı için değişikliği A ile B üzerinden hesaplamak yeterli.",
-      "A’nın alanı 35² − 25² = 600 artar. B’nin alanı 25² − 15² = 400 azalır. Net değişim 600 − 400 = 200 puandır."
+      "40² + 20² + 20² + 20² = 2.800 ile başla.",
+      "Paylar 30, 30, 20 ve 20 olunca kareler toplamı 2.600 olur.",
+      "Son durumda 20 ve 40 yer değiştirir. Diğer paylar yine 20’dir."
     ],
-    "result": "2.500 + 200 = 2.700. Başlangıçta aktarıma katılan iki pay eşit olduğu için kısa yoldan 2 × 10² = 200 artış da bulabilirsin."
+    "result": "Endeks 2.800’e döner. İlk ve son pazarın en büyük yayınevleri farklıdır."
   },
   "misconceptions": [
     {
@@ -124,34 +146,34 @@ window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
   },
   "quiz": [
     {
-      "question": "B’den A’ya geçen yüzde puan → 0 puan. “A” satırında hangi değeri bulursun?",
+      "question": "Aynı payları yalnız yayınevi adları arasında değiştirirsek HHI ne olur?",
       "options": [
-        "%25",
-        "%35",
-        "%50"
+        "Aynı kalır",
+        "İki katına çıkar",
+        "En büyük pay kadar artar"
       ],
       "answer": 0,
-      "explanation": "Her firmanın katkısı 625’tir ve dört eşit katkı 2.500 eder. Yüzde payların kareleri toplamı (HHI) 2.500."
+      "explanation": "Aynı sayıların karelerini farklı sırayla toplamak toplamı değiştirmez."
     },
     {
-      "question": "Pazar Payları ve Yoğunlaşma Endeksi örneğinden hangi yorum çıkarılabilir?",
+      "question": "Yayınevlerinin sayısı değişmeden yoğunlaşma artabilir mi?",
       "options": [
         "Firma sayısı aynı kalırken payların birbirinden uzaklaşması endeksi artırabilir.",
         "Endeks yalnız firma sayısına bakar.",
         "Payları kesir veya yüzde yazmak aynı endeks sayısını verir."
       ],
       "answer": 0,
-      "explanation": "Firma sayısı aynı kalırken payların birbirinden uzaklaşması endeksi artırabilir. Endeksin anlamı pazarın tanımına bağlıdır. Aynı yayınevleri tek tür kitap için ölçüldüğünde ve bütün yayıncılık içinde ölçüldüğünde ayrı paylara sahip olabilir. İndeks tek başına fiyat davranışı veya hukuki sonuç saptamaz."
+      "explanation": "Dört kuruluşun her birinin payı %25 iken endeks 2.500’dür. İlk ikisinin paylarını %35 ve %15 yaparsan aynı dört kuruluşla endeks 2.700’e çıkar."
     },
     {
-      "question": "B’den A’ya geçen yüzde puan → 25 puan. “A” satırında hangi değeri bulursun?",
+      "question": "Başlangıçta A ve B’nin payı %25’er. B’nin bütün satışları A’ya geçerse A’nın payı ne olur?",
       "options": [
         "%25",
         "%50",
         "%35"
       ],
       "answer": 1,
-      "explanation": "B’nin payı sıfıra iner. Üç pozitif payla endeks yeniden hesaplanır. Yüzde payların kareleri toplamı (HHI) 3.750."
+      "explanation": "A’nın kendi %25 payına B’nin %25 payını ekle. Pazarın yarısı artık A’da. Kalan kuruluşların her biri %25’te kalırsa endeks 50² + 25² + 25² = 3.750 olur."
     }
   ],
   "next": [
@@ -178,5 +200,24 @@ window.ACELYA_DIGEST["piyasa-yogunlasmasi"] = {
       "note": "Bir firmanın pay değişiminin yoğunlaşma hesabına etkisini sayısal bir örnekte gösterir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Satışlar el değiştirirken yoğunlaşma hangi noktada en düşük olur?",
+    "intro": "Yüz ders kitabının kırkını A, yirmişer tanesini B, C ve D satıyor. A’dan B’ye on kitaplık sipariş geçtiğinde ikisinin payı eşitleniyor. Aynı yönde on kitaplık bir sipariş daha geçerse endeks nereye döner?",
+    "lens": "Üst şeritte B’den A’ya geçenleri izle. Alttaki iki karenin büyüyen ve küçülen parçalarının alanını karşılaştır.",
+    "practice": "Kareleri eşitle ve birleştir",
+    "takeaway": "Herfindahl–Hirschman endeksi yüzdelik payların karelerini toplar. İki payın toplamını sabit tutarsak karelerinin toplamı paylar eşitlendiğinde en küçük değerini alır."
+  },
+  "moments": {
+    "10 yüzde puan": {
+      "at": 950,
+      "question": "On yüzde puan aktarılınca iki karenin alanlarındaki fark endeksi ne kadar artırdı?",
+      "description": "A 600 puan kazandı, B 400 puan yitirdi. Net artış 200 puan."
+    },
+    "20 yüzde puan": {
+      "at": 950,
+      "question": "Yirmi yüzde puan aktarınca ilk denemenin kaç katı artış var?",
+      "description": "Kazanç 1.400, kayıp 600 puan. Artış 800 puanla on puanlık aktarımın dört katı."
+    }
+  }
 };

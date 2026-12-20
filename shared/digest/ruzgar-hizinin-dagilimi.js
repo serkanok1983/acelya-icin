@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki gün de ortalama 6 m/s rüzgâr var. Sabahı biraz yavaşlatıp öğleden sonrayı aynı ölçüde hızlandır. Hava ne kadar güç taşıyor?",
-  "hook": "Sabah rüzgâr 2 m/s yavaşlıyor, öğleden sonra 2 m/s hızlanıyor. İlk yarıda eksilen gücü günün ikinci yarısında tam olarak geri alır mısın? Eşit sürelerde esen iki rüzgârın bir metrekareden taşıdığı enerjiyi karşılaştır.",
+  "tagline": "Altı saatlik rüzgâr on sekiz saatte taşınandan daha çok enerji getirebilir mi? Yavaş hızı 4 m/s’de tut. Hızlı esen süreyi 12 saatten 6 saate indir.",
+  "hook": "Altı saatlik rüzgâr on sekiz saatte taşınandan daha çok enerji getirebilir mi? Hava istasyonunda iki rapor var. İkisinde de ortalama hız saniyede altı metre. İlkinde gün boyu düzenli esmiş. İkincisinde akşama kadar hafif rüzgâr, sonra altı saat boyunca güçlü rüzgâr kaydedilmiş. Gücün ortalamasını bulmak için hangi sayılara dönersin?",
   "predict": "Günün iki yarısındaki güçleri eşitlediğinde oluşan ortak yükseklik kesikli çizginin ne kadar üstünde ya da altında kalacak?",
   "transfer": {
-    "prompt": "Hava 18 saat boyunca 4 m/s, kalan 6 saatte 12 m/s hızla esiyor. Ortalama hız yine 6 m/s. İki güç yoğunluğunun aritmetik ortalamasını alabilir misin?",
-    "answer": "İlk hız günün dörtte üçü boyunca geçerli. Güç yoğunlukları 0,6 × 4³ = 38,4 ve 0,6 × 12³ = 1.036,8 W/m². Sürelere göre ortalama (3 × 38,4 + 1.036,8) / 4 = 288 W/m² olur. İki değeri doğrudan toplayıp ikiye bölmek, kısa süren hızlı rüzgâra fazla ağırlık verirdi."
+    "prompt": "İki dönemde de hız 6 m/s ise süreleri yeniden bölmek ortalama gücü etkiler mi?",
+    "answer": "Her saatte güç aynı kalır. Süreleri nasıl bölersem böleyim her iki dönemin de gücü 0,6 × 6³ = 129,6 W/m² olur."
   },
-  "bigIdea": "Rüzgâr iki kat hızlandığında aynı sürede iki kat fazla hava geçer. Her kilogramın hareket enerjisi de dört katına çıkar. İki etki birleşince akımın taşıdığı güç <strong>sekiz katına</strong> ulaşır.",
+  "bigIdea": "Havanın taşıdığı güç hızın küpüyle değişir. Her dönemin gücünü kendi süresiyle çarpıp enerjileri toplar, günlük ortalama güç için toplamı 24 saate bölersin.",
   "story": [
     "Bir tepede iki günlük ölçüm yapıyorsun. İlk gün rüzgâr hep 6 m/s hızla esiyor. İkinci günün ilk yarısını 4 m/s, ikinci yarısını 8 m/s olarak kaydettin. Akşam raporunda iki günün karşısına da aynı ortalamayı yazdın. Ham kayıtları silersen ne kaybedersin?",
     "Rüzgârın önüne bir metrekarelik boş bir çerçeve tut. İçinden bir saniyede geçecek havayı bir sütun gibi düşün. Hız arttığında hem bu sütun uzuyor hem içindeki her hava parçası daha çok hareket enerjisi taşıyor. Atölyedeki küpler iki etkinin çarpımını görünür kılıyor."
@@ -32,31 +32,55 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
       "heading": "Önce her yarıyı hesapla",
       "body": "Sabit 6 m/s için 129,6 W/m² bulursun. Hız 4 m/s’ye indiğinde 91,2 W/m² eksilir. Hız 8 m/s’ye çıktığında 177,6 W/m² eklenir. İkinci kazanç ilk kaybın üstüne çıkar. Süreler eşit olduğundan fazlanın yarısı günlük ortalamaya yansır.",
       "formula": "(177,6 − 91,2) / 2 = 43,2 W/m²"
+    },
+    {
+      "heading": "Önce süreyi düşün",
+      "body": "Bütün saatlerin hızlarını topladığında 24 × 6 = 144 elde etmelisin. İlk bölümde 18 saat boyunca 4 m/s ölçülmüşse bunun payı 72’dir. Kalan 72’yi altı saate bölünce ikinci hız 12 m/s çıkar. Hava yoğunluğu 1,2 kg/m³ ise metrekare başına güç 0,6 × v³ olur.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Hız kaydı silinen yarım gün</strong>",
+        "Rüzgâr sabah 5 m/s hızla esmiş. İki eşit sürenin ortalama güç yoğunluğu 140,4 W/m² ise ikinci hız neydi?",
+        "İlk yarının güç yoğunluğu 0,6 × 5³ = 75 W/m².",
+        "İki değerin toplamı ortalamanın iki katıdır. İkinci değer 280,8 − 75 = 205,8 W/m².",
+        "205,8’i 0,6’ya böl. 343 sayısının küpkökü 7’dir.",
+        "İkinci yarıda hız 7 m/s. İki hızı ortalayınca yeniden 6 m/s elde ediyorsun."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">İki hızı ortalamadan uzaklaştır</a>. Her küpün kenarı hızla orantılı. İki küçük hız değişikliğinin hacmi nasıl değiştirdiğini izle.",
+    "intro": "İlk soruda <a href=\"#ruzgar-saati\">Rüzgâra kaç saat düştü?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Rüzgâra kaç saat düştü?",
+        "id": "deney-ruzgar-saati",
+        "predict": "Günün yalnız dörtte birinde daha hızlı esen rüzgâr günlük enerjinin yarısından çoğunu taşıyabilir mi?",
+        "do": "Yavaş hızı 4 m/s’de tut. Hızlı esen süreyi 12 saatten 6 saate indir.",
+        "observe": "Üstteki sarı süre kısalır ama alttaki sarı enerji payı büyür. Kısa dönemin hızı 8’den 12 m/s’ye çıkar.",
+        "explain": "Üst şerit zamanı, alt şerit enerjiyi paylaştırır. Hesap havanın taşıdığı enerjiyi gösterir. Türbinin ürettiği elektriği bulmak için türbinin güç eğrisi de gerekir."
+      },
       {
         "title": "Tek hızlı iki gün",
         "predict": "Sapma sıfırken üç küpün hacimleri arasında fark olur mu?",
         "do": "Sürgüyü 0 m/s’ye getir. Üç hızın altındaki güç yoğunluklarını karşılaştır.",
         "observe": "Üç küp eşit büyüklükte. Her birinde 129,6 W/m² okuyorsun.",
-        "explain": "Sıfır olan, hızın ortalamadan sapması. Rüzgâr hâlâ 6 m/s hızla esiyor."
+        "explain": "Sıfır olan, hızın ortalamadan sapması. Rüzgâr hâlâ 6 m/s hızla esiyor.",
+        "id": "deney-tek-hizli-iki-gun"
       },
       {
         "title": "Küplerin ağırlığı",
         "predict": "Hız 4 m/s’den 8 m/s’ye çıktığında güç yoğunluğu kaç katına ulaşır?",
         "do": "2 m/s sapmayı seç. Sağdaki küpün kenarını ve hacmini ortadakiyle karşılaştır.",
         "observe": "Kenar iki katına uzuyor. Güç yoğunluğu 38,4 W/m²’den 307,2 W/m²’ye çıkıyor.",
-        "explain": "Büyük küpün her doğrultusuna iki küçük küp sığar. Böylece hacim oranı 2 × 2 × 2 = 8 olur."
+        "explain": "Büyük küpün her doğrultusuna iki küçük küp sığar. Böylece hacim oranı 2 × 2 × 2 = 8 olur.",
+        "id": "deney-kuplerin-agirligi"
       },
       {
         "title": "Büyüyen hız salınımı",
         "predict": "Yavaş esen yarıda rüzgâr 2 m/s’ye inerse hızlı yarıdaki artış bu kaybı karşılar mı?",
         "do": "Sapmayı 4 m/s’ye çıkar. İki değişken hız için önce ayrı ayrı güçleri, sonra ortalamayı oku.",
         "observe": "2 m/s için 4,8 W/m², 10 m/s için 600 W/m² var. Ortalama 302,4 W/m².",
-        "explain": "Hızlı yarının katkısı yavaş yarıdan 125 kat büyük. Aynı ortalama hızda güç yoğunluğu çok farklı olabiliyor."
+        "explain": "Hızlı yarının katkısı yavaş yarıdan 125 kat büyük. Aynı ortalama hızda güç yoğunluğu çok farklı olabiliyor.",
+        "id": "deney-buyuyen-hiz-salinimi"
       }
     ]
   },
@@ -75,14 +99,14 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
     }
   ],
   "worked": {
-    "title": "Hız kaydı silinen yarım gün",
-    "prompt": "Rüzgâr sabah 5 m/s hızla esmiş. İki eşit sürenin ortalama güç yoğunluğu 140,4 W/m² ise ikinci hız neydi?",
+    "title": "Kısa sürenin büyük payı",
+    "prompt": "18 saat 4 m/s, 6 saat 12 m/s hızla esen rüzgârda altı saatin payı nedir?",
     "steps": [
-      "İlk yarının güç yoğunluğu 0,6 × 5³ = 75 W/m².",
-      "İki değerin toplamı ortalamanın iki katıdır. İkinci değer 280,8 − 75 = 205,8 W/m².",
-      "205,8’i 0,6’ya böl. 343 sayısının küpkökü 7’dir."
+      "Hız üç katına çıkınca güç 3³ = 27 katına çıkar.",
+      "Hızlı dönem yavaş dönemin üçte biri kadar sürer.",
+      "Enerji oranı 27 × 1/3 = 9 olur. Dokuz pay hızlı döneme, bir pay yavaş döneme düşer."
     ],
-    "result": "İkinci yarıda hız 7 m/s. İki hızı ortalayınca yeniden 6 m/s elde ediyorsun."
+    "result": "Hızlı altı saat günün enerjisinin %90’ını taşır. Hızın günlük ortalaması 6 m/s olarak kalır."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
   },
   "quiz": [
     {
-      "question": "Hava yoğunluğu sabitken hız üç katına çıkarsa akımın güç yoğunluğu kaç katına çıkar?",
+      "question": "Farklı uzunluktaki iki dönemin ortalama gücünü nasıl birleştirirsin?",
       "options": [
-        "3 katına",
-        "9 katına",
-        "27 katına"
+        "İki gücü toplayıp her zaman ikiye bölerim",
+        "Yalnız en büyük gücü alırım",
+        "Sürelerine göre ağırlıklandırırım"
       ],
       "answer": 2,
-      "explanation": "Hızın küpünde üç çarpan da üç katına çıkar."
+      "explanation": "Gücün süreyle çarpımı enerji verir. Toplam enerjiyi toplam süreye böldüğünde ortalama gücü elde edersin."
     },
     {
       "question": "Eşit sürelerde 5 ve 7 m/s hızla esen rüzgârın ortalama gücü nasıl bulunur?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["ruzgar-hizinin-dagilimi"] = {
       "question": "Hangi şeridin ucu kesikli çizgiye daha uzak? İki uzaklığı kullanarak ortalamanın çizginin hangi yanında kalacağını nasıl anladın?",
       "description": "Solda 75 W/m², sağda 205,8 W/m² var. Kesikli çizgi 129,6 W/m² gösteriyor."
     }
+  },
+  "reading": {
+    "question": "Altı saatlik rüzgâr on sekiz saatte taşınandan daha çok enerji getirebilir mi?",
+    "intro": "Hava istasyonunda iki rapor var. İkisinde de ortalama hız saniyede altı metre. İlkinde gün boyu düzenli esmiş. İkincisinde akşama kadar hafif rüzgâr, sonra altı saat boyunca güçlü rüzgâr kaydedilmiş. Gücün ortalamasını bulmak için hangi sayılara dönersin?",
+    "lens": "Yavaş ve hızlı yarıda güçlerin sabit hız çizgisinden ne kadar uzaklaştığını ölç. İki hızın farkları kadar güç farkları da eşit mi?",
+    "practice": "Sürelerle hızları dengele",
+    "takeaway": "Havanın taşıdığı güç hızın küpüyle değişir. Her dönemin gücünü kendi süresiyle çarpıp enerjileri toplar, günlük ortalama güç için toplamı 24 saate bölersin."
   }
 };

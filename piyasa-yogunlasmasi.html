@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir yayınevi diğerinden satış kazandığında pazarın toplamı değişmiyor. Peki payları temsil eden karelerin toplam alanı nasıl değişiyor?">
+  <meta name="description" content="Satışlar el değiştirirken yoğunlaşma hangi noktada en düşük olur? Satışları sıfırdan yirmiye taşı. Sonra C ile D’yi birleştirip aynı yolu izle.">
   <title>Pazar Payları ve Yoğunlaşma Endeksi</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-bolusum.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="piyasa-yogunlasmasi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Pazar Payları ve Yoğunlaşma Endeksi</h1><p>Bir yayınevi diğerinden satış kazandığında pazarın toplamı değişmiyor. Peki payları temsil eden karelerin toplam alanı nasıl değişiyor?</p></header>
+    <section class="field-study" data-after-concepts id="pay-kareleri" aria-labelledby="pay-kareleri-baslik">
+  <h3 id="pay-kareleri-baslik">Satışları A’dan B’ye aktar</h3>
+  <p>Satışları sıfırdan yirmiye taşı. Sonra C ile D’yi birleştirip aynı yolu izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yüz kitaplık pazarda payların kenar uzunlukları ve yoğunlaşmaya eklenen kare alanları" aria-describedby="pay-kareleri-sonuc">
+    <defs><linearGradient id="pay-kareleri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#pay-kareleri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="pay-kareleri-a">A’dan B’ye geçen satış <b></b></label><input id="pay-kareleri-a" type="range" min="0" max="20" step="1" value="5" data-unit=" kitap"></div>
+  <label for="pay-kareleri-b"><input type="checkbox" id="pay-kareleri-b">C ile D’yi tek yayınevi say</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Alıcıları B’ye geçir">Alıcıları B’ye geçir</button>
+    <label for="pay-kareleri-hiz">Hız</label>
+    <select id="pay-kareleri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="pay-kareleri-sonuc" for="pay-kareleri-a pay-kareleri-b"></output>
+  <p>Karelerin kenarı yüzde payını, alttaki sayı o payın endekse katkısını gösterir.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">B’den A’ya geçen yüzde puan</h2>
       <p>Dört yayınevi aynı tanımlı pazarda satışların yüzde yirmi beşer payına sahip. B’nin payından A’ya puan aktarıldığında C ile D’nin satışı değişmiyor. Hangi firmanın büyüdüğünü ve payların kareleri toplamının nasıl değiştiğini birlikte izle.</p>
@@ -47,5 +68,22 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("pay-kareleri", ({box,line,label,mint,gold,blue,fmt},x,joint)=>{
+ const shares=[40-x,20+x,...(joint?[40]:[20,20])],step=320/shares.length;
+ let h=0;
+ for(const [i,v] of shares.entries()){
+   const u=16+step*(i+.5),side=v*1.8,c=[mint,gold,blue,"#c4adf4"][i];
+   label(u,36,(joint&&i===2?"C + D":"ABCD"[i]),c,17);
+   box(u-side/2,125-side,side,side,c,1);
+   label(u,149,"%"+v,c);label(u,173,fmt(v*v));
+   h+=v*v;
+ }
+ line(16,127,336,127);
+ label(176,219,"HHI  "+fmt(h),mint,19);
+ return "A ve B’nin toplam payı %60. "+(joint?"C ve D birlikte 1.600 puan ekliyor.":"C ve D ayrı ayrı 400 puan ekliyor.");
+});
+</script>
 </body>
 </html>

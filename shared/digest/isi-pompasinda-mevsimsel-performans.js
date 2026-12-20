@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["isi-pompasinda-mevsimsel-performans"] = {
   "slug": "isi-pompasinda-mevsimsel-performans",
   "predict": "Soğuk günlerde gereken elektrik toplam tüketimin ne kadarını oluşturur?",
   "transfer": {
-    "prompt": "Bir ısı pompası iki ayda eşit miktarda ısı veriyor. Aylık performans katsayıları 3 ve 6. İki ayı birlikte değerlendirirken neden 4,5 bulmazsın?",
-    "answer": "Her ay 600 kWh ısı verildiğini düşün. İlk ay 200, ikinci ay 100 kWh elektrik tüketilir. Toplam 1.200 kWh ısıyı 300 kWh elektriğe böldüğünde dönem katsayısını 4 bulursun."
+    "prompt": "Isının tamamı soğuk dönemde ve o dönemin katsayısı 2,5 ise sonuç ne olur?",
+    "answer": "1.200/2,5 = 480 kWh elektrik gerekir. Ilık dönemde ısı verilmediği için mevsimlik oran da 2,5 çıkar."
   },
   "title": "Isı Pompasında Mevsimsel Performans",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Soğuk günlerde verilen ısının payı artınca mevsimlik performans neden basit ortalamadan ayrılır? Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır.",
-  "hook": "Bir binaya mevsim boyunca 1.200 kWh ısı vermek gerekiyor. Bu ısının yarısı soğuk günlerde gerekirse kullanılan elektriğin de tam yarısı o günlerde mi tüketilir?",
-  "bigIdea": "Ilık günlerde her 1 kWh elektrikle 4 kWh, soğuk günlerde 2 kWh ısı sağlanıyor. Her dönemin elektrik tüketimini ayrı bulup topla. Binaya verilen toplam ısıyı bu toplama böldüğünde <strong>mevsimlik performans katsayısını</strong> elde edersin.",
+  "tagline": "Yılın iki bölümünde çalışan bir pompanın performansını nasıl birleştirirsin? Isı payını %50’ye getir. Soğuk dönemin katsayısını 2’den 4’e yükselt.",
+  "hook": "Yılın iki bölümünde çalışan bir pompanın performansını nasıl birleştirirsin? Aynı binayı ısıtırken ılık günde bir birim elektrikten dört birim ısı sağlıyorsun. Soğukta ise aynı elektrikten iki birim ısı alıyorsun. İki dönemde de aynı ısıyı vermek için kaç birim elektrik gerekir?",
+  "bigIdea": "Her dönemin ısısını kendi performans katsayısına bölerek elektrik tüketimini bul. Mevsimlik katsayı toplam ısının toplam elektriğe oranıdır.",
   "story": [
     "Bir binaya mevsim boyunca 1.200 kWh ısı veriliyor. Ilık bölümde performans katsayısı 4, soğuk bölümde 2. Isı ihtiyacının ne kadarının soğuk bölümde gerçekleştiğini değiştir. Sabit katsayısı 3 olan bir karşılaştırma cihazı da aynı ısıyı veriyor. Tüm ısı ılık dönemde verilirse mevsim katsayısı kaç olur?",
     "Bir bina günlüğünden mevsimlik performans hesaplamak için günlük katsayıların yanı sıra hangi iki enerji sayacının dönem toplamını ararsın? Katsayılar örnek ve sabittir. Defrost, yardımcı ısıtma ve pompalar için ayrı tüketim yazılmamıştır. Girilen yüzde gün sayısını değil teslim edilen ısının payını gösterir. Isının tamamı soğuktayken hangi karşılaştırma cihazı daha az elektrik çeker?"
@@ -30,31 +30,55 @@ window.ACELYA_DIGEST["isi-pompasinda-mevsimsel-performans"] = {
     {
       "heading": "Modelin geçerli olduğu koşullar",
       "body": "Katsayılar örnek ve sabittir. Defrost, yardımcı ısıtma ve pompalar için ayrı tüketim yazılmamıştır. Girilen yüzde gün sayısını değil teslim edilen ısının payını gösterir. Tüketime hangi yardımcı ekipmanların dahil edildiğinin tanımı."
+    },
+    {
+      "heading": "Isı eşitken elektrik neden ayrılıyor?",
+      "body": "Isı pompası elektrik kullanarak çevreden binaya ısı taşır. Ilık dönemde katsayıyı 4 alıyoruz. Soğuk dönemde katsayı küçüldükçe aynı ısı için gereken elektrik büyür. İki oranı birleştirirken paydaların bu farkı önemlidir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki dönemin enerji hesabı</strong>",
+        "Toplam 1.200 kWh ısı, katsayıları 4 ve 2 olan iki döneme eşit bölünüyor. Mevsimlik sonuç, sabit katsayısı 3 olan bir cihazdan nasıl farklı?",
+        "Soğuk bölümde verilen ısı payı 50 % için iki durumu aynı birimle yaz. Elektrik = 1200 × soğuk pay / 2 + 1200 × ılık pay / 4. Mevsimlik katsayı = 1200 / elektrik.",
+        "Isının yarısı soğukta verilirse soğuk bölüm 600 / 2 = 300 kWh, ılık bölüm 600 / 4 = 150 kWh elektrik ister. Sonuç 1200 / 450 ≈ 2,667 olur.",
+        "Çizelgenin 50 % satırında hesabı denetle. İki dönemli pompa için 2,667 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur.",
+        "İki dönemli pompa için 2,667 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur. Aynı miktarda ısı için soğuk bölüm iki kat elektrik ister. Toplam elektrik bu yüzden sonucu düşük katsayıya yaklaştırır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Isı Pompasında Mevsimsel Performans grafiğine dön</a>. Yatay eksen soğuk bölümde verilen ısı payı (%), düşey eksen kWh ısı/kWh elektrik. Kesikli çizgi Sabit katsayılı cihaz durumunu gösterir.",
+    "intro": "İlk denemede <a href=\"#kis-paylari\">Isı ve elektrik paylarını ayır</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Isı ve elektrik paylarını ayır",
+        "id": "deney-kis-paylari",
+        "predict": "Isının yarısı soğuk günlerde verilirken elektriğin üçte ikisi neden o günlerde harcanır?",
+        "do": "Isı payını %50’ye getir. Soğuk dönemin katsayısını 2’den 4’e yükselt.",
+        "observe": "İki mavi şerit önce farklı uzunlukta. Katsayılar eşitlendiğinde uçları aynı hizada buluşur.",
+        "explain": "Bu hesapta her iki dönemin kendi içindeki katsayısını sabit tutuyoruz. İki döneme toplam ısıyı paylaştırıyoruz."
+      },
       {
         "title": "Yalnız ılık işletme",
         "predict": "Tüm ısı ılık dönemde verilirse mevsim katsayısı kaç olur?",
         "do": "“Soğuk bölümde verilen ısı payı” sürgüsünde 0 % değerini seç. İki dönemli pompa ile Sabit katsayılı cihaz satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Soğuk bölümde verilen ısı payı 0 % değerinde İki dönemli pompa için 4 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur.",
-        "explain": "Bütün ısı tek koşulda teslim edilirse dönem oranı o koşulun performans katsayısına eşittir."
+        "explain": "Bütün ısı tek koşulda teslim edilirse dönem oranı o koşulun performans katsayısına eşittir.",
+        "id": "deney-yalniz-ilik-isletme"
       },
       {
         "title": "İki dönemin enerji hesabı",
         "predict": "Eşit ısı payları neden katsayıların aritmetik ortalamasını vermez?",
         "do": "“Soğuk bölümde verilen ısı payı” sürgüsünde 50 % değerini seç. İki dönemli pompa ile Sabit katsayılı cihaz satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Soğuk bölümde verilen ısı payı 50 % değerinde İki dönemli pompa için 2,667 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur.",
-        "explain": "Aynı miktarda ısı için soğuk bölüm iki kat elektrik ister. Toplam elektrik bu yüzden sonucu düşük katsayıya yaklaştırır."
+        "explain": "Aynı miktarda ısı için soğuk bölüm iki kat elektrik ister. Toplam elektrik bu yüzden sonucu düşük katsayıya yaklaştırır.",
+        "id": "deney-iki-donemin-enerji-hesabi"
       },
       {
         "title": "Yalnız soğuk işletme",
         "predict": "Isının tamamı soğuktayken hangi karşılaştırma cihazı daha az elektrik çeker?",
         "do": "“Soğuk bölümde verilen ısı payı” sürgüsünde 100 % değerini seç. İki dönemli pompa ile Sabit katsayılı cihaz satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Soğuk bölümde verilen ısı payı 100 % değerinde İki dönemli pompa için 2 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur.",
-        "explain": "Soğuk bölümde katsayı ikiye iner. Aynı ısıyı veren sabit katsayılı üçlük cihaz daha az elektrik kullanır."
+        "explain": "Soğuk bölümde katsayı ikiye iner. Aynı ısıyı veren sabit katsayılı üçlük cihaz daha az elektrik kullanır.",
+        "id": "deney-yalniz-soguk-isletme"
       }
     ]
   },
@@ -73,14 +97,14 @@ window.ACELYA_DIGEST["isi-pompasinda-mevsimsel-performans"] = {
     }
   ],
   "worked": {
-    "title": "İki dönemin enerji hesabı",
-    "prompt": "Bir binaya mevsim boyunca 1.200 kWh ısı veriliyor. Ilık bölümde performans katsayısı 4, soğuk bölümde 2. Isı ihtiyacının ne kadarının soğuk bölümde gerçekleştiğini değiştir. Sabit katsayısı 3 olan bir karşılaştırma cihazı da aynı ısıyı veriyor. Soğuk bölümde verilen ısı payı 50 % için İki dönemli pompa ve Sabit katsayılı cihaz değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Soğuk günler dörtte bir",
+    "prompt": "1.200 kWh ısının dörtte biri soğukta veriliyor. Katsayılar 4 ve 2 ise mevsimlik değer nedir?",
     "steps": [
-      "Soğuk bölümde verilen ısı payı 50 % için iki durumu aynı birimle yaz. Elektrik = 1200 × soğuk pay / 2 + 1200 × ılık pay / 4. Mevsimlik katsayı = 1200 / elektrik.",
-      "Isının yarısı soğukta verilirse soğuk bölüm 600 / 2 = 300 kWh, ılık bölüm 600 / 4 = 150 kWh elektrik ister. Sonuç 1200 / 450 ≈ 2,667 olur.",
-      "Çizelgenin 50 % satırında hesabı denetle. İki dönemli pompa için 2,667 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur."
+      "Ilık günlerde 900/4 = 225 kWh elektrik harcarsın.",
+      "Soğuk günlerde 300/2 = 150 kWh gerekir.",
+      "Toplam ısının toplam elektriğe oranı 1.200/375 olur."
     ],
-    "result": "İki dönemli pompa için 2,667 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur. Aynı miktarda ısı için soğuk bölüm iki kat elektrik ister. Toplam elektrik bu yüzden sonucu düşük katsayıya yaklaştırır."
+    "result": "Sonuç 3,2’dir. Soğuk dönemin ısı payı %25 iken elektrik payı %40’tır."
   },
   "misconceptions": [
     {
@@ -127,34 +151,34 @@ window.ACELYA_DIGEST["isi-pompasinda-mevsimsel-performans"] = {
   },
   "quiz": [
     {
-      "question": "Isı payları yarı yarıyayken daha çok elektrik hangi bölümde çekilir?",
+      "question": "Katsayıları elektrik tüketimleriyle ağırlıklandırırsan ne bulursun?",
       "options": [
-        "Soğuk bölümde",
-        "Ilık bölümde",
-        "İki bölümde eşit"
+        "Toplam ısının toplam elektriğe oranını",
+        "En küçük katsayıyı",
+        "İki dönemin gün sayısını"
       ],
       "answer": 0,
-      "explanation": "Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır. Elektriği her sıcaklık dönemi için ayrı hesaplamak gerekir. Aynı miktarda ısı için soğuk bölüm iki kat elektrik ister. Toplam elektrik bu yüzden sonucu düşük katsayıya yaklaştırır."
+      "explanation": "Bir dönemin katsayısı ile tüketilen elektriğin çarpımı o dönemde sağlanan ısıyı verir."
     },
     {
-      "question": "Isı Pompasında Mevsimsel Performans örneğinde Soğuk bölümde verilen ısı payı 0 % iken “Sabit katsayılı cihaz” için hangi değer elde edilir?",
+      "question": "Katsayısı her sıcaklıkta 3 olan bir cihaz yalnız ılık dönemde çalışırsa mevsimlik katsayısı nedir?",
       "options": [
         "3 kWh ısı/kWh elektrik",
         "4,5 kWh ısı/kWh elektrik",
         "7,5 kWh ısı/kWh elektrik"
       ],
       "answer": 0,
-      "explanation": "Elektrik = 1200 × soğuk pay / 2 + 1200 × ılık pay / 4. Mevsimlik katsayı = 1200 / elektrik. İki dönemli pompa için 4 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur."
+      "explanation": "Örneğin 1.200 kWh ısı için 400 kWh elektrik harcanır. Cihazın çalıştığı bütün saatlerde katsayısı aynı kalırsa iki toplamın oranı da 3 olur."
     },
     {
-      "question": "Isı Pompasında Mevsimsel Performans örneğinde Soğuk bölümde verilen ısı payı 100 % iken “İki dönemli pompa” için hangi değer elde edilir?",
+      "question": "Isının tamamı soğuk dönemde verildi. Ilık günlerde katsayısı 4, soğuk günlerde 2 olan pompanın mevsimlik katsayısı nedir?",
       "options": [
         "2 kWh ısı/kWh elektrik",
         "3 kWh ısı/kWh elektrik",
         "5 kWh ısı/kWh elektrik"
       ],
       "answer": 0,
-      "explanation": "Elektrik = 1200 × soğuk pay / 2 + 1200 × ılık pay / 4. Mevsimlik katsayı = 1200 / elektrik. İki dönemli pompa için 2 kWh ısı/kWh elektrik, Sabit katsayılı cihaz için 3 kWh ısı/kWh elektrik okunur."
+      "explanation": "Isının tümünü soğukta sağlıyorsun. 1.200 kWh ısı için 600 kWh elektrik gerekir. Ilık günlerdeki katsayı hesaba girmez."
     }
   ],
   "next": [
@@ -181,5 +205,24 @@ window.ACELYA_DIGEST["isi-pompasinda-mevsimsel-performans"] = {
       "note": "Kurulu gücü bir dönem içinde gerçekten üretilen enerjiden ayırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Yılın iki bölümünde çalışan bir pompanın performansını nasıl birleştirirsin?",
+    "intro": "Aynı binayı ısıtırken ılık günde bir birim elektrikten dört birim ısı sağlıyorsun. Soğukta ise aynı elektrikten iki birim ısı alıyorsun. İki dönemde de aynı ısıyı vermek için kaç birim elektrik gerekir?",
+    "lens": "Her iki evdeki ısı kutularını say. Soğuk günlerdeki elektrik payını gösteren orta sütunu kutuların dağılımıyla karşılaştır.",
+    "practice": "Mevsimi iki renkle oku",
+    "takeaway": "Her dönemin ısısını kendi performans katsayısına bölerek elektrik tüketimini bul. Mevsimlik katsayı toplam ısının toplam elektriğe oranıdır."
+  },
+  "moments": {
+    "%50": {
+      "at": 500,
+      "question": "Sağda üç kutu varken elektriğin yüzde kaçı soğukta harcanıyor?",
+      "description": "300 kWh ısı için 150 kWh elektrik gerekiyor. Toplam 375 kWh içinde bunun payı %40."
+    },
+    "%25": {
+      "at": 500,
+      "question": "Sağdaki bir buçuk kutu toplam elektriğin ne kadarını gerektiriyor?",
+      "description": "150 kWh ısı için 75 kWh elektrik gerekir. Toplam 337,5 kWh elektriğin yaklaşık %22,22’si bu döneme düşer."
+    }
+  }
 };

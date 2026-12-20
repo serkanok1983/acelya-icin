@@ -3,19 +3,20 @@ window.ACELYA_DIGEST["kalibrasyon-dogrusundan-geri-okuma"] = {
   "slug": "kalibrasyon-dogrusundan-geri-okuma",
   "predict": "Önce sıfır kaymasını giderip sonra ölçeğe bölersen 54 okuması kaç dereceye karşılık gelir?",
   "transfer": {
-    "prompt": "Boş bir tartı 10 gram, 100 gramlık bir ağırlıkla 120 gram gösteriyor. Tartı doğrusal çalışıyorsa ekrandaki 65 gram hangi gerçek kütleye karşılık gelir?",
-    "answer": "Boş tartının gösterdiği 10 gramı çıkarınca geriye 55 kalır. Gerçek kütledeki 100 gramlık artış ekrana 110 gram olarak yansıdığı için 55’i 1,1’e bölersin. Sonuç 50 gramdır."
+    "prompt": "Sensör her sıcaklıkta 2 gösterseydi bu okumadan sıcaklığı bulabilir miydin?",
+    "answer": "Duyarlılık sıfır olurdu. Yatay doğrunun bütün noktaları aynı okumayı verdiğinden tek bir sıcaklık seçemezdim."
   },
   "title": "Kalibrasyon Doğrusunu Tersten Okumak",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?",
-  "hook": "Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?",
-  "bigIdea": "Doğrusal bir sensörde hem sıfır kayması hem duyarlılık varsa ham okumadan önce ofset çıkarılır, sonra eğime bölünür.",
+  "tagline": "Ekranda 54 yazıyorsa sıcaklık neden 40 derece olabilir? Göstergeyi 54 yap. Duyarlılığı 1,3’ten 2’ye çıkarıp kesikli çizgiyi izle.",
+  "hook": "Ekranda 54 yazıyorsa sıcaklık neden 40 derece olabilir? Bir sensörün sıfır derecede bile iki birim gösterdiğini biliyorsun. Her derece artışa karşılık gösterge 1,3 birim yükseliyor. Önce hangi düzeltmeyi yaparsın?",
+  "bigIdea": "Kalibrasyon doğrusu bilinen sıcaklıkları gösterge değerlerine bağlar. Doğruyu tersten okumak için sabit kaymayı çıkarıp kalan değeri sıfırdan farklı duyarlılığa böl.",
   "story": [
     "Sınıftaki sensör 0 °C banyoda 2, 25 °C banyoda 28, 50 °C banyoda 54 gösteriyor. Geri kalan iki referans da aynı doğru üzerinde. Bir su örneği için yalnızca ham göstergeyi biliyorsun. Referanslarla kurduğun ilişkiyi kullanarak örneğin sıcaklığını bul.",
-    "Model referanslardaki dağılımı sıfır sayar. Gerçek kalibrasyonda referansların belirsizliği, tekrarlanabilirlik ve doğrudan sapma incelenir. Referans aralığının dışında aynı doğruyu uzatmak ayrıca gerekçelendirilmelidir."
+    "Model referanslardaki dağılımı sıfır sayar. Gerçek kalibrasyonda referansların belirsizliği, tekrarlanabilirlik ve doğrudan sapma incelenir. Referans aralığının dışında aynı doğruyu uzatmak ayrıca gerekçelendirilmelidir.",
+    "Bir fırıncı göstergenin hep iki birim fazla okuduğunu düşünüyordu. Soğukta bu fikir doğru görünüyordu. Isıyı artırınca iki gösterge birbirinden daha da uzaklaştı. İkinci bir bilinen sıcaklık, başlangıçtaki kaymanın yanı sıra ölçeğin aralıklarını da karşılaştırmasına fırsat verdi."
   ],
   "core": [
     {
@@ -29,31 +30,56 @@ window.ACELYA_DIGEST["kalibrasyon-dogrusundan-geri-okuma"] = {
     {
       "heading": "Duyarlılık",
       "body": "Tek bir referans eğimi belirlemeye yetmez. G = 2 + 1,04T ilişkisine geri koyma ters işlemin tutarlılık denetimidir. Model referanslardaki dağılımı sıfır sayar."
+    },
+    {
+      "heading": "Duyarlılığın birimi",
+      "body": "Düşey eksendeki birim sayısını, yatay eksendeki sıcaklık değişimine böldüğünde doğrunun eğimini bulursun. Bu oran birim/°C cinsindendir. Ters hesapta gösterge farkını bu orana bölersen elinde derece kalır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Kalibrasyon Doğrusunu Tersten Okumak · hesabı kur</strong>",
+        "Ortadaki banyoya dönüş. Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?",
+        "Ham gösterge 67 °C olsun.",
+        "Sıfır ofsetini çıkarınca 65 kalır.",
+        "65'i 1,04'e bölünce örnek için 62,5 °C bulursun.",
+        "Doğruya geri koyarak 2 + 1,04 × 62,5 = 67 sonucunu denetle.",
+        "Doğrusal bir sensörde hem sıfır kayması hem duyarlılık varsa ham okumadan önce ofset çıkarılır, sonra eğime bölünür."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?",
+    "intro": "İlk soruda <a href=\"#kalibrasyon-kesi\">Doğruyu tersten izle</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Doğruyu tersten izle",
+        "id": "deney-kalibrasyon-kesi",
+        "predict": "Aynı 54 okumasında duyarlılığı artırırsan hesaplanan sıcaklık hangi yönde değişir?",
+        "do": "Göstergeyi 54 yap. Duyarlılığı 1,3’ten 2’ye çıkarıp kesikli çizgiyi izle.",
+        "observe": "Doğru dikleşirken kesişim sola gider. Sıcaklık 40’tan 26 °C’ye düşer.",
+        "explain": "Alt eksen sıcaklık, sol eksen okuma. Hesap doğrunun geçerli olduğu bölgeyi ve kaymanın sabit kaldığını varsayıyor."
+      },
       {
         "title": "Sıfır banyosunun göstergesi",
         "predict": "“Ham gösterge değeri” için 2 °C seçildiğinde düzeltilmiş sıcaklık için hangi değeri beklersin?",
         "do": "“Ham gösterge değeri” sürgüsünü ilk konuma (2 °C) al. Tablodaki girdileri incele ve sonucu hesapla.",
         "observe": "Karşılaştırma sırasıyla okunduğunda ham gösterge (°c) için tabloda şu değerler görülür: 0 °C referans → 2 °C, 25 °C referans → 28 °C, 50 °C referans → 54 °C, 75 °C referans → 80 °C, 100 °C referans → 106 °C, Örneğin göstergesi → 2 °C. Hesabın sonucu 0 °C.",
-        "explain": "Ofseti çıkarınca 52 kalır; 1,04'e bölmek 50 verir. Ham gösterge 67 °C olsun. Sıfır ofsetini çıkarınca 65 kalır. 65'i 1,04'e bölünce örnek için 62,5 °C bulursun. Doğruya geri koyarak 2 + 1,04 × 62,5 = 67 sonucunu denetle."
+        "explain": "Ofseti çıkarınca 52 kalır; 1,04'e bölmek 50 verir. Ham gösterge 67 °C olsun. Sıfır ofsetini çıkarınca 65 kalır. 65'i 1,04'e bölünce örnek için 62,5 °C bulursun. Doğruya geri koyarak 2 + 1,04 × 62,5 = 67 sonucunu denetle.",
+        "id": "deney-sifir-banyosunun-gostergesi"
       },
       {
         "title": "Ortadaki banyoya dönüş",
         "predict": "Ham gösterge değeri 2 °C yerine 54 °C olduğunda düzeltilmiş sıcaklık nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
         "do": "İlk ayarı (2 °C) oku. Ardından 54 °C seçerek aynı göstergeyi karşılaştır.",
         "observe": "Düzeltilmiş sıcaklık ilk ayarda 0 °C, 54 °C seçildiğinde 50 °C. İki durumda da hesap kuralı aynı.",
-        "explain": "Bilinen sıcaklığa T, göstergeye G diyelim. İki referans arasındaki gösterge artışı 26, gerçek artış 25 derecedir. Böylece G = 2 + 1,04T yazılır. Bilinmeyen sıcaklığı bulmak için önce ofseti çıkar, sonra eğime böl."
+        "explain": "Bilinen sıcaklığa T, göstergeye G diyelim. İki referans arasındaki gösterge artışı 26, gerçek artış 25 derecedir. Böylece G = 2 + 1,04T yazılır. Bilinmeyen sıcaklığı bulmak için önce ofseti çıkar, sonra eğime böl.",
+        "id": "deney-ortadaki-banyoya-donus"
       },
       {
         "title": "Üst referansa ulaş",
         "predict": "“Ham gösterge değeri” için 106 °C seçildiğinde elde edeceğin düzeltilmiş sıcaklık hangi varsayıma bağlı kalır?",
         "do": "“Ham gösterge değeri” sürgüsünde 106 °C seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
         "observe": "106 °C ayarında düzeltilmiş sıcaklık 100 °C olarak okunur. Başlangıç ayarındaki gösterge 50 °C idi.",
-        "explain": "Model referanslardaki dağılımı sıfır sayar. Gerçek kalibrasyonda referansların belirsizliği, tekrarlanabilirlik ve doğrudan sapma incelenir. Referans aralığının dışında aynı doğruyu uzatmak ayrıca gerekçelendirilmelidir."
+        "explain": "Model referanslardaki dağılımı sıfır sayar. Gerçek kalibrasyonda referansların belirsizliği, tekrarlanabilirlik ve doğrudan sapma incelenir. Referans aralığının dışında aynı doğruyu uzatmak ayrıca gerekçelendirilmelidir.",
+        "id": "deney-ust-referansa-ulas"
       }
     ]
   },
@@ -72,15 +98,14 @@ window.ACELYA_DIGEST["kalibrasyon-dogrusundan-geri-okuma"] = {
     }
   ],
   "worked": {
-    "title": "Kalibrasyon Doğrusunu Tersten Okumak · hesabı kur",
-    "prompt": "Ortadaki banyoya dönüş. Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?",
+    "title": "İşlemleri geri sar",
+    "prompt": "Gösterge 2 + 1,3 × sıcaklık bağıntısına uyuyor. 54 okumasının karşılığı nedir?",
     "steps": [
-      "Ham gösterge 67 °C olsun.",
-      "Sıfır ofsetini çıkarınca 65 kalır.",
-      "65'i 1,04'e bölünce örnek için 62,5 °C bulursun.",
-      "Doğruya geri koyarak 2 + 1,04 × 62,5 = 67 sonucunu denetle."
+      "Önce sıfırdaki okumayı çıkar. 54 − 2 = 52.",
+      "Her 1,3 birim bir dereceye karşılık gelir.",
+      "52 ÷ 1,3 = 40 °C. Şimdi ileri yönde dene."
     ],
-    "result": "Doğrusal bir sensörde hem sıfır kayması hem duyarlılık varsa ham okumadan önce ofset çıkarılır, sonra eğime bölünür."
+    "result": "2 + 1,3 × 40 = 54 bulursun. Sabit kaymayı başta çıkardığın için iki hesap birbirini doğrular."
   },
   "misconceptions": [
     {
@@ -127,14 +152,14 @@ window.ACELYA_DIGEST["kalibrasyon-dogrusundan-geri-okuma"] = {
   },
   "quiz": [
     {
-      "question": "54 °C gösteren bu cihazda düzeltilmiş değer kaç derecedir?",
+      "question": "Sıfır kaymasını gidermek için hangi değer çıkarılır?",
       "options": [
-        "50 °C",
-        "52 °C",
-        "56 °C"
+        "Sıfır derecedeki gösterge değeri",
+        "Doğrunun eğimi",
+        "Aranan sıcaklık"
       ],
       "answer": 0,
-      "explanation": "Ofseti çıkarınca 52 kalır; 1,04'e bölmek 50 verir."
+      "explanation": "Sabit kısım sıcaklıktan bağımsızdır. Modelde bu değer iki birimdir."
     },
     {
       "question": "Yalnızca sıfır banyosunu ölçmek hangi bilgiyi eksik bırakır?",
@@ -181,5 +206,24 @@ window.ACELYA_DIGEST["kalibrasyon-dogrusundan-geri-okuma"] = {
       "note": "GUM ve Uluslararası Metroloji Sözlüğünün yayımlanan metinlerine erişim sağlar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Ekranda 54 yazıyorsa sıcaklık neden 40 derece olabilir?",
+    "intro": "Bir sensörün sıfır derecede bile iki birim gösterdiğini biliyorsun. Her derece artışa karşılık gösterge 1,3 birim yükseliyor. Önce hangi düzeltmeyi yaparsın?",
+    "lens": "İbrenin 52’de durduğu ana bak. İki olası eğimde de bu ara değerin neden aynı olduğunu bul.",
+    "practice": "Aynı okumayı iki ölçekte çöz",
+    "takeaway": "Kalibrasyon doğrusu bilinen sıcaklıkları gösterge değerlerine bağlar. Doğruyu tersten okumak için sabit kaymayı çıkarıp kalan değeri sıfırdan farklı duyarlılığa böl."
+  },
+  "moments": {
+    "1,04": {
+      "at": 500,
+      "question": "52 neden henüz sıcaklık biriminde okunamaz?",
+      "description": "İki birimlik kayma çıkarıldı ama 52 hâlâ göstergedeki değişimdir. Her dereceye 1,04 birim düştüğü için bölmek gerekiyor."
+    },
+    "1,30": {
+      "at": 930,
+      "question": "İbre neden 40’a kadar indi?",
+      "description": "52 birimi 1,30 birim/°C’ye böldün. Her derece başına daha çok birim düşünce aynı gösterge farkı daha az dereceye karşılık gelir."
+    }
+  }
 };

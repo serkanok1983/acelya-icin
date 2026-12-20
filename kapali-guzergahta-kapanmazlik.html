@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bahçenin dört kenarını ölçerek ilk kazığa dön. Hesabın neden birkaç metre ötede bittiğini bulmak için açıklığı iki yöne ayır.">
+  <meta name="description" content="Başladığın kazığa vardın ama çizdiğin yol niçin kapanmadı? Kuzey farkını 4’te tut. Doğu farkını 3’ten −3’e taşı. Sonra ikisini de sıfırla.">
   <title>Kapalı Güzergâhta Kapanmazlık</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="kapali-guzergahta-kapanmazlik">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kapalı Güzergâhta Kapanmazlık</h1><p>Bahçeyi dolaşıp çıktığın yerdeki sarı kazığa elini koydun. Ölçülerini kâğıda geçirince son çizgin kazığın birkaç metre ötesinde bitti. Nerede durduğunu biliyorsun. Peki çizimin ne kadar saptığını nasıl ölçersin?</p></header>
+    <section class="field-study" data-after-concepts id="donus-vektoru" aria-labelledby="donus-vektoru-baslik">
+  <h3 id="donus-vektoru-baslik">Başlangıca döndüren oku bul</h3>
+  <p>Kuzey farkını 4’te tut. Doğu farkını 3’ten −3’e taşı. Sonra ikisini de sıfırla.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Ölçülen son noktanın başlangıçtan farkı ve kapatmak için gereken karşı yönlü ok" aria-describedby="donus-vektoru-sonuc">
+    <defs><linearGradient id="donus-vektoru-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#donus-vektoru-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="donus-vektoru-a">Doğu farkı <b></b></label><input id="donus-vektoru-a" type="range" min="-8" max="8" step="1" value="3" data-unit=" m"></div>
+  <div class="field-row"><label for="donus-vektoru-b">Kuzey farkı <b></b></label><input id="donus-vektoru-b" type="range" min="-8" max="8" step="1" value="4" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Son noktayı doğuya taşı">Son noktayı doğuya taşı</button>
+    <label for="donus-vektoru-hiz">Hız</label>
+    <select id="donus-vektoru-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="donus-vektoru-sonuc" for="donus-vektoru-a donus-vektoru-b"></output>
+  <p>Yeşil nokta başlangıç, sarı nokta hesaplanan bitiş. Geziyi büyüteçten görür gibi yalnız kazığın yakın çevresine bakıyorsun.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="traverse">
       <h2 id="inceleme-baslik">Kazıktan ne kadar uzaktasın?</h2>
       <p>Kuzey farkını önce −4 m, sonra +4 m seç. Doğu farkı her iki ölçümde 3 m. Konum değişirken doğrusal uzaklık nasıl değişiyor?</p>
@@ -39,5 +59,20 @@
     </section>
     <section class="lesson-explanation"><h2>Okun yönünü de sakla</h2><p>İki konumda da 3 ve 4 metrelik dik kenarların arasındaki köşegen 5 metredir. Yalnızca bu sayıyı kaydedersen son noktanın kuzeyde mi güneyde mi olduğunu bilemezsin.</p><p>Kuzey farkını sıfırladığında açıklığın 3 metrede kalması doğu bileşeninin de denetlenmesi gerektiğini gösterir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("donus-vektoru", ({line,arrow,label,dot,mint,gold,blue,fmt},e,n)=>{
+ const x=176+10*e,y=105-10*n,m=Math.hypot(e,n);
+ for(let j=-8;j<=8;j+=2){
+   line(86,105+10*j,266,105+10*j);line(176+10*j,15,176+10*j,195);
+ }
+ label(176,13,"K",blue,13);label(286,110,"D",blue);
+ line(176,105,x,105,blue,3);line(x,105,x,y,blue,3);
+ dot(x,y,6,gold);dot(176,105,6,mint);
+ if(m)arrow(x,y,176,105,gold);
+ label(176,228,"Kapanmazlık  "+fmt(m)+" m",mint,18);
+ return m?"Dönüş için doğu bileşeni "+fmt(-e)+" m, kuzey bileşeni "+fmt(-n)+" m olmalı. Her kare iki metre.":"Hesaplanan son nokta başlangıçla çakışıyor. Her kare iki metre.";
+});
+</script>
 </body>
 </html>

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Dört boncuğu iki renkle boya. Çeyrek turla yarım turda değişmeden kalan desenleri önce gözünle, sonra döngüleri sayarak bul.">
+  <meta name="description" content="Bir kolye kaç adım sonra ilk hâline döner? Tekrarlı motifi seç. Birer adım dönüp kırmızı bağların kaybolduğu ilk iki konumu bul.">
   <title>Dönen İki Renkli Kolyeleri Saymak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="donen-kolyelerde-sayma">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Dönen İki Renkli Kolyeleri Saymak</h1><p>Kolyenin tokasını çıkar. Şimdi hangi boncuğun ilk sırada olduğunu söyleyebilir misin? Dört boncuğu iki renkle boyamanın 16 yolu var. Kaçı gerçekten ayrı bir kolye?</p></header>
+    <section class="field-study" data-after-concepts id="kolye-izi" aria-labelledby="kolye-izi-baslik">
+  <h3 id="kolye-izi-baslik">Dönünce hangi boncuklar yer değiştirir?</h3>
+  <p>Tekrarlı motifi seç. Birer adım dönüp kırmızı bağların kaybolduğu ilk iki konumu bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Altı yuvalı kolyede ilk ve döndürülmüş renk dizisi ile uyuşmayan yuvalar" aria-describedby="kolye-izi-sonuc">
+    <defs><linearGradient id="kolye-izi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kolye-izi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kolye-izi-a">Dönüş adımı <b></b></label><input id="kolye-izi-a" type="range" min="0" max="6" step="1" value="1" data-unit=" adım"></div>
+  <label for="kolye-izi-b"><input type="checkbox" id="kolye-izi-b">İki renkten oluşan kısa motifi tekrarla</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kolyeyi döndür">Kolyeyi döndür</button>
+    <label for="kolye-izi-hiz">Hız</label>
+    <select id="kolye-izi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kolye-izi-sonuc" for="kolye-izi-a kolye-izi-b"></output>
+  <p>Her kırmızı bağ aynı yuvadaki iki rengin farklı olduğunu gösterir. Boncuklara ayrı kimlik vermiyoruz.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Bir renk seçimi kaç yuvayı bağlar?</h2>
       <p>İki renkten istediğini kullan, tek renkli desenleri de hesaba kat. Kolye masada dönebiliyor. Ters çevirme yok. Önce dört boncukta bir ve iki adımlık dönüşleri karşılaştır. Sonra boncuk sayısını değiştir.</p>
@@ -91,5 +112,18 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kolye-izi", ({label,line,dot,pi,mint,gold,red},k,repeat)=>{
+ const arr=repeat?[0,1,0,1,0,1]:[0,0,1,0,1,1];let n=0;
+ for(let i=0;i<6;i++){
+  const a=i*pi/3-pi/2,u=arr[i],v=arr[(i+6-k)%6],x=r=>176+r*Math.cos(a),y=r=>110+r*Math.sin(a);
+  line(x(50),y(50),x(88),y(88),u===v?undefined:red,4);
+  dot(x(50),y(50),10,u?mint:gold);dot(x(88),y(88),12,v?mint:gold);if(u===v)n++;
+ }
+ label(176,116,n+" / 6",mint,19);label(176,230,n===6?"Tam çakışma":(6-n)+" yuva farklı");
+ return "Dış halka "+k+" adım döndü. "+n+" renk eşleşti. İç halka başlangıç konumunu koruyor.";
+});
+</script>
 </body>
 </html>

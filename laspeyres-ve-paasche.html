@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı iki fiyat artışını izleyen iki endeks neden ayrı değerler verir?">
+  <meta name="description" content="Fiyat etiketlerinde anlaşan iki kişi enflasyonu neden farklı ölçebilir? Elma fiyatını 4’e getir. Güncel sepette elma sayısını 5’ten 15’e çıkar.">
   <title>Fiyat Endekslerinde İki Sepet</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-bolusum.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="laspeyres-ve-paasche">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Fiyat Endekslerinde İki Sepet</h1><p>Aynı iki fiyat artışını izleyen iki endeks neden ayrı değerler verir?</p></header>
+    <section class="field-study" data-after-concepts id="sepet-miktari" aria-labelledby="sepet-miktari-baslik">
+  <h3 id="sepet-miktari-baslik">Aynı fiyatlarla iki fiş yaz</h3>
+  <p>Elma fiyatını 4’e getir. Güncel sepette elma sayısını 5’ten 15’e çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yirmişer meyvelik sepetlerde elma ve armut sayıları ve her sepetin kendi fiyat endeksi" aria-describedby="sepet-miktari-sonuc">
+    <defs><linearGradient id="sepet-miktari-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sepet-miktari-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sepet-miktari-a">Güncel sepetteki elma <b></b></label><input id="sepet-miktari-a" type="range" min="0" max="20" step="1" value="5" data-unit=" adet"></div>
+  <div class="field-row"><label for="sepet-miktari-b">Elmanın yeni fiyatı <b></b></label><input id="sepet-miktari-b" type="range" min="1" max="8" step="0.5" value="4" data-unit=" birim"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sepete elma ekle">Sepete elma ekle</button>
+    <label for="sepet-miktari-hiz">Hız</label>
+    <select id="sepet-miktari-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sepet-miktari-sonuc" for="sepet-miktari-a sepet-miktari-b"></output>
+  <p>Okun solunda sepetin eski, sağında yeni fiyatla tutarı var. Altındaki sayı baz dönem 100 alınarak hesaplanıyor.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Birinci ürünün güncel fiyatı</h2>
       <p>Bir dükkânda ilk dönemde iki ürünün fiyatları 2 ve 4 birimdir. Eski sepet her üründen on tane, güncel sepet ilkinden beş ve ikinciden on beş tane içerir. İkinci ürünün fiyatı sabitken birincinin yeni fiyatı iki sepeti farklı etkiler.</p>
@@ -45,5 +66,24 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sepet-miktari", ({label,dot,line,mint,gold,fmt},n,p)=>{
+ for(const [j,m,name] of [[0,10,"Laspeyres"],[1,n,"Paasche"]]){
+   const x=98+156*j,old=2*m+4*(20-m),now=p*m+4*(20-m);
+   label(x,26,name,undefined,16);
+   for(let i=0;i<20;i++){
+     const u=x-52+i%5*26,v=55+Math.floor(i/5)*24;
+     dot(u,v,8,i<m?mint:gold);
+     if(i>=m)dot(u,v-6,5,gold);
+     line(u,v-8,u+2,v-12,"#daf3bd",1.5);
+   }
+   label(x,166,old+" → "+fmt(now));
+   label(x,199,fmt(100*now/old),mint,19);
+ }
+ label(176,232,"Elma yeşil, armut sarı");
+ return "Güncel sepette "+n+" elma ve "+(20-n)+" armut var. İlk fiyatlar 2 ve 4 birim. Armut fiyatı iki dönemde de 4.";
+});
+</script>
 </body>
 </html>

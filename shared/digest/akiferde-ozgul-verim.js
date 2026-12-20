@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["akiferde-ozgul-verim"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki akiferde de su seviyesi bir metre indi. Aynı hacimdeki zeminden farklı miktarda suyun süzülmesini yirmi eş pay üzerinden incele.",
-  "hook": "Bir havuzda su bir metre alçalınca yüzey alanından ne kadar su eksildiğini hesaplayabilirsin. Peki havuz ağzına kadar çakılla doluysa aynı hesap işe yarar mı? Çakılların arasına yakından bak.",
+  "tagline": "Gözeneklerdeki suyun neden hepsi aşağı akmıyor? Düşüşü yarım metreye getir. Özgül verimi %10’dan %25’e çıkar.",
+  "hook": "Gözeneklerdeki suyun neden hepsi aşağı akmıyor? Islak bir süngeri havada tut. Damlaması bittiğinde sıkarsan hâlâ su çıkabilir. Zemin de yerçekimiyle süzülen sudan başka, tanelerin arasında tutulan suyu barındırır. İki miktarı nasıl ayırırsın?",
   "predict": "İki kesitte de su seviyesi aynı miktarda düşerse her birinden kaç metreküp su ayrılır? İki miktarın oranını nereden okuyabilirsin?",
   "transfer": {
-    "prompt": "Bir serbest akiferin 200 m²’lik kesiminde su tablası 50 cm düştü. Özgül verim 0,15 ise yerçekimiyle ne kadar su ayrılır?",
-    "answer": "Su tablasının geçtiği zemin hacmi 200 × 0,5 = 100 m³ olur. Bunun yüzde 15’i, yani 15 m³ su süzülür. Hacmin geri kalanında katı tanelerle gözeneklerde tutulan su bulunur."
+    "prompt": "Etkilenen 300 m³ zeminden 60 m³ su süzüldüyse ve gözenek oranı %40 ise zeminde kaç metreküp su kaldı?",
+    "answer": "Başta 300 × 0,40 = 120 m³ su vardı. Bunun 60 m³’ü ayrıldığından 60 m³ su kaldı. Özgül verim 60 / 300 = 0,20 olur."
   },
-  "bigIdea": "Su tablası inerken geride taneler ve gözeneklere tutunmuş su kalır. Özgül verim, yerçekimiyle ayrılan su hacminin etkilenen zemin hacmine oranıdır.",
+  "bigIdea": "Serbest akiferde özgül verim yerçekimiyle süzülen suyun etkilenen toplam zemin hacmine oranıdır. Su dolu gözeneklerin bir kısmında süzülmeden sonra da su kalabilir.",
   "story": [
     "Yan yana iki saydam kutu düşün. Birini ince, ötekini daha iri taneli bir malzemeyle doldurmuşsun. İkisinin de bütün gözenekleri suyla dolu. Alttan suyu yavaşça boşaltıp her iki kutuda da su seviyesini aynı miktarda düşürüyorsun. Çıkan suyu ayrı kaplara toplasan kapların aynı seviyeye kadar dolmasını bekler miydin?",
     "Kutuya yandan baktığında önce katı taneleri fark edersin. Bunların kapladığı yerde zaten su yoktu. Bir de taneciklerin yüzeyine tutunan ve küçük boşluklarda kalan su var. Tanelerin arasındaki boşlukları tek tek ölçsen bile bunlardan ne kadar suyun serbestçe ayrılacağını bulmak için bir bilgiye daha ihtiyacın var.",
@@ -32,11 +32,32 @@ window.ACELYA_DIGEST["akiferde-ozgul-verim"] = {
     {
       "heading": "Neyi ölçmedik?",
       "body": "Yirmi payın ikisi kadar su çıktığında geri kalan on sekiz payın tümünü kayaya ayıramazsın. Bir kısmında hâlâ su bulunur. Gözeneklilik toplam boşlukların payını ölçer. Ne kadar suyun tutulduğunu bilmiyorsan yalnız özgül verimden gözenekliliği bulamazsın."
+    },
+    {
+      "heading": "Yüz eş kutunun kırkı",
+      "body": "Burada gözenekler zemin hacminin %40’ını kaplıyor ve başlangıçta suya doygun. Yeşil kutular süzülen suyu, maviler geride kalan suyu gösterir. İki rengin toplamı kırk kutudur. Geriye kalan altmış kutu zeminin katı bölümüne karşılık gelir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Kayıp verimi bul</strong>",
+        "Yatay alanı 600 m² olan bir serbest akifer örneğinde su seviyesi eşit biçimde 0,5 m indi. Ayrılan su 45 m³ ise bu kesitin özgül verimi nedir?",
+        "İki seviye arasındaki zemin hacmi 600 × 0,5 = 300 m³ olur.",
+        "Ayrılan 45 m³ suyu 300 m³ zemin hacmine böl. Oran 0,15 çıkar.",
+        "Bu oranı yirmilik cetvele taşı. 20 × 0,15 = 3 pay renklenmeli.",
+        "Özgül verim 0,15 olur. Her biri 15 m³’lük üç pay, toplam 45 m³ suyu geri verir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#karsilastirma'>Su tablasını indir</a>. Önce etkilenmiş zemin hacmini hesapla. Her iki zeminde bu hacmin ne kadarına karşılık gelen suyun ayrıldığını karşılaştır.",
+    "intro": "İlk soruda <a href=\"#su-paylari\">Gözeneklerde kalan suyu ayır</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Gözeneklerde kalan suyu ayır",
+        "id": "deney-su-paylari",
+        "predict": "Gözeneklerin toplam hacmini bilirsen su tablası düştüğünde çıkacak suyu doğrudan hesaplayabilir misin?",
+        "do": "Düşüşü yarım metreye getir. Özgül verimi %10’dan %25’e çıkar.",
+        "observe": "Mavi kutular azalırken yeşil kutular çoğalır. Süzülen ve tutulan suyun toplamı 200 m³ kalır.",
+        "explain": "Kutular bir hacim hesabıdır. Gözeneklerin gerçek biçimini ya da zeminde hangi noktada su kaldığını göstermez."
+      },
       {
         "title": "En küçük adımı büyüt",
         "predict": "Çeyrek metrelik düşüşte sağdaki kesitten 250 m³ su ayrılabilir mi?",
@@ -78,14 +99,14 @@ window.ACELYA_DIGEST["akiferde-ozgul-verim"] = {
     }
   ],
   "worked": {
-    "title": "Kayıp verimi bul",
-    "prompt": "Yatay alanı 600 m² olan bir serbest akifer örneğinde su seviyesi eşit biçimde 0,5 m indi. Ayrılan su 45 m³ ise bu kesitin özgül verimi nedir?",
+    "title": "Aynı gözenek, farklı çıkış",
+    "prompt": "Su tablası 1.000 m² alanda yarım metre indi. Özgül verim %25 ise bu kesitte gözeneklerde ne kadar su tutuldu?",
     "steps": [
-      "İki seviye arasındaki zemin hacmi 600 × 0,5 = 300 m³ olur.",
-      "Ayrılan 45 m³ suyu 300 m³ zemin hacmine böl. Oran 0,15 çıkar.",
-      "Bu oranı yirmilik cetvele taşı. 20 × 0,15 = 3 pay renklenmeli."
+      "Etkilenen zemin hacmi 1.000 × 0,5 = 500 m³.",
+      "Başlangıçta gözeneklerde 500 × 0,40 = 200 m³ su var.",
+      "Özgül verim %25. Yerçekimiyle 500 × 0,25 = 125 m³ süzüldü."
     ],
-    "result": "Özgül verim 0,15 olur. Her biri 15 m³’lük üç pay, toplam 45 m³ suyu geri verir."
+    "result": "Başlangıç suyundan süzülen suyu çıkar. 200 − 125 = 75 m³ su gözeneklerde kaldı."
   },
   "misconceptions": [
     {
@@ -132,14 +153,14 @@ window.ACELYA_DIGEST["akiferde-ozgul-verim"] = {
   },
   "quiz": [
     {
-      "question": "1.000 m² alanda yarım metre düşüş ne kadar zemini etkiler?",
+      "question": "Özgül verimi hesaplarken süzülen suyun hacmini neye bölersin?",
       "options": [
-        "50 m³",
-        "500 m³",
-        "1.000 m³"
+        "Yalnız gözeneklerin hacmine",
+        "Etkilenen zemin hacmine",
+        "Kalan suyun hacmine"
       ],
       "answer": 1,
-      "explanation": "1.000 × 0,5 = 500 m³. Süzülen miktarı bulmak için bu hacmi özgül verimle çarpmak gerekir."
+      "explanation": "Hesapta gözeneklerle katı tanelerin oluşturduğu toplam hacim kullanılır."
     },
     {
       "question": "Yirmi eş payın beşi kadar su veren zeminin özgül verimi nedir?",
@@ -198,5 +219,12 @@ window.ACELYA_DIGEST["akiferde-ozgul-verim"] = {
       "question": "Düşüş şu an çeyrek metre. Sağdaki 62,5 m³ su yirmi eş payın kaçına denk geliyor?",
       "description": "Etkilenen hacim 250 m³. Solda 25 m³, sağda 62,5 m³ görünüyor."
     }
+  },
+  "reading": {
+    "question": "Gözeneklerdeki suyun neden hepsi aşağı akmıyor?",
+    "intro": "Islak bir süngeri havada tut. Damlaması bittiğinde sıkarsan hâlâ su çıkabilir. Zemin de yerçekimiyle süzülen sudan başka, tanelerin arasında tutulan suyu barındırır. İki miktarı nasıl ayırırsın?",
+    "lens": "Su tablasının iki konumu arasındaki şeride bak. Her kutu ne kadar zemine karşılık geliyor ve kaçı kadar su gerçekten ayrılıyor?",
+    "practice": "Süzüleni ve tutulanı say",
+    "takeaway": "Serbest akiferde özgül verim yerçekimiyle süzülen suyun etkilenen toplam zemin hacmine oranıdır. Su dolu gözeneklerin bir kısmında süzülmeden sonra da su kalabilir."
   }
 };

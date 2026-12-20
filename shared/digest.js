@@ -806,7 +806,8 @@
     map.setAttribute("aria-label", "Dersin bölümleri");
     for (const [target, label] of [
       [head.querySelector("h2"), "Kavramlar"], [worked, "Örnek"],
-      [title, "Dene"], [practice, "Yorumla"], [quiz, "Sınama"]
+      [title, "Dene"], [native.querySelector(".lesson-game"), "Oyna"],
+      [practice, "Yorumla"], [quiz, "Sınama"]
     ]) {
       if (!target) continue;
       const link = document.createElement("a");
@@ -884,7 +885,7 @@
     const meta = [d.field, d.level, d.minutes && d.minutes + " dk"].filter(Boolean);
     const hook = textOf(d.hook).trim();
     const question = hook.match(/^[^?]{12,215}\?(?=\s|$)/u)?.[0];
-    const reading = !game && d.reading;
+    const reading = native !== document.body && d.reading;
     const lead = reading?.question || question || textOf(d.tagline);
     const remaining = reading ? "" : question ? hook.slice(question.length).trim() : hook;
     opening.innerHTML = `
@@ -892,12 +893,12 @@
       <h1>${esc(d.title)}</h1>
       <p class="opening-lead">${esc(lead)}</p>`;
     const inner = section.querySelector(".digest-inner");
-    if (game) {
+    if (game && !reading) {
       // Oyunun kontrol yüzeyi ilk ekranda kalsın.
       if (heading) opening.querySelector("h1").remove();
       section.before(opening);
     } else {
-      if (heading) opening.querySelector("h1").replaceWith(heading);
+      if (heading && !game) opening.querySelector("h1").replaceWith(heading);
       bar.after(opening);
       const intro = native.querySelector(".lesson-intro");
       if (reading && intro) intro.hidden = true;
@@ -939,7 +940,7 @@
       context.innerHTML = question ? esc(remaining) : sanitize(d.hook);
       opening.append(context);
     }
-    const measure = game && native.querySelector(".lesson-measure");
+    const measure = game && !reading && native.querySelector(".lesson-measure");
     if (measure) {
       opening.append(measure);
       // Ok tuşlarıyla ölçüyü değiştirirken oyun arka planda hamle yapmasın.
@@ -1078,7 +1079,7 @@
     // Okur yanıtını düzenlerken oklar, boşluk ve Enter oyuna iletilmesin.
     for (const type of ["keydown", "keypress", "keyup"]) {
       section.addEventListener(type, event => {
-        if (d.reading && event.target.closest(".app-content")) return;
+        if (d.reading && event.target.closest(".app-content") && !window.AcelyaPlay) return;
         if (event.target.closest("textarea, input, select, button, summary, a")) event.stopPropagation();
       });
     }

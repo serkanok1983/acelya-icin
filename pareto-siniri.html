@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Hem ucuzluğu hem kısa süreyi isteyen bir tasarımcı hangi seçenekleri baştan eleyebilir?">
+  <meta name="description" content="Bir gün erken teslim için bir birim fazla ödemeye değer mi? Maliyet 6 iken M’yi 5 günden 6 güne taşı. Sarı noktanın taralı bölgeye girişini izle.">
   <title>İki Ölçütlü Tasarımda Pareto Sınırı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="pareto-siniri">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>İki Ölçütlü Tasarımda Pareto Sınırı</h1><p>Hem ucuzluğu hem kısa süreyi isteyen bir tasarımcı hangi seçenekleri baştan eleyebilir?</p></header>
+    <section class="field-study" data-after-concepts id="siparis-secimi" aria-labelledby="siparis-secimi-baslik">
+  <h3 id="siparis-secimi-baslik">Hangi teklif elenebilir?</h3>
+  <p>Maliyet 6 iken M’yi 5 günden 6 güne taşı. Sarı noktanın taralı bölgeye girişini izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üç teklifin süre ve maliyet konumları ile M kadar hızlı ve ucuz seçeneklerin bölgesi" aria-describedby="siparis-secimi-sonuc">
+    <defs><linearGradient id="siparis-secimi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#siparis-secimi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="siparis-secimi-a">M’nin teslim süresi <b></b></label><input id="siparis-secimi-a" type="range" min="2" max="9" step="1" value="5" data-unit=" gün"></div>
+  <div class="field-row"><label for="siparis-secimi-b">M’nin maliyeti <b></b></label><input id="siparis-secimi-b" type="range" min="2" max="9" step="1" value="6" data-unit=" birim"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Teslimi geciktir">Teslimi geciktir</button>
+    <label for="siparis-secimi-hiz">Hız</label>
+    <select id="siparis-secimi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="siparis-secimi-sonuc" for="siparis-secimi-a siparis-secimi-b"></output>
+  <p>M yeşil, K mavi, L sarıdır. Noktalar çakışırsa üst satırdaki koordinatları karşılaştır.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">M tasarımının süresi</h2>
       <p>Bir ekip üç teslimat tasarımını inceliyor. K tasarımı 4 gün ve 8 maliyet birimi, L tasarımı 6 gün ve 5 birim gerektiriyor. M’nin maliyeti 6 birimken teslim süresini değiştir. Her iki ölçütte de küçük değer tercih edilir.</p>
@@ -56,5 +77,21 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("siparis-secimi", ({line,label,dot,box,mint,gold,blue},a,b)=>{
+ const x=t=>27+30*t,y=c=>200-19*c;
+ box(x(1),y(b),x(a)-x(1),y(1)-y(b),"#20565c",1);
+ const rows=[["K",4,8,blue],["L",6,5,gold],["M",a,b,mint]];
+ for(let k=1;k<=9;k+=2){label(x(k),200,k);label(34,y(k)+4,k)}
+ for(const [t,u,v,c] of rows){
+   line(x(u),y(v),x(u),181,c,1,"3 3");dot(x(u),y(v),t==="M"?5:9,c);
+ }
+ label(176,16,"K (4, 8)     L (6, 5)     M ("+a+", "+b+")",undefined,14);
+ const wins=rows.slice(0,2).filter(([t,u,v])=>u<=a&&v<=b&&(u<a||v<b)).map(r=>r[0]);
+ label(176,229,wins.length?wins.join(" ve ")+" üstün":"M sınırda",mint,17);
+ return "M "+a+" gün ve "+b+" birim. "+(wins.length?"Sol alttaki alanda en az bir ölçütte daha iyi bir teklif var.":"İki ölçütü birlikte gözeterek M’yi eleyemezsin.");
+});
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isı Pompasında Mevsimsel Performans · Açelya’nın Yeri</title>
-  <meta name="description" content="Soğuk günlerde verilen ısının payı artınca mevsimlik performans neden basit ortalamadan ayrılır? Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır.">
+  <meta name="description" content="Yılın iki bölümünde çalışan bir pompanın performansını nasıl birleştirirsin? Isı payını %50’ye getir. Soğuk dönemin katsayısını 2’den 4’e yükselt.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="isi-pompasinda-mevsimsel-performans">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Isı Pompasında Mevsimsel Performans</h1><p>Soğuk günlerde verilen ısının payı artınca mevsimlik performans neden basit ortalamadan ayrılır?</p></header>
+    <section class="field-study" data-after-concepts id="kis-paylari" aria-labelledby="kis-paylari-baslik">
+  <h3 id="kis-paylari-baslik">Isı ve elektrik paylarını ayır</h3>
+  <p>Isı payını %50’ye getir. Soğuk dönemin katsayısını 2’den 4’e yükselt.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Mevsim içinde soğuk dönemin toplam ısı ve elektrik tüketimindeki payları" aria-describedby="kis-paylari-sonuc">
+    <defs><linearGradient id="kis-paylari-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kis-paylari-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kis-paylari-a">Soğuk günlerde verilen ısı <b></b></label><input id="kis-paylari-a" type="range" min="0" max="100" step="5" value="25" data-unit="%"></div>
+  <div class="field-row"><label for="kis-paylari-b">Soğuk günlerde performans katsayısı <b></b></label><input id="kis-paylari-b" type="range" min="1" max="4" step="0.5" value="2" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Soğuk dönemin payını artır">Soğuk dönemin payını artır</button>
+    <label for="kis-paylari-hiz">Hız</label>
+    <select id="kis-paylari-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kis-paylari-sonuc" for="kis-paylari-a kis-paylari-b"></output>
+  <p>Bu hesapta her iki dönemin kendi içindeki katsayısını sabit tutuyoruz. İki döneme toplam ısıyı paylaştırıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="%" data-unit="kWh ısı/kWh elektrik" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">İki dönemin enerji hesabı</h2>
       <p>Bir binaya mevsim boyunca 1.200 kWh ısı veriliyor. Ilık bölümde performans katsayısı 4, soğuk bölümde 2. Isı ihtiyacının ne kadarının soğuk bölümde gerçekleştiğini değiştir. Sabit katsayısı 3 olan bir karşılaştırma cihazı da aynı ısıyı veriyor.</p>
@@ -45,5 +65,19 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır. Elektriği her sıcaklık dönemi için ayrı hesaplamak gerekir.</p><p>Elektrik = 1200 × soğuk pay / 2 + 1200 × ılık pay / 4. Mevsimlik katsayı = 1200 / elektrik.</p><p>Katsayılar örnek ve sabittir. Defrost, yardımcı ısıtma ve pompalar için ayrı tüketim yazılmamıştır. Girilen yüzde gün sayısını değil teslim edilen ısının payını gösterir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kis-paylari", ({box,label,line,fmt,mint,gold,blue},p,k)=>{
+ const c=p*12/k,w=(100-p)*3,q=100*c/(c+w);
+ for(const [j,x,l] of [[0,p,"Isı"],[1,q,"Elektrik"]]){
+   const y=53+j*83;
+   label(176,j?188:32,l+" içindeki payı  %"+fmt(x),blue);
+   box(26,y,300,22,gold,0);box(26,y,3*x,22,blue,0);
+ }
+ line(26+3*p,76,26+3*q,135,mint,2,"4 4");
+ label(176,222,"Mevsimlik oran  "+fmt(1200/(c+w)),mint,18);
+ return "Toplam elektrik "+fmt(c+w)+" kWh. Bunun "+fmt(c)+" kWh kadarı soğuk günlerde kullanılıyor. Mavi alanlar bu günlere ait.";
+});
+</script>
 </body>
 </html>

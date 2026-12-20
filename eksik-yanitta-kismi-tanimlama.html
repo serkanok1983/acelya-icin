@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?">
+  <meta name="description" content="Bütün zarfları açmadan sonucu öğrenebilir misin? Yeni yanıtları önce hayır say. On beş zarf aç. Ardından ek yanıtları evet sayıp altı zarfı dene.">
   <title>Eksik Yanıtta Kısmi Tanımlama</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="eksik-yanitta-kismi-tanimlama">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Eksik Yanıtta Kısmi Tanımlama</h1><p>Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?</p></header>
+    <section class="field-study" data-after-concepts id="kapali-pusula" aria-labelledby="kapali-pusula-baslik">
+  <h3 id="kapali-pusula-baslik">Çoğunluğun sınırını ara</h3>
+  <p>Yeni yanıtları önce hayır say. On beş zarf aç. Ardından ek yanıtları evet sayıp altı zarfı dene.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kırk oya ait açık yanıtlar ve çoğunluk sınırını geçen olası evet sayıları" aria-describedby="kapali-pusula-sonuc">
+    <defs><linearGradient id="kapali-pusula-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kapali-pusula-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kapali-pusula-a">Açılan ek zarf <b></b></label><input id="kapali-pusula-a" type="range" min="0" max="20" step="1" value="0" data-unit=" zarf"></div>
+  <label for="kapali-pusula-b"><input type="checkbox" id="kapali-pusula-b">Ek zarflardan evet çıktı</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kapalı zarfları aç">Kapalı zarfları aç</button>
+    <label for="kapali-pusula-hiz">Hız</label>
+    <select id="kapali-pusula-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kapali-pusula-sonuc" for="kapali-pusula-a kapali-pusula-b"></output>
+  <p>Sarı karelerin içeriğini bilmiyoruz. Yatay çizgi bu belirsizlikle bağdaşan en küçük ve en büyük evet sayılarını birleştirir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="bounds">
       <h2 id="inceleme-baslik">Kısmi tanımlama nasıl okunur?</h2>
       <p>Yüz davetlinin 36’sının evet dediği doğrulanmış. Geriye kalanların bir bölümü hayır demiş, bir bölümünün cevabı eksik. Eksik kayıtları değiştirdiğinde bilinen hayır sayısı buna göre ayarlanıyor. Sorunun iki cevabı var ve her kişi tek cevap verebiliyor.</p>
@@ -39,5 +59,22 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Bütün eksiklerin hayır dediği uç senaryoda pay 36/100 olur. Hepsinin evet dediği senaryoda eksik sayısını 36’ya ekle ve aynı yüz kişiye böl. Bu sınırlar arasında hangi oranın gerçekleştiğini ek varsayım olmadan ayıramazsın.</p><p>Buradaki aralık, bütün hedef grubun sayıldığı bir kayıt tablosundaki bilinmeyen yanıtların mantıksal sınırıdır. Örnekleme güven aralığı değildir. Yanıtlayanlarla yanıtlamayanların oranlarının eşit olduğunu kabul edersen sonuç daralır ama yeni bir varsayım eklenmiş olur.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kapali-pusula", ({label,box,line,dot,gold,mint,blue,red},n,yes)=>{
+ const a=15+(yes?n:0),b=a+20-n,x=v=>36+7*v;
+ for(let i=0;i<40;i++){
+   const u=41+i%10*30,y=15+Math.floor(i/10)*23,c=i<15?mint:i<20?red:i<20+n?(yes?mint:red):gold;
+   box(u-11,y,22,18,c,3);label(u,y+14,c===gold?"?":c===mint?"+":"−","#0e263d",14);
+ }
+ label(176,128,"Evet sayısı  "+a+" – "+b);
+ line(x(0),167,x(40),167,blue);line(x(a),167,x(b),167,gold,7);
+ dot(x(a),167,5,mint);dot(x(b),167,5,mint);
+ line(x(20),147,x(20),181,red);label(x(20),200,"20",red);
+ const status=a>20?"Çoğunluk kesin":b<=20?"Çoğunluk yok":"İki sonuç da mümkün";
+ label(176,230,status,mint,18);
+ return (20-n)+" kapalı zarf kaldı. Evet sayısı en az "+a+", en çok "+b+". Çoğunluk için en az 21 evet gerekir.";
+});
+</script>
 </body>
 </html>

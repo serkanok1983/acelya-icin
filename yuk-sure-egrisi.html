@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yük-Süre Eğrisini Okumak · Açelya’nın Yeri</title>
-  <meta name="description" content="Bir atölyenin en yoğun altı saatini yan yana getir. Günlük tüketimi hâlâ bulabiliyorsun. Peki motorların öğle arasında çalıştığını anlayabilir misin?">
+  <meta name="description" content="Elektrik sayacından motorların kaçta çalıştığını öğrenebilir misin? Eşiği 5 kW’a getir. Sütunları sırala, sonra sınırı bir birim yükselt.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="yuk-sure-egrisi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Yük-Süre Eğrisini Okumak</h1><p>Bir günün saatlerini güç sırasına diz. Sütunların alanını toplarken saat etiketlerine hangi soruda ihtiyaç duyduğunu fark et.</p></header>
+    <section class="field-study" data-after-concepts id="tepe-saat" aria-labelledby="tepe-saat-baslik">
+  <h3 id="tepe-saat-baslik">Yoğun saatleri sıraya diz</h3>
+  <p>Eşiği 5 kW’a getir. Sütunları sırala, sonra sınırı bir birim yükselt.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Sekiz saatlik yük profilinde eşiği aşan saatler ve eşiğin üstündeki enerji" aria-describedby="tepe-saat-sonuc">
+    <defs><linearGradient id="tepe-saat-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#tepe-saat-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="tepe-saat-a">Güç eşiği <b></b></label><input id="tepe-saat-a" type="range" min="0" max="10" step="1" value="5" data-unit=" kW"></div>
+  <label for="tepe-saat-b"><input type="checkbox" id="tepe-saat-b">Saatleri büyükten küçüğe sırala</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Eşiği yükselt">Eşiği yükselt</button>
+    <label for="tepe-saat-hiz">Hız</label>
+    <select id="tepe-saat-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="tepe-saat-sonuc" for="tepe-saat-a tepe-saat-b"></output>
+  <p>Gücü sınıra eşit olan saatleri aşım saymıyoruz. İşin başka bir saate aktarılmadığını varsayıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="saat" data-unit="kWh" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Kısa bir tepe mi, bütün güne yayılan yük mü?</h2>
       <p>Burada yoğun saatlerde güç 12 kW. Diğer sekiz saatte 6 kW, on saatte 2 kW çekiliyor. İkinci atölye ise gün boyu 7 kW çekiyor. İki atölyenin en yoğun saatlerini saymaya soldan başla.</p>
@@ -45,5 +65,23 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Seçtiğin her saat için o saatin ortalama gücünü bir saatle çarp. Bulduğun enerjileri topla.</p><p>Altı yoğun saat + sekiz orta yük saati + on sakin saat, 72 + 48 + 20 = 140 kWh eder.</p><p>Saatlik ortalamalar çok kısa güç artışlarını gizleyebilir. Gece vardiyasını araştırmak için zaman etiketli kayıtları saklamak gerekir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("tepe-saat", ({label,line,box,fmt,mint,gold,blue},k,sort)=>{
+ const h=[2,6,8,4,2,8,6,4];
+ if(sort)h.sort((a,b)=>b-a);
+ let diff=0,n=0;
+ h.forEach((v,i)=>{
+   const x=24+39*i,a=Math.min(v,k);
+   box(x,157-13*a,31,13*a,blue,1);
+   if(v>k){box(x,157-v*13,31,(v-k)*13,mint,1);diff+=v-k;n++}
+   label(x+15,175,v);
+ });
+ line(18,157-k*13,334,157-k*13,gold,3);
+ label(176,201,sort?"Güç sırası":"Saat sırası");
+ label(176,230,n+" saat sınırın üstünde",mint,17);
+ return "Sekiz saatte toplam 40 kWh. Eşiği aşan yeşil bölüm "+diff+" kWh. Her sütun bir saat.";
+});
+</script>
 </body>
 </html>

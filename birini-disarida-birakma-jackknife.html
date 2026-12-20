@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?">
+  <meta name="description" content="Ortalamanın en çok hangi tartıma bağlı olduğunu nasıl anlarsın? Dördüncü kaydı dışarıda bırak. Değerini 15’ten 21 grama yükselt.">
   <title>Birini Dışarıda Bırakarak Jackknife</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="birini-disarida-birakma-jackknife">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Birini Dışarıda Bırakarak Jackknife</h1><p>Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?</p></header>
+    <section class="field-study" data-after-concepts id="bos-tarti" aria-labelledby="bos-tarti-baslik">
+  <h3 id="bos-tarti-baslik">Bir ağırlığı kaldır</h3>
+  <p>Dördüncü kaydı dışarıda bırak. Değerini 15’ten 21 grama yükselt.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört tartımın ve her dışlamadan sonra kalan üçün ortalamasının ortak bir cetvelde karşılaştırılması" aria-describedby="bos-tarti-sonuc">
+    <defs><linearGradient id="bos-tarti-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#bos-tarti-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="bos-tarti-a">Dışarıda kalan tartım <b></b></label><input id="bos-tarti-a" type="range" min="1" max="4" step="1" value="1" data-unit=". kayıt"></div>
+  <div class="field-row"><label for="bos-tarti-b">Dördüncü tartım <b></b></label><input id="bos-tarti-b" type="range" min="9" max="21" step="1" value="15" data-unit=" g"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kayıtları sırayla ayır">Kayıtları sırayla ayır</button>
+    <label for="bos-tarti-hiz">Hız</label>
+    <select id="bos-tarti-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="bos-tarti-sonuc" for="bos-tarti-a bos-tarti-b"></output>
+  <p>Sarı çizgi dört tartımın ortalaması. Noktalar üstten alta birinci, ikinci, üçüncü ve dördüncü kayıt yokken bulduğun değerlerdir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="jackknife">
       <h2 id="inceleme-baslik">Jackknife nasıl okunur?</h2>
       <p>Terazide 4, 6, 8 gram ve değiştirilebilir bir son tartım kaydedildi. Dört alt örneğin her birinde farklı bir tartımı dışarıda bırakıyorsun. Bu değerler birbirinden bağımsız dört yeni deney olamaz çünkü her iki alt örneğin iki kaydı ortaktır.</p>
@@ -39,5 +59,22 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Dört alt ortalamanın kendi ortalamasından kareli farklarını topla. Jackknife varyansı için bu toplamı (n − 1) / n ile çarp. Sonucun karekökü standart hatadır. Ortalama istatistiği için bu ifade sıradan örneklem standart sapmasının √n’ye bölünmesiyle aynı sonucu verir.</p><p>Bir gözlemi çıkarma kuralı her istatistik için eşit derecede iyi çalışmaz. Ortanca gibi sıçrayabilen istatistiklerde küçük bir örneğin davranışı farklıdır. Büyük bir kayıt çıkarılınca tahminin değişmesi kaydı silmek için kendi başına gerekçe oluşturmaz.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("bos-tarti", ({box,line,dot,label,fmt,gold,blue,mint,red},k,z)=>{
+ const xs=[3,6,9,z],m=(18+z)/4,x=v=>22+(v-5)*38;
+ for(let i=0;i<4;i++){
+  const u=59+78*i,v=xs[i],y=114+i*23,q=(18+z-v)/3;
+  label(u,31,v+" g",k===i+1?red:blue);
+  box(u-18,93-v*2.5,36,v*2.5,k===i+1?red:mint);
+  if(k===i+1)line(u-24,96-v*2.5,u+24,89,red,3);
+  line(x(m),y,x(q),y,k===i+1?mint:blue,3);dot(x(q),y,k===i+1?7:4,k===i+1?mint:blue);
+ }
+ line(x(m),103,x(m),197,gold,2,"3 4");
+ const left=(18+z-xs[k-1])/3;
+ label(176,222,"Kalanların ortalaması  "+fmt(left)+" g",mint);
+ return "Dördünün ortalaması "+fmt(m)+" g. "+xs[k-1]+" g dışarıda. Değişim "+fmt(left-m)+" g.";
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Kürede aynı büyüklükteki iki parkın Mercator haritasındaki izlerini karşılaştır. Çapı iki katına çıkan izin alanı kaç kat büyür?">
+  <meta name="description" content="Küçük park haritada büyük parkı geçebilir mi? İkinci parkı 2 hektarda tut. Enlemi önce 45°, sonra 60° yap.">
   <title>Mercator İzdüşümünde Yerel Alan</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="mercator-izdusumunde-yerel-alan">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Mercator İzdüşümünde Yerel Alan</h1><p>Ekvatorda ve 60° kuzeyde birer küçük, dairesel park var. İkisinin de çapı 100 metre. Aynı Mercator haritasında kuzeydeki parkın alanını ötekinin dört katı ölçtün. Park gerçekten daha mı büyük?</p></header>
+    <section class="field-study" data-after-concepts id="iki-park" aria-labelledby="iki-park-baslik">
+  <h3 id="iki-park-baslik">Parkları aynı ölçeğe getir</h3>
+  <p>İkinci parkı 2 hektarda tut. Enlemi önce 45°, sonra 60° yap.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Ekvatordaki dört hektarlık parkla kuzeydeki parkın Mercator üzerindeki yerel izleri" aria-describedby="iki-park-sonuc">
+    <defs><linearGradient id="iki-park-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-park-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-park-a">İkinci parkın enlemi <b></b></label><input id="iki-park-a" type="range" min="0" max="60" step="1" value="45" data-unit="°"></div>
+  <div class="field-row"><label for="iki-park-b">İkinci parkın alanı <b></b></label><input id="iki-park-b" type="range" min="1" max="4" step="0.25" value="2" data-unit=" ha"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kuzeye taşı">Kuzeye taşı</button>
+    <label for="iki-park-hiz">Hız</label>
+    <select id="iki-park-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-park-sonuc" for="iki-park-a iki-park-b"></output>
+  <p>Çizimin altındaki sayılar ekvator cetveliyle okunan değerlerdir. Parkların gerçek alanı enlemle değişmez.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="mercator">
       <h2 id="inceleme-baslik">İki katsayıyı ayrı ayrı tahmin et</h2>
       <p>Önce 0°, sonra 45° ve 60° seç. Görünen çapın kaç kat büyüdüğünü ve alanın nasıl değiştiğini izle.</p>
@@ -39,5 +59,22 @@
     </section>
     <section class="lesson-explanation"><h2>Büyümeyi iki doğrultuda izle</h2><p>60°’de doğu ve batı yönünde iki kat büyüyen küçük bir kare, kuzey ve güney yönünde de iki katına çıkar. Alan çarpanı 2 × 2 = 4 olur.</p><p>Bu hesap küresel modelde tek bir noktaya yakın küçük alanlar içindir. Geniş bölgelerde ölçek enlemle birlikte değişir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-park", ({line,box,label,mint,gold,fmt,pi},a,h)=>{
+ const k=1/Math.cos(a*pi/180),A=h*k*k;
+ for(const [x,s,c,name] of [[88,70,mint,"Ekvator"],[264,35*Math.sqrt(h)*k,gold,a+"°"]]){
+  label(x,27,name,c,17);
+  box(x-s/2,118-s/2,s,s,c,0);
+  for(let i=1;i<4;i++){
+    const d=(i/4-.5)*s;
+    line(x+d,118-s/2,x+d,118+s/2,"#344052",1);
+    line(x-s/2,118+d,x+s/2,118+d,"#344052",1);
+  }
+ }
+ label(88,220,"4 ha",mint);label(264,220,fmt(A)+" ha",gold);
+ return "Ekvator ölçeğiyle okunan ikinci alan "+fmt(A)+" ha. "+(Math.abs(A-4)<1e-6?"İzler eşit.":A>4?"İkinci iz daha büyük.":"İkinci iz daha küçük.")+" Gerçekte ikinci park "+fmt(h)+" ha.";
+});
+</script>
 </body>
 </html>

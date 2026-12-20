@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Alet sabah da öğleden sonra da 50 mm gösteriyor. Referans çubuğunun boyu sabitken okuması değişiyorsa ölçümün hangi dakikada yapıldığı neden önemli?">
+  <meta name="description" content="İki denetim arasındaki dakikalarda alet ne yaptı? Saati 50’ye getir. Ek sapmayı açıp iki noktayı karşılaştır. Sonra saati sona götür.">
   <title>İki Referans Arasında Sürüklenme</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="iki-referans-arasinda-suruklenme">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İki Referans Arasında Sürüklenme</h1><p>Ham okumayı 50 mm’de tut. Sarı noktayı iki denetim arasında ilerlet. Gösterge hatasının hangi işaretle düzeltmeye girdiğini izle.</p></header>
+    <section class="field-study" data-after-concepts id="ara-denetim" aria-labelledby="ara-denetim-baslik">
+  <h3 id="ara-denetim-baslik">İki denetim arasına bir nokta koy</h3>
+  <p>Saati 50’ye getir. Ek sapmayı açıp iki noktayı karşılaştır. Sonra saati sona götür.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Başlangıç ve son denetimi aynı olan doğrusal ve kırık çizgili iki hata modeli" aria-describedby="ara-denetim-sonuc">
+    <defs><linearGradient id="ara-denetim-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ara-denetim-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ara-denetim-a">Geçen süre <b></b></label><input id="ara-denetim-a" type="range" min="0" max="100" step="1" value="25" data-unit=" dk"></div>
+  <label for="ara-denetim-b"><input type="checkbox" id="ara-denetim-b">Ortada ek sapma olsun</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Saati ilerlet">Saati ilerlet</button>
+    <label for="ara-denetim-hiz">Hız</label>
+    <select id="ara-denetim-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ara-denetim-sonuc" for="ara-denetim-a ara-denetim-b"></output>
+  <p>Kesikli çizgi doğrusal tahmin. Mavi çizgi seçtiğin olası zaman akışını, düşey eksen milimetre cinsinden hatayı gösterir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="stability">
       <h2 id="inceleme-baslik">50 mm’yi hangi dakikada okudun?</h2>
       <p>Alet ilk anda 1 mm, yüz dakika sonra 3 mm fazla okuyor. Zamanı değiştirip aynı 50 mm’lik okumanın nasıl düzeltildiğine bak.</p>
@@ -39,5 +59,22 @@
     </section>
     <section class="lesson-explanation"><h2>İki denetimin arasında</h2><p>Hata değişimini sabit hızla paylaştırınca her dakika 0,02 mm artış elde edersin. İlk 25 dakikada hata 1 mm’den 1,5 mm’ye çıkar.</p><p>50 mm’den bu hatayı çıkarınca 48,5 mm kalır. Gerçek değişimin düzgün ilerlediğini araştırmak için arada bir referans ölçümü daha yapabilirsin.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ara-denetim", ({path,line,label,dot,fmt,gold,mint,blue},t,bend)=>{
+ const x=v=>36+2.8*v,y=e=>168-30*e;
+ const guess=1+t/50,actual=guess+(bend?2*(1-Math.abs(t-50)/50):0);
+ for(let e=0;e<=4;e++){
+  line(36,y(e),316,y(e));label(19,y(e)+4,e);
+ }
+ path([[36,y(1)],[176,y(bend?4:2)],[316,y(3)]],blue,4);
+ line(36,y(1),316,y(3),gold,2,"5 4");
+ line(x(t),31,x(t),172,mint);
+ dot(x(t),y(actual),7,blue);dot(x(t),y(guess),4,gold);
+ for(let j=0;j<=100;j+=50)label(x(j),190,j+" dk");
+ label(176,226,"Hata farkı  "+fmt(actual-guess)+" mm",mint,17);
+ return "Doğrusal tahmin "+fmt(guess)+" mm, seçilen model "+fmt(actual)+" mm. 50 mm’lik okumadan modeldeki hatayı çıkarınca "+fmt(50-actual)+" mm kalır.";
+});
+</script>
 </body>
 </html>

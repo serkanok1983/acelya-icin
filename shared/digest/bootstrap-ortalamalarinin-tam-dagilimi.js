@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["bootstrap-ortalamalarinin-tam-dagilimi"] = {
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Üç renkli taştan 27 kart yap. Aynı ortalamayı veren kartları üst üste koy. Rakamları ikiye katlayınca yığınların yüksekliği değişir mi?",
-  "hook": "Üç taşın üstünde 0, 3 ve 6 yazıyor. Torbadan bir taş çek, sayısını yaz, taşı geri koy. Bunu üç kez yap. Ortalamanın 0 çıkması da 3 çıkması da mümkün. Birine ödül koyacak olsan hangisinin daha sık geleceğini düşünürdün? İddiaya girmeden önce her çekiliş sırasını ayrı bir karta yaz.",
+  "tagline": "Aynı ortalamayı veren kaç farklı çekiliş yapabilirsin? Önce 3’ü seç. Her taşa üç ekleyip aynı kartların yeni ortalamasını oku.",
+  "hook": "Aynı ortalamayı veren kaç farklı çekiliş yapabilirsin? Bir torbada 0, 3 ve 6 yazılı üç taş var. Her çekişte taşı geri koyup torbayı karıştırıyorsun. Üç çekişte ortalamayı 3 yapan bütün yolları bulmaya çalış. Taşların sırası değiştiğinde kartın da değiştiğini unutma.",
   "predict": "Üç çekilişin ortalaması hangi değerde en sık toplanır? Her renkten birer taş içeren kartları sayman yeterli mi?",
   "transfer": {
-    "prompt": "İki ses kaydının süreleri 2 ve 6 dakika. Yerine koyarak iki kayıt seçip ortalama süreyi hesaplıyorsun. Sonucun 4 dakika olması neden 2 dakika olmasından daha olası?",
-    "answer": "Dört eş olasılıklı sıralı seçim vardır. Aynı kısa kaydı iki kez seçmenin tek yolu vardır. Sırasıyla kısa ve uzun ya da uzun ve kısa seçersen her iki durumda da ortalama dört dakika çıkar."
+    "prompt": "0, 3 ve 6 yazılı taşlardan üç çekişin ortalaması 1 olabilir mi?",
+    "answer": "Toplamın 3 olması yeterli. İki sıfırla bir üç gerekir. Üçün ilk, ikinci veya son çekişte gelmesi üç ayrı kart verir."
   },
-  "bigIdea": "Aynı büyüklükte yeni örneklemler kurmak için elindeki kayıtlardan geri koyarak seçebilirsin. Her seçimin olasılığı eşitse, belirli bir ortalamanın ne kadar sık çıkacağını o ortalamayı veren kartların sayısından bulursun.",
+  "bigIdea": "Bootstrap, eldeki gözlemlerden geri koyarak yeniden örnekler üretir. Her sıranın eşit şansı varsa bir ortalamanın olasılığı, onu veren sıraların tüm sıralar içindeki payıdır.",
   "story": [
     "Bir kartta mavi, sarı, yeşil taş var. Altına 0 + 3 + 6 yazıp üçe bölüyorsun. Sonuç 3. Taşların yerlerini değiştirince kartın görünüşü değişiyor ama hesap aynı kalıyor. İlk sıraya üç renkten birini koyabilirsin. İkinciye kalan iki renkten birini seçince son renk belli. Böyle altı kart yaptın. Peki aynı sonucu veren bir kart daha var mı?",
     "Sarı taşı üç kez çekersen yine 3 bulursun. Çünkü her çekişten sonra taşı torbaya geri koydun. Bu tek kural hesabın bütününü değiştiriyor. Her çekişte üç olasılık bulunduğundan toplam 27 kartın var. Geri koymadan üç farklı taşı seçseydin yalnız altı sıralama olur, hangi sırayı seçersen seç ortalama 3 çıkardı.",
@@ -34,11 +34,32 @@ window.ACELYA_DIGEST["bootstrap-ortalamalarinin-tam-dagilimi"] = {
       "body": "Yığınların denge noktası 3. Her kartın değerinden 3 çıkar, farkın karesini al. Yirmi yedi kareyi topla ve 27’ye böl. Böylece ortalamaların varyansını bulursun. Bunun karekökü, ortalama için <strong>bootstrap standart hatası</strong>. Uzak bir kartın etkisinin neden büyüdüğünü görmek için 1 ve 3 birim uzaktaki iki kartın kareli uzaklıklarını karşılaştır.",
       "formula": "√[(2 × 1 × 9 + 2 × 3 × 4 + 2 × 6 × 1) / 27] = √2",
       "formulaNote": "Merkezdeki yedi kartın uzaklığı sıfır. Yine de 27’ye bölerken bu kartları sayıyoruz."
+    },
+    {
+      "heading": "Eşit şans kime ait?",
+      "body": "Her kutu üç çekilişi sırayla kaydeder. İlkinde üç, ikincisinde üç, sonuncusunda yine üç seçenek var. Dolayısıyla her sıralı kartın olasılığı 1/27 olur. Yirmi yedi kartı aynı ortalamayı verenlere göre topladığında grupların olasılıkları ise farklılaşır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Ortalaması 2 olan kartlar</strong>",
+        "0, 3 ve 6 taşlarından geri koyarak üç kez çek. Ortalama 2 gelme olasılığı nedir?",
+        "Ortalama 2 ise üç taşın toplamı 6 olmalı.",
+        "0, 0, 6 üçlüsündeki tek 6’yı üç farklı yere koyabilirsin.",
+        "0, 3, 3 üçlüsündeki tek 0 için de üç yer var. Başka üçlü 6 toplamını vermiyor.",
+        "Altı kartın her biri 1/27 olasılık taşıyor. Aradığın olasılık 6/27 = 2/9."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Üçüncü kaydı değiştir.</a> Animasyonda üç sayıyı birlikte büyüttün. Burada ilk iki taş hep 0 ve 3. Önce son taşı 6 yaparak ilk sahneyi kur, sonra yalnız bu taşı değiştir.",
+    "intro": "İlk soruda <a href=\"#cekilis-izleri\">Aynı ortalamaya kaç yol var?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Aynı ortalamaya kaç yol var?",
+        "id": "deney-cekilis-izleri",
+        "predict": "Üç taşın her birine üç eklenirse en kalabalık kart grubunun sayısı değişir mi?",
+        "do": "Önce 3’ü seç. Her taşa üç ekleyip aynı kartların yeni ortalamasını oku.",
+        "observe": "İşaretli yedi kart yerinde kalır. Ortalamaları 3’ten 6’ya taşınır.",
+        "explain": "Kaydırıcı ilk torbadaki ortalamayı seçer. Her değere üç eklemek toplamı dokuz, ortalamayı üç artırır."
+      },
       {
         "id": "deney-cakisan-kayitlar",
         "title": "İki ayrı taşta aynı sayı",
@@ -80,14 +101,14 @@ window.ACELYA_DIGEST["bootstrap-ortalamalarinin-tam-dagilimi"] = {
     }
   ],
   "worked": {
-    "title": "Ortalaması 2 olan kartlar",
-    "prompt": "0, 3 ve 6 taşlarından geri koyarak üç kez çek. Ortalama 2 gelme olasılığı nedir?",
+    "title": "Sarı kartı unutma",
+    "prompt": "0, 3 ve 6 taşlarından ortalaması 3 olan kaç kart oluşur?",
     "steps": [
-      "Ortalama 2 ise üç taşın toplamı 6 olmalı.",
-      "0, 0, 6 üçlüsündeki tek 6’yı üç farklı yere koyabilirsin.",
-      "0, 3, 3 üçlüsündeki tek 0 için de üç yer var. Başka üçlü 6 toplamını vermiyor."
+      "Üç taşın toplamı 3 × 3 = 9 olmalı.",
+      "Üç farklı taş 3 × 2 × 1 = 6 sırada çekilebilir.",
+      "Tek rengin yettiği 3, 3, 3 kartını da ekle."
     ],
-    "result": "Altı kartın her biri 1/27 olasılık taşıyor. Aradığın olasılık 6/27 = 2/9."
+    "result": "Yedi sıra buldun. 0 veya 6 taşını iki kez kullanarak 9’a ulaşamazsın. Olasılık 7/27 olur."
   },
   "misconceptions": [
     {
@@ -134,14 +155,14 @@ window.ACELYA_DIGEST["bootstrap-ortalamalarinin-tam-dagilimi"] = {
   },
   "quiz": [
     {
-      "question": "Üç ayrı kayıt arasından her seferinde geri koyarak üç çekiş yapıyorsun. Kaç sıralama var?",
+      "question": "Yalnız üç farklı taşın seçildiği sıraları saysaydın hangi kart eksik kalırdı?",
       "options": [
-        "27 sıralama",
-        "9 sıralama",
-        "6 sıralama"
+        "3, 3, 3",
+        "6, 0, 3",
+        "0, 3, 6"
       ],
       "answer": 0,
-      "explanation": "Her adımda yine üç seçenek bulunur. Yol sayısı 3 × 3 × 3 olur."
+      "explanation": "Geri koyma tek bir taşın üç çekişte de gelmesine olanak tanır."
     },
     {
       "question": "Taşlarda 0, 3, 6 yazıyor. Hangi ortalamaya ulaşmak daha olası?",
@@ -200,5 +221,12 @@ window.ACELYA_DIGEST["bootstrap-ortalamalarinin-tam-dagilimi"] = {
       "question": "Üç sarı taşın olduğu kartın ortalaması 6. Sarı taş kullanmadan aynı ortalamayı kurabilir misin?",
       "description": "Üç sarı taşın toplamı 18. Yalnız 0 ve 12 seçersen toplamın 12’nin katı olması gerekir. En az bir sarı taş kullanmalısın."
     }
+  },
+  "reading": {
+    "question": "Aynı ortalamayı veren kaç farklı çekiliş yapabilirsin?",
+    "intro": "Bir torbada 0, 3 ve 6 yazılı üç taş var. Her çekişte taşı geri koyup torbayı karıştırıyorsun. Üç çekişte ortalamayı 3 yapan bütün yolları bulmaya çalış. Taşların sırası değiştiğinde kartın da değiştiğini unutma.",
+    "lens": "Ortadaki yığına giden kartların renklerine bak. Üç taş aynı renkteyken de bu yığına katılabilen kartı bul.",
+    "practice": "Kartlardaki yolları say",
+    "takeaway": "Bootstrap, eldeki gözlemlerden geri koyarak yeniden örnekler üretir. Her sıranın eşit şansı varsa bir ortalamanın olasılığı, onu veren sıraların tüm sıralar içindeki payıdır."
   }
 };

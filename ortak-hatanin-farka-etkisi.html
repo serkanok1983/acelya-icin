@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Cetvellerin sıfırını kaydır. İki işaret yerinde dururken ölçtüğün aralık hangi koşulda değişir? Ardından belirsizliği iki okun arasında ölç.">
+  <meta name="description" content="Yanlış bir cetvel doğru uzunluğu verebilir mi? İki uca da 2 ekle. Ardından ölçeği büyütüp eklenen değeri −2’ye getir.">
   <title>Ortak Hata Fark Ölçümünü Nasıl Etkiler?</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="ortak-hatanin-farka-etkisi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Ortak Hata Fark Ölçümünü Nasıl Etkiler?</h1><p>Aynı cetvel kayması iki okumayı birlikte etkilerse farkta ve toplamda ne kaldığını bul. Okların arasındaki açıyı değiştirerek bu kez belirsizlikleri karşılaştır.</p></header>
+    <section class="field-study" data-after-concepts id="cift-cetvel" aria-labelledby="cift-cetvel-baslik">
+  <h3 id="cift-cetvel-baslik">Ortak kayma mı, ortak çarpan mı?</h3>
+  <p>İki uca da 2 ekle. Ardından ölçeği büyütüp eklenen değeri −2’ye getir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı toplamsal değişim ile ölçek değişiminin iki uç arasındaki farka etkileri" aria-describedby="cift-cetvel-sonuc">
+    <defs><linearGradient id="cift-cetvel-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#cift-cetvel-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="cift-cetvel-a">İki okumaya da ekle <b></b></label><input id="cift-cetvel-a" type="range" min="-3" max="3" step="0.1" value="0" data-unit=" birim"></div>
+  <label for="cift-cetvel-b"><input type="checkbox" id="cift-cetvel-b">Ölçeği iki katına çıkar</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sıfır noktasını kaydır">Sıfır noktasını kaydır</button>
+    <label for="cift-cetvel-hiz">Hız</label>
+    <select id="cift-cetvel-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="cift-cetvel-sonuc" for="cift-cetvel-a cift-cetvel-b"></output>
+  <p>Yukarıdaki ilk okumalar sabittir. Alt cetvelde okumalara önce ölçek çarpanını, ardından ortak kaymayı uyguluyoruz.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="covariance">
       <h2 id="inceleme-baslik">İki okun uçları yaklaşırsa</h2>
       <p>Her ok 1 mm standart belirsizliği gösteriyor. Korelasyon katsayısını değiştir. Oklar çakışınca sarı köşegenin boyunu kontrol et.</p>
@@ -39,5 +59,19 @@
     </section>
     <section class="lesson-explanation"><h2>Kaymayla belirsizlik nasıl ayrılır?</h2><p>Sabit bir kaymanın kaç birim olduğunu biliyorsan her okumadan çıkarabilirsin. Burada tekrarlar boyunca değişen hataları karşılaştırıyorsun.</p><p>İki hata eşit büyüklükte birlikte değişirse fark korunur. Ters yönlerde aynı miktarda değişirlerse bu kez toplam korunur.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("cift-cetvel", ({line,dot,label,mint,gold,blue,fmt},d,double)=>{
+ const f=double?2:1,a=f*4+d,b=f*7+d,x=v=>32+16*v;
+ for(const [y,u,v,t,c] of [[72,4,7,"Başlangıç",blue],[171,a,b,"Yeni okuma",mint]]){
+  label(176,y-39,t+"   "+fmt(u)+" → "+fmt(v),c,16);
+  line(32,y,320,y);
+  for(let i=0;i<=18;i+=3){line(x(i),y-6,x(i),y+6);label(x(i),y+23,i,blue,13)}
+  line(x(u),y,x(v),y,c,5);dot(x(u),y,6,c);dot(x(v),y,6,c);
+ }
+ label(176,226,"Fark  "+fmt(b-a)+"     Toplam  "+fmt(a+b),gold,17);
+ return "İlk uç "+fmt(a)+", ikinci uç "+fmt(b)+". "+(double?"İkiyle çarpma önce, ortak ekleme sonra.":"İki uca da aynı miktar eklendi.");
+});
+</script>
 </body>
 </html>

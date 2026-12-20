@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Üç renkli taştan 27 kart yap. Aynı ortalamayı veren kartları üst üste koy. Rakamları ikiye katlayınca yığınların yüksekliği değişir mi?">
+  <meta name="description" content="Aynı ortalamayı veren kaç farklı çekiliş yapabilirsin? Önce 3’ü seç. Her taşa üç ekleyip aynı kartların yeni ortalamasını oku.">
   <title>Bootstrap Ortalamalarının Tam Dağılımı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="bootstrap-ortalamalarinin-tam-dagilimi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Bootstrap Ortalamalarının Tam Dağılımı</h1><p>Kartların üstündeki üç sayıdan birini değiştir. Her yığının altındaki ortalamayı ve üstündeki kart sayısını birlikte oku.</p></header>
+    <section class="field-study" data-after-concepts id="cekilis-izleri" aria-labelledby="cekilis-izleri-baslik">
+  <h3 id="cekilis-izleri-baslik">Aynı ortalamaya kaç yol var?</h3>
+  <p>Önce 3’ü seç. Her taşa üç ekleyip aynı kartların yeni ortalamasını oku.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üç kez yapılan geri koymalı çekilişin yirmi yedi sırası ve seçilen ortalamayı veren kartlar" aria-describedby="cekilis-izleri-sonuc">
+    <defs><linearGradient id="cekilis-izleri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#cekilis-izleri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="cekilis-izleri-a">İlk torbadaki ortalama <b></b></label><input id="cekilis-izleri-a" type="range" min="0" max="6" step="1" value="3" data-unit=""></div>
+  <label for="cekilis-izleri-b"><input type="checkbox" id="cekilis-izleri-b">Her değere üç ekle</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Ortalama boyunca tara">Ortalama boyunca tara</button>
+    <label for="cekilis-izleri-hiz">Hız</label>
+    <select id="cekilis-izleri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="cekilis-izleri-sonuc" for="cekilis-izleri-a cekilis-izleri-b"></output>
+  <p>Kaydırıcı ilk torbadaki ortalamayı seçer. Her değere üç eklemek toplamı dokuz, ortalamayı üç artırır.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="bootstrap">
       <h2 id="inceleme-baslik">Hangi ortalamaya kaç yol var?</h2>
       <p>İlk iki kayıt 0 ve 3. Üçüncü kaydı sürgüden seç. Her nokta, geri koyarak yapılan üç çekilişin bir sırasını temsil ediyor.</p>
@@ -39,5 +59,25 @@
     </section>
     <section class="lesson-explanation"><h2>Boş sütunu da hesaba kat</h2><p>Son taşı 9 seçtiğinde 7 ve 9 ortalamalarının arasındaki 8 değerini elde edemezsin. Ortalamanın 8 olması için sayılar toplamı 24 olmalı.</p><p>Merkezden uzaktaki yığınlara bak. Hem her yığının kaç kart içerdiği hem de ortalamasının merkezden uzaklığı standart hatayı belirler.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("cekilis-izleri", ({box,label,dot,mint,gold,blue,grid},t,shift)=>{
+ const x=shift?3:0,cols=[blue,gold,mint];
+ for(let i=0;i<3;i++){
+  dot(63+i*109,26,7,cols[i]);label(84+i*109,31,i*3+x);
+ }
+ let count=0;
+ for(let i=0;i<27;i++){
+  const v=[Math.floor(i/9),Math.floor(i/3)%3,i%3],on=v[0]+v[1]+v[2]===t;
+  const u=16+36*(i%9),y=61+37*Math.floor(i/9);
+  box(u,y,31,27,on?"#667da2":"#213953");
+  v.forEach((r,j)=>dot(u+6+j*9.5,y+14,3.7,on?cols[r]:grid));
+  count+=on;
+ }
+ label(176,195,"Ortalama  "+(t+x),gold,18);
+ label(176,225,count+" / 27 kart",mint,17);
+ return "Seçilen ortalama "+(t+x)+". Bu değeri veren "+count+" çekiliş sırası var. Taşların sayıları "+x+", "+(3+x)+" ve "+(6+x)+".";
+});
+</script>
 </body>
 </html>

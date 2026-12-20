@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Dört kısa işi iki istasyona yerleştirmek hangi çevrim sürelerinde mümkün olur?">
+  <meta name="description" content="İki dakika boş yer varken neden bir tezgâh daha açılıyor? Çevrimi 4 yap. Sırayı değiştirip yan yana gelebilen iki parçayı bul. Ardından 5’i dene.">
   <title>Sabit İş Sırasında İstasyon Dengeleme</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="montaj-hatti-dengeleme">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Sabit İş Sırasında İstasyon Dengeleme</h1><p>Dört kısa işi iki istasyona yerleştirmek hangi çevrim sürelerinde mümkün olur?</p></header>
+    <section class="field-study" data-after-concepts id="tezgah-sirasi" aria-labelledby="tezgah-sirasi-baslik">
+  <h3 id="tezgah-sirasi-baslik">Parçaları bölmeden yerleştir</h3>
+  <p>Çevrimi 4 yap. Sırayı değiştirip yan yana gelebilen iki parçayı bul. Ardından 5’i dene.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört işlem sırasıyla tezgâh çerçevelerini dolduruyor, boşluklar aynı ölçekte kalıyor" aria-describedby="tezgah-sirasi-sonuc">
+    <defs><linearGradient id="tezgah-sirasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#tezgah-sirasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="tezgah-sirasi-a">Çevrim süresi <b></b></label><input id="tezgah-sirasi-a" type="range" min="4" max="10" step="1" value="5" data-unit=" dk"></div>
+  <label for="tezgah-sirasi-b"><input type="checkbox" id="tezgah-sirasi-b">Son işlemi ikinci sıraya al</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Çevrimi uzat">Çevrimi uzat</button>
+    <label for="tezgah-sirasi-hiz">Hız</label>
+    <select id="tezgah-sirasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="tezgah-sirasi-sonuc" for="tezgah-sirasi-a tezgah-sirasi-b"></output>
+  <p>Sıra değişikliği yalnız üretim süreci izin veriyorsa yapılabilir. Düğme bu iki olasılığı karşılaştırıyor.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">İzin verilen çevrim süresi</h2>
       <p>Bir onarım kiti sırasıyla 3, 2, 4 ve 1 dakikalık dört işlemden geçiyor. İşler bölünemiyor ve sıra değişmiyor. Her istasyona sıradaki işi sığdığı sürece ekle. Sığmayan iş bir sonraki istasyonun ilk görevi oluyor.</p>
@@ -52,5 +73,21 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("tezgah-sirasi", ({box,label,mint,gold,blue,red},t,swap)=>{
+ const jobs=swap?[3,1,2,4]:[3,2,4,1];let row=0,u=0;
+ jobs.forEach((v,i)=>{
+   if(u+v>t){row++;u=0}
+   const y=16+row*44;
+   if(!u)box(24,y,t*30,34,"#435570");
+   box(24+u*30,y,30*v-2,34,[mint,gold,blue,red][v-1]);
+   label(24+u*30+15*v,y+22,v,"#112339",16);u+=v;
+ });
+ const n=row+1;
+ label(176,211,n+" tezgâh   ·   "+(n*t-10)+" dk boş",mint,18);
+ return "Sıra "+jobs.join(" → ")+". Toplam süreye göre alt sınır "+Math.ceil(10/t)+" tezgâh. "+(n>Math.ceil(10/t)?"Sıradaki işlem boşluğa sığmadı.":"Alt sınıra ulaştın.");
+});
+</script>
 </body>
 </html>

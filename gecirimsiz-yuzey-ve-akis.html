@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Geçirimsiz Yüzeyin Akış Payı · Açelya’nın Yeri</title>
-  <meta name="description" content="Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez? Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar.">
+  <meta name="description" content="İki yüz metrekare taşı kaldırınca kaç metreküp suyun yolu değişir? Açılan alanı 200 m²’ye getir. Açık zeminin akış payını %40’tan %20’ye indir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="gecirimsiz-yuzey-ve-akis">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Geçirimsiz Yüzeyin Akış Payı</h1><p>Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez?</p></header>
+    <section class="field-study" data-after-concepts id="meydan-suyu" aria-labelledby="meydan-suyu-baslik">
+  <h3 id="meydan-suyu-baslik">Meydandaki taşları kaldır</h3>
+  <p>Açılan alanı 200 m²’ye getir. Açık zeminin akış payını %40’tan %20’ye indir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Taş kaplı meydanın yerine geçen zeminin alanı ve toplanan sudaki azalma" aria-describedby="meydan-suyu-sonuc">
+    <defs><linearGradient id="meydan-suyu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#meydan-suyu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="meydan-suyu-a">Açılan alan <b></b></label><input id="meydan-suyu-a" type="range" min="0" max="1000" step="10" value="200" data-unit=" m²"></div>
+  <div class="field-row"><label for="meydan-suyu-b">Açık zemindeki akış payı <b></b></label><input id="meydan-suyu-b" type="range" min="10" max="80" step="5" value="40" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Taşları kaldır">Taşları kaldır</button>
+    <label for="meydan-suyu-hiz">Hız</label>
+    <select id="meydan-suyu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="meydan-suyu-sonuc" for="meydan-suyu-a meydan-suyu-b"></output>
+  <p>Sarı kesik çizgi başlangıçta tümü taş olan meydanın 18 m³’lük akışını gösterir. Bu hesap bir yağışın toplamını verir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="%" data-unit="m³" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">İki yarım alan</h2>
       <p>Bin metrekarelik bir meydanda 20 mm yağış, toplam 20 m³ su demektir. Kaplı kesimde yağışın 0,9’u çıkışa ulaşıyor. Açık kesimin sıkışmış olduğu ilk durumda katsayı 0,4, bitkili olduğu ikinci durumda 0,2 alınsın.</p>
@@ -51,5 +71,19 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar. Açık toprağın da akışa katkısı olabilir.</p><p>V = 20 m³ × [0,9 f + Cₐ(1−f)]. f kaplı alanın toplam alandaki kesridir.</p><p>Katsayılar örnek olay için seçilmiştir. Eğim, toprak nemi ve kaplı kesimlerin su yoluna bağlanma biçimi başka bir olayda değişir. Hesap yalnız hacmi verir, doruk debisini vermez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("meydan-suyu", ({box,line,label,mint,gold,blue,fmt},a,p)=>{
+ const stone=(1000-a)*.018,open=a*.02*p/100,v=stone+open;
+ for(let j=0;j<100;j++)box(20+15*(j%10),33+15*Math.floor(j/10),13,13,j<a/10?mint:"#8c99ac",2);
+ box(228,23,80,160,"#334866",0);
+ box(228,183-8*stone,80,8*stone,blue,0);
+ box(228,183-8*v,80,8*open,mint,0);
+ line(214,39,321,39,gold,2,"5 4");
+ label(95,208,"Her kare 10 m²",mint,14);label(268,208,fmt(v)+" m³",blue,17);
+ label(176,233,"Azalma  "+fmt(18-v)+" m³",gold,16);
+ return "Taşlardan "+fmt(stone)+" m³, açık alandan "+fmt(open)+" m³ su geldi. Yağış toplam 20 m³.";
+});
+</script>
 </body>
 </html>

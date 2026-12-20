@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["sefer-araligi-ve-bekleme"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler? Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar.",
-  "hook": "Durağa tam otobüs geçerken varırsan hiç beklemezsin. Peki birçok gün durağa rastgele saatlerde gelirsen beklediğin sürelerin ortalaması ne olur? Saatte aynı sayıda araç geçen iki hat düşün.",
+  "tagline": "Bir otobüs hattında ortalama bekleme artarken beş dakikayı aşanların payı aynı kalabilir mi? Alttaki ilk aralığı 5 yap. Bekleme sınırını 5’ten 10’a çıkar.",
+  "hook": "Bir otobüs hattında ortalama bekleme artarken beş dakikayı aşanların payı aynı kalabilir mi? Durakta herkese iki soru sordun. Kaç dakika bekledin? Beş dakikadan fazla bekledin mi? İlk sorudaki her sayı ikinci soruda iki yanıttan birine dönüşüyor. Bu sadeleştirme sana ne kaybettirir?",
   "predict": "Günün rastgele bir anında durağa gelen yolcu hangi hatta ortalama ne kadar bekler?",
   "transfer": {
-    "prompt": "Bir vapurun sefer aralıkları sırayla 5 ve 15 dakika. İskeleye rastgele bir anda gelen yolcunun 10 dakikadan fazla bekleme olasılığı nedir?",
-    "answer": "Kısa aralıkta böyle bir bekleyiş mümkün değildir. Uzun aralığın ilk 5 dakikasında gelenlerse 10 dakikadan fazla bekler. Bu süre 20 dakikalık döngünün dörtte birini kapladığı için aradığın olasılık yüzde 25’tir."
+    "prompt": "İki sefer aralığı 8 ve 12 dakikaysa 9 dakikadan fazla bekleyenlerin payı kaçtır?",
+    "answer": "Yalnız uzun aralık katkı verir. On iki dakikadan dokuzunu çıkarınca üç dakika kalır. Toplam 20 dakikanın %15’idir."
   },
-  "bigIdea": "Sefer aralığı 15 dakika ise bu aralığa denk gelen bir yolcu ortalama 7,5 dakika bekler. Beş dakikalık aralıkta ortalama 2,5 dakikadır. Uzun aralığa denk gelme olasılığı üç kat fazla olduğundan <strong>beklenen süreyi</strong> hesaplarken onun payını üç kat alırız.",
+  "bigIdea": "Bir sınırı aşanların payını bulmak için o kadar uzun beklemeye yol açan geliş aralıklarını toplayıp toplam süreye bölersin. Bu pay tek başına ortalamayı belirlemez.",
   "story": [
     "İki hatta uzun bir gün boyunca saatte aynı sayıda sefer yapılıyor. Birinde otobüsler eşit aralıklarla, öbüründe ise kısa ve uzun aralıklarla geliyor. Yolcu tarifeye bakmadan durağa geliyor ve ilk otobüse binebiliyor. Araçlar sık geldiğinde bile iki düzen arasındaki fark sürer mi?",
     "Akşam saatlerinde iş çıkışları belli dakikalarda yığılıyorsa rastgele varış varsayımını hangi durak gözlemleriyle sorgularsın? İniş biniş süreleri, kapasite ve yolcunun tarifeye göre evden çıkması hesaba katılmadı. Kısa aralık h/2, uzun aralık 3h/2 alınmıştır. Aralık büyürken iki hat arasındaki dakika farkı nasıl değişir?"
@@ -30,31 +30,53 @@ window.ACELYA_DIGEST["sefer-araligi-ve-bekleme"] = {
     {
       "heading": "Modelin geçerli olduğu koşullar",
       "body": "İniş biniş süreleri, kapasite ve yolcunun tarifeye göre evden çıkması hesaba katılmadı. Kısa aralık h/2, uzun aralık 3h/2 alınmıştır. Yolcunun durağa gelişiyle araca binişi arasında geçen süre."
+    },
+    {
+      "heading": "Boşluğun sonunu çıkar",
+      "body": "İki araç arasında 15 dakika varsa son 5 dakikada gelenler en fazla 5 dakika bekler. Geriye kalan ilk 10 dakika boyunca gelenler bu sınırı aşar. Hesap yolcuların tarifeden bağımsız olarak zamana eşit dağıldığını ve ilk araca binebildiğini varsayıyor.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Durağa rastgele gelmek</strong>",
+        "Araçların sırayla 5 ve 15 dakika aralıklarla geçtiği durağa rastgele gelsen ortalama kaç dakika beklersin?",
+        "Gelişlerin dörtte biri kısa, dörtte üçü uzun aralığa düşer. Her aralıktaki ortalama bekleyiş o aralığın yarısıdır.",
+        "0,25 × 2,5 + 0,75 × 7,5 = 6,25 dakika. Araçlar onar dakika arayla gelseydi beş dakika beklerdin."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Sefer Aralığı ve Durakta Bekleme grafiğine dön</a>. Yatay eksen ortalama sefer aralığı (dk), düşey eksen dk. Kesikli çizgi Kısa ve uzun aralıklı hat durumunu gösterir.",
+    "intro": "İlk soruda <a href=\"#bekleme-payi\">Kimin bekleyişi uzuyor?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Kimin bekleyişi uzuyor?",
+        "id": "deney-bekleme-payi",
+        "predict": "Ortalama bekleme süresi farklı iki hatta beş dakikadan uzun bekleyenlerin payı aynı kalabilir mi?",
+        "do": "Alttaki ilk aralığı 5 yap. Bekleme sınırını 5’ten 10’a çıkar.",
+        "observe": "Sınır yükselince üst şeritte sarı bölüm kalmaz. Altta beş dakikalık bir bölüm hâlâ sarıdır.",
+        "explain": "İşaretler araçların uğradığı dakikalardır. Sarı parçalar yolcuların durağa geldiği anları gösterir."
+      },
       {
         "title": "Sık seferli iki hat",
         "predict": "Araçlar sık geldiğinde bile iki düzen arasındaki fark sürer mi?",
         "do": "“Ortalama sefer aralığı” sürgüsünde 6 dk değerini seç. Eşit aralıklı hat ile Kısa ve uzun aralıklı hat satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Ortalama sefer aralığı 6 dk değerinde Eşit aralıklı hat için 3 dk, Kısa ve uzun aralıklı hat için 3,75 dk okunur.",
-        "explain": "İki çizginin başlangıçta ayrılması, düzenliliğin sık seferde de etkili olduğunu gösterir."
+        "explain": "İki çizginin başlangıçta ayrılması, düzenliliğin sık seferde de etkili olduğunu gösterir.",
+        "id": "deney-sik-seferli-iki-hat"
       },
       {
         "title": "Uzun aralığın ağırlığı",
         "predict": "On dakikalık hatta rastgele gelen yolcu daha çok hangi aralığa düşer?",
         "do": "“Ortalama sefer aralığı” sürgüsünde 10 dk değerini seç. Eşit aralıklı hat ile Kısa ve uzun aralıklı hat satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Ortalama sefer aralığı 10 dk değerinde Eşit aralıklı hat için 5 dk, Kısa ve uzun aralıklı hat için 6,25 dk okunur.",
-        "explain": "On beş dakikalık boşluk toplam zamanın dörtte üçünü kaplar. Yolcuların çoğu bu boşlukta gelir."
+        "explain": "On beş dakikalık boşluk toplam zamanın dörtte üçünü kaplar. Yolcuların çoğu bu boşlukta gelir.",
+        "id": "deney-uzun-araligin-agirligi"
       },
       {
         "title": "Seyrekleşen hizmet",
         "predict": "Aralık büyürken iki hat arasındaki dakika farkı nasıl değişir?",
         "do": "“Ortalama sefer aralığı” sürgüsünde 14 dk değerini seç. Eşit aralıklı hat ile Kısa ve uzun aralıklı hat satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Ortalama sefer aralığı 14 dk değerinde Eşit aralıklı hat için 7 dk, Kısa ve uzun aralıklı hat için 8,75 dk okunur.",
-        "explain": "Dakika cinsinden fark h/8 kadar artar. Göreli oran aynı kalır."
+        "explain": "Dakika cinsinden fark h/8 kadar artar. Göreli oran aynı kalır.",
+        "id": "deney-seyreklesen-hizmet"
       }
     ]
   },
@@ -73,14 +95,14 @@ window.ACELYA_DIGEST["sefer-araligi-ve-bekleme"] = {
     }
   ],
   "worked": {
-    "title": "Uzun aralığın ağırlığı",
-    "prompt": "İki hatta uzun bir gün boyunca saatte aynı sayıda sefer yapılıyor. Birinde otobüsler eşit aralıklarla, öbüründe ise kısa ve uzun aralıklarla geliyor. Yolcu tarifeye bakmadan durağa geliyor ve ilk otobüse binebiliyor. Ortalama sefer aralığı 10 dk için Eşit aralıklı hat ve Kısa ve uzun aralıklı hat değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "İki farklı on dakika",
+    "prompt": "Araçların 10 ve 10 dakika arayla geldiği hatla 5 ve 15 dakika arayla geldiği hatta beş dakikayı aşan paylar nedir?",
     "steps": [
-      "Ortalama sefer aralığı 10 dk için iki durumu aynı birimle yaz. Bekleme = aralık karelerinin toplamı / (2 × aralıkların toplamı). Eşit aralıklı hatta h/2, değişken aralıklı hatta 5h/8 elde edilir.",
-      "Ortalama aralık 10 dakika olduğunda kısa aralık 5, uzun aralık 15 dakikadır. (25 + 225) / 40 = 6,25 dakika, eşit aralıklı hattın beklemesi ise 5 dakikadır.",
-      "Çizelgenin 10 dk satırında hesabı denetle. Eşit aralıklı hat için 5 dk, Kısa ve uzun aralıklı hat için 6,25 dk okunur."
+      "İlk hatta iki aralık da 5’er dakikalık uzun bekleme penceresi verir.",
+      "İkinci hattın kısa aralığında beş dakikayı aşamazsın.",
+      "Uzun aralıkta 15 − 5 = 10 dakika kalır. İki hatta da 10’u 20’ye böl."
     ],
-    "result": "Eşit aralıklı hat için 5 dk, Kısa ve uzun aralıklı hat için 6,25 dk okunur. On beş dakikalık boşluk toplam zamanın dörtte üçünü kaplar. Yolcuların çoğu bu boşlukta gelir."
+    "result": "Her iki pay %50. Oysa düzensiz hatta 10 dakikayı da aşanlar var."
   },
   "misconceptions": [
     {
@@ -127,34 +149,34 @@ window.ACELYA_DIGEST["sefer-araligi-ve-bekleme"] = {
   },
   "quiz": [
     {
-      "question": "Eşit ortalamada hangi gözlem daha uzun beklemeyi açıklar?",
+      "question": "Uzun aralığın başında gelmek hangi durumda daha çok bekletir?",
       "options": [
-        "Uzun aralıklarda daha çok yolcu birikir",
-        "Otobüslerin renkleri farklıdır",
-        "Durak tabelası daha yüksektir"
+        "Önceki araç yeni kalkmışsa",
+        "Sonraki araç yaklaşmışsa",
+        "İki araç da duraktaysa"
       ],
       "answer": 0,
-      "explanation": "Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar. Yolcunun ortalama beklemesi, sefer aralıklarının basit ortalamasının yarısını aşabilir. On beş dakikalık boşluk toplam zamanın dörtte üçünü kaplar. Yolcuların çoğu bu boşlukta gelir."
+      "explanation": "Bir sonraki araca kadar aralığın neredeyse tamamı kalmıştır."
     },
     {
-      "question": "Sefer Aralığı ve Durakta Bekleme örneğinde Ortalama sefer aralığı 6 dk iken “Kısa ve uzun aralıklı hat” için hangi değer elde edilir?",
+      "question": "Sefer aralıkları sırayla 3 ve 9 dakika. Durağa rastgele gelenler ortalama ne kadar bekler?",
       "options": [
         "3,75 dk",
         "5,625 dk",
         "9,375 dk"
       ],
       "answer": 0,
-      "explanation": "Bekleme = aralık karelerinin toplamı / (2 × aralıkların toplamı). Eşit aralıklı hatta h/2, değişken aralıklı hatta 5h/8 elde edilir. Eşit aralıklı hat için 3 dk, Kısa ve uzun aralıklı hat için 3,75 dk okunur."
+      "explanation": "(3 × 1,5 + 9 × 4,5) / 12 = 3,75 dakika. Uzun aralığa düşme olasılığı daha yüksek."
     },
     {
-      "question": "Sefer Aralığı ve Durakta Bekleme örneğinde Ortalama sefer aralığı 14 dk iken “Eşit aralıklı hat” için hangi değer elde edilir?",
+      "question": "Araçlar 14 dakikada bir geliyor. Rastgele gelen yolcuların ortalama bekleyişi kaç dakika?",
       "options": [
         "7 dk",
         "10,5 dk",
         "17,5 dk"
       ],
       "answer": 0,
-      "explanation": "Bekleme = aralık karelerinin toplamı / (2 × aralıkların toplamı). Eşit aralıklı hatta h/2, değişken aralıklı hatta 5h/8 elde edilir. Eşit aralıklı hat için 7 dk, Kısa ve uzun aralıklı hat için 8,75 dk okunur."
+      "explanation": "Sıfırla 14 dakika arasındaki her bekleme süresi eşit olasılıklı. Ortalama 14 / 2 = 7 dakikadır."
     }
   ],
   "next": [
@@ -181,5 +203,24 @@ window.ACELYA_DIGEST["sefer-araligi-ve-bekleme"] = {
       "note": "Hizmet sıklığı, erişim, güvenilirlik ve seyahat süresini yolcu açısından inceler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir otobüs hattında ortalama bekleme artarken beş dakikayı aşanların payı aynı kalabilir mi?",
+    "intro": "Durakta herkese iki soru sordun. Kaç dakika bekledin? Beş dakikadan fazla bekledin mi? İlk sorudaki her sayı ikinci soruda iki yanıttan birine dönüşüyor. Bu sadeleştirme sana ne kaybettirir?",
+    "lens": "Yolcu alt hattaki ilk otobüsü kaçırdığı anda bekleme süresindeki sıçramayı izle. Sağdaki ortalama aynı anda değişiyor mu?",
+    "practice": "Uzun bekleyişin payını bul",
+    "takeaway": "Bir sınırı aşanların payını bulmak için o kadar uzun beklemeye yol açan geliş aralıklarını toplayıp toplam süreye bölersin. Bu pay tek başına ortalamayı belirlemez."
+  },
+  "moments": {
+    "5 ve 15 dk": {
+      "at": 300,
+      "question": "Alt hatta altıncı dakikada gelen yolcu neden 14 dakika bekler?",
+      "description": "Beşinci dakikadaki aracı kaçırdı. Sıradaki araç yirminci dakikada gelecek."
+    },
+    "8 ve 12 dk": {
+      "at": 300,
+      "question": "Altıncı dakikada gelen yolcu bu kez hangi hatta önce biner?",
+      "description": "Alttaki araç iki dakika sonra, üstteki dört dakika sonra gelir. Günün ortalaması tek yolcunun sırasını belirlemez."
+    }
+  }
 };

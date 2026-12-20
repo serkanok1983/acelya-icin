@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["karbon-geri-odeme-suresi"] = {
   "slug": "karbon-geri-odeme-suresi",
   "predict": "Seçtiğin başlangıç salımını kaç yıllık tasarruf karşılar? Beşinci yıl bittiğinde iki evin toplam salımları arasında ne kadar fark kalır?",
   "transfer": {
-    "prompt": "Bir aydınlatma sistemini yenilemek başlangıçta 90 kilogram ek karbon salımına yol açıyor. Yıllık tasarruf 15 kilogram. Salon beş yıl sonra kapanırsa bu sürede ne kadar fark kalır?",
-    "answer": "Beş yılda 75 kilogram salımı önlersin. Başlangıçtaki ek salımın 15 kilogramı henüz karşılanmamıştır. Sistem aynı koşullarda bir yıl daha çalışırsa iki seçeneğin toplam salımı eşitlenir."
+    "prompt": "İlk üç yıl aynı kalsa ama sonraki yıllarda yılda 20 kg CO₂e önlense kesişme ne zaman olur?",
+    "answer": "Eksik kalan 30 kg için 30/20 = 1,5 yıl gerekir. Başlangıçtan 4,5 yıl sonra iki toplam eşit olur."
   },
   "title": "Bir İyileştirmenin Karbon Geri Ödeme Süresi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Evi yalıtmak ilk gün ek salıma yol açıyor. Sonraki yıllarda daha az enerji gerekiyor. İki hesabın eşitlendiği yılı bul, ardından bir yıl daha izle.",
-  "hook": "Bir okulun duvarlarını bu yaz yalıtmayı düşünüyorsun. Yeni malzemenin üretiminden kaynaklanan salım hemen hesaba giriyor. Kazanç ise her kış biraz daha birikiyor. Okul üç yıl sonra taşınırsa hangi seçeneğin toplamı daha düşük kalır?",
-  "bigIdea": "Yalıtımın başlangıçta yol açtığı ek salımı her yıl önlenen salımla karşılaştır. Yıllık fark sabitse ilk miktarı bu farka bölerek toplamların eşitlendiği süreyi bulabilirsin. Eşitlikten sonra da iki ev salım üretmeye devam eder.",
+  "tagline": "Bir iyileştirmenin salımını karşılamak neden beklenenden uzun sürebilir? Yıllık tasarrufu 10’a ayarla. Altıncı yıla gelince ayarı sıfıra çek.",
+  "hook": "Bir iyileştirmenin salımını karşılamak neden beklenenden uzun sürebilir? Evi yalıttın. Malzemenin üretimi ek salıma yol açtı ama evi ısıtırken her yıl daha az salım oluşuyor. Isınma biçimin değişirse ilk kışın kazancını gelecek yıllara da yazabilir misin?",
+  "bigIdea": "İlk ek salımı, iyileştirme olmasaydı oluşacak salıma göre önlediğimiz yıllık miktarlarla karşılaştırıyoruz. Kazanç değişiyorsa eşitlik anını bulmak için miktarları dönem dönem toplarız.",
   "story": [
     "Bir binanın geçmiş yıllarına dönüp farklı bir karar veremeyiz. Bu yüzden hesabı bugün açalım. İlk deftere binayı olduğu gibi bırakınca bundan sonra ortaya çıkacak salımları yaz. İkinci deftere yalıtım malzemesinin üretimini ve uygulanmasını da ekle. Daha ilk kış gelmeden iki defterin toplamı farklı.",
     "İlk kışın sonunda mevcut düzende 100, yalıtımlı evde 70 kg CO₂e işletme salımı yazdığını düşün. İki tutarı ayrı ayrı karşılaştırmak yerine her iki satırdaki ortak 70’i parmağınla kapat. Sol defterdeki fazladan 30, sağdakinin başlangıçta ne kadar geride olduğunu her yıl biraz azaltıyor.",
@@ -33,11 +33,32 @@ window.ACELYA_DIGEST["karbon-geri-odeme-suresi"] = {
       "body": "Geri ödeme anında sıfır olan büyüklük iki toplamın farkı. İkisi de o ana kadar salım üretmiş durumda. Yıllık tasarruf sıfırsa ya da yalıtımlı seçenek her yıl daha fazla salıma yol açıyorsa pozitif bir başlangıç yükü bu yolla dengelenemez.",
       "formula": "Geri ödeme süresi = başlangıçtaki ek salım / yıllık salım tasarrufu",
       "formulaNote": "Bu bölüm, yıllık tasarrufun sabit ve pozitif olduğu durumda geçerlidir."
+    },
+    {
+      "heading": "Biriken farkı izle",
+      "body": "Grafikte yatay çizgi yalıtım için başta eklenen 120 kg CO₂ eşdeğerini gösteriyor. Yeşil eğri yıllar boyunca önlenen salımları biriktiriyor. İki çizgi buluştuğunda karşılaştırılan evlerin toplam salımları eşitlenir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Kıştan kışa değişen kazanç</strong>",
+        "Başlangıç 90 kg CO₂e. İlk üç yılda sırasıyla 20, 25 ve 30 kg CO₂e salım önleniyor. Dördüncü yıl boyunca tasarruf eşit hızla 30 kg CO₂e daha artarsa toplamlar ne zaman eşitlenir?",
+        "İlk üç yılın tasarrufu 20 + 25 + 30 = 75 kg CO₂e.",
+        "Karşılanması gereken miktar 90 − 75 = 15 kg CO₂e kaldı.",
+        "Dördüncü yılda gerçekleşecek 30 kg CO₂e tasarrufun yarısı yeterli. Sabit hızla bu yarım yıl sürer.",
+        "Eşitlik üç buçuk yıl sonra gerçekleşir. İlk yılı tek başına bütün yılları temsil ediyor saysaydın dört buçuk yıl bulurdun."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Kullanım süresini seç</a>. Atölyede başlangıçtaki 120 kg CO₂e’yi alt sıranın ilk pembe dilimi gösteriyor. Animasyondaki 60 kg CO₂e seçeneğini sınamak için iyileştirme toplamından her seferinde 60 çıkar. Sonra iki hesabın farkını bul.",
+    "intro": "İlk denemede <a href=\"#salim-terazisi\">Kazanım azalırsa kesişmeyi ara</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Kazanım azalırsa kesişmeyi ara",
+        "id": "deney-salim-terazisi",
+        "predict": "İlk üç yılda toplam 90 kg CO₂e, ardından yılda 10 kg CO₂e önlenirse ilk 120 kg ne zaman karşılanır?",
+        "do": "Yıllık tasarrufu 10’a ayarla. Altıncı yıla gelince ayarı sıfıra çek.",
+        "observe": "İlk üç yılın çizgisi değişmez. Sonraki bölüm yataylaşır ve eşitlik kaybolur.",
+        "explain": "Yatay eksen yıl, düşey eksen birikimli önlenen salımdır. Her dönem içinde kazancı zamana eşit dağıtıyoruz."
+      },
       {
         "id": "deney-ilk-gunun-ek-yuku",
         "title": "İlk gün hangi kalem var?",
@@ -79,14 +100,14 @@ window.ACELYA_DIGEST["karbon-geri-odeme-suresi"] = {
     }
   ],
   "worked": {
-    "title": "Kıştan kışa değişen kazanç",
-    "prompt": "Başlangıç 90 kg CO₂e. İlk üç yılda sırasıyla 20, 25 ve 30 kg CO₂e salım önleniyor. Dördüncü yıl boyunca tasarruf eşit hızla 30 kg CO₂e daha artarsa toplamlar ne zaman eşitlenir?",
+    "title": "Üç hızlı kış",
+    "prompt": "İlk üç yılın her birinde 30, sonraki her yıl 10 kg CO₂e tasarruf ediliyor. Toplamlar ne zaman eşitlenir?",
     "steps": [
-      "İlk üç yılın tasarrufu 20 + 25 + 30 = 75 kg CO₂e.",
-      "Karşılanması gereken miktar 90 − 75 = 15 kg CO₂e kaldı.",
-      "Dördüncü yılda gerçekleşecek 30 kg CO₂e tasarrufun yarısı yeterli. Sabit hızla bu yarım yıl sürer."
+      "Üç yılda 3 × 30 = 90 kg CO₂e önlenir.",
+      "Başlangıcı karşılamak için 120 − 90 = 30 kg kalır.",
+      "Kalan 30 kg için 30/10 = 3 yıl daha gerekir."
     ],
-    "result": "Eşitlik üç buçuk yıl sonra gerçekleşir. İlk yılı tek başına bütün yılları temsil ediyor saysaydın dört buçuk yıl bulurdun."
+    "result": "Altıncı yıl sonunda eşitlik sağlanır. İlk yılın hızını sürdürseydik dört yıl yeterdi."
   },
   "misconceptions": [
     {
@@ -133,17 +154,17 @@ window.ACELYA_DIGEST["karbon-geri-odeme-suresi"] = {
   },
   "quiz": [
     {
-      "question": "Yıllık salım 100’den 70 kg CO₂e’ye düşünce yılda ne kadar salım önlenir?",
+      "question": "Yeşil eğri üçüncü yıldan sonra yataysa ne söylersin?",
       "options": [
-        "30 kg CO₂e",
-        "70 kg CO₂e",
-        "170 kg CO₂e"
+        "Yeni bir tasarruf eklenmiyor",
+        "İlk yılların tasarrufu silindi",
+        "Evin salımı sıfırlandı"
       ],
       "answer": 0,
-      "explanation": "Aynı hizmetin iki seçenekteki salımlarını birbirinden çıkarırsın."
+      "explanation": "Önceden önlenen miktar yerinde durur ama kalan fark kapanmaz."
     },
     {
-      "question": "İlk yük 60 kg CO₂e iken iki yılın sonunda yalıtımlı evin toplamı kaçtır?",
+      "question": "Yalıtımın ilk yükü 60 kg CO₂e, evin yıllık salımı 70 kg CO₂e. İki yılın sonunda toplam kaçtır?",
       "options": [
         "140 kg CO₂e",
         "60 kg CO₂e",
@@ -199,5 +220,12 @@ window.ACELYA_DIGEST["karbon-geri-odeme-suresi"] = {
       "question": "İkinci yılda iki sütunu aynı yüksekliğe getiren parçalar hangileri?",
       "description": "Soldaki iki pembe şerit 60 kg CO₂e, sağdaki altın katman yine 60 kg CO₂e. İki sütunda ortak yeşil katmanların toplamı ayrı ayrı 140 kg CO₂e."
     }
+  },
+  "reading": {
+    "question": "Bir iyileştirmenin salımını karşılamak neden beklenenden uzun sürebilir?",
+    "intro": "Evi yalıttın. Malzemenin üretimi ek salıma yol açtı ama evi ısıtırken her yıl daha az salım oluşuyor. Isınma biçimin değişirse ilk kışın kazancını gelecek yıllara da yazabilir misin?",
+    "lens": "İki evde ortak olan yeşil şeritleri ayır. Altın katmanı dengelemek için kaç pembe şerit gerekiyor?",
+    "practice": "Üçüncü yıldan sonrasını değiştir",
+    "takeaway": "İlk ek salımı, iyileştirme olmasaydı oluşacak salıma göre önlediğimiz yıllık miktarlarla karşılaştırıyoruz. Kazanç değişiyorsa eşitlik anını bulmak için miktarları dönem dönem toplarız."
   }
 };

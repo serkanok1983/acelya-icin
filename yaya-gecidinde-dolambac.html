@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yaya Geçidinin Konumu ve Dolambaç · Açelya’nın Yeri</title>
-  <meta name="description" content="Karşı kapı yirmi metre uzakta. Geçidi yana kaydırıp yürüdüğün yolu açarak ölç. Bir kez taşıdığın geçit neden iki kaldırımda da iz bırakıyor?">
+  <meta name="description" content="Aynı kısa yolu veren kaç geçit yeri bulabilirsin? Hedefi 70’te tut. Geçidi 20’den 70’e, ardından 75’e taşı.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="yaya-gecidinde-dolambac">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Yaya Geçidinin Konumu ve Dolambaç</h1><p>Hedef kapı tam karşında. Geçidi sağa kaydırdığında iki kaldırımda yürüdüğün toplam yol kaç metre uzar?</p></header>
+    <section class="field-study" data-after-concepts id="iki-kapi-gecit" aria-labelledby="iki-kapi-gecit-baslik">
+  <h3 id="iki-kapi-gecit-baslik">Geçidi iki kapı arasında kaydır</h3>
+  <p>Hedefi 70’te tut. Geçidi 20’den 70’e, ardından 75’e taşı.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yolun iki kaldırım parçası, dik geçiş ve en kısa yolu koruyan geçit konumları" aria-describedby="iki-kapi-gecit-sonuc">
+    <defs><linearGradient id="iki-kapi-gecit-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-kapi-gecit-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-kapi-gecit-a">Geçidin konumu <b></b></label><input id="iki-kapi-gecit-a" type="range" min="0" max="100" step="1" value="30" data-unit=" m"></div>
+  <div class="field-row"><label for="iki-kapi-gecit-b">Hedef kapının konumu <b></b></label><input id="iki-kapi-gecit-b" type="range" min="20" max="90" step="5" value="70" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Geçidi sağa taşı">Geçidi sağa taşı</button>
+    <label for="iki-kapi-gecit-hiz">Hız</label>
+    <select id="iki-kapi-gecit-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-kapi-gecit-sonuc" for="iki-kapi-gecit-a iki-kapi-gecit-b"></output>
+  <p>Karşıya yalnız çizili geçitten dik olarak geçtiğini varsayıyoruz. Hedefin konumunu değiştirirsen en kısa toplam da değişir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Geçide gidip hizaya dönmek</h2>
       <p>İki kapı birbirinin tam karşısında. Dik geçit 20 m uzunluğunda. Geçidi sağa kaydır. Seçtiğin yolu, geçidin kapı hizasında kaldığı güzergâhla karşılaştır. Sayılar kaldırımdaki yolu ve geçidi birlikte içeriyor.</p>
@@ -45,5 +65,20 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>İlk kaldırımda x metre gidişe, karşı kaldırımda x metre dönüş ekle. İki yol arasındaki farkı yalnız bu iki parça oluşturur.</p><p>Toplam yol (m) = x + 20 + x = 20 + 2x</p><p>Bu çizimde kaldırımlar düz ve birbirine paralel. Geçit iki kaldırıma da dik. Işıkta bekleme, eğim ve yürüme hızı hesaba katılmıyor.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-kapi-gecit", ({box,line,label,dot,path,mint,gold,blue,fmt},x,z)=>{
+ const X=a=>26+3*a,a=20,b=Math.abs(x-z);
+ box(21,81,310,60,"#364554",0);
+ line(22,111,330,111,blue,1,"8 10");
+ for(let i=0;i<6;i++)box(X(x)-6,83+10*i,12,5,"#abc3d6",1);
+ path([[X(a),141],[X(x),141],[X(x),81],[X(z),81]],gold,4);
+ dot(X(z),81,6,mint);dot(X(a),141,6,mint);
+ label(176,30,"Üst kaldırım  "+b+" m");
+ label(176,176,"Alt kaldırım  "+Math.abs(x-a)+" m");
+ label(176,219,"Toplam  "+(Math.abs(x-a)+20+b)+" m",mint,18);
+ return "Geçit 20 m. En kısa yürüyüş "+z+" m. "+(x>=20&&x<=z?"Bu konumda geri dönmüyorsun.":"Geri dönüş "+(2*Math.min(Math.abs(x-z),Math.abs(x-a)))+" m ekliyor.");
+});
+</script>
 </body>
 </html>

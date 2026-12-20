@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?">
+  <meta name="description" content="Altı kitap sayıp toplam hesabına neden yirmi dört yazarsın? Altı kitap için olasılığı 1/4 yap. Sonra sekiz kitap için 1/3’ü seç.">
   <title>Dahil Olma Olasılığıyla Toplam</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="dahil-olma-olasiligi-ve-toplam">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Dahil Olma Olasılığıyla Toplam</h1><p>Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?</p></header>
+    <section class="field-study" data-after-concepts id="raf-agirligi" aria-labelledby="raf-agirligi-baslik">
+  <h3 id="raf-agirligi-baslik">Bir rafın ağırlığını değiştir</h3>
+  <p>Altı kitap için olasılığı 1/4 yap. Sonra sekiz kitap için 1/3’ü seç.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir gözlenen raf ve temsil ettiği kitap sayısını gösteren sıra sıra renkli kitaplar" aria-describedby="raf-agirligi-sonuc">
+    <defs><linearGradient id="raf-agirligi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#raf-agirligi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="raf-agirligi-a">Seçilme olasılığı <b></b></label><input id="raf-agirligi-a" type="range" min="1" max="6" step="1" value="2" data-unit="" data-values="1|1/2|1/3|1/4|1/5|1/6"></div>
+  <div class="field-row"><label for="raf-agirligi-b">Raftaki kitap <b></b></label><input id="raf-agirligi-b" type="range" min="2" max="10" step="1" value="6" data-unit=" kitap"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Seçilme şansını azalt">Seçilme şansını azalt</button>
+    <label for="raf-agirligi-hiz">Hız</label>
+    <select id="raf-agirligi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="raf-agirligi-sonuc" for="raf-agirligi-a raf-agirligi-b"></output>
+  <p>Yeşil sırada gerçekten sayılan kitaplar var. Sarı sıralar ağırlığın hesaba eklediği payı gösterir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="inclusion">
       <h2 id="inceleme-baslik">Dahil olma olasılığı nasıl okunur?</h2>
       <p>Seçilmiş üç rafta 4, 6 ve 8 kitap sayılmıştır. İlk iki rafın örnekleme dahil olma olasılığı 0,5’tir. Üçüncü raf için tasarımın verdiği olasılığı değiştirebilirsin. Karşılaştırma aynı gözlenen yanıtların farklı tasarım bilgisiyle ne anlama geldiğini gösterir.</p>
@@ -39,5 +59,21 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Her gözlenen kitap sayısını o rafın dahil olma olasılığına böl. Bu katkıların toplamı Horvitz–Thompson toplam tahminidir. Bir rafın katkısı seçilmediğinde sıfır, seçildiğinde y/π olduğundan seçime göre beklenen katkı π × y/π = y eder.</p><p>Her rafta pozitif ve bilinen bir dahil olma olasılığı olmalı. Tek bir çekilişte sonuç gerçek toplama eşit olmak zorunda değildir. Bu örnek yalnız toplamı hesaplıyor. Tahminin varyansı için genellikle iki rafın birlikte örneğe girme olasılıkları da gerekir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("raf-agirligi", ({label,box,line,mint,gold,blue},q,n)=>{
+ for(let i=0;i<6;i++){
+  const y=35+i*28,c=i?gold:mint;
+  line(30,y+16,220,y+16);
+  if(i<q){
+   for(let j=0;j<n;j++)box(40+j*18,y-j%3*3,13,16+j%3*3,c,2);
+   label(272,y+10,"+"+n,c);
+  }
+ }
+ label(176,19,q===1?"p = 1":"p = 1/"+q,blue);
+ label(176,225,"Katkı  "+n*q+" kitap",mint,18);
+ return "Gözlenen "+n+" kitap, ağırlık "+q+". Bu raf seçilmezse bu çekilişte katkısı sıfır olur.";
+});
+</script>
 </body>
 </html>

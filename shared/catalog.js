@@ -59,7 +59,7 @@ window.ACELYA_CATALOG = {
   },
   "akiferde-ozgul-verim": {
     "title": "Akiferde Özgül Verim",
-    "tagline": "İki akiferde de su seviyesi bir metre indi. Aynı hacimdeki zeminden farklı miktarda suyun süzülmesini yirmi eş pay üzerinden incele.",
+    "tagline": "Gözeneklerdeki suyun neden hepsi aşağı akmıyor? Düşüşü yarım metreye getir. Özgül verimi %10’dan %25’e çıkar.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -114,7 +114,7 @@ window.ACELYA_CATALOG = {
   },
   "aktarma-penceresi-ve-esgudum": {
     "title": "Aktarma Durağında İki Tarife",
-    "tagline": "Aynı sıklıkta çalışan iki otobüsten birini bir dakika, ötekini yedi dakika bekleyebilirsin. İnişten kalkışa kadar geçen süreyi saat üzerinde izle.",
+    "tagline": "Aktarmada bir dakika kaybetmenin bedeli ne kadar? Gecikmeyi bir dakikada tut. Yürüyüşü beş dakikadan altıya çıkar.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -467,7 +467,7 @@ window.ACELYA_CATALOG = {
   },
   "arazi-profilinde-dusey-abarti": {
     "title": "Arazi Profilinde Düşey Abartı",
-    "tagline": "Tepenin profilini düşeyde büyüt. Aynı yamacın bir çizimde 5,71°, başka bir çizimde 21,80° görünmesinin nedenini evin altındaki üçgende ara.",
+    "tagline": "Bir dağ kâğıtta neden olduğundan daha dik görünür? Arazideki eğimi %20 yap. Düşey büyütmeyi 1’den 5’e getir ve sarı çizgiyi izle.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -658,7 +658,7 @@ window.ACELYA_CATALOG = {
   },
   "asteroids": {
     "title": "Asteroids: Uzayda Eylemsizlik Dersi",
-    "tagline": "Aynı hareketi iki genişlikte izle. Sağdan çıkan bir noktanın solda görünmesi, hızının değiştiğini gösterir mi?",
+    "tagline": "Sağa giden cisim nasıl bir anda solda görünebilir? Başlangıcı 80’de tut. İlerlemeyi 35’ten 135’e çıkarırken üstteki satırları say.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -878,7 +878,7 @@ window.ACELYA_CATALOG = {
   },
   "banzhaf-oy-gucu": {
     "title": "Ağırlıklı Oylamada Banzhaf Gücü",
-    "tagline": "Üç kişilik bir kurulda kabul eşiğini değiştir. Her üyenin gelişiyle oylama sonucunun kaç kez döndüğünü say, sayıları Banzhaf güç payına çevir.",
+    "tagline": "Bir kurulda oy kullanıp hiçbir oylamada belirleyici olamamak mümkün mü? Eşiği 6’ya getir. C’nin ağırlığını ikiden bire düşürürken alt sıradaki yeşil kutuları izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -957,7 +957,7 @@ window.ACELYA_CATALOG = {
   },
   "baski-boyutunda-cizgi-olcek": {
     "title": "Baskı Boyutu Değişince Çizgi Ölçek",
-    "tagline": "Mahalle haritanı büyüt. Yolun kaç santimetre uzadığını ölç. Aynı yolun kaç kilometre olduğunu bulmak için baskıdaki çubuğu sınamayı unutma.",
+    "tagline": "Haritayı büyütmek iki durağın arasını açar mı? Baskıyı %50’ye indir. Çubuğu eski boyda bırakıp iki sonucu karşılaştır.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1000,7 +1000,7 @@ window.ACELYA_CATALOG = {
   },
   "bekleme-gucu-ve-yillik-tuketim": {
     "title": "Bir Watt Beklemenin Yıllık Karşılığı",
-    "tagline": "İki bekleme ışığı da aynı parlaklıkta. Sayaçlardan biri ötekinden sekiz kat hızlı dönüyor. Bir turu tamamlamak için hangisi yüz gün bekler?",
+    "tagline": "Bir wattlık ışık yıl boyunca sayaca ne kadar ekler? Dört prizde yirmi saati dene. Sekiz priz seçip aynı yıllık değeri bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1388,7 +1388,7 @@ window.ACELYA_CATALOG = {
   },
   "birim-ogrenme-egrisi": {
     "title": "Tekil Ürün Süresinde Öğrenme Eğrisi",
-    "tagline": "Üretim miktarı her iki katına çıktığında bir ürünün yapım süresi kısalıyor. Sekizinci ürünün süresini kaç adımda bulursun?",
+    "tagline": "Her defasında aynı oranda hızlanmak neden giderek daha az saat kazandırır? Oranı %80 seç. İkinci ve dördüncü üründeki kazançları oku. Sonra %90’ı dene.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1402,7 +1402,7 @@ window.ACELYA_CATALOG = {
   },
   "birini-disarida-birakma-jackknife": {
     "title": "Birini Dışarıda Bırakarak Jackknife",
-    "tagline": "Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
+    "tagline": "Ortalamanın en çok hangi tartıma bağlı olduğunu nasıl anlarsın? Dördüncü kaydı dışarıda bırak. Değerini 15’ten 21 grama yükselt.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -1416,7 +1416,7 @@ window.ACELYA_CATALOG = {
   },
   "birlesimlerde-isil-kopru": {
     "title": "Birleşimlerde Çizgisel Isı Köprüsü",
-    "tagline": "İki cephede duvar alanı aynı. Döşemenin duvara değdiği çizgiyi uzat. Her metre, yüzeyden hesapladığın ısı kaybına kaç watt ekliyor?",
+    "tagline": "Cam alanı aynı kaldığı hâlde çerçeveler neden ısı kaybını artırıyor? Tek sırada iki pencereyi, iki sırada birer pencereyle karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1430,7 +1430,7 @@ window.ACELYA_CATALOG = {
   },
   "bisiklet-erisim-izi": {
     "title": "Bisikletle Erişim ve Yol Ağı",
-    "tagline": "İki bisikletin sayacı da 2 km gösteriyor. Biri evden yalnız 1.250 metre uzaklaşmış. Sokakları izleyip farkın nereden geldiğini bul.",
+    "tagline": "Karşı kıyıyı görüyorsun. Peki yedi dakikada oraya varabilir misin? Yedi dakikayı seç. Köprüyü 400 metreden 500 metreye kaydırıp yeşil noktayı izle.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1444,7 +1444,7 @@ window.ACELYA_CATALOG = {
   },
   "bitki-katsayisi-ve-su-talebi": {
     "title": "Bitki Katsayısıyla Su Talebi",
-    "tagline": "Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar.",
+    "tagline": "Hava her gün aynı olsa bitkinin su gereksinimi neden değişir? Referansı 5 mm/gün yap. Seyrek örtüyü dört günden beş güne çıkar.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1511,7 +1511,7 @@ window.ACELYA_CATALOG = {
   },
   "bolgesel-isida-hat-kaybi": {
     "title": "Isı Hattında Uzaklık ve Kayıp",
-    "tagline": "İki ısı hattı aynı binaları besliyorsa neden farklı miktarda ısıyı yolda bırakabilir? Birim uzunluk başına güç kaybı, hat uzunluğu ve çalışma süresiyle çarpıldığında kaybedilen ısı enerjisine dönüşür.",
+    "tagline": "Yalıtımı daha iyi olan borudan daha çok ısı kaçabilir mi? Süreyi 24 saate çıkar. İkinci hattı 150 metreden 200 metreye uzat.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1525,7 +1525,7 @@ window.ACELYA_CATALOG = {
   },
   "bootstrap-ortalamalarinin-tam-dagilimi": {
     "title": "Bootstrap Ortalamalarının Tam Dağılımı",
-    "tagline": "Üç renkli taştan 27 kart yap. Aynı ortalamayı veren kartları üst üste koy. Rakamları ikiye katlayınca yığınların yüksekliği değişir mi?",
+    "tagline": "Aynı ortalamayı veren kaç farklı çekiliş yapabilirsin? Önce 3’ü seç. Her taşa üç ekleyip aynı kartların yeni ortalamasını oku.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -1556,7 +1556,7 @@ window.ACELYA_CATALOG = {
   },
   "breakout": {
     "title": "Breakout: Yansıyan Top, Kırılan Duvar",
-    "tagline": "Topun giriş ve çıkış izlerinden çarptığı yüzü bul. Yatay adımı değiştir, sonra raketin merkezinden uzakta bir vuruş dene.",
+    "tagline": "Bir tuğlanın köşesine yaklaşan top hangi yana seker? Sağa doğru hızı dörtte tut. Duvarı dikey konuma getirip iki okun uçlarını karşılaştır.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1573,7 +1573,7 @@ window.ACELYA_CATALOG = {
   },
   "buyumeye-katki": {
     "title": "Toplam Büyümede Alt Grupların Katkısı",
-    "tagline": "Altmış ve kırk parçayla başlayan iki atölyenin kazançlarını ve kayıplarını eşleştir. Bir atölyedeki yüzde değişimin toplamı kaç puan oynattığını hesapla.",
+    "tagline": "İki atölyeden biri daha hızlı küçülürken toplam üretim artabilir mi? Küçülme oranını %15’te tut. A’nın ilk üretimini 50’den 80’e götür.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1587,7 +1587,7 @@ window.ACELYA_CATALOG = {
   },
   "cati-sarnici-ve-tasma": {
     "title": "Çatı Sarnıcında Taşma",
-    "tagline": "Oluktan 1.600 litre su geldiği hâlde sarnıca neden yalnız 800 litre girdi? Çatıdan geleni, sarnıçta kalanı ve taşanı ayrı ayrı izle.",
+    "tagline": "Yağış miktarı değişmeden sarnıcın taşmasını nasıl azaltırsın? İkinci yağışı 10 mm’de tut. Kullanımı sıfırdan 500 litreye, sonra 800 litreye çıkar.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1738,7 +1738,7 @@ window.ACELYA_CATALOG = {
   },
   "cok-cevrimde-sure-olcumu": {
     "title": "Bir Çevrimi Çok Çevrim Üzerinden Ölçmek",
-    "tagline": "Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?",
+    "tagline": "Kronometreyi on kez başlatmadan on salınımı nasıl ölçersin? Sınırı 0,2 saniyeye getir. Önce beş, sonra on çevrim ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1769,7 +1769,7 @@ window.ACELYA_CATALOG = {
   },
   "cokyuzlu-euler-bagintisi": {
     "title": "Prizmalarda Euler Bağıntısı",
-    "tagline": "Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?",
+    "tagline": "Bir kutunun yüzlerine çizgi ekleyip yine aynı sayıyı bulabilir misin? Dört kenarlı tabanı seç. Köşegenleri ekleyip yüz ve ayrıt sayılarını ayrı izle.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1817,7 +1817,7 @@ window.ACELYA_CATALOG = {
   },
   "dahil-olma-olasiligi-ve-toplam": {
     "title": "Dahil Olma Olasılığıyla Toplam",
-    "tagline": "Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
+    "tagline": "Altı kitap sayıp toplam hesabına neden yirmi dört yazarsın? Altı kitap için olasılığı 1/4 yap. Sonra sekiz kitap için 1/3’ü seç.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -1865,7 +1865,7 @@ window.ACELYA_CATALOG = {
   },
   "darcy-yuku-ve-egim": {
     "title": "Darcy Akışında Hidrolik Eğim",
-    "tagline": "İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir? Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır.",
+    "tagline": "Yer altındaki akışın yönünü kuyunun derinliği mi belirler? Soldaki yükü 95 metreden 105 metreye yükselt. Tam 100 metrede iletkenliği değiştir.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2143,7 +2143,7 @@ window.ACELYA_CATALOG = {
   },
   "dis-ticaret-hadleri": {
     "title": "Dış Ticaret Haddi ve Satın Alma Gücü",
-    "tagline": "İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?",
+    "tagline": "Daha pahalıya sattığın ürün sana neden daha az mal getirebilir? İhracatı 120’de tut. İthalat fiyat endeksini 120’den 150’ye çıkar.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2205,7 +2205,7 @@ window.ACELYA_CATALOG = {
   },
   "donen-kolyelerde-sayma": {
     "title": "Dönen İki Renkli Kolyeleri Saymak",
-    "tagline": "Dört boncuğu iki renkle boya. Çeyrek turla yarım turda değişmeden kalan desenleri önce gözünle, sonra döngüleri sayarak bul.",
+    "tagline": "Bir kolye kaç adım sonra ilk hâline döner? Tekrarlı motifi seç. Birer adım dönüp kırmızı bağların kaybolduğu ilk iki konumu bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2334,7 +2334,7 @@ window.ACELYA_CATALOG = {
   },
   "durak-araligi-ve-erisim-suresi": {
     "title": "Durak Aralığı ve Yürüme Payı",
-    "tagline": "Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir.",
+    "tagline": "Kaldırılan durak komşunun yolunu uzatırken seninkini neden etkilemeyebilir? Evi 300 metreye getir. Aradaki iki durağı kaldırıp evi 600 metreye taşı.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2453,7 +2453,7 @@ window.ACELYA_CATALOG = {
   },
   "ekonomik-siparis-miktari": {
     "title": "Sipariş Sıklığı ile Stok Maliyetini Dengelemek",
-    "tagline": "Kırtasiyenin bir yıllık dosya stokunu izle. Her teslimatta rafı doldur, dosyaların ne hızla tükendiğini ölç ve sipariş gideriyle stok giderini dengele.",
+    "tagline": "Daha seyrek sipariş vermek hangi noktadan sonra pahalılaşır? Teslimatı 12’den 48 birime çıkar. Mavi eğrinin en alçak noktasını iki durumda da bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2467,7 +2467,7 @@ window.ACELYA_CATALOG = {
   },
   "eksik-yanitta-kismi-tanimlama": {
     "title": "Eksik Yanıtta Kısmi Tanımlama",
-    "tagline": "Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
+    "tagline": "Bütün zarfları açmadan sonucu öğrenebilir misin? Yeni yanıtları önce hayır say. On beş zarf aç. Ardından ek yanıtları evet sayıp altı zarfı dene.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -2702,7 +2702,7 @@ window.ACELYA_CATALOG = {
   },
   "emsal-ve-taban-oturumu": {
     "title": "Emsal, Kat Sayısı ve Taban Oturumu",
-    "tagline": "Parselin emsali sabitken kat sayısı zeminde kaplanan alanı nasıl değiştirir? Emsal, sayılan toplam kat alanının parsel alanına oranıdır.",
+    "tagline": "Daha çok kat alanı, daha küçük bir bahçe mi demektir? Önce dört kat ve 1,2 emsal seç. Sonra altı kat ve 1,8 emsali dene.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2716,7 +2716,7 @@ window.ACELYA_CATALOG = {
   },
   "en-buyuk-kalan-yontemi": {
     "title": "Tam Sayılı Temsilde En Büyük Kalan",
-    "tagline": "Kotalar kesirli, sandalyeler tam sayılı olduğunda temsil toplamını nasıl korursun?",
+    "tagline": "Bir puanlık oy farkıyla nasıl olur da bir sandalye el değiştirir? Sekiz kişilik kurul seç. A’nın oy payını %46’dan %45’e düşürürken sağdaki şeritleri izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2730,7 +2730,7 @@ window.ACELYA_CATALOG = {
   },
   "en-erken-teslim-tarihi": {
     "title": "Tek Makinede En Erken Teslim Tarihi",
-    "tagline": "Geç kalan en kötü işi korumak için süreleri mi, teslim tarihlerini mi sıralamalısın?",
+    "tagline": "Son sipariş aynı saatte biterken müşteri neden daha çok bekler? B’nin vadesini 4 yap. Sıralama kuralını değiştirip kırmızı aralığın hangi işe geçtiğini bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2866,7 +2866,7 @@ window.ACELYA_CATALOG = {
   },
   "es-yukselti-cizgilerinden-arazi-kesiti": {
     "title": "Eş Yükselti Çizgilerinden Arazi Kesiti",
-    "tagline": "Bir haritada izlediğin düz hat boyunca yolun nerede dikleştiğini kesitte nasıl görürsün?",
+    "tagline": "Bir tepenin hangi yamacı daha dik? Eğri aralığını 20 m seç. Zirveyi batıdan 100 m ve 300 m uzağa yerleştir.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2880,7 +2880,7 @@ window.ACELYA_CATALOG = {
   },
   "esdeger-hane-geliri": {
     "title": "Hane Büyüklüğü ve Eşdeğer Gelir",
-    "tagline": "Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?",
+    "tagline": "Bir doğum günü hane gelirini değiştirmeden karşılaştırmayı değiştirebilir mi? Geliri 4.800’de tut. Mavi simgeleri sırayla yeşile çevirip iki bölme sonucunu karşılaştır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2908,7 +2908,7 @@ window.ACELYA_CATALOG = {
   },
   "eslestirilmis-farklar-ve-kimlik": {
     "title": "Eşleştirilmiş Farklarda Kayıt Kimliği",
-    "tagline": "Bir öğrencinin puanı 13 düşmüş görünüyor. Sütunları kayıt harflerine göre eşleştir. Hata grup ortalamasında neden görünmüyor?",
+    "tagline": "Sınıfın ortalaması doğruyken herkesin karnesi yanlış olabilir mi? İkinci listeyi bir satır kaydır. Harfleri eşleştirip D’nin farkına bak.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -3313,7 +3313,7 @@ window.ACELYA_CATALOG = {
   },
   "formul-hafiza": {
     "title": "Formül Hafıza: On Altı Kart, Sekiz Yasa",
-    "tagline": "Hiçbir şey hatırlamayan biri bu oyunu ortalama 64 hamlede, kusursuz hafızalı biri 12.4 hamlede bitirir. Aradaki farkı bellek kapatır; belleğin en iyi yardımcısı da fiziktir: bir denklemi görünce adını bilmek.",
+    "tagline": "Bir ipin uzunluğuyla bir kumaşın alanı aynı sayıyla yazılabilir mi? Yarıçapı 2 cm seçip kartı değiştir. Sonra 3 cm için iki kartı yeniden oku.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3388,7 +3388,7 @@ window.ACELYA_CATALOG = {
   },
   "fotovoltaikte-sicaklik-katsayisi": {
     "title": "Güneş Hücresinde Sıcaklık Katsayısı",
-    "tagline": "Aynı ışınımı alan eş güçte iki modül sıcak bir öğleden sonra neden farklı güç verir? Sıcaklık katsayısı referans güç üzerinden uygulanır.",
+    "tagline": "Güneş aynı parlaklıktayken daha sıcak panel neden daha az güç verebilir? A’yı 410 W’a ayarla. Hücreleri 25 °C’den 45 °C’ye ısıtırken iki noktayı izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3490,7 +3490,7 @@ window.ACELYA_CATALOG = {
   },
   "gecirimsiz-yuzey-ve-akis": {
     "title": "Geçirimsiz Yüzeyin Akış Payı",
-    "tagline": "Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez? Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar.",
+    "tagline": "İki yüz metrekare taşı kaldırınca kaç metreküp suyun yolu değişir? Açılan alanı 200 m²’ye getir. Açık zeminin akış payını %40’tan %20’ye indir.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3639,7 +3639,7 @@ window.ACELYA_CATALOG = {
   },
   "geri-kazanimda-iki-verim": {
     "title": "Geri Kazanımda Toplama ve Ayırma",
-    "tagline": "Yirmi balyanın onunu tesise taşı. Ayırma verimi %90 ise mahalledeki ambalajların neden yalnız %45’i çıkışa ulaşıyor? Bantta her balyayı izle.",
+    "tagline": "Aynı miktarı geri kazanan iki mahalle neden farklı çözümler arar? Önce %60 topla, %80 ayır. Sonra oranların yerini değiştir.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3668,7 +3668,7 @@ window.ACELYA_CATALOG = {
   },
   "gezegen-savunmasi": {
     "title": "Gezegen Savunması: Newton'un Topuyla Yörünge",
-    "tagline": "Bir uydunun hız oklarını aynı başlangıca taşı. Yörüngeyi ters yönde dolaştığında ivme okunun ne zaman aynı kaldığını bul.",
+    "tagline": "Sürati değişmeyen bir uydu nasıl ivmelenir? Dönüşü 90° seçip yönü değiştir. Sonra deneyi 180° konumunda tekrarla.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3685,7 +3685,7 @@ window.ACELYA_CATALOG = {
   },
   "girdi-cikti-gereksinimi": {
     "title": "Girdi–Çıktı Modelinde Brüt Üretim",
-    "tagline": "Seksen birim nihai talebi karşılamak için neden seksenden fazla üretim gerekebilir?",
+    "tagline": "Seksen ruloluk sipariş için neden yüz yirmi rulo yetmeyebilir? Siparişi 80’de tut. İç kullanım payını %20’den %50’ye çıkarıp sarı kısmı izle.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3699,7 +3699,7 @@ window.ACELYA_CATALOG = {
   },
   "golde-suyun-kalis-suresi": {
     "title": "Gölde Suyun Kalış Süresi",
-    "tagline": "Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu? İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder.",
+    "tagline": "Bir göl ortalama on günde yenileniyorsa beş günde eski suyun yarısı çıkar mı? Süreyi 5 güne ayarla. Kalış süresini 5 günden 10 güne çıkar.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3887,7 +3887,7 @@ window.ACELYA_CATALOG = {
   },
   "hanoi-kuleleri": {
     "title": "Hanoi Kuleleri: Kendini Çağıran Bulmaca",
-    "tagline": "Büyük diskin geçişini iki küçük kule arasına yerleştir. En kısa yolun ortasını bul ve disk eklediğinde sürenin nasıl büyüdüğünü hesapla.",
+    "tagline": "En büyük diski taşımak için önce hangi küçük problemi çözersin? Dört diski seç. En büyüğünü sağa geçir. Küçük disklere dokunmadan değişen tek yeri bul.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3935,7 +3935,7 @@ window.ACELYA_CATALOG = {
   },
   "havza-hidrograflari": {
     "title": "İki Havzanın Hidrografı",
-    "tagline": "Aynı hacimde yağmur suyu iki dereye ulaşırken neden birinin debisi daha erken doruğa çıkar? Hidrograf bir kesitten geçen debinin zamanla değişimini gösterir.",
+    "tagline": "İki derenin getirdiği toplam su değişmeden taşkın tepesi alçalabilir mi? İkinci kolun tepesini 2 m³/s yap. Gecikmeyi sıfırdan dört saate çıkar.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3949,7 +3949,7 @@ window.ACELYA_CATALOG = {
   },
   "havza-su-butcesi": {
     "title": "Havzada Su Bütçesi Kapanışı",
-    "tagline": "Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur? Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir.",
+    "tagline": "Havzanın aralık sonunda yine aynı miktarda suyu varsa kasımda da böyle miydi? Önce yağışları 50 ve 70 mm seç. Sonra iki değerin yerini değiştir.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4153,7 +4153,7 @@ window.ACELYA_CATALOG = {
   },
   "iadeli-kaplarda-donus-orani": {
     "title": "İadeli Kapların İkinci Yolculuğu",
-    "tagline": "Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır? Aynı dönüş olasılığı her turda kalan kaplara uygulanır.",
+    "tagline": "Yüz kap satın aldın. Üç günde kaç öğün servis edebilirsin? Üç tur seç. Dönüş olasılığını %80’den %100’e çıkarıp ilk sütunu izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4181,7 +4181,7 @@ window.ACELYA_CATALOG = {
   },
   "ibre-ve-cetvelde-paralaks": {
     "title": "İbre ile Cetvel Arasında Paralaks",
-    "tagline": "İbre yerinden oynamıyor. Başını sağa eğince okuduğun değer hangi yöne kayar? Bakış çizgisini cetvele kadar izle.",
+    "tagline": "İbre kımıldamadan cetveldeki sayı değişebilir mi? Açıyı 45° seç. İbreyi 5 mm’den sıfıra indir. Sonra gözü sola taşı.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4226,7 +4226,7 @@ window.ACELYA_CATALOG = {
   },
   "iki-kot-arasinda-es-yukselti-yeri": {
     "title": "İki Kot Arasında Eş Yükseltinin Yeri",
-    "tagline": "Yalnızca iki noktada yükseklik ölçtüysen aradaki 110 metre çizgisini nereye koyarsın?",
+    "tagline": "Bir gölün kıyısı su bir metre yükselince kaç metre ilerler? Suyu 100 metrede tut. Orta kotu 90’dan 110 metreye çıkar. Kıyının hangi tarafa gittiğini izle.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4240,7 +4240,7 @@ window.ACELYA_CATALOG = {
   },
   "iki-referans-arasinda-suruklenme": {
     "title": "İki Referans Arasında Sürüklenme",
-    "tagline": "Alet sabah da öğleden sonra da 50 mm gösteriyor. Referans çubuğunun boyu sabitken okuması değişiyorsa ölçümün hangi dakikada yapıldığı neden önemli?",
+    "tagline": "İki denetim arasındaki dakikalarda alet ne yaptı? Saati 50’ye getir. Ek sapmayı açıp iki noktayı karşılaştır. Sonra saati sona götür.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4268,7 +4268,7 @@ window.ACELYA_CATALOG = {
   },
   "iki-yontem-arasinda-uyum": {
     "title": "İki Ölçüm Yönteminde Uyum",
-    "tagline": "İki cetvel beş parçanın boyunu ortalamada aynı buluyor. Peki ölçüm farkı en çok 1 mm olsun istiyorsan ikisini de kullanabilir misin?",
+    "tagline": "Ortalama fark sıfırken kapak niçin kutuya oturmaz? Sınırı 1 mm’de tut. B’ye önce sıfır, sonra 1 mm ekle. Kırmızı noktaları izle.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -4437,7 +4437,7 @@ window.ACELYA_CATALOG = {
   },
   "isgucune-katilim": {
     "title": "İşgücüne Katılım, İstihdam ve İşsizlik",
-    "tagline": "Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?",
+    "tagline": "İş bulanların sayısı artarken işsizlik oranı nasıl yükselebilir? Önce iki sayıyı da sıfırla. Sonra beş kişiyi işe yerleştir ve on yeni iş arayan ekle.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4451,7 +4451,7 @@ window.ACELYA_CATALOG = {
   },
   "isi-pompasinda-mevsimsel-performans": {
     "title": "Isı Pompasında Mevsimsel Performans",
-    "tagline": "Soğuk günlerde verilen ısının payı artınca mevsimlik performans neden basit ortalamadan ayrılır? Mevsimlik performans, dönem boyunca verilen toplam ısının çekilen toplam elektriğe oranıdır.",
+    "tagline": "Yılın iki bölümünde çalışan bir pompanın performansını nasıl birleştirirsin? Isı payını %50’ye getir. Soğuk dönemin katsayısını 2’den 4’e yükselt.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4479,7 +4479,7 @@ window.ACELYA_CATALOG = {
   },
   "isik-sondurme": {
     "title": "Işık Söndürme: 1 + 1 = 0 Cebiri",
-    "tagline": "Bir düğmeye iki kez basmak hiç basmamaktır. Bu tek kural, 25 ışıklı bulmacayı iki elemanlı bir sayı sisteminde 25 bilinmeyenli bir denklem takımına çevirir; çözümü deneme yanılma değil, lineer cebirdir.",
+    "tagline": "İkinci basış neden bazı lambaların izini siliyor? Önce ikinci sütunu seçip aynı yere iki kez bas. İkinci basışı üst sıraya ve sonra sol köşeye taşı.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4637,7 +4637,7 @@ window.ACELYA_CATALOG = {
   },
   "kaldirimda-kesintisiz-genislik": {
     "title": "Kaldırımın En Dar Kesiti",
-    "tagline": "Aynı iki donatının kaldırım boyunca yerini değiştirmek geçilebilir genişliği nasıl değiştirir? Bir güzergâhın kesintisiz genişliği en dar kesitinden okunur.",
+    "tagline": "Pano taşındı ama kaldırım neden genişlemedi? Panonun taşmasını 1,2 metreye ayarla. İleri kaymayı 1’den 2 metreye çıkar.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4686,7 +4686,7 @@ window.ACELYA_CATALOG = {
   },
   "kalibrasyon-dogrusundan-geri-okuma": {
     "title": "Kalibrasyon Doğrusunu Tersten Okumak",
-    "tagline": "Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?",
+    "tagline": "Ekranda 54 yazıyorsa sıcaklık neden 40 derece olabilir? Göstergeyi 54 yap. Duyarlılığı 1,3’ten 2’ye çıkarıp kesikli çizgiyi izle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4782,7 +4782,7 @@ window.ACELYA_CATALOG = {
   },
   "kapali-guzergahta-kapanmazlik": {
     "title": "Kapalı Güzergâhta Kapanmazlık",
-    "tagline": "Bahçenin dört kenarını ölçerek ilk kazığa dön. Hesabın neden birkaç metre ötede bittiğini bulmak için açıklığı iki yöne ayır.",
+    "tagline": "Başladığın kazığa vardın ama çizdiğin yol niçin kapanmadı? Kuzey farkını 4’te tut. Doğu farkını 3’ten −3’e taşı. Sonra ikisini de sıfırla.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4796,7 +4796,7 @@ window.ACELYA_CATALOG = {
   },
   "kapasite-faktoru-ve-tam-yuk-saati": {
     "title": "Kapasite Faktörü ve Tam Yük Saati",
-    "tagline": "Aynı saatte açılan iki santralin sayaçlarını izle. Yarım dolu kutuları eşleştirip kaç tam yük saati elde ettiğini bul.",
+    "tagline": "Bir gün boyunca hiç durmayan tesisin kapasite faktörü nasıl %50 olur? Önce sekiz saat ve %50 seç. Sonra dört saat ve %100 ile karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4810,7 +4810,7 @@ window.ACELYA_CATALOG = {
   },
   "kapida-binis-ve-durus": {
     "title": "İki Kapıda Biniş Süresi",
-    "tagline": "Ön kapıda 20 yolcu, arkada dört. Dört kişi sıra değiştirirse otobüs kaç saniye erken kalkar? İki kuyruğu aynı saatle izle.",
+    "tagline": "Otobüste iki kuyruğu eşit uzunlukta tutmak her zaman en hızlı yol mu? Öne 12 kişi koy. Arka kapıyı yavaşlatıp öndeki sayıyı 16’ya çıkar.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4913,7 +4913,7 @@ window.ACELYA_CATALOG = {
   },
   "karbon-geri-odeme-suresi": {
     "title": "Bir İyileştirmenin Karbon Geri Ödeme Süresi",
-    "tagline": "Evi yalıtmak ilk gün ek salıma yol açıyor. Sonraki yıllarda daha az enerji gerekiyor. İki hesabın eşitlendiği yılı bul, ardından bir yıl daha izle.",
+    "tagline": "Bir iyileştirmenin salımını karşılamak neden beklenenden uzun sürebilir? Yıllık tasarrufu 10’a ayarla. Altıncı yıla gelince ayarı sıfıra çek.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4927,7 +4927,7 @@ window.ACELYA_CATALOG = {
   },
   "karin-su-esdegeri": {
     "title": "Kar Örtüsünün Su Eşdeğeri",
-    "tagline": "Kar cetveli iki yerde de 20 cm gösteriyor. İki örneği erit ve eşit kalınlıktaki karların nasıl üç kat farklı miktarda su verebildiğini gör.",
+    "tagline": "Kar örtüsü inceldi. Su kaybettiğini nereden biliyoruz? Yoğunluğu 150 kg/m³ yap. Son kalınlığı 30 cm’den 15 cm’ye indir.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5315,7 +5315,7 @@ window.ACELYA_CATALOG = {
   },
   "kok-bolgesi-su-deposu": {
     "title": "Kök Bölgesinin Su Deposu",
-    "tagline": "İki tarlaya aynı yağmur yağıyor. Köklerin kullanabileceği suyu hesapla ve hangi tarlada ne kadar suyun derine sızdığını bul.",
+    "tagline": "Aynı tarlaya aynı yağmur akşam yağınca köklerde daha çok su kalabilir mi? Kullanımı 10 mm’de tut. Yağışı 10, 20 ve 30 mm yapıp iki parseli karşılaştır.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5421,7 +5421,7 @@ window.ACELYA_CATALOG = {
   },
   "koordinat-farkindan-semt-acisi": {
     "title": "Koordinat Farkından Semt Açısı",
-    "tagline": "Hedefi haritanın doğusundan batısına taşı. Kuzeye aynı uzaklıkta görünen iki yönün pusulada nasıl 45° ve 315° okunduğunu keşfet.",
+    "tagline": "Kuzeyin hemen solundaki bir hedefin açısı neden 360°’ye yakındır? Kuzey farkını 50 yap. Doğu farkını −50’den +50’ye taşı. Sonra ikisini de sıfırla.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5537,7 +5537,7 @@ window.ACELYA_CATALOG = {
   },
   "kritik-yol-ve-bolluk": {
     "title": "Proje Ağında Kritik Yol ve Bolluk",
-    "tagline": "Panolar ve aydınlatma aynı anda hazırlanıyor. İki ekibi ortak bir takvimde izle. Hangi gecikmenin serginin açılışını değiştireceğini bul.",
+    "tagline": "Bir iş geciktiği hâlde sergi nasıl tam gününde açılır? Işıkları 8 günde tut. Boyamayı 3 günden 6 güne çıkarırken kesikli çizgiyi izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5769,7 +5769,7 @@ window.ACELYA_CATALOG = {
   },
   "laspeyres-ve-paasche": {
     "title": "Fiyat Endekslerinde İki Sepet",
-    "tagline": "Aynı iki fiyat artışını izleyen iki endeks neden ayrı değerler verir?",
+    "tagline": "Fiyat etiketlerinde anlaşan iki kişi enflasyonu neden farklı ölçebilir? Elma fiyatını 4’e getir. Güncel sepette elma sayısını 5’ten 15’e çıkar.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5970,7 +5970,7 @@ window.ACELYA_CATALOG = {
   },
   "lorenz-egrisi-ve-gini": {
     "title": "Lorenz Eğrisi ve Gini Katsayısı",
-    "tagline": "Yüz pul, dört kişi ve iki ayrı paylaşım. Bir pulu elden ele taşı, alt yarının payını Lorenz eğrisinde bul ve aradaki alanı Gini katsayısıyla ölç.",
+    "tagline": "Gelirin yüzde otuzu alt yarıya gidiyor. Bu bilgi eşitsizliği anlatmaya yeter mi? Aktarımı sıfırda tutup iki çifti kendi içinde eşitle. Sarı noktaya ve eğrinin uçlarına bak.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6242,7 +6242,7 @@ window.ACELYA_CATALOG = {
   },
   "mayin-tarlasi": {
     "title": "Mayın Tarlası: Sayılardan Kesinlik Çıkarmak",
-    "tagline": "Her sayı sekiz komşu hakkında bir denklemdir. 16×16'lık tahtada 40 mayını bulmak; denklem çözmek, olasılığı sayarak hesaplamak ve bilgisayar biliminin bir milyon dolarlık sorusuna dokunmak demek.",
+    "tagline": "İki kare belirsizken üçüncü kareden nasıl emin olursun? İkili toplamı birde tut. Üçlü toplamı birden üçe çıkarırken olasılık satırlarını say.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6276,7 +6276,7 @@ window.ACELYA_CATALOG = {
   },
   "mercator-izdusumunde-yerel-alan": {
     "title": "Mercator İzdüşümünde Yerel Alan",
-    "tagline": "Kürede aynı büyüklükteki iki parkın Mercator haritasındaki izlerini karşılaştır. Çapı iki katına çıkan izin alanı kaç kat büyür?",
+    "tagline": "Küçük park haritada büyük parkı geçebilir mi? İkinci parkı 2 hektarda tut. Enlemi önce 45°, sonra 60° yap.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6514,7 +6514,7 @@ window.ACELYA_CATALOG = {
   },
   "minimaks-pismanlik": {
     "title": "Belirsizlikte En Küçük Azami Pişmanlık",
-    "tagline": "Hangi günün geleceği bilinmiyorsa, sonradan en fazla ne kadar fırsat kaçırmış olabileceğini nasıl sınırlarsın?",
+    "tagline": "Hava durumunu bilmeden bir konser alanı nasıl düzenlenir? B’yi 70’te tut. A’yı önce 50’ye, sonra 80’e getir. İki renkli aralığı karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6628,7 +6628,7 @@ window.ACELYA_CATALOG = {
   },
   "montaj-hatti-dengeleme": {
     "title": "Sabit İş Sırasında İstasyon Dengeleme",
-    "tagline": "Dört kısa işi iki istasyona yerleştirmek hangi çevrim sürelerinde mümkün olur?",
+    "tagline": "İki dakika boş yer varken neden bir tezgâh daha açılıyor? Çevrimi 4 yap. Sırayı değiştirip yan yana gelebilen iki parçayı bul. Ardından 5’i dene.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7001,7 +7001,7 @@ window.ACELYA_CATALOG = {
   },
   "ortak-hatanin-farka-etkisi": {
     "title": "Ortak Hata Fark Ölçümünü Nasıl Etkiler?",
-    "tagline": "Cetvellerin sıfırını kaydır. İki işaret yerinde dururken ölçtüğün aralık hangi koşulda değişir? Ardından belirsizliği iki okun arasında ölç.",
+    "tagline": "Yanlış bir cetvel doğru uzunluğu verebilir mi? İki uca da 2 ekle. Ardından ölçeği büyütüp eklenen değeri −2’ye getir.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7140,7 +7140,7 @@ window.ACELYA_CATALOG = {
   },
   "oyun-2048": {
     "title": "2048: İkinin Kuvvetleriyle Muhasebe",
-    "tagline": "İki 4’ün geçmişini renkli izlerden oku. Aynı satıra farklı puanlarla ulaşmayı dene ve toplamı koruyan işlemle puan getiren işlemi ayır.",
+    "tagline": "Aynı taşı elde eden iki oyuncu neden farklı puanlar alır? Başlangıç taşını 2 seç. Son iki taşı önceden birleştirip ilk hamlenin puanını karşılaştır.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7251,7 +7251,7 @@ window.ACELYA_CATALOG = {
   },
   "panel-duzleminde-isik-acisi": {
     "title": "Panel Düzleminde Işığın Geliş Açısı",
-    "tagline": "Paneli ışığa doğru çevir. Sarı gölgenin boyunu ölç ve aynı açıyı birim çemberde aç. 800 W/m² hangi açıda yarıya iner?",
+    "tagline": "İki kat büyük panel neden iki kat ışık yakalamıyor? Önce 1 m² ve 0° seç. Ardından alanı 2 m² yapıp açıyı 60°’ye çıkar.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7265,7 +7265,7 @@ window.ACELYA_CATALOG = {
   },
   "pareto-siniri": {
     "title": "İki Ölçütlü Tasarımda Pareto Sınırı",
-    "tagline": "Hem ucuzluğu hem kısa süreyi isteyen bir tasarımcı hangi seçenekleri baştan eleyebilir?",
+    "tagline": "Bir gün erken teslim için bir birim fazla ödemeye değer mi? Maliyet 6 iken M’yi 5 günden 6 güne taşı. Sarı noktanın taralı bölgeye girişini izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7344,7 +7344,7 @@ window.ACELYA_CATALOG = {
   },
   "permutasyonla-tam-etiket-sinamasi": {
     "title": "Permütasyonla Tam Etiket Sınaması",
-    "tagline": "Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?",
+    "tagline": "Altı dağıtım varken tek bir sonuç ne kadar sıra dışı olabilir? A’ya 3 ve 4’ü ver. Sonra yalnız sağ kuyruğu işaretleyip yeşil noktaları say.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -7462,7 +7462,7 @@ window.ACELYA_CATALOG = {
   },
   "piyasa-yogunlasmasi": {
     "title": "Pazar Payları ve Yoğunlaşma Endeksi",
-    "tagline": "Bir yayınevi diğerinden satış kazandığında pazarın toplamı değişmiyor. Peki payları temsil eden karelerin toplam alanı nasıl değişiyor?",
+    "tagline": "Satışlar el değiştirirken yoğunlaşma hangi noktada en düşük olur? Satışları sıfırdan yirmiye taşı. Sonra C ile D’yi birleştirip aynı yolu izle.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7507,7 +7507,7 @@ window.ACELYA_CATALOG = {
   },
   "pompajli-depolamada-enerji": {
     "title": "İki Hazne Arasında Depolanan Enerji",
-    "tagline": "İki hazneyi ayıran yüksekliği değiştir. Su aşağıya inerken açığa çıkan enerjinin ne kadarının elektriğe dönüştüğünü izle.",
+    "tagline": "Yüz kilovatsaatle suyu yukarı kaldırınca ne kadar elektrik geri gelir? İki verimi de %80’e getir. Sonra yalnız pompa verimini %90’a çıkar.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7521,7 +7521,7 @@ window.ACELYA_CATALOG = {
   },
   "pong": {
     "title": "Pong: Bir Topun Geometrisi",
-    "tagline": "1972'de bir barın bozuk para kutusunu dolduran oyun, aslında saf geometri: hız vektörü, duvarda yansıma ve raketin ucundaki 60 derecelik sır. Bilgisayarı yenmenin formülü de burada.",
+    "tagline": "Raketi nereye götüreceğini top yola çıktığında kestirebilir misin? Yatay hızı 4’te tut. Düşey hızı 1’den 2’ye çıkarıp son iki çizginin eğimine bak.",
     "field": "Oyun",
     "level": "Lise hazırlık",
     "minutes": 25,
@@ -7745,7 +7745,7 @@ window.ACELYA_CATALOG = {
   },
   "ramsey-ucgenleri": {
     "title": "Altı Noktada Tek Renkli Üçgenler",
-    "tagline": "Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?",
+    "tagline": "Altıncı sandalyeyi getirdiğinde hangi üçlü kaçınılmaz olur? Düzenleri sırayla tara. Beşgenin renklerini ters çevirip en az bir kalın üçgen aramayı sürdür.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7759,7 +7759,7 @@ window.ACELYA_CATALOG = {
   },
   "raster-hucrelerinde-kiyi-siniri": {
     "title": "Raster Hücrelerinde Kıyı Sınırı",
-    "tagline": "Kıyı bir metre ilerlediğinde haritadaki su alanı yüz metrekare artabilir mi? Aynı kıyıyı iki farklı kuralla karelere ayır.",
+    "tagline": "Gölün suyu çekilmeden haritadaki mavi alan küçülebilir mi? Kıyıyı 14 metrede tutup ağı sıklaştır. Sonra suyu 20 metreye ilerlet.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7773,7 +7773,7 @@ window.ACELYA_CATALOG = {
   },
   "raster-satir-sutundan-harita-konumu": {
     "title": "Raster Satır ve Sütunundan Harita Konumu",
-    "tagline": "Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?",
+    "tagline": "Görüntüde aşağı indiğinde haritada doğuya da gidebilir misin? Sütun numarasını 2’de tut. Satırı 2’den 3’e alıp sarı noktanın doğu koordinatını izle.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8047,7 +8047,7 @@ window.ACELYA_CATALOG = {
   },
   "ruzgar-hizinin-dagilimi": {
     "title": "Aynı Ortalama Hızda İki Rüzgâr",
-    "tagline": "İki gün de ortalama 6 m/s rüzgâr var. Sabahı biraz yavaşlatıp öğleden sonrayı aynı ölçüde hızlandır. Hava ne kadar güç taşıyor?",
+    "tagline": "Altı saatlik rüzgâr on sekiz saatte taşınandan daha çok enerji getirebilir mi? Yavaş hızı 4 m/s’de tut. Hızlı esen süreyi 12 saatten 6 saate indir.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8165,7 +8165,7 @@ window.ACELYA_CATALOG = {
   },
   "sayisal-gostergenin-kuantalama-araligi": {
     "title": "Sayısal Göstergenin Son Basamağı",
-    "tagline": "Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.",
+    "tagline": "Bir ölçü aleti neden bir anda bir milimetre sıçrar? Adımı 1 mm seç. Uzunluğu 10,49’dan 10,50’ye getir. Sonra adımı 0,2 mm yap.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8179,7 +8179,7 @@ window.ACELYA_CATALOG = {
   },
   "sefer-araligi-ve-bekleme": {
     "title": "Sefer Aralığı ve Durakta Bekleme",
-    "tagline": "Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler? Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar.",
+    "tagline": "Bir otobüs hattında ortalama bekleme artarken beş dakikayı aşanların payı aynı kalabilir mi? Alttaki ilk aralığı 5 yap. Bekleme sınırını 5’ten 10’a çıkar.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8207,7 +8207,7 @@ window.ACELYA_CATALOG = {
   },
   "sehir-uzaklik-metrikleri": {
     "title": "Bir Şehirde Üç Ayrı Uzaklık",
-    "tagline": "Üç sokak doğuda, üç sokak kuzeyde bir buluşma. Kurye, kuş ve oyun taşı aynı hedefe giderken neden üç ayrı uzaklık bulur?",
+    "tagline": "Aynı iki adres arasında üç ayrı uzaklık nasıl doğru olabilir? İki uzaklığı da 3 yap. Ardından yalnız doğu uzaklığını 4’e çıkar.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8287,7 +8287,7 @@ window.ACELYA_CATALOG = {
   },
   "shapley-ile-maliyet-paylasimi": {
     "title": "Ortak Maliyeti Shapley Değeriyle Paylaşmak",
-    "tagline": "İki kütüphaneyi ortak depoya iki ayrı sırayla yerleştir. Her birinin eklediği maliyeti say, ilk gelenin avantajını ya da dezavantajını iki sıranın ortalamasıyla gider.",
+    "tagline": "Depoya ilk gelen neden faturanın çoğunu üstlensin? Ortak fiyatı 80’de tut. B’nin kendi depo maliyetini 40’tan 60’a çıkar.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8624,7 +8624,7 @@ window.ACELYA_CATALOG = {
   },
   "snake": {
     "title": "Yılan: Izgarada Kuyruk ve Döngü",
-    "tagline": "1976'da bir oyun salonunda doğdu, yirmi yıl sonra yüz milyonlarca cebe girdi. Kuyruğunu kovalayan yılanın altında 1600 köşeli bir çizge, bir kuyruk veri yapısı ve her kareden tam bir kez geçen bir tur var.",
+    "tagline": "Yılan önden mi uzar, arkadan mı? Yemi üç kare uzağa koy. İkinci, üçüncü ve dördüncü adımda alt sıranın sol ucuna bak.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -8871,7 +8871,7 @@ window.ACELYA_CATALOG = {
   },
   "stok-devir-hizi": {
     "title": "Stok Devir Hızı ve Stokta Kalma Süresi",
-    "tagline": "Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?",
+    "tagline": "Yılın ilk ve son günündeki aynı iki fotoğraf neyi saklar? Son stoku 60 yap. Orta stoku 60’tan 100’e çıkarırken iki yatay çizgiyi karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9129,7 +9129,7 @@ window.ACELYA_CATALOG = {
   },
   "terazi-kollarini-degistirme": {
     "title": "Terazide Kefeleri Değiştirmek",
-    "tagline": "Kolları eşit olmayan bir terazide aynı taşı iki kefede sırayla tart. İki farklı ölçümden taşın gerçek kütlesini nasıl bulursun?",
+    "tagline": "Bir taş nasıl iki farklı ağırlıkla dengelenebilir? Sol kolu 15 cm yap. Taşı karşıya alıp iki değeri oku. Sonra kolları eşitle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9200,7 +9200,7 @@ window.ACELYA_CATALOG = {
   },
   "tetris": {
     "title": "Tetris: Dört Karenin Matematiği",
-    "tagline": "Parçayı çeyrek tur döndür. Dört kareden kaçının tabana değdiğini bul ve tek bir boşluğun satırın kaderini nasıl değiştirdiğini izle.",
+    "tagline": "Dört kare ekleyip altı kare eksiltebilir misin? Sekiz kareyle başla. Parçayı yatay çubuğa çevir. Ardından alt sırayı altı kareye indir.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -9234,7 +9234,7 @@ window.ACELYA_CATALOG = {
   },
   "toplama-oncesi-yuvarlama": {
     "title": "Toplamadan Önce mi Sonra mı Yuvarlamalı?",
-    "tagline": "Beş levhanın her birinde görünmez olan birkaç yüzde birlik payı büyüt, yan yana diz. Toplamı yazarken son basamakta neden fark oluştuğunu gör.",
+    "tagline": "Bir levhada görünmeyen fark on levhada ne kadar büyür? Beş levhayla başla. Uzunluğu 1,24’ten 1,26’ya çıkarıp farkın işaretini izle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9574,7 +9574,7 @@ window.ACELYA_CATALOG = {
   },
   "uzay-kosucusu": {
     "title": "Uzay Koşucusu: Tek Tuşla Yerçekimi",
-    "tagline": "Yüksekliği iki adım üst üste aynı kalan aracı izle. Aynı sıçrayışta yatay hızı yarıya indir ve havada geçen süreyi ölç.",
+    "tagline": "Bir fotoğraftan koşucunun yükseldiğini anlayabilir misin? İkinci adımda dur. Halkaya ulaşana kadar zamanı ilerlet. Yatay hızı yarıya indirip yeniden izle.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9777,7 +9777,7 @@ window.ACELYA_CATALOG = {
   },
   "yasam-oyunu": {
     "title": "Yaşam Oyunu: İki Kuraldan Bir Evren",
-    "tagline": "Kareli bir kâğıt ve iki kural: üç komşu doğurur, iki ya da üç komşu yaşatır. Conway'in 1970'te bulduğu bu oyunda desenler yürür, çoğalır, hatta hesap yapar. Bu sayfadaki evren ise bir simit.",
+    "tagline": "Üç hücreden oluşan bir çizgi nasıl yerinde döner? İki komşu seç. Ortadaki halkayı doldurup boşalt. Aynısını üç komşuyla tekrarla.",
     "field": "Oyun",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -9811,7 +9811,7 @@ window.ACELYA_CATALOG = {
   },
   "yaya-gecidinde-dolambac": {
     "title": "Yaya Geçidinin Konumu ve Dolambaç",
-    "tagline": "Karşı kapı yirmi metre uzakta. Geçidi yana kaydırıp yürüdüğün yolu açarak ölç. Bir kez taşıdığın geçit neden iki kaldırımda da iz bırakıyor?",
+    "tagline": "Aynı kısa yolu veren kaç geçit yeri bulabilirsin? Hedefi 70’te tut. Geçidi 20’den 70’e, ardından 75’e taşı.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9896,7 +9896,7 @@ window.ACELYA_CATALOG = {
   },
   "yerinde-elektrik-kullanimi": {
     "title": "Güneş Elektriğini Yerinde Kullanmak",
-    "tagline": "Çatı 12 kWh üretiyor, ev 12 kWh tüketiyor. Bir cihazın çalışma saatini değiştirip güneş batınca sayacın hangi yönde ilerlediğini izle.",
+    "tagline": "Çatında elektrik üretiyorsan gece neden hâlâ elektrik alıyorsun? Üretimi 8 kWh yap. Gündüz kullanımını 4’ten 8’e, ardından 12’ye çıkar.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9942,7 +9942,7 @@ window.ACELYA_CATALOG = {
   },
   "yoksulluk-acigi": {
     "title": "Yoksulluk Sınırı ve Açık Endeksi",
-    "tagline": "Aynı haneye iki farklı tutarda destek ver. Sınırın altındaki hane sayısı ile toplam gelir açığı aynı anda mı değişiyor?",
+    "tagline": "Açık değişmediği hâlde yoksulluk oranı nasıl artar? Eşiği 100 seç. A’ya giden tutarı 15’ten 16’ya çıkar. İki kırmızı bölümün boylarına bak.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9973,7 +9973,7 @@ window.ACELYA_CATALOG = {
   },
   "yolcu-kilometre-ve-yolculuk": {
     "title": "Otuz Yolculuk Kaç Yolcu-Kilometre Eder?",
-    "tagline": "Biniş sayısı aynı olan iki hatta sunulan ulaşım miktarı hangi ölçüyle ayrışır? Yolcu-kilometre, her kesitin uzunluğuyla o kesitte taşınan yolcu sayısının çarpımlarını toplar.",
+    "tagline": "Otuz yolcudan hangilerinin yolu durak değişince uzar? Devam edenlerin sayısını 15’e getir. Ara durağı 2’den 3’e kaydır.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -10004,7 +10004,7 @@ window.ACELYA_CATALOG = {
   },
   "yuk-sure-egrisi": {
     "title": "Yük-Süre Eğrisini Okumak",
-    "tagline": "Bir atölyenin en yoğun altı saatini yan yana getir. Günlük tüketimi hâlâ bulabiliyorsun. Peki motorların öğle arasında çalıştığını anlayabilir misin?",
+    "tagline": "Elektrik sayacından motorların kaçta çalıştığını öğrenebilir misin? Eşiği 5 kW’a getir. Sütunları sırala, sonra sınırı bir birim yükselt.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -10018,7 +10018,7 @@ window.ACELYA_CATALOG = {
   },
   "yuku-artirip-azaltirken-histerezis": {
     "title": "Yükü Artırıp Azaltırken Histerezis",
-    "tagline": "Bir yaya asılı yük aynıyken önceki hareket yönü göstergenin okumasını değiştirebilir mi?",
+    "tagline": "Terazi elli birime gelirken nereden geldiğini hatırlar mı? Yükü 50’ye ayarla. İki okumaya da 2 ekle. Ardından yükü 100’e çıkar.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -10032,7 +10032,7 @@ window.ACELYA_CATALOG = {
   },
   "yuzde-egim-ve-egim-acisi": {
     "title": "Yüzde Eğim ile Eğim Açısı",
-    "tagline": "Rampanın ucunu yükselt. Tabelada %100 yazdığında yolun neden hâlâ yatayla 45° yaptığını üçgenin kenarlarından oku.",
+    "tagline": "Tabelada yüzde yüz yazıyorsa yol dikey mi? Açıyı 45° yap. Yolu 100 metreden 50 metreye kısalt. Sonra açıyı 30°’ye getir.",
     "field": "Yer ve Çevre Bilimleri",
     "level": "Lise–Lisans",
     "minutes": 25,

@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
   "predict": "Panolar mı, ışıklar mı önce hazır olacak? Diğer ekip işini bitirene kadar kaç günlük bir pay kalacak?",
   "transfer": {
-    "prompt": "Bir sergi için afiş baskısı dört, salon hazırlığı altı gün sürüyor. İkisi aynı anda başlıyor. Her iki iş bittikten sonra kurulum bir gün alıyor. Baskıyı bir güne indirmek açılışı öne çeker mi?",
-    "answer": "Salon altıncı günün sonunda hazır olacağı için kurulum yine yedinci gün biter. Baskı kolunun başlangıçta iki günlük boşluğu vardı. Baskıyı hızlandırmak yalnızca bu boşluğu büyütür."
+    "prompt": "Boyama yedi gün, ışıklar altı gün. Kurulumu bir gün kısaltırsan açılış nasıl değişir?",
+    "answer": "Uzun kol 3 + 7 = 10 gün sürer. Kurulum her iki kolun da ardından geldiği için açılış on ikinci günden on birinci güne gelir."
   },
   "slug": "kritik-yol-ve-bolluk",
   "title": "Proje Ağında Kritik Yol ve Bolluk",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Panolar ve aydınlatma aynı anda hazırlanıyor. İki ekibi ortak bir takvimde izle. Hangi gecikmenin serginin açılışını değiştireceğini bul.",
-  "hook": "Bir serginin panolarını iki gün erken bitiriyorsun. Açılış yine aynı gün. Uğraştığın iki gün nereye gitti? Işık ekibinin takvimine de bak.",
-  "bigIdea": "İki işi birden bekleyen bir görev, son ekip hazır olduğunda başlayabilir. Erken biten kolun gecikme payına bolluk denir. Bir işin süresi değiştiğinde hangi kolun takvimi belirlediği de değişebilir.",
+  "tagline": "Bir iş geciktiği hâlde sergi nasıl tam gününde açılır? Işıkları 8 günde tut. Boyamayı 3 günden 6 güne çıkarırken kesikli çizgiyi izle.",
+  "hook": "Bir iş geciktiği hâlde sergi nasıl tam gününde açılır? Panoların montajı için aydınlatma ekibini de bekliyorsun. Panolar bugün yetişmezse yarın kuruluma geçebilir misin? Bunu anlamak için diğer ekibin takvimini de aç.",
+  "bigIdea": "Paralel işlerin buluştuğu noktada en geç biteni beklersin. Bir işin proje sonunu geciktirmeden kullanabileceği süreye bolluk denir.",
   "story": [
     "Bir galerinin anahtarını pazartesi sabahı aldın. Bir ekip üç gün boyunca panoları hazırlayacak. Ardından resimleri bu panolara yerleştirecek. Öteki ekip ilk günden itibaren aydınlatma üzerinde çalışacak. Galerinin ortasında ise iki ekibi de bekleyen son bir iş var. Panoları asıp ışıkların yönünü ayarlamak.",
     "Pano ekibinin altı günde, ışık ekibinin sekiz günde hazır olduğunu düşün. Panolar altıncı günün sonunda beklemeye başlar. İki gün boyunca ışık ekibi çalışmaya devam eder. Sergiyi bir gün öne çekmek istiyorsan hangi ekibin işini kısaltman daha etkili olur?"
@@ -29,31 +29,55 @@ window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
     {
       "heading": "Kritik yol değişebilir",
       "body": "En erken bitişi belirleyen yolun gecikme payı sıfırdır. İki kol da sekizinci günün sonunda tamamlanırsa iki kritik yol oluşur. O durumda yalnızca bir kolu hızlandırmak son kurulumu öne çekmez."
+    },
+    {
+      "heading": "Kritik yol el değiştirdiğinde",
+      "body": "Pano hazırlığının ilk üç günü çizimde mavi. Boyama bunun üstüne ekleniyor. Işıklar sekiz günde hazırsa boyama için beş gün var. İlk dört günde kazanılan her saat ekip için yararlı olabilir ama açılış zamanını değiştirmez.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki günlük gecikmenin izi</strong>",
+        "B dört gün sürecekti. Malzeme gecikince altı güne çıktı. Sergi kaç gün ertelenir?",
+        "İlk durumda A + B = 3 + 4 = 7. Işık ekibi sekiz günde hazır olur. Kurulumla süre 10 gün.",
+        "Yeni durumda A + B = 3 + 6 = 9. Pano ekibi bu kez bir gün daha geç bitirir.",
+        "Kurulumu da ekle. Yeni bitiş 9 + 2 = 11 gün.",
+        "B iki gün uzadı. İlk gün eski bolluğu tüketti, ikinci gün açılışı bir gün geciktirdi."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Karşılaştırmayı aç</a>. B işinin süresini değiştir. Sabit örnekle seçtiğin örneğin önce iki hazırlık süresini, sonra ortak kurulumla birlikte bitiş gününü karşılaştır.",
+    "intro": "İlk soruda <a href=\"#acilis-gunu\">Kurulum ne zaman başlayabilir?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Kurulum ne zaman başlayabilir?",
+        "id": "deney-acilis-gunu",
+        "predict": "Her iki ekip aynı gün hazır olduğunda yalnız birini hızlandırmak açılışı erkene alır mı?",
+        "do": "Işıkları 8 günde tut. Boyamayı 3 günden 6 güne çıkarırken kesikli çizgiyi izle.",
+        "observe": "Önce panolar bekler. Beş günlük boyamada pay sıfırlanır, altıncı günde ışık ekibi bekler.",
+        "explain": "Bu örnekte ekipler bağımsız çalışıyor. Aynı vinci sırayla kullanmaları gerekse takvimde yeni bir bağımlılık doğardı."
+      },
       {
         "title": "B işinin süresi · 3 gün",
         "predict": "B üç gün sürerse hazırlıkların bitişini hangi ekip belirler?",
         "do": "Üç günü seçip örneği sabitle. A’nın üç gününü B’nin üç gününe ekle.",
         "observe": "Panolar altı günde bitiyor. Sekiz günlük ışık işi henüz tamamlanmadığı için iki gün bekleniyor.",
-        "explain": "Kurulum sekiz gün geçince başlayabilir. Son iki günü ekleyince on gün bulursun."
+        "explain": "Kurulum sekiz gün geçince başlayabilir. Son iki günü ekleyince on gün bulursun.",
+        "id": "deney-b-isinin-suresi-3-gun"
       },
       {
         "title": "B işinin süresi · 5 gün",
         "predict": "B’ye iki gün daha eklemek açılışı da iki gün geciktirecek mi?",
         "do": "B’yi beş gün yap. İki paneldeki toplam süreyi ve bolluk değerlerini karşılaştır.",
         "observe": "Panoların süresi sekiz güne çıktı. İki ekip aynı anda hazır. Proje hâlâ on gün.",
-        "explain": "Önceki örnekteki iki günlük pay kullanıldı. Bundan sonra hangi ekip gecikirse geciksin açılış etkilenir."
+        "explain": "Önceki örnekteki iki günlük pay kullanıldı. Bundan sonra hangi ekip gecikirse geciksin açılış etkilenir.",
+        "id": "deney-b-isinin-suresi-5-gun"
       },
       {
         "title": "B işinin süresi · 8 gün",
         "predict": "B sekiz gün olursa ışık ekibinin bir günü daha olması neyi değiştirir?",
         "do": "B için sekiz günü seç. A ile B toplamından C’nin sekiz gününü çıkar.",
         "observe": "Pano işleri on bir gün sürüyor. Işıkların üç günlük payı var. Toplam süre on üç gün.",
-        "explain": "C bir gün uzarsa hâlâ iki gün erken hazır olur. Panoların on birinci günün sonunda bitmesi kurulumu belirler."
+        "explain": "C bir gün uzarsa hâlâ iki gün erken hazır olur. Panoların on birinci günün sonunda bitmesi kurulumu belirler.",
+        "id": "deney-b-isinin-suresi-8-gun"
       }
     ]
   },
@@ -72,14 +96,14 @@ window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
     }
   ],
   "worked": {
-    "title": "İki günlük gecikmenin izi",
-    "prompt": "B dört gün sürecekti. Malzeme gecikince altı güne çıktı. Sergi kaç gün ertelenir?",
+    "title": "İki yolun da kritik olduğu gün",
+    "prompt": "Boyama beş gün, ışıklar sekiz gün sürüyor. Boyamayı bir gün kısaltsan ne kazanırsın?",
     "steps": [
-      "İlk durumda A + B = 3 + 4 = 7. Işık ekibi sekiz günde hazır olur. Kurulumla süre 10 gün.",
-      "Yeni durumda A + B = 3 + 6 = 9. Pano ekibi bu kez bir gün daha geç bitirir.",
-      "Kurulumu da ekle. Yeni bitiş 9 + 2 = 11 gün."
+      "Panolar üç gün hazırlıkla birlikte sekiz günde bitiyordu.",
+      "Kısaltma sonrası yedi günde hazırlar. Işıkları yine sekiz gün beklersin.",
+      "İki günlük kurulum sekizinci günün sonunda başlar."
     ],
-    "result": "B iki gün uzadı. İlk gün eski bolluğu tüketti, ikinci gün açılışı bir gün geciktirdi."
+    "result": "Sergi yine onuncu günün sonunda açılır. Kazandığın bir gün artık panoların bekleme payıdır."
   },
   "misconceptions": [
     {
@@ -123,14 +147,14 @@ window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
   },
   "quiz": [
     {
-      "question": "B yedi gün sürerse son iki günlük kurulum dâhil proje ne kadar sürer?",
+      "question": "Bolluğu iki gün olan bir iş üç gün gecikirse diğer süreler sabitken proje ne kadar uzar?",
       "options": [
-        "10 gün",
-        "12 gün",
-        "20 gün"
+        "İki gün",
+        "Bir gün",
+        "Üç gün"
       ],
       "answer": 1,
-      "explanation": "A ve B toplam 10 gün. C o sırada bittiği için 10 güne yalnızca son iki gün eklenir."
+      "explanation": "İlk iki gün mevcut bekleme süresini tüketir. Üçüncü gün ortak bitişi ileri taşır."
     },
     {
       "question": "B beş günse hangi hazırlık kolunda gecikme payı var?",
@@ -189,5 +213,12 @@ window.ACELYA_DIGEST["kritik-yol-ve-bolluk"] = {
       "question": "Dokuzuncu günün sonunda hangi ekip bir gün önce hazırdı?",
       "description": "Işıklar sekizinci günün sonunda hazır. Düşey çizgi dokuzda, pano ekibi on gün dolunca bitecek."
     }
+  },
+  "reading": {
+    "question": "Bir iş geciktiği hâlde sergi nasıl tam gününde açılır?",
+    "intro": "Panoların montajı için aydınlatma ekibini de bekliyorsun. Panolar bugün yetişmezse yarın kuruluma geçebilir misin? Bunu anlamak için diğer ekibin takvimini de aç.",
+    "lens": "Panolar hazır olduğunda ışık şeridinin ucuna bak. İki şerit arasındaki bekleme payı hangi ekibe ait?",
+    "practice": "İki ekibi buluştur",
+    "takeaway": "Paralel işlerin buluştuğu noktada en geç biteni beklersin. Bir işin proje sonunu geciktirmeden kullanabileceği süreye bolluk denir."
   }
 };

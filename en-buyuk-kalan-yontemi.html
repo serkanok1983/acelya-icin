@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Kotalar kesirli, sandalyeler tam sayılı olduğunda temsil toplamını nasıl korursun?">
+  <meta name="description" content="Bir puanlık oy farkıyla nasıl olur da bir sandalye el değiştirir? Sekiz kişilik kurul seç. A’nın oy payını %46’dan %45’e düşürürken sağdaki şeritleri izle.">
   <title>Tam Sayılı Temsilde En Büyük Kalan</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="en-buyuk-kalan-yontemi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Tam Sayılı Temsilde En Büyük Kalan</h1><p>Kotalar kesirli, sandalyeler tam sayılı olduğunda temsil toplamını nasıl korursun?</p></header>
+    <section class="field-study" data-after-concepts id="kesir-yarisi" aria-labelledby="kesir-yarisi-baslik">
+  <h3 id="kesir-yarisi-baslik">Son sandalyeyi kime verirsin?</h3>
+  <p>Sekiz kişilik kurul seç. A’nın oy payını %46’dan %45’e düşürürken sağdaki şeritleri izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üç grubun tam kotaları ve kalan kesir sırasıyla verilen ek sandalyeler" aria-describedby="kesir-yarisi-sonuc">
+    <defs><linearGradient id="kesir-yarisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kesir-yarisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kesir-yarisi-a">A’nın oy payı <b></b></label><input id="kesir-yarisi-a" type="range" min="40" max="55" step="1" value="46" data-unit="%"></div>
+  <div class="field-row"><label for="kesir-yarisi-b">Kurul büyüklüğü <b></b></label><input id="kesir-yarisi-b" type="range" min="5" max="15" step="1" value="8" data-unit=" sandalye"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Oyları B’den A’ya taşı">Oyları B’den A’ya taşı</button>
+    <label for="kesir-yarisi-hiz">Hız</label>
+    <select id="kesir-yarisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kesir-yarisi-sonuc" for="kesir-yarisi-a kesir-yarisi-b"></output>
+  <p>Solda yeşil kutular tam kotaları, sarılar ek yerleri gösterir. Sağda her şeridin tam genişliği bir sandalyedir.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Dağıtılacak sandalye sayısı</h2>
       <p>Üç bölgenin nüfus payları yüzde 46, 33 ve 21. Kurul için seçtiğin sandalye sayısını önce bu paylarla çarp. Sonucun tam kısmı verildikten sonra boş sandalyelerin hangi bölgeye gitmesi gerektiğine kalan kesirler karar verir.</p>
@@ -52,5 +73,23 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kesir-yarisi", ({label,line,box,mint,gold,fmt},p,n)=>{
+ const q=[p,79-p,21].map(v=>v*n),a=q.map(v=>Math.floor(v/100));
+ const left=n-a[0]-a[1]-a[2];
+ const winners=[0,1,2].sort((i,j)=>q[j]%100-q[i]%100||i-j).slice(0,left);
+ for(const [i,v] of q.entries()){
+   const y=39+56*i;
+   label(21,y,"ABC"[i]);
+   for(let j=0;j<a[i];j++)box(41+j*17,y-10,14,20,mint,1);
+   if(winners.includes(i)){box(41+a[i]*17,y-10,14,20,gold,1);a[i]++}
+   line(208,y,277,y);box(208,y-5,.69*(v%100),10,gold,2);label(312,y,fmt(v%100/100));
+ }
+ label(176,193,"A · B · C",gold);
+ label(176,222,a.join(" · "),mint,19);
+ return "A %"+p+", B %"+(79-p)+", C %21 oy aldı. "+left+" ek sandalye. "+(left?"Kalan sırası "+winners.map(i=>"ABC"[i]).join(", ")+".":"Tam kotalar bütün kurulu doldurdu.");
+});
+</script>
 </body>
 </html>

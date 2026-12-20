@@ -5,17 +5,18 @@ window.ACELYA_DIGEST["dahil-olma-olasiligi-ve-toplam"] = {
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
-  "hook": "Üç kütüphane rafı sayım için seçildi. Raflarda 4, 6 ve 8 kitap var. Son rafın seçilme şansı ötekilerin yarısıysa bu sekiz kitap, kütüphanedeki toplam kitap sayısını tahmin ederken ne kadar ağırlık taşımalı?",
+  "tagline": "Altı kitap sayıp toplam hesabına neden yirmi dört yazarsın? Altı kitap için olasılığı 1/4 yap. Sonra sekiz kitap için 1/3’ü seç.",
+  "hook": "Altı kitap sayıp toplam hesabına neden yirmi dört yazarsın? Kütüphanedeki çocuk raflarına her sayımda, depodaki raflara dört sayımda ortalama bir kez uğruyorsun. İki yerde de altı kitap buldun. Depoda seyrek gördüğün rafın payını nasıl korursun?",
   "predict": "Üçüncü kartın değeri toplam tahminine kaç birim olarak yansıyacak?",
   "transfer": {
-    "prompt": "Bir sayımda iki dükkânın her birinde 12 bisiklet görüldü. İlkinin örnekleme girme olasılığı yarım, ikincininki dörtte bir. Tahmin edilen toplama hangisi daha çok katkı yapar?",
-    "answer": "İlk dükkânın ağırlığı 2, ikincininki 4 olur. Katkıları sırasıyla 24 ve 48 bisiklettir. İkinci dükkân daha seyrek örneğe girdiği için seçildiğinde aynı gözlem toplam tahmininde iki kat ağırlık taşır."
+    "prompt": "Kapalı bir odanın seçilme olasılığı sıfırsa odadaki kitapları bu yöntemle hesaba katabilir misin?",
+    "answer": "Hayır. Sıfıra bölemem ve o odadan hiç kayıt gelmez. Ya seçim planını değiştirir ya da toplamın hangi odaları kapsadığını daraltırım."
   },
-  "bigIdea": "Seyrek seçilen birimlerin katkısı ters dahil olma olasılığıyla büyür; tasarıma göre beklenen toplam gerçek toplamı verir.",
+  "bigIdea": "Her seçilen rafın kitap sayısını örneğe girme olasılığına böl. Bu katkıların toplamı, her rafın seçilme şansı pozitifse tekrarlanan seçimlerde ortalama olarak gerçek toplamı verir.",
   "story": [
     "Seçilmiş üç rafta 4, 6 ve 8 kitap sayılmıştır. İlk iki rafın örnekleme dahil olma olasılığı 0,5’tir. Üçüncü raf için tasarımın verdiği olasılığı değiştirebilirsin. Karşılaştırma aynı gözlenen yanıtların farklı tasarım bilgisiyle ne anlama geldiğini gösterir.",
-    "Her rafta pozitif ve bilinen bir dahil olma olasılığı olmalı. Tek bir çekilişte sonuç gerçek toplama eşit olmak zorunda değildir. Bu örnek yalnız toplamı hesaplıyor. Tahminin varyansı için genellikle iki rafın birlikte örneğe girme olasılıkları da gerekir."
+    "Her rafta pozitif ve bilinen bir dahil olma olasılığı olmalı. Tek bir çekilişte sonuç gerçek toplama eşit olmak zorunda değildir. Bu örnek yalnız toplamı hesaplıyor. Tahminin varyansı için genellikle iki rafın birlikte örneğe girme olasılıkları da gerekir.",
+    "Gezici kütüphanenin listesinde bir köyün adı iki kez yazılıydı. Görevli ikinci satırı silmeden önce çekilişin nasıl yapıldığını sordu. Bir satır seçiliyorsa iki kez yazılan köyün şansı da ikiye katlanmıştı. Önce kura düzenini bilmek, sonra defterdeki sayıları toplamak gerekiyordu."
   ],
   "core": [
     {
@@ -29,31 +30,54 @@ window.ACELYA_DIGEST["dahil-olma-olasiligi-ve-toplam"] = {
     {
       "heading": "Toplam tahmini",
       "body": "Kesin seçilen birimi birle çarparsın. Sekiz kitap sekiz kitaplık katkıdır. Örnekleme hiç giremeyen birim için ters olasılık ağırlığı tanımlanamaz. Her rafta pozitif ve bilinen bir dahil olma olasılığı olmalı."
+    },
+    {
+      "heading": "Bir kez görünmenin karşılığı",
+      "body": "Her sayımda seçilme şansı dörtte bir olan altı kitaplık bir raf düşün. Seçilirse katkısı 24, seçilmezse sıfırdır. Bu iki olasılığın ağırlıklı ortalaması 24 × 1/4 + 0 × 3/4 = 6 eder. Dört sayımın herhangi birinde bu rafı mutlaka göreceğini söyleyemezsin.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Dahil Olma Olasılığıyla Toplam · hesabı kur</strong>",
+        "Ters ağırlığın azalması. Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
+        "Üçüncü rafın olasılığı 0,25 iken katkılar 4/0,5 = 8, 6/0,5 = 12 ve 8/0,25 = 32 kitaptır.",
+        "Koleksiyon toplamı için tahmin 52 kitaptır.",
+        "Seyrek seçilen birimlerin katkısı ters dahil olma olasılığıyla büyür; tasarıma göre beklenen toplam gerçek toplamı verir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
+    "intro": "İlk soruda <a href=\"#raf-agirligi\">Bir rafın ağırlığını değiştir</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Bir rafın ağırlığını değiştir",
+        "id": "deney-raf-agirligi",
+        "predict": "Altı kitaplık bir raf toplam tahminine hangi koşulda sekiz kitaplık raf kadar katkı yapabilir?",
+        "do": "Altı kitap için olasılığı 1/4 yap. Sonra sekiz kitap için 1/3’ü seç.",
+        "observe": "İki ayarda da toplam 24 kitap görünür. Sıra sayıları farklıdır.",
+        "explain": "Yeşil sırada gerçekten sayılan kitaplar var. Sarı sıralar ağırlığın hesaba eklediği payı gösterir."
+      },
       {
         "title": "Nadir seçilen raf",
         "predict": "“Üçüncü kaydın dahil olma olasılığı” için 0,1 seçildiğinde tahmin edilen toplam için hangi değeri beklersin?",
         "do": "“Üçüncü kaydın dahil olma olasılığı” sürgüsünü ilk konuma (0,1) al. Tablodaki girdileri incele ve sonucu hesapla.",
         "observe": "Seçilen kayıt sırasıyla okunduğunda ağırlıklı katkı (kitap) için tabloda şu değerler görülür: Kayıt 1 → 8 kitap, Kayıt 2 → 12 kitap, Kayıt 3 → 80 kitap. Hesabın sonucu 100 kitap.",
-        "explain": "Olasılık paydada yer alır. Payda yarıya inince aynı sekiz kitap iki kat katkı verir. Üçüncü rafın olasılığı 0,25 iken katkılar 4/0,5 = 8, 6/0,5 = 12 ve 8/0,25 = 32 kitaptır. Koleksiyon toplamı için tahmin 52 kitaptır."
+        "explain": "Olasılık paydada yer alır. Payda yarıya inince aynı sekiz kitap iki kat katkı verir. Üçüncü rafın olasılığı 0,25 iken katkılar 4/0,5 = 8, 6/0,5 = 12 ve 8/0,25 = 32 kitaptır. Koleksiyon toplamı için tahmin 52 kitaptır.",
+        "id": "deney-nadir-secilen-raf"
       },
       {
         "title": "Ters ağırlığın azalması",
         "predict": "Üçüncü kaydın dahil olma olasılığı 0,1 yerine 0,4 olduğunda tahmin edilen toplam nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
         "do": "İlk ayarı (0,1) oku. Ardından 0,4 seçerek aynı göstergeyi karşılaştır.",
         "observe": "Tahmin edilen toplam ilk ayarda 100 kitap, 0,4 seçildiğinde 40 kitap. İki durumda da hesap kuralı aynı.",
-        "explain": "Her gözlenen kitap sayısını o rafın dahil olma olasılığına böl. Bu katkıların toplamı Horvitz–Thompson toplam tahminidir. Bir rafın katkısı seçilmediğinde sıfır, seçildiğinde y/π olduğundan seçime göre beklenen katkı π × y/π = y eder."
+        "explain": "Her gözlenen kitap sayısını o rafın dahil olma olasılığına böl. Bu katkıların toplamı Horvitz–Thompson toplam tahminidir. Bir rafın katkısı seçilmediğinde sıfır, seçildiğinde y/π olduğundan seçime göre beklenen katkı π × y/π = y eder.",
+        "id": "deney-ters-agirligin-azalmasi"
       },
       {
         "title": "Kesin seçilen raf",
         "predict": "“Üçüncü kaydın dahil olma olasılığı” için 1 seçildiğinde elde edeceğin tahmin edilen toplam hangi varsayıma bağlı kalır?",
         "do": "“Üçüncü kaydın dahil olma olasılığı” sürgüsünde 1 seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
         "observe": "1 ayarında tahmin edilen toplam 28 kitap olarak okunur. Başlangıç ayarındaki gösterge 40 kitap idi.",
-        "explain": "Her rafta pozitif ve bilinen bir dahil olma olasılığı olmalı. Tek bir çekilişte sonuç gerçek toplama eşit olmak zorunda değildir. Bu örnek yalnız toplamı hesaplıyor. Tahminin varyansı için genellikle iki rafın birlikte örneğe girme olasılıkları da gerekir."
+        "explain": "Her rafta pozitif ve bilinen bir dahil olma olasılığı olmalı. Tek bir çekilişte sonuç gerçek toplama eşit olmak zorunda değildir. Bu örnek yalnız toplamı hesaplıyor. Tahminin varyansı için genellikle iki rafın birlikte örneğe girme olasılıkları da gerekir.",
+        "id": "deney-kesin-secilen-raf"
       }
     ]
   },
@@ -72,13 +96,14 @@ window.ACELYA_DIGEST["dahil-olma-olasiligi-ve-toplam"] = {
     }
   ],
   "worked": {
-    "title": "Dahil Olma Olasılığıyla Toplam · hesabı kur",
-    "prompt": "Ters ağırlığın azalması. Her kütüphane rafının sayılma şansı aynı değilse görülen rafların kitap sayılarını toplayarak koleksiyonu nasıl tahmin edersin?",
+    "title": "Eşit katkı veren iki raf",
+    "prompt": "Bir rafta altı, diğerinde sekiz kitap var. İkisinin katkısı da 24 olabilir mi?",
     "steps": [
-      "Üçüncü rafın olasılığı 0,25 iken katkılar 4/0,5 = 8, 6/0,5 = 12 ve 8/0,25 = 32 kitaptır.",
-      "Koleksiyon toplamı için tahmin 52 kitaptır."
+      "Altı kitabı 24’e çıkarmak için dört katını al.",
+      "Bu rafın seçilme olasılığı 1/4 olmalı.",
+      "Sekiz kitabı üçle çarp. Bu kez olasılık 1/3 olur."
     ],
-    "result": "Seyrek seçilen birimlerin katkısı ters dahil olma olasılığıyla büyür; tasarıma göre beklenen toplam gerçek toplamı verir."
+    "result": "İki raf birlikte seçildiyse toplam tahminine 24 + 24 = 48 kitap eklenir."
   },
   "misconceptions": [
     {
@@ -125,14 +150,14 @@ window.ACELYA_DIGEST["dahil-olma-olasiligi-ve-toplam"] = {
   },
   "quiz": [
     {
-      "question": "Üçüncü rafın olasılığı yarıya inerse onun katkısı ne olur?",
+      "question": "Bir rafın seçim şansı 1/5 ise o raf seçildiğinde hangi ağırlık kullanılır?",
       "options": [
-        "Sabit kalır",
-        "İki katına çıkar",
-        "Yarıya iner"
+        "Beşte bir",
+        "Beş",
+        "Dört"
       ],
       "answer": 1,
-      "explanation": "Olasılık paydada yer alır. Payda yarıya inince aynı sekiz kitap iki kat katkı verir."
+      "explanation": "Olasılığın tersi 5’tir. Her kitabın tahmindeki katkısı beş birim olur."
     },
     {
       "question": "Üçüncü raf kesin seçiliyorsa sekiz kitabın katkısı nedir?",
@@ -179,5 +204,24 @@ window.ACELYA_DIGEST["dahil-olma-olasiligi-ve-toplam"] = {
       "note": "Sonlu bir evrenden seçim ve ortalamanın örnekleme varyansını ele alır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Altı kitap sayıp toplam hesabına neden yirmi dört yazarsın?",
+    "intro": "Kütüphanedeki çocuk raflarına her sayımda, depodaki raflara dört sayımda ortalama bir kez uğruyorsun. İki yerde de altı kitap buldun. Depoda seyrek gördüğün rafın payını nasıl korursun?",
+    "lens": "Üçüncü kartın arkasındaki katmanları say. Kitap sayısı aynı kaldığında alt şeridin hangi parçası değişiyor?",
+    "practice": "Bir kaydı kaç kez sayarsın?",
+    "takeaway": "Her seçilen rafın kitap sayısını örneğe girme olasılığına böl. Bu katkıların toplamı, her rafın seçilme şansı pozitifse tekrarlanan seçimlerde ortalama olarak gerçek toplamı verir."
+  },
+  "moments": {
+    "1/4": {
+      "at": 950,
+      "question": "Üçüncü rafta sekiz kitap varken katkısı neden 32 oldu?",
+      "description": "Dört katman seçilme olasılığının tersini gösterir. Üç raf tahmine 8, 12 ve 32 kitap ekliyor."
+    },
+    "1/2": {
+      "at": 950,
+      "question": "Her rafın ağırlığı iki olunca bütün kitapları nasıl tek işlemle tartarsın?",
+      "description": "Gözlenen toplam 18 kitap. Bütün ağırlıklar iki olduğundan 18’i ikiyle çarpmak yeterli."
+    }
+  }
 };

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Kolları eşit olmayan bir terazide aynı taşı iki kefede sırayla tart. İki farklı ölçümden taşın gerçek kütlesini nasıl bulursun?">
+  <meta name="description" content="Bir taş nasıl iki farklı ağırlıkla dengelenebilir? Sol kolu 15 cm yap. Taşı karşıya alıp iki değeri oku. Sonra kolları eşitle.">
   <title>Terazide Kefeleri Değiştirmek</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="terazi-kollarini-degistirme">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Terazide Kefeleri Değiştirmek</h1><p>Terazinin desteğini değiştir. Aynı taşı iki kefede sırayla dengelediğinde gereken kütleler nasıl değişiyor?</p></header>
+    <section class="field-study" data-after-concepts id="destegin-yeri" aria-labelledby="destegin-yeri-baslik">
+  <h3 id="destegin-yeri-baslik">Kefeleri değiştir, iki kez dengele</h3>
+  <p>Sol kolu 15 cm yap. Taşı karşıya alıp iki değeri oku. Sonra kolları eşitle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Sağ kolu sabit terazinin karşı ağırlığı ve aynı taşın ters yerleşimindeki karşı ağırlık" aria-describedby="destegin-yeri-sonuc">
+    <defs><linearGradient id="destegin-yeri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#destegin-yeri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="destegin-yeri-a">Sol kol <b></b></label><input id="destegin-yeri-a" type="range" min="6" max="15" step="1" value="12" data-unit=" cm"></div>
+  <label for="destegin-yeri-b"><input type="checkbox" id="destegin-yeri-b">Taş sağ kefede</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Desteği sağa kaydır">Desteği sağa kaydır</button>
+    <label for="destegin-yeri-hiz">Hız</label>
+    <select id="destegin-yeri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="destegin-yeri-sonuc" for="destegin-yeri-a destegin-yeri-b"></output>
+  <p>Sarı kütle dengeyi kurar. Hesapta boş kefelerin dengeli, kolların sabit ve sürtünmenin önemsiz olduğunu varsayıyoruz. Ekran değerleri yuvarlanır.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="balance">
       <h2 id="inceleme-baslik">Destek kayınca ne değişir?</h2>
       <p>Her ayarda teraziyi boşken dengelediğimizi varsay. Üstte taş sol kefede, altta sağ kefede. Desteği kaydırdığında her iki konumda da taşı dengeleyen kütleyi oku.</p>
@@ -39,5 +59,24 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Oranı 1,2’ye getirerek animasyondaki eşit olmayan kolları yeniden kur. Üstteki değeri alttakiyle çarptığında aynı kol oranı paydan ve paydadan sadeleşir. Sonucun her ayarda 100 gram kalmasını sağlayan bu ilişkidir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("destegin-yeri", ({label,path,line,box,dot,fmt,mint,gold,blue},l,right)=>{
+ const q=right?1000/l:10*l,c=10000/q,p=36+280*l/(l+10);
+ path([[p-25,149],[p,74],[p+25,149],[p-25,149]],blue,2,"#365878");
+ line(36,74,316,74,blue,5);dot(p,74,6,gold);
+ label((p+36)/2,47,l+" cm");label((p+316)/2,47,"10 cm");
+ for(const [i,u] of [[0,36],[1,316]]){
+  const stone=right===!!i,v=stone?100:q;
+  line(u,75,u,146);line(u-27,147,u+27,147,blue,4);
+  if(stone)dot(u,126,19,mint);
+  else box(u-20,146-v*.25,40,v*.25,gold,2);
+  label(u,175,fmt(v)+" g",stone?mint:gold,13);
+ }
+ label(176,206,"Diğer konumda  "+fmt(c)+" g",gold);
+ label(176,232,"Geometrik ortalama  100 g",mint);
+ return "Denge ağırlığı "+fmt(q)+" g. İki tartımın çarpımı 10.000 g². Kol oranı değişirken taşın kütlesi sabit.";
+});
+</script>
 </body>
 </html>

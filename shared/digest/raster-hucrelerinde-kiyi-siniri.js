@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["raster-hucrelerinde-kiyi-siniri"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kıyı bir metre ilerlediğinde haritadaki su alanı yüz metrekare artabilir mi? Aynı kıyıyı iki farklı kuralla karelere ayır.",
-  "hook": "Kıyının iki fotoğrafını karşılaştırıyorsun. Su bir metre ilerlemiş. Dört kareden oluşan haritadaysa bir karenin tamamı maviye dönmüş. Haritaya göre yüz metrekarelik bir değişim var. Bu sayı nereden geldi?",
+  "tagline": "Gölün suyu çekilmeden haritadaki mavi alan küçülebilir mi? Kıyıyı 14 metrede tutup ağı sıklaştır. Sonra suyu 20 metreye ilerlet.",
+  "hook": "Gölün suyu çekilmeden haritadaki mavi alan küçülebilir mi? Aynı gün çekilen iki görüntü var. Kıyı boyunca uzanan on metrelik şeritte hangisinin daha çok su göstereceğini bulmak için önce görüntüdeki karelerin kenarını ölç.",
   "predict": "Kıyı üçüncü hücrenin 6 metre içine girdiğinde, dört kareden kaçını suya boyayacaksın? Boyadığın alan gerçek alandan büyük mü olacak?",
   "transfer": {
-    "prompt": "Bir uydu görüntüsünde dört eş hücrenin her biri yüzde 40 suyla kaplı. Yüzde 50 eşiğiyle hazırlanan harita bu bölgeyi tümüyle kara gösteriyor. Hücreler 100’er metrekareyse kaç metrekare su görünmez oldu?",
-    "answer": "Her hücrede suyun kapladığı alan 40 metrekaredir. Dört hücrede toplam 160 metrekare su bulunmasına rağmen hiçbiri tek başına eşiği aşmaz. Örtü oranlarını saklamak bu kaybı görmeni sağlar."
+    "prompt": "Kıyı 17,5 metredeyken küçük karelerde alan kaç metrekare çıkar?",
+    "answer": "Dördüncü sütunun tam yarısı suyla kaplıdır. Eşitliği de sayınca dört sütun, yani 200 m² boyanır. Gerçek alan 175 m² olur."
   },
-  "bigIdea": "Bir hücrede hem su hem kara bulunabilir. Hücreye tek bir ad verdiğinde içindeki oranı kaybedersin. Bu yüzden kıyı sürekli hareket ederken haritada ölçtüğün alan birer hücrelik basamaklarla değişebilir.",
+  "bigIdea": "Bir hücreyi bütünüyle su ya da kara saymak kıyıdaki kesirleri siler. Alanın ne kadar eksik veya fazla çıktığı hem eşiğe hem de hücrenin boyuna bağlıdır.",
   "story": [
     "Kıyı boyunca on metre genişliğinde dar bir şerit seç. Şeridi suyun içinden karaya doğru uzatıp yan yana dört eş kareye böl. Her birinin kenarı on metre. Su soldan sağa ilerlerken kıyı bu deneyde hep düz ve karelerin bir kenarına paralel kalıyor. Böylece sudan yana her bir metrelik ilerlemenin kaç metrekare olduğunu biliyorsun.",
     "Birinci haritacı, bir karede en az yarısı su altında kaldığı anda karenin tamamını maviye boyuyor. İkinci haritacı karenin dörtte üçünün suyla örtülmesini bekliyor. İkisine de aynı fotoğrafı verdiğini düşün. Haritalar farklı çıkarsa kimin ne ölçtüğünü anlamak için önce hangi soruyu sorarsın?"
@@ -32,31 +32,55 @@ window.ACELYA_DIGEST["raster-hucrelerinde-kiyi-siniri"] = {
       "body": "Gerçek alan için hücrelerdeki su paylarını toplayıp bir hücrenin alanıyla çarp. Renkli haritadan alacağın sonuç içinse su sınıfındaki hücreleri sayıp 100 ile çarp. İlk hesapta parça parça suyu hesaba katıyorsun. İkincisinde yalnız tam kareler var.",
       "formula": "Gerçek alan = 100 m² × su payları toplamı",
       "formulaNote": "Kıyı eğri ya da eğikse tek bir noktada ölçtüğün ilerleme hücrenin su payını vermeyebilir. Bu kısa yol düz kıyı örneğimize özgü."
+    },
+    {
+      "heading": "İki ölçümün birimi",
+      "body": "Bir kenarı 10 metre olan kareyi dörde bölersen her yeni karenin kenarı 5 metre, alanı 25 metrekare olur. Kıyı tam dikeyse aynı sütundaki iki kare eşiğe birlikte ulaşır. Böylece haritadaki artış her seferinde 50 metrekaredir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Aynı kıyıdan iki farklı harita</strong>",
+        "Kıyı şeridin 26 metresini kapladı. İki eşiğin gerçeğe göre ne kadar ve hangi yönde yanıldığını bul.",
+        "İlk iki kare tamamen su. Üçüncüde 6 × 10 = 60 m² su var. Dördüncü kuru. Gerçek alan 260 m².",
+        "%50 kuralıyla üç kare suya katılır. 300 − 260 = 40 m² fazla okursun.",
+        "%75 kuralıyla iki kare suya katılır. 200 − 260 = −60 m² fark bulursun.",
+        "İki harita birbirinden 100 m² farklı. Birisi gerçeğin 40 m² üstünde, diğeri 60 m² altında."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Sürgüyle suyun soldan ne kadar ilerlediğini belirle. Atölyede eşik %50 ve tam yarısı su olan kare suya katılıyor. Animasyonun iki kuralından hangisi bu çizimle uyuşuyor?",
+    "intro": "İlk soruda <a href=\"#kiyi-kareleri\">Aynı kıyıyı iki ağla ölç</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Aynı kıyıyı iki ağla ölç",
+        "id": "deney-kiyi-kareleri",
+        "predict": "Aynı kıyıyı daha küçük karelerle gösterince hatanın yönü değişebilir mi?",
+        "do": "Kıyıyı 14 metrede tutup ağı sıklaştır. Sonra suyu 20 metreye ilerlet.",
+        "observe": "Sarı çizginin sağında kalan mavi parçalar karadan alınan paydır. Sınır 20 metreye gelince iki çizim uyuşur.",
+        "explain": "Bu karşılaştırmada eşik hep yarıdır. Üst ve alt şeritteki sarı çizgi aynı gerçek kıyıyı gösterir."
+      },
       {
         "title": "Kuru hücreler",
         "predict": "Su soldan 4 m içeri girdiğinde haritada kaç metrekare su göreceksin? Gerçekte ne kadar su var?",
         "do": "Genişliği önce 0 m’ye, sonra 4 m’ye getir. İlk hücrenin payıyla sınıflanan toplam alanı karşılaştır.",
         "observe": "Su payı %0’dan %40’a çıktı. İki durumda da haritada su sınıfına giren alan 0 m².",
-        "explain": "Dört metrelik ilerleme 40 m² su demek. Bu alan yarım hücreyi bulmadığı için bir kareyi maviye boyamaya yetmedi."
+        "explain": "Dört metrelik ilerleme 40 m² su demek. Bu alan yarım hücreyi bulmadığı için bir kareyi maviye boyamaya yetmedi.",
+        "id": "deney-kuru-hucreler"
       },
       {
         "title": "Yarım hücre kararı",
         "predict": "Su 14 metreden 15 metreye geldiğinde gerçek alanla haritadaki alan aynı miktarda mı artar?",
         "do": "14 m’de ikinci hücrenin yüzdesini oku. Bir adım ilerleyip 15 m’de aynı hücreye ve toplam alana bak.",
         "observe": "İkinci karede pay %40’tan %50’ye çıktı. Sınıflanan su alanı 100 m²’den 200 m²’ye sıçradı.",
-        "explain": "Gerçekte artış yalnız 10 m². İkinci karenin su payı tam eşikteyken haritaya o karenin tamamı ekleniyor."
+        "explain": "Gerçekte artış yalnız 10 m². İkinci karenin su payı tam eşikteyken haritaya o karenin tamamı ekleniyor.",
+        "id": "deney-yarim-hucre-karari"
       },
       {
         "title": "Şeridin sonu",
         "predict": "Su 35 metreye ulaştığında haritadaki alan daha da büyüyebilir mi?",
         "do": "Önce 35 m seç. Son hücrenin payını not et. Ardından 40 m’ye geçip son renge ve alana tekrar bak.",
         "observe": "Son kare %50’den %100’e çıktı. İki haritada da dört kare mavi ve alan 400 m².",
-        "explain": "35 m’de gerçekte 350 m² su vardı. Kalan 50 m² suyla dolunca haritanın fazla gösterdiği alan sıfırlandı."
+        "explain": "35 m’de gerçekte 350 m² su vardı. Kalan 50 m² suyla dolunca haritanın fazla gösterdiği alan sıfırlandı.",
+        "id": "deney-seridin-sonu"
       }
     ]
   },
@@ -75,14 +99,14 @@ window.ACELYA_DIGEST["raster-hucrelerinde-kiyi-siniri"] = {
     }
   ],
   "worked": {
-    "title": "Aynı kıyıdan iki farklı harita",
-    "prompt": "Kıyı şeridin 26 metresini kapladı. İki eşiğin gerçeğe göre ne kadar ve hangi yönde yanıldığını bul.",
+    "title": "Harita fazladan neyi boyadı?",
+    "prompt": "Su 14 metre ilerledi. En az yarısı ıslak kareleri boyarsak hangi ağ daha yakın sonuç verir?",
     "steps": [
-      "İlk iki kare tamamen su. Üçüncüde 6 × 10 = 60 m² su var. Dördüncü kuru. Gerçek alan 260 m².",
-      "%50 kuralıyla üç kare suya katılır. 300 − 260 = 40 m² fazla okursun.",
-      "%75 kuralıyla iki kare suya katılır. 200 − 260 = −60 m² fark bulursun."
+      "Gerçek alan 14 × 10 = 140 m² olur.",
+      "Büyük karelerde ilk sütun dolu, ikincisi %40 ıslak. Harita 100 m² gösterir.",
+      "Küçük karelerde iki sütun dolu, üçüncüsü %80 ıslak. Altı kare 150 m² eder."
     ],
-    "result": "İki harita birbirinden 100 m² farklı. Birisi gerçeğin 40 m² üstünde, diğeri 60 m² altında."
+    "result": "Kenar 5 metreye inince hata 40 m² eksikten 10 m² fazlaya döndü."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["raster-hucrelerinde-kiyi-siniri"] = {
   },
   "quiz": [
     {
-      "question": "%50 eşiğiyle 24 m genişlikte kaç kare suya boyanır?",
+      "question": "Kenar yarıya inerse tek karenin alanı ne olur?",
       "options": [
-        "Bir",
-        "İki",
-        "Üç"
+        "Yarıya iner",
+        "Dörtte bire iner",
+        "Aynı kalır"
       ],
       "answer": 1,
-      "explanation": "İlk iki kare tümüyle suda. Üçüncünün %40’ı ıslak ve eşik henüz geçilmedi."
+      "explanation": "Alan iki dik kenarın çarpımıdır. İki kenarın da yarıya inmesi dört eş parça verir."
     },
     {
       "question": "Kuralı “yarıdan fazlası” diye değiştirirsen 15 m genişlikte haritada ne kadar su görünür?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["raster-hucrelerinde-kiyi-siniri"] = {
       "question": "İkinci karedeki suyun işaretlenmesi için kıyı kaç metre daha ilerlemeli?",
       "description": "Kıyı ikinci karenin 6 metre içinde. Eşiğe ulaşmak için 7,5 metre gerekiyor. Kalan uzaklık 1,5 metre."
     }
+  },
+  "reading": {
+    "question": "Gölün suyu çekilmeden haritadaki mavi alan küçülebilir mi?",
+    "intro": "Aynı gün çekilen iki görüntü var. Kıyı boyunca uzanan on metrelik şeritte hangisinin daha çok su göstereceğini bulmak için önce görüntüdeki karelerin kenarını ölç.",
+    "lens": "Sarı sınır ikinci karenin içindeyken haritanın renk değiştirdiği anı bul. Eşiği yükseltince o an nereye kayıyor?",
+    "practice": "Ağı sıklaştır",
+    "takeaway": "Bir hücreyi bütünüyle su ya da kara saymak kıyıdaki kesirleri siler. Alanın ne kadar eksik veya fazla çıktığı hem eşiğe hem de hücrenin boyuna bağlıdır."
   }
 };

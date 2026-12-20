@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="İki cetvel beş parçanın boyunu ortalamada aynı buluyor. Peki ölçüm farkı en çok 1 mm olsun istiyorsan ikisini de kullanabilir misin?">
+  <meta name="description" content="Ortalama fark sıfırken kapak niçin kutuya oturmaz? Sınırı 1 mm’de tut. B’ye önce sıfır, sonra 1 mm ekle. Kırmızı noktaları izle.">
   <title>İki Ölçüm Yönteminde Uyum</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="iki-yontem-arasinda-uyum">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İki Ölçüm Yönteminde Uyum</h1><p>İki ölçümün farkını kendi satırında tut. Ortalama çizgisi sıfıra gelse bile hangi noktalar kabul sınırının dışında?</p></header>
+    <section class="field-study" data-after-concepts id="uyum-bandi" aria-labelledby="uyum-bandi-baslik">
+  <h3 id="uyum-bandi-baslik">Kaç parça sınırı aştı?</h3>
+  <p>Sınırı 1 mm’de tut. B’ye önce sıfır, sonra 1 mm ekle. Kırmızı noktaları izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Beş parçanın ayrı ayrı ölçüm farkları, ortalama fark ve önceden seçilen uyum bandı" aria-describedby="uyum-bandi-sonuc">
+    <defs><linearGradient id="uyum-bandi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#uyum-bandi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="uyum-bandi-a">B cetveline ekle <b></b></label><input id="uyum-bandi-a" type="range" min="-2" max="2" step="0.5" value="0" data-unit=" mm"></div>
+  <div class="field-row"><label for="uyum-bandi-b">İzin verilen fark <b></b></label><input id="uyum-bandi-b" type="range" min="0.5" max="3" step="0.5" value="1" data-unit=" mm"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="B cetvelini kaydır">B cetvelini kaydır</button>
+    <label for="uyum-bandi-hiz">Hız</label>
+    <select id="uyum-bandi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="uyum-bandi-sonuc" for="uyum-bandi-a uyum-bandi-b"></output>
+  <p>Yukarıdan aşağıya ilk parçadan sonuncuya gidiyorsun. Kesikli çizgi ortalama farkı, yeşil alan izin verilen aralığı gösteriyor.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="agreement">
       <h2 id="inceleme-baslik">İki cetvelin farkını izle</h2>
       <p>B cetvelinin her okumasına aynı miktarı ekle. Sarı çizgi farkların ortalamasını gösteriyor. İki uçtan hangisi önce sıfırı geçiyor?</p>
@@ -39,5 +59,22 @@
     </section>
     <section class="lesson-explanation"><h2>Uçlar ne kadar ayrılıyor?</h2><p>Sıfır ayarında beş farkın ortalaması 0 mm. Uçlarda −2 ve +2 mm görüyorsun. Kaymayı +1 mm yapınca uçlar −1 ve +3 mm oluyor.</p><p>İki durumda da farkların açıklığı 4 mm. Ortalama farkın küçük olması, istediğin her parçada yeterli uyumu bulacağını garanti etmez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("uyum-bandi", ({box,label,line,dot,mint,gold,red,fmt},b,t)=>{
+ const x=v=>176+35*v;
+ let count=0;
+ box(x(-t),17,70*t,144,"#225056");
+ for(let j=-2;j<=2;j++){
+   const y=89+27*j,v=j+b,inBand=Math.abs(v)<=t;
+   line(36,y,316,y);dot(x(v),y,7,inBand?mint:red);
+   count+=inBand;
+ }
+ line(x(b),16,x(b),162,gold,2,"4 4");
+ for(let j=-4;j<=4;j+=2)label(x(j),183,fmt(j));
+ label(176,219,count+" parça sınır içinde",mint,18);
+ return "Ortalama fark "+fmt(b)+" mm. "+(5-count)+" parçada mutlak fark "+fmt(t)+" mm’yi aştı.";
+});
+</script>
 </body>
 </html>

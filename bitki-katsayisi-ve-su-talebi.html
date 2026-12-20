@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bitki Katsayısıyla Su Talebi · Açelya’nın Yeri</title>
-  <meta name="description" content="Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar.">
+  <meta name="description" content="Hava her gün aynı olsa bitkinin su gereksinimi neden değişir? Referansı 5 mm/gün yap. Seyrek örtüyü dört günden beş güne çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="bitki-katsayisi-ve-su-talebi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Bitki Katsayısıyla Su Talebi</h1><p>Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir?</p></header>
+    <section class="field-study" data-after-concepts id="iki-evre" aria-labelledby="iki-evre-baslik">
+  <h3 id="iki-evre-baslik">Örtü değişince toplamı izle</h3>
+  <p>Referansı 5 mm/gün yap. Seyrek örtüyü dört günden beş güne çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="On günlük takvimde seyrek ve sık örtü için tahmini buharlaşma ve terleme" aria-describedby="iki-evre-sonuc">
+    <defs><linearGradient id="iki-evre-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-evre-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-evre-a">Seyrek örtülü günler <b></b></label><input id="iki-evre-a" type="range" min="0" max="10" step="1" value="4" data-unit=" gün"></div>
+  <div class="field-row"><label for="iki-evre-b">Referans kayıp <b></b></label><input id="iki-evre-b" type="range" min="1" max="6" step="0.5" value="5" data-unit=" mm/gün"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Seyrek dönemi uzat">Seyrek dönemi uzat</button>
+    <label for="iki-evre-hiz">Hız</label>
+    <select id="iki-evre-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-evre-sonuc" for="iki-evre-a iki-evre-b"></output>
+  <p>Bunlar iyi sulanan bir parsel için örnek katsayılardır. Yağış ve topraktaki suyu bilmeden buharlaşma ve terleme toplamından sulama miktarına geçemeyiz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="mm/gün" data-unit="mm/gün" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Dört milimetrenin karşılığı</h2>
       <p>İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık. İlk büyüme evresi için örnek bitki katsayısı 0,5, sık örtü için 1,1 kullanılıyor. Meteorolojik referans değeri değiştirerek günlük talebi oku.</p>
@@ -47,5 +67,19 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar. Sonuç alan başına günlük su kalınlığıdır.</p><p>Standart koşullarda ETc = Kc × ETo. 1 mm günlük talep bir metrekarede 1 L/gün suya karşılık gelir.</p><p>Ürün hastalığı, su stresi ve tuzluluk hesaba katılmıyor. Buradaki katsayılar iki hayalî durumdur. Gerçek sulama ihtiyacı için yağış, toprak suyu ve uygulama kayıpları da gerekir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-evre", ({line,box,label,gold,mint,fmt},n,r)=>{
+ const u=n*.5*r,v=(10-n)*1.1*r;
+ label(176,27,"Seyrek  "+n+" gün  ·  Sık  "+(10-n)+" gün");
+ line(23,153,329,153);
+ for(let j=0;j<10;j++){
+  const x=41+30*j,h=16*r*(j<n ? .5 : 1.1);
+  box(x-11,153-h,22,h,j<n?gold:mint,2);label(x,174,j+1,undefined,13);
+ }
+ label(176,210,"On günde  "+fmt(u+v)+" mm",mint,18);
+ return "Seyrek dönemde "+fmt(u)+" mm, sık dönemde "+fmt(v)+" mm kayıp. Aynı referansla bir günlük fark "+fmt(.6*r)+" mm.";
+});
+</script>
 </body>
 </html>

@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["eslestirilmis-farklar-ve-kimlik"] = {
   "slug": "eslestirilmis-farklar-ve-kimlik",
   "predict": "Seçtiğin eşleştirmede D’nin ilk puanının karşısına kimin son puanı gelecek? Bu satırdaki fark kaç olacak?",
   "transfer": {
-    "prompt": "İki sporcu ilk yarışta 12 ve 16 saniye, ikinci yarışta 11 ve 15 saniye koşmuş. Sonuçlar her seferinde hızlıdan yavaşa sıralanmış. İkisi de gelişti mi?",
-    "answer": "İlk yarışın hızlı sporcusu ikincide 15 saniyede koşmuş olabilir. Bu durumda biri üç saniye yavaşlarken diğeri beş saniye hızlanmıştır. Ortalama sürenin bir saniye kısalması, bireysel gelişimi göstermek için yetmez."
+    "prompt": "İkinci sınavda D yok, yeni öğrenci E var. Yine iki sınıf ortalamasını çıkarıp kişi başına gelişim diyebilir misin?",
+    "answer": "İki sınıfın ortalamasını karşılaştırabilirim. Gelişimi ölçmek için iki sınava da giren öğrencileri eşleştirmeli, D ve E’yi nasıl ele aldığımı belirtmeliyim."
   },
   "title": "Eşleştirilmiş Farklarda Kayıt Kimliği",
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Bir öğrencinin puanı 13 düşmüş görünüyor. Sütunları kayıt harflerine göre eşleştir. Hata grup ortalamasında neden görünmüyor?",
-  "hook": "Dört öğrencinin test sonuçlarını eşleştiriyorsun. Dosyayı sıraladıktan sonra bir öğrencinin 13 puan kaybettiğini görüyorsun. Sınıfın ortalama artışıysa hâlâ 2 puan. Bu öğrencinin gerçekten gerilediğini nasıl sınarsın?",
-  "bigIdea": "İki listedeki her puanı tam bir kez kullanırsan farkların ortalaması sıralamaya göre değişmez. Tek bir öğrencinin değişimini bulmak içinse aynı öğrenciye ait iki puanı eşleştirmen gerekir.",
+  "tagline": "Sınıfın ortalaması doğruyken herkesin karnesi yanlış olabilir mi? İkinci listeyi bir satır kaydır. Harfleri eşleştirip D’nin farkına bak.",
+  "hook": "Sınıfın ortalaması doğruyken herkesin karnesi yanlış olabilir mi? İki sınavın sonuçları ayrı kâğıtlarda. Birinde ilk öğrenci A, diğerinde B. Kâğıtları yan yana koyup ilk satırdaki iki puanı çıkarırsan kimin gelişimini ölçersin?",
+  "bigIdea": "İki listenin toplamları sıradan etkilenmez. Bireysel farkları ve farkların yayılımını yorumlamak için her kişinin iki kaydını aynı kimlikle birleştirmen gerekir.",
   "story": [
     "İlk dosyada A, B, C, D sırasına karşılık 10, 15, 20 ve 25 puan var. İkinci dosya 12, 17, 22 ve 27 puanla geliyor. Her iki dosya da aynı sıradaysa D’nin farkı 27 − 25 = 2 puan. Rakamların yanına harfleri de yaz. Her biri, öğrencinin iki sınavda da kullandığı değişmez kimlik olsun.",
     "Şimdi ikinci dosyanın en üst satırını en alta taşı. Son satır hâlâ D ile başlıyor, fakat karşısında A’nın 12 puanı var. D’nin düştüğünü sanmak kolay. Bunu ele veren ayrıntı puanın büyüklüğü değil, yanındaki A harfi."
@@ -29,11 +29,32 @@ window.ACELYA_DIGEST["eslestirilmis-farklar-ve-kimlik"] = {
     {
       "heading": "Dağılım değişince",
       "body": "Gerçek eşlerde dört fark da +2. Bir satır kayınca farklar +7, +7, +7 ve −13 olur. En büyük farktan en küçüğünü çıkar. Açıklık 0’dan 20 puana çıkıyor. Bu kadar büyük bir sıçrama dosyayı yeniden incelemek için bir nedendir."
+    },
+    {
+      "heading": "Toplamın sakladığı yanlışlık",
+      "body": "Birinci puanların hepsini birer kez çıkarıp ikinci puanların hepsini birer kez ekliyorsun. Sırayı değiştirsen de iki toplam arasındaki fark değişmez. Tek bir kartı iki defa kullandığında ise bu güvence ortadan kalkar.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Sütunu üç satır kaydır</strong>",
+        "A’nın karşısına D’nin son puanını getirirsen ortalama ve açıklık ne olur?",
+        "İkinci sütunda sıra D, A, B, C ve puanlar 27, 12, 17, 22 olur.",
+        "İlk satırda 27 − 10 = 17 bulursun. Öbür üç satırın her birinde fark −3’tür.",
+        "Farklar toplamı 17 − 3 − 3 − 3 = 8. En büyük farkla en küçük farkın arası 17 − (−3) = 20 puandır.",
+        "Ortalama +2 puanda kalır, açıklık 20 puandır. Hiçbir satırda iki harf eşleşmez."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">İki puan listesini karşılaştır</a>. Her konumda önce harfleri, sonra satır farklarını ve en son açıklığı oku.",
+    "intro": "İlk soruda <a href=\"#es-kartlari\">Kartları yeniden sırala</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Kartları yeniden sırala",
+        "id": "deney-es-kartlari",
+        "predict": "Sınıfın ortalama kazancı doğru çıkıyorsa her öğrencinin iki puanı doğru eşleşmiş midir?",
+        "do": "İkinci listeyi bir satır kaydır. Harfleri eşleştirip D’nin farkına bak.",
+        "observe": "Kırmızı çizgi D’yi kendi kartına bağlayınca −10 yerine +2 çıkar.",
+        "explain": "Fark sütunundaki her satır soldaki öğrenciye aittir. Harf eşleştirmesi açıkken sağdaki doğru karta çizgiyi izleyerek ulaş."
+      },
       {
         "id": "deney-dogru-esler",
         "title": "Aynı harfi bul",
@@ -75,14 +96,14 @@ window.ACELYA_DIGEST["eslestirilmis-farklar-ve-kimlik"] = {
     }
   ],
   "worked": {
-    "title": "Sütunu üç satır kaydır",
-    "prompt": "A’nın karşısına D’nin son puanını getirirsen ortalama ve açıklık ne olur?",
+    "title": "D’nin kaybolan on puanı",
+    "prompt": "D önce 20, sonra 22 aldı. Son listede onun hizasına A’nın 10 puanı geldi. Bu karışıklığı ortalamadan anlayabilir misin?",
     "steps": [
-      "İkinci sütunda sıra D, A, B, C ve puanlar 27, 12, 17, 22 olur.",
-      "İlk satırda 27 − 10 = 17 bulursun. Öbür üç satırın her birinde fark −3’tür.",
-      "Farklar toplamı 17 − 3 − 3 − 3 = 8. En büyük farkla en küçük farkın arası 17 − (−3) = 20 puandır."
+      "İlk toplam 8 + 12 + 16 + 20 = 56 puan.",
+      "Son toplam 10 + 14 + 18 + 22 = 64 puan.",
+      "Sınıfın ortalama kazancı (64 − 56)/4 = 2 puan."
     ],
-    "result": "Ortalama +2 puanda kalır, açıklık 20 puandır. Hiçbir satırda iki harf eşleşmez."
+    "result": "Satır hesabı D’ye 10 − 20 = −10 yazar. Doğru fark +2’dir. Ortalama iki durumda da +2 çıkar."
   },
   "misconceptions": [
     {
@@ -129,14 +150,14 @@ window.ACELYA_DIGEST["eslestirilmis-farklar-ve-kimlik"] = {
   },
   "quiz": [
     {
-      "question": "Dairesel kaydırma hangi özeti korur?",
+      "question": "Listeyi kaydırınca hangi sonucun aynı kalması gerekir?",
       "options": [
-        "Farkların açıklığını",
-        "Kişinin kimlik bağını",
-        "Farkların ortalamasını"
+        "Her öğrencinin farkı",
+        "Farkların en büyüğü",
+        "Son puanların toplamı"
       ],
       "answer": 2,
-      "explanation": "Her iki sütunun toplamı sabit kalır. Bu nedenle farkların ortalaması da sabittir."
+      "explanation": "Her puan bir kez yer aldığı için sıralama toplamı değiştirmez."
     },
     {
       "question": "Sıfır kaydırmada farkların açıklığı kaçtır?",
@@ -183,5 +204,24 @@ window.ACELYA_DIGEST["eslestirilmis-farklar-ve-kimlik"] = {
       "note": "Yayılım ölçülerinin aykırı değerlere duyarlılığını karşılaştırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Sınıfın ortalaması doğruyken herkesin karnesi yanlış olabilir mi?",
+    "intro": "İki sınavın sonuçları ayrı kâğıtlarda. Birinde ilk öğrenci A, diğerinde B. Kâğıtları yan yana koyup ilk satırdaki iki puanı çıkarırsan kimin gelişimini ölçersin?",
+    "lens": "A’nın kartını sondaki yerine kadar izle. D’nin ilk puanından başlayan çizginin hangi harfe ulaştığını denetle.",
+    "practice": "Öğrencinin iki puanını bul",
+    "takeaway": "İki listenin toplamları sıradan etkilenmez. Bireysel farkları ve farkların yayılımını yorumlamak için her kişinin iki kaydını aynı kimlikle birleştirmen gerekir."
+  },
+  "moments": {
+    "Bir satır kaydır": {
+      "at": 970,
+      "question": "Son satırda görünen on üç puanlık düşüş kime ait?",
+      "description": "Bu fark D’nin ilk puanıyla A’nın ikinci puanını karşılaştırıyor. Tek bir öğrenciye ait olamaz."
+    },
+    "Kimliğe göre eşleştir": {
+      "at": 990,
+      "question": "D’nin satırını düzeltince ortalama artış neden değişmedi?",
+      "description": "Aynı dört puanı yine birer kez kullandın. Bu sefer her öğrencinin kendi artışını da okuyabiliyorsun."
+    }
+  }
 };

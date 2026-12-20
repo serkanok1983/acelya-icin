@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["ibre-ve-cetvelde-paralaks"] = {
   "slug": "ibre-ve-cetvelde-paralaks",
   "predict": "İbre ile cetvelin arası 5 mm. Dik bakıştan 45° ayrıldığında okuma sıfırın hangi tarafında, kaç milimetre uzağında olacak?",
   "transfer": {
-    "prompt": "Bir duvar saatinin yelkovanı kadrandan biraz uzakta. Yan koltuğa kaydığında ucun gösterdiği dakika çizgisi değişiyor. Saatin tasarımında neyi değiştirirdin?",
-    "answer": "Yelkovanı kadrana yaklaştırırdım. Bakış açısı değiştiğinde gözünden yelkovanın ucuna uzanan doğrunun kadranı kestiği nokta daha az kayar. Böylece farklı koltuklardan yapılan okumalar birbirine yaklaşır."
+    "prompt": "Dik bakamıyorsan eşit açılarla sağdan ve soldan aldığın iki okumanın ortalaması neyi verir?",
+    "answer": "İbre yüksekliği değişmezse eşit ve zıt kaymalar birbirini götürür. İdeal düzende ortalama, dik bakışta okuyacağım değeri verir."
   },
   "title": "İbre ile Cetvel Arasında Paralaks",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İbre yerinden oynamıyor. Başını sağa eğince okuduğun değer hangi yöne kayar? Bakış çizgisini cetvele kadar izle.",
-  "hook": "Arkadaşın cetvelde sağdaki çizgiyi, sen soldakini okuyorsun. İbre hiç kıpırdamadıysa ikinizin de gördüğünü tek bir çizimle açıklayabilir misin? Gözünü ibrenin tam üzerine getirdiğinde hangi çizgiyi seçersin?",
-  "bigIdea": "Gözünle ibrenin ucundan geçen doğru, cetveli okuduğun noktada keser. Gözünü sağa kaydırınca bu nokta sola gider. İbreyle cetvel arasındaki açıklık büyüdükçe aynı bakış açısında kayma da büyür.",
+  "tagline": "İbre kımıldamadan cetveldeki sayı değişebilir mi? Açıyı 45° seç. İbreyi 5 mm’den sıfıra indir. Sonra gözü sola taşı.",
+  "hook": "İbre kımıldamadan cetveldeki sayı değişebilir mi? Bir ibrenin altında milimetrik bir cetvel var. Yanındaki arkadaşın başka, sen başka bir değer okuyorsun. İbrenin cetvelden birkaç milimetre yukarıda durduğunu fark edince hangi deneyi yaparsın?",
+  "bigIdea": "Paralaks, farklı derinliklerdeki işaretlerin bakış yönüyle birbirine göre yer değiştirmesidir. Düzlemler arası açıklık sıfırsa ya da dik bakarsan bu modelde kayma oluşmaz.",
   "story": [
     "Bir cetvelin üzerine ince bir çubuk tut. Ucunu sıfır çizgisinin tam 5 mm üzerinde sabitle. Cetvele dik baktığında uçla sıfır aynı hizada görünür. Başını sağa kaydırdığında ikisi ayrılır. Bir arkadaşından karşı tarafa geçip aynı cetveli okumasını iste. İki iz arasındaki uzaklığı cetvelin çizgileriyle ölçebilirsiniz.",
     "Bu kez gözden çubuğun ucuna hayalî bir doğru çiz. Aynı yönde devam edersen cetvele sıfırın solunda varırsın. Deneyde açının işaretini bu son parçanın yönüne göre seçiyoruz. Sağa doğru ilerliyorsan açı pozitif, sola doğru ilerliyorsan negatiftir."
@@ -29,11 +29,32 @@ window.ACELYA_DIGEST["ibre-ve-cetvelde-paralaks"] = {
     {
       "heading": "İşareti seç",
       "body": "Sağdan bakışta gözden ibreye giden doğru sola yönelir. Bu derste sağdan 45° bakmak −45° ayarına, soldan 45° bakmak +45° ayarına karşılık gelir. Her iki durumda da kaymanın büyüklüğü 5 mm’dir."
+    },
+    {
+      "heading": "Eksi işareti nereden geliyor?",
+      "body": "Dikeyden sağa ölçülen açıyı pozitif seçiyoruz. Göz sağa kaydığında ibreye inen ışın sola doğru ilerler. İbre yüksekliği h, bakış açısı α ise görünür okuma sıfıra göre −h × tan α olur. Böylece yükseklik hem kaymanın birimini hem büyüklüğünü belirler.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki okuma kaç çizgi ayrılır?</strong>",
+        "Cetvelin komşu çizgileri 1 mm aralıklı. İbre sıfırın 5 mm üzerindeyken +30° ve −30° ile yapılan okumalar kaç çizgi aralığı ayrılır?",
+        "Her iki açının tanjantının mutlak değeri 1/√3’tür. Kaymanın büyüklüğü 5/√3 mm, yaklaşık 2,887 mm olur.",
+        "Bir okuma sıfırın sağında, öbürü solunda. Aradaki uzaklık 10/√3 mm’dir.",
+        "Son adımda 1 mm’lik çizgi aralığına böl. İlk iki değeri yuvarlamadan hesapla.",
+        "İki okuma yaklaşık 5,77 çizgi aralığı ayrılır. Yalnız tam çentiklere yuvarlarsan altı aralık sayarsın."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">İbre ve açı sürgüsüne dön</a>. Açı, gözden ibreye doğru bakarken düşeyden ne kadar saptığını gösterir. Cetvelde sağ yönü pozitif alıyoruz.",
+    "intro": "İlk soruda <a href=\"#goz-hizasi\">Bakış çizgisini cetvele uzat</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Bakış çizgisini cetvele uzat",
+        "id": "deney-goz-hizasi",
+        "predict": "İbre cetvele değse sağdan veya soldan okumak hâlâ fark yaratır mı?",
+        "do": "Açıyı 45° seç. İbreyi 5 mm’den sıfıra indir. Sonra gözü sola taşı.",
+        "observe": "İbre cetvele değince açı değişse de sarı nokta sıfırda kalır.",
+        "explain": "Kesikli doğru cetvele diktir. Sarı çizgi gözü ibre ucuna bağlayıp cetvele uzatır. Sağdan bakış pozitif açıdır."
+      },
       {
         "id": "deney-soldan-okuma",
         "title": "Göz sağda, iz solda",
@@ -75,14 +96,14 @@ window.ACELYA_DIGEST["ibre-ve-cetvelde-paralaks"] = {
     }
   ],
   "worked": {
-    "title": "İki okuma kaç çizgi ayrılır?",
-    "prompt": "Cetvelin komşu çizgileri 1 mm aralıklı. İbre sıfırın 5 mm üzerindeyken +30° ve −30° ile yapılan okumalar kaç çizgi aralığı ayrılır?",
+    "title": "Aynı ibreye iki bakış",
+    "prompt": "İbre cetvelden 6 mm yukarıda. Sağ ve soldan 45° ile baktığında iki okuma arasında kaç milimetre fark olur?",
     "steps": [
-      "Her iki açının tanjantının mutlak değeri 1/√3’tür. Kaymanın büyüklüğü 5/√3 mm, yaklaşık 2,887 mm olur.",
-      "Bir okuma sıfırın sağında, öbürü solunda. Aradaki uzaklık 10/√3 mm’dir.",
-      "Son adımda 1 mm’lik çizgi aralığına böl. İlk iki değeri yuvarlamadan hesapla."
+      "45° için tanjant 1’dir. Düşey ve yatay uzaklıklar eşit.",
+      "Sağdan baktığında sıfırın 6 mm solunu okursun.",
+      "Soldan baktığında sıfırın 6 mm sağını okursun."
     ],
-    "result": "İki okuma yaklaşık 5,77 çizgi aralığı ayrılır. Yalnız tam çentiklere yuvarlarsan altı aralık sayarsın."
+    "result": "İki okumanın arası 6 − (−6) = 12 mm. İbre bu sırada hiç hareket etmedi."
   },
   "misconceptions": [
     {
@@ -129,14 +150,14 @@ window.ACELYA_DIGEST["ibre-ve-cetvelde-paralaks"] = {
   },
   "quiz": [
     {
-      "question": "İbre ölçeğe tamamen yaklaştırılırsa model ne öngörür?",
+      "question": "Bakış açısı değişmeden ibre yüksekliği ikiye katlanırsa görünür kayma nasıl değişir?",
       "options": [
-        "Geometrik kayma sıfıra iner",
-        "Her açıda kayma iki kat artar",
-        "İbrenin gerçek değeri ikiye bölünür"
+        "İki katına çıkar",
+        "Yarıya iner",
+        "Her zaman sıfırlanır"
       ],
       "answer": 0,
-      "explanation": "Açıklık sıfıra ulaştığında görüş ışınının ikinci düzleme uzanan yatay yolu da sıfırdır."
+      "explanation": "Açı sabitken tanjant aynıdır. Yükseklik iki katına çıkınca yatay kayma da iki katına çıkar."
     },
     {
       "question": "Dike göre +45° bakışta 5 mm açıklığın görünür kayması kaç mm olur?",
@@ -183,5 +204,24 @@ window.ACELYA_DIGEST["ibre-ve-cetvelde-paralaks"] = {
       "note": "Çözünürlük veya bir sınırdan standart belirsizlik çıkarma koşullarını verir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İbre kımıldamadan cetveldeki sayı değişebilir mi?",
+    "intro": "Bir ibrenin altında milimetrik bir cetvel var. Yanındaki arkadaşın başka, sen başka bir değer okuyorsun. İbrenin cetvelden birkaç milimetre yukarıda durduğunu fark edince hangi deneyi yaparsın?",
+    "lens": "Gözden ibrenin ucuna inen çizgiyi takip et. İki bakış yönünde çizgi cetvelin sıfırına göre nerede bitiyor?",
+    "practice": "Gözü doğru hizaya getir",
+    "takeaway": "Paralaks, farklı derinliklerdeki işaretlerin bakış yönüyle birbirine göre yer değiştirmesidir. Düzlemler arası açıklık sıfırsa ya da dik bakarsan bu modelde kayma oluşmaz."
+  },
+  "moments": {
+    "Sağdan bak": {
+      "at": 500,
+      "question": "Göz sağdayken sarı iz niçin solda kaldı?",
+      "description": "İbrenin ucundan geçen bakış çizgisi sola doğru ilerledi. 45° açıda 5 mm’lik düşey açıklık 5 mm sola kayma verdi."
+    },
+    "Soldan bak": {
+      "at": 500,
+      "question": "Dik bakışın soluna geçtiğinde okuma hangi işareti aldı?",
+      "description": "İbreye doğru ilerleyen çizgi sağa yöneliyor. Cetveldeki kesişim sıfırın 5 mm sağında."
+    }
+  }
 };

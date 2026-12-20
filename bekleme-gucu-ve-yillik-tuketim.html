@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bir Watt Beklemenin Yıllık Karşılığı · Açelya’nın Yeri</title>
-  <meta name="description" content="İki bekleme ışığı da aynı parlaklıkta. Sayaçlardan biri ötekinden sekiz kat hızlı dönüyor. Bir turu tamamlamak için hangisi yüz gün bekler?">
+  <meta name="description" content="Bir wattlık ışık yıl boyunca sayaca ne kadar ekler? Dört prizde yirmi saati dene. Sekiz priz seçip aynı yıllık değeri bul.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="bekleme-gucu-ve-yillik-tuketim">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Bir Watt Beklemenin Yıllık Karşılığı</h1><p>Aygıtın ışığına bakarak güç çekişini tahmin et. Ardından sayaçlarda tam turla kesirli turun toplamını oku.</p></header>
+    <section class="field-study" data-after-concepts id="bekleme-dizisi" aria-labelledby="bekleme-dizisi-baslik">
+  <h3 id="bekleme-dizisi-baslik">Her prizden gelen payı topla</h3>
+  <p>Dört prizde yirmi saati dene. Sekiz priz seçip aynı yıllık değeri bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Her birinin bekleme gücü bir watt olan aygıtlar ve yirmi dört saatlik ortak takvim" aria-describedby="bekleme-dizisi-sonuc">
+    <defs><linearGradient id="bekleme-dizisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#bekleme-dizisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="bekleme-dizisi-a">Özdeş aygıt sayısı <b></b></label><input id="bekleme-dizisi-a" type="range" min="1" max="12" step="1" value="4" data-unit=""></div>
+  <div class="field-row"><label for="bekleme-dizisi-b">Günlük bekleme <b></b></label><input id="bekleme-dizisi-b" type="range" min="0" max="24" step="1" value="20" data-unit=" sa"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Prizleri sırayla ekle">Prizleri sırayla ekle</button>
+    <label for="bekleme-dizisi-hiz">Hız</label>
+    <select id="bekleme-dizisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="bekleme-dizisi-sonuc" for="bekleme-dizisi-a bekleme-dizisi-b"></output>
+  <p>Sönük saatlerdeki etkin kullanım bu toplamda yoktur. Bu bölüm yalnız bekleme tüketimini gösterir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="saat" data-unit="kWh/yıl" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Takvimi sabitle, günlük süreyi değiştir</h2>
       <p>Bu kez iki aygıtı da 365 gün izle. Günde kaç saat beklediklerini sen belirle. Animasyonda 20 saati sabit tutmuştun. Şimdi 18 ve 24 saati deneyerek o sonucu iki yandan sınayabilirsin.</p>
@@ -45,5 +65,19 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>İki aygıtın bekleme güçleri 4 W ve 0,5 W. Aynı süre içinde ilki sekiz kat enerji harcar.</p><p>Yılda bekleme enerjisi (kWh) = güç (W) × günlük bekleme saati × 365 / 1.000.</p><p>Aygıtın etkin olduğu saatler ayrıca ölçülür. Bu örnekte her gün aynı bekleme süresini ve sabit güç çekişini varsayıyoruz.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("bekleme-dizisi", ({box,line,label,mint,gold,blue,grid,dot,pi,fmt},n,t)=>{
+ for(let i=0;i<12;i++){
+   const x=41+i%6*54,y=40+55*Math.floor(i/6),c=i<n?mint:grid;
+   box(x-19,y-19,38,38,c,7);dot(x-7,y,3,"#183353");dot(x+7,y,3,"#183353");
+   line(x,y+10,x,y+17,"#183353",2);
+ }
+ label(176,141,"Her gün "+t+" saat bekleme",gold);
+ for(let i=0;i<24;i++)box(21+13*i,155,10,18,i<t?gold:grid,2);
+ label(176,216,"Yılda "+fmt(.365*n*t)+" kWh",mint,18);
+ return "Beklerken toplam güç "+n+" W. Günlük enerji "+n*t+" Wh. Hesap 365 gün ve aygıt başına 1 W üzerinden yapılıyor.";
+});
+</script>
 </body>
 </html>

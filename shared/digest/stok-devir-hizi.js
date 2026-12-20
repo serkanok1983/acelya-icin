@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["stok-devir-hizi"] = {
   "slug": "stok-devir-hizi",
   "predict": "Dükkânın bir yıllık satış maliyeti ortalama stok değerinin kaç katı olacak?",
   "transfer": {
-    "prompt": "Bir kırtasiye yıl boyunca maliyeti toplam 60 bin lira olan ürünleri 90 bin liraya satıyor. Ortalama stok maliyeti 15 bin liraysa stok yılda kaç kez devretmiş sayılır?",
-    "answer": "Stok maliyetle ölçüldüğü için satışların da maliyetini kullanırsın. 60 bini 15 bine böldüğünde dört devir bulursun. Satış tutarı üzerinden bulacağın altı devir, fiyat farkını da stok hareketine katmış olur."
+    "prompt": "Orta stok 40’a inerse başlangıç ve bitiş yine 60 iken devir nasıl değişir?",
+    "answer": "Ortalama 50 birime iner. Aynı 600 birimlik satış maliyeti için devir 12’ye yükselir."
   },
   "title": "Stok Devir Hızı ve Stokta Kalma Süresi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?",
-  "hook": "Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?",
-  "bigIdea": "Pay ve paydanın değerleme temeli aynı olmalıdır. Satılan malın maliyetini maliyetle ölçülen ortalama stoka bölmek bir yıl içindeki çevrim sayısını verir. Gün karşılığı aynı yılın gün sayısının bu devre bölünmesidir.",
+  "tagline": "Yılın ilk ve son günündeki aynı iki fotoğraf neyi saklar? Son stoku 60 yap. Orta stoku 60’tan 100’e çıkarırken iki yatay çizgiyi karşılaştır.",
+  "hook": "Yılın ilk ve son günündeki aynı iki fotoğraf neyi saklar? Ocakta ve aralık sonunda rafta altmışar kutu var. Bir dükkân yazın deposunu doldurmuş, öteki yıl boyunca aynı sayıda kutu tutmuş. Hangi dükkânın daha çok mal beklettiğini iki fotoğraftan göremezsin.",
+  "bigIdea": "Devir hızı, satılan malın dönem maliyetinin ortalama stok değerine bölümüdür. İki tarih arasındaki büyük dalgalanmalar uçlardan yapılan tahmini değiştirebilir.",
   "story": [
     "Bir dükkânın dönem başı stoku maliyetle 60 birim, yılda satılan malların maliyeti 600 birimdir. Son stoku seçtiğinde iki uç değerin ortalaması üzerinden devir ve yaklaşık stok günü hesaplanır. Kapanış 40’a inerse ortalama stok 40 mı olur?",
     "Sadece ilk ve son tarihin ortalaması mevsimsel dalgaları saklayabilir. Stok sık tükendiği için devir yükselmiş olabilir. Bu yüzden daha yüksek oranı hemen daha iyi hizmet veya daha yüksek kârlılık diye yorumlamak yanıltıcıdır."
@@ -29,31 +29,53 @@ window.ACELYA_DIGEST["stok-devir-hizi"] = {
     {
       "heading": "Satılan mal maliyeti",
       "body": "Satışı gerçekleşen malların maliyet değeri. Satılan mal maliyeti sabitken ortalama stok büyüyen payda olur. Sadece ilk ve son tarihin ortalaması mevsimsel dalgaları saklayabilir. Stok sık tükendiği için devir yükselmiş olabilir. Bu yüzden daha yüksek oranı hemen daha iyi hizmet veya daha yüksek kârlılık diye yorumlamak yanıltıcıdır."
+    },
+    {
+      "heading": "Orta değere neden iki pay düşer?",
+      "body": "Stok iki eşit yarıyıl boyunca doğrusal değişiyorsa ilk yarının ortalaması başlangıç ve orta değerin, ikinci yarınınki orta ve son değerin ortalamasıdır. Ortadaki ölçüm her iki hesaba da girer.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "Kapanış stoku 60 ise devir ve ortalama gün eşdeğerini hesapla.",
+        "Başlangıç ve kapanış aynı olduğundan iki uç nokta ortalaması 60 birimdir.",
+        "600 / 60 = 10 devir çıkar. 365 günlük yılı on devre böl.",
+        "Yaklaşık 36,5 günlük stok bulunur. Bu toplulaştırılmış oran tek tek ürünlerin depoda geçirdiği süreyi söylemez."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Dönem sonu stok maliyeti ayarını değiştirince “Maliyet birimi” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "İlk soruda <a href=\"#orta-stok\">İki sayım arasını görünür kıl</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "İki sayım arasını görünür kıl",
+        "id": "deney-orta-stok",
+        "predict": "İki mağaza yılı aynı stokla açıp kapattığı hâlde mallarının ortalama bekleme süreleri ayrılabilir mi?",
+        "do": "Son stoku 60 yap. Orta stoku 60’tan 100’e çıkarırken iki yatay çizgiyi karşılaştır.",
+        "observe": "Altın çizgi 60’ta duruyor. Yeşil çizgi 80’e yükselirken devir hızı düşüyor.",
+        "explain": "Yıl 365 gün kabul edildi. Gün karşılığı tek bir kutunun rafta ne kadar durduğunu söylemez."
+      },
       {
         "title": "Dönem sonu stok maliyeti · 40 birim",
         "predict": "Kapanış 40’a inerse ortalama stok 40 mı olur?",
         "do": "“Dönem sonu stok maliyeti” ayarını 40 birim olarak seç. Bu durumu karşılaştırma için sabitle.",
         "observe": "Dönem başı stoku = 60 / Dönem sonu stoku = 40 / Ortalama stok = 50. Devir 12 kez/yıl. 365 günlük yılda yaklaşık 30,4 gün.",
-        "explain": "Başlangıç 60 olduğu için iki uç stok ortalaması 50 olur."
+        "explain": "Başlangıç 60 olduğu için iki uç stok ortalaması 50 olur.",
+        "id": "deney-donem-sonu-stok-maliyeti-40-birim"
       },
       {
         "title": "Dönem sonu stok maliyeti · 60 birim",
         "predict": "Kapanış 60 iken devir hesabında ciroyu kullanmak neden sakıncalı?",
         "do": "“Dönem sonu stok maliyeti” ayarını 60 birim olarak seç. Sabit örnekle yan yana oku.",
         "observe": "Dönem başı stoku = 60 / Dönem sonu stoku = 60 / Ortalama stok = 60. Devir 10 kez/yıl. 365 günlük yılda yaklaşık 36,5 gün.",
-        "explain": "Stok maliyetle yazıldığında satış fiyatı kâr marjını paydayla uyumsuz biçimde hesaba sokar."
+        "explain": "Stok maliyetle yazıldığında satış fiyatı kâr marjını paydayla uyumsuz biçimde hesaba sokar.",
+        "id": "deney-donem-sonu-stok-maliyeti-60-birim"
       },
       {
         "title": "Dönem sonu stok maliyeti · 100 birim",
         "predict": "Kapanış 100’e çıktığında devir neden düşer?",
         "do": "“Dönem sonu stok maliyeti” ayarını 100 birim olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
         "observe": "Dönem başı stoku = 60 / Dönem sonu stoku = 100 / Ortalama stok = 80. Devir 7,5 kez/yıl. 365 günlük yılda yaklaşık 48,7 gün.",
-        "explain": "Satılan mal maliyeti sabitken ortalama stok büyüyen payda olur."
+        "explain": "Satılan mal maliyeti sabitken ortalama stok büyüyen payda olur.",
+        "id": "deney-donem-sonu-stok-maliyeti-100-birim"
       }
     ]
   },
@@ -72,12 +94,14 @@ window.ACELYA_DIGEST["stok-devir-hizi"] = {
     }
   ],
   "worked": {
-    "prompt": "Kapanış stoku 60 ise devir ve ortalama gün eşdeğerini hesapla.",
+    "title": "Yazın dolan depo",
+    "prompt": "Başta 60, ortada 100, sonda 60 birim stok var. Satılan malın maliyeti 600 birimse devir kaçtır?",
     "steps": [
-      "Başlangıç ve kapanış aynı olduğundan iki uç nokta ortalaması 60 birimdir.",
-      "600 / 60 = 10 devir çıkar. 365 günlük yılı on devre böl."
+      "İlk yarının ortalaması (60 + 100) / 2 = 80.",
+      "İkinci yarıda da 80 birim bulursun.",
+      "Yıllık ortalama 80 olduğundan 600’ü 80’e böl."
     ],
-    "result": "Yaklaşık 36,5 günlük stok bulunur. Bu toplulaştırılmış oran tek tek ürünlerin depoda geçirdiği süreyi söylemez."
+    "result": "Yılda 7,5 devir. Yalnız uçlardan hesaplasaydın 10 devir bulurdun."
   },
   "misconceptions": [
     {
@@ -121,14 +145,14 @@ window.ACELYA_DIGEST["stok-devir-hizi"] = {
   },
   "quiz": [
     {
-      "question": "Dönem sonu stok maliyeti → 40 birim. “Ortalama stok” satırında hangi değeri bulursun?",
+      "question": "İki uçtan tahmini hangi gözlem en çok sorgulatır?",
       "options": [
-        "60 birim",
-        "50 birim",
-        "80 birim"
+        "Kutuların renginin değişmesi",
+        "Uzun süren mevsimlik stok artışı",
+        "Rafların yerinin değişmesi"
       ],
       "answer": 1,
-      "explanation": "Başlangıç 60 olduğu için iki uç stok ortalaması 50 olur. Devir 12 kez/yıl. 365 günlük yılda yaklaşık 30,4 gün."
+      "explanation": "İki sayım arasında biriken mallar uçlardaki tek günlük görüntülerde yer almayabilir."
     },
     {
       "question": "Stok Devir Hızı ve Stokta Kalma Süresi örneğinden hangi yorum çıkarılabilir?",
@@ -175,5 +199,24 @@ window.ACELYA_DIGEST["stok-devir-hizi"] = {
       "note": "Stok değerleme yöntemlerinin dönem sonu stok tutarını nasıl etkilediğini açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Yılın ilk ve son günündeki aynı iki fotoğraf neyi saklar?",
+    "intro": "Ocakta ve aralık sonunda rafta altmışar kutu var. Bir dükkân yazın deposunu doldurmuş, öteki yıl boyunca aynı sayıda kutu tutmuş. Hangi dükkânın daha çok mal beklettiğini iki fotoğraftan göremezsin.",
+    "lens": "Başlangıçla bitiş arasına yerleşen orta raftaki kutuları say. İkinci rafta daha çok kutu varsa 600’ü hangi sayıya bölüyorsun?",
+    "practice": "Yıl ortasındaki rafı hesaba kat",
+    "takeaway": "Devir hızı, satılan malın dönem maliyetinin ortalama stok değerine bölümüdür. İki tarih arasındaki büyük dalgalanmalar uçlardan yapılan tahmini değiştirebilir."
+  },
+  "moments": {
+    "40 birim": {
+      "at": 940,
+      "question": "Ortada neden beş kutu var?",
+      "description": "Her kutu on birim. 60 ile 40’ın ortalaması 50 olduğu için rafta beş kutu görürsün."
+    },
+    "100 birim": {
+      "at": 940,
+      "question": "Devir neden 12’nin altına düştü?",
+      "description": "Kapanış 100’e yükseldi. Ortalama 80 iken 600 birimlik satış maliyeti 7,5 devre denk geliyor."
+    }
+  }
 };

@@ -5,17 +5,18 @@ window.ACELYA_DIGEST["cokyuzlu-euler-bagintisi"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?",
-  "hook": "Üçgen tabanlı bir prizmadan ongen tabanlı bir prizmaya geçerken hangi sayısal ilişki korunur?",
+  "tagline": "Bir kutunun yüzlerine çizgi ekleyip yine aynı sayıyı bulabilir misin? Dört kenarlı tabanı seç. Köşegenleri ekleyip yüz ve ayrıt sayılarını ayrı izle.",
+  "hook": "Bir kutunun yüzlerine çizgi ekleyip yine aynı sayıyı bulabilir misin? Önünde bir karton kutu var. Köşelerine raptiye takıp ayrıtlarını renkli bantla kapladın. Şimdi bir yüzün çaprazına da bant çek ve bu çizgiyi iki üçgenin ortak ayrıtı say. Kaç raptiye daha gerekir?",
   "predict": "Köşe sayısından ayrıt sayısını çıkarıp yüz sayısını ekleyince ne kalır?",
   "transfer": {
-    "prompt": "Bir küpün yüzlerinden birini köşegen boyunca iki üçgene ayırıp köşegeni yeni bir kenar saydın. Euler bağıntısında hangi sayılar değişir?",
-    "answer": "Küpün sekiz köşesi yerinde kalır. Kenar sayısı 12’den 13’e, yüz sayısı altıdan yediye çıkar. Eklenen kenarla eklenen yüz birbirini dengelediğinden 8 − 13 + 7 yine 2 eder."
+    "prompt": "Bir kare yüzün ortasına yeni bir nokta koyup dört köşeye bağlarsan sayım değişir mi?",
+    "answer": "Bir köşe, dört ayrıt ve eskisine göre üç ek yüz gelir. Değişim 1 − 4 + 3 = 0 olduğundan toplam korunur."
   },
-  "bigIdea": "Taban n kenarlıysa iki tabanda toplam 2n köşe ve 2n kenar vardır. Karşılıklı köşeleri bağlayan n kenar daha eklenir. Yan yüzlerin sayısı n, tabanların sayısı ikidir. Böylece V − E + F = 2n − 3n + n + 2 olur.",
+  "bigIdea": "Kapalı ve deliksiz bir prizma yüzeyinde köşe sayısından ayrıt sayısını çıkarıp yüz sayısını eklersen 2 bulursun. Bir yüzü köşegenle bölmek bir ayrıt ve bir yüz ekler.",
   "story": [
     "Kâğıttan bir prizmanın iki eş tabanı ve bu tabanları bağlayan yan yüzleri var. Taban çokgeninin kenar sayısını değiştirince modele yeni köşeler, kenarlar ve yüzler ekleniyor. Üç sayıyı ayrı renklerle işaretleyip sayımın hangi birleşimi koruduğunu bul.",
-    "Bu sayım deliksiz, kapalı prizma yüzeyi içindir. Bir tabanı sökerek açık bir kutu elde edersen yüzler ve yüzeyin topolojisi değişir. Euler bağıntısındaki ikiyi, her çizgi ve yüz koleksiyonunda bulunacak evrensel bir sayı olarak kullanma."
+    "Bu sayım deliksiz, kapalı prizma yüzeyi içindir. Bir tabanı sökerek açık bir kutu elde edersen yüzler ve yüzeyin topolojisi değişir. Euler bağıntısındaki ikiyi, her çizgi ve yüz koleksiyonunda bulunacak evrensel bir sayı olarak kullanma.",
+    "Bir kutunun açınımını keserken aynı ayrıtın iki ayrı kâğıt kenarı olarak göründüğünü fark ettim. Açık şablonda saydığım kenarları kutu kapandıktan sonra bir kez daha işaretledim. Yapıştırdığım iki kenarın üst üste gelmesi, yüzleri tek tek sayarken niçin yanıldığımı gösterdi."
   ],
   "core": [
     {
@@ -29,31 +30,54 @@ window.ACELYA_DIGEST["cokyuzlu-euler-bagintisi"] = {
     {
       "heading": "Kenar",
       "body": "İki komşu yüzün ortak sınır parçası. İki çevre yirmi kenar içerir. On yan bağlantıyla toplam otuz kenara ulaşılır. Bu sayım deliksiz, kapalı prizma yüzeyi içindir. Bir tabanı sökerek açık bir kutu elde edersen yüzler ve yüzeyin topolojisi değişir. Euler bağıntısındaki ikiyi, her çizgi ve yüz koleksiyonunda bulunacak evrensel bir sayı olarak kullanma."
+    },
+    {
+      "heading": "İki yüzün paylaştığı çizgi",
+      "body": "Bir dörtgeni iki üçgene ayırırken köşegenin iki ucu zaten vardı. Yeni köşe eklemedin. Çizgi iki üçgenin de sınırına girse bile tek bir ayrıt sayılır. Bir dörtgen yerine iki üçgen geldiğinden yüz sayısı bir artar.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>undefined</strong>",
+        "Beşgen tabanlı prizmanın V, E ve F değerlerini kullanarak bağıntıyı denetle.",
+        "Tabanlarda beşer köşe bulunduğu için V = 10 olur. İki beşgen çevresi on kenar getirir.",
+        "Beş yan bağlantıyı eklediğinde E = 15 olur. Beş yan yüz ve iki taban F = 7 verir.",
+        "10 − 15 + 7 = 2. Aynı toplam küpte 8 − 12 + 6 = 2 biçiminde görünür."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Tabanın kenar sayısı ayarını değiştirince “Köşe, kenar ve yüz sayıları” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "İlk soruda <a href=\"#prizma-kosegen\">Yan yüzleri ikiye böl</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Yan yüzleri ikiye böl",
+        "id": "deney-prizma-kosegen",
+        "predict": "Dörtgen bir yan yüzü köşegenle ikiye bölersen köşe eksi ayrıt artı yüz değişir mi?",
+        "do": "Dört kenarlı tabanı seç. Köşegenleri ekleyip yüz ve ayrıt sayılarını ayrı izle.",
+        "observe": "Dört sarı çizgiyle dört yeni yüz gelir. Yeşil nokta sayısı aynı kalır.",
+        "explain": "Burada prizmanın biçimini değiştirmeden yüzeyini daha küçük bölgelere ayırıyoruz. Her bölgeyi bir yüz sayıyoruz."
+      },
       {
         "title": "Tabanın kenar sayısı · 3",
         "predict": "Üçgen prizmanın yüz sayısı neden altı değildir?",
         "do": "“Tabanın kenar sayısı” ayarını 3 olarak seç. Bu durumu karşılaştırma için sabitle.",
         "observe": "Köşe V = 6 / Kenar E = 9 / Yüz F = 5. 3 kenarlı tabana sahip prizmada V − E + F = 2.",
-        "explain": "Üç yan dörtgen ve iki üçgen taban beş yüz oluşturur."
+        "explain": "Üç yan dörtgen ve iki üçgen taban beş yüz oluşturur.",
+        "id": "deney-tabanin-kenar-sayisi-3"
       },
       {
         "title": "Tabanın kenar sayısı · 5",
         "predict": "Beşgen tabana bir köşe eklenince V, E ve F ne kadar değişir?",
         "do": "“Tabanın kenar sayısı” ayarını 5 olarak seç. Sabit örnekle yan yana oku.",
         "observe": "Köşe V = 10 / Kenar E = 15 / Yüz F = 7. 5 kenarlı tabana sahip prizmada V − E + F = 2.",
-        "explain": "İki tabana birer köşe, toplam üç kenar ve bir yan yüz eklenir. Değişim 2 − 3 + 1 = 0 eder."
+        "explain": "İki tabana birer köşe, toplam üç kenar ve bir yan yüz eklenir. Değişim 2 − 3 + 1 = 0 eder.",
+        "id": "deney-tabanin-kenar-sayisi-5"
       },
       {
         "title": "Tabanın kenar sayısı · 10",
         "predict": "Ongen tabanda yan bağlantıları unutursan hangi sayımı eksik bulursun?",
         "do": "“Tabanın kenar sayısı” ayarını 10 olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
         "observe": "Köşe V = 20 / Kenar E = 30 / Yüz F = 12. 10 kenarlı tabana sahip prizmada V − E + F = 2.",
-        "explain": "İki çevre yirmi kenar içerir. On yan bağlantıyla toplam otuz kenara ulaşılır."
+        "explain": "İki çevre yirmi kenar içerir. On yan bağlantıyla toplam otuz kenara ulaşılır.",
+        "id": "deney-tabanin-kenar-sayisi-10"
       }
     ]
   },
@@ -72,12 +96,14 @@ window.ACELYA_DIGEST["cokyuzlu-euler-bagintisi"] = {
     }
   ],
   "worked": {
-    "prompt": "Beşgen tabanlı prizmanın V, E ve F değerlerini kullanarak bağıntıyı denetle.",
+    "title": "Kare tabanlı kutu",
+    "prompt": "Kare prizmanın dört yan yüzünü ayrı ayrı ikiye bölersen sayım ne verir?",
     "steps": [
-      "Tabanlarda beşer köşe bulunduğu için V = 10 olur. İki beşgen çevresi on kenar getirir.",
-      "Beş yan bağlantıyı eklediğinde E = 15 olur. Beş yan yüz ve iki taban F = 7 verir."
+      "Başta 8 köşe, 12 ayrıt ve 6 yüz var.",
+      "Dört köşegen eklenince ayrıt sayısı 16’ya çıkar.",
+      "Sekiz üçgen yan yüze iki tabanı ekle. Toplam 10 yüz olur."
     ],
-    "result": "10 − 15 + 7 = 2. Aynı toplam küpte 8 − 12 + 6 = 2 biçiminde görünür."
+    "result": "8 − 16 + 10 = 2. Bölmeden önce de 8 − 12 + 6 = 2 bulmuştun."
   },
   "misconceptions": [
     {
@@ -121,14 +147,14 @@ window.ACELYA_DIGEST["cokyuzlu-euler-bagintisi"] = {
   },
   "quiz": [
     {
-      "question": "Tabanın kenar sayısı → 3. “Yüz F” satırında hangi değeri bulursun?",
+      "question": "Her yeni köşegen neden bir ayrıt sayılır?",
       "options": [
-        "5 yüz",
-        "7 yüz",
-        "12 yüz"
+        "İki yüz aynı çizgiyi paylaşır",
+        "Bir üçgenin üç ayrıtı vardır",
+        "Köşegen iki yeni köşe getirir"
       ],
       "answer": 0,
-      "explanation": "Üç yan dörtgen ve iki üçgen taban beş yüz oluşturur. 3 kenarlı tabana sahip prizmada V − E + F = 2."
+      "explanation": "Köşegen iki üçgenin sınırı olur ama aynı parçayı sayımda yalnız bir kez kullanırız."
     },
     {
       "question": "Prizmalarda Euler Bağıntısı örneğinden hangi yorum çıkarılabilir?",
@@ -175,5 +201,24 @@ window.ACELYA_DIGEST["cokyuzlu-euler-bagintisi"] = {
       "note": "Çokgen tabanlı bir prizmanın köşelerini ve yan yüzlerini sınıflandırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir kutunun yüzlerine çizgi ekleyip yine aynı sayıyı bulabilir misin?",
+    "intro": "Önünde bir karton kutu var. Köşelerine raptiye takıp ayrıtlarını renkli bantla kapladın. Şimdi bir yüzün çaprazına da bant çek ve bu çizgiyi iki üçgenin ortak ayrıtı say. Kaç raptiye daha gerekir?",
+    "lens": "Üst ve alt halkaların köşelerini say. Halkaların kendi ayrıtlarıyla yukarıdan aşağıya inen ayrıtları ayır.",
+    "practice": "Bir ayrıt ekleyerek sayımı sına",
+    "takeaway": "Kapalı ve deliksiz bir prizma yüzeyinde köşe sayısından ayrıt sayısını çıkarıp yüz sayısını eklersen 2 bulursun. Bir yüzü köşegenle bölmek bir ayrıt ve bir yüz ekler."
+  },
+  "moments": {
+    "Üçgen": {
+      "at": 950,
+      "question": "Üçgen tabanlar arasında kaç yan ayrıt saydın?",
+      "description": "Üç eş köşe çifti üç yan ayrıt verir. İki tabanın altı ayrıtıyla toplam dokuzdur."
+    },
+    "Beşgen": {
+      "at": 950,
+      "question": "Beşgen tabanda iki halkayı birleştirince yüz sayısı nasıl yedi oluyor?",
+      "description": "Her taban kenarı bir yan yüzün alt sınırıdır. Beş yan yüz ile iki taban yedi yüz eder."
+    }
+  }
 };

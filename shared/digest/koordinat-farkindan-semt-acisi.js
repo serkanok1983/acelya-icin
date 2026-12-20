@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["koordinat-farkindan-semt-acisi"] = {
   "predict": "Hedefe varmak için önce 100 metre kuzeye, sonra seçtiğin yana 100 metre git. İbre kuzeyden başlayıp yalnız saat yönünde dönerse kaç derece ilerler?",
   "transfer": {
-    "prompt": "Bir yürüyüş rotası ızgarada 300 metre doğuya, 300 metre güneye ilerliyor. Başlangıçtan bitişe çizilen doğrunun semt açısı kaç derecedir? Geriye bakınca kaç derece okursun?",
-    "answer": "Eşit doğu ve güney bileşenleri doğrultuyu güneydoğuya taşır. Kuzeyden saat yönünde 90° dönerek doğuya, 45° daha dönerek hedefe ulaşırsın. Ters doğrultu 180° ötede, yani 315°’dedir."
+    "prompt": "Semt açısı 135° olan bir hedefe tam ters yönde gidersen yeni açın kaç derecedir?",
+    "answer": "Tam ters yön yarım tur ekler. 135° + 180° = 315° bulurum. Güneydoğunun tersi kuzeybatıdır."
   },
   "slug": "koordinat-farkindan-semt-acisi",
   "title": "Koordinat Farkından Semt Açısı",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Hedefi haritanın doğusundan batısına taşı. Kuzeye aynı uzaklıkta görünen iki yönün pusulada nasıl 45° ve 315° okunduğunu keşfet.",
-  "hook": "Bir arkadaşın ‘Kuzeyden 45° dön’ diye tarif verdi. Sen sağa döndün, o sola. İkiniz de kuzey çizgisiyle aynı dar açıyı yapıyorsunuz ama iki ayrı hedefe bakıyorsunuz. Bu tarifte hangi bilgi eksik?",
-  "bigIdea": "Bir doğrultuyu tek bir açıyla anlatmak için hem başlangıç yönünü hem dönüş yönünü seç. Burada sıfır harita ızgarasının kuzeyidir. Semt açısını oradan başlayarak saat yönünde, bir tam turu tamamlamadan okursun.",
+  "tagline": "Kuzeyin hemen solundaki bir hedefin açısı neden 360°’ye yakındır? Kuzey farkını 50 yap. Doğu farkını −50’den +50’ye taşı. Sonra ikisini de sıfırla.",
+  "hook": "Kuzeyin hemen solundaki bir hedefin açısı neden 360°’ye yakındır? Pusulada kuzeye bakıyorsun. Arkadaşın birkaç adım soluna, sonra birkaç adım sağına geçti. Arada küçük bir yer değiştirme var ama pusuladaki sayı neredeyse bir tur sıçrayabiliyor.",
+  "bigIdea": "Semt açısı kuzeyden saat yönünde ölçülür. Hedefin bölgesini bulmak için iki bileşenin işaretine birlikte bak. Başlangıçla hedef çakışırsa yön tanımsızdır.",
   "story": [
     "Kareli bir kâğıda bir buluşma yeri işaretle. Her karenin bir kenarı 50 metre olsun. Buluşma yerinden iki kare yukarı, iki kare sağa gidip ilk hedefi çiz. İkinci hedefi aynı yükseklikte, bu kez başlangıcın iki kare solunda işaretle. İkisine de kuş uçuşu aynı uzaklıktasın.",
     "Başlangıçtan hedeflere iki ip uzattığını düşün. Kâğıdı kuzey çizgisinden katladığında ipler çakışır. Fakat açtığında saat yönünde dönen ibre bunlardan birine daha ilk çeyrek turda, diğerine neredeyse bütün turu bitirdiğinde değer. Açıyı yazarken bu iki yönü ayıran şey seçtiğin dönüş kuralıdır."
@@ -31,31 +31,55 @@ window.ACELYA_DIGEST["koordinat-farkindan-semt-acisi"] = {
     {
       "heading": "Küçük açıyı tam turda yerine koy",
       "body": "Bu deneyde ΔN hep pozitif. Kuzeyle yaptığın dar açıyı bulmak için yatay farkın büyüklüğünü kuzey farkına böl ve arktanjantını al. Hedef doğudaysa bu açıyı doğrudan oku. Batıdaysa tam turdan çıkar. Böylece −100 m doğu ve 100 m kuzey farkı için 360° − 45° = 315° bulursun."
+    },
+    {
+      "heading": "Doğudan mı, kuzeyden mi?",
+      "body": "Standart bir matematik çiziminde açıya genellikle sağdan başlayıp saat yönünün tersine dönersin. Buradaki pusulanın sıfırı yukarıda ve artış yönü sağa doğrudur. Bu yüzden doğu 90°, güney 180°, batı 270° değerini alır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki noktadan bir yön bul</strong>",
+        "Başlangıcın doğu ve kuzey koordinatları 350 m ve 120 m, hedefinkiler 300 m ve 220 m. Hedef hangi yönde? İki noktanın kuş uçuşu uzaklığı kaç metre?",
+        "Doğu farkı 300 − 350 = −50 m. Kuzey farkı 220 − 120 = 100 m.",
+        "Yatay fark eksi olduğu için hedef kuzeybatıda. Kuzeyden sola olan açı arctan(50/100) ≈ 26,57°.",
+        "Semt açısı 360° − 26,57° = 333,43°. Uzaklık √(50² + 100²) ≈ 111,80 m.",
+        "Yaklaşık 333,43° yönünde 111,80 m uzanan bir ok hedefe ulaşır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Kuzey bileşeni hep 100 metrede kalıyor. Sürgüde eksi değer hedefi batıya, artı değer doğuya taşıyor. Aynı büyüklükte zıt işaretli iki değer seç ve yönleri karşılaştır.",
+    "intro": "İlk soruda <a href=\"#kuzey-yayi\">Hedefi pusulanın çevresinde taşı</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Hedefi pusulanın çevresinde taşı",
+        "id": "deney-kuzey-yayi",
+        "predict": "Doğu ve kuzey farkları birlikte sıfıra gelince pusulada hangi yönü gösterebilirsin?",
+        "do": "Kuzey farkını 50 yap. Doğu farkını −50’den +50’ye taşı. Sonra ikisini de sıfırla.",
+        "observe": "Hedef kuzeyi geçince sayı başa döner. Merkeze geldiğinde yay ve ok kaybolur.",
+        "explain": "Yeşil okun yatay bileşeninde eksi batıyı, düşey bileşeninde eksi güneyi gösterir. Sarı yay saat yönündeki dönüşü izler."
+      },
       {
         "title": "Kuzeybatı yönü",
         "predict": "Hedef kuzeye 100, batıya 150 metre ötede. Semt açısı 315°’den büyük mü küçük mü?",
         "do": "Doğu yönündeki farkı −150 m yap. Hedefin kuzeye mi, batıya mı daha yakın bir doğrultuda olduğuna bak.",
         "observe": "Batıya gidiş kuzeye gidişten fazla. Yön 270° ile 315° arasında. Göstergede yaklaşık 303,69° okuyorsun.",
-        "explain": "Kuzey çizgisiyle yapılan açı arctan(150/100) ≈ 56,31°. Saat yönünde bu hedefe ulaşmak için 360° − 56,31° dönersin."
+        "explain": "Kuzey çizgisiyle yapılan açı arctan(150/100) ≈ 56,31°. Saat yönünde bu hedefe ulaşmak için 360° − 56,31° dönersin.",
+        "id": "deney-kuzeybati-yonu"
       },
       {
         "title": "Izgaranın kuzeyi",
         "predict": "Hedef kuzey çizgisine gelince tam bir tur atman gerekir mi?",
         "do": "Sürgüyü −50 m’ye ve ardından 0 m’ye getir. Yatay bileşenin sıfırlandığı ana bak.",
         "observe": "İlk açı yaklaşık 333,43°. Hedef tam kuzeydeyken 0° okunuyor. Kuzeyi gösteren ışın hedefin üzerinden geçiyor.",
-        "explain": "360° ile 0° aynı doğrultuyu gösterir. Her yöne tek bir sayı vermek için aralığın başındaki 0°’yi kullanıyoruz."
+        "explain": "360° ile 0° aynı doğrultuyu gösterir. Her yöne tek bir sayı vermek için aralığın başındaki 0°’yi kullanıyoruz.",
+        "id": "deney-izgaranin-kuzeyi"
       },
       {
         "title": "Kuzeydoğu yönü",
         "predict": "Hedefi kuzey çizgisinde yansıttığında ilk ve son semt açılarının toplamı ne olur?",
         "do": "Doğu farkını +150 m’ye getir. İlk deneyde kaydettiğin 303,69° ile yeni açıyı topla.",
         "observe": "Doğu bileşeni artı olunca açı 56,31°’ye indi. İki değer birlikte bir tam tur ediyor.",
-        "explain": "Bir hedefe giderken geçtiğin uzun yay ile öteki hedefin kısa yayı, kuzeye göre ayna simetrisi nedeniyle birbirini 360°’ye tamamlar."
+        "explain": "Bir hedefe giderken geçtiğin uzun yay ile öteki hedefin kısa yayı, kuzeye göre ayna simetrisi nedeniyle birbirini 360°’ye tamamlar.",
+        "id": "deney-kuzeydogu-yonu"
       }
     ]
   },
@@ -74,14 +98,14 @@ window.ACELYA_DIGEST["koordinat-farkindan-semt-acisi"] = {
     }
   ],
   "worked": {
-    "title": "İki noktadan bir yön bul",
-    "prompt": "Başlangıcın doğu ve kuzey koordinatları 350 m ve 120 m, hedefinkiler 300 m ve 220 m. Hedef hangi yönde? İki noktanın kuş uçuşu uzaklığı kaç metre?",
+    "title": "Aynı uzunlukta iki adım",
+    "prompt": "Hedef 50 metre batı ve 50 metre kuzeydeyse semt açısı kaç derecedir?",
     "steps": [
-      "Doğu farkı 300 − 350 = −50 m. Kuzey farkı 220 − 120 = 100 m.",
-      "Yatay fark eksi olduğu için hedef kuzeybatıda. Kuzeyden sola olan açı arctan(50/100) ≈ 26,57°.",
-      "Semt açısı 360° − 26,57° = 333,43°. Uzaklık √(50² + 100²) ≈ 111,80 m."
+      "Batı için doğu bileşenine −50 yaz. Kuzey +50 olur.",
+      "İki uzunluk eşit. Küçük açı kuzeyden sola 45°’dir.",
+      "Saat yönünde dolaşmak için tam turdan 45° çıkar."
     ],
-    "result": "Yaklaşık 333,43° yönünde 111,80 m uzanan bir ok hedefe ulaşır."
+    "result": "360° − 45° = 315°. Aynı hedefin doğu bileşenini +50 yaparsan sonuç 45°’ye iner."
   },
   "misconceptions": [
     {
@@ -128,14 +152,14 @@ window.ACELYA_DIGEST["koordinat-farkindan-semt-acisi"] = {
   },
   "quiz": [
     {
-      "question": "Hedef yalnızca 100 m ızgara kuzeyindeyse semt açısı kaçtır?",
+      "question": "Yalnız doğu farkı sıfırsa yönün kuzey olduğunu söyleyebilir misin?",
       "options": [
-        "0°",
-        "90°",
-        "180°"
+        "Kuzey farkının işaretine de bakmalıyım",
+        "Evet, kuzey kesindir",
+        "Hayır, her durumda batıdır"
       ],
       "answer": 0,
-      "explanation": "Doğu bileşeni sıfır, kuzey bileşeni pozitifse yön tam seçilmiş kuzeye bakar."
+      "explanation": "Kuzey farkı eksi ise hedef güneydedir. O da sıfırsa yön seçilemez."
     },
     {
       "question": "Hedef kuzeybatı çeyreğindeyse hangi aralık beklenir?",
@@ -194,5 +218,12 @@ window.ACELYA_DIGEST["koordinat-farkindan-semt-acisi"] = {
       "question": "İbre şu anda hangi iki ana yön arasında? Hedef de aynı bölgede mi?",
       "description": "İbre 157,5°’de, doğu ile güney arasında. Hedef kuzeybatıda. Oraya ulaşmak için henüz 157,5° daha dönmen gerekiyor."
     }
+  },
+  "reading": {
+    "question": "Kuzeyin hemen solundaki bir hedefin açısı neden 360°’ye yakındır?",
+    "intro": "Pusulada kuzeye bakıyorsun. Arkadaşın birkaç adım soluna, sonra birkaç adım sağına geçti. Arada küçük bir yer değiştirme var ama pusuladaki sayı neredeyse bir tur sıçrayabiliyor.",
+    "lens": "Önce kuzeydoğudaki hedefe kadar yayı izle. Aynı uzaklıkta kuzeybatıya geçtiğinde ibrenin izlediği uzun yolu karşılaştır.",
+    "practice": "Kuzeyden saat yönünde dön",
+    "takeaway": "Semt açısı kuzeyden saat yönünde ölçülür. Hedefin bölgesini bulmak için iki bileşenin işaretine birlikte bak. Başlangıçla hedef çakışırsa yön tanımsızdır."
   }
 };

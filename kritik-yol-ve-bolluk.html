@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Panolar ve aydınlatma aynı anda hazırlanıyor. İki ekibi ortak bir takvimde izle. Hangi gecikmenin serginin açılışını değiştireceğini bul.">
+  <meta name="description" content="Bir iş geciktiği hâlde sergi nasıl tam gününde açılır? Işıkları 8 günde tut. Boyamayı 3 günden 6 güne çıkarırken kesikli çizgiyi izle.">
   <title>Proje Ağında Kritik Yol ve Bolluk</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="kritik-yol-ve-bolluk">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Proje Ağında Kritik Yol ve Bolluk</h1><p>Bir serginin panolarını iki gün erken bitiriyorsun. Açılış yine aynı gün. Uğraştığın iki gün nereye gitti? Işık ekibinin takvimine de bak.</p></header>
+    <section class="field-study" data-after-concepts id="acilis-gunu" aria-labelledby="acilis-gunu-baslik">
+  <h3 id="acilis-gunu-baslik">Kurulum ne zaman başlayabilir?</h3>
+  <p>Işıkları 8 günde tut. Boyamayı 3 günden 6 güne çıkarırken kesikli çizgiyi izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki ekibin zaman şeritleri, bekleme payı ve ortak kuruluma ayrılan iki gün" aria-describedby="acilis-gunu-sonuc">
+    <defs><linearGradient id="acilis-gunu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#acilis-gunu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="acilis-gunu-a">Panoların boyanması <b></b></label><input id="acilis-gunu-a" type="range" min="1" max="10" step="1" value="4" data-unit=" gün"></div>
+  <div class="field-row"><label for="acilis-gunu-b">Işıkların hazırlığı <b></b></label><input id="acilis-gunu-b" type="range" min="5" max="13" step="1" value="8" data-unit=" gün"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Boyama süresini uzat">Boyama süresini uzat</button>
+    <label for="acilis-gunu-hiz">Hız</label>
+    <select id="acilis-gunu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="acilis-gunu-sonuc" for="acilis-gunu-a acilis-gunu-b"></output>
+  <p>Bu örnekte ekipler bağımsız çalışıyor. Aynı vinci sırayla kullanmaları gerekse takvimde yeni bir bağımlılık doğardı.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">B işinin süresi</h2>
       <p>Pano hazırlığı A üç gün sürüyor. Ardından resimleri yerleştirme işi B başlıyor. Işık ekibi C aynı dönemde sekiz gün çalışıyor. B’nin süresini değiştir ve iki günlük ortak kurulumun ne zaman başlayabileceğini bul.</p>
@@ -44,5 +65,18 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("acilis-gunu", ({box,line,label,mint,gold,blue},a,b)=>{
+ const x=t=>26+20*t,p=3+a,e=Math.max(p,b);
+ for(const [t,y,name,c] of [[p,44,"Pano",mint],[b,112,"Işık",gold]]){
+   label(176,y-13,name+"   ·   "+t+" gün   ·   "+(e-t)+" gün pay");
+   box(26,y,20*t,20,c,2);line(x(t),y+10,x(e),y+10,c,3,"3 6");
+ }
+ box(26,44,60,20,blue,2);line(x(e),40,x(e),186,mint);
+ box(x(e),157,40,23,blue);label(176,214,"Açılış  "+(e+2)+". günün sonu",mint,17);
+ return "Kurulum "+e+". günün sonunda başlayabilir. "+(p===b?"İki yol da kritik.":(p>b?"Panolar":"Işıklar")+" belirleyici. Diğer ekibin "+Math.abs(p-b)+" gün payı var.");
+});
+</script>
 </body>
 </html>

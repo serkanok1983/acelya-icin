@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?">
+  <meta name="description" content="Altıncı sandalyeyi getirdiğinde hangi üçlü kaçınılmaz olur? Düzenleri sırayla tara. Beşgenin renklerini ters çevirip en az bir kalın üçgen aramayı sürdür.">
   <title>Altı Noktada Tek Renkli Üçgenler</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="ramsey-ucgenleri">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Altı Noktada Tek Renkli Üçgenler</h1><p>Altı noktanın arasındaki her bağı kırmızı ya da mavi yaparsan tek renkli bir üçgenden kaçınabilir misin?</p></header>
+    <section class="field-study" data-after-concepts id="altinci-sandalye" aria-labelledby="altinci-sandalye-baslik">
+  <h3 id="altinci-sandalye-baslik">Beşgeni altı kişiye tamamla</h3>
+  <p>Düzenleri sırayla tara. Beşgenin renklerini ters çevirip en az bir kalın üçgen aramayı sürdür.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki renkle boyanmış beş köşe, ortadaki altıncı kişi ve onun kurduğu tek renkli üçgenler" aria-describedby="altinci-sandalye-sonuc">
+    <defs><linearGradient id="altinci-sandalye-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#altinci-sandalye-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="altinci-sandalye-a">Yeni bağların renk düzeni <b></b></label><input id="altinci-sandalye-a" type="range" min="0" max="31" step="1" value="13" data-unit=""></div>
+  <label for="altinci-sandalye-b"><input type="checkbox" id="altinci-sandalye-b">Beşgenin iki rengini değiştir</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Olasılıkları tara">Olasılıkları tara</button>
+    <label for="altinci-sandalye-hiz">Hız</label>
+    <select id="altinci-sandalye-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="altinci-sandalye-sonuc" for="altinci-sandalye-a altinci-sandalye-b"></output>
+  <p>0 ile 31 arasındaki her sayı beş bağ için ayrı bir renk seçimini kodlar. Kalın çizgi bulunan üçgenlerden birini gösterir.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Kırmızıya çevrilen kiriş sayısı</h2>
       <p>Altı noktayı 0'dan 5'e numaralandırıp bir çember üzerinde işaretle. Komşu noktalar arasındaki altı kenar kırmızı, öteki bağlar mavi başlıyor. Sürgü sırasıyla 0–2, 1–3, 2–4 ve 3–5 bağlarını kırmızıya çeviriyor. Her farklı nokta üçlüsünü yalnız bir kez say.</p>
@@ -52,5 +73,24 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("altinci-sandalye", ({line,dot,label,pi,mint,gold,blue,path},mask,flip)=>{
+ const pts=Array.from({length:5},(_,i)=>[176+94*Math.sin(i*2*pi/5),111-94*Math.cos(i*2*pi/5)]);
+ const shade=i=>(mask>>i)&1,c=v=>v?gold:blue;
+ let n=0,first;
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+   const v=Number([1,4].includes(j-i)!==flip);
+   line(...pts[i],...pts[j],c(v),2);
+   if(shade(i)===v&&shade(j)===v){n++;first??=[i,j,v]}
+ }
+ pts.forEach((p,i)=>line(176,111,...p,c(shade(i)),3));
+ const [a,b,v]=first;
+ path([[176,111],pts[a],pts[b],[176,111]],c(v),6,c(v)+"30");
+ for(const p of pts)dot(...p,6,"white");dot(176,111,8,mint);
+ label(176,231,n+" tek renkli üçgen",mint,17);
+ return "Merkezden çıkan "+[0,1,2,3,4].filter(shade).length+" altın bağ var. Kalın üçgen "+(v?"altın":"mavi")+".";
+});
+</script>
 </body>
 </html>

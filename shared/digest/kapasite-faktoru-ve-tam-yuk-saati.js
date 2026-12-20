@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["kapasite-faktoru-ve-tam-yuk-saati"] = {
   "slug": "kapasite-faktoru-ve-tam-yuk-saati",
   "predict": "Alt sıradaki yarım kutuları birleştirince kaç tam kutu elde edeceksin? Bu, 24 saatlik günün ne kadarı?",
   "transfer": {
-    "prompt": "Bir tesiste pazartesi 6 saat tam güçte, salı 18 saat üçte bir güçte üretim yapılıyor. İki günlük raporda hangi sayılar aynı çıkar?",
-    "answer": "Anma gücü sabitse salı gününün her üç saati pazartesinin bir saatine denk gelir. Her iki günde de 6 tam yük saatine karşılık gelen enerji üretilir. Her günün kapasite faktörü 6/24 = %25’tir. İşletme süreleri ise 6 ve 18 saattir."
+    "prompt": "Günde 18 tam yük saatini %75 güçle gerçekleştiren tesis kaç saat çalıştı?",
+    "answer": "18’i 0,75’e bölerim. Sonuç 24 saattir. Tesis bütün günü üretimle geçirmiş olsa da kapasite faktörü %75 olur."
   },
   "title": "Kapasite Faktörü ve Tam Yük Saati",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı saatte açılan iki santralin sayaçlarını izle. Yarım dolu kutuları eşleştirip kaç tam yük saati elde ettiğini bul.",
-  "hook": "İki santral sabah sekizde üretime başlıyor. Akşam sekizde ikisi de duruyor. Raporda biri için 12 saat, öteki için 6 saat yazıyor. Bir yanlışlık mı var? Kutuları birleştirirken saatle enerji sayacının farklı sorulara yanıt verdiğine dikkat et.",
-  "bigIdea": "<strong>Tam yük saati</strong>, sayaçta gördüğün enerjiyi santral tam güçte çalışsa kaç saatte üreteceğini söyler. Bu süreyi incelediğin dönemin tamamına bölersen <strong>kapasite faktörünü</strong> bulursun.",
+  "tagline": "Bir gün boyunca hiç durmayan tesisin kapasite faktörü nasıl %50 olur? Önce sekiz saat ve %50 seç. Sonra dört saat ve %100 ile karşılaştır.",
+  "hook": "Bir gün boyunca hiç durmayan tesisin kapasite faktörü nasıl %50 olur? Kumanda odasındaki lamba motor döndükçe yanıyor. Elektrik sayacının hızı ise üretilen güce bağlı. Bütün gün yanan lamba, sayacın ne kadar ilerlediğini söyleyebilir mi?",
+  "bigIdea": "Tam yük saati aynı enerjiyi anma gücünde üretmek için gereken süredir. Bunu dönemin toplam saatine bölerek kapasite faktörünü bulursun.",
   "story": [
     "Bir santralde vardiyayı devraldığını düşün. Kapıdaki defterde çalışma saatleri, kontrol odasında ise bir enerji sayacı var. Defter on iki saat gösteriyor. Sayaç sabaha göre 12 MWh ilerlemiş. Bu iki bilgiden hangisi tek başına santralin ne kadar elektrik ürettiğini söyler?",
     "Santralin etiketini de oku. Üzerinde 2 MW yazıyor. Bu güçte bir saatte 2 MWh üretilebilir. Gün boyunca toplanan 12 MWh’yi ikişer birimlik kutulara dökersen altı kutu dolar. Çalışma defterindeki on iki saatle çelişen bir şey yok. Her saat ortalama birer megavatsaat üretilmiş."
@@ -32,31 +32,55 @@ window.ACELYA_DIGEST["kapasite-faktoru-ve-tam-yuk-saati"] = {
       "heading": "Neden paydada 24 var?",
       "body": "Santral hiç durmasa ve hep 2 MW verse bir günde 48 MWh üretirdi. Bu yüzden 12 MWh’yi değerlendirirken onu 48 MWh ile karşılaştırıyoruz. Yalnız açık kaldığı saatleri paydada tutarsan durduğu süreyi hesaptan silersin.",
       "formula": "Kapasite faktörü = 12 / 48 = 6 / 24 = %25"
+    },
+    {
+      "heading": "Yirmi dört saatin tümü",
+      "body": "Bir günde 4 MW’lık bir tesisin anma gücünde üretimi 96 MWh olur. Gerçek üretimi bu sayıya bölerken duruşları da hesaba katarsın. Yalnız çalışılan saatlere bölersen farklı bir soruyu yanıtlamış olursun.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Eksik vardiyayı bul</strong>",
+        "Anma gücü 2 MW olan bir tesisin günlük kapasite faktörü %37,5. İlk üç saatte tam güçte çalıştı. Kalan üretim 1 MW ile yapıldıysa toplam kaç saat çalıştı?",
+        "Tam gün üretim sınırını bul. 2 × 24 = 48 MWh.",
+        "Günlük üretim 48 × 0,375 = 18 MWh. İlk üç saat bunun 6 MWh’sini karşılıyor.",
+        "Kalan 12 MWh, 1 MW güçte 12 saat sürer. İlk üç saati de ekle.",
+        "Tesis gerçekte 15 saat çalıştı. Sayaçtaki 18 MWh ise 9 tam yük saatine denk geliyor."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">İki santralin çalışma süresini seç</a>. Bir satırdaki oranla başka bir satırdaki oranı karşılaştırmak için değer tablosunu aç.",
+    "intro": "İlk denemede <a href=\"#uretim-seridi\">Kısmi yükü tam saate dönüştür</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Kısmi yükü tam saate dönüştür",
+        "id": "deney-uretim-seridi",
+        "predict": "Yarım güçte sekiz saatlik üretimi tam güçte kaç saatte elde edersin?",
+        "do": "Önce sekiz saat ve %50 seç. Sonra dört saat ve %100 ile karşılaştır.",
+        "observe": "Üstte renklenen kutuların sayısı yarıya iner. Alttaki tam yük saati değişmez.",
+        "explain": "Bir kutu bir saati, doluluk ise o saatte kullanılan güç payını gösteriyor. Üretimin çalışma boyunca sabit kaldığını varsayıyoruz."
+      },
       {
         "title": "Başlangıçta sıfır üretim",
         "predict": "İki santral de bütün gün durursa kapasite faktörünü yine hesaplayabilir misin?",
         "do": "Çalışılan süreyi sıfıra indir. Paydanın hangi iki sayıdan oluştuğunu yaz.",
         "observe": "Her iki tesiste de kapasite faktörü %0. Günlük üretim kaydı boş.",
-        "explain": "Günün uzunluğu ve kurulu güç değişmedi. Sıfırı 48 MWh’ye bölüyorsun."
+        "explain": "Günün uzunluğu ve kurulu güç değişmedi. Sıfırı 48 MWh’ye bölüyorsun.",
+        "id": "deney-baslangicta-sifir-uretim"
       },
       {
         "title": "Yarım günlük iki işletme",
         "predict": "Tesisler yarım gün çalışırsa ikisi de olası üretimin yarısına ulaşır mı?",
         "do": "12 saati seç. İki oranı yaz, sonra her birini 24 saatle çarp.",
         "observe": "Üstteki ünite %50 ile 12 tam yük saatine, öteki %25 ile 6 tam yük saatine ulaşıyor.",
-        "explain": "Alttaki tesis saat başına yarım kutu dolduruyor. On iki saatlik üretimi altı tam kutuya sığıyor."
+        "explain": "Alttaki tesis saat başına yarım kutu dolduruyor. On iki saatlik üretimi altı tam kutuya sığıyor.",
+        "id": "deney-yarim-gunluk-iki-isletme"
       },
       {
         "title": "Tüm gün yarım güç",
         "predict": "Yarım güçte 24 saat çalışan tesis, tam güçte kaç saat çalışan tesise yetişir?",
         "do": "Süreyi 24 saate çıkar. İkinci tesisin oranını tabloda ilk tesisin sütununda ara.",
         "observe": "İkinci tesisin %50 oranı, birincinin 12 saatlik çalışmasına denk geliyor.",
-        "explain": "İkisinde de sayaç 24 MWh ilerledi. Şimdi aynı enerjiyi farklı sürelere yaymanın etkisini görüyorsun."
+        "explain": "İkisinde de sayaç 24 MWh ilerledi. Şimdi aynı enerjiyi farklı sürelere yaymanın etkisini görüyorsun.",
+        "id": "deney-tum-gun-yarim-guc"
       }
     ]
   },
@@ -75,14 +99,14 @@ window.ACELYA_DIGEST["kapasite-faktoru-ve-tam-yuk-saati"] = {
     }
   ],
   "worked": {
-    "title": "Eksik vardiyayı bul",
-    "prompt": "Anma gücü 2 MW olan bir tesisin günlük kapasite faktörü %37,5. İlk üç saatte tam güçte çalıştı. Kalan üretim 1 MW ile yapıldıysa toplam kaç saat çalıştı?",
+    "title": "İki farklı nöbet",
+    "prompt": "4 MW’lık tesis sekiz saat yarım güçte çalışıyor. Üretimi ve günlük kapasite faktörü kaçtır?",
     "steps": [
-      "Tam gün üretim sınırını bul. 2 × 24 = 48 MWh.",
-      "Günlük üretim 48 × 0,375 = 18 MWh. İlk üç saat bunun 6 MWh’sini karşılıyor.",
-      "Kalan 12 MWh, 1 MW güçte 12 saat sürer. İlk üç saati de ekle."
+      "Yarım güç 4 × 0,5 = 2 MW eder.",
+      "Sekiz saatte 2 × 8 = 16 MWh üretirsin.",
+      "16 MWh’ı 4 MW’a böl. Dört tam yük saati bulursun."
     ],
-    "result": "Tesis gerçekte 15 saat çalıştı. Sayaçtaki 18 MWh ise 9 tam yük saatine denk geliyor."
+    "result": "4/24 yaklaşık %16,67 eder. Tam güçte dört saat çalışan bir tesis de aynı sonucu verir."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["kapasite-faktoru-ve-tam-yuk-saati"] = {
   },
   "quiz": [
     {
-      "question": "2 MW’lık bir tesisin 8 MWh üretimi kaç tam yük saatidir?",
+      "question": "Tam yük saati ile gerçek çalışma süresi hangi durumda eşit olur?",
       "options": [
-        "2 saat",
-        "4 saat",
-        "8 saat"
+        "Sadece gündüz çalıştığında",
+        "Çalıştığı her saat anma gücüne ulaştığında",
+        "Gün boyunca aynı güçte kaldığında"
       ],
       "answer": 1,
-      "explanation": "8 MWh’yi 2 MW’a bölünce 4 saat kalır."
+      "explanation": "Üstteki bütün renkli kutular doluysa sıkıştırılacak boşluk kalmaz."
     },
     {
       "question": "Gün boyu dörtte bir güçle çalışan tesisin günlük kapasite faktörü nedir?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["kapasite-faktoru-ve-tam-yuk-saati"] = {
       "question": "Alt sırada on iki kutu renklenmişken günün yalnız dörtte biri kadar tam yük saati elde etmeni nasıl açıklarsın?",
       "description": "İki sıra da 12. saate ulaştı. Üst sırada 24 MWh, alt sırada 12 MWh var."
     }
+  },
+  "reading": {
+    "question": "Bir gün boyunca hiç durmayan tesisin kapasite faktörü nasıl %50 olur?",
+    "intro": "Kumanda odasındaki lamba motor döndükçe yanıyor. Elektrik sayacının hızı ise üretilen güce bağlı. Bütün gün yanan lamba, sayacın ne kadar ilerlediğini söyleyebilir mi?",
+    "lens": "Alt sıradaki yarım kutuları gözünde ikişer ikişer birleştir. Kaç dolu kutu eder?",
+    "practice": "İki vardiyayı eşleştir",
+    "takeaway": "Tam yük saati aynı enerjiyi anma gücünde üretmek için gereken süredir. Bunu dönemin toplam saatine bölerek kapasite faktörünü bulursun."
   }
 };

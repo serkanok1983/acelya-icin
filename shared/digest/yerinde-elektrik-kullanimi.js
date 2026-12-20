@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
   "predict": "Güneş batana kadar şebekeye kaç kilovatsaat gidecek? Gece evin kaç kilovatsaat alması gerekecek?",
   "transfer": {
-    "prompt": "Komşunun çatısı gündüz 10 kWh üretiyor. Ev gündüz 6, gece 8 kWh tüketiyor. Şebekeden aldığı miktarla günün sonunda net aldığı miktar neden farklı?",
-    "answer": "Gündüz 6 kWh içeride kullanılır ve 4 kWh dışarı verilir. Gecenin 8 kWh gereksinimi bütünüyle şebekeden gelir. Net alım ise 8 − 4 = 4 kWh. Bu farkı günün toplam tüketiminden üretimi çıkararak da bulabilirsin."
+    "prompt": "16 kWh üreten bir çatıdan evde yalnız 12 kWh kullanırsan iki pay ne olur?",
+    "answer": "Çatıda üretilenin 12/16’sı yani %75’i kullanılmıştır. Evin bütün tüketimi 12 kWh ise ihtiyacın %100’ü karşılanmıştır."
   },
   "slug": "yerinde-elektrik-kullanimi",
   "title": "Güneş Elektriğini Yerinde Kullanmak",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Çatı 12 kWh üretiyor, ev 12 kWh tüketiyor. Bir cihazın çalışma saatini değiştirip güneş batınca sayacın hangi yönde ilerlediğini izle.",
-  "hook": "Ev bugün tam tükettiği kadar elektrik üretti. Öyleyse güneş batınca şebekeden neden elektrik çekiyor? Evde pil yok. Pencerelere ulaşan ışık noktalarını ve dışarı gidenleri ayrı say.",
-  "bigIdea": "Çatıdan gelen elektriği <strong>üretildiği sırada</strong> evde kullanırsan öz tüketim gerçekleşir. Fazlası şebekeye gider. Başka bir saatte üretim yetmezse eksiği şebekeden alırsın. Gün sonundaki tek bir fark bu iki akışı gizleyebilir.",
+  "tagline": "Çatında elektrik üretiyorsan gece neden hâlâ elektrik alıyorsun? Üretimi 8 kWh yap. Gündüz kullanımını 4’ten 8’e, ardından 12’ye çıkar.",
+  "hook": "Çatında elektrik üretiyorsan gece neden hâlâ elektrik alıyorsun? Evin bir günde 12 kWh tüketiyor. Çatıdaki paneller gündüz 8 kWh üretiyor. Çamaşır makinesini gece yerine güneş varken çalıştırmak, üretimi hiç değiştirmeden iki sayacı da etkileyebilir.",
+  "bigIdea": "Depolama yoksa güneş elektriğinin evde kalan kısmını eşzamanlı üretim ile tüketimin küçüğü belirler. Tüketimi üretim saatine kaydırmanın yararı bu sınırda biter.",
   "story": [
     "Sabah çamaşır makinesinin başındasın. Makineyi şimdi de çalıştırabilirsin, eve döndüğünde de. İki durumda da makine aynı programda aynı elektriği kullanacak. Çatıda biriken ışığı geceye taşıyacak pil yok. Başlatma düğmesine ne zaman bastığın evin dışındaki sayacı nasıl etkiler?",
     "Çift yönlü sayacın iki kaydını ayrı kâğıtlara yaz. Gündüz evde kullanılmayan her kilovatsaat ilk kâğıda, gece alınan her kilovatsaat ikinciye gitsin. İki kâğıtta da 4 yazıyorsa birini ötekinden çıkardığında sıfır bulursun. Oysa her kâğıtta ayrı bir alışverişin izi duruyor."
@@ -31,31 +31,55 @@ window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
     {
       "heading": "Bir saatin içinde saklanan fark",
       "body": "İlk yarım saatte yalnız üretim, ikinci yarım saatte yalnız tüketim olsun. İkisinin de miktarı 1 kWh. Saatin toplamlarına bakarsan çakıştıklarını sanabilirsin. Yarım saatlik kayıtlarda ise elektriğin bir ara dışarı çıktığını görürsün."
+    },
+    {
+      "heading": "Evden mi çatıdan mı bakıyorsun?",
+      "body": "Çatıdan gelen enerjinin evde kalan payıyla evin ihtiyacının çatıdan karşılanan payı farklıdır. Örneğin 8 kWh üretimin 4 kWh’ını kullandığında ilk pay yarıdır. Günlük ihtiyacın 12 kWh ise ikinci pay yalnız üçte birdir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Bir yıkamayı erkene al</strong>",
+        "Ev gündüz 3 kWh, gece 9 kWh tüketiyor. Gece yapacağın işlerden 3 kWh’lik kısmı öğleye aldığında çatının 12 kWh’lik üretimi nasıl paylaşılır?",
+        "Başta 3 kWh evde kullanılır, 12 − 3 = 9 kWh dışarı gider. Gece şebekeden 9 kWh alınır.",
+        "Yeni gündüz tüketimi 3 + 3 = 6 kWh. Üretimin 6 kWh’si dışarıya kalır.",
+        "Gece 9 − 3 = 6 kWh alınır. Günlük talep hâlâ 12 kWh.",
+        "Şebekeye verilen ve şebekeden alınan miktarlar üçer kilovatsaat azaldı. Evde kullanılan güneş elektriği iki katına çıktı."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Tüketimi gündüze kaydır</a>. İki kutu grubunda ev simgesinin kaç kez göründüğünü say. Bu simgeler aynı enerjiyi iki farklı hesapta gösteriyor.",
+    "intro": "İlk denemede <a href=\"#gunduz-payi\">İki sayacın yönünü izle</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "İki sayacın yönünü izle",
+        "id": "deney-gunduz-payi",
+        "predict": "Bir işi gündüze taşımak hangi noktadan sonra alış sayacını artık yavaşlatmaz?",
+        "do": "Üretimi 8 kWh yap. Gündüz kullanımını 4’ten 8’e, ardından 12’ye çıkar.",
+        "observe": "İlk değişimde satış sıfıra iner. Sekizden sonra alış 4 kWh’ta kalır.",
+        "explain": "Yeşil kutular çatıdan, maviler şebekeden gelir. Gündüzü tek zaman dilimi sayıyoruz. Saatlik bir hesapta bulut geçişleri de sonucu etkiler."
+      },
       {
         "title": "Üretim varken boş bina",
         "predict": "Bütün tüketimi geceye bırakırsan gündüz üretilen elektrikten evde ne kadar kullanırsın?",
         "do": "Gündüze alınan tüketimi 0 kWh yap. Okların iki grupta hangi yönlere baktığını incele.",
         "observe": "Evde doğrudan kullanılan miktar sıfır. Şebekeye 12 kWh gider, şebekeden 12 kWh gelir.",
-        "explain": "Üretim bittiğinde tüketim yeni başlıyor. Çatıdan gelen elektriği bekletecek bir pil yok."
+        "explain": "Üretim bittiğinde tüketim yeni başlıyor. Çatıdan gelen elektriği bekletecek bir pil yok.",
+        "id": "deney-uretim-varken-bos-bina"
       },
       {
         "title": "Gündüz ile gece arasında paylaşım",
         "predict": "Gündüze 6 kWh alırsan güneş elektriğinin hangi kesri içeride kalır?",
         "do": "6 kWh’yi seç. Önce üretimdeki, ardından tüketimdeki ev simgelerini say.",
         "observe": "Her grupta altı ev var. Yerinde kullanılan 6 kWh, üretimin yarısı.",
-        "explain": "İki grubu toplama. Aynı 6 kWh ilkinde üretimin nereye gittiğini, ikincisinde tüketimin nereden geldiğini anlatıyor."
+        "explain": "İki grubu toplama. Aynı 6 kWh ilkinde üretimin nereye gittiğini, ikincisinde tüketimin nereden geldiğini anlatıyor.",
+        "id": "deney-gunduz-ile-gece-arasinda-paylasim"
       },
       {
         "title": "Talep üretimle buluştuğunda",
         "predict": "Günlük tüketimin tamamını güneşli saatlere alırsan şebekeyle alışveriş kalır mı?",
         "do": "Sürgüyü 12 kWh’ye getir. Kutularda kalan okları ara.",
         "observe": "İki grupta da on iki ev simgesi var. Şebekeden alınan miktar sıfır.",
-        "explain": "Bu sonuç gündüz üretimiyle talebin tam çakışmasına bağlı. Daha kısa aralıklarda bu koşul bozulabilir."
+        "explain": "Bu sonuç gündüz üretimiyle talebin tam çakışmasına bağlı. Daha kısa aralıklarda bu koşul bozulabilir.",
+        "id": "deney-talep-uretimle-bulustugunda"
       }
     ]
   },
@@ -74,14 +98,14 @@ window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
     }
   ],
   "worked": {
-    "title": "Bir yıkamayı erkene al",
-    "prompt": "Ev gündüz 3 kWh, gece 9 kWh tüketiyor. Gece yapacağın işlerden 3 kWh’lik kısmı öğleye aldığında çatının 12 kWh’lik üretimi nasıl paylaşılır?",
+    "title": "Bir makine daha",
+    "prompt": "Çatıda 8 kWh üretirken gündüz tüketimi 6’dan 9 kWh’a çıkıyor. Günlük tüketim 12 kWh ise alış nasıl değişir?",
     "steps": [
-      "Başta 3 kWh evde kullanılır, 12 − 3 = 9 kWh dışarı gider. Gece şebekeden 9 kWh alınır.",
-      "Yeni gündüz tüketimi 3 + 3 = 6 kWh. Üretimin 6 kWh’si dışarıya kalır.",
-      "Gece 9 − 3 = 6 kWh alınır. Günlük talep hâlâ 12 kWh."
+      "Önce 6 kWh’ı evde kullanır, gece 6 kWh alırsın.",
+      "Sonra gündüz 8 kWh’ı evde kullanır, 1 kWh alırsın.",
+      "Geceye kalan 3 kWh ile toplam alış 4 kWh olur."
     ],
-    "result": "Şebekeye verilen ve şebekeden alınan miktarlar üçer kilovatsaat azaldı. Evde kullanılan güneş elektriği iki katına çıktı."
+    "result": "Üç birimlik işi kaydırınca alış iki birim düştü. Üçüncü birim için çatıda üretim kalmadı."
   },
   "misconceptions": [
     {
@@ -128,14 +152,14 @@ window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
   },
   "quiz": [
     {
-      "question": "Gündüz 12 kWh üretip 9 kWh kullanırsan şebekeye ne kadar verirsin?",
+      "question": "Gündüz üretim ve evdeki tüketim tam eşitse o dilimde ne olur?",
       "options": [
-        "9 kWh",
-        "3 kWh",
-        "21 kWh"
+        "Gece tüketimi de sıfırlanır",
+        "Şebekeyle alışveriş sıfırlanır",
+        "Üretimin tamamı şebekeye gider"
       ],
       "answer": 1,
-      "explanation": "Üretimin 9 kWh’si evde kaldı. Dışarıya 12 − 9 = 3 kWh çıktı."
+      "explanation": "Bu modelde bütün üretim evde kullanılır. Gündüz fazlası ve eksiği kalmaz."
     },
     {
       "question": "10 kWh üretimin 4 kWh’si evde kullanıldı. Öz tüketimin üretimdeki payı kaç?",
@@ -194,5 +218,12 @@ window.ACELYA_DIGEST["yerinde-elektrik-kullanimi"] = {
       "question": "Gündüz şebekeye verilen 8 kWh ile karanlık kalan sekiz pencere arasındaki ilişkiyi nasıl açıklarsın?",
       "description": "Dört pencere aydınlandı. Şebekeye 8 kWh gitti, alım sayacı sıfırda."
     }
+  },
+  "reading": {
+    "question": "Çatında elektrik üretiyorsan gece neden hâlâ elektrik alıyorsun?",
+    "intro": "Evin bir günde 12 kWh tüketiyor. Çatıdaki paneller gündüz 8 kWh üretiyor. Çamaşır makinesini gece yerine güneş varken çalıştırmak, üretimi hiç değiştirmeden iki sayacı da etkileyebilir.",
+    "lens": "Güneş batmadan aydınlanan pencereleri say. Karanlık kalanlarla şebekeden alınacak enerji arasındaki bağı kur.",
+    "practice": "Gündüz ve geceyi dengele",
+    "takeaway": "Depolama yoksa güneş elektriğinin evde kalan kısmını eşzamanlı üretim ile tüketimin küçüğü belirler. Tüketimi üretim saatine kaydırmanın yararı bu sınırda biter."
   }
 };

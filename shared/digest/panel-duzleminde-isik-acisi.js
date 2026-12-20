@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["panel-duzleminde-isik-acisi"] = {
   "predict": "Seçtiğin açıda panelin sarı izi ilk genişliğinin ne kadarını koruyacak? Bu oranla panelin aldığı doğrudan ışınımı nasıl bulursun?",
   "transfer": {
-    "prompt": "Güneş ışığı bir tavan penceresine dik düşüyor. Işınların yönüyle pencerenin normali arasındaki açıyı 60° yaparsan içeri giren doğrudan ışık nasıl değişir?",
-    "answer": "Işınlara karşıdan bakınca pencerenin görünen alanı yarıya iner çünkü 60°’nin kosinüsü 0,5’tir. Camdaki kayıpları yok sayarsan içeri giren doğrudan ışığın gücü de yarıya iner. Gökyüzünden yayılan ışık için aynı oranı kullanamazsın."
+    "prompt": "Açı 90° olduğunda bu model neden sıfır verir? Gerçek panel de tümüyle karanlık mı kalır?",
+    "answer": "Doğrudan ışınlar panele paraleldir ve izdüşüm sıfır olur. Dağınık ışık veya çevreden yansıyan ışık yine de yüzeye ulaşabilir."
   },
   "slug": "panel-duzleminde-isik-acisi",
   "title": "Panel Düzleminde Işığın Geliş Açısı",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Paneli ışığa doğru çevir. Sarı gölgenin boyunu ölç ve aynı açıyı birim çemberde aç. 800 W/m² hangi açıda yarıya iner?",
-  "hook": "Bir kitabı lambanın altında düz tut. Şimdi kitabı bir kenarından kaldır. Sayfa küçülmedi ama masaya düşen gölge daraldı. Güneş paneli için bu gölgenin genişliği bize ne söyler?",
-  "bigIdea": "Bir yüzeyin yakaladığı doğrudan ışık, ışınlara dik bir düzlemde kapladığı alana bağlı. Bir eksen çevresinde dönen panelde bu alanın hangi oranda küçüldüğünü, değişen kenarın izdüşümünden okuyabilirsin.",
+  "tagline": "İki kat büyük panel neden iki kat ışık yakalamıyor? Önce 1 m² ve 0° seç. Ardından alanı 2 m² yapıp açıyı 60°’ye çıkar.",
+  "hook": "İki kat büyük panel neden iki kat ışık yakalamıyor? Bir kitabı pencerenin önünde tut. Kitabı eğince sayfanın alanı değişmez ama pencereyi daha az kapatır. Güneş panelini ışının geldiği yönden görebilseydin hangi alanı ölçerdin?",
+  "bigIdea": "Doğrudan gelen ışık gücü, ışınlara dik birim alana düşen güçle panelin o düzlemdeki izdüşüm alanının çarpımıdır. Açıyı panelin normalinden ölçeriz.",
   "story": [
     "Panelin yerine boş bir resim çerçevesi koy. Üstünden birbirine paralel ipler sarkıt. Çerçeve yatay durduğunda içinden çok sayıda ip geçer. Çerçeveyi bir kenarı boyunca çevirince bazı ipler dışında kalır. Tam yan döndüğünde açıklığı yukarıdan ince bir çizgi gibi görürsün.",
     "Şimdi ipleri birer güneş ışını gibi düşün. Soldaki çizimde panelin iki ucu arasındaki gerçek uzaklık hep aynı. Uçlardan aşağıya birer çizgi indirdiğinde arada kalan sarı iz ise kısalıyor. Öteki kenar sabit olduğu için bu iz yarıya indiğinde üstten gördüğün alan da yarıya iner.",
@@ -31,11 +31,32 @@ window.ACELYA_DIGEST["panel-duzleminde-isik-acisi"] = {
     {
       "heading": "Güneş görünmese de gökyüzü aydınlık",
       "body": "Elinle Güneş’in doğrudan gelen ışığını kesince bir kâğıdı hâlâ okuyabilirsin. Gökyüzünün başka noktalarından da ışık geliyor. İkinci hesapta bu katkıyı her açı için 100 W/m² aldık. Gerçekte gökyüzünün parlaklığı, panelin çevresindeki yapılar ve yerden yansıyan ışık da sonucu etkiler."
+    },
+    {
+      "heading": "Kitabın kenarından bak",
+      "body": "Çizimde panele yandan bakıyorsun. Sayfanın içine doğru derinliği bir metre kabul et. Panelin yatayda kapladığı genişliği bu derinlikle çarptığında ışınların gördüğü alanı bulursun. Yatay genişlik, panel uzunluğunun geliş açısının kosinüsüyle çarpımıdır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki metrekarelik bir panel</strong>",
+        "İki metrekarelik panelin normali Güneş yönüyle 60° açı yapıyor. Dik ölçülen ışınım 800 W/m². Sabit 100 W/m² yayılı katkı da varsa bütün panele ne kadar ışık gücü gelir?",
+        "60°’nin kosinüsü 0,5. Bir metrekareye gelen doğrudan katkı 800 × 0,5 = 400 W/m².",
+        "Yayılı katkıyı ekle. Bir metrekare için 400 + 100 = 500 W/m² elde edersin.",
+        "İki metrekare için 500 W/m² ile 2 m²’yi çarp. Alan birimleri sadeleşir.",
+        "Panelin tamamına 1.000 W ışık gücü ulaşıyor. Bunun 800 W’ı doğrudan, 200 W’ı yayılı bileşenden geliyor."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#karsilastirma'>Panelin açısını seç</a>. Önce alttaki sarı izi oku. Sonucun yanındaki bağlantı aynı açıyı birim çemberde açar. İki serinin tamamı için <strong>Tüm ayarları grafikte karşılaştır</strong> satırını aç.",
+    "intro": "İlk denemede <a href=\"#isik-demeti\">Paneli ışınların önünde döndür</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Paneli ışınların önünde döndür",
+        "id": "deney-isik-demeti",
+        "predict": "Eğik duran iki metrekarelik panel hangi açıda ışığı dik alan bir metrekarelik panelle eşitlenir?",
+        "do": "Önce 1 m² ve 0° seç. Ardından alanı 2 m² yapıp açıyı 60°’ye çıkar.",
+        "observe": "Mavi kenar uzasa bile alttaki altın çizgi ilk genişliğine döner.",
+        "explain": "Yalnız paralel gelen doğrudan ışığı izliyoruz. Gökyüzünden dağılarak gelen ışık bu hesapta yer almıyor."
+      },
       {
         "title": "İlk ışınları say",
         "predict": "Güneş tam karşıdaysa ilk genişliğin ne kadarı ışığı yakalar?",
@@ -77,14 +98,14 @@ window.ACELYA_DIGEST["panel-duzleminde-isik-acisi"] = {
     }
   ],
   "worked": {
-    "title": "İki metrekarelik bir panel",
-    "prompt": "İki metrekarelik panelin normali Güneş yönüyle 60° açı yapıyor. Dik ölçülen ışınım 800 W/m². Sabit 100 W/m² yayılı katkı da varsa bütün panele ne kadar ışık gücü gelir?",
+    "title": "İki panel tek gölge",
+    "prompt": "İki metrekarelik yüzeye 60° açıyla gelen ışınlar kaç watt güç taşır?",
     "steps": [
-      "60°’nin kosinüsü 0,5. Bir metrekareye gelen doğrudan katkı 800 × 0,5 = 400 W/m².",
-      "Yayılı katkıyı ekle. Bir metrekare için 400 + 100 = 500 W/m² elde edersin.",
-      "İki metrekare için 500 W/m² ile 2 m²’yi çarp. Alan birimleri sadeleşir."
+      "60°’nin kosinüsü 0,5 eder.",
+      "İzdüşüm alanı 2 × 0,5 = 1 m² olur.",
+      "Dik ışınımı bu alanla çarp. 800 × 1 = 800 W."
     ],
-    "result": "Panelin tamamına 1.000 W ışık gücü ulaşıyor. Bunun 800 W’ı doğrudan, 200 W’ı yayılı bileşenden geliyor."
+    "result": "Doğrudan ışığa bakan 1 m² panel de bu kadar güç alır. Elektrik üretimini bulmak için ayrıca dönüşüm verimi gerekir."
   },
   "misconceptions": [
     {
@@ -131,14 +152,14 @@ window.ACELYA_DIGEST["panel-duzleminde-isik-acisi"] = {
   },
   "quiz": [
     {
-      "question": "Işın yüzeyle 30° yapıyor. Hesapta hangi geliş açısını kullanırsın?",
+      "question": "Işınlar yüzeye tam dik geliyorsa geliş açısı kaç derecedir?",
       "options": [
-        "30°",
-        "60°",
+        "45°",
+        "0°",
         "90°"
       ],
       "answer": 1,
-      "explanation": "Yüzeye dik normal ile ışının doğrultusu arasında 90° − 30° = 60° var."
+      "explanation": "Yüzeyin normali ile Güneş yönü aynı doğrultudadır."
     },
     {
       "question": "800 W/m² doğrudan ışınımın yarısı hangi açıda panele düşer?",
@@ -151,7 +172,7 @@ window.ACELYA_DIGEST["panel-duzleminde-isik-acisi"] = {
       "explanation": "60°’nin kosinüsü 0,5. Çarpım 400 W/m² verir."
     },
     {
-      "question": "Doğrudan katkı sıfıra indiğinde örnekteki ikinci okumada ne kalır?",
+      "question": "Yüzeyi ışınlara paralel tutarsan doğrudan katkı sıfırlanır. Her açıda 100 W/m² yayılı ışık alan yüzeyde toplam ne kalır?",
       "options": [
         "100 W/m²",
         "400 W/m²",
@@ -202,5 +223,12 @@ window.ACELYA_DIGEST["panel-duzleminde-isik-acisi"] = {
       "question": "15° döndüğünde kenardan kaçan ışınlara bak. İlk genişliğin onda birinden fazlasını kaybettin mi?",
       "description": "Panelin normali 15° döndü. Sarı iz başlangıç genişliğinin yaklaşık %96,6’sı kadar."
     }
+  },
+  "reading": {
+    "question": "İki kat büyük panel neden iki kat ışık yakalamıyor?",
+    "intro": "Bir kitabı pencerenin önünde tut. Kitabı eğince sayfanın alanı değişmez ama pencereyi daha az kapatır. Güneş panelini ışının geldiği yönden görebilseydin hangi alanı ölçerdin?",
+    "lens": "Panel dönerken sarı izin iki ucunu takip et. Açı iki katına çıktığında izin uzunluğunun hangi oranda değiştiğini karşılaştır.",
+    "practice": "Işınların önündeki alanı bul",
+    "takeaway": "Doğrudan gelen ışık gücü, ışınlara dik birim alana düşen güçle panelin o düzlemdeki izdüşüm alanının çarpımıdır. Açıyı panelin normalinden ölçeriz."
   }
 };

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
     <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="1972'de bir barın bozuk para kutusunu dolduran oyun, aslında saf geometri: hız vektörü, duvarda yansıma ve raketin ucundaki 60 derecelik sır. Bilgisayarı yenmenin formülü de burada.">
+  <meta name="description" content="Raketi nereye götüreceğini top yola çıktığında kestirebilir misin? Yatay hızı 4’te tut. Düşey hızı 1’den 2’ye çıkarıp son iki çizginin eğimine bak.">
   <title>Pong AI (Uzay Temalı)</title>
   <style>
     * {
@@ -40,7 +40,7 @@
       padding: max(8px, env(safe-area-inset-top)) 12px 8px;
       text-align: center;
     }
-    .hud h1 {
+    .hud h2 {
       margin: 0 0 4px;
       font-size: clamp(1rem, 4vw, 1.5rem);
       font-weight: 600;
@@ -111,20 +111,44 @@
     @media (pointer: coarse) { .touch-note { display: inline; } }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="pong">
-
+<body class="app-page game-lesson" data-page="pong">
 <canvas id="starCanvas" aria-hidden="true"></canvas>
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="raket-hatti" aria-labelledby="raket-hatti-baslik">
+  <h3 id="raket-hatti-baslik">Yansıyan yolun ucunu yakala</h3>
+  <p>Yatay hızı 4’te tut. Düşey hızı 1’den 2’ye çıkarıp son iki çizginin eğimine bak.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört birim yükseklikteki masada yansımalar ile sağ raket çizgisinde varış yeri" aria-describedby="raket-hatti-sonuc">
+    <defs><linearGradient id="raket-hatti-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#raket-hatti-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="raket-hatti-a">Yatay hız <b></b></label><input id="raket-hatti-a" type="range" min="2" max="8" step="1" value="4" data-unit=" birim/sn"></div>
+  <div class="field-row"><label for="raket-hatti-b">Yukarı doğru hız <b></b></label><input id="raket-hatti-b" type="range" min="1" max="4" step="1" value="2" data-unit=" birim/sn"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yatay hızı artır">Yatay hızı artır</button>
+    <label for="raket-hatti-hiz">Hız</label>
+    <select id="raket-hatti-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="raket-hatti-sonuc" for="raket-hatti-a raket-hatti-b"></output>
+  <p>Modelde top nokta kabul edildi. Raketin topa vereceği yeni açı bu hesabın dışında.</p>
+</section>
 
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-  <h1>Pong AI 🌌</h1>
+  <h2>Pong AI 🌌</h2>
   <div id="score">Sen: <span id="playerScore">0</span> | Bilgisayar: <span id="computerScore">0</span></div>
   <div id="speed">Hız: <span id="speedValue">4.00</span> piksel/adım</div>
   <p class="hint">Masaüstü: ↑ ↓ / Space &nbsp;·&nbsp; Mobil: parmağınızı oyun alanının sol yarısında yukarı/aşağı kaydırın<span class="touch-note"> · Sağ yarıda parmak sayfayı kaydırır</span></p>
 </header>
+
 
 <div class="game-stage">
   <canvas id="pongCanvas" width="800" height="400" role="img" aria-label="Pong oyun alanı"></canvas>
@@ -136,7 +160,9 @@
     <button type="button" onclick="restartGame()">Tekrar Oyna</button>
   </div>
 </div>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
   const GAME_W = 800;
   const GAME_H = 400;
@@ -178,7 +204,7 @@
       star.y += star.speed;
       if (star.y > starCanvas.height) star.y = 0;
     });
-    requestAnimationFrame(animateStars);
+    AcelyaPlay.frame(animateStars);
   }
 
   syncStarCanvasSize();
@@ -197,10 +223,10 @@
 
   function resizeGame() {
     const hud = document.querySelector(".hud");
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const padX = 20;
     const padY = 16;
-    const availW = window.innerWidth - padX;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
     const availH = Math.min(window.innerHeight - hudBottom - padY, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
     const scale = Math.min(availW / GAME_W, availH / GAME_H) * 0.98;
     const w = Math.max(280, GAME_W * scale);
@@ -247,6 +273,7 @@
   const speedValueEl = document.getElementById("speedValue");
 
   document.addEventListener("keydown", (e) => {
+    if (!AcelyaPlay.accepts(e)) return;
     if (e.key === "ArrowUp") {
       upPressed = true;
       e.preventDefault();
@@ -445,7 +472,7 @@
       gameAccumulator -= gameStep;
     }
     draw();
-    requestAnimationFrame(gameLoop);
+    AcelyaPlay.frame(gameLoop);
   }
 
   function endGame() {
@@ -482,7 +509,22 @@
   resetBall();
   if (!animationStarted) {
     animationStarted = true;
-    requestAnimationFrame(gameLoop);
+    AcelyaPlay.frame(gameLoop);
   }
-</script></body>
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("raket-hatti", ({line,label,path,dot,box,fmt,mint,gold},a,b)=>{
+ const t=8/a,h=1+b*t,y=v=>178-36*v,fold=v=>4-Math.abs(v%8-4);
+ const P=[[32,y(1)]];
+ for(let k=4;k<h;k+=4)P.push([32+36*(k-1)*a/b,y(fold(k))]);
+ P.push([320,y(fold(h))]);
+ box(32,34,288,144,"#173f52");line(32,34,320,34);line(32,178,320,178);
+ path(P,mint,3);P.forEach(([x,z])=>dot(x,z,5,gold));
+ box(324,y(fold(h))-14,6,28,gold);
+ label(176,205,"Varış   "+fmt(t)+" sn",mint,16);label(176,230,"Yerden   "+fmt(fold(h))+" birim");
+ return "Sekme sayısı "+(P.length-2)+". Yatayda 8 birimi "+fmt(t)+" saniyede geçti. Alt kenar sıfır, üst kenar dört birim.";
+});
+</script>
+</body>
 </html>

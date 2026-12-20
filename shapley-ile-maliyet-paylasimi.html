@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="İki kütüphaneyi ortak depoya iki ayrı sırayla yerleştir. Her birinin eklediği maliyeti say, ilk gelenin avantajını ya da dezavantajını iki sıranın ortalamasıyla gider.">
+  <meta name="description" content="Depoya ilk gelen neden faturanın çoğunu üstlensin? Ortak fiyatı 80’de tut. B’nin kendi depo maliyetini 40’tan 60’a çıkar.">
   <title>Ortak Maliyeti Shapley Değeriyle Paylaşmak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-bolusum.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="shapley-ile-maliyet-paylasimi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Ortak Maliyeti Shapley Değeriyle Paylaşmak</h1><p>İki kütüphane ayrı depolara 60 ve 40 birim ödeyecekti. Birlikte tek depo kurunca fatura küçüldü. Tasarrufu paylaşırken ilk imzayı kimin attığı önemli mi?</p></header>
+    <section class="field-study" data-after-concepts id="ortak-depo" aria-labelledby="ortak-depo-baslik">
+  <h3 id="ortak-depo-baslik">İki katılma sırasını karşılaştır</h3>
+  <p>Ortak fiyatı 80’de tut. B’nin kendi depo maliyetini 40’tan 60’a çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Her sırada iki kütüphanenin eklediği maliyetler ve bu payların ortalaması" aria-describedby="ortak-depo-sonuc">
+    <defs><linearGradient id="ortak-depo-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ortak-depo-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ortak-depo-a">Ortak deponun maliyeti <b></b></label><input id="ortak-depo-a" type="range" min="60" max="100" step="1" value="80" data-unit=" birim"></div>
+  <div class="field-row"><label for="ortak-depo-b">B’nin tek başına maliyeti <b></b></label><input id="ortak-depo-b" type="range" min="40" max="60" step="1" value="40" data-unit=" birim"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Ortak maliyeti yükselt">Ortak maliyeti yükselt</button>
+    <label for="ortak-depo-hiz">Hız</label>
+    <select id="ortak-depo-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ortak-depo-sonuc" for="ortak-depo-a ortak-depo-b"></output>
+  <p>Kesikli çizgi A’nın ortalama katkısını gösteriyor. İki satırda da ortak fiyatın tamamı paylaşılıyor.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Birlikte kurulum maliyeti</h2>
       <p>A tek başına 60, B ise 40 birime depo kurabiliyor. Ortak fiyatı değiştir. Önce her kütüphanenin iki ayrı sırada ne kadar maliyet eklediğini, ardından payların toplamını kontrol et.</p>
@@ -43,5 +64,19 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ortak-depo", ({label,box,line,fmt,mint,gold},c,b)=>{
+ const a=(60+c-b)/2;
+ for(const [j,u,t] of [[0,60,"A önce"],[1,c-b,"B önce"],[2,a,"Ortalama"]]){
+   const y=45+j*70;
+   label(176,y-15,t+"    ·    A "+fmt(u)+"   B "+fmt(c-u));
+   box(26,y,3*u,20,mint,1);box(26+3*u,y,3*(c-u),20,gold,1);
+   line(26+3*a,y-4,26+3*a,y+28,"white",1.5,"4 4");
+ }
+ label(176,230,"A’nın payı  "+fmt(a),mint,17);
+ return "B’nin payı "+fmt(c-a)+" birim. İki kütüphanenin ayrı depolara göre tasarrufu kütüphane başına "+fmt((60+b-c)/2)+" birim.";
+});
+</script>
 </body>
 </html>

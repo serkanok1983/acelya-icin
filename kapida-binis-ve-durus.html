@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>İki Kapıda Biniş Süresi · Açelya’nın Yeri</title>
-  <meta name="description" content="Ön kapıda 20 yolcu, arkada dört. Dört kişi sıra değiştirirse otobüs kaç saniye erken kalkar? İki kuyruğu aynı saatle izle.">
+  <meta name="description" content="Otobüste iki kuyruğu eşit uzunlukta tutmak her zaman en hızlı yol mu? Öne 12 kişi koy. Arka kapıyı yavaşlatıp öndeki sayıyı 16’ya çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="kapida-binis-ve-durus">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İki Kapıda Biniş Süresi</h1><p>İki kapıyı aynı anda aç. Yolcuları ön ve arka kapı arasında paylaştırıp otobüsün ne zaman kalkabileceğini bul.</p></header>
+    <section class="field-study" data-after-concepts id="kapi-suresi" aria-labelledby="kapi-suresi-baslik">
+  <h3 id="kapi-suresi-baslik">Kuyrukları aynı anda bitir</h3>
+  <p>Öne 12 kişi koy. Arka kapıyı yavaşlatıp öndeki sayıyı 16’ya çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yirmi dört yolcunun kapılara göre geçiş süreleri ve iki kapının ortak kapanış anı" aria-describedby="kapi-suresi-sonuc">
+    <defs><linearGradient id="kapi-suresi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kapi-suresi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kapi-suresi-a">Ön kapıdaki yolcu <b></b></label><input id="kapi-suresi-a" type="range" min="0" max="24" step="1" value="12" data-unit=" kişi"></div>
+  <label for="kapi-suresi-b"><input type="checkbox" id="kapi-suresi-b">Arka kapının geçiş süresini ikiye katla</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yolcuları öne al">Yolcuları öne al</button>
+    <label for="kapi-suresi-hiz">Hız</label>
+    <select id="kapi-suresi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kapi-suresi-sonuc" for="kapi-suresi-a kapi-suresi-b"></output>
+  <p>Her renkli parça bir yolcunun geçişini, gri parçalar açılış ile kapanışı gösterir. Kırmızı çizgi iki sırayı da bekler.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="kişi" data-unit="sn" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Son yolcu hangi kapıda?</h2>
       <p>24 yolcuyu iki sıraya böl. Bir kapı iki saniyede bir yolcu geçiriyor. Açılma ve kapanma toplam dört saniye sürüyor. Sıralar aynı anda ilerliyor.</p>
@@ -47,5 +67,24 @@
     </section>
     <section><h2>İki bitişten hangisini kullanmalı?</h2><p>Şeritlerin her biri bir kapının biniş süresini gösterir. Uzun şeride açılış ve kapanış için dört saniye ekle. Tek kapıda bütün yolcular bir sıraya girer.</p><p>Burada inen yolcu yok. İki kapının hızları farklı olsaydı yolcu sayılarını eşitlemek yerine her sıranın bitiş saatini hesaplaman gerekirdi.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kapi-suresi", ({box,line,label,mint,gold,red},n,slow)=>{
+ const k=slow?4:2,front=2*n,back=k*(24-n),end=Math.max(front,back);
+ for(const [i,c,m,t] of [[0,mint,n,2],[1,gold,24-n,k]]){
+  const y=48+i*79;
+  label(176,y-17,(i?"Arka":"Ön")+"   "+m+" × "+t+" = "+m*t+" sn",c);
+  line(26,y+12,326,y+12);
+  box(26,y,6,24,"#a2adcb",0);
+  for(let j=0;j<m;j++)box(32+j*3*t,y,3*t-1,24,c,1);
+  box(32+3*end,y,6,24,"#a2adcb",0);
+ }
+ line(32+3*end,40,32+3*end,82,red);
+ line(32+3*end,118,32+3*end,161,red);
+ label(176,194,"Kalkış  "+(end+4)+" sn",mint,18);
+ label(176,224,front===back?"İki sıra aynı anda bitti":(front>back?"Arka":"Ön")+" kapı "+Math.abs(front-back)+" sn boşta",gold);
+ return "Ön sıra "+front+" saniye, arka sıra "+back+" saniye sürer. Kapıların açılıp kapanması ortak süreye dört saniye ekler.";
+});
+</script>
 </body>
 </html>

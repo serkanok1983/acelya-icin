@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?">
+  <meta name="description" content="Görüntüde aşağı indiğinde haritada doğuya da gidebilir misin? Sütun numarasını 2’de tut. Satırı 2’den 3’e alıp sarı noktanın doğu koordinatını izle.">
   <title>Raster Satır ve Sütunundan Harita Konumu</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="raster-satir-sutundan-harita-konumu">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Raster Satır ve Sütunundan Harita Konumu</h1><p>Eğik yerleştirilmiş bir uydu görüntüsünde bir satır inmek doğu koordinatını da değiştirir mi?</p></header>
+    <section class="field-study" data-after-concepts id="piksel-merkezi" aria-labelledby="piksel-merkezi-baslik">
+  <h3 id="piksel-merkezi-baslik">Köşeden merkeze yol bul</h3>
+  <p>Sütun numarasını 2’de tut. Satırı 2’den 3’e alıp sarı noktanın doğu koordinatını izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Eğik görüntüde seçili karenin köşesi, iki yarım adım ve merkez noktası" aria-describedby="piksel-merkezi-sonuc">
+    <defs><linearGradient id="piksel-merkezi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#piksel-merkezi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="piksel-merkezi-a">Sütun numarası <b></b></label><input id="piksel-merkezi-a" type="range" min="0" max="5" step="1" value="2" data-unit=""></div>
+  <div class="field-row"><label for="piksel-merkezi-b">Satır numarası <b></b></label><input id="piksel-merkezi-b" type="range" min="0" max="4" step="1" value="2" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sütunları tara">Sütunları tara</button>
+    <label for="piksel-merkezi-hiz">Hız</label>
+    <select id="piksel-merkezi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="piksel-merkezi-sonuc" for="piksel-merkezi-a piksel-merkezi-b"></output>
+  <p>Turkuaz yol köşede biter. Sarı kırık çizgi bir yarım sütunla bir yarım satırı gösterir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="affine">
       <h2 id="inceleme-baslik">Afin dönüşüm nasıl okunur?</h2>
       <p>Görüntünün sol üst köşesi (500 m doğu, 900 m kuzey) konumunda. Bir sütun ilerlemek doğuya 2, kuzeye 0,2 m götürüyor. Bir satır inmek doğuya 0,5, güneye 2 m götürüyor. Satırı 20&#x27;de sabit tutup sütunu seç.</p>
@@ -39,5 +59,20 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Sütun c ve satır r için doğu koordinatı 500 + 2c + 0,5r, kuzey koordinatı 900 + 0,2c − 2r olur. Çizim doğu bileşenine iki dizinin ayrı katkısını gösterir. Bu toplamın üzerine başlangıç koordinatını da ekle.</p><p>Başlangıç, sol üst pikselin köşesidir ve dizinler sıfırdan başlar. Aynı pikselin merkezine gitmek için her iki dizine yarım eklenir. Harita birimine doğrudan yarım metre eklemek eğik veya farklı boyutlu piksellerde aynı sonucu vermez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("piksel-merkezi", ({path,line,label,dot,mint,gold,fmt},c,r)=>{
+ const P=(x,y)=>[40+32*x+8*y,68+32*y-8*x],quad=[[c,r],[c+1,r],[c+1,r+1],[c,r+1],[c,r]].map(z=>P(...z));
+ path(quad,mint,1,"#266458");
+ for(let j=0;j<=5;j++)line(...P(0,j),...P(6,j));
+ for(let j=0;j<=6;j++)line(...P(j,0),...P(j,5));
+ path([P(0,0),P(c,0),P(c,r)],mint,3);
+ path([P(c,r),P(c+.5,r),P(c+.5,r+.5)],gold,3);
+ dot(...P(c,r),5,mint);dot(...P(c+.5,r+.5),5,gold);
+ label(89,28,"Başlangıç",mint,14);
+ label(247,235,"Merkez  "+(105+8*c+2*r)+", "+(197+2*c-8*r),gold,15);
+ return "Köşe doğuda "+(100+8*c+2*r)+" m, kuzeyde "+(200+2*c-8*r)+" m. Merkez için 5 m doğuya ve 3 m güneye ilerle.";
+});
+</script>
 </body>
 </html>

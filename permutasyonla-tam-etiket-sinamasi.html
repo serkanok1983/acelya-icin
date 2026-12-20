@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?">
+  <meta name="description" content="Altı dağıtım varken tek bir sonuç ne kadar sıra dışı olabilir? A’ya 3 ve 4’ü ver. Sonra yalnız sağ kuyruğu işaretleyip yeşil noktaları say.">
   <title>Permütasyonla Tam Etiket Sınaması</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="permutasyonla-tam-etiket-sinamasi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Permütasyonla Tam Etiket Sınaması</h1><p>Dört kartı eşit büyüklükte iki gruba dağıt. Gözlenen grup farkı, etiketler rastgele dağıtılsaydı ne sıklıkla en az bu kadar büyük olurdu?</p></header>
+    <section class="field-study" data-after-concepts id="etiket-cifti" aria-labelledby="etiket-cifti-baslik">
+  <h3 id="etiket-cifti-baslik">Hangi farklar en az bu kadar büyük?</h3>
+  <p>A’ya 3 ve 4’ü ver. Sonra yalnız sağ kuyruğu işaretleyip yeşil noktaları say.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört ölçümü iki gruba ayıran altı düzenin sıfıra göre konumları ve sınamaya katılanları" aria-describedby="etiket-cifti-sonuc">
+    <defs><linearGradient id="etiket-cifti-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#etiket-cifti-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="etiket-cifti-a">A grubundaki ikili <b></b></label><input id="etiket-cifti-a" type="range" min="1" max="6" step="1" value="2" data-unit="" data-values="1 ve 2|1 ve 3|1 ve 4|2 ve 3|2 ve 4|3 ve 4"></div>
+  <label for="etiket-cifti-b"><input type="checkbox" id="etiket-cifti-b">Yalnız sağ kuyruğu say</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İkilileri değiştir">İkilileri değiştir</button>
+    <label for="etiket-cifti-hiz">Hız</label>
+    <select id="etiket-cifti-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="etiket-cifti-sonuc" for="etiket-cifti-a etiket-cifti-b"></output>
+  <p>Her satır ayrı bir etiket dağıtımıdır. Aynı farkı veren iki satırı birleştirirsen payda yanlış olur.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="permute">
       <h2 id="inceleme-baslik">Permütasyon sınaması nasıl okunur?</h2>
       <p>Kartlarda 1, 2, 3 ve değiştirilen son puan yazılı. Gözlenen ilk grupta ilk iki kart var. Sıfır varsayımında dört konum için grup etiketleri yer değiştirebiliyor ve ikişer kişilik altı olası etiketleme aynı ağırlığı taşıyor. İki yönlü karşılaştırmada mutlak fark kullanılıyor.</p>
@@ -39,5 +59,24 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>İlk gruba girecek iki kartı seçmenin altı yolunu listele. Her seferinde ilk grubun ortalamasından diğerinin ortalamasını çıkar. Mutlak farkı gözlenen mutlak fark kadar veya ondan büyük olan satırları sayıp altıya böl. Ters gruplama farkın işaretini değiştirir.</p><p>Etiketlerin gerçekten değiştirilebilir olması deney düzenine veya varsayıma bağlıdır. Aynı kişinin önce ve sonra kaydını gelişigüzel bağımsız etiketler gibi karıştırmak uygun olmayabilir. Altı olasılıklı bu örnekte küçük p değerlerinin çözünürlüğü de sınırlıdır.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("etiket-cifti", ({label,line,dot,box,mint,gold,blue,grid},k,right)=>{
+ const vals=[-2,-1,0,0,1,2],pairs=["1  2","1  3","1  4","2  3","2  4","3  4"],d=vals[k-1];
+ let count=0;
+ for(let j=0;j<5;j++)label(127+j*48,24,j-2,blue);
+ label(47,24,"A");
+ line(223,35,223,193,blue);
+ vals.forEach((n,i)=>{
+  const y=47+i*27,on=right?n>=d:Math.abs(n)>=Math.abs(d);
+  if(i===k-1)box(15,y-12,73,24,"#614f38");
+  label(50,y+5,pairs[i],i===k-1?gold:blue);
+  line(127,y,319,y,grid,1);dot(223+n*48,y,7,on?mint:grid);
+  count+=on;
+ });
+ label(176,224,"p = "+count+" / 6",mint,19);
+ return "Gözlenen fark "+d+". "+(right?"Bu farkı veya daha büyüğünü":"Sıfırdan en az bu kadar uzaktaki farkları")+" saydın.";
+});
+</script>
 </body>
 </html>

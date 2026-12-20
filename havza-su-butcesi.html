@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Havzada Su Bütçesi Kapanışı · Açelya’nın Yeri</title>
-  <meta name="description" content="Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur? Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir.">
+  <meta name="description" content="Havzanın aralık sonunda yine aynı miktarda suyu varsa kasımda da böyle miydi? Önce yağışları 50 ve 70 mm seç. Sonra iki değerin yerini değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="havza-su-butcesi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Havzada Su Bütçesi Kapanışı</h1><p>Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur?</p></header>
+    <section class="field-study" data-after-concepts id="aydan-aya" aria-labelledby="aydan-aya-baslik">
+  <h3 id="aydan-aya-baslik">İkinci aya ne devrettin?</h3>
+  <p>Önce yağışları 50 ve 70 mm seç. Sonra iki değerin yerini değiştir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki ayın yağışı ve her ayın sonunda önceki aydan taşınan su miktarı" aria-describedby="aydan-aya-sonuc">
+    <defs><linearGradient id="aydan-aya-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#aydan-aya-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="aydan-aya-a">İlk ayın yağışı <b></b></label><input id="aydan-aya-a" type="range" min="20" max="100" step="1" value="50" data-unit=" mm"></div>
+  <div class="field-row"><label for="aydan-aya-b">İkinci ayın yağışı <b></b></label><input id="aydan-aya-b" type="range" min="20" max="100" step="1" value="70" data-unit=" mm"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İlk ayı yağışlı yap">İlk ayı yağışlı yap</button>
+    <label for="aydan-aya-hiz">Hız</label>
+    <select id="aydan-aya-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="aydan-aya-sonuc" for="aydan-aya-a aydan-aya-b"></output>
+  <p>Kapasite aşımı veya su azlığına bağlı çıkış değişimi hesaba katılmadı. Altın çizgi ilk gündeki su miktarıdır.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="mm" data-unit="mm" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Sıfır değişim koşulu</h2>
       <p>Bir aylık kayıtta dere çıkışından geçen hacim havzanın alanına bölündüğünde 25 mm elde ediliyor. Yağış değişirken ilk hesapta buharlaşma-terleme 35 mm, ikinci hesapta 55 mm kabul ediliyor. Havza sınırından yeraltı suyu geçmediği varsayılıyor.</p>
@@ -49,5 +69,22 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir. Negatif değer suyun eksik ölçüldüğünü tek başına göstermez.</p><p>ΔS = P − Q − ET. Bütün terimler aynı havza alanı ve ay için mm olarak yazılır.</p><p>Hesapta yağışın ve buharlaşmanın alan ortalamaları gerekir. Ölçüm hataları da farkta biriktiğinden bütçeden çıkarılan depolama değişimi, tek başına kesin bir yeraltı suyu ölçümü sayılamaz.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("aydan-aya", ({box,line,label,blue,mint,gold,fmt},p,q)=>{
+ const s=[80,80+p-60,80+p+q-120];
+ line(14,99,338,99,gold,1,"4 5");
+ for(let i=0;i<3;i++){
+  const x=57+119*i;
+  box(x-35,19,70,160,"#364f6c",2);
+  if(s[i])box(x-35,179-s[i],70,s[i],i?mint:blue,1);
+  line(x-39,99,x+39,99,gold,2,"5 5");
+  label(x,200,i?i+". ay":"İlk depo");
+  label(x,227,s[i]+" mm",i?mint:blue,17);
+ }
+ const change=s[2]-s[0];
+ return "Toplam yağış "+(p+q)+" mm. İki aylık çıkış 120 mm. "+(change?"Depolama değişimi "+fmt(change)+" mm.":"Depo başlangıca döndü.");
+});
+</script>
 </body>
 </html>

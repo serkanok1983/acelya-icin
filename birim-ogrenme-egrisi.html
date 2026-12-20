@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Üretim miktarı her iki katına çıktığında bir ürünün yapım süresi kısalıyor. Sekizinci ürünün süresini kaç adımda bulursun?">
+  <meta name="description" content="Her defasında aynı oranda hızlanmak neden giderek daha az saat kazandırır? Oranı %80 seç. İkinci ve dördüncü üründeki kazançları oku. Sonra %90’ı dene.">
   <title>Tekil Ürün Süresinde Öğrenme Eğrisi</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="birim-ogrenme-egrisi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Tekil Ürün Süresinde Öğrenme Eğrisi</h1><p>Üretim miktarı her iki katına çıktığında bir ürünün yapım süresi kısalıyor. Sekizinci ürünün süresini kaç adımda bulursun?</p></header>
+    <section class="field-study" data-after-concepts id="katlanma-suresi" aria-labelledby="katlanma-suresi-baslik">
+  <h3 id="katlanma-suresi-baslik">Üretim ikiye katlandıkça süreyi izle</h3>
+  <p>Oranı %80 seç. İkinci ve dördüncü üründeki kazançları oku. Sonra %90’ı dene.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Ürün başına saatleri gösteren iz ve sıra numarası her ikiye katlandığında işaretlenen noktalar" aria-describedby="katlanma-suresi-sonuc">
+    <defs><linearGradient id="katlanma-suresi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#katlanma-suresi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="katlanma-suresi-a">Ürün sırası <b></b></label><input id="katlanma-suresi-a" type="range" min="1" max="32" step="1" value="4" data-unit=""></div>
+  <div class="field-row"><label for="katlanma-suresi-b">İkiye katlanınca kalan süre <b></b></label><input id="katlanma-suresi-b" type="range" min="60" max="100" step="5" value="80" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Seride ilerle">Seride ilerle</button>
+    <label for="katlanma-suresi-hiz">Hız</label>
+    <select id="katlanma-suresi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="katlanma-suresi-sonuc" for="katlanma-suresi-a katlanma-suresi-b"></output>
+  <p>Gerçek bir işte malzeme veya ekip değişebilir. Eğri, öğrenme eğiliminin sürdüğü aralık için bir tahmindir.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Her iki katına çıkışta kalan süre</h2>
       <p>Bir atölye ilk örneği hazırlamak için 100 saat harcıyor. Üretim sırası 1’den 2’ye, 2’den 4’e ve 4’ten 8’e çıktığında tek ürünün yapım süresi aynı oranda küçülüyor. Önce hangi ürünün süresini ölçtüğünü belirle.</p>
@@ -42,5 +63,19 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("katlanma-suresi", ({label,line,path,dot,mint,gold,fmt},n,r)=>{
+ const x=k=>22+9.8*(k-1),t=k=>100*(r/100)**Math.log2(k),y=k=>181-1.34*t(k);
+ path(Array.from({length:32},(_,j)=>[x(j+1),y(j+1)]),mint,2);
+ for(const k of [1,2,4,8,16,32]){
+  dot(x(k),y(k),4,mint);line(x(k),y(k)+6,x(k),182,undefined,1);
+  label(x(k),k===2?212:195,k,mint,13);
+ }
+ dot(x(n),y(n),6,gold);label(176,24,n+". ürün   "+fmt(t(n))+" saat",gold,17);
+ label(176,232,"Sıradaki iki kat   "+fmt(t(2*n))+" saat");
+ return 2*n+". ürün "+fmt(t(2*n))+" saat sürer. "+n+". ürüne göre kazanç "+fmt(t(n)-t(2*n))+" saat. Bu model yalnız tek ürünün süresini verir.";
+});
+</script>
 </body>
 </html>

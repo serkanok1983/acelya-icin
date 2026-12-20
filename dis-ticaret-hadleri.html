@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?">
+  <meta name="description" content="Daha pahalıya sattığın ürün sana neden daha az mal getirebilir? İhracatı 120’de tut. İthalat fiyat endeksini 120’den 150’ye çıkar.">
   <title>Dış Ticaret Haddi ve Satın Alma Gücü</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-bolusum.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="dis-ticaret-hadleri">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Dış Ticaret Haddi ve Satın Alma Gücü</h1><p>İhracat fiyatları artarken ithalat karşısındaki satın alma gücü yine de düşebilir mi?</p></header>
+    <section class="field-study" data-after-concepts id="sandik-degisi" aria-labelledby="sandik-degisi-baslik">
+  <h3 id="sandik-degisi-baslik">Üç sandığın karşılığını bul</h3>
+  <p>İhracatı 120’de tut. İthalat fiyat endeksini 120’den 150’ye çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Baz dönemde üçe üç değiştirilen sandıkların yeni fiyat oranında karşılık geldiği ithalat miktarı" aria-describedby="sandik-degisi-sonuc">
+    <defs><linearGradient id="sandik-degisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sandik-degisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sandik-degisi-a">İhracat fiyat endeksi <b></b></label><input id="sandik-degisi-a" type="range" min="80" max="160" step="5" value="120" data-unit=""></div>
+  <div class="field-row"><label for="sandik-degisi-b">İthalat fiyat endeksi <b></b></label><input id="sandik-degisi-b" type="range" min="80" max="160" step="5" value="120" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İhracat fiyatını artır">İhracat fiyatını artır</button>
+    <label for="sandik-degisi-hiz">Hız</label>
+    <select id="sandik-degisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sandik-degisi-sonuc" for="sandik-degisi-a sandik-degisi-b"></output>
+  <p>Kesirli sandık mal miktarını anlatıyor. Taşıma giderlerini ve miktar değişimlerini hesaba katmadık.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">İhracat fiyat endeksi</h2>
       <p>İki mal sepeti için baz dönemde fiyat endeksleri 100 olsun. Yeni dönemde ithalat sepeti 120’ye çıkmış durumda. İhracat sepetinin fiyat endeksini değiştirip aynı ihracat miktarının baz döneme göre ne kadar ithalat satın alabildiğini izle.</p>
@@ -44,5 +65,23 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sandik-degisi", ({box,line,label,mint,gold,fmt},a,b)=>{
+ const q=3*a/b;
+ for(const [j,n,title,c] of [[0,3,"Satılan",gold],[1,q,"Alınabilen",mint]]){
+   const y=47+90*j;
+   label(176,y-16,title+"  "+fmt(n)+" sandık",c);
+   for(let i=0;i<6;i++){
+     const w=Math.min(1,Math.max(0,n-i))*43,x=30+i*49;
+     box(x,y,43,43,"#354c63",1);
+     if(w){box(x,y,w,43,c,1);line(x,y,x+w,y+43,"#244665");line(x,y+43,x+w,y,"#244665")}
+   }
+ }
+ for(const y of [41,131])line(174,y,174,y+55,"white",1,"3 5");
+ label(176,223,"Ticaret haddi  "+fmt(100*a/b),mint,17);
+ return "Üç sandığın karşılığı "+fmt(q)+" sandık. "+(a>b?"Alım gücü arttı.":a===b?"Alım gücü değişmedi.":"Alım gücü azaldı.");
+});
+</script>
 </body>
 </html>

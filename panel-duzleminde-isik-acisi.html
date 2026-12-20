@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel Düzleminde Işığın Geliş Açısı · Açelya’nın Yeri</title>
-  <meta name="description" content="Paneli ışığa doğru çevir. Sarı gölgenin boyunu ölç ve aynı açıyı birim çemberde aç. 800 W/m² hangi açıda yarıya iner?">
+  <meta name="description" content="İki kat büyük panel neden iki kat ışık yakalamıyor? Önce 1 m² ve 0° seç. Ardından alanı 2 m² yapıp açıyı 60°’ye çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="panel-duzleminde-isik-acisi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Panel Düzleminde Işığın Geliş Açısı</h1><p>Panelin kenarından bak. Yukarıdan gelen ışınların hangileri yüzeye ulaşıyor, hangileri yanından geçiyor?</p></header>
+    <section class="field-study" data-after-concepts id="isik-demeti" aria-labelledby="isik-demeti-baslik">
+  <h3 id="isik-demeti-baslik">Paneli ışınların önünde döndür</h3>
+  <p>Önce 1 m² ve 0° seç. Ardından alanı 2 m² yapıp açıyı 60°’ye çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Paralel ışınları kesen sabit uzunluklu panel ve onun ışınlara dik izdüşümü" aria-describedby="isik-demeti-sonuc">
+    <defs><linearGradient id="isik-demeti-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#isik-demeti-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="isik-demeti-a">Geliş açısı <b></b></label><input id="isik-demeti-a" type="range" min="0" max="90" step="1" value="30" data-unit="°"></div>
+  <div class="field-row"><label for="isik-demeti-b">Panel alanı <b></b></label><input id="isik-demeti-b" type="range" min="1" max="3" step="0.5" value="2" data-unit=" m²"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Paneli döndür">Paneli döndür</button>
+    <label for="isik-demeti-hiz">Hız</label>
+    <select id="isik-demeti-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="isik-demeti-sonuc" for="isik-demeti-a isik-demeti-b"></output>
+  <p>Yalnız paralel gelen doğrudan ışığı izliyoruz. Gökyüzünden dağılarak gelen ışık bu hesapta yer almıyor.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="°" data-unit="W/m²" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Yüzeyin izdüşümü</h2>
       <p>Doğrudan ışın doğrultusuna dik ölçülen ışınım 800 W/m². Paneli çevirirken düzleme düşen doğrudan bileşeni izle. İkinci seride aynı doğrudan ışığa örnek olarak sabit 100 W/m² yayılı katkı ekleniyor.</p>
@@ -48,5 +68,21 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Bir yüzeyin ışınlara sunduğu izdüşüm geliş açısının kosinüsüyle azalır. Gökyüzünden farklı yönlerde gelen yayılı bileşen doğrudan bileşenle aynı açı kuralına indirgenemez.</p><p>Doğrudan düzlem ışınımı = 800 × cos(θ). İkinci seride buna 100 W/m² eklenir. Açı yüzey normalinden ölçülür.</p><p>Yayılı katkının sabitliği bu alıştırmanın varsayımıdır. Gerçekte panelin eğimi, gökyüzü dağılımı, yer yansıması ve optik kayıplar miktarı değiştirebilir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("isik-demeti", ({line,label,arrow,mint,gold,grid,blue,fmt,pi},a,s)=>{
+ const c=Math.cos(a*pi/180),d=Math.sin(a*pi/180),w=24*s*c,h=24*s*d;
+ for(let i=-17;i<=17;i++){
+   const x=176+i*8,hit=Math.abs(x-176)<w-1e-6;
+   line(x,11,x,hit?99+(x-176)*h/w:177,hit?gold:grid,1.6);
+ }
+ line(176-w,99-h,176+w,99+h,blue,6);
+ arrow(176,99,176+58*d,99-58*c,mint);
+ for(const k of [-1,1])line(176+k*w,99+k*h,176+k*w,189,mint,1,"3 4");
+ line(176-w,189,176+w,189,gold,4);
+ label(176,222,"İzdüşüm  "+fmt(c*s)+" m²",gold,18);
+ return "Doğrudan gelen güç "+fmt(800*s*c)+" W. Yeşil ok yüzeye dik. Dik ışınım 800 W/m².";
+});
+</script>
 </body>
 </html>

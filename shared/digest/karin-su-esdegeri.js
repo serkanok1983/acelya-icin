@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["karin-su-esdegeri"] = {
   "slug": "karin-su-esdegeri",
   "predict": "Sıkı karla seyrek kar eridiğinde hangi yükseklikte su katmanları kalır? Aralarındaki oranı nasıl tahmin edersin?",
   "transfer": {
-    "prompt": "Gece boyunca kar örtüsü 30 santimetreden 20 santimetreye iniyor. Hiç kar eklenmediğini ve örtüden su ya da kar kaybolmadığını biliyorsun. Eridiğinde elde edeceğin su da azalır mı?",
-    "answer": "Aynı alan üzerindeki karın toplam kütlesi korunur. Kar sıkışınca ortalama yoğunluğu bir buçuk katına çıkar. Daha ince örtünün su eşdeğeri yine aynıdır."
+    "prompt": "20 cm kalınlıkta ve 250 kg/m³ yoğunlukta bir örtüyle 25 cm kalınlıkta ve 200 kg/m³ yoğunlukta bir örtü aynı suyu verir mi?",
+    "answer": "Birincisi 0,20 × 250 = 50, ikincisi 0,25 × 200 = 50 kg/m² eder. İki örtüden de aynı alana yayılmış 50 mm su çıkar."
   },
   "title": "Kar Örtüsünün Su Eşdeğeri",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kar cetveli iki yerde de 20 cm gösteriyor. İki örneği erit ve eşit kalınlıktaki karların nasıl üç kat farklı miktarda su verebildiğini gör.",
-  "hook": "Karda yürürken bir adımda bileğine kadar gömülüyor, bir sonrakinde çok az batıyorsun. İki yerde de kar 20 cm kalınlığında. Birer metrekarelik örtüyü ayrı kaplarda eritirsen su seviyeleri de eşit çıkar mı?",
-  "bigIdea": "Aynı hacimde daha yoğun karın kütlesi daha büyüktür. Kar eridiğinde suyu aynı alana yayarak ölçtüğün kalınlığa su eşdeğeri denir. Bu ölçü hem kar kalınlığına hem de ortalama yoğunluğa bağlıdır.",
+  "tagline": "Kar örtüsü inceldi. Su kaybettiğini nereden biliyoruz? Yoğunluğu 150 kg/m³ yap. Son kalınlığı 30 cm’den 15 cm’ye indir.",
+  "hook": "Kar örtüsü inceldi. Su kaybettiğini nereden biliyoruz? Dün otuz santimetre olan kar bugün on beş santimetre. Belki bir kısmı eriyip gitti. Belki de taneler birbirine yaklaştı. Bu iki açıklamayı ayırmak için kalınlığın yanında ne ölçebilirsin?",
+  "bigIdea": "Karın su eşdeğeri birim alandaki kütleye bağlıdır. Aynı alan üzerinde su kaybetmeden sıkışan karın yoğunluğu artar, eridiğinde vereceği suyun yüksekliği korunur.",
   "story": [
     "İki kar örneğini taban alanları eşit, saydam kaplara al. Üst yüzeyleri aynı hizada iken kaplara birer çizgi çek. Yalnız bu çizgilere bakarsan içlerinde aynı miktarda su saklı olduğunu düşünebilirsin. Fakat kapları bir teraziye koysan aynı sonucu bekler miydin?",
     "Her iki kaptaki karın taneleri arasında hava var. Birinde daha çok buz, diğerinde daha çok boşluk bulunabilir. Kar eridikçe taneciklerin arasındaki hava dışarı çıkar. Su kaybetmediysen sıvının kütlesi ilk örnekteki karın kütlesine eşit olur. İşte bu yüzden başlangıçtaki tartım sana erimeden sonra kalacak suyu önceden söyleyebilir.",
@@ -31,11 +31,32 @@ window.ACELYA_DIGEST["karin-su-esdegeri"] = {
     {
       "heading": "Bütün yamacı bir örnekle tartabilir misin?",
       "body": "Rüzgârın biriktirdiği karla açık bir sırtın karı aynı kalınlık ve yoğunlukta olmayabilir. Bir alan için toplam suyu hesaplarken her bölümün kendi su eşdeğerini alanıyla çarp. Büyük bölüme ait ölçüm toplama daha fazla katkı yapar."
+    },
+    {
+      "heading": "Bir metrekareyi tart",
+      "body": "Bir metrekaredeki karın kalınlığını metreyle yazıp yoğunluğuyla çarp. Bulduğun kilogram sayısı, su yoğunluğunu 1.000 kg/m³ aldığında litre sayısına da eşittir. Bir metrekareye yayılan her litre bir milimetre su yüksekliği verir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Cetvelin yanına bir terazi koy</strong>",
+        "Tabanı 0,5 m² olan bir kapta 30 cm kar var. Kabın darasını çıkarınca kar 30 kg geliyor. Yoğunluğu ve su eşdeğerini bul.",
+        "Kalınlığı metreye çevir. Kar hacmi 0,5 × 0,30 = 0,15 m³ olur.",
+        "30 kg kütleyi 0,15 m³ hacme böldüğünde 200 kg/m³ bulursun.",
+        "300 mm × 200 / 1.000 = 60 mm. Bu taban alanında 60 × 0,5 = 30 litre su eder.",
+        "30 litre su yaklaşık 30 kg gelir. Böylece erimeden önce tarttığın kütleyi ikinci bir yoldan doğruladın."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#karsilastirma'>Kar örtüsünün kalınlığını ayarla</a>. Önce iki örnekteki yoğunluk farkını sabit tut. Sonra cetveli iki katına çıkardığında çıkan suyun nasıl değiştiğini araştır.",
+    "intro": "İlk soruda <a href=\"#kar-sikismasi\">Aynı karı sıkıştır</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Aynı karı sıkıştır",
+        "id": "deney-kar-sikismasi",
+        "predict": "Kütle kaybı olmadan karın kalınlığını yarıya indirirsen su eşdeğeri ne olur?",
+        "do": "Yoğunluğu 150 kg/m³ yap. Son kalınlığı 30 cm’den 15 cm’ye indir.",
+        "observe": "Aynı sayıda nokta daha dar bir hacme sığar. Su düzeyi değişmez.",
+        "explain": "Noktalar eşit kütle paylarını gösteriyor. Burada sıkışma boyunca erime, su kaybı ve yeni kar yağışı yok."
+      },
       {
         "title": "Aynı santimetre, iki ayrı sonuç",
         "predict": "10 cm karın iki kaptan da 10 mm su vermesi için yoğunluklar nasıl olmalı?",
@@ -77,14 +98,14 @@ window.ACELYA_DIGEST["karin-su-esdegeri"] = {
     }
   ],
   "worked": {
-    "title": "Cetvelin yanına bir terazi koy",
-    "prompt": "Tabanı 0,5 m² olan bir kapta 30 cm kar var. Kabın darasını çıkarınca kar 30 kg geliyor. Yoğunluğu ve su eşdeğerini bul.",
+    "title": "Yarı yüksekliğe inince",
+    "prompt": "Yoğunluğu 150 kg/m³, kalınlığı 30 cm olan kar kütle kaybetmeden 15 cm’ye inerse son yoğunluk nedir?",
     "steps": [
-      "Kalınlığı metreye çevir. Kar hacmi 0,5 × 0,30 = 0,15 m³ olur.",
-      "30 kg kütleyi 0,15 m³ hacme böldüğünde 200 kg/m³ bulursun.",
-      "300 mm × 200 / 1.000 = 60 mm. Bu taban alanında 60 × 0,5 = 30 litre su eder."
+      "Bir metrekaredeki ilk hacim 0,30 m³ olur.",
+      "0,30 × 150 = 45 kg kar var. Son hacim 0,15 m³.",
+      "Kütleyi yeni hacme böl. 45 / 0,15 = 300 kg/m³."
     ],
-    "result": "30 litre su yaklaşık 30 kg gelir. Böylece erimeden önce tarttığın kütleyi ikinci bir yoldan doğruladın."
+    "result": "Yoğunluk iki katına çıktı. Erimiş su hâlâ 45 litre, yani aynı yüzeyde 45 mm eder."
   },
   "misconceptions": [
     {
@@ -131,14 +152,14 @@ window.ACELYA_DIGEST["karin-su-esdegeri"] = {
   },
   "quiz": [
     {
-      "question": "20 cm kar kaç milimetre kalınlığındadır?",
+      "question": "Sıkışma sırasında kütlenin korunup korunmadığını hangi ölçü sınar?",
       "options": [
-        "2 mm",
-        "20 mm",
-        "200 mm"
+        "Yalnız kalınlığa bakmak",
+        "Yalnız karın rengine bakmak",
+        "Aynı alandaki karı iki kez tartmak"
       ],
       "answer": 2,
-      "explanation": "Her santimetrede on milimetre bulunduğundan 20’yi 10 ile çarparız."
+      "explanation": "Alan sabitken toplam kütle su eşdeğerini verir. Kalınlık değişebilir ama toplam kütle korunabilir."
     },
     {
       "question": "Yoğunluğu 300 kg/m³ olan 40 cm kar kaç mm su verir?",
@@ -197,5 +218,12 @@ window.ACELYA_DIGEST["karin-su-esdegeri"] = {
       "question": "Sıkı karın yalnız yarısı eridi. Şimdiden biriken su soldaki örneğin tamamından çıkacak suyu aşar mı?",
       "description": "İki kapta da 5 cm kar kaldı. Solda 5 mm, sağda 15 mm su var."
     }
+  },
+  "reading": {
+    "question": "Kar örtüsü inceldi. Su kaybettiğini nereden biliyoruz?",
+    "intro": "Dün otuz santimetre olan kar bugün on beş santimetre. Belki bir kısmı eriyip gitti. Belki de taneler birbirine yaklaştı. Bu iki açıklamayı ayırmak için kalınlığın yanında ne ölçebilirsin?",
+    "lens": "Aynı kalınlıkla başlayan iki kar örneğinde eriyen suyun düzeyini izle. Sık örnekte aynı yükseklikte neden daha çok su var?",
+    "practice": "Kalınlık değişirken kütleyi izle",
+    "takeaway": "Karın su eşdeğeri birim alandaki kütleye bağlıdır. Aynı alan üzerinde su kaybetmeden sıkışan karın yoğunluğu artar, eridiğinde vereceği suyun yüksekliği korunur."
   }
 };

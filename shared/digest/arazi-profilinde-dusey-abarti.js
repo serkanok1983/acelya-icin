@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["arazi-profilinde-dusey-abarti"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Tepenin profilini düşeyde büyüt. Aynı yamacın bir çizimde 5,71°, başka bir çizimde 21,80° görünmesinin nedenini evin altındaki üçgende ara.",
-  "hook": "Bir yürüyüş kitabında tepedeki eve giden yol hafifçe yükseliyor. Başka bir kitapta aynı yol çok dik görünüyor. İkisinde de ev, başlangıcın 100 metre ilerisinde ve 10 metre yukarısında. Çizimlerin ikisi de doğru olabilir mi?",
+  "tagline": "Bir dağ kâğıtta neden olduğundan daha dik görünür? Arazideki eğimi %20 yap. Düşey büyütmeyi 1’den 5’e getir ve sarı çizgiyi izle.",
+  "hook": "Bir dağ kâğıtta neden olduğundan daha dik görünür? Uzun bir vadinin engebelerini göstermek için yüksekliği daha büyük ölçekte çizdin. Şimdi arkadaşın profilden bir açı ölçtü. Bu açıya bakarak yokuşun gerçek dikliğini söylemeden önce hangi iki cetveli karşılaştırmalı?",
   "predict": "Arazide ilk yamaç %10 eğimli. Seçtiğin büyütmeyle çizimde hangi yüzdeyi okuyacaksın? Açının da aynı oranda artmasını bekler misin?",
   "transfer": {
-    "prompt": "Bir bisiklet rotası yatayda 500 metre ilerlerken 25 metre yükseliyor. Profil çiziminde düşey ölçüler yataya göre dört kat büyütülmüş. Çizimden okuduğun eğim kaç olur?",
-    "answer": "Gerçek eğim 25/500 = 0,05, yani yüzde 5’tir. Çizimde aynı yatay uzaklığa karşılık dört kat yükselme gördüğün için eğimi yüzde 20 okursun. Rotanın gerçek eğimini bulmak için bu oranı dörde bölmelisin."
+    "prompt": "Hem düşey hem yatay uzunlukları dört kat çizersen görünen eğim değişir mi?",
+    "answer": "Hayır. İki uzunluk aynı katsayıyla büyüdüğünde oran korunur. Kâğıtta daha büyük bir üçgen görsem de eğim ve açı değişmez."
   },
-  "bigIdea": "Bir profilde düşey abartı, aynı mesafenin düşey eksende yatay eksene göre kaç kat uzun çizildiğini söyler. Bu katsayıyla çarpılan büyüklük yükselmenin yatay gidişe oranıdır. Açıyı bulmak için yeni oranın arktanjantını al.",
+  "bigIdea": "Yalnız düşey mesafeleri büyütmek yüzde eğimi de aynı katsayıyla büyütür. Açıyı doğrudan bu katsayıya bölme. Önce görünen eğimden arazideki eğime dön.",
   "story": [
     "Bir yürüyüşün her yüz metresinde yüksekliği kaydettin. Kâğıtta her yüz yatay metreye on santimetre ayırdın. Aynı ölçeği yükseklikte de kullanırsan on metrelik bir tırmanışı bir santimetreyle gösterebilirsin. Peki yalnızca bir metrelik tümsekleri anlatmak isteseydin?",
     "Küçük yükseltileri daha rahat seçmek için düşeydeki bir santimetreyi dört santimetreye çıkar. Tepeler başlarını kaldırır, çukurlar derinleşir. Yatay cetvelin yerinde durur. Çizimin anlattığı yürüyüş değişmez ama artık açıölçeri kâğıda dayadığında arazidekinden farklı bir açı okursun."
@@ -31,31 +31,56 @@ window.ACELYA_DIGEST["arazi-profilinde-dusey-abarti"] = {
     {
       "heading": "Çizimden geriye git",
       "body": "Çizim üzerinde okuduğun açının tanjantını bul. Bu oranı düşey büyütme çarpanına böl. Aradığın yüzde eğimse sonucu 100 ile çarp, gerçek açıysa arktanjantını al. Örneğin dört kat abartıda 21,80° görünen yamaç aslında yaklaşık 5,71°’dir."
+    },
+    {
+      "heading": "Bir eğim, iki açı",
+      "body": "Her yüz yatay metre için on metre yükseliyorsan gerçek eğim %10’dur. Düşeyi iki kat çizersen %20 okursun. Açıları bulmak için her oranı ayrı ayrı ters tanjantla dereceye çevir. Biri yaklaşık 5,71°, diğeri 11,31° çıkar.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki kitabın ölçeklerini karşılaştır</strong>",
+        "İki çizimde de yatayda 1 cm, arazide 20 m gösteriyor. İlkinde düşeyde 1 cm’ye 20 m, ikincisinde 5 m düşüyor. 100 metrede 10 metre çıkan yolun açıları ne olur?",
+        "İki profilde de yatay uzunluk 100/20 = 5 cm.",
+        "İlk profilde yükselme 10/20 = 0,5 cm. Çizgi yatayla arctan(0,5/5) ≈ 5,71° yapar.",
+        "İkinci profilde yükselme 10/5 = 2 cm. Açı arctan(2/5) ≈ 21,80° olur.",
+        "İki düşey çizim boyunu karşılaştır. 2/0,5 = 4.",
+        "İkinci kitap düşeyde dört kat abartı kullanmış. İki profil de aynı arazi ölçülerinden elde edilebilir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Gerçek eğimi %10’da tut. Çarpanı değiştirirken çizimdeki oranı ilk çizginin oranıyla karşılaştır. Aynı deneyi bir de açıları bölerek yap. İki bölümden hangisi sürgüde seçtiğin değeri veriyor?",
+    "intro": "İlk soruda <a href=\"#gercek-yamac\">İki cetveli birlikte oku</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "İki cetveli birlikte oku",
+        "id": "deney-gercek-yamac",
+        "predict": "Çizimde 45° görünen bir yamaç arazide yalnızca %20 eğimli olabilir mi?",
+        "do": "Arazideki eğimi %20 yap. Düşey büyütmeyi 1’den 5’e getir ve sarı çizgiyi izle.",
+        "observe": "Sarı çizgi 45°’ye ulaşırken gerçek eğimi gösteren yeşil çizgi sabit kalır.",
+        "explain": "İki çizimin yatay birimi ortak. Düşeyi büyütmek küçük engebeleri okumayı kolaylaştırır. Açı ölçerken büyütme bilgisini de kullanmalısın."
+      },
       {
         "title": "Ölçekler eşit",
         "predict": "Çarpan 1 olduğunda iki çizgiyle iki yüzde nasıl görünmeli?",
         "do": "Düşey abartıyı 1’e getir. Gerçek ve görünen eğimleri oku. Bu açıyı sonraki denemeler için kaydet.",
         "observe": "İki çizgi üst üste. Her iki eğim de %10 ve açı yaklaşık 5,7106°.",
-        "explain": "Aynı uzunluk her iki eksende aynı boyda çizildiği için üçgenin dik kenarları arasındaki oran korunuyor."
+        "explain": "Aynı uzunluk her iki eksende aynı boyda çizildiği için üçgenin dik kenarları arasındaki oran korunuyor.",
+        "id": "deney-olcekler-esit"
       },
       {
         "title": "Kabartıyı büyüt",
         "predict": "Yüksekliği dört katına çıkarınca ilk açı da dört katına çıkar mı?",
         "do": "1 kat ayarındaki açıyı dörtle çarp. Sürgüyü 4’e götürüp hesapladığın değerle göstergedeki açıyı karşılaştır.",
         "observe": "Açıları doğrudan çarptığında yaklaşık 22,84° bekliyordun. Görünen eğim %40, görünen açı yaklaşık 21,80° oldu.",
-        "explain": "Dört katına çıkan 0,1’lik orandır. 0,4’ün arktanjantı, 0,1’in arktanjantının dört katından yaklaşık 1,04° küçük."
+        "explain": "Dört katına çıkan 0,1’lik orandır. 0,4’ün arktanjantı, 0,1’in arktanjantının dört katından yaklaşık 1,04° küçük.",
+        "id": "deney-kabartiyi-buyut"
       },
       {
         "title": "Görünen 45 derece",
         "predict": "İlk yamaç 45° göründüğünde evin yüksekliği hakkında hangi sonucu çıkarabilirsin?",
         "do": "Çarpanı 10 yap. Görünen eğimi ve gerçek eğimi oku. Ardından çizimdeki yükselme oranını 10’a böl.",
         "observe": "Çizimde iki dik kenar eşitlendi. Eğim %100 ve açı 45°. Gerçek oran 1/10 = 0,1 kaldı.",
-        "explain": "Arazide 100 yatay metrede hâlâ 10 metre tırmanıyorsun. Üçgenin iki kenarı yalnız kâğıtta aynı boyda."
+        "explain": "Arazide 100 yatay metrede hâlâ 10 metre tırmanıyorsun. Üçgenin iki kenarı yalnız kâğıtta aynı boyda.",
+        "id": "deney-gorunen-45-derece"
       }
     ]
   },
@@ -74,15 +99,14 @@ window.ACELYA_DIGEST["arazi-profilinde-dusey-abarti"] = {
     }
   ],
   "worked": {
-    "title": "İki kitabın ölçeklerini karşılaştır",
-    "prompt": "İki çizimde de yatayda 1 cm, arazide 20 m gösteriyor. İlkinde düşeyde 1 cm’ye 20 m, ikincisinde 5 m düşüyor. 100 metrede 10 metre çıkan yolun açıları ne olur?",
+    "title": "Kâğıttaki dik üçgen",
+    "prompt": "Düşey boyları beş katına çıkardığın çizimde açı 45° ise gerçek eğim nedir?",
     "steps": [
-      "İki profilde de yatay uzunluk 100/20 = 5 cm.",
-      "İlk profilde yükselme 10/20 = 0,5 cm. Çizgi yatayla arctan(0,5/5) ≈ 5,71° yapar.",
-      "İkinci profilde yükselme 10/5 = 2 cm. Açı arctan(2/5) ≈ 21,80° olur.",
-      "İki düşey çizim boyunu karşılaştır. 2/0,5 = 4."
+      "45° için düşey kenar yatay kenara eşit görünür.",
+      "Çizimden okuduğun eğim %100’dür.",
+      "Yüzdeyi büyütme katsayısına böl. 100/5 = 20."
     ],
-    "result": "İkinci kitap düşeyde dört kat abartı kullanmış. İki profil de aynı arazi ölçülerinden elde edilebilir."
+    "result": "Arazide eğim %20, açı yaklaşık 11,31°’dir. 45°’yi beşe bölüp 9° bulmak yanlış olurdu."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["arazi-profilinde-dusey-abarti"] = {
   },
   "quiz": [
     {
-      "question": "Düşey abartı 10 iken bu kesitte görünen açı kaç derecedir?",
+      "question": "Düşey abartı üç kat ve kâğıttaki eğim %30 ise arazide eğim nedir?",
       "options": [
-        "10°",
-        "90°",
-        "45°"
+        "%90",
+        "%27",
+        "%10"
       ],
       "answer": 2,
-      "explanation": "Gerçek 0,1 oranı çizimde 1’e çıkar ve arktanjantı 45 derecedir."
+      "explanation": "Gerçek eğimi bulmak için çizimdeki yüzdeyi düşey büyütmeye bölersin."
     },
     {
       "question": "Abartı çarpanı 1 olduğunda çizim hakkında ne söyleyebilirsin?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["arazi-profilinde-dusey-abarti"] = {
       "question": "Çizimdeki eğim %15 olduğunda sarı çubuk beyaz çubuğu ne kadar geçti?",
       "description": "Sarı çubuğun boyu beyazın 1,5 katı oldu. Arada yarım çubuk var. Arazideki yükselme aynı."
     }
+  },
+  "reading": {
+    "question": "Bir dağ kâğıtta neden olduğundan daha dik görünür?",
+    "intro": "Uzun bir vadinin engebelerini göstermek için yüksekliği daha büyük ölçekte çizdin. Şimdi arkadaşın profilden bir açı ölçtü. Bu açıya bakarak yokuşun gerçek dikliğini söylemeden önce hangi iki cetveli karşılaştırmalı?",
+    "lens": "İlk yamacın başıyla sonunu birleştir. Sarı cetvel uzarken yatay uzaklığa ve değişmeden kalan beyaz cetvele bak.",
+    "practice": "Görünen eğimden araziye dön",
+    "takeaway": "Yalnız düşey mesafeleri büyütmek yüzde eğimi de aynı katsayıyla büyütür. Açıyı doğrudan bu katsayıya bölme. Önce görünen eğimden arazideki eğime dön."
   }
 };
