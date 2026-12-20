@@ -6,6 +6,7 @@
 <title>Uluslararası İlişkiler: İşbirliği, Güvenlik ve Güç Modelleri</title>
 <meta name="description" content="Yinelenen tutuklu ikileminde stratejileri yarıştır, Richardson silahlanma modelinde dengeyi ve kararlılığı ölç, ağırlıklı oylamada Banzhaf ve Shapley–Shubik endekslerini say: üç biçimsel model, varsayımları ve eleştirileriyle.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -72,7 +73,33 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="uluslararasi-iliskiler">
 <main class="app-content">
 <h1>Uluslararası İlişkiler: İşbirliği, Güvenlik ve Güç Modelleri</h1>
-<p class="hint">Üç sekme, üç biçimsel model: yinelenen bir oyun, bir diferansiyel denklem çifti ve bir sayma problemi. Her biri gerçekliğin sadeleştirilmiş bir taslağıdır; varsayımları ve eleştirileri yanında yazılıdır. Sayıların tümü soyut öğretim değeridir: hiçbiri gerçek bir devletin ölçümü değildir, hiçbir sonuç bir politika önerisi değildir.</p>
+<section class="field-study" id="liman-kaydi" data-after-concepts aria-labelledby="liman-baslik">
+  <h3 id="liman-baslik">A limanının raporu bir kez gecikiyor</h3>
+  <p>İki ülke her hafta gemi listesini birbirine gönderiyor. İkisi de ilk hafta gönderip sonra karşı kıyının önceki hamlesini tekrarlıyor. A’nın tek gecikmesinden sonra B kaç haftayı boş geçer?</p>
+  <div class="field-row">
+    <label for="liman-hafta">A’nın gecikmesi</label>
+    <select id="liman-hafta">
+      <option value="0">Gecikme yok</option>
+      <option value="1">1. hafta</option>
+      <option value="2" selected>2. hafta</option>
+      <option value="3">3. hafta</option>
+      <option value="4">4. hafta</option>
+      <option value="5">5. hafta</option>
+      <option value="6">6. hafta</option>
+    </select>
+  </div>
+  <svg viewBox="0 0 340 186" role="img" aria-label="Altı hafta boyunca A ve B’nin gönderdiği raporlar. Çizgiler eksik rapora verilen karşılığı izliyor." aria-describedby="liman-sonuc">
+    <text x="38" y="31">Hafta</text>
+    <text x="38" y="74">A</text>
+    <text x="38" y="132">B</text>
+    <g id="liman-iz"></g>
+    <text x="170" y="172">✓ Gönderdi · × Göndermedi</text>
+  </svg>
+  <label for="liman-istisna"><input type="checkbox" id="liman-istisna">B, gecikmeden sonraki hafta yine göndersin</label>
+  <output id="liman-sonuc" for="liman-hafta liman-istisna" aria-live="polite"></output>
+</section>
+
+<p class="hint">İki liman birbirine ne zaman güvenebilir? Önce tekrarlanan bir oyunda işbirliğini dene. Sonra bekleme sürelerini yöneten kuralları değiştir. Son deneyde bir oylamanın sonucunu hangi üyelerin değiştirebildiğine bak. Ülkeler ve sayılar bu örnekler için kurgulandı.</p>
 
 <div class="ir-tabs" role="tablist" aria-label="Uluslararası ilişkiler modelleri">
 <button type="button" class="app-btn-ghost" id="tab-pd" role="tab" aria-controls="panel-pd" aria-selected="true" tabindex="0">01 · Yinelenen tutuklu ikilemi</button>
@@ -325,7 +352,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 </div>
 </section>
 
-<details class="ir-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details class="ir-sources" data-reading-sources><summary>Model sınırları ve kaynaklar</summary>
 <p>Bu sayfadaki üç laboratuvar birer öğretim modelidir. Sayı biçimi: ondalık ayırıcı virgül, binlik ayırıcı nokta, eksi işareti “−”, yüzdeler “%19,63” biçiminde. Tarihsel bilgiler aşağıdaki sayfalardan alınmıştır; bunların dışındaki bütün sayılar öğretim değeridir.</p>
 <ul>
 <li><a href="https://plato.stanford.edu/entries/prisoner-dilemma/">Stanford Encyclopedia of Philosophy · Prisoner’s Dilemma</a>: kazanç koşulları, yinelenen oyun ve devam olasılığı, strateji tanımları, Axelrod turnuvaları ve eleştirileri, hatalı oyun, Molander’in bağışlama formülü, Pavlov.</li>
@@ -572,8 +599,41 @@ function updateVt(){const pre=$('vtPreset').value,parsed=parseVote(),seed=seedOf
  st.classList.toggle('is-warn',!game.proper);put('vtStatus',parts.join(' '));drawVote(game,names);}
 
 /* ---------- Ortak ---------- */
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>put(e.id+'Out',F(+e.value,+(e.dataset.d||0))));}
+function outputs(){document.querySelectorAll('.ir-panel input[type=range]').forEach(e=>put(e.id+'Out',F(+e.value,+(e.dataset.d||0))));}
 function render(){outputs();if(active==='pd')updatePd();else if(active==='rs')updateRs();else updateVt();}
+function reportWeeks() {
+  const late = num("liman-hafta"), forgive = $("liman-istisna").checked;
+  const history = [];
+  let links = "", cells = "";
+  for (let week = 1; week <= 6; week++) {
+    const last = history.at(-1) || [true, true];
+    const exception = late > 0 && week === late + 1 && forgive;
+    const moves = [week !== late && last[1], exception || last[0]];
+    history.push(moves);
+    const x = 83 + (week-1)*45;
+    cells += `<text x="${x}" y="31">${week}</text>`;
+    moves.forEach((sent,i) => {
+      const y = 68 + 58*i;
+      if (!sent && week > late) {
+        links += `<path d="M${x-45} ${194-y} L${x} ${y}" stroke="#ffcd82" stroke-width="3"/>`;
+      }
+      cells += `<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="8" fill="${sent ? "#92ded4" : "#ffcd82"}"/>
+        <text x="${x}" y="${y+7}" font-size="20" fill="#102032">${sent ? "✓" : "×"}</text>`;
+    });
+  }
+  $("liman-iz").innerHTML = links + cells;
+  const missed = i => history.flatMap((pair,index) => pair[i] ? [] : [index+1]).join(", ") || "yok";
+  const reason = !late ? "Gecikme olmayınca iki taraf da ilk gönderimi tekrarlıyor." :
+    late === 6 ? "B’nin karşılığını görmek için yedinci haftaya bakman gerekir." :
+    forgive ? (late+1) + ". haftada B, A’nın gecikmesine rağmen gönderdi. O hafta iki rapor da ulaştı." :
+    (late+1) + ". haftada B de göndermedi. Her eksik rapor bir sonraki haftayı etkiliyor.";
+  put("liman-sonuc", "Eksik haftalar A için " + missed(0) + ", B için " + missed(1) +
+    ". İki raporun da ulaştığı hafta sayısı " + history.filter(([a,b]) => a && b).length + ". " + reason);
+}
+$("liman-hafta").addEventListener("change", reportWeeks);
+$("liman-istisna").addEventListener("change", reportWeeks);
+reportWeeks();
+
 let pending=false;function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;render();});}
 for(const id of['pdA','pdB'])$(id).innerHTML=K.STRATEGIES.map(k=>'<option value="'+k+'">'+NAMES[k]+'</option>').join('');
 const defaults={pd:{pdT:5,pdR:3,pdP:1,pdS:0,pdA:'tft',pdB:'alld',pdDelta:.95,pdNoise:0,pdG:.33,pdSeed:'4'},rs:{rsA:.5,rsB:.5,rsM:1,rsN:1,rsG:1,rsH:1,rsX0:5,rsY0:.5},vt:{vtPreset:'unsc',vtSeed:'1'}};

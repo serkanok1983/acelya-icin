@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Makro Ekonomi: Çarpanlar, Para ve Büyüme Modelleri</title>
-<meta name="description" content="Dört makbuzun hepsi aynı banknotla ödenebilir mi? Para stokunu yıllık harcamadan ayır, fiyatlarla üretimin farklı koşullarda nasıl değiştiğini hesapla.">
+<meta name="description" content="Bir banknotun izini dört makbuz boyunca sür. Son makbuzdaki hizmeti eski bir borç ödemesiyle değiştir. Gelir dolaşım hızını yeniden hesapla.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -57,13 +57,34 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 [hidden]{display:none!important}
 @media(max-width:760px){.mk-grid,.mk-bottom{grid-template-columns:1fr}.mk-panel{padding:16px}.mk-tabs button{font-size:.76rem;padding:12px 6px}.mk-stat strong{font-size:.95rem}body.app-page canvas.mk-canvas{aspect-ratio:1.25}.mk-table{font-size:.75rem}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
 <body class="app-page" data-page="makro-ekonomi-ve-para-politikalari">
 <main class="app-content">
 <h1>Makro Ekonomi: Çarpanlar, Para ve Büyüme Modelleri</h1>
-<p class="hint">Yıl sonunda Ada’nın cüzdanına geri dönen banknot yol boyunca hangi harcamaları karşıladı? Paranın dolaşımından başlayıp harcama çarpanını, reel faizi ve büyümeyi ayrı modellerde incele. Veriler öğretim amacıyla seçildi. Sonuçlar her modelde seçtiğin varsayımlara bağlı.</p>
+<section class="field-study" id="son-makbuz" data-after-concepts aria-labelledby="makbuz-baslik">
+  <h3 id="makbuz-baslik">Dördüncü makbuzda ne yazıyor?</h3>
+  <p>Adada bu yıl yalnızca aşağıdaki ödemeler var. Her seferinde aynı 200 birimlik banknot el değiştiriyor. Son ödemenin nedenini değiştir. Para aynı yolu izlerse gelir dolaşım hızı da aynı mı kalır?</p>
+  <label for="makbuz-tur">Deniz’in Ada’ya ödemesi</label>
+  <select id="makbuz-tur">
+    <option value="ders">Bu yılki saç kesimi</option>
+    <option value="borc">Eski borcunun anaparası</option>
+  </select>
+  <label for="makbuz-ikinci"><input type="checkbox" id="makbuz-ikinci">Bir 200’lük de yıl boyu cüzdanda dursun</label>
+  <svg viewBox="0 0 360 254" role="img" aria-label="Adadaki iki olası banknot ve bu yıl üretilen hizmetlere ait makbuzların dökümü" aria-describedby="makbuz-sonuc">
+    <text x="16" y="29" text-anchor="start">Para stoku</text>
+    <g id="makbuz-para"></g>
+    <path d="M15 78H345" stroke="#526881"/>
+    <text x="17" y="103" text-anchor="start">Ödeme</text>
+    <text x="196" y="103">Gerekçe</text>
+    <text x="337" y="103" text-anchor="end">Üretim</text>
+    <g id="makbuz-kayit"></g>
+  </svg>
+  <output id="makbuz-sonuc" for="makbuz-tur makbuz-ikinci" aria-live="polite"></output>
+  <p>Hızı yılda 1,5 devire getir. Dolaşan banknotun kaç ödemede kullanıldığını say. Hiç el değiştirmeyen banknot hesabın neresinde?</p>
+</section>
 
 <div class="mk-tabs" role="tablist" aria-label="Makro ekonomi modelleri">
 <button type="button" class="app-btn-ghost" id="tab-carpan" role="tab" aria-controls="panel-carpan" aria-selected="true" tabindex="0">01 · Çarpan süreçleri</button>
@@ -321,14 +342,47 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 </div>
 </section>
 
-<details class="mk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="mk-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bu sayfadaki bütün sayılar öğretim değeridir; güncel enflasyon, faiz ya da hasıla verisi içermez. Sayı biçimi: ondalık virgül, binlik nokta, eksi işareti "−", yüzde işareti sayının önünde (%5,0). Çok küçük farklar 10'un kuvvetiyle yazılır; bunlar kayan noktalı aritmetiğin yuvarlama düzeyidir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <ul>
 <li><a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy">McLeay, Radia ve Thomas · Money creation in the modern economy</a>, Bank of England Quarterly Bulletin 2014 Q1 (14 Mart 2014; okunma: 11 Kasım 2026): paranın çoğunun ticari banka kredisiyle yaratılması ve para çarpanı anlatısına itiraz.</li>
 <li><a href="https://web.stanford.edu/~johntayl/Papers/Discretion.PDF">Taylor · Discretion versus policy rules in practice</a>, Carnegie-Rochester Conference Series on Public Policy 39 (1993), s. 202, denklem (1): r = p + 0,5y + 0,5(p − 2) + 2 (okunma: 11 Kasım 2026). Hazır düğmedeki a = b = 0,5, r* = 2, π* = 2 buradandır.</li>
 <li>Harcama ve mevduat çarpanları, Fisher bağıntısı, miktar özdeşliği ve Solow modeli standart ders kitabı modelleridir; buradaki sayısal sonuçlar sayfanın kendi hesabıdır ve geometrik seri, özdeğer ve ikinci bir integratörle ayrıca sınanmıştır.</li>
+<li><a href="https://fred.stlouisfed.org/categories/32242">St. Louis Fed · Money Velocity</a> · Gelir dolaşım hızında nominal üretimin dönem ortalaması alınan para stokuna nasıl bölündüğünü açıklar.</li>
 </ul></details>
 </main>
+<script>
+(() => {
+  const get = id => document.getElementById("makbuz-" + id);
+  function receipts() {
+    const debt = get("tur").value === "borc";
+    const notes = get("ikinci").checked ? 2 : 1;
+    const stock = notes*200, total = debt ? 600 : 800;
+    get("para").innerHTML = Array.from({length:notes}, (_,i) =>
+      `<g transform="translate(${135+i*112} 9)">
+        <rect width="92" height="37" rx="4" fill="${i ? "#bcd4eb" : "#72ddc8"}"/>
+        <path d="M5 5H87V32H5Z" fill="none" stroke="#25455d"/>
+        <text x="46" y="25" fill="#112d42" font-size="19">200</text>
+        <text x="46" y="57">${i ? "Bekliyor" : "Dolaşıyor"}</text>
+      </g>`).join("");
+    get("kayit").innerHTML = ["Fren tamiri","Piyano","Yüzme",debt ? "Borç" : "Saç kesimi"].map((label,i) => {
+      const included = i!==3 || !debt;
+      return `<g transform="translate(16 ${113+i*34})">
+        <path d="M0 0H328V29H0L5 15Z" fill="${included ? "#d8f4eb" : "#ffdfa7"}"/>
+        <g fill="#13293b">
+          <text x="12" y="20" text-anchor="start">${["Ada","Bora","Cem","Deniz"][i]} · 200</text>
+          <text x="180" y="20">${label}</text>
+          <text data-uretim x="315" y="20" text-anchor="end">${included ? 200 : 0}</text>
+        </g>
+      </g>`;
+    }).join("");
+    get("sonuc").textContent = `Dört ödemede 800 birim el değiştirdi. ${debt ? "Eski borcun anaparasını çıkarınca üç hizmet kaldı." : "Dört ödeme de bu yılki hizmetlere ait."} Gelir dolaşım hızı yılda ${total} ÷ ${stock} = ${(total/stock).toLocaleString("tr-TR")} devir.`;
+  }
+  get("tur").addEventListener("change", receipts);
+  get("ikinci").addEventListener("change", receipts);
+  receipts();
+})();
+</script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -534,7 +588,7 @@ function renderSolow(){const p=solParams(),T=num('solT'),mode=$('solMode').value
  else msg='k₀ = '+F(k0,3)+' değerinden başlayan ekonomi k* = '+F(st.k,3)+" düzeyine yaklaşıyor; bu parametrelerle açığın yarı ömrü (doğrusal kuram) "+F(st.halfLife,1)+' yıl. İşçi başına hasıla büyümesi başlangıçta '+P(100*growth(0).th,2)+', sonunda '+P(100*ge.ms,2)+'.';
  if(gapEnd>0.01)msg+=' Dikkat: seçilen ufuk yetmedi; T = '+T+' yılında k hâlâ durağan düzeyin '+P(100*gapEnd,1)+' uzağında. Durağan değer kartı, integrasyonu ufkun ötesine sürdürerek ölçer.';
  put('solStatus',msg);}
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{const d=+e.dataset.f,v=+e.value,s=e.dataset.sign?S(v,d):F(v,d),pre=e.dataset.pre||'';put(e.id+'Out',(pre&&(s[0]==='+'||s[0]==='−')?s[0]+pre+s.slice(1):pre+s)+(e.dataset.unit||''));});}
+function outputs(){document.querySelectorAll('.mk-field input[type=range]').forEach(e=>{const d=+e.dataset.f,v=+e.value,s=e.dataset.sign?S(v,d):F(v,d),pre=e.dataset.pre||'';put(e.id+'Out',(pre&&(s[0]==='+'||s[0]==='−')?s[0]+pre+s.slice(1):pre+s)+(e.dataset.unit||''));});}
 function render(){outputs();if(active==='carpan'){renderSpending();renderDeposits();}else if(active==='enf'){renderCompounding();renderQuantity();renderTaylor();}else renderSolow();}
 const defaults={carpan:{injG:100,mpc:0.8,taxT:0.2,impM:0.1,crowdD:0,spN:10,baseB:100,resR:0.1,curC:0.2,excE:0,depN:10},enf:{inflPi:10,nomI:15,cmpT:20,qeShock:'M',qeSize:10,qeAdjust:'P',qeShare:0.5,tyA:0.5,tyB:0.5,tyR:2,tyTarget:2,tyPi:4,tyGap:0,tySigma:1,tyKappa:0.5,tyShock:2},solow:{solAlpha:0.33,solS:0.2,solDelta:5,solN:1,solG:2,solK0:0.25,solT:150,solMode:'none',solCursor:0}};
 function values(v){Object.entries(v).forEach(([id,x])=>{if(id==='solCursor')$(id).max=$('solT').value;$(id).value=x;});render();}
@@ -543,14 +597,19 @@ const tabs=['carpan','enf','solow'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});render();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
 document.addEventListener('change',e=>{if(e.target.id==='qeShock'||e.target.id==='qeAdjust')qeMoved='';},true);
-for(const e of document.querySelectorAll('input,select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',render);
+for(const e of document.querySelectorAll('.mk-field input,.mk-field select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',render);
 $('carpanResetTop').onclick=()=>reset('carpan');$('enfResetTop').onclick=()=>reset('enf');$('spClosed').onclick=()=>values({taxT:0,impM:0,crowdD:0});$('spHalf').onclick=()=>values({crowdD:0.5});$('spFull').onclick=()=>values({crowdD:1});
 $('depNoCash').onclick=()=>values({curC:0,excE:0});$('depHoard').onclick=()=>values({excE:0.3});
 $('cmpLow').onclick=()=>values({inflPi:2,nomI:3});$('cmpHigh').onclick=()=>values({inflPi:60,nomI:50});
 $('tyT93').onclick=()=>values({tyA:0.5,tyB:0.5,tyR:2,tyTarget:2});$('tyZero').onclick=()=>values({tyA:0});$('tyNeg').onclick=()=>values({tyA:-0.25});
 $('solGolden').onclick=()=>values({solAlpha:0.33,solS:0.33,solMode:'none'});$('solDouble').onclick=()=>values({solMode:'double'});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset(active);});
-new ResizeObserver(render).observe(document.querySelector('.app-content'));
+let previousWidth;
+new ResizeObserver(([entry])=>{
+  if (previousWidth === entry.contentRect.width) return;
+  previousWidth = entry.contentRect.width;
+  requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
 })();</script>

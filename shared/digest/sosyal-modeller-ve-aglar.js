@@ -1,7 +1,7 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
   "slug": "sosyal-modeller-ve-aglar",
-  "predict": "Kalkan herkes ayakta kalırsa ve her kişi yalnız solundaki komşusunu görebilirse on adım sonunda kaç kişi ayakta olur?",
+  "predict": "Altıncı adımda yeni katılan biri olacak mı? İşaret hangi koltuklara ulaşacak ve onuncu adımın sonunda kaç kişi ayakta olacak?",
   "transfer": {
     "prompt": "Beşinci ve altıncı arasındaki perde duruyor. Yedinci koltuktaki kişi de birinciyle aynı anda kendiliğinden kalkarsa on adım sonunda kimler oturur?",
     "answer": "Birinci kişi dalgayı beşinciye kadar taşır. Yedinciden başlayan ikinci dalga sekiz, dokuz ve ona ulaşır. Altıncı kişi yalnız soluna baktığı için yedincinin kalktığını göremez. Tek oturan altıncı, ayakta olanların sayısı dokuz olur."
@@ -10,9 +10,9 @@ window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Tribünün yarısı neden oturuyor? Tek bir bağlantıyı kapatıp dalgayı izle. Bir kalabalıkta kimin kimi gördüğünü ve kaç kişi beklediğini ayrı ayrı değiştir.",
-  "hook": "Tribünün ilk beş koltuğunda herkes ayakta, son beşinde herkes oturuyor. Bir fotoğrafa bakıp oturanların dalgaya katılmak istemediği sonucuna varır mıydın? Altıncı koltuğa otur ve oradan nelerin göründüğüne bak.",
-  "bigIdea": "Toplu bir davranışı açıklarken iki soruyu ayır. Kim kimi görebiliyor? Harekete geçmeden önce kaç kişinin katılmasını bekliyor? Aynı davranış kuralıyla farklı ağlarda farklı sonuçlar alabilir, aynı sonucu farklı kurallarla üretebilirsin.",
+  "tagline": "Tribünde bir perde dalgayı durduruyor. İşareti aynayla başka bir koltuğa ulaştır. Kimlerin kalktığını ve dalganın neden geriye dönemediğini izle.",
+  "hook": "Tribünün yarısı oturuyor. Dalgaya katılmak istemediklerini söyleyebilir misin? On kişilik sırada ilk kişi ayağa kalkıyor. Ötekilerin hepsi aynı şeyi yapmaya hazır. Soldaki komşusunun kalktığını gören, bir adım sonra kalkacak. Kalkanlar tekrar oturmayacak.",
+  "bigIdea": "Bir işaretin yayılması iki şeye bağlıdır. Kimin kimi görebildiğini ağ belirler. Gördüklerinin kaçına tepki vereceğini ise kişinin katılım eşiği belirler. Oturan birini gördüğünde bu iki bilgiden hangisi elinde?",
   "story": [
     "Bir tribün sırasındaki on kişiden yalnız ilki kendiliğinden ayağa kalkıyor. Diğerleri soldaki komşusu ayağa kalkınca bir adım sonra ona katılıyor. Örneği sade tutmak için kalkan herkesin ayakta kaldığını varsay. Böylece dalganın nereden geçtiğini son karede sayabilirsin.",
     "Beşinci ve altıncı koltuğun arasına bir perde çek. Altıncı kişi beşinciyi göremiyor. Yedinci kişi ise altıncının oturduğunu görüyor. İki seyircinin karşılaştığı durum farklı, davranışları aynı. Perdeden en uzak koltuk bile bu tek kopuştan etkileniyor.",
@@ -21,66 +21,102 @@ window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
   ],
   "core": [
     {
-      "heading": "Görüş alanı ve katılım eşiği",
-      "body": "Her kişiye hangi komşuları gözleyeceğini ve hangi durumda katılacağını söyle. Bu, birey temelli bir model kurmanın ilk adımıdır. Tribün örneğinde soldan gelen tek bir işaret yeter. Bir adımın sonunda bütün kişilerin kararlarını kaydet, sonra yeni adıma geç. Yeni kalkanların etkisini aynı adımda hemen sağa iletirsen ilk adımda tüm sıra kalkar. Bu da başka bir zaman kuralı olur. Schelling’in yerleşim deneyinde ise belirleyici olan, dolu komşu yerlerin kaçında kendi grubundan birinin yaşadığıdır.",
+      "heading": "Ok, haberin gittiği yönü gösterir",
+      "body": "Dördüncü kişi kalkınca beşinci bunu görür. Bu yüzden oku dörtten beşe çizeriz. Beşincinin kalktığını dördüncü göremiyorsa ters yönde ok yoktur. Tek bir bağlantının kesilmesi, sıranın çok ilerisindeki birine ulaşacak haberi de durdurabilir.",
       "formula": "Komşu oranı = aynı gruptan komşu sayısı / dolu komşu sayısı",
-      "formulaNote": "Altı komşudan ikisi aynı gruptansa oran 1/3 olur. %33 eşikli bir kişi bu örnekte yerinde kalabilir. Hiç dolu komşu yoksa modelin o durum için koyduğu ayrı kurala bak."
+      "formulaNote": "Altı komşudan ikisi aynı gruptansa oran 1/3 olur. %33 eşikli bir kişi bu örnekte yerinde kalabilir. Hiç dolu komşu yoksa modelin o durum için koyduğu ayrı kurala bak.",
+      "more": "Tek bir kişinin kuralından toplu davranışa",
+      "further": [
+        "Her kişiye hangi komşuları gözleyeceğini ve hangi durumda katılacağını söyle. Bu, birey temelli bir model kurmanın ilk adımıdır. Tribün örneğinde soldan gelen tek bir işaret yeter. Bir adımın sonunda bütün kişilerin kararlarını kaydet, sonra yeni adıma geç. Yeni kalkanların etkisini aynı adımda hemen sağa iletirsen ilk adımda tüm sıra kalkar. Bu da başka bir zaman kuralı olur. Schelling’in yerleşim deneyinde ise belirleyici olan, dolu komşu yerlerin kaçında kendi grubundan birinin yaşadığıdır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Rastgele düzey: ayrışmayı neye göre ölçeriz?",
-      "body": "\"Komşularımın %64'ü benim grubumdan\" sözü tek başına bir şey söylemez; önce hiçbir tercih olmasaydı ne beklenirdi, onu bilmek gerekir. B grubunun payı f ise, rastgele dağılmış bir ızgarada bir A ajanının komşularının beklenen benzer oranı 1 − f, bir B ajanınınki f'dir. Ajanlar üzerinden ortalama alınca rastgele düzey çıkar. Eşit gruplarda bu %50'dir; B grubu %20 olunca %68'e çıkar, çünkü çoğunluk rastgele dağılımda bile çoğunlukla çevrilidir. Sayfa ayrıca Schelling'in kendi ölçüsünü verir: bütün benzer komşu sayısının bütün farklı komşu sayısına oranı. Eşit gruplu rastgele bir ızgarada bu oran 1'e yakındır (varsayılan başlangıçta 0,99). Schelling 1971'de elle bulduğu oranları bu ölçüyle verdi: üçte bir isteğinde 1,5'in altında, yarı isteğinde 4'ün üstünde.",
-      "formula": "beklenen benzerlik = (1 − f)² + f²",
-      "formulaNote": "f: B grubunun payı. f = 0,5 için 0,25 + 0,25 = 0,5; f = 0,2 için 0,64 + 0,04 = 0,68."
-    },
-    {
-      "heading": "Eşik modeli ve örümcek ağı yöntemi",
-      "body": "Granovetter'in modelinde her kişinin bir <strong>eşiği</strong> θ vardır: katılmadan önce kaç kişinin katıldığını görmesi gerektiği. F(x), eşiği x ya da daha küçük olanların sayısıysa, katılanların sayısı r(t + 1) = F(r(t)) ile adım adım büyür. Grafikte bu, F eğrisi ile F(x) = x doğrusu arasında gidip gelen bir merdivendir. Merdiven, F'nin doğruyu ilk kez yukarıdan kestiği noktada durur: orada F(r) = r'dir, yani katılanlar tam da katılmaya ikna olanlardır. Bu yüzden sonucu ortalama eşik değil, dağılımın <em>en alt ucundaki</em> biçim belirler. Düzgün kalabalıkta (0, 1, …, 99) her adımda bir kişi eklenir; eşiği 1 olan yerine eşiği 2 olan biri gelince merdiven ilk basamakta takılır.",
+      "heading": "Görmek her zaman yetmez",
+      "body": "Sıradaki birinin kalkması için ayakta iki kişi görmesi gerekseydi ne olurdu? Yalnız soldaki komşusunu görebilen biri bu koşulu hiçbir zaman sağlayamazdı. Katılmak için gereken en az işaret sayısına <strong>eşik</strong> diyoruz.",
       "formula": "r(t + 1) = F(r(t)),  denge: F(r*) = r*",
-      "formulaNote": "r(0) = 0; eşiği 0 olan \"kışkırtıcılar\" ilk adımı atar. Denge, sıfırdan başlayınca ulaşılan ilk köktür."
+      "formulaNote": "r(0) = 0; eşiği 0 olan \"kışkırtıcılar\" ilk adımı atar. Denge, sıfırdan başlayınca ulaşılan ilk köktür.",
+      "more": "Herkes birbirini görebildiğinde katılımı hesapla",
+      "further": [
+        "Granovetter'in modelinde her kişinin bir <strong>eşiği</strong> θ vardır: katılmadan önce kaç kişinin katıldığını görmesi gerektiği. F(x), eşiği x ya da daha küçük olanların sayısıysa, katılanların sayısı r(t + 1) = F(r(t)) ile adım adım büyür. Grafikte bu, F eğrisi ile F(x) = x doğrusu arasında gidip gelen bir merdivendir. Merdiven, F'nin doğruyu ilk kez yukarıdan kestiği noktada durur: orada F(r) = r'dir, yani katılanlar tam da katılmaya ikna olanlardır. Bu yüzden sonucu ortalama eşik değil, dağılımın <em>en alt ucundaki</em> biçim belirler. Düzgün kalabalıkta (0, 1, …, 99) her adımda bir kişi eklenir; eşiği 1 olan yerine eşiği 2 olan biri gelince merdiven ilk basamakta takılır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Kritik sapma: süreklide sıçrama, sonlu kalabalıkta bulanıklık",
-      "body": "Eşikler ortalaması μ = 25, sapması σ olan normal dağılımdan gelsin: F(x) = 100·Φ((x − μ)/σ). σ küçükken kışkırtıcı azdır, F doğruyu küçük bir r'de keser. σ büyüdükçe alt kuyruk kalınlaşır ve bir an F doğruya yalnız <em>teğet</em> olur: F(r) = r ve F′(r) = 1. Bu <strong>kritik sapma</strong> σc'dir; sayfa ikiye bölmeyle 12,22 bulur (Granovetter: ≈ 12,2). Hemen altında denge 4,6 kişi, hemen üstünde 100 kişidir. Granovetter de dengenin kritik noktaya kadar yavaşça \"yaklaşık altıya\" çıktığını, sonra 100'e yakın bir değere sıçradığını yazar; bu sıçramanın matematiksel açıklaması kolaydır, ama ona göre toplumbilimsel bir karşılığı yoktur. Üstelik sıçrama, kesirli insanlardan oluşan sürekli kalabalığa aittir. σ = 12,3'te sürekli F ile doğru arasındaki en dar boşluk, r ≈ 6,1'de, yalnız 0,12 kişidir; oysa 100 gerçek kişilik bir kalabalıkta eşiği 6'nın altında kalanların sayısı rastlantıyla ±2,4 kişi kadar oynar. Sonlu kalabalıkta keskin sıçrama, olasılığı yavaşça artan bir eğilime dönüşür.",
-      "formula": "σ = σc ⇔ F(r) = r ve F′(r) = (100/σ)·φ((r − μ)/σ) = 1",
-      "formulaNote": "φ standart normal yoğunluk. Teğet noktası r ≈ 6,2 kişi, yani ortalamanın yaklaşık 1,54 sapma altıdır."
+      "heading": "Kendiliğinden ne kadar benzerlik beklerdin?",
+      "body": "Bir mahallede herkesin komşuları kendine benziyor gibi görünebilir. Bir grup çok kalabalıksa üyeleri rastgele yerleştiğinde de sık sık yan yana gelir. Önce aynı grup büyüklükleri ve aynı sayıda boş yerle rastgele bir dağılım kur. Gözlediğin farkı bu başlangıca göre ölç.",
+      "formula": "beklenen benzerlik = (1 − f)² + f²",
+      "formulaNote": "f: B grubunun payı. f = 0,5 için 0,25 + 0,25 = 0,5; f = 0,2 için 0,64 + 0,04 = 0,68.",
+      "more": "Ayrışmayı hangi ölçüyle kıyaslayacaksın?",
+      "further": [
+        "\"Komşularımın %64'ü benim grubumdan\" sözü tek başına bir şey söylemez; önce hiçbir tercih olmasaydı ne beklenirdi, onu bilmek gerekir. B grubunun payı f ise, rastgele dağılmış bir ızgarada bir A ajanının komşularının beklenen benzer oranı 1 − f, bir B ajanınınki f'dir. Ajanlar üzerinden ortalama alınca rastgele düzey çıkar. Eşit gruplarda bu %50'dir; B grubu %20 olunca %68'e çıkar, çünkü çoğunluk rastgele dağılımda bile çoğunlukla çevrilidir. Sayfa ayrıca Schelling'in kendi ölçüsünü verir: bütün benzer komşu sayısının bütün farklı komşu sayısına oranı. Eşit gruplu rastgele bir ızgarada bu oran 1'e yakındır (varsayılan başlangıçta 0,99). Schelling 1971'de elle bulduğu oranları bu ölçüyle verdi: üçte bir isteğinde 1,5'in altında, yarı isteğinde 4'ün üstünde."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Küçük dünya, göbekler ve zayıf bağlar",
-      "body": "Bir ağ iki sayıyla özetlenebilir: <strong>kümelenme</strong> C (arkadaşlarımın birbirini tanıma olasılığı) ve <strong>ortalama yol</strong> L (bir kişiden ötekine en az kaç el). Düzenli halkada C yüksek, L uzundur; rastgele çizgede C sıfıra yakın, L kısadır. Watts ve Strogatz kenarların yalnız %1'ini rastgele yeniden bağlamanın L'yi düzenli halkadakinin beşte birine indirdiğini (n = 1000, k = 10 için 50,45'ten 9 civarına; rastgele çizgede yaklaşık 3), C'ye ise pek dokunmadığını gösterdi. p biraz daha büyüyünce L rastgele düzeye yaklaşır, C ise ancak p 0,1'i geçince belirgin biçimde düşer. Barabási–Albert modelinde yeni düğümler zaten çok bağlantılı olanlara bağlanmayı yeğler ve derece dağılımı kuyruğu k⁻³ gibi azalan bir <strong>güç yasası</strong> olur; bunun gerçek ağlarda ne kadar yaygın olduğu tartışmalıdır. Granovetter'in savı ise ağın yapısıyla bağ gücünü birleştirir: iki çevreyi birleştiren tek yol olan <strong>köprü</strong> genellikle zayıf bir bağdır, yeni bilgi de çoğu zaman oradan gelir.",
+      "heading": "En yararlı bağlantı hangisi?",
+      "body": "Aynı sıradaki iki kişi zaten birbirini görebiliyorsa bir ayna daha koymak fazla bir şey değiştirmez. Oysa perdeyle ayrılmış iki bölümü bağlamak, az önce ulaşamadığın kişilere yol açar. Yeni bir bağın değerini anlamak için onsuz kimin kime erişebildiğine bak.",
       "formula": "C(0) = 3(k − 2)/(4(k − 1)),  L<sub>rastgele</sub> ≈ ln n / ln k",
-      "formulaNote": "k = 10 için C(0) = 24/36 ≈ 0,667; n = 1000 için ln 1000 / ln 10 = 3."
+      "formulaNote": "k = 10 için C(0) = 24/36 ≈ 0,667; n = 1000 için ln 1000 / ln 10 = 3.",
+      "more": "Kümelenme, yol uzunluğu ve zayıf bağlar",
+      "further": [
+        "Bir ağ iki sayıyla özetlenebilir: <strong>kümelenme</strong> C (arkadaşlarımın birbirini tanıma olasılığı) ve <strong>ortalama yol</strong> L (bir kişiden ötekine en az kaç el). Düzenli halkada C yüksek, L uzundur; rastgele çizgede C sıfıra yakın, L kısadır. Watts ve Strogatz kenarların yalnız %1'ini rastgele yeniden bağlamanın L'yi düzenli halkadakinin beşte birine indirdiğini (n = 1000, k = 10 için 50,45'ten 9 civarına; rastgele çizgede yaklaşık 3), C'ye ise pek dokunmadığını gösterdi. p biraz daha büyüyünce L rastgele düzeye yaklaşır, C ise ancak p 0,1'i geçince belirgin biçimde düşer. Barabási–Albert modelinde yeni düğümler zaten çok bağlantılı olanlara bağlanmayı yeğler ve derece dağılımı kuyruğu k⁻³ gibi azalan bir <strong>güç yasası</strong> olur; bunun gerçek ağlarda ne kadar yaygın olduğu tartışmalıdır. Granovetter'in savı ise ağın yapısıyla bağ gücünü birleştirir: iki çevreyi birleştiren tek yol olan <strong>köprü</strong> genellikle zayıf bir bağdır, yeni bilgi de çoğu zaman oradan gelir."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Ortalama bir kalabalıkta kim ilk adımı atacak?",
+      "body": "Beş kişinin eşikleri 0, 1, 2, 3, 4 ise ortalama 2’dir. Herkes birbirini görebiliyorsa ilk kişi kendi başına kalkar ve dalga büyür. Eşiklerin hepsi 2 olsaydı ortalama yine 2 olurdu ama ilk adımı kimse atmazdı.",
+      "formula": "σ = σc ⇔ F(r) = r ve F′(r) = (100/σ)·φ((r − μ)/σ) = 1",
+      "formulaNote": "φ standart normal yoğunluk. Teğet noktası r ≈ 6,2 kişi, yani ortalamanın yaklaşık 1,54 sapma altıdır.",
+      "more": "Katılım eğrisini sonlu bir grupla karşılaştır",
+      "further": [
+        "Eşikler ortalaması μ = 25, sapması σ olan normal dağılımdan gelsin: F(x) = 100·Φ((x − μ)/σ). σ küçükken kışkırtıcı azdır, F doğruyu küçük bir r'de keser. σ büyüdükçe alt kuyruk kalınlaşır ve bir an F doğruya yalnız <em>teğet</em> olur: F(r) = r ve F′(r) = 1. Bu <strong>kritik sapma</strong> σc'dir; sayfa ikiye bölmeyle 12,22 bulur (Granovetter: ≈ 12,2). Hemen altında denge 4,6 kişi, hemen üstünde 100 kişidir. Granovetter de dengenin kritik noktaya kadar yavaşça \"yaklaşık altıya\" çıktığını, sonra 100'e yakın bir değere sıçradığını yazar; bu sıçramanın matematiksel açıklaması kolaydır, ama ona göre toplumbilimsel bir karşılığı yoktur. Üstelik sıçrama, kesirli insanlardan oluşan sürekli kalabalığa aittir. σ = 12,3'te sürekli F ile doğru arasındaki en dar boşluk, r ≈ 6,1'de, yalnız 0,12 kişidir; oysa 100 gerçek kişilik bir kalabalıkta eşiği 6'nın altında kalanların sayısı rastlantıyla ±2,4 kişi kadar oynar. Sonlu kalabalıkta keskin sıçrama, olasılığı yavaşça artan bir eğilime dönüşür.",
+        "<strong>Sürekli modelde 4,55 kişi ne anlama gelir?</strong> Granovetter’in eşik modelinde katılımı 100 üzerinden ölç. Eşiklerin ortalaması 25, standart sapması 12,1 olsun. Bir sonraki katılımı F(x) = 100 × Φ((x − 25)/12,1) ile hesapla. Φ standart normal dağılımın birikimli olasılığıdır. Başlangıçta hiç katılan yoksa süreç nereye yaklaşır? Sapmayı 12,3 yapınca ne değişir?",
+        "İlk adımda F(0) = 100 × Φ(−25/12,1) ≈ 1,94 bulursun. Bu, başlangıçta kimseyi beklemeden katılacakların sürekli modeldeki payını yüz üzerinden verir.",
+        "Sonraki adımlar: F(1,94) = 100·Φ(−1,906) ≈ 2,83; F(2,83) ≈ 3,35; ardından 3,68, 3,90, 4,06, 4,18… Artışlar her adımda küçülür ve yineleme r* ≈ 4,55 kişiye yakınsar. Sayfa <strong>Sürekli model: denge</strong> kutusunda 4,6 gösterir.",
+        "Sapmayı 12,3’e çıkar. Bu kez ilk değerler 2,11, 3,13 ve 3,77 olur. Katılım 6,1 civarından geçerken artış 0,12’ye kadar iner. Süreç bu dar aralığı aşınca katılım 100’e yaklaşır.",
+        "Sonlu kalabalık: 100 kişiden eşiği 6'nın altında kalanların sayısı ortalama 100 × Φ(−1,545) ≈ 6 kişi, standart sapması √(100 × 0,061 × 0,939) ≈ 2,4 kişidir. 0,12 kişilik bir boşluk bu dalgalanmanın içinde kaybolur.",
+        "Tohum 1: çekilen kalabalıkta eşiği 0 olan tam 1 kişi var (beklenen 1,94 yerine), sonraki en düşük eşik σ = 12,1'de 1,78, σ = 12,3'te 1,40. İkisi de 1'den büyük; birinci adımdan sonra kimse katılmaz ve çığ r = 1'de durur.",
+        "Yüz üzerinden 4,55 bir denge düzeyidir. Gerçekten yüz kişi seçtiğinde her adımda yalnız tam sayıda kişi katılır. Bu nedenle ilk birkaç kişinin eşiği, sürekli eğride açık görünen bir geçidi kapatabilir."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Önce tribündeki perdeyi kaldır. Ardından <strong>Eşikler ve çığ</strong> bölümünde artık herkesin toplam katılımı gördüğü bir kalabalık kur. Tek kişinin eşiğini değiştirmeden önce sonuç için bir tahmin yaz. Sonra <strong>Zayıf bağlar</strong> bölümünde katılım eşiğini düşünmeden yalnızca bağlantıları kaldırmayı dene. İkinci deneyin hangi yönü tribündeki perdeye daha çok benziyor? Aynı rastgele örneği yeniden elde etmek için tohum değerini koru.",
+    "intro": "Tribünde görüşü değiştirdin. Şimdi sırayla yerleşim kuralını, bir kişinin katılım eşiğini, gruptaki farklılıkları ve bağlantıları değiştir. Her deneyde sonucu karşılaştıracağın başlangıcı kaydet.",
     "experiments": [
       {
-        "title": "Hafif tercih, belirgin örüntü",
-        "predict": "Herkes komşularının yalnız üçte birinin kendine benzemesini istiyor. Başlangıçta benzerlik %50 civarında; dengede %55 mi, %65 mi, %80 mi olur? İsteği yarıya çıkarmak sonucu ne kadar değiştirir?",
-        "do": "01 sekmesinde varsayılanlarla (t = %33, %25 boş, eşit gruplar, 40 × 40, en yakın kare) <strong>Çalıştır</strong>'a bas. Sonra <strong>Schelling: yarı</strong> düğmesine basıp yeniden çalıştır. Son olarak <strong>Schelling: üçte bir</strong>'e dön, <strong>Taşınma kuralı</strong>'nı \"Uygun boş karelerden rastgele biri\" yapıp çalıştır.",
+        "title": "Küçük bir tercih mahalleyi nasıl değiştirir?",
+        "predict": "Herkes komşularının en az üçte birinin kendine benzemesini istiyor. Başlangıçta ortalama benzerlik yaklaşık %50 ise hiç kimsenin taşınmayacağı sonucuna varabilir misin?",
+        "do": "İlk deneyde başlangıç ayarlarıyla “Çalıştır”a bas. Benzerliği ve taşınma sayısını yaz. Eşiği yarıya çıkarıp tekrarla. Sonra üçte bir eşiğine dön ve uygun boş karelerden rastgele birini seç.",
         "observe": "Üçte birde benzerlik %50,4'ten 4 turda %64,0'a çıkar, benzer/farklı oranı 0,99'dan 1,69'a. Yarıda 6 turda %78,4 ve 3,43; hiç farklı komşusu olmayanlar %33,3. Rastgele kuralla üçte bir bile 7 turda %73,6 ve 2,58 verir.",
-        "explain": "Taşınan her ajan eski komşularının oranını düşürür ve yeni taşınmalar tetikler. Sıralama Schelling'in 1971 bulgusuyla aynıdır (üçte bir hafif, yarı çarpıcı), ama sayılar ayrıntıya duyarlıdır: onun 13 × 16 tahtasında oran üçte birde 1,5'in altında, yarıda 4'ün üstündeydi, burada 1,69 ve 3,43; taşınma kuralını değiştirmek oranı bir buçuk kat artırdı. Model niteliksel bir dersi taşır, nicel bir ölçü taşımaz."
+        "explain": "Bir komşunun taşınması, geride kalanların benzerlik oranını yükseltebilir veya düşürebilir. Yeni komşu da başka birinin kararını değiştirebilir. Herkesin kendi çevresine bakması, mahallenin bütününde başlangıçta görülmeyen bir ayrışma yaratabilir.",
+        "id": "deney-hafif-tercih-belirgin-oruntu"
       },
       {
-        "title": "Tek kişi, iki kalabalık",
-        "predict": "Yüz kişinin eşikleri sıfırdan doksan dokuza kadar birer artıyor. Eşiği bir olan tek kişiyi iki kişi bekleyecek şekilde değiştirirsen süreç nerede durur?",
-        "do": "Eşikler ve çığ bölümünde <strong>Düzgün</strong> seçeneğini kullan. Son katılımı ve ortalama eşiği kaydet. Ardından <strong>Tek kişiyi değiştir</strong> düğmesine bas ve basamakları izle.",
+        "title": "Yüz kişide tek değişiklik",
+        "predict": "Herkesin birbirini gördüğü yüz kişilik bir grupta eşikler sıfırdan doksan dokuza kadar birer artıyor. Eşiği bir olan kişi iki kişi beklemeye başlarsa ikinci adımda kim kalkar?",
+        "do": "Eşikler ve çığ bölümünde “Düzgün”ü seç. Son katılımı ve ortalama eşiği yaz. “Tek kişiyi değiştir”e basınca değişen ilk basamağı bul.",
         "observe": "Başta yüz kişi de katılıyor. Ortalama eşik 49,50’den 49,51’e yükseldiğinde ise yalnızca ilk kişi katılıyor.",
-        "explain": "Artık kimse tek katılımcıyı görünce harekete geçmiyor. Tribünde işareti taşıyan bağ kesilmişti. Burada herkes ilk katılımcıyı gördüğü hâlde beklenen sayıya ulaşamıyor."
+        "explain": "Artık kimse tek katılımcıyı görünce harekete geçmiyor. Tribünde işareti taşıyan bağ kesilmişti. Burada herkes ilk katılımcıyı gördüğü hâlde beklenen sayıya ulaşamıyor.",
+        "id": "deney-tek-kisi-iki-kalabalik"
       },
       {
-        "title": "Kritik sapma ve sonlu kalabalık",
-        "predict": "Sürekli modelde σ = 12,1 ile 12,3 arasında denge 4,6'dan 100'e sıçrıyor. Aynı iki σ ile çekilmiş 100 kişilik gerçek bir kalabalıkta da sıçrama görür müsün?",
-        "do": "02 sekmesinde <strong>σ = 12,1</strong> ve <strong>σ = 12,3</strong> düğmelerine sırayla bas; <strong>Sürekli model: denge</strong>, <strong>Kritik sapma σc</strong> ve <strong>Sonunda katılan</strong> kutularını karşılaştır. Sonra <strong>Tohum (normal kalabalık)</strong> kutusuna 15 yaz (sonuç yazarken güncellenir) ve iki σ düğmesini yeniden dene; düğmeler tohumu değiştirmez. Son olarak tohumu 1'e döndürüp σ kaydırıcısını 15'e çek ve durum satırını oku.",
+        "title": "Eğri ile kalabalık nerede ayrılır?",
+        "predict": "Eşiklerdeki farklılıkları biraz artırınca sürekli eğride görülen sıçramayı yüz kişilik her grupta da görmeyi bekler misin?",
+        "do": "Eşikler bölümünde 12,1 ve 12,3 sapmalarını dene. Sürekli modeldeki dengeyle sonunda katılanları karşılaştır. Tohumu 15 yapıp iki ayarı yeniden dene. Son olarak tohumu 1, sapmayı 15 yap.",
         "observe": "σc = 12,22 (Granovetter ≈ 12,2). Sürekli denge 4,6 ve 100,0. Tohum 1 kalabalığı ise iki σ'da da 1 / 100'de durur. Tohum 15'te σ = 12,1 ile 7 / 100, σ = 12,3 ile 100 / 100 (15 adım) çıkar. Tohum 1 ile σ = 15'te sürekli model neredeyse herkesin katılacağını söylerken kalabalıkta yalnız 9 kişi katılır; durum satırı bu ayrılığı açıkça yazar. Bu kalabalık ancak σ = 16,4'te çığa dönüşür.",
-        "explain": "Tohum 1'de eşiği 0 olan tam 1 kişi var, sonraki en düşük eşik 1,78 (σ = 12,3'te 1,40): ikinci kişiyi harekete geçirecek kimse yok. Sürekli model F(0) ≈ 1,9–2,1 \"kesirli kişi\" ile başlar ve kesirli adımlarla tırmanır. Kritik noktada F ile doğru arasındaki boşluk birkaç onda bir kişidir, rastlantı ise birkaç kişiliktir; hangi tarafa düşüleceğini tohum belirler."
+        "explain": "Tohum 1'de eşiği 0 olan tam 1 kişi var, sonraki en düşük eşik 1,78 (σ = 12,3'te 1,40): ikinci kişiyi harekete geçirecek kimse yok. Sürekli model F(0) ≈ 1,9–2,1 \"kesirli kişi\" ile başlar ve kesirli adımlarla tırmanır. Kritik noktada F ile doğru arasındaki boşluk birkaç onda bir kişidir, rastlantı ise birkaç kişiliktir; hangi tarafa düşüleceğini tohum belirler.",
+        "id": "deney-kritik-sapma-ve-sonlu-kalabalik"
       },
       {
-        "title": "Birkaç kısa yol ve kaybolan mektuplar",
-        "predict": "1000 kişilik bir halkada her kişi en yakın 10 komşusunu tanıyor. Kenarların yalnız %1'ini rastgele yeniden bağlarsan ortalama yol kaç kat kısalır, kümelenme ne kadar düşer?",
-        "do": "03 sekmesinde <strong>p = 0: düzenli</strong>'ye, sonra <strong>p = 0,01</strong>'e bas; <strong>Kümelenme C(p)</strong>, <strong>Ortalama yol L(p)</strong> ve <strong>Yeniden bağlanan kenar</strong> kutularını oku. Milgram kartında kaybolma olasılığı q'yu 0,25'te bırak, sonra 0,50 yap.",
+        "title": "Kısalan yollar ve kaybolan mektuplar",
+        "predict": "Bin kişilik halkada bağların yalnız yüzde birini yeniden kurarsan ortalama yol ile arkadaş gruplarındaki kümelenme aynı oranda mı azalır?",
+        "do": "Küçük dünya bölümünde önce düzenli halkayı, sonra p = 0,01 seçeneğini aç. Yol uzunluğunu ve kümelenmeyi kıyasla. Mektupların kaybolma olasılığını 0,25’ten 0,50’ye çıkar.",
         "observe": "p = 0'da C 0,667, L 50,45. p = 0,01'de 5000 kenardan 45'i yer değiştirir: C 0,649, L 9,09 (oranlar 0,974 · 0,180). q = 0,25'te ulaşan zincirlerin ortalaması 6,38 adım, ulaşma oranı %10,7; q = 0,50'de 3,20 adım ve ulaşan yalnız %1,6.",
-        "explain": "Kısa yollar uzak bölgeleri birleştirir, ama üçgenleri pek bozmaz. Milgram kartı Kleinfeld'in kaygısını gösterir: uzun zincirler daha çok mektup kaybeder, bu yüzden ulaşanların ortalaması gerçek uzaklıktan (9,09) kısadır. Buradaki ağ Milgram'ın ağı değildir; yalnız kaybın ölçümü hangi yöne çarpıttığını gösterir."
+        "explain": "Kısa yollar uzak bölgeleri birleştirir, ama üçgenleri pek bozmaz. Milgram kartı Kleinfeld'in kaygısını gösterir: uzun zincirler daha çok mektup kaybeder, bu yüzden ulaşanların ortalaması gerçek uzaklıktan (9,09) kısadır. Buradaki ağ Milgram'ın ağı değildir; yalnız kaybın ölçümü hangi yöne çarpıttığını gösterir.",
+        "id": "deney-birkac-kisa-yol-ve-kaybolan-mektuplar"
       }
     ]
   },
@@ -99,16 +135,15 @@ window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
     }
   ],
   "worked": {
-    "title": "Sürekli modelde 4,55 kişi ne anlama gelir?",
-    "prompt": "Granovetter’in eşik modelinde katılımı 100 üzerinden ölç. Eşiklerin ortalaması 25, standart sapması 12,1 olsun. Bir sonraki katılımı F(x) = 100 × Φ((x − 25)/12,1) ile hesapla. Φ standart normal dağılımın birikimli olasılığıdır. Başlangıçta hiç katılan yoksa süreç nereye yaklaşır? Sapmayı 12,3 yapınca ne değişir?",
+    "title": "Sıranın sonundan bir işaret",
+    "prompt": "Perde beşinciyle altıncı arasında. İlk kişi birinci adımda kalktı. Dokuzuncu kişi solundaki komşusuna ek olarak birinciyi de görebiliyor. Onuncu adıma kadar kimler kalkar?",
     "steps": [
-      "İlk adımda F(0) = 100 × Φ(−25/12,1) ≈ 1,94 bulursun. Bu, başlangıçta kimseyi beklemeden katılacakların sürekli modeldeki payını yüz üzerinden verir.",
-      "Sonraki adımlar: F(1,94) = 100·Φ(−1,906) ≈ 2,83; F(2,83) ≈ 3,35; ardından 3,68, 3,90, 4,06, 4,18… Artışlar her adımda küçülür ve yineleme r* ≈ 4,55 kişiye yakınsar. Sayfa <strong>Sürekli model: denge</strong> kutusunda 4,6 gösterir.",
-      "Sapmayı 12,3’e çıkar. Bu kez ilk değerler 2,11, 3,13 ve 3,77 olur. Katılım 6,1 civarından geçerken artış 0,12’ye kadar iner. Süreç bu dar aralığı aşınca katılım 100’e yaklaşır.",
-      "Sonlu kalabalık: 100 kişiden eşiği 6'nın altında kalanların sayısı ortalama 100 × Φ(−1,545) ≈ 6 kişi, standart sapması √(100 × 0,061 × 0,939) ≈ 2,4 kişidir. 0,12 kişilik bir boşluk bu dalgalanmanın içinde kaybolur.",
-      "Tohum 1: çekilen kalabalıkta eşiği 0 olan tam 1 kişi var (beklenen 1,94 yerine), sonraki en düşük eşik σ = 12,1'de 1,78, σ = 12,3'te 1,40. İkisi de 1'den büyük; birinci adımdan sonra kimse katılmaz ve çığ r = 1'de durur."
+      "Birinci adım bittiğinde yalnız ilk kişi ayakta. Hem ikinci hem dokuzuncu kişi onu görüyor.",
+      "İkinci adımda iki kişi birden kalkar. Biri 2, diğeri 9 numaralı koltukta.",
+      "Üçüncü adımda 3 ve 10 kalkar. Sonra 4 ve 5 sırayla katılır. Perde yüzünden 6 hâlâ işaret alamaz.",
+      "9’un kalktığını 8 göremez. Sıradaki oklar sağa gider. Bu yüzden 6, 7 ve 8 oturmaya devam eder."
     ],
-    "result": "Yüz üzerinden 4,55 bir denge düzeyidir. Gerçekten yüz kişi seçtiğinde her adımda yalnız tam sayıda kişi katılır. Bu nedenle ilk birkaç kişinin eşiği, sürekli eğride açık görünen bir geçidi kapatabilir."
+    "result": "Yedi kişi ayakta. Yeni bağlantı dalgayı dokuzuncuya ulaştırdı. Arada kalan üç kişinin katılması için işaretin onlara da gidebileceği bir yol gerekiyor."
   },
   "misconceptions": [
     {
@@ -189,15 +224,14 @@ window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
       "explanation": "İlk üç kişi sırayla kalkar. Dördüncü kişi işareti alamayınca beşinci de kendisinden önceki kişinin kalktığını göremez. Kopukluk sıranın devamını etkiler."
     },
     {
-      "question": "Sürekli modelde σ = 12,3 kritik sapmanın (12,22) üstünde ve denge 100 kişi. Sayfadaki tohum 1 kalabalığı ise 1 kişide duruyor. En iyi açıklama hangisi?",
+      "question": "Perde duruyor. Sekizinci kişi dördüncü kişiyi de görebiliyor. Beşinci adımda hangi koltuklarda yeni katılım olur?",
       "options": [
-        "Sayfanın normal dağılım hesabı hatalıdır",
-        "Sonlu kalabalıkta kritik bölgedeki fark birkaç onda bir kişidir; eşiklerin rastlantısal dizilişi (burada eşiği ≤ 1 olan tek kişi) sonucu belirler",
-        "σ büyüdükçe çığ her zaman küçülür",
-        "Sürekli model yalnız ortalama eşik 50 olduğunda geçerlidir"
+        "Yalnız beşincide",
+        "Beşinci ve sekizincide",
+        "Beşinci, sekizinci ve dokuzuncuda"
       ],
       "answer": 1,
-      "explanation": "Sürekli modelde F ile doğru arasındaki en dar boşluk 0,12 kişi, eşiği 6'nın altında kalanların rastlantısal oynaması ise yaklaşık ±2,4 kişidir. Tohum 1'de ikinci en düşük eşik 1,40 olduğu için merdiven ilk basamakta takılır; tohum 15 aynı σ'da 100 kişiye ulaşır."
+      "explanation": "Dördüncü kişi dördüncü adımda kalktı. Hem beşinci hem sekizinci bunu gördü. Dokuzuncu ise sekizincinin kalkışına ancak altıncı adımda karşılık verir."
     },
     {
       "question": "Milgram tipi bir deneyde her el değiştirmede mektubun kaybolma olasılığı q olsun. q büyüdükçe ulaşan zincirlerin ortalama uzunluğu ne olur?",
@@ -259,13 +293,20 @@ window.ACELYA_DIGEST["sosyal-modeller-ve-aglar"] = {
   "moments": {
     "Bağ açık": {
       "at": 600,
-      "question": "Altıncı kişi kalktığında ona işareti kim verdi? Yedinci kişinin katılması için ne kadar beklemen gerekir?",
-      "description": "Altıncı adım tamamlandı. Beşinciden altıncıya giden ok kesintisiz. İlk altı kişi ayakta, kalan dört kişi oturuyor."
+      "question": "Altıncı adımda kim kalktı? İşareti şimdi kim görüyor ve ne zaman kalkacak?",
+      "description": "Altıncı koltuğun altındaki kutuda +1 var. İlk altı kişi ayakta. Yedincinin işareti görmesiyle kalkması arasında bir adım geçecek."
     },
     "Bağ kopuk": {
       "at": 600,
-      "question": "Beşinci kişi ayakta olduğu hâlde neden altıncı adımda yeni katılan yok?",
-      "description": "Perde beşinciyle altıncı arasındaki görüşü kapatıyor. Altıncı kutuda sıfır yazıyor. İlk beş kişi ayakta kaldı."
+      "question": "Altıncı kutuda sıfır var. İşaret kime kadar ulaştı? Bir adım daha beklemek tek başına yeterli mi?",
+      "description": "Beşinci kişi kalktı ama aradaki perde görüşü kapattı. İlk beş kişi ayakta. Altıncı adımda yeni katılan yok."
     }
+  },
+  "reading": {
+    "question": "Tribünün yarısı oturuyor. Dalgaya katılmak istemediklerini söyleyebilir misin?",
+    "intro": "On kişilik sırada ilk kişi ayağa kalkıyor. Ötekilerin hepsi aynı şeyi yapmaya hazır. Soldaki komşusunun kalktığını gören, bir adım sonra kalkacak. Kalkanlar tekrar oturmayacak.",
+    "lens": "Beşinci kişiden altıncıya giden oku izle. Altıncı adımda hem üstteki sıraya hem alttaki katılım kaydına bak. İki koşulun ilk kez nerede ayrıldığını bul.",
+    "practice": "Bir işaret için yeni bir yol aç",
+    "takeaway": "Altıncı kişi soldaki komşusunu göremediği için oturdu. Aynayı yedinciye verdiğinde dalga devam etti ama altıncıya geri dönmedi. Bir davranışı açıklarken kimin kimi görebildiğini, işaretin ne zaman geldiğini ve kaç işaret gerektiğini ayrı ayrı belirt."
   }
 };

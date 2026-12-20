@@ -1,63 +1,69 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["klasik-iktisat"] = {
-  "predict": "Bir kumaşa dörtte üç birim tahıl vermek iki tarafa da kazanç sağlayacak mı?",
+  "predict": "B bir top kumaşı kendisi dokursa kaç ölçü tahıldan vazgeçer? Bir çuval 12 ölçüyse A’ya 9 ölçü vermek B’ye kazandırır mı?",
   "transfer": {
-    "prompt": "Bir saatte Ece 6 afiş ya da 3 çizim, Can 4 afiş ya da 1 çizim hazırlıyor. Bir çizim siparişini kime vermek daha az afişten vazgeçmek demek?",
-    "answer": "Ece bir çizim yaparken 2 afişten, Can ise 4 afişten vazgeçer. Çizimi Ece’ye vermek daha az afişe mal olur. Can’ın afişteki karşılaştırmalı üstünlüğü, bir afiş için daha az çizimden vazgeçmesinden gelir."
+    "prompt": "Bir saatte Ece 6 afiş ya da 3 çizim, Can 4 afiş ya da 1 çizim hazırlıyor. Ece bir çizim karşılığında Can’dan 3 afiş istiyor. İşi tek başına yapmaya göre kim ne kazanır?",
+    "answer": "Ece bir çizime ayırdığı sürede 2 afiş hazırlayabilirdi. 3 afiş alınca 1 afiş kazanır. Can bir çizim yaparsa 4 afişten vazgeçecekti. 3 afiş verince o da 1 afiş kazanır. Pazarlık 4 afişte bitse Can’ın kazancı sıfıra inerdi."
   },
   "slug": "klasik-iktisat",
   "title": "Klasik İktisat: Üretim, Ticaret ve Bölüşüm",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Üretkenlik ile fırsat maliyeti aynı şeyi mi ölçer? Smith, Ricardo, Malthus ve Mill’i okuyup iki üreticinin ticaret koşullarını hesapla.",
-  "hook": "A atölyesi hem kumaşı hem tahılı B’den daha hızlı üretiyor. Bir top kumaşa karşılık bir çuval tahılın dörtte üçü önerilse iki taraf da alışverişe razı olur mu? Önce her atölyenin kumaş dokurken ne kadar tahıldan vazgeçtiğini bul.",
-  "bigIdea": "Üretim kapasitesi, bir mal için vazgeçilen diğer mal ve üretilen gelirin nasıl bölüşüldüğü ayrı sorulardır.",
+  "tagline": "Bir top kumaş için tahıl teklif et. Smith’in iş bölümünden Ricardo’nun göreli maliyetine, Malthus’un nüfus varsayımından Mill’in bölüşüm sorusuna geç.",
+  "hook": "A hem kumaşı hem tahılı daha hızlı üretiyor. Neden B’den tahıl alsın? Pazara bir top kumaş getirdin. B karşılığında bir çuvalın dörtte üçü kadar tahıl öneriyor. Kumaşı dokuduğun sürede kendin ne kadar tahıl üretebilirdin?",
+  "bigIdea": "Bir top kumaşı dokumak için ayırdığın saati tarlada da kullanabilirdin. O sürede yetiştirebileceğin tahıl, kumaşın fırsat maliyetidir. Bir alışverişi değerlendirmek için hesabı tezgâhın iki yanında ayrı ayrı yap.",
   "story": [
-    "Adam Smith Milletlerin Zenginliği’nde (1776) iş bölümünü üretkenlik, değişim ve pazarın genişliğiyle ilişkilendirdi. Ricardo’nun Siyasal İktisadın ve Vergilendirmenin İlkeleri (1817), ücret, kâr ve rantın yanı sıra ticaretin göreli maliyetler üzerinden nasıl anlaşılacağını tartışır. Dersteki atölye modeli Ricardo’nun özgün sayılarını kullanmaz.",
-    "Malthus Nüfus İlkesi Üzerine Bir Deneme’nin (1798) ilk sürümünde nüfusun, engelleyici koşullar yokken, geçim araçlarından daha hızlı büyüyebileceğini savundu. Mill Siyasal İktisadın İlkeleri’nde (1848) üretimin maddi koşulları ile gelirin bölüşümünü belirleyen kuralların farklı biçimlerde değişebileceğini vurguladı."
+    "Pazar kapanırken A’nın çuvalında dokuz ölçü var. “Dokuz ölçü kazandım” diyor. Bir an dur. A o sabah tezgâha oturmasa ne olacaktı? Altı ölçüyü kendi yetiştirebilirdi. Kazancı hesaplarken gerçekleşen takasın yanına defterde yazmayan bu ikinci olasılığı da koymak gerekiyor.",
+    "B’nin eline bir top kumaş geçti. Onun kazancını görmek için bu kez kumaşı kendisinin dokuduğu bir sabah düşün. Eski tezgâhta altı, yeni tezgâhta dört saat geçirecekti. Aynı pazarlık ilk sabah B’ye zaman kazandırırken ikincisinde zaman kaybettiriyor. Teklif değişmedi. Değişen, B’nin kendi başına yapabildiği iş.",
+    "İki tarafın masrafsızca takas edebildiğini varsaydık. Şimdi A’nın tahılı taşımak için bir saat daha harcadığını düşün. O saatte tarlada üç ölçü yetiştirebilirdi. Başlangıçta kazandığı üç ölçüyü taşımanın maliyetine sayınca anlaşmanın A açısından çekiciliği nasıl değişti?"
   ],
   "core": [
     {
-      "heading": "Smith ve iş bölümü",
-      "body": "İşi aşamalara ayırmak öğrenme, zaman tasarrufu ve araç kullanımı üzerinden üretkenliği değiştirebilir. Aynı atölyedeki görevlerin ayrılması bazı işlemlerin tekrarını kolaylaştırır. Smith uzmanlaşmanın imkânını pazarın genişliğiyle de ilişkilendirir."
+      "heading": "İki saatini nereye ayırırsın?",
+      "body": "A, bir topu iki saatte dokuyor. Bir çuval tahıl için dört saat gerekiyor. Süreyi iki işe de bölebildiğini düşün. A iki saatini tezgâhta geçirirse yarım çuval tahıldan vazgeçer.",
+      "more": "Smith atölyede neyi izlerdi?",
+      "further": "İpliği hazırlayanla mekiği kullanan farklı kişiler olursa bir işten ötekine geçerken kaybedilen zaman azalabilir. Smith, iş bölümünün sağladığı alıştırmayı ve araç kullanımını da inceler. Bu kadar kumaşı satacak bir pazar bulabilir misin? Uzmanlaşmanın sınırlarından biri budur."
     },
     {
-      "heading": "Ricardo ve göreli maliyet",
-      "body": "Ticaret örneğinde önemli olan, bir malı üretirken vazgeçilen öteki malın miktarıdır. Bir üretici iki malı da daha az saatte yapabilir. Saatleri bir malın ötekine göre maliyetine çevirdiğinde uzmanlaşma gerekçesi değişebilir."
+      "heading": "B hangi işte daha az şeyden vazgeçiyor?",
+      "body": "B, bir topu da bir çuvalı da altı saatte üretiyor. Bir çuval için bir toptan vazgeçer. A ise dört saatte iki top dokuyabilirdi. B tahılda daha yavaş olsa da tahılın kumaş cinsinden maliyeti B’de daha düşük.",
+      "more": "Ricardo’nun ticaret sorusu",
+      "further": "A’nın iki işte de daha az saate ihtiyacı var. Buna mutlak üstünlük diyoruz. Karşılaştırmalı üstünlük ise daha az vazgeçtiğin işte. Burada Ricardo’nun düşüncesini kurgusal sayılarla, sabit üretim hızları ve taşıma gideri olmayan iki üretici için inceliyoruz."
     },
     {
-      "heading": "Malthus ve nüfus varsayımları",
-      "body": "Nüfusun potansiyel artışı ile geçim araçlarının artışı farklı hızlar gösterebilir. Malthus’un ilk denemesi, engelleyici etkenler olmadığında hızlı nüfus artışını tartışır. Geçim araçlarını farklı bir artış varsayımıyla karşılaştırır."
-    },
-    {
-      "heading": "Mill ve bölüşüm kurumları",
-      "body": "Üretim olanaklarıyla ürünün kimler arasında hangi kurallarla paylaşıldığı farklı düzeylerde incelenebilir. Bir kooperatif aynı araçlarla aynı miktarı üretebilir. Ürünün ücret, ortak gelir veya başka bir ödeme olarak dağıtılması kurallara bağlıdır."
+      "heading": "Fazladan tahılı kim alır?",
+      "body": "Takas sayesinde kooperatifin ambarında üç ölçü fazla tahıl kaldı. Ortaklar bunu eşit paylaşabilir ya da çalışma süresine göre dağıtabilir. Mill’in bölüşüm sorusunu yanıtlamak için ambarın yanına karar defterini de koy.",
+      "more": "Malthus aynı ambara baksa ne sorardı?",
+      "further": "Çuval sayısı artarken kaç kişinin o tahılla geçindiğine de bak. Malthus’un ilk denemesinde nüfus, büyümesini sınırlayan etkenler yoksa geçim araçlarından daha hızlı artabilir. Bu varsayımı sınamak için yıllara göre nüfusu, verimi ve dışarıdan gelen tahılı ayrı izle."
     }
   ],
   "lab": {
-    "intro": "<a href='#iki-dokumaci'>Kumaşı hızlı dokuyan neden her işi kendi yapmasın?</a>",
+    "intro": "<a href='#iki-dokumaci'>İki dokumacının zaman hesabını</a> yaptıktan sonra aynı alışverişi bir de tahıl cinsinden değerlendir.",
     "experiments": [
       {
-        "title": "İki maliyeti hesapla",
-        "predict": "A her iki malda da daha hızlıysa B hangi malda avantajlı olabilir?",
-        "do": "İki üreticide fırsat maliyeti bölümünde başlangıç değerlerini kullan. Bir kumaşın iki tarafta kaç tahıla mal olduğunu karşılaştır.",
-        "observe": "A’da 0,5, B’de 1 tahıl. Tahılda karşılaştırmalı avantaj B’dedir.",
-        "explain": "Fırsat maliyeti mutlak saat farkından değil, aynı üreticinin saat oranından hesaplanır."
+        "id": "deney-iki-maliyeti-hesapla",
+        "title": "Bir çuvalın kumaş karşılığı",
+        "predict": "Bir çuval tahılı A daha hızlı yetiştiriyorsa B hangi anlamda avantajlı olabilir?",
+        "do": "<a href='#firsat-maliyeti'>Üretim sürelerini</a> başlangıca döndür. Her üreticinin bir çuval için ayırdığı sürede kaç top dokuyabileceğini bul.",
+        "observe": "A dört saatte iki top, B altı saatte bir top dokuyabilir. Tahıla ayrılan süre B’ye bir top daha az kumaşa mal olur.",
+        "explain": "Ekran bir topun tahıl maliyetini veriyor. Bir çuvalın kumaş maliyeti için aynı iki süreyi ters sırada böl."
       },
       {
-        "title": "Eşitliğin iki yanı",
-        "predict": "B bir kumaşı daha hızlı üretebilirse hangi noktada uzmanlaşma yönü değişir?",
-        "do": "B · bir kumaş değerini 6 saatten önce 3 saate, sonra 1 saate getir.",
-        "observe": "3 saatte oranlar eşitlenir. 1 saatte B’nin kumaş maliyeti A’nın altına iner.",
-        "explain": "Mutlak üretkenlik değişimi oranları eşitlediğinde karşılıklı kazanç aralığı kapanır."
+        "id": "deney-esitligin-iki-yani",
+        "title": "Fiyat aralığını kapat",
+        "predict": "A’nın maliyeti yarım çuval. B kaç saatte dokursa A ile B’nin maliyetleri eşit olur?",
+        "do": "<a href='#firsat-maliyeti'>Saatleri</a> sıfırla. B’nin bir top için harcadığı süreyi önce 3, sonra 1 saat yap. Diğer üç süreyi koru.",
+        "observe": "Üç saatte B de 3/6 çuvaldan vazgeçer. Bir saatte maliyeti 1/6 çuvala düşer. Bu kez kumaşta B öne geçer.",
+        "explain": "İki maliyet çakışırsa aralarında fiyat seçemezsin. B’nin maliyeti A’nın altına indiğinde iki tarafın da kazanması için kumaşı B vermeli."
       },
       {
-        "title": "Bölüşüm ölçütü",
-        "predict": "Üretim aynı kalırken kimin geliri değişebilir?",
-        "do": "Argüman haritasında Mill ve bölüşüm kurumları savını seç. Üretim sabitken iki paylaşım biçimi yaz.",
-        "observe": "Çıktı miktarı aynıyken ödeme kuralları farklılaşabilir.",
-        "explain": "Toplam üretim değişikliği ile gelirin kime gittiğini ayrı ölçmek gerekir."
+        "id": "deney-bolusum-olcutu",
+        "title": "Fazla tahılı bölüştür",
+        "predict": "İki ortak bir ve üç gün çalıştı. Sekiz ölçü ek tahılı eşit paylaşmakla gün sayısına göre paylaşmak arasında kimin payı değişir?",
+        "do": "<a href='#argumanlar'>Mill ve bölüşüm kurumlarını</a> seç. İtirazı oku. İki kuralda da toplamı sekiz tutarak payları yaz.",
+        "observe": "Eşit paylaşımda ikisi de dört ölçü alır. Gün başına iki ölçü dağıtılırsa paylar iki ve altı olur.",
+        "explain": "Toplam değişmese de iki ortağın da payı değişti. Bir sonraki dönem çalışma sürelerinin nasıl değişeceğini ayrıca araştırmak gerekir."
       }
     ]
   },
@@ -76,14 +82,14 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
     }
   ],
   "worked": {
-    "title": "Bir kumaşın tahıl karşılığı",
-    "prompt": "A kumaşı 2, tahılı 4 saatte. B her iki malı da 6 saatte üretiyor. Bir kumaş için karşılıklı yararlı bir oran bul.",
+    "title": "Teklifin iki tarafı",
+    "prompt": "Bir çuval 12 ölçü alıyor. A bir topu 2, bir çuvalı 4 saatte üretiyor. B’de bu süreler 6 ve 6 saat. B bir top için 9 ölçü verirse her biri kaç ölçü kazanır?",
     "steps": [
-      "A’da 2 ÷ 4 = 0,5 tahıldan vazgeçildiğini hesapla.",
-      "B’de 6 ÷ 6 = 1 tahıl maliyeti olduğunu hesapla.",
-      "İki oranın arasında, örneğin 0,75 tahıl seç."
+      "A’nın bir saatlik tahılı 12 ÷ 4 = 3 ölçü. A, tezgâhta geçirdiği 2 saatte tarladan 6 ölçü alabilirdi.",
+      "B saatte 12 ÷ 6 = 2 ölçü yetiştiriyor. Kumaşı kendi dokursa 6 × 2 = 12 ölçüden vazgeçer.",
+      "A’nın aldığından vazgeçtiğini çıkar. B içinse kendi maliyetinden verdiğini çıkar. İki hesapta da birimi ölçü olarak tut."
     ],
-    "result": "A bir kumaş yapacağı iki saatte yarım birim tahıl, B ise bir birim tahıl üretirdi. Bir kumaş karşılığında ¾ birim tahıl iki sınırın arasındadır. A kumaşı vererek kendi maliyetinin üzerinde tahıl alır. B de kumaşı kendisi üretirken vazgeçeceğinden daha az tahıl verir."
+    "result": "A, 9 − 6 = 3 ölçü fazla alır. B, 12 − 9 = 3 ölçüyü elinde tutar. Teklifi 10’a çıkarırsan ilk kazanç 4, ikincisi 2 ölçü olur. Toplam kazancı değiştirmeden nasıl paylaşıldığını değiştirdin."
   },
   "misconceptions": [
     {
@@ -119,7 +125,7 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
   ],
   "bridge": {
     "body": [
-      "Mikro iktisat arz, talep ve firma kararlarına başka bir ölçme çerçevesi verir. Ricardo’nun göreli maliyetinden bir firma ya da ekonomi hakkında genelleme yaparken hangi varsayımların değiştiğini yaz."
+      "Sabit hız varsayımını bırak. Tarlada en verimli alanı önce kullanıyorsan bir saat daha çalışmanın getirdiği tahıl azalabilir. Böyle bir durumda toplam ürünü saate bölmekle son saatin ürününü ölçmek farklı sonuçlar verir. Mikro iktisatta bir sonraki topun maliyetini araştırırken hangisini kullanırsın?"
     ],
     "topics": [
       "Üretkenlik",
@@ -129,34 +135,34 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
   },
   "quiz": [
     {
-      "question": "A bir kumaşı 3, bir tahılı 6 saatte yapıyorsa kumaşın maliyeti nedir?",
+      "question": "B’de bir top 4 saat, 12 ölçü tahıl 6 saat sürüyor. B bir top için kaç ölçüden vazgeçer?",
       "options": [
-        "0,5 tahıl",
-        "2 tahıl",
-        "3 tahıl"
-      ],
-      "answer": 0,
-      "explanation": "Bir kumaş için harcanan üç saat, tahıl üretiminde 3 ÷ 6 = 0,5 birime ayrılabilirdi."
-    },
-    {
-      "question": "İki üreticinin fırsat maliyeti aynıysa basit model ne gösterir?",
-      "options": [
-        "Kazanç aralığı genişler",
-        "Göreli fark kapanır",
-        "Bir taraf her zaman kazanır"
+        "6 ölçü",
+        "8 ölçü",
+        "18 ölçü"
       ],
       "answer": 1,
-      "explanation": "Aynı oran karşılıklı pozitif kazanç gösterecek iki ayrı sınır bırakmaz."
+      "explanation": "Saatte 12 ÷ 6 = 2 ölçü yetiştirir. Dört saat tarladan uzak kalınca 8 ölçüden vazgeçer."
     },
     {
-      "question": "Üretim değişmeden farklı ücret kuralları uygulanırsa hangi başlık özellikle değişir?",
+      "question": "A’nın maliyeti 6, B’ninki 8 ölçü. A bir top veriyor. B karşılığında 8 ölçü getirirse ne olur?",
       "options": [
-        "Saatin süresi",
-        "Mal sayısı",
-        "Bölüşüm"
+        "A kazanır, B başa baş kalır.",
+        "B kazanır, A başa baş kalır.",
+        "İkisi de birer ölçü kazanır."
+      ],
+      "answer": 0,
+      "explanation": "A maliyetinin iki ölçü üzerine çıkar. B kendi maliyeti kadar tahıl verdiği için zaman kazanmaz."
+    },
+    {
+      "question": "Kooperatif aynı miktar tahılı bu kez kıdeme göre paylaştırdı. Mill’in sorusuna en doğrudan hangi kayıt yanıt verir?",
+      "options": [
+        "Hasat başına çalışma süresi",
+        "Yıllara göre nüfus sayımı",
+        "Üyelere tahıl dağıtım çizelgesi"
       ],
       "answer": 2,
-      "explanation": "Üretilen çıktının kimler arasında paylaşıldığı, üretim miktarı sabitken de değişebilir."
+      "explanation": "Dağıtım çizelgesi ürünün kimlere ne miktarda gittiğini gösterir. Üretim hızı ve nüfus farklı sorulara yanıt verir."
     }
   ],
   "next": [
@@ -193,5 +199,24 @@ window.ACELYA_DIGEST["klasik-iktisat"] = {
       "note": "Üretim ve bölüşüm ayrımı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "A hem kumaşı hem tahılı daha hızlı üretiyor. Neden B’den tahıl alsın?",
+    "intro": "Pazara bir top kumaş getirdin. B karşılığında bir çuvalın dörtte üçü kadar tahıl öneriyor. Kumaşı dokuduğun sürede kendin ne kadar tahıl üretebilirdin?",
+    "lens": "Bir çuvalı 12 ölçüye böl. İki sırada kaç ölçüden vazgeçildiğini say. B daha hızlı dokuduğunda 9 ölçülük teklif hangi sınırı aşıyor?",
+    "practice": "Pazarda teklifi değiştir",
+    "takeaway": "Bir topu dokurken A 6, B 12 ölçü tahıldan vazgeçiyorsa 9 ölçü iki tarafa da kazandırır. B’nin maliyeti 8’e düşünce aynı anlaşma B’ye kaybettirir. Kazancı bulmak için her tarafın kendi seçeneğine, kazancın kime kaldığını anlamak için paylaşım kuralına bak."
+  },
+  "moments": {
+    "6 saat": {
+      "at": 770,
+      "question": "Teklif çizgisinden A’nın ve B’nin sıralarının uçlarına kaç ölçü var? Bu iki fark kimlerin kazancı?",
+      "description": "A’nın 6, B’nin 12 dolu kabı var. Teklif 9 ölçüde duruyor. İki uç da çizgiye üçer ölçü uzaklıkta."
+    },
+    "4 saat": {
+      "at": 770,
+      "question": "Teklif çizgisi B’nin son kabını geçti. B kumaşı almak için kendi maliyetinin kaç ölçü üzerine çıkıyor?",
+      "description": "A’nın sırasında 6, B’nin sırasında 8 kap dolu. 9 ölçülük teklif B’nin ucundan bir kap ileride."
+    }
+  }
 };

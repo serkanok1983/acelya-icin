@@ -1,66 +1,69 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
-  "predict": "İlk yirmi birim başkasına gelir olunca bir sonraki harcama kaç birim olacak?",
+  "predict": "Terzinin 20 biriminden fırına ve oradan kitapçıya kaç birim geçecek? Üç dükkânın ek gelirleri toplamı kaç olacak?",
   "transfer": {
-    "prompt": "Bir kentte bütün aileler aynı ay tasarruflarını artırmak için harcamalarını kısıyor. Keynes’in toplam talep yaklaşımında kentteki toplam tasarrufun da mutlaka artmasını bekler misin?",
-    "answer": "Bir ailenin harcaması başka birinin gelirine dönüşür. Diğer harcama kalemleri açığı kapatmazsa satışlar ve gelirler düşebilir. Bu düşüş, ailelerin daha çok biriktirme çabasının toplam tasarrufa yansımasını sınırlayabilir."
+    "prompt": "Bir kasaba dışarıdan 30 birimlik yeni bir iş alıyor. Herkes ek gelirinin yarısını harcıyor. Bu harcamaların beşte biri kasaba dışına gidip geri dönmüyor. İkinci yerel gelir ve tüm yerel gelir artışlarının toplamı kaç olur?",
+    "answer": "İlk harcama 30 birim yerel gelir yaratır. Bunun 15’i yeniden harcanır. 3 birim dışarı gider ve 12 birim kasabada kalır. Her turda yerel gelire dönen oran 12/30 = %40. Toplam 30 ÷ (1 − 0,4) = 50 birimdir."
   },
   "slug": "neoklasik-iktisat-keynes-ve-karsitlari",
   "title": "Neoklasik İktisat, Keynes ve Karşıtları",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 50,
-  "tagline": "Fiyat, toplam harcama, dağınık bilgi ve kurumlar hangi sorulara yanıt verir? Yedi iktisadi yaklaşımı ve basit bir çarpanı incele.",
-  "hook": "Kasabanın terzisine bir iş için 20 birim ödüyorsun. Terzi bunun bir kısmıyla bakkaldan alışveriş yapıyor. Bakkal da aynı oranda harcarsa bu para kaç el değiştirir ve toplam harcama nereye yaklaşır?",
-  "bigIdea": "Bir iktisadi açıklama hangi büyüklüğü sabit tuttuğuna, bilgi ve kurumları nasıl ele aldığına ve hangi zaman aralığını incelediğine göre değişir.",
+  "tagline": "Bir terziye verilen siparişi beş dükkânda izle. Fiyat, toplam talep, beklentiler ve alışveriş kuralları hakkında yedi iktisatçının sorularını karşılaştır.",
+  "hook": "Terzinin 20 birimlik işi kasabaya nasıl 50 birim gelir getirebilir? Kasabanın dışından yeni bir sipariş geldi. Terzi kazancıyla ekmek alıyor. Fırıncı da kitap alıyor. Her alışverişte yeni bir ürün satılıyor ve bir başkası gelir elde ediyor.",
+  "bigIdea": "Bir fişte o dükkânın yeni satışını görürsün. Fişleri topladığında ise siparişin kasabada başlattığı ek gelirleri sayarsın. Basit çarpan, tüm bu gelir artışlarının toplamının ilk harcamanın kaç katı olduğunu söyler.",
   "story": [
-    "Carl Menger 1871 tarihli İktisadın İlkeleri’nde bir malın ek biriminin karşılayabildiği ihtiyacın önemine baktı. Marshall 1890 tarihli İktisadın İlkeleri’nde arz ve talebi belirli bir piyasa ve zaman aralığı içinde ilişkilendirdi. Avusturya geleneğinin sonraki temsilcilerinden Hayek, 1945’te fiyatların farklı kişilerde bulunan yerel bilgiyi nasıl taşıyabildiğini tartıştı.",
-    "Keynes Genel Teori’de (1936) harcama, yatırım ve istihdamın birlikte nasıl belirlendiğini araştırdı. Friedman’ın 1968’de yayımlanan Para Politikasının Rolü yazısı, beklenti ayarlaması ve para politikasının uzun dönem sınırları hakkındadır. Veblen ile Commons, tüketim ve değişimde alışkanlıkların, statünün, hakların ve işleyen kuralların rolünü ayrı yollarla ele aldı."
+    "Terzinin kasasına giren 20 birimle birkaç saat sonra fırının kasasına giren 12 birim arasında bir bağ var. İlk sipariş olmasaydı terzi bu alışverişi yine yapacak mıydı? Model, yalnız sipariş sayesinde ortaya çıkan ek alışverişleri izliyor. Zaten alacağı ekmeğin bedelini yeniden saymıyoruz.",
+    "Şimdi kasaba defterinin kapağına ilçe adını yaz. Komşu kasabadan alınan hizmet bu kez hesabın içine girebilir. Yerel gelirin sınırını değiştirdiğinde daha önce dışarı gittiğini varsaydığın harcamanın izini yeniden sürmen gerekir. Bu yüzden iki çarpanı karşılaştırırken hangi bölgenin gelirinin ölçüldüğünü de sor.",
+    "Bir de satıcının durumunu araştır. Fırıncı daha önce boş duran bir fırını mı çalıştırdı, yoksa aynı ekmeği daha yüksek fiyata mı sattı? İki durumda da kasaya ek para girebilir. Üretim ve istihdamı anlamak için fişin yanına ekmek sayısını ve çalışma saatlerini de yaz."
   ],
   "core": [
     {
-      "heading": "Marshall ve kısmi denge",
-      "body": "Bir malın fiyat ve miktarını incelemek için bazı diğer koşullar geçici olarak sabit tutulabilir. Kıtlık belirli bir girdinin arzını düşürebilir. Aynı piyasadaki talep ve arz tepkisi, kısa ve uzun dönemde farklı olabilir."
+      "heading": "Kasabanın boş tezgâhları",
+      "body": "Terzi siparişi geri çevirse fırıncıya da daha az iş düşebilir. Keynes’in toplam talep sorusu burada başlar. Atıl kapasite varken harcamadaki değişiklik üretimi ve çalışanlara duyulan ihtiyacı nasıl etkiler?",
+      "more": "Çarpanın varsayımları",
+      "further": "Bu alıştırmada her dükkân yeni siparişi karşılayabiliyor. Ek satışın tümünü yerel gelir sayıyoruz. Fiyatlar sabit, vergiyi, faizi ve dışarıdan alımları ilk hesapta dışarıda tutuyoruz. Terzi zaten tam kapasite çalışsaydı, yeni iş eski bir siparişin yerini alabilirdi."
     },
     {
-      "heading": "Menger ve marjinal değer",
-      "body": "Bir ek birimin önemi, kişinin o birimle karşılayabileceği ihtiyaca bağlıdır. Temel ihtiyacı karşılamış biri ek birimi daha az öncelikli bir işe ayırabilir. Başka koşullar veya kullanıcılar için sıra değişebilir."
+      "heading": "Bir ekmek daha mı?",
+      "body": "İlk ekmek akşam yemeğine yetti. İkinciyi alırken hangi ihtiyacını karşılayacağını düşünürsün. Menger’in ek birime verdiği önem burada görülür. Marshall’ın sorusuna geçince fırının ne kadar ekmek sunabileceğini de araştırırsın.",
+      "more": "Unun fiyatı yükselince",
+      "further": "Marshall’ın kısmi denge yaklaşımında diğer bazı koşulları sabit tutup bir piyasanın arzını, talebini ve uyum süresini incelersin. Hayek’in dağınık bilgi sorusu için fırıncıyı izle. Un pahalanınca hangi tarlada ne olduğunu öğrenmeden de tarifini değiştirebilir."
     },
     {
-      "heading": "Keynes ve toplam talep",
-      "body": "Üretim kapasitesi boş kaldığında harcama ve gelir karşılıklı olarak birbirini etkileyebilir. Bir üreticinin yeni harcaması başkasının gelirine dönüşür. O gelirden harcanan bölüm, basit çarpan modelinde yeni bir harcama turu açar."
-    },
-    {
-      "heading": "Hayek ve dağınık bilgi",
-      "body": "Fiyat değişimi, bütün ayrıntıları tek bir kişi bilmese de yerel kıtlık bilgisinin bir bölümünü taşıyabilir. Bir ara malın fiyatı arttığında alıcı bunu azaltmayı veya başka bir girdi seçmeyi düşünebilir. Her alıcı ilk şokun kaynağını bilmeyebilir."
-    },
-    {
-      "heading": "Friedman ve beklentiler",
-      "body": "Beklentiler yeni koşullara uyum sağladığında para politikasının istihdam üzerindeki kısa ve uzun dönem etkileri ayrışabilir. Nominal hareketlerin ilk anda nasıl algılandığı ve sonraki dönemde ücret, fiyat ve beklentilere nasıl yansıdığı önemlidir."
+      "heading": "Aynı fiyatın yanında neler yazıyor?",
+      "body": "İki terzinin etiketi aynı. Biri ücretsiz tadilat yapıyor, diğeri yapmıyor. Commons’ın işleyen kurallarını incelemek için satış şartlarını oku. Veblen’in sorusu içinse logonun görünür olmasının seçimi değiştirip değiştirmediğine bak.",
+      "more": "Beklentiler değişirse",
+      "further": "Bir fiyatın yükselmesiyle genel fiyat düzeyinin yükselmesini ayır. Friedman’ın para politikası tartışmasında insanlar enflasyon beklentilerini güncelleyince ücret pazarlığı ve istihdam tepkileri değişebilir. İlk ay gördüğün etkinin yıllarca süreceğini varsaymadan önce sözleşmelerin ne zaman yenilendiğini araştır."
     }
   ],
   "lab": {
+    "intro": "<a href='#kasaba-siniri'>Kasaba hesabında</a> kaç fiş gördüğünü not et. Aşağıdaki sorularda bütün turları içeren modeli kullan.",
     "experiments": [
       {
-        "title": "Birinci ve ikinci tur",
-        "predict": "20 birim ilk harcama, yüzde 60 yeniden harcama payıyla ikinci turda ne üretir?",
-        "do": "Basit harcama çarpanında 20 birim ve yüzde 60 seç. İkinci tur ile toplam değişimi karşılaştır.",
-        "observe": "İkinci tur 12 birim. Bütün turların toplamı 50 birim.",
-        "explain": "İkinci tur ilk harcamanın 0,6 katıdır. Toplam ise sonraki turları da içerir."
+        "id": "deney-birinci-ve-ikinci-tur",
+        "title": "İkinci fişten sonra",
+        "predict": "İlk iki fişin toplamı 32 birimse ve her yeni gelirin %60’ı harcanıyorsa geriye ne kadar gelir kaldı?",
+        "do": "<a href='#harcama-carpani'>Basit harcama çarpanında</a> ilk değişimi 20, payı %60 seç. İlk iki tutarı toplam gelir değişiminden çıkar.",
+        "observe": "İlk iki fiş 20 ve 12 birim. Bütün turların toplamı 50. Kalan 18 birim, üçüncü fişle başlayan dizinin toplamı.",
+        "explain": "Üçüncü fiş 7,2 birimdir. Onu yeni bir başlangıç sayarsan aynı 2,5 çarpanıyla 7,2 × 2,5 = 18 bulursun."
       },
       {
-        "title": "Yeniden harcama kalmazsa",
-        "predict": "İlk harcama 20 birimken yeniden harcama sıfıra düşerse toplam değişim ne olur?",
-        "do": "Yeniden harcama payını yüzde 0 yap ve ilk yatırımı 20’de bırak.",
-        "observe": "İkinci tur 0, çarpan 1 ve toplam değişim 20 olur.",
-        "explain": "Modelde yeni harcama turu olmadan yalnız ilk değişim kalır."
+        "id": "deney-yeniden-harcama-kalmazsa",
+        "title": "Sipariş geri çekilirse",
+        "predict": "20 birimlik artış yerine aynı tutarda azalış olursa ve kimse ek gelirinden harcama yapmazsa çarpan kaç olur?",
+        "do": "<a href='#harcama-carpani'>Modelde</a> ilk değişimi −20, payı %0 yap. Sonra yalnızca payı %50’ye yükselt.",
+        "observe": "İlkinde ikinci tur 0 ve çarpan 1 olur. İkincide ikinci tur −10’a, toplam değişim −40’a iner.",
+        "explain": "Eksi işareti eski duruma göre azalışı gösterir. Pay sıfırken ilk kayıp sonraki turlara geçmez. Pay yarımken azalan gelir sonraki alışverişleri de azaltır."
       },
       {
-        "title": "Fiyatın taşıdığı bilgi",
-        "predict": "Bir fiyat artışı, ilk kıtlığın nerede başladığını gösterir mi?",
-        "do": "Argüman haritasında Hayek ve dağınık bilgi savını seç. İtiraz ve olası yanıtı aç.",
-        "observe": "Kıtlık sinyali ile bütün üretim koşullarının kaydı ayrı şeylerdir.",
-        "explain": "Fiyat koordinasyonu incelenirken fiyat dışında kalan değişkenler de önemlidir."
+        "id": "deney-fiyatin-tasidigi-bilgi",
+        "title": "Unun fiyatı neyi anlatıyor?",
+        "predict": "Un pahalandı. Fırıncı, buğdayın hangi ilçede azaldığını bilmeden siparişini değiştirebilir mi?",
+        "do": "<a href='#argumanlar'>Hayek ve dağınık bilgi</a> bölümünde itirazı aç. Aynı fiyat artışına yol açabilecek iki ayrı olay düşün.",
+        "observe": "Hasat düşmüş ya da nakliye pahalanmış olabilir. İki durumda da fırıncı un kullanımını azaltmanın yollarını arayabilir.",
+        "explain": "Fiyat kararı etkilerken nedeni açık bırakabilir. İki açıklamayı ayırmak için hasat kayıtları ve nakliye ücretlerine de bakarsın."
       }
     ]
   },
@@ -79,14 +82,14 @@ window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
     }
   ],
   "worked": {
-    "title": "20 birimlik ilk yatırım",
-    "prompt": "Sabit fiyatlı modelde ilk değişim 20 birim ve marjinal yeniden harcama yüzde 60 ise toplam gelir ne kadar değişir?",
+    "title": "Üçüncü fişten sonra ne kaldı?",
+    "prompt": "İlk sipariş 20 birim. Herkes yeni gelirinin %60’ını kasabada harcıyor. İlk üç fişin toplamı kaç? Bu düzen sürerse bütün fişlerin toplamını tek tek yazmadan bulabilir misin?",
     "steps": [
-      "Birinci turun ardından 20 × 0,6 = 12 birim gelir yeniden harcanır.",
-      "Geometrik toplamın çarpanı 1 ÷ (1 − 0,6) = 2,5’tir.",
-      "İlk 20 birimi 2,5 ile çarp."
+      "Fırın 20 × 0,6 = 12 birim kazanır. Kitapçı 12 × 0,6 = 7,2 birim kazanır. İlk üç fiş 20 + 12 + 7,2 = 39,2 eder.",
+      "Bütün fişlerin toplamına T de. İlk fişi kapat. Kalan dizi 12 ile başlıyor. Her terim, ilk dizide aynı sıradaki tutarın %60’ı. Demek ki kalan toplam 0,6 × T.",
+      "İlk fişi geri koy. T = 20 + 0,6 × T. Toplamdan kendi %60’ını çıkarınca 20 kalır. O hâlde toplamın %40’ı 20 birimdir."
     ],
-    "result": "İlk 20 birimin 12’si yeniden harcanır, onun da 7,2’si yeni gelire dönüşür. Dizi 20/(1 − 0,60) = 50 birime yaklaşır. Her turda aynı oranın yeniden harcanması ve fiyatların sabit kalması sonucun hesap koşullarıdır."
+    "result": "T = 20 ÷ 0,4 = 50 birim. İlk üç turdan sonra 50 − 39,2 = 10,8 birimlik gelir daha var. Bütün turları kapsayan çarpan 50 ÷ 20 = 2,5. Her fiş kasabada üretilmiş ayrı bir ek ürün ya da hizmete ait."
   },
   "misconceptions": [
     {
@@ -122,7 +125,7 @@ window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
   ],
   "bridge": {
     "body": [
-      "Makro iktisat dersinde çarpanı daha fazla varsayımla yeniden incele. Mikro iktisat dersinde hangi sınırda kısmi dengenin geçerli olduğunu ve bir fiyatın nasıl oluştuğunu karşılaştır."
+      "Her turun öncekinin c katı olduğu bu modelde 0 ≤ c < 1 için ilk n gelirin toplamı, ilk gelir × (1 − cⁿ) ÷ (1 − c) olur. Turlar çoğaldıkça cⁿ sıfıra yaklaşır. Kasaba örneğinde c’yi bulurken hem harcanan payı hem de o harcamanın yerelde kalan payını kullan. Fiyatlar ve üretim sınırları değiştiğinde aynı hesabın hangi adımının bozulacağını makro iktisat dersinde araştır."
     ],
     "topics": [
       "Piyasa",
@@ -132,34 +135,34 @@ window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
   },
   "quiz": [
     {
-      "question": "İlk yatırım 20, yeniden harcama payı yüzde 50 ise toplam model sonucu kaç birim?",
+      "question": "Terzi 20 birim kazandı. Herkes yeni gelirinin %40’ını yerelde harcıyor. Üçüncü fişte ne yazar?",
       "options": [
-        "20 birim",
-        "30 birim",
-        "40 birim"
+        "8 birim",
+        "31,2 birim",
+        "3,2 birim"
       ],
       "answer": 2,
-      "explanation": "Çarpan 1 ÷ (1 − 0,5) = 2’dir. 20 birimin iki katı 40’tır."
+      "explanation": "İkinci fiş 20 × 0,4 = 8, üçüncü fiş 8 × 0,4 = 3,2 birimdir. Üç fişin toplamı ise 31,2’dir."
     },
     {
-      "question": "İki mağaza aynı fiyatla konuşup farklı iade koşulları koyuyor. Hangi ek düzey öne çıkar?",
+      "question": "Fiyat aynıyken terzilerden biri tadilatı ücretsiz yapma yükümlülüğünü kaldırdı. Hangi yaklaşım bunu doğrudan ele alır?",
       "options": [
-        "İşleyen kurallar",
-        "Takvim başlığı",
-        "Yalnız iş bölümü"
+        "Commons’ın işleyen kuralları",
+        "Veblen’in gösterişçi tüketimi",
+        "Friedman’ın enflasyon beklentileri"
       ],
       "answer": 0,
-      "explanation": "İşlem fiyatın yanında değiştirilen hak ve sorumluluklarla oluşur."
+      "explanation": "Değişen şey müşterinin satın alma sırasında elde ettiği hak. Commons’ın yaklaşımı işlemi biçimlendiren bu kuralları inceler."
     },
     {
-      "question": "Friedman kartında kısa ve uzun dönemi ne ayırır?",
+      "question": "Yeni sipariş gelince terzi başka bir işi reddetti. Basit çarpanın hangi varsayımı en çok sorgulanmalı?",
       "options": [
-        "Malın adı",
-        "Beklentilerin ayarlanması",
-        "Saatin birimi"
+        "Herkesin aynı payı harcaması",
+        "Ek üretim için boş kapasite bulunması",
+        "Ek gelirin tümünün yerelde harcanması"
       ],
       "answer": 1,
-      "explanation": "Beklentiler ve nominal sözleşmeler ayarlandığında başlangıçtaki tepki aynı biçimde sürmeyebilir."
+      "explanation": "Yeni sipariş öncekinin yerini alırsa ilk satışın tamamını ek gelir sayamayız. Terzinin boş zamanı olup olmadığını araştırırız."
     }
   ],
   "next": [
@@ -201,5 +204,24 @@ window.ACELYA_DIGEST["neoklasik-iktisat-keynes-ve-karsitlari"] = {
       "note": "İşlemler ve işleyen kurallar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Terzinin 20 birimlik işi kasabaya nasıl 50 birim gelir getirebilir?",
+    "intro": "Kasabanın dışından yeni bir sipariş geldi. Terzi kazancıyla ekmek alıyor. Fırıncı da kitap alıyor. Her alışverişte yeni bir ürün satılıyor ve bir başkası gelir elde ediyor.",
+    "lens": "İkinci dükkânın altındaki sayıyı oku. Kitapçıya bunun ne kadarı geçiyor? Yeni fişler küçülürken alttaki toplamın hangi yöne ilerlediğini izle.",
+    "practice": "Alışverişin yerini değiştir",
+    "takeaway": "Birinin harcaması başkasına gelir olur. İlk 20 birimin ardından her turda %60’ı kasabada yeniden harcanırsa yerel gelir artışlarının toplamı 50’ye yaklaşır. Harcamanın yarısı dışarı giderse yeni yerel gelir oranı %30’a iner. Çarpanı yorumlarken kimin gelirini saydığını belirt."
+  },
+  "moments": {
+    "%60": {
+      "at": 550,
+      "question": "Kitapçıya 7,2 birim gelirken toplam neden 39,2 oldu? Hangi üç fişi ekledin?",
+      "description": "Terzi 20, fırın 12 ve kitapçı 7,2 birim kazandı. Üç fişin toplamı 39,2 birim. 50 işaretine kadar boşluk kaldı."
+    },
+    "%40": {
+      "at": 550,
+      "question": "İlk fiş yine 20 birim. Üçüncü fişteki 3,2 sayısını bulmak için neden 20 yerine 8’den başladın?",
+      "description": "Terziye 20, fırına 8, kitapçıya 3,2 birim geldi. Toplam 31,2 birim. Sağdaki işaret yaklaşık 33,33’te."
+    }
+  }
 };

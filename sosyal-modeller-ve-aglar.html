@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sosyal Modeller ve Ağlar: Basit Kurallar, Şaşırtıcı Toplumlar</title>
-<meta name="description" content="Tribünün yarısı neden oturuyor? Tek bir bağlantıyı kapatıp dalgayı izle. Bir kalabalıkta kimin kimi gördüğünü ve kaç kişi beklediğini ayrı ayrı değiştir.">
+<meta name="description" content="Tribünde bir perde dalgayı durduruyor. İşareti aynayla başka bir koltuğa ulaştır. Kimlerin kalktığını ve dalganın neden geriye dönemediğini izle.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -74,13 +74,34 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page canvas.sm-canvas{aspect-ratio:1.35}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
 <body class="app-page" data-page="sosyal-modeller-ve-aglar">
 <main class="app-content">
 <h1>Sosyal Modeller ve Ağlar</h1>
-<p class="hint">Tribünde dalgayı durduran kişinin kim olduğunu bulmaya çalış. Sonra tek bir görüş engelini kaldırıp aynı kişileri yeniden izle. Yerleşim, eşik ve ağ deneylerinde insanların hangi kuralla davrandığını ve kimleri görebildiğini ayrı ayrı değiştir.</p>
+
+<section class="field-study" id="tribun-gecidi" data-after-concepts aria-labelledby="tribun-baslik">
+  <h3 id="tribun-baslik">Perdeyi aşan tek bir işaret</h3>
+  <p>Beşinci ve altıncı koltuk arasında perde var. Bir kişiye dördüncü koltuğu da görebileceği bir ayna ver. Önceki adımda gördüğü kişilerden biri bile ayaktaysa o da kalkacak.</p>
+  <label for="tribun-ayna">Ayna kimde?</label>
+  <select id="tribun-ayna">
+    <option value="0">Kimsede yok</option><option value="6">6. koltuk</option>
+    <option value="7">7. koltuk</option><option value="8">8. koltuk</option>
+    <option value="9">9. koltuk</option><option value="10">10. koltuk</option>
+  </select>
+  <svg viewBox="0 0 346 214" role="img" aria-label="Görüş yönü, oturanlar ve herkesin ayağa kalktığı adım" aria-describedby="tribun-sonuc">
+    <g id="tribun-iz"></g>
+  </svg>
+  <div class="field-row"><label for="tribun-adim">Adım <b id="tribun-say"></b></label>
+    <input type="range" step="1" min="1" max="10" id="tribun-adim" value="10">
+  </div>
+  <output id="tribun-sonuc" for="tribun-adim tribun-ayna"></output>
+  <p>Aynayı altıncıya ver ve beşinci adımı incele. Aynı anda kaç kişi kalktı? Ayna yedincide olsaydı altıncı kişi sonradan katılabilir miydi?</p>
+</section>
+<p class="lab-note">Şimdi koltukların yerini evler alsın. İlk deneyde komşularını gören kişi ayağa kalkmak yerine taşınmayı seçebiliyor. İkinci deneyde yeniden kalabalığa dönüp bu kez yalnızca bir kişinin eşiğini değiştireceksin.</p>
+
 
 <div class="sm-tabs" role="tablist" aria-label="Sosyal model bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-sch" role="tab" aria-controls="panel-sch" aria-selected="true" tabindex="0">01 · Schelling: ayrışma</button>
@@ -262,7 +283,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="sm-plate"><h2>Tahminler ve %95 aralıkları (logaritmik eksen)</h2><canvas class="sm-canvas" id="dbChart" role="img" aria-label="Dunbar 1992 tahmini ve Lindenfors ve arkadaşlarının 2021 tahminleri; noktalar ve yatay güven aralıkları, logaritmik eksen"></canvas><p class="sm-caption">Çizgi: %95 aralığı. Kalın bölüm: ortalama tahmin (2021 çalışmasında veri kümesine göre değişen ortalamaların aralığı). Kesikli dikey: 150.</p></div>
 </section>
 
-<details class="sm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="sm-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır. Yüzdeler Türkçe yazımla "%33" biçimindedir. Bütün simülasyonlar tohumlu bir üreteçle (mulberry32) yapılır: aynı tohum ve aynı parametreler aynı sonucu verir. Sayfa hiçbir şey saklamaz ya da göndermez; tahminlerin yalnız bellekte durur. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar. Hesap çekirdeği <code>window.SocialModelsLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Buradaki modeller, yayımlandıkları biçimlerinin sadeleştirilmiş birer yeniden kurulumudur; ayrıntılar (taşınma sırası, kenar koşulları, başlangıç ağı) sonuçları değiştirebilir ve değiştirir. Hiçbir model belirli bir kent, grup ya da toplum hakkında bir yargı değildir. Kaynaklarda verilen tarihli sayılar o tarihteki yayınlara aittir.</p>
 <ul>
@@ -1150,6 +1171,53 @@ setVals(WS_DEF); wsTable(); wsCompute();
 setVals(BA_DEF); baCompute();
 setVals(WT_DEF); jobRender(); wtBuild();
 setTab('sch');
+})();
+</script>
+<script>
+(() => {
+  const target = document.getElementById("tribun-ayna");
+  const time = document.getElementById("tribun-adim");
+  function wave() {
+    const bridge = Number(target.value), round = time.valueAsNumber;
+    const first = Array(11).fill(Infinity);
+    first[1] = 1;
+    // Herkes yalnız önceki adıma bakar. Perde 5 → 6 bağlantısını keser.
+    for (let i=2; i<=10; i++) {
+      const nextDoor = i === 6 ? Infinity : first[i-1];
+      first[i] = 1 + Math.min(nextDoor, i === bridge ? first[4] : Infinity);
+    }
+    const x = i => 20 + (i-1)*34, gold="#ffce82", mint="#6ce1d4";
+    const group = [];
+    const now = [], missing = [];
+    for (let i=1; i<=10; i++) {
+      const up = first[i] <= round, fresh = first[i] === round;
+      if (fresh) now.push(i);
+      if (!up) missing.push(i);
+      const color = fresh ? gold : up ? mint : "#93aabe";
+      const arrow = up ? mint : "#607b97";
+      group.push(`<g transform="translate(${x(i)} 0)" data-seat="${i}" data-step="${up?first[i]:0}">
+        ${i<10 && i!==5 ? `<path d="M5 61H29L24 56M29 61L24 66" stroke="${arrow}" fill="none" stroke-width="2"/>` : ""}
+        <text y="51">${i}</text>
+        <path d="M10 95V120H-5M7 120V133" stroke="#526984" fill="none" stroke-width="4"/>
+        <circle cy="${up?82:96}" r="6" fill="${color}"/>
+        <path d="${up?'M-11 81L0 99L11 81M0 93V111L-5 132M0 111L5 132':'M0 107V114H-10V132M0 108L-11 112'}"
+          stroke="${color}" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <text fill="${color}" y="162">${up?first[i]:"·"}</text></g>`);
+    }
+    const jump = bridge ? `<path d="M${x(4)} 35V16H${x(bridge)}V34L${x(bridge)-5} 28M${x(bridge)} 34L${x(bridge)+5} 28"
+      stroke="${round>=5?gold:"#8ea8be"}" fill="none" stroke-width="3"/>` : "";
+    document.getElementById("tribun-iz").innerHTML = `${jump}${group.join("")}
+      <path d="M173 42V135" stroke="#ff8b82" stroke-width="4" stroke-dasharray="6 3"/>
+      <text x="173" y="195">Alt sıra · Ayağa kalktığı adım</text>`;
+    document.getElementById("tribun-say").textContent = round;
+    document.getElementById("tribun-sonuc").textContent =
+      `${round}. adımda ${10-missing.length} kişi ayakta. ` +
+      (now.length ? "Şimdi kalkanlar " + now.join(" ve ") + " numaralı koltuklarda. " : "Yeni katılan yok. ") +
+      (missing.length ? "Oturanların yerleri " + missing.join(", ") + "." : "Herkes ayakta.");
+  }
+  time.addEventListener("input", wave);
+  target.addEventListener("change", wave);
+  wave();
 })();
 </script>
 </body>

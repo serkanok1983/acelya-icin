@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Marx ve Marksist Gelenek</title>
-  <meta name="description" content="Bir dokuma tezgâhında sekiz saatlik iş gününü iki ayrı paydayla oku. Marx’ın değer hesabını, Engels’in üretim ilişkilerini ve Gramsci’nin rıza sorusunu aynı atölyede sına.">
+  <meta name="description" content="Marx’ın iş günü hesabında dört saatin nasıl hem %50 hem %100 olabildiğini bul. Tezgâhın başında Engels’in sahiplik ve Gramsci’nin rıza sorularını sına.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/philosophy-history.css">
@@ -16,7 +16,7 @@
   <main class="app-content lesson philosophy-history">
     <header class="lesson-intro">
       <h1>Marx ve Marksist Gelenek</h1>
-      <p>Aynı tezgâhta üç sorunun izini sür. İş gününü hangi süreler oluşturuyor? Ürün üzerinde kim karar veriyor? Vardiyaya uymak, kuralı benimsemek anlamına geliyor mu?</p>
+      <p>Marx’ın iş günü hesabında dört saatin nasıl hem %50 hem %100 olabildiğini bul. Tezgâhın başında Engels’in sahiplik ve Gramsci’nin rıza sorularını sına.</p>
     </header>
     <nav class="lesson-nav" aria-label="Ders bölümleri">
       <a href="#argumanlar">Argüman haritası</a>
@@ -26,9 +26,26 @@
       <a href="dusunurler-dizini.html">Düşünürler Dizini</a>
     </nav>
 
+    <section class="field-study" id="iki-vardiya" data-after-concepts aria-labelledby="vardiya-baslik">
+      <h3 id="vardiya-baslik">Aynı altı saat nasıl iki ayrı oran verir?</h3>
+      <p>İlk gün dört saat gerekli emek, dört saat artı emek var. Yeni günde artı emeğe iki saat ekle. Önce gün uzasın. Sonra günü sekiz saatte tutup gerekli süreyi kısalt.</p>
+      <svg viewBox="0 0 340 226" role="img" aria-label="İlk ve yeni iş gününde saatler, artı emeğin tüm güne ve gerekli süreye oranları" aria-describedby="vardiya-sonuc">
+        <text x="88" y="25" fill="#73e7d1">G · Gerekli emek</text>
+        <text x="255" y="25" fill="#ffcf83">A · Artı emek</text>
+        <g id="vardiya-gunler"></g>
+      </svg>
+      <div class="field-row">
+        <label for="vardiya-ek">Ek süre <b id="vardiya-saat"></b></label>
+        <input type="range" id="vardiya-ek" min="0" max="2" value="1" step="1">
+      </div>
+      <label for="vardiya-sabit"><input type="checkbox" id="vardiya-sabit">Gün 8 saat kalsın, gerekli süre kısalsın</label>
+      <output id="vardiya-sonuc" for="vardiya-ek vardiya-sabit" aria-live="polite" aria-atomic="true"></output>
+      <p>Her kutu bir saat. İki yeni çizelge de aynı sayıda A kutusu gösterebilir. Birinin diğerinden iki kat yüksek artı-değer oranı vermesi için kaç G kutusu gerekir?</p>
+    </section>
+
     <section class="lesson-lab" id="argumanlar" aria-labelledby="argumanlar-baslik">
       <h2 id="argumanlar-baslik">Argüman haritası</h2>
-      <p>Kurgusal bir dokuma atölyesinin üretim yöntemini ve çalışma kurallarını düşün. Marx, Engels ve Gramsci’nin aynı örneğe hangi düzeyde baktığını seç.</p>
+      <p>İş gününde renk sınırını Marx’la, üretilen kumaşa kimin el koyduğunu Engels’le incele. Gramsci’ye geçince vardiya kuralını savunan ve ona itiraz edenlerin ne söylediğini sor.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -61,7 +78,7 @@
 
     <section class="lesson-lab" id="is-gunu" aria-labelledby="is-gunu-title">
       <h2 id="is-gunu-title">Marx’ın modelinde iş günü</h2>
-      <p>Gerekli emek ile artı emek saatini değiştir. Model iki zamanın toplamını, Marx’ın artı-değer oranını ve artı zamanın gün içindeki payını hesaplar.</p>
+      <p>Burada iki süreyi bağımsız seçebilirsin. Altı saat gerekli emeğe üç saat artı emek ekleyince gün dokuz saate uzar. Önce 3’ü 9’a, sonra 6’ya bölüp göstergelerle karşılaştır.</p>
       <div class="lesson-workbench">
         <form class="lesson-controls">
           <div>
@@ -92,19 +109,21 @@
       <h3>Maddi koşullar ve rıza</h3>
       <p>Engels Ütopik ve Bilimsel Sosyalizm’de (ilk Fransızca yayın 1880) üretimin örgütlenişi ve toplumsal ilişkilerin tarihsel değişimini tartıştı. Gramsci’nin hapiste tuttuğu defterler, rızanın gündelik kurumlar ve kültürel otorite aracılığıyla örgütlenmesine odaklanır. Marksist geleneğin içinde siyasal ve kültürel etkenlerin ağırlığı üzerine farklı yorumlar vardır.</p>
     </section>
-    <section class="lesson-explanation" id="sinama">
+    <section class="lesson-explanation" id="sinama" data-reading-check>
       <h2>Kendini sına</h2>
-      <details class="lesson-question"><summary>Dört saat artı emek, dört saat gerekli emek için artı-değer oranı nedir?</summary><p>Artı-değer oranının paydası toplam gün değil, dört saat gerekli emektir.</p></details>
-      <details class="lesson-question"><summary>Aynı araç farklı sahiplik kurallarıyla kullanılabiliyorsa hangi ayrım gerekir?</summary><p>Üretim aracının niteliği ve kararın kimde olduğu ayrı gözlemlenir.</p></details>
-      <details class="lesson-question"><summary>Kurala uyumun hep rıza olduğunu söylemeden önce ne incelenir?</summary><p>Gözlenen uyum, benimseme dışındaki ilişkilerle de açıklanabilir.</p></details>
+      <details class="lesson-question"><summary>Oran %100 ise iş gününün uzunluğunu bulabilir misin?</summary><p>İki sürenin eşit olduğunu biliyorsun. Üçer saat de beşer saat de aynı oranı verir. Bir süreyi daha öğrenmelisin.</p></details>
+      <details class="lesson-question"><summary>Dokuma hızı iki katına çıkarsa emek gücünün değerini karşılayan süre nasıl değişir?</summary><p>Kumaş miktarı tek başına yanıt vermez. İşçinin geçim araçlarının değerinin ve bir saatte yaratılan yeni değerin nasıl değiştiğini de bilmen gerekir.</p></details>
+      <details class="lesson-question"><summary>İki vardiya aynı saatte başlıyorsa kuralları da aynı mıdır?</summary><p>Birinde saati çalışanlar birlikte seçmiş, diğerinde yönetim belirlemiş olabilir. Karar tutanaklarına, itiraz yollarına ve çalışanların anlatılarına bakarsın.</p></details>
     </section>
-    <section class="lesson-explanation">
+    <section class="lesson-explanation" data-reading-next>
       <h2>Bundan sonra</h2>
       <ul>
         <li><a href="klasik-iktisat.html">Klasik iktisatta üretim ve bölüşüm sorunlarını incele</a></li>
         <li><a href="frankfurt-okulu-ve-habermas.html">Eleştirel kuramın kültür ve kamusal tartışma sorularına bak</a></li>
         <li><a href="dusunurler-dizini.html">Düşünürler Dizini</a></li>
       </ul>
+    </section>
+    <section class="lesson-explanation" data-reading-sources>
       <h2>Kaynaklar</h2>
       <ul>
         <li><a href="https://plato.stanford.edu/entries/marx/">Stanford Encyclopedia of Philosophy, Karl Marx</a></li>
@@ -172,6 +191,42 @@
         return { readouts: [format(total) + " saat", "% " + format(rate), "% " + format(share)] };
       },
     });
+
+    (() => {
+      const byId = id => document.getElementById(id);
+      const hours = byId("vardiya-ek"), fixed = byId("vardiya-sabit");
+      const percent = value => (Number.isInteger(value) ? "%" : "≈ %") + format(value, 1);
+      function day(label, y, necessary, surplus) {
+        const [total, rate, share] = window.LessonModel.workday(necessary, surplus);
+        const cells = Array.from({ length: total }, (_, index) => {
+          const needed = index < necessary;
+          return `<g transform="translate(${11 + 32 * index} 7)">
+            <rect width="29" height="28" rx="4" fill="${needed ? '#73e7d1' : '#ffcf83'}"/>
+            <text x="14.5" y="20" fill="#102032">${needed ? "G" : "A"}</text>
+          </g>`;
+        }).join("");
+        return `<g transform="translate(0 ${y})">
+          <text x="170" y="0">${label} · ${total} saat</text>${cells}
+          <text x="84" y="57">Günde ${percent(share)}</text>
+          <text x="249" y="57">Artı-değer ${percent(rate)}</text>
+        </g>`;
+      }
+      function compare() {
+        const extra = Number(hours.value), necessary = 4 - (fixed.checked ? extra : 0), surplus = 4 + extra;
+        const [total, rate, share] = window.LessonModel.workday(necessary, surplus);
+        byId("vardiya-gunler").innerHTML = day("İlk gün", 54, 4, 4) + day("Yeni gün", 152, necessary, surplus);
+        byId("vardiya-saat").textContent = extra + " saat";
+        hours.setAttribute("aria-valuetext", extra + " saat");
+        const change = extra === 0 ? "İki gün aynı." : fixed.checked ?
+          "Gerekli emek " + necessary + " saate indi." : "Gün " + total + " saate uzadı.";
+        byId("vardiya-sonuc").textContent = change + " Artı emeğin gün içindeki payı " +
+          surplus + "/" + total + " (" + percent(share) + "), artı-değer oranı " +
+          surplus + "/" + necessary + " (" + percent(rate) + ").";
+      }
+      hours.addEventListener("input", compare);
+      fixed.addEventListener("change", compare);
+      compare();
+    })();
   </script>
 </body>
 </html>
