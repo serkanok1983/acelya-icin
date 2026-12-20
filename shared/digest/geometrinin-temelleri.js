@@ -1,72 +1,101 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["geometrinin-temelleri"] = {
   "slug": "geometrinin-temelleri",
-  "predict": "Tabanı altı birim olan bu paralelkenardan bir dikdörtgen yapacaksın. Birim karelerden kaç sıra elde edersin? Toplam kaç kare saymayı bekliyorsun?",
+  "predict": "Taban 6 birim. Seçtiğin yükseklikte üçgeni sağa taşıdıktan sonra kaç sıra kare oluşur? İlk şekil ve son dikdörtgen için kaç birimkare boya gerekir?",
   "transfer": {
-    "prompt": "Bir duvar resmini büyütürken her uzunluğu üç katına çıkarıyorsun. Çerçeve şeridini ve boyayı da üçer kat almak yeterli olur mu?",
-    "answer": "Çevre üç katına çıktığından şerit için bu oran uygundur. Alan ise hem en hem boy üçe katlandığı için dokuz katına çıkar. Aynı kalınlıkta bir kat boya sürmek için dokuz kat boya gerekir."
+    "prompt": "Bir kukla sahnesindeki dikdörtgen bayrağın üst kenarını 2 cm yana kaydırdın. Tabanı ve yüksekliği değişmedi. Sonra yeni biçimin tüm kenarlarını üç katına çıkardın. İlk bayrağın bir yüzüne 5 mL boya yetiyorsa son bayrağa ne kadar boya gerekir? İki adımı ayrı ayrı açıkla.",
+    "answer": "Dikdörtgen bayrağın üst kenarını kaydırarak elde ettiğin paralelkenarda taban ve dik yükseklik aynı. Boya yine 5 mL. Tüm uzunluklar üç katına çıkınca taban da yükseklik de üçe katlanır. Alan 9 katına çıkar. Aynı kalınlıkta bir kat için 45 mL gerekir."
   },
   "title": "Geometrinin Temelleri: Beş Kabulden Hacme",
   "field": "Matematik",
   "level": "Lise",
   "minutes": 45,
   "tagline": "Bir karınca eğik kenarı izliyor, bir damla tabana dik düşüyor. Paralelkenarın alanını hangi yol belirler? Üçgeni taşı ve kareleri say.",
-  "hook": "Bir paralelkenarın üst köşesinden bir damla düşüyor. Aynı anda bir karınca da eğik kenardan aşağı iniyor. İkisi de tabana ulaştığına göre alan hesabında neden yalnızca birinin yolunu kullanıyoruz?",
-  "bigIdea": "Her sıra taban boyunca uzanır. Kaç sıra sığacağını ise tabana dik uzaklık belirler. Üst kenarı aynı yükseklikte sağa kaydırdığında eğik kenar uzayabilir. Sıraların uzunluğu da sayısı da aynı kalır.",
+  "hook": "Panonun yalnız üst kenarını yana kaydırırsan alanı değişir mi? Bir dikdörtgenin alt kenarını masaya sabitle. Üst kenarı, yüksekliği hiç değiştirmeden sağa kaydır. Eğik kenarlar uzuyor. Aynı miktar boya yeni panonun yüzüne yeter mi? Karar vermeden önce hangi uzunluğu ölçmen gerektiğini düşün.",
+  "bigIdea": "Bir sıra kaç kare alır? Bunu taban belirler. Kaç sıra üst üste gelir? Bunu iki paralel kenar arasındaki <strong>dik uzaklık</strong> belirler. Eğik kenar uzasa bile bu iki sayı sabit kaldıkça kaplanan alan değişmez.",
   "story": [
     "Bir kâğıda çizdiğin paralelkenarın alanı için iki arkadaşın farklı yanıtlar verdi. Biri cetvelle eğik kenarı ölçtü, öteki üst köşeden tabana bir dikme indirdi. Cetvelin hassasiyeti bu tartışmayı çözebilir mi? Kâğıdı dikme boyunca kesip iki parçayı bir dikdörtgene dönüştürürsen aradığın uzunluğu görürsün. Ölçümler değişse bile akıl yürütmen yeni örneklerde de işe yarar.",
     "Öklid, MÖ 300 dolaylarında yazdığı <em>Öğeler</em>’in birinci kitabında tam da böyle bir durum inceler. Aynı taban üzerinde, aynı iki paralel arasında kalan paralelkenarların alanları eşittir. Şekillerden biri çok yatık olduğunda bile bu sonuç geçerlidir. Peki bunu kanıtlarken hangi bilgilere güvenebilirsin? On üç kitaptan oluşan eserin başında tanımlar, ortak kavramlar ve doğru kabul edilen beş önerme yer alır. Bu önermelere <strong>postulat</strong> denir.",
-    "Beşinci postulat ötekilere benzemiyordu: uzun ve apaçık olmaktan uzaktı. İki bin yılı aşkın bir süre onu ötekilerden türetmeye çalıştılar. Proklos (5. yüzyıl) Batlamyus'un ispatının hatalı olduğunu not etti ve kendi hatalı ispatını verdi; İbnü'l-Heysem, Ömer Hayyam, Nasirüddin Tusi ve 18. yüzyılda Girolamo Saccheri de denedi. John Playfair 1795'te postulatın bugün okullarda öğretilen eşdeğer biçimini yaydı: bir doğruya dışındaki bir noktadan tek bir paralel çizilir. Sonunda Lobaçevski 1829'da, János Bolyai 1831'de, paralelin tek olmadığı ve yine çelişkisiz olan bir geometri yayımladı; Gauss benzer sonuçlara varmış ama yayımlamamıştı. Eugenio Beltrami 1868'de beşinci postulatın ötekilerden bağımsız olduğunu kesin olarak gösterdi.",
-    "Hacim ayrı bir zorluk çıkardı. Arşimet <em>Küre ve Silindir Üzerine</em>'de (MÖ 225 dolayı) kürenin, içine tam sığdığı silindirin hacminin 2/3'ü olduğunu ve yüzeyinin en büyük dairesinin dört katı olduğunu gösterdi; mezar taşına bir silindirle küre konmasını istediği anlatılır ve Cicero mezarı otlar arasında bu işaretten tanıdığını yazmıştır. 1635'te Bonaventura Cavalieri kesitleri karşılaştırma ilkesini kitaplaştırdı; 5. yüzyılda Çin'de Zu Chongzhi ve oğlu Zu Gengzhi küre hacmine benzer bir yoldan varmıştı. 1900'de David Hilbert'in açık problemler listesinin üçüncüsü şunu soruyordu: piramidin hacmi, alanda olduğu gibi kesip dizerek bulunabilir mi? Max Dehn'in 1901 tarihli makalesi cevabın hayır olduğunu gösterdi."
+    "Bir doğruya dışındaki bir noktadan kaç paralel çizebilirsin? Öklid düzleminde yalnız bir tane. Beşinci postulatın bu eşdeğer biçimi Playfair aksiyomu diye bilinir. Küre yüzeyinde ise doğruların görevini büyük çemberler üstlenir. İki farklı büyük çember kesişir. Bir üçgen çizip köşelerindeki açıları topladığında bu değişikliğin sonucunu görebilirsin.",
+    "Katı cisimlerde de görünüş yanıltabilir. Bir deste kartı masada yana doğru kaydır. Her kat aynı kartı içerdiği sürece eğik destenin hacmi değişmez. Bir piramitteyse katlar tepeye yaklaştıkça küçülür. Bu kez katların kaç tane olduğunu bilmek yetmez. Her katın hangi yükseklikte, ne kadar geniş olduğunu da bilmelisin. Kesitlerle hacim bulmanın çıkış noktası budur."
   ],
   "core": [
     {
-      "heading": "Paralellikten 180°'ye",
-      "body": "Bir kesen iki doğruyu kestiğinde sekiz açı oluşur. <strong>Ters açılar</strong> her zaman eşittir, çünkü ikisi de aynı komşu açının bütünleridir; bunun için paralellik gerekmez. <strong>Yöndeş</strong>, iç ters ve dış ters açıların eşitliği ise doğruların paralel olmasına bağlıdır (Öklid I.29). Üçgenin açı toplamı buradan çıkar: C köşesinden AB'ye paralel bir doğru çizersen, A ve B açılarının iç ters kopyaları C'nin iki yanına yerleşir ve üçü birlikte bir doğru açısı oluşturur. Bir köşeden çizilen köşegenler n kenarlı dışbükey çokgeni n − 2 üçgene böler.",
-      "formula": "∠A + ∠B + ∠C = 180° · n-gende iç açılar toplamı = (n − 2)·180°",
-      "formulaNote": "İspat, C'den geçen paralelin tek olmasına, yani beşinci postulata dayanır. Küre yüzeyinde paralel hiç yoktur ve toplam 180°'den büyüktür."
+      "heading": "Kes, kaydır ve boşluğu doldur",
+      "body": "Tabanı 6, yüksekliği 3 birim olan paralelkenarın üst köşesinden dik in. Soldaki üçgeni bir taban boyu sağa kaydır. Eğik kenarlar üst üste geldiğinde boşluksuz bir dikdörtgen oluşur. Üç sırada altışar kare, toplam 18 birimkare sayarsın.",
+      "more": "Üçgen, yamuk ve daire için aynı fikir",
+      "further": [
+        "Bu kesme işlemi, dikmenin ayağı tabanın üzerindeyken kolayca görülür. Daha yatık paralelkenarlarda da tabana paralel her kesitin uzunluğu taban kadardır. Sabit taban ve sabit yükseklikte alan değişmez.",
+        "Bir üçgenin eşini yarım tur çevirip yanına koyarsan iki üçgen bir paralelkenar yapar. Bu yüzden üçgenin alanı taban ile yüksekliğin çarpımının yarısıdır. İki eş yamuğu da böyle birleştirince tabanı iki paralel kenarın toplamı olan bir paralelkenar elde edersin.",
+        "Daireyi ince eş dilimlere ayır. Bir yukarı bir aşağı bakacak biçimde diz. Dilimler inceldikçe dizinin genişliği çevrenin yarısına, yüksekliği yarıçapa yaklaşır. Parçaların toplam alanı aynı kaldığı için dikdörtgene yaklaştığında πr × r = πr² bulursun."
+      ],
+      "formula": "A = b × h",
+      "formulaNote": "b taban uzunluğu, h o tabana dik yüksekliktir. İkisini de metreyle ölçersen alanı metrekareyle bulursun.",
+      "advancedFormula": true
     },
     {
-      "heading": "Eşlik, benzerlik ve Tales",
-      "body": "İki üçgenin eş olduğunu söylemek için altı ölçümün hepsine bakmak gerekmez: <strong>KAK</strong>, <strong>AKA</strong> ve <strong>KKK</strong> tek bir üçgen belirler. KKA belirlemez: ∠A dar ve b·sin A &lt; a &lt; b ise pergelle çizilen çember ışını iki yerde keser ve iki farklı üçgen çıkar. a ≥ b ise, yani açının karşısındaki kenar daha uzunsa, tek üçgen kalır; KKA'yı genel bir ölçüt olmaktan çıkaran iki çözümlü durumdur. Açılar toplamı sabit olduğundan iki açı üçüncüyü de verir; bu yüzden AA bir <strong>benzerlik</strong> ölçütüdür: biçim belli, boy serbesttir. Temel orantı teoremi (Tales) bunun en çok kullanılan sonucudur ve Öklid onu alanlarla ispatlar: DE ∥ BC ise DBE ve DCE üçgenleri aynı tabanlı ve aynı yükseklikli olduğundan alanları eşittir.",
-      "formula": "DE ∥ BC ⇒ |AD|/|AB| = |AE|/|AC| = |DE|/|BC| = t · Alan(ADE) = t²·Alan(ABC)",
-      "formulaNote": "Oranlar paralelin kestiği parçalar içindir; |AD|/|DB| = |AE|/|EC| ise t/(1 − t)'dir."
+      "heading": "Kaydırmakla büyütmenin farkı",
+      "body": "Eni 4, boyu 3 metre olan bir panoyu iki katına büyüt. Yeni en 8, boy 6 metre. Yan yana iki, üst üste iki eski pano sığar. Çevre iki katına çıkarken alan dört katına çıkar. Aynı işlemi bir kutunun derinliğine de uygularsan sekiz kutuluk yer açılır.",
+      "more": "Yüzey ne kadar boya, hacim ne kadar malzeme ister?",
+      "further": [
+        "Benzer şekillerin karşılıklı uzunlukları aynı k katsayısıyla çarpılır. Alan k², hacim k³ ile çarpılır. Bir maketi büyüttüğünde boya tabakasının kalınlığı aynıysa gereken boya miktarı yüzey alanıyla artar. Aynı malzemeden yapılmış, içi dolu bir modelin kütlesi ise hacmiyle artar.",
+        "Yarıçapı r olan kürenin yüzey alanı 4πr², hacmi 4πr³/3’tür. r = 3 cm için her iki sayısal değer de 36π olur. Birimleri farklı olduğundan bunlar aynı büyüklük değildir."
+      ]
     },
     {
-      "heading": "Kesilen üçgen nereye sığar?",
-      "body": "Üst köşeden tabana dikme indir. Soldan ayırdığın üçgenin eğik kenarı sağdaki eğik kenarla aynı uzunlukta ve ona paralel. Üçgeni bir taban boyu sağa taşıdığında bu kenarlar üst üste gelir. Elde ettiğin dikdörtgenin eni taban, boyu <strong>dik yükseklik</strong> kadardır. Tabanı 6, yüksekliği 3 birim seçtiğinde alan 18 birimkare olur. Yükseklikten bir birim eksiltmek altı karelik bir sırayı götürür. Bu fikri başka şekillerde de dene. Bir üçgenin üst yarısını, iki kenarın orta noktalarını birleştiren doğru boyunca kes. Parçayı kesimin bir ucu çevresinde yarım tur döndürünce yüksekliği ilk üçgeninkinin yarısı olan bir paralelkenar oluşur. Yamuğun ikinci bir kopyasını yarım tur döndürüp yanına bitiştirirsen tabanı iki tabanın toplamı kadar olan bir paralelkenar elde edersin. Dairede de dilimleri bir aşağı bir yukarı diz. Dilimler inceldikçe şeklin genişliği çevrenin yarısına, yüksekliği yarıçapa yaklaşır.",
-      "formula": "A<sub>paralelkenar</sub> = b·h · A<sub>üçgen</sub> = b·h/2 · A<sub>yamuk</sub> = (b + c)·h/2 · A<sub>daire</sub> = πr · r = πr²",
-      "formulaNote": "Üçgeni keserken alan korunur. Dairede de her dilimi bir kez kullanırsın. Dikdörtgen biçimine ise dilim sayısını artırarak adım adım yaklaşırsın."
+      "heading": "Açı, şeklin neresini belirler?",
+      "body": "Üçgenin bir köşesinden karşı kenara paralel bir doğru çiz. Diğer iki açının eşleri iç ters açı olarak bu köşenin iki yanında belirir. Üçü birlikte bir doğru açı, yani 180° eder. Bu nedenle düzlemde iki açıyı bilirsen üçüncüyü de bulursun.",
+      "more": "Paralellik kalkınca hangi eşitlikler kalır?",
+      "further": [
+        "Bir kesişimde karşı karşıya duran ters açılar eşittir. İkisi de aynı komşu açıyla 180° oluşturur. Oysa iki ayrı doğruyu kesen bir çizginin oluşturduğu yöndeş açıların eşitliği için doğruların paralel olması gerekir.",
+        "Dışbükey bir n-geni bir köşesinden n − 2 üçgene bölersen iç açıları toplamı (n − 2) × 180° olur. Küre üzerinde büyük çember yaylarıyla çizilmiş bir üçgende başka kurallar işler. Kuzey Kutbu ile ekvatorda aralarında çeyrek tur olan iki nokta üç dik açılı bir üçgen oluşturur."
+      ]
     },
     {
-      "heading": "Ölçek ve dik üçgende oranlar",
-      "body": "Bir şekli k katına büyütürsen her uzunluk k, her küçük kare iki yönde birden büyüdüğü için alan k², her küçük küp üç yönde büyüdüğü için hacim k³ katına çıkar. Bu yüzden iki kat büyük bir heykel dört kat boya, sekiz kat bronz ister. Aynı benzerlik trigonometriyi doğurur: dar açısı α olan bütün dik üçgenler AA ile benzerdir, öyleyse karşı/hipotenüs oranı üçgenin boyuna değil yalnızca α'ya bağlıdır. Bu orana <strong>sinüs</strong> denir. Özel açıların tam değerleri çizimden gelir: kenarı 2 olan eşkenar üçgenin yarısı 1, √3, 2 kenarlı 30°–60°–90° üçgenidir.",
-      "formula": "sin α = karşı/hipotenüs · cos α = komşu/hipotenüs · tan α = karşı/komşu = sin α / cos α",
-      "formulaNote": "Tanım yalnız 0° &lt; α &lt; 90° için çalışır; her açıya genişletmek birim çemberin işidir."
+      "heading": "Aynı biçim, aynı boy mu?",
+      "body": "İki açısı eşit olan iki üçgen benzerdir. Boyları farklı olabilir ama karşılıklı kenarlarının oranı sabittir. Aynı boyda ve biçimde olanlara <strong>eş üçgenler</strong> deriz. Örneğin üç kenarı da eşleştirebiliyorsan üçgenler eştir.",
+      "more": "İki kenar ve bir açı neden bazen yetmez?",
+      "further": [
+        "İki kenarla aralarındaki açı üçgeni belirler (KAK). Bir kenar ve onun iki ucundaki açılar da yeter (AKA). Fakat verilen açı iki kenarın arasında değilse aynı verilerle iki üçgen çizilebilir (KKA).",
+        "A’dan bir ışın çiz. AC kenarının uzunluğu b, kenarın ışınla yaptığı dar açı A olsun. B noktası hem ışının üzerinde hem de C’ye a uzaklığında olmalı. C merkezli, a yarıçaplı çember ışını iki ayrı noktada keserse iki çözüm vardır.",
+        "C’den ışına dik in. Dik uzaklık h = b × sin A olur. h &lt; a &lt; b ise iki kesişim, a = h ise tek kesişim bulursun. a daha küçükse hiç üçgen oluşmaz. a en az b kadarsa bir üçgen kalır. Işının başlangıcıyla çakışan kesişim bir üçgen vermez."
+      ]
     },
     {
-      "heading": "Hacim: Cavalieri ve sınır süreci",
-      "body": "Her yükseklikte kesit alanları eşit olan iki cismin hacimleri eşittir (<strong>Cavalieri ilkesi</strong>); bu yüzden eğik prizma da dik prizma gibi taban × yüksekliktir. Piramitte kesit, tepeden uzaklığın karesiyle büyür. Cismi n katmana bölüp her katmanı üstündeki ya da altındaki kesitle doldurursan iki basamaklı toplam elde edersin; ikisi de Σk²/n³ biçimindedir ve n büyüdükçe 1/3'e yaklaşır. Dehn'in sonucu, piramitte kesip dizmenin tek başına yetmediğini gösterir. Küre için Arşimet'in fikri: yarım kürenin z yüksekliğindeki kesiti π(R² − z²), içinden koni oyulmuş silindirin kesiti πR² − πz²; her yükseklikte eşit oldukları için hacimler de eşittir. Lisansta aynı fikir kesit integrali olarak yazılır.",
-      "formula": "V = ∫<sub>0</sub><sup>h</sup> A(z) dz · V<sub>piramit</sub> = B·h/3 · V<sub>küre</sub> = (4/3)πR³ · S<sub>küre</sub> = 4πR²",
-      "formulaNote": "Piramitte tepeden z uzaklıktaki kesit A(z) = B·(z/h)² olduğundan integral B·h/3 verir; basamak toplamları bu integralin alt ve üst Riemann toplamlarıdır."
+      "heading": "Gölgeden yüksekliğe, kesitten hacme",
+      "body": "Güneş ışınları paralel kabul edildiğinde aynı düz zeminde dik duran bir çubukla bir kule benzer gölge üçgenleri kurar. Yüksekliğin gölge uzunluğuna oranı aynıdır. Bir piramidi tabanına paralel kestiğinde de her katta tabanın benzerini görürsün.",
+      "more": "Kule hesabını ve piramidin katlarını incele",
+      "further": [
+        "Dik üçgende dar bir açı için karşı kenarın hipotenüse oranına sinüs, komşu dik kenarın hipotenüse oranına kosinüs, karşı kenarın komşu dik kenara oranına tanjant denir. Açıları eşleşen dik üçgenlerde benzerlik sayesinde bu oranlar sabittir.",
+        "Düz bir zeminde dik duran kulenin gölgesi 60 m. Aynı anda dik tuttuğun bir metrelik çubuğun gölgesini yaklaşık 1,19 m, Güneş’in yükseklik açısını 40° ölçüyorsun. İki ölçüyle ayrı ayrı kule yüksekliğini bul. Açıyı bir derece farklı okursan sonuç ne kadar değişir?",
+        "Çubuk ve kule zemine dik. Güneş ışınlarını paralel kabul edersen iki gölge ucunda da aynı açıyı bulursun. Böylece iki açısı eş olan iki benzer üçgen çizmiş oldun.",
+        "Kule yüksekliğine H de. Benzerlikten H/60 = 1/1,19. Buradan H ≈ 50,4 m çıkar.",
+        "Doğrudan açıyla hesaplarsan H = 60 · tan 40° ≈ 50,346 m olur. Çubuğun gölgesi tam olarak 1/tan 40° ≈ 1,19175 m olsaydı iki hesap örtüşürdü. Gölgeyi santimetreye yuvarlamak aradaki küçük farkı açıklıyor.",
+        "Aynı gölge için 60 · tan 39° ≈ 48,6 m ve 60 · tan 41° ≈ 52,2 m bulursun. Türev biliyorsan değişimi ayrıca kestirebilirsin. Açıyı radyanla yazınca H′(α) = 60/cos²α. Bir derecelik fark için 102,2 · π/180 ≈ 1,78 m elde edersin.",
+        "Piramidin tepesinden yüksekliğin yarısına inince kesitteki kenarlar yarı boydadır. Kesit alanı tabanın dörtte biridir. İnce katmanları en küçük ve en büyük kesitlerine göre doldurursan hacim için alt ve üst sınırlar bulursun. Katmanlar inceldikçe iki sınır taban alanı ile yüksekliğin çarpımının üçte birine yaklaşır.",
+        "Cavalieri ilkesine göre aynı yükseklikteki iki cismin tabanlarına paralel kesitlerinin alanları her düzeyde eşitse hacimleri eşittir. Yarım küreyi, içinden koni oyulmuş silindirle karşılaştır. Yarıçap R iken z yüksekliğinde daire alanı π(R² − z²), halka alanı πR² − πz². Bu eşitlik her katta korunur."
+      ],
+      "formula": "V = ∫<sub>0</sub><sup>h</sup> A(z) dz",
+      "formulaNote": "Kesit alanı A(z), yükseklik h. Taban alanı B olan piramitte tepeden z uzaklığındaki kesit için A(z) = B × (z/h)². Toplam hacim B × h/3 olur.",
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Önce bir uzunluğu değiştir, sonra aynı uzunluğu koruyup biçimi değiştir. İlk denemede bulduğun kural ikinci durumda da geçerli mi?",
+    "intro": "Önce taban ve yüksekliği sabit tutup eğimi değiştirdin. Şimdi açıları, üçgenleri ve katmanları karşılaştır. Her denemede hangi ölçüyü sabit tuttuğunu belirt.",
     "experiments": [
       {
         "title": "Paralellik bozulunca hangi eşitlik yıkılır?",
         "predict": "Alt doğruyu 8° eğersen yöndeş açılar yine eşit kalır mı? Ya ters açılar ve karşı durumlu iç açılar? Doğrular hangi tarafta kesişir?",
-        "do": "01 · Açılar ve paralellik sekmesinde varsayılanla başla (∠1 = 60°, çift “Yöndeş açılar (1 ve 5)”). “Doğrular paralel” kutusunu kaldır; eğim 8° olur. Sonra “Karşılaştırılan açı çifti” menüsünden “Ters açılar (1 ve 3)” ve “Karşı durumlu iç açılar (4 ve 5)” seç.",
-        "observe": "Paralelken ∠1 ve ∠5 ikisi de 60,0°, fark 0°. Kutuyu kaldırınca ∠5 52,0° olur, “ölçülen fark: 8,0°”, ve doğrular sağ tarafta kesişir. Ters açılarda fark 0° kalır. Karşı durumlu iç açılarda “ölçülen toplam: 172,0° · sapma 8,0°”.",
-        "explain": "Ters açıların eşitliği yalnız bir kesişme noktasına bakar, paralellik istemez. Yöndeş, iç ters ve karşı durumlu açıların ilişkileri ise iki ayrı doğruyu karşılaştırır ve paralelliğe dayanır; sapma tam olarak iki doğru arasındaki açıya eşittir. İç açıların toplamının 180°'den küçük kaldığı tarafta doğruların buluşması, beşinci postulatın kendisidir."
+        "do": "Açılar ve paralellik bölümünde 1 ve 5 numaralı yöndeş açıları karşılaştır. Doğrular paralel kutusunu kaldır. Ardından 1 ve 3 numaralı ters açıları, sonra 4 ve 5 numaralı karşı durumlu iç açıları seç.",
+        "observe": "Paralelken 1 ve 5 numaralı açılar 60° idi. Alt doğru eğilince beşinci açı 52° oldu. Doğrular sağda kesişti. Ters açılar yine eşit. Karşı durumlu iki iç açının toplamı da 180°’den 172°’ye indi.",
+        "explain": "Ters açıları karşılaştırırken tek bir kesişime bakıyorsun. Yöndeş açılarda iki kesişim var. Alt doğru 8° döndüğünde alttaki açı değişir. Aynı yandaki iç açıların toplamı sağda 180°’den küçük olduğu için doğrular o tarafta buluşur."
       },
       {
         "title": "KKA: aynı verilerle iki üçgen",
         "predict": "∠A = 35°, b = 8, a = 5,5 verilirse kaç üçgen çizilebilir? a'yı 3,5'e indirir ya da 9'a çıkarırsan ne olur?",
-        "do": "02 · Eşlik ve benzerlik sekmesinde “KKA: iki üçgen” düğmesine bas. Sonra üçüncü kaydırıcıyı (a = |BC|) 3,5'e, ardından 9'a getir. Son olarak “KKA: teğet” düğmesine bas.",
-        "observe": "Kurulabilen üçgen sayısı 2: “a 5,50 · b 8,00 · c 3,52” (B 123,5°) ve “c 9,59” (B 56,5°). Durum satırı C'nin ışına uzaklığını 4,59 verir. a = 3,5'te 0 üçgen, a = 9'da 1 üçgen (c 14,30). Teğette (30°, 8, 4) tek bir dik üçgen: B 90,0°.",
-        "explain": "Pergelin çizdiği çember, yarıçapı a, merkezi C olan çemberdir; ışını iki, bir ya da sıfır yerde keser. Ayırıcı değer C'nin ışına uzaklığıdır: b·sin A = 8·sin 35° ≈ 4,59. İki çözümün B açıları 123,5° ve 56,5°, toplamları 180°: çember ışını, ikizkenar bir üçgenin taban köşelerinde keser. Bu yüzden KKA bir eşlik ölçütü değildir."
+        "do": "Eşlik ve benzerlik bölümünde KKA ile iki üçgen kuran örneği seç. BC kenarının uzunluğunu 3,5’e, ardından 9’a getir. Son olarak teğet örneğini seç.",
+        "observe": "Başlangıçta C’nin ışına uzaklığı yaklaşık 4,59. Yarıçap 5,5 iken çember ışını iki yerde kesiyor. Yarıçapı 3,5’e indirince hiç kesişim yok. 9’a çıkarınca bir kesişim var. Teğet örneğinde 30°, 8 ve 4 veriliyor. Tek dik üçgen oluşuyor.",
+        "explain": "C merkezli çemberin iki kesişimi de ışının başlangıcından ilerideyse iki üçgen kurulur. 5,5 birim, 4,59 birimlik dik uzaklıktan büyük, 8 birimlik AC’den küçük. Teğette yarıçap dik uzaklığa eşittir. İki olasılık tek noktada buluşur."
       },
       {
         "title": "Altı karelik sıralardan daire dilimlerine",
@@ -79,9 +108,9 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
       {
         "title": "Piramidin üçte biri ve Arşimet'in halkası",
         "predict": "Taban 3 × 3, yükseklik 4 olan piramidi 5 katmanlı basamaklarla içten ve dıştan kuşatırsan hacim hangi iki sayı arasında kalır? Katman sayısı 60 olunca bu aralık ne kadar daralır?",
-        "do": "05 · Hacim sekmesinde “Piramit ve koni” bölümünde “Katman sayısı n”yi 5, 20 ve 60'a getir. Sonra Küre bölümünde R = 3, “Kesit yüksekliği z / R” = 0,6 iken iki kesiti karşılaştır.",
-        "observe": "n = 5: içteki basamaklar 8,640, dıştakiler 15,840, tam değer 12,000, aralık 7,200. n = 20: 11,115 ile 12,915. n = 60: 11,702 ile 12,302, yani taban × yüksekliğin 0,3250 ve 0,3417 katı. Kürede daire 18,10 cm², halka 18,10 cm²; sayılan küre hacmi 113,10 cm³ ve küre/silindir oranı 0,6667.",
-        "explain": "İki toplamın farkı tam olarak en alttaki katmandır (taban · h / n = 36/5 = 7,200), bu yüzden n büyüdükçe sıfıra iner ve iki toplam B·h/3'e sıkışır. Bu bir sınır sürecidir; Dehn'in teoremi piramitte kesip dizmenin tek başına yetmediğini gösterir. Kürede iki kesit her yükseklikte eşit olduğundan Cavalieri ilkesiyle yarım küre = silindir − koni = (2/3)πR³ olur."
+        "do": "Hacim bölümünde piramidin katman sayısını 5, 20 ve 60 yap. Ardından kürede R = 3 ve z/R = 0,6 seç. Dairenin alanını halkayla karşılaştır.",
+        "observe": "5 katmanda alt sınır 8,64, üst sınır 15,84. 20 katmanda 11,115 ile 12,915. 60 katmanda yaklaşık 11,70 ile 12,30. Hacim 12 birimküp. Kürede seçtiğin yükseklikte hem daire hem halka yaklaşık 18,10 cm².",
+        "explain": "Komşu basamakları eşleştirince iki toplamın farkı tek bir taban katmanının hacmi kadar kalır. 5 katmanda 36/5 = 7,2, 60 katmanda 36/60 = 0,6. Kürede daire ve halka için eşitlik tek bir yükseklikle sınırlı kalmaz. Cavalieri ilkesini uygulamak için her yükseklikte sağlanması gerekir."
       }
     ]
   },
@@ -100,15 +129,15 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
     }
   ],
   "worked": {
-    "title": "Bir derecelik fark kuleyi ne kadar uzatır?",
-    "prompt": "Düz bir zeminde dik duran kulenin gölgesi 60 m. Aynı anda dik tuttuğun bir metrelik çubuğun gölgesini yaklaşık 1,19 m, Güneş’in yükseklik açısını 40° ölçüyorsun. İki ölçüyle ayrı ayrı kule yüksekliğini bul. Açıyı bir derece farklı okursan sonuç ne kadar değişir?",
+    "title": "Aynı boya iki kapıya da yeter mi?",
+    "prompt": "Bir kapı 4 m genişliğinde ve 3 m yüksekliğinde bir dikdörtgen. Diğer kapının tabanı ve yüksekliği aynı, ama üst kenarı 4 m sağa kaymış. Yan kenarların her biri 5 m. Bir yüzü boyamak ve dört kenara şerit çekmek için ne kadar yüzey ve uzunluk hesaplamalısın?",
     "steps": [
-      "Çubuk ve kule zemine dik. Güneş ışınlarını paralel kabul edersen iki gölge ucunda da aynı açıyı bulursun. Böylece iki açısı eş olan iki benzer üçgen çizmiş oldun.",
-      "Kule yüksekliğine H de. Benzerlikten H/60 = 1/1,19. Buradan H ≈ 50,4 m çıkar.",
-      "Doğrudan açıyla hesaplarsan H = 60 · tan 40° ≈ 50,346 m olur. Çubuğun gölgesi tam olarak 1/tan 40° ≈ 1,19175 m olsaydı iki hesap örtüşürdü. Gölgeyi santimetreye yuvarlamak aradaki küçük farkı açıklıyor.",
-      "Aynı gölge için 60 · tan 39° ≈ 48,6 m ve 60 · tan 41° ≈ 52,2 m bulursun. Türev biliyorsan değişimi ayrıca kestirebilirsin. Açıyı radyanla yazınca H′(α) = 60/cos²α. Bir derecelik fark için 102,2 · π/180 ≈ 1,78 m elde edersin."
+      "İlk kapının bir yüzü 4 × 3 = 12 m². Dört kenarın toplamı 4 + 3 + 4 + 3 = 14 m.",
+      "İkinci kapıda da taban 4 m, dik yükseklik 3 m. Kayma tam bir taban kadar. Soldaki üçgeni sağa taşıdığında aynı dikdörtgen oluşur. Alan yine 12 m².",
+      "İkinci kapının çevresinde ikişer tane 4 ve 5 metrelik kenar var. Şerit uzunluğu 2 × (4 + 5) = 18 m.",
+      "5 metreyi yükseklik diye alsaydın 4 × 5 = 20 m² bulurdun. Oysa bu sayı beş sıra kare gerektirir. Üst ve alt kenar arasında yalnız üç sıra yer var."
     ],
-    "result": "Güneşin yüksekliği 40° alındığında kule yaklaşık 50,3 m çıkar. Aynı gölgede açı 39° okunursa 48,6 m, 41° okunursa 52,2 m bulunur. Yaklaşık ±1,8 m belirsizlik, açıyı bir derece farklı okumanın etkisidir. Gölge uzunluğundaki bir ölçüm hatası bu aralığa henüz katılmadı."
+    "result": "Her kapı için 12 m² yüzeyi boyayacaksın. İkinci kapıya 4 m fazla şerit gerekiyor. İki kapının alanlarının eşit olması çevrelerinin de eşit olduğunu göstermez."
   },
   "misconceptions": [
     {
@@ -143,7 +172,7 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
     },
     {
       "term": "Eşlik (≅)",
-      "definition": "Biri taşınarak ve döndürülerek ötekinin üzerine tam oturabilen iki şeklin ilişkisi."
+      "definition": "Biri ötelenip döndürüldüğünde ve gerekirse yansıtıldığında diğeriyle tam örtüşen şekillerin ilişkisi."
     },
     {
       "term": "Benzerlik (∼)",
@@ -179,7 +208,7 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
   },
   "quiz": [
     {
-      "question": "Bir heykelin maketi her yönde 3 kat büyütülerek dökülecek. Maketi boyamak 0,5 L boya, dökmek 2 kg bronz istiyordu. Büyük heykel için ne gerekir?",
+      "question": "İçi dolu bir bronz maketi her yönde üç katına büyütüyorsun. İlkine 0,5 L boya ve 2 kg bronz gerekti. Aynı malzemeyle ve aynı kalınlıkta boya kullanırsan ikincisi ne ister?",
       "options": [
         "1,5 L boya, 6 kg bronz",
         "4,5 L boya, 18 kg bronz",
@@ -187,21 +216,21 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
         "9 L boya, 54 kg bronz"
       ],
       "answer": 2,
-      "explanation": "Boya yüzeyle, yani alanla ölçeklenir: 3² = 9 kat, 0,5 · 9 = 4,5 L. Bronz hacimle ölçeklenir: 3³ = 27 kat, 2 · 27 = 54 kg. Uzunluk k, alan k², hacim k³."
+      "explanation": "Yüzey alanı iki yönde arttı. 3² × 0,5 = 4,5 litre boya gerekiyor. Bronz hacimle artar. 3³ × 2 = 54 kilogram gerekir."
     },
     {
-      "question": "KKA kurulumunda ∠A = 35° ve b = 8 sabit. a = |BC| aşağıdakilerden hangisi olursa iki farklı üçgen çizilebilir?",
+      "question": "Tabanı 7 cm ve yüksekliği 4 cm olan bir paralelkenarın üst kenarı sağa kayıyor. Dik yükseklik değişmiyor, yan kenar 5 cm oluyor. Alan ve çevre kaçtır?",
       "options": [
-        "a = 4",
-        "a = 6",
-        "a = 8,5",
-        "a = 12"
+        "35 cm² ve 24 cm",
+        "28 cm² ve 22 cm",
+        "28 cm² ve 24 cm",
+        "35 cm² ve 22 cm"
       ],
-      "answer": 1,
-      "explanation": "C'nin ışına uzaklığı b·sin A = 8·sin 35° ≈ 4,59. Çember ışını iki yerde (A'nın önünde) kesmek için a bu uzaklıktan uzun, b'den kısa olmalı: 4,59 &lt; a &lt; 8. a = 4'te üçgen yok; a = 8,5 ve 12'de tek üçgen var."
+      "answer": 2,
+      "explanation": "Alan 7 × 4 = 28 cm². Çevreyi bulmak için iki tabanı ve iki eğik kenarı toplarsın. 2 × (7 + 5) = 24 cm."
     },
     {
-      "question": "R = 3 cm olan kürenin hacmi 113,10 cm³, yüzeyi 113,10 cm² çıkıyor. R = 6 cm olunca ne olur?",
+      "question": "Yarıçapı 3 cm olan kürenin hacmi yaklaşık 113,10 cm³, yüzey alanı yaklaşık 113,10 cm². Yarıçapı 6 cm olunca iki değer nasıl değişir?",
       "options": [
         "İki sayı yine eşit kalır",
         "Hacim 904,78 cm³, yüzey 452,39 cm²",
@@ -209,7 +238,7 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
         "İkisi de 4 katına çıkar"
       ],
       "answer": 1,
-      "explanation": "Yarıçap 2 katına çıkınca hacim 2³ = 8, yüzey 2² = 4 katına çıkar: 113,10 · 8 = 904,78 cm³ ve 113,10 · 4 = 452,39 cm². R = 3'teki eşitlik birimler yüzünden bir rastlantıdır: V/S = R/3, ve cm³ ile cm² zaten karşılaştırılamaz."
+      "explanation": "İlk hacim 36π cm³, ilk yüzey alanı 36π cm². Hacim sekiz katına çıkıp 288π cm³, yüzey alanı dört katına çıkıp 144π cm² olur. Yuvarlamayı sonda yaptığında yaklaşık 904,78 cm³ ve 452,39 cm² bulursun."
     }
   ],
   "next": [
@@ -265,13 +294,20 @@ window.ACELYA_DIGEST["geometrinin-temelleri"] = {
   "moments": {
     "3 birim": {
       "at": 305,
-      "question": "Hangi yol tabana dik ulaşıyor? İki yolun alt uçları arasında kaç birim var?",
-      "description": "Damla üst köşenin tam altında. Karınca iki birim solda. Dik yolun uzunluğu üç birim."
+      "question": "Karınca ile damla aynı yükseklikten indi. Hangi yol üç sırayı doğrudan ölçüyor?",
+      "description": "Damla üst köşenin tam altına vardı. Karınca iki birim solda. Sağdaki ölçekte üç eş aralık var."
     },
     "2 birim": {
-      "at": 305,
-      "question": "Damlanın indiği doğru boyunca kessen üçgenin dik kenarları nasıl olur?",
-      "description": "Dikme iki birim, tabanda karıncayla damla arası da iki birim. İkizkenar bir dik üçgen oluşuyor."
+      "at": 840,
+      "question": "Solda bir sıranın toplamı belirdi. Alt sırayı da bitirmek için daha kaç kare gerekir?",
+      "description": "Üçgen sağdaki boşluğa oturdu. Üst sırada altı kare işaretli. Alt sıradaki altı karenin işaretlenmesi yeni başlıyor."
     }
+  },
+  "reading": {
+    "question": "Panonun yalnız üst kenarını yana kaydırırsan alanı değişir mi?",
+    "intro": "Bir dikdörtgenin alt kenarını masaya sabitle. Üst kenarı, yüksekliği hiç değiştirmeden sağa kaydır. Eğik kenarlar uzuyor. Aynı miktar boya yeni panonun yüzüne yeter mi? Karar vermeden önce hangi uzunluğu ölçmen gerektiğini düşün.",
+    "lens": "Karınca eğik kenarı izlerken damla dik iniyor. İki yolun hangisi birim karelerin sıra sayısını verir? Kesilen üçgenin hangi boşluğu doldurduğuna bak.",
+    "practice": "Panoyu önce eğ, sonra büyüt",
+    "takeaway": "Yana kaydırdığında taban ve dik yükseklik aynı kaldığı için alan değişmedi. Çerçeve ise uzadı. Bütün uzunlukları aynı oranda büyüttüğünde alan iki yönde birden büyür. Bir şeklin hangi ölçüsünü karşılaştırdığını ve birimini belirt."
   }
 };

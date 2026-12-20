@@ -158,7 +158,7 @@
     "Parabolü kaydır, aynı yüksekliği yakala",
     "Yarı saydam bir kâğıda y = x² eğrisini çiz. Tepesine ve (1, 1) noktasına birer raptiye tak. Kâğıdı yana çektiğinde bu iki noktanın birbirine uzaklığı değişir mi?",
     [
-      ["İki noktayı seç", "Turkuaz nokta tepe. Sarı nokta tepenin bir birim sağında ve bir birim yukarıda. İnce eğri ilk çizimin izi."],
+      ["İki noktayı seç", "Turkuaz nokta tepe. Sarı nokta tepenin bir birim sağında ve bir birim yukarıda. Kesikli eğri ilk çizimin izi. Üçgenin dik kenarları birer kare."],
       ["Yatay hareketi izle", "Aynı renkteki iki işaret arasında yatay kaç kare var? Sağdaki işlemde yeni x değerinden kaymayı çıkardığında ne kalıyor?"],
       ["Yeni girdiyi dene", "Son noktayı yeni kuralda yerine koy. Parantezin içindeki sayı 1 kaldığında çıktı da 1 kalıyor. Kayma yönünü tersine çevirip tepeyi kontrol et."],
     ],
@@ -183,13 +183,22 @@
         arrow(g,X(start),Y(y),X(x),Y(y),color,4);
         token(g,X(x),Y(y),color,8);
       }
-      dash(g,X(h),Y(0),X(1+h),Y(1),C.white);
+      // Eşit yatay ve düşey uzaklıkların oluşturduğu dik üçgeni birlikte taşı.
+      dash(g,X(h),Y(0),X(h),Y(1),C.white);
+      dash(g,X(h),Y(1),X(1+h),Y(1),C.white);
+      g.path([[X(h),Y(0)],[X(h),Y(1)],[X(1+h),Y(1)]],C.white,1,"#75ded02c",true);
+      token(g,X(h),Y(0),C.ice,8);
+      token(g,X(1+h),Y(1),C.sun,8);
+      ink(g,X(h+0.5),Y(1)-10,"1",18);
+      ink(g,X(h)-14,Y(0.5)+5,"1",18);
       ink(g,242,32,"Bir kare   1 birim",20,C.dim);
       ink(g,242,380,"Tepe   x = "+F(h,1),22,C.ice);
       ink(g,631,53,"Sarı noktanın girdisi",21,C.sun);
-      ink(g,631,104,"x = "+F(1+h,1),31,C.sun);
+      // Birlikte yuvarla ki ekrandaki fark, kayma boyunca da tam 1 olsun.
+      const shown = Math.round(h * 10) / 10;
+      ink(g,631,104,"x = "+F(1+shown,1),31,C.sun);
       ink(g,631,165,"Kaymayı geri al",21,C.dim);
-      ink(g,631,214,F(1+h,1)+(g.choice ? " + " : " − ")+F(Math.abs(h),1)+" = 1",26);
+      ink(g,631,214,F(1+shown,1)+(g.choice ? " + " : " − ")+F(Math.abs(shown),1)+" = 1",26);
       ink(g,631,278,"Çıktı   1² = 1",23);
       g.line(505,314,751,314,C.grid,2);
       ink(g,631,365,"y = (x "+(g.choice ? "+ " : "− ")+F(Math.abs(h),1)+")²",26,C.ice);
@@ -279,55 +288,57 @@
   define(
     b,
     "limit-ve-sureklilik",
-    "Bir aralığı daraltınca delik kaybolur mu?",
-    "Fonksiyon 2’nin çevresinde x + 1 kuralını izliyor. Tam 2’deki değerini sen seç. İki yandan gelenler nerede buluşacak?",
+    "İkinci saniyede top nerede?",
+    "Topun yüksekliği, ikinci saniye dışında geçen sürenin bir fazlası. Soldaki mavi ve sağdaki turkuaz işareti aynı anda izle.",
     [
-      [
-        "Deliği gör",
-        "x değeri 2’den farklıyken kural x + 1. Altın nokta ise tam 2’de seçtiğin değeri gösteriyor. İki yandaki işareti bu noktadan ayrı izle.",
-      ],
-      [
-        "Girdi bandını seç",
-        "Turkuaz şeridi daralttıkça iki işaretin yüksekliklerini oku. İkisi aynı sayıya mı yaklaşıyor? Merkezde seçtiğin değerle karşılaştır.",
-      ],
-      [
-        "Merkezi dışarıda tut",
-        "İşaretler 3’e yaklaşıyor. x ≠ 2 iken |f(x) − 3| = |x − 2| olduğu için girdi ile çıktıdaki uzaklıklar eşit. Süreklilik için f(2) de bu limite eşit olmalı.",
-      ],
+      ["Bir kareyi sakla", "Sarı noktayı bir an kapattığını düşün. İki yandan gelen çizgiler ikinci saniyede hangi yüksekliğe ulaşır?"],
+      ["İki yandan yaklaş", "İşaretleri merkeze eşit uzaklıkta tutuyoruz. Zaman farkı yarıya inince ortadaki yatay çizgiye uzaklıkları nasıl değişiyor?"],
+      ["Kaydı yerine koy", "İki yandaki yükseklikler 3’e yaklaşıyor. Tam ikinci saniyedeki kaydı değiştirince bu yaklaşma da değişiyor mu?"],
     ],
     (g, t) => {
-      const X = (v) => 105 + 131 * v,
-        Y = (v) => 318 - 53 * v,
-        center = g.choice ? 3 : 1,
-        d = L(1.2, 0.12, t);
-      g.rect(X(2 - d), 62, 262 * d, 253, "#75ded02b");
-      g.rect(89, Y(3 + d), 561, 106 * d, "#ffc46d28");
-      axis(g, 105, 318, 553, 259);
-      g.line(X(0), Y(1), X(4), Y(5), C.ice, 3);
-      g.circle(X(2), Y(3), 8, C.night, C.ice, 3);
+      const X = x => 84 + 126 * x, Y = y => 304 - 49 * y;
+      const center = g.choice ? 3 : 1;
+      // Uzaklık 0,9’dan 0,1’e iner. Yarı yolda komşular 1,5 ve 2,5 saniyede.
+      const d = L(0.9, 0.1, ease(t));
+      for (let n = 1; n <= 5; n++) {
+        g.line(X(0), Y(n), X(4), Y(n), C.grid, 1);
+        ink(g, 57, Y(n) + 6, n, 20, n === 3 ? C.white : C.dim);
+      }
+      for (let n = 1; n <= 4; n++) {
+        g.line(X(n), Y(0), X(n), Y(5), C.grid, 1);
+        ink(g, X(n), 332, n, 20, n === 2 ? C.sun : C.dim);
+      }
+      g.rect(X(2 - d), Y(5), 252 * d, 245, "#75ded028");
+      g.rect(X(0), Y(3 + d), 504, 98 * d, "#ffcd7922");
+      axis(g, X(0), Y(0), 526, 258);
+      g.line(X(0), Y(1), X(2), Y(3), C.sky, 3);
+      g.line(X(2), Y(3), X(4), Y(5), C.ice, 3);
+      dash(g, X(0), Y(3), X(4), Y(3), C.white);
       for (const sign of [-1, 1]) {
-        const v = 2 + sign * d, y = Y(v + 1), x = X(v);
+        const value = 2 + sign * d, x = X(value), y = Y(value + 1);
         const color = sign < 0 ? C.sky : C.ice;
         dash(g, x, y, x, Y(0), color);
-        token(g, x, y, color, 6);
-        ink(g, sign < 0 ? 174 : 559, 47, (sign < 0 ? "Soldan  " : "Sağdan  ") + F(v + 1), 21, color);
+        dash(g, X(0), y, x, y, color);
+        token(g, x, y, color, 7);
+        ink(g, sign < 0 ? 194 : 556, 31, F(value) + " s   →   " + F(value + 1), 24, color);
       }
-      ink(g, X(2), 341, "2", 18);
+      g.circle(X(2), Y(3), 7, C.night, C.white, 2);
+      dash(g, X(2) + 9, Y(center), 634, Y(center), C.sun);
       token(g, X(2), Y(center), C.sun, 7);
-      ink(g, 692, Y(center) + 6, "f(2) = " + center, 18, C.sun);
-      dash(g, X(2) + 10, Y(center), 638, Y(center), C.sun);
-      note(g, "Merkez dışındaki yakın değerler", "ε = δ = " + F(d, 2));
+      ink(g, 706, Y(center) + 6, "f(2) = " + center, 23, C.sun);
+      if (!g.choice) ink(g, 690, Y(3) + 7, "Limit  3", 23);
+      note(g, "2’ye uzaklık   " + F(d) + " s", "3’e uzaklık   " + F(d));
     },
     {
       label: "Merkezdeki fonksiyon değeri",
       options: ["f(2) = 1", "f(2) = 3"],
       results: [
-        "Limit 3 iken f(2) = 1. Altın nokta doğrunun altında kalır ve fonksiyon burada süreksizdir.",
+        "Limit 3 iken f(2) = 1. İkinci saniyede topun kaydı beklenenin iki birim altındadır. Burada süreklilik yoktur.",
         "Limit ve f(2) birlikte 3 olur. İşaretli nokta deliği doldurur ve fonksiyon burada süreklidir.",
       ],
       captions: [
         null,
-        ["Altın nokta (2, 3) üzerinde duruyor. Merkezdeki değeri çevresindeki doğru tamamlar.", null, null],
+        ["Sarı işaret ikinci saniyede 3 yüksekliğinde. İki yanındaki kayıtlardan yola çıkarak bu değeri tahmin edebilir miydin?", null, null],
       ],
     },
   );
@@ -744,6 +755,14 @@
       const pivot = 48 + half, base = 329, gap = 3.2;
       const hinge = base - gap * (n - 0.5);
       ink(g, 190, 37, sheets === 1 ? "1 yaprak" : "2 yaprak", 25, C.white);
+      // Geçmiş satırlarda 32 katmana ilk ulaşan adımı yan yana karşılaştırmada da tut.
+      const goal = sheets === 1 ? 5 : 4;
+      if (count >= goal) {
+        ink(g, 190, 81, "32 katman", 28, C.sun);
+        ink(g, 190, 114, goal + " katlamada", 23);
+      } else {
+        ink(g, 190, 81, "Hedef   32 katman", 23, C.dim);
+      }
       g.line(36, 340, 362, 340, C.grid, 2);
       if (u < 0.83) {
         // Uç noktanın bundan sonra izleyeceği yayı kesikli çiz.
@@ -780,10 +799,19 @@
       for (let j = 0; j <= 5; j++) {
         const y = 73 + j * 44;
         if (j === count) g.rect(417, y - 25, 345, 36, C.tile);
+        if (j === goal && count >= goal) {
+          g.rect(417, y - 25, 345, 36, null, C.sun, 2);
+          token(g, 440, y - 7, C.sun, 6);
+        }
         const col = j === count ? C.sun : j > count ? C.dim : C.white;
         ink(g, 480, y, j, 22, col);
         if (j <= count) ink(g, 663, y, sheets + " × 2" + "⁰¹²³⁴⁵"[j] + " = " + sheets * 2 ** j, 22, col);
         else dash(g, 612, y - 6, 713, y - 6);
+      }
+      if (count > 0) {
+        const y = 73 + count * 44;
+        arrow(g, 538, y - 34, 538, y - 12, C.ice, 2);
+        ink(g, 566, y - 17, "×2", 19, C.ice);
       }
       ink(g, 590, 368, "log₂(" + sheets * 2 ** count + " / " + sheets + ") = " + count, 25, C.sun);
     },

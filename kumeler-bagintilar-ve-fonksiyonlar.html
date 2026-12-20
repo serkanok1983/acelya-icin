@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kümeler, Bağıntılar ve Fonksiyonlar: Matematiğin Ortak Dili</title>
-<meta name="description" content="Kümeyi yaz, Venn şemasını tara, bir bağıntının oklarını kendin çiz, bire bir ve örten fonksiyonlar kur; sonra çift sayıların doğal sayılar kadar olduğunu ve gerçek sayıların sayılamadığını Cantor'un köşegeniyle kendin göster.">
+<meta name="description" content="Bir kütüphanede üç kitabı raflara yerleştir. Okları ters çevirince raf numarasının kitabı bulmaya ne zaman yettiğini keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
+
 <script src="shared/app.js"></script>
 <style>
 .kb-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -106,6 +108,7 @@ svg .kb-path{fill:none;stroke:var(--accent-warm);stroke-width:2.5;stroke-linejoi
 button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 @media(max-width:760px){.kb-grid,.kb-bottom{grid-template-columns:1fr}.kb-panel,.kb-practice{padding:16px}.kb-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.kb-stats{grid-template-columns:1fr 1fr}.kb-stat strong{font-size:.95rem}.kb-table{font-size:.78rem}.kb-cards{grid-template-columns:1fr}}
+.raf-secim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 </style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
@@ -114,7 +117,67 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="kumeler-bagintilar-ve-fonksiyonlar">
 <main class="app-content">
 <h1>Kümeler, Bağıntılar ve Fonksiyonlar</h1>
-<p class="hint">Matematikçiler sayıdan, şekilden ya da olasılıktan söz ederken hep aynı üç kavramı kullanır: nesnelerden oluşan topluluklar (kümeler), bu nesneler arasındaki ilişkiler (bağıntılar) ve her nesneye tek bir karşılık atayan kurallar (fonksiyonlar). Bu sayfa her kavramı önce elinle kurduğun bir modelle, sonra simgeyle tanıtır; her kuralın neden doğru olduğunu da gösterir. En sonda sonsuz kümeleri karşılaştırır ve gerçek sayıların doğal sayılardan “daha çok” olduğunu kendin ispatlarsın. Sayfanın altında seviyeli alıştırmalar ve sık yapılan hatalar var.</p>
+<section id="ters-katalog" class="field-study" data-after-concepts aria-labelledby="katalog-soru">
+  <h3 id="katalog-soru">Raf numarasından kitabı bulabilir misin?</h3>
+  <p>Üç kitaba birer raf seç. Önce A ve C aynı rafta kalsın. Okları ters çevirince hangi raftan iki yanıt geliyor? Hangi rafta yanıt yok?</p>
+  <svg id="raf-sema" viewBox="0 0 326 204" role="img" aria-label="Kitap ve raf eşleşmeleri" aria-describedby="raf-yorum">
+    <defs>
+      <marker id="raf-ok" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#80dfd3"/></marker>
+    </defs>
+    <text x="45" y="23">Kitap</text><text x="239" y="23">Raf</text>
+    <g id="raf-iz"></g>
+  </svg>
+  <div class="raf-secim">
+    <div><label for="raf-a">A kitabı</label><select id="raf-a"><option>1</option><option>2</option><option>3</option></select></div>
+    <div><label for="raf-b">B kitabı</label><select id="raf-b"><option>1</option><option selected>2</option><option>3</option></select></div>
+    <div><label for="raf-c">C kitabı</label><select id="raf-c"><option>1</option><option>2</option><option>3</option></select></div>
+  </div>
+  <label for="raf-ters"><input id="raf-ters" type="checkbox"> Raftan kitaba doğru oku</label>
+  <output for="raf-a raf-b raf-c raf-ters" aria-live="polite" id="raf-yorum"></output>
+  <p>Her iki yönde de fonksiyon elde et. A’nın rafını sabit tutarsan B için kaç seçeneğin kalır? Son kitabı hangi rafa koyacağını seçmekte hâlâ özgür müsün?</p>
+</section>
+<script>
+(() => {
+  const get = s => document.getElementById("raf-" + s);
+  const books = ["A", "B", "C"];
+  function update() {
+    const shelves = ["a","b","c"].map(id => Number(get(id).value)-1);
+    const lists = books.map((_,i) => books.filter((b,j) => shelves[j] === i));
+    const reverse = get("ters").checked;
+    const y = i => 55 + i*60;
+    let marks = '<text x="141" y="23" fill="#80dfd3">'+(reverse ? "←" : "→")+'</text>';
+    shelves.forEach((target,i) => {
+      const a = y(i), b = y(target) + (lists[target].indexOf(books[i])-(lists[target].length-1)/2)*13;
+      const curve = reverse ? [203,b,150,b,125,a,69,a] : [69,a,125,a,150,b,203,b];
+      marks += '<path d="M'+curve.slice(0,2).join(" ")+' C'+curve.slice(2).join(" ")+'" stroke="#80dfd3" stroke-width="3" fill="none" marker-end="url(#raf-ok)"/>';
+    });
+    lists.forEach((list,i) => {
+      const n = list.length, tone = !reverse || n===1 ? "#80dfd3" : "#ffd579";
+      marks += '<g transform="translate(0 '+y(i)+')">'+
+        '<rect x="23" y="-20" width="39" height="40" rx="5" fill="#324c65"/><path d="M30 -18v36" stroke="#92bade" stroke-width="3"/><text x="45" y="5">'+books[i]+'</text>'+
+        '<rect x="209" y="-22" width="58" height="44" rx="3" fill="#1c3348" stroke="'+tone+'" stroke-width="2"/><text x="238" y="5">'+(i+1)+'</text>'+
+        '<text x="296" font-size="13" y="5" fill="'+tone+'">'+n+(reverse?" ok":" kitap")+'</text></g>';
+    });
+    get("iz").innerHTML = marks;
+    const empty = [], crowded = [];
+    lists.forEach((list,i) => {
+      if (!list.length) empty.push(i+1);
+      if (list.length>1) crowded.push((i+1)+". rafta "+(list.length===3 ? "A, B ve C" : list.join(" ve "))+" var.");
+    });
+    const map = shelves.map((s,i)=>books[i]+" → "+(s+1)).join(", ")+". ";
+    get("sema").setAttribute("aria-label",reverse ?
+      lists.map((list,i)=>(i+1)+". raf "+(list.join(" ve ") || "boş")).join(", ") : map);
+    const none = empty.map(i=>i+".").join(" ve ")+(empty.length===1 ? " raf boş." : " raflar boş.");
+    let note = "Her rafta tek kitap var. Kural bire bir ve örten. "+(reverse ? "Tersi de fonksiyon. "+lists.map((v,i)=>(i+1)+" → "+v[0]).join(", ")+".":"Raf numarası da kitabı tek başına belirliyor.");
+    if (empty.length) note = (reverse ? "Ters bağıntı fonksiyon olamaz. " : "Her kitaptan bir ok çıkıyor. Bu bir fonksiyon. ")+crowded[0]+" "+none+(reverse ? " Girilen raf numarası bazen birden çok kitap veriyor, bazen hiçbirini vermiyor." : " Bu yüzden bire bir de örten de değil.");
+    get("yorum").textContent = (reverse ? "" : map)+note;
+  }
+  document.getElementById("ters-katalog").addEventListener("input",update);
+  update();
+})();
+</script>
+
+
 <div class="kb-tabs" role="tablist" aria-label="Bölümler">
 <button type="button" class="app-btn-ghost" id="tab-kume" role="tab" aria-controls="panel-kume" aria-selected="true" tabindex="0">01 · Kümeler ve işlemler</button>
 <button type="button" class="app-btn-ghost" id="tab-carpim" role="tab" aria-controls="panel-carpim" aria-selected="false" tabindex="-1">02 · Çarpım, kuvvet kümesi, sayma</button>
@@ -445,7 +508,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <div class="kb-row"><button type="button" class="app-btn-ghost" id="sonsuzReset">Sekmeyi sıfırla</button></div>
 </section>
 
-<h2 class="kb-block-title" id="alistirma">Alıştırma</h2>
+<section data-reading-check><h2 class="kb-block-title" id="alistirma">Alıştırma</h2>
+<h3>Yeni bir soruda dene</h3>
 <div class="kb-practice">
 <div class="kb-pair"><div class="kb-field"><label for="pLevel">Düzey</label><select id="pLevel"><option value="0">1 · Temel: işlemler, ∈ ve ⊆, eleman sayısı</option><option value="1">2 · Orta: çarpım, kuvvet kümesi, bağıntı, denklik</option><option value="2">3 · İleri: fonksiyon, bileşke, ters, sayma</option></select></div>
 <div class="kb-field"><label for="pCode">Soru kodu</label><input id="pCode" type="text" value="1" inputmode="numeric" autocomplete="off"></div></div>
@@ -465,11 +529,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <p class="kb-note">Her kartta yanlış bir adım var. “Sına” düğmesi sayfanın hesap çekirdeğiyle somut bir örneği hesaplar ve neden yanlış olduğunu açıklar.</p>
 <div class="kb-cards" id="mistakes"></div>
 
-<h2 class="kb-block-title">Bundan sonra</h2>
+</section>
+<section data-reading-next><h2 class="kb-block-title">Bundan sonra</h2>
 <div class="kb-bottom"><article><h2>Bu dizide sıradakiler</h2><p class="kb-note"><a href="kombinatorik-ve-sayma.html">Kombinatorik ve Sayma</a>: kümelerin eleman sayısını listelemeden bulmak; permütasyon, kombinasyon, güvercin yuvası ve içerme–dışlamanın genel hâli. <a href="cizge-teorisi.html">Çizge Teorisi</a>: bir küme üzerindeki simetrik bağıntı bir çizgedir; derece, ağaç ve boyama. <a href="grup-teorisi.html">Grup Teorisi</a>: bir kümenin kendisine birebir örten fonksiyonları (permütasyonlar) bileşke altında bir grup oluşturur; mod n sınıfları da bir gruptur. <a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel Diller ve Otomatlar</a>: dil, sözcüklerden oluşan bir kümedir; durum geçişi bir fonksiyondur. <a href="veritabanlari.html">Veritabanları</a>: ilişkisel modelde her tablo bir bağıntıdır, sorgular küme işlemleridir. Bu sayfadan önce gelen dersler: <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> ve <a href="ispat-yontemleri.html">İspat Yöntemleri</a>.</p></article>
 <article><h2>Üniversitede nerede karşına çıkar?</h2><p class="kb-note">Ayrık matematik ve “matematiğe giriş / soyut matematik” derslerinin ilk haftaları bu sayfanın konusudur. Analizde fonksiyon, görüntü ve ters görüntü; lineer cebirde doğrusal dönüşümün bire bir ve örten olması (çekirdek ve görüntü); olasılıkta olaylar kümelerdir ve De Morgan kuralları hesap aracıdır; bilgisayar biliminde ilişkisel veritabanı, tür kuramı ve hesaplanabilirlik (sayılamazlık ve köşegen yöntemi, durma probleminin de temelindedir: <a href="hesaplama-teorisi.html">Hesaplama Teorisi</a>).</p></article></div>
 
-<details class="kb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+</section>
+<details class="kb-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayfa sonlu ve küçük kümelerle çalışır: kümelerde en çok 40, çarpım ve kuvvet kümesinde en çok 6 eleman; bağıntılar en çok 5, fonksiyonlar en çok 5 elemanlı kümeler üzerindedir. Sayımların hepsi tek tek üretilerek yapılır ve formülle karşılaştırılır. Sonsuz kümelerdeki çizimler yalnızca ilk birkaç eşlemeyi gösterir; ispat, açıklanan genel kuraldır. Sayı biçimi: binlik ayırıcı 10 000'den başlayarak dar bölünmez boşluk, eksi işareti “−”, ondalık virgül. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşları, Home ve End ile geçilir. Hiçbir veri saklanmaz ya da gönderilmez.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument">Cantor's diagonal argument</a>: köşegen yöntemi 1891 (“Ueber eine elementare Frage der Mannigfaltigkeitslehre”), ilk sayılamazlık ispatı 1874.</li>

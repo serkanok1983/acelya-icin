@@ -6,6 +6,7 @@
 <title>Fonksiyon Grafikleri: Dönüşüm, Aile ve Ters</title>
 <meta name="description" content="Bir parabolü iki birim sağa taşı. Çizimde sağa giderken formülde neden çıkarma yaptığını tek bir noktanın izini sürerek keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .fg-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -66,8 +67,87 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 </head>
 <body class="app-page" data-page="fonksiyon-grafigi">
 <main class="app-content">
-<h1>Fonksiyon Grafikleri: Dönüşüm, Aile ve Ters</h1>
-<p class="hint">Parabolün tepesini ve yanındaki bir noktayı izle. Önce grafiğin nereye gideceğini tahmin et, sonra aynı hareketi cebirle tarif et.</p>
+<div class="lesson-intro">
+<h1>Fonksiyon Grafikleri</h1>
+<p class="hint">Bir parabolü iki birim sağa taşı. Çizimde sağa giderken formülde neden çıkarma yaptığını tek bir noktanın izini sürerek keşfet.</p>
+</div>
+
+<section class="field-study" data-after-concepts id="sari-raptiye" aria-labelledby="raptiye-soru">
+  <h3 id="raptiye-soru">Raptiye yer değiştirirken eğri aynı kalabilir mi?</h3>
+  <p>Kesikli çizgi ilk parabolün. Sarı raptiye (1, 1) noktasından geliyor. Önce sağ ile solu değiştir. Tepe, raptiye ve yatay eksendeki kesişimlerden hangileri yer değiştirdi?</p>
+  <svg viewBox="0 0 336 277" role="img" aria-labelledby="raptiye-soru" aria-describedby="raptiye-sonuc">
+    <defs>
+      <pattern id="raptiye-kare" width="30" height="30" x="18" y="26" patternUnits="userSpaceOnUse">
+        <path d="M30 0H0V30" stroke="#53718a" fill="none"/>
+      </pattern>
+      <clipPath id="raptiye-cerceve"><rect x="18" y="26" width="300" height="210"/></clipPath>
+    </defs>
+    <rect fill="url(#raptiye-kare)" x="18" y="26" width="300" height="210"/>
+    <path stroke="#b7c8d9" d="M18 176H318M168 26V236"/>
+    <text x="326" y="181">x</text>
+    <text x="8" y="61">4</text><text x="8" y="121">2</text><text x="8" y="181">0</text>
+    <text x="48" y="254">−4</text><text x="108" y="254">−2</text><text x="168" y="254">0</text>
+    <text x="228" y="254">2</text><text x="288" y="254">4</text>
+    <g clip-path="url(#raptiye-cerceve)">
+      <path d="M78 -94Q168 446 258 -94" stroke-dasharray="5 5" fill="none" stroke-width="2" stroke="#adbecd"/>
+      <path id="raptiye-yeni" stroke="#68e2cd" fill="none" stroke-width="3"/>
+      <path id="raptiye-iz" stroke="#ffdc79" fill="none" stroke-dasharray="4 4" stroke-width="2"/>
+    </g>
+    <g id="raptiye-kokler"></g>
+    <circle id="raptiye-tepe" r="5" fill="#68e2cd"/>
+    <circle id="raptiye-sari" r="5" fill="#ffdc79"/>
+    <text x="168" y="18" id="raptiye-kural"></text>
+    <text x="168" y="272" fill="#ffdc79" id="raptiye-etiket"></text>
+  </svg>
+  <div class="field-row">
+    <label for="raptiye-h">Yatay kayma <strong id="raptiye-yatay"></strong></label>
+    <input type="range" min="-2" max="2" value="2" id="raptiye-h"/>
+    <label for="raptiye-k">Düşey kayma <strong id="raptiye-dusey"></strong></label>
+    <input type="range" min="-2" max="2" value="-1" id="raptiye-k"/>
+  </div>
+  <label for="raptiye-yansit"><input type="checkbox" id="raptiye-yansit">Tepeye göre sağ ile solu değiştir</label>
+  <label for="raptiye-dar"><input type="checkbox" id="raptiye-dar">Yatay uzaklıkları yarıya indir</label>
+  <output id="raptiye-sonuc" for="raptiye-h raptiye-k raptiye-yansit raptiye-dar" aria-live="polite"></output>
+  <p>Beyaz halkalar kökleri gösteriyor. Yatay uzaklıkları yarıya indir. İki kök arasındaki uzaklık nasıl değişiyor? Sonra tepeyi yukarı taşıyarak kök sayısını değiştir.</p>
+</section>
+<script>
+(() => {
+  const get = key => document.getElementById("raptiye-" + key);
+  const X = x => 168 + 30 * x, Y = y => 176 - 30 * y;
+  const fmt = x => x.toLocaleString("tr-TR",{maximumFractionDigits:2}).replace("-", "−");
+  const pos = (x, y) => "(" + fmt(x) + (Number.isInteger(x) ? ", " : "; ") + fmt(y) + ")";
+  function draw() {
+    const h = +get("h").value, k = +get("k").value;
+    const sign = get("yansit").checked ? -1 : 1, scale = get("dar").checked ? 2 : 1;
+    const b = sign * scale, x = h + 1 / b, y = k + 1;
+    get("yatay").textContent = fmt(h);
+    get("dusey").textContent = fmt(k);
+    get("kural").textContent = "y = [" + (sign < 0 ? "−" : "") + (scale === 2 ? "2" : "") +
+      (h ? "(x " + (h < 0 ? "+ " : "− ") + Math.abs(h) + ")" : "x") + "]²" +
+      (k ? (k > 0 ? " + " : " − ") + Math.abs(k) : "");
+    get("etiket").textContent = "Sarı raptiye   " + pos(x,y);
+    // Uçlarda u = ±3 ve yükseklik k + 9. Kontrol noktası, tepeyi (h,k) konumuna getirir.
+    get("yeni").setAttribute("d", "M" + X(h - 3 / scale) + " " + Y(k + 9) +
+      "Q" + X(h) + " " + Y(k - 9) + " " + X(h + 3 / scale) + " " + Y(k + 9));
+    get("tepe").setAttribute("cx", X(h));
+    get("tepe").setAttribute("cy", Y(k));
+    get("sari").setAttribute("cx", X(x));
+    get("sari").setAttribute("cy", Y(y));
+    get("iz").setAttribute("d", "M" + X(h) + " " + Y(k) + "H" + X(x) + "V" + Y(y));
+    const r = Math.sqrt(Math.abs(k)) / scale;
+    const roots = k > 0 ? [] : k === 0 ? [h] : [h - r, h + r];
+    get("kokler").innerHTML = roots.map(root =>
+      '<circle cx="' + X(root) + '" cy="176" r="8" stroke="#f3f8ff" fill="none" stroke-width="2"/>').join("");
+    const result = k > 0 ? "Yatay ekseni kesmiyor." : k === 0 ? "Tek kök var. Eğri eksene tepede değiyor."
+      : (k === -2 ? "Kökler yaklaşık " : "Kökler ") + roots.map(fmt).join(" ve ") + ".";
+    get("sonuc").textContent = "Tepe " + pos(h,k) + ", sarı raptiye " + pos(x,y) + ". " + result + " " +
+      (sign < 0 ? "Raptiye solda. Eksi işareti kare alınca kaybolduğu için eğri aynı kaldı." : "Raptiye tepenin " + fmt(1 / scale) + " birim sağında.");
+  }
+  for (const key of ["h","k","yansit","dar"]) get(key).addEventListener("input",draw);
+  draw();
+})();
+</script>
+
 
 <div class="fg-tabs" role="tablist" aria-label="Fonksiyon grafiği deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-t1" role="tab" aria-controls="panel-t1" aria-selected="true" tabindex="0">01 · Çizici ve dönüşümler</button>
@@ -98,7 +178,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="fg-field"><label for="t1k">Dikey kayma k<output id="t1kOut"></output></label><input id="t1k" type="range" min="-5" max="5" step="0.1" value="-3"></div>
 <label class="fg-check" for="t1Parent"><input type="checkbox" id="t1Parent" checked> Ana fonksiyonu da çiz</label>
 <label class="fg-check" for="t1Marks"><input type="checkbox" id="t1Marks" checked> Ölçülen ve tahmin edilen noktaları işaretle</label>
-<div class="fg-row"><button type="button" class="app-btn-ghost" id="t1P1">Germe ve kaydırma</button><button type="button" class="app-btn-ghost" id="t1P2">x eksenine yansıt</button><button type="button" class="app-btn-ghost" id="t1P3">y eksenine yansıt</button><button type="button" class="app-btn-ghost" id="t1P4">sin: periyodu yarıla</button><button type="button" class="app-btn-ghost" id="t1Reset">Sekmeyi sıfırla</button></div>
+<div class="fg-row"><button type="button" class="app-btn-ghost" id="t1P1">Germe ve kaydırma</button><button type="button" class="app-btn-ghost" id="t1P2">x eksenine yansıt</button><button type="button" class="app-btn-ghost" id="t1P3">y eksenine yansıt</button><button type="button" class="app-btn-ghost" id="t1P4">sin: periyodu yarıla</button><button type="button" class="app-btn-ghost" id="t1Reset">Deneyi sıfırla</button></div>
 <p class="fg-note">Sıra önemlidir: önce x'ten h çıkar, sonra b ile çarpılır; f uygulanır, sonuç a ile çarpılıp k eklenir. Bu yüzden b yataydaki her uzaklığı 1/b katına getirir, h ise kaymayı doğrudan verir. a = 0 ya da b = 0 iken dönüşüm geri alınamaz; o zaman tahmin yapılmaz.</p>
 <details class="fg-syntax"><summary>İfade söz dizimi</summary>
 <ul>
@@ -138,7 +218,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="fg-field" id="t2f5"><label for="t2p5"><span id="t2p5N">p5</span><output id="t2p5Out"></output></label><input id="t2p5" type="range" min="-3" max="3" step="0.1" value="0"></div>
 <div class="fg-field" id="t2f6"><label for="t2p6"><span id="t2p6N">p6</span><output id="t2p6Out"></output></label><input id="t2p6" type="range" min="-3" max="3" step="0.1" value="0"></div>
 <div class="fg-row" id="t2Presets"></div>
-<div class="fg-row"><button type="button" class="app-btn-ghost" id="t2Reset">Sekmeyi sıfırla</button></div>
+<div class="fg-row"><button type="button" class="app-btn-ghost" id="t2Reset">Deneyi sıfırla</button></div>
 <p class="fg-note" id="t2Note"></p>
 </aside>
 </div>
@@ -176,7 +256,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <option value="x^2">x²</option><option value="x^3-3*x">x³ − 3x</option><option value="exp(x)">eˣ</option><option value="sin(x)">sin x</option><option value="1/x">1/x</option><option value="x^3">x³</option><option value="2*x+1">2x + 1</option><option value="">Kendi ifadem</option></select></div>
 <div class="fg-field"><label for="t3h">f(x) =</label><input id="t3h" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="x^2" aria-describedby="t3hErr"><p class="fg-error" id="t3hErr" aria-live="polite"></p></div>
 <div class="fg-field"><label for="t3Piece">Tanım kümesini kısıtla</label><select id="t3Piece"></select></div>
-<div class="fg-row"><button type="button" class="app-btn-ghost" id="t3Pos">x² için x ≥ 0</button><button type="button" class="app-btn-ghost" id="t3Sin">sin için [−π/2, π/2]</button><button type="button" class="app-btn-ghost" id="t3Reset">Sekmeyi sıfırla</button></div>
+<div class="fg-row"><button type="button" class="app-btn-ghost" id="t3Pos">x² için x ≥ 0</button><button type="button" class="app-btn-ghost" id="t3Sin">sin için [−π/2, π/2]</button><button type="button" class="app-btn-ghost" id="t3Reset">Deneyi sıfırla</button></div>
 <p class="fg-note">Tanım kümesi, monotonluk aralıkları ve yatay çizgi testi görünür pencerede ölçülür; pencereyi büyütürsen yeni aralıklar ortaya çıkabilir. Tanım kümesinin pencere kenarına değen ucu yalnız pencerenin sınırıdır.</p>
 </aside>
 </div>
@@ -204,7 +284,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="fg-field"><label for="t4b">Yatay çarpan b<output id="t4bOut"></output></label><input id="t4b" type="range" min="-3" max="3" step="0.1" value="1"></div>
 <div class="fg-field"><label for="t4h">Yatay kayma h<output id="t4hOut"></output></label><input id="t4h" type="range" min="-5" max="5" step="0.1" value="0"></div>
 <div class="fg-field"><label for="t4k">Dikey kayma k<output id="t4kOut"></output></label><input id="t4k" type="range" min="-5" max="5" step="0.1" value="0"></div>
-<div class="fg-row"><button type="button" class="app-btn-ghost" id="t4Reset">Sekmeyi sıfırla</button></div>
+<div class="fg-row"><button type="button" class="app-btn-ghost" id="t4Reset">Deneyi sıfırla</button></div>
 <p class="fg-note">Ölçüt: iki grafiğin ikisinin de tanımlı olduğu noktalarda farkların karelerinin ortalamasının karekökü (RMS). Değerler ±10'da kırpılır, böylece bir kutbun yakınındaki tek bir nokta puanı yutmaz. Eşleşme toleransı: RMS ≤ 0.05 ve tanım kümesi uyuşmazlığı noktaların en çok %0.5'i. Aynı grafiği veren birden çok (a, b, h, k) olabilir; senin çözümün gösterilenden farklı olsa da geçerlidir.</p>
 </aside>
 </div>

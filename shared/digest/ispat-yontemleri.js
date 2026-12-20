@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ispat-yontemleri"] = {
   "slug": "ispat-yontemleri",
-  "predict": "Her satırı yatay taşlarla doldurduktan sonra kalan sütuna kaç dikey taş sığar? Açık bir hücre kalır mı?",
+  "predict": "Son sütundaki taşları da yerleştirdiğinde kaç taş kullanmış, kaç kareyi açıkta bırakmış olacaksın? Taşların yönü bu kalanı değiştirir mi?",
   "transfer": {
-    "prompt": "“Ardışık üç tam sayının toplamı her zaman üçün katıdır” diyorsun. Yüz örnek denemeden bunu ortadaki sayı yardımıyla nasıl gösterirsin?",
-    "answer": "Ortadaki sayıya n de. Bir önceki sayı n’den bir eksik, bir sonraki bir fazladır. Topladığında eksikle fazla birbirini götürür ve her tam sayı için 3n kalır."
+    "prompt": "Bir toplantıda herkesin tam üç kişiyle el sıkıştığı söyleniyor. Toplantıda yedi kişi varsa bu mümkün mü? Bir el sıkışmanın kaç kişinin hesabına girdiğini düşün.",
+    "answer": "Yedi kişi için 7 × 3 = 21 kayıt gerekirdi. Her el sıkışma iki kişi tarafından sayıldığı için toplam çift olmalı. 21 tek olduğundan anlatılan toplantı mümkün değil."
   },
   "title": "İspat Yöntemleri: Örnekten Kesinliğe",
   "field": "Matematik",
   "level": "Lise",
   "minutes": 45,
-  "tagline": "Kenarında tek sayıda hücre olan bir kareyi iki hücrelik taşlarla doldurmayı dene. Karşıt tersin nasıl çalıştığını gör, örneğin nerede bittiğini ve ispatın nerede başladığını araştır.",
-  "hook": "İki hücrelik taşlarla kare bir panoyu boşluk bırakmadan kapladım. Panoyu görmeden bir kenarında çift sayıda hücre olduğunu söyleyebilir misin?",
-  "bigIdea": "Kenarında tek sayıda hücre bulunan her karenin alanı tek sayıdır. Böylece “n² çiftse n çifttir” önermesinin karşıt tersini kanıtladın. İki önerme tam olarak aynı durumda yanlışlanacağı için birinin ispatı öteki için de geçerlidir.",
+  "tagline": "İki köşesi eksik bir tahtayı taşlarla örtmeyi dene. Bir örneğin neyi kanıtlayabileceğini ve tüm dizilişleri nasıl eleyebileceğini keşfet.",
+  "hook": "Bir kare hep açıkta kalıyor. Taşları başka türlü dizsen kapanır mı? Bir domino taşı yan yana ya da alt alta iki kareyi örtüyor. Beş sıra ve her sırada beş kare var. Son taşın sığmaması, ilk taşları yanlış koyduğun anlamına gelebilir. Hiçbir dizilişin işe yaramayacağını nasıl gösterirsin?",
+  "bigIdea": "Bir taş koyunca boş kare sayısı iki azalır. <strong>Tek sayıdan iki çıkarırsan yine tek sayı kalır.</strong> 25 ile başlayınca sıfıra ulaşamazsın. Bu gerekçe, henüz denemediğin bütün yerleşimleri de kapsıyor.",
   "story": [
     "5 × 5 kareye önce on yatay taş yerleştir. Her satırda en sağdaki hücre boş kaldı. Bu beş hücreye iki dikey taş koy. Son hücreyi boş gördüğünde arkadaşın itiraz ediyor. “Taşları başka sırada yerleştirseydin belki hepsi sığardı.”",
     "Bu itirazı yalnız bir döşemeye bakarak geçiştiremezsin. Bütün taşları çıkar. Her taş tam iki hücre kapladığına göre kaç tane koyarsan koy, örttüğün hücrelerin sayısı çift olacak. Panonun 25 hücresi var. Şimdi bir hücreyi açıkta bırakma zorunluluğunu, ilk yerleştirme biçiminden bağımsız olarak gösterdin.",
@@ -21,50 +21,86 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
   ],
   "core": [
     {
-      "heading": "Önerme, niceleyici ve karşı örnek",
-      "body": "“7 asaldır” doğru, “7 çifttir” yanlış birer önermedir. “x > 3” ifadesi ise x’in değeri belirlenmemişse açık önermedir. “Her asal tektir” cümlesini çürütmek için tek bir çift asal bulman yeter. 2 böyle bir karşı örnektir. Birden fazla niceleyici varsa sırasına dikkat et. Her doğal sayıdan büyük bir asal bulabilirsin. Ama bütün doğal sayılardan büyük tek bir asal seçemezsin.",
+      "heading": "Bir örnek ne zaman yeter?",
+      "body": "“Her tek sayı asaldır” iddiasını 3, 5 ve 7 doğruluyor gibi görünür. 9 ise tek ve 3 × 3 olduğu için iddiayı çürütür. “Tek bir bileşik sayı var mı?” sorusunu aynı örnekle yanıtlayabilirsin.",
       "formula": "¬∀n P(n) ≡ ∃n ¬P(n)  ·  ¬∃n P(n) ≡ ∀n ¬P(n)  ·  ¬(p ⇒ q) ≡ p ∧ ¬q",
-      "formulaNote": "Sayfanın 01 sekmesindeki altı değilleme sorusu bu üç kuralı sınar; 5. sekmedeki dokuzuncu hatalı ispat, niceleyicilerin yerini değiştirmenin nasıl yanlış bir sonuç ürettiğini gösterir."
+      "formulaNote": "Önce hangi nesneden söz ettiğini, sonra onun sağlaması gereken koşulu yaz.",
+      "more": "“Her” ve “bazı” yer değiştirirse ne olur?",
+      "advancedFormula": true,
+      "further": [
+        "“7 asaldır” doğru, “7 çifttir” yanlış birer önermedir. “x > 3” ifadesi ise x’in değeri belirlenmemişse açık önermedir. “Her asal tektir” cümlesini çürütmek için tek bir çift asal bulman yeter. 2 böyle bir karşı örnektir. Birden fazla niceleyici varsa sırasına dikkat et. Her doğal sayıdan büyük bir asal bulabilirsin. Ama bütün doğal sayılardan büyük tek bir asal seçemezsin."
+      ]
     },
     {
-      "heading": "Koşullu önerme, karşıtı, tersi ve karşıt tersi",
-      "body": "“n² çiftse n çifttir” iddiasını yanlışlayan bir tam sayı arıyorsun. Karesi çift, kendisi tek olmalı. Karşıt tersini yaz. “n tekse n² tektir.” Bu cümleyi yanlışlamak için de aynı tür sayıyı bulman gerekir. Her tek tam sayı n = 2k + 1 biçimindedir. Karesi 2(2k² + 2k) + 1 eder. Aradığın karşı örnek yoktur. Yalnızca ok yönünü değiştirerek elde ettiğin karşıt önerme ise başka bir iddiadır.",
+      "heading": "Kareden kenara nasıl dönersin?",
+      "body": "Kenar tekse her satırın sonunda bir kare artar. Satır sayısı da tek olduğundan artanları ikişer eşleyip bitiremezsin. Demek ki toplam kare sayısı çiftse kenar da çift olmalı. Buna <strong>karşıt ters</strong> yoluyla ispat denir.",
       "formula": "p ⇒ q ≡ ¬q ⇒ ¬p  ·  q ⇒ p ≡ ¬p ⇒ ¬q",
-      "formulaNote": "Başlangıçta p ⇒ q var. Okun yönünü değiştirip iki tarafı da değillersen ¬q ⇒ ¬p elde edersin. İlk bölümde dört biçimin hangi satırlarda yanlışlandığını karşılaştırabilirsin."
+      "formulaNote": "Başlangıçta p ⇒ q var. Okun yönünü değiştirip iki tarafı da değillersen ¬q ⇒ ¬p elde edersin. İlk bölümde dört biçimin hangi satırlarda yanlışlandığını karşılaştırabilirsin.",
+      "more": "İki cümlenin karşı örneği neden aynı?",
+      "advancedFormula": true,
+      "further": [
+        "“n² çiftse n çifttir” iddiasını yanlışlayan bir tam sayı arıyorsun. Karesi çift, kendisi tek olmalı. Karşıt tersini yaz. “n tekse n² tektir.” Bu cümleyi yanlışlamak için de aynı tür sayıyı bulman gerekir. Her tek tam sayı n = 2k + 1 biçimindedir. Karesi 2(2k² + 2k) + 1 eder. Aradığın karşı örnek yoktur. Yalnızca ok yönünü değiştirerek elde ettiğin karşıt önerme ise başka bir iddiadır."
+      ]
     },
     {
-      "heading": "Çelişki ile ispat: √2 bir kesir değildir",
-      "body": "Bir q önermesini kanıtlamak için ¬q'yu varsayıp bir önermeyle değilinin birlikte doğru olduğu bir duruma varılır; böyle bir durum imkânsız olduğundan varsayım yanlıştır. Klasik örnek: √2 = p/q olsun; p ve q pozitif tam sayılar ve kesir sadeleşmiş, yani 1'den büyük ortak bölenleri yok. Kare alınca p² = 2q², demek ki p² çifttir; karşıt ters ile kanıtlanan sonuca göre p de çifttir, p = 2r. Yerine konunca 4r² = 2q², yani q² = 2r²; aynı gerekçeyle q de çifttir. O hâlde 2, hem p'yi hem q'yu böler ve bu, kesrin sadeleşmiş olmasıyla çelişir. Demek ki √2 hiçbir p/q'ya eşit değildir. Dikkat: ispat, \"her pozitif rasyonel sayı sadeleşmiş bir kesirle yazılabilir\" bilgisine dayanır ve onu açıkça söyler.",
+      "heading": "Varsayım kendi kendini çürütürse",
+      "body": "25 karelik tahtayı tam örttüğünü varsay. Kullandığın taş sayısı k ise 2k = 25 olmalı. Hiçbir tam sayı bunu sağlayamaz. Bu çelişki başlangıçtaki varsayımı eler.",
       "formula": "p² = 2q² ⇒ p = 2r ⇒ q² = 2r² ⇒ 2 | q",
-      "formulaNote": "02 sekmesindeki \"√2 için kesir ara\" tezgâhı her payda için en yakın payı dener: |p² − 2q²| en az 1'e iner, 0 olmaz. Bu ispatın öngördüğünün gözlemidir, ispatın kendisi değil."
+      "formulaNote": "İspatı tamamlayan, p ve q’nun aynı anda çift olmasıyla sadeleşmiş kesir koşulunun çatışmasıdır.",
+      "more": "Aynı yöntemi √2 için kullan",
+      "advancedFormula": true,
+      "further": [
+        "√2 bir kesir olsaydı onu sadeleşmiş p/q biçiminde yazabilirdin. Burada p ve q pozitif tam sayılar. Kare alınca p² = 2q² olur. p² çiftse p de çift olmalı. Az önceki sonucun işe yaradığı yer burası.",
+        "p = 2r yazınca q² = 2r² bulursun. O hâlde q da çift. Kesri 2 ile sadeleştirebilirsin. Oysa en başta sadeleşmiş bir kesir seçtin. Çelişki, √2’nin rasyonel olduğu varsayımından geldi."
+      ]
     },
     {
-      "heading": "Durumlara ayırma ve varlık ispatı",
-      "body": "<strong>Durumlara ayırmada</strong> bütün olasılıkları kapsayan birkaç hâl seçilir ve iddia her hâlde ayrı kanıtlanır. n çiftse n = 2k ve n² = 4k², 4'e bölümden kalan 0; n tekse n² = 4(k² + k) + 1, kalan 1. Buradan iki satırda yeni bir sonuç çıkar: iki karenin toplamı 4'e bölündüğünde 0, 1 ya da 2 kalanını verir, hiçbir zaman 3'ü değil; öyleyse 3, 7, 11, 15 … gibi 4k + 3 biçimli sayılar iki karenin toplamı olamaz. <strong>Varlık ispatı</strong> \"öyle bir x vardır\" der. Yapıcı olanı x'i gösterir: (k + 1)! + 2, …, (k + 1)! + (k + 1) sayılarının her biri, 2 ≤ j ≤ k + 1 için j'ye bölünür ve j'den büyüktür, yani k ardışık bileşik sayı vardır. Yapıcı olmayan ispat, √2^√2 rasyonel de olsa irrasyonel de olsa irrasyonel a, b ile aᵇ'nin rasyonel olabileceğini gösterir, ama hangi hâlin geçerli olduğunu söylemez.",
+      "heading": "Bütün durumları kapsa",
+      "body": "Kenar çiftse her satırı yatay taşlarla doldurabilirsin. Tekse bir kare mutlaka açıkta kalır. İki olasılığı da ele aldığın için artık kenarı herhangi bir pozitif tam sayı olan kare hakkında konuşabilirsin.",
       "formula": "n² ≡ 0 ya da 1 (mod 4)  ·  j | (k + 1)! + j,  2 ≤ j ≤ k + 1",
-      "formulaNote": "02 sekmesinde \"Hangi hâl?\" tezgâhı n = 7 için 49 = 4 · 12 + 1 gösterir; \"Ardışık bileşikler\" k = 5'te 722'den 726'ya beş bileşik sayıyı çarpanlarıyla listeler."
+      "formulaNote": "Bir örnek kurarak varlığı, olası bütün kalanları sayarak imkânsızlığı gösterebilirsin.",
+      "more": "Kalanlardan ve örnek kurmaktan iki ispat",
+      "advancedFormula": true,
+      "further": [
+        "n çiftse n², 4’ün katıdır. n tekse n = 2k + 1 ve n² = 4(k² + k) + 1. İki karenin toplamı 4’e bölündüğünde kalan en çok 2 olur. 7’yi iki tam sayının kareleri toplamı olarak yazamazsın.",
+        "Arka arkaya k tane bileşik sayı bulmak için N = (k + 1)! al. N + 2’den N + k + 1’e kadar olan sayılara bak. Her N + j sayısı j’ye bölünür ve j’den büyüktür. İstediğin uzunlukta bir dizi kurdun."
+      ]
     },
     {
-      "heading": "Tümevarım: taban, adım ve neden geçerli olduğu",
-      "body": "Her n ≥ 1 için P(n)'yi kanıtlamak için iki şey gösterilir: <strong>taban</strong> P(1) doğrudur; <strong>adım</strong>, her k ≥ 1 için P(k) doğruysa P(k + 1) de doğrudur. Örnek: 1 + 2 + … + n = n(n + 1)/2. Taban: 1 = 1 · 2/2. Adım: 1 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, ki bu P(k + 1)'dir. İlke neden geçerli? P'nin yanlış olduğu sayılar varsa, doğal sayıların her boş olmayan alt kümesinin bir en küçük elemanı bulunduğundan (iyi sıralama) bunların en küçüğü m olsun. P(1) doğru olduğundan m ≥ 2; m − 1 < m olduğundan P(m − 1) doğrudur ve adım P(m)'yi verir: çelişki. <strong>Güçlü tümevarımda</strong> P(k + 1) için daha küçük durumların hepsi kullanılır; 1'den büyük her sayının asalların çarpımı olduğu böyle kanıtlanır, çünkü k + 1 = a · b'deki a ve b, k'dan çok daha küçük olabilir.",
+      "heading": "Bir başlangıç ve bir geçiş",
+      "body": "Bir sıra dominonun devrilmesini istiyorsun. İlk taşı itmelisin. Üstelik her düşen taş bir sonrakine ulaşmalı. <strong>Tümevarımda</strong> başlangıcı kanıtlarsın, sonra herhangi bir adımdan bir sonrakine geçebildiğini gösterirsin.",
       "formula": "P(1) ∧ ∀k ≥ 1 [P(k) ⇒ P(k + 1)]  ⇒  ∀n ≥ 1 P(n)",
-      "formulaNote": "İki parçadan biri eksikse hiçbir şey kanıtlanmaz: \"n² + n tektir\" iddiasının adımı doğrudur (tek + çift = tek), ama tabanı yanlıştır ve iddia hiçbir n için doğru değildir."
+      "formulaNote": "Başlangıç değeri ile geçişin geçerli olduğu aralık birbirini tamamlamalı.",
+      "more": "Bir toplamı iki yoldan kanıtla",
+      "advancedFormula": true,
+      "further": [
+        "Bir iddia 1 için doğruysa ve doğru olduğu her k için k + 1’de de doğruysa ilk yanlış adım olamaz. Olsaydı hemen öncesi doğru olur, geçiş kuralı bu adımı da doğrulardı.",
+        "Güçlü tümevarımda sıradaki adımı kurarken önceki adımların hepsinden yararlanabilirsin. Örneğin 12’yi asal çarpanlarına ayırmak için 11’in çarpanları yerine 3 ve 4’ünkileri kullanırsın.",
+        "<strong>Aynı toplamı iki yoldan kanıtla</strong>",
+        "1/(1 × 2) + 1/(2 × 3) + … + 1/(n(n + 1)) toplamının her pozitif n için n/(n + 1) olduğunu göster. Tümevarım ve sadeleştirme yöntemleri aynı sonuca nasıl ulaşıyor?",
+        "İlk terim 1/2. Formülde n yerine 1 yazınca da 1/2 elde ettin.",
+        "İlk k terimin toplamının k/(k + 1) olduğunu varsay. Sıradaki terim 1/((k + 1)(k + 2)).",
+        "Ortak payda (k + 1)(k + 2). Pay k(k + 2) + 1 = (k + 1)² olur. Toplam (k + 1)/(k + 2) çıkar. Başlangıç ve geçiş birlikte tümevarımı tamamlar.",
+        "Şimdi tek bir terimi parçala. 1/(i(i + 1)) = 1/i − 1/(i + 1). Örneğin 1/6 = 1/2 − 1/3.",
+        "Ardışık farkları toplayınca her iç kesir bir kez artı, bir kez eksi işaretiyle çıkar. Geriye ilk ve son uçlar kalır.",
+        "1 − 1/(n + 1) = n/(n + 1). Tümevarım bir sonraki toplamın neden doğru olduğunu gösterdi. Ardışık farklar ise formülün nereden geldiğini görünür kıldı."
+      ]
     }
   ],
   "lab": {
-    "intro": "<strong>Yöntemler</strong> bölümünde Teorem 2’nin altında 5, 6 ve 7’yi dene. Bir örnekle genel bir gerekçe arasındaki farkı görmek için <a href=\"#asal-siniri\">kırk asalın ardından gelen değeri</a> de incele.",
+    "intro": "<a href=\"#asal-siniri\">Kırk asal sayıdan sonraki değeri</a> bul. Bir karşı örneğin iddiayı nasıl çürüttüğünü gördükten sonra arama sonuç vermediğinde ne söyleyebileceğini düşün.",
     "experiments": [
       {
         "title": "Kırk başarı, bir yenilgi",
         "predict": "n² + n + 41 ifadesi ilk kırk denemede hep asal çıkarsa bir sonraki sonuç hakkında hangi varsayımı yaparsın?",
-        "do": "02 · Yöntemler sekmesinde “Karşı örnek ve iddiayı sına” bölümünü aç. n² + n + 41 iddiası seçiliyken “Karşı örnek ara”ya bas. Ardından n² − n + 41 iddiasını seç. İki karşı örneğin n değerleriyle bu değerlerde elde edilen sayıları ayrı karşılaştır.",
+        "do": "Yöntemler bölümünde “Karşı örnekle çürütme”ye geç. n² + n + 41 için “Karşı örnek ara”ya bas. Aynı işlemi n² − n + 41 için tekrarla. İlk başarısız n değerlerini ve çıkan iki sayıyı karşılaştır.",
         "observe": "İlk ifade n = 40, ikinci ifade n = 41 için 1 681 verir. İki değer de 41 × 41 olduğundan bileşiktir.",
         "explain": "İlk ifadedeki 40² + 40 + 41 toplamını 40 × 41 + 41 biçiminde yaz. Aynı düşünceyle p bir asal ve n = p − 1 iken n² + n + p ifadesinin p² verdiğini gösterebilirsin."
       },
       {
         "title": "Yüz bin deneme yetmez",
-        "predict": "991n² + 1 hiç tam kare olur mu? n'yi 1'den 100 000'e kadar denediğinizde bir karşı örnek bulunmazsa iddiayı doğru sayar mıydınız?",
-        "do": "Aynı kum havuzunda \"Hazır iddia\" menüsünden \"991n² + 1 hiçbir n ≥ 1 için tam kare değildir\"i seçin ve \"Karşı örnek ara\"ya basın. \"Bu iddia hakkında\" notunu sonuna kadar okuyun.",
+        "predict": "991n² + 1 sayısını n = 1’den 100.000’e kadar hesapladığında hiç tam kare bulamazsan daha büyük sayılar için ne söyleyebilirsin?",
+        "do": "Hazır iddialardan 991n² + 1 ile ilgili olanı seç. “Karşı örnek ara”ya bas. Notu okumadan önce aramanın sınırını yaz. Sonra verilen karşı örnekle karşılaştır.",
         "observe": "\"Denenen n\" 100 000, \"Karşı örnek\" bulunmadı. Not ise iddianın yanlış olduğunu söyler: 991n² + 1'i tam kare yapan en küçük n, 29 basamaklı 12 055 735 790 331 359 447 442 538 767 sayısıdır; sayfa bu çözümü √991'in zincir kesrinden hesaplayıp eşitliği tam sayı aritmetiğiyle doğrular.",
         "explain": "Başarısız bir arama ispat değildir: sonsuz sayıda n vardır ve hiçbir sonlu tarama hepsini kapsamaz. Buradaki iddia, x² − 991n² = 1 Pell denkleminin hiç pozitif çözümü olmadığını söylemekle aynıdır; çözüm vardır ama ilki bir trilyonu çok aşan bir sayıdadır. Goldbach notu da aynı dersi tersinden verir: 4 × 10¹⁸'e kadar denenmiş bir san hâlâ teorem değildir."
       },
@@ -78,7 +114,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
       {
         "title": "Kopuk halka",
         "predict": "Tümevarımın tabanı kalkarsa ya da adım bir yerde kanıtlanamazsa ne kanıtlanmış olur? Kopuk halkanın ötesindeki önermeler yanlış mı olur?",
-        "do": "03 · Tümevarım sekmesinde \"İt\" düğmesine basın. Sonra \"Kopuk halka\" kaydırıcısını k = 4'e getirip yeniden \"İt\"e basın. En sonda kaydırıcıyı \"yok\"a geri alın, \"Taban: P(1) kanıtlandı\" kutusunun işaretini kaldırın ve bir kez daha itin.",
+        "do": "Tümevarım bölümünde “İt”e bas. Kopuk halkayı k = 4’e getirip yeniden dene. Son olarak kopukluğu gider, tabanın işaretini kaldır ve sırayı bir kez daha başlat.",
         "observe": "Varsayılan durumda \"Kanıtlanan önermeler\" P(1) … P(10), \"Kanıtlanmayan\" \"yok (bu on tanede)\". k = 4'te kanıtlanan P(1) … P(4), kanıtlanmayan P(5) … P(10). Taban kapalıyken kanıtlanan \"hiçbiri\" ve durum satırı \"n² + n tektir\" iddiasını örnek verir.",
         "explain": "Tümevarım iki parça ister: taban ilk dominoyu iter, adım her dominonun bir sonrakini devirmesini sağlar. Kopuk halka, P(5) ve sonrasının yanlış olduğunu söylemez; yalnız kanıtlanmadığını söyler. Tabansız bir adım ise doğru olsa bile hiçbir şey kanıtlamaz. 05 sekmesindeki \"Bütün atlar aynı renktir\" ispatında halka k = 1'de kopar: iki atlık grupta iki alt grubun ortak atı yoktur."
       }
@@ -99,16 +135,14 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
     }
   ],
   "worked": {
-    "title": "Aynı toplamı iki yoldan kanıtla",
-    "prompt": "1/(1 × 2) + 1/(2 × 3) + … + 1/(n(n + 1)) toplamının her pozitif n için n/(n + 1) olduğunu göster. Tümevarım ve sadeleştirme yöntemleri aynı sonuca nasıl ulaşıyor?",
+    "title": "Bir sıra daha eklersen ne değişir?",
+    "prompt": "Beş satır ve yedi sütundan oluşan bir tahtanın tamamını domino taşlarıyla örtebilir misin? Altına yedi karelik bir satır daha eklediğinde kararını hangi kanıtla değiştirirsin?",
     "steps": [
-      "İlk terim 1/2. Formülde n yerine 1 yazınca da 1/2 elde ettin.",
-      "İlk k terimin toplamının k/(k + 1) olduğunu varsay. Sıradaki terim 1/((k + 1)(k + 2)).",
-      "Ortak payda (k + 1)(k + 2). Pay k(k + 2) + 1 = (k + 1)² olur. Toplam (k + 1)/(k + 2) çıkar. Başlangıç ve geçiş birlikte tümevarımı tamamlar.",
-      "Şimdi tek bir terimi parçala. 1/(i(i + 1)) = 1/i − 1/(i + 1). Örneğin 1/6 = 1/2 − 1/3.",
-      "Ardışık farkları toplayınca her iç kesir bir kez artı, bir kez eksi işaretiyle çıkar. Geriye ilk ve son uçlar kalır."
+      "5 × 7 = 35. Her taş iki kare örttüğü için taş sayısının iki katı 35 olamaz.",
+      "Altıncı satırla 42 kare elde edersin. Artık 21 taşın alanı yeter. Bu hesap taşların nasıl sığacağını henüz göstermiyor.",
+      "Her sütuna üç dikey taş yerleştir. Yedi sütunun her birini aynı yolla kapat. Hiçbir taş komşu sütuna geçmiyor."
     ],
-    "result": "1 − 1/(n + 1) = n/(n + 1). Tümevarım bir sonraki toplamın neden doğru olduğunu gösterdi. Ardışık farklar ise formülün nereden geldiğini görünür kıldı."
+    "result": "İlk tahta için bütün dizilişleri eledin. İkincisi için bir diziliş kurdun. Şimdi dikdörtgenin iki köşesini çıkarıp alan hesabının sınırını ara."
   },
   "misconceptions": [
     {
@@ -117,7 +151,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
     },
     {
       "myth": "Bir önerme doğruysa karşıtı da (q ⇒ p) doğrudur; tersi de önermeyle aynı şeyi söyler.",
-      "truth": "Önermeye denk olan yalnız karşıt tersidir (¬q ⇒ ¬p). \"n 4'e bölünüyorsa çifttir\" doğru, karşıtı \"n çiftse 4'e bölünür\" yanlış: 2, 6, 10 … çifttir ama 4'e bölünmez. Tersi ¬p ⇒ ¬q, karşıtla denktir ve aynı sayılarda yanlışlanır. 05 sekmesindeki \"Tersini kanıtlamak\" ispatı bu hatayı yapar."
+      "truth": "“4’e bölünen her sayı çifttir” doğru. Okun yönünü çevirince “Her çift sayı 4’e bölünür” elde edersin. 6 bunu çürütür. Karşıt ters için yönü değiştirirken iki koşulu da olumsuzlamalısın."
     },
     {
       "myth": "Tümevarımda asıl iş adımdır; tabanı denetlemek bir formalitedir.",
@@ -180,15 +214,15 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
   },
   "quiz": [
     {
-      "question": "01 sekmesinde \"n 6'ya bölünüyorsa 3'e bölünür\" önermesini N = 100 ile sayıyorsunuz. Karşıt tersi ile tersi kaçar karşı örnek verir?",
+      "question": "Bir öğrenci “Çift sayıda kareden oluşan her tahta domino taşlarıyla örtülür” diyor. Bu iddiayı çürütmek için hangisi yeterli?",
       "options": [
-        "Karşıt tersi 0, tersi 17",
-        "Karşıt tersi 17, tersi 0",
-        "İkisi de 0",
-        "Karşıt tersi 0, tersi 33"
+        "Çift sayıda karesi kalan tek bir tahtanın kaplanamayacağını ispatlamak",
+        "Bir tahtayı on kez deneyip kaplayamamak",
+        "Her dikdörtgenin alanını hesaplamak",
+        "Tek sayıda karesi olan bir tahta bulmak"
       ],
       "answer": 0,
-      "explanation": "Önerme doğrudur (n = 6k = 3 · 2k), karşıt tersi ona denk olduğundan 0 karşı örnek verir. Tersi karşıtıyla denktir: 3'e bölünüp 6'ya bölünmeyen sayılar, yani 3, 9, 15, …, 99. 100'e kadar 33 tane 3'ün katından 16'sı 6'nın katı, geriye 17 kalır."
+      "explanation": "6 × 6 tahtanın çapraz iki köşesini kes. 34 kare kalır ama renklerin sayısı 16 ve 18’dir. Her taş iki renkten birer kare örttüğü için bu tahta bir karşı örnektir."
     },
     {
       "question": "Domino modelinde taban açık ve \"Kopuk halka\" k = 7. \"İt\"e bastıktan sonra P(9) için ne söylenebilir?",
@@ -199,7 +233,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
         "P(9) kanıtlanmıştır, çünkü P(8) ⇒ P(9) halkası sağlam"
       ],
       "answer": 1,
-      "explanation": "Kanıtlanan P(1) … P(7)'dir. P(7) ⇒ P(8) kanıtlanmadığı için P(8)'e ulaşılamaz; P(8) ⇒ P(9)'un sağlam olması, ilk domino P(8)'e kadar düşmedikçe işe yaramaz. Kopuk halka yanlışlık değil, kanıt eksikliği demektir."
+      "explanation": "İlk yedi önermeye ulaştın. Sekizinciye geçiş kopuk. Sonraki adımların geçerli olması, zinciri tek başına yeniden başlatamaz."
     },
     {
       "question": "Biri \"her n ≥ 1 için 2ⁿ ≥ n²\" iddiasını şöyle kanıtlıyor: taban n = 1'de 2 ≥ 1; adımda 2ᵏ⁺¹ = 2 · 2ᵏ ≥ 2k² ≥ (k + 1)². 2k² ≥ (k + 1)² eşitsizliği ise yalnız k ≥ 3 için doğrudur. Doğru değerlendirme hangisi?",
@@ -210,7 +244,7 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
         "Tabanı n = 2 yapmak hatayı düzeltir"
       ],
       "answer": 1,
-      "explanation": "2k² − (k + 1)² = k² − 2k − 1, k ≥ 3 için pozitiftir, k = 1 ve 2'de negatiftir. Kopuk halkalar P(1) ⇒ P(2) ve P(2) ⇒ P(3)'tür ve n = 3'te 2³ = 8 < 9 = 3² ile iddia bozulur. n = 4'te 16 ≥ 16 tabanıyla adım k ≥ 4 için geçerlidir. 05 sekmesindeki yedinci hatalı ispat budur."
+      "explanation": "k = 1 ve k = 2 için 2k² ≥ (k + 1)² adımı işlemiyor. Üstelik n = 3 için 8 < 9. İddiayı n ≥ 4 ile sınırla. Başlangıçta 16 = 16 ve artık her geçiş geçerli."
     }
   ],
   "next": [
@@ -266,13 +300,20 @@ window.ACELYA_DIGEST["ispat-yontemleri"] = {
   "moments": {
     "5 × 5": {
       "at": 530,
-      "question": "İlk dikey taş yerleştiğinde son sütunda kaç hücreyi daha kapatman gerekiyor?",
-      "description": "On yatay taş ile bir dikey taş yerleşti. Son sütunda henüz bir eşleme tamamlanmamış üç hücre var."
+      "question": "On yatay taşın yanına bir dikey taş geldi. Kalan üç kareyi iki taşla tam örtebilir misin?",
+      "description": "Son sütunda beş kare vardı. İlk dikey taş ikisini kapattı. Üç açık kareye yalnız bir tam taş daha sığar."
     },
     "7 × 7": {
       "at": 600,
-      "question": "Son sütunda üçüncü taş henüz yerleşirken kaç tam dikey çift var?",
-      "description": "Yirmi bir yatay çifte iki dikey çift eklendi. Üçüncü dikey taş yerleşiyor, köşeye bir eş kalmıyor."
+      "question": "Üçüncü dikey taş yerine oturduğunda sağ alttaki kareye ne olacak?",
+      "description": "21 yatay ve iki dikey taş 46 kareyi kapladı. Sıradaki taş son üç kareden ikisini alacak. Köşe yine tek kalacak."
     }
+  },
+  "reading": {
+    "question": "Bir kare hep açıkta kalıyor. Taşları başka türlü dizsen kapanır mı?",
+    "intro": "Bir domino taşı yan yana ya da alt alta iki kareyi örtüyor. Beş sıra ve her sırada beş kare var. Son taşın sığmaması, ilk taşları yanlış koyduğun anlamına gelebilir. Hiçbir dizilişin işe yaramayacağını nasıl gösterirsin?",
+    "lens": "Önce bir satıra kaç taş sığacağını düşün. Ardından son sütunu izle. Kenarı beşten yediye çıkarınca hangi sayı değişmeden kalıyor?",
+    "practice": "Tahtada çift sayıda kare kalırsa ne olur?",
+    "takeaway": "Bir döşeme bulmak mümkün olduğunu gösterir. İmkânsızlığı göstermek için her hamlede korunan bir özellik ara. Önce karelerin toplamını, sonra iki rengin sayıları arasındaki farkı kullandın."
   }
 };

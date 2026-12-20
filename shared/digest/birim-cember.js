@@ -5,128 +5,140 @@ window.ACELYA_DIGEST["birim-cember"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Çemberin sağ ucundan iki yönde yola çık. Hangi iz yön değiştiriyor? 60°’yi güneş paneline taşı ve ışınımın hangi oranda azaldığını ölç.",
-  "hook": "Bir dönme dolabın hareketini kaydettin. Görüntüyü iki kez üst üste oynatıyorsun. Bir kayıt ileri, diğeri aynı hızla geri sarılıyor. Sağ uçta üst üste duran iki kabinden biri yükselirken öbürü alçalıyor. Kabinleri birleştiren çizgi hep düşey mi kalır? Çizgi hangi anda merkezin soluna geçer?",
-  "predict": "Çemberin sağ ucundan saat yönünde 60° dönüyorsun. Ters yönde 60° dönen birine göre yatay konumun mu, yüksekliğin mi değişir?",
+  "tagline": "Bir kabinin yerini yalnız yüksekliğinden kestir. Çemberde iki yönü izle, sinüs ve kosinüsün işaretlerini ve dönmenin nasıl bir dalgaya dönüştüğünü gör.",
+  "hook": "Dönme dolapta aynı yüksekliğe iki kez gelir misin? Sağ uçtan başlayıp yukarı doğru dönüyorsun. Bir arkadaşın yalnızca yerden yüksekliğini ölçüyor. Senin yükselmekte mi, alçalmakta mı olduğunu tek bir ölçümden anlayabilir mi? Önce merkeze göre sağını, solunu ve yüksekliğini ayrı ayrı izle.",
+  "predict": "Seçtiğin yönde 120° döndüğünde parlak nokta merkezin hangi tarafında kalır? Yatay ve düşey koordinatlarından hangisinin işareti içi boş halkanınkinden farklı olur?",
   "transfer": {
     "prompt": "Bir dönme dolabın iki kabini, merkezin düşey doğrultusuna göre birbirinin ayna görüntüsü. Birim çemberde bunlardan biri 35° konumundaysa ötekinin açısı ve koordinatları nasıl bulunur?",
     "answer": "Yatay eksenin sağ ucundan saat yönünün tersine ölçtüğünde ikinci açı 180° − 35° = 145° olur. Kabinler aynı yükseklikte olduğundan sinüsleri eşittir. Yatay uzaklıkların yönleri ters olduğu için kosinüslerinin işaretleri farklıdır."
   },
-  "bigIdea": "Bir noktadan iki sayı okuyabilirsin. Merkeze göre sağa ya da sola ne kadar gittiğini kosinüs, yukarı ya da aşağı ne kadar gittiğini sinüs verir. Yarıçapı bir alırsan cetvelde okuduğun işaretli değerler doğrudan bu iki sayıdır.",
+  "bigIdea": "Çemberin merkezini başlangıç, yarıçapını birim al. Bir noktanın yatay koordinatına <strong>kosinüs</strong>, düşey koordinatına <strong>sinüs</strong> deriz. İkisini birlikte bilirsen noktanın yerini bulursun.",
   "story": [
     "İki kabinin arasına gergin bir ip çek. Çember üzerinde iki noktayı birleştiren bu doğru parçasına <strong>kiriş</strong> denir. Merkezden ipin ortasına giden çizgi iki eş dik üçgen oluşturur. Kirişin gördüğü merkez açı α ise üçgenlerin her birinde merkezdeki açı α/2 olur. Birim çemberde ipin yarı uzunluğu sin(α/2), tamamı 2 sin(α/2) kadardır. Şimdi bir kiriş tablosundan sinüsleri nasıl okuyabileceğini biliyorsun. İlk kiriş tablosunu İznik’te doğan Hipparkos’un hazırladığı kabul edilir. Bu tablo kayıp. Batlamyus’un <em>Almagest</em> adlı eserindeki 360 satırlık tabloysa günümüze ulaştı. Çapı 120 birim seçen Batlamyus, her yarım derece için kiriş uzunluğunu verdi. Bir derecelik yayı ele al. Tablodaki değeri bugünkü ondalık gösterime çevirince 1,047222, hesap makinesinde 120 sin(0,5°) yazınca yaklaşık 1,047184 bulursun. Aradaki fark bir birimin on binde birinden bile küçük.",
-    "Yarım kirişi, yani bugünkü sinüsü tablonun merkezine Hint gökbilimcileri koydu. Bilinen ilk sinüs tablosu, Aryabhata'nın <em>Aryabhatiya</em>'sının tek bir kıtasındadır. Metin, yazarın Kali çağının 3600. yılında 23 yaşında olduğunu söyler; bu yıl 499'dur ve kitap çoğu zaman bu yıla tarihlenir, ama ayet metnin o yıl bittiğini yazmaz. Çeyrek çember 3°45′'lik 24 adıma bölünür ve değerlerin kendisi değil, ardışık farkları verilir: 225, 224, 222, 219, … , 22, 7. Farkların toplamı 3438'dir, tablonun yarıçapı. Bu sayı rastgele değildir: çemberin çevresi 360·60 = 21 600 yay dakikası olduğuna göre yarıçap 21 600/2π ≈ 3438 dakikadır. Yarıçap yayla aynı birimle ölçülünce güzel bir şey olur: ilk sinüs 225, yayın kendisi de 225′'dir; küçük yaylarda sinüs ile yay neredeyse eşittir. Bugün aynı fikre <strong>radyan</strong> diyoruz. Kitabın ikinci bölümündeki bir kıta tabloyu kurmanın kuralını verir. Çevirisi tartışmalıdır, ama bir okunuşa göre her fark bir öncekinden, o ana dek birikmiş sinüsün 225'e bölümü kadar küçüktür: 225 − 225/225 = 224, 224 − 449/225 ≈ 222. Böyle okununca kural, sinüsün ikinci türevinin eksi sinüs olmasına benzeyen kesikli bir bağıntıya varır; ayet bunu açıkça söylemez.",
-    "Toplama formülleri bir hesap aracı olarak da çalıştı. 16. yüzyılın sonunda gökbilimciler büyük sayıları çarpmak için 2 cos a·cos b = cos(a − b) + cos(a + b) özdeşliğinden yararlandılar: iki sayıyı tablodan birer kosinüs olarak okumak, açılarının farkını ve toplamını bulmak, bu iki açının kosinüslerini okumak ve toplayıp yarıya bölmek yetiyordu. Örneğin 0.866025 × 0.707107 ≈ cos 30°·cos 45° = (cos 15° + cos 75°)/2 ≈ (0.965926 + 0.258819)/2 ≈ 0.61237. Çarpma, toplama ve çıkarmaya dönüşmüştü. Bu hesaba Yunanca <em>prosthaphaeresis</em> denir; aynı sözcük eski gökbilimde, görünen konumu ortalama konuma indiren düzeltmenin adıdır. Tycho Brahe bu yöntemi gökbilim hesaplarında yaygın kullandı. 1580'de Hven'de, Uraniborg'da yanında çalışan matematikçi Paul Wittich'in yöntemi oraya getirdiği aktarılır. 1614'te John Napier'in logaritması aynı işi daha kolay yapan bir araç oldu.",
-    "Dönme fikri 20. yüzyılda elektroniğe taşındı. 1956'da ABD'li uçak üreticisi Convair'in havacılık elektroniği bölümünde çalışan Jack Volder, B-58 bombardıman uçağının seyrüsefer bilgisayarındaki analog bir çözücüyü (resolver) daha doğru ve hızlı bir sayısal devreyle değiştirmenin yolunu arıyordu. Bulduğu yöntemi 1959'da <em>CORDIC</em> adıyla (İngilizce baş harfleriyle 'koordinat döndüren sayısal bilgisayar') yayımladı: bir oku, tanjantları 1, ½, ¼, … olan açılarla hedefe doğru ileri geri döndürmek. Tanjantlar 2'nin kuvvetleri olduğu için her dönme yalnızca kaydırma ve toplama ister; çarpma devresi gerekmez. 1971'de Hewlett-Packard'da John Walther yöntemi üstel, logaritmik ve hiperbolik fonksiyonları da kapsayan tek bir algoritmada birleştirdi. Bu çalışma 1972'de ilk bilimsel cep hesap makinesi HP-35'e uzandı; cep hesap makinelerinde CORDIC'in ondalık bir türü yaygınlaştı. Bugünkü bilgisayar kütüphaneleri sinüsü çoğunlukla polinom yaklaşımıyla hesaplar; ama çarpma devresinin pahalı olduğu küçük yongalarda CORDIC hâlâ yaşıyor: ARM tabanlı STM32G4 mikrodenetleyicilerinin içinde bir CORDIC birimi bulunur."
+    "Dönme dolabın önünde iki gözlemci olduğunu düşün. İlki kabinin her saniye hangi yükseklikte olduğunu kâğıda işaretliyor. İkincisi aynı anlarda merkeze göre ne kadar sağda ya da solda olduğunu yazıyor. Dolap sabit hızla dönünce iki çizgi de aynı biçimi alır. Birini diğerinin üzerine getirmek için kâğıdı hangi yönde, ne kadar kaydırmalısın?",
+    "Sağ uçta yatay koordinat en büyük değerini alır. Saat yönünün tersine çeyrek tur sonra en büyük değerini alan bu kez yüksekliktir. Bir tur 40 saniye sürüyorsa ilk gözlemcinin tepe noktası ikinci gözlemcininkinden 10 saniye sonra gelir. Trigonometride bu kaymayı açıyla ifade etmek, farklı hızlarda dönen dolapların hareketlerini karşılaştırmayı kolaylaştırır."
   ],
   "core": [
     {
-      "heading": "Dik üçgenden tam tura",
-      "body": "Sağ uçtan başlayıp 60° dön. Merkez, P noktası ve P’nin yatay eksendeki izdüşümü bir dik üçgen kurar. Hipotenüs bir birim olduğu için komşu kenar doğrudan cos 60°, karşı kenar sin 60° uzunluğundadır. P’yi 120°’ye getirince üçgen sola geçer. Yükseklik aynı kalır, yatay koordinat 0,5’ten −0,5’e döner. Kenar uzunluğuna bir de <strong>işaret</strong> ekleyerek her açıyı anlatabiliriz. Yatay eksende yansıma θ’yı −θ’ya götürür. Bu yüzden cos(−θ) = cos θ ve sin(−θ) = −sin θ. Düşey eksende yansıma θ’yı 180° − θ’ya götürür ve yüksekliği korur. Bir tam tur eklediğinde ise her iki koordinat da başlangıç değerine döner.",
-      "formula": "P(θ) = (cos θ, sin θ),   cos²θ + sin²θ = 1",
-      "formulaNote": "Pisagor bağıntısında iki dik kenarın karelerini topla. Yarıçapın karesi her bölgede 1 çıkar. Ekrandaki son basamakta görülebilen küçük fark, sayıların yuvarlanmasından gelir."
+      "heading": "Açıyı bir noktaya dönüştür",
+      "body": "Sağ ucu 0° seç. Saat yönünün tersine dönüşleri pozitif, saat yönündekileri negatif say. Her iki yönde de 60° dönersen merkezin sağında kalırsın. Yukarıya giden noktanın sinüsü pozitif, aşağıya gideninki negatiftir. Açıyı θ harfiyle gösteriyoruz.",
+      "more": "Dik üçgen çemberde nerede?",
+      "further": [
+        "Noktadan yatay eksene bir dik indir. Dik kenar uzunlukları, koordinatların işaretlerini kaldırdığında elde ettiğin sayılardır. Hipotenüs yarıçaptır. Pisagor teoreminden x² + y² = 1 çıkar.",
+        "Çemberi büyüttüğünde gerçek uzunluklar değişir. Konumu birim çembere taşımak için merkeze göre ölçtüğün her iki bileşeni de yarıçapa böl."
+      ],
+      "formula": "x = cos θ,  y = sin θ,  x² + y² = 1",
+      "formulaNote": "Üst uçta koordinatlar (0, 1), sol uçta (−1, 0), alt uçta (0, −1) olur.",
+      "advancedFormula": false
     },
     {
-      "heading": "Radyan: açıyı yay uzunluğuyla ölçmek",
-      "body": "Derece bir gelenektir: tam turu 360 parçaya bölmek. Radyan ise çemberin kendisinden gelir: yarıçapı 1 olan çemberde θ radyanlık açı, uzunluğu θ olan yayı görür; tam tur 2π ≈ 6.283185 radyan, 1 rad ≈ 57.2958°'dir. Analiz bu seçimi zorunlu kılar. Küçük açılarda yay ile yarım kiriş neredeyse eşittir: sin θ ≈ θ, kesin dille sin θ / θ → 1 (θ → 0). Türevin tanımına toplama formülüyle girince sin(θ + h) − sin θ = sin θ·(cos h − 1) + cos θ·sin h çıkar; h'ye bölüp h → 0 alınca ilk terim söner, ikincisi cos θ'ya gider. θ derece olsaydı aynı limit π/180 çıkardı ve sinüsün her türevine 0.01745 çarpanı eklenirdi. Sayfa yay uzunluğunu ayrıca ölçer: yay 1°'lik kirişlerden kurulmuş bir çokgen olarak çizilir; 30°'de kirişlerin toplamı 0.523592, θ'nın radyan değeri 0.523599'dur.",
-      "formula": "s = r·θ,   lim<sub>h→0</sub> (sin h)/h = 1,   (d/dθ) sin θ = cos θ   (θ radyan)",
-      "formulaNote": "Derecede (d/dx) sin x° = (π/180)·cos x°. 1°'lik kiriş 2 sin(Δ/2) ≈ Δ − Δ³/24 olduğundan çokgen yaydan göreli Δ²/24 = 1.27×10⁻⁵ kısa kalır (Δ = π/180); sayfanın tablosu her açıda bu oranı gösterir."
+      "heading": "Bir ölçümle kaç konum bulunur?",
+      "body": "Çemberi yatay bir doğruyla kes. Doğru iki noktadan geçiyorsa yükseklikleri aynı, yatay koordinatları birbirinin ters işaretlisidir. Örneğin 30° ile 150° konumlarında sinüs 1/2 olur. Doğru en üstte veya en altta çembere tek noktada değer.",
+      "more": "Bir yansıma ile bir dönmeyi ayır",
+      "further": [
+        "Düşey eksene göre yansıma (x, y) noktasını (−x, y) konumuna götürür. Saat yönünün tersine çeyrek tur dönüş ise (−y, x) verir. İlkinde yükseklik aynı kalır, ikincisinde önceki yatay koordinat yeni yükseklik olur.",
+        "Noktaya uzanan doğrunun eğimi y/x, yani tan θ’dır. Üst ve alt uçlarda x = 0 olduğu için bu oran tanımsızdır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "İki dönme, bir toplama formülü",
-      "body": "θ kadar dönme, düzlemdeki her oku θ kadar çeviren doğrusal bir dönüşümdür: (1, 0)'ı P = (cos θ, sin θ)'ya, (0, 1)'i ondan 90° ileriye, (−sin θ, cos θ)'ya götürür. Matrisin sütunları bu iki görüntüdür. Önce β sonra α kadar dönmek, bir kerede α + β kadar dönmektir: R(α)·R(β) = R(α + β). Soldaki çarpımı satır × sütun kuralıyla aç: sol üst eleman cos α cos β − sin α sin β, sol alt eleman sin α cos β + cos α sin β çıkar. Sağdaki matrisin aynı yerlerinde cos(α + β) ve sin(α + β) durduğuna göre toplama formülleri iki dönmenin art arda yapılmasından ibarettir; ayrıca ezberlenecek bir bilgi değildir. β = 90° özel hâli çeyrek tur kaymayı verir: sin(θ + 90°) = cos θ, cos(θ + 90°) = −sin θ. β yerine −β koymak fark formüllerini, α = β koymak iki kat açı formüllerini verir. Sayfada α = 30°, β = 45° iken çarpımın sol üst sayısı 0.2588190451 = cos 75°'tir; doğrudan hesapla farkı 5.6×10⁻¹⁷, yalnızca yuvarlama.",
-      "formula": "R(θ) = [cos θ  −sin θ; sin θ  cos θ],   R(α)·R(β) = R(α + β)",
-      "formulaNote": "Satırlar noktalı virgülle ayrılmıştır. det R(θ) = cos²θ + sin²θ = 1: dönme alanı ve yönelimi korur, sütunları birbirine dik birim vektörlerdir."
+      "heading": "Çemberden dalgaya",
+      "body": "Dolap sabit hızla dönerken her saniye bir nokta koy. Sağa doğru geçen zamanı, yukarı doğru merkezden yüksekliği işaretle. Tepede yükseklik yavaş, orta çizgiyi geçerken hızlı değişir. Bir turda sinüs dalgasının bir dönemi tamamlanır.",
+      "more": "Radyan neden hesapları kısaltır?",
+      "further": [
+        "Yay uzunluğunu yarıçapa bölersen açının radyan cinsinden ölçüsünü bulursun. Tam tur 2π radyan, çeyrek tur π/2 radyandır. Birim çemberde açı ile yayın uzunluğu aynı sayıyla ifade edilir.",
+        "Sıfır yakınında küçük bir yayın uzunluğu ile düşey yükseliş birbirine çok yaklaşır. Açı radyan cinsindeyken sin h / h oranı 1’e yaklaşır. Derece cinsinden 1° = π/180 radyan olduğundan dereceyle çizilen sinüsün başlangıç eğimi π/180 olur."
+      ],
+      "formula": "s = rθ",
+      "formulaNote": "Yay uzunluğu s, yarıçap r ve radyan cinsinden açı θ ile ölçülür.",
+      "advancedFormula": true
     },
     {
-      "heading": "Fazörler: iki dalga, tek bir ok",
-      "body": "Dönen bir okun yüksekliği bir sinüs dalgası çizer: boyu A olan ok θ açısındayken yüksekliği A sin θ'dır. B cos θ = B sin(θ + 90°) ise ondan 90° ileride dönen, boyu B olan bir okun yüksekliğidir. İki ok uç uca eklenince toplam ok R = √(A² + B²) boyundadır ve φ kadar öndedir; aynı frekanstaki iki dalganın toplamı yine tek bir sinüs dalgasıdır. Sağ yanı toplama formülüyle açmak A = R cos φ, B = R sin φ verir. Ölçmek ayrı bir sorudur. Bir periyottan alınmış N gürültülü örnekte en büyük örneği genlik saymak <strong>yanlıdır</strong>: gürültünün en çok yukarı ittiği örnek seçilir. <strong>En küçük kareler</strong> ise A ile B'yi bütün örneklerden birlikte kestirir; eşit aralıklı örneklerde sin ile cos birbirine dik olduğundan kestirim kapalı bir toplamdır, <span class=hat>A</span> = (2/N)·Σ yₙ sin θₙ, ve belirsizliği σ√(2/N)'dir: örnek sayısı dört katına çıkınca yarıya iner.",
-      "formula": "A sin θ + B cos θ = R sin(θ + φ),   R = √(A² + B²),   φ = atan2(B, A)",
-      "formulaNote": "A = 3, B = 4 için R = 5, φ = 53.13°. atan2, arctan(B/A)'dan farklı olarak A'nın işaretine de bakar ve doğru bölgeyi seçer: A = −2, B = 2 için φ = 135°, −45° değil."
-    },
-    {
-      "heading": "CORDIC: sinüsü kaydırıp toplayarak bulmak",
-      "body": "Dönme açısını tan δ = 2⁻ᵏ olacak biçimde seçersen R(δ) = cos δ·[1  −2⁻ᵏ; 2⁻ᵏ  1] olur ve köşeli matrisle çarpmak, ikili sayıyı k basamak sağa kaydırıp toplamaktan ibarettir. CORDIC hedef açıya bu açılarla yaklaşır: 45°, 26.565°, 14.036°, 7.125°, … Her adımda kalan açı z'nin işaretine bakar; pozitifse ileri, negatifse geri döner ve tablodaki açıyı z'den düşer. Atılan cos δ çarpanları dönme yönünden bağımsızdır, bu yüzden çarpımları her açı için aynıdır: K = 0.607252935… Başlangıç vektörünü bir kez (K, 0) almak hepsini öder. n adımdan sonra |z| ≤ arctan 2<sup>1−n</sup> olur; sınır her adımda kabaca yarıya iner, yani ortalamada adım başına bir doğru bit. Tek bir açıda ise hata yarılanmaz, dalgalanır: kalan z çok küçük olsa bile bir sonraki adım tam arctan 2⁻ᵏ kadar dönmek zorundadır. Tablodaki açıların toplamı 99.883° olduğundan sayfa |θ| > 90° iken önce tam 90° döner.",
-      "formula": "x ← x − d·2⁻ᵏ·y,   y ← y + d·2⁻ᵏ·x,   z ← z − d·arctan 2⁻ᵏ,   d = +1 (z ≥ 0) ya da −1",
-      "formulaNote": "K = Π 1/√(1 + 2⁻²ᵏ) = 0.607252935008881. Sayfa 300 açının tablosunda eğimi −0.9996 ± 0.0005 bit/adım yazar; durum satırı aynı ölçümü −1.000 ± 0.001 diye yuvarlar."
+      "heading": "İki hareketi tek okta birleştir",
+      "body": "Aynı hızla dönen iki oku düşün. Biri sağa doğru 3, öteki yukarı doğru 4 birimden başlasın. Uç uca eklediklerinde oluşan okun boyu 5’tir. Birlikte döndüklerinde bu boy değişmez. Düşey hareketlerin toplamı da genliği 5 olan tek bir dalga verir.",
+      "more": "Toplama formülünü oklardan çıkar",
+      "further": [
+        "Yatay birim oku θ kadar döndürürsen bileşenleri (cos θ, sin θ) olur. Düşey birim ok hep çeyrek tur ileridedir. Onun bileşenleri (−sin θ, cos θ) olur. Bu iki sütun dönme matrisini kurar.",
+        "Düşey bileşenleri topla. 3 sin θ + 4 cos θ elde edersin. Bu toplamı, başlangıç açısını değiştirdiğin tek bir sinüsle yazabilirsin."
+      ],
+      "formula": "3 sin θ + 4 cos θ = 5 sin(θ + φ)",
+      "formulaNote": "Başlangıç açısı φ için cos φ = 3/5 ve sin φ = 4/5. Bu yüzden φ yaklaşık 53,13° olur.",
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Önce <strong>Birim çember</strong> üzerinde 60° ile 120°’yi karşılaştır. 60°’ye dönüp aynı açıyı güneş panelinde aç. Panelin yüzeyine dik doğrultuyla ışık arasındaki açı 60° iken doğrudan ışınım hangi oranda kalıyor? Çembere dönünce P’yi kendin sürükle. Açı kutusuna π/6 yazıp Enter’a basarak derece ile radyan arasındaki geçişi de deneyebilirsin. Sonraki deneylerde aynı dönmeyi dalgaları toplamak ve sinüsü adım adım hesaplamak için kullanacaksın.",
+    "intro": "<a href=\"#kabin-yuksekligi\">Kabin deneyinde</a> bulduğun iki konumdan birini seç. Aşağıdaki deneylerde yön, çeyrek tur, ölçüm hatası ve hesaplama adımlarını sırayla değiştir.",
     "experiments": [
       {
-        "title": "Yatay uzaklık nasıl yüksekliğe dönüşür?",
-        "predict": "30°’deki P’yi çeyrek tur ilerletirsen yeni yüksekliği, eski yatay koordinatından büyük mü olur?",
-        "do": "30° düğmesine bas ve cos θ değerini not et. <strong>θ'yı 90° artır</strong> düğmesiyle 120°’ye gel. Şimdi sin θ’yı oku. Son olarak 60° ile 120° arasında gidip gel.",
+        "title": "Bir çeyrek tur sonra",
+        "predict": "Saat yönünün tersine çeyrek tur dönünce eski yatay koordinatın hangi koordinata dönüşeceğini tahmin et. İşareti korunur mu?",
+        "do": "Birim çemberde 30°’yi seç ve kosinüsü not et. Açıyı 90° artırıp sinüsü oku. Sonra 60° ile 120°’nin yüksekliklerini karşılaştır.",
         "observe": "İlk konumda x ≈ 0,866. Çeyrek turdan sonra y ≈ 0,866. Hem 60°’de hem 120°’de yükseklik √3/2, yatay koordinatlar ise sırasıyla 1/2 ve −1/2.",
-        "explain": "Çeyrek tur (x, y) noktasını (−y, x) konumuna taşır. Böylece sin(θ + 90°) = cos θ çıkar. İkinci karşılaştırmada iki nokta düşey eksene göre simetrik olduğu için yükseklikleri eşittir.",
+        "explain": "Çeyrek tur dönüşte sağa uzanan bileşen yukarıya döner. Aynı yükseklikte karşı tarafa geçmek ise düşey eksene göre yansımadır.",
         "id": "deney-ceyrek-tur-ileri-sin-90-cos"
       },
       {
-        "title": "tan 90° sonsuz mu?",
-        "predict": "θ 90°'ye yaklaşırken tan θ nasıl büyür? 89.99°'de yaklaşık kaç beklersin? Tam 90°'de kart ne yazar, 90.01°'de ne?",
-        "do": "Birim derece iken açı kutusuna sırayla 89, 89.9 ve 89.99 yazıp her seferinde Enter'a bas; tan θ kartını ve durum satırındaki 'Yaklaşık değer ±1/ε' sayısını not et. Sonra 90 ve 90.01 yaz.",
-        "observe": "tan θ kartı 57.289962, 572.957213 ve 5729.577893 gösterir; durum satırının 1/ε yaklaşımı 57.2958, 572.9578 ve 5729.5780'dir. 90°'de kart 'tanımsız' yazar ve nedenini söyler: cos θ = 0, OP doğrusu x = 1 teğetine paraleldir ve onu hiç kesmez. 90.01°'de kart −5729.577893 okur.",
-        "explain": "90°'den ε radyan geride tan θ = cot ε ≈ 1/ε − ε/3'tür: uzaklık on kat küçülünce değer on kat büyür. 89.99°'de ε = 0.01° = 1.74533×10⁻⁴ rad ve 1/ε = 5729.57795. Durum satırı bunu 5729.5780 diye yuvarlar; kart 5729.577893 okur. Fark ε/3 ≈ 5.8×10⁻⁵'tir. 90°'yi geçince işaret döner. Soldan +∞'a, sağdan −∞'a giden bir fonksiyonun 90°'de 'sonsuz' diye tek bir değeri olamaz; orada değer yoktur. Sayfa sinüs ve kosinüsü dereceden hesapladığı için cos 90° tam 0 çıkar ve kart büyük bir sayı yerine dürüstçe 'tanımsız' yazabilir."
+        "title": "Düşey bir doğrunun eğimi",
+        "predict": "Açı 90°’yi geçerken tanjantın işareti değişir mi? Tam 90°’de sonlu bir değer bekliyor musun?",
+        "do": "Derece biriminde açı kutusuna sırayla 89, 89.9, 90 ve 90.1 yaz. Her seferinde Enter tuşuna bas. Kosinüsü ve tanjantı birlikte oku.",
+        "observe": "Tanjant yaklaşık 57,3’ten 573’e çıkar. Tam 90°’de tanımsızdır. 90,1°’de yaklaşık −573 olur.",
+        "explain": "Sinüs pozitif kalır. Kosinüs artıdan eksiye geçer ve tam 90°’de sıfır olur. Bu yüzden y/x oranına tek bir sonsuzluk değeri veremezsin.",
+        "id": "deney-tan-90-sonsuz-mu"
       },
       {
-        "title": "Gürültüde genlik: tepeye mi bakmalı, bütün örneklere mi?",
-        "predict": "A = 3, B = 4 iken toplam dalganın genliği ve fazı ne olmalı? Her örneğe σ = 0.3'lük gürültü eklenince 'en büyük örnek' yöntemi genliği ortalamada büyük mü, küçük mü bulur? En küçük kareler? Örnek sayısını üç katına çıkarmak tepe yöntemini düzeltir mi?",
-        "do": "Dalgalar ve faz sekmesini aç (A = 3, B = 4, N = 24, σ = 0 varsayılandır). Kuram kartını ve tablonun ilk dört satırını oku. Sonra <strong>Ölçüm gürültüsü σ</strong> kutusuna 0.3 yazıp Enter'a bas; tabloyu ve 'Gürültünün etkisi: 200 tohumun ortalaması' kartını oku. En son <strong>Bir periyottaki örnek sayısı N</strong> menüsünden 72'yi seç ve aynı kartı yeniden oku.",
-        "observe": "Kuram kartı 'R = 5.0000 · φ = 53.13°' yazar. Gürültüsüz örneklerde tepe yöntemi 4.999516 (fark −0.000484), sıfır geçişi 53.1265°, en küçük kareler tam 5.0000 ve 53.1301° verir. σ = 0.3'te tohum 1 için tepe 5.336406, en küçük kareler 5.0420 ± 0.0784 (+0.5 SE). 200 tohumun ortalamasında tepe R'yi +0.1763 ± 0.0166 saptırır, en küçük kareler +0.0014 ± 0.0064; beklenen SE σ√(2/N) = 0.0866. N = 72'de tepenin sapması +0.3676 ± 0.0128'e büyür, en küçük karelerinki −0.0045 ± 0.0037'dir.",
-        "explain": "3-4-5 üçgeni: R = √(3² + 4²) = 5, φ = arctan(4/3) = 53.13°. Gürültüsüz tepe hatası örnekleme aralığından gelir: en büyük örnek 30°'de 4.964102'dir ve parabolik ara değer bunu 4.999516'ya taşır. Gürültüde en büyük örneği seçmek, gürültüsü en çok yukarı itilmiş örneği seçmektir; yöntem sistematik olarak yukarı yanılır ve örnek çoğaldıkça 'şanslı' bir sıçrama olasılığı arttığından yanlılık büyür. En küçük kareler bütün örnekleri sin θₙ ve cos θₙ ile ağırlıklandırıp toplar; gürültünün ortalaması sıfır olduğundan yanlı değildir ve N ile iyileşir: beklenen SE N = 24'te 0.0866, N = 72'de 0.0500."
+        "title": "En yüksek örnek güvenilir mi?",
+        "predict": "Bir dalgaya rastgele ölçüm hatası eklendiğinde yalnız tepeye bakmakla bütün örnekleri kullanmak aynı sonucu verir mi?",
+        "do": "Dalgalar ve faz bölümünü sıfırla. A = 3 ve B = 4 iken genliği oku. Ölçüm gürültüsünü 0.3 yap. 200 denemenin ortalamasını 24 ve 72 örnek için karşılaştır.",
+        "observe": "Kuramsal genlik 5. Bu denemelerde tepe yönteminin ortalama sapması yaklaşık +0,18’den +0,37’ye çıktı. En küçük kareler yönteminin ortalama sapması sıfıra yakın kaldı.",
+        "explain": "En büyük ölçümü seçtiğinde yukarı yönlü hatayı da seçme olasılığın artar. En küçük kareler yöntemi bilinen frekanstaki dalgayı bütün ölçümlere uydurur.",
+        "id": "deney-gurultude-genlik-tepeye-mi-bakmali-butun-orneklere-mi"
       },
       {
-        "title": "CORDIC: her adım bir bit mi?",
-        "predict": "Hedef θ = 30° iken 8, 16 ve 24 adımdan sonra hata kabaca kaç olur? 2⁻ⁿ ile karşılaştır. Bir adım daha eklemek hatayı her zaman küçültür mü?",
-        "do": "Hesap makinesi nasıl hesaplar sekmesini aç (θ = 30°, n = 8, 64 bit kayan nokta). n = 8, n = 16 ve n = 24 düğmelerine sırayla bas; tablodaki 'Hata' satırını ve durum satırındaki 2⁻ⁿ değerini oku. Sonra <strong>Adım sayısı n</strong> kaydırıcısını 3'e getirip <strong>Bir adım daha</strong>'ya bas. En son 'Adım başına kazanılan bit' satırına ve alttaki grafiğe bak.",
-        "observe": "Hata 8 adımda 4.62×10⁻³, 16'da 1.46×10⁻⁵, 24'te 9.18×10⁻⁸; 2⁻ⁿ sırasıyla 3.91×10⁻³, 1.53×10⁻⁵ ve 5.96×10⁻⁸. n = 3'te hata 4.31×10⁻²'dir, bir adım sonra 8.12×10⁻²'ye çıkar. Grafikte bu açının eğrisi 40 adımın 9'unda yukarı sıçrar; 300 açının geometrik ortalaması ise düz bir doğru gibi iner ve tablo eğimi −0.9996 ± 0.0005 bit/adım yazar (beklenen −1).",
-        "explain": "Hata kalan açıdan gelir: 2|sin(z/2)| ≈ |z|, ve n adımdan sonra |z| ≤ arctan 2<sup>1−n</sup>. Sınır her adımda yarıya iner, hatanın kendisi inmez: 3 adımdan sonra z = −2.47°'dir ve dördüncü adım ne olursa olsun 7.125° dönmek zorundadır; kalan açı 4.65°'ye çıkar. Ortalamada ise her adım ikili gösterimde bir basamak doğruluk ekler: 24 adımdan sonra hata 2⁻²⁴ ≈ 6×10⁻⁸ mertebesindedir."
+        "title": "Hesap makinesi hedefi aşarsa",
+        "predict": "Dönüş adımlarını küçültmek her adımda hedefe daha çok yaklaşacağın anlamına gelir mi?",
+        "do": "Hesap makinesinde CORDIC görünümünü seç. 30° hedefiyle adım sayısını 3 yap. Bir adım ilerleyip hataya bak. Ardından 8 ve 16 adımı karşılaştır.",
+        "observe": "Uç noktalar arasındaki hata 3 adımda yaklaşık 0,043 iken 4 adımda 0,081’e çıkar. 8 adımda 0,0046 ve 16 adımda yaklaşık 0,000015 olur.",
+        "explain": "CORDIC her adımda yönünü seçebildiğin sabit büyüklükte bir dönüş uygular. Kalan açı bir sonraki dönüşten küçükse hedefi yeniden aşabilirsin. Derinleş bölümünde ilk üç dönüşün hesabını bulabilirsin.",
+        "id": "deney-cordic-her-adim-bir-bit-mi"
       }
     ]
   },
   "wow": [
     {
-      "title": "Panel üzerinde kosinüsü ölçmek",
-      "body": "Yüzeye dik gelen demeti bir metre genişliğinde düşün. Paneli 60° döndürünce ışığın geldiği yönden görünen genişlik yarım metreye iner. Çemberdeki sarı parça ile panelin ışığa sunduğu genişlik aynı oranda kısalır. Doğrudan gelen 800 W/m²’nin neden 400 W/m²’ye indiğini böylece cetvelle de görebilirsin."
+      "title": "Aynı yüksekliğe ikinci kez ne zaman gelirsin?",
+      "body": "Bir tur 36 saniye sürsün. En sağdan saatin tersi yönde başlayınca saniyede 10° dönersin. 30° konumuna 3. saniyede, 150° konumuna 15. saniyede geldin. Aralık 12 saniye. Bir sonraki 30° için 39. saniyeyi beklemen gerekiyor. Bu kez aralık 24 saniye."
     },
     {
-      "title": "Bilgisayara göre tan 90° = 16 331 239 353 195 370",
-      "body": "Radyanla çalışan bir program tan(π/2) istediğinde 'tanımsız' demez: JavaScript'te Math.tan(Math.PI / 2) tam olarak 16331239353195370 döndürür. Sebep, π/2'nin 64 bitlik bir sayıyla tam yazılamamasıdır: Math.PI / 2 gerçek π/2'den yaklaşık 6.12×10⁻¹⁷ küçüktür ve tan, 90°'nin bu kadar gerisinde yaklaşık 1.633×10¹⁶ değerini alır. Bu sayfa açıyı derece olarak tutarak tuzaktan kaçar: cos 90° tam 0, tan 90° 'tanımsız' çıkar."
+      "title": "Yarım turdaki iki kabin",
+      "body": "Birbirine tam karşılıklı iki kabinin koordinatları ters işaretlidir. Merkezin yerden yüksekliği 12 m ise bir kabin 17 m yüksekliğe geldiğinde karşısındaki 7 m yüksekliğe gelir. Dolap döndükçe bu iki yüksekliğin toplamı 24 m kalır."
     },
     {
-      "title": "Ay'da yol bulan algoritma",
-      "body": "CORDIC, Apollo programındaki Ay aracının (Lunar Roving Vehicle) seyrüsefer sisteminde, aracın Ay modülüne göre yönünü ve uzaklığını hesaplamak için kullanıldı. Intel'in 1980'de çıkardığı 8087 matematik yardımcı işlemcisi de CORDIC'le çalışıyordu ve bu sayede donanımda bir çarpma devresine gerek duymadı; yongasının ROM'unda 2⁻ⁿ'lerin 16 arktanjantı saklıdır. Bu sayfanın adım tablosundaki 'arctan 2⁻ᵏ' sütunu aynı sabitleri derece olarak gösterir."
+      "title": "30° için ilk üç küçük dönüş",
+      "body": "CORDIC yönteminde 45° dönünce 15° fazla gittin. Yaklaşık 26,565° geri dönersen bu kez 11,565° eksik kalırsın. Şimdi 14,036° ileri git. 32,471°’ye ulaştın. Son açı ile hedef arasında yaklaşık 2,471° var."
     }
   ],
   "worked": {
-    "title": "Üç küçük dönüşle 30°’ye ne kadar yaklaşabilirsin?",
-    "prompt": "Hedefin (√3/2, 1/2) noktası. CORDIC yönteminde (K₃, 0) noktasından başla. Sırayla arctan 1, arctan ½ ve arctan ¼ kadar dön. Her adımda yeni koordinatları ve kalan z açısını yaz. Son noktanın hedefe uzaklığının 2|sin(z/2)| olduğunu göster. Bunu arctan 2<sup>1−n</sup> sınırıyla karşılaştır ve adım tablosunda denetle.",
+    "title": "Alçalan kabin nerede?",
+    "prompt": "Yarıçapı 5 m olan dönme dolabın merkezi yerden 7 m yüksekte. Dolap saat yönünün tersine dönüyor. İnişteki kabin yerden 10 m yüksekteyken merkezin kaç metre sağında ya da solundadır?",
     "steps": [
-      "Kazancı hesapla: her adım oku √(1 + 2⁻²ᵏ) kat uzatır. K₃ = 1/√((1 + 1)(1 + ¼)(1 + 1/16)) = 1/√2.65625 = 0.613571991; sayfa bunu 0.613572 diye yuvarlar. Açılar 45°, arctan ½ = 26.565051° ve arctan ¼ = 14.036243°; başlangıç (x, y) = (0.613572, 0), z = 30°.",
-      "k = 0: z = 30° ≥ 0, d = +1. x ← x − y = 0.613572, y ← y + x = 0.613572; z ← 30° − 45° = −15°. k = 1: z < 0, d = −1. x ← x + y/2 = 1.5·K₃ = 0.920358, y ← y − x/2 = 0.5·K₃ = 0.306786; z ← −15° + 26.565051° = 11.565051°.",
-      "k = 2: z > 0, d = +1. x ← x − y/4 = 1.375·K₃ = 0.843661, y ← y + x/4 = 0.875·K₃ = 0.536875; z ← 11.565051° − 14.036243° = −2.471192°. Bütün iş kaydırma ve toplamaydı: 1.375 ikili tabanda 1.011, 0.875 ise 0.111'dir.",
-      "Karşılaştır: cos 30° = 0.866025, sin 30° = 0.5. Farklar −0.022364 ve +0.036875, hata √(0.022364² + 0.036875²) = 0.04313. Ok 30° − z = 32.4712° yönündedir ve boyu 1'dir; bu yüzden hata 2·sin(2.471192°/2) = 0.04313 ile aynıdır. Sınır arctan 2<sup>1−3</sup> = 14.036243°, |z| = 2.471192° bunun altındadır.",
-      "Sayfada denetle: Hesap makinesi sekmesinde Adım sayısı n'yi 3'e getir. Adım tablosu k = 0, 1, 2 satırlarında + − + yönlerini, kalan z için −15.0000°, 11.5651°, −2.4712°'yi (−2.471192°'nin dört ondalığı; 11.5651 − 14.0362 = −2.4711) ve x, y için 0.613572 / 0.613572, 0.920358 / 0.306786, 0.843661 / 0.536875'i gösterir; sonuç tablosunda hata 4.31×10⁻², kalan açı −2.471192°, sınır ≤ 14.036243°. Bir adım daha'ya basınca hata 8.12×10⁻²'ye çıkar: dördüncü adım 7.125° dönmek zorundadır."
+      "Yerden ölçülen yükseklikten merkezinkini çıkar. Kabin 10 − 7 = 3 m yukarıda. Yarıçapa bölünce sinüs 3/5 = 0,6 olur.",
+      "Yatay koordinatın karesi 1 − 0,6² = 0,64. İki seçenek var. Kosinüs 0,8 ya da −0,8 olabilir.",
+      "Sağ taraftaki kabin yükselir, soldaki alçalır. İnişte olduğumuz için yatay koordinat −0,8 olur. Metreye dönmek için yarıçapla çarp."
     ],
-    "result": "Üç dönüşten sonra (x, y) ≈ (0,843661; 0,536875) ve kalan açı −2,4712° olur. Eksi açı, hedefi biraz geçtiğini gösterir. İki birim vektörün uçları arasındaki uzaklık 2|sin(z/2)| ≈ 0,0431’dir. Açı hatası dereceyle, uçlar arasındaki hata ise birim çemberin uzunluk ölçeğiyle ölçülür."
+    "result": "Kabin, merkezden geçen düşey doğrunun 4 m solundadır. Yalnızca yükseklik verilseydi 4 m sağdaki konum da mümkün olurdu."
   },
   "misconceptions": [
     {
-      "myth": "Sinüs ve kosinüs yalnızca dik üçgende tanımlıdır; 90°'den büyük açıların sinüsü olmaz.",
-      "truth": "Dik üçgen tanımı yalnız dar açılar içindir; birim çember tanımı her gerçel açıya bir nokta, dolayısıyla bir kosinüs ve sinüs verir ve dar açılarda eski tanımla çakışır. Sayfada 150°'ye bas: cos θ = −0.866025, sin θ = 0.500000, referans açı 30°, II. bölge. Negatif açılar saat yönünde dönmektir: kutuya −30 yaz, sayfa aynı noktayı 330° olarak alır."
+      "myth": "Yüksekliği biliyorsam açıyı da tek başına bulabilirim.",
+      "truth": "Bir tur içinde 30° ve 150° aynı sinüsü verir. Yatay konumun işareti bu iki açıyı ayırır."
     },
     {
-      "myth": "Radyan da derece gibi bir birimdir; hangisini kullandığın fark etmez.",
-      "truth": "Değer dönüştürülebilir ama formüller dönüştürülemez. sin θ ≈ θ ve (sin θ)′ = cos θ yalnız radyanda doğrudur: sin 0.1 = 0.0998, oysa sin 0.1° = 0.001745. Derecede türeve π/180 çarpanı girer, Taylor serisi x − x³/6 + … de bozulur. Radyan bir oran olduğu için boyutsuzdur: yay uzunluğu bölü yarıçap."
+      "myth": "Negatif açı sağa doğru hareket demektir.",
+      "truth": "Eksi işareti saat yönünde dönüşü belirtir. −120° konumunda hem yatay hem düşey koordinat negatiftir."
     },
     {
-      "myth": "tan 90° sonsuzdur.",
-      "truth": "tan 90° tanımsızdır: cos 90° = 0 olduğundan sin/cos sıfıra bölmedir ve OP doğrusu x = 1 teğetine paralel kalıp onu hiç kesmez. 90°'ye soldan yaklaşınca tan θ +∞'a, sağdan yaklaşınca −∞'a gider; sayfada 89.99° için 5729.577893, 90.01° için −5729.577893 okursun. 'Sonsuz' bir değer değil, bir limit davranışının adıdır."
-    },
-    {
-      "myth": "Hesap makinesi sinüs değerlerini içindeki büyük bir tablodan okur.",
-      "truth": "Hesap makinesi her açının sinüsünü saklamaz, hesaplar. CORDIC yalnızca arctan 2⁻ᵏ gibi birkaç düzine sabit tutar ve gerisini kaydırıp toplayarak bulur; bugünkü kütüphaneler ise açıyı küçük bir aralığa indirip bir polinom hesaplar. Uzun sinüs tabloları, yüzyıllarca hesabı elle yapan insanlar içindi."
+      "myth": "Bir kabin en yüksek noktaya geldiğinde durur.",
+      "truth": "Tam o anda düşey hızı sıfırdır. Dolap sabit hızla dönüyorsa kabinin yatay hızı o anda en büyük değerine ulaşır."
     }
   ],
   "glossary": [
@@ -164,55 +176,46 @@ window.ACELYA_DIGEST["birim-cember"] = {
     }
   ],
   "bridge": {
-    "heading": "Üniversiteye köprü",
     "body": [
-      "Lisede trigonometri bir formül listesidir; üniversitede listenin arkasındaki nesneler öne çıkar. <strong>Analiz / Kalkülüs</strong> derslerinde sin ve cos, türevleri birbirine dönen fonksiyonlar olarak yeniden tanınır: y″ + y = 0 denkleminin y(0) = 0, y′(0) = 1 koşulunu sağlayan tek çözümü sin'dir ve Taylor serileri bu tanımdan çıkar. Karmaşık sayılarda aynı nokta e<sup>iθ</sup> = cos θ + i sin θ olarak yazılır ve dönmek bir çarpmaya dönüşür. <strong>Lineer Cebir</strong>'de R(θ) matrisleri <strong>SO(2)</strong> grubunu kurar: determinantı 1 olan ortogonal 2×2 matrisler. Üç boyutta dönmeler SO(3)'tür ve artık sıranın önemi vardır: önce x sonra y ekseni çevresinde 90° dönmek, ters sırayla yapılanla aynı sonucu vermez. Bilgisayar grafiği, robotik ve uzay araçları yönelimi çoğunlukla <em>kuaterniyonlarla</em> tutar: dört sayılık bu nesneler dönmeleri birleştirmeyi ve iki yönelim arasında yumuşak geçişi kolaylaştırır.",
-      "<strong>Sinyaller ve Sistemler</strong> dersinde A sin ωt + B cos ωt = R sin(ωt + φ) fazör hesabının çekirdeğidir; <strong>Fourier serisi</strong> periyodik bir sinyali bu tür terimlerin toplamı olarak yazar ve katsayıları, sayfadaki en küçük kareler toplamlarının sürekli hâlidir: a<sub>n</sub> = (2/T)∫ f(t)·cos(nωt) dt. Elektrik devrelerinde 50 Hz'lik şebeke gerilimi saniyede 50 tur dönen bir okun izdüşümüdür ve bobinle kondansatörün etkisi 90°'lik dönmelerle hesaplanır. <strong>Sayısal Analiz</strong>'de soru 'sin x'i nasıl hesaplarız?' olur: açıyı küçük bir aralığa indirmek (bu sayfanın 0°–45°'e indirmesi gibi), minimax polinomları ve makine epsilonu ε = 2⁻⁵². <strong>Bilgisayar Mimarisi</strong> ve sayısal tasarım derslerinde aynı soru donanıma iner: kayan ve sabit nokta gösterimi, kaydırıcılar, toplayıcılar, CORDIC'in hiperbolik ve doğrusal kipleriyle eˣ, ln x, √x ve bölme."
+      "CORDIC yönteminde k numaralı adımda arctan(2⁻ᵏ) kadar dönersin. Kalan açı sıfır ya da pozitifse d = 1, negatifse d = −1 seç. Yeni koordinatları eski x ve y değerleriyle eş zamanlı hesapla. Yeni x = x − d·2⁻ᵏy, yeni y = y + d·2⁻ᵏx. Okun boyu her adımda √(1 + 2⁻²ᵏ) katına çıkar. Başlangıçta bu çarpanların çarpımına bölersen sonda okun boyu tekrar 1 olur.",
+      "30° hedefi için üç adımda başlangıç vektörü yaklaşık (0,613572, 0) olur. Önce 45° ileri, sonra yaklaşık 26,565° geri, son olarak 14,036° ileri dön. Elde edilen yatay ve düşey koordinatlar yaklaşık 0,843661 ve 0,536875. Hedef noktaya düz uzaklık bir kiriş uzunluğudur. İki açı arasındaki fark z ise bu uzunluk 2|sin(z/2)|, burada yaklaşık 0,0431 birimdir."
     ],
     "topics": [
-      "Fourier serileri",
-      "Fazörler ve AC devreler",
-      "SO(2), SO(3) ve kuaterniyonlar",
-      "Karmaşık üstel e<sup>iθ</sup>",
-      "y″ + y = 0 ve harmonik salınıcı",
-      "Makine epsilonu ve yuvarlama",
-      "CORDIC ve donanım aritmetiği",
-      "En küçük kareler kestirimi"
+      "Dönme matrisi",
+      "Kiriş uzunluğu",
+      "CORDIC algoritması"
     ]
   },
   "quiz": [
     {
-      "question": "sin θ = 0.6 ve θ II. bölgedeyse cos θ kaçtır?",
+      "question": "Bir kabin birim çemberin sol yarısında. Sinüsü 0,6 ise kosinüsü hangisidir?",
       "options": [
-        "0.8",
-        "−0.8",
-        "−0.6",
-        "0.4"
+        "0,8",
+        "−0,8",
+        "−0,6"
       ],
       "answer": 1,
-      "explanation": "Birim çemberde cos²θ + sin²θ = 1, yani cos²θ = 1 − 0.36 = 0.64 ve |cos θ| = 0.8. II. bölgede P, y ekseninin solundadır, bu yüzden cos θ = −0.8. 0.4 cevabı 1 − 0.6'dan gelir: özdeşlik kareler içindir. θ ≈ 143.13°'tür; açı kutusuna 143.13 yazınca cos θ kartı −0.799999 okur (143.13°, tam açının yuvarlanmış hâlidir)."
+      "explanation": "x² = 1 − 0,36 = 0,64. Merkezin solunda x negatiftir. Bu yüzden x = −0,8."
     },
     {
-      "question": "Hesap makinen derece kipindeyken f(x) = sin x fonksiyonunun x = 0'daki eğimi (türevi) yaklaşık kaçtır?",
+      "question": "60° konumundaki noktayla aynı yükseklikte, fakat karşı taraftaki nokta hangi açıdadır?",
       "options": [
-        "Tam 1, radyandaki gibi",
-        "π/180 ≈ 0.01745",
-        "180/π ≈ 57.3",
-        "0, çünkü sin 0 = 0"
-      ],
-      "answer": 1,
-      "explanation": "Derece kipinde makine sin(πx/180) hesaplar; zincir kuralı türeve π/180 çarpanını getirir: x = 0'da (π/180)·cos 0 = 0.01745. Sınamak için: sin 1° = 0.017452, yani 1 derecelik adımda yükseklik 0.01745 artar. Türevin tam cos x olması yalnız radyanda geçerlidir; analizin radyanla çalışmasının nedeni budur. Fonksiyonun 0 olması eğiminin de 0 olması demek değildir."
-    },
-    {
-      "question": "Bir CORDIC biriminden sonucu yaklaşık 24 bit doğrulukla vermesi isteniyor. Hangisi en iyi tahmindir?",
-      "options": [
-        "Yaklaşık 24 adım; her adım ortalamada bir doğru bit ekler",
-        "Tam 24 adım; hata her adımda kesin olarak yarıya iner",
-        "Yaklaşık 5 adım; çünkü 2⁵ = 32 > 24",
-        "Yaklaşık 240 adım; her bit on adım ister"
+        "120°",
+        "300°",
+        "240°"
       ],
       "answer": 0,
-      "explanation": "n adımdan sonra kalan açı en çok arctan 2<sup>1−n</sup>, yani kabaca 2<sup>1−n</sup> radyandır: sınır her adımda yarıya iner, bu da adım başına bir bit demektir. Ama 'kesin olarak yarıya iner' yanlıştır: sayfada θ = 30°'de hata 40 adımın 9'unda büyür (3 adımda 4.31×10⁻², 4 adımda 8.12×10⁻²). Kural ortalamada geçerlidir; varsayılan tohumda tablo eğimi −0.9996 ± 0.0005 bit/adımdır. 30°'de 24 adımdan sonra hata 9.18×10⁻⁸ ≈ 2<sup>−23.38</sup>'dir."
+      "explanation": "180° − 60° = 120°. Düşey eksene göre yansıma sinüsü korur. 300° ise yatay eksene göre yansımadır."
+    },
+    {
+      "question": "Yarıçapı 10 m olan bir dolapta bir kabin çeyrek tur dönerken kaç metre yol alır?",
+      "options": [
+        "10 m",
+        "10π m",
+        "5π m"
+      ],
+      "answer": 2,
+      "explanation": "Çeyrek tur π/2 radyandır. Yarıçapla çarptığında yay uzunluğu 10 × π/2 = 5π metre olur."
     }
   ],
   "next": [
@@ -263,13 +266,20 @@ window.ACELYA_DIGEST["birim-cember"] = {
   "moments": {
     "Saat yönünün tersi": {
       "at": 500,
-      "question": "Parlak nokta 60°’de. Halkanın da yatay koordinatı 0,5 mi?",
-      "description": "İki nokta aynı düşey çizgi üzerinde. Parlak noktanın yüksekliği yaklaşık 0,866, halkanınki −0,866."
+      "question": "Parlak nokta 60° döndü. Hangisi halkanınkiyle aynı, yatay konum mu yükseklik mi?",
+      "description": "İkisi de merkezin 0,5 birim sağında. Parlak nokta yaklaşık 0,866 birim yukarıda, halka aynı miktarda aşağıda."
     },
     "Saat yönü": {
-      "at": 500,
-      "question": "−60°’de hangi iz yatay eksenin altında kaldı?",
-      "description": "Sinüs yaklaşık −0,866’ya indi. Kosinüs 0,5 olduğu için nokta hâlâ merkezin sağında."
+      "at": 750,
+      "question": "Açı −90° olduğunda sarı çizgi neden kayboldu? Düşey çizginin boyu ne kadar?",
+      "description": "Parlak nokta tam altta. Yatay koordinat sıfır, düşey koordinat −1. Merkezle nokta arasındaki düşey uzaklık bir yarıçap."
     }
+  },
+  "reading": {
+    "question": "Dönme dolapta aynı yüksekliğe iki kez gelir misin?",
+    "intro": "Sağ uçtan başlayıp yukarı doğru dönüyorsun. Bir arkadaşın yalnızca yerden yüksekliğini ölçüyor. Senin yükselmekte mi, alçalmakta mı olduğunu tek bir ölçümden anlayabilir mi? Önce merkeze göre sağını, solunu ve yüksekliğini ayrı ayrı izle.",
+    "lens": "Parlak nokta kabinin, içi boş halka ters yönde dönen eşinin yerini gösteriyor. Sarı yatay çizgiyi takip et. İki nokta ne zaman merkezin soluna geçiyor?",
+    "practice": "Yükseklikten konumu bul",
+    "takeaway": "Sinüs, merkeze göre düşey konumu verir. Aynı yükseklikteki iki noktayı kosinüsün işareti ayırır. Dönüş yönünü de biliyorsan hangi kabinin yükseldiğini söyleyebilirsin."
   }
 };

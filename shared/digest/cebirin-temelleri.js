@@ -6,49 +6,78 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
   "level": "Lise",
   "minutes": 40,
   "tagline": "Bir terazide keseleri açmadan tart. İki kefeden birer kese kaldırınca neden denge korunur? Aynı fikri denklemlere ve bir alan bilmecesine taşı.",
-  "hook": "Bir kefede iki kapalı kese ve üç pul, ötekinde bir kese ve birkaç pul var. Terazi dengede. Keselerin eşit ağırlıkta olduğunu biliyorsun. Bir kesenin kaç pul ettiğini öğrenmek için ilk hangisine uzanırsın?",
-  "predict": "İki kefeden de birer kese alırsan geriye ne kalır? Tek bir keseyi dengelemek için kaç pul gerekecek?",
+  "hook": "İçini görmediğin bir keseyi nasıl tartarsın? Terazinin sol kefesinde iki kese ve üç pul var. Sağ kefeye bir kese koyup denge kurulana kadar pul ekliyorsun. Bütün keseler eşit ağırlıkta. Bir kesenin kaç pul ettiğini bulmak için teraziden önce hangi yükleri kaldırırdın?",
+  "predict": "Sağ kefedeki pul sayısını seç. İki çizgili keseyi kaldırınca hangi yükler kalır? Terazinin başta dengede olması için bir kese kaç pul etmeli?",
   "transfer": {
-    "prompt": "Bir arkadaşın x² = 5x denkleminde iki tarafı x’e bölüp yalnız x = 5 sonucunu buluyor. Hangi çözüm kayboldu?",
-    "answer": "Sıfıra bölme tanımsız olduğundan x’e bölmek, baştan x’in sıfır olamayacağını varsayar. Oysa x = 0 ilk eşitliği sağlar. Denklemi x(x − 5) = 0 biçiminde yazarsan iki çözümü de görürsün."
+    "prompt": "Bir yarışta ilk ve ikinci gün eşit sayıda puan kazananlar da var. İlk günün puanından ikinci günün puanını çıkar. Farka x de. x² = 7x koşulunu sağlayan herkes finale kalıyor. İki yanı x’e bölen hakem kimi dışarıda bırakır? Kararını iki örnekle denetle.",
+    "answer": "x(x − 7) = 0 için fark 0 ya da 7’dir. 9 ve 9 puan alan yarışmacı 0 = 0 eşitliğini, 12 ve 5 puan alan yarışmacı 49 = 49 eşitliğini sağlar. Hakem x’e bölünce iki gün eşit puan kazananları eler. Sıfır olasılığını ayrıca incelemesi gerekir."
   },
-  "bigIdea": "Keselerin içini görmeden de birer kese alabilirsin. İki yükten aynı miktarı çıkarıp sonra geri koyabildiğin için ilk dengeyi sağlayan değer, yeni dengeyi de sağlar. Denklemi sadeleştirirken aradığımız güvence budur.",
+  "bigIdea": "Her keseye aynı adı, <strong>x</strong>’i ver. İki kefeden birer kese kaldırmak iki taraftan da x çıkarmaktır. Aynı keseleri geri koyabilirsin. Bu yüzden ilk dengeyi sağlayan her değer son dengeyi de sağlar. Tersi de geçerlidir.",
   "story": [
     "Kesenin ağırlığına x adını ver. Bir kefedeki iki kese üç pulla birlikte 2x + 3 eder. Burada x’in değerini henüz bilmiyorsun. Yine de o kefeden bir kese alırsan x + 3 kalacağını söyleyebilirsin. Cebrin önemli bir gücü, sayıyı öğrenmeden onunla ne yapılabileceğini görebilmektir.",
-    "Simgelerden önce de insanlar bilinmeyenlerle akıl yürütüyordu. Eski Babil’den bir tablette alanı 60 olan bir dikdörtgen sorulur. Boyu eninden 7 fazla. Kâtip farkın yarısını alır, karesini alana ekler ve bulduğu sayının karekökünden farkın yarısını çıkarır. Aşağıdaki çözümde bu adımların her birini dikdörtgenin bir parçasıyla eşleştireceksin. İskenderiyeli Diophantos ise <em>Arithmetica</em> adlı eserinde bilinmeyen sayı ve kuvvetleri için kısaltmalar kullandı. Bugünkü x yazısına gelene kadar aynı soruların dili defalarca değişti.",
-    "Bağdat'taki Bilgelik Evi'nde Halife Me'mûn'un himayesinde çalışan Muhammed bin Musa el-Harezmî (yaklaşık 780–850), <em>Hisab el-cebr ve'l-mukabele</em> adlı kitabını tamamen sözcüklerle yazdı. <strong>El-cebr</strong> \"tamamlama\", yani eksi terimi karşı tarafa ekleyerek gidermek; <strong>el-mukabele</strong> \"dengeleme\", yani iki taraftaki aynı türden terimleri sadeleştirmektir. Denklemleri altı ölçünlü türe ayırır; \"kareler ve kökler sayılara eşit\" türünün örneği x² + 10x = 39'dur. Çözüm bir resimdir: kenarı x olan karenin dört yanına 10/4 genişliğinde şeritler eklenir, köşelere alanı 25/4 olan dört küçük kare konunca alanı 64, kenarı 8 olan büyük kare çıkar; kenar x + 5 olduğundan x = 3. \"Cebir\" (ve \"algebra\") sözcüğü bu kitabın adından gelir.",
-    "Harflerle hesap çok sonra geldi. François Viète 1591'de Tours'da yayımlanan <em>In artem analyticam isagoge</em>'de bilinmeyenler için ünlüleri, bilinen nicelikler için ünsüzleri kullandı. Descartes'ın 1637'de <em>Yöntem Üzerine Konuşma</em>'nın eki olarak çıkan <em>La Géométrie</em>'si bugünkü alışkanlığı yerleştirdi: alfabenin sonundaki x, y, z bilinmeyenler, başındaki a, b, c sabitler. Üs gösterimini de kullanan Descartes kareleri yine de çoğu zaman aa diye yazıyordu. Bu sayfadaki her satır, bu dört bin yıllık yolun sonunda gelen birkaç simgeyle yazılıyor."
+    "Alanı 60 birimkare olan bir dikdörtgen düşün. Boyu eninden 7 fazla. Babil matematiğinde karşılaşılan bir yöntem, bu farkın yarısını alıp karesini alana eklemektir. Birazdan bu işlemi kareye dönüştürdüğün parçaların arasında görebilirsin. Çözüm yolunu bulmak için harf kullanmak zorunda değilsin. Harfler aynı yolu başka sayılarla anlatmayı kolaylaştırır.",
+    "Hârizmî, cebir kitabında bugün x² + 10x = 39 diye yazacağımız bir soruyu sözcüklerle anlatır. Çözümünü bir kâğıda çizebilirsin. Kenarı x olan bir kareye genişliği 2,5 olan dört şerit ekle. Dört boş köşe kaldı. Her birinin alanı 6,25. Eksikleri tamamlayınca alan 39 + 25 = 64, yeni kenar 8 olur. Büyük karenin kenarı x + 5 olduğuna göre küçük karenin kenarı 3 birimdir.",
+    "Şeritlerin yerini değiştir. Dört dar şerit yerine eni 5 birim olan iki uzun şeridi, biri karenin üstüne öteki sağına gelecek biçimde koy. Artık yalnızca bir boş köşe var. Alanı yine 25. Aynı denklem için iki farklı çizim yaparak hangi sayının neden eklendiğini gördün. Sıra 7 birimlik şeritte. Onu iki eş parçaya ayırınca eksik köşenin alanı ne olur?"
   ],
   "core": [
     {
-      "heading": "Her x için mi, yalnız bir x için mi?",
-      "body": "Elinde 3x + 2 − x + 5 ifadesi var. Üç keseden birini alıp kalan pulları toplarsan 2x + 7 elde edersin. Her iki ifade de x = 2 için 11, x = 5 için 17 eder. Eşitliğin başka her değerde de geçerli olduğunu tek tek deneyerek gösteremezsin. Buna karşılık benzer terimleri toplamak, aynı sonuca bütün değerler için ulaşmanı sağlar. Her iki ifadenin tanımlı olduğu bütün değerlerde doğru kalan böyle bir eşitliğe <strong>özdeşlik</strong> denir. Dikdörtgenin alanını hem bütün olarak hem dört parçayı toplayarak yazmak da bir özdeşlik verir.",
-      "formula": "(x + p)(x + q) = x² + (p + q)x + pq",
-      "formulaNote": "Çarpanlara ayırma bu eşitliği tersinden okur: x² + 5x + 6'da çarpımı 6, toplamı 5 olan 2 ve 3 aranır, sonuç (x + 2)(x + 3). Katsayı a ≥ 2 ise çarpımı a·c olan çift aranır ve orta terim bölünüp gruplanır."
+      "heading": "Bir bilinmeyene ad ver",
+      "body": "2x, iki eş kesenin ağırlığıdır. Sağda sekiz pul varsa dengeyi 2x + 3 = x + 8 diye okursun. İki yandan x çıkarınca x + 3 = 8 kalır. Üçer pul kaldırınca x = 5. Şimdi geri git. Başta her kefede 13 pul ağırlık vardı.",
+      "more": "Her değer mi, tek değer mi?",
+      "further": [
+        "x = 5, bu denklemin çözümüdür. 2x + 3 = 2x + 3 eşitliği ise her x için doğrudur. Tanımlı olduğu her değerde doğru kalan eşitliğe özdeşlik denir. 2x + 3 = 2x + 8 hiçbir x için doğru olamaz.",
+        "Bir dikdörtgende en x + 2, boy x + 3 olsun. Köşeden x’e x bir kare ayır. Kalan iki şeritle küçük köşe parçasının alanları 2x, 3x ve 6 olur. Hepsini toplayınca (x + 2)(x + 3) = x² + 5x + 6 özdeşliğini elde edersin. Ters yönde okumak çarpanlara ayırmaktır."
+      ],
+      "formula": "ax + b = cx + d  ⇒  (a − c)x = d − b",
+      "formulaNote": "a ve c farklıysa a − c’ye böl. Eşitse b ile d’yi karşılaştır.",
+      "advancedFormula": true
     },
     {
-      "heading": "Denklemi geri sar",
-      "body": "2x + 3 = x + 8 eşitliğinde önce iki taraftan x çıkar. x + 3 = 8 elde ettin. İki taraftan 3 daha çıkarınca x = 5 kalır. Şimdi 5 = 5 eşitliğinden geriye git. İki yana önce üçer pul, sonra beşer pul ağırlığında birer kese eklediğinde 13 = 13 olur. Atılan her adımı geri alabilmemiz, yolda çözüm kaybetmediğimizi ve yeni bir çözüm eklemediğimizi gösterir. İki tarafı sıfırla çarpmayı dene. 0 = 0 eşitliğinden hangi denklemin çözümünü aradığını bulabilir misin?",
-      "formula": "ax + b = cx + d  ⇒  x = (d − b)/(a − c),  a ≠ c",
-      "formulaNote": "İki tarafta da aynı sayıda kese varsa a = c olur. Bütün keseleri kaldır. Pul sayıları eşitse her x, farklıysa hiçbir x denge sağlayamaz."
+      "heading": "Her işlemin dönüşü var mı?",
+      "body": "İki yana aynı sayıyı eklemek geri alınabilir. Ama iki tarafı sıfırla çarparsan her denklem 0 = 0 olur. Başlangıçta hangi değerin işe yaradığını artık göremezsin. Bir ifadeye bölerken de önce o ifadeyi sıfır yapan sayıları dene.",
+      "more": "Kare almak neyi gizler?",
+      "further": [
+        "x = 3 eşitliğinin iki tarafını kareye yükseltince x² = 9 elde edersin. Şimdi −3 de uygun görünüyor. Oysa x = −3 ilk denklemi sağlamaz. Kare almak bir sayıyla ters işaretlisini aynı sonuca götürür.",
+        "Çarpımın sıfır olması için en az bir çarpan sıfır olmalıdır. Bu yüzden (x − 2)(x + 5) = 0 için x = 2 ya da x = −5. İki tarafı ilk çarpana bölmek seni yalnızca −5’e götürür. 2’yi ayrıca incele."
+      ]
     },
     {
-      "heading": "Eşitsizlik ve mutlak değer: sıra ve uzaklık",
-      "body": "<strong>Eşitsizliğin</strong> çözümü genellikle bir ışın ya da aralıktır. Toplama sayı doğrusunu kaydırır, sırayı bozmaz; pozitif sayıyla çarpmak doğruyu gerer ya da büzer; negatif sayıyla çarpmak doğruyu 0 etrafında aynalar ve sıra tersine döner. İspat tek satırdır: u < v demek v − u > 0 demektir; k ile çarpınca fark k(v − u) olur ve işareti k'nin işaretidir. <strong>Mutlak değer</strong> ise uzaklıktır: |x − m|, x ile m arasındaki uzaklık. |x − 2| < 3, 2'ye uzaklığı 3'ten az olan sayılardır: −1 < x < 5. \"Büyüktür\" iki ayrı ışın verir ve \"veya\" ile yazılır.",
-      "formula": "|x − m| < r  ⇔  m − r < x < m + r   (r > 0)",
-      "formulaNote": "r < 0 iken |x − m| < r hiç sağlanmaz (uzaklık negatif olamaz), |x − m| > r ise her x için sağlanır; sayfa bu iki sınır durumunu ayrıca yazar."
+      "heading": "Eşitsizliğin yönü neden döner?",
+      "body": "2 solda, 5 sağda. Her ikisini −1 ile çarpınca −2, −5’in sağına geçer. Sayı doğrusunu sıfıra göre yansıttın. Bu yüzden negatif bir sayıyla çarpar ya da negatif bir sayıya bölersen eşitsizliğin yönü değişir.",
+      "more": "Merkeze uzaklık bir aralığı nasıl belirler?",
+      "further": [
+        "Mutlak değer uzaklığı ölçer. |x − 2| &lt; 3, x’in 2’ye uzaklığının 3 birimden kısa olduğunu söyler. Üç birim sola yürüyüp −1’i, sağa yürüyüp 5’i bulursun. İki uç da dışarıda kalır. Çözüm −1 &lt; x &lt; 5.",
+        "Uzaklık 3’ten büyük olsaydı x &lt; −1 veya x &gt; 5 olurdu. Uzaklık negatif olamayacağından |x − 2| &lt; −3 hiçbir değerde sağlanmaz."
+      ]
     },
     {
-      "heading": "İki doğru, bir kesişim: sistemler ve determinant",
-      "body": "ax + by = c'nin çözümleri düzlemde bir doğrudur; iki denklemi birlikte sağlayan (x, y), iki doğrunun kesişimidir. <strong>Yok etme</strong> yönteminde denklemlerden biri bir sayıyla çarpılıp ötekinden çıkarılır; adım geri alınabilir olduğu için çözüm kümesi değişmez. <strong>Yerine koyma</strong> aynı işi başka sırayla yapar. Her iki yol da tek bir sayıya takılır: <strong>determinant</strong> a₁b₂ − a₂b₁. Sıfırdan farklıysa doğrular tek noktada kesişir ve çözüm aşağıdaki kesirlerle tam olarak yazılır (Cramer kuralı). Sıfırsa eğimler aynıdır: yok etme x'i de götürür, geriye 0 = 0 (çakışık, sonsuz çözüm) ya da 0 = 14 gibi bir çelişki (paralel, çözüm yok) kalır.",
-      "formula": "x = (c₁b₂ − c₂b₁)/(a₁b₂ − a₂b₁),  y = (a₁c₂ − a₂c₁)/(a₁b₂ − a₂b₁)",
-      "formulaNote": "Sayfanın varsayılanı x + y = 5, 2x − y = 1: determinant −3, x = (−5 − 1)/(−3) = 2, y = (1 − 10)/(−3) = 3. Lineer cebirde bu sayı 2×2 matrisin determinantıdır ve düzlemdeki alan ölçeğini verir."
+      "heading": "İki koşulu aynı anda sağla",
+      "body": "İki sayı düşün. Toplamları 5 olsun ve ilkinin iki katı ikinciden 1 fazla olsun. x + y = 5 ve 2x − y = 1 denklemlerini topla. y silinir. 3x = 6’dan x = 2, ilk denklemden y = 3. Grafikte bu çift iki doğrunun kesiştiği noktadır.",
+      "more": "Doğrular hiç buluşmazsa",
+      "further": [
+        "İlk denklemi ikiyle çarparsan 2x + 2y = 10 elde edersin. Bu ikisini birlikte vermek yeni bilgi sağlamaz. İki denklem aynı doğruyu anlatır. Sağ taraf 11 olsaydı toplam hem 10 hem 11 olmalıydı. İki doğru paralel olur, hiçbir çift iki koşulu birden sağlayamazdı.",
+        "a₁x + b₁y = c₁ ve a₂x + b₂y = c₂ birer doğru belirtiyorsa determinant sıfırken bu iki olasılıktan biri gerçekleşir. Sıfırdan farklıysa tek kesişim vardır. Yok etme yönteminde bu sayı, değişkenlerden birini ortadan kaldırdıktan sonra kalanın katsayısı olarak belirir."
+      ],
+      "formula": "D = a₁b₂ − a₂b₁",
+      "formulaNote": "D ≠ 0 ise x = (c₁b₂ − c₂b₁)/D ve y = (a₁c₂ − a₂c₁)/D.",
+      "advancedFormula": true
     },
     {
-      "heading": "Tam kareye tamamlama ve kök formülü",
-      "body": "x² + bx'e (b/2)² eklenirse bir tam kare çıkar: x² + bx + (b/2)² = (x + b/2)². Harezmî'nin resmi bunun ta kendisidir. Aynı adım genel ax² + bx + c = 0 için yapılınca (önce a'ya böl, sabiti karşıya at, (b/2a)² ekle, karekök al) <strong>kök formülü</strong> doğar. Karekökün içindeki <strong>diskriminant</strong> Δ = b² − 4ac kök sayısını söyler: Δ > 0 iki reel kök, Δ = 0 tek (çift) kök, Δ < 0 reel kök yok. Grafikte bunlar parabolün x eksenini iki noktada kesmesi, eksene teğet olması ve hiç değmemesidir. Kökleri formülsüz de bulmak mümkündür: sayfa işaret değişimi arayıp ikiye bölerek ölçer ve iki yolun farkını yazar.",
+      "heading": "Çarpan görünmüyorsa kareyi tamamla",
+      "body": "x² + 6x ifadesini bir kare ve iki şerit olarak çiz. Karenin eni x, her şeridin eni 3 ve boyu x. Şeritleri komşu iki kenara koyunca köşede 3 × 3’lük bir boşluk kalır. İki yana 9 eklemek sol tarafı (x + 3)² yapar.",
+      "more": "Eni bilinmeyen dikdörtgeni bir kareye dönüştür",
+      "further": [
+        "Bir dikdörtgenin alanı 60 cm², boyu eninden 7 cm fazla. Şeridi iki parçaya ayırarak eni nasıl bulursun? Problemden denkleme bölümünde Alan problemi seçeneğiyle yanıtını sına.",
+        "Eni x cm seç. Boy x + 7 cm olur. Dikdörtgenin alanını x² + 7x = 60 biçiminde yaz.",
+        "7x alanlı şeridi ikiye ayır. Yarısını x kenarlı karenin üstüne, yarısını sağına koy. Eksik köşeyi doldurmak için 3,5² = 12,25 ekle. Yeni karenin alanı 72,25 cm² olur.",
+        "Yeni karede (x + 3,5)² = 72,25. Sayılarla çalışırken x + 3,5 hem 8,5 hem −8,5 olabilir. Buradan x = 5 ve x = −12 çıkar.",
+        "Kök formülü de aynı iki sonucu verir. x² + 7x − 60 = 0 için ayırt edici 7² + 240 = 289, kökler (−7 ± 17)/2.",
+        "Dikdörtgende uzunluk pozitif olmalı. Eni 5 cm seçince boy 12 cm olur. Alanı 60 cm² ve boy farkı 7 cm. İki koşulu da sağladın.",
+        "Genel bir ax² + bx + c = 0 denkleminde a sıfırdan farklıdır. Önce a’ya böl, sabiti karşıya al, iki yana (b/2a)² ekle. Oluşan tam kareyi çözdüğünde kök formülüne ulaşırsın."
+      ],
       "formula": "x = (−b ± √(b² − 4ac)) / (2a)",
-      "formulaNote": "Kökler toplamı −b/a, çarpımı c/a'dır (Viète bağıntıları): x² + 10x − 39 = 0'ın kökleri −13 ve 3, toplamları −10, çarpımları −39."
+      "formulaNote": "Karekök içindeki b² − 4ac sayısı diskriminanttır. Pozitifse iki farklı gerçek kök, sıfırsa çift katlı bir kök vardır. Negatifse gerçek kök yoktur. Grafikte kökler parabolün yatay eksene değdiği ya da ekseni kestiği noktalardaki x değerleridir.",
+      "advancedFormula": true
     }
   ],
   "lab": {
@@ -57,9 +86,9 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
       {
         "title": "Kare almak toplamaya dağılmaz",
         "predict": "(5 + 3)² ile 5² + 3² aynı sayı mı? Farkları ne kadar olmalı?",
-        "do": "“01 · İfade ve özdeşlik” sekmesindeki “Özdeşlikler: resimle ispat” bölümünde (a + b)² özdeşliğini seç. a = 5 ve b = 3 için iki ab dikdörtgeninin alanlarını bul. a = 2 ve b = 1 ile yinele. Sonra a² − b² özdeşliğinde a = 7, b = 3 yap. “Parçayı taşı”yı %100’e getirip şeklin ve alanın nasıl değiştiğini karşılaştır.",
-        "observe": "a = 5, b = 3: sol taraf 64, sağ taraf \"25 + 30 + 9 = 64\", sık yapılan yanlış 34 ve altında \"eksik 2ab = 30\". Resimde büyük karenin içinde iki tane ab dikdörtgeni görünür. a = 2, b = 1 iken 9 ve 5, eksik 2ab = 4. a² − b² resminde sol \"49 − 9 = 40\", sağ \"10·4 = 40\"; L biçimli parça kesilip yan çevrilince kenarları a + b = 10 ve a − b = 4 olan dikdörtgen olur.",
-        "explain": "(a + b)² = (a + b)(a + b) dağılmayla dört çarpım verir: a², ab, ba, b². a² + b² ortadaki iki dikdörtgeni unutur, fark her zaman 2ab'dir. Sayılarla denemek yalnız örnektir; resim a ve b ne olursa olsun geçerli bir akıl yürütmedir, çünkü bir alanı parçalara bölmek ya da parçaları kesip taşımak alanı değiştirmez."
+        "do": "İfade ve özdeşlik bölümünde (a + b)² seç. a = 5 ve b = 3 için iki ab dikdörtgeninin alanlarını bul. a = 2 ve b = 1 ile yinele. Sonra a² − b² için a = 7 ve b = 3 yap. Parçayı taşı sürgüsünü sonuna getir.",
+        "observe": "İlk karede alan 64. Yalnız iki küçük kareyi sayarsan 25 + 9 = 34 bulursun. İki dikdörtgenin toplam alanı 30’dur. İkinci örnekte 9 ile 5 arasındaki fark 4. Kareler farkında 49 − 9 = 40 iken kesip dizdiğinde 10 × 4 = 40 olur.",
+        "explain": "(a + b)(a + b) ifadesini dağıtınca a², ab, ba ve b² gelir. Ortadaki iki terim eksik dikdörtgenlerdir. Aynı alanı iki farklı yoldan hesaplarken hangi parçaları saydığını işaretlersen neden 2ab gerektiğini görürsün."
       },
       {
         "title": "Dengeyi boz, hatayı geri al",
@@ -71,17 +100,17 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
       },
       {
         "title": "Negatife bölünce yön neden döner?",
-        "predict": "−2x + 3 < 9'un çözümü x < −3 mü, x > −3 mü? x = −3 kümede mi?",
-        "do": "03 sekmesini aç (varsayılan −2x + 3 < 9). \"Test noktası x\"i 0, −5 ve −3 yap. Sonra işareti ≤ seç. Aşağıdaki \"u ve v'yi k ile çarp\" bölümünde u = 2, v = 5 iken \"Çarpan k\"yı −1, 2,5 ve 0 yap.",
-        "observe": "Çözüm \"x > −3\", aralık \"(−3, ∞)\" ve \"negatif sayıya bölündü, yön değişti\". x = 0: \"−2·0 + 3 = 3 < 9 doğru\"; x = −5: \"13 < 9 yanlış\"; x = −3: \"9 < 9 yanlış\", kümede değil. ≤ seçilince çözüm \"x ≥ −3\", aralık [−3, ∞) ve x = −3 artık kümede. k = −1: \"−2 > −5\", yön değişti; k = 2,5: \"5 < 12,5\", yön aynı kaldı; k = 0: \"0 = 0\", eşitsizlik eşitliğe döner.",
-        "explain": "u < v ise v − u pozitiftir; k ile çarpınca fark k(v − u) olur ve işaretini k belirler. Negatif k sayı doğrusunu 0 etrafında aynalar, aynada sol ile sağ yer değiştirir. Sınırdaki noktanın dahil olup olmaması ise yalnız işaretin < mı ≤ mı olduğuna bağlıdır: sayı doğrusunda boş daire ile dolu daire. k = 0 bilgiyi yok eder, bu yüzden eşitsizlik 0 ile çarpılmaz."
+        "predict": "−2x + 3 &lt; 9 eşitsizliğinde sıfır mı, −5 mi doğru tarafta kalır? Sınırdaki −3 çözüm müdür?",
+        "do": "Eşitsizlik bölümünde −2x + 3 &lt; 9 için test noktasını 0, −5 ve −3 yap. İşareti ≤ olarak değiştir. Sonra u = 2 ve v = 5 iken her iki değeri sırasıyla −1, 2,5 ve 0 ile çarp.",
+        "observe": "Sıfır için 3 &lt; 9 doğru. −5 için 13 &lt; 9 yanlış. −3 yazdığında iki yan eşit, bu yüzden yalnızca ≤ seçersek bu değer çözüm olur. Her iki sayıyı −1 ile çarptığında −2 &gt; −5, 2,5 ile çarptığında 5 &lt; 12,5, sıfırla çarptığında 0 = 0 elde edersin.",
+        "explain": "İki sayı arasındaki farkın işareti sıralarını belirler. Negatifle çarpınca farkın işareti değişir. Sıfırla çarparsan daha önce hangi sayının büyük olduğunu bilemezsin. Sınırın dâhil olup olmadığını ise &lt; ve ≤ arasındaki seçim belirler."
       },
       {
         "title": "İki doğru: tek çözüm, çözüm yok, sonsuz çözüm",
         "predict": "Determinant sıfır olunca iki doğru ne yapar? Yöntemi değiştirmek sonucu değiştirir mi?",
-        "do": "04 sekmesini aç (varsayılan x + y = 5, 2x − y = 1). Sırayla \"Kesirli çözüm\", \"Paralel\" ve \"Çakışık\" düğmelerine bas, her birinde adımları oku. Sonra \"Tek çözüm\"e dön ve \"Çözüm yöntemi\"ni \"Yerine koyma\" yap.",
-        "observe": "Varsayılan: determinant \"1·(−1) − 2·1 = −3\", çözüm (2, 3), denetim \"(1) 5 = 5, (2) 1 = 1\". Kesirli çözüm (2x + 3y = 7, x − 4y = 2): determinant −11, çözüm (34/11, 3/11), yaklaşık (3,091; 0,273). Paralel (x + 2y = 4, 2x + 4y = −6): determinant 0, yok etme \"0 = 14\" ile biter, çözüm yok. Çakışık (x − y = 2, 3x − 3y = 6): determinant 0, \"0 = 0\", sonsuz çözüm. Yerine koymada y = −x + 5 yazılır ve yine (2, 3) bulunur.",
-        "explain": "Determinant a₁b₂ − a₂b₁ sıfırsa iki doğrunun eğimi aynıdır; o zaman denklemlerden birini katlayıp çıkarmak y ile birlikte x'i de götürür. Kalan sabitlerin farkı sıfır değilse doğrular hiç buluşmaz, sıfırsa iki denklem aynı doğruyu anlatır. Kesirli çözüm, ızgarada kesişimin tam sayı noktasına düşmediğini gösterir; tam değeri Cramer kesirleri verir."
+        "do": "İki doğruyla başla. x + y = 5 ile 2x − y = 1 için kesişimi bul. Sırayla Kesirli çözüm, Paralel ve Çakışık düğmelerini dene. Tek çözüme dönüp yerine koyma yöntemini seç.",
+        "observe": "İlk doğrular (2, 3) noktasında kesişiyor. Kesirli örnekte kesişim (34/11, 3/11). Paralel doğrularda bir denklemden diğerinin katını çıkardığında 0 = 14 geliyor. Çakışık doğrularda 0 = 0 kalıyor. Yerine koyma da ilk örnek için (2, 3) veriyor.",
+        "explain": "Determinant sıfırsa iki doğrunun yönü aynıdır. Yok etme sırasında her iki değişken de kaybolur. Geriye doğru bir eşitlik kalırsa denklemler aynı doğruyu anlatır. Çelişki kalırsa doğrular birbirinden ayrıdır."
       }
     ]
   },
@@ -100,16 +129,15 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
     }
   ],
   "worked": {
-    "title": "Bir şeritten iki kenar",
-    "prompt": "Bir dikdörtgenin alanı 60 cm², boyu eninden 7 cm fazla. Şeridi iki parçaya ayırarak eni nasıl bulursun? Problemden denkleme bölümünde Alan problemi seçeneğiyle yanıtını sına.",
+    "title": "Bir kenarı silinen kare",
+    "prompt": "Bir karenin alanı ile çevresini santimetrekare ve santimetre cinsinden yaz. Sayısal değerler eşitse karenin kenarı kaç santimetredir? İki yanı kenar uzunluğuna bölersen neyi gözden kaçırırsın?",
     "steps": [
-      "Eni x cm seç. Boy x + 7 cm olur. Dikdörtgenin alanını x² + 7x = 60 biçiminde yaz.",
-      "7x alanlı şeridi ikiye ayır. Yarısını x kenarlı karenin üstüne, yarısını sağına koy. Eksik köşeyi doldurmak için 3,5² = 12,25 ekle. Yeni karenin alanı 72,25 cm² olur.",
-      "Yeni karede (x + 3,5)² = 72,25. Sayılarla çalışırken x + 3,5 hem 8,5 hem −8,5 olabilir. Buradan x = 5 ve x = −12 çıkar.",
-      "Kök formülü de aynı iki sonucu verir. x² + 7x − 60 = 0 için ayırt edici 7² + 240 = 289, kökler (−7 ± 17)/2.",
-      "Dikdörtgende uzunluk pozitif olmalı. Eni 5 cm seçince boy 12 cm olur. Alanı 60 cm² ve boy farkı 7 cm. İki koşulu da sağladın."
+      "Kenarın santimetre cinsinden değerine x de. Alan x² santimetrekare, çevre 4x santimetredir. Sayısal değerler eşitse x² = 4x olur.",
+      "İki yandan 4x çıkar. x² − 4x = 0, yani x(x − 4) = 0. En az bir çarpan sıfır olmalı.",
+      "İlk çarpan sıfırsa x = 0, ikincisi sıfırsa x = 4. İkisi de ilk denklemde çalışır. Oysa başta x’e bölmek, x = 0 olasılığını daha sınamadan silerdi.",
+      "Gerçek bir karenin kenarı pozitif olmalı. Geometri koşulu sıfırı eler. 4 cm için alan 16 cm² ve çevre 16 cm’dir."
     ],
-    "result": "Denklemin iki kökü 5 ve −12’dir. Uzunluk pozitif olduğu için en 5 cm, boy 12 cm seçilir. Her iki koşulu da denetleyebilirsin. 12 − 5 = 7 cm boy farkını, 12 × 5 = 60 cm² ise alanı verir. Yalnız alanı kontrol etmek, örneğin 6 × 10 dikdörtgenini de yanlışlıkla kabul ederdi."
+    "result": "Denklemin iki çözümü var. Geometrik sorunun yanıtı ise yalnızca 4 cm. Sıfırı hangi gerekçeyle elediğini söyleyebilmek, doğru sayıyı bulmak kadar önemli."
   },
   "misconceptions": [
     {
@@ -140,7 +168,7 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
     },
     {
       "term": "Denklem",
-      "definition": "İki ifadenin eşit olduğunu söyleyen ve yalnız bazı değerlerde (çözümlerde) doğru olan önerme."
+      "definition": "İki ifadenin eşitliğini belirten matematik cümlesi. Eşitliği sağlayan değerlere çözüm denir. Çözüm kümesi boş da olabilir."
     },
     {
       "term": "Eşitsizlik",
@@ -181,13 +209,13 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
     {
       "question": "x² + 6x = 16 denklemini tam kareye tamamlayarak çözmek için iki tarafa hangi sayı eklenir ve kökler nedir?",
       "options": [
-        "36 eklenir; kökler 2 ve −8",
-        "9 eklenir; kökler 2 ve −8",
-        "9 eklenir; kökler 4 ve −4",
-        "3 eklenir; kök yalnız 2"
+        "36 eklenir, kökler 2 ve −8",
+        "9 eklenir, kökler 2 ve −8",
+        "9 eklenir, kökler 4 ve −4",
+        "3 eklenir, tek kök 2"
       ],
       "answer": 1,
-      "explanation": "x² + 6x'i tam kare yapan (6/2)² = 9'dur: x² + 6x + 9 = (x + 3)². İki tarafa 9 eklenince (x + 3)² = 25, x + 3 = ±5, x = 2 ya da x = −8. Viète ile denetim: toplam −6 = −b/a, çarpım −16 = c/a."
+      "explanation": "Boş köşe 3 × 3’lük bir karedir. İki yana 9 ekleyince (x + 3)² = 25. Buradan x + 3 = 5 ya da x + 3 = −5. İki değer de ilk eşitliği sağlar."
     },
     {
       "question": "x + 2y = 4 ve 2x + 4y = k sisteminin sonsuz çözümü olması için k kaç olmalıdır?",
@@ -198,18 +226,18 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
         "Determinant sıfır olduğu için hiçbir k'de çözüm yoktur"
       ],
       "answer": 2,
-      "explanation": "Determinant 1·4 − 2·2 = 0, yani doğruların eğimi aynı. İkinci denklem birincinin 2 katı olursa iki doğru çakışır: 2x + 4y = 8. Başka her k'de doğrular paraleldir ve yok etme 0 = (sıfır olmayan sayı) çelişkisiyle biter; sayfadaki \"Paralel\" hazırı k = −6 durumudur."
+      "explanation": "İlk denklemin iki katı 2x + 4y = 8’dir. Aynı doğruyu anlatması için ikinci denklemin de sağ tarafı 8 olmalı. Farklı bir sayı seçersen doğrular paralel kalır. Determinantın sıfır olması tek başına bu iki durumu ayırt etmez."
     },
     {
-      "question": "Bir öğrenci x² = 5x denkleminin iki tarafını x'e bölüp x = 5 buluyor. Ne oldu?",
+      "question": "x − 2 = 3 denkleminde iki tarafın karesini aldın. Yeni denklemin hangi çözümü ilk eşitliği sağlamaz?",
       "options": [
-        "Doğru çözdü; tek kök 5'tir",
-        "x = 0 kökünü kaybetti, çünkü x'e bölmek x ≠ 0 varsayımını gizlice ekler",
-        "x = −5 kökünü kaybetti, çünkü karekök alırken ± unutuldu",
-        "Denklem ikinci dereceden olduğu için kök formülü dışında bir yol kullanılamaz"
+        "x = 5",
+        "x = −1",
+        "x = 2",
+        "İki eşitliğin çözümleri aynı"
       ],
       "answer": 1,
-      "explanation": "Bir sayıya bölmek ancak o sayı sıfır değilse geri alınabilir bir adımdır. Doğrusu bir tarafa toplayıp ortak çarpana ayırmak: x² − 5x = 0, x(x − 5) = 0; çarpım sıfırsa çarpanlardan biri sıfırdır, x = 0 ya da x = 5. x = 0 yerine konunca 0 = 0 verir."
+      "explanation": "(x − 2)² = 9 için x − 2 hem 3 hem de −3 olabilir. İkinci durumda x = −1 olur. İlk denklemde yerine yazdığında sol taraf −3, sağ taraf 3 çıkar."
     }
   ],
   "next": [
@@ -260,13 +288,20 @@ window.ACELYA_DIGEST["cebirin-temelleri"] = {
   "moments": {
     "8 pul": {
       "at": 520,
-      "question": "Birer kese kalktı. Sağdaki sekiz puldan hangilerini soldaki üç pulla eşlersin?",
-      "description": "Sol kefede bir kese ile üç pul, sağda sekiz pul duruyor. Üstte x + 3 = 8 yazıyor."
+      "question": "Birer kese kalktıktan sonra eşitlikteki x’in katsayısı neden 1 oldu?",
+      "description": "Sol kefede artık tek kese ile üç pul, sağda ise sekiz pul var. İki taraftan da bir kese çıkardın."
     },
     "6 pul": {
-      "at": 520,
-      "question": "Soldaki üç pul bütün sağ kefenin ne kadarına karşılık geliyor?",
-      "description": "Birer kese kaldırıldı. Solda bir kese ve üç pul, sağda altı pul var. Üç pul, altının yarısı."
+      "at": 655,
+      "question": "Sıradaki iki pul çiftini de kaldırınca kesenin karşısında ne kalacak?",
+      "description": "Birer kese ve birer pul kaldırıldı. Sol kefede bir kese ile iki pul, sağ kefede beş pul var."
     }
+  },
+  "reading": {
+    "question": "İçini görmediğin bir keseyi nasıl tartarsın?",
+    "intro": "Terazinin sol kefesinde iki kese ve üç pul var. Sağ kefeye bir kese koyup denge kurulana kadar pul ekliyorsun. Bütün keseler eşit ağırlıkta. Bir kesenin kaç pul ettiğini bulmak için teraziden önce hangi yükleri kaldırırdın?",
+    "lens": "Çizgili keseleri izle. İkisi birden kalkınca üstteki eşitlik nasıl değişiyor? Her pul çifti ayrılırken geriye kalanları say.",
+    "practice": "Denklemin başına dönüp çözümleri denetle",
+    "takeaway": "Kefelerden birer kese alırken yaptığın işlemi tersine çevirebilirsin. Denklemi dönüştürürken de aynı soruyu sor. Her çözüm için başa dönebiliyor musun? Kaybolan ya da sonradan beliren bir değer varsa işlemin koşulunu incele."
   }
 };

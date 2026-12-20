@@ -1,222 +1,311 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["us-ve-logaritma"] = {
-  "predict": "Seçtiğin sayıda yaprağı birlikte beş kez katlarsan kesitte kaç katman görürsün?",
+  "predict": "Başlangıcı seçtin. Beşinci katlamanın sonunda kaç katman olacak? 32 katmanı ilk kez kaçıncı katlamada göreceksin?",
   "transfer": {
-    "prompt": "Bir dosyanın boyutu her işlemde ikiye katlanıyor. 3 MB ile başlarsan 100 MB sınırını aşacağın ilk adımı logaritmayla nasıl bulursun?",
-    "answer": "Aradığın sayı, 100/3’ün 2 tabanındaki logaritmasından büyük en küçük tam sayıdır. Beş katlanmada 3 × 32 = 96 MB’a ulaşırsın. Altıncı adımda boyut 192 MB’a çıktığı için sınır ilk kez aşılır."
+    "prompt": "Bir çizim dosyası 3 MB. Her yeni sürümde boyutu iki katına çıkıyor. İlk kez hangi güncellemede 100 MB sınırını aşarsın? Dosya tam 100 MB olur mu?",
+    "answer": "100 ÷ 3, 32 ile 64 arasındadır. Dolayısıyla log₂(100/3) de 5 ile 6 arasında. Beş güncellemede 96 MB, altıncıda 192 MB olur. Boyut 100 MB’a hiç eşit olmadan sınırı aşar."
   },
-  slug: "us-ve-logaritma",
-  title: "Üs ve Logaritma: Çarparak Büyümenin Dili",
-  field: "Matematik",
-  level: "Lise",
-  minutes: 40,
-  tagline:
-    "Bir kâğıdın kenarında 32 katman saydın. Başta bir yerine iki yaprak olsaydı kâğıdı kaç kez katlaman gerekirdi?",
-  hook:
-    "Bir arkadaşın katlanmış bir kâğıdın kenarında 32 katman sayıyor. Kâğıdı kaç kez katladığını bulabilir misin? Cevap vermeden önce ona bir soru sorma hakkın var. Başlangıçta masada kaç yaprak olduğunu öğrenmek neyi değiştirir?",
-  bigIdea:
-    "Her katlamada sağ yarı soldakinin üstüne gelir. Başta a yaprak varsa n katlama sonunda kesitte a × 2<sup>n</sup> katman sayarsın. İşlemi tersine çevirmek için önce son sayıyı başlangıçtaki sayıya böl. <strong>log₂(son sayı / ilk sayı)</strong> kaç defa ikiyle çarptığını verir. Aynı 32 katmana bir yaprakla beş, iki yaprakla dört katlamada ulaşırsın.",
-  story: [
+  "slug": "us-ve-logaritma",
+  "title": "Üs ve Logaritma: Çarparak Büyümenin Dili",
+  "field": "Matematik",
+  "level": "Lise",
+  "minutes": 40,
+  "tagline": "Bir kâğıdın kenarında 32 katman saydın. Başta bir yerine iki yaprak olsaydı kâğıdı kaç kez katlaman gerekirdi?",
+  "hook": "32 katman saydın. Kâğıt kaç kez katlandı? Kapalı bir kâğıt paketine yandan bakıyorsun. Kenarında tam 32 katman var. Arkadaşın beş katlama yaptığını söylüyor. Oysa sen dört katlamada aynı sayıya ulaştın. İkiniz de doğru saymış olabilir misiniz?",
+  "bigIdea": "İlk katlama bir yaprağı iki katman yapar. Bir daha katladığında iki katman da ikiye katlanır. <strong>Her adımda o anki sayıyı ikiyle çarpıyorsun.</strong> Bu yüzden kaç kez katladığını anlamak için en başta kaç yaprak olduğunu bilmelisin.",
+  "story": [
     "1614'te İskoç matematikçi John Napier, <em>Mirifici logarithmorum canonis descriptio</em> adlı kitabını yayımladı. Fikri hesapçının işini kökten değiştirdi: uzun çarpma ve bölmeler, tablodan okunan logaritmaların toplanıp çıkarılmasına indirgenebiliyordu. Kitap iki yıl sonra Edward Wright'ın çevirisiyle İngilizceye de geçti.",
     "İngiliz matematikçi Henry Briggs Mart 1615'te bir dostuna yazdığı mektupta Napier'in logaritmalarının kafasını meşgul ettiğini anlatıyordu; aynı yaz Edinburgh'a gidip Napier'le bir ay geçirdi. Briggs 10 tabanını daha önce mektupla önermişti; görüşmede Napier de 10 tabanlı ve log 1 = 0 olan tabloları savundu. Tabloları hazırlamak Briggs'e düştü. Okulda “log” diye yazılan <strong>bayağı logaritma</strong> bu görüşmenin mirasıdır. Elektronik hesap makinelerinden önce uzun hesaplar böyle tablolarla yapılırdı.",
-    "e sayısının hikâyesi faizle başlar. 1683'te Jacob Bernoulli sürekli bileşik faizi incelerken (1 + 1/n)<sup>n</sup>'in n büyüdükçe nereye gittiğini sordu ve sınırın 2 ile 3 arasında olduğunu gösterdi; bir sayının bir sınır süreciyle tanımlandığı ilk örneklerden biridir. e harfi ilk kez Euler'in 1731'de Goldbach'a yazdığı bir mektupta görünür. Euler 1748'de <em>Introductio in analysin infinitorum</em>'da e'yi hem bu sınırla hem 1 + 1/1! + 1/2! + … serisiyle anlattı ve 18 ondalık basamağını verdi.",
+    "e sayısının hikâyesi faizle başlar. 1683'te Jacob Bernoulli sürekli bileşik faizi incelerken (1 + 1/n)<sup>n</sup>'in n büyüdükçe nereye gittiğini sordu ve sınırın 2 ile 3 arasında olduğunu gösterdi; bir sayının bir sınır süreciyle tanımlandığı ilk örneklerden biridir. e harfi ilk kez Euler'in 1731'de Goldbach'a yazdığı bir mektupta görünür. Euler 1748'de <em>Introductio in analysin infinitorum</em>'da e'yi hem bu sınırla hem 1 + 1/1! + 1/2! + … serisiyle anlattı ve 18 ondalık basamağını verdi."
   ],
-  core: [
+  "core": [
     {
-      heading: "Bir adım geri gidince ne olur?",
-      body:
-        "2³ = 2 × 2 × 2 = 8. Üs bir azalınca çarpanlardan biri eksilir. Geriye doğru sayarsan 8, 4, 2, 1, 1/2 dizisini görürsün. Sıfırıncı kuvvetin 1 ve eksi birinci kuvvetin 1/2 olması aynı kuralı sürdürür. Genel olarak a sıfırdan farklıysa a⁰ = 1 ve a<sup>−n</sup> = 1/a<sup>n</sup> olur. Bir katlamayı açmak da kesitteki katman sayısını yarıya indirir.",
-      formula: "a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup><br>a<sup>0</sup> = 1<br>a<sup>−n</sup> = 1/a<sup>n</sup>",
-      formulaNote: "a ≠ 0 ve m, n tam sayı olsun. Üs negatifse kuvvetin çarpmaya göre tersini alırsın. Örneğin 2<sup>−3</sup> = 1/8 = 0,125.",
-    },
-    {
-      heading: "Kesirli üs neden köktür?",
-      body:
-        "(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> kuralı kesirli üslerde de geçerli kalsın istiyorsak (a<sup>1/q</sup>)<sup>q</sup> = a<sup>1</sup> = a olmalıdır. Demek ki a<sup>1/q</sup>, q. kuvveti a olan pozitif sayıdır: <strong>q. dereceden kök</strong>. Örneğin 8<sup>1/3</sup> = 2 ve 8<sup>2/3</sup> = 2<sup>2</sup> = 4. Kesirli üslerde taban pozitif alınır: (−8)<sup>1/2</sup> gerçek sayı değildir ve negatif tabanlarda kurallar tutarsız sonuç verebilir. Kökte de toplama kuralı yoktur: √(9 + 16) = 5, ama √9 + √16 = 7.",
-      formula: "a<sup>p/q</sup> = (<sup>q</sup>√a)<sup>p</sup> = <sup>q</sup>√(a<sup>p</sup>), a &gt; 0",
-      formulaNote: "Elle hesapta önce kök almak sayıları küçük tutar: 16<sup>3/2</sup> = 4<sup>3</sup> = 64.",
-    },
-    {
-      heading: "Üstel büyüme ve sabit katlanma süresi",
-      body:
-        "Doğrusal büyümede her adımda aynı miktar eklenir (P<sub>0</sub> + k·d); üstel büyümede her adımda aynı oranla çarpılır (P<sub>0</sub>·(1 + r)<sup>k</sup>). Üstelin özelliği <strong>ikiye katlanma süresinin</strong> sabit olmasıdır: (1 + r)<sup>t+T</sup> = (1 + r)<sup>t</sup>·(1 + r)<sup>T</sup>, yani nereden başlarsan başla T adım sonra miktar iki katıdır. T'yi (1 + r)<sup>T</sup> = 2 denklemi verir. r küçükken ln(1 + r) ≈ r olduğundan T ≈ 0,693/r; yüzde olarak yazınca akılda kalan <strong>70 kuralı</strong> çıkar. Azalmada (r &lt; 0) aynı hesap yarılanma süresini verir.",
-      formula: "T = ln 2 / ln(1 + r) ≈ 70 / (yüzde olarak r)",
-      formulaNote: "Her adımda %10 büyüme için süre yaklaşık 7,27 adımdır. 70 kuralı 7 adım verir. Büyüme oranı yükseldikçe bu kestirimin hatası artar.",
-    },
-    {
-      heading: "Logaritma: üssü soran soru",
-      body:
-        "log<sub>b</sub> x = y, b<sup>y</sup> = x demektir: “b'nin kaçıncı kuvveti x eder?” Bu yüzden logaritma üstel fonksiyonun tersidir ve grafiği b<sup>x</sup>'in y = x doğrusuna göre aynadaki görüntüsüdür. Tanım gereği x &gt; 0, b &gt; 0 ve b ≠ 1 olmalıdır. Kurallar üs kurallarının çevirisidir: x = b<sup>u</sup>, y = b<sup>v</sup> ise x·y = b<sup>u+v</sup>, dolayısıyla log<sub>b</sub>(xy) = u + v. Logaritmik denklem çözerken bulunan kökler yerine konup denetlenmelidir; tanım kümesi bazılarını eler (<strong>yabancı kök</strong>).",
-      formula: "log<sub>b</sub>(xy) = log<sub>b</sub> x + log<sub>b</sub> y<br>log<sub>b</sub>(x<sup>k</sup>) = k·log<sub>b</sub> x<br>log<sub>b</sub> x = ln x / ln b",
-      formulaNote: "Son eşitlik taban değiştirme formülüdür: hesap makinesinde yalnız ln ya da log varsa her tabana böyle geçilir.",
-    },
-    {
-      heading: "e, ln ve eğimi kendine eşit fonksiyon",
-      body:
-        "Her b<sup>x</sup> eğrisi (0, 1)'den geçer; oradaki eğim b = 2 için yaklaşık 0,693, b = 3 için 1,099'dur. Eğimin tam 1 olduğu taban <strong>e = 2,718281828…</strong> sayısıdır ve aynı sayı (1 + 1/n)<sup>n</sup>'in sınırıdır. b<sup>x</sup> = e<sup>x·ln b</sup> yazılabildiğinden (0, 1)'deki eğim tam olarak ln b'dir; e<sup>x</sup>'in her noktadaki eğimi de kendi değerine eşittir. Değişim hızı miktarla orantılı olan her süreç (nüfus, radyoaktif bozunma, sürekli faiz; soğumada ortamla sıcaklık farkı) bu yüzden e ile yazılır. Bunun kesin hâli lisansın ilk kalkülüs dersinde türev ve limitle kurulur.",
-      formula: "e = lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup><br>(b<sup>x</sup>)′ = ln b · b<sup>x</sup><br>A = P·e<sup>rt</sup>",
-      formulaNote: "e − (1 + 1/n)<sup>n</sup> farkı büyük n için yaklaşık e/(2n)'dir; n = 100'de gerçek fark 0,01347, formül 0,01359.",
-    },
-  ],
-  lab: {
-    intro:
-      "Önce <strong>Üsler ve kökler</strong> bölümünde 2’nin kuvvetlerini ileri ve geri izle. Sonra <strong>Üstel büyüme</strong> bölümünde aynı miktarı eklemekle aynı oranda büyümeyi karşılaştır. <strong>Logaritma</strong> bölümündeki ayna grafiğinde (5, 32) noktasının karşılığını ara. Eksenler yer değiştirince soru nasıl değişiyor? <strong>e sayısı ve ln</strong>, <strong>Logaritmik ölçek</strong> ve <strong>Alıştırma ve hatalar</strong> bölümlerinde aynı ilişkiyi farklı tabanlarla sınayabilirsin.",
-    experiments: [
-      {
-        title: "Toplamak mı, çarpmak mı?",
-        predict:
-          "100'den başlayan iki dizi: biri her adımda +10, öteki her adımda %10 büyüyor. 30 adımda hangisi kaça varır, üstel olan doğrusalı kaçıncı adımda geçer? İkinci katlanma birincisinden uzun mu sürer?",
-        do:
-          "02 · Üstel büyüme sekmesinde “%10 ve +10” düğmesine bas (varsayılan durum budur). Kartları oku; sonra “%5 ve +20 (60 adım)” düğmesine bas. İstersen “Logaritmik y ekseni” kutusunu işaretle.",
-        observe:
-          "İlk durumda 30. adımda doğrusal 400, üstel 1744,94; üstel 2. adımda öne geçer. Ölçülen ikiye katlanma 7,273 adım, ikinci katlanma yine 7,273 adım; kuram 7,273, 70 kuralı 7,000 adım (−3,75 %). Doğrusalda katlanmalar 10,00 ve 20,00 adım. İkinci hazırda üstel ancak 49. adımda geçer; katlanma 14,207 adım (70/5 = 14). Log eksende üstel dizi düz bir doğruya döner.",
-        explain:
-          "Üstelde her adımda aynı oran uygulandığı için (1 + r)<sup>t+T</sup> = 2·(1 + r)<sup>t</sup>: katlanma süresi başlangıca bağlı değildir. Doğrusalda eklenen miktar sabit, katlanması gereken miktar büyüdüğü için her katlanma daha uzun sürer. Oran ne kadar küçük olursa olsun üstel dizi er geç geçer; küçük oran yalnız geçişi geciktirir.",
-      },
-      {
-        title: "e'ye yaklaşmak ve bilgisayarın sınırı",
-        predict:
-          "Yıllık %100 faiz yılda n kez eklenirse 1 lira (1 + 1/n)<sup>n</sup> olur. n'yi milyona, katrilyona çıkarınca sonuç sınırsız büyür mü? Bilgisayar bu hesabı her n için doğru yapabilir mi?",
-        do:
-          "03 · e sayısı ve ln sekmesinde “n = 12 (aylık)” düğmesine bas; sonra “log n” kaydırıcısını 6'ya getir (n = 1 milyon); en son “n = 10¹⁵” düğmesine bas. Her seferinde “doğru hesap”, “e − değer” ve “Naif hesap” kartlarını karşılaştır.",
-        observe:
-          "n = 12'de doğru hesap 2,613035290225. n = 1 milyonda 2,718280469319; e − değer 1,359·10⁻⁶, kuramın e/(2n) değeriyle oranı 1,0000. n = 10¹⁵'te doğru hesap 2,718281828459 ve fark “10⁻¹³ altında, ölçülemez”, ama naif hesap 3,035035206549 verir. Tabloda n = 10¹⁶ için naif hesap tam 1'dir.",
-        explain:
-          "Dizi artar ama e'yi aşamaz. Naif hesabın bozulması matematikten değil bilgisayardan gelir: 1 + 1/n yaklaşık 16 anlamlı basamakla saklanır, 1/n'nin küçük basamakları yuvarlanır ve n'inci kuvvet bu hatayı büyütür; 10¹⁶'da 1 + 1/n tam 1'e yuvarlanır. Doğru hesap exp(n·ln(1 + 1/n)) yazarak yuvarlamadan kaçar.",
-      },
-      {
-        title: "Yabancı kök: çözümü denetlemek",
-        predict:
-          "log x + log(x − 3) = 1 denklemi çarpım kuralıyla ikinci dereceden bir denkleme döner. İkinci dereceden denklemin iki kökü varsa logaritmik denklemin de iki çözümü olur mu?",
-        do:
-          "04 · Logaritma sekmesinin “Adım adım çözüm” bölümünde “Denklem türü” menüsünden log_b x + log_b(x + p) = r'yi seç (taban 10, p = −3, r = 1 kendiliğinden gelir). Adımları ve kartları oku; sonra r kaydırıcısını 2'ye getir.",
-        observe:
-          "Adımlar: tanım kümesi x &gt; 3; log[x(x − 3)] = 1 → x² − 3x − 10 = 0 → x = −2 ya da 5. “Kalan kök sayısı” 1, “Atılan kök sayısı” 1; denetim x = 5 için sol 1 · sağ 1. r = 2'de x² − 3x − 100 = 0 olur, x = −8,61187 atılır, x = 11,6119 kalır.",
-        explain:
-          "Çarpım kuralı log x + log(x − 3)'ü log[x(x − 3)]'e çevirirken tanım kümesini genişletir: x(x − 3) iki negatif sayının çarpımı olarak da pozitif olabilir. x = −2 yeni denklemi sağlar ama log(−2) tanımsızdır. Bu yüzden logaritmik denklemde son adım her zaman yerine koyup denetlemektir.",
-      },
-      {
-        title: "Hangi eksen eğriyi düzeltir?",
-        predict:
-          "y = 3·1,5<sup>x</sup> verisini doğrusal eksende, yarı logaritmik eksende (x'e karşı log y) ve log-log eksende çiziyorsun. Hangisinde noktalar bir doğruya en iyi oturur, o doğrunun eğimi ne anlatır?",
-        do:
-          "05 · Logaritmik ölçek sekmesinin “Veri ve eksen” bölümünde “Veri kümesi” Üstel, “Gürültü” %10, “Gürültü tohumu” 1 iken (varsayılan) “Eksenler” menüsünü sırayla dolaş. Sonra “Veri kümesi”ni Kuvvet yasası, “Eksenler”i Log-log yap; en son gürültüyü 0'a çek.",
-        observe:
-          "R² doğrusal eksen 0,6377, yarı-log 0,9971, log-log 0,8688. Yarı-log'da eğim 0,1737 ve çıkarılan taban 10^eğim 1,492 (gerçek 1,5). Kuvvet yasası verisi log-log eksende R² 0,9951 ile düzleşir; çıkarılan üs 1,663 (gerçek 1,7). Gürültü 0'da üs tam 1,7 ve R² 1,0000 olur.",
-        explain:
-          "y = A·b<sup>x</sup> ise log y = log A + x·log b: x'e karşı log y doğrudur, eğimi log b. y = A·x<sup>p</sup> ise log y = log A + p·log x: log-log çizimde doğrudur, eğimi p. Hangi eksenin veriyi düzelttiği, verinin hangi yasaya uyduğunu söyler; gürültü yüzünden çıkarılan taban ve üs gerçeğinden biraz sapar.",
-      },
-    ],
-  },
-  wow: [
-    {
-      title: "İki birim deprem, bin kat enerji",
-      body:
-        "Moment büyüklüğü ölçeği logaritmiktir: büyüklükteki 1 birimlik artış yaklaşık 10<sup>1,5</sup> ≈ 32 kat, 2 birimlik artış 10<sup>3</sup> = 1000 kat enerji demektir. Sayfanın 05 sekmesinde Deprem seçip A = 5,0, B = 7,0 yapınca genlik oranı 100, enerji oranı 1000 çıkar. Ölçeği 1979'da Thomas Hanks ve Hiroo Kanamori tanımladı.",
-    },
-    {
-      title: "Euler e'yi 18 basamak verdi, nasıl bulduğunu söylemedi",
-      body:
-        "Euler 1748'de <em>Introductio</em>'da e'yi 18 ondalık basamağıyla yazdı ama hesabını açıklamadı. 1854'te William Shanks e'yi çok daha uzun hesapladı; Glaisher ilk 137 basamağın doğru olduğunu gösterdi ama sonrasında bir hata buldu. Shanks düzeltince e 205 basamağa ulaştı. Bugün sayfadaki (1 + 1/n)<sup>n</sup> tablosu ise 10¹⁶'da bilgisayarın kendi sınırına çarpar.",
-    },
-    {
-      title: "Logaritmayı kare alarak hesaplamak",
-      body:
-        "Hesap makinesi olmadan log<sub>2</sub> 10 bulunabilir: 10'u 2'ye üç kez bölersin (10 → 5 → 2,5 → 1,25), tam kısım 3. Kalanın karesini alırsın; kare 2'yi aşarsa sıradaki ikili basamak 1'dir. Her kare alma bir basamak verir. 04 sekmesi bu yolla 3,3219280 bulur; taban değiştirme formülü 3,321928095 der.",
-    },
-  ],
-  worked: {
-    title: "Aylık faiz: tutar, katlanma süresi ve sürekli sınır",
-    prompt:
-      "10 000 TL yıllık %12 faizle, faiz her ay eklenerek 10 yıl duruyor (vergisiz, enflasyonsuz bir öğretim örneği). (a) 10 yıl sonraki tutar nedir? (b) Para kaç yılda ikiye katlanır? (c) Faiz sürekli eklenseydi 10 yıl sonunda kaç lira fazla olurdu?",
-    steps: [
-      "Aylık oran 0,12/12 = 0,01; 10 yılda 12·10 = 120 dönem vardır. A = 10 000·(1,01)<sup>120</sup> = 10 000·3,30039 ≈ 33 003,87 TL.",
-      "Katlanma için (1,01)<sup>12t</sup> = 2 çözülür. Logaritma al: 12t·ln 1,01 = ln 2, yani t = 0,693147 / (12·0,0099503) = 0,693147 / 0,119404 ≈ 5,805 yıl.",
-      "Denetim: 70 kuralı yıllık %12 için 70/12 ≈ 5,83 yıl der; yakın. Sayfada süreyi 5 ve 6 yıla getirirsen tutar 18 166,97 TL ve 20 470,99 TL çıkar: 20 000 TL'yi bu ikisinin arasında geçer.",
-      "Sürekli eklemede A = P·e<sup>rt</sup> = 10 000·e<sup>1,2</sup> ≈ 33 201,17 TL. Fark 33 201,17 − 33 003,87 = 197,30 TL'dir; sıklaştırmanın etkisi bir sınıra dayanır.",
-    ],
-    result:
-      "Aylık bileşik faizle 10 yıl sonunda yaklaşık 33.003,87 TL, sürekli bileşikte bunun yaklaşık 197,30 TL fazlası elde edilir. Aylık modelde sürekli zamanla yazılan ikiye katlanma eşiği 5,81 yıldır. Faiz yalnız ay sonunda hesaba ekleniyorsa bakiyenin ilk kez iki katı aşmasını 70. ay sonunda görürsün.",
-  },
-  misconceptions: [
-    {
-      myth: "log(a + b) = log a + log b.",
-      truth:
-        "Logaritma çarpımı toplama çevirir, toplamı değil: log(a·b) = log a + log b. Örnek: log(10 + 10) = log 20 ≈ 1,301, ama log 10 + log 10 = 2 = log 100. Toplamın logaritması için genel bir kural yoktur.",
-    },
-    {
-      myth: "Negatif üs sonucu negatif yapar: 2⁻³ = −8.",
-      truth:
-        "Negatif üs “ters çevir” demektir: 2<sup>−3</sup> = 1/2<sup>3</sup> = 1/8 = 0,125. Üs merdiveninde her basamak aşağısı 2'ye bölmektir; 1'den sonra 1/2, 1/4, 1/8 gelir, sayı hiçbir zaman sıfırın altına inmez.",
-    },
-    {
-      myth: "Önce %10 artıp sonra %10 azalan bir şey başladığı yere döner.",
-      truth:
-        "Yüzdeler toplanmaz, çarpılır: 1,10·0,90 = 0,99, yani %1 kayıp vardır. Aynı nedenle her yıl %12 büyüyen bir şey 10 yılda %120 değil, yaklaşık %211 büyür (1,12<sup>10</sup> ≈ 3,106).",
-    },
-    {
-      myth: "İkinci dereceden denklemin iki kökü varsa logaritmik denklemin de iki çözümü vardır.",
-      truth:
-        "Logaritma yalnız pozitif sayılar için tanımlıdır. log x + log(x − 3) = 1 çözülürken çıkan x = −2, yeni denklemi sağlasa da log(−2) tanımsız olduğu için atılır; tek çözüm x = 5'tir. Her kök özgün denklemde denetlenmeli.",
-    },
-  ],
-  glossary: [
-    { term: "Taban ve üs (kuvvet)", definition: "a<sup>n</sup> ifadesinde a tabandır, n üstür; pozitif tamsayı n için a'nın n kez kendisiyle çarpımı anlamına gelir." },
-    { term: "Kesirli üs", definition: "a &gt; 0 için a<sup>p/q</sup>, a'nın q. dereceden kökünün p. kuvvetidir; (a<sup>1/q</sup>)<sup>q</sup> = a olsun diye böyle tanımlanır." },
-    { term: "Üstel fonksiyon", definition: "b &gt; 0, b ≠ 1 olmak üzere f(x) = b<sup>x</sup>; her eşit adımda aynı oranla çarpılan nicelikleri anlatır." },
-    { term: "Logaritma", definition: "log<sub>b</sub> x, b'nin x'i veren kuvvetidir: log<sub>b</sub> x = y ancak ve ancak b<sup>y</sup> = x; yalnız x &gt; 0 için tanımlıdır." },
-    { term: "e ve doğal logaritma (ln)", definition: "e = 2,718281828…, (1 + 1/n)<sup>n</sup>'in sınırıdır; tabanı e olan logaritmaya doğal logaritma denir ve ln diye yazılır." },
-    { term: "İkiye katlanma süresi", definition: "Üstel büyüyen bir niceliğin iki katına çıkması için geçen süre; büyüme oranı sabitse başlangıçtan bağımsızdır: T = ln 2 / ln(1 + r)." },
-    { term: "Logaritmik ölçek", definition: "Eşit aralıkların eşit oranlara karşılık geldiği ölçek; pH, desibel ve deprem büyüklüğü böyledir." },
-    { term: "Yabancı kök", definition: "Denklemi dönüştürürken ortaya çıkan, ama özgün denklemi sağlamayan ya da onun tanım kümesinde olmayan kök." },
-  ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
-      "Bu sayfa Uygulamalı Matematik önşart dizisinin “Sayılar ve işlemler” basamağını kapatır. Dizide sırada geometri ve fonksiyonlar basamakları var; logaritmanın üstelin tersi olması orada ters fonksiyon fikriyle genelleşir. Analiz basamağı <a href=\"limit-ve-sureklilik.html\">Limit ve Süreklilik</a> ile açılır: (1 + 1/n)<sup>n</sup> → e orada limitin ilk büyük örneği olarak yeniden karşına çıkacak. Ardından türev, e<sup>x</sup>'in türevinin kendisi, ln x'inkinin 1/x olduğunu kesinleştirir; 03 sekmesindeki teğet deneyi bunun sayısal hâlidir.",
-      "Lisansta üstel ve logaritma her yerdedir: Matematik I (Kalkülüs) derslerinde ∫(1/x)dx = ln|x| ve Taylor serisi e<sup>x</sup> = 1 + x + x²/2! + …; Diferansiyel Denklemler'de “değişim hızı miktarla orantılı” denkleminin çözümü olarak büyüme, soğuma ve bozunma; Olasılık ve İstatistik'te normal dağılım ve logaritmik dönüşümler; Algoritmalar dersinde log n adımda biten ikili arama; Genel Kimya'da pH ve tepkime hızları; yer biliminde deprem büyüklüğü. Bu derslerde artık kuralların kendisi değil, onları hızlı ve hatasız kullanmak beklenir.",
-    ],
-    topics: ["Limit ve süreklilik", "Türev ve e<sup>x</sup>", "Taylor serisi", "Birinci mertebe diferansiyel denklemler", "Yarı-log ve log-log veri çözümlemesi", "Algoritma karmaşıklığı (log n)"],
-  },
-  quiz: [
-    {
-      question: "Bir nüfus her yıl %7 büyüyor. 70 kuralına göre 30 yıl sonra yaklaşık kaç katına çıkar?",
-      options: ["Yaklaşık 2,1 katına", "Yaklaşık 3,1 katına", "Yaklaşık 8 katına", "Yaklaşık 30 katına"],
-      answer: 2,
-      explanation:
-        "Katlanma süresi yaklaşık 70/7 = 10 yıldır; 30 yılda üç katlanma olur: 2·2·2 = 8. Tam hesap 1,07<sup>30</sup> ≈ 7,61'dir. 3,1 kat, yüzdeleri toplayan basit hesabın sonucudur (1 + 30·0,07 = 3,1); 2,1 ise yalnız eklenen %210'u kat sanmaktır.",
-    },
-    {
-      question: "pH'si 3 olan bir çözelti ile pH'si 6 olan bir çözeltiyi karşılaştırıyorsun. Hidrojen iyonu derişimleri arasında kaç kat fark vardır?",
-      options: ["2 kat", "3 kat", "100 kat", "1000 kat"],
-      answer: 3,
-      explanation:
-        "pH = −log<sub>10</sub>[H⁺], yani [H⁺] = 10<sup>−pH</sup>. pH 3'te 10<sup>−3</sup>, pH 6'da 10<sup>−6</sup> mol/L: oran 10<sup>3</sup> = 1000. Logaritmik ölçekte 3 birimlik fark, gerçekte 1000 katlık orandır; pH 3 olan daha asidiktir.",
-    },
-    {
-      question: "Bir veri kümesi x'e karşı log<sub>10</sub> y çizildiğinde (yarı-log) eğimi 0,301 olan bir doğru veriyor. Veri hakkında ne söylenebilir?",
-      options: [
-        "y her adımda 0,301 artıyor",
-        "x'te bir birim artış y'yi yaklaşık iki katına çıkarıyor",
-        "y, x'in 0,301. kuvvetiyle orantılı",
-        "Veri doğrusal büyüyor",
+      "heading": "Üs, çarpanları sayar",
+      "body": "Bir yaprakla başlarsan sayılar 1, 2, 4, 8 diye gider. Son sayıyı 2 × 2 × 2 yerine 2³ diye yazabilirsin. 2’ye taban, kaç tane 2 çarptığını gösteren 3’e üs denir. Kâğıdı açarken her adımda ikiye bölersin.",
+      "more": "Sıfır ve negatif üsler nereden gelir?",
+      "further": [
+        "Bir katlamayı geri aldığında 2¹ = 2’den 2⁰ = 1’e dönersin. Aynı bölmeyi sayılarla sürdürürsen 2⁻¹ = 1/2, 2⁻² = 1/4 olur. Kâğıdı artık açamazsın ama örüntü sürer.",
+        "Arka arkaya üç ve iki katlama yapmak beş katlamaya eşdeğer. Aynı tabanlı kuvvetleri çarparken üsleri bunun için toplarsın."
       ],
-      answer: 1,
-      explanation:
-        "Yarı-log çizimde doğru, y = A·b<sup>x</sup> demektir ve eğim log<sub>10</sub> b'dir. b = 10<sup>0,301</sup> ≈ 2: her adımda iki katına çıkma. Üs olarak okunan eğim yalnız log-log çizimde anlamlıdır.",
+      "formula": "a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup><br>a<sup>0</sup> = 1, a<sup>−n</sup> = 1/a<sup>n</sup>",
+      "formulaNote": "Burada a sıfırdan farklı, m ve n tam sayı.",
+      "advancedFormula": true
     },
+    {
+      "heading": "Logaritma ile geriye git",
+      "body": "2 yaprakla başlayıp 16 katmana geldin. Başlangıcın 16 ÷ 2 = 8 katına çıktın. 2’yi kaç kez çarparsan 8 elde edersin? Üç kez. Bu soruyu log₂ 8, yanıtı log₂ 8 = 3 diye yazarsın.",
+      "more": "Logaritma çarpmayı nasıl toplamaya çevirir?",
+      "further": [
+        "Önce 4 katına, sonra 8 katına çıkarsan toplamda 32 katına ulaşırsın. 4 = 2², 8 = 2³. O hâlde log₂(4 × 8) = 2 + 3 = 5.",
+        "Bir büyüklük her adımda b ile çarpıldığında, başlangıç A ve sonuç B ise bⁿ = B/A olur. Dolayısıyla n = log<sub>b</sub>(B/A). Gerçek sayılarda taban pozitif ve 1’den farklı olmalı. Logaritmanın içi de pozitif olmalı."
+      ],
+      "formula": "log<sub>b</sub>(xy) = log<sub>b</sub> x + log<sub>b</sub> y<br>log<sub>b</sub>(x<sup>k</sup>) = k · log<sub>b</sub> x<br>log<sub>b</sub> x = ln x / ln b",
+      "formulaNote": "x ve y pozitiftir. Son satırda ln, e tabanındaki logaritmayı gösterir.",
+      "advancedFormula": true
+    },
+    {
+      "heading": "İki adım arasında kalırsan",
+      "body": "2⁴ = 16 ve 2⁵ = 32. Bu yüzden log₂ 24, 4 ile 5 arasındadır. Bir paketi ortadan tam katlayarak 16’dan 24’e geçemezsin. Hedefe tam varmakla onu ilk kez aşmak ayrı sorulardır.",
+      "more": "Kesirli adım ne anlama gelir?",
+      "further": [
+        "Miktarın sürekli değiştiğini düşün. Üstel büyümede eşit zaman aralıkları eşit çarpanlar getirir. Bir saatte dört katına çıkıyorsan yarım saatin çarpanı 2 olmalı. İki yarım saatte 2 × 2 = 4 olur.",
+        "Aynı düşünceyle a pozitifken a<sup>1/2</sup> = √a alırız. Bu üs iki defa kullanıldığında a elde edilir. Örneğin 16<sup>3/2</sup> = 4³ = 64."
+      ],
+      "formula": "a<sup>p/q</sup> = (<sup>q</sup>√a)<sup>p</sup>",
+      "formulaNote": "p tam sayı, q pozitif tam sayı, a pozitiftir.",
+      "advancedFormula": true
+    },
+    {
+      "heading": "Hep aynı oran, değişen artış",
+      "body": "100’ün yüzde 10’u 10 eder. Sayı 110 olduğunda aynı oran bu kez 11 ekler. Böylece 121’e ulaşırsın. Her adımda 10 ekleseydin 120’de kalırdın. Sabit oranın çarpanı burada 1,10’dur.",
+      "more": "İkiye katlanma ve yarılanma sürelerini bul",
+      "further": [
+        "%10 artışla 100’den 200’e ve 200’den 400’e çıkmak aynı oranda büyümeyi gerektirir. Sürekli üstel modelde her ikisi de yaklaşık 7,27 adım sürer. Yalnız tam adımları sayarsan ilk kez sekizinci adımda 200’ü geçersin.",
+        "%20 azalışta çarpan 0,8’dir. Yarılanma süresi log<sub>0,8</sub>(1/2) ≈ 3,11 adım olur. 100’den başlarsan üçüncü adımda 51,2, dördüncüde 40,96 kalır."
+      ],
+      "formula": "T = ln 2 / ln(1 + r)",
+      "formulaNote": "Pozitif büyüme oranı r için ikiye katlanma süresi. Küçük yüzdelerde 70’i yüzde değerine bölerek kestirebilirsin. %7 için 70 ÷ 7 = 10, tam hesap yaklaşık 10,24 adım verir.",
+      "advancedFormula": true
+    },
+    {
+      "heading": "Eşit aralık, eşit çarpan",
+      "body": "Bir cetvelde 1, 10, 100 ve 1000 işaretleri eşit aralıklı. Her aralıkta on katına çıktığın için 10 tabanındaki logaritma sırayla 0, 1, 2 ve 3 olur. Böyle bir eksende aynı oranda büyüme düz bir çizgi çizer.",
+      "more": "Doğrunun eğiminden büyüme çarpanını oku",
+      "further": [
+        "y = A · b<sup>x</sup> için log₁₀ y = log₁₀ A + x · log₁₀ b. Bu doğrunun eğimi 0,301 ise b = 10<sup>0,301</sup> ≈ 2 olur. A ve b burada pozitiftir.",
+        "Sürekli değişim için özel bir taban olan e ≈ 2,71828’i de kullanabilirsin. Bir birimin artışını n eşit döneme bölüp her dönemde o anki miktarın 1/n kadarını ekle. Dönem sayısı arttıkça (1 + 1/n)ⁿ, e’ye yaklaşır. eˣ eğrisinin her noktadaki eğimi o noktadaki yüksekliğine eşittir.",
+        "Örneğin aylık çarpan 1,01 ise 120 dönemde 10 000 birim yaklaşık 33 003,87 birim olur. Aynı başlangıca sürekli büyüme modeliyle 10 000 · e<sup>1,2</sup> uyguladığında yaklaşık 33 201,17 elde edersin. Fark 197,30 birimdir."
+      ],
+      "formula": "e = lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup><br>(b<sup>x</sup>)′ = ln b · b<sup>x</sup>",
+      "formulaNote": "Doğal logaritma ln, e tabanındaki üstel fonksiyonun tersidir.",
+      "advancedFormula": true
+    }
   ],
-  next: [
-    { href: "turev.html", title: "Türev: Kesenden Teğete (Limit Laboratuvarı)", why: "03 sekmesindeki teğet deneyinin tam hâli: kesen eğimden teğete geçiş ve e<sup>x</sup>'in türevinin neden kendisi olduğu." },
-    { href: "taylor-serisi.html", title: "Taylor Serisi: Fonksiyonları Polinomlarla Yakalamak", why: "e<sup>x</sup> = 1 + x + x²/2! + … serisi ve ln(1 + x) ≈ x yaklaşımının, yani 70 kuralının arkasındaki fikrin nereden geldiği." },
-    { href: "radyoaktif-bozunma.html", title: "Radyoaktif Bozunma: Rastlantıdan Doğan Yasa", why: "Yarılanma süresinin gerçek bir uygulaması: rastgele bozunan çekirdeklerden üstel azalma yasasının nasıl doğduğu." },
-    { href: "fonksiyon-grafigi.html", title: "Fonksiyon Grafikleri: Dönüşüm, Aile ve Ters", why: "Önşart dizisinde sıradaki fonksiyon basamağı: 04 sekmesindeki y = x aynasının genel hâli, ters fonksiyon ve grafik dönüşümleri." },
+  "lab": {
+    "intro": "Baskıda her turda aynı çarpanı kullandın. Deneylerde önce aynı miktarı ekleyerek aradaki farkı gör. Ardından logaritmayı ters işlem olarak kullanıp tahminini denetle.",
+    "experiments": [
+      {
+        "id": "deney-toplamak-mi-carpmak-mi",
+        "title": "Hangi artış öne geçer?",
+        "predict": "100’den başlayan iki sayının birine her adımda 10, ötekine o anki değerinin %10’u ekleniyor. Ne zaman ayrılırlar? İkinci kez ikiye katlanmak daha uzun sürer mi?",
+        "do": "Üstel büyüme deneyinde “%10 ve +10” ayarını seç. Otuzuncu adımı ve iki katlanma süresini karşılaştır. Ardından “%5 ve +20” ayarını dene.",
+        "observe": "İlk adımda ikisi de 110. İkincide 120 ve 121 oluyor. Otuzuncu adımda 400 ve yaklaşık 1744,94 bulursun. %5 ve +20 ayarında üstel artış ilk kez 49. adımda öne geçiyor.",
+        "explain": "Sabit artışla 100’den 200’e çıkmak 10 adım, 200’den 400’e çıkmak 20 adım sürer. %10’luk üstel modelde ise iki aralığın da çarpanı 2 olduğundan süreler yaklaşık 7,27’şer adımdır."
+      },
+      {
+        "id": "deney-e-ye-yaklasmak-ve-bilgisayarin-siniri",
+        "title": "Küçük artışları bilgisayar ayırt edebilir mi?",
+        "predict": "Bir birimi n dönemde, her defasında 1/n oranında artırıyorsun. n çok büyüdüğünde sonuç da sınırsız büyüyecek mi?",
+        "do": "e sayısı ve ln deneyinde önce n = 12’yi, ardından n = 10¹⁵’i seç. Doğrudan hesap ile hassas hesabı karşılaştır. Tabloda n = 10¹⁶ satırını bul.",
+        "observe": "On iki dönemde sonuç yaklaşık 2,613. Dönem sayısı 10¹⁵ olunca iki hesap yaklaşık 2,718 ve 3,035 veriyor. 10¹⁶ için doğrudan hesap 1’de kalıyor.",
+        "explain": "Gerçek değer e’ye alttan yaklaşır. Çok küçük artışlar 1’e eklenirken yuvarlanabilir. Bu hatayı n’inci kuvvet büyütür. Daha hassas hesap, 1/n değerini önce 1’e eklemeden doğrudan ln(1 + 1/n) hesaplayan özel bir işlev kullanır."
+      },
+      {
+        "id": "deney-yabanci-kok-cozumu-denetlemek",
+        "title": "İki kökten hangisi geçerli?",
+        "predict": "10 tabanında log x + log(x − 3) = 1 eşitliğini tek logaritmayla yazınca iki kök bulursan her ikisi de işe yarar mı?",
+        "do": "Logaritma deneyinde iki logaritmanın toplandığı denklemi seç. Tabanı 10, p’yi −3 ve sağ tarafı 1 yap. Sonra sağ tarafı 2’ye çıkar.",
+        "observe": "İlk durumda x² − 3x − 10 = 0 denklemi −2 ve 5 verir. Sağ tarafı 2 yapınca x² − 3x − 100 = 0 denklemi yaklaşık −8,61 ve 11,61 verir.",
+        "explain": "İlk denklemde hem x hem de x − 3 pozitif olmalı. İki negatif çarpanın çarpımı pozitif olsa bile tek tek logaritmalarını alamazsın. x &gt; 3 koşulunu her durumda koruduğunda yalnız büyük kök kalır."
+      },
+      {
+        "id": "deney-hangi-eksen-egriyi-duzeltir",
+        "title": "Hangi eksende bir doğru görürsün?",
+        "predict": "y = 3 · 1,5<sup>x</sup> verisinde dikey ekseni logaritmik seçmek mi, iki ekseni de logaritmik seçmek mi noktaları doğruya yaklaştırır?",
+        "do": "Logaritmik ölçekte üstel veriyi, yüzde 10 gürültüyü ve 1 numaralı tohumu seç. Üç eksen düzenini karşılaştır. Sonra kuvvet yasasını seçip gürültüyü kaldır.",
+        "observe": "Üstel veride doğruya uyum ölçüsü R², doğrusal eksenlerde 0,6377, yalnız y logaritmikken 0,9971 ve iki eksen de logaritmikken 0,8688. Gürültüsüz kuvvet yasasında iki logaritmik eksen tam uyum veriyor.",
+        "explain": "Üstel veride log y, x’e göre doğrusaldır. Burada eğim 0,1737 çıkınca büyüme çarpanı yaklaşık 10<sup>0,1737</sup> = 1,492 olur. Kuvvet yasasında ise log y, log x’e göre doğrusaldır. Gürültülü veride iyi uyum tek başına bir yasayı kanıtlamaz."
+      }
+    ]
+  },
+  "wow": [
+    {
+      "title": "İki birim deprem, bin kat enerji",
+      "body": "Moment büyüklüğü ölçeği logaritmiktir: büyüklükteki 1 birimlik artış yaklaşık 10<sup>1,5</sup> ≈ 32 kat, 2 birimlik artış 10<sup>3</sup> = 1000 kat enerji demektir. Sayfanın 05 sekmesinde Deprem seçip A = 5,0, B = 7,0 yapınca genlik oranı 100, enerji oranı 1000 çıkar. Ölçeği 1979'da Thomas Hanks ve Hiroo Kanamori tanımladı."
+    },
+    {
+      "title": "Euler e'yi 18 basamak verdi, nasıl bulduğunu söylemedi",
+      "body": "Euler 1748'de <em>Introductio</em>'da e'yi 18 ondalık basamağıyla yazdı ama hesabını açıklamadı. 1854'te William Shanks e'yi çok daha uzun hesapladı; Glaisher ilk 137 basamağın doğru olduğunu gösterdi ama sonrasında bir hata buldu. Shanks düzeltince e 205 basamağa ulaştı. Bugün sayfadaki (1 + 1/n)<sup>n</sup> tablosu ise 10¹⁶'da bilgisayarın kendi sınırına çarpar."
+    },
+    {
+      "title": "Logaritmayı kare alarak hesaplamak",
+      "body": "Hesap makinesi olmadan log<sub>2</sub> 10 bulunabilir: 10'u 2'ye üç kez bölersin (10 → 5 → 2,5 → 1,25), tam kısım 3. Kalanın karesini alırsın; kare 2'yi aşarsa sıradaki ikili basamak 1'dir. Her kare alma bir basamak verir. 04 sekmesi bu yolla 3,3219280 bulur; taban değiştirme formülü 3,321928095 der."
+    }
   ],
-  sources: [
-    { title: "MacTutor History of Mathematics: The number e", url: "https://mathshistory.st-andrews.ac.uk/HistTopics/e/", note: "Bernoulli'nin 1683 faiz problemi, Euler'in 1731 mektubu ve 1748 Introductio'su, e'nin basamaklarının hesap tarihi." },
-    { title: "MacTutor History of Mathematics: John Napier", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/", note: "Napier'in 1614 tarihli logaritma kitabı ve Briggs'in 1615 ziyaretinde 10 tabanlı tablolar üzerine anlaşma." },
-    { title: "Wikipedia: Moment magnitude scale", url: "https://en.wikipedia.org/wiki/Moment_magnitude_scale", note: "Hanks ve Kanamori'nin 1979 tanımı; bir birimde yaklaşık 32, iki birimde 1000 kat enerji." },
-    { title: "OpenStax: College Algebra 2e", url: "https://openstax.org/details/books/college-algebra-2e", note: "Üniversite öncesi cebir için açık lisanslı ders kitabı; konuyu alıştırmalarla tekrar etmek isteyene genel başvuru." },
+  "worked": {
+    "title": "İki paketin sırrı",
+    "prompt": "Biri tek yapraktan, diğeri üst üste duran iki yapraktan katlanan iki paket var. Her ikisinde de 32 katman saydın. Kaç katlama yapıldığını paketi açmadan bulabilir misin?",
+    "steps": [
+      "Tek yaprak için son sayıyı başlangıca böl. 32 ÷ 1 = 32. İkiye bölerek geri git. 32 → 16 → 8 → 4 → 2 → 1 yolunda beş ok var.",
+      "İki yaprak için önce 32 ÷ 2 = 16 bulursun. 16 = 2⁴ olduğundan log₂ 16 = 4. Dört katlama yeter.",
+      "İleri yönde denetle. 1 × 2⁵ = 32 ve 2 × 2⁴ = 32. İkinci paketin başlangıcı birincinin ilk katlamasına denk geliyor."
+    ],
+    "result": "Başlangıçtaki yaprak sayısını ikiye çıkarmak, aynı hedef için gereken katlama sayısını bir azaltır."
+  },
+  "misconceptions": [
+    {
+      "myth": "log(a + b) = log a + log b.",
+      "truth": "Logaritma çarpımı toplama çevirir, toplamı değil: log(a·b) = log a + log b. Örnek: log(10 + 10) = log 20 ≈ 1,301, ama log 10 + log 10 = 2 = log 100. Toplamın logaritması için genel bir kural yoktur."
+    },
+    {
+      "myth": "Negatif üs sonucu negatif yapar: 2⁻³ = −8.",
+      "truth": "Negatif üs “ters çevir” demektir: 2<sup>−3</sup> = 1/2<sup>3</sup> = 1/8 = 0,125. Üs merdiveninde her basamak aşağısı 2'ye bölmektir; 1'den sonra 1/2, 1/4, 1/8 gelir, sayı hiçbir zaman sıfırın altına inmez."
+    },
+    {
+      "myth": "Önce %10 artıp sonra %10 azalan bir şey başladığı yere döner.",
+      "truth": "Yüzdeler toplanmaz, çarpılır: 1,10·0,90 = 0,99, yani %1 kayıp vardır. Aynı nedenle her yıl %12 büyüyen bir şey 10 yılda %120 değil, yaklaşık %211 büyür (1,12<sup>10</sup> ≈ 3,106)."
+    },
+    {
+      "myth": "İkinci dereceden denklemin iki kökü varsa logaritmik denklemin de iki çözümü vardır.",
+      "truth": "Logaritma yalnız pozitif sayılar için tanımlıdır. log x + log(x − 3) = 1 çözülürken çıkan x = −2, yeni denklemi sağlasa da log(−2) tanımsız olduğu için atılır; tek çözüm x = 5'tir. Her kök özgün denklemde denetlenmeli."
+    }
   ],
-  revision: "Aralık 2026",
+  "glossary": [
+    {
+      "term": "Taban ve üs (kuvvet)",
+      "definition": "a<sup>n</sup> ifadesinde a tabandır, n üstür; pozitif tamsayı n için a'nın n kez kendisiyle çarpımı anlamına gelir."
+    },
+    {
+      "term": "Kesirli üs",
+      "definition": "a &gt; 0 için a<sup>p/q</sup>, a'nın q. dereceden kökünün p. kuvvetidir; (a<sup>1/q</sup>)<sup>q</sup> = a olsun diye böyle tanımlanır."
+    },
+    {
+      "term": "Üstel fonksiyon",
+      "definition": "b &gt; 0, b ≠ 1 olmak üzere f(x) = b<sup>x</sup>; her eşit adımda aynı oranla çarpılan nicelikleri anlatır."
+    },
+    {
+      "term": "Logaritma",
+      "definition": "log<sub>b</sub> x, b'nin x'i veren kuvvetidir: log<sub>b</sub> x = y ancak ve ancak b<sup>y</sup> = x; yalnız x &gt; 0 için tanımlıdır."
+    },
+    {
+      "term": "e ve doğal logaritma (ln)",
+      "definition": "e = 2,718281828…, (1 + 1/n)<sup>n</sup>'in sınırıdır; tabanı e olan logaritmaya doğal logaritma denir ve ln diye yazılır."
+    },
+    {
+      "term": "İkiye katlanma süresi",
+      "definition": "Üstel büyüyen bir niceliğin iki katına çıkması için geçen süre; büyüme oranı sabitse başlangıçtan bağımsızdır: T = ln 2 / ln(1 + r)."
+    },
+    {
+      "term": "Logaritmik ölçek",
+      "definition": "Eşit aralıkların eşit oranlara karşılık geldiği ölçek; pH, desibel ve deprem büyüklüğü böyledir."
+    },
+    {
+      "term": "Yabancı kök",
+      "definition": "Denklemi dönüştürürken ortaya çıkan, ama özgün denklemi sağlamayan ya da onun tanım kümesinde olmayan kök."
+    }
+  ],
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
+      "Bu sayfa Uygulamalı Matematik önşart dizisinin “Sayılar ve işlemler” basamağını kapatır. Dizide sırada geometri ve fonksiyonlar basamakları var; logaritmanın üstelin tersi olması orada ters fonksiyon fikriyle genelleşir. Analiz basamağı <a href=\"limit-ve-sureklilik.html\">Limit ve Süreklilik</a> ile açılır: (1 + 1/n)<sup>n</sup> → e orada limitin ilk büyük örneği olarak yeniden karşına çıkacak. Ardından türev, e<sup>x</sup>'in türevinin kendisi, ln x'inkinin 1/x olduğunu kesinleştirir; 03 sekmesindeki teğet deneyi bunun sayısal hâlidir.",
+      "Lisansta üstel ve logaritma her yerdedir: Matematik I (Kalkülüs) derslerinde ∫(1/x)dx = ln|x| ve Taylor serisi e<sup>x</sup> = 1 + x + x²/2! + …; Diferansiyel Denklemler'de “değişim hızı miktarla orantılı” denkleminin çözümü olarak büyüme, soğuma ve bozunma; Olasılık ve İstatistik'te normal dağılım ve logaritmik dönüşümler; Algoritmalar dersinde log n adımda biten ikili arama; Genel Kimya'da pH ve tepkime hızları; yer biliminde deprem büyüklüğü. Bu derslerde artık kuralların kendisi değil, onları hızlı ve hatasız kullanmak beklenir."
+    ],
+    "topics": [
+      "Limit ve süreklilik",
+      "Türev ve e<sup>x</sup>",
+      "Taylor serisi",
+      "Birinci mertebe diferansiyel denklemler",
+      "Yarı-log ve log-log veri çözümlemesi",
+      "Algoritma karmaşıklığı (log n)"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "Bir sayıyı her turda iki katına çıkarıyorsun. 6 ile başlayınca ilk kez kaç tur sonra 48’i aşarsın?",
+      "options": [
+        "2 tur",
+        "3 tur",
+        "4 tur",
+        "8 tur"
+      ],
+      "answer": 2,
+      "explanation": "6’dan sonra 12, 24 ve 48 gelir. Üçüncü turda hedefe eşitsin. Aşmak için bir tur daha gerekir ve 96’ya ulaşırsın."
+    },
+    {
+      "question": "Bir miktar her yıl %7 büyüyor. 70 kuralıyla 30 yıl sonra yaklaşık kaç katına çıkar?",
+      "options": [
+        "2,1 katına",
+        "3,1 katına",
+        "8 katına",
+        "30 katına"
+      ],
+      "answer": 2,
+      "explanation": "70 ÷ 7 = 10 yılda bir yaklaşık iki katına çıkar. Üç katlanmada 2³ = 8 olur. Kesin çarpan 1,07³⁰ ≈ 7,61’dir."
+    },
+    {
+      "question": "Yatay eksende x, düşeyde log₁₀ y var. Doğrunun eğimi 0,301 ise x bir birim artınca y nasıl değişir?",
+      "options": [
+        "0,301 artar.",
+        "Yaklaşık iki katına çıkar.",
+        "On katına çıkar.",
+        "Yarıya iner."
+      ],
+      "answer": 1,
+      "explanation": "Logaritma 0,301 artınca y’nin çarpanı 10<sup>0,301</sup> ≈ 2 olur. Logaritmik eksende eşit ilerlemeler eşit çarpanlara karşılık gelir."
+    }
+  ],
+  "next": [
+    {
+      "href": "turev.html",
+      "title": "Türev: Kesenden Teğete (Limit Laboratuvarı)",
+      "why": "eˣ eğrisinde kesenin teğete yaklaşmasını izle. Teğetin eğimi ile eğrinin yüksekliğini karşılaştır."
+    },
+    {
+      "href": "taylor-serisi.html",
+      "title": "Taylor Serisi: Fonksiyonları Polinomlarla Yakalamak",
+      "why": "e<sup>x</sup> = 1 + x + x²/2! + … serisi ve ln(1 + x) ≈ x yaklaşımının, yani 70 kuralının arkasındaki fikrin nereden geldiği."
+    },
+    {
+      "href": "radyoaktif-bozunma.html",
+      "title": "Radyoaktif Bozunma: Rastlantıdan Doğan Yasa",
+      "why": "Yarılanma süresinin gerçek bir uygulaması: rastgele bozunan çekirdeklerden üstel azalma yasasının nasıl doğduğu."
+    },
+    {
+      "href": "fonksiyon-grafigi.html",
+      "title": "Fonksiyon Grafikleri: Dönüşüm, Aile ve Ters",
+      "why": "Üstel fonksiyonla logaritmanın ayna ilişkisini başka fonksiyon çiftlerinde ara."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MacTutor History of Mathematics: The number e",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/e/",
+      "note": "Bernoulli'nin 1683 faiz problemi, Euler'in 1731 mektubu ve 1748 Introductio'su, e'nin basamaklarının hesap tarihi."
+    },
+    {
+      "title": "MacTutor History of Mathematics: John Napier",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Napier/",
+      "note": "Napier'in 1614 tarihli logaritma kitabı ve Briggs'in 1615 ziyaretinde 10 tabanlı tablolar üzerine anlaşma."
+    },
+    {
+      "title": "Wikipedia: Moment magnitude scale",
+      "url": "https://en.wikipedia.org/wiki/Moment_magnitude_scale",
+      "note": "Hanks ve Kanamori'nin 1979 tanımı; bir birimde yaklaşık 32, iki birimde 1000 kat enerji."
+    },
+    {
+      "title": "OpenStax: College Algebra 2e",
+      "url": "https://openstax.org/details/books/college-algebra-2e",
+      "note": "Üniversite öncesi cebir için açık lisanslı ders kitabı; konuyu alıştırmalarla tekrar etmek isteyene genel başvuru."
+    }
+  ],
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "32 katman saydın. Kâğıt kaç kez katlandı?",
+    "intro": "Kapalı bir kâğıt paketine yandan bakıyorsun. Kenarında tam 32 katman var. Arkadaşın beş katlama yaptığını söylüyor. Oysa sen dört katlamada aynı sayıya ulaştın. İkiniz de doğru saymış olabilir misiniz?",
+    "lens": "Her katlamada paketin sağ yarısı sola kapanıyor. Bir yaprakla başla. Sonra iki yaprağı birlikte katla. 32 sayısının hangi satırda belirdiğine dikkat et.",
+    "practice": "Katlama sayısından baskı sayısına",
+    "takeaway": "32 katmanı tek yaprakla beş, iki yaprakla dört katlamada elde edersin. Önce son sayıyı başlangıca böl. Üs kaç adım attığını, taban her adımda kaçla çarptığını söyler. Bu oranı ve tabanı biliyorsan logaritma ile geriye gidebilirsin."
+  },
+  "moments": {
+    "Bir yaprak": {
+      "at": 560,
+      "question": "Üçüncü katlamada 8 katman oluştu. Bir sonraki katlama kaç yeni katman ekler?",
+      "description": "Paketin sağ yarısında da 8 katman var. Kapanınca soldaki 8 katmanın üzerine 8 tane daha gelir."
+    },
+    "İki yaprak üst üste": {
+      "at": 750,
+      "question": "32 katmana şimdiden ulaştın. Neden dört katlama yetti?",
+      "description": "İlk satırda 2 yaprak vardı. 32 ÷ 2 = 16 ve 16 = 2⁴. Paketin kalınlığı başlangıca göre 16 katına çıktı."
+    }
+  }
 };

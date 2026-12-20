@@ -502,7 +502,9 @@ window.AcelyaTouch = (function () {
   return { guard, isCoarse: coarse };
 })();
 
-(function initSounds() {
+(function () {
+  "use strict";
+
   const SOUND_PREF_KEY = "acelya-sound-muted";
   const SOUND_FILES = {
     hit: "hit.m4a",
@@ -578,8 +580,9 @@ window.AcelyaTouch = (function () {
   };
 
   function unlockAudio() {
+    if (unlocked || muted || !GAME_IDS.has(pageId)) return;
     unlocked = true;
-    // Ses bağlamını açmak için sessizce dene — muted ile garantili sessiz
+    // Bazı mobil tarayıcılar için ilk oyun etkileşiminde sesleri hazırla.
     Object.keys(SOUND_FILES).forEach((key) => {
       const s = getSound(key);
       if (!s) return;
@@ -600,14 +603,6 @@ window.AcelyaTouch = (function () {
     window.removeEventListener("keydown", unlockAudio);
     window.removeEventListener("touchstart", unlockAudio);
   }
-
-  window.addEventListener("pointerdown", unlockAudio, { once: true });
-  window.addEventListener("keydown", unlockAudio, { once: true });
-  window.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
-})();
-
-(function () {
-  "use strict";
 
   let pageId = "";
   const GAME_IDS = new Set([
@@ -1117,7 +1112,7 @@ window.AcelyaTouch = (function () {
       const lessons = route.stages.flatMap((stage) => stage.items);
       const position = lessons.indexOf(pageId);
       if (position < 0) return useDigestSuggestion();
-      loadScriptOnce("shared/catalog.js?v=0db57c2ca10ffbb1", () => {
+      loadScriptOnce("shared/catalog.js?v=c6f7c66229c1299d", () => {
         const catalog = window.ACELYA_CATALOG;
         const nav = document.createElement("nav");
         nav.className = "app-route";
@@ -1365,7 +1360,12 @@ window.AcelyaTouch = (function () {
     initTopbar();
     initLessonNavigation();
     if (pageId !== "defterim") loadDigest();
-    if (GAME_IDS.has(pageId)) loadGameKit();
+    if (GAME_IDS.has(pageId)) {
+      window.addEventListener("pointerdown", unlockAudio);
+      window.addEventListener("keydown", unlockAudio);
+      window.addEventListener("touchstart", unlockAudio, { passive: true });
+      loadGameKit();
+    }
   }
 
   // defer ile yüklenen sayfalarda "interactive" durumunda sıradaki çizim

@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/lesson-lab.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Birim Çember: Sinüs, Kosinüs ve Dönmeler</title>
-  <meta name="description" content="Çemberin sağ ucundan iki yönde yola çık. Hangi iz yön değiştiriyor? 60°’yi güneş paneline taşı ve ışınımın hangi oranda azaldığını ölç.">
+  <meta name="description" content="Bir kabinin yerini yalnız yüksekliğinden kestir. Çemberde iki yönü izle, sinüs ve kosinüsün işaretlerini ve dönmenin nasıl bir dalgaya dönüştüğünü gör.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -187,8 +188,84 @@
 <body class="app-page" data-page="birim-cember">
 
 <div class="app-content">
+  <div class="lesson-intro">
   <h1>Birim Çember: Sinüs, Kosinüs ve Dönmeler</h1>
   <p class="hint">P noktasını sürükle. Çemberin iki yanında aynı yükseklikte duran noktaların kosinüslerini karşılaştır.</p>
+  </div>
+
+<section class="field-study" id="kabin-yuksekligi" data-after-concepts aria-labelledby="kabin-soru">
+  <h3 id="kabin-soru">Yüksekliği biliyorsan kabini bulabilir misin?</h3>
+  <p>Dönme dolabın merkezi yerden 12 m yukarıda, yarıçapı 10 m. Kabinin asıldığı noktayı arıyorsun. Önce yüksekliği seç. Sonra dolabın öteki tarafında aynı yüksekliğe karşılık gelen noktayı bul.</p>
+  <svg viewBox="0 0 344 262" role="img" aria-labelledby="kabin-soru" aria-describedby="kabin-yorum">
+    <defs>
+      <linearGradient id="kabin-gece" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#102032"/><stop offset="1" stop-color="#233f61"/>
+      </linearGradient>
+    </defs>
+    <rect width="344" height="237" fill="url(#kabin-gece)"/>
+    <path d="M29 237v-30h14v6h19v-7h15v31M240 237v-34h16v15h15v-8h30v27" fill="#12273e"/>
+    <path d="M29 237H246M83 237L139 123L195 237" fill="none" stroke="#7999b4" stroke-width="5"/>
+    <circle cx="139" cy="123" r="95" fill="#19314b" stroke="#a7bdd1" stroke-width="3"/>
+    <circle cx="139" cy="123" r="88" fill="none" stroke="#6f90aa" stroke-dasharray="2 5"/>
+    <path d="M23 123H240M139 10V226" stroke="#99afc3" stroke-width="1.5"/>
+    <text x="294" y="128">12 m</text>
+    <text x="294" y="241">0 m</text>
+    <path id="kabin-iz" stroke="#ffdb87" stroke-dasharray="5 4"/>
+    <path d="M244 28V237" stroke="#567394" stroke-width="2"/>
+    <path id="kabin-olcu" stroke="#ffdb87" stroke-width="4" stroke-linecap="round"/>
+    <path id="kabin-yaricap" stroke="#f3f8ff" stroke-width="2.5"/>
+    <path id="kabin-x" stroke="#86c4ff" stroke-width="5"/>
+    <path id="kabin-y" stroke="#ffdb87" stroke-width="5"/>
+    <circle cx="139" cy="123" r="4"/>
+    <circle id="kabin-diger" r="8" stroke="#f3f8ff" stroke-width="2" fill="#19314b"/>
+    <g id="kabin-asili">
+      <path d="M0 0v6" stroke="#75e4cf" stroke-width="2"/>
+      <rect x="-10" y="6" width="20" height="12" rx="5" fill="#75e4cf"/>
+      <path d="M-6 10h12v4H-6Z" fill="#12273e"/>
+      <circle r="4.5" fill="#75e4cf" stroke="#102032"/>
+    </g>
+    <text x="294" y="27" id="kabin-aci" fill="#75e4cf"></text>
+    <text x="294" y="54" id="kabin-cos" fill="#86c4ff"></text>
+    <text x="294" y="80" id="kabin-sin" fill="#ffdb87"></text>
+  </svg>
+  <label for="kabin-metre">Yükseklik <strong id="kabin-deger"></strong></label>
+  <input id="kabin-metre" type="range" min="2" max="22" step="1" value="17">
+  <label><input id="kabin-sol" type="checkbox">Sol taraftaki konumu seç</label>
+  <output id="kabin-yorum" for="kabin-metre kabin-sol" aria-live="polite"></output>
+  <p>Açıyı en sağdan başlayıp saat yönünün tersine ölçüyoruz. İçi boş halka aynı yüksekliğe karşılık gelen diğer konumu işaretliyor. Hangi iki yükseklikte bu konumlar birleşir?</p>
+</section>
+<script>
+(() => {
+  const el = key => document.getElementById("kabin-" + key);
+  const fmt = n => n.toLocaleString("tr-TR", { maximumFractionDigits: 3 });
+  function locate() {
+    const h = Number(el("metre").value), y = (h - 12) / 10;
+    const x = Math.sqrt(1 - y*y) * (el("sol").checked ? -1 : 1) || 0;
+    const X = 139 + 95 * x, Y = 123 - 95 * y;
+    const angle = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    const degrees = Math.round(angle * 10) / 10;
+    el("iz").setAttribute("d", `M22 ${Y}H244`);
+    el("olcu").setAttribute("d", `M244 237V${Y}`);
+    el("yaricap").setAttribute("d", `M139 123L${X} ${Y}`);
+    el("x").setAttribute("d", `M139 123H${X}`);
+    el("y").setAttribute("d", `M${X} 123V${Y}`);
+    el("asili").setAttribute("transform", `translate(${X} ${Y})`);
+    el("diger").setAttribute("cx", 278 - X);
+    el("diger").setAttribute("cy", Y);
+    el("aci").textContent = fmt(degrees) + "°";
+    el("cos").textContent = "x = " + fmt(x);
+    el("sin").textContent = "y = " + fmt(y);
+    el("deger").textContent = h + " m";
+    el("metre").setAttribute("aria-valuetext", h + " metre");
+    const pair = x ? "Aynı yüksekliğin öteki açısı " + fmt((540 - degrees) % 360) + "°." : "İki konum birleşti. Burada tek bir nokta var.";
+    el("yorum").textContent = `(${h} − 12) / 10 = ${fmt(y)}. Sinüs bu değerde kalır. Seçtiğin açı ${fmt(degrees)}°, kosinüsü ${fmt(x)}. ${pair}`;
+  }
+  el("metre").addEventListener("input", locate);
+  el("sol").addEventListener("change", locate);
+  locate();
+})();
+</script>
+
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-cember" data-tab="cember" aria-selected="true" aria-controls="labPanel">Birim çember</button>
@@ -1985,7 +2062,7 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "cember", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();

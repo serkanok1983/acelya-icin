@@ -6,6 +6,7 @@
 <title>Aritmetik ve Sayılar: Sayı Doğrusu, Kesir, Ondalık, Oran ve Yüzde</title>
 <meta name="description" content="İki kurdeleye aynı damgayı boşluksuz bas. Kalan parça seni en büyük ortak bölene götürsün. Aynı ölçü fikrini kesirlerde ve yüzdelerde sına.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .ar-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -81,7 +82,70 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="aritmetik-ve-sayilar">
 <main class="app-content">
 <h1>Aritmetik ve Sayılar</h1>
-<p class="hint">İki uzunluğu tek bir ölçüyle anlat. Önce kurdelelerdeki desenleri say, sonra kesir toplarken parçaları neden eşitlemen gerektiğini araştır.</p>
+<section class="field-study" data-after-concepts id="ortak-damga" aria-labelledby="damga-soru">
+  <h3 id="damga-soru">Kurdelelerin boy farkı her zaman işe yarar mı?</h3>
+  <p>18 ve 12 birimlik kurdelelerde 6 birimlik damgayı dene. Sonra alt kurdeleyi 10, damgayı 8 birim yap. Çapraz çizgili uçları ortadan kaldıran en geniş damgayı bulabilir misin?</p>
+  <svg viewBox="0 0 340 210" role="img" aria-label="Tam baskılar ve artan uçlar" aria-describedby="damga-sonuc">
+    <defs>
+      <pattern id="damga-kalan" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+        <rect width="7" height="7" fill="#583644"/>
+        <path d="M0 0V7" stroke="#ffb8a1" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <g id="damga-izleri"></g>
+    <g id="damga-isaretler"></g>
+  </svg>
+  <label for="damga-alt">Alt kurdelenin uzunluğu</label>
+  <select id="damga-alt">
+    <option value="12">12 birim</option>
+    <option value="10">10 birim</option>
+    <option value="15">15 birim</option>
+    <option value="14">14 birim</option>
+  </select>
+  <div class="field-row">
+    <label for="damga-en">Damga genişliği <strong id="damga-deger"></strong></label>
+    <input id="damga-en" type="range" min="1" max="9" step="1" value="6">
+  </div>
+  <output id="damga-sonuc" for="damga-alt damga-en" aria-live="polite"></output>
+  <p>10 birimlik kurdelede 2 yerine 1 birimlik damga seç. Uçlar yine tam doldu. Hangi durumda daha az baskı yaptın?</p>
+</section>
+<script>
+(() => {
+  const el = name => document.getElementById("damga-" + name);
+  function draw() {
+    const n = +el("alt").value, d = +el("en").value;
+    el("deger").textContent = d + " birim";
+    el("izleri").innerHTML = [18,n].map((size,i) => {
+      const y = 31 + 69*i, color = i ? "#91c3ff" : "#7ce7d2", w = d*17;
+      const count = Math.floor(size/d), left = size % d;
+      const marks = Array.from({length: count}, (_,j) => {
+        const x = j*w;
+        return '<rect x="'+(x+1)+'" y="1" width="'+(w-2)+'" height="34" rx="4" fill="'+color+'"/>' +
+          '<path d="M'+(x+4)+' 18L'+(x+w/2)+' 6L'+(x+w-4)+' 18L'+(x+w/2)+' 30Z" fill="#173850"/>';
+      }).join("");
+      const ticks = Array.from({length:size+1},(_,k) => '<path d="M'+(17*k)+' 36v4" stroke="#d3dcec"/>').join("");
+      return '<g transform="translate(17 '+y+')"><text text-anchor="start" y="-9" fill="'+color+'">'+size+' birim</text>'+
+        '<text text-anchor="end" x="306" y="-9">'+count+' baskı · artan '+left+'</text>'+marks+ticks+
+        (left ? '<rect x="'+(count*w)+'" width="'+(left*17)+'" height="36" fill="url(#damga-kalan)"/>' : '')+'</g>';
+    }).join("");
+    el("isaretler").innerHTML = '<text x="170" y="165">Ortak bölenler turkuaz renkte</text>' +
+      Array.from({length:9},(_,j) => {
+        const k = j+1, ok = !(18%k || n%k);
+        return '<g transform="translate('+(26+36*j)+' 187)"><circle r="14" fill="'+(ok?"#7ce7d2":"#284055")+'" stroke="'+
+          (k===d?"#ffda83":"none")+'" stroke-width="3"/><text y="5" fill="'+(ok?"#102032":"#f3f8ff")+'">'+k+'</text></g>';
+      }).join("");
+    const common = Array.from({length:9},(_,i)=>i+1).filter(k=>!(18%k || n%k));
+    const best = common.at(-1);
+    const code = size => size + " = " + Math.floor(size/d) + " × " + d + (size%d ? " + " + size%d : "");
+    const verdict = 18%d || n%d ? "Artan uç var. Damgayı değiştir." :
+      d < best ? "İki kurdele de doldu. Daha geniş bir damga da sığar." :
+      "En geniş ortak damgayı buldun. Toplam " + (18+n)/d + " baskı yeter.";
+    el("sonuc").textContent = code(18) + " ve " + code(n) + ". " + verdict + " Ortak bölenler " + common.join(", ") + ".";
+  }
+  for (const id of ["alt", "en"]) el(id).addEventListener("input",draw);
+  draw();
+})();
+</script>
 <div class="ar-tabs" role="tablist" aria-label="Aritmetik bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-sayi" role="tab" aria-controls="panel-sayi" aria-selected="true" tabindex="0">01 · Sayılar ve işlemler</button>
 <button type="button" class="app-btn-ghost" id="tab-bol" role="tab" aria-controls="panel-bol" aria-selected="false" tabindex="-1">02 · Bölünebilme, EBOB, EKOK</button>
@@ -371,7 +435,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <div class="ar-row"><button type="button" class="app-btn-ghost" id="alistirmaReset">Bu sekmeyi sıfırla</button></div>
 </section>
 
-<section class="ar-bridge" aria-labelledby="bridgeTitle">
+<section data-reading-next class="ar-bridge" aria-labelledby="bridgeTitle">
 <h2 id="bridgeTitle">Bundan sonra</h2>
 <p class="ar-note">Bu ders Öğrenme Yolları'ndaki <b>Uygulamalı Matematik</b> dizisinin ilk adımıdır. Sıradaki iki ders:</p>
 <ul>
@@ -382,7 +446,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <p class="ar-note" style="margin-top:12px"><b>Üniversitede nerede karşınıza çıkar?</b> Analiz I dersinin ilk haftaları gerçel sayıları aksiyomlarla kurar ve 0,999… = 1 türü sonuçları limitle kanıtlar. Sayılar kuramı Öklid algoritmasından ve aritmetiğin temel teoreminden başlar. Soyut cebir kesirlerin kuruluşunu (tam sayı çiftlerinden) genel bir yapı olarak inceler. Sayısal analiz ve bilgisayar mühendisliği kayan noktalı sayıların yuvarlama hatalarıyla uğraşır. İktisat, istatistik ve tıp oran, yüzde ve yüzde puan dilini her gün kullanır.</p>
 </section>
 
-<details class="ar-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ar-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bütün hesaplar kesin kesirlerle (büyük tam sayılarla) yapılır; ondalık yaklaşım yalnız gösterim içindir ve “≈” ile belirtilir. İfade hesaplayıcı tam sayı üsleri kabul eder (−64 … 64), 0⁰ ve sıfıra bölme tanımsız sayılır. Sayı doğrusundaki π ve e ondalık aralıkları kayan noktalı değerden alınır (6 basamağa kadar doğrudur); √n aralıkları tam sayı karekökünden kesin hesaplanır. Alıştırmalar tohumlu bir sözde rastgele üreteçle (mulberry32) üretilir. Sayı biçimi: ondalık virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı olarak dar boşluk; kesirler p/q, tamlı kesirler “2 tam 1/3”. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir. Fiyat, paket ve harita değerleri örnektir.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Order_of_operations">Order of operations</a>: yan yana yazılan çarpmanın önceliği tartışması, hesap makinelerinin farklı okumaları, yazılı matematikte −3² = −9 ve tablolama programlarındaki farklı okuma.</li>
@@ -1023,7 +1087,17 @@ $('exHint').onclick=()=>{if(!exP)return;exHintShown=true;put('exHintBox','İpucu
 $('exSolve').onclick=()=>{if(!exP)return;const ol=$('exSolution');ol.textContent='';for(const t of exP.steps.concat(['Yanıt: '+exP.answerText])){const li=document.createElement('li');li.textContent=t;ol.appendChild(li);}ol.hidden=false;};
 for(const id of['exTopic','exLevel'])$(id).onchange=()=>{exIndex=1;newProblem();};$('exSeed').oninput=()=>{exIndex=1;newProblem();};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);});
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastW)<.5)return;lastW=w;renders[active]();}).observe(document.querySelector('.app-content'));
+// Deneyi çizmek sayfanın boyunu değiştirebilir. Yalnızca deneyle aynı
+// genişlikteki düğme sırasını izle ve sonraki karede çiz.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  let lastWidth = 0;
+  new ResizeObserver(([entry]) => {
+    const width = entry.contentRect.width;
+    if (Math.abs(width - lastWidth) < 0.5) return;
+    lastWidth = width;
+    requestAnimationFrame(() => renders[active]());
+  }).observe(document.querySelector('.ar-tabs'));
+}), { once: true });
 new MutationObserver(()=>renders[active]()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const lg=()=>{const light=document.documentElement.dataset.theme==='light';$('lgN').style.background=light?'#0f7c76':'#6fd8cb';$('lgZ').style.background=light?'#6a4fb0':'#b9a4ff';$('lgQ').style.background=light?'#b4561c':'#f4ad6c';$('lgI').style.background=light?'#b5363c':'#ff8990';};
 new MutationObserver(lg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});lg();

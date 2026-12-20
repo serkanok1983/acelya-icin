@@ -6,6 +6,7 @@
 <title>Cebirin Temelleri: İfade, Denklem, Eşitsizlik ve İkinci Derece</title>
 <meta name="description" content="Bir terazide keseleri açmadan tart. İki kefeden birer kese kaldırınca neden denge korunur? Aynı fikri denklemlere ve bir alan bilmecesine taşı.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .cb-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -100,7 +101,62 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="cebirin-temelleri">
 <main class="app-content">
 <h1>Cebirin Temelleri</h1>
-<p class="hint">Eşitliği iki kefeli bir terazide izle. İşlemi geri aldığında aynı dengeye dönüyor musun? Sonra bir dikdörtgene küçük bir parça ekleyip tam kare oluştur.</p>
+<section data-after-concepts class="field-study" id="kayip-kok" aria-labelledby="kok-soru">
+  <h3 id="kok-soru">Aynı işlemi iki yana da yapmak yeter mi?</h3>
+  <p>Üst sıradaki dolu noktalar ilk denklemin çözümlerini gösteriyor. İşlem seçmeden önce ikinci sırada hangi noktaların dolu kalacağını tahmin et. Sıfırı özellikle izle.</p>
+  <svg viewBox="0 0 340 208" role="img" aria-label="İşlemden önceki ve sonraki çözümlerin sayı doğrularında karşılaştırması" aria-describedby="kok-sonuc">
+    <text id="kok-bas" x="170" y="26" font-size="19"></text>
+    <g id="kok-iz"></g>
+    <text id="kok-son" x="170" y="190" font-size="19"></text>
+  </svg>
+  <label for="kok-adim">İki tarafa hangi işlemi uygulayacaksın?</label>
+  <select id="kok-adim">
+    <option value="cikar">Sağdaki terimi çıkar</option>
+    <option value="bol">x’e böl</option>
+    <option value="kare">Karesini al</option>
+    <option value="sifir">Sıfırla çarp</option>
+  </select>
+  <div class="field-row">
+    <label for="kok-katsayi">Sağdaki x’in katsayısı <strong id="kok-deger"></strong></label>
+    <input id="kok-katsayi" type="range" min="2" max="5" value="4" step="1">
+  </div>
+  <output id="kok-sonuc" for="kok-adim kok-katsayi" aria-live="polite"></output>
+  <p>Kare aldığında beliren negatif sayıyı ilk denklemde dene. İki taraf eşit mi? Peki kareleri neden eşit?</p>
+</section>
+<script>
+(() => {
+  const el = name => document.getElementById("kok-" + name);
+  function draw() {
+    const n = +el("katsayi").value;
+    const actions = {
+      cikar: ["x(x − "+n+") = 0", x => x*(x-n)===0,
+        "İki çözüm de kaldı. Her iki yana "+n+"x ekleyerek başa dönebilirsin."],
+      bol: ["x = "+n+"   (x ≠ 0)", x => x!==0 && x===n,
+        "Sıfır kayboldu. x = 0 ilk eşitliği sağlıyor ama sıfıra bölemezsin. Bu olasılığı önce ayrı incele."],
+      kare: ["x⁴ = "+n*n+"x²", x => x**4===n*n*x*x,
+        "−"+n+" eklendi. Başta "+n*n+" ile −"+n*n+" farklıydı. Karelerini alınca ikisi de "+n**4+" oldu."],
+      sifir: ["0 = 0", () => true,
+        "Artık her gerçek sayı eşitliği sağlıyor. Çizimde yalnız −5 ile 5 arasındaki tam sayıları görüyorsun."]
+    };
+    const [label,accept,explanation] = actions[el("adim").value];
+    el("deger").textContent = n;
+    el("bas").textContent = "x² = "+n+"x";
+    el("son").textContent = label;
+    const point = (y,ok,color) => '<circle cy="'+y+'" r="'+(ok?9:4)+'" fill="'+(ok?color:"#102032")+'" stroke="'+(ok?color:"#aec0d2")+'" stroke-width="1.5"/>';
+    const axis = y => '<path d="M12 '+y+'H328" stroke="#7794b3" stroke-width="2"/>';
+    el("iz").innerHTML = axis(56) + axis(148) + Array.from({length:11},(_,i) => {
+      const x = i-5, a = x*x===n*x, b = accept(x);
+      const color = a===b ? "#76ecd2" : a ? "#ff9f93" : "#ffdc83";
+      const line = a || b ? '<path d="M0 67V86M0 118V137" stroke="'+color+'" stroke-width="2"'+(a===b?'':' stroke-dasharray="3 3"')+'/>' : "";
+      return '<g transform="translate('+(20+30*i)+' 0)">'+line+point(56,a,color)+point(148,b,color)+
+        '<text y="107" fill="'+(a||b?color:"#c9d7e6")+'">'+String(x).replace("-","−")+'</text></g>';
+    }).join("");
+    el("sonuc").textContent = "İlk denklemin çözümleri 0 ve "+n+". "+explanation;
+  }
+  for (const id of ["adim", "katsayi"]) el(id).addEventListener("input",draw);
+  draw();
+})();
+</script>
 <div class="cb-tabs" role="tablist" aria-label="Cebir bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-ifade" role="tab" aria-controls="panel-ifade" aria-selected="true" tabindex="0">01 · İfade ve özdeşlik</button>
 <button type="button" class="app-btn-ghost" id="tab-denklem" role="tab" aria-controls="panel-denklem" aria-selected="false" tabindex="-1">02 · Denklem ve terazi</button>
@@ -406,6 +462,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="cb-mistakes" id="mistakes"></div>
 
 <!-- Bundan sonra -->
+<div data-reading-next>
 <h2 class="cb-block-title" id="bundan-sonra">Bundan sonra</h2>
 <p class="cb-lead">Bu sayfa “Uygulamalı Matematik” önşart dizisinin ikinci basamağıdır. Öncesinde <a href="aritmetik-ve-sayilar.html">Aritmetik ve Sayılar</a> gelir; kesirlerle rahat değilsen orada başla. <a href="onsart.html">Önşart dizilerinin tamamı</a>.</p>
 <div class="cb-next">
@@ -415,7 +472,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 <p class="cb-note">Üniversitede bu konular şuralarda yeniden karşına çıkar: sistemler <a href="lineer-cebir-ve-ozdegerler.html">lineer cebirde</a> Gauss yok etmesine ve matrislere dönüşür; eşitsizlikler ve mutlak değer analizde limitin ε–δ tanımının dilidir; köklerin formülsüz, adım adım bulunması <a href="sayisal-analiz.html">sayısal analizin</a> konusudur (bu sayfadaki ikiye bölme yöntemi gibi); eşitsizlik sistemleri <a href="yoneylem-arastirmasi.html">yöneylem araştırmasında</a> doğrusal programlamanın kısıtlarıdır.</p>
 
-<details class="cb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+</div>
+<details data-reading-sources class="cb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bütün kesirli hesaplar tam (kesir olarak) yapılır; ondalık yalnız gösterim içindir. Grafikteki kökler, formül kullanılmadan, işaret değişimi aranıp 80 adım ikiye bölmeyle ölçülür; çift kökte işaret değişmediği için |y|’nin sıfıra değen en küçüğü aranır. Sayı biçimi: ondalık virgül, eksi işareti “−”, 10 000 ve üstünde binlik ayırıcı dar boşluk; kesirler 7/2 biçiminde. Alıştırma üreteci tohumludur; aynı seviye, tür ve soru numarası her zaman aynı soruyu verir. Cevap ayrıştırıcısının kabul ettiği biçimler “Cevap nasıl yazılır?” bölümündedir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
 <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/">MacTutor · Al-Khwarizmi</a>: <i>Hisab al-jabr w’al-muqabala</i>; el-cebr (tamamlama) ve el-mukabele (dengeleme); x² + 10x = 39 örneğinin geometrik çözümü (dört şerit ve köşe kareleri, alan 64, x = 3).</li>
@@ -1085,7 +1143,17 @@ $('pCheck').onclick=pCheck;$('pHint').onclick=pHint;$('pStep').onclick=pStep;$('
     SID[i].forEach((id,k)=>{$(id).value=String([N.a,N.b,N.c][k]);$(id).setAttribute('aria-invalid','false');});renderSys();});
   const end=()=>{sys.drag=null;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key==='r'||e.key==='R')values(active,defaults[active]);});
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastW)<.5)return;lastW=w;renders[active]();}).observe(document.querySelector('.app-content'));
+// Deneyi çizmek sayfanın boyunu değiştirebilir. Yalnızca deneyle aynı
+// genişlikteki düğme sırasını izle ve sonraki karede çiz.
+window.addEventListener('load', () => requestAnimationFrame(() => {
+  let lastWidth = 0;
+  new ResizeObserver(([entry]) => {
+    const width = entry.contentRect.width;
+    if (Math.abs(width - lastWidth) < 0.5) return;
+    lastWidth = width;
+    requestAnimationFrame(() => renders[active]());
+  }).observe(document.querySelector('.cb-tabs'));
+}), { once: true });
 Object.entries(defaults).forEach(([t,v])=>setVals(v));outputs();buildMistakes();renderMistakes();pTypes();pLoad();balFromSliders();sysFromInputs();wSetup();tab('ifade');
 })();
 </script>
