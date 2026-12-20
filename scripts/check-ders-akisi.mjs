@@ -3393,11 +3393,12 @@ const clicks = async (page, slug) => {
           const precision = 1 / 4 + 1 / sigma ** 2;
           assert(Math.abs(estimate - (6 / 4 + z / sigma ** 2) / precision) < .0051);
           assert(Math.abs(uncertainty - 1 / Math.sqrt(precision)) < .0051);
+          assert.match(await text("#koridor-sonuc"), /\. Okumayı sabit tutup/);
         }
       }
       await el("#koridor-kayit").check();
       assert.equal(await el("#koridor-gercek").getAttribute("visibility"), "visible");
-      assert.match(await text("#koridor-sonuc"), /fark 2,2 m\. Gerçek konum turkuaz aralığın dışında/);
+      assert.match(await text("#koridor-sonuc"), /m\. Zemin kaydıyla fark 2,2 m\. Gerçek konum turkuaz aralığın dışında/);
       break;
     }
     case "kontrol-kurami": {
