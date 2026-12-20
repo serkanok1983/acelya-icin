@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Payda büyürken bir kesrin karekök ikiye hangi yönden ve ne hızla yaklaştığını nasıl ölçersin?">
+  <meta name="description" content="Karekök ikinin rakamlarını bilmeden bir kesrin büyük mü küçük mü kaldığını nasıl anlarsın? Kesrin payından bir kare, paydasından iki eş kare oluştur.">
   <title>Sürekli Kesirle Karekök İkiye Yaklaşmak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="surekli-kesir-yakinsaklari">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Sürekli Kesirle Karekök İkiye Yaklaşmak</h1><p>Payda büyürken bir kesrin karekök ikiye hangi yönden ve ne hızla yaklaştığını nasıl ölçersin?</p></header>
+<section class="field-study" data-after-concepts id="iki-kare-farki" aria-labelledby="iki-kare-farki-baslik">
+  <h3 id="iki-kare-farki-baslik">Tek karenin izini sür</h3>
+  <p>Kesrin payından bir kare, paydasından iki eş kare oluştur. Sayıları büyütürken alan farkının yönünü izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Payın karesi ile paydanın iki kat karesini gösteren ölçekli alanlar" aria-describedby="iki-kare-farki-sonuc">
+    <defs><linearGradient id="iki-kare-farki-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-kare-farki-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-kare-farki-a">Adım <b></b></label><input id="iki-kare-farki-a" type="range" min="0" max="6" step="1" value="2" data-unit=""></div>
+  <label for="iki-kare-farki-b"><input type="checkbox" id="iki-kare-farki-b">Küçük kareleri alt alta koy</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kesirleri sırala">Kesirleri sırala</button>
+    <label for="iki-kare-farki-hiz">Hız</label>
+    <select id="iki-kare-farki-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-kare-farki-sonuc" for="iki-kare-farki-a iki-kare-farki-b"></output>
+  <p>Her adımda çizim ölçeğini yeniliyoruz. Çok küçük farkları şekilden seçemediğinde tam sayılara bak.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Yaklaşım sıra numarası</h2>
       <p>Kare döşemede kenarın köşegene oranını ters çevirerek köşegen/kenar = √2 elde edersin. Bu irrasyonel uzunluğu tam sayı oranıyla işaretlemek istiyorsun. İlk oran 1/1. Her adım bir önceki pay ve paydadan yeni bir yaklaşım kuruyor.</p>
@@ -49,5 +70,20 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-kare-farki", ({line,box,label,gold,mint,ink,grid},n,stack)=>{
+    let p=1,q=1;
+    for(let i=0;i<n;i++)[p,q]=[p+2*q,p+q];
+    const u=132/Math.max(p,q*2),w=p*u,h=q*u,a=p*p,b=2*q*q;
+    box(88-w/2,110-w/2,w,w,mint,0);
+    for(const j of [-1,1])box(265-h/2+(stack?0:j*h/2),110-h/2+(stack?j*h/2:0),h,h,gold,0);
+    if(stack)line(265-h/2,110,265+h/2,110,grid);else line(265,110-h/2,265,110+h/2,grid);
+    label(176,25,p+"/"+q,ink,18);label(88,200,"p² = "+a,mint);label(265,200,"2q² = "+b,gold);
+    label(176,232,a>b?"Fark +1":"Fark −1");
+    return p+"/"+q+" hedefin "+(a>b?"üstünde":"altında")+". Alanlar "+a+" ve "+b+".";
+  });
+</script>
 </body>
 </html>

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Sayaç 7’den 8’e geçerken bir anlığına sıfır okunabilir mi? İkili gösterimde ve Gray kodunda değişen bitleri say.">
+  <meta name="description" content="On altı konumlu bir düğme her adımda tek lambayı değiştirebilir mi? Seçili dilimden komşusuna geçerken kaç halkada rengin değiştiğine bak.">
   <title>Gray Kodunda Komşu Sayaç Durumları</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="gray-kodu">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Gray Kodunda Komşu Sayaç Durumları</h1><p>Sayaç 7’den 8’e geçerken bir anlığına sıfır okunabilir mi? İkili gösterimde ve Gray kodunda değişen bitleri say.</p></header>
+<section class="field-study" data-after-concepts id="gray-disk" aria-labelledby="gray-disk-baslik">
+  <h3 id="gray-disk-baslik">İki dilimin sınırında</h3>
+  <p>Seçili dilimden komşusuna geçerken kaç halkada rengin değiştiğine bak. Gray koduyla ikili gösterimi aynı konumda karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört halkalı diskte seçilen iki komşu dilimin etiketleri ve değişen sütunlar" aria-describedby="gray-disk-sonuc">
+    <defs><linearGradient id="gray-disk-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#gray-disk-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="gray-disk-a">Başlangıç konumu <b></b></label><input id="gray-disk-a" type="range" min="0" max="15" step="1" value="7" data-unit=""></div>
+  <label for="gray-disk-b"><input type="checkbox" id="gray-disk-b">İkili gösterimi kullan</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Bir tur döndür">Bir tur döndür</button>
+    <label for="gray-disk-hiz">Hız</label>
+    <select id="gray-disk-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="gray-disk-sonuc" for="gray-disk-a gray-disk-b"></output>
+  <p>Dıştan içe dört halkayı soldan sağa dört basamak olarak oku. Açık alan 1, koyu alan 0. İşaretler bitişik iki dilimi gösteriyor.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Geçişten önceki sayaç değeri</h2>
       <p>Dört kanallı bir döner konum okuyucusu art arda gelen konumları dört bitlik etiketlerle gösteriyor. İlk kodlama olağan ikili sayı sistemi. İkinci kodlama yansıtmalı ikili Gray kodu. Bir konumdan sonrakine geçtiğinde etiketin kaç yerinin değiştiğini karşılaştır.</p>
@@ -55,5 +76,32 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("gray-disk", ({label,path,line,dot,mint,gold,grid,ink,pi},n,binary)=>{
+ const code=i=>(binary?i:i^(i>>1)).toString(2).padStart(4,"0");
+ const xy=(i,r)=>[115+r*Math.sin(i*pi/8),124-r*Math.cos(i*pi/8)];
+ const p=(n+1)%16,s=code(n),t=code(p);
+ for(let i=0;i<16;i++)for(let j=0;j<4;j++){
+   const r=88-j*17;
+   path([-.42,-.21,0,.21,.42].map(h=>xy(i+h,r)),code(i)[j]==="1"?mint:grid,14);
+ }
+ [n,p].forEach((i,j)=>{
+   const c=j?gold:ink;
+   line(...xy(i,19),...xy(i,26),c,3);
+   dot(...xy(i,105),5,c);
+   label(282,44+87*j,i+". konum",c,15);
+   [...code(i)].forEach((b,k)=>label(244+k*25,69+87*j,b,c,21));
+ });
+ let changes=0;
+ for(let i=0;i<4;i++)if(s[i]!==t[i]){
+   changes++;
+   line(244+i*25,79,244+i*25,106,gold,4);
+ }
+ label(282,203,changes+" değişim",gold);
+ return s+" → "+t+". Değişen halka sayısı "+changes+".";
+});
+</script>
 </body>
 </html>

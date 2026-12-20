@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["mercek-isinlari"] = {
-  "predict": "Fenerin uzaklığı 234 birimden 130 birime inerken görüntü hangi koşulda fenerden daha büyük olur? İlk kez aynı boyda göründükleri anı nasıl bulursun?",
+  "predict": "Odak uzaklığını 91 birimden 65 birime indirince görüntünün boyu ve perde uzaklığı nasıl değişir?",
   "transfer": {
-    "prompt": "Bir slaytı odak uzaklığı 10 cm olan ince bir yakınsak merceğin 15 cm önüne koyuyorsun. Görüntüyü net görmek için perdeyi merceğin öbür tarafında nereye yerleştirirsin?",
-    "answer": "Görüntü uzaklığının tersi 1/10 − 1/15 = 1/30 olur. Perdeyi mercekten 30 cm uzağa koyduğunda görüntü netleşir. Görüntü uzaklığının cisim uzaklığına oranı 2 olduğundan slayt iki kat büyük ve ters görünür."
+    "prompt": "Kartı mercekten 18 cm uzağa çekersen aynı mercekle görüntü ne kadar uzakta oluşur?",
+    "answer": "Bu kez 1/6 − 1/18 = 1/9. Perdeyi 9 cm’ye getirirsin. Görüntü yarı boyda olur. Önceki örnekteki iki uzaklık yer değiştirdi."
   },
   "slug": "mercek-isinlari",
   "title": "Mercek ve Görüntü: Gözlükten Teleskoba",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir deniz fenerinin ters görüntüsünü perdede net tut. Fener merceğe yaklaşırken perdeyi hangi yönde ve ne kadar kaydırman gerekir?",
-  "hook": "Masanda küçük bir deniz feneri maketi var. Mercekten geçen ışığı bir kâğıdın üzerine düşürdün. Kâğıtta önce fenerin ışığını, sonra çizgili gövdesini görüyorsun. Feneri merceğe yaklaştırınca görüntü bulanıklaşıyor. Kâğıdı da merceğe yaklaştırmak mı gerekir? Netliği geri kazandığında fenerin ışığı hangi uçta kalır?",
-  "bigIdea": "Fenerin tepesinden yola çıkıp merceğin ayrı yerlerinden geçen ışınlar, perdenin tek bir noktasında yeniden buluşursa tepeyi net görürsün. Merceğin merkezinden düz geçen ışın, görüntünün hem neden ters olduğunu hem de kaç kat büyüdüğünü açıklar.",
+  "tagline": "İki ışık noktasını birleştirerek net görüntüyü bul. Cisim merceğe yaklaşırken perdeyi ne kadar taşıdığını ölç.",
+  "hook": "Cismi merceğe yaklaştırınca perdeyi hangi yöne kaydırmalısın? Bir lambanın önüne ok biçiminde bir kart ve bir ince mercek koydun. Perdede okun ters görüntüsü belirdi. Kart biraz öne kayınca ok bulanıklaştı. Perdeyi hangi yönde aramaya başlarsın?",
+  "bigIdea": "Bir noktadan çıkan ışınlar mercekten sonra yeniden aynı noktada buluşursa orada <strong>gerçek görüntü</strong> oluşur. Perdeyi bu kesişimin önüne ya da arkasına koyduğunda o noktayı yayılmış görürsün.",
   "story": [
     "Romalı düşünür Seneca, su dolu bir cam kürenin ardından baktığında küçük harfleri daha büyük gördüğünü yazmıştı. Büyütmeyi sağlayan su mu, kabın biçimi mi? Düz yüzeyli bir camla eğri yüzeyli bir camı aynı uzaklıktan karşılaştırarak bu iki etkiyi ayırabilirsin. 1267’de Roger Bacon, bir cam küre parçasını harflerin üzerine koyarak onları büyütmeyi ve bu yolla yakını görmekte zorlanan okurlara yardım etmeyi önerdi. Gözlüklerin kullanımına ilişkin erken bir tanıklık da Giordano da Pisa’nın 1306’da Floransa’da verdiği bir vaazdan geliyor. Merceklerin göze nasıl yardım ettiğini açıklamaksa daha uzun sürdü. Kepler’in 1604’te ele aldığı soru, ışığın gözün içinde nerede yeniden buluştuğuydu.",
     "Teleskobun yazılı tarihi bir dilekçeyle başlar. 2 Ekim 1608'de Middelburglu gözlükçü Hans Lipperhey, Hollanda Genel Meclisi'nden 'uzaktaki şeyleri yakındaymış gibi gösteren' bir alet için patent istedi; aleti yaklaşık 3 kat büyütüyordu. Birkaç hafta sonra başka bir mercekçi de aynı iddiayla geldi; meclis patenti vermedi ama Lipperhey'e kopyalar ısmarlayıp cömertçe ödedi. Haber birkaç ayda Avrupa'ya yayıldı. Padova'da matematik okutan Galileo Galilei 1609'da duyduğu aleti görmeden, yalnızca anlatılanlardan yola çıkarak yeniden kurdu; mercekleri kendi taşladı, önce 8–10 kat, birkaç ay sonra yaklaşık 20 kat büyüten aletler yaptı. Önde dışbükey, gözde içbükey bir mercek vardı ve görüntü düzdü. 7 Ocak 1610'da Jüpiter'in yanında üç küçük 'yıldız' gördü, sonraki gecelerde bunların gezegenin çevresinde dolandığını anladı ve Mart 1610'da <em>Sidereus Nuncius</em>'ta (Yıldız Habercisi) duyurdu. Bir yıl sonra Johannes Kepler <em>Dioptrice</em>'de merceklerin ilk kuramını yazdı ve iki dışbükey mercekli bir düzen önerdi: görüntü ters, ama görüş alanı çok daha geniş. Sayfadaki iki teleskop düzeni bu iki adı taşır.",
@@ -21,66 +21,84 @@ window.ACELYA_DIGEST["mercek-isinlari"] = {
   ],
   "core": [
     {
-      "heading": "Fenerin ışığından tek bir noktaya",
-      "body": "Önce fenerin tepesinden çıkan iki ışını izle. İnce bir yakınsak merceğin merkezinden geçen sarı ışın yönünü koruyor. Merceğe yatay gelen turkuaz ışın ise sağdaki odaktan geçiyor. Çizgilerin buluştuğu nokta, fenerin ışığının perdedeki yeridir. Soldaki odaktan geçip sağa yatay çıkan üçüncü ışın da burada buluşuyor mu? Cisim odak dışında olduğu için bu noktayı perdeye düşürebilir, yani <strong>gerçek görüntü</strong> elde edebilirsin. Cismi odakla mercek arasına taşıdığında çıkan ışınlar artık birbirinden ayrılır. Onları geriye doğru uzatırsan cismin bulunduğu tarafta kesişirler. Bu <strong>sanal görüntü</strong> büyüteçte görünür ama o konuma koyduğun perdede oluşmaz.",
-      "formula": "δ = y/f  ·  u′ = u − y/f",
-      "formulaNote": "Model, ana eksene yakın ve eksenle küçük açı yapan ışınlar içindir. y, ışının merceğe çarptığı yükseklik, f odak uzaklığı, u ve u′ ışının merceğe gelmeden önceki ve çıktıktan sonraki eğimleridir. Çizimde yükseklikleri izlemeyi kolaylaştırmak için büyüttük."
+      "heading": "İki ışın seç",
+      "body": "Okun tepesinden eksene paralel gelen ışın mercekten sonra öteki taraftaki odaktan geçer. İnce merceğin optik merkezine yönelen ışın ise doğrultusunu korur. Kesiştikleri yer okun tepesinin görüntüsüdür.",
+      "more": "Fenerin ışığından tek bir noktaya",
+      "further": [
+        "<strong>Fenerin ışığından tek bir noktaya</strong> Önce fenerin tepesinden çıkan iki ışını izle. İnce bir yakınsak merceğin merkezinden geçen sarı ışın yönünü koruyor. Merceğe yatay gelen turkuaz ışın ise sağdaki odaktan geçiyor. Çizgilerin buluştuğu nokta, fenerin ışığının perdedeki yeridir. Soldaki odaktan geçip sağa yatay çıkan üçüncü ışın da burada buluşuyor mu? Cisim odak dışında olduğu için bu noktayı perdeye düşürebilir, yani <strong>gerçek görüntü</strong> elde edebilirsin. Cismi odakla mercek arasına taşıdığında çıkan ışınlar artık birbirinden ayrılır. Onları geriye doğru uzatırsan cismin bulunduğu tarafta kesişirler. Bu <strong>sanal görüntü</strong> büyüteçte görünür ama o konuma koyduğun perdede oluşmaz.",
+        "δ = y/f  ·  u′ = u − y/f",
+        "Model, ana eksene yakın ve eksenle küçük açı yapan ışınlar içindir. y, ışının merceğe çarptığı yükseklik, f odak uzaklığı, u ve u′ ışının merceğe gelmeden önceki ve çıktıktan sonraki eğimleridir. Çizimde yükseklikleri izlemeyi kolaylaştırmak için büyüttük.",
+        "<strong>İnce mercek denklemi, Newton biçimi ve hiperbol</strong> Uzaklıkları odak noktalarından ölçelim: cisim F'nin x<sub>o</sub> kadar solunda, görüntü F′'nün x<sub>i</sub> kadar sağında olsun. F'den geçen ışının benzer üçgenleri h<sub>i</sub>/h<sub>o</sub> = −f/x<sub>o</sub>, paralel gelip F′'den geçen ışınınkiler h<sub>i</sub>/h<sub>o</sub> = −x<sub>i</sub>/f verir; ikisini eşitleyince Newton'un biçimi çıkar: x<sub>o</sub>x<sub>i</sub> = f². x<sub>o</sub> = s<sub>o</sub> − f ve x<sub>i</sub> = s<sub>i</sub> − f koyup açınca <strong>ince mercek denklemi</strong> gelir. İşaret kuralı sayfanınkidir: gerçek cisim için s<sub>o</sub> > 0; merceğin sağındaki gerçek görüntü için s<sub>i</sub> > 0, cisimle aynı yandaki sanal görüntü için s<sub>i</sub> < 0; yakınsakta f > 0, ıraksakta f < 0. Büyütme m eksiyse görüntü terstir. s<sub>i</sub>'yi s<sub>o</sub>'ya karşı çizince asimptotları s<sub>o</sub> = f ve s<sub>i</sub> = f olan bir <strong>hiperbol</strong> çıkar. Cisim 2F'nin ötesindeyse görüntü F′ ile 2F′ arasında, gerçek, ters ve küçüktür (göz, fotoğraf makinesi); 2F'de aynı boydadır; F ile 2F arasında büyür ve 2F′'nün ötesine kaçar (projektör); F'de sonsuza gider; F'nin içinde sanal, düz ve büyüktür (büyüteç).",
+        "1/s<sub>o</sub> + 1/s<sub>i</sub> = 1/f  ·  m = −s<sub>i</sub>/s<sub>o</sub>  ·  x<sub>o</sub>x<sub>i</sub> = f²",
+        "Eksene yakın (paraksiyal) ışınlar ve ince mercek için. Yakınsak mercekte gerçek görüntü için cisim ile görüntü arası s<sub>o</sub> + s<sub>i</sub> en az 4f'dir; en kısası s<sub>o</sub> = s<sub>i</sub> = 2f'de olur."
+      ]
     },
     {
-      "heading": "İnce mercek denklemi, Newton biçimi ve hiperbol",
-      "body": "Uzaklıkları odak noktalarından ölçelim: cisim F'nin x<sub>o</sub> kadar solunda, görüntü F′'nün x<sub>i</sub> kadar sağında olsun. F'den geçen ışının benzer üçgenleri h<sub>i</sub>/h<sub>o</sub> = −f/x<sub>o</sub>, paralel gelip F′'den geçen ışınınkiler h<sub>i</sub>/h<sub>o</sub> = −x<sub>i</sub>/f verir; ikisini eşitleyince Newton'un biçimi çıkar: x<sub>o</sub>x<sub>i</sub> = f². x<sub>o</sub> = s<sub>o</sub> − f ve x<sub>i</sub> = s<sub>i</sub> − f koyup açınca <strong>ince mercek denklemi</strong> gelir. İşaret kuralı sayfanınkidir: gerçek cisim için s<sub>o</sub> > 0; merceğin sağındaki gerçek görüntü için s<sub>i</sub> > 0, cisimle aynı yandaki sanal görüntü için s<sub>i</sub> < 0; yakınsakta f > 0, ıraksakta f < 0. Büyütme m eksiyse görüntü terstir. s<sub>i</sub>'yi s<sub>o</sub>'ya karşı çizince asimptotları s<sub>o</sub> = f ve s<sub>i</sub> = f olan bir <strong>hiperbol</strong> çıkar. Cisim 2F'nin ötesindeyse görüntü F′ ile 2F′ arasında, gerçek, ters ve küçüktür (göz, fotoğraf makinesi); 2F'de aynı boydadır; F ile 2F arasında büyür ve 2F′'nün ötesine kaçar (projektör); F'de sonsuza gider; F'nin içinde sanal, düz ve büyüktür (büyüteç).",
-      "formula": "1/s<sub>o</sub> + 1/s<sub>i</sub> = 1/f  ·  m = −s<sub>i</sub>/s<sub>o</sub>  ·  x<sub>o</sub>x<sub>i</sub> = f²",
-      "formulaNote": "Eksene yakın (paraksiyal) ışınlar ve ince mercek için. Yakınsak mercekte gerçek görüntü için cisim ile görüntü arası s<sub>o</sub> + s<sub>i</sub> en az 4f'dir; en kısası s<sub>o</sub> = s<sub>i</sub> = 2f'de olur."
+      "heading": "Ters görüntüyü ölç",
+      "body": "Cisim uzaklığı ile görüntü uzaklığını mercekten başlayarak ölç. Görüntü uzaklığını cisim uzaklığına bölersen gerçek görüntünün boyunun cisim boyuna oranını bulursun. Işınlar eksenin altında buluştuğunda ok ters görünür.",
+      "more": "Mercek yapıcı denklemi: mercek suda neden zayıflar?",
+      "further": [
+        "<strong>Mercek yapıcı denklemi: mercek suda neden zayıflar?</strong> Her küresel yüzey kendi başına bir kırıcıdır, gücü (n₂ − n₁)/R. İnce bir mercekte iki yüzeyin güçleri toplanır; toplam, çevredeki ortamın indisine bölününce <strong>mercek yapıcı denklemi</strong> çıkar. Belirleyici çarpan (n/n<sub>ortam</sub> − 1)'dir: ışık için önemli olan camın kendisi değil, cam ile çevresi arasındaki indis sıçramasıdır. Eşit dışbükey BK7 merceği (n = 1.5168, R₁ = +10 cm, R₂ = −10 cm) havada 0.5168 × 0.2 cm⁻¹ = 0.1034 cm⁻¹ güç verir: f = 9.67 cm. Suda (n = 1.333) çarpan 1.5168/1.333 − 1 = 0.1379'a düşer; mercek gücünün yalnızca 0.267'sini korur ve f = 36.26 cm olur. İndisi camınkine çok yakın immersiyon yağında mercek neredeyse kaybolur (f = 42 m). Çarpan eksiye dönerse biçimin söylediği tersine döner: suyun içindeki mercek biçimli bir hava kabarcığı ışığı saçar. Optisyenler gücü <strong>kırıcılık</strong> P = 1/f ile, f metre cinsinden <strong>diyoptri</strong> (D) olarak verir; birbirine değen ince merceklerin kırıcılıkları toplanır. Gerçek mercek kalınlıklıdır: sayfadaki merceğin ortası 5.54 mm ve Snell yasasıyla izlenen ışın f = 9.77 cm verir; farkı kalın mercek terimi tam olarak açıklar.",
+        "1/f = (n/n<sub>ortam</sub> − 1)(1/R₁ − 1/R₂)  ·  kalın mercekte + (n<sub>r</sub> − 1)²t/(n<sub>r</sub>R₁R₂)",
+        "Eğrilik merkezi ışığın gittiği yandaysa R > 0; düz yüzeyde 1/R = 0. n<sub>r</sub> = n/n<sub>ortam</sub>, t orta kalınlık. Bir yüzey düzse ek terim sıfırdır ve kalınlık f'yi değiştirmez.",
+        "<strong>İki mercek: büyüteçten mikroskoba ve teleskoba</strong> Göz bir ayrıntıyı, cismin ağ tabakada kapladığı açıya göre seçer; çıplak gözle bir cisme en fazla yaklaşık 25 cm'den net bakabiliriz. <strong>Büyüteç</strong> cismi odağına koymamıza izin verir: çıkan ışınlar paraleldir, gevşek göz görüntüyü sonsuzda görür ve <strong>açısal büyütme</strong> 25 cm/f olur. <strong>Mikroskopta</strong> objektif, cismin büyütülmüş, ters, gerçek bir ara görüntüsünü göz merceğinin odağına kurar; Newton biçimine göre bu adımın büyütmesi −L/f₁'dir (L, iki iç odak arasındaki tüp uzunluğu). Göz merceği ara görüntüye büyüteç gibi bakar ve 25 cm/f₂ kat ekler. <strong>Teleskopta</strong> cisim zaten sonsuzdadır: objektif ara görüntüyü kendi odak düzlemine kurar ve d = f₁ + f₂ iken paralel giren demet paralel çıkar. Böyle bir sistemin odak uzaklığı yoktur, <strong>afokaldır</strong>; uzunluğu değil açıyı büyütür. Kepler düzeninde ara görüntü gerçektir; oraya bir ölçek çizgisi koyabilirsin. Galileo'nun ıraksak göz merceği ışınları ara görüntü oluşmadan yakalar: görüntü düz, tüp f₁ − |f₂| kadar kısadır.",
+        "M<sub>büyüteç</sub> = 25 cm/f  ·  M<sub>mik</sub> ≈ −(L/f₁)(25 cm/f₂)  ·  M<sub>tel</sub> = −f₁/f₂  ·  P = P₁ + P₂ − dP₁P₂",
+        "Son görüntü sonsuzda, göz gevşek. P sistemin eşdeğer kırıcılığıdır: afokal teleskopta P = 0; sayfadaki mikroskopta P = −400 D ve M = P × 25 cm = −100."
+      ]
     },
     {
-      "heading": "Mercek yapıcı denklemi: mercek suda neden zayıflar?",
-      "body": "Her küresel yüzey kendi başına bir kırıcıdır, gücü (n₂ − n₁)/R. İnce bir mercekte iki yüzeyin güçleri toplanır; toplam, çevredeki ortamın indisine bölününce <strong>mercek yapıcı denklemi</strong> çıkar. Belirleyici çarpan (n/n<sub>ortam</sub> − 1)'dir: ışık için önemli olan camın kendisi değil, cam ile çevresi arasındaki indis sıçramasıdır. Eşit dışbükey BK7 merceği (n = 1.5168, R₁ = +10 cm, R₂ = −10 cm) havada 0.5168 × 0.2 cm⁻¹ = 0.1034 cm⁻¹ güç verir: f = 9.67 cm. Suda (n = 1.333) çarpan 1.5168/1.333 − 1 = 0.1379'a düşer; mercek gücünün yalnızca 0.267'sini korur ve f = 36.26 cm olur. İndisi camınkine çok yakın immersiyon yağında mercek neredeyse kaybolur (f = 42 m). Çarpan eksiye dönerse biçimin söylediği tersine döner: suyun içindeki mercek biçimli bir hava kabarcığı ışığı saçar. Optisyenler gücü <strong>kırıcılık</strong> P = 1/f ile, f metre cinsinden <strong>diyoptri</strong> (D) olarak verir; birbirine değen ince merceklerin kırıcılıkları toplanır. Gerçek mercek kalınlıklıdır: sayfadaki merceğin ortası 5.54 mm ve Snell yasasıyla izlenen ışın f = 9.77 cm verir; farkı kalın mercek terimi tam olarak açıklar.",
-      "formula": "1/f = (n/n<sub>ortam</sub> − 1)(1/R₁ − 1/R₂)  ·  kalın mercekte + (n<sub>r</sub> − 1)²t/(n<sub>r</sub>R₁R₂)",
-      "formulaNote": "Eğrilik merkezi ışığın gittiği yandaysa R > 0; düz yüzeyde 1/R = 0. n<sub>r</sub> = n/n<sub>ortam</sub>, t orta kalınlık. Bir yüzey düzse ek terim sıfırdır ve kalınlık f'yi değiştirmez."
-    },
-    {
-      "heading": "İki mercek: büyüteçten mikroskoba ve teleskoba",
-      "body": "Göz bir ayrıntıyı, cismin ağ tabakada kapladığı açıya göre seçer; çıplak gözle bir cisme en fazla yaklaşık 25 cm'den net bakabiliriz. <strong>Büyüteç</strong> cismi odağına koymamıza izin verir: çıkan ışınlar paraleldir, gevşek göz görüntüyü sonsuzda görür ve <strong>açısal büyütme</strong> 25 cm/f olur. <strong>Mikroskopta</strong> objektif, cismin büyütülmüş, ters, gerçek bir ara görüntüsünü göz merceğinin odağına kurar; Newton biçimine göre bu adımın büyütmesi −L/f₁'dir (L, iki iç odak arasındaki tüp uzunluğu). Göz merceği ara görüntüye büyüteç gibi bakar ve 25 cm/f₂ kat ekler. <strong>Teleskopta</strong> cisim zaten sonsuzdadır: objektif ara görüntüyü kendi odak düzlemine kurar ve d = f₁ + f₂ iken paralel giren demet paralel çıkar. Böyle bir sistemin odak uzaklığı yoktur, <strong>afokaldır</strong>; uzunluğu değil açıyı büyütür. Kepler düzeninde ara görüntü gerçektir; oraya bir ölçek çizgisi koyabilirsin. Galileo'nun ıraksak göz merceği ışınları ara görüntü oluşmadan yakalar: görüntü düz, tüp f₁ − |f₂| kadar kısadır.",
-      "formula": "M<sub>büyüteç</sub> = 25 cm/f  ·  M<sub>mik</sub> ≈ −(L/f₁)(25 cm/f₂)  ·  M<sub>tel</sub> = −f₁/f₂  ·  P = P₁ + P₂ − dP₁P₂",
-      "formulaNote": "Son görüntü sonsuzda, göz gevşek. P sistemin eşdeğer kırıcılığıdır: afokal teleskopta P = 0; sayfadaki mikroskopta P = −400 D ve M = P × 25 cm = −100."
-    },
-    {
-      "heading": "Sapınçlar: ince mercek modelinin bittiği yer",
-      "body": "İnce mercek denklemi üç varsayıma dayanır: ışınlar eksene yakındır (sin θ ≈ tan θ ≈ θ), merceğin kalınlığı yoktur ve cam her rengi aynı büker. Üçü de gerçekte bozulur. <strong>Küresel sapma:</strong> küresel bir yüzeyde kenardan geçen ışın fazla bükülür ve merceğe daha yakın bir noktada odaklanır. Sayfadaki BK7 mercekte 1.8 cm yükseklikten gelen ışın, eksen yakını odaktan 0.55 cm önce ekseni keser. Aynı camdan düz-dışbükey mercekte (f = 19.35 cm) eğri yüzü ışığa çevirmek bu hatayı 0.73 cm'den 0.18 cm'ye, dörtte birine indirir: bükmeyi iki yüzeye paylaştırmak iyidir. <strong>Renk sapınçı:</strong> BK7'de mavi F çizgisinin indisi 1.5224, kırmızı C çizgisininki 1.5143'tür; f = 9.67 cm'lik mercekte kırmızı odak maviden yaklaşık f/V<sub>d</sub> = 0.15 cm uzaktadır. Çare, taç camından bir yakınsak mercekle çakmaktaşı camından bir ıraksak merceği birleştiren akromatik ikilidir: renk hataları birbirini götürür, güçler götürmez. Hepsi düzeltilse bile <strong>kırınım</strong> kalır: D çaplı kusursuz bir mercek bir yıldızı nokta değil, küçük bir Airy diski olarak gösterir. Sayfanın 1. ve 3. sekmeleri ideal ince mercek kullanır; 2. sekme kalınlığı ve küresel sapmayı tam Snell izlemesiyle gösterir, rengi modellemez.",
-      "formula": "LSA ∝ h²  ·  P₁/V₁ + P₂/V₂ = 0  ·  θ<sub>min</sub> ≈ 1.22 λ/D",
-      "formulaNote": "LSA boyuna küresel sapma, üçüncü mertebede ışın yüksekliği h'nin karesiyle büyür; ortadaki eşitlik birbirine değen iki ince merceğin akromatik olma koşuludur (V Abbe sayısı). θ<sub>min</sub>, D çaplı açıklığın λ dalga boyunda ayırabildiği en küçük açıdır (Rayleigh ölçütü)."
+      "heading": "Odağın içine geç",
+      "body": "Cismi odakla mercek arasına koyarsan çıkan ışınlar artık karşı tarafta buluşmaz. Gözün onları geriye uzatarak cismin bulunduğu tarafta daha büyük ve düz bir görüntü algılar. Bu görüntüyü perde üzerinde yakalayamazsın.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Sapınçlar: ince mercek modelinin bittiği yer</strong> İnce mercek denklemi üç varsayıma dayanır: ışınlar eksene yakındır (sin θ ≈ tan θ ≈ θ), merceğin kalınlığı yoktur ve cam her rengi aynı büker. Üçü de gerçekte bozulur. <strong>Küresel sapma:</strong> küresel bir yüzeyde kenardan geçen ışın fazla bükülür ve merceğe daha yakın bir noktada odaklanır. Sayfadaki BK7 mercekte 1.8 cm yükseklikten gelen ışın, eksen yakını odaktan 0.55 cm önce ekseni keser. Aynı camdan düz-dışbükey mercekte (f = 19.35 cm) eğri yüzü ışığa çevirmek bu hatayı 0.73 cm'den 0.18 cm'ye, dörtte birine indirir: bükmeyi iki yüzeye paylaştırmak iyidir. <strong>Renk sapınçı:</strong> BK7'de mavi F çizgisinin indisi 1.5224, kırmızı C çizgisininki 1.5143'tür; f = 9.67 cm'lik mercekte kırmızı odak maviden yaklaşık f/V<sub>d</sub> = 0.15 cm uzaktadır. Çare, taç camından bir yakınsak mercekle çakmaktaşı camından bir ıraksak merceği birleştiren akromatik ikilidir: renk hataları birbirini götürür, güçler götürmez. Hepsi düzeltilse bile <strong>kırınım</strong> kalır: D çaplı kusursuz bir mercek bir yıldızı nokta değil, küçük bir Airy diski olarak gösterir. Sayfanın 1. ve 3. sekmeleri ideal ince mercek kullanır; 2. sekme kalınlığı ve küresel sapmayı tam Snell izlemesiyle gösterir, rengi modellemez.",
+        "LSA ∝ h²  ·  P₁/V₁ + P₂/V₂ = 0  ·  θ<sub>min</sub> ≈ 1.22 λ/D",
+        "LSA boyuna küresel sapma, üçüncü mertebede ışın yüksekliği h'nin karesiyle büyür; ortadaki eşitlik birbirine değen iki ince merceğin akromatik olma koşuludur (V Abbe sayısı). θ<sub>min</sub>, D çaplı açıklığın λ dalga boyunda ayırabildiği en küçük açıdır (Rayleigh ölçütü).",
+        "<strong>Camla göz arasındaki 1,5 cm hesabı değiştirir mi?</strong>",
+        "Bir göz modelinde net görülebilen aralık 12 cm ile 40 cm arasında. Gözün 1,5 cm önüne ince bir mercek koyuyorsun. Uzaktan gelen paralel ışınları net göstermek için gereken mercek gücünü bul. Bu modelde mercek gözün hemen önünde olsaydı sonuç nasıl değişirdi?",
+        "Bir çizgi üzerinde gözü, camı ve 40 cm’deki uzak noktayı işaretle. Uzak nokta camın 38,5 cm önünde. Paralel gelen ışınlar camdan çıktıktan sonra bu noktadan geliyormuş gibi dağılmalı. Sanal görüntü cismin tarafında olduğundan s<sub>i</sub> = −38,5 cm.",
+        "Uzakta 1/s<sub>o</sub> sıfıra yaklaşır. İnce mercek denkleminden f = −0,385 m ve P = 1/f ≈ −2,60 D çıkar. Camı göze yaklaştırıp aradaki boşluğu sıfıra indirirsen f = −0,40 m, dolayısıyla P = −2,50 D bulursun.",
+        "Şimdi yakına bak. Gözün 12 cm önündeki noktaya karşılık gelen sanal görüntü, camın 10,5 cm önündedir. 1/s<sub>o</sub> = −1/38,5 + 1/10,5 ≈ 0,0693 cm⁻¹. Cisim camdan 14,44 cm, gözden yaklaşık 15,94 cm uzakta olmalı.",
+        "Büyütme m = −s<sub>i</sub>/s<sub>o</sub> ≈ +0,73. Artı işareti görüntünün düz kaldığını, sayının birden küçük olması ise görüntünün küçüldüğünü söylüyor. Newton bağıntısını da dene. (14,4375 + 38,5) × (−10,5 + 38,5) = 38,5².",
+        "Atölyede <strong>Mercek yapıcı denklemi</strong> bölümünden <strong>Iraksak menisküs</strong> biçimini seç. BK7 camı ve +20 cm ile +10 cm eğrilik yarıçapları için yaklaşık −38,70 cm elde edersin. Tek mercek bölümünün odak ayarı ise 20 cm ile sınırlı.",
+        "Bu ince mercek modelinde camın odak uzaklığı −38,5 cm, gücü −2,60 D’dir. Eksi işareti camın ışınları dağıttığını söyler. Uzak cisimden gelen paralel ışınları geriye doğru uzattığında gözün camsız görebildiği uzak noktada kesişirler. Aynı çizim cam takıldığında yakın noktanın niçin yaklaşık 15,9 cm’ye kaydığını izlemeye yarar."
+      ]
     }
   ],
   "lab": {
-    "intro": "Animasyondaki 13 çizim birimini 1 cm say. <strong>Fener · 7 cm odak</strong> ile son kareyi kur. Maketin yerinde 3 cm uzunluğunda bir ok, merceğin öbür yanında ters görüntüsü var. Cismin uzaklığını 10 cm’den 14 cm’ye çıkar. Görüntünün boyu kaç santimetre oldu? <strong>Fener · 5 cm odak</strong> ile yeniden 10 cm’den başla. Bu kez aynı boyu elde etmek için hareket etmek gerekiyor mu? <a href='#perdede-netlik-atolyesi'>Perde sabitken merceği nereye koyarsın?</a> sorusunda iki tahminini de sınayabilirsin. Uzunlukların hepsi santimetre cinsinden.",
+    "intro": "Görüntü noktasını bulduktan sonra çevredeki ortamı ve mercek sayısını değiştir. <a href='#perdede-netlik-atolyesi'>Perde sabitken merceği nereye koyarsın?</a>",
     "experiments": [
       {
-        "title": "Cisim yaklaştıkça görüntü nereye kaçar?",
-        "predict": "f = +10 cm'lik yakınsak mercekte cismi 30, 20, 15, 10 ve 6 cm'ye koyarsan görüntü nerede oluşur, kaç kat büyür, gerçek mi sanal mı olur? f = −10 cm'lik ıraksak mercek 20 cm'deki cismin görüntüsünü nereye koyar?",
-        "do": "Tek mercek sekmesinde Sıfırla'ya bas (s<sub>o</sub> = 30 cm). Sonra sırayla Cisim 2F'de, F ile 2F arasında, Cisim F'de, Büyüteç ve Iraksak mercek düğmelerine bas. Her seferinde tablonun Ölçülen (ışınlar) ve Kuram sütunlarını, Görüntünün türü kartını ve grafikteki turuncu noktanın hiperbol üzerinde nasıl kaydığını izle.",
+        "title": "Odağa yaklaş",
+        "predict": "Cisim uzaklığı iki odak uzaklığının altına indiğinde gerçek görüntü büyür mü?",
+        "do": "Tek mercek bölümünde Sıfırla'ya bas (s<sub>o</sub> = 30 cm). Sonra sırayla Cisim 2F'de, F ile 2F arasında, Cisim F'de, Büyüteç ve Iraksak mercek düğmelerine bas. Her seferinde tablonun Ölçülen (ışınlar) ve Kuram sütunlarını, Görüntünün türü kartını ve grafikteki turuncu noktanın hiperbol üzerinde nasıl kaydığını izle.",
         "observe": "s<sub>i</sub> sırasıyla +15.00, +20.00 ve +30.00 cm; m = −0.500, −1.000 ve −2.000 (gerçek, ters). Cisim F'deyken tablo '∞ (ışınlar paralel)', tür kartı 'oluşmaz (sonsuzda)' der. Büyüteçte s<sub>i</sub> = −15.00 cm, m = +2.500 (sanal, düz, büyük); ıraksak mercekte s<sub>i</sub> = −6.67 cm, m = +0.333. Görüntünün oluştuğu her durumda Fark 0.00 % ve Newton satırı 100.0 cm².",
-        "explain": "1/s<sub>i</sub> = 1/f − 1/s<sub>o</sub>: büyüteçte 1/10 − 1/6 = −1/15, s<sub>i</sub> = −15 cm ve m = −(−15)/6 = +2.5. Sayfa görüntüyü formülle değil, çizdiği üç ışının kesişiminden bulur; ikisinin tutması denklemin ışın geometrisinden çıktığını gösterir. Newton biçiminde (6 − 10)(−15 − 10) = 100 = f². Iraksak mercekte 1/f de −1/s<sub>o</sub> de eksidir: s<sub>i</sub> hep eksi, |s<sub>i</sub>| hep |f|'den küçük kalır."
+        "explain": "1/s<sub>i</sub> = 1/f − 1/s<sub>o</sub>: büyüteçte 1/10 − 1/6 = −1/15, s<sub>i</sub> = −15 cm ve m = −(−15)/6 = +2.5. Sayfa görüntüyü formülle değil, çizdiği üç ışının kesişiminden bulur; ikisinin tutması denklemin ışın geometrisinden çıktığını gösterir. Newton biçiminde (6 − 10)(−15 − 10) = 100 = f². Iraksak mercekte 1/f de −1/s<sub>o</sub> de eksidir: s<sub>i</sub> hep eksi, |s<sub>i</sub>| hep |f|'den küçük kalır.",
+        "id": "deney-cisim-yaklastikca-goruntu-nereye-kacar"
       },
       {
-        "title": "Aynı mercek havada, suda ve yağda",
-        "predict": "Eşit dışbükey BK7 merceğin (n = 1.5168, R₁ = +10 cm, R₂ = −10 cm) havadaki ve sudaki (n = 1.333) odak uzaklığını hesapla. Suda gücün kaçta kaçı kalır? Mercek, indisi 1.515 olan immersiyon yağına batırılınca ne olur?",
-        "do": "Mercek yapıcı denklemi sekmesinde Sıfırla'ya bas. Ortam tablosunu, f<sub>su</sub>/f<sub>hava</sub> ve Suda kalan güç kartlarını, alttaki ışın izleme tablosunu oku. Sonra Çevredeki ortam menüsünden önce Su'yu, sonra İmmersiyon yağı'nı seç; sahnedeki ışınları ve grafikteki kalın doğruyu izle.",
+        "title": "Merceği suya koy",
+        "predict": "Camın iki yüzü aynı kaldığında çevresindeki ortam odak uzaklığını değiştirir mi?",
+        "do": "Mercek yapıcı denklemi bölümünde Sıfırla'ya bas. Ortam tablosunu, f<sub>su</sub>/f<sub>hava</sub> ve Suda kalan güç kartlarını, alttaki ışın izleme tablosunu oku. Sonra Çevredeki ortam menüsünden önce Su'yu, sonra İmmersiyon yağı'nı seç; sahnedeki ışınları ve grafikteki kalın doğruyu izle.",
         "observe": "Havada f = +9.67 cm (+10.34 D), suda +36.26 cm (+2.76 D); f<sub>su</sub>/f<sub>hava</sub> = 3.748, suda kalan güç 0.267. Kalınlık kartı 5.54 mm · 1.50 mm; havada ışın izleme +9.77 cm bulur: ince mercek denkleminden +0.95 % uzun, kalın mercek denklemiyle fark 0.00 %. Yağda f = +42.08 m ve ışınlar neredeyse bükülmeden geçer.",
-        "explain": "1/R₁ − 1/R₂ = 0.2 cm⁻¹; havada 1/f = 0.5168 × 0.2 = 0.1034 cm⁻¹. Suda çarpan 0.1379'a düşer ve 0.1379/0.5168 = 0.267. Yağda indis sıçraması binde bire iner, ışık sınırı neredeyse fark etmez. İzlemenin 9.77 cm bulması bir hata değildir: çizilen merceğin ortası 5.54 mm kalındır ve kalın mercek terimi farkı tam açıklar."
+        "explain": "1/R₁ − 1/R₂ = 0.2 cm⁻¹; havada 1/f = 0.5168 × 0.2 = 0.1034 cm⁻¹. Suda çarpan 0.1379'a düşer ve 0.1379/0.5168 = 0.267. Yağda indis sıçraması binde bire iner, ışık sınırı neredeyse fark etmez. İzlemenin 9.77 cm bulması bir hata değildir: çizilen merceğin ortası 5.54 mm kalındır ve kalın mercek terimi farkı tam açıklar.",
+        "id": "deney-ayni-mercek-havada-suda-ve-yagda"
       },
       {
-        "title": "Mikroskop: iki kez büyütmek",
-        "predict": "Objektif f₁ = 1.6 cm, göz merceği f₂ = 2.5 cm, aralarındaki uzaklık 20.1 cm (L = 16 cm) ve cisim objektiften 1.76 cm uzakta. Ara görüntü nereye düşer, objektif kaç kat büyütür, toplam açısal büyütme ne olur? Cismi yalnızca 0.1 mm yaklaştırır ya da uzaklaştırırsan ne değişir?",
-        "do": "İki mercekli sistemler sekmesinde Sıfırla'ya bas (Mikroskop). Kartlardan s<sub>i1</sub>, m₁, s<sub>o2</sub> ve sistemin kırıcılığını, tablodan açısal büyütme M'yi ve formül satırını oku. Sonra Cismin 1. merceğe uzaklığı kaydırıcısını bir adım sola (1.75 cm), ardından iki adım sağa (1.77 cm) al; her seferinde M'yi ve durum metnini oku.",
+        "title": "Mikroskopta ara görüntü",
+        "predict": "İlk merceğin görüntüsü ikinci merceğin odak düzlemindeyken çıkan ışınlar nasıl ilerler?",
+        "do": "İki mercekli sistemler bölümünde Sıfırla'ya bas (Mikroskop). Kartlardan s<sub>i1</sub>, m₁, s<sub>o2</sub> ve sistemin kırıcılığını, tablodan açısal büyütme M'yi ve formül satırını oku. Sonra Cismin 1. merceğe uzaklığı kaydırıcısını bir adım sola (1.75 cm), ardından iki adım sağa (1.77 cm) al; her seferinde M'yi ve durum metnini oku.",
         "observe": "s<sub>i1</sub> = +17.60 cm, m₁ = −10.000, s<sub>o2</sub> = +2.50 cm = f₂: ışınlar paralel çıkar, son görüntü sonsuzdadır. M = −100.00, formül satırı da −100.00; sistemin kırıcılığı −400.00 D. 1.75 cm'de son görüntü sanal ama göze çok yakındır (s<sub>i2</sub> = −3.36 cm, M = −186.05); 1.77 cm'de gerçektir (+9.14 cm, M = −68.38) ve ışınlar göze yakınsayarak girer. İki durumda da durum metni net görüntü için cismin 1.758–1.760 cm arasında olması gerektiğini yazar.",
-        "explain": "1/s<sub>i1</sub> = 1/1.6 − 1/1.76 verir s<sub>i1</sub> = 17.6 cm ve m₁ = −10; Newton biçiminde x<sub>o</sub>x<sub>i</sub> = 0.16 × 16 = 2.56 cm² = f₁². Ara görüntü göz merceğinin odağına (20.1 − 17.6 = 2.5 cm) düşer ve göz merceği 25/2.5 = 10 kat ekler. Formül satırı son görüntünün sonsuzda olduğunu varsayar; −86.05 % ve +31.62 % fark bu varsayımın bozulmasıdır. Objektifin boyuna büyütmesi m₁² = 100'dür: cismi 0.1 mm kaydırmak ara görüntüyü yaklaşık 1 cm oynatır. 0.02 mm'lik odak aralığı ve gerçek mikroskoplardaki ince ayar düğmesi buradan gelir."
+        "explain": "1/s<sub>i1</sub> = 1/1.6 − 1/1.76 verir s<sub>i1</sub> = 17.6 cm ve m₁ = −10; Newton biçiminde x<sub>o</sub>x<sub>i</sub> = 0.16 × 16 = 2.56 cm² = f₁². Ara görüntü göz merceğinin odağına (20.1 − 17.6 = 2.5 cm) düşer ve göz merceği 25/2.5 = 10 kat ekler. Formül satırı son görüntünün sonsuzda olduğunu varsayar; −86.05 % ve +31.62 % fark bu varsayımın bozulmasıdır. Objektifin boyuna büyütmesi m₁² = 100'dür: cismi 0.1 mm kaydırmak ara görüntüyü yaklaşık 1 cm oynatır. 0.02 mm'lik odak aralığı ve gerçek mikroskoplardaki ince ayar düğmesi buradan gelir.",
+        "id": "deney-mikroskop-iki-kez-buyutmek"
       },
       {
-        "title": "Kepler mi, Galileo mu?",
-        "predict": "f₁ = 50 cm ve f₂ = 5 cm'lik iki yakınsak mercek 55 cm aralıkla dizilirse 1°'lik uzak bir cisim kaç derece görünür, düz mü ters mi? Göz merceği f₂ = −5 cm'lik ıraksak bir mercek olursa tüp ne kadar kısalır? Kepler'de mercekleri 1 cm yaklaştırırsan M = −f₁/f₂ hâlâ tutar mı?",
+        "title": "İki teleskop",
+        "predict": "İki farklı göz merceğiyle bakınca görüntünün yönü aynı kalır mı?",
         "do": "Hazır düzen menüsünden Kepler teleskobu'nu seç; Afokal uzunluk kartını, sistemin kırıcılığını, açısal büyütme ve formül satırlarını, durum metnini oku. Sonra Galileo teleskobu'nu seç. Son olarak Kepler teleskobu'na dön ve Mercekler arası uzaklık d kaydırıcısını 54 cm'ye indir.",
         "observe": "Kepler: s<sub>i1</sub> = +50.00 cm, s<sub>o2</sub> = +5.00 cm, P = 0.00 D, M = −10.00; durum metnine göre 1.0°'lik cisim 9.9° açıyla, ters görünür; afokal uzunluk 55.00 cm. Galileo: s<sub>o2</sub> = −5.00 cm (sanal), M = +10.00, uzunluk 45.00 cm, görüntü düz. d = 54 cm'de son görüntü −20.00 cm'ye gelir ve ölçülen M = −12.50 olur, formül satırı ise −10.00'da kalır (fark −25.00 %); durum metni net görüntü için d = 54.17–55.00 cm gerektiğini yazar.",
-        "explain": "d = f₁ + f₂ iken P = P₁ + P₂ − dP₁P₂ = 0: paralel giren demet paralel çıkar, açıların tanjantları f₁/f₂ kat büyür; tan θ′ = 10 · tan 1° = 0.175, θ′ = 9.9°. Galileo'nun ıraksak göz merceği yakınsayan ışınları ara görüntü oluşmadan yakalar: görüntü düz, tüp 10 cm kısa. M = −f₁/f₂ yalnızca afokal düzende geçerlidir; d = 54 cm'de göz merceği ara görüntüye büyüteç gibi yakından bakar ve açı büyür. Görüntünün 25 cm'de olması için s<sub>o2</sub> = 25f₂/(25 + f₂) = 4.17 cm gerekir: aralığın alt ucu 50 + 4.17 = 54.17 cm."
+        "explain": "d = f₁ + f₂ iken P = P₁ + P₂ − dP₁P₂ = 0: paralel giren demet paralel çıkar, açıların tanjantları f₁/f₂ kat büyür; tan θ′ = 10 · tan 1° = 0.175, θ′ = 9.9°. Galileo'nun ıraksak göz merceği yakınsayan ışınları ara görüntü oluşmadan yakalar: görüntü düz, tüp 10 cm kısa. M = −f₁/f₂ yalnızca afokal düzende geçerlidir; d = 54 cm'de göz merceği ara görüntüye büyüteç gibi yakından bakar ve açı büyür. Görüntünün 25 cm'de olması için s<sub>o2</sub> = 25f₂/(25 + f₂) = 4.17 cm gerekir: aralığın alt ucu 50 + 4.17 = 54.17 cm.",
+        "id": "deney-kepler-mi-galileo-mu"
       }
     ]
   },
@@ -99,16 +117,13 @@ window.ACELYA_DIGEST["mercek-isinlari"] = {
     }
   ],
   "worked": {
-    "title": "Camla göz arasındaki 1,5 cm hesabı değiştirir mi?",
-    "prompt": "Bir göz modelinde net görülebilen aralık 12 cm ile 40 cm arasında. Gözün 1,5 cm önüne ince bir mercek koyuyorsun. Uzaktan gelen paralel ışınları net göstermek için gereken mercek gücünü bul. Bu modelde mercek gözün hemen önünde olsaydı sonuç nasıl değişirdi?",
+    "title": "Net bir ok",
+    "prompt": "Odak uzaklığı 6 cm, cisim uzaklığı 9 cm. Gerçek görüntüyü nerede ararsın?",
+    "result": "Görüntü mercekten 18 cm uzakta. Boy oranı 18/9 = 2. Görüntü iki kat büyük ve ters.",
     "steps": [
-      "Bir çizgi üzerinde gözü, camı ve 40 cm’deki uzak noktayı işaretle. Uzak nokta camın 38,5 cm önünde. Paralel gelen ışınlar camdan çıktıktan sonra bu noktadan geliyormuş gibi dağılmalı. Sanal görüntü cismin tarafında olduğundan s<sub>i</sub> = −38,5 cm.",
-      "Uzakta 1/s<sub>o</sub> sıfıra yaklaşır. İnce mercek denkleminden f = −0,385 m ve P = 1/f ≈ −2,60 D çıkar. Camı göze yaklaştırıp aradaki boşluğu sıfıra indirirsen f = −0,40 m, dolayısıyla P = −2,50 D bulursun.",
-      "Şimdi yakına bak. Gözün 12 cm önündeki noktaya karşılık gelen sanal görüntü, camın 10,5 cm önündedir. 1/s<sub>o</sub> = −1/38,5 + 1/10,5 ≈ 0,0693 cm⁻¹. Cisim camdan 14,44 cm, gözden yaklaşık 15,94 cm uzakta olmalı.",
-      "Büyütme m = −s<sub>i</sub>/s<sub>o</sub> ≈ +0,73. Artı işareti görüntünün düz kaldığını, sayının birden küçük olması ise görüntünün küçüldüğünü söylüyor. Newton bağıntısını da dene. (14,4375 + 38,5) × (−10,5 + 38,5) = 38,5².",
-      "Atölyede <strong>Mercek yapıcı denklemi</strong> bölümünden <strong>Iraksak menisküs</strong> biçimini seç. BK7 camı ve +20 cm ile +10 cm eğrilik yarıçapları için yaklaşık −38,70 cm elde edersin. Tek mercek bölümünün odak ayarı ise 20 cm ile sınırlı."
-    ],
-    "result": "Bu ince mercek modelinde camın odak uzaklığı −38,5 cm, gücü −2,60 D’dir. Eksi işareti camın ışınları dağıttığını söyler. Uzak cisimden gelen paralel ışınları geriye doğru uzattığında gözün camsız görebildiği uzak noktada kesişirler. Aynı çizim cam takıldığında yakın noktanın niçin yaklaşık 15,9 cm’ye kaydığını izlemeye yarar."
+      "İnce mercek hesabında görüntü uzaklığının tersi 1/6 − 1/9 olur.",
+      "Paydaları eşitle. 3/18 − 2/18 = 1/18."
+    ]
   },
   "misconceptions": [
     {
@@ -181,15 +196,15 @@ window.ACELYA_DIGEST["mercek-isinlari"] = {
   },
   "quiz": [
     {
-      "question": "f = 10 cm'lik yakınsak bir mercekle bir mumun keskin görüntüsünü duvara düşürmek istiyorsun. Mum ile duvar arasındaki uzaklık en az ne kadar olmalı?",
-      "options": [
-        "10 cm",
-        "20 cm",
-        "40 cm",
-        "Sınır yok; merceği doğru yere koymak yeter"
-      ],
+      "question": "Bir mercekten 20 cm uzaktaki cismin gerçek görüntüsü 10 cm uzakta. Boy oranı nedir?",
       "answer": 2,
-      "explanation": "Mum ile duvar arası D = s<sub>o</sub> + s<sub>i</sub> = s<sub>o</sub> + s<sub>o</sub>f/(s<sub>o</sub> − f)'dir ve en küçük değerini s<sub>o</sub> = 2f'de alır: D = 4f = 40 cm. Daha kısa aralıkta merceği nereye koyarsan koy keskin görüntü duvara düşmez. Sayfada Cisim 2F'de düğmesine bas: s<sub>o</sub> = s<sub>i</sub> = 20 cm. D > 4f olunca merceğin iki konumu keskin görüntü verir; odak uzaklığını ölçen Bessel yöntemi buna dayanır."
+      "options": [
+        "2 kat",
+        "4 kat",
+        "0,5 kat",
+        "1 kat"
+      ],
+      "explanation": "Görüntü uzaklığını cisim uzaklığına böl. 10/20 = 0,5 olur."
     },
     {
       "question": "Havada f = 10.0 cm olan BK7 cam mercek (n = 1.5168) suya (n = 1.333) batırılıyor. Yeni odak uzaklığı yaklaşık kaçtır?",
@@ -270,5 +285,12 @@ window.ACELYA_DIGEST["mercek-isinlari"] = {
       "question": "Cisim 182 birim uzaktayken perde kaç birimde? Bu iki uzunluktan görüntünün boy oranını nasıl bulursun?",
       "description": "Fener 182, perde yaklaşık 101,1 birim uzakta. Ters görüntünün boyu fenerinkinin yaklaşık 0,56 katı."
     }
+  },
+  "reading": {
+    "question": "Cismi merceğe yaklaştırınca perdeyi hangi yöne kaydırmalısın?",
+    "intro": "Bir lambanın önüne ok biçiminde bir kart ve bir ince mercek koydun. Perdede okun ters görüntüsü belirdi. Kart biraz öne kayınca ok bulanıklaştı. Perdeyi hangi yönde aramaya başlarsın?",
+    "lens": "Fenerin tepesinden çıkan iki ışının kesişimini izle. Odak uzaklığı kısalınca aynı cisim konumunda kesişim nereye taşınıyor?",
+    "practice": "Perdeyi netleştir",
+    "takeaway": "Toplayıcı ince merceğin odak uzaklığının dışındaki cismi odağa doğru yaklaştırırsan gerçek görüntü uzaklaşır ve büyür. Perdeyi yeni kesişime taşıman gerekir."
   }
 };

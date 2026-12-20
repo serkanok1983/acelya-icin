@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["ceyreklikler-ve-tukey-citleri"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Sekizinci teslimatı yavaşlat. Kutunun sağındaki çizgi bir süre uzuyor, sonra aniden kısalıyor. Hangi dakikada ne değişti?",
-  "hook": "Yedi paketin teslim süresini biliyorsun. Son paketin sayacı hâlâ çalışıyor. 23. dakikada grafikteki çizgi son pakete kadar uzanıyor. Bir dakika sonra çizgi birden 13’e dönüyor ve ileride tek bir nokta beliriyor. Daha uzun süren bir teslimat neden çizgiyi kısalttı?",
+  "tagline": "En uzun süre artarken kutu grafiğinin bıyığı kısalır mı? Katsayıyı 1,5’te tut. Son değeri 21’den 22’ye alıp bıyığın ucunu bul.",
+  "hook": "En uzun süre artarken kutu grafiğinin bıyığı kısalır mı? Dokuz teslimatın sonuncusuna bir dakika daha eklendi. Grafikte bir nokta sağa ilerlerken bıyığın ucu aniden sola döndü. O bir dakika hangi sınırı aştı?",
   "predict": "En uzun teslimat seçtiğin süreye ulaşınca sağ bıyığın ucu hangi dakikayı gösterecek? Son kaydı grafikte nerede göreceksin?",
   "transfer": {
-    "prompt": "Bir müzik arşivinde alt çeyrek 2, üst çeyrek 4 dakika. Tukey’in 1,5 çeyrekler açıklığı kuralında tam 7 dakikalık bir kayıt çitin dışında mı kalır?",
-    "answer": "Çeyrekler açıklığı iki dakika olduğu için üst çit 4 + 1,5 × 2 = 7 dakikadır. Tam yedi dakikalık kayıt sınırda kalır. Bu kuralda ancak yedi dakikayı aşan kayıtlar üst çitin ötesinde işaretlenir."
+    "prompt": "Son değer 22 kaldığı hâlde katsayıyı ikiye çıkarırsan ayrı işaret kaybolur mu?",
+    "answer": "Üst sınır 12 + 2 × 6 = 24 olur. 22 artık içeridedir. Veriyi değiştirmeden yalnızca işaretleme kuralını değiştirdim."
   },
-  "bigIdea": "Çeyrekler açıklığı sıralı verinin orta bölümünün genişliğidir. Tukey çitleri bu genişliğe dayanır. Bıyık, çitin ötesine geçmeyen en uç gözleme kadar uzanır. Dışarıda kalan değerler de grafikte ayrı noktalar hâlinde görünür.",
+  "bigIdea": "Tukey çiti bir hesap sınırıdır. Bıyık o sınırı aşmayan en uzak gözlemde biter. Çitin dışındaki değeri ayrıca işaretlemek kaydı silmez.",
   "story": [
     "Bir dağıtım merkezinde ilk yedi teslimat 3, 5, 6, 8, 10, 12 ve 13 dakika sürmüş. Sonuncusu en az 14 dakika sürecek. Sekiz süreyi sıralı sekiz kart gibi düşün. Ortadaki iki kartı okumak için son paketin ne zaman teslim edileceğini henüz bilmene gerek var mı?",
     "Dördüncü kartta 8, beşincide 10 yazıyor. Bu ikisinin ortalaması 9 dakika. Sırayı ikiye bölüp her yarının ortasındaki çifti bul. İlk yarıda 5 ve 6, ikinci yarıda 12 ve 13 yan yana. Son teslimat daha da uzasa bile bu kartlardan hiçbiri yer değiştirmeyecek. Çitleri beklemeden hesaplayabilirsin."
@@ -33,11 +33,32 @@ window.ACELYA_DIGEST["ceyreklikler-ve-tukey-citleri"] = {
       "body": "Sağ bıyığın ucunu bulmak için sağdan sola doğru ilk uygun kaydı ara. 23’ten daha büyük sürelerin yanına birer işaret koyup ilerle. Son teslimat 23 ise kendisi uygun. 24 ise bir önceki kayıt olan 13’e dönersin. 24’ü ayrı bir noktayla gösterirsin.",
       "formula": "Üst çiti aşma koşulu   (x − Q₃) / IQR &gt; 1,5",
       "formulaNote": "Bu oranı IQR pozitif olduğunda kullan. Çitin tam üzerinde kalan kayıtta oran 1,5 olur."
+    },
+    {
+      "heading": "Çeyrekliği nasıl seçtik?",
+      "body": "Bu ikinci örnekte dokuz gözlemin ortancasını ayır. Alt dörtlünün ortasındaki 5 ve 7’nin ortalaması 6, üst dörtlüdeki 11 ve 13’ün ortalaması 12. Son sayıyı 16’dan yukarı taşıdığında bu çiftler değişmez.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Süreler saniye cinsinden gelirse</strong>",
+        "Bir kuryenin son teslimatı 1.440 saniye sürdü. Çiti geçip geçmediğini ve bıyığın nerede bittiğini bul.",
+        "1.440 saniyeyi 60’a böl. 24 dakika eder.",
+        "Üst çeyreğe kutunun bir buçuk katını ekle. 12,5 + 10,5 = 23 dakika.",
+        "24 dakikanın bir önceki kaydı 13 dakikadır. Bu değer 23’ün altında.",
+        "24 dakika çiti bir dakika aşıyor. Bıyık 13’te biter. Ayrı noktayla gösterdiğin teslimatın fişini kontrol et ve varsa gecikmenin nedenini araştır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. En büyük süreyi değiştirirken göstergeyi oku. Bu sayının birimi IQR. Üst çeyreğin kaç kutu genişliği ötesine geldiğini gösteriyor.",
+    "intro": "İlk soruda <a href=\"#biyigin-ucu\">Çit nerede, bıyık nerede?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Çit nerede, bıyık nerede?",
+        "id": "deney-biyigin-ucu",
+        "predict": "Son değer bir dakika artınca bıyık neden altı dakika geri çekilebilir?",
+        "do": "Katsayıyı 1,5’te tut. Son değeri 21’den 22’ye alıp bıyığın ucunu bul.",
+        "observe": "21’de bıyık son gözleme ulaşır. 22’de ise 15’te biter.",
+        "explain": "Katsayıyı değiştirmek karşılaştırma içindir. Farklı grafiklerde hangi çeyreklik ve çit kuralının kullanıldığını açıkla."
+      },
       {
         "id": "deney-kutunun-kenarlari",
         "title": "Son değeri gizle",
@@ -79,14 +100,14 @@ window.ACELYA_DIGEST["ceyreklikler-ve-tukey-citleri"] = {
     }
   ],
   "worked": {
-    "title": "Süreler saniye cinsinden gelirse",
-    "prompt": "Bir kuryenin son teslimatı 1.440 saniye sürdü. Çiti geçip geçmediğini ve bıyığın nerede bittiğini bul.",
+    "title": "Yirmi birden yirmi ikiye",
+    "prompt": "Çeyreklikler 6 ve 12 dakika. Son iki gözlem 15 ve 21. Katsayı 1,5 iken 21’i 22 yaparsan ne değişir?",
     "steps": [
-      "1.440 saniyeyi 60’a böl. 24 dakika eder.",
-      "Üst çeyreğe kutunun bir buçuk katını ekle. 12,5 + 10,5 = 23 dakika.",
-      "24 dakikanın bir önceki kaydı 13 dakikadır. Bu değer 23’ün altında."
+      "Çeyrekler arası genişlik 12 − 6 = 6.",
+      "Üst sınır 12 + 1,5 × 6 = 21 dakika.",
+      "21 kabul edilir. 22 dışarıda kalınca içerideki son gözlem 15 olur."
     ],
-    "result": "24 dakika çiti bir dakika aşıyor. Bıyık 13’te biter. Ayrı noktayla gösterdiğin teslimatın fişini kontrol et ve varsa gecikmenin nedenini araştır."
+    "result": "Bıyık altı dakika kısaldı. Teslimatın kendisi grafikte ayrı bir nokta olarak görünüyor."
   },
   "misconceptions": [
     {
@@ -133,14 +154,14 @@ window.ACELYA_DIGEST["ceyreklikler-ve-tukey-citleri"] = {
   },
   "quiz": [
     {
-      "question": "En büyük değer 30 olursa kutunun genişliği kaç dakika olur?",
+      "question": "Üst çit 21, en büyük iki kayıt 18 ve 25 ise üst bıyık nerede biter?",
       "options": [
-        "27 dakika",
-        "30 dakika",
-        "7 dakika"
+        "21’de",
+        "25’te",
+        "18’de"
       ],
       "answer": 2,
-      "explanation": "Değişen sekizinci süre. Çeyreklerde kullandığın kartlar aynı kaldığı için fark hâlâ 12,5 − 5,5 = 7 dakika."
+      "explanation": "25 sınırı aştı. Sınırı aşmayan en büyük gözlem 18 ve bıyığın ucu orada."
     },
     {
       "question": "Teslimat tam 23 dakika sürerse üst çite göre konumu nedir?",
@@ -199,5 +220,12 @@ window.ACELYA_DIGEST["ceyreklikler-ve-tukey-citleri"] = {
       "question": "Son karttaki süre 18 dakika. Sağ bıyık hâlâ bu kayda ulaşıyor mu?",
       "description": "18 dakika üst çitin 5 dakika içinde. Sağ bıyık 18’e kadar geliyor."
     }
+  },
+  "reading": {
+    "question": "En uzun süre artarken kutu grafiğinin bıyığı kısalır mı?",
+    "intro": "Dokuz teslimatın sonuncusuna bir dakika daha eklendi. Grafikte bir nokta sağa ilerlerken bıyığın ucu aniden sola döndü. O bir dakika hangi sınırı aştı?",
+    "lens": "Önce kutunun sağ kenarını bul. Son nokta çiti geçtiğinde bıyığın bağlandığı gerçek gözlemi oku.",
+    "practice": "Bıyığın hareketini izle",
+    "takeaway": "Tukey çiti bir hesap sınırıdır. Bıyık o sınırı aşmayan en uzak gözlemde biter. Çitin dışındaki değeri ayrıca işaretlemek kaydı silmez."
   }
 };

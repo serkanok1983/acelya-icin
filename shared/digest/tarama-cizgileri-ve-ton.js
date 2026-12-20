@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["tarama-cizgileri-ve-ton"] = {
   "slug": "tarama-cizgileri-ve-ton",
   "predict": "Sağdaki vazoya bir sıra çizgi daha eklendiğinde tek bir izin eni ve aradaki açık şerit nasıl değişir?",
   "transfer": {
-    "prompt": "Bir baskıcı 2 birimlik kalem yerine 1 birimlik uç kullanıyor. 6 birimlik adımla elde ettiği mürekkep payını korumak için yeni adımını nasıl seçmeli?",
-    "answer": "İlk desenin payı 2/6, yani 1/3. Yeni iz 1 birim olduğuna göre adımı 3 birim seçerse her üç birimin biri yine koyu olur. Çizgi sayısı artar, yüzeyde kaplanan pay aynı kalır."
+    "prompt": "Eşit aralıklarla basılmış izlerde mürekkep iki yana taşıyor. Çizgi merkezleri yerinde kaldıysa koyu pay ne olur?",
+    "answer": "Adım sabitken izin eni artar. Örneğin 10 birimdeki iz 2’den 3’e çıkınca koyu pay %20’den %30’a yükselir."
   },
   "title": "Tarama çizgileriyle ton kurmak",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir vazonun gölgesini tek kalemle koyulaştır. Çizgi aralarını büyütüp incele, ton değişimini kâğıtta kalan açık alanla açıkla.",
-  "hook": "İki vazo çizdin. Birini gölgeye almak istiyorsun ama kaleminin tek bir ucu, tek bir rengi var. Üstelik eski çizgilerin üzerinden yeniden geçmeyeceksin. Yeni çizgiyi nereye çekersin?",
-  "bigIdea": "Tarama yaparken kâğıt da resme katılır. İki çizgi arasındaki beyazı ne kadar daraltırsan aynı alanın o kadar büyük bir bölümünü mürekkep kaplar.",
+  "tagline": "Daha kalın çizgi her zaman daha koyu bir yüzey mi verir? Sağdaki çizgiyi kalınlaştır. Sol örneğin koyu alan payını yeniden yakalamak için aralığı değiştir.",
+  "hook": "Daha kalın çizgi her zaman daha koyu bir yüzey mi verir? Bir gravürü küçük bir kitapta ve büyük bir afişte görüyorsun. Afişteki çizgiler kalınlaşmış ama uzaktan bakınca iki gölge birbirine çok benziyor. Çizgilerin arasında ne değişmiş olabilir?",
+  "bigIdea": "Düzenli bir taramada koyu alan payını çizginin eniyle tekrar aralığının oranı belirler. Oran sabitken yakından seçilen doku değişebilir.",
   "story": [
     "Bir vazonun boynunu ve gövdesini tek çizgiyle çevrele. Dış çizgi sana sınırı verir. Vazonun hangi tarafının gölgede kaldığıysa henüz belirsiz. Şimdi gövdeyi dikey çizgilerle tara. Kalemi her kaldırışında bir karar veriyorsun. Sonraki çizgiye kadar ne kadar kâğıt görünsün?",
     "Bir kopyada her iki çizginin ortasına bir çizgi daha çek. Yakından baktığında eski çizgiler yerli yerinde. Birkaç adım geri çekildiğinde ise gözün tek tek izleri ayırmakta zorlanır ve ikinci vazo daha koyu görünebilir. Kalemin ucuyla yapamadığın işi aralıklarla yaptın.",
@@ -30,31 +30,55 @@ window.ACELYA_DIGEST["tarama-cizgileri-ve-ton"] = {
     {
       "heading": "Koyuluk ile kaplanan alan",
       "body": "Mürekkebin payını iki katına çıkardın. Bir izleyicinin de tam iki kat koyuluk algılayacağını söylemek için ayrı bir algı deneyi gerekir. Aynı çizime yakından ve uzaktan bakarak çizgilerin ne zaman tek bir tona dönüştüğünü kendin sınayabilirsin."
+    },
+    {
+      "heading": "Aralığı nereden ölçersin?",
+      "body": "Komşu iki izin sol kenarlarını işaretle. Aralarındaki uzaklığa bir çizginin eni ile onu izleyen açık boşluk birlikte girer. Kalınlığı yalnızca beyaz boşluğa bölersen koyu alanın bütün içindeki payını bulamazsın.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki vazo arasına bir ton daha</strong>",
+        "İlk vazoda tarama adımı 12, ikincide 6 birim. Mürekkep payı ikisinin tam ortasında olan üçüncü bir vazo için adım kaç olmalı?",
+        "24 birimlik bir kesitte ilk desen 2, ikincisi 4 tam tekrar yapar.",
+        "Her çizgi 2 birimse 4 ve 8 birimlik koyu alanların ortası 6 birimdir.",
+        "6 birimlik koyu alanı 3 eşit iz verir. Adım 24 / 3 = 8 birimdir.",
+        "8 birimde bir çizgi çek. Aralıkların aritmetik ortalaması olan 9’u seçersen koyu alanın payı hedefin altında kalır."
+      ]
     }
   ],
   "lab": {
-    "intro": "Vazonun kıvrımlarını bir an için dışarıda bırak. İki düz tarama örneğini karşılaştırırken ortadan aynı genişlikte birer şerit seç. Önce gözünle karar ver, sonra okuma notlarıyla hesabını denetle.",
+    "intro": "İlk soruda <a href=\"#tarama-dokusu\">Aynı koyuluk, başka doku</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
       {
-        "title": "Seyrek tarama · ilk okuma",
+        "title": "Aynı koyuluk, başka doku",
+        "id": "deney-tarama-dokusu",
+        "predict": "Çizgiyi kalınlaştırınca aynı ton oranını hangi adımla geri getirirsin?",
+        "do": "Sağdaki çizgiyi kalınlaştır. Sol örneğin koyu alan payını yeniden yakalamak için aralığı değiştir.",
+        "observe": "İki birimlik çizgi sekizde, dört birimlik çizgi on altıda aynı paya ulaşır.",
+        "explain": "Yüzdeler bir tam tekrar için hesaplandı. Örneğin kenarında yarım kalan adımlar ve mürekkebin kâğıtta dağılması hesaba katılmadı."
+      },
+      {
+        "title": "Seyrek tarama",
         "predict": "Birbirine en yakın iki çizgi 12 birim aralıklıysa aradaki kâğıt da 12 birim genişliğinde midir?",
         "do": "Seyrek taramada bir çizginin sol kenarından ötekinin sol kenarına ilerle. Mürekkepli bölümü ayır.",
         "observe": "12 birimlik yolun 2 birimi çizgi, 10 birimi açık kâğıt.",
-        "explain": "Merkezden merkeze ölçülen adım çizginin enini de içerir. Açık aralığı bulmak için bu eni çıkarırsın."
+        "explain": "Merkezden merkeze ölçülen adım çizginin enini de içerir. Açık aralığı bulmak için bu eni çıkarırsın.",
+        "id": "deney-seyrek-tarama-ilk-okuma"
       },
       {
-        "title": "Sık tarama · karşılaştırma",
+        "title": "Sık tarama",
         "predict": "Adım yarıya indiğinde açık aralık 5 birime mi iner?",
         "do": "Sık taramayı aç. Önceki 12 birimlik şeritte şimdi kaç tam tekrar olduğunu say.",
         "observe": "İki tekrarda toplam 4 birim mürekkep ve iki ayrı 4 birimlik boşluk var.",
-        "explain": "İzin eni yine 2 birim. Yeni adım 6 birim olunca açıklık 6 − 2 = 4 birime iner. Açıklık 10’dan 4’e düştü."
+        "explain": "İzin eni yine 2 birim. Yeni adım 6 birim olunca açıklık 6 − 2 = 4 birime iner. Açıklık 10’dan 4’e düştü.",
+        "id": "deney-sik-tarama-karsilastirma"
       },
       {
-        "title": "Ton değeri · sınır",
+        "title": "Ton değeri",
         "predict": "Çizgileri daha kolay seçmek, mürekkebin payını değiştirir mi?",
         "do": "İki resmi yan yana aç. Önce çizgileri ayırt edebileceğin kadar yakından, sonra biraz geriden bak.",
         "observe": "Bakış uzaklığın değişse de çizginin eni ile adımı arasındaki oran her örnekte korunur.",
-        "explain": "Ekranın çözünürlüğü ve bakış uzaklığı çizgileri ayrı ayrı görmeni etkiler. Mürekkep oranı ise çizimin geometrisinden gelir."
+        "explain": "Ekranın çözünürlüğü ve bakış uzaklığı çizgileri ayrı ayrı görmeni etkiler. Mürekkep oranı ise çizimin geometrisinden gelir.",
+        "id": "deney-ton-degeri-sinir"
       }
     ]
   },
@@ -73,14 +97,14 @@ window.ACELYA_DIGEST["tarama-cizgileri-ve-ton"] = {
     }
   ],
   "worked": {
-    "title": "İki vazo arasına bir ton daha",
-    "prompt": "İlk vazoda tarama adımı 12, ikincide 6 birim. Mürekkep payı ikisinin tam ortasında olan üçüncü bir vazo için adım kaç olmalı?",
+    "title": "Dörtte bir koyu",
+    "prompt": "Bir çizgi 3 mm kalınlığında. Her tam adımın dörtte birini boyamak için iki çizgi arasında kaç milimetre açık bırakmalısın?",
     "steps": [
-      "24 birimlik bir kesitte ilk desen 2, ikincisi 4 tam tekrar yapar.",
-      "Her çizgi 2 birimse 4 ve 8 birimlik koyu alanların ortası 6 birimdir.",
-      "6 birimlik koyu alanı 3 eşit iz verir. Adım 24 / 3 = 8 birimdir."
+      "Koyu iz bir pay ise tam adım dört pay tutar.",
+      "Üçü dörtle çarpınca adım 12 mm çıkar.",
+      "12 mm’den 3 mm çizgi enini çıkar."
     ],
-    "result": "8 birimde bir çizgi çek. Aralıkların aritmetik ortalaması olan 9’u seçersen koyu alanın payı hedefin altında kalır."
+    "result": "İki iz arasında 9 mm açık kalmalı. Adımı çizgilerin aynı tarafındaki kenarlar arasında ölç."
   },
   "misconceptions": [
     {
@@ -127,14 +151,14 @@ window.ACELYA_DIGEST["tarama-cizgileri-ve-ton"] = {
   },
   "quiz": [
     {
-      "question": "6 birimde bir 2 birimlik çizgi çekiyorsun. İki komşu izin arasındaki açık aralık kaç birim?",
+      "question": "Çizgi eni 2, açık boşluk 6 birim. Koyu pay kaçtır?",
       "options": [
-        "2 birim",
-        "4 birim",
-        "6 birim"
+        "%33,3",
+        "%25",
+        "%75"
       ],
       "answer": 1,
-      "explanation": "Tekrarın içinde bir çizginin eni de var. 6 − 2 = 4 birim açıkta kalır."
+      "explanation": "Bir tekrar 2 + 6 = 8 birimdir. İki birimlik iz bu tekrarın dörtte birini kaplar."
     },
     {
       "question": "Hangi tarama 2 birim kalınlık ve 12 birim adımla aynı koyu alan payını verir?",
@@ -193,5 +217,12 @@ window.ACELYA_DIGEST["tarama-cizgileri-ve-ton"] = {
       "question": "İki büyütülmüş kesitte birer çizginin enini ve kapladıkları toplam yeri karşılaştırınca ne görüyorsun?",
       "description": "12 birimlik kesitte solda bir, sağda iki çizgi var. Her birinin eni 2 birim."
     }
+  },
+  "reading": {
+    "question": "Daha kalın çizgi her zaman daha koyu bir yüzey mi verir?",
+    "intro": "Bir gravürü küçük bir kitapta ve büyük bir afişte görüyorsun. Afişteki çizgiler kalınlaşmış ama uzaktan bakınca iki gölge birbirine çok benziyor. Çizgilerin arasında ne değişmiş olabilir?",
+    "lens": "Sağdaki vazoda yeni çizgilerin nereye girdiğini bul. Tek tek çizgilerin enini ve aradaki boşluğu ayrı izle.",
+    "practice": "Tonunu koru, dokunu değiştir",
+    "takeaway": "Düzenli bir taramada koyu alan payını çizginin eniyle tekrar aralığının oranı belirler. Oran sabitken yakından seçilen doku değişebilir."
   }
 };

@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kırınım Izgarası: Çok Yarıklı Girişim ve Spektrometre</title>
-  <meta name="description" content="Üç ışık dalgasını üç okla çiz. Oklar bir üçgeni kapattığında kaybolan ışığın izini sür. Altı yarığı açınca ilk karanlık nereye gider?">
+  <meta name="description" content="Bir kırınım ızgarasındaki dalgaları uç uca ekle. Ok sayısı arttıkça ilk sönme için gereken faz farkının nasıl değiştiğini ölç.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -145,6 +145,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -153,7 +154,26 @@
 
 <div class="app-content">
   <h1>Kırınım Izgarası: Çok Yarıklı Girişim ve Spektrometre</h1>
-  <p class="hint">Üç ve altı yarıkla aynı ekranı tara. Önce karanlık çizgileri say. Sonra birbirine çok yakın iki sarı çizgiyi ayırt etmek için kaç yarık gerektiğini araştır.</p>
+  <section class="field-study" data-after-concepts id="faz-halkasi" aria-labelledby="faz-halkasi-baslik">
+  <h3 id="faz-halkasi-baslik">Başlangıca dön</h3>
+  <p>Yarık sayısını seç. Faz farkını sıfırdan artır ve uçları ilk kez kapat. Şiddet göstergesini kontrol et.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Eş uzunlukta katkı okları ve başlangıçtan son uca uzanan sarı toplam oku." aria-describedby="faz-halkasi-sonuc">
+    <defs><linearGradient id="faz-halkasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#faz-halkasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="faz-halkasi-a">Faz farkı <b></b></label><input id="faz-halkasi-a" type="range" min="0" max="180" step="1" value="60" data-unit="°"></div>
+  <div class="field-row"><label for="faz-halkasi-b">Yarık sayısı <b></b></label><input id="faz-halkasi-b" type="range" min="2" max="6" step="1" value="6" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Fazı değiştir">Fazı değiştir</button>
+    <label for="faz-halkasi-hiz">Hız</label>
+    <select id="faz-halkasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="faz-halkasi-sonuc" for="faz-halkasi-a faz-halkasi-b"></output>
+  <p>Eşit genlikli, çok dar yarıklar için şiddeti en parlak duruma göre karşılaştırıyoruz. Okların ölçeği çizime sığacak şekilde ayarlanır. Alttaki çubuğun tamamı en yüksek şiddeti gösterir.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-desen" data-tab="desen" aria-selected="true" aria-controls="labPanel">Çok yarıklı desen</button>
@@ -2478,13 +2498,37 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "desen", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
   window.__kirinim = { PHYS, SA, SB, SC, syncA, syncB, syncC };
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("faz-halkasi", ({arrow,dot,label,mint,gold,blue,fmt,pi,box,grid},a,n)=>{
+  let x=0,y=0;const pts=[[0,0]];
+  for(let j=0;j<n;j++){
+    x+=Math.cos(j*pi*a/180);y+=Math.sin(j*pi*a/180);pts.push([x,y]);
+  }
+  const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]);
+  const left=Math.min(...X),right=Math.max(...X),top=Math.max(...Y),bottom=Math.min(...Y);
+  const dx=Math.min(274/(right-left),130/Math.max(.01,top-bottom),110);
+  const px=176-(left+right)*dx/2,py=114+(top+bottom)*dx/2;
+  const power=(x*x+y*y)/(n*n);
+  box(39,196,274,8,grid);
+  box(39,196,274*power,8,gold);
+  const point=j=>[px+pts[j][0]*dx,py-pts[j][1]*dx];
+  for(let j=0;j<n;j++)arrow(...point(j),...point(j+1),j%2?blue:mint);
+  dot(px,py,8,"none",gold);
+  if(a!==0)arrow(px,py,...point(n),gold);
+  dot(...point(n),4,"white");
+  label(176,24,"Faz farkı "+fmt(a)+"°",blue);
+  label(176,232,"Şiddet %"+fmt(100*power),gold);
+  return "İlk sönme "+fmt(360/n)+"° faz farkında. "+(Math.hypot(x,y)<1e-6?"Oklar kapandı.":"Zincir açık.");
+});
 </script>
 </body>
 </html>

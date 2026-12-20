@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["ayni-ortalama-farkli-yayilim"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Beş otobüsün yolculuğu ortalama 12 dakika sürüyor. Aktarmaya 14 dakika kala yola çıksan hangi tarifede herkes yetişir?",
-  "hook": "İskeleye giden beş otobüs aynı anda kalkıyor. Vapurun kapıları 14 dakika sonra kapanacak. Duraktaki tek bilgi, yolculuğun ortalama 12 dakika sürdüğü. İki dakikalık paya güvenip ilk gelen otobüse biner miydin?",
+  "tagline": "Ortalama yolculuk süresi değişmeden son vapura yetişenler değişir mi? Sınırı önce 9 sonra 14 yap. İki tarifedeki yeşil noktaları karşılaştır.",
+  "hook": "Ortalama yolculuk süresi değişmeden son vapura yetişenler değişir mi? Beş arkadaş farklı hatlarla iskeleye gidiyor. Bir tarife daha düzenli, diğeri hem çok erken hem geç gelen hatlara sahip. Vapurun saatini bilmeden hangi tarifeyi seçersin?",
   "predict": "Beş hattın ortalama yolculuk süresi 12 dakika. Seçtiğin tarifede en erken ve en geç gelenler arasında kaç dakika olacak? Kaç hat vapura yetişecek?",
   "transfer": {
-    "prompt": "İki müzik grubunun üçer kaydı var. Birinin kayıtları 3, 4 ve 5 dakika, ötekininkiler 2, 4 ve 6 dakika sürüyor. Hangisinin süreleri daha öngörülebilir görünüyor?",
-    "answer": "Her grubun ortalaması dört dakika. İkinci grupta merkezden uzaklıklar iki katına çıktığından standart sapma da iki katına çıkar. Elimizdeki üçer kayda göre ilk grubun süreleri ortalamaya daha yakın."
+    "prompt": "Kalkış tam 12. dakikadaysa iki tarifeyi yetişen kişi sayısından ayırabilir misin?",
+    "answer": "İkisinde de iki erken, bir tam zamanında gelen yolcu var. Üç kişinin yetiştiğini bilmek bekleme sürelerinin aynı olduğunu göstermez."
   },
-  "bigIdea": "Birkaç kısa yolculuk, uzun bir yolculuğun ortalamaya etkisini dengeleyebilir. Dağılımın ne kadar açıldığını görmek için sürelerin merkezden uzaklıklarını ölç. Vapura yetişenleri bulmak içinse tek tek varışları son saatle karşılaştır.",
+  "bigIdea": "Ortalama merkezi, yayılım sürelerin birbirinden ne kadar ayrıldığını anlatır. Bir aktarmaya kaç kişinin yetişeceği için ayrıca kalkış saatini bilmek gerekir.",
   "story": [
     "İlk otobüs 8 dakikada geliyor. İkincisi 10, üçüncüsü 12, dördüncüsü 14 dakikada varıyor. Gişe kapanırken son otobüs hâlâ yolda. Başlangıçtaki ortalama doğruysa beş yolculuk toplam 60 dakika sürecek. İlk dördü 44 dakika tuttu. Demek ki sonuncusu 16 dakikada gelecek. Ortalamayı bilen yolcu bile 2 dakika geç kalabilir.",
     "Şimdi her hattın 12 dakikaya uzaklığını yarıya indir. Sekiz dakikalık yolculuk 10 dakikaya uzarken 16 dakikalık yolculuk 14 dakikaya iner. İçteki iki süre de birbirine yaklaşır. Vapurun kapılarını aynı dakikada kapat. Artık herkes yetişiyor. Üstelik beş hat için hâlâ toplam 60 dakika harcanıyor."
@@ -34,11 +34,32 @@ window.ACELYA_DIGEST["ayni-ortalama-farkli-yayilim"] = {
       "body": "Standart sapma, varyansın karekökü. Süreleri dakika cinsinden ölçtüğünde varyansın birimi dakika kare, standart sapmanınki dakikadır. Her sapmayı ikiye katlamak kareler toplamını dört katına çıkarır. Karekök alınca geriye iki kat kalır.",
       "formula": "σ = k√2",
       "formulaNote": "Burada k sıfır ya da pozitiftir. Her veri kümesinde geçerli olan standart sapma hesabını bu beş hat için sadeleştirdik."
+    },
+    {
+      "heading": "Eşiğin hangi yanında?",
+      "body": "Süreleri merkeze yaklaştırdığında çok geç gelenler erken, çok erken gelenler ise geç varır. Kalkış sınırını merkezin önüne aldığında bu iki hareketten hangisinin önemli olduğu değişir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Vapura iki dakika kala</strong>",
+        "8, 10, 12, 14 ve 16 dakikalık yolculukların standart sapmasını hesapla. Aktarma üst sınırını 14’ten 12 dakikaya çekersen kaç hat daha geç kalır?",
+        "Toplam 60 dakikayı beşe böl. Her süreden 12’yi çıkar.",
+        "Sapmalar −4, −2, 0, 2 ve 4. Karelerinin toplamı 40.",
+        "40/5 = 8 ve √8 ≈ 2,83 dakika. Şimdi iki sınırı aşan süreleri say.",
+        "14 dakikayı yalnız 16 aşar. 12 dakikayı hem 14 hem 16 aşar. Bir hat daha geç kalır. Yolculuk sürelerine dokunmadığın için standart sapma hâlâ yaklaşık 2,83 dakikadır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Katsayıyı önce sıfıra indir. Ardından 1,5 ve 3 ayarlarını karşılaştır. Her seferinde en uzun yolculuğu bul ve standart sapmayı ondan ayrı bir yere yaz.",
+    "intro": "İlk soruda <a href=\"#varis-penceresi\">Aktarma saati kimleri ayırıyor?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Aktarma saati kimleri ayırıyor?",
+        "id": "deney-varis-penceresi",
+        "predict": "Dar dağılım her kalkış saatinde daha çok kişiyi vapura yetiştirir mi?",
+        "do": "Sınırı önce 9 sonra 14 yap. İki tarifedeki yeşil noktaları karşılaştır.",
+        "observe": "Dokuzuncu dakikada geniş aralıklı tarifede iki, dar aralıklı tarifede sıfır kişi yetişir.",
+        "explain": "Kalkış anında varanları da sayıyoruz. Her çizgi bir yolcuyu temsil ediyor."
+      },
       {
         "id": "deney-simetriyi-koru",
         "title": "Hatlar üst üste gelirse",
@@ -80,14 +101,14 @@ window.ACELYA_DIGEST["ayni-ortalama-farkli-yayilim"] = {
     }
   ],
   "worked": {
-    "title": "Vapura iki dakika kala",
-    "prompt": "8, 10, 12, 14 ve 16 dakikalık yolculukların standart sapmasını hesapla. Aktarma üst sınırını 14’ten 12 dakikaya çekersen kaç hat daha geç kalır?",
+    "title": "Erken kalkan vapur",
+    "prompt": "Süreler 6, 9, 12, 15, 18 dakika. Diğer tarifede 10, 11, 12, 13, 14 dakika. Vapur 9. dakikada kalkarsa hangi tarifeyi seçersin?",
     "steps": [
-      "Toplam 60 dakikayı beşe böl. Her süreden 12’yi çıkar.",
-      "Sapmalar −4, −2, 0, 2 ve 4. Karelerinin toplamı 40.",
-      "40/5 = 8 ve √8 ≈ 2,83 dakika. Şimdi iki sınırı aşan süreleri say."
+      "Her iki dizinin toplamı 60, ortalaması 12.",
+      "İlk tarifede 6 ve 9 dakika sınıra uyuyor.",
+      "İkinci tarifede en erken yolcu 10. dakikada geliyor."
     ],
-    "result": "14 dakikayı yalnız 16 aşar. 12 dakikayı hem 14 hem 16 aşar. Bir hat daha geç kalır. Yolculuk sürelerine dokunmadığın için standart sapma hâlâ yaklaşık 2,83 dakikadır."
+    "result": "İlk tarifede iki kişi yetişir. Kalkış 14’e alınırsa ikinci tarifede beş kişinin hepsi yetişir."
   },
   "misconceptions": [
     {
@@ -134,14 +155,14 @@ window.ACELYA_DIGEST["ayni-ortalama-farkli-yayilim"] = {
   },
   "quiz": [
     {
-      "question": "Sürelerin toplamı k büyürken ne yapar?",
+      "question": "Aynı ortalama hangi özelliği sabitler?",
       "options": [
-        "Sıfıra iner",
-        "60 dakikada kalır",
-        "İkiye katlanır"
+        "En geç varış saatini",
+        "Eşit sayıdaki yolculuğun toplam süresini",
+        "En erken varış saatini"
       ],
       "answer": 1,
-      "explanation": "12 dakikanın altındaki her eksilmeyi öbür tarafta aynı büyüklükte bir artış karşılıyor."
+      "explanation": "Toplam süre, gözlem sayısı ile ortalamanın çarpımıdır."
     },
     {
       "question": "k iki katına çıkarsa standart sapma nasıl değişir?",
@@ -200,5 +221,12 @@ window.ACELYA_DIGEST["ayni-ortalama-farkli-yayilim"] = {
       "question": "Son otobüs de vardığında ilk otobüs kaç dakikadır bekliyor?",
       "description": "A hattı 10, E hattı 14 dakikada ulaştı. Arada dört dakika var ve beş yolcu da yetişti."
     }
+  },
+  "reading": {
+    "question": "Ortalama yolculuk süresi değişmeden son vapura yetişenler değişir mi?",
+    "intro": "Beş arkadaş farklı hatlarla iskeleye gidiyor. Bir tarife daha düzenli, diğeri hem çok erken hem geç gelen hatlara sahip. Vapurun saatini bilmeden hangi tarifeyi seçersin?",
+    "lens": "Önce ilk gelenle son geleni eşleştir. Ardından 14. dakikada iskeledeki yolcuları say.",
+    "practice": "Aktarma sınırını değiştir",
+    "takeaway": "Ortalama merkezi, yayılım sürelerin birbirinden ne kadar ayrıldığını anlatır. Bir aktarmaya kaç kişinin yetişeceği için ayrıca kalkış saatini bilmek gerekir."
   }
 };

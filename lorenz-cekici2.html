@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Lorenz: Faz Uzayı, Kesit ve Hesap</title>
-<meta name="description" content="Lorenz yörüngesini belirli bir yükseklikte yakala. Bir yöndeki geçişleri kâğıda aktarınca karmaşık bir izden hangi desenin çıktığını gör.">
+<meta name="description" content="Bir düzlemden üç kez geçen yörünge neden iki iz bırakır? Yükseklik çizgisi boyunca ilerleyip z = 27 çizgisini seçilen yönde kesen noktaları say.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
 .app-content{max-width:1160px}.lab-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 16px}.app-content .lab-tabs button{min-width:0;padding:12px 7px;font-size:.88rem;line-height:1.3;border:1px solid var(--border);border-radius:10px}.app-content .lab-tabs button[aria-selected="true"]{color:var(--text)!important;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--bg-card))!important;box-shadow:inset 0 -3px var(--accent)}.experiment[hidden]{display:none!important}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px;align-items:start}.visuals,.controls{display:grid;gap:12px;min-width:0}.panel{padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;min-width:0}.panel h2{font-size:1.05rem;margin:0 0 12px}.panel h3{font-size:.9rem;margin:0 0 10px}.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.1em;margin:0 0 5px}.stage{display:block;width:100%;aspect-ratio:1.28;border:1px solid var(--border);border-radius:12px;background:var(--bg-card)}.small-stage{aspect-ratio:1.6}.projections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.projections canvas{width:100%;aspect-ratio:1;display:block;border-radius:8px;border:1px solid var(--border);background:var(--bg-card)}.field{display:grid;gap:6px;margin:0 0 15px}.field label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.86rem;font-weight:600}.field output{color:var(--accent);font-variant-numeric:tabular-nums}.field input,.field select{width:100%;min-width:0;box-sizing:border-box}.field select{font:inherit;font-size:.85rem;padding:9px}.row{display:flex;flex-wrap:wrap;gap:8px}.row button{font:inherit;font-size:.82rem;padding:9px 12px}.note,.legend{font-size:.82rem;line-height:1.6;margin:0;color:var(--text-muted)}.legend{display:flex;gap:6px 16px;flex-wrap:wrap}.legend b{color:var(--accent);font-weight:600}.legend .warm{color:var(--accent-warm)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.readout{background:var(--bg-input);border:1px solid var(--border);border-radius:9px;padding:10px;min-width:0}.readout small{display:block;font-size:.74rem;color:var(--text-muted);margin-bottom:5px}.readout strong{font-size:.98rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.readout.wide{grid-column:1/-1}.callout{border-left:3px solid var(--accent-warm);padding:10px 13px;background:var(--bg-card);font-size:.84rem;line-height:1.6;margin:0}.formula{font-family:Georgia,serif;font-size:1rem;line-height:1.8}.table-wrap{max-width:100%;overflow:auto}.app-content table{width:100%;font-size:.8rem;table-layout:fixed;font-variant-numeric:tabular-nums}.app-content th,.app-content td{padding:8px 6px;overflow-wrap:anywhere;text-align:right}.app-content th:first-child,.app-content td:first-child{text-align:left}.sources{margin-top:18px;line-height:1.6;font-size:.84rem}.sources summary{cursor:pointer}.sources a{overflow-wrap:anywhere}.source-list{padding-left:22px}.axis-note{font-size:.75rem;line-height:1.5;color:var(--text-muted);margin:0}.checks{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-bottom:13px}.checks input{accent-color:var(--accent)}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.lab-tabs button{font-size:.77rem!important}.projections{gap:5px}.stage{aspect-ratio:1.05}.small-stage{aspect-ratio:1.35}.cards{gap:7px}.panel{padding:13px}.readout strong{font-size:.93rem}.app-content table{font-size:.73rem}.app-content th,.app-content td{padding:7px 4px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-oruntu.js"></script>
@@ -18,7 +19,26 @@
 <body class="app-page" data-page="lorenz-cekici2">
 <div class="app-content">
 <h1>Lorenz: Faz Uzayı, Kesit ve Hesap</h1>
-<p class="hint">Kesiti z = 27’de bırak. İlk 20 zaman biriminde hiç geçiş atlamadan yukarı ve aşağı yönleri say. Her seferinde bulunan nokta sayısını ve son kaydın saatini karşılaştır.</p>
+<section class="field-study" data-after-concepts id="kesit-defteri" aria-labelledby="kesit-defteri-baslik">
+  <h3 id="kesit-defteri-baslik">Yükseklik izine kapı koy</h3>
+  <p>Yükseklik çizgisi boyunca ilerleyip z = 27 çizgisini seçilen yönde kesen noktaları say. Aynı anda yönü değiştirip sayacı yeniden oku.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Zamana göre yükseklik kaydı, düzlem çizgisi ve yalnız seçilen yönün işaretlenmiş kesişimleri" aria-describedby="kesit-defteri-sonuc">
+    <defs><linearGradient id="kesit-defteri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kesit-defteri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kesit-defteri-a">Kayıt süresi <b></b></label><input id="kesit-defteri-a" type="range" min="0" max="6" step="0.05" value="1" data-unit=""></div>
+  <label for="kesit-defteri-b"><input type="checkbox" id="kesit-defteri-b">Yalnız aşağı geçişler</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kaydı ilerlet">Kaydı ilerlet</button>
+    <label for="kesit-defteri-hiz">Hız</label>
+    <select id="kesit-defteri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kesit-defteri-sonuc" for="kesit-defteri-a kesit-defteri-b"></output>
+  <p>Başlangıç (1, 1, 1). Standart Lorenz katsayılarıyla 0,01 adımlı RK4 örneklerini birleştirdik. İki örnek arasındaki geçişi doğru parçası üzerinde kestiriyoruz.</p>
+</section>
 <div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">20 birim · yukarı</button><button type="button" class="app-btn-ghost" data-scene-example="1">20 birim · aşağı</button></div>
 <div class="lab-tabs" role="tablist" aria-label="Lorenz deneyleri">
 <button class="app-btn-ghost" type="button" role="tab" id="tab-space" aria-controls="panel-space" aria-selected="true">1 · Faz uzayı</button>
@@ -125,8 +145,34 @@ document.querySelectorAll('[data-scene-example]').forEach(button => {
   });
 });
 $('spaceDuration').addEventListener('change',buildSpace);['spaceTime','spaceYaw','spacePitch'].forEach(id=>$(id).addEventListener('input',drawSpace));$('viewXZ').addEventListener('click',()=>{$('spaceYaw').value=0;$('spacePitch').value=0;drawSpace();});$('viewXY').addEventListener('click',()=>{$('spaceYaw').value=0;$('spacePitch').value=-90;drawSpace();});['sectionLevel','sectionDirection','sectionDuration','sectionDiscard'].forEach(id=>$(id).addEventListener(id==='sectionLevel'?'input':'change',buildSection));$('sectionEmpty').addEventListener('click',()=>{$('sectionLevel').value=60;buildSection();});['accuracyStart','accuracyTime','accuracyStep'].forEach(id=>$(id).addEventListener('change',buildAccuracy));$('accuracyExact').addEventListener('click',()=>{$('accuracyStart').value='axis';buildAccuracy();});document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,[contenteditable="true"]'))return;if(e.key.toLowerCase()==='r'){e.preventDefault();reset(active);}});
-buildSpace();buildSection();buildAccuracy();new ResizeObserver(redraw).observe($('panel-space'));new ResizeObserver(redraw).observe($('panel-section'));new ResizeObserver(redraw).observe($('panel-accuracy'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});window.addEventListener('resize',redraw);
+buildSpace();buildSection();buildAccuracy();new ResizeObserver(() => requestAnimationFrame(redraw)).observe($('panel-space'));new ResizeObserver(() => requestAnimationFrame(redraw)).observe($('panel-section'));new ResizeObserver(() => requestAnimationFrame(redraw)).observe($('panel-accuracy'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});window.addEventListener('resize',redraw);
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kesit-defteri", ({path,line,dot,label,gold,mint,grid},t,down)=>{
+    function trace(steps){
+      const F=([x,y,z])=>[10*(y-x),x*(28-z)-y,x*y-8*z/3],h=.01;
+      let p=[1,1,1],pts=[p];
+      for(let j=0;j<steps;j++){
+        const at=(k,v)=>p.map((a,i)=>a+v*h*k[i]);
+        const a=F(p),b=F(at(a,.5)),c=F(at(b,.5)),d=F(at(c,1));
+        p=p.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+        pts.push(p);
+      }
+      return pts;
+    }
+    const X=i=>22+.51*i,Y=z=>188-z*3,pts=trace(Math.round(t*100));
+    path(pts.map((p,i)=>[X(i),Y(p[2])]),mint,2);line(22,Y(27),328,Y(27),gold,1,"3 4");
+    let n=0;
+    for(let j=1;j<pts.length;j++){
+      const a=pts[j-1][2],b=pts[j][2];
+      if(down?a>=27&&b<27:a<27&&b>=27){n++;dot(X(j-1+(27-a)/(b-a)),Y(27),5,gold);}
+    }
+    label(176,23,down?"Aşağı":"Yukarı");label(176,226,"Kayıt "+n,gold);
+    return "Seçilen yönde "+n+" geçiş var. Kesit yüksekliği 27.";
+  });
 </script>
 </body>
 </html>

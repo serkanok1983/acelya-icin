@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pascal Üçgeni Laboratuvarı</title>
-  <meta name="description" content="İki komşunun toplamından kombinasyonlara, binom olasılığına ve modüler fraktallara: Pascal üçgenini kesin tam sayılarla keşfet, deneyle kuramı karşılaştır.">
+  <meta name="description" content="Bir hedefe kaç farklı yoldan ulaşabileceğini son adımı ayırarak bul. Pascal üçgeninin kenar ve iç hücrelerini yol sayılarıyla karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <style>
     .lab-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.lab-tabs button{padding:10px 16px;font:inherit;border:1px solid var(--border);border-radius:9px;cursor:pointer;background:var(--bg-card);color:var(--text)}.lab-tabs button[aria-selected=true]{background:var(--accent);color:#081522}.lab-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:18px;align-items:start}.lab-stage,.lab-panel{min-width:0;display:grid;gap:14px}.lab-panel{padding:20px;border:1px solid var(--border);background:var(--bg-card);border-radius:14px}.lab-panel h2{font-size:1.05rem;margin:0}.lab-field{display:grid;gap:7px}.lab-field label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.lab-field output{color:var(--accent);font-variant-numeric:tabular-nums}.lab-field input[type=range]{width:100%;margin:0}.lab-field select,.lab-field input[type=text]{box-sizing:border-box;min-width:0;width:100%;font:inherit;padding:9px 10px}.lab-row{display:flex;gap:8px;flex-wrap:wrap}.lab-row button{font:inherit;padding:8px 13px;cursor:pointer}.lab-canvas{width:100%;display:block;aspect-ratio:3/2;border:1px solid var(--border);border-radius:14px;background:var(--bg-card)}.lab-canvas.short{aspect-ratio:2/1}.lab-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lab-readout{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);min-width:0}.lab-readout small{display:block;color:var(--text-muted);font-size:.76rem;margin-bottom:6px}.lab-readout strong{font-size:1.12rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.lab-note{font-size:.87rem;line-height:1.65;margin:0}.lab-status{padding:13px 16px;border-left:3px solid var(--accent);background:var(--bg-card);font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}.lab-formula{font-size:1.1rem;line-height:1.8;padding:14px;background:var(--bg-input);border-radius:9px;overflow-wrap:anywhere}.lab-table-wrap{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:10px}.lab-table{width:100%;border-collapse:collapse;font-size:.85rem}.lab-table th,.lab-table td{text-align:left;border-bottom:1px solid var(--border);padding:8px 12px;overflow-wrap:anywhere}.lab-table th{background:var(--bg-input)}.lab-table tr.current{background:var(--bg-input)}.lab-sources{font-size:.85rem;line-height:1.6;margin-top:22px}.lab-grid button:focus-visible,.lab-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.lab-panel{padding:16px}.lab-canvas{aspect-ratio:1/1}.lab-canvas.short{aspect-ratio:4/3}.lab-tabs button{flex:1;padding:10px 8px;font-size:.85rem}}
@@ -12,6 +12,7 @@
     body.app-page .lab-table tr.current td{background:color-mix(in srgb,var(--accent) 18%,var(--bg-card))!important}.lab-row button:disabled{opacity:.45;cursor:default}
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-olasilik.js"></script>
@@ -19,7 +20,26 @@
 <body class="app-page" data-page="pascal-ucgeni">
 <div class="app-content">
   <h1>Pascal Üçgeni Laboratuvarı</h1>
-  <p class="hint">İki komşuyu topla. Ortaya çıkan üçgen; seçimleri sayar, rastlantıyı tartar, tek ve çift sayılardan bir fraktal çıkarır. Aynı kuralın üç yüzünü keşfet.</p>
+  <section class="field-study" data-after-concepts id="pascal-kavsagi" aria-labelledby="pascal-kavsagi-baslik">
+  <h3 id="pascal-kavsagi-baslik">Bir hücrenin iki kaynağı</h3>
+  <p>Sağa dönüş sayısını artırarak aynı satır boyunca ilerle. Kenardaki ve içerideki hedeflerin hemen üstündeki hücreleri karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Pascal üçgeninde hedef sarı bir halka içinde. Üst satırda hedefe katkı yapan komşular çizgilerle bağlanıyor." aria-describedby="pascal-kavsagi-sonuc">
+    <defs><linearGradient id="pascal-kavsagi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#pascal-kavsagi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="pascal-kavsagi-a">Sağa dönüş sayısı <b></b></label><input id="pascal-kavsagi-a" type="range" min="0" max="7" step="1" value="2" data-unit=""></div>
+  <div class="field-row"><label for="pascal-kavsagi-b">Adım sayısı <b></b></label><input id="pascal-kavsagi-b" type="range" min="2" max="7" step="1" value="5" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Satırı tara">Satırı tara</button>
+    <label for="pascal-kavsagi-hiz">Hız</label>
+    <select id="pascal-kavsagi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="pascal-kavsagi-sonuc" for="pascal-kavsagi-a pascal-kavsagi-b"></output>
+  <p>Sağa dönüş sayısı adım sayısını aşarsa seçilen satırda böyle bir hedef yoktur. Bu durumda yol sayısını sıfır kabul ediyoruz.</p>
+</section>
   <div class="lab-tabs" role="tablist" aria-label="Pascal deneyleri">
     <button id="tab-triangle" class="app-btn-ghost" role="tab" aria-selected="true" aria-controls="triangle-panel">Üçgen ve seçimler</button>
     <button id="tab-probability" class="app-btn-ghost" role="tab" aria-selected="false" aria-controls="probability-panel" tabindex="-1">Binom deneyi</button>
@@ -124,7 +144,40 @@ function drawAll(){drawTriangle();drawProbability();drawResidue();}
 ['rowN','columnK'].forEach(id=>$(id).addEventListener('input',updateTriangle));$('triangleReset').onclick=()=>{$('rowN').value=8;$('columnK').max=8;$('columnK').value=3;updateTriangle();};$('largeRow').onclick=()=>{$('rowN').value=64;$('columnK').max=64;$('columnK').value=32;updateTriangle();};
 ['trialsN','successP','repetitions','seed'].forEach(id=>$(id).addEventListener('input',()=>updateProbability(true)));$('targetK').oninput=()=>updateProbability(false);$('sampleButton').onclick=runSample;$('probabilityReset').onclick=()=>{$('trialsN').value=8;$('successP').value=.5;$('targetK').max=8;$('targetK').value=4;$('repetitions').value=1000;$('seed').value=42;$('seed').removeAttribute('aria-invalid');updateProbability();};
 ['residueRows','modulus'].forEach(id=>$(id).addEventListener('input',updateResidue));$('residueReset').onclick=()=>{$('residueRows').value=64;$('modulus').value=2;updateResidue();};$('powerRows').onclick=()=>{const p=+$('modulus').value;let rows=p;while(rows*p<=128)rows*=p;$('residueRows').value=rows;updateResidue();};
-tabs();updateTriangle();updateProbability();updateResidue();new ResizeObserver(drawAll).observe(document.querySelector('.app-content'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+tabs();updateTriangle();updateProbability();updateResidue();new ResizeObserver(() => requestAnimationFrame(() => drawAll())).observe(document.querySelector('.app-content'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("pascal-kavsagi", ({dot,label,line,mint,gold,blue,grid},k,n)=>{
+  const xy=(i,j)=>[176+(j-i/2)*43,18+i*26];
+  let a=[1],p;
+  for(let i=0;i<=n;i++){
+    if(i){p=a;a=Array.from({length:i+1},(_,j)=>(p[j]||0)+(p[j-1]||0))}
+    a.forEach((v,j)=>{
+      const [x,y]=xy(i,j),t=i===n&&k===j;
+      if(i<n){
+        line(x,y,...xy(i+1,j),grid,1);
+        line(x,y,...xy(i+1,j+1),grid,1);
+      }
+      if(t){
+        if(k)line(...xy(i-1,j-1),x,y,blue,4);
+        if(k<n)line(...xy(i-1,j),x,y,mint,4);
+      }
+    });
+  }
+  let b=[1];
+  for(let i=0;i<=n;i++){
+    if(i)b=Array.from({length:i+1},(_,j)=>(b[j]||0)+(b[j-1]||0));
+    b.forEach((v,j)=>{
+      const [x,y]=xy(i,j),c=i===n&&k===j?gold:i===n-1&&j===k?mint:i===n-1&&j===k-1?blue:grid;
+      dot(x,y,12,"#12243b",c,c===grid?1:2);
+      label(x,y+4,v,c===grid?"#ffffff":c,12);
+    });
+  }
+  const ans=k>n?"Hedef yok":(p[k-1]||0)+" + "+(p[k]||0)+" = "+a[k];
+  label(176,235,ans,gold);
+  return n+" adım, "+k+" sağ dönüş. "+(a[k]||0)+" yol. "+ans+".";
+});
 </script>
 </body>
 </html>

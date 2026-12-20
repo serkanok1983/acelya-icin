@@ -149,7 +149,11 @@ window.AcelyaKarsilastirma = (() => {
       note.textContent = "Sabit örnek · " + sampleLabel(first) + " / Seçtiğin örnek · " + sampleLabel(second);
     });
     if (config.curve || config.diagram) {
-      new ResizeObserver(draw).observe(section);
+      let resizeFrame;
+      new ResizeObserver(() => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(draw);
+      }).observe(section);
       new MutationObserver(draw).observe(document.documentElement, { attributes:true, attributeFilter:["data-theme"] });
     }
     draw();

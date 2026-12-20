@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kenar Notu Kimin Sesi?</title>
-  <meta name="description" content="Köprü yazın mı bitti, güzün mü? Bir kenar notunu kopyalarken yerini değiştir ve yeni okurun hangi itirazı artık göremediğini bul.">
+  <meta name="description" content="Kenar notunu satıra alıp yayın açıklamasının kaybolan ilk okumayı nasıl geri getirdiğini inceliyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="kenar-notu-ve-ana-metin">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kenar Notu Kimin Sesi?</h1><p>Yolcu “Köprü o yaz tamamlandı.” yazmış. Kenarda kırmızı mürekkeple “Hayır, güzde!” diyor. Bu iki sözü tek cümleye indirirsen kimin sözünü aktarmış olursun?</p></header>
+<section id="sayfa-kenari" class="field-study" data-after-concepts aria-labelledby="sayfa-kenari-baslik">
+  <h3 id="sayfa-kenari-baslik">Bir yolcunun iki günü</h3>
+  <p>“Salı!” notunu yerinde bırak veya cümleye taşı. Ardından yayın açıklamasını aç. Yeni kopyadaki okur günün neden değiştiğini anlayabilir mi?</p>
+  <svg viewBox="0 0 352 219" role="img" aria-label="Kâğıt üzerinde cuma ile salı arasındaki itirazın satırda, kenarda veya yayın notunda görünmesi" aria-describedby="sayfa-kenari-sonuc"></svg>
+  <label for="sayfa-kenari-a">Aktarım</label>
+  <select id="sayfa-kenari-a"><option value="0">Kenarda bırak</option><option value="1">Satıra al</option></select>
+  <label for="sayfa-kenari-b">Yayın açıklaması</label>
+  <select id="sayfa-kenari-b"><option value="0">Yok</option><option value="1">İlk biçimi kaydet</option></select>
+  <output id="sayfa-kenari-sonuc" for="sayfa-kenari-a sayfa-kenari-b"></output>
+  <p>Kurgusal bir sayfa. Alttaki açıklama kayıt biçimini bildiriyor. Hangi gün yola çıkıldığını doğrulamıyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Bir cümleyi iki kez kopyala</h2>
       <p>Önce “Ana satır”ı seçip kopyala. Ardından “Kenar kaydı”nı aç. İlk cümleni silmeden bu notu da aktarmanın bir yolunu bul.</p>
@@ -50,5 +61,23 @@ Kırmızı mürekkep</blockquote>
       </details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("sayfa-kenari");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const inline = +first.value, note = +second.value;
+    svg.innerHTML=`<rect x="9" y="12" width="334" height="136" rx="4" fill="#efdcb6"/><path d="M232 20V140 M20 107H220 M20 128H220" stroke="#b1946c"/><text x="76" y="80" class="day" fill="#14354a">${inline?"Salı":"Cuma"}</text><text x="154" y="80" fill="#14354a">ayrıldık.</text>${inline?"":'<text x="282" y="80" class="day" fill="#a33d32">Salı!</text>'}<text x="176" y="182" ${inline&&note?'class="day"':''}>${note?'İlk satırda Cuma · Kenarda Salı!':'Yayın açıklaması yok'}</text>`;
+    if(!reduce.matches)svg.querySelector(".day").animate([{opacity:.2},{opacity:1}],420);
+    result.textContent=!inline?"“Cuma” satırda, “Salı!” kenarda. İki olasılık bir arada.":note?"İlk gün açıklamada korundu. Kopyanın kendi satırında yalnız salı var.":"İlk gün kayboldu. Okur bu kopyadan bir itiraz bulunduğunu anlayamaz.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

@@ -1,59 +1,78 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["genlik-nicemleme"] = {
   "slug": "genlik-nicemleme",
-  "predict": "Son ölçüm en yakın ızgara çizgisine taşındığında hangi gerilimi gösterecek?",
+  "predict": "0,13 V değerini önce çeyrek voltluk, sonra sekizde bir voltluk adımlarla kaydedersen hatanın işareti değişir mi?",
   "transfer": {
-    "prompt": "Bir kaydedici 0,25 V aralıklı düzeylere yuvarlıyor. 0,26 V ile 0,35 V aynı sayı olarak kaydedilebilir mi? Aralığı yarıya indirince ne olur?",
-    "answer": "İki okuma da önce 0,25 V’a yuvarlanır. Aralık 0,125 V olduğunda ilk okuma 0,25 V’ta kalır, ikincisi 0,375 V’a çıkar. Daha sık düzeyler bu iki genliği ayırmaya yeter."
+    "prompt": "Giriş 0,26 V olsaydı aynı iki ayarda hata değişir miydi?",
+    "answer": "İki listede de 0,25 V en yakın düzey. Her ikisinde de hata −0,01 V kalır. Yarım adım sınırı küçülse bile yakın komşu değişmedi."
   },
   "title": "Genlik Nicemlemesi ve Hata",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?",
-  "hook": "Bir ses kaydında ilk ölçüm 0,13 volt. Kayıt cihazı bu değeri tam olarak saklayamıyorsa hangi düzeye yuvarlar? Aralığı yarıya indirdiğinde hatanın büyüklüğü kadar yönünün de değişip değişmediğini dört ayrı ölçümde izle.",
-  "bigIdea": "En yakın düzeye yuvarlama hatası, kaydedilen değer ile ölçüm arasındaki farktır. İşaret hatanın yönünü, mutlak değer büyüklüğünü gösterir. Değer kayıt aralığı içindeyse mutlak hata en fazla adımın yarısı kadardır.",
+  "tagline": "Bir gerilimi kayıt basamaklarının arasında gezdir. Hata yönünün nasıl değiştiğini ve bir bitin hangi sınırı küçülttüğünü bul.",
+  "hook": "Kayıt cihazına bir bit daha eklemek her ölçümün hatasını yarıya indirir mi? Bir mikrofonun çıkışındaki gerilimi kaydediyorsun. Cihazın listesinde ölçtüğün değerin tam karşılığı yok. En yakın değeri seçmek zorundasın. Listeye yeni düzeyler eklediğinde eski seçimin hep değişir mi?",
+  "bigIdea": "Sürekli bir değeri izin verilen kayıt düzeylerinden birine taşıma işlemine <strong>nicemleme</strong> denir. En yakına yuvarlarken aralık içindeki mutlak hata en çok yarım adımdır.",
   "story": [
     "Bir ses örnekleyicisinden gelen 0,13, 0,38, 0,63 ve 0,88 voltluk dört okumayı kayda geçireceksin. Ölçüm zamanları sabit. Yalnızca her okumanın hangi sayısal düzeye yazıldığı değişiyor. İki kesir bitinde 0,13 volt sıfıra mı 0,25’e mi gider?",
     "Model sıfır ve bir volt uçlarını kapsayan bir kesir ızgarası kullanır. Buradaki bit sayısı kesir kısmına ayrılmıştır. Zaman örnekleme hızı ve taşma bu deneyin dışında tutulur. Bir algılayıcının gürültü düzeyi ile ızgara aralığını karşılaştır. Ek kesir bitinin ölçümde hangi aralıkta işe yarayacağını tartışmak için aynı sabit gerilimden çok sayıda okuma iste."
   ],
   "core": [
     {
-      "heading": "Nicemleme",
-      "body": "Sürekli genliğin ayrık değerlerden birine atanması. Her ek kesir biti ızgara aralığını yarıya indirir. Okuma en yakın ızgara noktasına yuvarlanır. Mutlak hata, ilk genlikle kaydedilen genlik arasındaki farkın büyüklüğüdür."
+      "heading": "İki komşuyu bul",
+      "body": "Bir gerilimi kaydetmek için altındaki ve üstündeki kayıt düzeylerini bul. Ölçümün bu düzeylere uzaklıklarını ayrı ayrı hesapla. En yakın düzeyi seç. Tam ortadaki bir ölçümde iki uzaklık eşit olduğundan ayrıca karar kuralı gerekir.",
+      "more": "Nicemleme",
+      "further": [
+        "<strong>Nicemleme</strong> Sürekli genliğin ayrık değerlerden birine atanması. Her ek kesir biti ızgara aralığını yarıya indirir. Okuma en yakın ızgara noktasına yuvarlanır. Mutlak hata, ilk genlikle kaydedilen genlik arasındaki farkın büyüklüğüdür."
+      ]
     },
     {
-      "heading": "Izgara aralığı",
-      "body": "İki komşu temsil düzeyi arasındaki uzaklık. Aralık 1/8 yani 0,125 volttur. Komşu düzeyler 0,375 ve 0,5 volttur. İlk düzeye uzaklık 0,005 volt, ikincisine uzaklık 0,12 volttur."
+      "heading": "Hatanın yönünü oku",
+      "body": "Kaydedilen sayıdan gerçek girişi çıkar. Artı işareti kaydın ölçümden büyük, eksi işareti küçük olduğunu söyler. Yalnızca hatanın büyüklüğünü merak ediyorsan işareti kaldırıp mutlak değeri alırsın.",
+      "more": "Izgara aralığı",
+      "further": [
+        "<strong>Izgara aralığı</strong> İki komşu temsil düzeyi arasındaki uzaklık. Aralık 1/8 yani 0,125 volttur. Komşu düzeyler 0,375 ve 0,5 volttur. İlk düzeye uzaklık 0,005 volt, ikincisine uzaklık 0,12 volttur."
+      ]
     },
     {
-      "heading": "Kesir biti",
-      "body": "İkili gösterimde birden küçük ağırlık taşıyan basamak. İki komşunun ortası en uzak durumdur. En yakın noktaya yuvarlama bu sınırı korur. Model sıfır ve bir volt uçlarını kapsayan bir kesir ızgarası kullanır. Buradaki bit sayısı kesir kısmına ayrılmıştır. Zaman örnekleme hızı ve taşma bu deneyin dışında tutulur."
+      "heading": "Bir bitin karşılığı",
+      "body": "Bir voltluk aralığı iki kesir bitiyle dört eşit parçaya, üç kesir bitiyle sekiz eşit parçaya bölersin. Her eski aralığın tam ortasına yeni bir düzey eklenir. Eski düzeyler de yerinde kalır.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Kesir biti</strong> İkili gösterimde birden küçük ağırlık taşıyan basamak. İki komşunun ortası en uzak durumdur. En yakın noktaya yuvarlama bu sınırı korur. Model sıfır ve bir volt uçlarını kapsayan bir kesir ızgarası kullanır. Buradaki bit sayısı kesir kısmına ayrılmıştır. Zaman örnekleme hızı ve taşma bu deneyin dışında tutulur.",
+        "Üç kesir bitinde 0,38 volt hangi düzeye yazılır?",
+        "Aralık 1/8 yani 0,125 volttur. Komşu düzeyler 0,375 ve 0,5 volttur.",
+        "İlk düzeye uzaklık 0,005 volt, ikincisine uzaklık 0,12 volttur.",
+        "En yakın değer 0,375 volttur. Kaydedilen genlik girişin biraz altında kalır."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Kesir biti sayısı ayarını değiştirince “Nicemlenmiş genlik (volt)” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "Dört sabit girişi sırayla aynı ızgaradan geçir. Her defasında en büyük hatayı yarım adımla karşılaştır.",
     "experiments": [
       {
-        "title": "Kesir biti sayısı · 2 bit",
-        "predict": "İki kesir bitinde 0,13 volt sıfıra mı 0,25’e mi gider?",
+        "title": "Çeyrek volt",
+        "predict": "Dört girişin de üst komşusu daha yakın olabilir mi?",
         "do": "“Kesir biti sayısı” ayarını 2 bit olarak seç. Bu durumu karşılaştırma için sabitle.",
         "observe": "Giriş 0,13 = 0,25 / Giriş 0,38 = 0,5 / Giriş 0,63 = 0,75 / Giriş 0,88 = 1. Izgara aralığı 0,25 V. Dört örneğin en büyük mutlak hatası 0,12 V.",
-        "explain": "0,25 düzeyine uzaklığı 0,12 volt olduğundan yukarı yuvarlanır."
+        "explain": "0,25 düzeyine uzaklığı 0,12 volt olduğundan yukarı yuvarlanır.",
+        "id": "deney-kesir-biti-sayisi-2-bit"
       },
       {
-        "title": "Kesir biti sayısı · 3 bit",
-        "predict": "Üç bitte 0,63 volt için hangi yakın komşuyu bulursun?",
+        "title": "Sekizde bir volt",
+        "predict": "Yeni düzeyler kayıt hatasını hangi yöne taşır?",
         "do": "“Kesir biti sayısı” ayarını 3 bit olarak seç. Sabit örnekle yan yana oku.",
         "observe": "Giriş 0,13 = 0,125 / Giriş 0,38 = 0,375 / Giriş 0,63 = 0,625 / Giriş 0,88 = 0,875. Izgara aralığı 0,125 V. Dört örneğin en büyük mutlak hatası 0,005 V.",
-        "explain": "0,625 ile giriş arasında yalnızca 0,005 volt bulunur."
+        "explain": "0,625 ile giriş arasında yalnızca 0,005 volt bulunur.",
+        "id": "deney-kesir-biti-sayisi-3-bit"
       },
       {
-        "title": "Kesir biti sayısı · 6 bit",
-        "predict": "Altı bitte en büyük hata yarım aralığı aşabilir mi?",
+        "title": "Daha sık bir ızgara",
+        "predict": "Altı bite çıkınca dört örnekte de önceki kayıttan farklı bir sayı mı bulursun?",
         "do": "“Kesir biti sayısı” ayarını 6 bit olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
         "observe": "Giriş 0,13 = 0,125 / Giriş 0,38 = 0,375 / Giriş 0,63 = 0,625 / Giriş 0,88 = 0,875. Izgara aralığı 0,0156 V. Dört örneğin en büyük mutlak hatası 0,005 V.",
-        "explain": "İki komşunun ortası en uzak durumdur. En yakın noktaya yuvarlama bu sınırı korur."
+        "explain": "İki komşunun ortası en uzak durumdur. En yakın noktaya yuvarlama bu sınırı korur.",
+        "id": "deney-kesir-biti-sayisi-6-bit"
       }
     ]
   },
@@ -72,12 +91,13 @@ window.ACELYA_DIGEST["genlik-nicemleme"] = {
     }
   ],
   "worked": {
-    "prompt": "Üç kesir bitinde 0,38 volt hangi düzeye yazılır?",
+    "title": "Ortadaki yeni komşu",
+    "prompt": "Giriş 0,36 V. Adım 0,25 V iken ve 0,125 V’a indiğinde hata ne olur?",
+    "result": "Hatanın büyüklüğü 0,11 V’tan 0,015 V’a indi. İşaret değişti, azalma yarıdan da büyük oldu.",
     "steps": [
-      "Aralık 1/8 yani 0,125 volttur. Komşu düzeyler 0,375 ve 0,5 volttur.",
-      "İlk düzeye uzaklık 0,005 volt, ikincisine uzaklık 0,12 volttur."
-    ],
-    "result": "En yakın değer 0,375 volttur. Kaydedilen genlik girişin biraz altında kalır."
+      "Önce 0,25 ve 0,50 V arasındasın. 0,25 V daha yakın. Hata −0,11 V.",
+      "Araya 0,375 V düzeyi ekleniyor. Bu kez 0,375 − 0,36 = +0,015 V."
+    ]
   },
   "misconceptions": [
     {
@@ -121,14 +141,15 @@ window.ACELYA_DIGEST["genlik-nicemleme"] = {
   },
   "quiz": [
     {
-      "question": "Kesir biti sayısı → 2 bit. “Giriş 0,13” satırında hangi değeri bulursun?",
-      "options": [
-        "0,125 V",
-        "0,25 V",
-        "0,132813 V"
-      ],
+      "question": "0,25 V adımla en yakına yuvarlanan bir ölçüm için en büyük mutlak hata nedir?",
       "answer": 1,
-      "explanation": "0,25 düzeyine uzaklığı 0,12 volt olduğundan yukarı yuvarlanır. Izgara aralığı 0,25 V. Dört örneğin en büyük mutlak hatası 0,12 V."
+      "options": [
+        "0,25 V",
+        "0,125 V",
+        "0,5 V",
+        "1 V"
+      ],
+      "explanation": "İki düzeyin tam ortasında bile uzaklık yalnız yarım adım kadardır."
     },
     {
       "question": "Genlik Nicemlemesi ve Hata örneğinden hangi yorum çıkarılabilir?",
@@ -175,5 +196,24 @@ window.ACELYA_DIGEST["genlik-nicemleme"] = {
       "note": "İdeal bir dönüştürücüde en yakın düzeye yuvarlamanın hata sınırını gösterir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Kayıt cihazına bir bit daha eklemek her ölçümün hatasını yarıya indirir mi?",
+    "intro": "Bir mikrofonun çıkışındaki gerilimi kaydediyorsun. Cihazın listesinde ölçtüğün değerin tam karşılığı yok. En yakın değeri seçmek zorundasın. Listeye yeni düzeyler eklediğinde eski seçimin hep değişir mi?",
+    "lens": "Sarı halkalar ölçümü, turkuaz noktalar kaydı gösteriyor. Sağdaki fark çizgisi ilk örnekte hangi yöne uzanıyor?",
+    "practice": "Basamaklar arasında gezin",
+    "takeaway": "Bir kesir biti eklemek hata sınırını yarıya indirir. Ölçüm zaten eski bir düzeye çok yakınsa yeni bir düzey eklemek o ölçümün hatasını hiç değiştirmeyebilir."
+  },
+  "moments": {
+    "1/4 V": {
+      "at": 500,
+      "question": "İlk kayıtta hata cetvelinin sağına neden bir çizgi uzandı?",
+      "description": "0,13 V ölçümü 0,25 V’a gitti. Kayıt gerçek değerin 0,12 V üzerinde kaldı."
+    },
+    "1/8 V": {
+      "at": 500,
+      "question": "Aynı ölçüm bu kez hangi düzeye gitti?",
+      "description": "En yakın kayıt 0,125 V. Fark −0,005 V ve işaret sola doğru."
+    }
+  }
 };

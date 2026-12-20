@@ -48,7 +48,9 @@
       const values = inputs.map(input => {
         if (input.type === "checkbox") return input.checked;
         const suffix = input.dataset.unit || "";
-        const display = fmt(input.valueAsNumber) + suffix;
+        const value = input.dataset.values?.split("|")[input.valueAsNumber - +input.min];
+        const number = value ?? fmt(input.valueAsNumber);
+        const display = suffix.trim() === "%" ? "%" + number : number + suffix;
         input.labels[0].querySelector("b").textContent = display;
         input.setAttribute("aria-valuetext", display);
         return input.valueAsNumber;

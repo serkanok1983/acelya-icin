@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?">
+  <meta name="description" content="İki kesrin arasına giren en küçük payda nasıl bulunur? Bir cetveli eş parçalara böl ve açık aralığa giren çentikleri say.">
   <title>Farey Komşuları ve Aradaki İlk Kesir</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="farey-komsulari">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Farey Komşuları ve Aradaki İlk Kesir</h1><p>İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?</p></header>
+<section class="field-study" data-after-concepts id="aralik-cetveli" aria-labelledby="aralik-cetveli-baslik">
+  <h3 id="aralik-cetveli-baslik">İki sınırı denetle</h3>
+  <p>Bir cetveli eş parçalara böl ve açık aralığa giren çentikleri say. Altın çentiklerin ilk kez hangi satırda belirdiğini izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Eş parçalara bölünen sayı doğrusunda iç çentikler ve uçlara denk gelenler" aria-describedby="aralik-cetveli-sonuc">
+    <defs><linearGradient id="aralik-cetveli-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#aralik-cetveli-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="aralik-cetveli-a">Payda <b></b></label><input id="aralik-cetveli-a" type="range" min="2" max="10" step="1" value="5" data-unit=""></div>
+  <label for="aralik-cetveli-b"><input type="checkbox" id="aralik-cetveli-b">Sağ ucu 3/5 yap</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Paydayı büyüt">Paydayı büyüt</button>
+    <label for="aralik-cetveli-hiz">Hız</label>
+    <select id="aralik-cetveli-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="aralik-cetveli-sonuc" for="aralik-cetveli-a aralik-cetveli-b"></output>
+  <p>Her satırda yalnız o satırın paydasıyla yazılabilen kesirleri sayıyoruz. Aynı değer başka satırlarda yeniden görünebilir.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Sağ kesrin payı</h2>
       <p>Bir cetvelin sol işareti 1/2, sağ işareti x/(2x − 1). İki işaret yaklaştıkça araya ilk hangi paydalı işaretin sığacağını araştırıyorsun. Sağdaki sayının payını seç ve üç değerin sırasını karşılaştır.</p>
@@ -45,5 +66,25 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("aralik-cetveli", ({dot,line,box,label,gold,grid,mint},n,b)=>{
+    const X=v=>20+312*v,B=b?.6:2/3;
+    box(X(.5),40,X(B)-X(.5),164,"#28606a");
+    label(108,22,"Sol 1/2");label(250,22,b?"Sağ 3/5":"Sağ 2/3");let hits=[];
+    for(let d=2;d<=n;d++){
+      const y=49+18*(d-2);
+      line(20,y,332,y);
+      for(let k=0;k<=d;k++){
+        const f=k/d,ok=f>.5&&f<B;
+        dot(X(f),y,ok?5:3,ok?gold:grid);
+        if(ok)hits.push(k+"/"+d);
+      }
+    }
+    label(176,231,"İlk çentik "+(hits[0]||"yok"),mint);
+    return hits.length?"İlk kesir "+hits[0]+". Sonraki satırlar da gösteriliyor.":"Şimdilik içeride çentik yok.";
+  });
+</script>
 </body>
 </html>

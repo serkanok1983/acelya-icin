@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Entropi ve İstatistiksel Fizik: Mikro Durumlar, Boltzmann ve Ising</title>
-<meta name="description" content="Kırık bardak neden kendiliğinden birleşmez? Bunu yasaklayan bir kuvvet yok; yalnızca sayım var. Mikro durumları say, sıcaklığı bir türev olarak bul, Ising örgüsünde faz geçişini ölç.">
+<meta name="description" content="Dört pulun on altı düzenini tek tek say. Her biri aynı şansa sahipken bazı sonuçların daha sık çıkmasını açıkla.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -64,6 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .en-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -71,7 +72,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="entropi-ve-istatistiksel-fizik">
 <main class="app-content">
 <h1>Entropi ve İstatistiksel Fizik</h1>
-<p class="hint">Bir makro durumu kaç mikro durum gerçekleştirir? Önce kesin say, sonra rastgele alışverişlerin, spin çevirmelerinin ve serbest parçacıkların bu sayımı nasıl izlediğini ölç. Her kartta ölçülen değer kuramın yanında durur.</p>
+<section class="field-study" data-after-concepts id="dort-pul" aria-labelledby="dort-pul-baslik">
+  <h3 id="dort-pul-baslik">Hedefe uyan dizileri bul</h3>
+  <p>Altın yüz sayısını seç. Düzenleri sırayla aç. Tam sayım sonunda hangi hedef en fazla çerçeveyi doldurdu?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Her kartta dört pul var. Altın yüz sayısı hedefe uyarsa kartın çevresi aydınlanıyor." aria-describedby="dort-pul-sonuc">
+    <defs><linearGradient id="dort-pul-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#dort-pul-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="dort-pul-a">Açılan kart <b></b></label><input id="dort-pul-a" type="range" min="1" max="16" step="1" value="8" data-unit=""></div>
+  <div class="field-row"><label for="dort-pul-b">Altın yüz <b></b></label><input id="dort-pul-b" type="range" min="0" max="4" step="1" value="2" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kartları aç">Kartları aç</button>
+    <label for="dort-pul-hiz">Hız</label>
+    <select id="dort-pul-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="dort-pul-sonuc" for="dort-pul-a dort-pul-b"></output>
+  <p>Bu bir listeleme işlemi. Kartların açılma sırası rastgele atışları temsil etmiyor.</p>
+</section>
 
 <div class="en-tabs" role="tablist" aria-label="İstatistiksel fizik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-micro" role="tab" aria-controls="panel-micro" aria-selected="true" tabindex="0">01 · Mikro durumlar ve S = k ln W</button>
@@ -231,7 +251,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="en-bottom"><article><h2>İkinci yasa istatistikseldir</h2><p class="en-note">Buradaki hareket yasaları zamanda tersinirdir: hızları ters çevirdiğinde parçacıklar tam olarak sol yarıya döner. Geri dönüşü görmeyişimizin nedeni bir yasak değil, sayımdır. Sol yarıda toplanmış makro durum 2ᴺ mikro durumdan yalnız biridir; 100 parçacık için bile 2⁻¹⁰⁰ ≈ 7,9 × 10⁻³¹. Kac'ın sonucu da ortalama dönüş süresinin 2ᴺ adım olduğunu söyler: N küçükken ölçülür, makroskobik N için evrenin yaşını aşar.</p></article><article><h2>Zaman okunu abartmadan</h2><p class="en-note">Bu sayfa ikinci yasanın tamamını kanıtlamaz. Entropi artışı, başlangıçta düşük entropili bir durumdan yola çıkmaya dayanır; bu başlangıcın neden düşük entropili olduğu ayrı bir sorudur. Küçük sistemlerde entropi kısa süre azalabilir ve ölçülebilir; dalgalanma kuramları bu olasılıkları niceler. Etkileşen gerçek bir gazda hızları tam ters çevirmek, her parçacığın durumunu kusursuz bilmeyi gerektirir; küçük hatalar çarpışmalarla büyür.</p></article></div>
 </section>
 
-<details class="en-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="en-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Bütün rastgele süreçler tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. Entropiler k biriminde, enerjiler ε (Einstein katısı) ya da J (Ising) biriminde, gaz hızları σ biriminde verilir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; boşluk tuşu canlı sekmeyi duraklatır.</p>
 <p>Einstein katısı aynı frekanslı, bağımsız kuantum osilatörlerinden oluşur; gerçek bir katının titreşim kipleri farklı frekanslıdır (Debye modeli). 2-B gaz modelinde konum yoktur: rastgele seçilen iki parçacık, momentumu ve enerjiyi koruyarak bağıl hızını rastgele bir yöne çevirir. Gerçek sert disk dinamiği için <a href="ideal-gaz.html">İdeal Gaz</a> sayfasına, ısı makineleri ve makroskobik entropi için <a href="termodinamik.html">Termodinamik</a> sayfasına, √N yasası için <a href="rastgele-yuruyus.html">Rastgele Yürüyüş</a> sayfasına bak.</p>
 <ul>
@@ -1135,6 +1155,24 @@ microReset(); bzStart(); isStart(); irStart(); isScanReadouts();
 setTab('micro');
 requestAnimationFrame(loop);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("dort-pul", ({box,label,dot,gold,blue,mint,grid},n,k)=>{
+  let hits=0;
+  for(let j=0;j<16;j++){
+    const x=14+j%4*82,y=18+44*Math.floor(j/4);
+    const bits=[8,4,2,1].map(w=>j&w);
+    const keep=j<n&&bits.filter(Boolean).length===k;
+    if(keep)hits++;
+    box(x,y,76,36,keep?mint:grid);
+    box(x+2,y+2,72,32,"#11243b");
+    if(j<n)bits.forEach((v,r)=>dot(x+14+r*16,y+18,6,v?gold:blue));
+  }
+  label(176,211,"Eşleşen "+hits+" / "+n,mint,18);
+  label(176,235,"Hedef "+k+" altın yüz",gold);
+  return "Uyan düzen sayısı "+hits+". "+(n===16?"Tam sayım bitti.":"Kalan kartları da aç.");
+});
 </script>
 </body>
 </html>

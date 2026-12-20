@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Müze Nesnesinin Yaşam Öyküsü</title>
-  <meta name="description" content="Bir bakır tas, iki perçin ve 1972 tarihli bir fiş. Yüzeydeki izlerle arşiv kayıtlarını eşleştir ve tasın yaşamında hangi yılların hâlâ eksik olduğunu bul.">
+  <meta name="description" content="Sürahinin iki görünümünü karşılaştırıp telin ne zaman takılmış olabileceğini araştırıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="muzede-nesne-biyografisi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Müze Nesnesinin Yaşam Öyküsü</h1><p>Vitrinde bakır bir tasın yanında yalnız “1972” yazıyor. Bu yıl tasın yapıldığı, yamasının takıldığı ya da müzeye girdiği yıl olabilir. Nasıl ayırt edersin?</p></header>
+<section id="kulp-izi" class="field-study" data-after-concepts aria-labelledby="kulp-izi-baslik">
+  <h3 id="kulp-izi-baslik">Bir kulbun iki fotoğrafı</h3>
+  <p>İlk fotoğrafta kulbu görebiliyor musun? İkinci fotoğrafı sabit tutup onarım için öne sürebileceğin en dar tarih aralığını bul.</p>
+  <svg viewBox="0 0 352 228" role="img" aria-label="İki tarihli çizimde sürahi kulbunun görünümü ve sonradan takılan tel" aria-describedby="kulp-izi-sonuc"></svg>
+  <label for="kulp-izi-a">İlk fotoğraf</label>
+  <select id="kulp-izi-a"><option value="1930">1930</option><option value="1938">1938</option></select>
+  <label for="kulp-izi-b">Kulp</label>
+  <select id="kulp-izi-b"><option value="0">Görünüyor, tel yok</option><option value="1">Kulp kadraj dışında</option><option value="2">Tel görünüyor</option></select>
+  <output id="kulp-izi-sonuc" for="kulp-izi-a kulp-izi-b"></output>
+  <p>Bu kurguda iki fotoğraf aynı sürahiyi gösteriyor. Son fotoğraftaki telin bir kez takıldığı varsayılıyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Vitrin etiketine bir fiil seç</h2>
       <p>“Nesnenin yüzeyi” ile başla. Gördüklerini yıl vermeden tarif et. Sonra “Müze kayıt fişi”ni açıp “Bu tas 1972’de…” cümlesini bitir.</p>
@@ -52,5 +63,26 @@ Bakır tas</blockquote>
       </details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("kulp-izi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const year = +first.value, trace = +second.value;
+    svg.innerHTML=[year,1942].map((n,i)=>{
+     const crop=!i&&trace===1;
+     return `<g transform="translate(${87+i*176},0)"><rect x="-79" y="12" width="158" height="204" rx="6" fill="#253e54"/><text x="0" y="39">${n}</text><path d="M14 79C75 54 73 136 29 132" fill="none" stroke="#e89867" stroke-width="11"/><path d="M-34 60H17Q4 89 25 112Q48 141 20 172H-43Q-65 136-43 112Q-23 91-34 60Z" fill="#f3bc85"/><path d="M-43 119H26M-48 131H33" stroke="#9b5a46" stroke-width="4"/>${i||trace===2?'<path class="wire" d="M42 88l24 -4 M44 96l24 -4 M44 104l24 -4" stroke="#cfefe7" stroke-width="4"/>':crop?'<rect x="31" y="56" width="40" height="101" fill="#102032"/><text x="51" y="111">?</text>':""}<text x="0" y="200">${i||trace===2?'Tel var':crop?'Görünmüyor':'Tel yok'}</text></g>`;
+    }).join("");
+    if(!reduce.matches)svg.querySelectorAll(".wire").forEach(w=>w.animate([{opacity:0},{opacity:1}],460));
+    result.textContent=trace===2?year+" yılında tel zaten orada. Ne kadar önce takıldığını bilmiyoruz.":trace===1?"Aralığın başlangıcı belirsiz. 1942’de teli görüyoruz, önceki görüntüden yokluğunu çıkaramayız.":(1942-year)+" yıllık bir aralık. Tel "+year+" fotoğrafından sonra ve en geç 1942 fotoğrafı çekildiğinde takılmış.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

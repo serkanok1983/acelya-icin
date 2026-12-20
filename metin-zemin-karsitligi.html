@@ -3,18 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Beyaz üzerindeki iki griyi karşılaştır. Bir ondalığa yuvarlandığında aynı görünen iki oran aynı eşiği geçebilir mi?">
+  <meta name="description" content="Bir griyi tek kod aç. Karşıtlık oranını üç ondalıkla gör. Aynı iki renk için metin boyutunun hangi kararı değiştirdiğini bul.">
   <title>Beyaz Zeminde Gri Metnin Karşıtlığı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
 </head>
 <body class="app-page" data-page="metin-zemin-karsitligi">
   <main class="app-content compare-lab">
-    <header class="lesson-intro"><h1>Beyaz Zeminde Gri Metnin Karşıtlığı</h1><p>Beyaz üzerindeki iki griyi karşılaştır. Bir ondalığa yuvarlandığında aynı görünen iki oran aynı eşiği geçebilir mi?</p></header>
+    <h1>Beyaz Zeminde Gri Metnin Karşıtlığı</h1>
+<section class="field-study" data-after-concepts id="komsu-gri" aria-labelledby="komsu-gri-baslik">
+  <h3 id="komsu-gri-baslik">Hangi iki komşu ayrılıyor?</h3>
+  <p>Bir gri seç. Sağdaki örnek bir kod daha açık. Biri geçip diğeri sınırın altında kalana kadar ilerle. Büyük metin eşiğinde yeniden dene.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Beyaz panolarda komşu iki gri örneği. Sayı ve alt işaretler karşıtlık sonucunu tekrarlıyor." aria-describedby="komsu-gri-sonuc">
+    <defs><linearGradient id="komsu-gri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#komsu-gri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="komsu-gri-a">Gri kodu <b></b></label><input id="komsu-gri-a" type="range" min="100" max="160" step="1" value="118" data-unit=""></div>
+  <label for="komsu-gri-b"><input type="checkbox" id="komsu-gri-b">Büyük metin eşiği</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Tonları aç">Tonları aç</button>
+    <label for="komsu-gri-hiz">Hız</label>
+    <select id="komsu-gri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="komsu-gri-sonuc" for="komsu-gri-a komsu-gri-b"></output>
+  <p>Yazılar renk örneği. Kutu, değerlendirme eşiğini değiştirir. Ölçümde iki gri için ayrı ayrı hesaplanan oranları kullandık.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Metnin gri kodu</h2>
       <p>Bir afişte beyaz zemin üzerine yazılacak normal boydaki gri metnin tonunu seçiyorsun. Üç renk kanalı aynı değerde. Metin kodunu açtıkça metin zemine yaklaşır ve ölçülebilen karşıtlık düşer.</p>
@@ -49,5 +70,22 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("komsu-gri", ({box,label,line,mint,gold,red,fmt},g,big)=>{
+  const limit=big?3:4.5;
+  const pass=[g,g+1].map((v,i)=>{
+    const x=94+164*i,L=((v/255+.055)/1.055)**2.4,r=1.05/(L+.05),ok=r>=limit;
+    box(x-75,40,150,81,"white");
+    label(x,89,"İnce iz","rgb("+v+","+v+","+v+")",23);
+    label(x,148,"Kod "+v);
+    label(x,173,r.toFixed(3).replace(".",","),gold,17);
+    label(x,205,ok?"Geçti":"Altta",ok?mint:red);
+    return ok;
+  });
+  label(176,25,"Eşik "+fmt(limit),gold);
+  return pass[0]!==pass[1]?"Yalnız koyu örnek geçti.":pass[0]?"İkisi de geçti.":"İkisi de sınırın altında.";
+});
+</script>
 </body>
 </html>

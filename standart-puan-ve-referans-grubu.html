@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="İki sınıfta aynı ham puanı alan bir öğrenci neden iki farklı standart puan görür? Ortalamayı ve yayılımı ayrı ayrı hesaba kat.">
+  <meta name="description" content="Bir sınav kâğıdına neden iki ayrı standart puan yazılabilir? Puanı 80 yap. B grubunun standart sapmasını 5’ten 10’a çıkar.">
   <title>Standart Puanın Referans Grubu</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="standart-puan-ve-referans-grubu">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Standart Puanın Referans Grubu</h1><p>İki sınıfta aynı ham puanı alan bir öğrenci neden iki farklı standart puan görür? Ortalamayı ve yayılımı ayrı ayrı hesaba kat.</p></header>
+    <section class="field-study" data-after-concepts id="iki-cetvel" aria-labelledby="iki-cetvel-baslik">
+  <h3 id="iki-cetvel-baslik">Aynı puanı iki cetvelde oku</h3>
+  <p>Puanı 80 yap. B grubunun standart sapmasını 5’ten 10’a çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı puan cetvelinde iki farklı merkez ve birer standart sapma uzunluğundaki bölmeler" aria-describedby="iki-cetvel-sonuc">
+    <defs><linearGradient id="iki-cetvel-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-cetvel-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-cetvel-a">Ham puan <b></b></label><input id="iki-cetvel-a" type="range" min="50" max="90" step="1" value="70" data-unit=" puan"></div>
+  <div class="field-row"><label for="iki-cetvel-b">İkinci grubun standart sapması <b></b></label><input id="iki-cetvel-b" type="range" min="5" max="15" step="1" value="5" data-unit=" puan"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Puanı ilerlet">Puanı ilerlet</button>
+    <label for="iki-cetvel-hiz">Hız</label>
+    <select id="iki-cetvel-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-cetvel-sonuc" for="iki-cetvel-a iki-cetvel-b"></output>
+  <p>İki standart puanın eşit olması iki grupta da aynı sayıda kişiyi geçtiğini göstermez. Bunun için dağılımları da bilmelisin.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="standard">
       <h2 id="inceleme-baslik">Standart puan nasıl okunur?</h2>
       <p>Birinci sınıfın puan ortalaması 60 ve standart sapması 10 puandır. İkinci sınıfta bu sayılar 70 ve 5’tir. Aynı ölçekteki bir deneme puanını her iki grubun dağılımıyla karşılaştırıyorsun. Amaç, bir öğrencinin yeteneği hakkında etiket koymak değil, ölçümün hangi grubun merkezinden ne kadar uzak olduğunu bulmaktır.</p>
@@ -39,5 +59,23 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Ham puandan grubun ortalamasını çıkar ve o grubun standart sapmasına böl. Aradaki fark puan cinsinden, bölen de puan cinsinden olduğu için bölümün birimi kalmaz. Negatif standart puan merkezden aşağıda, pozitif değer yukarıda konum bildirir.</p><p>Bir z puanını yüzde sırasına çevirmek için dağılımın biçimini de bilmek gerekir. Standartlaştırma, çarpık bir dağılımı kendiliğinden normal dağılıma dönüştürmez. İki sınıftaki sınavların ölçtüğü beceriler farklıysa konum eşitlemenin yorumu da sınırlanır.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-cetvel", ({line,label,dot,mint,gold,blue,fmt},p,d)=>{
+ const x=v=>26+(v-40)*5;
+ for(const [m,s,y,c,g] of [[60,10,77,mint,"A"],[70,d,179,gold,"B"]]){
+   label(176,y-44,g+"   ·   z = "+fmt((p-m)/s),c,17);
+   line(26,y,326,y,blue);
+   for(let j=-6;j<=6;j++){
+     const v=m+j*s;
+     if(v<40||v>100)continue;
+     line(x(v),y-7,x(v),y+7,c,2);
+     if(Math.abs(j)<=1)label(x(v),y+27,v,c,13);
+   }
+   line(x(m),y,x(m+s),y,c,5);dot(x(p),y,7,"white");
+ }
+ return p+" puan aldın. Puanından grup ortalamasını çıkarınca A’da "+fmt(p-60)+", B’de "+fmt(p-70)+" kalır. Kalın çizgi bir standart sapmayı gösterir.";
+});
+</script>
 </body>
 </html>

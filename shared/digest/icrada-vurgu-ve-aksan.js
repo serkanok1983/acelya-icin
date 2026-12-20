@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
   "slug": "icrada-vurgu-ve-aksan",
-  "predict": "Hangi do en gür duyulacak? Ardından gelen sesin daha erken başlayıp başlamadığını hangi iki işaretten anlayabilirsin?",
+  "predict": "İlk veya üçüncü do öne çıkınca dördüncü sesin başlangıç anı yer değiştirecek mi?",
   "transfer": {
-    "prompt": "Altı eşit aralıklı alkışta önce birinci ve dördüncü, sonra birinci, üçüncü ve beşinci alkışı güçlendir. Aynı tempoda nasıl iki ayrı ritim duyabilirsin?",
-    "answer": "İlkinde vurgular üçer alkış arayla gelir ve iki grup duyabilirsin. İkincisinde vurgular ikişer alkış arayla gelir. Bu kez kulağın aynı altı sesi üç gruba ayırabilir."
+    "prompt": "Bir şiir okurken son heceyi güçlü duyunca arkadaşın temponun arttığını düşünüyor. Bunu kayıtta nasıl sınarsın?",
+    "answer": "Hece başlangıçlarını işaretler, art arda gelen aralıkların kısalıp kısalmadığına bakarım. Aralıklar korunuyorsa son hecenin gürlüğü tek başına hızlanma kanıtı sağlamaz."
   },
   "title": "Aynı ezgide iki farklı vurgu",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Dört kez aynı do. Birini öne çıkarınca tempo da değişir mi? Telin titreşimini izle, sonra dört sesin başlangıçlarını karşılaştır.",
-  "hook": "Dört kez “da” de. Şimdi üçüncü heceye yüklen. Dördüncü heceyi beklerken geçen süre sana biraz daha kısa geldi mi? Bunu kulağından başka neyle sınayabilirsin?",
-  "bigIdea": "Bir sesi öne çıkarmanın yollarından biri onu daha gür çalmak. Burada değişen vurguyu telin ne kadar açıldığından, tempoyu ise seslerin başladığı anlar arasındaki uzaklıktan okuyabilirsin.",
+  "tagline": "Dört eşit aralıklı notada güçlü vuruşu taşıyıp son giriş zamanını kontrol ediyor.",
+  "hook": "Vurgu yer değiştirince hızlanmış olabilir misin? İlk vuruşu kuvvetli bir dörtlü çal. İkinci denemede üçüncüyü öne çıkar. Bir dinleyici son notaya erken girdiğini söylüyor. Zaman çizelgesinde hangi iki izi karşılaştırırsın?",
+  "bigIdea": "Dinlerken en gür sese içinden “bir” diyebilirsin. Duyduğun bu ağırlığı zamanlamadan ayırmak için ritmi sürdürürken yalnız bir vuruşun gürlüğünü değiştir.",
   "story": [
     "Prova odasında iki kişi aynı kaydı dinliyor. Biri “Üçüncü notada hızlandın” diyor. Piyanist şaşırıyor. Ayağıyla baştan sona aynı hızda saymış. İkisine de birer kalem verelim. Biri duyduğu en güçlü sesi daire içine alsın. Öteki, her sesin başladığı yere bir çizik atsın.",
     "İlk kâğıtta daire yer değiştirebilir. İkinci kâğıdı ışığa tutup iki icranın çiziklerini üst üste getirince ne görmeyi beklersin? Bir sesin dikkati üzerine çekmesi, ardından gelen sesin erkene alındığını göstermez. Hızlanma iddiasını sınamak için yan yana iki çizik arasındaki uzaklığı ölçmek gerekir.",
     "İlk do ile başlayan dörtlüyü birkaç kez tekrarla. Üçüncü do baskınken gözlerini kapat. İçinden “bir” demek istediğin yer kaydı mı? Bir grubu nereden saymaya başladığın değişse bile iki vuruş arasında elinin katettiği yol ve bu yolun süresi aynı kalabilir."
   ],
   "core": [
+    {
+      "heading": "İki ayrı ölçü",
+      "body": "Ses kaydının üstüne iki işaret koy. İnce çizgiyle her başlangıcı, bir yıldızla en gür sesi göster. İki kayıtta çizgiler aynı yerlere, yıldız farklı yerlere düşüyorsa duyduğun farkı açıklayan ilk ipucu gürlüktür."
+    },
     {
       "heading": "Kulağın hangi sesi işaretliyor?",
       "body": "Bir heceyi söylerken ona ağırlık verdiğinde komşu hecelere göre öne çıkar. Müzikteki aksanı da bu ilişkiden tanıyabilirsin. Dört do eşit gürlükte çalınsaydı tek başına gürlükten yola çıkarak vurgunun yerini bulamazdın."
@@ -33,27 +37,27 @@ window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
     }
   ],
   "lab": {
-    "intro": "Önce yavaşlatılmış çizimde titreşimi izle. Sonra aşağıdaki kısa icraları kendi hızında dinle. Her icrada en gür notayı ve bir sonraki notanın başlama anını ayrı ayrı işaretle.",
+    "intro": "Önce seçiminin sesini dinle. Ardından iki hazır icrada üçüncü notanın gürlüğüyle süresini ayrı ayrı değerlendir.",
     "experiments": [
       {
-        "title": "İlk do nerede bitiyor?",
-        "predict": "Gür çalınan do diğerlerinden daha uzun sürüyor mu?",
+        "title": "Kalınlık mı, uzunluk mu?",
+        "predict": "Güçlü sesin çizgisi daha ileriye uzanıyor mu?",
         "do": "İlk sese vurgu seçeneğinde en kalın çubuğun boyunu ikinci çubukla karşılaştır.",
         "observe": "İlk çubuk daha kalın. İki çubuğun da soldan sağa uzunluğu 0,28 saniyeye karşılık geliyor.",
         "explain": "Besteci bu örnekte vurguyu gürlükle verdi. Sürelerin eşit kalması bunu görmeyi kolaylaştırıyor.",
         "id": "deney-ilk-sese-vurgu-ilk-okuma"
       },
       {
-        "title": "Dördüncü do için bekle",
-        "predict": "Vurguyu üçüncü sese taşıyınca son notayı ne zaman duymayı beklersin?",
+        "title": "Son notaya kalan süre",
+        "predict": "Üçüncü sesi öne çıkarınca dördüncüye ne kadar kalır?",
         "do": "İki icrayı yan yana aç. Üçüncü ve dördüncü çubukların sol kenarlarına bak.",
         "observe": "Üçüncü ses 0,8 saniyede, dördüncü ses 1,2 saniyede başlıyor. İki kayıtta da aradaki fark 0,4 saniye.",
         "explain": "En gür sesi dinlerken acele etme hissine kapılabilirsin. Çizimdeki iki başlangıç arasındaki süre bu hissi sınamana yarar.",
         "id": "deney-ucuncu-sese-vurgu-karsilastirma"
       },
       {
-        "title": "İlk sesten son sese kaç adım var?",
-        "predict": "Dört başlangıç arasındaki toplam süreyi bulmak için 0,4’ü kaçla çarparsın?",
+        "title": "Başlangıçları say",
+        "predict": "Dört nota için ilk ve son giriş arasına kaç aralık sığar?",
         "do": "Dört noktayı bir çizgiye diz. Kalemini ilkinden sonuncusuna atlatırken araları say.",
         "observe": "Dört başlangıç arasında üç boşluk var. İlk ve son sesin başlangıcı arasındaki süre 1,2 saniye.",
         "explain": "Son sesin kendi süresini de eklersen kaydın sonuna ulaşırsın. Bu kez başlangıçtan bitişe kadar geçen süreyi ölçmüş olursun.",
@@ -76,14 +80,13 @@ window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
     }
   ],
   "worked": {
-    "title": "İki kayıt, tek itiraz",
-    "prompt": "Bir kayıtta dört nota 0, 0,5, 1 ve 1,5 saniyede başlıyor. Ötekinde son nota 1,4 saniyede başlıyor. İkisinde de en gür ses üçüncü. Son aralıkta ne değişti?",
+    "title": "Dört vuruş, üç aralık",
+    "prompt": "Sesler 0,3 saniye aralıklarla başlıyor. Vurgu ikinci sesten dördüncüye taşınıyor. En güçlü ses ne kadar gecikir?",
     "steps": [
-      "İlk icrada üçüncü sesle dördüncünün başlangıçları arasında 1,5 − 1 = 0,5 saniye var.",
-      "İkinci icrada aynı aralık 1,4 − 1 = 0,4 saniye. Son ses 0,1 saniye öne alınmış.",
-      "En güçlü notanın sırası iki icrada da üç. Yerel hızlanmayı gösteren kanıtı başlangıç anlarında buldun."
+      "İlk sesi sıfır anında başlat. İkincisi 0,3 ve dördüncüsü 0,9 saniyede girer.",
+      "İki vurgu anının farkı 0,9 − 0,3 = 0,6 saniye."
     ],
-    "result": "Son aralık beşte bir kısaldı. Yalnız bu ölçümle ezginin geri kalanında da temponun yükseldiğini söyleyemezsin."
+    "result": "Vurgu iki aralık ilerledi. Son notanın başlangıcı iki icrada da 0,9 saniyede kaldı."
   },
   "misconceptions": [
     {
@@ -196,5 +199,12 @@ window.ACELYA_DIGEST["icrada-vurgu-ve-aksan"] = {
       "question": "Üçüncü do güçlenirken dördüncünün başlangıç çizgisi nereye kaydı?",
       "description": "Tel üçüncü vuruşta geniş bir yay çiziyor. Dördüncü çizgi hâlâ aynı aralıkta duruyor."
     }
+  },
+  "reading": {
+    "question": "Vurgu yer değiştirince hızlanmış olabilir misin?",
+    "intro": "İlk vuruşu kuvvetli bir dörtlü çal. İkinci denemede üçüncüyü öne çıkar. Bir dinleyici son notaya erken girdiğini söylüyor. Zaman çizelgesinde hangi iki izi karşılaştırırsın?",
+    "lens": "Geniş titreşimi gördüğün anı işaretle. Sonra telin bir sonraki hareketine kadar geçen aralığı öteki aralıklarla karşılaştır.",
+    "takeaway": "Vurguyu komşularına göre belirginleşen sesten, zamanlamayı ardışık başlangıçlardan oku. Birinin değişmesi ötekini zorunlu olarak değiştirmez.",
+    "practice": "Vurguyu taşı, saati koru"
   }
 };

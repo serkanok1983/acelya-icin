@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tarihsel Adreste Değişen Sokak Adları</title>
-  <meta name="description" content="İki planda da Pınar Sokağı yazıyor. Haritaları hanın avlusuna göre hizala. Eski dükkânı hangi kapıda ararsın?">
+  <meta name="description" content="Yolun konumu ile kapı cetvelini ayrı değiştirerek eski 6 numaranın bugünkü karşılığını arıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="tarihi-adres-ve-sokak-adi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Tarihsel Adreste Değişen Sokak Adları</h1><p>İki defterde farklı sokak adıyla geçen bir dükkânın aynı yerde olup olmadığını nasıl araştırırsın?</p></header>
+<section id="han-parsel" class="field-study" data-after-concepts aria-labelledby="han-parsel-baslik">
+  <h3 id="han-parsel-baslik">Hanın önündeki üç kapı</h3>
+  <p>Eski faturanın 6 numaralı kapısı B parselinde. Önce Pınar Sokağı’nın yerini, sonra yeni kapı cetvelini seç. Hâlâ aynı 6’yı mı arıyorsun?</p>
+  <svg viewBox="0 0 352 227" role="img" aria-label="Hanın iki yanında eski ve yeni sokak çizgileriyle A, B ve C parsellerinin numaraları" aria-describedby="han-parsel-sonuc"></svg>
+  <label for="han-parsel-a">Pınar Sokağı</label>
+  <select id="han-parsel-a"><option value="0">Hanın önünde</option><option value="1">Hanın arkasında</option></select>
+  <label for="han-parsel-b">Eski yolun kapıları</label>
+  <select id="han-parsel-b"><option value="0">Aynı numaralar</option><option value="1">İki artırılmış</option><option value="2">Cetvel kayıp</option></select>
+  <output id="han-parsel-sonuc" for="han-parsel-a han-parsel-b"></output>
+  <p>Şemada parsel sınırları değişmiyor. Altın çizgi eski yolu, kesik çizgi Pınar Sokağı’nı gösteriyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Kayıtları karşılaştır</h2>
       <p>Bir dükkânın zaman içindeki yerini haritaya işlemek istiyorsun. Sokak adları değişebilir, kapı numaraları yenilenebilir ve aynı ad birden fazla mahallede bulunabilir. Yalnız ada dayanan bir eşleme dükkânı haritada ansızın başka yere taşınmış gibi gösterebilir.</p>
@@ -28,5 +39,24 @@ Kemer Han yanı</blockquote><details><summary>Okuma notu</summary><p>Mahalle ve 
       <details><summary>Yorumun sınırı</summary><p>Bir ad değişikliği kararı bütün dönem için geçerli değildir. Kararın yürürlüğe giriş zamanı ve her adresin kayıt tarihi açıklanmalıdır.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("han-parsel");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const road = +first.value, numbers = +second.value;
+    const y=road?56:163;
+    svg.innerHTML=`<text x="176" y="28">Hanın arkası</text><rect x="13" y="78" width="97" height="63" fill="#daba8a"/><text x="61" y="115" fill="#1a3243">Han</text><path d="M12 163H340" stroke="#ecab55" stroke-width="12"/><line x1="12" x2="340" y1="${y}" y2="${y}" stroke="#ecfcff" stroke-width="4" stroke-dasharray="12 7"/><text x="176" y="203">Ön cephe · Eski yol</text>`+["A","B","C"].map((n,i)=>`<rect x="${122+74*i}" y="78" width="69" height="63" fill="${i===1?'#8cdacf':'#345572'}"/><text x="${156+74*i}" y="116" fill="${i===1?'#192e4a':'white'}">${n} · ${numbers===2?'?':4+2*i+2*numbers}</text>`).join("");
+    if(!reduce.matches)svg.querySelector("line").animate([{strokeDashoffset:85},{strokeDashoffset:0}],520);
+    result.textContent=(road?"Pınar başka bir yol. ":"Pınar eski yolun yerinde. ")+(numbers===2?"B parselinin yeni numarası belirsiz.":"Eski yol üzerinde B parseli "+(6+numbers*2)+" numarayı taşıyor.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

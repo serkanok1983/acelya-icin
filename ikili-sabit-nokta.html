@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?">
+  <meta name="description" content="Bir cetvele yeni çentikler eklemek her ölçümü iyileştirir mi? İki cetvelde aynı hedefin en yakın çentiklerini bul.">
   <title>İkili Sabit Noktada Onda Üç</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="ikili-sabit-nokta">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>İkili Sabit Noktada Onda Üç</h1><p>Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?</p></header>
+<section class="field-study" data-after-concepts id="iki-cetvel" aria-labelledby="iki-cetvel-baslik">
+  <h3 id="iki-cetvel-baslik">Bir bitlik fark</h3>
+  <p>İki cetvelde aynı hedefin en yakın çentiklerini bul. Önce 0,3’ü dene, sonra hedefi dörtte bire taşı.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Hedef çizgisinin iki farklı kesir hassasiyetindeki en yakın çentiklere uzaklığı" aria-describedby="iki-cetvel-sonuc">
+    <defs><linearGradient id="iki-cetvel-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-cetvel-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-cetvel-a">İlk cetvelin kesir biti <b></b></label><input id="iki-cetvel-a" type="range" min="1" max="5" step="1" value="2" data-unit=""></div>
+  <label for="iki-cetvel-b"><input type="checkbox" id="iki-cetvel-b">Hedefi 0,25 yap</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Çentik sayısını artır">Çentik sayısını artır</button>
+    <label for="iki-cetvel-hiz">Hız</label>
+    <select id="iki-cetvel-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-cetvel-sonuc" for="iki-cetvel-a iki-cetvel-b"></output>
+  <p>Görünen bölüm 0 ile 0,5 arasındadır. Eşit uzaklıktaki iki seçenekten büyüğünü seçiyoruz.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Kesir biti sayısı</h2>
       <p>Bir sayısal sayaç ölçümün kendisini değil, seçilen ölçeğe göre bir tam sayı saklıyor. Okuma sırasında bu sayı yeniden ölçeğe bölünüyor. Hedef 0,3 iken kesir kısmına ayrılan bitleri değiştir.</p>
@@ -53,5 +74,25 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-cetvel", ({line,dot,label,mint,grid,gold,ink},n,t)=>{
+ const target=t ? .25 : .3,x=v=>28+592*v,tr=v=>v.toString().replace(".",",");
+ label(176,22,"Hedef "+tr(target),gold,17);
+ const arr=[];
+ for(let i=0;i<2;i++){
+   const d=2**(n+i),p=Math.round(d*target),q=p/d,y=72+106*i,c=i?mint:ink;
+   line(28,y,324,y);
+   for(let j=0;j<=d/2;j++)line(x(j/d),y-8,x(j/d),y+8,grid);
+   line(x(target),y-23,x(target),y+23,gold);
+   line(x(target),y,x(q),y,c,5);dot(x(q),y,6,c);
+   label(176,y+45,(n+i)+" bit · "+p+"/"+d+" = "+tr(q),c,17);
+   label(29,y-19,"0");label(323,y-19,"0,5");
+   arr.push(tr(+Math.abs(q-target).toFixed(7)));
+ }
+ return "Mutlak hata "+arr.join(" → ")+".";
+});
+</script>
 </body>
 </html>

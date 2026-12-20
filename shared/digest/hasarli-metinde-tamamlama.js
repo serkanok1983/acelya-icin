@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["hasarli-metinde-tamamlama"] = {
   "slug": "hasarli-metinde-tamamlama",
-  "predict": "Seçtiğin kayda göre “arpa” okumasını ne kadar güvenle savunabilirsin?",
+  "predict": "“Arpa” sözcüğünü seçtiğin kartta nerede göreceksin? Bu sözcük pusulanın üzerinde de okunabiliyor mu?",
   "transfer": {
-    "prompt": "Yırtılmış bir bilette “Anka…” okunuyor. Düzenleyen şirketin Ankara’ya sefer yaptığını biliyorsun. Kent adını yayımlarken nerede durur, nerede bir öneride bulunursun?",
-    "answer": "Görülen dört harfi olduğu gibi aktarır, kalan bölümü açıkça işaretlerim. Örneğin “Anka[ra?]” yazıp köşeli ayraçtaki bölümün belirsiz bir tamamlama önerisi olduğunu belirtirim. Sefer listesi bu okuma ihtimalini güçlendirir, kayıp harfleri görünür kılmaz."
+    "prompt": "Bir mektupta “Sevgili” sözcüğünün ardından kâğıt kopmuş. Zarf Selma adına. Eksik yerine doğrudan Selma yazabilir misin?",
+    "answer": "Zarf muhatap için bir ipucu verir. Mektubun bir lakapla ya da “kardeşim” gibi bir hitapla başlaması da mümkün. Önerimi işaretler, gerekçesini zarfla ilişkilendiririm."
   },
   "title": "Hasarlı Metinde Editörün Tamamlaması",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "“İki çuval”dan sonra kâğıt yırtılmış. Bir ambar pusulası ile bir makbuzu karşılaştır, baskıda hangi harfleri ayraç içine alacağına karar ver.",
-  "hook": "Pusuladaki delik bir sözcüğü yutmuş. Çuvallarda ne olduğunu başka bir kaynaktan öğrensen o sözcüğü hiç işaret koymadan basar mıydın?",
-  "bigIdea": "Makbuz yükün ne olduğunu söyleyebilir. Hasarlı pusulada hangi harflerin yazılı olduğu ayrı bir sorudur. Gördüğün harfleri olduğu gibi aktar, boşluğu doldururken ekini ve gerekçeni göster.",
+  "tagline": "Yırtık bir bilette kalan harfleri başka bir kayıtla karşılaştırıp editörün ekini sınırlıyor.",
+  "hook": "Bir makbuz kâğıttaki deliği doldurabilir mi? Bir ambar pusulasının ortası kopmuş. İki çuvalın içindekini merak ediyorsun. Aynı numarayı taşıyan bir makbuz bulunca neyi öğrenirsin, hangi harfler hâlâ eksik kalır?",
+  "bigIdea": "Başka bir kayıt aynı teslimatın içeriğini bildirebilir. Buna dayanarak hasarlı bir metni tamamlarsan okura eklediğin kısmı ve bu ekin dayanağını açıkla. Bir teslimatın içeriğini bilmek, kayıp satırı harfi harfine okumaya yetmez.",
   "story": [
     "Bir serginin kataloğuna eski bir ambar pusulası girecek. Fotoğrafın altına tek satır yazman isteniyor. Solda “İki çuval”, sağda “ambara girdi.” okunuyor. Arada masanın koyu rengi görünüyor. Fotoğrafı büyütüyorsun. Büyüyen şey kâğıttaki delik.",
     "İlk taslağına “arpa” yazdın. Yanındaki arkadaşın cümleyi “un” diye okuyor. İki sözcük de kulağa doğal geliyor. Tam o sırada dosyadan 42 numaralı bir makbuz çıkıyor. Pusulada da aynı numara var. Makbuz bu teslimatın iki çuval arpa olduğunu bildiriyor.",
     "Fotoğrafı yeniden aç. Az önce göremediğin bir harfi şimdi seçebiliyor musun? Yeni belge yük hakkındaki bilgini değiştirdi. Kataloğa yazacağın satırda bu bilgiyi nereden aldığını okurun da fark edebilmesi gerekiyor."
   ],
   "core": [
+    {
+      "heading": "İki ayrı güven düzeyi",
+      "body": "İki çuval arpanın ambara girdiğine iyice inanmış olabilirsin. Yazarın tam o noktaya “arpa” mı, “yeni arpa” mı yazdığına ise o kadar güvenmeyebilirsin. İçerikle ilgili güvenini boşlukta kaç sözcük bulunduğuna taşımamaya dikkat et."
+    },
     {
       "heading": "Kâğıtta ne kaldı?",
       "body": "Metinde kaybolmuş bölüme lakuna denir. Başlangıcını ve sonunu belirlemek için okunabilen son ve ilk sözcükleri yaz. Burada eksik kısmı iki yandan sınırlayabiliyoruz. Yırtığın içinde kaç harf olduğunu henüz bilmiyoruz."
@@ -33,28 +37,31 @@ window.ACELYA_DIGEST["hasarli-metinde-tamamlama"] = {
     }
   ],
   "lab": {
-    "intro": "Aynı pusulanın iki aktarımını sırayla incele. Bir başkasının senin önerini çıkarıp geriye kalan metni okuyabilmesini sağla.",
+    "intro": "Pusulanın iki aktarımını karşılaştır. Bir okur önerini çıkardığında hâlâ hangi bilgileri okuyabiliyor?",
     "experiments": [
       {
-        "title": "Korunan iz · ilk okuma",
-        "predict": "Yırtığın üstünü hiç doldurmadan kaç çuvalın nereye girdiğini yazabilir misin?",
+        "title": "Yırtığın iki ucu",
+        "predict": "Mal adını tamamlamadan miktarı ve varılan yeri bulabilir misin?",
         "do": "“Korunan iz”i aç. Köşeli ayraçtaki hasar açıklamasını parmağınla kapatıp iki yanı oku.",
         "observe": "Solda sayı ve çuval, sağda ambar ve giriş eylemi kalıyor.",
-        "explain": "Malın adını kaybetmiş olsak da miktarla gideceği yer arasındaki ilişkiyi aktarabiliyoruz."
+        "explain": "Malın adını kaybetmiş olsak da miktarla gideceği yer arasındaki ilişkiyi aktarabiliyoruz.",
+        "id": "deney-korunan-iz-ilk-okuma"
       },
       {
-        "title": "Editörün önerisi · karşılaştırma",
-        "predict": "“Arpa”yı çıkarınca cümlenin başka hangi bölümü değişecek?",
+        "title": "Ayraç içine geç",
+        "predict": "Arpa önerisini kaldırırsan hangi sözcükler yerinde kalır?",
         "do": "“Editörün önerisi”ni seç. Sonra iki aktarımı yan yana getir. Yalnız farklı görünen parçaları kopyala.",
         "observe": "“[yırtık]” yerine “[arpa?]” geliyor. İki uçtaki sözcükler korunuyor.",
-        "explain": "Öneriyi ayraçla sınırladığında okur, tahminine katılmasa da geri kalan metni kullanabilir."
+        "explain": "Öneriyi ayraçla sınırladığında okur, tahminine katılmasa da geri kalan metni kullanabilir.",
+        "id": "deney-editorun-onerisi-karsilastirma"
       },
       {
-        "title": "İşaret anahtarı · sınır",
-        "predict": "Makbuzun numarası 43 olsaydı hangi gerekçen zayıflardı?",
+        "title": "Ortak numarayı sil",
+        "predict": "Makbuzun numarası 43 olsaydı iki kayıt arasındaki hangi bağ zayıflardı?",
         "do": "Animasyonda “Teslim makbuzu”nu aç. İki kâğıttaki 42 sayısını bul. Yalnız makbuzdaki sayıyı değiştirdiğini düşün.",
         "observe": "Çuval sayısı yine uyuşur. Aynı teslimat için düzenlendiklerini gösteren ortak numara kaybolur.",
-        "explain": "Aynı gün iki sevkiyat yapılmış olabilir. Öneriyi koruyacaksan bu yeni belirsizliği de açıklamalısın."
+        "explain": "Aynı gün iki sevkiyat yapılmış olabilir. Öneriyi koruyacaksan bu yeni belirsizliği de açıklamalısın.",
+        "id": "deney-isaret-anahtari-sinir"
       }
     ]
   },
@@ -73,14 +80,13 @@ window.ACELYA_DIGEST["hasarli-metinde-tamamlama"] = {
     }
   ],
   "worked": {
-    "title": "Kumaşın ilk harfi",
-    "prompt": "Bir defterde “Üç top b[yırtık] satın alındı.” yazıyor. İlişkili faturada “üç top bez” geçiyor. “Bez” okumasının hangi parçasını ayraç içine alırsın?",
+    "title": "Yarım kalan varış yeri",
+    "prompt": "Kopuk bir bilette “Anka” okunuyor. Aynı numaralı yolcu çizelgesinde “Ankara” yazıyor. Biletteki adı nasıl basarsın?",
     "steps": [
-      "Sağlam kalan “b”yi işaretle. Bu harfi faturaya bakmadan da okuyabiliyorsun.",
-      "Faturanın aynı alışverişe ait olduğunu denetle. Fatura “bez” önerisini destekliyor.",
-      "Yalnız görmediğin iki harfi ekle. Sözcüğü bütünüyle ayraç içine alırsan görünen “b”yi de tahmin etmiş gibi olursun."
+      "Bilette dört harf seçiliyor. Onları değiştirmeden kaydet.",
+      "Çizelgeden aldığın son iki harfi bu derste kullanılan ayraçlarla ekle."
     ],
-    "result": "“Üç top b[ez?] satın alındı.” diye aktarır, açıklamada faturaya dayandığımı söylerim."
+    "result": "Anka[ra?] biçiminde yayımlar, son iki harfi çizelgeye dayanarak önerdiğini açıklarsın."
   },
   "misconceptions": [
     {
@@ -193,5 +199,12 @@ window.ACELYA_DIGEST["hasarli-metinde-tamamlama"] = {
       "question": "42 sayısı hangi iki kâğıtta var ve “arpa” hangisinde açıkça yazılı?",
       "description": "Pusula ve makbuz 42 numarasını taşıyor. İki çuvalın içinde ne olduğu alttaki makbuzda okunuyor."
     }
+  },
+  "reading": {
+    "question": "Bir makbuz kâğıttaki deliği doldurabilir mi?",
+    "intro": "Bir ambar pusulasının ortası kopmuş. İki çuvalın içindekini merak ediyorsun. Aynı numarayı taşıyan bir makbuz bulunca neyi öğrenirsin, hangi harfler hâlâ eksik kalır?",
+    "lens": "Boşluğun iki yanındaki sözcükleri gözden kaçırma. Alt kartta bir ürün adı belirdiğinde bu adı hangi kâğıtta gördüğünü hatırla.",
+    "takeaway": "Bir kayıp sözcük için güçlü bir gerekçe bulsan da onu senin tamamladığını göster. Böylece okur belgede görünen kısmı yeniden kurabilir.",
+    "practice": "Pusulayı önerinle birlikte yayımla"
   }
 };

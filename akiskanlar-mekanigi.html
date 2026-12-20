@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Akışkanlar Mekaniği: Akış, Kayıp ve Pompa</title>
-  <meta name="description" content="Daralan boruyu, boşalan tankı ve viskoz akışı karşılaştır. Boru kayıplarını hesaba kat, pompanın çalışma debisini iki eğrinin kesişiminden bul; enerji bütçesini ve model sınırlarını denetle.">
+  <meta name="description" content="Dar bir borudan bir saniyede geçen suyu işaretle. Çapın değişimiyle suyun kapladığı uzunluk arasındaki ilişkiyi ölç.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .tabs [role="tab"] { display: grid; gap: 2px; justify-items: center; align-content: center; min-width: 0; padding: 8px 6px; line-height: 1.2; text-align: center; }
@@ -125,6 +125,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -133,7 +134,26 @@
 
 <div class="app-content">
   <h1>Akışkanlar Mekaniği: Akış, Kayıp ve Pompa</h1>
-  <p class="hint">Bir deney seç. Daralan boğazda akış hızlanır ve basınç düşer; tanktan çıkan suyun hızı √(2gh) ile azalır; ince boruda debi yarıçapın dördüncü kuvvetiyle değişir. Boru ve pompa deneyinde sürtünme kayıplarını, akış rejimini ve çalışma noktasını araştır. Telefonda boğazı ya da su yüzeyini tutup sürükle; boş yerde parmak sayfayı kaydırır.</p>
+  <section class="field-study" data-after-concepts id="iki-kesit" aria-labelledby="iki-kesit-baslik">
+  <h3 id="iki-kesit-baslik">Aynı hacim kaç metreye yayılır?</h3>
+  <p>Giriş çapı 8 cm. Çıkış çapını değiştir. Aynı sürede geçen suyun çıkışta girişten dört kat uzun bir bölümü doldurmasını sağla.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı sürede iki ayrı kesitten geçen suyun uzunlukları. Düşey genişlik boru çapıyla orantılı." aria-describedby="iki-kesit-sonuc">
+    <defs><linearGradient id="iki-kesit-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-kesit-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-kesit-a">Çıkış çapı <b></b></label><input id="iki-kesit-a" type="range" min="4" max="8" step="0.25" value="6" data-unit=" cm"></div>
+  <div class="field-row"><label for="iki-kesit-b">Giriş hızı <b></b></label><input id="iki-kesit-b" type="range" min="0.5" max="1" step="0.25" value="1" data-unit=" m/s"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Çıkışı genişlet">Çıkışı genişlet</button>
+    <label for="iki-kesit-hiz">Hız</label>
+    <select id="iki-kesit-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-kesit-sonuc" for="iki-kesit-a iki-kesit-b"></output>
+  <p>Çubuklar birer silindirin yandan görünüşü. Hacmi hesaplarken kesit çapının karesini kullan.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney seçimi">
     <button type="button" role="tab" class="app-btn-ghost" id="tab-venturi" data-scn="venturi" aria-selected="true" aria-controls="labPanel"><b>Venturi borusu</b><small>süreklilik ve Bernoulli</small></button>
@@ -2059,7 +2079,7 @@
   chart.addEventListener("pointercancel", endChartDrag);
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   [stage, chart].forEach((c) => ro.observe(c));
 
   const throatWorkshop = $("yukselen-bogaz-atolyesi");
@@ -2148,5 +2168,19 @@ ids.forEach(id=>$(id).addEventListener('input',render));$('netMode').addEventLis
 })();
 </script>
 
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-kesit", ({box,line,label,mint,blue,gold,grid,fmt},d,v)=>{
+  const factor=(8/d)**2;
+  for(const [y,r,u,c,name] of [[71,8,v,blue,"Giriş"],[165,d,v*factor,mint,"Çıkış"]]){
+    label(176,y-36,name+" "+fmt(u)+" m",c);
+    box(22,y-3*r,76*u,6*r,c+"aa",0);
+    for(const sign of [-1,1])line(22,y+3*r*sign,326,y+3*r*sign,grid);
+    line(22+76*u,y-3*r,22+76*u,y+3*r,gold,3);
+  }
+  label(176,227,"Hız oranı "+fmt(factor),gold);
+  return "Çıkış hızı "+fmt(v*factor)+" m/s. "+(d===4?"Hedefe ulaştın. Çap yarıya, alan dörtte bire indi.":"Aynı hacim çıkışta giriştekinin "+fmt(factor)+" katı uzunluk kaplıyor.");
+});
+</script>
 </body>
 </html>

@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 28,
-  "tagline": "İki halkayı Y harfinde hizala ve içtekini kaydır. Türkçe ve A–Z alfabelerinde aynı adım sayısının hangi harfe denk geldiğini karşılaştır.",
-  "hook": "Y harfinden başla ve üç adım ilerle. İkinci adım seni alfabenin başına getiriyor. Y’yi de saydıysan neden bir harf erken durdun?",
-  "predict": "Y’nin üzerindesin. Y’yi sıfırıncı adım sayarsan üçüncü adımda hangi harfe varırsın? İki adım daha atsaydın nereye gelirdin?",
+  "tagline": "Birbirinin komşusu iki harf, biri Z’yi geçince de komşu kalır mı? Y ve Z’yi aynı sayıda adım ilerlet.",
+  "hook": "Birbirinin komşusu iki harf, biri Z’yi geçince de komşu kalır mı? Y ve Z harflerini iki ayrı taşın üzerine yazıp bir alfabe halkasına koydun. Her hamlede iki taşı da aynı sayıda ileri götürüyorsun. İçlerinden biri A’ya varınca taşlar birbirinden uzaklaşacak mı?",
+  "predict": "Y’den üç adım ve beş adım ileri gidince vardığın iki harfin arasında kaç adım olacak?",
   "transfer": {
-    "prompt": "Bir sözcük oyununda “KABAK” sözcüğünün her harfini Türk alfabesinde aynı sayıda ileri kaydırıyorsun. Ortaya çıkan sözcük de iki yönden aynı okunur mu?",
-    "answer": "İlk ve son harfler aynı olduğundan kaydırmadan sonra da birbirine eşittir. İkinci ve dördüncü harfler için de aynı ilişki geçerlidir. Böylece harflerin adları değişse bile sözcüğün ayna simetrisi korunur."
+    "prompt": "Aynı halkada iki taşı da 26 adım ilerletirsen ne görürsün?",
+    "answer": "Her taş tam bir tur atarak başladığı harfe gelir. Örneğin Y için 24 + 26 = 50. Bir tam turu çıkarınca yine 24 kalır."
   },
-  "bigIdea": "Halkada başlangıç harfi sayaca sıfır yazdığın yerdir. Z’den A’ya geçiş de tek adım sürer. Tam tur atınca aynı yere geldiğin için yalnızca turdan arta kalan adımlar önemlidir.",
+  "bigIdea": "Sezar kaydırmasında alfabedeki her harf aynı sayıda adım ilerler. Z’den sonra A gelir. Harfin numarasını bulmak için başlangıç numarasıyla adım sayısını toplayıp 26’ya bölümünden kalanı alırsın.",
   "story": [
     "Suetonius, <em>Julius Caesar'ın Yaşamı</em> adlı metninin 56.6 bölümünde Caesar'ın özel yazışmalarındaki gizli içerik için harfleri değiştirdiğini anlatır; A ile D arasındaki üç basamaklık ilişkiyi tarif eder. Bu, yönteme ilişkin antik bir tanıklıktır; Caesar'ın şifrelemeyi icat ettiğinin kanıtı değildir. Buradaki 26 harfli A–Z ve 29 harfli Türkçe modeller ise tarihsel Roma alfabesinin birebir canlandırması değil, açıkça seçilmiş eğitim alfabeleridir.",
     "A’dan Z’ye harfleri bir kâğıt şeride yaz. Y’ye bir ataş tak ve ataşı üç harf sağa kaydırmayı dene. Şeridin kenarında durdun. Şimdi kenarları birleştirip bir halka yap. Ataşın önünde yine yol var. Z’nin yanına A’yı getiren bu küçük değişiklik, her harfe aynı kuralı uygulamana olanak veriyor.",
@@ -20,22 +20,37 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
   ],
   "core": [
     {
-      "heading": "Y’den A’ya kaç adım var?",
-      "body": "A’ya 0, B’ye 1, böylece Z’ye 25 numarasını ver. Y’nin numarası 24. İki adım sonra hesap 26’yı gösterse de halkada yalnızca 26 yer var. Bir turu çıkarınca geriye 0, yani A kalıyor. Bu hesabı <strong>modüler aritmetik</strong> ile ifade ederiz. Ters yönde de aynı halka iş görür. A’dan bir adım geri gidersen −1’e bir tur ekleyip 25’i, yani Z’yi bulursun.",
+      "heading": "Adımları aralarda say",
+      "body": "Y’den başlayıp üç adım ilerle. İlk adımda Z’ye geçersin. İkinci adımda alfabenin başına gelip A’yı bulursun. Üçüncü adım seni B’ye taşır. Başladığın Y’yi de sayarsan bir adım eksik gidersin.",
       "formula": "C ≡ P + k (mod m)<br>P ≡ C − k (mod m)",
-      "formulaNote": "P düz, C şifreli harfin indisi; k anahtar. Sonuç temsilcisi 0…m−1 aralığında seçilir; örneğin −3 mod 26 = 23."
+      "formulaNote": "P düz, C şifreli harfin indisi; k anahtar. Sonuç temsilcisi 0…m−1 aralığında seçilir; örneğin −3 mod 26 = 23.",
+      "more": "Y’den A’ya kaç adım var?",
+      "further": [
+        "A’ya 0, B’ye 1, böylece Z’ye 25 numarasını ver. Y’nin numarası 24. İki adım sonra hesap 26’yı gösterse de halkada yalnızca 26 yer var. Bir turu çıkarınca geriye 0, yani A kalıyor. Bu hesabı <strong>modüler aritmetik</strong> ile ifade ederiz. Ters yönde de aynı halka iş görür. A’dan bir adım geri gidersen −1’e bir tur ekleyip 25’i, yani Z’yi bulursun."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Geri dönmek hangi metne dönmektir?",
-      "body": "Sabit kaydırmada iki farklı alfabe harfi aynı çıktıya gidemez: P₁+k ≡ P₂+k ise P₁ ≡ P₂ olur. Bu birebir yeniden düzenleme bir <strong>permütasyondur</strong>. Sayfa önce Unicode NFC hazırlaması yapar; ayrı kalan birleştirici işaretli kümeleri tek parça korur ve alfabe harfi saymaz. Örneğin B ile ayrı kod noktasındaki aksan birlikte korunur. Ters işlem hazırlanmış metni geri verir. Türkçe harfleri sadeleştir seçimi ise I ve İ'yi aynı I yapar: bu çoktan-bire hazırlama tersinir değildir.",
+      "heading": "Harfleri numarala",
+      "body": "A’ya 0 verdiğinde Z’ye 25 düşer. Y’nin numarası 24’tür. Buna üç ekleyince 27 bulursun. Her 26 adım tam bir tur olduğundan 27 ile 1 aynı yere denk gelir. Bir numaralı harf B’dir.",
       "formula": "D<sub>k</sub>(E<sub>k</sub>(P)) = P",
-      "formulaNote": "E şifreleme, D çözme; eşitlik aynı alfabe ve hazırlanmış metin içindir. Korunan işaretli kümelere sadeleştirme de uygulanmaz. Özgün kod noktaları veya silinmiş Türkçe ayrımları geri kurulmuş sayılmaz."
+      "formulaNote": "E şifreleme, D çözme; eşitlik aynı alfabe ve hazırlanmış metin içindir. Korunan işaretli kümelere sadeleştirme de uygulanmaz. Özgün kod noktaları veya silinmiş Türkçe ayrımları geri kurulmuş sayılmaz.",
+      "more": "Geri dönmek hangi metne dönmektir?",
+      "further": [
+        "Sabit kaydırmada iki farklı alfabe harfi aynı çıktıya gidemez: P₁+k ≡ P₂+k ise P₁ ≡ P₂ olur. Bu birebir yeniden düzenleme bir <strong>permütasyondur</strong>. Sayfa önce Unicode NFC hazırlaması yapar; ayrı kalan birleştirici işaretli kümeleri tek parça korur ve alfabe harfi saymaz. Örneğin B ile ayrı kod noktasındaki aksan birlikte korunur. Ters işlem hazırlanmış metni geri verir. Türkçe harfleri sadeleştir seçimi ise I ve İ'yi aynı I yapar: bu çoktan-bire hazırlama tersinir değildir."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Uzun mesaj, aynı sayıda anahtar",
-      "body": "k ile k+m aynı dönüşümdür. Dolayısıyla m harfli bu ailede m farklı kaydırma bulunur; bunlardan k=0 özdeşliktir. Mesaj uzayınca bu sayı büyümez. Bütün anahtarları denemek bütün adayları verir, fakat hangisinin amaçlanan metin olduğunu kendi başına söylemez. Bir düz harfin hangi şifreli harfe karşılık geldiğini gerçekten biliyorsan anahtarın kalan sınıfını doğrudan bulursun; tahmin edilen bir sözcük ise yalnız koşullu ipucudur.",
+      "heading": "İki başlangıcı birlikte izle",
+      "body": "Biri Y’den, öteki Z’den yola çıkan iki taş birer adım atınca Z ve A’ya varır. Sayılarını düz bir çizgide görürsen 25 ve 0 birbirinden uzak durur. Oysa halkadaki bir sonraki konum hâlâ hemen önündedir.",
       "formula": "k ≡ C − P (mod m)<br>E<sub>b</sub>(E<sub>a</sub>(P)) = E<sub>(a+b) mod m</sub>(P)",
-      "formulaNote": "İki kez kaydırmak bu aileyi büyütmez: aynı alfabe üzerinde tek bir toplam kaydırmaya eşittir."
+      "formulaNote": "İki kez kaydırmak bu aileyi büyütmez: aynı alfabe üzerinde tek bir toplam kaydırmaya eşittir.",
+      "more": "Uzun mesaj, aynı sayıda anahtar",
+      "further": [
+        "k ile k+m aynı dönüşümdür. Dolayısıyla m harfli bu ailede m farklı kaydırma bulunur; bunlardan k=0 özdeşliktir. Mesaj uzayınca bu sayı büyümez. Bütün anahtarları denemek bütün adayları verir, fakat hangisinin amaçlanan metin olduğunu kendi başına söylemez. Bir düz harfin hangi şifreli harfe karşılık geldiğini gerçekten biliyorsan anahtarın kalan sınıfını doğrudan bulursun; tahmin edilen bir sözcük ise yalnız koşullu ipucudur."
+      ],
+      "advancedFormula": true
     },
     {
       "heading": "Harfler değişir, çakışma olasılığı kalır",
@@ -51,7 +66,7 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
     }
   ],
   "lab": {
-    "intro": "Önce Y’nin izini sür. Sonra aynı hareketi bir sözcüğün bütün harflerine uygula. Ters yönde ilerlerken boşluğa ve küçük harflere ne olduğuna da bak.",
+    "intro": "Atölyedeki ileri kaydırmada bir harf seç. Önce halkadaki adımları say, sonra çıkan harfle karşılaştır.",
     "experiments": [
       {
         "title": "Z'den sonra hangi harf gelir?",
@@ -98,16 +113,14 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
     }
   ],
   "worked": {
-    "title": "Anahtarı bul, değişmezi hesapla",
-    "prompt": "A–Z halkasında A’nın numarası 0. Bir A’nın D’ye dönüştüğünü biliyorsun. DQDQDV EDQDQD metninin kaydırmasını ve ilk hâlini bul. Boşluğu çıkarıp iki ayrı konum seçersen harflerin aynı olma olasılığı kaçtır?",
+    "title": "X ve Y için beş adım",
+    "prompt": "X ve Y’yi beşer adım kaydırırsan hangi iki harf yan yana görünür?",
     "steps": [
-      "A indisi 0, D indisi 3: k≡3−0≡3 (mod 26). Bilinen eşleşme bütün kaydırmayı belirler; diğer olasılıklar aynı kalan sınıfına iner.",
-      "Her şifreli indisten 3 çıkar: D 3→A 0, Q 16→N 13, V 21→S 18, E 4→B 1. Boşluğu koru: ANANAS BANANA.",
-      "A 6, N 4, B 1, S 1 olduğundan N=12. Aynı harfli sıralı farklı konum çifti 6×5+4×3+1×0+1×0=42; bütün farklı sıralı çiftler 12×11=132.",
-      "IC=42/132=7/22≈0,318182. Şifreli metinde aynı adetler D, Q, E, V harflerine taşındığından aynı oran çıkar; sayım tablosu bunu doğrular.",
-      "Anahtarın belirlenmesi A↔D bilgisinden geldi. IC bütün 26 kaydırmada aynı olduğundan yalnız IC'ye bakarak k 3 seçilemez."
+      "X’in numarası 23, Y’ninki 24’tür.",
+      "Beşer adım eklediğinde 28 ve 29 elde edersin.",
+      "Bir tam tur çıkarınca 2 ve 3 kalır."
     ],
-    "result": "A’nın D’ye karşılık gelmesi üç harflik kaymayı belirler. Örnekte çözülen iki sözcük ANANAS ve BANANA’dır. İki ayrı konumu seçince harflerin aynı olma oranı 7/22’dir. Alfabeyi birlikte kaydırınca eşit harfler hâlâ birbirine eşit kalır. Bu yüzden aynı oranı bulmak tek başına hangi kaymanın kullanıldığını söylemez."
+    "result": "İkinci ve üçüncü numaralı yerlerde C ve D vardır. İki harf yine komşudur."
   },
   "misconceptions": [
     {
@@ -178,15 +191,15 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
   },
   "quiz": [
     {
-      "question": "A–Z'de önce k 9, sonra k 20 uygulanıyor. Birleşik dönüşüm hangisidir?",
+      "question": "Z’den başlayıp dört adım ileri giderken hangi harfe varırsın?",
       "options": [
-        "k 29 adlı 26 dışı yeni bir dönüşüm",
-        "k 3",
-        "k 11",
-        "676 farklı dönüşümden herhangi biri"
+        "C harfi",
+        "D harfi",
+        "E harfi",
+        "B harfi"
       ],
       "answer": 1,
-      "explanation": "Kaydırmalar toplanır: 9+20=29≡3 (mod 26). Anahtar çiftlerinin sayısı ile farklı bileşkelerin sayısı aynı değildir."
+      "explanation": "Birinci adım A’ya, sonraki üç adım sırasıyla B, C ve D’ye götürür."
     },
     {
       "question": "Türkçe harfleri sadeleştir seçiliyken k 0, I ve İ'yi I yapıyor. Ters işlem neden ilk ayrımı geri getiremiyor?",
@@ -262,5 +275,12 @@ window.ACELYA_DIGEST["sezar-sifre"] = {
       "question": "Dört adım saymana rağmen neden C’nin numarası 2 görünüyor?",
       "description": "Adım sayacında 4 yazıyor. Y’den başlayan iz Z ve A üzerinden B’ye, ardından C’ye uzandı."
     }
+  },
+  "reading": {
+    "question": "Birbirinin komşusu iki harf, biri Z’yi geçince de komşu kalır mı?",
+    "intro": "Y ve Z harflerini iki ayrı taşın üzerine yazıp bir alfabe halkasına koydun. Her hamlede iki taşı da aynı sayıda ileri götürüyorsun. İçlerinden biri A’ya varınca taşlar birbirinden uzaklaşacak mı?",
+    "lens": "Y’nin karşısındaki harfi her adımda söyle. A’ya geldiğinde kaç adım attığınla A’nın numarasını yan yana oku.",
+    "practice": "Harfler arasındaki mesafeyi izle",
+    "takeaway": "Halkada yürüdüğün mesafe ile geldiğin yerin numarasını ayırt et. İki taşı birlikte ilerlettiğinde biri başa dönse bile aralarındaki adım sayısı korunur."
   }
 };

@@ -5,19 +5,23 @@ window.ACELYA_DIGEST["sefer-tarifesi-ve-seyir-defteri"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
-  "hook": "Kuzey İskelesi’nde vapurun tarifesi 09.10’u gösteriyor. Seyir defterinde halatların alındığı an yazılı. Bu iki zamanı karşılaştırarak yolcuların erken mi, geç mi hareket ettiğini nasıl sınarsın?",
-  "predict": "Halat kaydına göre vapur tarifeden kaç dakika önce ya da sonra kalkar?",
+  "tagline": "Gece yarısını geçen bir seferde iki saati aynı eksene yerleştirip olayların eşleşmesini denetliyor.",
+  "hook": "Tarifedeki vapur tam vaktinde kalktı mı? Kuzey İskelesi’nde bir yolcu 09.10’u gösteren tarifeyi saklamış. Kaptan ise halatların alındığı saati kaydetmiş. Vapurun gecikip gecikmediğine karar vermek için yan yana koyman gerekenler yalnızca iki saat mi?",
+  "predict": "Gerçek kalkıştan tarifedeki saati çıkarırsan seçtiğin seferde farkın işareti ne olur?",
   "transfer": {
-    "prompt": "Bir geminin tarifesinde kalkış 23.55, seyir defterinde kalkış ertesi gün 00.08 görünüyor. İki kaydın aynı sefere ait olduğunu doğruladıktan sonra gecikmeyi nasıl hesaplarsın?",
-    "answer": "İki kaydın aynı saat dilimini ve aynı kalkış anını esas aldığını kontrol et. Gece yarısına kadar 5, ertesi gün de 8 dakika geçmiştir. Tarihleri hesaba kattığında gecikmeyi 13 dakika bulursun."
+    "prompt": "Bir otobüsün tarifesinde varış 15.20, yolcunun biletinde iniş 15.25. Beş dakika geciktiğini söyleyebilir misin?",
+    "answer": "Varış ile yolcunun araçtan inişi aynı an olmayabilir. Aynı durak ve seferin varış kaydını bulup tarifede belirtilen olayla karşılaştırırım."
   },
-  "bigIdea": "Aynı gün, yön ve iskele için seyir defterindeki kalkış saatinden tarifedeki saati çıkar. Halatların alınmasını kalkış saydığımız bu örnekte pozitif fark gecikme, negatif fark erken hareket demektir. Tek seferden haftalık bir gecikme ortalaması çıkarılamaz.",
+  "bigIdea": "Tarife yolcunun karşısına bir plan çıkarır. Seyir defteri belirli bir yolculuğun olaylarını kaydeder. İki zamanı karşılaştırmadan önce günün, yönün, iskelenin ve kalkışın nasıl tanımlandığının uyuştuğunu denetle.",
   "story": [
     "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Bir belge yolcunun bekleyebileceği saati düzenler, öteki belirli bir seferde görülen zamanı bildirir. Aynı tarihe, yöne ve iskeleye bakmak iki belgenin karşılaştırılmasını sağlar.",
     "“Salı / Kuzey İskelesi / planlı kalkış 09.10” “Salı / Kuzey İskelesi / halatlar alındı 09.22” İki zamanın aynı saat sistemini ve aynı kalkış tanımını kullandığını denetle. İskeleye varışla halatın alınmasını karşılaştırmak başka bir bekleme süresi verir. Tek seferin on iki dakika gecikmesi bütün hattın genel dakikliğini göstermez. Bunun için farklı günlerde aynı kuralla toplanmış çok sayıda gerçek kalkış gerekir."
   ],
   "core": [
+    {
+      "heading": "Bir iskele, üç an",
+      "body": "Biniş kapısının kapanmasını, son halatın alınmasını ve vapurun hareketini izle. Bu üç olay birbiri ardına gerçekleşebilir. Bir kaynak ilkini, öteki sonuncusunu tutuyorsa ölçtüğün farkın bir bölümü kalkış hazırlığının süresi olabilir."
+    },
     {
       "heading": "Tarife",
       "body": "Planlanmış seferin güzergâh ve saatlerini yolculara bildiren çizelge. 09.10 o gün için vaat edilen kalkış saatidir. Tarifede tekil seferin gerçekten kalktığına dair kayıt yoktur. Gecikme ölçütüne temel olacak beklenen zaman tarifeden gelir. Mevsimlik değişiklik veya başka yönün saatini kullanmak karşılaştırmayı bozar."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["sefer-tarifesi-ve-seyir-defteri"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Salı gününün tarife satırıyla seyir defterindeki işlemi karşılaştır. Halatın alınmasını bu örnekte kalkış kabul ediyoruz.",
     "experiments": [
       {
-        "title": "Basılı tarife · ilk okuma",
-        "predict": "Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
-        "do": "“Basılı tarife” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "Planı bul",
+        "predict": "Tarife tek başına yolcunun iskeleden ne zaman ayrıldığını söyler mi?",
+        "do": "Basılı tarifede kalkış saatinin yanında gün ve iskele adını bul.",
         "observe": "09.10 o gün için vaat edilen kalkış saatidir. Tarifede tekil seferin gerçekten kalktığına dair kayıt yoktur.",
-        "explain": "Gecikme ölçütüne temel olacak beklenen zaman tarifeden gelir. Mevsimlik değişiklik veya başka yönün saatini kullanmak karşılaştırmayı bozar."
+        "explain": "Gecikme ölçütüne temel olacak beklenen zaman tarifeden gelir. Mevsimlik değişiklik veya başka yönün saatini kullanmak karşılaştırmayı bozar.",
+        "id": "deney-basili-tarife-ilk-okuma"
       },
       {
-        "title": "Sefer kaydı · karşılaştırma",
-        "predict": "“Sefer kaydı” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? 09.10 o gün için vaat edilen kalkış saatidir. Tarifede tekil seferin gerçekten kalktığına dair kayıt yoktur.",
-        "do": "“Sefer kaydı” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "Kaydı çıkar",
+        "predict": "09.22’den 09.10’u çıkardığında işaretin artı olması ne anlatır?",
+        "do": "Sefer kaydında halatların alınışını bul. Planlı saati bu zamandan çıkar.",
         "observe": "Kayıt aynı kalkış olayını temsil ediyorsa saat farkı on iki dakikadır.",
-        "explain": "İki zamanın aynı saat sistemini ve aynı kalkış tanımını kullandığını denetle. İskeleye varışla halatın alınmasını karşılaştırmak başka bir bekleme süresi verir."
+        "explain": "İki zamanın aynı saat sistemini ve aynı kalkış tanımını kullandığını denetle. İskeleye varışla halatın alınmasını karşılaştırmak başka bir bekleme süresi verir.",
+        "id": "deney-sefer-kaydi-karsilastirma"
       },
       {
-        "title": "Olay tanımı · sınır",
-        "predict": "Aynı gün kentteki bütün vapurların geciktiğini bu iki saatten çıkarabilir misin?",
+        "title": "Tek seferin sınırı",
+        "predict": "Bu iki kayda dayanarak çarşamba seferini de gecikmiş sayabilir misin?",
         "do": "Hangi iskelenin ve hangi günün geçtiğini işaretle. Başka seferler için gözlenen kalkış sayısını say.",
         "observe": "Ölçülebilen fark yalnız kuzey iskelesindeki salı seferinin on iki dakikasıdır. Başka sefer gözlemi yoktur.",
-        "explain": "Tek seferin on iki dakika gecikmesi bütün hattın genel dakikliğini göstermez. Bunun için farklı günlerde aynı kuralla toplanmış çok sayıda gerçek kalkış gerekir."
+        "explain": "Tek seferin on iki dakika gecikmesi bütün hattın genel dakikliğini göstermez. Bunun için farklı günlerde aynı kuralla toplanmış çok sayıda gerçek kalkış gerekir.",
+        "id": "deney-olay-tanimi-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["sefer-tarifesi-ve-seyir-defteri"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte tarife",
-    "prompt": "Çizelgede varış 14.40, defterde yanaşma 14.47 ve yolcu inişinin bitişi 14.55. Varış gecikmesi hangisidir?",
+    "title": "Geceyi geçen vapur",
+    "prompt": "Tarifede cuma 23.55 yazıyor. Aynı seferin kalkışı cumartesi 00.08 olarak kaydedilmiş. Farkı nasıl bulursun?",
     "steps": [
-      "Planlı varışla yanaşma aynı olay olarak tanımlanmışsa 14.47'yi kullan.",
-      "Yolcu inişinin bitişi başka bir işlemin sonudur."
+      "Gece yarısını bir ara durak say. 23.55’ten gece yarısına 5 dakika var.",
+      "Ertesi gün geçen 8 dakikayı bu 5 dakikaya ekle."
     ],
-    "result": "Varış farkı yedi dakikadır; on beş dakika hesabı iniş süresini de içine alır."
+    "result": "Vapur 13 dakika geç kalkmış. Saatlerdeki küçük sayıya bakarak erken kalktığını söylemek gün değişimini yok sayardı."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["sefer-tarifesi-ve-seyir-defteri"] = {
   },
   "quiz": [
     {
-      "question": "“Basılı tarife” ile “Sefer kaydı” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Planlı hareket saatini gerçekleşmiş kalkış gibi saymak",
-        "Kayıt aynı kalkış olayını temsil ediyorsa saat farkı on iki dakikadır.",
-        "Bir seferin gecikmesini hat ortalaması diye vermek"
-      ],
+      "question": "Bir kayıtta 08.50’de yolcu alımı bitmiş. Kalkış tarifede 09.00. Neyi kontrol etmelisin?",
       "answer": 1,
-      "explanation": "İki zamanın aynı saat sistemini ve aynı kalkış tanımını kullandığını denetle. İskeleye varışla halatın alınmasını karşılaştırmak başka bir bekleme süresi verir."
+      "options": [
+        "Yolcuların bilet ücretini",
+        "Kayıtların aynı olayı gösterip göstermediğini",
+        "İki belgenin yazı tipini"
+      ],
+      "explanation": "Yolcu alımının sonu ile kalkış farklı anlar olabilir. Bu örnekte doğrudan on dakikalık erken kalkış çıkaramayız."
     },
     {
-      "question": "Planlanmış seferin güzergâh ve saatlerini yolculara bildiren çizelge Bu tanım hangi terime ait?",
-      "options": [
-        "Seyir kaydı",
-        "Olay tanımı",
-        "Tarife"
-      ],
+      "question": "Aynı sefer için kayıt eksi tarife farkı −4 dakika çıktı. Ne oldu?",
       "answer": 2,
-      "explanation": "Tarife bu örnekte şöyle izlenebilir: 09.10 o gün için vaat edilen kalkış saatidir. Tarifede tekil seferin gerçekten kalktığına dair kayıt yoktur."
+      "options": [
+        "Dört dakika gecikti",
+        "Tam saatinde kalktı",
+        "Dört dakika erken kalktı"
+      ],
+      "explanation": "Ölçülen saat tarifeden önce olduğu için çıkarma işlemi negatif sonuç verdi."
     },
     {
       "question": "Çizelgede varış 14.40, defterde yanaşma 14.47 ve yolcu inişinin bitişi 14.55. Varış gecikmesi hangisidir?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["sefer-tarifesi-ve-seyir-defteri"] = {
       "note": "Belge türü, amaç, muhatap ve içeriği ayırt etmek için örnek çalışma yöntemleri."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Tarifedeki vapur tam vaktinde kalktı mı?",
+    "intro": "Kuzey İskelesi’nde bir yolcu 09.10’u gösteren tarifeyi saklamış. Kaptan ise halatların alındığı saati kaydetmiş. Vapurun gecikip gecikmediğine karar vermek için yan yana koyman gerekenler yalnızca iki saat mi?",
+    "lens": "İki kadranda da 09.10’u bul. Seyir kaydının ibresi bu noktayı geçmiş mi, yoksa henüz oraya ulaşmamış mı?",
+    "takeaway": "Aynı sefer ve aynı olay için kayıt saatinden planlanan saati çıkar. Eksi işaret erken kalkışı gösterir. Bir seferin farkı bütün hattın dakikliğini ölçmeye yetmez.",
+    "practice": "Salı seferinin izini sür"
+  },
+  "moments": {
+    "09.22": {
+      "at": 880,
+      "question": "09.10’u kaç dakika geçtin?",
+      "description": "Saat ibrelerini aynı başlangıç anına göre karşılaştır."
+    },
+    "09.05": {
+      "at": 880,
+      "question": "Vapur tarifeyi bekledi mi?",
+      "description": "Tarifedeki 09.10 ile defterdeki 09.05’in sırasına bak."
+    }
+  }
 };

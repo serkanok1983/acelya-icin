@@ -1,59 +1,76 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["gray-kodu"] = {
   "slug": "gray-kodu",
-  "predict": "Bir adım ilerlediğinde ikili gösterimde hangi bitler değişir, Gray kodunda hangileri değişir?",
+  "predict": "Başlangıcı 7’den 3’e çektiğinde iki gösterimde değişen sütun sayıları nasıl etkilenir?",
   "transfer": {
-    "prompt": "Dairesel bir kadranda sekiz konumu üç bitlik yansıtılmış Gray koduyla etiketliyorsun. Son konumdan ilkine dönerken tek bit değişme kuralı bozulur mu?",
-    "answer": "Son konumun ikili sayısı 111’dir. Bunu bir bit sağa kaymış biçimi 011 ile XOR işlemine sokunca Gray etiketi 100 olur. İlk etiket 000 olduğundan geçişte yalnızca soldaki bit değişir."
+    "prompt": "Düğmeyi son dilimden ilkine çevirdiğinde ne olur?",
+    "answer": "İkili gösterim 1111’den 0000’a geçer. Gray etiketi 1000’den 0000’a gelir. Son sınırda da Gray diskinde tek halka değişir."
   },
   "title": "Gray Kodunda Komşu Sayaç Durumları",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Sayaç 7’den 8’e geçerken bir anlığına sıfır okunabilir mi? İkili gösterimde ve Gray kodunda değişen bitleri say.",
-  "hook": "Döner bir düğme 7’den 8’e geçiyor. Okuyucu, dört lambadan son üçünün söndüğünü görüyor ama ilk lambanın yandığını henüz görmüyor. Düğme sıfıra mı döndü? İki komşu konumun etiketlerini değiştirerek bu karışıklığı nasıl azaltırsın?",
-  "bigIdea": "İki etiketi alt alta yaz. Aynı sütunda farklı işaretler gördüğün her yere bir çentik at. Çentik sayısı iki etiket arasındaki <strong>Hamming uzaklığıdır</strong>. Yansıtılmış Gray kodunda komşu konumlar için bu sayı her zaman birdir. Olağan ikili sayımda ise sağdan sola aktarılan elde, birkaç biti birden değiştirebilir.",
+  "tagline": "On altı konumlu bir düğme her adımda tek lambayı değiştirebilir mi? Seçili dilimden komşusuna geçerken kaç halkada rengin değiştiğine bak.",
+  "hook": "On altı konumlu bir düğme her adımda tek lambayı değiştirebilir mi? Bir düğmenin altında açık ve kapalı alanlardan oluşan dört halka var. Düğmeyi çevirince dört algılayıcı bir sonraki dilimi okuyor. İki dilimin sınırında aynı anda kaç halkanın değiştiğine bakalım.",
+  "bigIdea": "Bir konumun etiketi, konumun sayısal değerinden farklı bir amaç taşıyabilir. Yansıtılmış Gray kodunda ardışık etiketler tek bitte ayrılır. İkili sayılarda bir eklerken elde birkaç sütuna birden yayılabilir.",
   "story": [
     "Düğmenin dört halkasını dört ayrı algılayıcı okuyor. 0111’den 1000’e geçişte her halkada sınır var. Algılayıcılar bu sınırları farklı anlarda geçerse kısa süreliğine 0000 gibi bambaşka bir sözcük okuyabilirsin.",
     "Şimdi aynı iki konuma 0100 ve 1100 etiketlerini ver. Yalnızca ilk halka değişiyor. Bu bitin eski ya da yeni değerini okursan karşına iki komşudan biri çıkar. Bu akıl yürütme, tek sınırı geçtiğini ve diğer bitlerde okuma hatası olmadığını varsayıyor."
   ],
   "core": [
     {
-      "heading": "Sütunları eşleştir",
-      "body": "Her etiketi dört basamakla yaz. 3 için 0011, 4 için 0100 elde edersin. Soldaki sıfırlar eşleşir. Son üç sütunda farklı işaretler gördüğün için iki sözcük arasındaki uzaklık 3’tür."
+      "heading": "Bir adımın iki ölçüsü",
+      "body": "7 ile 8 arasında sayı doğrusunda bir birim vardır. İkili yazımlarını karşılaştırınca 0111 ve 1000 görürsün. Dört basamağın dördü de değişir. Farklı basamak sayısına Hamming uzaklığı denir.",
+      "more": "Sütunları eşleştir",
+      "further": [
+        "<strong>Sütunları eşleştir</strong> Her etiketi dört basamakla yaz. 3 için 0011, 4 için 0100 elde edersin. Soldaki sıfırlar eşleşir. Son üç sütunda farklı işaretler gördüğün için iki sözcük arasındaki uzaklık 3’tür."
+      ]
     },
     {
-      "heading": "Gray etiketini üret",
-      "body": "İkili gösterimin bir kopyasını bir basamak sağa kaydır. Soldaki boşluğa 0 yaz ve en sağdan taşan biti at. 0011’in kopyası 0001 olur. İki satırı sütun sütun karşılaştır. Farklı bitler için 1, eşit bitler için 0 yazınca 0010 çıkar. Bu işlem XOR adını taşır."
+      "heading": "Aynayla yeni bir sıra kur",
+      "body": "Önce 0 ve 1 yaz. Ardına ters sırada 1 ve 0 ekle. İlk iki etiketin başına 0, son ikisinin başına 1 getir. Böylece 00, 01, 11, 10 sırasını kurarsın. Ortada yalnız eklediğin ilk basamak değişir.",
+      "more": "Gray etiketini üret",
+      "further": [
+        "<strong>Gray etiketini üret</strong> İkili gösterimin bir kopyasını bir basamak sağa kaydır. Soldaki boşluğa 0 yaz ve en sağdan taşan biti at. 0011’in kopyası 0001 olur. İki satırı sütun sütun karşılaştır. Farklı bitler için 1, eşit bitler için 0 yazınca 0010 çıkar. Bu işlem XOR adını taşır."
+      ]
     },
     {
-      "heading": "Elde nereye gitti?",
-      "body": "Bir eklediğinde sağ uçtaki ardışık 1’ler ve onların hemen solundaki 0 tersine döner. Gray etiketinin her biti, o basamakla sol komşusunun farklı olup olmadığını bildirir. İkisi birlikte tersine dönerse aralarındaki ilişki korunur. Yalnızca değişen bölgenin sol sınırında tek bir bit tersine döner. En soldaki basamağın komşusunu 0 kabul et."
+      "heading": "Birden çok geçişi ayır",
+      "body": "Dört halka aynı sınırda değişirken algılayıcılardan biri ötekilerden erken geçebilir. O anda eski ve yeni bitlerin karışımı okunabilir. Yalnız bir halka değişirse öbür üçü iki komşunun da ortak bilgisini taşır.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Elde nereye gitti?</strong> Bir eklediğinde sağ uçtaki ardışık 1’ler ve onların hemen solundaki 0 tersine döner. Gray etiketinin her biti, o basamakla sol komşusunun farklı olup olmadığını bildirir. İkisi birlikte tersine dönerse aralarındaki ilişki korunur. Yalnızca değişen bölgenin sol sınırında tek bir bit tersine döner. En soldaki basamağın komşusunu 0 kabul et.",
+        "<strong>undefined</strong>",
+        "İkili sayacın 7’den 8’e geçtiğini biliyorsun. Gray etiketlerinin hangi basamakta ayrılacağını nasıl bulursun?",
+        "7’yi 0111 biçiminde yaz ve sağa kaydırılmış kopyası 0011 ile karşılaştır. Yalnız soldan ikinci sütun farklı. Etiket 0100 olur.",
+        "8 için 1000 ile 0100’ü karşılaştır. İlk iki sütun farklı olduğu için etiket 1100 olur.",
+        "0100 ile 1100’ü alt alta yazınca yalnız ilk sütun ayrılır. Dört lambanın değiştiği ikili geçişi, tek lambanın değiştiği bir geçiş olarak kodladın."
+      ]
     }
   ],
   "lab": {
-    "intro": "Sayaçta önce 7’yi seç. İki etiketin ayrıldığı sütunları saydıktan sonra 14’ü dene. Sayı büyüdükçe daha çok bit mi değişiyor?",
+    "intro": "Düğmenin farklı sınırlarını dene. Tek değişimin hep aynı halkada olup olmadığına bak.",
     "experiments": [
       {
         "id": "deney-gecisten-onceki-sayac-degeri-0",
-        "title": "İlk hareket",
-        "predict": "Sıfırdan bire geçince iki yöntem kaç işaret değiştirir?",
+        "title": "Sıfırdan çıkış",
+        "predict": "İlk iki konum hangi basamakta birbirinden ayrılır?",
         "do": "Başlangıç değerini 0 yap. İki satırda da sağ uçtaki işareti izle.",
         "observe": "İkili gösterim ve Gray kodu aynı adımı atar. 0000, her ikisinde de 0001 olur.",
         "explain": "Sağdaki sıfırı bire çevirmek yeterli. Bir adımın aynı görünmesi diğer adımlarda da aynı sonucu alacağını göstermez."
       },
       {
         "id": "deney-gecisten-onceki-sayac-degeri-7",
-        "title": "Elde zinciri",
-        "predict": "Yediden sekize geçişte ikili sayacın değişim sayısı neden en büyüktür?",
+        "title": "Dört lamba birden",
+        "predict": "İkili satırda bütün lambalar değiştiğinde Gray satırında hangi lamba değişir?",
         "do": "Başlangıcı 7’ye getir. Sağdan sola ilerleyerek önce ikili satırı, ardından Gray satırını oku.",
         "observe": "0111 → 1000 geçişinde dört, 0100 → 1100 geçişinde bir sütun değişir.",
         "explain": "İkili sayımda üç tane 1 sıfırlanır. Elde, soldaki sıfırı bire dönüştürür. Gray kodunda ise son üç basamağın komşularıyla ilişkisi korunur."
       },
       {
         "id": "deney-gecisten-onceki-sayac-degeri-14",
-        "title": "Son komşu",
-        "predict": "On dörtten on beşe geçişte iki değişim sayısı eşit midir?",
+        "title": "On dörtten on beşe",
+        "predict": "Son iki konumda her gösterim kaç basamağı değiştirir?",
         "do": "14’ü seç. Yediden sekize geçişte gördüğün işaretlerden kaçının burada da değiştiğini say.",
         "observe": "İkili satırda 1110 → 1111, Gray satırında 1001 → 1000 geçişini görürsün.",
         "explain": "İki satırda da yalnız son bit değişir. Birinde 0’dan 1’e, ötekinde 1’den 0’a geçmesi uzaklığı etkilemez."
@@ -75,12 +92,14 @@ window.ACELYA_DIGEST["gray-kodu"] = {
     }
   ],
   "worked": {
-    "prompt": "İkili sayacın 7’den 8’e geçtiğini biliyorsun. Gray etiketlerinin hangi basamakta ayrılacağını nasıl bulursun?",
+    "title": "Yediden sekize",
+    "prompt": "İki farklı diskte 7 ile 8 sınırında kaç halka değişir?",
     "steps": [
-      "7’yi 0111 biçiminde yaz ve sağa kaydırılmış kopyası 0011 ile karşılaştır. Yalnız soldan ikinci sütun farklı. Etiket 0100 olur.",
-      "8 için 1000 ile 0100’ü karşılaştır. İlk iki sütun farklı olduğu için etiket 1100 olur."
+      "İkili etiketleri alt alta yaz. 0111 ve 1000 hiçbir sütunda aynı değil.",
+      "Gray diskinde bu dilimlerin etiketleri 0100 ve 1100.",
+      "Son üç sütun iki Gray etiketinde de 100 kalır."
     ],
-    "result": "0100 ile 1100’ü alt alta yazınca yalnız ilk sütun ayrılır. Dört lambanın değiştiği ikili geçişi, tek lambanın değiştiği bir geçiş olarak kodladın."
+    "result": "İkili diskte dört halka, Gray diskinde yalnız en dıştaki halka değişir."
   },
   "misconceptions": [
     {
@@ -124,14 +143,14 @@ window.ACELYA_DIGEST["gray-kodu"] = {
   },
   "quiz": [
     {
-      "question": "Geçişten önceki sayaç değeri → 0. “İkili sayaçta değişen bit” satırında hangi değeri bulursun?",
+      "question": "Gray etiketleri 0011 ve 0110 olan iki dilim komşu olabilir mi?",
       "options": [
-        "4 bit",
-        "1 bit",
-        "2 bit"
+        "Evet, ikisinde de iki lamba yanıyor.",
+        "Hayır, iki basamak değişiyor.",
+        "Evet, ikisi de 0 ile başlıyor."
       ],
       "answer": 1,
-      "explanation": "Her ikisi de 0000'dan 0001'e gider, tek geçişte ayrım görünmez. Sayaç 0000 → 0001. Gray 0000 → 0001."
+      "explanation": "Soldan ikinci ve dördüncü basamaklar farklı. Komşu Gray etiketlerinde yalnız bir basamak değişir."
     },
     {
       "question": "Gray Kodunda Komşu Sayaç Durumları örneğinden hangi yorum çıkarılabilir?",
@@ -178,5 +197,24 @@ window.ACELYA_DIGEST["gray-kodu"] = {
       "note": "Komşu kodlar arasındaki tek bit farkını ve kodun kullanım alanını açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "On altı konumlu bir düğme her adımda tek lambayı değiştirebilir mi?",
+    "intro": "Bir düğmenin altında açık ve kapalı alanlardan oluşan dört halka var. Düğmeyi çevirince dört algılayıcı bir sonraki dilimi okuyor. İki dilimin sınırında aynı anda kaç halkanın değiştiğine bakalım.",
+    "lens": "Her sütunda üstteki ve alttaki lambayı karşılaştır. İkili sayıdaki son üç basamak sıfırlanırken Gray satırında kaç ok gördüğünü say.",
+    "practice": "Döner diski oku",
+    "takeaway": "Bir sınırdaki değişimi ölçmek için iki etiketi alt alta yaz ve farklı sütunları say. Diskin son diliminden ilkine geçerken de aynı ölçüyü kullan."
+  },
+  "moments": {
+    "7 ve 8": {
+      "at": 980,
+      "question": "Gray satırında tek ok hangi sütunda kaldı?",
+      "description": "0100 ile 1100 arasında yalnız en soldaki basamak değişir."
+    },
+    "3 ve 4": {
+      "at": 980,
+      "question": "İkili satırdaki kaç sütun değişmeden kaldı?",
+      "description": "0011’den 0100’a geçerken yalnız en soldaki 0 korunur."
+    }
+  }
 };

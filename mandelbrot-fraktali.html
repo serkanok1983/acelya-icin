@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mandelbrot Laboratuvarı: Sınırın İki Yanı</title>
-  <meta name="description" content="Bir piksel seç ve sıfırın yörüngesini bul. İki adımda tekrarlanan bir sayıyla beşinci adımda kaçan bir sayının haritada bıraktığı izleri karşılaştır.">
+  <meta name="description" content="Bir noktanın çembere değmesi kaçtığını gösterir mi? Gerçek eksende iki farklı c değeri için sıfırın izini sür.">
   <link rel="stylesheet" href="shared/theme.css">
   <script src="shared/app.js"></script>
   <style>
@@ -22,6 +22,7 @@
     #mandelLab button:disabled{opacity:.45;cursor:default}#mandelLab button:focus-visible,#mandelLab input:focus-visible,#mandelLab select:focus-visible,#mandelLab canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     @media(max-width:760px){.mb-grid{grid-template-columns:1fr}.mb-panel{padding:16px}.mb-parameter{grid-template-columns:1fr 1fr;padding:14px}.mb-tabs button{flex-basis:100%}body.app-page #mandelLab canvas.mb-canvas{height:360px}.mb-readouts{gap:7px}.mb-readout{padding:10px}.mb-readout strong{font-size:.94rem}.mb-table th,.mb-table td{padding:8px}.mb-note{font-size:.83rem}}
   </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-oruntu.js"></script>
@@ -29,7 +30,26 @@
 <body class="app-page" data-page="mandelbrot-fraktali">
 <div class="app-content" id="mandelLab">
   <h1>Mandelbrot: Sınırın İki Yanı</h1>
-  <p class="hint">Sıfırdan başla. Bir örnekte ikinci, diğerinde dördüncü adımda duracaksın. Önce ekrandaki sayının karesini alıp c ekle. Ardından <strong>Sonraki</strong> düğmesiyle hesabını kontrol et.</p>
+  <section class="field-study" data-after-concepts id="kacisin-ani" aria-labelledby="kacisin-ani-baslik">
+  <h3 id="kacisin-ani-baslik">Çemberin çapında ilerle</h3>
+  <p>Gerçek eksende iki farklı c değeri için sıfırın izini sür. İlk kez sınırın dışına çıkan adımla yalnız sınıra değen adımı ayır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Eksi iki ile artı iki sınırları arasında ardışık adımlar ve kaçış konumu" aria-describedby="kacisin-ani-sonuc">
+    <defs><linearGradient id="kacisin-ani-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kacisin-ani-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kacisin-ani-a">Adım <b></b></label><input id="kacisin-ani-a" type="range" min="0" max="5" step="1" value="1" data-unit=""></div>
+  <div class="field-row"><label for="kacisin-ani-b">c değeri <b></b></label><input id="kacisin-ani-b" type="range" min="-2" max="1" step="0.5" value="-2" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yörüngeyi ilerlet">Yörüngeyi ilerlet</button>
+    <label for="kacisin-ani-hiz">Hız</label>
+    <select id="kacisin-ani-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kacisin-ani-sonuc" for="kacisin-ani-a kacisin-ani-b"></output>
+  <p>İzleri ayırmak için her adımı ayrı satırda gösteriyoruz. Yalnız yatay konum sayının değerini gösterir. İlk kaçıştan sonra duruyoruz.</p>
+</section>
 <div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">c = −1 · 2. adım</button><button type="button" class="app-btn-ghost" data-scene-example="1">c = 0,5 · 4. adım</button></div>
   <div class="mb-parameter">
     <div class="mb-field"><label for="cReal">c'nin gerçek kısmı</label><input id="cReal" type="text" inputmode="decimal" value="-0,75" aria-describedby="parameterNote"></div>
@@ -127,7 +147,7 @@
       </div>
     </div>
   </section>
-  <details class="mb-sources"><summary>Model ve kaynak notları</summary><p>Bu sayfa z₀ = 0, zₙ₊₁ = zₙ² + c ailesini inceler. Haritanın her pikseli bir parametreyi örnekler; çizilen koyu bölge sonlu hesap yaklaşımıdır. Büyütme en çok 128 kat, hesap bütçesi en çok 1000 adım. Grafiklerin eksenleri boyutsuzdur. Yörüngelerde fiziksel zaman veya hız tanımlanmaz.</p><ul><li><a href="https://math.bu.edu/DYSYS/FRACGEOM/node2.html">Robert L. Devaney · Boston University: The Mandelbrot Set</a> — parametre düzlemi, sıfırın yörüngesi, kaçış ölçütü ve sonlu resmin sınırı.</li><li><a href="https://ocw.mit.edu/courses/18-s997-introduction-to-matlab-programming-fall-2011/pages/fractals-and-chaos/truth-statements-and-logical-indexing/">MIT OpenCourseWare · Mandelbrot hesabı</a> — z₀ = 0 tanımı ve örnekleme yoluyla çizim.</li><li><a href="karmasik-sayilar.html">Karmaşık sayılar laboratuvarı</a> — z² işleminin cebiri ve geometrisi; <a href="julia-fraktali.html">Julia laboratuvarı</a> — parametreyi sabit tutup başlangıç noktalarını değiştiren diğer düzlem.</li></ul></details>
+  <details data-reading-sources class="mb-sources"><summary>Model ve kaynak notları</summary><p>Bu sayfa z₀ = 0, zₙ₊₁ = zₙ² + c ailesini inceler. Haritanın her pikseli bir parametreyi örnekler; çizilen koyu bölge sonlu hesap yaklaşımıdır. Büyütme en çok 128 kat, hesap bütçesi en çok 1000 adım. Grafiklerin eksenleri boyutsuzdur. Yörüngelerde fiziksel zaman veya hız tanımlanmaz.</p><ul><li><a href="https://math.bu.edu/DYSYS/FRACGEOM/node2.html">Robert L. Devaney · Boston University: The Mandelbrot Set</a> — parametre düzlemi, sıfırın yörüngesi, kaçış ölçütü ve sonlu resmin sınırı.</li><li><a href="https://ocw.mit.edu/courses/18-s997-introduction-to-matlab-programming-fall-2011/pages/fractals-and-chaos/truth-statements-and-logical-indexing/">MIT OpenCourseWare · Mandelbrot hesabı</a> — z₀ = 0 tanımı ve örnekleme yoluyla çizim.</li><li><a href="karmasik-sayilar.html">Karmaşık sayılar laboratuvarı</a> — z² işleminin cebiri ve geometrisi; <a href="julia-fraktali.html">Julia laboratuvarı</a> — parametreyi sabit tutup başlangıç noktalarını değiştiren diğer düzlem.</li></ul></details>
 </div>
 <script>
 (() => {
@@ -193,8 +213,27 @@ document.querySelectorAll('[data-scene-example]').forEach(button => {
   function frame(now){if(active==='orbit'&&playing&&!window.AcelyaPause?.isPaused?.()){if(!playTime)playTime=now;if(now-playTime>=180){setStep(+$('orbitStep').value+1);playTime=now;if(+$('orbitStep').value===orbit.points.length-1)stopPlay();}}else playTime=0;requestAnimationFrame(frame);}
   // Exposed pure functions let independent authors reproduce the page's exact counting convention.
   window.MandelbrotLab={trajectory,escapeTime,realTheory,getState:()=>({cr,ci,N,view:{...view},active,step:+$('orbitStep').value}),mapBounds};
-  updateParameter();updateReal();new ResizeObserver(drawActive).observe($('mandelLab'));new MutationObserver(drawActive).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});requestAnimationFrame(frame);
+  updateParameter();updateReal();new ResizeObserver(() => requestAnimationFrame(drawActive)).observe($('mandelLab'));new MutationObserver(drawActive).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});requestAnimationFrame(frame);
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kacisin-ani", ({dot,line,label,gold,mint,red,fmt},n,c)=>{
+    const X=x=>140+50*x;
+    for(const a of [-2,2]){line(X(a),38,X(a),202,red,2,"3 5");label(X(a),24,fmt(a),red);}
+    label(140,24,"c = "+fmt(c),mint);
+    let z=0,k=0;
+    for(;k<=n;k++){
+      const y=50+28*k,x=X(Math.min(2.6,z));
+      line(20,y,274,y);dot(x,y,6,z>2?red:gold);
+      label(311,y+5,fmt(z),mint,13);
+      if(z>2||k===n)break;
+      z=z*z+c;
+    }
+    label(176,229,"Adım "+k,gold);
+    return "Değer "+fmt(z)+". "+(z>2?"Kaçış görüldü.":Math.abs(z)===2?"Sınıra değdi.":"Henüz dışarı çıkmadı.")+(z>2.6?" Sağdaki son işaret ölçeğin dışında.":"");
+  });
 </script>
 </body>
 </html>

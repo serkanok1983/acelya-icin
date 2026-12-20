@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["nusha-farklari-ve-elestirel-aygit"] = {
-  "predict": "İki nüshadaki fiilleri karşılaştırınca anlatıcının tanıklığı hakkında hangi farkı kayda geçirirsin?",
+  "predict": "İki nüshayı yan yana koyduğunda duyu bildiren fiiller farklı mı olacak? Zamirin kime ait olduğunu çözebilecek misin?",
   "transfer": {
-    "prompt": "Bir şiirin üç nüshasından ikisinde “gül”, birinde “kül” yazıyor. “Gül” yazan iki nüshadan biri diğerinden kopyalanmışsa kararını yalnızca çoğunluğa dayandırır mısın?",
-    "answer": "Bir kopya, örneğindeki yazım hatasını da devralabilir. Bu yüzden iki “gül” kaydı aynı kaynağa dayanıyorsa kanıtı iki kez saymış olabilirsin. Dizenin anlamını ve nüshaların ilişkisini tartışıp diğer okumayı eleştirel aygıtta gösterirsin."
+    "prompt": "Bir şiirin iki baskısında aynı satır “gece” ve “gölge” ile bitiyor. İlk kelimeyi seçersen diğerini nasıl korursun?",
+    "answer": "İki baskıya ayırt edici işaretler veririm. İlgili dizeyi belirtip “gece A / gölge B” notunu eklerim. Seçme gerekçemi ayrıca açıklarım."
   },
   "slug": "nusha-farklari-ve-elestirel-aygit",
   "title": "Nüsha Farkları ve Eleştirel Aygıt",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?",
-  "hook": "“Onu gördüm” ile “Onu duydum” aynı anı mı anlatır? Kıyı ile Tepe adlı iki yazmayı karşılaştır. Burada her nüsha metnin bir biçimine tanıklık eder. Öyküdeki kişinin olayı nasıl algıladığı ise ayrı bir sorudur.",
-  "bigIdea": "Metin incelemesinde <strong>tanık</strong>, karşılaştırdığımız yazma gibi metni taşıyan bir kaynaktır. <strong>Eleştirel aygıt</strong> hangi kaynakta hangi sözcüğün geçtiğini gösterir. “Duydum” anlatıcının bir ses işittiğini bildirir. Konuşanın yüzünü de gördüğü sonucu bu fiilden çıkmaz.",
+  "tagline": "Üç kopyadaki farklı fiilleri nüsha işaretleriyle eşleyip kısa bir okuma notu oluşturuyor.",
+  "hook": "“Gördüm” yerine “duydum” yazınca ne değişir? Bir öykünün iki kopyası aynı çeşmeden ve aynı akşamdan söz ediyor. Son sözcüğe gelince anlatıcının o kişiyi nasıl fark ettiği değişiyor. İki okumayı da okura nasıl ulaştırırsın?",
+  "bigIdea": "Bir metnin nüshalarını aynı sözcük konumunda karşılaştırırız. Eleştirel aygıt, seçilen metnin yanında hangi nüshanın hangi farklı okumayı taşıdığını kısa bir notla gösterir.",
   "story": [
     "Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. Cümlenin çatısı iki nüshada da aynı kalıyor. Yüklemin değiştiği yerde anlatıcıyla olay arasındaki mesafe değişiyor. Okura hem seçtiğin metni hem öbür nüshada gördüğün sözcüğü ulaştırman gerekiyor.",
     "“Akşam çeşmenin başında onu gördüm.” “Akşam çeşmenin başında onu duydum.” Eleştirel aygıtta aynı yere ait iki okuma nüsha adlarıyla verilir. Böylece okur editörün seçimini denetleyebilir. İki tanık arasındaki fark, hangi sözcüğü yazarın yazdığını tek başına belirlemez. Bağımsız bir kopya veya yazarın taslağı seçime başka bir dayanak verebilir."
   ],
   "core": [
+    {
+      "heading": "Not nasıl okunur?",
+      "body": "Bu derste K, Kıyı’yı, T, Tepe’yi gösteriyor. “gördüm K / duydum T” diye yazarsan sözcükleri nüshalarına bağlarsın. Daha uzun bir metinde notun başına satır numarasını da eklersin. Bu anahtarı açıklamak, notu ilk kez gören okurun kontrol edebilmesini sağlar."
+    },
     {
       "heading": "Nüsha",
       "body": "Bir eserin belirli bir el yazması veya basılı örneği. “Gördüm” anlatıcının kendisini tanık olarak sunduğunu gösterir. Birinci kişi eki iki nüshada da vardır. Kararı belirleyen, görme eyleminin yerini hangi eylemin aldığıdır."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["nusha-farklari-ve-elestirel-aygit"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Çeşme başındaki iki cümlede önce ortak sözcükleri bul. Ardından son fiili, ait olduğu nüshanın adıyla birlikte kopyala.",
     "experiments": [
       {
-        "title": "Kıyı nüshası · ilk okuma",
-        "predict": "İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?",
-        "do": "“Kıyı nüshası” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "Gören anlatıcı",
+        "predict": "Kıyı nüshasında anlatıcı karşısındaki kişiyi nasıl fark ettiğini söylüyor?",
+        "do": "Kıyı nüshasının son fiilini ve önündeki zamiri birlikte oku.",
         "observe": "“Gördüm” anlatıcının kendisini tanık olarak sunduğunu gösterir.",
-        "explain": "Birinci kişi eki iki nüshada da vardır. Kararı belirleyen, görme eyleminin yerini hangi eylemin aldığıdır."
+        "explain": "Birinci kişi eki iki nüshada da vardır. Kararı belirleyen, görme eyleminin yerini hangi eylemin aldığıdır.",
+        "id": "deney-kiyi-nushasi-ilk-okuma"
       },
       {
-        "title": "Tepe nüshası · karşılaştırma",
-        "predict": "“Tepe nüshası” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? “Gördüm” anlatıcının kendisini tanık olarak sunduğunu gösterir.",
-        "do": "“Tepe nüshası” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "Duyan anlatıcı",
+        "predict": "Tepe nüshasında kişinin yüzünün görüldüğünü söyleyebilir misin?",
+        "do": "Tepe nüshasını aç. İki son fiili nüshaların adlarıyla birlikte ayrı satırlara yaz.",
         "observe": "“Duydum” sesle karşılaşmayı anlatır. Konuşanın yüzünün görüldüğü çıkarılamaz.",
-        "explain": "Eleştirel aygıtta aynı yere ait iki okuma nüsha adlarıyla verilir. Böylece okur editörün seçimini denetleyebilir."
+        "explain": "Eleştirel aygıtta aynı yere ait iki okuma nüsha adlarıyla verilir. Böylece okur editörün seçimini denetleyebilir.",
+        "id": "deney-tepe-nushasi-karsilastirma"
       },
       {
-        "title": "Eleştirel aygıt · sınır",
-        "predict": "Konuşanın “onu” sözcüğüyle kimi kastettiğini iki nüshadan çıkarabilir misin?",
+        "title": "Kimin izi?",
+        "predict": "Fiilin değişmesi “onu” sözcüğünün kime gönderdiğini de belirliyor mu?",
         "do": "İki cümlede duyunun değiştiği sözcüğü ve değişmeden kalan zamiri ayrı göster.",
         "observe": "Tanıklar algının türünü ayırır. İki cümle de algılanan kişinin adını açık bırakır.",
-        "explain": "İki tanık arasındaki fark, hangi sözcüğü yazarın yazdığını tek başına belirlemez. Bağımsız bir kopya veya yazarın taslağı seçime başka bir dayanak verebilir."
+        "explain": "İki tanık arasındaki fark, hangi sözcüğü yazarın yazdığını tek başına belirlemez. Bağımsız bir kopya veya yazarın taslağı seçime başka bir dayanak verebilir.",
+        "id": "deney-elestirel-aygit-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["nusha-farklari-ve-elestirel-aygit"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte nüsha",
-    "prompt": "Bir mektup kopyasında “seni aradım”, ötekinde “seni andım” yazıyor. “Aradım”ı ana metne aldığında başka neyi bastırmalısın?",
+    "title": "Bir dere kenarında",
+    "prompt": "A ve B nüshalarında “dereyi geçtim”, C’de “dereyi gördüm” yazıyor. Ana metin için ilk okumayı seçtin. Notun nasıl olur?",
     "steps": [
-      "İşaretlenecek yer ortak “seni” sözcüğünden sonraki fiildir.",
-      "Ana metinde ilk nüshanın fiilini seçtiğini belirt."
+      "Üçünde de geçen “dereyi” sözcüğünü ortak zemin olarak belirle.",
+      "Aynı yerdeki iki fiili tanıklarıyla birlikte kaydet. “geçtim A B / gördüm C”."
     ],
-    "result": "Alt kayıtta “andım” ile onu taşıyan ikinci nüshayı birlikte göster."
+    "result": "Not, geçiş eyleminin hangi nüshalarda okunduğunu gösteriyor. A ve B birbirinden kopyalanmış olabilir. İki örnek ilk biçimi tek başına kanıtlamaz."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["nusha-farklari-ve-elestirel-aygit"] = {
   },
   "quiz": [
     {
-      "question": "“Kıyı nüshası” ile “Tepe nüshası” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "İki okumayı sessizce birleştirip tek cümle vermek",
-        "“Duydum” sesle karşılaşmayı anlatır. Konuşanın yüzünün görüldüğü çıkarılamaz.",
-        "Nüshaları ayırmadan yalnız sözcük sayısını yazmak"
-      ],
+      "question": "“geldim A / gittim B” notunda hangi nüsha ayrılmayı anlatıyor?",
       "answer": 1,
-      "explanation": "Eleştirel aygıtta aynı yere ait iki okuma nüsha adlarıyla verilir. Böylece okur editörün seçimini denetleyebilir."
+      "options": [
+        "A nüshası",
+        "B nüshası",
+        "İkisi de"
+      ],
+      "explanation": "Her işaret önündeki sözcüğün tanığını bildirir. Burada B, gittim okumasının kaynağıdır."
     },
     {
-      "question": "Bir eserin belirli bir el yazması veya basılı örneği Bu tanım hangi terime ait?",
-      "options": [
-        "Varyant",
-        "Eleştirel aygıt",
-        "Nüsha"
-      ],
+      "question": "İki kopyada da aynı yerde “geldim” yazıyor. Bu sözcük için ne söylersin?",
       "answer": 2,
-      "explanation": "Nüsha bu örnekte şöyle izlenebilir: “Gördüm” anlatıcının kendisini tanık olarak sunduğunu gösterir."
+      "options": [
+        "İki nüsha bütünüyle aynıdır",
+        "Bu kelime birinde kayıptır",
+        "Bu iki tanık arasında fark yok"
+      ],
+      "explanation": "Tek konumda uyuşma bütün metnin aynı olduğunu göstermez. Başka satırlarda farklılık olabilir."
     },
     {
       "question": "Bir mektup kopyasında “seni aradım”, ötekinde “seni andım” yazıyor. “Aradım”ı ana metne aldığında başka neyi bastırmalısın?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["nusha-farklari-ve-elestirel-aygit"] = {
       "note": "Metindeki yayın kararını karşılaştırabileceğin bölüm: Varyant okumanın kaydı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "“Gördüm” yerine “duydum” yazınca ne değişir?",
+    "intro": "Bir öykünün iki kopyası aynı çeşmeden ve aynı akşamdan söz ediyor. Son sözcüğe gelince anlatıcının o kişiyi nasıl fark ettiği değişiyor. İki okumayı da okura nasıl ulaştırırsın?",
+    "lens": "Kıyı ve Tepe nüshalarında son fiili karşılaştır. Sözcükler aynıysa bu noktada okura bildireceğin bir fark kaldı mı?",
+    "takeaway": "Ana metinde bir okuma seçebilir, ötekini kaynağıyla birlikte not edebilirsin. Böylece okur seçimini denetleyebilir.",
+    "practice": "İki fiilin tanığını bul"
+  },
+  "moments": {
+    "duydum": {
+      "at": 880,
+      "question": "Hangi okuma hangi nüshaya ait?",
+      "description": "İki ayrı fiilin önündeki ortak zamiri de oku."
+    },
+    "gördüm": {
+      "at": 880,
+      "question": "İki fiil arasında bildirilecek bir fark var mı?",
+      "description": "Tepe’deki son sözcüğü Kıyı’dakiyle eşleştir."
+    }
+  }
 };

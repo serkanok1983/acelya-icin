@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Collatz Laboratuvarı: Deney ve Kanıt</title>
-  <meta name="description" content="İki sayıya aynı tek ve çift kurallarını uygula. Yollar bir kez buluştuğunda işlem sayıları da eşitlenir mi?">
+  <meta name="description" content="Aynı sayıda birleşen iki yolun hangisi önce biter? 6 ile başlayan yolu 5 veya 3 ile başlayan yolla karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <style>
     .lab-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.lab-tabs button{padding:10px 16px;font:inherit;border:1px solid var(--border);border-radius:9px;cursor:pointer;background:var(--bg-card);color:var(--text)}.lab-tabs button[aria-selected=true]{background:var(--accent);color:#081522}.lab-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:18px;align-items:start}.lab-stage,.lab-panel{min-width:0;display:grid;gap:14px}.lab-panel{padding:20px;border:1px solid var(--border);background:var(--bg-card);border-radius:14px}.lab-panel h2{font-size:1.05rem;margin:0}.lab-field{display:grid;gap:7px}.lab-field label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.lab-field output{color:var(--accent);font-variant-numeric:tabular-nums}.lab-field input[type=range]{width:100%;margin:0}.lab-field select,.lab-field input[type=text]{box-sizing:border-box;min-width:0;width:100%;font:inherit;padding:9px 10px}.lab-row{display:flex;gap:8px;flex-wrap:wrap}.lab-row button{font:inherit;padding:8px 13px;cursor:pointer}.lab-canvas{width:100%;display:block;aspect-ratio:3/2;border:1px solid var(--border);border-radius:14px;background:var(--bg-card)}.lab-canvas.short{aspect-ratio:2/1}.lab-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lab-readout{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);min-width:0}.lab-readout small{display:block;color:var(--text-muted);font-size:.76rem;margin-bottom:6px}.lab-readout strong{font-size:1.12rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.lab-note{font-size:.87rem;line-height:1.65;margin:0}.lab-status{padding:13px 16px;border-left:3px solid var(--accent);background:var(--bg-card);font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}.lab-formula{font-size:1.1rem;line-height:1.8;padding:14px;background:var(--bg-input);border-radius:9px;overflow-wrap:anywhere}.lab-table-wrap{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:10px}.lab-table{width:100%;border-collapse:collapse;font-size:.85rem}.lab-table th,.lab-table td{text-align:left;border-bottom:1px solid var(--border);padding:8px 12px;overflow-wrap:anywhere}.lab-table th{background:var(--bg-input)}.lab-table tr.current{background:var(--bg-input)}.lab-sources{font-size:.85rem;line-height:1.6;margin-top:22px}.lab-grid button:focus-visible,.lab-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.lab-panel{padding:16px}.lab-canvas{aspect-ratio:1/1}.lab-canvas.short{aspect-ratio:4/3}.lab-tabs button{flex:1;padding:10px 8px;font-size:.85rem}}
@@ -13,13 +13,33 @@
     body.app-page .lab-table tr.current td{background:color-mix(in srgb,var(--accent) 18%,var(--bg-card))!important}.lab-row button:disabled{opacity:.45;cursor:default}
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-sayma.js"></script>
 </head>
 <body class="app-page" data-page="collatz">
 <div class="app-content">
   <h1>Collatz: İki Kural, Açık Bir Soru</h1>
-  <p class="hint">Sayı çiftse ikiye böl; tekse üç katının bir fazlasını al. 27 ile başla: 1'e gitmeden önce nereye kadar yükselir? Bir örneği hesaplamakla bütün sayılar için kanıtlamak arasındaki mesafeyi gör.</p>
+  <section class="field-study" data-after-concepts id="ortak-yol" aria-labelledby="ortak-yol-baslik">
+  <h3 id="ortak-yol-baslik">Ortak kuyruğu boya</h3>
+  <p>6 ile başlayan yolu 5 veya 3 ile başlayan yolla karşılaştır. En erken ortak sayıyı görür görmez iki yolun kaç adım farkla biteceğini bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Başlangıçları farklı iki dizinin ortak değerlerinin ve aralarındaki işlem sayısının gösterimi" aria-describedby="ortak-yol-sonuc">
+    <defs><linearGradient id="ortak-yol-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ortak-yol-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ortak-yol-a">İşlem sayısı <b></b></label><input id="ortak-yol-a" type="range" min="0" max="8" step="1" value="3" data-unit=""></div>
+  <label for="ortak-yol-b"><input type="checkbox" id="ortak-yol-b">İkinci yol 3 ile başlasın</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İşlemleri ilerlet">İşlemleri ilerlet</button>
+    <label for="ortak-yol-hiz">Hız</label>
+    <select id="ortak-yol-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ortak-yol-sonuc" for="ortak-yol-a ortak-yol-b"></output>
+  <p>Sarı noktalar iki kayıtta da görülen sayılar. Bir yol 1’e varınca o satırı durduruyoruz.</p>
+</section>
   <div class="lab-tabs" role="tablist" aria-label="Collatz deneyleri">
     <button id="tab-orbit" class="app-btn-ghost" role="tab" aria-selected="true" aria-controls="orbit-panel">Bir sayının yolculuğu</button>
     <button id="tab-survey" class="app-btn-ghost" role="tab" aria-selected="false" aria-controls="survey-panel" tabindex="-1">Başlangıçları karşılaştır</button>
@@ -115,7 +135,27 @@ $('calculateButton').onclick=calculate;$('startNumber').addEventListener('keydow
 function frame(time){const dt=lastTime?Math.min(.05,(time-lastTime)/1000):0;lastTime=time;if(playing){accumulator+=dt;if(accumulator>=.16){accumulator-=.16;const j=+$('stepCursor').value;if(j<orbit.values.length-1){$('stepCursor').value=j+1;updateCursor();}else stopPlay();}}requestAnimationFrame(frame);}requestAnimationFrame(frame);
 ['surveyN','surveyLimit'].forEach(id=>$(id).addEventListener('input',clearSurvey));$('scanButton').onclick=scan;$('stopScan').onclick=()=>{scanToken++;$('scanButton').disabled=false;$('stopScan').disabled=true;updateSurvey('Kullanıcı durdurdu; sonuçlar kısmi.');};$('surveyReset').onclick=()=>{$('surveyN').value=100;$('surveyLimit').value=1000;clearSurvey();};$('inspectRecord').onclick=()=>{if(!survey?.best)return;$('startNumber').value=survey.best.n;$('stepLimit').value=survey.limit;calculate();$('tab-orbit').click();$('tab-orbit').focus();};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,a,summary,[contenteditable=true]')||$('orbit-panel').hidden)return;if(e.code==='Space'){e.preventDefault();$('playButton').click();}else if(e.key.toLowerCase()==='r'){e.preventDefault();move(-orbit.values.length);}});
-tabs();calculate();clearSurvey();new ResizeObserver(drawAll).observe(document.querySelector('.app-content'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+tabs();calculate();clearSurvey();new ResizeObserver(() => requestAnimationFrame(drawAll)).observe(document.querySelector('.app-content'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ortak-yol", ({line,dot,label,mint,gold,grid,ink},n,short)=>{
+  const path=[6,3,10,5,16,8,4,2,1],d=short?1:3;
+  label(176,26,"6 ve "+path[d]+" ile başla",ink,17);
+  for(const k of [0,d]){
+    const y=k?158:77;
+    for(let i=0;i<=Math.min(n,8-k);i++){
+      const x=24+38*i;
+      if(i)line(x-25,y,x-13,y);
+      const same=i+k>=d&&i+k<=n;
+      if(same&&k)line(x,142,x+d*38,93,gold,1,"4 4");
+      dot(x,y,15,grid,same?gold:mint,2);label(x,y+5,path[i+k],ink,14);
+    }
+  }
+  label(176,215,n<d?"İlerlet":"Fark "+d+" adım",gold);
+  return n<d?"Henüz ortak kayıt yok.":"İlk ortak sayı "+path[d]+". 6’dan başlayan "+d+" adım fazla atıyor.";
+});
 </script>
 </body>
 </html>

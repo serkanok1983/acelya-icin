@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ezgisel-cevrim"] = {
   "slug": "ezgisel-cevrim",
-  "predict": "İkinci tuştan üçüncüye geçerken hangi yönde kaç yarım ses ilerleyeceksin?",
+  "predict": "Üçüncü tuşa varana kadar re’den hangi yönde kaç yarım ses uzaklaşırsın?",
   "transfer": {
-    "prompt": "Bir melodi do, mi, re diye ilerliyor. Başlangıç sesini sabit tutup aralıkları yarım ses cinsinden ters çevirirsen do’dan sonra hangi iki sesi duyarsın?",
-    "answer": "Do’dan mi’ye dört yarım ses çıkılır, mi’den re’ye iki yarım ses inilir. Çevrimde do’dan dört yarım ses aşağıdaki la bemole inip iki yarım ses yukarıdaki si bemole çıkarsın."
+    "prompt": "Bir öğrenci ekseni bir yarım ses yukarı taşıyor. İlk ezgiyi değiştirmediğine göre aynadaki sesler ne kadar kayar?",
+    "answer": "Sesin yeni eksene uzaklığı bir, eksenin eski konumuna uzaklığı da bir yarım ses değişir. Yansıyan bütün sesler iki yarım ses yukarı taşınır."
   },
   "title": "Eksen çevresinde ezgisel çevrim",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir besteci re notasını başlangıç ve ayna noktası seçiyor. Bir ezginin iniş ve çıkışlarını tersine çevirirken aynı yarım ses uzaklıklarını nasıl korursun?",
-  "hook": "Bir ezginin iniş ve çıkışlarını tersine çevirirken aynı yarım ses uzaklıklarını nasıl korursun?",
-  "bigIdea": "Adım büyüklüklerini ve yönlerini ayrı kaydetmek ezginin çevrimini sınamak için ölçüt verir. İkinci motif ilk re’yi korur. Sonraki adımlar aynı büyüklüklerde aşağıya yönelir.",
+  "tagline": "Ayna çizgisini değiştirerek aynı seslerin hangi yönde ve kaç yarım ses kaydığını dinliyor.",
+  "hook": "Bir ezginin aynası hangi sesi yerinde bırakır? Bir merdivende önce iki, ardından üç basamak yukarı çıktın. İlk basamağı değiştirmeden aynı uzaklıkları aşağı gidersen nereye varırsın?",
+  "bigIdea": "Eksenin üstünde kalan bir ses, çevrimde aynı uzaklıkla eksenin altına geçer. Her hareketin yarım ses sayısı korunur, yönü tersine döner. Bu işlem notaları sondan başa okumaktan farklıdır.",
   "story": [
     "Bir besteci re notasını başlangıç ve ayna noktası seçiyor. Üç seslik ilk motifte re, mi ve sol duyuluyor. Önce komşu sesler arasındaki adımı say. Ardından re’den başlayarak aynı adımları bu kez karşı yönde atan ikinci motifi dinle.",
     "“Re–mi–sol. Komşu adımlar yukarı 2, ardından yukarı 3 yarım ses.” “Re–do–la. Komşu adımlar aşağı 2, ardından aşağı 3 yarım ses.” Başlangıç eksenine göre ses konumlarını yansıtınca komşu aralıkların işareti tersine döner ve mutlak yarım ses sayıları korunur. Bu karşılaştırmada kromatik yarım sesler esas alındı. Bir dizinin içinde derece sayarak yapılan çevrimde adım adları korunurken yarım ses uzaklıkları farklı çıkabilir."
   ],
   "core": [
+    {
+      "heading": "İki ayrı uzaklık",
+      "body": "İkinci sesin eksene uzaklığını saymakla ikinci sesten üçüncüye atılan adımı saymak farklıdır. Re’yi sıfır alırsan mi artı iki, sol artı beş konumundadır. Son adımın boyu bu ikisinin farkı, yani üç yarım sestir."
+    },
     {
       "heading": "Ezgisel çevrim",
       "body": "Bir motifte aralık yönlerini belirli bir eksene göre tersine çevirme işlemi. Re ile mi arasında iki, mi ile sol arasında üç yarım seslik çıkış bulunur. Adım büyüklüklerini ve yönlerini ayrı kaydetmek ezginin çevrimini sınamak için ölçüt verir."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["ezgisel-cevrim"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Kendi çevrimini dinledikten sonra iki hazır örneği karşılaştır. Her adımın yönünü ve büyüklüğünü ayrı oku.",
     "experiments": [
       {
-        "title": "Yukarı yürüyüş · ilk okuma",
-        "predict": "Bir ezginin iniş ve çıkışlarını tersine çevirirken aynı yarım ses uzaklıklarını nasıl korursun?",
-        "do": "“Yukarı yürüyüş” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "Yukarıda iki adım",
+        "predict": "Re’den mi’ye ve mi’den sol’e atılan adımlar eşit mi?",
+        "do": "Yukarı yürüyüşte komşu iki sesin arasını yarım seslerle ölç.",
         "observe": "Re ile mi arasında iki, mi ile sol arasında üç yarım seslik çıkış bulunur.",
-        "explain": "Adım büyüklüklerini ve yönlerini ayrı kaydetmek ezginin çevrimini sınamak için ölçüt verir."
+        "explain": "Adım büyüklüklerini ve yönlerini ayrı kaydetmek ezginin çevrimini sınamak için ölçüt verir.",
+        "id": "deney-yukari-yuruyus-ilk-okuma"
       },
       {
-        "title": "Aşağı çevrim · karşılaştırma",
-        "predict": "“Aşağı çevrim” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Re ile mi arasında iki, mi ile sol arasında üç yarım seslik çıkış bulunur.",
-        "do": "“Aşağı çevrim” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "Aşağıya çevir",
+        "predict": "İlk sesi koruyup yönü değiştirince ikinci tuş hangisi olur?",
+        "do": "Aşağı çevrimde önce ilk iki tuşu, ardından son ikisini karşılaştır.",
         "observe": "İkinci motif ilk re’yi korur. Sonraki adımlar aynı büyüklüklerde aşağıya yönelir.",
-        "explain": "Başlangıç eksenine göre ses konumlarını yansıtınca komşu aralıkların işareti tersine döner ve mutlak yarım ses sayıları korunur."
+        "explain": "Başlangıç eksenine göre ses konumlarını yansıtınca komşu aralıkların işareti tersine döner ve mutlak yarım ses sayıları korunur.",
+        "id": "deney-asagi-cevrim-karsilastirma"
       },
       {
-        "title": "Kromatik aralık · sınır",
-        "predict": "Başlangıçtaki re’den bitişe kadar iki hareketin toplamı hangi yönde kaç yarım sestir?",
+        "title": "İki uç arasındaki mesafe",
+        "predict": "İki son ses re’ye eşit uzaklıkta mı durur?",
         "do": "İlk sesten son sese aralıkları işaretleriyle topla. İki son sesin eksene uzaklığını karşılaştır.",
         "observe": "İlk motif re’nin beş yarım ses üstünde, çevrilmiş motif beş yarım ses altında biter.",
-        "explain": "Bu karşılaştırmada kromatik yarım sesler esas alındı. Bir dizinin içinde derece sayarak yapılan çevrimde adım adları korunurken yarım ses uzaklıkları farklı çıkabilir."
+        "explain": "Bu karşılaştırmada kromatik yarım sesler esas alındı. Bir dizinin içinde derece sayarak yapılan çevrimde adım adları korunurken yarım ses uzaklıkları farklı çıkabilir.",
+        "id": "deney-kromatik-aralik-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["ezgisel-cevrim"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte ezgisel çevrim",
-    "prompt": "Bir motif aynı perdeden başlayıp önce 4 yarım ses aşağı, sonra 1 yarım ses yukarı gidiyor. Tam çevriminin iki adımı nedir?",
+    "title": "Re’ye göre çevrim",
+    "prompt": "Eksen re. İlk motif re, fa, mi. Çevrilmiş motifin ikinci ve üçüncü sesleri hangileri?",
     "steps": [
-      "Her adımın yarım ses sayısını hareket yönünden ayrı yaz.",
-      "Eksen sabitken iki hareketin yönünü kendi sırasında tersine çevir."
+      "Fa, re’nin üç yarım ses üstünde. Aynadaki karşılığı üç yarım ses aşağıdaki si.",
+      "Mi iki yarım ses yukarıda. İki yarım ses inince do’ya gelirsin."
     ],
-    "result": "Çevrim önce 4 yarım ses yukarı, ardından 1 yarım ses aşağı gider."
+    "result": "Re, si, do dizisinde önce üç yarım ses iner, ardından bir yarım ses çıkarsın."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["ezgisel-cevrim"] = {
   },
   "quiz": [
     {
-      "question": "“Yukarı yürüyüş” ile “Aşağı çevrim” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Çevrim için notaları sondan başa okumak yeterlidir",
-        "İkinci motif ilk re’yi korur. Sonraki adımlar aynı büyüklüklerde aşağıya yönelir.",
-        "Çevrimde ilk adımı ters çevirmek sonraki adımı da kendiliğinden doğrular"
-      ],
+      "question": "Eksen re. Mi’nin karşılığı nedir?",
       "answer": 1,
-      "explanation": "Başlangıç eksenine göre ses konumlarını yansıtınca komşu aralıkların işareti tersine döner ve mutlak yarım ses sayıları korunur."
+      "options": [
+        "La",
+        "Do",
+        "Fa"
+      ],
+      "explanation": "Mi iki yarım ses yukarıda, do iki yarım ses aşağıda kalır."
     },
     {
-      "question": "Bir motifte aralık yönlerini belirli bir eksene göre tersine çevirme işlemi Bu tanım hangi terime ait?",
-      "options": [
-        "Eksen sesi",
-        "Kromatik aralık",
-        "Ezgisel çevrim"
-      ],
+      "question": "Aynı eksende iki kez çevrim uygularsan ne olur?",
       "answer": 2,
-      "explanation": "Ezgisel çevrim bu örnekte şöyle izlenebilir: Re ile mi arasında iki, mi ile sol arasında üç yarım seslik çıkış bulunur."
+      "options": [
+        "Sıra ters döner",
+        "Bir oktav yükselir",
+        "İlk motif geri gelir"
+      ],
+      "explanation": "Her uzaklığın yönü iki kez değiştiğinde ilk işaretine döner."
     },
     {
       "question": "Bir motif aynı perdeden başlayıp önce 4 yarım ses aşağı, sonra 1 yarım ses yukarı gidiyor. Tam çevriminin iki adımı nedir?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["ezgisel-cevrim"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında ses yüksekliği bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir ezginin aynası hangi sesi yerinde bırakır?",
+    "intro": "Bir merdivende önce iki, ardından üç basamak yukarı çıktın. İlk basamağı değiştirmeden aynı uzaklıkları aşağı gidersen nereye varırsın?",
+    "lens": "İlk re’yi aklında tut. İkinci tuşa geçerken aradaki siyah tuşları da say. Üçüncü tuşun ilkine uzaklığını bul.",
+    "takeaway": "Ezgisel çevrimde sırayı koru, işaretli uzaklıkları tersine çevir. Başlangıç ancak seçtiğin eksenle aynı perdedeyse yerinde kalır.",
+    "practice": "Ezginin ayna çizgisini taşı"
+  },
+  "moments": {
+    "Yukarı yürüyüş": {
+      "at": 500,
+      "question": "İkinci tuş ilk re’nin kaç yarım ses üstünde?",
+      "description": "İkinci tuş mi. Re’den mi’ye iki yarım ses çıkılır."
+    },
+    "Aşağı çevrim": {
+      "at": 500,
+      "question": "İkinci tuşa inmek için kaç yarım ses geçtin?",
+      "description": "İkinci tuş do. Re’den do’ya iki yarım ses inilir."
+    }
+  }
 };

@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
   "slug": "tek-sayi-toplam3",
-  "predict": "Köşe karosunu alt sıraya bırakırsan sağ sütunda kaç, son katmanın tamamında kaç karo sayacaksın?",
+  "predict": "Kenar uzunluğunu bir birim artırmak için gereken karo sayısı her adımda kaç artar?",
   "transfer": {
-    "prompt": "Bir kare panonun en alt sırasını ve en sağ sütununu söktüğünde elinde 31 taş var. Köşe taşını yalnızca bir kez saydıysan pano başlangıçta kaç taştan oluşuyordu?",
-    "answer": "Ortak köşeyi sayımdan ayırınca iki eşit kolda toplam 30 taş kalır. Her kolda 15 taş ve uçta bir ortak köşe olduğundan karenin kenarı 16 taştır. Başlangıçta 256 taş vardı."
+    "prompt": "Kenarı dokuz olan bir kareyi tek seferde on bire çıkartırsan kaç taş eklersin?",
+    "answer": "Önce 19, sonra 21 taşlık iki katman eklenir. Toplam 40 taş eder. Aynı sonuca alanları çıkararak da ulaşabilirsin. 121 − 81 = 40."
   },
   "title": "Tek Sayılardan Kareye: Say, Eşle, Kanıtla",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir kareye yeni bir sıra ve sütun ekle. Köşe karosunu iki farklı biçimde say. İlk tek sayıların toplamının neden her seferinde bir kare verdiğini gör.",
-  "hook": "5 × 5 kare için bir arkadaşın “Beş karo sağa, beş karo alta” diyor. Elinde 4 × 4 kare ve yalnızca dokuz yeni karo var. Bir karo daha alman gerekir mi?",
-  "bigIdea": "Kenar bir karo uzadığında sağ sütun ve alt sıra bir köşeyi paylaşır. k + k − 1 yeni karo eklenir. 1, 3, 5 diye büyüyen L parçaları üst üste binmeden kareyi kaplar. İlk n pozitif tek sayının toplamı bu yüzden n² eder.",
+  "tagline": "Bir karenin kenarını birer birer büyüt. Köşeyi iki kez saymadan tek sayıların toplamıyla kare alanı arasındaki bağı keşfet.",
+  "hook": "Dört karoluk bir kenarı beşe çıkarırken neden on karo gerekmez? Bir avluya kare biçiminde taş döşedin. Sağ tarafa bir sütun, alta da bir sıra ekleyeceksin. İki usta beşer taş sipariş etmek istiyor. Birini hangi çizimle ikna edersin?",
+  "bigIdea": "<strong>Bir köşe iki kenara ortaktır.</strong> Kenarı n olan karenin sağına n, altına n + 1 karo eklemek yeter. Böylece ardışık karelerin farkı 2n + 1 olur.",
   "story": [
     "Elindeki küçük kareyi bozmadan büyütmek istiyorsun. Sağ tarafına dört karo diz. Henüz kare elde etmedin. Burası artık beş sütunlu ve dört sıralı bir dikdörtgen. Alta uçtan uca bir sıra ekle. Bu kez beş karo gerekiyor. Arkadaşının onuncu karoyu nereye koyacağını sor.",
     "Şimdi işi ters sırayla yap. Alta dört karo koy, sağ sütunu en son tamamla. Köşe taşı bu kez sağ sütunun beşinci karosu oldu. İki arkadaşın ellerindeki karoları farklı paylaşıyor, ama bitmiş panonun sağ alt köşesinde hâlâ tek bir yer var.",
@@ -20,66 +20,83 @@ window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
   ],
   "core": [
     {
-      "heading": "Köşeyi bir kez say",
-      "body": "Sağa bir sütun, alta bir sıra eklediğinde köşe iki parçaya da değiyor. Önce köşeyi alt sıraya yaz. k karonun yanına sağ sütunun k − 1 karosunu ekle. Şimdi köşeyi sütuna yaz. Bu kez sırada k − 1, sütunda k karo var. İki sayımın toplamı da 2k − 1 eder.",
-      "formula": "k + (k − 1) = 2k − 1<br>Σ<sub>k=1…n</sub> (2k − 1) = n²",
-      "formulaNote": "k ≥ 1; n = 0 için hiç katman yoktur ve boş toplam 0'dır."
+      "heading": "Köşeyi kime verdin?",
+      "body": "Beşe beşlik karenin sağ sütununda beş, alt sırasında da beş yer var. İki listeyi birleştirirken sağ alt köşeyi iki kere yazdın. Beş artı beşten bir çıkarınca dokuz ayrı yer kalır.",
+      "more": "Köşeyi bir kez say",
+      "further": [
+        "<strong>Köşeyi bir kez say</strong> Sağa bir sütun, alta bir sıra eklediğinde köşe iki parçaya da değiyor. Önce köşeyi alt sıraya yaz. k karonun yanına sağ sütunun k − 1 karosunu ekle. Şimdi köşeyi sütuna yaz. Bu kez sırada k − 1, sütunda k karo var. İki sayımın toplamı da 2k − 1 eder.",
+        "k + (k − 1) = 2k − 1<br>Σ<sub>k=1…n</sub> (2k − 1) = n²",
+        "k ≥ 1; n = 0 için hiç katman yoktur ve boş toplam 0'dır.",
+        "<strong>Örneklerden bütün doğal sayılara</strong> Kenar 1 olduğunda bir karo yeter. Bir önceki karenin dolu olduğunu düşün. Yeni L parçasını yerleştirmek, içeride kalan hiçbir karoya dokunmadan daha büyük kareyi tamamlar. Her adımın neden geçerli olduğunu gösterdiğinde, çizmediğin kareler de aynı kanıtın içine girer.",
+        "S₀ = 0<br>S<sub>k+1</sub> = S<sub>k</sub> + 2k + 1 = k² + 2k + 1 = (k + 1)²",
+        "k. katmanın büyüklüğü 2k − 1; k'dan k + 1'e geçerken eklenen büyüklük 2k + 1'dir."
+      ]
     },
     {
-      "heading": "Örneklerden bütün doğal sayılara",
-      "body": "Kenar 1 olduğunda bir karo yeter. Bir önceki karenin dolu olduğunu düşün. Yeni L parçasını yerleştirmek, içeride kalan hiçbir karoya dokunmadan daha büyük kareyi tamamlar. Her adımın neden geçerli olduğunu gösterdiğinde, çizmediğin kareler de aynı kanıtın içine girer.",
-      "formula": "S₀ = 0<br>S<sub>k+1</sub> = S<sub>k</sub> + 2k + 1 = k² + 2k + 1 = (k + 1)²",
-      "formulaNote": "k. katmanın büyüklüğü 2k − 1; k'dan k + 1'e geçerken eklenen büyüklük 2k + 1'dir."
+      "heading": "Katmanların izini sür",
+      "body": "İlk karo tek başına bir kare. Çevresine önce üç, sonra beş, sonra yedi karo koy. Ortaya çıkan dört kenarı da eşit şeklin içinde boşluk kalmadığı için 1 + 3 + 5 + 7 = 4² yazabilirsin.",
+      "more": "Halkayı taşı, sayıyı koru",
+      "further": [
+        "<strong>Halkayı taşı, sayıyı koru</strong> n × n karenin sol üstünden m × m kareyi çıkar. Kalan şekil ortalanmış bir çerçeve değildir. Alt şerit A, n(n − m) hücre taşır. Üst sağ şerit B, m(n − m) hücre taşır; döndürülüp A'nın sağına gelince n + m sütunlu, n − m satırlı dikdörtgen oluşur. Her kaynak hücre bir hedefe gider ve her hedef bir kez kullanılır: bu bir <strong>birebir eşleme</strong>dir. Aynı zamanda m + 1'den n'ye kadar L katmanlarını toplamış olursun.",
+        "Σ<sub>k=m+1…n</sub> (2k − 1) = n² − m² = (n − m)(n + m)",
+        "0 ≤ m ≤ n tam sayıları için geçerlidir. n = m'de iki hücre kümesi de boştur.",
+        "<strong>Bir bütçe, iki kare sınırı</strong> L hücre bütçesiyle tamamlanabilen en büyük karenin kenarındaki hücre sayısı <strong>tam sayı karekökü</strong>dür: √L'nin aşağı yuvarlanmış değeri. Sonuç yalnız n² ≤ L koşulunu sağlamamalı; bir sonraki kare bütçeyi aşmalıdır. Kalan r = L − n² hücre sonraki katmanın bir bölümünü doldurur. Katmanın tamamı 2n + 1 hücre, satın alınması gereken ek miktar ise 2n + 1 − r'dir.",
+        "n = ⌊√L⌋, n² ≤ L < (n + 1)²<br>r = L − n², 0 ≤ r < 2n + 1",
+        "L ≥ 0 bir tam sayıdır. Tam kare bütçede r = 0 olur; bir sonraki katman yine yeni hücre ister."
+      ]
     },
     {
-      "heading": "Halkayı taşı, sayıyı koru",
-      "body": "n × n karenin sol üstünden m × m kareyi çıkar. Kalan şekil ortalanmış bir çerçeve değildir. Alt şerit A, n(n − m) hücre taşır. Üst sağ şerit B, m(n − m) hücre taşır; döndürülüp A'nın sağına gelince n + m sütunlu, n − m satırlı dikdörtgen oluşur. Her kaynak hücre bir hedefe gider ve her hedef bir kez kullanılır: bu bir <strong>birebir eşleme</strong>dir. Aynı zamanda m + 1'den n'ye kadar L katmanlarını toplamış olursun.",
-      "formula": "Σ<sub>k=m+1…n</sub> (2k − 1) = n² − m² = (n − m)(n + m)",
-      "formulaNote": "0 ≤ m ≤ n tam sayıları için geçerlidir. n = m'de iki hücre kümesi de boştur."
-    },
-    {
-      "heading": "Bir bütçe, iki kare sınırı",
-      "body": "L hücre bütçesiyle tamamlanabilen en büyük karenin kenarındaki hücre sayısı <strong>tam sayı karekökü</strong>dür: √L'nin aşağı yuvarlanmış değeri. Sonuç yalnız n² ≤ L koşulunu sağlamamalı; bir sonraki kare bütçeyi aşmalıdır. Kalan r = L − n² hücre sonraki katmanın bir bölümünü doldurur. Katmanın tamamı 2n + 1 hücre, satın alınması gereken ek miktar ise 2n + 1 − r'dir.",
-      "formula": "n = ⌊√L⌋, n² ≤ L < (n + 1)²<br>r = L − n², 0 ≤ r < 2n + 1",
-      "formulaNote": "L ≥ 0 bir tam sayıdır. Tam kare bütçede r = 0 olur; bir sonraki katman yine yeni hücre ister."
-    },
-    {
-      "heading": "Kesin hesap için bir aralık değişmezi",
-      "body": "Sayfanın büyük sayı hesabı yaklaşık karekök almaz. Alt ve üst tam sayı sınırları için alt² ≤ L < üst² koşulunu korur. Aralıktaki orta tam sayının karesi L'yi aşarsa üst sınır, aşmazsa alt sınır değiştirilir. <strong>Döngü değişmezi</strong> denen bu koşul her adımda doğru kalır. Üst − alt = 1 olunca alt, aranan tam sayı kareköktür. BigInt çarpma ve karşılaştırmaları tam sayılarla yapar; çizim sınırı hesap sınırından ayrıdır.",
-      "formula": "alt² ≤ L < üst² ve üst − alt = 1<br>⇒ alt = ⌊√L⌋",
-      "formulaNote": "Girdi en çok 120 rakamdır. Bütçe çizimi n ≤ 16'da yapılır; daha büyük n için sonuç ve eşitsizlikler yine kesindir."
+      "heading": "Eksik kareyi bul",
+      "body": "Yeni bir katmana başlamak onu bitirmeye yetecek sayıda taşın olduğu anlamına gelmez. Elindeki toplamı iki ardışık kare arasında bul. Küçük kareden farkın elindeki artanı, büyük kareden farkın ise eksiğini verir.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Kesin hesap için bir aralık değişmezi</strong> Sayfanın büyük sayı hesabı yaklaşık karekök almaz. Alt ve üst tam sayı sınırları için alt² ≤ L < üst² koşulunu korur. Aralıktaki orta tam sayının karesi L'yi aşarsa üst sınır, aşmazsa alt sınır değiştirilir. <strong>Döngü değişmezi</strong> denen bu koşul her adımda doğru kalır. Üst − alt = 1 olunca alt, aranan tam sayı kareköktür. BigInt çarpma ve karşılaştırmaları tam sayılarla yapar; çizim sınırı hesap sınırından ayrıdır.",
+        "alt² ≤ L < üst² ve üst − alt = 1<br>⇒ alt = ⌊√L⌋",
+        "Girdi en çok 120 rakamdır. Bütçe çizimi n ≤ 16'da yapılır; daha büyük n için sonuç ve eşitsizlikler yine kesindir.",
+        "<strong>Dikdörtgendeki karonun izini sür</strong>",
+        "7 × 7 kareden sol üstteki 3 × 3 parçayı çıkar. Kalan karoları 10 × 4 dikdörtgene taşı. Hedefteki (7, 3) karosunun eski yeri neresi? Koordinatları sol üstten, sıfırdan başlayarak say.",
+        "Alt şeritte 7 × 4 = 28 karo, sağ üst şeritte 4 × 3 = 12 karo var. 28 + 12 = 40, yani 49 − 9.",
+        "Alt şeridi üç sıra yukarı kaydır. (x, y) noktasındaki karo (x, y − 3) noktasına gelir. İlk yedi sütun bu parçayla dolar.",
+        "Sağ üst parçayı döndür. Bu parçadaki (x, y) karosu (9 − y, x − 3) konumuna geçer. Son üç sütun da doldu.",
+        "Hedefte (7, 3) yazdığın için 9 − y = 7 ve x − 3 = 3 olmalı. Buradan y = 2 ve x = 6 çıkar. İzlenen hücre kimliğini 12 yaparak kontrol et.",
+        "(6, 2) konumundaki karo (7, 3) konumuna taşındı. İki parça ayrı sütunlara oturur ve her konumdan tek bir kaynak konuma dönebilirsin. Karo başına 4 cm² sayarsan iki yerleşimin de toplam alanı 160 cm² eder."
+      ]
     }
   ],
   "lab": {
-    "intro": "<strong>Kareyi kur</strong> bölümünde köşe karosunun hangi kola yazılacağını seç. Ardından aynı karoları dikdörtgene taşı. Bütçe deneyinde sayını girdikten sonra <strong>Hesapla</strong> düğmesine bas.",
+    "intro": "Katmanları önce say, sonra aynı taşları başka bir düzende izle.",
     "experiments": [
       {
-        "title": "Bir sonraki kare kaç hücre ister?",
-        "predict": "Köşeyi alt sıra yerine sağ sütunda sayınca yeni katmanın büyüklüğü değişir mi?",
+        "title": "Ortak köşe",
+        "predict": "Köşeyi alt sıradan sağ sütuna aktarırsan toplam kaç taş değişir?",
         "do": "5 × 5 düğmesiyle başla. <strong>Köşeyi sağ sütuna say</strong> düğmesine bas. Sonra 8 × 8 karede iki sayımı yinele.",
         "observe": "Beşli karede 4 + 5 ile 5 + 4 aynı dokuz karoyu verir. Sekizli karede 7 + 8 ile 8 + 7 toplamını karşılaştır.",
-        "explain": "Bir kol uzarken diğeri bir karo kısalır. Her iki sayımda da köşe yalnızca bir defa hesaba girer."
+        "explain": "Bir kol uzarken diğeri bir karo kısalır. Her iki sayımda da köşe yalnızca bir defa hesaba girer.",
+        "id": "deney-bir-sonraki-kare-kac-hucre-ister"
       },
       {
-        "title": "40 hücre gerçekten aynı 40 hücre mi?",
-        "predict": "n = 7, m = 3 halkası dikdörtgene dönüşünce kaç hücre taşımalı? Yalnız toplamların eşitliği, her hücrenin doğru eşlendiğini gösterir mi?",
-        "do": "Halkadan dikdörtgene sekmesinde Sıfırla'ya bas. Birebir eşleme tablosunu aç. İzlenen hücre kimliği'ni önce 12, sonra 13 yap. Son olarak n = m = 6 düğmesine bas.",
+        "title": "Taşların adresi",
+        "predict": "Halkayı açıp dikdörtgen yaptığında iki farklı taş aynı yere gelebilir mi?",
+        "do": "Halkadan dikdörtgene bölümünde Sıfırla'ya bas. Birebir eşleme tablosunu aç. İzlenen hücre kimliği'ni önce 12, sonra 13 yap. Son olarak n = m = 6 düğmesine bas.",
         "observe": "Başlangıçta 49 − 9 = 40; dikdörtgen 10 sütun ve 4 satırdır. A / B sayıları 28 / 12; eşlenmeyen / çift kullanılan hedef 0 / 0'dır. Kimlik 12, B parçasında (6; 2)'den (7; 3)'e; kimlik 13, A'da (0; 3)'ten (0; 0)'a gider. n = m = 6 seçilince hücre sayısı 0 olur ve kimlik seçimi kapanır.",
-        "explain": "Kaynak koordinatları (sütun; satır) biçiminde ve 0'dan başlar. A ötelenir, B döner; iki hedef bölge ayrıdır. 7 + 9 + 11 + 13 = 40 sayımı ile hücre kimliklerinin eşlemesi birbirini tamamlar. Genel dönüşümün tersi, bunun yalnız bu örneğe özgü olmadığını gösterir."
+        "explain": "Kaynak koordinatları (sütun; satır) biçiminde ve 0'dan başlar. A ötelenir, B döner; iki hedef bölge ayrıdır. 7 + 9 + 11 + 13 = 40 sayımı ile hücre kimliklerinin eşlemesi birbirini tamamlar. Genel dönüşümün tersi, bunun yalnız bu örneğe özgü olmadığını gösterir.",
+        "id": "deney-40-hucre-gercekten-ayni-40-hucre-mi"
       },
       {
-        "title": "Kalan, katman maliyeti, eksik",
-        "predict": "73 hücre için kalan 9 ise sonraki kareye kaç hücre eksiktir? Bütçeyi 80'den 81'e çıkarınca hangi okuma sıçrar?",
-        "do": "Bütçeden kareye sekmesinde Sıfırla'ya bas. Altındaki bütçe sınırları tablosunu oku. Sırayla 80 hücre ve 81 hücre düğmelerine bas; sonra Toplam hücre bütçesi L kutusuna 0 yazıp Hesapla'ya bas.",
+        "title": "Son karoyu beklerken",
+        "predict": "Seksen taş hangi kareyi tamamlamaya tam bir taş uzaktadır?",
+        "do": "Bütçeden kareye bölümünde Sıfırla'ya bas. Altındaki bütçe sınırları tablosunu oku. Sırayla 80 hücre ve 81 hücre düğmelerine bas; sonra Toplam hücre bütçesi L kutusuna 0 yazıp Hesapla'ya bas.",
         "observe": "73'te n = 8, kare 64, kalan 9, sonraki katmanın maliyeti 17 ve eksik 8'dir. 80'de n yine 8, kalan 16, eksik 1 olur. 81'de n = 9, kalan 0, sonraki katmanın maliyeti ve eksik miktar 19'dur. 0 bütçede n = 0, kalan 0 ve ilk kareye eksik 1'dir.",
-        "explain": "81 sınırına gelince 17 hücrelik katman tamamlanır. Artık sıradaki hedef 100'dür; 100 − 81 = 19. Bütçenin artması kalan sayacını her zaman artırmaz: yeni kare bitince kalan sıfıra dönebilir."
+        "explain": "81 sınırına gelince 17 hücrelik katman tamamlanır. Artık sıradaki hedef 100'dür; 100 − 81 = 19. Bütçenin artması kalan sayacını her zaman artırmaz: yeni kare bitince kalan sıfıra dönebilir.",
+        "id": "deney-kalan-katman-maliyeti-eksik"
       },
       {
-        "title": "Resim bittiğinde hesap da biter mi?",
-        "predict": "Çizilemeyecek kadar büyük bir karede doğru sonucu nasıl sınarsın? Ondalık karekökün ekranda düzgün görünmesi yeterli mi?",
-        "do": "Bütçeden kareye sekmesinde Sıfırla'ya bas. L kutusuna 288 yazıp Hesapla; ardından 289 ile tekrarla. Son olarak 10³⁰ hücre düğmesine bas. Bu düğme tam sayıyı yazar; kutu 10^30 gibi üs gösterimini kabul etmez.",
+        "title": "Çizimin ötesi",
+        "predict": "288 taşa bir taş ekleyince en büyük karenin kenarı değişir mi?",
+        "do": "Bütçeden kareye bölümünde Sıfırla'ya bas. L kutusuna 288 yazıp Hesapla; ardından 289 ile tekrarla. Son olarak 10³⁰ hücre düğmesine bas. Bu düğme tam sayıyı yazar; kutu 10^30 gibi üs gösterimini kabul etmez.",
         "observe": "288'de n = 16, kare 256, kalan 32 ve eksik 1'dir; hücreler çizilir. 289'da n = 17, kalan 0 ve eksik 35 olur; hücre çizimi kapanır. 10³⁰'da n = 10¹⁵, kalan 0 ve sonraki katmanın maliyeti 2.000.000.000.000.001 hücredir. Tablo bu değerleri üs kısaltması olmadan tam rakamlarıyla gösterir.",
-        "explain": "Çizim sınırı matematiksel bir sınır değildir. Her sonuç için n² ≤ L < (n + 1)² eşitsizliklerini tam sayılarla kontrol edebilirsin. Büyük bütçede milyonlarca hücreyi temsil ediyormuş gibi görünen küçük bir resim üretmek yerine hesap açıkça resimden ayrılır."
+        "explain": "Çizim sınırı matematiksel bir sınır değildir. Her sonuç için n² ≤ L < (n + 1)² eşitsizliklerini tam sayılarla kontrol edebilirsin. Büyük bütçede milyonlarca hücreyi temsil ediyormuş gibi görünen küçük bir resim üretmek yerine hesap açıkça resimden ayrılır.",
+        "id": "deney-resim-bittiginde-hesap-da-biter-mi"
       }
     ]
   },
@@ -98,15 +115,13 @@ window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
     }
   ],
   "worked": {
-    "title": "Dikdörtgendeki karonun izini sür",
-    "prompt": "7 × 7 kareden sol üstteki 3 × 3 parçayı çıkar. Kalan karoları 10 × 4 dikdörtgene taşı. Hedefteki (7, 3) karosunun eski yeri neresi? Koordinatları sol üstten, sıfırdan başlayarak say.",
+    "title": "Bir taş fazla",
+    "prompt": "Kenarında altı taş bulunan bir kareye on dört taş daha getirildi. Yediye yedi avluyu tamamlayabilir misin?",
+    "result": "Avlu tamamlanır ve bir taş artar. O taş sekize sekizlik avlunun ilk taşı olabilir.",
     "steps": [
-      "Alt şeritte 7 × 4 = 28 karo, sağ üst şeritte 4 × 3 = 12 karo var. 28 + 12 = 40, yani 49 − 9.",
-      "Alt şeridi üç sıra yukarı kaydır. (x, y) noktasındaki karo (x, y − 3) noktasına gelir. İlk yedi sütun bu parçayla dolar.",
-      "Sağ üst parçayı döndür. Bu parçadaki (x, y) karosu (9 − y, x − 3) konumuna geçer. Son üç sütun da doldu.",
-      "Hedefte (7, 3) yazdığın için 9 − y = 7 ve x − 3 = 3 olmalı. Buradan y = 2 ve x = 6 çıkar. İzlenen hücre kimliğini 12 yaparak kontrol et."
-    ],
-    "result": "(6, 2) konumundaki karo (7, 3) konumuna taşındı. İki parça ayrı sütunlara oturur ve her konumdan tek bir kaynak konuma dönebilirsin. Karo başına 4 cm² sayarsan iki yerleşimin de toplam alanı 160 cm² eder."
+      "Sağa altı taş yerleştir. Alt sırada köşe dahil yedi boş yer var.",
+      "Gereken sayı 6 + 7 = 13. Son alanı kontrol etmek için 36 + 13 = 49 hesabını yap."
+    ]
   },
   "misconceptions": [
     {
@@ -177,15 +192,15 @@ window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
   },
   "quiz": [
     {
-      "question": "8 × 8'lik kareden 9 × 9'luk kareye geçerken kaç hücre eklenir?",
-      "options": [
-        "8 hücre",
-        "16 hücre",
-        "17 hücre",
-        "18 hücre"
-      ],
+      "question": "Kenarında on karo olan bir kareyi on bire çıkarmak için kaç yeni karo gerekir?",
       "answer": 2,
-      "explanation": "Yeni alt satır 9, sağ sütunun kalan kısmı 8 hücredir: 9 + 8 = 17. 9² − 8² = 81 − 64 de aynı sonucu verir. 18 saymak ortak köşeyi iki kez sayar."
+      "options": [
+        "20",
+        "22",
+        "21",
+        "11"
+      ],
+      "explanation": "Sağ sütunda 10, köşe dahil alt sırada 11 yeni karo vardır."
     },
     {
       "question": "L = 80 bütçede n = 8 bulunuyor. Bir sonraki kareye kaç hücre eksiktir?",
@@ -256,5 +271,12 @@ window.ACELYA_DIGEST["tek-sayi-toplam3"] = {
       "question": "Alt sırada yerleşmeyi bekleyen karolardan hangisinde köşe işareti var?",
       "description": "Yedi sarı karo yerinde. Alt sıradaki altıncı karo taşınıyor. Onu izleyecek iki karodan sonuncusu köşe işaretini taşıyor."
     }
+  },
+  "reading": {
+    "question": "Dört karoluk bir kenarı beşe çıkarırken neden on karo gerekmez?",
+    "intro": "Bir avluya kare biçiminde taş döşedin. Sağ tarafa bir sütun, alta da bir sıra ekleyeceksin. İki usta beşer taş sipariş etmek istiyor. Birini hangi çizimle ikna edersin?",
+    "lens": "Sarı karoları izlerken sağ alt köşeye dikkat et. Sütunu önce bitirirsen alt sırada kaç boş yer kalır?",
+    "practice": "Kareyi bir sıra büyüt",
+    "takeaway": "Bir karodan başladığında her yeni katman bir sonraki tek sayı kadar karo ister. Son karenin alanı, kullandığın bütün katmanların toplamını tek çarpımla verir."
   }
 };

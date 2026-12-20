@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Sekiz boncukla sekiz farklı üçlü oluşturabilir misin? Son boncuğu değiştir, pencere başa dönerken hangi üçlünün eksildiğini izle.">
+  <meta name="description" content="Tek boncuğu değiştirdiğinde kaç okuma etkilenir? Son işareti farklı iki dizide aynı başlangıcı seç.">
   <title>Sekiz İşarette Bütün İkili Üçlüler</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="de-bruijn-dongusu">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Sekiz İşarette Bütün İkili Üçlüler</h1><p>Sekiz boncukla sekiz farklı üçlü oluşturabilir misin? Son boncuğu değiştir, pencere başa dönerken hangi üçlünün eksildiğini izle.</p></header>
+<section class="field-study" data-after-concepts id="boncuk-okuma" aria-labelledby="boncuk-okuma-baslik">
+  <h3 id="boncuk-okuma-baslik">İki bilekliği yan yana oku</h3>
+  <p>Son işareti farklı iki dizide aynı başlangıcı seç. Üçlüleri oku ve iki dizinin hangi pencerelerde ayrıldığını bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Son boncuğu farklı iki dizinin üst üste gelen üçlü pencereleri" aria-describedby="boncuk-okuma-sonuc">
+    <defs><linearGradient id="boncuk-okuma-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#boncuk-okuma-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="boncuk-okuma-a">Başlangıç <b></b></label><input id="boncuk-okuma-a" type="range" min="1" max="8" step="1" value="5" data-unit=""></div>
+  <label for="boncuk-okuma-b"><input type="checkbox" id="boncuk-okuma-b">Halkayı düz şerit gibi oku</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Okuma yerini kaydır">Okuma yerini kaydır</button>
+    <label for="boncuk-okuma-hiz">Hız</label>
+    <select id="boncuk-okuma-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="boncuk-okuma-sonuc" for="boncuk-okuma-a boncuk-okuma-b"></output>
+  <p>Her sırada ilk iki boncuğu tekrar gösteriyoruz. Böylece halka başa döndüğünde okumanın nasıl sürdüğünü görebilirsin.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Okunan pencere sayısı</h2>
       <p>Bir kâğıt şeride 00010111 yazıp uçlarını yapıştır. Saydam bir pencereden art arda üç işaret görülebiliyor. Pencereyi birer yer kaydırırken okuduğun üçlüleri kaydet. Şeridin sonuna geldiğinde pencere halkanın başındaki işaretleri de görür.</p>
@@ -43,5 +64,25 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("boncuk-okuma", ({box,label,line,mint,gold,grid,ink},n,flat)=>{
+    const list=[];
+    for(const [j,s] of ["00010111","00010110"].entries()){
+      const y=43+81*j;
+      for(let i=0;i<(flat?8:10);i++){
+        const x=19+32*i;
+        box(x,y,27,33,i>=n-1&&i<n+2?i===7?gold:mint:grid);
+        label(x+13,y+22,s[i%8],i>=n-1&&i<n+2?"#102032":ink);
+      }
+      const r=(flat?s:s+s).slice(n-1,n+2);
+      list.push(r);label(176,y+59,r.length===3?r:"Eksik",j?gold:mint,17);
+    }
+    label(176,23,n+". boncuktan başla");
+    label(176,229,list[0].length<3?"Tam pencere yok":list[0]===list[1]?"Aynı":"Farklı");
+    return list[0].length<3?"Şerit bitti.":list.join(" ve ")+".";
+  });
+</script>
 </body>
 </html>

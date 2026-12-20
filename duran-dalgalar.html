@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Duran Dalgalar: Tel, Hava Sütunu ve Harmonikler</title>
-  <meta name="description" content="Telin ortasına hafif bir boncuk tak. Duran dalgayı ağır çekimde izlerken tel dümdüz göründüğü anda hangi noktaların en hızlı hareket ettiğini bul.">
+  <meta name="description" content="Bir telin ortasındaki boncuğu takip et. Boncuğun bir an durduğu konumla hiç hareket etmediği düğümü ayır.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -144,6 +144,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -152,7 +153,26 @@
 
 <div class="app-content">
   <h1>Duran Dalgalar: Tel, Hava Sütunu ve Harmonikler</h1>
-  <p class="hint">İkinci ve üçüncü titreşim biçimlerini sırayla dene. Sonra hava sütununa geç. Bir ucu kapattığında hangi notaların kaybolduğunu bul.</p>
+  <section class="field-study" data-after-concepts id="tel-boncugu" aria-labelledby="tel-boncugu-baslik">
+  <h3 id="tel-boncugu-baslik">Bir tam titreşimi izle</h3>
+  <p>İlmek sayısını değiştir. Sarı boncuğun hiç oynamadığı ayarları bul. Tel düzleştiğinde boncuğun hızına dikkat et.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki uçtan bağlı telde düğümler, genliğin sınır çizgileri ve ortadaki sarı boncuk." aria-describedby="tel-boncugu-sonuc">
+    <defs><linearGradient id="tel-boncugu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#tel-boncugu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="tel-boncugu-a">Dönem <b></b></label><input id="tel-boncugu-a" type="range" min="0" max="100" step="1" value="25" data-unit="%"></div>
+  <div class="field-row"><label for="tel-boncugu-b">İlmek sayısı <b></b></label><input id="tel-boncugu-b" type="range" min="1" max="6" step="1" value="3" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Teli titreştir">Teli titreştir</button>
+    <label for="tel-boncugu-hiz">Hız</label>
+    <select id="tel-boncugu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="tel-boncugu-sonuc" for="tel-boncugu-a tel-boncugu-b"></output>
+  <p>Her ayarda zamanı bir tam dönemin yüzdesi olarak gösteriyoruz. Farklı harmoniklerin gerçek süreleri aynı olmayabilir.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-tel" data-tab="tel" aria-selected="true" aria-controls="labPanel">Titreşen tel</button>
@@ -1935,12 +1955,25 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "tel", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("tel-boncugu", ({line,dot,path,label,blue,mint,gold,grid,pi,fmt},t,n)=>{
+  const q=Math.sin(2*pi*t/100), y=Math.sin(n*pi/2)*q;
+  line(24,112,328,112,grid);
+  for(const k of [1,-1,q])path(Array.from({length:181},(_,j)=>[24+j*304/180,112-65*k*Math.sin(n*pi*j/180)]),k===q?mint:grid,k===q?3:1);
+  for(let j=0;j<=n;j++)dot(24+304*j/n,112,5,blue);
+  dot(176,112-65*y,8,gold);
+  label(176,24,n+1+" düğüm",blue);
+  label(176,216,"Orta nokta "+fmt(y),gold);
+  return (n%2?"Ortası karın.":"Ortası düğüm.")+" Birim genlikte boncuğun hızı "+(n%2===0||t===25||t===75?"sıfır.":"sıfırdan farklı.");
+});
 </script>
 </body>
 </html>

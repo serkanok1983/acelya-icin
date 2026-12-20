@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="On iki işaretli bir çarkı sabit hızla döndür. Sayacı önce iki, sonra beş saniye açık tut. Tek bir darbe iki ölçümde neden farklı bir iz bırakıyor?">
+  <meta name="description" content="Sabit aralıklı darbelerin üstünde ölçüm penceresini kaydırarak tek bir darbenin etkisini hesaplıyor.">
   <title>Frekans Sayacında Zaman Penceresi</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,17 @@
 <body class="app-page" data-page="frekans-sayacinda-zaman-penceresi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Frekans Sayacında Zaman Penceresi</h1><p>Çarkı yavaşlatmadan sayım süresini değiştir. Hangi pencerelerde iki ayrı başlangıçtan aynı darbe sayısına ulaştığını bul.</p></header>
+<section id="darbe-kapisi" class="field-study" data-after-concepts aria-labelledby="darbe-kapisi-baslik">
+  <h3 id="darbe-kapisi-baslik">Sınırda kim kaldı?</h3>
+  <p>Her 100 ms’de bir darbe geliyor. Başlangıcı kaydırarak aynı sürede önce iki, sonra üç darbe say.</p>
+  <svg viewBox="0 0 352 193" role="img" aria-label="Eşit aralıklı işaretler üzerinde hareket eden mavi sayım penceresi" aria-describedby="darbe-kapisi-sonuc"></svg>
+  <label for="darbe-kapisi-a">Pencere</label>
+  <select id="darbe-kapisi-a"><option value="250">250 ms</option><option value="300">300 ms</option><option value="400">400 ms</option></select>
+  <label for="darbe-kapisi-b">Başlangıç</label>
+  <select id="darbe-kapisi-b"><option value="0">0 ms</option><option value="25">25 ms</option><option value="50">50 ms</option><option value="75">75 ms</option></select>
+  <output id="darbe-kapisi-sonuc" for="darbe-kapisi-a darbe-kapisi-b"></output>
+  <p>Sol sınırdaki darbe sayılıyor. Sağ sınırdaki darbe sonraki pencereye ait. Bu denemenin kaynağı 10 Hz.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="gate">
       <h2 id="inceleme-baslik">Bir darbe içeri girerse</h2>
       <p>Saniyede 12,4 darbe üreten kaynağı izle. Her sırada başka bir anda saymaya başladın. Sayım süresini uzatıp tek bir darbenin göstergeye etkisini karşılaştır.</p>
@@ -39,5 +50,32 @@
     </section>
     <section class="lesson-explanation"><h2>Tam bir aralığın sınırında</h2><p>2 saniyeye 24,8 darbe aralığı sığar. Sayacın açıldığı ana göre 24 veya 25 darbe görebilirsin.</p><p>2,5 saniyede ise 31 tam aralık geçer. İki sıra aynı sayımı verir. Yine de tek darbenin etkisi 1/2,5 = 0,4 Hz olur.</p></section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("darbe-kapisi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const span = +first.value, begin = +second.value;
+    const end=begin+span;
+    let n=0;
+    svg.innerHTML=`<rect x="${26+.6*begin}" y="50" width="${.6*span}" height="64" fill="#1e628b"/>
+    <text x="176" y="30">${begin} ms → ${end} ms</text>`+
+    [0,100,200,300,400,500].map(t=>{
+      const x=26+t*.6,inside=t>=begin&&t<end;
+      if(inside)n++;
+      return `<path d="M${x} 112V70" stroke="${inside?"#ffd184":"#8eacbd"}" stroke-width="3"/>${inside?`<circle cx="${x}" cy="70" r="6" fill="#ffd184"/>`:""}<text x="${x}" y="139">${t}</text>`;
+    }).join("")+`<text x="176" y="173">Zaman · ms</text>`;
+    if(!reduce.matches)svg.querySelector("rect").animate([{opacity:.1},{opacity:1}],430);
+    result.textContent=n+" darbe ÷ "+fmt(span/1000)+" s = "+fmt(1000*n/span)+" Hz. Bir adım "+fmt(1000/span)+" Hz.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

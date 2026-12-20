@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
-  "predict": "Seçtiğin hesapta “kr.” işaretinin açılımını hangi sözcüğe dayanarak önerebilirsin? Bu sözcük yoksa hangi bilgi eksik kalır?",
+  "predict": "Elif’in kaydında birim adı açıkça geçecek mi? İki “kr.” yan yana gelse neyi bilebilirsin?",
   "transfer": {
-    "prompt": "Bir kütüphane fişinde “c. 2, s. 14” yazıyor. Aynı dizideki bir başka fişte “cilt 3, sayfa 42” ifadesini buldun. İlk fişteki kısaltmaları açmak için ne kazandın?",
-    "answer": "Aynı sıradaki sayıların önünde kullanılan açık sözcükler, “cilt” ve “sayfa” okumasını destekler. Bu kanıt o fiş dizisi için güçlüdür. Başka bir defterdeki “c.” için bağlamı yeniden incelemek gerekir."
+    "prompt": "Bir dizinde “s. 18” ifadesini “sayfa 18” diye açmayı düşündün. Aynı dizinde hangi kaydı ararsın?",
+    "answer": "Benzer başlıkların ardından açık yazılmış bir “sayfa” ya da işaretleri açıklayan bir anahtar ararım. Yalnız “s.” tekrarları kelimenin tamamını göstermiyor."
   },
   "slug": "kisaltmalarin-acilimi",
   "title": "Yazmada Kısaltma Nasıl Açılır?",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Defterdeki “kr.” neyin kısaltması? Elif’in satırını ve sütun başlığını incele. Açılımını hangi sözcüğe dayandırıyorsun?",
-  "hook": "Defterde Hasan’ın karşısında “12 kr.” yazıyor. Alt satırda “8 kr.” görsen birimin adını öğrenmiş olur musun? Şimdi Elif’in satırında aynı iki harfin yerine açık yazılmış bir sözcük bulduğunu düşün. Okumanı nasıl savunursun?",
-  "bigIdea": "Kısaltmayı açarken aynı işi gören sözcükleri karşılaştır. Tutarın sağında bir kez “kuruş” yazılması, “kr.” işaretinin art arda gelmesinden daha fazla bilgi taşır. Özgün işareti ve önerdiğin açılımı ayrı ayrı kaydet.",
+  "tagline": "Bir ambar kaydında kısaltmayı açmak için sütun başlığını ve komşu satırı ayrı ayrı inceliyor.",
+  "hook": "“12 kr.” satırında yazmayan harfleri nereden buluruz? Bir hesap defterinde Hasan’ın yanında “12 kr.” yazıyor. İki harfi okumak kolay. Peki kelimenin tamamını yazman istense bu defterin neresine bakarsın?",
+  "bigIdea": "Önce işareti noktasına kadar olduğu gibi kaydet. Sonra aynı sütunun başlığına ve aynı işi gören satırlara bak. Açılımı, belgede okuduğun işaretten ayrı sun ki başka bir okur önerini denetleyebilsin.",
   "story": [
     "Bir defterin tek satırını okurken gözün tanıdık harfleri hemen bir sözcüğe tamamlar. Önce bu alışkanlığı yavaşlat. Hasan’ın adı, 12 sayısı ve “kr.” işareti sayfada gerçekten var. “Kuruş” sözcüğünü ise henüz sen ekledin. Sayfanın hangi ayrıntısı bu eklemeyi başka bir okur için de ikna edici kılabilir?",
     "Elif’in adını ve 8 sayısını parmağınla kapat. Geriye kalan “kuruş” sözcüğü, Hasan’ın satırındaki “kr.” ile aynı sütuna düşüyor. Üstte “Ödenen kuruş” yazdığını da gördüğünde hem başlık hem satır düzeni aynı okumayı destekliyor. Başka bir yazıcının tuttuğu borç defterine geçtiğinde bu sınamayı baştan yap."
   ],
   "core": [
+    {
+      "heading": "Tekrar ve doğrulama",
+      "body": "Yan yana beş tutarın sonunda “kr.” görsen işaretin birim bildirdiğine dair iyi bir ipucu elde edersin. Aynı sütunda tek bir “kuruş” sözcüğü görmen ise bir başka soruyu cevaplar. Bu yüzden bir tanığın sayısı kadar ne tür bilgi eklediği de önemlidir."
+    },
     {
       "heading": "Kısaltma",
       "body": "Metni kopyalarken noktayı bile koru. “12 kr.” diye aktardığında sonraki okur iki harfi kendisi inceleyebilir. İlk kopyanda doğrudan “12 kuruş” yazarsan hangi harflerin belgede bulunduğunu anlaması güçleşir."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
     }
   ],
   "lab": {
-    "intro": "Bu örnek kayıtlar ders için hazırlandı. Önce tek satırı oku. Sonra iki kaydı yan yana getirip sözcüklerin sayıların neresinde durduğuna bak.",
+    "intro": "İlk kaydı olduğu gibi yaz. Sonra başlık ile açık birim adını ayrı ayrı dayanak olarak kullanıp hangisini kaybettiğinde ne kaldığını sına.",
     "experiments": [
       {
-        "title": "Belirsiz kayıt · ilk okuma",
-        "predict": "Hasan’ın satırını eksiksiz kopyalasan hangi harfleri ve işaretleri yazarsın?",
+        "title": "Noktayı koru",
+        "predict": "Hasan’ın satırından tek başına kaç harfi aynen kopyalayabilirsin?",
         "do": "“Belirsiz kayıt” görünümünde tutarın sağındaki işareti noktasıyla birlikte aktar. Önerdiğin açılımı ayrı bir satıra yaz.",
         "observe": "12’den sonra “kr.” yazıyor. Sözcüğün kalan harfleri bu satırda görünmüyor.",
-        "explain": "Sayı bir miktar veriyor. Aklına gelen birim adını sınamak için başlığa veya aynı sütundaki başka bir kayda ihtiyacın var."
+        "explain": "Sayı bir miktar veriyor. Aklına gelen birim adını sınamak için başlığa veya aynı sütundaki başka bir kayda ihtiyacın var.",
+        "id": "deney-belirsiz-kayit-ilk-okuma"
       },
       {
-        "title": "Sütun başlığıyla · karşılaştırma",
-        "predict": "Birimin tam adını iki ayrı yerde bulabilir misin?",
+        "title": "Komşu satırın katkısı",
+        "predict": "Başlığı kapatsan Elif’in tutarı hangi açılımı destekler?",
         "do": "“Sütun başlığıyla” görünümünde önce başlığı kapatarak Elif’in satırını oku. Sonra başlığı da aç.",
         "observe": "Elif’in tutarı “8 kuruş” olarak verilmiş. Başlıkta aynı sözcük “Ödenen kuruş” içinde geçiyor.",
-        "explain": "Başlık bütün sütuna bir ad veriyor. Elif’in kaydı bu birimin tutardan sonra nasıl yazıldığını da gösteriyor."
+        "explain": "Başlık bütün sütuna bir ad veriyor. Elif’in kaydı bu birimin tutardan sonra nasıl yazıldığını da gösteriyor.",
+        "id": "deney-sutun-basligiyla-karsilastirma"
       },
       {
-        "title": "Paralel kullanım · sınır",
-        "predict": "Elif’in satırı da “8 kr.” olsaydı elinde hangi dayanak kalırdı?",
+        "title": "Başlık yeterli mi?",
+        "predict": "Elif’in satırındaki son sözü kapatınca hangi dayanağın kalır?",
         "do": "İkinci kayıtta son sözcüğü kapat ve yalnız sütun başlığıyla Hasan’ın satırını karşılaştır.",
         "observe": "Başlıktaki “kuruş” hâlâ okunabiliyor. Bir tutarın yanında açık birim adı görme olanağı kayboluyor.",
-        "explain": "Başlık açılımı desteklemeyi sürdürür. Birim adının aynı görevde açıkça kullanıldığını göstermek için başka bir satır ararsın."
+        "explain": "Başlık açılımı desteklemeyi sürdürür. Birim adının aynı görevde açıkça kullanıldığını göstermek için başka bir satır ararsın.",
+        "id": "deney-paralel-kullanim-sinir"
       }
     ]
   },
@@ -72,14 +79,13 @@ window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
     }
   ],
   "worked": {
-    "title": "Bir malzeme defterinde iki satır",
-    "prompt": "“Gelen adet” başlığının altında “tahta 6 ad.” ve “vida 8 adet” yazıyor. Tahta satırını nasıl yayımlarsın?",
+    "title": "Depodaki işaret",
+    "prompt": "Bir ambarda “sabun 3 ad.”, “kova 2 adet” yazıyor. Sütunun adı da “Adet”. İlk satırı nasıl açıklarsın?",
     "steps": [
-      "Önce “tahta 6 ad.” satırını aynen aktar.",
-      "İkinci satırda 8’in sağındaki “adet” ile ilk satırda 6’nın sağındaki “ad.” biçimini eşleştir.",
-      "Başlıktaki birimle karşılaştır ve önerini ayrı bir açıklamaya yaz."
+      "Önce kaynakta görünen “3 ad.” biçimini aktar. Sondaki noktayı koru.",
+      "Kovaların yanında “adet” tam yazılmış. Başlık da aynı birime işaret ediyor."
     ],
-    "result": "Kaydı “tahta 6 ad.” biçiminde korurum. Vida satırına ve sütun başlığına dayanarak “ad.” işaretini “adet” diye açarım."
+    "result": "Bu defterde “ad.” için “adet” açılımını öneririm. Başka bir defterdeki benzer işaret için o defterin bağlamına bakarım."
   },
   "misconceptions": [
     {
@@ -180,5 +186,24 @@ window.ACELYA_DIGEST["kisaltmalarin-acilimi"] = {
       "note": "Metindeki yayın kararını karşılaştırabileceğin bölüm: Kısaltmanın açılımı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "“12 kr.” satırında yazmayan harfleri nereden buluruz?",
+    "intro": "Bir hesap defterinde Hasan’ın yanında “12 kr.” yazıyor. İki harfi okumak kolay. Peki kelimenin tamamını yazman istense bu defterin neresine bakarsın?",
+    "lens": "Okuma çerçevesi Elif’in satırına indiğinde tutarın yanına bak. Orada birimin açık adı mı var, aynı kısaltma mı? Başlığı da denetle.",
+    "takeaway": "Tekrar eden bir işaret sana nerede kullanıldığını gösterir. Açılımını savunurken aynı görevde açık yazılmış bir sözcük bulmaya çalış.",
+    "practice": "Hasan ile Elif’in satırlarını karşılaştır"
+  },
+  "moments": {
+    "Birim açık yazılmış": {
+      "at": 910,
+      "question": "Aynı açık adı kaç yerde buluyorsun?",
+      "description": "Elif’in satırıyla sütun başlığındaki sözcüğü eşleştir."
+    },
+    "Yalnız kısaltma": {
+      "at": 910,
+      "question": "İki satırda aynı işareti bulmak neyi çözemedi?",
+      "description": "Tutarların sonunda ve başlıkta açık birim adı ara."
+    }
+  }
 };

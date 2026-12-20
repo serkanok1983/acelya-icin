@@ -5,19 +5,23 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Meydanın aydınlatılması için on iki kişi imza verdi. İmzaları evlerle eşleştir. Kaç ayrı hane temsil ediliyor?",
-  "hook": "“Meydan aydınlatılsın” diyen dilekçede on iki imza var. Aynı evde yaşayan iki kardeş de imzaladıysa kaç ayrı haneden imza gelmiş olabilir? Masayı o sabah hiç görmeyenlerin ne düşündüğünü nasıl öğrenirdin?",
-  "predict": "Seçtiğin listede ikinci imza ilk imzayla aynı eve giderse iki sayaç nasıl değişir? Masaya kimler ulaşamamış olabilir?",
+  "tagline": "Sekiz kişinin imzasını altı hayalî eve dağıtıp kaç evden imza geldiğini sayıyor.",
+  "hook": "On iki imza kaç evi temsil eder? Meydanın ışıkları yenilensin diye iki kardeş aynı dilekçeyi imzalıyor. Biri imzasını çekse listede bir kişi eksilecek. Ya imza veren evlerin sayısı?",
+  "predict": "İkinci imza birinciyle aynı eve giderse imza ve hane sayılarından hangisi artar?",
   "transfer": {
-    "prompt": "Bir apartmanda 30 daire var. Bahçe düzenlemesi için 18 kişi imza vermiş. Dairelerin yüzde 60’ının öneriyi desteklediğini yazabilir misin?",
-    "answer": "Aynı daireden birden fazla kişi imzalamış olabilir. Önce kaç farklı dairenin temsil edildiğini ve bir imzanın bütün dairenin görüşü sayılıp sayılmadığını belirlemek gerekir. Eldeki liste doğrudan 18 imzacıyı gösterir."
+    "prompt": "Okul çıkışındaki etkinlik için yalnız sabah kapıda imza toplandı. Akşam grubundan imza gelmedi. Hangi bilgi yorumunu değiştirir?",
+    "answer": "Akşam grubunun geliş saatini ve masanın açık olduğu süreyi karşılaştırırım. Masaya ulaşmayanların tercihlerini öğrenmek için onlara da katılma fırsatı vermek gerekir."
   },
-  "bigIdea": "Bir imza, dilekçeye katılan kişiyi gösterir. Bir evden birden çok kişi imza verebilir. Her imzacının hanesini bilsen bile evdeki diğer kişilerin görüşünü ya da masaya uğramayanların ne düşündüğünü ayrıca araştırman gerekir.",
+  "bigIdea": "Bir dilekçe, belirli kişilerin bir isteğe katıldığını gösterir. Her hanenin görüşünü bildiğimizi söyleyebilmek için hem kimlerin imza verebildiğini hem de bu kişilerin kimler adına konuştuğunu araştırmamız gerekir.",
   "story": [
     "Mahallede seksen hane var. Meydanın aydınlatılmasını isteyen on iki kişinin imzasını gördüğünde aklına hemen bir oran gelebilir. Önce aynı evde yaşayan iki kardeşi düşün. Biri dilekçeyi sabah imzalamış, öteki öğleye doğru. İki kişinin yaptığı seçim, listede tek bir evin iki kez görünmesine yol açar.",
     "Canlandırmada imzaları örnek evlere dağıttık. Dilekçeyi açınca imzacıların adreslerini bulamayacaksın. Örneklerle belge arasındaki bu fark önemli. Aynı toplam birden çok dağılıma uyuyor. Öte yandan toplama günlüğündeki “salı sabahı” ifadesi gerçek bir ipucu sunuyor. O saatte çarşıya kim gelebilirdi?"
   ],
   "core": [
+    {
+      "heading": "Bir masanın çevresinde",
+      "body": "İmza masası yalnız gündüzleri açıksa akşam eve dönenler onu hiç görmeyebilir. Bu kişilerin ne düşündüğünü öğrenmek için bir sonraki gün aynı kişilere aynı yerde sormak yeterli olur mu? Günlükteki saatler, kimin sesini henüz duymadığını düşünmeye çağırır."
+    },
     {
       "heading": "Dilekçe",
       "body": "Mahalle sakinleri meydanın aydınlatılmasını istiyor. Başvuru, bu talebin dile getirildiğini belgeler. Talep cümlesinde yer alan “meydan” sözcüğü, imza masasının da oraya kurulduğunu gösterir mi? Bunu ancak toplama günlüğünde okuyabilirsin."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
     }
   ],
   "lab": {
-    "intro": "Animasyondaki örnek evleri şimdilik bir yana bırak. Bu ders için hazırlanan dilekçe ve günlükte gerçekten hangi sayıların ve yer adlarının bulunduğunu denetle.",
+    "intro": "Çizimde evleri görmüştün. Şimdi yalnız dilekçe ve günlükle aynı sonuca ulaşıp ulaşamadığını araştır.",
     "experiments": [
       {
-        "title": "İmza sayfası · ilk okuma",
-        "predict": "On iki imzanın kaç farklı evden geldiğini yalnız dilekçeye bakarak bulabilir misin?",
+        "title": "On iki imzanın adresi",
+        "predict": "İmza sayfasında her imzayı bir eve bağlamanı sağlayan bir bilgi var mı?",
         "do": "“İmza sayfası” görünümünde sayıların yanındaki sözcükleri oku. İmzalarla evleri eşleyen bir kayıt ara.",
         "observe": "12 imza ve mahallede toplam 80 hane var. Hangi imzanın hangi haneden geldiğini gösteren bir sütun yok.",
-        "explain": "Her imzacının başka bir evde oturması da aynı evden birkaç kişinin imza vermesi de bu sayılarla bağdaşır."
+        "explain": "Her imzacının başka bir evde oturması da aynı evden birkaç kişinin imza vermesi de bu sayılarla bağdaşır.",
+        "id": "deney-imza-sayfasi-ilk-okuma"
       },
       {
-        "title": "Toplama günlüğü · karşılaştırma",
-        "predict": "Salı sabahı mahalleden erken ayrılan biri masayı görmüş müdür?",
+        "title": "Çarşıdan kim geçti?",
+        "predict": "Meydanda ışık isteyenlerin imzasını da meydanda mı toplamışlar?",
         "do": "“Toplama günlüğü” kaydında günü, saati ve yeri bul. İşe sabah erkenden giden bir mahallelinin yolunu düşün.",
         "observe": "Günlük yalnız salı sabahını ve çarşıyı anıyor. Akşam kurulmuş ikinci bir masadan söz etmiyor.",
-        "explain": "Masanın yeri bazı sakinlerin katılımını zorlaştırabilir. Tek tek kişilerin oradan geçip geçmediğini bilmiyoruz."
+        "explain": "Masanın yeri bazı sakinlerin katılımını zorlaştırabilir. Tek tek kişilerin oradan geçip geçmediğini bilmiyoruz.",
+        "id": "deney-toplama-gunlugu-karsilastirma"
       },
       {
-        "title": "Temsil · sınır",
-        "predict": "İkinci bir meydanda da masa kurulsa imza sayısı aynı kalabilir mi?",
+        "title": "İki masa, iki dağılım",
+        "predict": "İkinci meydan eklenince imza sayısı mı, imza gelen ev sayısı mı değişti?",
         "do": "Animasyonda iki koşulun son karelerini karşılaştır. Önce imzaları, sonra renkli evleri say.",
         "observe": "İki örnekte de 12 imza var. İlkinde 10, ikincisinde 11 farklı evden imza geliyor.",
-        "explain": "Farklı kişiler aynı toplamı verebilir. Gün, yer ve imzacılar birlikte değiştiği için tek başına masanın etkisini ölçmedik."
+        "explain": "Farklı kişiler aynı toplamı verebilir. Gün, yer ve imzacılar birlikte değiştiği için tek başına masanın etkisini ölçmedik.",
+        "id": "deney-temsil-sinir"
       }
     ]
   },
@@ -72,14 +79,13 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
     }
   ],
   "worked": {
-    "title": "Müzik odası talebi",
-    "prompt": "200 öğrencili bir okulda müzik odası isteyen dilekçeyi 50 öğrenci imzaladı. “Öğrencilerin dörtte biri” ifadesiyle başlayan hangi cümleyi güvenle yazarsın?",
+    "title": "Üç kardeş ve komşuları",
+    "prompt": "Sekiz daireli bir apartmanda tek daireden üç kardeş ve farklı iki daireden birer kişi imzalıyor. Hangi oranı yazarsın?",
     "steps": [
-      "İmzaların 50 ayrı öğrenciye ait olduğunu ve bu öğrencilerin okula kayıtlı olduğunu doğrula.",
-      "50’yi 200’e böldüğünde dörtte bir bulursun. Hem pay hem payda öğrenci sayıyor.",
-      "Kalan 150 öğrencinin dilekçeden haberi olup olmadığını gösteren bir kayıt ara."
+      "Listede beş kişi var. Kardeşlerin üçü tek daireye karşılık geliyor.",
+      "Bir daireye iki komşu dairesini ekle. Toplam üç farklı daire bulursun."
     ],
-    "result": "Öğrencilerin dörtte biri dilekçeyi imzaladı. Müzik odasını isteyenlerin oranı daha yüksek olabilir."
+    "result": "Sekiz dairenin üçünden en az bir imza geldi. Bu cümle evdeki diğer kişilerin görüşü hakkında bir şey söylemez."
   },
   "misconceptions": [
     {
@@ -180,5 +186,24 @@ window.ACELYA_DIGEST["dilekce-ve-imza-listesi"] = {
       "note": "Belge türü, amaç, muhatap ve içeriği ayırt etmek için örnek çalışma yöntemleri."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "On iki imza kaç evi temsil eder?",
+    "intro": "Meydanın ışıkları yenilensin diye iki kardeş aynı dilekçeyi imzalıyor. Biri imzasını çekse listede bir kişi eksilecek. Ya imza veren evlerin sayısı?",
+    "lens": "Her imzayı gittiği eve kadar izle. İşaretlenmiş eve ikinci bir çizgi ulaştığında alttaki toplamları karşılaştır.",
+    "takeaway": "İmzaları saymak başka, imzacıların geldiği evleri saymak başka. Adı görünmeyen birinin talebe karşı olduğunu da bu listeden öğrenemezsin.",
+    "practice": "Dilekçede adres sütununu ara"
+  },
+  "moments": {
+    "Hafta içi çarşı": {
+      "at": 975,
+      "question": "Kaç eve iki kez uğradın?",
+      "description": "Aynı eve ulaşan imzaları birer hane olarak say."
+    },
+    "Hafta sonu iki meydan": {
+      "at": 975,
+      "question": "İki meydanın toplamında kaç farklı ev görüyorsun?",
+      "description": "İkinci imzada aynı evin işaretli kaldığını izle."
+    }
+  }
 };

@@ -1,59 +1,79 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ikili-sabit-nokta"] = {
   "slug": "ikili-sabit-nokta",
-  "predict": "Seçtiğin duyarlıkta en yakın işaret 0,3’ün hangi tarafında kalacak?",
+  "predict": "Üç kesir bitinden dörde geçerken 0,3’ü bu kez hangi yönde yuvarlayacaksın?",
   "transfer": {
-    "prompt": "Bir çizim programı konumları iki kesir bitiyle saklıyor. Bir noktayı 0,1 birim sağa kaydırıp her adımda konumunu yuvarlıyorsun. On adım sonunda nokta nerede?",
-    "answer": "Sıfırdan başlarsan nokta sıfırda kalır. İki kesir bitiyle komşu konumlar arasındaki uzaklık 0,25 birimdir ve 0,1 her seferinde sıfıra yuvarlanır. On kaymayı önce toplayıp sonra yuvarlasaydın bir birim ilerlerdin."
+    "prompt": "Hedef 0,375 olsaydı kaçıncı kesir bitinde hata sıfırlanırdı?",
+    "answer": "0,375 tam olarak 3/8’dir. Dörtte birlik aralıkların ortasında kalır. Üçüncü kesir bitiyle sekizde birlik çentiklere ulaşınca sayı tam temsil edilir."
   },
   "title": "İkili Sabit Noktada Onda Üç",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?",
-  "hook": "Bir cetvelde 0,3’ü işaretlemek istiyorsun ama kalemin yalnızca çentiklere oturuyor. Birimi önce sekize, sonra on altıya böldüğünde kalem aynı yönde mi kayar? Cetvele bir bit eklemenin etkisini izle.",
-  "bigIdea": "Ölçek ikinin bir kuvvetidir. Hedefi ölçekle çarpıp en yakın tam sayıya yuvarla, sonra ölçeğe böl. Sonlu ikili kesirlerin paydası sadeleştirildiğinde ikinin bir kuvveti olur. Onda üçün paydasında ise beş çarpanı kalır.",
+  "tagline": "Bir cetvele yeni çentikler eklemek her ölçümü iyileştirir mi? İki cetvelde aynı hedefin en yakın çentiklerini bul.",
+  "hook": "Bir cetvele yeni çentikler eklemek her ölçümü iyileştirir mi? Bir aygıt 0,3 değerini saklamak istiyor. Ancak yalnızca cetvelde işaretli sayıları yazabiliyor. Her aralığı ikiye bölme hakkın var. İlk bölmede hedefe daha yakın bir nokta bulabileceğinden emin misin?",
+  "bigIdea": "Kesir bölümündeki her ek bit iki komşu çentiğin tam ortasına bir seçenek daha koyar. Eski çentikler yerinde kalır. En yakın çentiğe yuvarlarken hata küçülebilir veya aynı kalabilir.",
   "story": [
     "Bir sayısal sayaç ölçümün kendisini değil, seçilen ölçeğe göre bir tam sayı saklıyor. Okuma sırasında bu sayı yeniden ölçeğe bölünüyor. Hedef 0,3 iken kesir kısmına ayrılan bitleri değiştir. Bir kesir bitinde 0,3 hangi komşu değere yakındır?",
     "Bu örnekte tam sayı alanı yeterince geniş tutulur. Ölçek seçiminde ayrılan toplam sözcük genişliği de sınırlıysa daha çok kesir biti aynı zamanda gösterilebilir en büyük büyüklüğü azaltabilir. Küçük bir algılayıcıda hem en büyük sinyalin taşmamasını hem istenen hassasiyeti sağlayacak ölçeği seç. Ölçeği değiştirirken kayıt genişliğinin de belirtilmesi gerektiğini bir karşı örnekle göster."
   ],
   "core": [
     {
-      "heading": "Sabit nokta",
-      "body": "Kesir ölçeği önceden belirlenmiş sayısal temsil. Ölçek ikinin bir kuvvetidir. Hedefi ölçekle çarpıp en yakın tam sayıya yuvarla, sonra ölçeğe böl. Sonlu ikili kesirlerin paydası sadeleştirildiğinde ikinin bir kuvveti olur. Onda üçün paydasında ise beş çarpanı kalır."
+      "heading": "Virgülün sağını oku",
+      "body": "İkili gösterimde virgülden sonraki ilk basamak 1/2, ikincisi 1/4, üçüncüsü 1/8 ağırlık taşır. Bu üç basamağın yerini sabitlersen 0,010 ikili yazımı yalnızca 1/4 katkısı verir. Onluk karşılığı 0,25’tir.",
+      "more": "Sabit nokta",
+      "further": [
+        "<strong>Sabit nokta</strong> Kesir ölçeği önceden belirlenmiş sayısal temsil. Ölçek ikinin bir kuvvetidir. Hedefi ölçekle çarpıp en yakın tam sayıya yuvarla, sonra ölçeğe böl. Sonlu ikili kesirlerin paydası sadeleştirildiğinde ikinin bir kuvveti olur. Onda üçün paydasında ise beş çarpanı kalır."
+      ]
     },
     {
-      "heading": "Ölçek çarpanı",
-      "body": "Gerçek değeri tam sayı ızgarasına taşıyan katsayı. Ölçek 16’dır. Hedef 0,3 ile 16’nın çarpımı 4,8 olur. En yakın tam sayı olan beşi sakla. Okurken beşi on altıya böl."
+      "heading": "Komşuları bul",
+      "body": "Üç kesir bitiyle tüm seçenekler sekizde birin katıdır. 0,3’ü sekizle çarpınca 2,4 bulursun. Demek ki hedef ikinci çentikle üçüncünün arasındadır. İkinciden uzaklığı bir aralığın onda dördü kadardır.",
+      "more": "Ölçek çarpanı",
+      "further": [
+        "<strong>Ölçek çarpanı</strong> Gerçek değeri tam sayı ızgarasına taşıyan katsayı. Ölçek 16’dır. Hedef 0,3 ile 16’nın çarpımı 4,8 olur. En yakın tam sayı olan beşi sakla. Okurken beşi on altıya böl."
+      ]
     },
     {
-      "heading": "Çözme",
-      "body": "Saklanan sayıdan temsil edilen değeri geri bulma. 0,3125 değerine geçişte mutlak hata 0,05’ten 0,0125’e iner. Bu örnekte tam sayı alanı yeterince geniş tutulur. Ölçek seçiminde ayrılan toplam sözcük genişliği de sınırlıysa daha çok kesir biti aynı zamanda gösterilebilir en büyük büyüklüğü azaltabilir."
+      "heading": "Hatayı iki şekilde oku",
+      "body": "Saklanan sayıdan hedefi çıkar. Sonuç negatifse hedefin solunda, pozitifse sağındasın. Yalnız uzaklıkla ilgileniyorsan işareti kaldır. Böylece ters yönlü iki sapmanın büyüklüğünü de karşılaştırabilirsin.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Çözme</strong> Saklanan sayıdan temsil edilen değeri geri bulma. 0,3125 değerine geçişte mutlak hata 0,05’ten 0,0125’e iner. Bu örnekte tam sayı alanı yeterince geniş tutulur. Ölçek seçiminde ayrılan toplam sözcük genişliği de sınırlıysa daha çok kesir biti aynı zamanda gösterilebilir en büyük büyüklüğü azaltabilir.",
+        "<strong>undefined</strong>",
+        "Dört kesir bitinde hangi tam sayı saklanır ve hangi değer geri okunur?",
+        "Ölçek 16’dır. Hedef 0,3 ile 16’nın çarpımı 4,8 olur.",
+        "En yakın tam sayı olan beşi sakla. Okurken beşi on altıya böl.",
+        "Geri okunan değer 0,3125’tir. Hata hedefin üstünde 0,0125’tir."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Kesir biti sayısı ayarını değiştirince “Temsil edilen büyüklük” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "Çentik aralığını her adımda not et. Hedef değişmeden hangi adımda yön değiştiğini bul.",
     "experiments": [
       {
-        "title": "Kesir biti sayısı · 1 bit",
-        "predict": "Bir kesir bitinde 0,3 hangi komşu değere yakındır?",
+        "title": "Yarım aralık",
+        "predict": "Yalnız bir kesir bitiyle 0,3 hangi çentiğe gider?",
         "do": "“Kesir biti sayısı” ayarını 1 bit olarak seç. Bu durumu karşılaştırma için sabitle.",
         "observe": "Hedef sayı = 0,3 / Temsil edilen sayı = 0,5 / Mutlak hata = 0,2. Ölçek 2 üzeri 1 = 2. Saklanan tam sayı 1, çözülen değer 0,5.",
-        "explain": "Sıfıra uzaklık 0,3 iken yarıma uzaklık 0,2’dir."
+        "explain": "Sıfıra uzaklık 0,3 iken yarıma uzaklık 0,2’dir.",
+        "id": "deney-kesir-biti-sayisi-1-bit"
       },
       {
-        "title": "Kesir biti sayısı · 3 bit",
-        "predict": "Üç bitte yuvarlanan değer hedefin hangi yanında kalır?",
+        "title": "Sekizde bir",
+        "predict": "0,3’e ikinci çentik mi üçüncü çentik mi daha yakın?",
         "do": "“Kesir biti sayısı” ayarını 3 bit olarak seç. Sabit örnekle yan yana oku.",
         "observe": "Hedef sayı = 0,3 / Temsil edilen sayı = 0,25 / Mutlak hata = 0,05. Ölçek 2 üzeri 3 = 8. Saklanan tam sayı 2, çözülen değer 0,25.",
-        "explain": "2,4 ikiye yuvarlanır. Sekizde iki olan 0,25 hedefin altında kalır."
+        "explain": "2,4 ikiye yuvarlanır. Sekizde iki olan 0,25 hedefin altında kalır.",
+        "id": "deney-kesir-biti-sayisi-3-bit"
       },
       {
-        "title": "Kesir biti sayısı · 4 bit",
-        "predict": "Dört bitte işaret değiştiren yuvarlama hatası küçülür mü?",
+        "title": "On altıda bir",
+        "predict": "Bir bit daha eklenince hata sıfırlanır mı, yönü değişir mi?",
         "do": "“Kesir biti sayısı” ayarını 4 bit olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
         "observe": "Hedef sayı = 0,3 / Temsil edilen sayı = 0,3125 / Mutlak hata = 0,0125. Ölçek 2 üzeri 4 = 16. Saklanan tam sayı 5, çözülen değer 0,3125.",
-        "explain": "0,3125 değerine geçişte mutlak hata 0,05’ten 0,0125’e iner."
+        "explain": "0,3125 değerine geçişte mutlak hata 0,05’ten 0,0125’e iner.",
+        "id": "deney-kesir-biti-sayisi-4-bit"
       }
     ]
   },
@@ -72,12 +92,14 @@ window.ACELYA_DIGEST["ikili-sabit-nokta"] = {
     }
   ],
   "worked": {
-    "prompt": "Dört kesir bitinde hangi tam sayı saklanır ve hangi değer geri okunur?",
+    "title": "Bir çentik daha ekle",
+    "prompt": "0,3’ü iki ve üç kesir bitiyle yazarsan hangi sonuçlar çıkar?",
     "steps": [
-      "Ölçek 16’dır. Hedef 0,3 ile 16’nın çarpımı 4,8 olur.",
-      "En yakın tam sayı olan beşi sakla. Okurken beşi on altıya böl."
+      "İki bitle komşular 0,25 ve 0,5. Yakını 0,25’tir.",
+      "Üçüncü bit araya 0,375’i ekler.",
+      "Yeni çentiğin uzaklığı 0,075. Eskisinin uzaklığı 0,05."
     ],
-    "result": "Geri okunan değer 0,3125’tir. Hata hedefin üstünde 0,0125’tir."
+    "result": "İki durumda da 0,25 saklanır. Dördüncü bit 0,3125’i getirince hata 0,0125’e iner."
   },
   "misconceptions": [
     {
@@ -121,14 +143,14 @@ window.ACELYA_DIGEST["ikili-sabit-nokta"] = {
   },
   "quiz": [
     {
-      "question": "Kesir biti sayısı → 1 bit. “Temsil edilen sayı” satırında hangi değeri bulursun?",
+      "question": "0,3’ü temsil etmek için beşinci kesir bitini ekleyince en yakın çentik ne olur?",
       "options": [
-        "≈ 0,25",
-        "≈ 0,5",
-        "≈ 0,3125"
+        "9/32",
+        "10/32",
+        "11/32"
       ],
       "answer": 1,
-      "explanation": "Sıfıra uzaklık 0,3 iken yarıma uzaklık 0,2’dir. Ölçek 2 üzeri 1 = 2. Saklanan tam sayı 1, çözülen değer 0,5."
+      "explanation": "0,3 × 32 = 9,6 ve en yakın tam sayı 10’dur. Bu çentik önceki 5/16 ile aynı yerdedir."
     },
     {
       "question": "İkili Sabit Noktada Onda Üç örneğinden hangi yorum çıkarılabilir?",
@@ -175,5 +197,24 @@ window.ACELYA_DIGEST["ikili-sabit-nokta"] = {
       "note": "Sayı gösteriminde basamak ağırlığı ve sözcük genişliğine göre değişen aralığı açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir cetvele yeni çentikler eklemek her ölçümü iyileştirir mi?",
+    "intro": "Bir aygıt 0,3 değerini saklamak istiyor. Ancak yalnızca cetvelde işaretli sayıları yazabiliyor. Her aralığı ikiye bölme hakkın var. İlk bölmede hedefe daha yakın bir nokta bulabileceğinden emin misin?",
+    "lens": "Altın çizgiyi sabit tut. Hareketli işaretin durduğu çentiği ve alt ölçekte sıfıra göre hangi tarafta kaldığını izle.",
+    "practice": "İki cetveli karşılaştır",
+    "takeaway": "Çözünürlük, olası iki komşu değer arasındaki aralıktır. Belirli bir sayıyı ne kadar iyi yazabildiğini öğrenmek için en yakın çentiğe uzaklığını ölç."
+  },
+  "moments": {
+    "3 bit": {
+      "at": 900,
+      "question": "İşaret hangi çentikte durdu? Sapmanın yönü ne?",
+      "description": "2/8 değerinde durdu. 0,25 hedefin 0,05 solunda."
+    },
+    "4 bit": {
+      "at": 900,
+      "question": "Bu kez alt ölçekte işaret neden sağda kaldı?",
+      "description": "5/16 yaklaşık bir seçenek verir. 0,3125 hedeften 0,0125 büyüktür."
+    }
+  }
 };

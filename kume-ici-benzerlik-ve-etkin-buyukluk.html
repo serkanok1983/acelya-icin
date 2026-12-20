@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Yirmi sınıftan beşer öğrenciye aynı soruyu sor. Ortak deneyimler yüz yanıtın taşıdığı bağımsız bilgiyi nasıl değiştirir?">
+  <meta name="description" content="Yüz öğrenciye aynı soruyu sormanın kaç ayrı sınıfa girdiğinle ne ilgisi var? Korelasyonu 0,5’te tut. Her sınıftan önce bir, sonra beş kişi seç.">
   <title>Küme İçi Benzerlik ve Etkin Büyüklük</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="kume-ici-benzerlik-ve-etkin-buyukluk">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Küme İçi Benzerlik ve Etkin Büyüklük</h1><p>Yirmi sınıftan beşer öğrenciye aynı soruyu sor. Ortak deneyimler yüz yanıtın taşıdığı bağımsız bilgiyi nasıl değiştirir?</p></header>
+    <section class="field-study" data-after-concepts id="sinif-dagilimi" aria-labelledby="sinif-dagilimi-baslik">
+  <h3 id="sinif-dagilimi-baslik">Yüz öğrenciye kaç sınıftan ulaştın?</h3>
+  <p>Korelasyonu 0,5’te tut. Her sınıftan önce bir, sonra beş kişi seç.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yüz öğrencinin eşit boydaki kümelere ayrılması ve ortalama için etkin örneklem büyüklüğü" aria-describedby="sinif-dagilimi-sonuc">
+    <defs><linearGradient id="sinif-dagilimi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sinif-dagilimi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sinif-dagilimi-a">Sınıf başına öğrenci sayısı <b></b></label><input id="sinif-dagilimi-a" type="range" min="1" max="5" step="1" value="2" data-unit=" kişi" data-values="1|2|4|5|10"></div>
+  <div class="field-row"><label for="sinif-dagilimi-b">Sınıf içi korelasyon <b></b></label><input id="sinif-dagilimi-b" type="range" min="0" max="1" step="0.05" value="0.5" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sınıfları büyüt">Sınıfları büyüt</button>
+    <label for="sinif-dagilimi-hiz">Hız</label>
+    <select id="sinif-dagilimi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sinif-dagilimi-sonuc" for="sinif-dagilimi-a sinif-dagilimi-b"></output>
+  <p>Çizimde çerçeveler sınıfları gösteriyor. Korelasyonu sıfıra aldığında sınıflar aynı kalsa da ortak etkinin hesaptaki payı kaybolur.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="cluster">
       <h2 id="inceleme-baslik">Dört sınıf arkadaşı hesabı nasıl değiştirir?</h2>
       <p>Yirmi sınıfın her birinden beş öğrenci seçtin. İçlerinden birini işaretle. Kendi sınıfından dört kişi daha var. Sürgüyle aynı sınıftaki her çiftin yanıtları arasındaki korelasyonu (ρ) değiştir. Yüz öğrencinin verdiği bilgi kaç bağımsız yanıta karşılık geliyor?</p>
@@ -39,5 +59,20 @@
     </section>
     <section class="lesson-explanation"><h2>Yüz yanıt nasıl yirmiye denk gelebilir?</h2><p>Sınıfların birbirinden bağımsız olduğunu, tüm öğrencilerin yanıtlarının aynı varyansa sahip olduğunu varsayıyoruz. Aynı sınıftaki her çiftin korelasyonu da eşit. Her öğrencinin kendi katkısı 1, dört arkadaşıyla ortak değişimden gelen katkı 4 × ρ. Bu yüzden örneklem ortalamasının varyansı bağımsız örneklemdekinin 1 + 4 × ρ katıdır.</p><p>ρ = 0,5 seçersen tasarım etkisi 3 çıkar. Yüz yanıtın ortalaması, yaklaşık 33,33 bağımsız gözlemle aynı hassasiyeti verir. ρ = 1 iken etkin büyüklük 20’ye iner. Görüştüğün kişi sayısı hâlâ 100. Sınıflardan farklı sayıda öğrenci seçtiğinde bu kısa hesabı yeniden değerlendirmelisin.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sinif-dagilimi", ({dot,label,box,mint,gold,fmt},k,r)=>{
+ const m=[1,2,4,5,10][k-1],n=100/m,d=1+(m-1)*r;
+ for(let j=0;j<100;j++){
+  const i=Math.floor(j/m),x=30+(j%20)*15,y=50+Math.floor(j/20)*26;
+  if(j%m===0)box(x-6,y-10,m*15-3,20,i%2?"#284d64":"#375c7b",5);
+  dot(x,y,5,i%2?gold:mint);
+ }
+ label(176,23,n+" sınıf × "+m+" öğrenci");
+ label(176,191,"Desen etkisi  "+fmt(d));
+ label(176,223,"Etkin büyüklük  "+fmt(100/d),mint,18);
+ return "Sınıf başına "+m+" öğrenciyle "+n+" sınıfa ulaştın. "+(r===0||m===1?"Sınıf içinde ortak bir katkı birikmiyor.":"Her öğrenci aynı sınıftan "+(m-1)+" katılımcıyla ilişkili.");
+});
+</script>
 </body>
 </html>

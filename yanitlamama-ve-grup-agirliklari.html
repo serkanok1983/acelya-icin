@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?">
+  <meta name="description" content="Anket zarfları eksikken bir grubun sesini nasıl geri getirirsin? Zarf sayısını 10’a indir. Eksik grubun ortalamasını 20’den 28’e çıkar.">
   <title>Yanıtlamama ve Grup Ağırlıkları</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="yanitlamama-ve-grup-agirliklari">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Yanıtlamama ve Grup Ağırlıkları</h1><p>Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?</p></header>
+    <section class="field-study" data-after-concepts id="eksik-zarflar" aria-labelledby="eksik-zarflar-baslik">
+  <h3 id="eksik-zarflar-baslik">Boş satırlar sonucu ne kadar değiştirir?</h3>
+  <p>Zarf sayısını 10’a indir. Eksik grubun ortalamasını 20’den 28’e çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yanıtların, eşit grup ağırlıklarıyla yapılan tahminin ve bütün katılımcıların ortalamalarının ortak cetveli" aria-describedby="eksik-zarflar-sonuc">
+    <defs><linearGradient id="eksik-zarflar-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#eksik-zarflar-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="eksik-zarflar-a">Akşamdan gelen yanıt <b></b></label><input id="eksik-zarflar-a" type="range" min="10" max="40" step="1" value="20" data-unit=" zarf"></div>
+  <div class="field-row"><label for="eksik-zarflar-b">Yanıt vermeyenlerin ortalaması <b></b></label><input id="eksik-zarflar-b" type="range" min="10" max="30" step="1" value="20" data-unit=" dk"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Zarfları geri getir">Zarfları geri getir</button>
+    <label for="eksik-zarflar-hiz">Hız</label>
+    <select id="eksik-zarflar-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="eksik-zarflar-sonuc" for="eksik-zarflar-a eksik-zarflar-b"></output>
+  <p>Sarı nokta kurduğun varsayımın sonucudur. Gerçek bir ankette eksik kişileri ayrıca izlemeden bu değeri doğrudan göremezsin.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="nonresponse">
       <h2 id="inceleme-baslik">Yanıtlama eğilimi nasıl okunur?</h2>
       <p>Bir kursun sabah ve akşam oturumunda eşit sayıda katılımcı vardır. Hazırlık süresi sabah yanıtlarında ortalama 10, akşam yanıtlarında ortalama 20 dakikadır. Sabah grubundan 40 yanıt alınmıştır. Akşamdan gelen yanıtları artırıp azaltırken bu iki grup ortalamasını sabit tutuyorsun.</p>
@@ -39,5 +59,18 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Ham ortalama her cevap veren kişiye eşit ağırlık verir. Grup ağırlıklı ortalama ise sabah ve akşamın bilinen yarı yarıya paylarını kullanır. Örneğin az temsil edilen akşam grubunda bir kişi, topluluk içindeki daha büyük bir pay adına konuşur.</p><p>Grup ağırlığı gözlenen bileşim farkına müdahale eder. Akşam grubunda hızlı hazırlananlar daha sık cevap verdiyse gözlenmeyen bu fark sürer. Geri arama veya bağımsız bir kayıt olmadan grupların içindeki yanıtlamama etkisini ölçtüğünü iddia edemezsin.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("eksik-zarflar", ({label,line,dot,mint,gold,blue,fmt},n,v)=>{
+ const raw=(400+n*20)/(40+n),all=(400+n*20+(40-n)*v)/80;
+ for(const [i,t,s,c] of [[0,raw,"Gelen zarflar",blue],[1,15,"Eşit ağırlık",mint],[2,all,"Tüm grup",gold]]){
+   const y=51+68*i;
+   label(176,y-20,s+"   "+fmt(t)+" dk",c,16);
+   line(26,y,326,y);line(176,y-7,176,y+7,mint);dot(26+(t-10)*30,y,7,c);
+ }
+ for(let j=0;j<=2;j++)label(26+j*150,225,(10+j*5)+" dk");
+ return (40-n)+" akşam zarfı eksik. "+(all===15?"Eşit ağırlık bu durumda doğru sonucu veriyor.":"Tahmin ile tüm grup arasında "+fmt(Math.abs(15-all))+" dakika fark var.");
+});
+</script>
 </body>
 </html>

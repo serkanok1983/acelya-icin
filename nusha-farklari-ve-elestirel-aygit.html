@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nüsha Farkları ve Eleştirel Aygıt</title>
-  <meta name="description" content="Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?">
+  <meta name="description" content="Üç kopyadaki farklı fiilleri nüsha işaretleriyle eşleyip kısa bir okuma notu oluşturuyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="nusha-farklari-ve-elestirel-aygit">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Nüsha Farkları ve Eleştirel Aygıt</h1><p>İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?</p></header>
+<section id="tanigin-notu" class="field-study" data-after-concepts aria-labelledby="tanigin-notu-baslik">
+  <h3 id="tanigin-notu-baslik">Üç nüshadan bir not çıkar</h3>
+  <p>Üçüncü nüshanın fiilini değiştir, sonra ana metni seç. Notun sırası değiştiğinde tanıkların taşıdığı sözcükler de değişiyor mu?</p>
+  <svg viewBox="0 0 352 226" role="img" aria-label="Üç nüshadaki fiiller ve seçilen okumanın tanıklarını belirten işaretler" aria-describedby="tanigin-notu-sonuc"></svg>
+  <label for="tanigin-notu-a">C nüshası</label>
+  <select id="tanigin-notu-a"><option value="0">geçtim</option><option value="1">gördüm</option></select>
+  <label for="tanigin-notu-b">Ana metin</label>
+  <select id="tanigin-notu-b"><option value="0">geçtim</option><option value="1">gördüm</option></select>
+  <output id="tanigin-notu-sonuc" for="tanigin-notu-a tanigin-notu-b"></output>
+  <p>Bu örnekte işaretler önce ana okumayı destekleyen nüshaları gösterir. Nüsha sayısı bir doğruluk oylaması değildir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Metnin iki okuması</h2>
       <p>Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. Cümlenin çatısı iki nüshada da aynı kalıyor. Yüklemin değiştiği yerde anlatıcıyla olay arasındaki mesafe değişiyor. Okura hem seçtiğin metni hem öbür nüshada gördüğün sözcüğü ulaştırman gerekiyor.</p>
@@ -26,5 +37,25 @@
       <details><summary>Yorumun sınırı</summary><p>İki tanık arasındaki fark, hangi sözcüğü yazarın yazdığını tek başına belirlemez. Bağımsız bir kopya veya yazarın taslağı seçime başka bir dayanak verebilir.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("tanigin-notu");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const third = +first.value, main = +second.value;
+    const verbs=["geçtim","gördüm"], readings=[0,1,third];
+    const note=v=>verbs[v]+" "+readings.map((r,i)=>r===v?"ABC"[i]:"").filter(Boolean).join(" ");
+    svg.innerHTML=readings.map((r,i)=>`<g transform="translate(${16+109*i},13)"><path d="M0 0H83L102 20V122H0Z" fill="${r===main?'#91e5ca':'#e4d1ad'}"/><text x="51" y="29" fill="#183342">${"ABC"[i]}</text><text x="51" y="62" fill="#183342">dereyi</text><text x="51" y="89" fill="#183342">${verbs[r]}</text>${r===main?'<circle cx="51" cy="108" r="7" fill="#1c4e4d"/>':""}</g>`).join("")+`<text x="176" y="165">Ana metin · dereyi ${verbs[main]}</text><text x="176" y="201" fill="#ffdc9d">${note(main)} / ${note(1-main)}</text>`;
+    if(!reduce.matches)svg.querySelectorAll("circle").forEach(c=>c.animate([{opacity:0},{opacity:1}],410));
+    result.textContent="Not şöyle okunur. "+note(main)+" / "+note(1-main)+". Noktalar ana metindeki fiili taşıyanları gösteriyor.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

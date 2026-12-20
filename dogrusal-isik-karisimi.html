@@ -3,18 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı beyaz payını iki yoldan tek piksele indir. Ekran kodlarını ve ışık miktarlarını ayrı ayrı karıştırıp iki griyi karşılaştır.">
+  <meta name="description" content="İki gri arasında geçiş yap. Renk kodunu doğrudan değiştirirken ve ışık miktarını karıştırırken ekranda beliren tonları karşılaştır.">
   <title>Griyi Işıkta ve sRGB Kodunda Karıştırmak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
 </head>
 <body class="app-page" data-page="dogrusal-isik-karisimi">
   <main class="app-content compare-lab">
-    <header class="lesson-intro"><h1>Griyi Işıkta ve sRGB Kodunda Karıştırmak</h1><p>Dört kareden üçünü siyaha, birini beyaza boya. Hepsini tek piksele küçülttüğünde o pikselin gri kodu kaç olmalı?</p></header>
+    <h1>Griyi Işıkta ve sRGB Kodunda Karıştırmak</h1>
+<section class="field-study" data-after-concepts id="gri-gecisi" aria-labelledby="gri-gecisi-baslik">
+  <h3 id="gri-gecisi-baslik">Koyu ucu değiştir</h3>
+  <p>Beyazla karıştıracağın grinin kodunu seç. Payı artırırken iki paneli karşılaştır. Siyah yerine açık griyle başlarsan ne değişir?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Solda doğrudan kod ortalaması, sağda doğrusal ışıkta karıştırılıp yeniden kodlanan ton." aria-describedby="gri-gecisi-sonuc">
+    <defs><linearGradient id="gri-gecisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#gri-gecisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="gri-gecisi-a">Beyaz payı <b></b></label><input id="gri-gecisi-a" type="range" min="0" max="100" step="1" value="50" data-unit="%"></div>
+  <div class="field-row"><label for="gri-gecisi-b">İlk gri <b></b></label><input id="gri-gecisi-b" type="range" min="0" max="240" step="10" value="0" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Beyaza geç">Beyaza geç</button>
+    <label for="gri-gecisi-hiz">Hız</label>
+    <select id="gri-gecisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="gri-gecisi-sonuc" for="gri-gecisi-a gri-gecisi-b"></output>
+  <p>Hedef ekrana en yakın tam kodu yazıyoruz. Panellerin altında iki kod arasındaki farkı okuyabilirsin.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Beyazın payı (%)</h2>
       <p>Beyaz payını %25’e getir ve örneği sabitle. Sonra %50’yi seç. Animasyondaki turkuaz hesabı her kartın solunda, sarı hesabı sağında bulabilirsin. Işık yüzdeleri, ekranda gösterilen tam sayı kodlardan geri hesaplandı.</p>
@@ -53,5 +74,20 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("gri-gecisi", ({box,label,mint,gold},p,c)=>{
+  const x=c/255,t=p/100,L=x<=.04045?x/12.92:((x+.055)/1.055)**2.4;
+  const v=L*(1-t)+t,a=Math.round(c*(1-t)+255*t),b=Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055));
+  [a,b].forEach((k,i)=>{
+    const u=95+i*162;
+    label(u,28,i?"Işık hesabı":"Kod hesabı",i?mint:gold);
+    box(u-72,45,144,127,"rgb("+k+","+k+","+k+")");
+    label(u,197,"Kod "+k);
+  });
+  label(176,231,"Fark "+(b-a),mint);
+  return a===b?"Aynı kod elde edildi.":"Işık hesabı "+(b-a)+" kod daha açık.";
+});
+</script>
 </body>
 </html>

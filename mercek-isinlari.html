@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>İnce Mercekler: Işın Diyagramı ve Görüntü Oluşumu</title>
-  <meta name="description" content="Bir deniz fenerinin ters görüntüsünü perdede net tut. Fener merceğe yaklaşırken perdeyi hangi yönde ve ne kadar kaydırman gerekir?">
+  <meta name="description" content="İki ışık noktasını birleştirerek net görüntüyü bul. Cisim merceğe yaklaşırken perdeyi ne kadar taşıdığını ölç.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -137,6 +137,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -145,7 +146,26 @@
 
 <div class="app-content">
   <h1>İnce Mercekler: Işın Diyagramı ve Görüntü Oluşumu</h1>
-  <p class="hint">Fenerin iki görüntüsünü karşılaştır. Merceği değiştirmeden cismi hareket ettir. Sonra perdeyi sabitle ve aynı görüntüyü hangi mercek konumlarında netleştirebildiğini araştır.</p>
+  <section class="field-study" data-after-concepts id="perde-konumu" aria-labelledby="perde-konumu-baslik">
+  <h3 id="perde-konumu-baslik">İki noktayı üst üste getir</h3>
+  <p>Odak uzaklığı 6 cm. Perde üzerindeki iki ışık noktası çakışana kadar perdeyi kaydır. Kartın uzaklığını değiştirip yeniden dene.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Solda dik bir ok, ortada ince mercek, sağda iki ışının düştüğü perde." aria-describedby="perde-konumu-sonuc">
+    <defs><linearGradient id="perde-konumu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#perde-konumu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="perde-konumu-a">Perde uzaklığı <b></b></label><input id="perde-konumu-a" type="range" min="8" max="18" step="0.25" value="13" data-unit=" cm"></div>
+  <div class="field-row"><label for="perde-konumu-b">Cisim uzaklığı <b></b></label><input id="perde-konumu-b" type="range" min="9" max="18" step="1" value="12" data-unit=" cm"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Perdeyi ilerlet">Perdeyi ilerlet</button>
+    <label for="perde-konumu-hiz">Hız</label>
+    <select id="perde-konumu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="perde-konumu-sonuc" for="perde-konumu-a perde-konumu-b"></output>
+  <p>Parlak noktaların ayrılığı iki örnek ışın arasındaki farktır. Bulanıklığın tamamını modellemiyoruz.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-tek" data-tab="tek" aria-selected="true" aria-controls="labPanel">Tek mercek</button>
@@ -1904,12 +1924,29 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "tek", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("perde-konumu", ({line,arrow,path,dot,label,blue,mint,gold,grid,fmt},v,u)=>{
+  const x=176+8*v,s=176-8*u,h=113,a=h+35*v/u,b=h+35*(v/6-1);
+  line(13,h,339,h,grid);
+  line(176,36,176,203,blue,7);
+  line(x,41,x,204,"white",3);
+  arrow(s,h,s,h-35,gold);
+  path([[s,h-35],[176,h-35],[x,b]],mint);
+  line(s,h-35,x,a,gold);
+  dot(224,h,4,blue);
+  dot(x,b,6,mint);dot(x,a,4,gold);
+  label(176,22,"Odak 6 cm",blue);
+  label(176,234,"Perde "+fmt(v)+" cm",mint);
+  return Math.abs(a-b)<.01?"İki ışın birleşti. Boy oranı "+fmt(v/u)+".":a>b?"Perdeyi uzaklaştır.":"Perdeyi yaklaştır.";
+});
 </script>
 </body>
 </html>

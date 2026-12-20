@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Arşiv Fonunda Belgenin Kökeni</title>
-  <meta name="description" content="Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?">
+  <meta name="description" content="Bir yazının kurumlar arasında bıraktığı kayıtları dosyalarına göre ayırıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="arsiv-fonu-ve-koken">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Arşiv Fonunda Belgenin Kökeni</h1><p>Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?</p></header>
+<section id="evrak-izleri" class="field-study" data-after-concepts aria-labelledby="evrak-izleri-baslik">
+  <h3 id="evrak-izleri-baslik">Bir yazıdan kaç kayıt çıkar?</h3>
+  <p>Okul bir yazı yolladı. İlçe önce yazıyı kaydetti, sonra bir fiş çıkardı. Bu izlerin hangilerini hangi dosyada bulabilirsin?</p>
+  <svg viewBox="0 0 352 235" role="img" aria-label="Okul ve ilçe dosyalarında suret, gelen yazı ve fihrist fişi arasındaki bağlantılar" aria-describedby="evrak-izleri-sonuc"></svg>
+  <label for="evrak-izleri-a">İncelenen dosya</label>
+  <select id="evrak-izleri-a"><option value="0">İki kurum</option><option value="1">Okul</option><option value="2">İlçe</option></select>
+  <label for="evrak-izleri-b">İlçedeki aşama</label>
+  <select id="evrak-izleri-b"><option value="0">Gelen kaydı</option><option value="1">Fihrist de hazır</option></select>
+  <output id="evrak-izleri-sonuc" for="evrak-izleri-a evrak-izleri-b"></output>
+  <p>Kurgusal dosyalarda her çizgi aynı yazıyla ilişkili bir kayda gider. Ekranda bir iz olmaması belgenin hiç tutulmadığını göstermez.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Kayıtları karşılaştır</h2>
       <p>Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Evrakların hepsi aynı konuya değiniyor ama her evrakın üreticisi, muhatabı ve saklanma yolu farklı. Konu bakımından kullanışlı bir seçki yapmak ile üretici kurumun dosya düzenini yeniden kurmak birbirinden farklı araştırma kararlarıdır.</p>
@@ -30,5 +41,24 @@ Giden 5</blockquote><details><summary>Okuma notu</summary><p>Suretin dayandığ�
       <details><summary>Yorumun sınırı</summary><p>Suret ile asıl arasında sözcük farkı bulunabilir. Tarih ve muhatap eşleşse bile metni, kayıt numarasını ve dosya ilişkisini inceleyerek eşlemeyi güçlendir.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("evrak-izleri");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const scope = +first.value, indexed = +second.value;
+    const records=[scope!==2,scope!==1,scope!==1&&indexed];
+    svg.innerHTML=`<rect x="98" y="12" width="156" height="36" rx="5" fill="#f7d07c"/><text x="176" y="36" fill="#25243c">Tek mektup</text><path d="M11 114V89H74L86 101H110V218H11ZM121 114V89H184L196 101H341V218H121Z" fill="#234358"/><text x="62" y="197">Okul</text><text x="231" y="197">İlçe</text>`+records.map((show,i)=>show?`<g transform="translate(${62+114*i},0)"><path d="M${114-114*i} 48Q0 56 0 109" fill="none" stroke="#ffe5a3" stroke-width="2" stroke-dasharray="4 3"/><rect x="-45" y="106" width="90" height="58" rx="4" fill="${i?'#9be8d2':'#f2b598'}"/><text x="0" y="130" fill="#193046">${["Suret","Gelen","Fihrist"][i]}</text><text x="0" y="152" fill="#193046">${i?41:7}</text></g>`:"").join("");
+    if(!reduce.matches)svg.querySelectorAll("g").forEach((g,i)=>g.animate([{opacity:.1},{opacity:1}],350+170*i));
+    result.textContent=records.filter(Boolean).length+" kayıt görüyorsun. "+(scope===1?"Okulun sakladığı suret kendi dizisinde 7 numarayı almış.":indexed?"Fiş 41 numaralı gelen yazıya götürüyor. Yeni bir tanık eklenmedi.":"İlçenin verdiği 41, yazının gelen evraktaki sırası.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

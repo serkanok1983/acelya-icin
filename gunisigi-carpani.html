@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Günışığı Çarpanı ile İç Mekânı Okumak · Açelya’nın Yeri</title>
-  <meta name="description" content="Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir? Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır.">
+  <meta name="description" content="Daha aydınlık bir masa her zaman daha iyi günışığı alıyor mu? Dış okumayı dondurup göğü aydınlat. Sonra iki sensörü eşzamanlı çalıştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="gunisigi-carpani">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Günışığı Çarpanı ile İç Mekânı Okumak</h1><p>Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir?</p></header>
+    <section class="field-study" data-after-concepts id="iki-isik-olcer" aria-labelledby="iki-isik-olcer-baslik">
+  <h3 id="iki-isik-olcer-baslik">İki ölçümü aynı saate getir</h3>
+  <p>Dış okumayı dondurup göğü aydınlat. Sonra iki sensörü eşzamanlı çalıştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı andaki iç ve dış aydınlıkla eski bir dış okumanın karşılaştırması" aria-describedby="iki-isik-olcer-sonuc">
+    <defs><linearGradient id="iki-isik-olcer-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-isik-olcer-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-isik-olcer-a">Dış aydınlık <b></b></label><input id="iki-isik-olcer-a" type="range" min="2000" max="16000" step="100" value="8000" data-unit=" lx"></div>
+  <label for="iki-isik-olcer-b"><input type="checkbox" id="iki-isik-olcer-b">Dış okuma eski saatte kalsın</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Göğü aydınlat">Göğü aydınlat</button>
+    <label for="iki-isik-olcer-hiz">Hız</label>
+    <select id="iki-isik-olcer-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-isik-olcer-sonuc" for="iki-isik-olcer-a iki-isik-olcer-b"></output>
+  <p>Modelde masa aynı konumda ve günışığı çarpanı sabit. Hatanın tek kaynağı karşılaştırılan zamanlar.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="lx" data-unit="lx" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Dış ölçümü içeri taşımak</h2>
       <p>Kapalı bir gökte doğrudan güneş yok. Engel görmeyen yatay bir dış sensör ile pencereye yakın ve uzak iki masanın yatay yüzeylerini aynı anda ölçüyoruz. Örnek günışığı çarpanları yüzde 4 ve yüzde 1,5.</p>
@@ -45,5 +65,19 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır. Aynı dağılımı koruyan gök aydınlanınca aynı çarpanla daha yüksek lüks elde edilir.</p><p>Masa aydınlığı (lx) = dış yatay aydınlık (lx) × günışığı çarpanı (%) / 100.</p><p>Yapay ışıklar kapalıdır. Gökyüzünün bağıl dağılımı ve oda yüzeyleri sabit tutulur. Doğrudan güneş, kamaşma veya bütün yıl aydınlatma yeterliliği bu tek oranla ölçülmez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-isik-olcer", ({box,label,dot,line,gold,mint,fmt},x,hold)=>{
+ const y=hold?8000:x,v=x*.03;
+ box(22,31,308,118,"#254461");box(22,31,117,118,"rgba(255,224,127,"+x/16000+")");
+ line(139,30,139,149,mint,4);
+ for(const [u,n,c] of [[80,y,gold],[234,v,mint]]){
+  dot(u,90,36,"#11273e",c);label(u,96,fmt(n),c,16);
+ }
+ label(80,177,hold?"Eski dış":"Dış");label(234,177,"Masa");
+ label(176,223,"Oran  %"+fmt(100*v/y),mint,18);
+ return "Masa "+fmt(v)+" lx. "+(hold?"Payda 8.000 lx değerinde kaldı. Zamanları kontrol et.":"Her iki sensör de aynı anda okundu. Oran sabit.");
+});
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tarama çizgileriyle ton kurmak</title>
-  <meta name="description" content="Bir vazonun gölgesini tek kalemle koyulaştır. Çizgi aralarını büyütüp incele, ton değişimini kâğıtta kalan açık alanla açıkla.">
+  <meta name="description" content="Daha kalın çizgi her zaman daha koyu bir yüzey mi verir? Sağdaki çizgiyi kalınlaştır. Sol örneğin koyu alan payını yeniden yakalamak için aralığı değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="tarama-cizgileri-ve-ton">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Tarama çizgileriyle ton kurmak</h1><p>Kalemi bastırmadan bir gölge koyulaşabilir mi? İki vazonun arasındaki farkı bulmak için çizgilerin arasında kalan kâğıda bak.</p></header>
+    <section class="field-study" data-after-concepts id="tarama-dokusu" aria-labelledby="tarama-dokusu-baslik">
+  <h3 id="tarama-dokusu-baslik">Aynı koyuluk, başka doku</h3>
+  <p>Sağdaki çizgiyi kalınlaştır. Sol örneğin koyu alan payını yeniden yakalamak için aralığı değiştir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki tarama örneği ve her birinde mürekkeple kaplanan pay" aria-describedby="tarama-dokusu-sonuc">
+    <defs><linearGradient id="tarama-dokusu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#tarama-dokusu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="tarama-dokusu-a">Çizgi aralığı <b></b></label><input id="tarama-dokusu-a" type="range" min="4" max="16" step="1" value="8" data-unit=" birim"></div>
+  <label for="tarama-dokusu-b"><input type="checkbox" id="tarama-dokusu-b">Sağdaki izleri iki kat kalınlaştır</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Aralıkları aç">Aralıkları aç</button>
+    <label for="tarama-dokusu-hiz">Hız</label>
+    <select id="tarama-dokusu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="tarama-dokusu-sonuc" for="tarama-dokusu-a tarama-dokusu-b"></output>
+  <p>Yüzdeler bir tam tekrar için hesaplandı. Örneğin kenarında yarım kalan adımlar ve mürekkebin kâğıtta dağılması hesaba katılmadı.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki çizimi karşılaştır</h2>
       <p>Vazonun gövdesinden düz bir kesit aldığını düşün. Aşağıdaki iki şeritte çizgiler aynı renkte ve 2 birim kalınlığında. Gözünü biraz kısarak hangi şeridin koyu göründüğünü seç. Şimdi iki çizginin arasına kaç çizgi daha sığacağını hesapla.</p>
@@ -26,5 +46,19 @@
       <details><summary>Yorumun sınırı</summary><p>Ekranın çözünürlüğü ve bakış uzaklığı çok ince çizgilerin ne kadar ayrı seçildiğini değiştirir. Bu deneme gerçek kâğıttaki mürekkep yayılmasını ve yüzey dokusunu modellemez.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("tarama-dokusu", ({label,box,gold,mint,fmt},w,fat)=>{
+ const b=fat?4:2;
+ for(const [x,step,th] of [[22,8,2],[194,w,b]]){
+  box(x,43,136,131,"#ffedce",0);
+  for(let i=0;i<136;i+=step)box(x+i,43,Math.min(th,136-i),131,"#16344a",0);
+ }
+ label(90,26,"2 / 8",gold);label(262,26,b+" / "+w,gold);
+ label(90,201,"%25");label(262,201,"%"+fmt(100*b/w));
+ label(176,232,b*4===w?"Eşit pay":"Farklı pay",mint);
+ return b*4===w?"İki taramada da adımın dörtte biri koyu. "+(fat?"Sağdaki doku daha iri.":"Çizgi sıklığı da aynı."):"Sağda "+w+" birimde "+b+" birim koyu. Aradaki açık pay "+(w-b)+" birim.";
+});
+</script>
 </body>
 </html>

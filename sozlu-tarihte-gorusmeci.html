@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sözlü Tarihte Görüşmecinin Sorusu</title>
-  <meta name="description" content="İskeledeki şenlikten geriye fenerler mi kaldı, korku mu? Soruyu değiştir ve her ayrıntıyı konuşmaya ilk kimin kattığını izle.">
+  <meta name="description" content="Aynı kısa yanıtı farklı soruların ardından okuyup bir duyguyu ilk kimin adlandırdığını saptıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="sozlu-tarihte-gorusmeci">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Sözlü Tarihte Görüşmecinin Sorusu</h1><p>Bir görüşmenin dökümünde yalnız “Gürültüden.” yazıyor. Tanığın ne hissettiğini söyleyebilmek için neden bir önceki satıra dönmen gerekir?</p></header>
+<section id="soru-sirasi" class="field-study" data-after-concepts aria-labelledby="soru-sirasi-baslik">
+  <h3 id="soru-sirasi-baslik">Aynı yanıt, iki konuşma</h3>
+  <p>Yanıtı değiştirmeden soruyu değiştir. “Korktuğunu söyledi” cümlesi için ne kadar dayanağın var?</p>
+  <svg viewBox="0 0 352 205" role="img" aria-label="Önceki sorunun eklenip çıkarıldığı, tanığın kısa yanıtıyla eşleşen konuşma balonları" aria-describedby="soru-sirasi-sonuc"></svg>
+  <label for="soru-sirasi-a">Görüşmecinin sorusu</label>
+  <select id="soru-sirasi-a"><option value="0">Neden korktunuz?</option><option value="1">Neden uyuyamadınız?</option><option value="2">Sonra ne oldu?</option></select>
+  <label for="soru-sirasi-b">Alıntı</label>
+  <select id="soru-sirasi-b"><option value="0">Yalnız yanıt</option><option value="1">Soruyu da göster</option></select>
+  <output id="soru-sirasi-sonuc" for="soru-sirasi-a soru-sirasi-b"></output>
+  <p>Kurgusal dökümler, bir yanıtta hangi sözcüklerin geçtiğini gösteriyor. Tanığın nasıl hissettiğini dışarıdan ölçmüyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki konuşmayı yeniden kur</h2>
       <p>Önce “Yönlendiren soru”yu seç. Soruyu bir elinle kapatıp yanıtı oku. Sonra “Açık çağrı”ya geç ve her yanıtta ilk ayrıntıyı kimin seçtiğini söyle.</p>
@@ -50,5 +61,24 @@
       </details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("soru-sirasi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const question = +first.value, full = +second.value;
+    const q=["Neden korktunuz?","Neden uyuyamadınız?","Sonra ne oldu?"][question];
+    svg.innerHTML=(full?`<g><text x="87" y="23" fill="#ffcf8d">Görüşmeci</text><path d="M22 36H263V78H55L30 94V78H22Z" fill="#ffcf8d"/><text x="142" y="63" fill="#1c2a41">${q}</text></g>`:`<text x="176" y="64">[Soru çıkarılmış]</text>`)+`<text x="261" y="117" fill="#8be0cb">Anlatıcı</text><path d="M110 128H330V169H315V188L289 169H110Z" fill="#8be0cb"/><text x="220" y="155" fill="#1c2a41">Gürültüden.</text>`;
+    if(full&&!reduce.matches)svg.querySelector("g").animate([{opacity:0,transform:"translateY(-10px)"},{opacity:1,transform:"translateY(0)"}],360);
+    result.textContent=full?["Korkuyu görüşmeci adlandırdı. Anlatıcı soruda geçen duygunun kaynağına işaret ediyor.","Gürültü bu kez uykusuzluğun nedeni olarak geçiyor. Korkudan söz edilmiyor.","Bu soru ile yanıt arasında eksik bir bağlantı var. Dökümün devamına ya da ses kaydına dön."][question]:"Gürültünün neyin nedeni olduğu bilinmiyor. Alıntıyı bir satır geriye doğru genişlet.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

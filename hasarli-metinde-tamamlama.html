@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hasarlı Metinde Editörün Tamamlaması</title>
-  <meta name="description" content="“İki çuval”dan sonra kâğıt yırtılmış. Bir ambar pusulası ile bir makbuzu karşılaştır, baskıda hangi harfleri ayraç içine alacağına karar ver.">
+  <meta name="description" content="Yırtık bir bilette kalan harfleri başka bir kayıtla karşılaştırıp editörün ekini sınırlıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="hasarli-metinde-tamamlama">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Hasarlı Metinde Editörün Tamamlaması</h1><p>Pusuladaki delik bir sözcüğü yutmuş. Çuvallarda ne olduğunu başka bir kaynaktan öğrensen o sözcüğü hiç işaret koymadan basar mıydın?</p></header>
+<section id="yitik-harfler" class="field-study" data-after-concepts aria-labelledby="yitik-harfler-baslik">
+  <h3 id="yitik-harfler-baslik">Yırtığın sınırını çiz</h3>
+  <p>17 numaralı biletin sağ kenarı kopmuş. Korunan harfleri seç ve çizelgeden hangi harfleri eklediğini denetle.</p>
+  <svg viewBox="0 0 352 226" role="img" aria-label="Korunan bilet parçası ile tamamlanması önerilen harfleri ayrı gösteren varış yeri kaydı" aria-describedby="yitik-harfler-sonuc"></svg>
+  <label for="yitik-harfler-a">Bilette görünen</label>
+  <select id="yitik-harfler-a"><option value="2">An</option><option value="4">Anka</option><option value="5">Ankar</option></select>
+  <label for="yitik-harfler-b">Çizelge</label>
+  <select id="yitik-harfler-b"><option value="17">17 · Ankara</option><option value="19">19 · Ankara</option></select>
+  <output id="yitik-harfler-sonuc" for="yitik-harfler-a yitik-harfler-b"></output>
+  <p>Aynı numaralı çizelgenin bu bilete ait olduğunu varsayıyoruz. Örnek baskıda ayraç içi editörün önerisi.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Pusulanın baskı provasını oku</h2>
       <p>“Korunan iz” ile başla. Ürün adı için kendi önerini söyle. Sonra “Editörün önerisi”ni aç ve yan yana görünümde yalnız eklenen kısmı bul.</p>
@@ -48,5 +59,24 @@
       </details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("yitik-harfler");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const count = +first.value, ref = +second.value;
+    const name="Ankara", edge=43+44*count;
+    svg.innerHTML=`<text x="176" y="27">Bilet 17</text><path d="M20 41H${edge}l-6 12 8 11 -9 12 6 15 -5 17H20Z" fill="#f5deaa"/><text x="176" y="144">Çizelge ${ref} · Ankara</text><text x="176" y="193" fill="#9de7d5">${name.slice(0,count)}[${name.slice(count)}?]</text>`+Array.from(name,(s,i)=>i<count?`<text x="${64+i*44}" y="83" fill="#1b2842" font-size="23">${s}</text>`:`<g><rect x="${49+i*44}" y="53" width="33" height="43" rx="4" stroke="#9de7d5" stroke-dasharray="4 2" fill="none"/><text x="${65+i*44}" y="82" fill="#9de7d5">${s}</text></g>`).join("");
+    if(!reduce.matches)svg.querySelectorAll("g").forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:330,delay:i*80,fill:"backwards"}));
+    result.textContent="Öneri "+name.slice(0,count)+"["+name.slice(count)+"?]. "+(ref===17?"Numara ortak. Eklenen "+(6-count)+" harfin dayanağı çizelge.":"Bu kez numara farklı. Önerinin dayanağı zayıf.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

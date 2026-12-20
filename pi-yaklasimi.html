@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>π'yi Hesaplamak: Arşimet, Seriler ve Monte Carlo</title>
-  <meta name="description" content="Bir milyon rastgele nokta π'nin tipik olarak 2.8 basamağını verir. Chudnovsky serisinin tek terimi 13.2 basamak getirir. Dokuz yöntemi yarıştır; Arşimet'in sınırlarını ve kayan noktanın tuzağını ölç.">
+  <meta name="description" content="Bir yaklaşık değerin kaç basamağına güvenebiliriz? Bir çemberin iç ve dış çokgenlerini karşılaştır.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
@@ -150,6 +150,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-analiz.js"></script>
@@ -158,7 +159,26 @@
 
 <div class="app-content">
   <h1>π'yi Hesaplamak: Arşimet, Seriler ve Monte Carlo</h1>
-  <p class="hint">Bir sekme seç. Monte Carlo'da rastgele noktalar ve Buffon'un iğneleriyle π'yi ölç, hatayı kuramsal standart hatayla karşılaştır; Seriler ve yarış'ta dokuz yöntemin doğru basamaklarını aynı grafikte yarıştır; Arşimet çokgenleri'nde π'yi iki çokgen arasına sıkıştır ve kayan noktanın bir formülü nasıl bozduğunu ölç. Aynı tohum her zaman aynı sonucu verir.</p>
+  <section class="field-study" data-after-concepts id="iki-cevre" aria-labelledby="iki-cevre-baslik">
+  <h3 id="iki-cevre-baslik">Ortak basamakları ara</h3>
+  <p>Bir çemberin iç ve dış çokgenlerini karşılaştır. Başlangıcı üçgen veya altıgen seç ve iki yarım çevrede ilk kez 3,14 gördüğün turu bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir çember, iç ve dış çokgenler ve iki yarım çevrenin sınırları" aria-describedby="iki-cevre-sonuc">
+    <defs><linearGradient id="iki-cevre-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-cevre-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-cevre-a">Katlama <b></b></label><input id="iki-cevre-a" type="range" min="0" max="5" step="1" value="1" data-unit=""></div>
+  <label for="iki-cevre-b"><input type="checkbox" id="iki-cevre-b">Üçgenle başla</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kenar sayısını ikiye katla">Kenar sayısını ikiye katla</button>
+    <label for="iki-cevre-hiz">Hız</label>
+    <select id="iki-cevre-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-cevre-sonuc" for="iki-cevre-a iki-cevre-b"></output>
+  <p>Yarıçap 1. Alt sınırı aşağı, üst sınırı yukarı doğru dört ondalık basamağa yuvarladık. Her katlamada aralığın kendisi de küçülüyor.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-monte-carlo" data-tab="monte-carlo" aria-selected="true" aria-controls="panel-monte-carlo">Monte Carlo</button>
@@ -2042,12 +2062,30 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "monte-carlo", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   CANVASES.forEach((cv) => ro.observe(cv));
   resize();
   requestAnimationFrame(frame);
   window.__pi = { math: PI_MATH, M, B, P, rowsAt, readoutsM, readoutsB, readoutsP, setN, setK, mGoTo, selectTab };
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-cevre", ({line,path,dot,label,pi,mint,gold,ink,grid},k,tri)=>{
+    const n=(tri?3:6)*2**k,a=pi/n,r=48;
+    dot(109,113,r,"none",ink);
+    for(const m of [1,0]){
+      const R=m?r/Math.cos(a):r;
+      path(Array.from({length:n+1},(_,j)=>[109+R*Math.sin((2*j+m)*a),113-R*Math.cos((2*j+m)*a)]),m?gold:mint,1.5);
+    }
+    const l=n===6?3:Math.floor(1e4*n*Math.sin(a))/1e4,u=Math.ceil(1e4*n*Math.tan(a))/1e4;
+    const tr=z=>z.toFixed(4).replace(".",",");
+    label(263,64,"Üst sınır",gold);label(263,90,tr(u),gold,18);
+    label(263,136,"Alt sınır",mint);label(263,162,tr(l),mint,18);
+    label(176,228,n+" kenar",ink,17);
+    return tr(l)+" ile "+tr(u)+" arasında. Gösterilen aralık "+tr(u-l)+".";
+  });
 </script>
 </body>
 </html>

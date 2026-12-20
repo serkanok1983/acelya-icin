@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
   "predict": "Seçtiğin levhada bütün parçaları yatay mı, düşey mi yerleştirirsen daha çok tam parça çıkar? Altta kaç santimetrelik şerit kalır?",
   "transfer": {
-    "prompt": "Bir kartondan 5 × 3 cm boyutunda etiketler keseceksin. Kenarları kartona paralel tutarsan 10 × 6 cm ve 12 × 5 cm kartonların ikisinden de dört etiket çıkar mı?",
-    "answer": "İlkinde uzun kenarları yatay tutarak iki sıra, iki sütun yerleştirebilirsin. İkincisinde her etiketi çevirip 3 cm’lik kenarları yan yana dizersen tek sırada dört tane sığar. Kesim payı yoksa ikisinde de artık kalmaz."
+    "prompt": "Beş adet 10 cm parça arasında üçer milimetrelik aralık olacak. 51 cm yeter mi?",
+    "answer": "Dört aralık toplam 12 mm yer tutar. Gereken en 51,2 cm olur. Yalnız 2 mm eksik kalmasına rağmen beşinci tam parça sığmaz."
   },
   "slug": "levha-kesiminde-fire",
   "title": "Levha Yerleşiminde Kesim Firesi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "72 × 60 cm’lik bir levhaya on parça sığacak kadar alan var. Bütün parçaları aynı yöne çevirince neden dokuzda kalıyorsun? Son sırayı döndürmeyi dene.",
-  "hook": "Kâğıt üzerinde hesap tam tutuyor. Bir levhanın alanını tek parçanın alanına bölüyorsun ve sonuç 10 çıkıyor. Parçaları yan yana dizdiğinde ise onuncu parça için bir türlü yer açılmıyor. Alan nerede kaldı?",
-  "bigIdea": "Alan hesabı en fazla kaç parça elde edebileceğine bir sınır koyar. O sayıya ulaşmak için kenarların da uyduğu bir yerleşim göstermen gerekir. Bazen bir tek sıranın yönünü değiştirmen yeter.",
+  "tagline": "Bir çizginin kalınlığı kaç parçaya mal olur? Eni 72 cm yapıp kesim payını ekle. Sonra eni bir santimetre artır.",
+  "hook": "Bir çizginin kalınlığı kaç parçaya mal olur? Kâğıt üzerinde levhayı dört eşit şeride ayırdın. Gerçek kesimde çizgilerin yerinden ince birer şerit eksiliyor. Son parçanın da ilk üçüyle aynı genişlikte kalması için ne kadar ek pay gerekir?",
+  "bigIdea": "Parçaların alanı kaç tane çıkarılabileceğine bir üst sınır koyar. Kenar uzunlukları, yerleştirme yönü ve kesim kalınlığı hangi sayıya gerçekten ulaşacağını belirler.",
   "story": [
     "Atölyede on tane aynı boyda çekmece önü isteniyor. Elinde 72 × 60 cm’lik bir levha var. Parçaların her biri 24 × 18 cm. Bir sıraya yan yana üç tane koyduğunda 72 cm tam doluyor. Üç sıra tamamlanınca dokuz çekmece hazır. Geriye kalanın alanını ölçüyorsun. Tuhaf, tam bir parçalık yer var.",
     "Artığı gözünün önüne getir. 72 cm uzunluğunda ama yalnız 6 cm genişliğinde bir şerit. Dikdörtgenin kısa kenarı bile 18 cm. Şeridi parçalayıp yapıştırma iznin yoksa tek başına işine yaramıyor. Yine de bu durum levhadan onuncu parçanın hiç çıkmayacağını kanıtlamaz.",
@@ -33,11 +33,32 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
       "heading": "Fireyi birimle anlat",
       "body": "Artık tek bir tam şerit hâlinde kaldığında boyunu ve enini çarparak alanını bulabilirsin. Düzensiz boşluklar varsa levhanın alanından tamamlanan parçaların toplam alanını çıkar. Bu ders kesim izini ve malzeme kusurlarını hesaba katmıyor.",
       "formula": "Fire oranı = artan alan / başlangıç alanı"
+    },
+    {
+      "heading": "Aralığın sayısı",
+      "body": "Dört kartı yan yana koy. Kartların arasına üç ayraç yerleştirirsin. Dış kenarlarda ayrıca düzeltme yapılmıyorsa gereken en, kartların enleri ile yalnız bu iç ayraçların toplamıdır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>On parçayı sığdır ve en iyi olduğunu göster</strong>",
+        "Yönleri karıştırmana izin veriliyor. Kesim izi yok. 72 × 60 cm levhadan 24 × 18 cm boyutunda kaç tam parça çıkarabileceğini bir çizimle ve alan hesabıyla göster.",
+        "İki yatay sıra çiz. Yükseklik 2 × 18 = 36 cm. Her sıraya üç tane yerleştirince altı parça elde edersin.",
+        "Kalan alan 72 × 24 cm. Parçaları çevir. 18 cm’lik kenarları yan yana getirince dört parça daha sığar.",
+        "On parçanın alanı 10 × 432 = 4.320 cm². Levhanın tamamını kullandın. On birinci parça için alan kalmadı.",
+        "Önce bir plan göstererek on parçanın mümkün olduğunu buldun. Sonra alan hesabıyla bundan daha fazlasının sığmayacağını gösterdin."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Levhanın enini değiştir</a>. Animasyonda en 72 cm idi ve yüksekliği seçtin. Burada yükseklik daima 60 cm. İki ekranı eşleştirmek için animasyonda 72 × 60 cm, atölyede 72 cm seç.",
+    "intro": "İlk soruda <a href=\"#kesim-payi\">Testere payını ekle</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Testere payını ekle",
+        "id": "deney-kesim-payi",
+        "predict": "Dört parçanın toplam eni 72 cm iken 72 cm genişliğindeki levha neden yetmeyebilir?",
+        "do": "Eni 72 cm yapıp kesim payını ekle. Sonra eni bir santimetre artır.",
+        "observe": "72 cm’de bir sıraya üç, 73 cm’de dört tam parça sığıyor.",
+        "explain": "Şema yalnız en boyunca iç aralıkları ayırıyor. İki sıranın yüksekliği için gereken yerin hazır olduğunu varsayıyoruz."
+      },
       {
         "id": "deney-dar-levhada-iki-yon",
         "title": "Dar levhada ilk tahmin",
@@ -79,14 +100,14 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
     }
   ],
   "worked": {
-    "title": "On parçayı sığdır ve en iyi olduğunu göster",
-    "prompt": "Yönleri karıştırmana izin veriliyor. Kesim izi yok. 72 × 60 cm levhadan 24 × 18 cm boyutunda kaç tam parça çıkarabileceğini bir çizimle ve alan hesabıyla göster.",
+    "title": "Dördüncü parçanın eşiği",
+    "prompt": "Bir sırada dört adet 18 cm parça istiyorsun. Komşu parçaların arasına 2 mm ayırınca gereken en kaç olur?",
     "steps": [
-      "İki yatay sıra çiz. Yükseklik 2 × 18 = 36 cm. Her sıraya üç tane yerleştirince altı parça elde edersin.",
-      "Kalan alan 72 × 24 cm. Parçaları çevir. 18 cm’lik kenarları yan yana getirince dört parça daha sığar.",
-      "On parçanın alanı 10 × 432 = 4.320 cm². Levhanın tamamını kullandın. On birinci parça için alan kalmadı."
+      "Dört parçanın toplam eni 72 cm.",
+      "Üç iç aralık 6 mm, yani 0,6 cm tutar.",
+      "Gereken en 72 + 0,6 = 72,6 cm olur."
     ],
-    "result": "Önce bir plan göstererek on parçanın mümkün olduğunu buldun. Sonra alan hesabıyla bundan daha fazlasının sığmayacağını gösterdin."
+    "result": "Tam santimetrelerle seçilen ilk uygun en 73 cm. Dışta 0,4 cm kalır."
   },
   "misconceptions": [
     {
@@ -133,14 +154,14 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
   },
   "quiz": [
     {
-      "question": "72 cm boyunca 18 cm’lik kaç kısa kenar yan yana gelir?",
+      "question": "Altı parçanın arasında kaç iç aralık vardır?",
       "options": [
-        "Üç",
-        "Dört",
-        "Beş"
+        "Altı",
+        "Beş",
+        "Yedi"
       ],
       "answer": 1,
-      "explanation": "Dört kısa kenar 4 × 18 = 72 cm eder. En tamamen doldu."
+      "explanation": "Birinci parçadan sonra eklenen her yeni parça bir aralık daha gerektirir."
     },
     {
       "question": "72 × 60 cm levhanın altındaki tam şerit 6 cm yüksekliğinde. Fire oranı kaç?",
@@ -199,5 +220,12 @@ window.ACELYA_DIGEST["levha-kesiminde-fire"] = {
       "question": "Her iki planda da iki sıra var. Sağdaki sıraların hangi ölçüsü levhayı tam doldurdu?",
       "description": "İki planda da iki sıra var. Soldaki iki sıra 36 cm, sağdaki iki sıra 48 cm yüksekliğe ulaşıyor. Sağda boş şerit kalmıyor."
     }
+  },
+  "reading": {
+    "question": "Bir çizginin kalınlığı kaç parçaya mal olur?",
+    "intro": "Kâğıt üzerinde levhayı dört eşit şeride ayırdın. Gerçek kesimde çizgilerin yerinden ince birer şerit eksiliyor. Son parçanın da ilk üçüyle aynı genişlikte kalması için ne kadar ek pay gerekir?",
+    "lens": "Levhanın uzun ve kısa kenarındaki tam parçaları say. Döndürünce kalan şeritlerin biçimini karşılaştır.",
+    "practice": "Kesim aralığını dene",
+    "takeaway": "Parçaların alanı kaç tane çıkarılabileceğine bir üst sınır koyar. Kenar uzunlukları, yerleştirme yönü ve kesim kalınlığı hangi sayıya gerçekten ulaşacağını belirler."
   }
 };

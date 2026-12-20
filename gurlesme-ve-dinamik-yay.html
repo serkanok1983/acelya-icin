@@ -4,18 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gürleşme ve sönmenin yönü</title>
-  <meta name="description" content="Bir kısa filmin aynı sahnesinde dört eşit mi sesi yer alıyor. Aynı dört notanın perde ve süresini sabit tutarak cümlenin sonunu yaklaşan veya uzaklaşan bir olay gibi duyurabilir misin?">
+  <meta name="description" content="Dört eşit süreli mi notasının doruğunu ve en hafif basışını değiştirip icrayı dinliyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
   <script src="shared/app.js"></script>
   <script defer src="shared/insan-karsilastirma.js"></script>
+<script defer src="shared/ezgi-dinle.js"></script>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-musiki.js"></script>
 </head>
 <body class="app-page" data-page="gurlesme-ve-dinamik-yay">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Gürleşme ve sönmenin yönü</h1><p>Aynı dört notanın perde ve süresini sabit tutarak cümlenin sonunu yaklaşan veya uzaklaşan bir olay gibi duyurabilir misin?</p></header>
+<section id="doruk-yeri" class="field-study" data-after-concepts aria-labelledby="doruk-yeri-baslik">
+  <h3 id="doruk-yeri-baslik">Gürlüğün yönünü çiz</h3>
+  <p>Dört mi notasından birini daha güçlü çal. Doruğu taşırken önceki ve sonraki basışların düzeylerine bak.</p>
+  <svg viewBox="0 0 352 201" role="img" aria-label="Dört notanın göreli genlikleriyle çizilen dinamik eğri" aria-describedby="doruk-yeri-sonuc"></svg>
+  <label for="doruk-yeri-a">En güçlü basış</label>
+  <select id="doruk-yeri-a"><option value="4">4</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+  <label for="doruk-yeri-b">En düşük düzey</label>
+  <select id="doruk-yeri-b"><option value="25">%25</option><option value="50">%50</option><option value="70">%70</option></select>
+  <button class="app-btn-ghost" type="button" data-ezgi aria-pressed="false" style="min-height:44px;margin-bottom:.6rem">Seçimini dinle</button><span role="status"></span>
+  <output id="doruk-yeri-sonuc" for="doruk-yeri-a doruk-yeri-b"></output>
+  <p>Sayılar sentezdeki göreli genlik yüzdeleri. Algılanan gürlüğü doğrudan ölçmüyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki icrayı karşılaştır</h2>
       <p>Bir kısa filmin aynı sahnesinde dört eşit mi sesi yer alıyor. Yönetmen önce sesi yakınlaşma, sonra uzaklaşma duygusuyla deniyor. Dinlerken kişisel çağrışımını bir yana yaz. İki yorumun işitilebilir dayanağını seslerin ardışık gürlük değişiminde ara.</p>
@@ -26,5 +39,33 @@
       <details><summary>Yorumun sınırı</summary><p>Daha gür duyulmayı fiziki yaklaşma olarak yorumlamak bir sahne tercihidir. Ses kaynağının uzayda gerçekten hareket ettiğini yalnız gürlük eğrisinden çıkaramayız.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("doruk-yeri");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const button = box.querySelector("[data-ezgi]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const peak = +first.value, floor = +second.value;
+    const duration=1.6,notes=[],points=[];
+    for(let i=1;i<=4;i++){
+      const level=100-(100-floor)*Math.abs(i-peak)/(i<peak?peak-1:i===peak?1:4-peak);
+      notes.push([(i-1)*.4,64,.32,level/100]);
+      points.push([76*i-14,147-level]);
+    }
+    svg.innerHTML=`<polyline points="${points.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#6de4ca" stroke-width="3"/>`+points.map(([x,y],i)=>`<g data-nota="${i}"><circle class="${i===peak-1?"tepe":"ses"}" cx="${x}" cy="${y}" r="9" fill="#ffc675"/><text x="${x}" y="${y-18}">%${fmt(147-y)}</text><text x="${x}" y="174">mi</text></g>`).join("");
+    if(!reduce.matches)svg.querySelector("polyline").animate([{strokeDasharray:"450 450",strokeDashoffset:450},{strokeDasharray:"450 450",strokeDashoffset:0}],620);
+    result.textContent=peak+". nota en güçlü. "+(peak===4?"Sürekli gürleşme.":peak===1?"Sürekli sönme.":"Önce gürleşme, sonra sönme.");
+    button.dataset.ezgi = JSON.stringify(notes);
+    button.dataset.sure = String(duration);
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gazete Baskıları ve Düzeltme Haberi</title>
-  <meta name="description" content="Tek bir gazete adı ile tarih bazen bir nüshayı ayırt etmeye yetmez. Aynı gün yayımlanan iki gazete nüshasında toplantı saati değişiyorsa bunu hangi sırayla aktarırsın?">
+  <meta name="description" content="Aynı sayıdaki iki sergi ilanını baskı bilgisine göre ayırıp değişen sözcüğü buluyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="gazete-baskilari-ve-duzeltme">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Gazete Baskıları ve Düzeltme Haberi</h1><p>Aynı gün yayımlanan iki gazete nüshasında toplantı saati değişiyorsa bunu hangi sırayla aktarırsın?</p></header>
+<section id="baski-kunyesi" class="field-study" data-after-concepts aria-labelledby="baski-kunyesi-baslik">
+  <h3 id="baski-kunyesi-baslik">Alıntıyı yerine koy</h3>
+  <p>“Avluda” sözünü arıyorsun. Künye bilgisini daralttığında doğru baskı elinde kalıyor mu?</p>
+  <svg viewBox="0 0 352 205" role="img" aria-label="Aynı günün sabah ve akşam gazetelerinde künye bilgisine uyan baskılar ile sergi yeri" aria-describedby="baski-kunyesi-sonuc"></svg>
+  <label for="baski-kunyesi-a">Akşamın ilanı</label>
+  <select id="baski-kunyesi-a"><option value="0">Avluda</option><option value="1">Salonda</option></select>
+  <label for="baski-kunyesi-b">Künyeye ekle</label>
+  <select id="baski-kunyesi-b"><option value="0">Yalnız gün ve sayfa</option><option value="1">Sabah baskısı</option><option value="2">Akşam baskısı</option></select>
+  <output id="baski-kunyesi-sonuc" for="baski-kunyesi-a baski-kunyesi-b"></output>
+  <p>Sergi ilanları ders için kurgulandı. Çerçeve, seçtiğin künyeyle bulunabilen sayfayı gösteriyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Kayıtları karşılaştır</h2>
       <p>Tek bir gazete adı ile tarih bazen bir nüshayı ayırt etmeye yetmez. Bir haber baskıya hazırlanırken gazeteye yeni bilgi gelebilir. Farklı okurlar aynı gün farklı metinleri okumuş olabilir. Bu nedenle bir haberin dolaşımını kurarken baskı işareti, sayfa ve düzeltme notunu birlikte tut.</p>
@@ -28,5 +39,26 @@
       <details><summary>Yorumun sınırı</summary><p>İki baskıya ulaşmak dağıtım alanını ve okur sayısını saptamak için yeterli değildir. Belirli bir kişinin günün hangi duyurusunu gördüğünü başka kanıtla araştır.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("baski-kunyesi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const copy = +first.value, scope = +second.value;
+    svg.innerHTML=[0,1].map(i=>{
+     const fit=!scope||scope===i+1, found=i&&!copy;
+     return `<g transform="translate(${11+i*169},10)" ${fit?'stroke-width="3"':'opacity=".52"'}><rect x="0" y="0" width="159" height="181" fill="#f9edd7" stroke="${fit?'#70e2cf':'#70889c'}"/><text x="79" y="28" fill="#28393d">${i?"AKŞAM":"SABAH"}</text><text x="79" y="53" fill="#28393d">12 Mart · s. 3</text><path d="M12 67H147M12 141H147M12 152H147M12 163H110" stroke-width="2" stroke="#899185"/><text x="79" y="90" fill="#28393d">Sergi</text>${found?'<rect x="32" y="98" width="94" height="27" fill="#fdc273"/>':''}<text x="79" y="118" fill="#203542">${found?'Avluda':'Salonda'}</text></g>`;
+    }).join("");
+    if(!reduce.matches)svg.querySelectorAll("g[stroke-width]").forEach(g=>g.animate([{opacity:.3},{opacity:1}],440));
+    result.textContent=(scope?"Künye tek baskı gösteriyor. ":"Aynı güne ve sayfaya uyan iki baskı var. ")+(copy?"“Avluda” hiçbirinde yok.":scope===1?"Sabah baskısında “Avluda” bulunmuyor.":"“Avluda” akşam baskısında bulundu.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

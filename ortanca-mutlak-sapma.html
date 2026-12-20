@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir parçayı uzatırken beş boyu ve merkeze uzaklıklarını ayrı ayrı sırala. Hangi ortanca neden yerinde kalıyor?">
+  <meta name="description" content="En uzun parça uzarken tipik sapma aynı kalabilir mi? Son ölçüyü 40’a getir. Uzaklıkları sıralayıp ortadaki değeri bul.">
   <title>Ortanca Mutlak Sapma</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="ortanca-mutlak-sapma">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Ortanca Mutlak Sapma</h1><p>Bir parçayı uzatırken beş boyu ve merkeze uzaklıklarını ayrı ayrı sırala. Hangi ortanca neden yerinde kalıyor?</p></header>
+    <section class="field-study" data-after-concepts id="ikinci-siralama" aria-labelledby="ikinci-siralama-baslik">
+  <h3 id="ikinci-siralama-baslik">Ortadaki uzaklığı seç</h3>
+  <p>Son ölçüyü 40’a getir. Uzaklıkları sıralayıp ortadaki değeri bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Beş ölçümün ortancaya uzaklıkları ve yeniden sıralanan değerler" aria-describedby="ikinci-siralama-sonuc">
+    <defs><linearGradient id="ikinci-siralama-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ikinci-siralama-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ikinci-siralama-a">Son ölçü <b></b></label><input id="ikinci-siralama-a" type="range" min="12" max="40" step="1" value="16" data-unit=" mm"></div>
+  <label for="ikinci-siralama-b"><input type="checkbox" id="ikinci-siralama-b">Uzaklıkları sırala</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Son parçayı uzat">Son parçayı uzat</button>
+    <label for="ikinci-siralama-hiz">Hız</label>
+    <select id="ikinci-siralama-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ikinci-siralama-sonuc" for="ikinci-siralama-a ikinci-siralama-b"></output>
+  <p>Ortanca mutlak sapma tipik uzaklığı özetler. En büyük sapmanın ne kadar olduğunu tek başına vermez.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="mad">
       <h2 id="inceleme-baslik">Son ölçüm ortancayı yerinden oynatır mı?</h2>
       <p>İlk dört parçanın uzunlukları 7, 8, 9 ve 10 mm. Beşinci parçayı uzat. Önce beş ölçümün ortancasını bul. Sonra her birinin bu ortancaya uzaklığını hesapla. Uzaklıkları büyüklüklerine göre sıralayınca ortaya hangi sayı gelir?</p>
@@ -39,5 +59,19 @@
     </section>
     <section class="lesson-explanation"><h2>İki ortanca neden farklı?</h2><p>Son parça 20 mm iken 9 mm’ye uzaklıklar, ölçüm sırasıyla 2, 1, 0, 1 ve 11 mm’dir. Bunları sıraladığında 0, 1, 1, 2, 11 elde edersin. Üçüncü sayı 1 olduğu için ortanca mutlak sapma (MAD) 1 mm’dir. Burada bir ölçekleme katsayısı kullanmıyoruz.</p><p>Son parçayı 50 mm yap. En büyük uzaklık 41 mm’ye çıktı. Sıralamada ortadaki sayıysa değişmedi. Demek ki MAD sabit kalırken uçlar birbirinden uzaklaşabilir. Son parçayı değerlendirmek için ölçümün kendisini de incelemelisin.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ikinci-siralama", ({label,box,line,mint,blue,gold},a,sort)=>{
+ const r=[8,9,10,11,a].map((x,i)=>({x,u:Math.abs(x-10),i}));
+ if(sort)r.sort((a,b)=>a.u-b.u);
+ for(const [j,v] of r.entries()){
+  const x=44+66*j,c=sort&&j===2?gold:v.i===4?mint:blue;
+  label(x,33,v.x+" mm",c,14);line(x,51,x,159);
+  box(x-14,159-v.u*3.5,28,v.u*3.5,c);label(x,185,v.u,c,18);
+ }
+ label(176,226,sort?"Ortanca uzaklık  1 mm":"Merkez  10 mm",gold);
+ return "Son parçanın uzaklığı "+(a-10)+" mm. "+(sort?"Üçüncü uzaklık 1 mm.":"Ölçümlerin ortasındaki parçanın uzaklığı sıfır. Uzaklık dizisini sırala.");
+});
+</script>
 </body>
 </html>

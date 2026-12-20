@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
   "slug": "sozlu-tarihte-gorusmeci",
-  "predict": "Seçtiğin soruda hangi ayrıntıları görüşmeci veriyor, hangilerini anlatıcının getirmesini bekliyorsun?",
+  "predict": "Seçtiğin soruyu duyduktan sonra fenerlerden, gürültüden ya da korkudan ilk kimin söz etmesini beklersin?",
   "transfer": {
-    "prompt": "Eski bir istasyon çalışanına “Son tren giderken peron sessiz miydi?” diye sormayı düşünüyorsun. Tanığın hatırladığı seslere kendi beklentini katmamak için sorunu nasıl değiştirirsin?",
-    "answer": "Önce son tren giderken peronda neler olduğunu anlatmasını iste. Ardından o andan hangi sesleri hatırladığını sorabilirsin. Böylece sessizlik sözcüğünü ilk kimin kullandığını da görüşme kaydından izleyebilirsin."
+    "prompt": "Bir sporcu “Son dakikada” demiş. Bunu “Son dakikada umudunu yitirdi” diye haberleştirmeden önce neye bakarsın?",
+    "answer": "Sorunun tam metnini, önceki konuşmayı ve yanıtın devamını dinlerim. Soru “Ne zaman oyuna girdiniz?” ise aynı parça bambaşka bir olayı tarihler."
   },
   "title": "Sözlü Tarihte Görüşmecinin Sorusu",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İskeledeki şenlikten geriye fenerler mi kaldı, korku mu? Soruyu değiştir ve her ayrıntıyı konuşmaya ilk kimin kattığını izle.",
-  "hook": "Bir görüşmenin dökümünde yalnız “Gürültüden.” yazıyor. Tanığın ne hissettiğini söyleyebilmek için neden bir önceki satıra dönmen gerekir?",
-  "bigIdea": "Sözlü tarihte soruyla yanıtı birlikte okursun. Bir duyguyu ilk kimin dile getirdiğini ve öteki kişinin o sözü nasıl değiştirdiğini ancak konuşma sırasını korursan görebilirsin.",
+  "tagline": "Aynı kısa yanıtı farklı soruların ardından okuyup bir duyguyu ilk kimin adlandırdığını saptıyor.",
+  "hook": "“Gürültüden” diyen tanık korktuğunu söylemiş midir? Bir söyleşinin ortasından tek sözcük kesmişler. “Gürültüden.” Anlatıcı bir korkuyu mu açıklıyor, bir sesi neden işitemediğini mi söylüyor? Soruyu duyana kadar ikisi de mümkün.",
+  "bigIdea": "Sözlü tarih görüşmesinde sorunun dili anlatıcının önüne bazı olasılıkları ötekilerden önce getirebilir. Bu etkiyi görmek için konuşma sırasını koru. Anlatıcının sözcükleriyle ona sunulan sözcükleri birbirine karıştırma.",
   "story": [
     "İskeledeki eski bir şenliği anlatan sergi için kısa bir alıntı arıyorsun. Dökümde “Evet, biraz tedirgindim.” cümlesi gözüne çarpıyor. Panonun başlığına “Korku dolu bir gece” yazmak üzereyken bir satır yukarı bakıyorsun.",
     "“Kalabalık sizi korkuttu mu?” Korkuyu ilk dile getiren görüşmeciymiş. Tanık “evet” diyor ama hemen ardından “biraz” sözcüğüyle duygunun derecesini sınırlıyor ve kendi sözcüğünü seçiyor. Panoda bunlardan hangisi kalacak?",
     "Şimdi aynı kişiyle görüşmenin iki farklı biçimde ilerleyebileceğini düşün. Birinde söze iskeleyle başla, diğerinde korkuyla. Anlatıdaki ilk ışığın ne zaman yandığını izle. İki kurmaca konuşma, sorunun bir yanıta ne kadar yer bıraktığını denemeni sağlıyor."
   ],
   "core": [
+    {
+      "heading": "Örtük bir kabul",
+      "body": "“Neden geri döndünüz?” sorusu kişinin geri döndüğünü kabul ederek başlar. “Sonra ne oldu?” ise sözü başka yönlere de açar. İlk soru bazen yerinde olabilir. Karar vermek için kişinin az önce geri döndüğünü kendisinin söyleyip söylemediğine bak."
+    },
     {
       "heading": "Sorudaki davet",
       "body": "“Kalabalık sizi korkuttu mu?” bir duygu öneriyor ve hayır deme olanağı bırakıyor. “En çok neyden korktunuz?” ise korku yaşandığını baştan kabul ediyor. Anlatıcı bu varsayımı reddedebilir ama önce sorunun çerçevesine karşı çıkması gerekir."
@@ -33,28 +37,31 @@ window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
     }
   ],
   "lab": {
-    "intro": "Dökümleri önce ayrı ayrı oku. Sonra aynı sözcüğün soruda mı yanıtta mı ilk kez geçtiğine dikkat et.",
+    "intro": "İskeledeki iki dökümde soruları da yanıtlara kat. Sonra canlandırmadaki kısa yanıtın tek başına ne söylediğini sınamaya dön.",
     "experiments": [
       {
-        "title": "Yönlendiren soru · ilk okuma",
-        "predict": "Tanık görüşmecinin kullandığı korku sözcüğünü aynen tekrar ediyor mu?",
+        "title": "Korku ile tedirginlik",
+        "predict": "Görüşmecinin kullandığı fiil yanıtta aynı şiddetle mi karşılanıyor?",
         "do": "“Yönlendiren soru”yu seç. Duyguyu anlatan sözcüklerle derecesini bildiren sözü ayrı yaz.",
         "observe": "Soruda “korkuttu”, yanıtta “biraz tedirgindim” var.",
-        "explain": "“Evet”i tek başına aktardığında anlatıcının duyguyu nasıl tanımladığını kaçırırsın."
+        "explain": "“Evet”i tek başına aktardığında anlatıcının duyguyu nasıl tanımladığını kaçırırsın.",
+        "id": "deney-yonlendiren-soru-ilk-okuma"
       },
       {
-        "title": "Açık çağrı · karşılaştırma",
-        "predict": "“Önce” ve “sonra”yı kim kullanıyor, bu sırada hangi duyular öne çıkıyor?",
+        "title": "Anlatıcının sırası",
+        "predict": "Açık bir soru duyunca anlatıcı önce sesi mi, ışığı mı hatırlıyor?",
         "do": "“Açık çağrı”yı aç. İki zaman sözcüğünün ardından gelen ayrıntıları sırala.",
         "observe": "Anlatıcı önce ışıklardan söz ediyor, sonra gürültünün arttığını bildiriyor.",
-        "explain": "Görüşmeci duyu sırasını vermiyor. Tanık kendi anlatısında görme ile işitmeyi birbirine bağlıyor."
+        "explain": "Görüşmeci duyu sırasını vermiyor. Tanık kendi anlatısında görme ile işitmeyi birbirine bağlıyor.",
+        "id": "deney-acik-cagri-karsilastirma"
       },
       {
-        "title": "Yönlendirme · sınır",
-        "predict": "“Gürültüden” sözü tek başına bir duyguyu adlandırıyor mu?",
+        "title": "Tek sözcüğün yükü",
+        "predict": "Soru satırını çıkarırsan korkunun adını yanıtta bulabilir misin?",
         "do": "Animasyonda “Korkuyu varsayan”ı seç. Yanıtı önce tek başına, sonra soruyla birlikte oku.",
         "observe": "Duygunun adını soru veriyor. Yanıtta yalnız bu duygunun kaynağı söyleniyor.",
-        "explain": "Alıntıda soruyu saklarsan gürültü ile korku arasındaki bağın nasıl kurulduğunu da göstermiş olursun."
+        "explain": "Alıntıda soruyu saklarsan gürültü ile korku arasındaki bağın nasıl kurulduğunu da göstermiş olursun.",
+        "id": "deney-yonlendirme-sinir"
       }
     ]
   },
@@ -73,14 +80,13 @@ window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
     }
   ],
   "worked": {
-    "title": "Perondaki eksik satır",
-    "prompt": "Elinde tek bir cevap var. “Annemin elini tuttum.” Bu cümleyi “Korkunca ne yaptınız?” ve “Tren gelince ne yaptınız?” sorularının altına sırayla yerleştir.",
+    "title": "Bir sıfatın kaynağı",
+    "prompt": "“O güzel sabah ne yaptınız?” sorusuna tanık “Balığa çıktım” diyor. Tanık sabahı güzel bulmuş mu?",
     "steps": [
-      "İki okumada da tanığın kendi sözleriyle bildirdiği hareketi bul.",
-      "İlk soruda görüşmeci bir duygu, ikinci soruda trenin gelişiyle ilgili bir zaman bilgisi veriyor.",
-      "İlk soruyu silip yalnız yanıta baktığında korkunun kaynağını gösterecek bir sözcük aramayı dene."
+      "Sıfatı kimin söylediğini bul. “Güzel” görüşmecinin sesinde duyuluyor.",
+      "Yanıtta tanığın neyi açıkça bildirdiğini ayır. Balığa çıktığını anlatıyor."
     ],
-    "result": "Tanık annesinin elini tuttuğunu söylüyor. Korkuyu konuşmaya kimin kattığını göstermek için ilk soruyu da yayımlarım."
+    "result": "“O sabah balığa çıktığını anlattı” diyebilirsin. Sabahı nasıl değerlendirdiği için kendi sözlerini ara."
   },
   "misconceptions": [
     {
@@ -193,5 +199,12 @@ window.ACELYA_DIGEST["sozlu-tarihte-gorusmeci"] = {
       "question": "Tanık konuşmadan hemen önce görüşmeci hangi duyguyu dile getirdi?",
       "description": "Görüşmecinin “En çok neyden korktunuz?” sorusu görünüyor. Anlatıcının bölümünde henüz yalnız bekleme işaretleri var."
     }
+  },
+  "reading": {
+    "question": "“Gürültüden” diyen tanık korktuğunu söylemiş midir?",
+    "intro": "Bir söyleşinin ortasından tek sözcük kesmişler. “Gürültüden.” Anlatıcı bir korkuyu mu açıklıyor, bir sesi neden işitemediğini mi söylüyor? Soruyu duyana kadar ikisi de mümkün.",
+    "lens": "Soru belirince anlatıcıyı beklemeden dur. Duyguyu adlandıran ilk sözcük hangi konuşmacıdan geliyor? Yanıt başlayınca ipucunu sına.",
+    "takeaway": "Bir sözü aktarırken onu çağıran soruyu da sakla. Böylece anlatıcının seçtiği sözcükleri görüşmecinin sunduklarından ayırabilirsin.",
+    "practice": "İki konuşmayı sırayla oku"
   }
 };

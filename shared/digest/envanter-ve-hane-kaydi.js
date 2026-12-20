@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["envanter-ve-hane-kaydi"] = {
   "slug": "envanter-ve-hane-kaydi",
-  "predict": "Kapı numaralarına bakarak hangi eşya kaydını hangi haneyle güvenle birleştirebilirsin?",
+  "predict": "Eski defterdeki 4 numaralı kapıyı yeni defterde hangi kayıtla eşleştirebilirsin?",
   "transfer": {
-    "prompt": "Bir konağın eşya dökümünde on iki kahve fincanı var. Konakta on iki yetişkin yaşadığı sonucuna varmadan önce hangi belgeyi ararsın?",
-    "answer": "Aynı döneme ait, kişileri tek tek belirten bir hane kaydı arardım. Fincanlar misafirler için ayrılmış veya takım hâlinde alınmış olabilir. Eşya dökümü burada konuk ağırlama alışkanlığına ilişkin bir ipucu verir."
+    "prompt": "Bir okulun sıra defterinde “2B”, öğrenci listesinde “B şubesi” yazıyor. Sınıftaki her sıraya kaç kişi düştüğünü nasıl araştırırsın?",
+    "answer": "Önce aynı yıl ve aynı sınıf düzeyi için B şubesinin hangi dersliği kullandığını bulurum. Ancak o zaman öğrenci sayısını o dersliğin sıra sayısına bölerim."
   },
   "title": "Envanter ile Hane Kaydını Ayırmak",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir sokağın geçmiş nüfusunu bulmak istiyorsun. Bir defterde her ev için bir tencere yazması, evlerde yalnızca birer kişinin yaşadığını gösterir mi?",
-  "hook": "Bir eşya defterinde 3 numaralı kapıya bir, 4 numaralı kapıya iki bakır tencere yazılmış. Bu iki evde toplam kaç kişi yaşadığını öğrenmek istiyorsun. Eşya defteriyle hane kaydını yan yana koyunca önce hangi bilginin değişmediğini doğrulamalısın?",
-  "bigIdea": "Envanter nesneleri belirli bir amaçla seçer. Eldeki tencere sayısı ile hane büyüklüğü arasında zorunlu bir oran kurulamaz. Kişi sütununa göre bu iki hanede yedi kişi kayıtlıdır. Kapsam iki kapıyla sınırlıdır.",
+  "tagline": "Eski ve yeni kapı numaralarını bir cetvelle eşleyip aynı hanede oturanları buluyor.",
+  "hook": "Bir kapı numarası iki defteri birleştirmeye yeter mi? Bir evde iki bakır tencere var. Bu evde kaç kişi yaşıyordu? Tencere sayısına bakarak tahmin yürütmek yerine aynı sokağın hane defterine uzanıyorsun.",
+  "bigIdea": "Bir envanter eşyaları, bir hane defteri insanları kayda alabilir. Bunları birlikte okumak için kayıtların aynı yeri ve zamanı gösterdiğini doğrularız. Eşya sayısı insan sayısının yerine geçmez.",
   "story": [
     "Bir sokağın geçmiş nüfusunu bulmak istiyorsun. Elinde ev eşyalarını sayan bir listeyle hanelerdeki kişileri kaydeden başka bir liste var. Satır sayıları aynı görünebilir. Sonucu hesaplamadan önce kâtibin her satırda neyi bir birim olarak saydığını çözmen gerekir.",
     "“Kapı 3: bir bakır tencere / Kapı 4: iki bakır tencere” “Kapı 3: üç kişi / Kapı 4: dört kişi” Bir sayımın verdiği toplamı başka mahallelere taşımadan önce hangi haneleri içerdiğini ve kimleri dışarıda bıraktığını araştırmak gerekir. Kayıt günü yolculukta olanların nasıl işleme alındığı belirtilmemiştir. Toplam, kullanılan hane tanımı ve sayım yönergesiyle birlikte verilmelidir."
   ],
   "core": [
+    {
+      "heading": "Satır sırası yanıltabilir",
+      "body": "Bir kâtip sokağı baştan sona gezmiş, diğeri evleri aile adlarına göre yazmış olabilir. İlk satırı ilk satıra bağlamak bu yüzden güvenli sayılmaz. Kapı numarası da ancak numaralar aynı düzen içinde verilmişse işe yarar."
+    },
     {
       "heading": "Envanter",
       "body": "Bir koleksiyonun veya mülkün seçili varlıklarını tek tek sıralayan kayıt. İki kapıda toplam üç tencere kayıtlıdır. İnsan sayısı için doğrudan bir sütun yoktur. Envanter nesneleri belirli bir amaçla seçer. Eldeki tencere sayısı ile hane büyüklüğü arasında zorunlu bir oran kurulamaz."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["envanter-ve-hane-kaydi"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Önce eşya ve kişi sayılarını ayır. Son adımda her iki defterde de aynı kapı düzeninin kullanıldığını varsay.",
     "experiments": [
       {
-        "title": "Eşya dökümü · ilk okuma",
-        "predict": "Bir defterde her ev için bir tencere yazması, evlerde yalnızca birer kişinin yaşadığını gösterir mi?",
-        "do": "“Eşya dökümü” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "Bakır kapları say",
+        "predict": "Kapı 4’teki iki tencere orada iki kişi yaşadığını gösterir mi?",
+        "do": "Eşya dökümünde iki kapının karşısındaki tencereleri topla.",
         "observe": "İki kapıda toplam üç tencere kayıtlıdır. İnsan sayısı için doğrudan bir sütun yoktur.",
-        "explain": "Envanter nesneleri belirli bir amaçla seçer. Eldeki tencere sayısı ile hane büyüklüğü arasında zorunlu bir oran kurulamaz."
+        "explain": "Envanter nesneleri belirli bir amaçla seçer. Eldeki tencere sayısı ile hane büyüklüğü arasında zorunlu bir oran kurulamaz.",
+        "id": "deney-esya-dokumu-ilk-okuma"
       },
       {
-        "title": "Hane dökümü · karşılaştırma",
-        "predict": "“Hane dökümü” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? İki kapıda toplam üç tencere kayıtlıdır. İnsan sayısı için doğrudan bir sütun yoktur.",
-        "do": "“Hane dökümü” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "Kayıtlı kişiler",
+        "predict": "Hane defterindeki sayıları toplarsan hangi grubun büyüklüğünü bulursun?",
+        "do": "Hane dökümünde 3 ve 4 numaralı kapılara kayıtlı kişileri say.",
         "observe": "Kişi sütununa göre bu iki hanede yedi kişi kayıtlıdır. Kapsam iki kapıyla sınırlıdır.",
-        "explain": "Bir sayımın verdiği toplamı başka mahallelere taşımadan önce hangi haneleri içerdiğini ve kimleri dışarıda bıraktığını araştırmak gerekir."
+        "explain": "Bir sayımın verdiği toplamı başka mahallelere taşımadan önce hangi haneleri içerdiğini ve kimleri dışarıda bıraktığını araştırmak gerekir.",
+        "id": "deney-hane-dokumu-karsilastirma"
       },
       {
-        "title": "Sayım birimi · sınır",
-        "predict": "Kişi başına kaç tencere düştüğünü bulmak isteseydin hangi kayıtları eşleştirirdin?",
+        "title": "Paydadaki fark",
+        "predict": "Üç tencereyi hane başına ve kişi başına hesaplarsan hangi iki payda gerekir?",
         "do": "Kapı numaralarını kullanarak tencere sayılarını ve kişi sayılarını iki ayrı sütuna yaz.",
         "observe": "Aynı gün ve aynı haneler varsayılırsa iki kapıda toplam üç tencere, yedi kayıtlı kişi vardır. Kişi başı değer üç bölü yedidir.",
-        "explain": "Kayıt günü yolculukta olanların nasıl işleme alındığı belirtilmemiştir. Toplam, kullanılan hane tanımı ve sayım yönergesiyle birlikte verilmelidir."
+        "explain": "Kayıt günü yolculukta olanların nasıl işleme alındığı belirtilmemiştir. Toplam, kullanılan hane tanımı ve sayım yönergesiyle birlikte verilmelidir.",
+        "id": "deney-sayim-birimi-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["envanter-ve-hane-kaydi"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte envanter",
-    "prompt": "Yeni listede iki hanenin yanında “1 ocak” ve “2 ocak” yazıyor. Bundan üç kişi sonucu çıkar mı?",
+    "title": "Bir haneye mi, bir kişiye mi?",
+    "prompt": "Aynı gün sayılan iki evde sırasıyla 1 ve 2 tencere, 3 ve 4 kişi var. Her bir kişiye ortalama kaç tencere düşüyor?",
     "steps": [
-      "Toplam üç, burada “ocak” adı verilen birimin sayımıdır.",
-      "Birim bir ev içi araç veya kayıt geleneğine göre bir vergi birimi olabilir."
+      "Önce yalnız eşyaları topla. Bir evdeki 1 ile diğerindeki 2 toplam 3 tencere eder.",
+      "Sonra kişi sayısını topla. İki hanede 3 + 4 = 7 kişi var."
     ],
-    "result": "Ocak ile kişi arasındaki ilişkiyi belgeleyen yönerge olmadan nüfus hesabı yapma."
+    "result": "Kişi başına 3/7 tencere düşüyor. Aynı 3 tencereyi 2 haneye bölersen hane başına 1,5 bulursun."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["envanter-ve-hane-kaydi"] = {
   },
   "quiz": [
     {
-      "question": "“Eşya dökümü” ile “Hane dökümü” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Tencere sayısına sabit bir katsayı uygulayıp nüfusu bulmak",
-        "Kişi sütununa göre bu iki hanede yedi kişi kayıtlıdır. Kapsam iki kapıyla sınırlıdır.",
-        "İki kapıyı bütün kasabanın nüfusuyla eşitlemek"
-      ],
+      "question": "İki listede de kapı 7 var. Eşleştirme için en çok neye ihtiyaç duyarsın?",
       "answer": 1,
-      "explanation": "Bir sayımın verdiği toplamı başka mahallelere taşımadan önce hangi haneleri içerdiğini ve kimleri dışarıda bıraktığını araştırmak gerekir."
+      "options": [
+        "Aynı mürekkep rengine",
+        "Aynı sokak, dönem ve numaralandırma bilgisine",
+        "İki satırın aynı sayfada olmasına"
+      ],
+      "explanation": "Kapı numaraları başka sokaklarda tekrarlanabilir veya zamanla değişebilir."
     },
     {
-      "question": "Bir koleksiyonun veya mülkün seçili varlıklarını tek tek sıralayan kayıt Bu tanım hangi terime ait?",
-      "options": [
-        "Hane",
-        "Sayım birimi",
-        "Envanter"
-      ],
+      "question": "Altı sandalye, üç hane ve dokuz kişi kaydedilmiş. Hane başına sandalye sayısı kaç?",
       "answer": 2,
-      "explanation": "Envanter bu örnekte şöyle izlenebilir: İki kapıda toplam üç tencere kayıtlıdır. İnsan sayısı için doğrudan bir sütun yoktur."
+      "options": [
+        "Bir sandalyenin üçte ikisi",
+        "Üç sandalye",
+        "İki sandalye"
+      ],
+      "explanation": "Hane başına ortalama için altı sandalyeyi üç haneye böleriz."
     },
     {
       "question": "Yeni listede iki hanenin yanında “1 ocak” ve “2 ocak” yazıyor. Bundan üç kişi sonucu çıkar mı?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["envanter-ve-hane-kaydi"] = {
       "note": "Belge türü, amaç, muhatap ve içeriği ayırt etmek için örnek çalışma yöntemleri."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir kapı numarası iki defteri birleştirmeye yeter mi?",
+    "intro": "Bir evde iki bakır tencere var. Bu evde kaç kişi yaşıyordu? Tencere sayısına bakarak tahmin yürütmek yerine aynı sokağın hane defterine uzanıyorsun.",
+    "lens": "Önce kapıların iki defterdeki numaralarını izle. Hangi koşulda bir satırı öbür defterdeki tek bir satıra bağlayabiliyorsun?",
+    "takeaway": "Önce iki defterin aynı evleri aynı dönemde nasıl tanıdığını göster. Sonra her sütunu kendi birimiyle topla.",
+    "practice": "Kapıları eşleştir, toplamları ayır"
+  },
+  "moments": {
+    "Aynı kapı numarası": {
+      "at": 880,
+      "question": "Dördüncü kapıda kişi sütunu ne söylüyor?",
+      "description": "İki listedeki 4’ü bul, ardından sayılanların adını oku."
+    },
+    "Kapılar yeniden numaralanmış": {
+      "at": 880,
+      "question": "Yeni 14’ün eski 4 olduğunu ne kanıtlar?",
+      "description": "Numaraları birbirine bağlayan cetvelin olup olmadığına bak."
+    }
+  }
 };

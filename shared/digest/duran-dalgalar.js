@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Telin ortasına hafif bir boncuk tak. Duran dalgayı ağır çekimde izlerken tel dümdüz göründüğü anda hangi noktaların en hızlı hareket ettiğini bul.",
-  "hook": "Bir telin tam ortasına baktın. Kıpırdamıyor. Birkaç santimetre sağında ise tel bulanık bir şerit gibi görünüyor. Parmağını tam ortasına değdirsen bu titreşimi susturabilir misin? Aynı telde daha ince bir nota çalındığında yanıtın neden değişebilir?",
-  "predict": "Telde iki karın varken ortadaki boncuk nasıl hareket eder? Üç karına geçtiğinde boncuğun zaman kaydında ne değişir?",
+  "tagline": "Bir telin ortasındaki boncuğu takip et. Boncuğun bir an durduğu konumla hiç hareket etmediği düğümü ayır.",
+  "hook": "Telin ortasına taktığın boncuk hangi notalarda yerinden hiç oynamaz? Bir teli iki ucundan sabitle. Bir notada telin ortası hızla gidip gelirken başka bir notada orta nokta kıpırdamıyor. Aynı telde iki davranış nasıl ortaya çıkar?",
+  "predict": "İki karınlı titreşim yerine üç karınlı titreşime geçtiğinde boncuk yine bir düğümde mi kalır?",
   "transfer": {
-    "prompt": "Bir telin tam ortasına hafifçe dokunarak o noktanın titreşmesini önlüyorsun. İki ucu sabit telin ilk üç titreşim biçiminden hangisi sürebilir?",
-    "answer": "İkinci harmonikte telin ortası zaten bir düğümdür. Birinci ve üçüncü harmoniklerde ise orta nokta en geniş salınımı yapar. Dokunuşun bu iki titreşimi bastırırken ikinci harmoniğin sürmesine izin verir."
+    "prompt": "Aynı telde üç ilmek görürsen 60 cm işaretindeki boncuğa ne olur?",
+    "answer": "Düğümler 0, 40, 80 ve 120 cm’de. Boncuk ikinci ilmeğin tam ortasında kalır. Orası bir karın olduğu için en büyük genlikle titreşir."
   },
-  "bigIdea": "Bir telin aldığı biçimi tek bir fotoğraftan okuyabilirsin. Düğümü tanımak içinse belli bir noktayı bir süre izlemen gerekir. İdeal duran dalgada düğüm hep yerinde kalır. Karın ise her salınımda iki kez denge çizgisinden hızla geçer.",
+  "bigIdea": "Bir <strong>duran dalgada</strong> bazı noktalar her an hareketsizdir. Bunlara düğüm denir. Ardışık iki düğüm arasında en geniş hareketi yapan nokta ise karındır.",
   "story": [
     "Pisagor’un bir demirci dükkânında çekiç seslerini dinleyerek müzik aralıklarını bulduğu anlatılır. Nikomakhos’un yüzyıllar sonra aktardığı öyküde, ağırlıkların oranı seslerin frekans oranını veriyordu. Bu iddiayı tek telli bir çalgıyla sınayabilirsin. Aynı telin titreşen boyunu yarıya indirirsen frekans iki katına çıkar ve bir oktav yukarı gidersin. Şimdi ilk boya dönüp teli geren ağırlığı iki katına çıkar. Ses yine bir oktav yükselir mi? Vincenzo Galilei’nin ve daha sonra Marin Mersenne’in incelediği ayrım burada ortaya çıkıyor. Germe kuvveti iki katına çıktığında frekans yalnızca √2 katına çıkar. Bir oktav için kuvveti dört katına çıkarman gerekir.",
     "Bir telin parçalar hâlinde titreşebildiği 1670'lerde Oxford'da gözle görüldü. William Noble ve Thomas Pigot bir teli çaldıklarında, ondan bir oktav pes akort edilmiş komşu telin üzerine taktıkları küçük kâğıt binicilerin iki yarıda titrediğini, tam ortadakinin ise kıpırdamadığını gördüler; John Wallis bunu 1677'de Royal Society'nin dergisinde duyurdu. Yedi yaşına kadar konuşamayan, işitmesi de kusurlu olan Fransız Joseph Sauveur aynı deseni kendi yolundan buldu: monokordun teline, boyunun basit bir kesrinde hafif bir engel değdirip teli çekti. Kıpırdamayan noktalara Ay yörüngesinin düğümlerine benzeterek <em>nœud</em> (düğüm), temel sesle uyumlu üst seslere <em>harmonique</em> (harmonik) dedi. 1701'de Bilimler Akademisi'ne sunduğu çalışmalarla <em>acoustique</em> sözcüğünü bilime kazandırdı ve iki org borusunun vurularını sayarak bir notanın mutlak frekansını ölçtü.",
@@ -21,66 +21,84 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
   ],
   "core": [
     {
-      "heading": "Aynı fotoğrafa bakıp iki farklı hız bulmak",
-      "body": "Telde eşit genlikli iki dalga zıt yönlerde ilerliyor. Her noktada iki yer değiştirmeyi toplarsan telin biçimini elde edersin. Bir <strong>düğümde</strong> dalgalardan biri teli ne kadar yukarı kaldırırsa öbürü o kadar aşağı indirir. Bu denge her an sürer. İki düğümün ortasındaki <strong>karında</strong> ise dalgalar kimi anlarda birlikte bir tepe, yarım dönem sonra birlikte bir çukur oluşturur. Tel düzleştiğinde karın da denge çizgisindedir. Fakat hemen önceki ve sonraki karelere bak. Nokta çizginin bir yanından öbürüne geçmiş. Pembe hız oklarının en uzun olduğu an tam da bu geçiştir.",
-      "formula": "y = A sin(kx − ωt) + A sin(kx + ωt) = 2A sin(kx)·cos(ωt)",
-      "formulaNote": "Düğümlerin yeri sin(kx) = 0 koşuluyla belirlenir. Telin tamamının aynı anda düzleştiği anlarda ise cos(ωt) = 0 olur. Bu iki çarpandan hangisinin sıfır olduğunu tek bir kareden anlayamazsın."
+      "heading": "Gidenle döneni topla",
+      "body": "Tel boyunca ilerleyen dalga sabit uca çarpıp ters dönerek yansır. Aynı genlikte ve frekansta zıt yönlere ilerleyen iki sinüs dalgası üst üste geldiğinde bazı noktalardaki hareket her an birbirini götürür.",
+      "more": "Aynı fotoğrafa bakıp iki farklı hız bulmak",
+      "further": [
+        "<strong>Aynı fotoğrafa bakıp iki farklı hız bulmak</strong> Telde eşit genlikli iki dalga zıt yönlerde ilerliyor. Her noktada iki yer değiştirmeyi toplarsan telin biçimini elde edersin. Bir <strong>düğümde</strong> dalgalardan biri teli ne kadar yukarı kaldırırsa öbürü o kadar aşağı indirir. Bu denge her an sürer. İki düğümün ortasındaki <strong>karında</strong> ise dalgalar kimi anlarda birlikte bir tepe, yarım dönem sonra birlikte bir çukur oluşturur. Tel düzleştiğinde karın da denge çizgisindedir. Fakat hemen önceki ve sonraki karelere bak. Nokta çizginin bir yanından öbürüne geçmiş. Pembe hız oklarının en uzun olduğu an tam da bu geçiştir.",
+        "y = A sin(kx − ωt) + A sin(kx + ωt) = 2A sin(kx)·cos(ωt)",
+        "Düğümlerin yeri sin(kx) = 0 koşuluyla belirlenir. Telin tamamının aynı anda düzleştiği anlarda ise cos(ωt) = 0 olur. Bu iki çarpandan hangisinin sıfır olduğunu tek bir kareden anlayamazsın.",
+        "<strong>Tele sığan dalgalar: v = √(T/μ) ve harmonik merdiveni</strong> Teli dx uzunluğunda küçük parçalara böl. Parça eğri durduğunda iki ucundaki gerilme kuvvetleri tam karşılıklı olmaz: kuvvetlerin düşey bileşenleri iki uçtaki T·∂y/∂x değerleridir ve farkları T·(∂²y/∂x²)·dx'tir. Newton'un ikinci yasası bu farkı parçanın kütlesi μ·dx ile ivmesinin çarpımına eşitler ve <em>dalga denklemi</em> çıkar: μ·∂²y/∂t² = T·∂²y/∂x². Burada T gerilme kuvveti, μ telin birim uzunluğunun kütlesidir (<strong>çizgisel yoğunluk</strong>) ve T/μ dalga hızının karesidir. İki ucu sabit telde iki uç da düğüm olmalıdır; bu ancak tele tam sayıda yarım dalga boyu sığarsa olur: L = nλ/2. Bu koşul izinli frekansları bir merdivene dizer. Sayfadaki laboratuvar telinde (L = 1 m, T = 2.5 N, μ = 1 g/m) v = √(2.5/0.001) = 50 m/s ve f₁ = 25 Hz'tir; 100 Hz'lik titreştirici dördüncü basamağa denk gelir ve tel 4 ilmekle titreşir.",
+        "f<sub>n</sub> = n·v/(2L) = (n/2L)·√(T/μ),  n = 1, 2, 3, …",
+        "Mersenne yasaları tek satırda: boyu iki katına çıkarmak frekansı yarıya indirir, gerilmeyi dört katına çıkarmak iki katına çıkarır. Model küçük eğim (∂y/∂x ≪ 1) ve sabit gerilme varsayar."
+      ]
     },
     {
-      "heading": "Tele sığan dalgalar: v = √(T/μ) ve harmonik merdiveni",
-      "body": "Teli dx uzunluğunda küçük parçalara böl. Parça eğri durduğunda iki ucundaki gerilme kuvvetleri tam karşılıklı olmaz: kuvvetlerin düşey bileşenleri iki uçtaki T·∂y/∂x değerleridir ve farkları T·(∂²y/∂x²)·dx'tir. Newton'un ikinci yasası bu farkı parçanın kütlesi μ·dx ile ivmesinin çarpımına eşitler ve <em>dalga denklemi</em> çıkar: μ·∂²y/∂t² = T·∂²y/∂x². Burada T gerilme kuvveti, μ telin birim uzunluğunun kütlesidir (<strong>çizgisel yoğunluk</strong>) ve T/μ dalga hızının karesidir. İki ucu sabit telde iki uç da düğüm olmalıdır; bu ancak tele tam sayıda yarım dalga boyu sığarsa olur: L = nλ/2. Bu koşul izinli frekansları bir merdivene dizer. Sayfadaki laboratuvar telinde (L = 1 m, T = 2.5 N, μ = 1 g/m) v = √(2.5/0.001) = 50 m/s ve f₁ = 25 Hz'tir; 100 Hz'lik titreştirici dördüncü basamağa denk gelir ve tel 4 ilmekle titreşir.",
-      "formula": "f<sub>n</sub> = n·v/(2L) = (n/2L)·√(T/μ),  n = 1, 2, 3, …",
-      "formulaNote": "Mersenne yasaları tek satırda: boyu iki katına çıkarmak frekansı yarıya indirir, gerilmeyi dört katına çıkarmak iki katına çıkarır. Model küçük eğim (∂y/∂x ≪ 1) ve sabit gerilme varsayar."
+      "heading": "Tele kaç parça sığar?",
+      "body": "İki komşu düğüm arasındaki aralık yarım dalga boyudur. İki ucu sabit tele bu aralıklardan tam sayıda sığması gerekir. Üçüncü harmonikte telin boyu üç yarım dalga boyuna eşittir.",
+      "more": "Rezonans: her gidiş-dönüşte bir itme daha",
+      "further": [
+        "<strong>Rezonans: her gidiş-dönüşte bir itme daha</strong> Titreştirici dalgayı gönderir; dalga makaradan yansır ve 2L/v sürede geri döner. Bu süre titreşim periyodunun tam katıysa geri gelen dalga yeni itmeyle aynı fazda buluşur ve genlik her turda biraz büyür. Büyüme sonsuza gitmez: sönüm genliği e<sup>−βt</sup> hızında eritir, kazanç ile kayıp dengelenince <strong>kararlı genlik</strong> oluşur. Laboratuvar telinde 1/β = 0.5 s'lik sönüm süresine 2L/v = 0.04 s'lik gidiş-dönüşlerden 12.5 tane sığar: her ilerleyen dalga titreştiricinin genliğinin yaklaşık 12.5 katına (5 mm) büyür, ikisi üst üste binince duran dalganın genliği 25 kata (10.00 mm) çıkar. Tepe dar ve keskindir: yarı genişlik β/(2π) = ±0.32 Hz, yani 100 Hz'lik mod için <strong>kalite çarpanı</strong> Q ≈ 157. Rezonans dışında dönen dalgalar farklı fazlarda gelir ve birbirini büyük ölçüde söndürür; genlik titreştiricininkine yakın kalır.",
+        "A<sub>tepe</sub> = a/sinh(βL/v) ≈ a·v/(βL),  Q = πf<sub>n</sub>/β",
+        "Sayfanın modeli y<sub>tt</sub> + 2βy<sub>t</sub> = v²y<sub>xx</sub>; laboratuvar telinde v/(βL) = 50/(2·1) = 25. β bütün modlarda aynı olduğu için bütün tepeler aynı yüksekliktedir; gerçek tellerde yüksek modlar daha çabuk söner.",
+        "<strong>Hava sütunları: açık uç, kapalı uç, biraz dışarıdaki uç</strong> Borudaki ses boyuna bir dalgadır: hava parçacıkları boru boyunca ileri geri gider ve basıncı sırayla artırıp azaltır. Yer değiştirmenin en büyük olduğu yerde basınç değişmez, basıncın en çok değiştiği yerde hava kıpırdamaz: biri karın iken öteki düğümdür. Açık uçta basınç dış hava basıncına eşit kalır (basınç düğümü, yer değiştirme karnı); kapalı uçta hava ilerleyemez (yer değiştirme düğümü). İki ucu açık boruya tam sayıda λ/2 sığar ve bütün harmonikler çalar; bir ucu kapalı boruya yalnızca λ/4'ün tek katları sığar, bu yüzden yalnız tek harmonikler vardır. Ses ağızdan biraz dışarıda yansır: flanşsız her açık uç boruyu etkin olarak yaklaşık 0.61r uzatır (<strong>uç düzeltmesi</strong>). Sayfadaki 60 cm'lik, 2 cm yarıçaplı boru 20 °C'de iki ucu açıkken 274.84 Hz, bir ucu kapalıyken 140.16 Hz verir; uç düzeltmesi bu frekansları %3.91 ve %1.99 düşürür.",
+        "açık–açık: f<sub>n</sub> = n·v/(2(L + 1.22r))  ·  kapalı–açık: f = (2m − 1)·v/(4(L + 0.61r))",
+        "v = 331.3·√(1 + T/273.15) m/s (T, °C); 20 °C'de 343.21 m/s. Formül dar borular içindir: kr ≪ 1 (k = 2π/λ, r iç yarıçap)."
+      ]
     },
     {
-      "heading": "Rezonans: her gidiş-dönüşte bir itme daha",
-      "body": "Titreştirici dalgayı gönderir; dalga makaradan yansır ve 2L/v sürede geri döner. Bu süre titreşim periyodunun tam katıysa geri gelen dalga yeni itmeyle aynı fazda buluşur ve genlik her turda biraz büyür. Büyüme sonsuza gitmez: sönüm genliği e<sup>−βt</sup> hızında eritir, kazanç ile kayıp dengelenince <strong>kararlı genlik</strong> oluşur. Laboratuvar telinde 1/β = 0.5 s'lik sönüm süresine 2L/v = 0.04 s'lik gidiş-dönüşlerden 12.5 tane sığar: her ilerleyen dalga titreştiricinin genliğinin yaklaşık 12.5 katına (5 mm) büyür, ikisi üst üste binince duran dalganın genliği 25 kata (10.00 mm) çıkar. Tepe dar ve keskindir: yarı genişlik β/(2π) = ±0.32 Hz, yani 100 Hz'lik mod için <strong>kalite çarpanı</strong> Q ≈ 157. Rezonans dışında dönen dalgalar farklı fazlarda gelir ve birbirini büyük ölçüde söndürür; genlik titreştiricininkine yakın kalır.",
-      "formula": "A<sub>tepe</sub> = a/sinh(βL/v) ≈ a·v/(βL),  Q = πf<sub>n</sub>/β",
-      "formulaNote": "Sayfanın modeli y<sub>tt</sub> + 2βy<sub>t</sub> = v²y<sub>xx</sub>; laboratuvar telinde v/(βL) = 50/(2·1) = 25. β bütün modlarda aynı olduğu için bütün tepeler aynı yüksekliktedir; gerçek tellerde yüksek modlar daha çabuk söner."
-    },
-    {
-      "heading": "Hava sütunları: açık uç, kapalı uç, biraz dışarıdaki uç",
-      "body": "Borudaki ses boyuna bir dalgadır: hava parçacıkları boru boyunca ileri geri gider ve basıncı sırayla artırıp azaltır. Yer değiştirmenin en büyük olduğu yerde basınç değişmez, basıncın en çok değiştiği yerde hava kıpırdamaz: biri karın iken öteki düğümdür. Açık uçta basınç dış hava basıncına eşit kalır (basınç düğümü, yer değiştirme karnı); kapalı uçta hava ilerleyemez (yer değiştirme düğümü). İki ucu açık boruya tam sayıda λ/2 sığar ve bütün harmonikler çalar; bir ucu kapalı boruya yalnızca λ/4'ün tek katları sığar, bu yüzden yalnız tek harmonikler vardır. Ses ağızdan biraz dışarıda yansır: flanşsız her açık uç boruyu etkin olarak yaklaşık 0.61r uzatır (<strong>uç düzeltmesi</strong>). Sayfadaki 60 cm'lik, 2 cm yarıçaplı boru 20 °C'de iki ucu açıkken 274.84 Hz, bir ucu kapalıyken 140.16 Hz verir; uç düzeltmesi bu frekansları %3.91 ve %1.99 düşürür.",
-      "formula": "açık–açık: f<sub>n</sub> = n·v/(2(L + 1.22r))  ·  kapalı–açık: f = (2m − 1)·v/(4(L + 0.61r))",
-      "formulaNote": "v = 331.3·√(1 + T/273.15) m/s (T, °C); 20 °C'de 343.21 m/s. Formül dar borular içindir: kr ≪ 1 (k = 2π/λ, r iç yarıçap)."
-    },
-    {
-      "heading": "Fourier: çekme noktası tınıyı seçer",
-      "body": "Çekilip bırakılan bir tel başlangıçta köşeli bir üçgendir; sonraki hareket, bu üçgeni oluşturan modların her birinin kendi frekansıyla salınmasıdır. Her modun payı üçgenin o modun sinüs biçimine izdüşümüdür: b<sub>n</sub> = (2/L)∫y₀(x)·sin(nπx/L)dx. Sonuçtan iki şey okunur. Birincisi, çekme noktası n. modun düğümüne denk gelirse sin(nπp) = 0 olur ve o harmonik hiç uyarılmaz (<em>Young yasası</em>): ortadan çekilen telde bütün çift harmonikler, L/5'ten çekilende 5., 10., 15. … harmonikler yoktur. İkincisi, katsayılar 1/n² ile azalır; ama uca yakın çekişte sin(nπp) ≈ nπp olduğundan ilk harmoniklerde düşüş 1/n'ye yavaşlar ve enerji üst harmoniklere kayar. Temel modun enerji payı ortadan çekişte %81.1, L/5'te %43.8, L/10'da %21.5'tir. Perde aynı kalır; değişen <strong>tını</strong>dır.",
-      "formula": "b<sub>n</sub> = 2h·sin(nπp) / (n²π²·p(1 − p)),  p = x<sub>ç</sub>/L",
-      "formulaNote": "h çekme yüksekliği. Mod enerjisi n²b<sub>n</sub>² ile orantılıdır; temel modun payı E₁/E = 2sin²(πp)/(π²p(1 − p)), p = 1/2 için 8/π² ≈ %81.1."
+      "heading": "Hangi ses duyulur?",
+      "body": "Bir telin hangi noktasını çektiğin titreşim biçimlerinin katkısını etkiler. Tam ortadan simetrik çekilen ideal telde orta noktası düğüm olan çift numaralı harmonikler uyarılmaz. Parmağını kaydırırsan sesin tınısı değişir.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Fourier: çekme noktası tınıyı seçer</strong> Çekilip bırakılan bir tel başlangıçta köşeli bir üçgendir; sonraki hareket, bu üçgeni oluşturan modların her birinin kendi frekansıyla salınmasıdır. Her modun payı üçgenin o modun sinüs biçimine izdüşümüdür: b<sub>n</sub> = (2/L)∫y₀(x)·sin(nπx/L)dx. Sonuçtan iki şey okunur. Birincisi, çekme noktası n. modun düğümüne denk gelirse sin(nπp) = 0 olur ve o harmonik hiç uyarılmaz (<em>Young yasası</em>): ortadan çekilen telde bütün çift harmonikler, L/5'ten çekilende 5., 10., 15. … harmonikler yoktur. İkincisi, katsayılar 1/n² ile azalır; ama uca yakın çekişte sin(nπp) ≈ nπp olduğundan ilk harmoniklerde düşüş 1/n'ye yavaşlar ve enerji üst harmoniklere kayar. Temel modun enerji payı ortadan çekişte %81.1, L/5'te %43.8, L/10'da %21.5'tir. Perde aynı kalır; değişen <strong>tını</strong>dır.",
+        "b<sub>n</sub> = 2h·sin(nπp) / (n²π²·p(1 − p)),  p = x<sub>ç</sub>/L",
+        "h çekme yüksekliği. Mod enerjisi n²b<sub>n</sub>² ile orantılıdır; temel modun payı E₁/E = 2sin²(πp)/(π²p(1 − p)), p = 1/2 için 8/π² ≈ %81.1.",
+        "<strong>Gitarın iki mi sesi arasındaki vuruyu say</strong>",
+        "Bir gitarın tiz mi telinin titreşen boyu 64,77 cm, bir metresinin kütlesi 0,3956 g, çapı 0,254 mm. 329,63 Hz için teli kaç newton kuvvetle germelisin? Bu kuvvet %1 eksik kalırsa doğru akortlu bir telle birlikte çaldığında saniyede kaç vuru duyarsın?",
+        "Temel titreşimde uçlar arasında yarım dalga var. Dalga boyu 2L = 1,2954 m olduğuna göre dalga hızı 329,63 × 1,2954 ≈ 427 m/s olmalı.",
+        "Metre başına kütleyi kilograma çevir. μ = 3,956 × 10⁻⁴ kg/m. v = √(T/μ) bağıntısından T = μv² ≈ 72,13 N bulursun. Bu kuvvet yaklaşık 7,35 kg kütlenin ağırlığına eşit.",
+        "Hazır düzen menüsünde gitar telini seç. Burada kullanılan 72,06 N biraz daha küçük. Frekansın 329,47 Hz çıkmasının nedenini karekök bağıntısıyla kontrol et.",
+        "Germe kuvveti gereken değerin %99’u olursa frekans 329,63 × √0,99 ≈ 327,98 Hz olur. İki sesin farkı 1,65 Hz. İki titreşimin tepeleri yaklaşık 0,61 saniyede bir yeniden üst üste gelir.",
+        "Kuvveti telin kesit alanına böl. Yarıçap 0,127 mm, alan π × (0,127 mm)² ≈ 0,0507 mm². Birim alana düşen kuvvet, yani çekme gerilmesi yaklaşık 1,42 GPa. Bu değerle 72,13 N arasındaki farkı birimlerinden okuyabilirsin.",
+        "Teli 329,63 Hz’e akort etmek için hesaplanan germe kuvveti yaklaşık 72,1 N’dur. Germe kuvvetindeki %1’lik fark frekansı yaklaşık %0,5 değiştirir. Başka bir tel 329,63 Hz’i koruyorsa iki ses arasında saniyede yaklaşık 1,65 vuru duyulmasının nedeni bu küçük farktır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<strong>İkinci · 50 Hz</strong> ve <strong>Üçüncü · 75 Hz</strong> düğmeleri aynı bir metrelik teli iki farklı frekansta titreştirir. Animasyonda iki uç sabitti. Burada sol uç titreştiriciye bağlı ve telde sönüm var. Bu yüzden düğüm yakınında küçük bir hareket kalabilir. Ölçüm tamamlanınca 50 cm işaretinde zarfın genişliğini karşılaştır. <strong>Teli oluşturan iki ilerleyen dalgayı da çiz</strong> kutusunu aç. Sonra teli nereden çektiğinin sesi nasıl değiştirdiğini <strong>Harmonikler ve tını</strong> bölümünde dinle.",
+    "intro": "Telin titreşim biçimlerinden sesin boru içindeki hareketine geç.",
     "experiments": [
       {
-        "title": "Düğümler rezonansı bekler mi?",
-        "predict": "Laboratuvar telinde (L = 1 m, T = 2.5 N, μ = 1 g/m) titreştirici 100 Hz'te. Tel kaç ilmekle titreşir, düğümler kaç cm arayla durur, genlik titreştiricinin 0.40 mm'sinin kaç katı olur? Frekansı 90 Hz'e indirirsen düğümler kaybolur mu?",
+        "title": "Kararlı biçim",
+        "predict": "Düğüm izleri titreşimin genliği en büyük değerine varmadan görülebilir mi?",
         "do": "Sıfırla'ya bas, 'ölçülüyor…' bitince tabloyu oku; 'Teli oluşturan iki ilerleyen dalgayı da çiz' kutusunu aç. Sonra 'f (Hz)' kutusuna 90 yazıp Enter'a bas: tel durmadan yeni frekansa geçer ve ölçüm baştan başlar. 'ölçülüyor…' yeniden bitince bir iki saniye daha bekle ve tabloyu yeniden oku.",
         "observe": "100 Hz: 4 ilmek, düğümler 75, 50 ve 25 cm'de, aralık 25.00 cm (λ/2), kararlı genlik ≈ 10.00 mm, yani titreştiricinin 25 katı; mavi ve pembe dalgaların her biri telin genliğinin yaklaşık yarısıdır. 90 Hz: düğümler kaybolmaz, yalnızca kayar (cetvelde yaklaşık 72, 44 ve 17 cm); aralık ≈ 27.8 cm (kuram 27.78 cm), ilmek sayısı ≈ 3.6. Kaybolan şey birikmedir: genlik ≈ 0.42 mm'ye (kuram 0.421 mm) iner. 100 Hz'ten kalan salınım sönerken son basamaklar bir süre oynar; durum satırındaki kazanç 1.0 ile 1.1 arasında gidip gelebilir, gerçek değer 1.05'tir.",
-        "explain": "Düğümleri zıt yönlü iki dalganın toplamı yaratır; aralıkları her frekansta λ/2 = v/(2f)'dir ve makaradaki sabit uçtan ölçülür. 100 Hz = 4·f₁ olduğunda yansıyan dalga titreştiriciye aynı fazda döner ve her gidiş-dönüşte büyür. 90 Hz'te L/(λ/2) = 3.6 tam sayı değildir; dönen dalgalar farklı fazlarda gelip birbirini söndürür ve titreştiricinin bağlı olduğu uç bir düğüme denk gelmez."
+        "explain": "Düğümleri zıt yönlü iki dalganın toplamı yaratır; aralıkları her frekansta λ/2 = v/(2f)'dir ve makaradaki sabit uçtan ölçülür. 100 Hz = 4·f₁ olduğunda yansıyan dalga titreştiriciye aynı fazda döner ve her gidiş-dönüşte büyür. 90 Hz'te L/(λ/2) = 3.6 tam sayı değildir; dönen dalgalar farklı fazlarda gelip birbirini söndürür ve titreştiricinin bağlı olduğu uç bir düğüme denk gelmez.",
+        "id": "deney-dugumler-rezonansi-bekler-mi"
       },
       {
-        "title": "Dört kat gerilme, iki kat frekans",
-        "predict": "Gerilmeyi 2.5 N'dan 10 N'a, yani dört katına çıkarırsan dalga hızı ve f₁ kaç katına çıkar? Titreştirici 100 Hz'te kalırsa tel kaç ilmekle titreşir, genlik ne olur? Efsaneye göre iki kat ağırlık bir oktav verirdi.",
+        "title": "Teli ger",
+        "predict": "Gerilme kuvvetini dört katına çıkarınca temel frekans kaç katına çıkar?",
         "do": "Sıfırla'dan sonra T kaydırıcısını 10.00 N'a getir (sürükle, sonra kaydırıcı seçiliyken ok tuşlarıyla 0.01 N adımlarla düzelt). Tel durgun başlar; ölçüm oturunca kartları ve tabloyu oku. Ardından 'Rezonans eğrisini tara'ya bas ve grafikteki noktaları izle.",
         "observe": "v = 100.00 m/s, f₁ = 50.00 Hz: tam iki kat. 100 Hz artık ikinci harmoniktir: tel 2 ilmekle titreşir, tek iç düğüm 50.00 cm'de, kararlı genlik ≈ 20.00 mm, titreştiricinin 50 katı. Tarama noktaları 50, 100, 150, 200 ve 250 Hz'te aynı yükseklikte tepeler çizer ve mor kuram eğrisinin üstüne oturur.",
-        "explain": "f₁ = √(T/μ)/(2L) olduğundan frekans gerilmenin kareköküyle büyür: √4 = 2. Tepe genliği a·v/(βL) de v ile orantılıdır: dalga hızlanınca bir sönüm süresine iki kat fazla gidiş-dönüş sığar ve genlik iki kat birikir. Pisagor efsanesindeki 'iki kat ağırlık, bir oktav' hatasının sayısal düzeltmesi budur."
+        "explain": "f₁ = √(T/μ)/(2L) olduğundan frekans gerilmenin kareköküyle büyür: √4 = 2. Tepe genliği a·v/(βL) de v ile orantılıdır: dalga hızlanınca bir sönüm süresine iki kat fazla gidiş-dönüş sığar ve genlik iki kat birikir. Pisagor efsanesindeki 'iki kat ağırlık, bir oktav' hatasının sayısal düzeltmesi budur.",
+        "id": "deney-dort-kat-gerilme-iki-kat-frekans"
       },
       {
-        "title": "Rezonans tüpüyle sesin hızı",
-        "predict": "512 Hz'lik diyapazon, 20 °C (v = 343.21 m/s, λ = 67.03 cm), r = 2 cm. Su ağızdan aşağı indikçe ses ilk kez tam λ/4 = 16.76 cm'de mi yükselir, yoksa biraz yukarıda mı? İkinci yükseliş nerededir? İki konumdan ses hızını nasıl bulursun?",
-        "do": "Hava sütunu sekmesinde Düzen menüsünden 'Rezonans tüpü: diyapazon ve su'yu seç. Suyu kaydırıcıyla ya da sahnedeki tutamaçla yavaşça indir; ses belirgin yükselince 'En yakın tepeye git', sonra 'L₁ olarak kaydet'e bas. İndirmeyi sürdür, ikinci tepeyi aynı yolla L₂ olarak kaydet ve tabloyu oku.",
+        "title": "Hava sütunu",
+        "predict": "İki ardışık rezonans uzunluğu arasındaki fark dalga boyunun hangi kısmıdır?",
+        "do": "Hava sütunu bölümünde Düzen menüsünden 'Rezonans tüpü: diyapazon ve su'yu seç. Suyu kaydırıcıyla ya da sahnedeki tutamaçla yavaşça indir; ses belirgin yükselince 'En yakın tepeye git', sonra 'L₁ olarak kaydet'e bas. İndirmeyi sürdür, ikinci tepeyi aynı yolla L₂ olarak kaydet ve tabloyu oku.",
         "observe": "L₁ = 15.55 cm (kuram 15.54 cm), L₂ = 49.05 cm (kuram 49.06 cm). Tablo λ = 2(L₂ − L₁) = 67.00 cm, v = 343.04 m/s (kuram 343.21 m/s, fark −0.05 %) ve e = (L₂ − 3L₁)/2 = 1.20 cm (kuram 0.61r = 1.22 cm) verir. İki tepe de λ/4 ve 3λ/4'ün yaklaşık 1.2 cm yukarısındadır.",
-        "explain": "Su yüzeyi kapalı uçtur (yer değiştirme düğümü), ağız açık uçtur ama yansıma ağzın biraz dışında olur: rezonans koşulu L + e = λ/4, 3λ/4, … Farkta e düşer, bu yüzden ses hızı binde birden iyi çıkar. e ise kaydırıcının 0.5 mm'lik adımı yüzünden ancak ±0.05 cm duyarlılıkla, yaklaşık 1.2 cm olarak okunur. Kapalı boruda olduğu gibi üçüncü tepe 5λ/4 − e = 82.57 cm'dedir."
+        "explain": "Su yüzeyi kapalı uçtur (yer değiştirme düğümü), ağız açık uçtur ama yansıma ağzın biraz dışında olur: rezonans koşulu L + e = λ/4, 3λ/4, … Farkta e düşer, bu yüzden ses hızı binde birden iyi çıkar. e ise kaydırıcının 0.5 mm'lik adımı yüzünden ancak ±0.05 cm duyarlılıkla, yaklaşık 1.2 cm olarak okunur. Kapalı boruda olduğu gibi üçüncü tepe 5λ/4 − e = 82.57 cm'dedir.",
+        "id": "deney-rezonans-tupuyle-sesin-hizi"
       },
       {
-        "title": "Teli nereden çektiğin neyi susturur?",
-        "predict": "Gitar teli (f₁ = 329.47 Hz) tam ortasından (L/2) çekilirse hangi harmonikler hiç oluşmaz, temel mod enerjinin yüzde kaçını alır? L/5 ve L/10'da ne değişir; hangisi daha parlak duyulur?",
-        "do": "Harmonikler ve tını sekmesinde L/2 düğmesine bas; tayfa (kırmızı ×), tabloya ve 'Enerjinin temel moddaki payı' kartına bak, sitenin sesi açıksa 'Sesi çal'a bas. Sonra L/5 ve L/10 ile tekrarla. 'İlk 6 harmoniği ayrı ayrı çiz' kutusunu açıp her çekme noktasında hangi modların çizildiğine bak; ağır çekimdeki telin biçimini de izle.",
+        "title": "Tınıyı değiştir",
+        "predict": "Teli ortadan çekince hangi harmonikler kaybolur?",
+        "do": "Harmonikler ve tını bölümünde L/2 düğmesine bas; tayfa (kırmızı ×), tabloya ve 'Enerjinin temel moddaki payı' kartına bak, sitenin sesi açıksa 'Sesi çal'a bas. Sonra L/5 ve L/10 ile tekrarla. 'İlk 6 harmoniği ayrı ayrı çiz' kutusunu açıp her çekme noktasında hangi modların çizildiğine bak; ağır çekimdeki telin biçimini de izle.",
         "observe": "L/2: 2., 4., 6. … harmonikler × ile işaretli, tabloda '0 (düğüm)', ayrı çizimde yalnız 1., 3. ve 5. modlar var; b₁ = 1.6211 mm, b₃ = −0.1801 mm (b₁'in dokuzda biri), temel modun payı %81.1. L/5: 5., 10., 15. harmonikler yok, pay %43.8. L/10: pay %21.5. Ağır çekimde tel bir sinüs gibi kıvrılmaz: düz parçalardan oluşur ve iki köşesi zıt yönlere koşar. Ses ortadan çekişte yuvarlak ve kof, uca yakın çekişte parlak ve incedir; perde hep aynıdır.",
-        "explain": "Bir modu düğümünden tutarak uyaramazsın: sin(nπp) = 0. Çekme noktası uca yaklaştıkça sin(nπp) ≈ nπp olur ve ilk harmoniklerde katsayılar 1/n² yerine 1/n ile azalır; enerji üst harmoniklere yayılır. Koşan köşeler d'Alembert'in iki ilerleyen dalgasıdır: aynı hareket hem modların toplamı hem de zıt yönlü iki dalgadır. 'bₙ sayısal' sütunu çizilen üçgenin integralle bulunan izdüşümüdür ve formülle örtüşür (Fark sütunu 0.00 %)."
+        "explain": "Bir modu düğümünden tutarak uyaramazsın: sin(nπp) = 0. Çekme noktası uca yaklaştıkça sin(nπp) ≈ nπp olur ve ilk harmoniklerde katsayılar 1/n² yerine 1/n ile azalır; enerji üst harmoniklere yayılır. Koşan köşeler d'Alembert'in iki ilerleyen dalgasıdır: aynı hareket hem modların toplamı hem de zıt yönlü iki dalgadır. 'bₙ sayısal' sütunu çizilen üçgenin integralle bulunan izdüşümüdür ve formülle örtüşür (Fark sütunu 0.00 %).",
+        "id": "deney-teli-nereden-cektigin-neyi-susturur"
       }
     ]
   },
@@ -99,16 +117,13 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
     }
   ],
   "worked": {
-    "title": "Gitarın iki mi sesi arasındaki vuruyu say",
-    "prompt": "Bir gitarın tiz mi telinin titreşen boyu 64,77 cm, bir metresinin kütlesi 0,3956 g, çapı 0,254 mm. 329,63 Hz için teli kaç newton kuvvetle germelisin? Bu kuvvet %1 eksik kalırsa doğru akortlu bir telle birlikte çaldığında saniyede kaç vuru duyarsın?",
+    "title": "Dört ilmekli tel",
+    "prompt": "Uzunluğu 120 cm olan telde dört karın görülüyor. Komşu düğümler arası kaç cm? Dalga boyu nedir?",
+    "result": "Dalga boyu 60 cm olur. Uçlarla birlikte beş düğüm vardır ve biri telin tam ortasındadır.",
     "steps": [
-      "Temel titreşimde uçlar arasında yarım dalga var. Dalga boyu 2L = 1,2954 m olduğuna göre dalga hızı 329,63 × 1,2954 ≈ 427 m/s olmalı.",
-      "Metre başına kütleyi kilograma çevir. μ = 3,956 × 10⁻⁴ kg/m. v = √(T/μ) bağıntısından T = μv² ≈ 72,13 N bulursun. Bu kuvvet yaklaşık 7,35 kg kütlenin ağırlığına eşit.",
-      "Hazır düzen menüsünde gitar telini seç. Burada kullanılan 72,06 N biraz daha küçük. Frekansın 329,47 Hz çıkmasının nedenini karekök bağıntısıyla kontrol et.",
-      "Germe kuvveti gereken değerin %99’u olursa frekans 329,63 × √0,99 ≈ 327,98 Hz olur. İki sesin farkı 1,65 Hz. İki titreşimin tepeleri yaklaşık 0,61 saniyede bir yeniden üst üste gelir.",
-      "Kuvveti telin kesit alanına böl. Yarıçap 0,127 mm, alan π × (0,127 mm)² ≈ 0,0507 mm². Birim alana düşen kuvvet, yani çekme gerilmesi yaklaşık 1,42 GPa. Bu değerle 72,13 N arasındaki farkı birimlerinden okuyabilirsin."
-    ],
-    "result": "Teli 329,63 Hz’e akort etmek için hesaplanan germe kuvveti yaklaşık 72,1 N’dur. Germe kuvvetindeki %1’lik fark frekansı yaklaşık %0,5 değiştirir. Başka bir tel 329,63 Hz’i koruyorsa iki ses arasında saniyede yaklaşık 1,65 vuru duyulmasının nedeni bu küçük farktır."
+      "Dört ilmek tel boyunu dört eşit parçaya ayırır.",
+      "Düğüm aralığı 120/4 = 30 cm. İki aralık bir dalga boyudur."
+    ]
   },
   "misconceptions": [
     {
@@ -180,15 +195,15 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
   },
   "quiz": [
     {
-      "question": "Laboratuvar telinde (v = 50 m/s, L = 1 m) titreştirici 90 Hz'te ve kararlı duruma ulaşıldı. Hangisi doğrudur?",
-      "options": [
-        "Telde düğüm yoktur; rezonans olmadığı için tel bir bütün olarak sallanır",
-        "Düğümler yaklaşık 27.8 cm arayla durur, ama genlik titreştiricininkine yakın kalır",
-        "Düğümler 25 cm arayla durur ve genlik titreştiricinin 25 katı olur",
-        "Tel en yakın rezonans frekansına, 100 Hz'e geçip onunla titreşir"
-      ],
+      "question": "Tel üzerinde üç karın varsa uçlarla birlikte kaç düğüm vardır?",
       "answer": 1,
-      "explanation": "Kararlı durumda tel sürücünün frekansıyla salınır ve düğümler sabit uçtan başlayarak λ/2 = v/(2f) = (50 m/s)/(2·90 Hz) ≈ 27.8 cm arayla dizilir. 25 cm ve 25 kat genlik 100 Hz'teki rezonansa aittir. 90 Hz'te L/(λ/2) = 3.6 tam sayı olmadığından yansıyan dalgalar aynı fazda dönmez ve genlik birikmez: yaklaşık 0.42 mm."
+      "options": [
+        "2 düğüm",
+        "4 düğüm",
+        "3 düğüm",
+        "6 düğüm"
+      ],
+      "explanation": "Üç ilmeğin iki ortak sınırı ve iki sabit uç vardır."
     },
     {
       "question": "Sayfadaki 60 cm'lik, 2 cm yarıçaplı boru bir ucu kapalıyken en pes 140.16 Hz'te çınlıyor. Kapalı ucu açarsan (iki ucu açık boru) en pes rezonans ne olur?",
@@ -269,5 +284,12 @@ window.ACELYA_DIGEST["duran-dalgalar"] = {
       "question": "Tel 10 ms’de düzleşti. Ortadaki boncuğu düğüm sanmanı önleyen hangi iki iz var?",
       "description": "Telin tamamı denge çizgisinde. Ortadaki boncuğun hız oku aşağıyı gösteriyor. Kaydı denge çizgisini kesiyor."
     }
+  },
+  "reading": {
+    "question": "Telin ortasına taktığın boncuk hangi notalarda yerinden hiç oynamaz?",
+    "intro": "Bir teli iki ucundan sabitle. Bir notada telin ortası hızla gidip gelirken başka bir notada orta nokta kıpırdamıyor. Aynı telde iki davranış nasıl ortaya çıkar?",
+    "lens": "Teldeki bütün ilmeklerin aynı anda düzleştiği anı izle. Ortadaki boncuğun hız oku ile geçmiş hareketini gösteren çizgiyi karşılaştır.",
+    "practice": "Tel üzerindeki düğümleri bul",
+    "takeaway": "Sabit uçlar da birer düğümdür. Araya çift sayıda yarım dalga sığdırdığında orta nokta düğüme, tek sayıda yarım dalga sığdırdığında karına denk gelir."
   }
 };

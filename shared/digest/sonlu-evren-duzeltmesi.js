@@ -3,19 +3,20 @@ window.ACELYA_DIGEST["sonlu-evren-duzeltmesi"] = {
   "slug": "sonlu-evren-duzeltmesi",
   "predict": "Seçtiğin kadar çekmece açıldığında örneklemeden doğan belirsizlik tamamen kaybolacak mı?",
   "transfer": {
-    "prompt": "İki kütüphaneden rastgele ellişer farklı kitap seçiyorsun. Bir kütüphanede 60, ötekinde 6.000 kitap var. Sayfa sayılarının yayılımı aynıysa hangi örneklem kendi kütüphanesinin ortalamasını daha hassas tahmin eder?",
-    "answer": "Küçük kütüphanede yalnızca on kitap dışarıda kalır. Örnekleme oranı büyüdükçe yerine koymadan seçimdeki belirsizlik azalır. Sonlu evren düzeltmesi bu yüzden küçük kütüphanede daha belirgin bir fark yaratır."
+    "prompt": "Tek bir çekmece açacaksan geri koyma kuralı neden fark yaratmaz?",
+    "answer": "İlk çekilişte bütün çekmeceler seçilebilir. Düzeltme de √((N − 1)/(N − 1)) = 1 olur."
   },
   "title": "Sonlu Evren Düzeltmesi",
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
-  "hook": "Bir arşivde yüz çekmece var. Yüz seçim yaptığın hâlde henüz açmadığın bir çekmece kalabilir mi? Yanıt, aynı çekmeceyi ikinci kez seçip seçemediğine bağlı. Son çekmeceye yaklaştıkça iki seçim yöntemini karşılaştır.",
-  "bigIdea": "Yerine koymadan basit rastgele örneklemede her seçim farklı bir kaydı açar. Bütün kayıtları gördüğünde örneklem ortalaması evren ortalamasına eşit olur. Yerine koyarak seçimde aynı kayıt tekrar gelebilir. Yüz seçim tam sayım anlamına gelmez.",
+  "tagline": "Son çekmeceyi açınca belirsizliğin hangi kısmı kaybolur? Örneklemi 25’e getir. Sonra arşivi 25 çekmeceye indir.",
+  "hook": "Son çekmeceyi açınca belirsizliğin hangi kısmı kaybolur? Bir müzede dosyaların ortalama puanını istiyorsun. Her çekmecede tek dosya var. Rastgele açtıklarının kulpuna bir işaret bıraksan aynı çekmeceyi yeniden seçmenin önüne geçebilirsin. Bu işaret hesabı nasıl etkiler?",
+  "bigIdea": "Sonlu bir evrenden rastgele ve yerine koymadan seçim yaparken örneklem evreni kapladıkça olası örneklem ortalamaları arasındaki fark azalır.",
   "story": [
     "Bir arşivde 100 dosyanın puanlarının evren standart sapması 10. Alt kümeleri eşit olasılıkla seçen bir denetçi okuduğu dosyayı ikinci kez çekemiyor. Diğer çizim her çekişte dosyayı geri koyan bir düzeni gösteriyor. Burada puanların kayıt hatası ayrı tutuluyor.",
-    "Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür. Bir dosyada yanlış veri girişi varsa hepsine bakmak o yanlışı düzeltmez. Sonuç rastgele seçilmiş eşit olasılıklı dosyalar içindir. İlk çekmeceden ardışık dosyalar almak aynı güvenceyi vermez."
+    "Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür. Bir dosyada yanlış veri girişi varsa hepsine bakmak o yanlışı düzeltmez. Sonuç rastgele seçilmiş eşit olasılıklı dosyalar içindir. İlk çekmeceden ardışık dosyalar almak aynı güvenceyi vermez.",
+    "Arşivde son iki çekmece kaldı. İkisinden birini açmak son bilinmeyeni de çözer mi? Dosyaların toplam puanını bilmiyorsak kapalı çekmecedeki değer hâlâ sürpriz olabilir. Son çekmeceyi de açtığımız anda hangi sırayla başladığımızın artık hiçbir önemi kalmaz."
   ],
   "core": [
     {
@@ -29,31 +30,54 @@ window.ACELYA_DIGEST["sonlu-evren-duzeltmesi"] = {
     {
       "heading": "Örnekleme kesri",
       "body": "İlk çekişte geri koyma seçeneği sonucu henüz değiştiremez. Sistematik yanlış kaydı daha çok saymak hatayı düzeltmez. Kaynakla karşılaştırma gerekir. Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür."
+    },
+    {
+      "heading": "Aynı sayı, farklı pay",
+      "body": "Evrenin standart sapması σ ve büyüklüğü N olsun. Geri koyarak yapılan n bağımsız çekilişte ortalamanın standart hatası σ/√n olur. Geri koymadan basit rastgele örneklemede bu değeri √((N − n)/(N − 1)) ile çarparsın. Burada evren varyansının paydası N’dir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Sonlu Evren Düzeltmesi · hesabı kur</strong>",
+        "Arşivi paylaşmak. Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
+        "n = 25 iken yerine koyarak standart hata 2 puandır.",
+        "Düzeltme √(75/99) ≈ 0,8704 olduğundan yerine koymadan hata yaklaşık 1,741 puan olur.",
+        "Yerine koymadan seçimde incelenmemiş evren küçülür; tam sayımda örnekleme belirsizliği sıfıra iner."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
+    "intro": "İlk soruda <a href=\"#kalan-cekmece\">Açılmayan çekmeceleri say</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Açılmayan çekmeceleri say",
+        "id": "deney-kalan-cekmece",
+        "predict": "Yirmi beş çekmeceyi açmak hangi arşivde örnekleme hatasını sıfıra indirir?",
+        "do": "Örneklemi 25’e getir. Sonra arşivi 25 çekmeceye indir.",
+        "observe": "Yeşil çubuk kaybolurken sarı çubuk hâlâ iki puan gösterir.",
+        "explain": "Her çekilişte dosyayı geri koyarsan yirmi beş seçimde aynı dosya birkaç kez çıkabilir. Tam sayımda bile yanlış puan girişi kalabilir."
+      },
       {
         "title": "Tek dosya",
         "predict": "“İncelenen dosya sayısı” için 1 dosya seçildiğinde yerine koymadan standart hata için hangi değeri beklersin?",
         "do": "“İncelenen dosya sayısı” sürgüsünü ilk konuma (1 dosya) al. Tablodaki girdileri incele ve sonucu hesapla.",
         "observe": "Seçim düzeni sırasıyla okunduğunda standart hata (puan) için tabloda şu değerler görülür: Yerine koyarak → 10 puan, Yerine koymadan → 10 puan. Hesabın sonucu 10 puan.",
-        "explain": "Son dosya dahil edildiğinde bütün birimler görüldüğü için örnekten örneğe değişim kalmaz. n = 25 iken yerine koyarak standart hata 2 puandır. Düzeltme √(75/99) ≈ 0,8704 olduğundan yerine koymadan hata yaklaşık 1,741 puan olur."
+        "explain": "Son dosya dahil edildiğinde bütün birimler görüldüğü için örnekten örneğe değişim kalmaz. n = 25 iken yerine koyarak standart hata 2 puandır. Düzeltme √(75/99) ≈ 0,8704 olduğundan yerine koymadan hata yaklaşık 1,741 puan olur.",
+        "id": "deney-tek-dosya"
       },
       {
         "title": "Arşivi paylaşmak",
         "predict": "İncelenen dosya sayısı 1 dosya yerine 25 dosya olduğunda yerine koymadan standart hata nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
         "do": "İlk ayarı (1 dosya) oku. Ardından 25 dosya seçerek aynı göstergeyi karşılaştır.",
         "observe": "Yerine koymadan standart hata ilk ayarda 10 puan, 25 dosya seçildiğinde 1,7408 puan. İki durumda da hesap kuralı aynı.",
-        "explain": "Önce yerine koyarak seçim için 10 / √n hesapla. Yerine koymadan çekişte bu değeri √((100 − n) / 99) ile çarp. Paydada 99 görünmesi, verilen 10 puanlık standart sapmanın yüz dosyanın tamamı üzerinde N paydasıyla tanımlanmasına bağlıdır."
+        "explain": "Önce yerine koyarak seçim için 10 / √n hesapla. Yerine koymadan çekişte bu değeri √((100 − n) / 99) ile çarp. Paydada 99 görünmesi, verilen 10 puanlık standart sapmanın yüz dosyanın tamamı üzerinde N paydasıyla tanımlanmasına bağlıdır.",
+        "id": "deney-arsivi-paylasmak"
       },
       {
         "title": "Tam sayım",
         "predict": "“İncelenen dosya sayısı” için 100 dosya seçildiğinde elde edeceğin yerine koymadan standart hata hangi varsayıma bağlı kalır?",
         "do": "“İncelenen dosya sayısı” sürgüsünde 100 dosya seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
         "observe": "100 dosya ayarında yerine koymadan standart hata 0 puan olarak okunur. Başlangıç ayarındaki gösterge 1,7408 puan idi.",
-        "explain": "Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür. Bir dosyada yanlış veri girişi varsa hepsine bakmak o yanlışı düzeltmez. Sonuç rastgele seçilmiş eşit olasılıklı dosyalar içindir. İlk çekmeceden ardışık dosyalar almak aynı güvenceyi vermez."
+        "explain": "Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür. Bir dosyada yanlış veri girişi varsa hepsine bakmak o yanlışı düzeltmez. Sonuç rastgele seçilmiş eşit olasılıklı dosyalar içindir. İlk çekmeceden ardışık dosyalar almak aynı güvenceyi vermez.",
+        "id": "deney-tam-sayim"
       }
     ]
   },
@@ -72,13 +96,14 @@ window.ACELYA_DIGEST["sonlu-evren-duzeltmesi"] = {
     }
   ],
   "worked": {
-    "title": "Sonlu Evren Düzeltmesi · hesabı kur",
-    "prompt": "Arşivi paylaşmak. Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
+    "title": "Arşivin dörtte biri",
+    "prompt": "Yüz çekmecenin 25’ini açarsan standart hata kaç puan olur?",
     "steps": [
-      "n = 25 iken yerine koyarak standart hata 2 puandır.",
-      "Düzeltme √(75/99) ≈ 0,8704 olduğundan yerine koymadan hata yaklaşık 1,741 puan olur."
+      "Geri koyarak seçimde 10/√25 = 2 puan bulursun.",
+      "Geri koymadan seçerken 75 çekmece kapalı kalır.",
+      "Düzeltme için 2’yi √(75/99) ile çarp."
     ],
-    "result": "Yerine koymadan seçimde incelenmemiş evren küçülür; tam sayımda örnekleme belirsizliği sıfıra iner."
+    "result": "Standart hata yaklaşık 1,74 puana iner. Hangi örneklemi çekeceğimizi önceden bilmiyoruz."
   },
   "misconceptions": [
     {
@@ -125,14 +150,14 @@ window.ACELYA_DIGEST["sonlu-evren-duzeltmesi"] = {
   },
   "quiz": [
     {
-      "question": "Yüz dosyanın tümü birer kez okununca örnekleme hatası nedir?",
+      "question": "Eksiksiz bir sayımda hangi belirsizlik ortadan kalkar?",
       "options": [
-        "On puan",
-        "Bir puan",
-        "Sıfır"
+        "Eski dosyalardaki ölçme hatası",
+        "Yanlış yazılan puanlar",
+        "Örnek seçiminin yarattığı değişkenlik"
       ],
       "answer": 2,
-      "explanation": "Son dosya dahil edildiğinde bütün birimler görüldüğü için örnekten örneğe değişim kalmaz."
+      "explanation": "Bütün dosyalar ortalamaya birer kez girer. Hangi dosyayı önce gördüğün sonucu değiştirmez."
     },
     {
       "question": "Yalnız bir dosya seçilince iki düzen nasıl karşılaştırılır?",
@@ -179,5 +204,24 @@ window.ACELYA_DIGEST["sonlu-evren-duzeltmesi"] = {
       "note": "Tabaka paylarının tahmine ve varyansa nasıl katıldığını açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Son çekmeceyi açınca belirsizliğin hangi kısmı kaybolur?",
+    "intro": "Bir müzede dosyaların ortalama puanını istiyorsun. Her çekmecede tek dosya var. Rastgele açtıklarının kulpuna bir işaret bıraksan aynı çekmeceyi yeniden seçmenin önüne geçebilirsin. Bu işaret hesabı nasıl etkiler?",
+    "lens": "Açılmış çekmece sayısını izle. Yirmi beş çekmecede durmakla arşivin tamamına ulaşmak arasında hangi çubuğun boyu sıfıra iniyor?",
+    "practice": "Aynı sayıda çekmece aç",
+    "takeaway": "Sonlu bir evrenden rastgele ve yerine koymadan seçim yaparken örneklem evreni kapladıkça olası örneklem ortalamaları arasındaki fark azalır."
+  },
+  "moments": {
+    "100 çekmece": {
+      "at": 500,
+      "question": "Yolun yarısında kaç dosya daha seçilebilir?",
+      "description": "Yüz dosyanın ellisi örneklemde. Kalan elli dosya seçilmezse ortalama hâlâ çekilişe bağlıdır."
+    },
+    "25 çekmece": {
+      "at": 950,
+      "question": "Seçim bitmek üzereyken neden hâlâ kapalı çekmeceler var?",
+      "description": "Bu kez en çok 25 dosya seçiyorsun. Bu sınır arşivin yalnız dörtte birini kapsıyor."
+    }
+  }
 };

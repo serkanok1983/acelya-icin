@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yenilenebilir Enerji: Rüzgâr, Güneş Hücresi ve Hidroelektrik</title>
-<meta name="description" content="Rüzgâr, güneş ışığı ve yüksekteki su: üçü de fiziğin koyduğu sınırlarla elektriğe döner. Bir rotor rüzgârın en çok 16/27'sini alabilir, bir hücre ısındıkça gerilim kaybeder, su ise yüksekliği kadar enerji taşır.">
+<meta name="description" content="Aynı ortalama hızla esen düzenli ve değişken rüzgârları karşılaştır. Hızdaki farkı büyütürken toplam enerjinin izini sür.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -50,6 +50,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 @media(max-width:760px){.re-grid,.re-bottom{grid-template-columns:1fr}.re-panel{padding:13px}.re-tabs button{font-size:.76rem;padding:11px 6px;flex-basis:140px}.re-stat strong{font-size:.92rem}.re-c-wide{aspect-ratio:1.5}.re-c-mid{aspect-ratio:1.3}.re-c-sq{aspect-ratio:1.05}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -57,7 +58,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="yenilenebilir-enerji">
 <main class="app-content">
 <h1>Yenilenebilir Enerji</h1>
-<p class="hint">Rüzgâr, güneş ve su aynı soruya üç ayrı fizikle cevap verir: akan bir enerjinin ne kadarı yakalanabilir ve ne zaman? Türbinin Betz sınırını, güneş hücresinin en büyük güç noktasını, panelin Güneş'e göre açısını ve suyun düşüsünü ölç; her deneyde ölçülen değer kuramın verdiği değerin yanında, farkıyla birlikte yazılır. Sayılar fizik içindir; enerji politikası ya da teknoloji karşılaştırması yapılmaz.</p>
+<section class="field-study" data-after-concepts id="iki-ruzgar" aria-labelledby="iki-ruzgar-baslik">
+  <h3 id="iki-ruzgar-baslik">İki saati dengele</h3>
+  <p>Rüzgâr ilk saatte yavaşlasın, ikinci saatte hızlansın. Sarı çizgi iki saatte de ortalama hızla esecek rüzgârın gücünü gösteriyor.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki ayrı saatin rüzgâr gücü sütunları ve düzenli esişe göre toplam enerji oranı." aria-describedby="iki-ruzgar-sonuc">
+    <defs><linearGradient id="iki-ruzgar-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-ruzgar-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-ruzgar-a">Hız farkının yarısı <b></b></label><input id="iki-ruzgar-a" type="range" min="0" max="5" step="0.25" value="2" data-unit=" m/s"></div>
+  <div class="field-row"><label for="iki-ruzgar-b">Ortalama hız <b></b></label><input id="iki-ruzgar-b" type="range" min="5" max="8" step="1" value="5" data-unit=" m/s"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Hızları ayır">Hızları ayır</button>
+    <label for="iki-ruzgar-hiz">Hız</label>
+    <select id="iki-ruzgar-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-ruzgar-sonuc" for="iki-ruzgar-a iki-ruzgar-b"></output>
+  <p>Yoğunluğu ve alanı aynı tuttuk. Her iki sütun da rüzgâr gücünü gösterir. Sarı çizgideki gücü bir birim sayıyoruz. Elektrik üretimini hesaplamıyoruz.</p>
+</section>
 <div class="re-tabs" role="tablist" aria-label="Yenilenebilir enerji deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-wind" role="tab" aria-controls="panel-wind" aria-selected="true" tabindex="0">01 · Rüzgâr ve Betz sınırı</button>
 <button type="button" class="app-btn-ghost" id="tab-cell" role="tab" aria-controls="panel-cell" aria-selected="false" tabindex="-1">02 · Güneş hücresi I–V</button>
@@ -319,7 +339,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  <article><h2>Üç kaynak, üç sınır</h2><p class="re-note">Rüzgârın taşıdığı güç hızın küpüyle artar, ama türbin havayı durduramaz: durdursa arkadan gelen hava geçemezdi. Momentum kuramı, havayı üçte bir oranında yavaşlatan bir diskin akan enerjinin en çok 16/27'sini alabileceğini söyler. Güneş hücresi bir diyot ile bir akım kaynağının birleşimidir; gerilim arttıkça diyot akımı yutar, bu yüzden güç tek bir noktada en büyüktür. Suyun gücü ise düşü ile debinin çarpımıdır; aynı güç, çok suyla az düşüden ya da az suyla çok düşüden gelebilir ve türbinin biçimini bu oran belirler.</p></article>
  <article><h2>Modelin sınırları</h2><p class="re-note">Betz sınırı ideal bir disk içindir; kanat ucu kayıpları, izin dönmesi ve sürtünme gerçek türbinleri bunun altında tutar. Tek diyotlu hücre modeli yeniden birleşme mekanizmalarını tek bir n ile özetler. Açık gök modeli bulutsuz bir gündür; gerçek ışınım hava durumuna bağlıdır. Kapasite faktörü ve depo hesapları seçilen dağılım ve profillerin sonucudur; gerçek bir yerin ölçümlerinin yerini tutmaz. Kesintili üretim burada yalnız fiziksel bir zamanlama sorunu olarak ele alınır.</p></article>
 </div>
-<details class="re-sources"><summary>Kısayollar, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="re-sources"><summary>Kısayollar, sayı biçimi ve kaynaklar</summary>
 <p>R tuşu (bir form denetiminde değilken) etkin sekmeyi sıfırlar. Sekmeler arasında ok tuşları, Home ve End ile gezilir. Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır; çok küçük ve çok büyük sayılar a × 10ⁿ biçimindedir. Kaynaklar 12 Kasım 2026'da açılmıştır.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Betz%27s_law">Wikipedia · Betz's law</a> — hiçbir türbin rüzgârın kinetik enerjisinin 16/27'sinden (%59,3) fazlasını alamaz; Albert Betz, 1919; en iyi durumda iz hızı giriş hızının 1/3'ü.</li>
@@ -820,6 +840,22 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.tar
 let rz=0;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(redraw);}).observe(document.querySelector('.app-content'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 wRenderDisc();wRenderDist();cRender();gRender();hRenderPlant();hRenderCycle();
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-ruzgar", ({line,box,label,gold,mint,blue,fmt},d,v)=>{
+  const ratio=1+3*d*d/(v*v);
+  const y=u=>183-144*(u/(v+5))**3;
+  for(const [x,u,c]of [[55,v-d,blue],[201,v+d,mint]]){
+    box(x,y(u),96,183-y(u),c,1);
+    label(x+48,24,fmt(u)+" m/s",c);
+    label(x+48,202,fmt((u/v)**3)+" birim",c,14);
+  }
+  line(30,y(v),322,y(v),gold,3,"5 4");
+  line(30,184,322,184,"white");
+  label(176,231,"Enerji oranı "+fmt(ratio),gold,18);
+  return "Ortalama "+fmt(v)+" m/s. Enerji "+fmt(ratio)+" kat. "+(d?"Hızlı saat daha büyük katkı yapıyor.":"İki saat eşit katkı veriyor.");
+});
 </script>
 </body>
 </html>

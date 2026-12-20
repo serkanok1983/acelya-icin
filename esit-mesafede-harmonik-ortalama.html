@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bisikletle fenere gidip aynı yoldan geri dön. Dönüşte iki kat hızlı sürersen turun ortalama sürati neden saatte 18 kilometreye ulaşmıyor?">
+  <meta name="description" content="İki hızın ortalaması neden bazen tam aralarında kalmaz? İkinci hızı 30 yap. Önce iki eşit yol, sonra iki eşit süre seç.">
   <title>Eşit Mesafede Harmonik Ortalama</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="esit-mesafede-harmonik-ortalama">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Eşit Mesafede Harmonik Ortalama</h1><p>Bisikletle fenere gidip aynı yoldan geri dön. Dönüşte iki kat hızlı sürersen turun ortalama sürati neden saatte 18 kilometreye ulaşmıyor?</p></header>
+    <section class="field-study" data-after-concepts id="esit-yol-sure" aria-labelledby="esit-yol-sure-baslik">
+  <h3 id="esit-yol-sure-baslik">Aynı yolu mu, aynı süreyi mi?</h3>
+  <p>İkinci hızı 30 yap. Önce iki eşit yol, sonra iki eşit süre seç.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki yol kesiminde uzaklıklar ve harcanan dakikalar" aria-describedby="esit-yol-sure-sonuc">
+    <defs><linearGradient id="esit-yol-sure-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#esit-yol-sure-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="esit-yol-sure-a">İkinci hız <b></b></label><input id="esit-yol-sure-a" type="range" min="10" max="60" step="1" value="30" data-unit=" km/sa"></div>
+  <label for="esit-yol-sure-b"><input type="checkbox" id="esit-yol-sure-b">İki bölümde de birer saat git</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İkinci hızı artır">İkinci hızı artır</button>
+    <label for="esit-yol-sure-hiz">Hız</label>
+    <select id="esit-yol-sure-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="esit-yol-sure-sonuc" for="esit-yol-sure-a esit-yol-sure-b"></output>
+  <p>Duraklamaları hesaba katmadık. Durursan yol sabit kalır ama toplam geçen süre artar.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="harmonic">
       <h2 id="inceleme-baslik">Gidişe ve dönüşe ne kadar süre ayırdın?</h2>
       <p>İskeleyle fener arası 12 kilometre. Saatte 12 kilometreyle fenere git. Dönüş için yeni bir sürat seç ve kronometrede iki yolculuğa düşen süreleri karşılaştır.</p>
@@ -39,5 +59,18 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Dönüşte 24 km/sa seçersen yola gidişte 60, dönüşte 30 dakika ayırırsın. Bütün turun süratini hesaplarken 24 kilometreyi 1,5 saate böl.</p><p>Burada tur boyunca alınan yolu ölçüyorsun. Başladığın noktaya döndüğünde yer değiştirme sıfır olur. Bu yüzden fizikteki vektörel ortalama hız ile ortalama sürati birbirinden ayır.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("esit-yol-sure", ({label,box,gold,mint,fmt},v,clock)=>{
+ const d=clock?v:20,t=60*d/v,mean=60*(20+d)/(60+t);
+ for(const [i,x,u,c] of [[0,20,60,mint],[1,d,t,gold]]){
+   const y=44+i*83;
+   label(176,y-12,fmt(x)+" km  ·  "+fmt(u)+" dk",c);
+   box(26,y,5*x,12,c);box(26,y+19,2.5*u,6,"#b5bdda");
+ }
+ label(176,218,"Ortalama  "+fmt(mean)+" km/sa",mint,17);
+ return "Toplam yol "+(d+20)+" km, toplam süre "+fmt(60+t)+" dakika. "+(clock?"Hızlara eşit süre verdin.":"Yollar eşit. Süreyi her bölüm için ayrı hesapla.");
+});
+</script>
 </body>
 </html>

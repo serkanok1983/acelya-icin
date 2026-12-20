@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["bilesik-buyume-ve-geometrik-ortalama"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Yüz karoya 25 tane ekle. Eski yüzeyi geri kazanmak için şimdi yüzde kaçını ayırırsın? Aynı sonuca iki eşit oransal adımla ulaşmayı dene.",
-  "hook": "Dört sütunun her birinde 25 karo var. Beşinci sütunu ekleyince yüzeyi %25 büyüttün. Arkadaşın “Şimdi dörtte birini kaldır, eski hâline döner” diyor. Kareleri tek tek saymadan, yalnız sütunlara bakarak ona nasıl yanıt verirsin?",
+  "tagline": "Önce yüzde yirmi ekleyip sonra yüzde yirmi çıkarırsan ne kalır? Azalışı %20’de tut. Artışı %20’den %25’e çıkarıp yeşil çizgiyi izle.",
+  "hook": "Önce yüzde yirmi ekleyip sonra yüzde yirmi çıkarırsan ne kalır? Yüz parçalı bir mozaiğe yirmi parça ekledin. Şimdi her beş parçadan birini kaldıracaksın. Masanın üstünde ilk sayımdan daha az parça kalacağını, hiç saymadan nasıl anlarsın?",
   "predict": "İlk dönemde 100 birim 125’e çıktı. İkinci dönemde seçtiğin oran kadar küçülürse kaç birim kalır? Aynı sonuca iki eşit oranla gidebilmek için her adımda artış mı, azalış mı gerekir?",
   "transfer": {
-    "prompt": "Bir görselin genişliğini önce yüzde 50 artırıp sonra yüzde 50 azaltıyorsun. İki işlem yerine genişliğe tek bir yüzde değişimi uygulasaydın hangi değeri seçerdin?",
-    "answer": "Başlangıç genişliğini 100 piksel alırsan ilk işlemle 150, ikinciyle 75 piksel elde edersin. İki çarpanın çarpımı 1,5 × 0,5 = 0,75 olduğuna göre tek adımda yüzde 25 küçültmek aynı sonucu verir."
+    "prompt": "Sonuç 100’den 144’e çıkıyorsa aradaki tek adımda hangi değer iki oranı eşitler?",
+    "answer": "120 olur. 120/100 ile 144/120 oranlarının ikisi de 1,2 eder. İkinci adımda 24, ilkinde 20 birim eklenir."
   },
-  "bigIdea": "İkinci yüzdeyi ilk dönemin sonundaki miktara uygula. İki dönemin çarpanlarını çarptığında toplam değişimi, bu çarpımın karekökünü aldığında aynı sonucu iki eşit adımda veren çarpanı bulursun.",
+  "bigIdea": "Yüzdeler değişen bir tabana uygulanır. İki dönemde aynı sonuca götüren sabit çarpan, iki büyüme çarpanının çarpımının kareköküdür.",
   "story": [
     "Bir mozaik atölyesinde dört sütunluk bir deseni büyüttün. Yeni sütunla birlikte elde beş sütun var. İlk dört sütunun yanında bir sütun, ilk desenin dörtte biriydi. Aynı sütuna şimdi toplamın içinden bak. Beş sütunun biri, yani bütünün beşte biri.",
     "Bir üretim endeksini izleyen iki ekip düşün. Birinin endeksi 100’den 125’e çıkıp 75’e iniyor. Diğerinde her dönemin sonunda o dönemin başındaki miktarın aynı oranı kalıyor. İkinci ekip de sonunda 75’e ulaşmış olabilir mi? Bu iki hikâyeyi ayırmak için son sayının yanında ilk dönem sonundaki değeri de iste."
@@ -33,11 +33,32 @@ window.ACELYA_DIGEST["bilesik-buyume-ve-geometrik-ortalama"] = {
       "heading": "Çarpanı yüzde olarak oku",
       "body": "Çarpan 1 ise miktar korunur. Birden küçük sonuç küçülmeyi, birden büyük sonuç büyümeyi gösterir. Oranı bulurken çarpandan 1 çıkar. Yüzde olarak yazmak için sonucu 100 ile çarp. Bu oran ilk dönemin sonunda ne kadar yükseldiğini ya da düştüğünü tek başına söylemez.",
       "formula": "Dönemlik değişim (%) = 100 × (g − 1)"
+    },
+    {
+      "heading": "Ortadaki nokta neden aşağıda?",
+      "body": "Altın çizginin ilk basamağında eklenen miktar, ikinci basamağında çıkarılan miktar var. Yeşil çizgi iki kez aynı çarpanı uygular. İlk adımda 100’ü bu sayıyla çarptığın için ortadaki değerden 100 çıkarınca sabit yüzdeyi okuyabilirsin.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Son endeks 112,5 ise</strong>",
+        "Bir endeks 100’den 125’e yükselip ikinci dönem sonunda 112,5’e indi. İkinci dönemin değişimini ve iki eşit adımda aynı sona getiren dönemlik oranı hesapla.",
+        "İkinci dönemde 12,5 puan kaybettin. 12,5 / 125 = 0,10. Bu dönemin düşüşü %10.",
+        "İki dönem sonunda 112,5 / 100 = 1,125 katına çıktın.",
+        "1,125’in karekökü yaklaşık 1,06066. Bir çıkarıp 100 ile çarp.",
+        "İkinci dönemdeki %10 düşüşe rağmen son endeks başlangıçtan yüksek. Her iki dönemde de yaklaşık %6,066 büyümek aynı sonuca götürür."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. İlk dönem her denemede aynı. İkinci dönemi değiştirirken önce son endeksin 100’ün üstünde mi altında mı kaldığını tahmin et. Sonra göstergedeki dönemlik oranın işaretine bak.",
+    "intro": "İlk soruda <a href=\"#esit-adim\">İki yolu aynı noktada buluştur</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "İki yolu aynı noktada buluştur",
+        "id": "deney-esit-adim",
+        "predict": "Önce %20 artıp ardından %20 azalan bir değer başlangıca döner mi?",
+        "do": "Azalışı %20’de tut. Artışı %20’den %25’e çıkarıp yeşil çizgiyi izle.",
+        "observe": "Artış %25’e gelince yeşil yol yatay olur. Çünkü 125’in beşte biri tam 25’tir.",
+        "explain": "Yeşil çizgi eşdeğer bir hesap gösteriyor. Bu yolun ara değerleri kesirli olabilir."
+      },
       {
         "id": "deney-once-artis-sonra-kayip",
         "title": "İki sütun eksilirse",
@@ -79,14 +100,14 @@ window.ACELYA_DIGEST["bilesik-buyume-ve-geometrik-ortalama"] = {
     }
   ],
   "worked": {
-    "title": "Son endeks 112,5 ise",
-    "prompt": "Bir endeks 100’den 125’e yükselip ikinci dönem sonunda 112,5’e indi. İkinci dönemin değişimini ve iki eşit adımda aynı sona getiren dönemlik oranı hesapla.",
+    "title": "Dört parça nereye gitti?",
+    "prompt": "Yüz parçayı önce %20 artırıp sonra %20 azaltırsan kaç parça kalır?",
     "steps": [
-      "İkinci dönemde 12,5 puan kaybettin. 12,5 / 125 = 0,10. Bu dönemin düşüşü %10.",
-      "İki dönem sonunda 112,5 / 100 = 1,125 katına çıktın.",
-      "1,125’in karekökü yaklaşık 1,06066. Bir çıkarıp 100 ile çarp."
+      "İlk artış 20 parça eder. Artık 120 parçan var.",
+      "120’nin beşte biri 24 eder. Geriye 96 parça kalır.",
+      "Sabit çarpan için 0,96’nın karekökünü al."
     ],
-    "result": "İkinci dönemdeki %10 düşüşe rağmen son endeks başlangıçtan yüksek. Her iki dönemde de yaklaşık %6,066 büyümek aynı sonuca götürür."
+    "result": "Her adımda yaklaşık %2,02 azalış da iki adımda aynı sona götürür."
   },
   "misconceptions": [
     {
@@ -133,14 +154,14 @@ window.ACELYA_DIGEST["bilesik-buyume-ve-geometrik-ortalama"] = {
   },
   "quiz": [
     {
-      "question": "Yüzde 25 artışın ardından başlangıca hangi düşüş döndürür?",
+      "question": "İki dönem için eşit oranı bulurken hangi sayıların geometrik ortalaması alınır?",
       "options": [
-        "Yüzde 20",
-        "Yüzde 25",
-        "Yüzde 5"
+        "Büyüme çarpanlarının",
+        "Yüzde puan farklarının",
+        "Eklenen miktarların"
       ],
       "answer": 0,
-      "explanation": "Kazanılan 25 puanı 125’ten geri almak için 25’i 125’e bölersin. Sonuç 0,20."
+      "explanation": "Her dönemde başlangıç değerini bir çarpanla güncellersin. Aynı çarpanı iki kez kullanacaksan karesi toplam çarpanı vermeli."
     },
     {
       "question": "İki dönemin ortak çarpanı toplam çarpandan nasıl bulunur?",
@@ -199,5 +220,12 @@ window.ACELYA_DIGEST["bilesik-buyume-ve-geometrik-ortalama"] = {
       "question": "Solda pembe çerçeveli iki sütunda kaç birim var? Sağda ilk dönemin sonunda kaç birim görüyorsun?",
       "description": "İki sütun 50 birim. Soldaki toplam 125 iken sağdaki ara değer yaklaşık 86,6. İkinci dönem sonunda iki yol 75’te buluşacak."
     }
+  },
+  "reading": {
+    "question": "Önce yüzde yirmi ekleyip sonra yüzde yirmi çıkarırsan ne kalır?",
+    "intro": "Yüz parçalı bir mozaiğe yirmi parça ekledin. Şimdi her beş parçadan birini kaldıracaksın. Masanın üstünde ilk sayımdan daha az parça kalacağını, hiç saymadan nasıl anlarsın?",
+    "lens": "Eklenen sütunları say. İkinci işlemde beşe böldüğün yüzeyin ilkinden ne kadar büyük olduğuna bak.",
+    "practice": "Aynı sona iki adımda ulaş",
+    "takeaway": "Yüzdeler değişen bir tabana uygulanır. İki dönemde aynı sonuca götüren sabit çarpan, iki büyüme çarpanının çarpımının kareköküdür."
   }
 };

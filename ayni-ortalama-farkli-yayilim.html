@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Beş otobüsün yolculuğu ortalama 12 dakika sürüyor. Aktarmaya 14 dakika kala yola çıksan hangi tarifede herkes yetişir?">
+  <meta name="description" content="Ortalama yolculuk süresi değişmeden son vapura yetişenler değişir mi? Sınırı önce 9 sonra 14 yap. İki tarifedeki yeşil noktaları karşılaştır.">
   <title>Aynı Ortalama, Farklı Yayılım</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="ayni-ortalama-farkli-yayilim">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Aynı Ortalama, Farklı Yayılım</h1><p>Beş otobüsün yolculuğu ortalama 12 dakika sürüyor. Aktarmaya 14 dakika kala yola çıksan hangi tarifede herkes yetişir?</p></header>
+    <section class="field-study" data-after-concepts id="varis-penceresi" aria-labelledby="varis-penceresi-baslik">
+  <h3 id="varis-penceresi-baslik">Aktarma saati kimleri ayırıyor?</h3>
+  <p>Sınırı önce 9 sonra 14 yap. İki tarifedeki yeşil noktaları karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Ortalama on iki dakikada buluşan beş yolculuğun zaman çizelgesi" aria-describedby="varis-penceresi-sonuc">
+    <defs><linearGradient id="varis-penceresi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#varis-penceresi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="varis-penceresi-a">Son dakika <b></b></label><input id="varis-penceresi-a" type="range" min="6" max="18" step="1" value="13" data-unit=" dk"></div>
+  <label for="varis-penceresi-b"><input type="checkbox" id="varis-penceresi-b">Seferleri birbirine yaklaştır</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Son dakikayı ilerlet">Son dakikayı ilerlet</button>
+    <label for="varis-penceresi-hiz">Hız</label>
+    <select id="varis-penceresi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="varis-penceresi-sonuc" for="varis-penceresi-a varis-penceresi-b"></output>
+  <p>Kalkış anında varanları da sayıyoruz. Her çizgi bir yolcuyu temsil ediyor.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="spread">
       <h2 id="inceleme-baslik">Süreler ne kadar açılıyor?</h2>
       <p>Komşu iki yolculuk arasındaki farkı seç. Ortadaki yolculuk 12 dakika sürsün. Sağdaki iki süreyi uzattığın kadar soldaki ikisini kısalt.</p>
@@ -39,5 +59,20 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Katsayı 1,5 olduğunda orta değerden en çok üç dakika uzaklaşırsın. Açıklık altı dakika, standart sapma yaklaşık 2,12 dakika olur. İkisi farklı soruların yanıtı.</p><p>Tablodaki yolculukları yeniden sırala. Açıklık ve standart sapma değişmeyecek. Hangi yolcunun aktarmaya yetiştiğini söylemek için süreleri hatlarla eşleştirmelisin.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("varis-penceresi", ({line,label,dot,mint,gold,red},t,near)=>{
+ const x=v=>26+25*(v-6);
+ let n=0;
+ for(let j=-2;j<=2;j++){
+  const time=12+j*(near?1:3),y=77+j*22;
+  line(26,y,326,y);dot(x(time),y,7,time<=t?mint:red);n+=time<=t;
+ }
+ line(x(t),20,x(t),143,gold,2);
+ for(let v=6;v<=18;v+=3)label(x(v),166,v);
+ label(176,212,n+" kişi yetişti",mint,19);
+ return "Ortalama 12 dakika. En erken "+(near?10:6)+", en geç "+(near?14:18)+" dakika. "+(5-n)+" kişi sınırı geçti.";
+});
+</script>
 </body>
 </html>

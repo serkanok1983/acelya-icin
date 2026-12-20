@@ -4,18 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kanonda ikinci ses ne zaman girer?</title>
-  <meta name="description" content="İki çalgı, tek ezgi. İkinci çalgının girişini bir vuruş geciktir. Hangi notaların birlikte duyulduğunu bul ve ortak süreyi ölç.">
+  <meta name="description" content="İki partinin giriş aralığını ve uzunluğunu değiştirerek ortak vuruşları duyuyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
   <script src="shared/app.js"></script>
   <script defer src="shared/insan-karsilastirma.js"></script>
+<script defer src="shared/ezgi-dinle.js"></script>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-musiki.js"></script>
 </head>
 <body class="app-page" data-page="kanonda-giris-araligi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kanonda ikinci ses ne zaman girer?</h1><p>Alttaki do, re, mi dizisine bir oktav yukarıdan katıl. Girişini geciktirince ilk çalgıcıyla ne kadar süre birlikte çalıyorsun?</p></header>
+<section id="kanon-ortak" class="field-study" data-after-concepts aria-labelledby="kanon-ortak-baslik">
+  <h3 id="kanon-ortak-baslik">İki sırayı kaydır</h3>
+  <p>İki partinin de nota sayısını seç. Tam iki sütunun ortak olduğu bir düzen kur ve dinle.</p>
+  <svg viewBox="0 0 352 195" role="img" aria-label="Bir oktav aralıklı iki dizinin yan yana vuruşları ve ortak süreyi gösteren şerit" aria-describedby="kanon-ortak-sonuc"></svg>
+  <label for="kanon-ortak-a">Nota sayısı</label>
+  <select id="kanon-ortak-a"><option value="3">3</option><option value="4">4</option></select>
+  <label for="kanon-ortak-b">Gecikme</label>
+  <select id="kanon-ortak-b"><option value="1">1 vuruş</option><option value="2">2 vuruş</option><option value="3">3 vuruş</option></select>
+  <button class="app-btn-ghost" type="button" data-ezgi aria-pressed="false" style="min-height:44px;margin-bottom:.6rem">Seçimini dinle</button><span role="status"></span>
+  <output id="kanon-ortak-sonuc" for="kanon-ortak-a kanon-ortak-b"></output>
+  <p>Her kutu 0,4 saniye. İki satırda da perde sırası aynı. Üst sıra bir oktav tizden çalınıyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki icrayı karşılaştır</h2>
       <p>Bir prova odasında iki çalgıcı aynı üç notalık cümleyi paylaşır. İkinci çalgıcı cümleyi bir oktav yukarıdan tekrar eder. Şef iki denemede farklı bir giriş işareti verecek. İlk ses susmadan önce ikincinin kaç vuruş boyunca ona eşlik ettiğini dinleyip say.</p>
@@ -26,5 +39,35 @@
       <details><summary>Yorumun sınırı</summary><p>Bu küçük kanonda cümleler birer kez çalınır. Uzun bir kanonda ilk cümle yinelenebilir veya yeni malzeme eklenebilir. Burada ölçülen örtüşme o düzenlemelere doğrudan aktarılamaz.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("kanon-ortak");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const button = box.querySelector("[data-ezgi]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const n = +first.value, delay = +second.value;
+    const duration=.4*(n+delay), notes=[];
+    let row="";
+    for(const k of [0,1]) for(let i=0;i<n;i++){
+      const x=17+46*(i+k*delay), j=notes.push([.4*(i+k*delay),[60,62,64,65][i]+12*k,.4,.6])-1;
+      row+=`<g data-nota="${j}" transform="translate(${x} ${106-k*67})"><rect width="41" height="37" rx="8" fill="${k?"#ffcf87":"#7ccbdd"}"/><text x="20" y="24" fill="#15263b">${["do","re","mi","fa"][i]}</text></g>`;
+    }
+    svg.innerHTML=`<text x="176" y="23">Gecikme · ${delay} vuruş</text>${row}
+    ${Array.from({length:n-delay},(_,i)=>`<rect class="ortak" x="${17+(i+delay)*46}" y="85" width="41" height="10" fill="#71e0aa"/>`).join("")}
+    <text x="176" y="174">Toplam · ${n+delay} vuruş</text>`;
+    if(!reduce.matches)svg.querySelectorAll(".ortak").forEach(r=>r.animate([{opacity:.1},{opacity:1}],540));
+    result.textContent=(n-delay)+" ortak vuruş var. Başlangıçtan sona geçen süre "+fmt(duration)+" saniye.";
+    button.dataset.ezgi = JSON.stringify(notes);
+    button.dataset.sure = String(duration);
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

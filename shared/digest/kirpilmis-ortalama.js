@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
   "predict": "Son taş seçtiğin konuma geldiğinde on taşın merkezi nerede olacak? İki ucu kaldırınca dayanak hangi yönde ve kaç birim kayacak?",
   "transfer": {
-    "prompt": "Beş jüri üyesi 4, 7, 8, 9 ve 10 puan verdi. En düşük ve en yüksek puan eleniyor. İlk jüri üyesi puanını 4’ten 8’e çıkarırsa kırpılmış ortalama değişir mi?",
-    "answer": "İlk hesapta 7, 8 ve 9 kalır, ortalama 8 olur. Değişiklikten sonra en düşük puan 7’dir. Kalan 8, 8 ve 9’un ortalaması yaklaşık 8,33’e yükselir."
+    "prompt": "Yirmi ölçümün her iki ucundan %10 kırptın. Son toplamı hangi sayıya bölersin?",
+    "answer": "Yirmi ölçümün onda biri iki eder. Soldan iki, sağdan iki kayıt çıkarınca geriye on altı kalır. Toplamı 16’ya bölerim."
   },
   "slug": "kirpilmis-ortalama",
   "title": "Kırpılmış Ortalama",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Son işlem uzadıkça on taşın denge noktası kayıyor. İki uçtaki taşı kaldır. Yeni merkezle günün gerçek iş yükünü ayrı ayrı hesapla.",
-  "hook": "Kasada dokuz işlemin hiçbiri on iki dakikayı aşmadı. Son müşteri içinse bir sorun çözüldü ve işlem yarım saati buldu. Sıraya yeni girecek birine olağan işlem süresini söylemen isteniyor. Vardiya sonunda da kasanın toplam kaç dakika çalıştığını yazacaksın. İki soruda aynı hesabı yapar mısın?",
-  "bigIdea": "Sıralı gözlemlerin iki ucundan aynı sayıda kayıt çıkarıp kalanları ortalarsan kırpılmış ortalamayı elde edersin. Bu özet, uçlardaki süreler çok uzadığında bile ortadaki işlemleri anlatabilir. Günlük toplam için bütün süreler gerekir.",
+  "tagline": "En uzun beklemeyi hesaptan çıkarınca hangi kısa beklemeyi de çıkarırsın? Her uçtan iki süre çıkar. En uzun beklemeyi 40’tan 70’e yükselt.",
+  "hook": "En uzun beklemeyi hesaptan çıkarınca hangi kısa beklemeyi de çıkarırsın? Bir kafede on siparişten biri çok gecikmiş. Yalnız o siparişi çıkarmakla iki ucu eşit kırpmak aynı şey mi? Sıralı süreleri tek tek işaretleyerek karar verebilirsin.",
+  "bigIdea": "İki uçtan eşit sayıda değeri ayırıp kalanları kendi sayısına bölersin. Hesapta kaç kaydın kaldığını ve her uçtan ne kadar kırptığını birlikte bildir.",
   "story": [
     "Kasadaki işlem sürelerini bir cetvelde canlandır. Bir dakikaya bir birim ayır. 4’ten 12’ye kadar her tam sayının üzerine aynı kütlede bir taş koy. En sağdaki onuncu taşı da 13’e yerleştir. Cetveli ağırlıksız kabul edersen bu on taşı 8,5 noktasında dengeleyebilirsin. Uçlardan eşit uzaklıktaki taşları eşleştirerek nedenini gör.",
     "Son işlem uzadıkça sağdaki taşı biraz daha uzağa götür. Şimdi dayanağı yerinde bırakırsan sağ taraf aşağı iner. Dengeyi yeniden kurmanın bir yolu dayanağı sağa taşımak. Bir başka deney daha yapabilirsin. En sağdaki taşı ve onunla birlikte en soldaki 4’ü kaldır. Artık her bir çiftin ortası yine 8,5. Son taşı nereye götürdüğünü bilmeden denge noktasını buldun."
@@ -32,11 +32,32 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
     {
       "heading": "Sorduğun soruya geri dön",
       "body": "İş yükünü hesaplarken uzun işlemde geçen her dakika vardiyanın parçasıdır. Bu yüzden tam toplamı kullan. Olağan bir işlemin kaç dakika sürdüğünü anlatırken %10 kırpılmış ortalama, ortanca ve en uzun süreyi birlikte aktarabilirsin. Böylece nadir de olsa yaşanan uzun beklemeler görünür kalır."
+    },
+    {
+      "heading": "Değişmeyen sayı ne saklıyor?",
+      "body": "En uzun süre zaten kırpılmış grubun dışındaysa onu daha da uzatmak kalan kayıtları değiştirmez. Bu özellik tipik süreyi izlerken işe yarar. Geciken siparişleri anlamak için onları ayrıca saymalısın.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Bir vardiyada kaybolan süre</strong>",
+        "Son işlem 30 dakika sürdü. Müdür olağan süreyi onla çarpıp toplam çalışma süresine yazmış. Kayıttaki farkı bul.",
+        "4’ten 12’ye kadar dokuz süre toplam 72 dakika. Otuz ekleyince 102 dakika eder.",
+        "En kısa ve en uzun işlemi ayır. Kalan toplam 102 − 4 − 30 = 68 dakika.",
+        "68’i sekize bölüp 8,5 bul. Müdürün kaydı 10 × 8,5 = 85 dakika.",
+        "Günün gerçek toplamı 102 dakika. Kayıtta 17 dakika eksik var. Aynı farkı iki ortalamanın farkını onla çarparak da bulursun."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Sürgü son işlemin süresini seçiyor. Taşların konumuyla dakika sayısını eşleştir. Önce hangi işlemlerin kırpılacağını bul, sonra iki ortalamayı karşılaştır.",
+    "intro": "İlk soruda <a href=\"#kirpma-payi\">Kaç süreyi dışarıda bıraktın?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Kaç süreyi dışarıda bıraktın?",
+        "id": "deney-kirpma-payi",
+        "predict": "Kırpma oranı her uçta %20 ise on süreden kaçını ortalamaya katarsın?",
+        "do": "Her uçtan iki süre çıkar. En uzun beklemeyi 40’tan 70’e yükselt.",
+        "observe": "Tam ortalama üç dakika artar. Hesaptaki altı süre ve ortalamaları aynı kalır.",
+        "explain": "Koyu çubuklar asıl kayıtlarda duruyor. Yalnızca seçtiğin özetin dışında kalıyorlar."
+      },
       {
         "id": "deney-kisa-son-islem",
         "title": "Dengenin kurulduğu an",
@@ -78,14 +99,14 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
     }
   ],
   "worked": {
-    "title": "Bir vardiyada kaybolan süre",
-    "prompt": "Son işlem 30 dakika sürdü. Müdür olağan süreyi onla çarpıp toplam çalışma süresine yazmış. Kayıttaki farkı bul.",
+    "title": "On siparişten altısı",
+    "prompt": "Süreler 1’den 9’a kadar tam dakikalar ve 40 dakika. İki uçtan da ikişer kayıt ayırınca kaç dakika bulursun?",
     "steps": [
-      "4’ten 12’ye kadar dokuz süre toplam 72 dakika. Otuz ekleyince 102 dakika eder.",
-      "En kısa ve en uzun işlemi ayır. Kalan toplam 102 − 4 − 30 = 68 dakika.",
-      "68’i sekize bölüp 8,5 bul. Müdürün kaydı 10 × 8,5 = 85 dakika."
+      "En kısa 1 ve 2, en uzun 40 ve 9 çıkar.",
+      "3, 4, 5, 6, 7, 8 toplam 33 dakika tutar.",
+      "Altı kayıt kaldığı için 33’ü altıya böl."
     ],
-    "result": "Günün gerçek toplamı 102 dakika. Kayıtta 17 dakika eksik var. Aynı farkı iki ortalamanın farkını onla çarparak da bulursun."
+    "result": "Kırpılmış ortalama 5,5 dakikadır. On kaydın tam ortalaması ise 8,5 dakikadır."
   },
   "misconceptions": [
     {
@@ -132,14 +153,14 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
   },
   "quiz": [
     {
-      "question": "On gözlemin her iki ucundan da yüzde on kırpılınca kaç kayıt kalır?",
+      "question": "Her uçtan bir süre çıkarınca on sürenin hangi payı kalır?",
       "options": [
-        "Sekiz",
-        "Dokuz",
-        "Altı"
+        "%80",
+        "%90",
+        "%70"
       ],
       "answer": 0,
-      "explanation": "İlk ve son sıradaki birer kayıt ayrılır. On kayıttan sekiz kalır."
+      "explanation": "İki uçtan toplam iki süre çıkar. Kalan sekiz süre başlangıcın yüzde seksenidir."
     },
     {
       "question": "En uzun süre artınca hangi ortalama aynı kalır?",
@@ -198,5 +219,12 @@ window.ACELYA_DIGEST["kirpilmis-ortalama"] = {
       "question": "Son taş üç birim ilerledi. Dayanak da üç birim ilerledi mi?",
       "description": "On eş taşın yalnız biri hareket etti. Merkez 0,3 birim ilerleyip 8,8’e geldi."
     }
+  },
+  "reading": {
+    "question": "En uzun beklemeyi hesaptan çıkarınca hangi kısa beklemeyi de çıkarırsın?",
+    "intro": "Bir kafede on siparişten biri çok gecikmiş. Yalnız o siparişi çıkarmakla iki ucu eşit kırpmak aynı şey mi? Sıralı süreleri tek tek işaretleyerek karar verebilirsin.",
+    "lens": "Son taş uzaklaşırken tam ortalamanın dayanağını izle. İki uç çıkarıldığında hangi taşlar ağırlık yapıyor?",
+    "practice": "İki ucu birlikte seç",
+    "takeaway": "İki uçtan eşit sayıda değeri ayırıp kalanları kendi sayısına bölersin. Hesapta kaç kaydın kaldığını ve her uçtan ne kadar kırptığını birlikte bildir."
   }
 };

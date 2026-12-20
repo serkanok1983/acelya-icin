@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Saydam boya katmanlarının sırası</title>
-  <meta name="description" content="İki saydam fırça izinin hangi sırayla sürüldüğünü kesişimlerinden oku. Üç noktayı karşılaştırıp son rengin neden daha baskın kaldığını hesapla.">
+  <meta name="description" content="İki yarı saydam kat bütün beyazı örter mi? Örtücülüğü %80 yap. Üstteki rengi değiştirirken beyaz şeridin boyunu izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="saydam-boya-katmanlari">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Saydam boya katmanlarının sırası</h1><p>Sarıyla mavinin buluştuğu yerde iki ayrı ton nasıl ortaya çıkar? İki izi aynı yere sür, katmanları ters sıraya koy ve kesişimdeki rengi karşılaştır.</p></header>
+    <section class="field-study" data-after-concepts id="boya-sirasi" aria-labelledby="boya-sirasi-baslik">
+  <h3 id="boya-sirasi-baslik">En alttaki beyazı bul</h3>
+  <p>Örtücülüğü %80 yap. Üstteki rengi değiştirirken beyaz şeridin boyunu izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kâğıt ve iki saydam katın kesişim rengiyle oransal payları" aria-describedby="boya-sirasi-sonuc">
+    <defs><linearGradient id="boya-sirasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#boya-sirasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="boya-sirasi-a">Her katın örtücülüğü <b></b></label><input id="boya-sirasi-a" type="range" min="0" max="100" step="1" value="50" data-unit="%"></div>
+  <label for="boya-sirasi-b"><input type="checkbox" id="boya-sirasi-b">Sarıyı en üste al</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Örtücülüğü artır">Örtücülüğü artır</button>
+    <label for="boya-sirasi-hiz">Hız</label>
+    <select id="boya-sirasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="boya-sirasi-sonuc" for="boya-sirasi-a boya-sirasi-b"></output>
+  <p>Bu bir sayısal katman modelidir. Gerçek pigmentlerin ışığı soğurma ve saçma özelliklerini ayrıca ölçmek gerekir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki çizimi karşılaştır</h2>
       <p>İki dikdörtgenin de örtücülüğü %58. Mavi köşeyi, sarı köşeyi ve ikisinin kesişimini seç. Görünümler arasında geçiş yaparken bu üç noktadan hangisinde değişim gördüğünü kaydet.</p>
@@ -26,5 +46,19 @@
       <details><summary>Yorumun sınırı</summary><p>Bu örnek ekrandaki saydam katmanların sırayla birleştirilmesini gösterir. Gerçek boyada pigmentin ışığı saçması, zeminin emiciliği ve kuruma derecesi sonucu ayrıca etkiler.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("boya-sirasi", ({box,label,gold,blue,mint,fmt},v,y)=>{
+ const a=v/100,b=a*(1-a),c=(1-a)**2,colors=["#53a5e9","#ffcd52"];
+ if(y)colors.reverse();
+ box(37,27,278,106,"#fff");
+ box(72,16,98,132,colors[1]+Math.round(a*255).toString(16).padStart(2,"0"));
+ box(20,57,312,45,colors[0]+Math.round(a*255).toString(16).padStart(2,"0"));
+ let x=26;
+ [a,b,c].forEach((u,i)=>{box(x,164,300*u,14,colors[i]||"#fff",0);x+=300*u});
+ label(176,208,"Kâğıt  %"+fmt(c*100),mint,18);
+ return "Üst kat %"+v+", alt kat %"+fmt(100*b)+", kâğıt %"+fmt(100*c)+". "+(y?"Sarı":"Mavi")+" üstte. İki kat aynı oranda örttüğünden sıra değişince kâğıt payı korunur.";
+});
+</script>
 </body>
 </html>

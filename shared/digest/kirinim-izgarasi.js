@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kirinim-izgarasi"] = {
-  "predict": "Komşu okların yönleri arasındaki fark her adımda 60° olsun. Üç okun ucuna aynı kuralla üç ok daha eklersen son okun ucu nerede kalır?",
+  "predict": "Yarık sayısı yarıya indiğinde zinciri kapatan ilk faz farkı kaç derece olur?",
   "transfer": {
-    "prompt": "Bir tayfölçerde ışık demetini genişleterek aynı ızgarada iki kat fazla çizgiyi aydınlatıyorsun. Tek renkli ışığın birinci mertebedeki tepesinin yeri ve genişliği nasıl değişir?",
-    "answer": "Çizgi aralığı sabit kaldığından tepenin yönü aynı kalır. Aydınlanan çizgi sayısı ikiye katlanınca tepe ile ilk karanlık arasındaki uzaklık, açıların sinüsü cinsinden yarıya iner. Yakın renkleri ayırt etmek kolaylaşır."
+    "prompt": "Aynı ızgaranın yalnız dört yarığını aydınlatırsan 560 nm ışık için ilk sönmedeki yol farkı ne olur?",
+    "answer": "Dört ok kare oluşturur. 90° faz farkı için dalga boyunun dörtte biri gerekir. 560/4 = 140 nm olur."
   },
   "slug": "kirinim-izgarasi",
   "title": "Kırınım Izgarası: Işığın Parmak İzini Okuyan Çizgiler",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Üç ışık dalgasını üç okla çiz. Oklar bir üçgeni kapattığında kaybolan ışığın izini sür. Altı yarığı açınca ilk karanlık nereye gider?",
-  "hook": "Üç ince yarıktan aynı renk ışık geçiyor. Ekrandaki bir noktada ışık görüyorsun. Aynı noktaya aynı güçte üç dalga daha ekliyorsun. Nokta birden kararıyor. Altı dalganın birbirini nasıl söndürdüğünü bir kâğıda altı ok çizerek gösterebilir misin?",
-  "bigIdea": "Işığın şiddetini bulmak için önce dalgaları toplarsın. Her dalgayı bir okla göster. İlk okun başlangıcından son okun ucuna kadar olan uzaklık toplam genliği verir. Bu uzaklığı kendisiyle çarptığında şiddetle orantılı bir sayı bulursun.",
+  "tagline": "Bir kırınım ızgarasındaki dalgaları uç uca ekle. Ok sayısı arttıkça ilk sönme için gereken faz farkının nasıl değiştiğini ölç.",
+  "hook": "Izgaraya daha çok yarık eklemek ilk karanlığı neden merkeze yaklaştırır? Eşit uzunlukta birkaç oku uç uca diz. Başlangıçta hepsi ileri baksın. Her yeni oku bir öncekine göre aynı miktarda döndür. İlk kez başlangıca dönmen için ok başına ne kadar dönmek gerekir?",
+  "bigIdea": "Her yarıktan gelen dalga bir okla gösterilebilir. Okların boyu katkıların büyüklüğünü, aralarındaki açı <strong>faz farkını</strong> verir. Zincir kapanırsa toplam elektrik alanı ve ışık şiddeti sıfıra iner.",
   "story": [
     "Francis Hopkinson bir ipek mendili gerip uzaktaki sokak lambasına baktığında koyu çizgiler gördü. Mendili sağa sola oynatınca çizgiler yerinde kaldı. Gördüğü şey ipliklerin görüntüsüyse neden onlarla birlikte hareket etmiyordu? Hopkinson’ın 1785’te mektupla anlattığı bu gözlemi David Rittenhouse düzenli aralıklarla gerdiği kıllarla tekrarladı. Ortadaki renksiz çizginin iki yanında renkli görüntüler belirdi. Şimdi animasyondaki okları düşün. Izgarayı yana kaydırmak komşu yarıkların aralığını değiştirmez. Bu yüzden aynı yönde baktığında komşu oklar arasındaki faz farkı da korunur. Joseph Fraunhofer, ince tellerden yaptığı ızgaraları kullanarak tayf çizgilerinin yerini dalga boyu ölçümüne dönüştürdü.",
     "Çizgilerin anlamını 1859'da Heidelberg'de Gustav Kirchhoff ile Robert Bunsen çözdü: her element alevde kendine özgü parlak çizgiler yayar ve daha sıcak bir kaynağın önünde dururken aynı çizgileri karanlık olarak soğurur. Güneş'in karanlık D çifti, Güneş atmosferindeki sodyumun imzasıydı. İkili, prizmalı spektroskoplarıyla 1860'ta Dürkheim maden suyunda iki mavi çizgiden sezyumu, 1861'de lepidolit mineralinde koyu kırmızı çizgilerden rubidyumu buldu; iki elementin adı da Latincede bu renkleri anlatır. 18 Ağustos 1868'deki tam Güneş tutulmasında, aralarında Hindistan'daki Jules Janssen'in de bulunduğu gözlemciler, Güneş'in kenarındaki çıkıntıların tayfında sodyumun D çizgilerine çok yakın, parlak sarı bir çizgi gördü. Norman Lockyer aynı yılın Ekim'inde çizgiyi İngiltere'den gözledi, ona D₃ adını verdi ve Dünya'da bilinmeyen bir elementten geldiğini öne sürdü: Yunanca Güneş'ten <strong>helyum</strong>. Kanıt 27 yıl bekledi: William Ramsay 1895'te uranyum minerali kleveitten çıkan gazda aynı sarı çizgiyi gördü.",
@@ -20,66 +20,84 @@ window.ACELYA_DIGEST["kirinim-izgarasi"] = {
   ],
   "core": [
     {
-      "heading": "Oklar kapanınca ışık neden kayboluyor?",
-      "body": "Izgaraya dik gelen tek renkli bir dalga düşün. Araları d kadar açık iki komşu yarığın uzak bir ekrana gönderdiği ışığın yol farkı, θ yönünde d·sin θ olur. Bir dalga boyu fazladan yol, bir tam dönüşe karşılık gelir. Yol farkı dalga boyunun altıda biriyse her yeni oku çizerken 60° dönersin. Üç oku uç uca eklediğinde son uç başlangıçtan iki ok boyu uzaktadır. Aynı şekilde üç ok daha ekle. Altıgen kapanır ve toplam genlik sıfır olur. Bu okların her birine <strong>fazör</strong> diyoruz. N eş fazör, aralarındaki açı 360°/N olduğunda ilk kez kapanır. Yarık sayısını iki katına çıkarınca ilk karanlığa ulaşmak için gereken faz farkı yarıya iner.",
-      "formula": "I(θ) = I<sub>1</sub>(θ)·[sin(Nγ)/sin γ]²,  γ = φ/2 = πd·sin θ/λ",
-      "formulaNote": "I₁, tek yarığın θ yönündeki şiddetidir. Animasyonda çok dar yarıklar için yalnızca köşeli parantezdeki çarpanın karesini N²’ye bölerek çizdik. γ, π’nin tam katı olduğunda bu oranı limitten 1 bulursun."
+      "heading": "Aynı yöne bakan oklar",
+      "body": "Tam karşıda tüm yarıklardan gelen ışığın yolları eşittir. Okları aynı yönü koruyarak eklersen tek bir uzun ok oluşur. Eş genlikli altı yarığın toplam alan genliği bir yarığınkinin altı katı olur.",
+      "more": "Oklar kapanınca ışık neden kayboluyor?",
+      "further": [
+        "<strong>Oklar kapanınca ışık neden kayboluyor?</strong> Izgaraya dik gelen tek renkli bir dalga düşün. Araları d kadar açık iki komşu yarığın uzak bir ekrana gönderdiği ışığın yol farkı, θ yönünde d·sin θ olur. Bir dalga boyu fazladan yol, bir tam dönüşe karşılık gelir. Yol farkı dalga boyunun altıda biriyse her yeni oku çizerken 60° dönersin. Üç oku uç uca eklediğinde son uç başlangıçtan iki ok boyu uzaktadır. Aynı şekilde üç ok daha ekle. Altıgen kapanır ve toplam genlik sıfır olur. Bu okların her birine <strong>fazör</strong> diyoruz. N eş fazör, aralarındaki açı 360°/N olduğunda ilk kez kapanır. Yarık sayısını iki katına çıkarınca ilk karanlığa ulaşmak için gereken faz farkı yarıya iner.",
+        "I(θ) = I<sub>1</sub>(θ)·[sin(Nγ)/sin γ]²,  γ = φ/2 = πd·sin θ/λ",
+        "I₁, tek yarığın θ yönündeki şiddetidir. Animasyonda çok dar yarıklar için yalnızca köşeli parantezdeki çarpanın karesini N²’ye bölerek çizdik. γ, π’nin tam katı olduğunda bu oranı limitten 1 bulursun.",
+        "<strong>Izgara denklemi, mertebeler ve renk sırası</strong> Ana tepelerin yeri yalnız d'ye ve λ'ya bağlıdır: d·sin θ = mλ. sin θ 1'i aşamayacağından en yüksek <strong>mertebe</strong> m<sub>max</sub> = ⌊d/λ⌋'dır. Milimetrede 600 çizgilik ızgarada d = 1.667 µm; He-Ne lazerinin 632.8 nm'si için θ₁ = 22.31°, θ₂ = 49.41°, m = 3 ise sin θ = 1.14 isteyeceği için yoktur. Açı λ ile büyür, bu yüzden kırmızı mordan çok sapar; prizmada sıra terstir. Denklemin türevi <strong>açısal dağıtımı</strong> verir: yüksek mertebe ve sık çizgi renkleri daha geniş açıya yayar. Beyaz ışıkta birinci mertebe temizdir (2 × 380 > 750 nm), ama ikinci mertebenin 570–750 nm kısmı üçüncünün 380–500 nm kısmıyla aynı açılara düşer, çünkü 2λ₂ = 3λ₃; spektrograflar bu yüzden mertebe ayırıcı süzgeç kullanır. Işık eğik gelirse sağ taraf aynı kalır, sol taraf d(sin θ<sub>m</sub> − sin θ<sub>i</sub>) olur.",
+        "d·sin θ = mλ  ·  dθ/dλ = m/(d·cos θ)",
+        "m = 0, ±1, ±2, …; açılar ızgara normalinden ölçülür. dθ/dλ, iki yakın rengin kaç radyan ayrıldığını söyler."
+      ]
     },
     {
-      "heading": "Izgara denklemi, mertebeler ve renk sırası",
-      "body": "Ana tepelerin yeri yalnız d'ye ve λ'ya bağlıdır: d·sin θ = mλ. sin θ 1'i aşamayacağından en yüksek <strong>mertebe</strong> m<sub>max</sub> = ⌊d/λ⌋'dır. Milimetrede 600 çizgilik ızgarada d = 1.667 µm; He-Ne lazerinin 632.8 nm'si için θ₁ = 22.31°, θ₂ = 49.41°, m = 3 ise sin θ = 1.14 isteyeceği için yoktur. Açı λ ile büyür, bu yüzden kırmızı mordan çok sapar; prizmada sıra terstir. Denklemin türevi <strong>açısal dağıtımı</strong> verir: yüksek mertebe ve sık çizgi renkleri daha geniş açıya yayar. Beyaz ışıkta birinci mertebe temizdir (2 × 380 > 750 nm), ama ikinci mertebenin 570–750 nm kısmı üçüncünün 380–500 nm kısmıyla aynı açılara düşer, çünkü 2λ₂ = 3λ₃; spektrograflar bu yüzden mertebe ayırıcı süzgeç kullanır. Işık eğik gelirse sağ taraf aynı kalır, sol taraf d(sin θ<sub>m</sub> − sin θ<sub>i</sub>) olur.",
-      "formula": "d·sin θ = mλ  ·  dθ/dλ = m/(d·cos θ)",
-      "formulaNote": "m = 0, ±1, ±2, …; açılar ızgara normalinden ölçülür. dθ/dλ, iki yakın rengin kaç radyan ayrıldığını söyler."
+      "heading": "Bir çokgen kur",
+      "body": "Üç eşit oku her seferinde 120° döndürerek eklersen bir üçgen kapanır. Altı okta 60° yeter. Bu açı dalgaların faz farkını anlatır. Işığa baktığın yönün yüzey normaline göre yaptığı açı farklıdır.",
+      "more": "Tek yarık zarfı ve kaybolan mertebeler",
+      "further": [
+        "<strong>Tek yarık zarfı ve kaybolan mertebeler</strong> Gerçek yarıkların bir genişliği a vardır ve her yarık ışığı tek yarık deseninin (sin β/β)² <strong>zarfı</strong> içinde yollar. Izgaranın deseni iki çarpanın çarpımıdır: N yarık tepelerin yerini ve inceliğini, zarf parlaklıklarını belirler. d/a bir tam sayıysa o mertebe zarfın sıfırına düşer ve kaybolur: sayfadaki d = 3a ayarında (d = 6.00 µm, a = 2.00 µm) m = ±3, ±6, ±9 yoktur. Zarfın eğimi bir iz daha bırakır: çarpımın tepeleri merkeze doğru çekilir. Sayfanın varsayılan ayarında (d = 5.00 µm, a = 1.50 µm, λ = 632.8 nm) N = 2'de birinci tepe 7.0462°'de, kuramın 7.2709°'sinden 3.09 % içeridedir; N = 10'da 7.2638°'dedir (−0.10 %). Kayma, zarfın eğiminin tepenin eğriliğine oranıdır ve eğrilik N² ile büyüdüğü için kabaca 1/N² ile söner. Sıfırlar ise ızgara çarpanının sıfırlarıdır, kıpırdamaz; Δ(sin θ) = λ/(Nd) bu yüzden tam çıkar.",
+        "I/I<sub>0</sub> = (sin β/β)²·[sin Nγ/(N sin γ)]²,  β = πa·sin θ/λ = (a/d)·γ",
+        "d/a = p tam sayıysa m = ±p, ±2p, … kaybolur. N = 2 için bu, çift yarık sayfasındaki cos² × zarf deseninin kendisidir.",
+        "<strong>Çözme gücü: R = mN ve Rayleigh ölçütü</strong> λ ve λ + Δλ aynı mertebede biraz farklı açılara düşer. sin θ cinsinden iki tepenin aralığı mΔλ/d, her tepenin ilk sıfırına uzaklığı λ/(Nd)'dir. <strong>Rayleigh ölçütüne</strong> göre iki çizgi, birinin tepesi ötekinin ilk sıfırına düştüğünde ayrılmış sayılır: mΔλ/d = λ/(Nd), yani λ/Δλ = mN. d sadeleşti: <strong>çözme gücü</strong> çizgilerin sıklığına değil, ışığı alan çizgi sayısına ve mertebeye bağlıdır. Sodyumun D çifti için λ/Δλ = 986.4: birinci mertebede en az 987, ikincide 494 çizgi gerekir. Daha derin bir sınır da var: mN = Nd·sin θ/λ = W·sin θ/λ olduğundan dik gelişte çözme gücü, aydınlatılan genişliğin W kaç dalga boyu olduğunu aşamaz. Ölçüt bir uzlaşımdır: eşit parlaklıktaki iki çizgide sınırdaki çukur 19 % derinliktedir (8/π² = 0.81); D₂, D₁'den iki kat parlak olduğundan sayfada sınırdaki çukur yalnız 2 % civarındadır.",
+        "R = λ/Δλ = mN  ·  R ≤ W/λ (dik geliş)",
+        "N ışık alan çizgi sayısı, W = Nd aydınlatılan genişlik. Sayfada 'Çözme gücü R = |m|·N' kartında okunur."
+      ]
     },
     {
-      "heading": "Tek yarık zarfı ve kaybolan mertebeler",
-      "body": "Gerçek yarıkların bir genişliği a vardır ve her yarık ışığı tek yarık deseninin (sin β/β)² <strong>zarfı</strong> içinde yollar. Izgaranın deseni iki çarpanın çarpımıdır: N yarık tepelerin yerini ve inceliğini, zarf parlaklıklarını belirler. d/a bir tam sayıysa o mertebe zarfın sıfırına düşer ve kaybolur: sayfadaki d = 3a ayarında (d = 6.00 µm, a = 2.00 µm) m = ±3, ±6, ±9 yoktur. Zarfın eğimi bir iz daha bırakır: çarpımın tepeleri merkeze doğru çekilir. Sayfanın varsayılan ayarında (d = 5.00 µm, a = 1.50 µm, λ = 632.8 nm) N = 2'de birinci tepe 7.0462°'de, kuramın 7.2709°'sinden 3.09 % içeridedir; N = 10'da 7.2638°'dedir (−0.10 %). Kayma, zarfın eğiminin tepenin eğriliğine oranıdır ve eğrilik N² ile büyüdüğü için kabaca 1/N² ile söner. Sıfırlar ise ızgara çarpanının sıfırlarıdır, kıpırdamaz; Δ(sin θ) = λ/(Nd) bu yüzden tam çıkar.",
-      "formula": "I/I<sub>0</sub> = (sin β/β)²·[sin Nγ/(N sin γ)]²,  β = πa·sin θ/λ = (a/d)·γ",
-      "formulaNote": "d/a = p tam sayıysa m = ±p, ±2p, … kaybolur. N = 2 için bu, çift yarık sayfasındaki cos² × zarf deseninin kendisidir."
-    },
-    {
-      "heading": "Çözme gücü: R = mN ve Rayleigh ölçütü",
-      "body": "λ ve λ + Δλ aynı mertebede biraz farklı açılara düşer. sin θ cinsinden iki tepenin aralığı mΔλ/d, her tepenin ilk sıfırına uzaklığı λ/(Nd)'dir. <strong>Rayleigh ölçütüne</strong> göre iki çizgi, birinin tepesi ötekinin ilk sıfırına düştüğünde ayrılmış sayılır: mΔλ/d = λ/(Nd), yani λ/Δλ = mN. d sadeleşti: <strong>çözme gücü</strong> çizgilerin sıklığına değil, ışığı alan çizgi sayısına ve mertebeye bağlıdır. Sodyumun D çifti için λ/Δλ = 986.4: birinci mertebede en az 987, ikincide 494 çizgi gerekir. Daha derin bir sınır da var: mN = Nd·sin θ/λ = W·sin θ/λ olduğundan dik gelişte çözme gücü, aydınlatılan genişliğin W kaç dalga boyu olduğunu aşamaz. Ölçüt bir uzlaşımdır: eşit parlaklıktaki iki çizgide sınırdaki çukur 19 % derinliktedir (8/π² = 0.81); D₂, D₁'den iki kat parlak olduğundan sayfada sınırdaki çukur yalnız 2 % civarındadır.",
-      "formula": "R = λ/Δλ = mN  ·  R ≤ W/λ (dik geliş)",
-      "formulaNote": "N ışık alan çizgi sayısı, W = Nd aydınlatılan genişlik. Sayfada 'Çözme gücü R = |m|·N' kartında okunur."
-    },
-    {
-      "heading": "Balmer, Rydberg ve protonun kütlesi",
-      "body": "Hidrojenin görünür çizgileri, elektronun n = 3, 4, 5, … düzeylerinden n = 2'ye inişleridir ve dalga sayıları Rydberg formülüne uyar. Bohr modeli sabiti temel sabitlerden verir: R<sub>∞</sub> = mₑe⁴/(8ε₀²h³c) = 10 973 731.568 m⁻¹. Bu değer sonsuz ağır bir çekirdek içindir. Gerçekte proton da ortak kütle merkezi çevresinde döner; elektron kütlesinin yerine <strong>indirgenmiş kütle</strong> μ = mₑmₚ/(mₑ + mₚ) girer ve hidrojenin sabiti 0.054 % küçülür: R<sub>H</sub> = 10 967 758 m⁻¹. Bir tuzak daha var: ızgara havadaki dalga boyunu ölçer, formül vakumdakini ister. Hα'da havanın kırılma indisi 1.000276'dır; dönüşüm atlanırsa R 0.028 % büyük çıkar, indirgenmiş kütle etkisinin yarısı kadar. Sayfada 0.01°'lik ölçekle ölçülen bütün Balmer çizgileri R = 1.09672 × 10⁷ m⁻¹ verir: R<sub>H</sub>'den yalnız 0.005 %, R<sub>∞</sub>'dan 0.059 % uzak. Ölçüm protonun kütlesini görür.",
-      "formula": "1/λ<sub>vak</sub> = R<sub>H</sub>·(1/2² − 1/n²),  R<sub>H</sub> = R<sub>∞</sub>/(1 + mₑ/mₚ),  λ<sub>vak</sub> = n<sub>hava</sub>·λ<sub>hava</sub>",
-      "formulaNote": "n = 3, 4, 5, 6, 7 sırasıyla Hα, Hβ, Hγ, Hδ, Hε; mₑ/mₚ = 1/1836.15. Döteryumda çekirdek iki kat ağırdır ve bütün çizgiler 0.027 % kısalır."
+      "heading": "Renkleri ayır",
+      "body": "Bir ızgarada yarıklar arasındaki uzaklık sabitse farklı dalga boyları farklı yönlerde yeniden aynı faza gelir. Yakın renkleri ayırabilmek için tepe merkezlerinin uzaklığı kadar tepelerin genişliğini de bilmelisin.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Balmer, Rydberg ve protonun kütlesi</strong> Hidrojenin görünür çizgileri, elektronun n = 3, 4, 5, … düzeylerinden n = 2'ye inişleridir ve dalga sayıları Rydberg formülüne uyar. Bohr modeli sabiti temel sabitlerden verir: R<sub>∞</sub> = mₑe⁴/(8ε₀²h³c) = 10 973 731.568 m⁻¹. Bu değer sonsuz ağır bir çekirdek içindir. Gerçekte proton da ortak kütle merkezi çevresinde döner; elektron kütlesinin yerine <strong>indirgenmiş kütle</strong> μ = mₑmₚ/(mₑ + mₚ) girer ve hidrojenin sabiti 0.054 % küçülür: R<sub>H</sub> = 10 967 758 m⁻¹. Bir tuzak daha var: ızgara havadaki dalga boyunu ölçer, formül vakumdakini ister. Hα'da havanın kırılma indisi 1.000276'dır; dönüşüm atlanırsa R 0.028 % büyük çıkar, indirgenmiş kütle etkisinin yarısı kadar. Sayfada 0.01°'lik ölçekle ölçülen bütün Balmer çizgileri R = 1.09672 × 10⁷ m⁻¹ verir: R<sub>H</sub>'den yalnız 0.005 %, R<sub>∞</sub>'dan 0.059 % uzak. Ölçüm protonun kütlesini görür.",
+        "1/λ<sub>vak</sub> = R<sub>H</sub>·(1/2² − 1/n²),  R<sub>H</sub> = R<sub>∞</sub>/(1 + mₑ/mₚ),  λ<sub>vak</sub> = n<sub>hava</sub>·λ<sub>hava</sub>",
+        "n = 3, 4, 5, 6, 7 sırasıyla Hα, Hβ, Hγ, Hδ, Hε; mₑ/mₚ = 1/1836.15. Döteryumda çekirdek iki kat ağırdır ve bütün çizgiler 0.027 % kısalır.",
+        "<strong>Sodyum çiftini ayırmak için kaç çizgi?</strong>",
+        "Sodyumun iki sarı çizgisinin dalga boyları 588,9950 ve 589,5924 nm. Milimetrede 600 çizgili bir ızgarayı dik aydınlatıyorsun. Birinci ve ikinci mertebede bu çifti ayırmak için en az kaç çizgi aydınlanmalı? Dürbünün açısını 0,01° aralıklarla okuyabiliyorsan iki tepe arasına kaç adım sığar?",
+        "Ortalama dalga boyu 589,2937 nm. Aradaki fark yalnızca 0,5974 nm. Oranları yaklaşık 986,43 olduğu için Rayleigh ölçütüne göre mN en az bu değere ulaşmalı.",
+        "Çizgi sayısını yukarı yuvarla. Birinci mertebede 987 çizgi, ikinci mertebede 494 çizgi gerekiyor. Milimetreye 600 çizgi sığdığı için aydınlatılan genişlikler sırasıyla 987/600 = 1,645 mm ve 494/600 ≈ 0,8233 mm.",
+        "d = 1/600 mm için sin θ = mλ/d bağıntısını kullan. Birinci mertebede 20,6952° ve 20,7172° bulursun. Araları yaklaşık 0,022°. İkinci mertebede 44,9747° ile 45,0328° arasındaki fark yaklaşık 0,058°.",
+        "Dürbündeki ölçekte ilk fark iki, ikinci fark altı adıma yakın. Ama tek bir geniş tepe görüyorsan daha ince işaretler onu ikiye ayıramaz. Önce ızgaranın yeterince dar tepeler üretmesi gerekiyor.",
+        "Spektrometrede <strong>Na çifti, m = 1</strong> düğmesine bas. Genişliği 1,65 mm’den 1,64 mm’ye indir. Aydınlanan çizgi sayısı 990’dan 984’e düşüp 987 eşiğinin altına indiğinde Rayleigh kartını yeniden oku.",
+        "Sodyum çiftini ideal ızgarada ayırmak için birinci mertebede en az 987, ikinci mertebede 494 çizginin aydınlanması gerekir. İkinci mertebede çizgilerin açısal aralığı da 0,022°’den 0,058°’ye çıkar. Aydınlatılan çizgi sayısını ve açıyı okuduğun ölçeğin çözünürlüğünü iki ayrı sınır olarak karşılaştır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<strong>Altı yarık</strong> ile <strong>Üç yarık</strong> ayarları 500 nm ışık ve 1 µm yarık aralığı kullanır. Böylece aralık, animasyondaki gibi iki dalga boyudur. Şimdi bir fark var. Yarıkların her biri 0,05 µm genişliğinde. İki tepe arasında kaç sıfır olduğunu say, sonra yarıkları genişlet. Tek yarığın oluşturduğu zarf, hangi tepelerin görülmesini zorlaştırıyor? <strong>Spektrometre</strong> bölümünde genişliğin birbirine çok yakın iki tayf çizgisini seçmekteki rolünü incele. <strong>CD, DVD ve Blu-ray</strong> bölümünde bu kez ölçtüğün açılardan iz aralığını çıkar.",
+    "intro": "Okla bulduğun ilk karanlığı gerçek bir çizgi çiftini ayırma problemiyle karşılaştır.",
     "experiments": [
       {
-        "title": "İki yarıktan on yarığa",
-        "predict": "d = 5.00 µm ve λ = 632.8 nm iken N = 2'den N = 10'a geçince birinci ana maksimum yer değiştirir mi? Tepeden ilk sıfıra uzaklık Δ(sin θ) = λ/(Nd) kaç olur, iki ana tepe arasında kaç ikincil maksimum belirir?",
-        "do": "Desen sekmesinde Sıfırla'ya, sonra N = 2 düğmesine bas; grafik m = 0 ile m = 1 arasını gösterir. Tablodaki açı, Δ(sin θ) ve ikincil maksimum satırlarını oku. Ardından N = 10'a bas, Grafik aralığını 'Seçili ana maksimumun çevresi' yap ve tepenin daralışına bak.",
+        "title": "Tepenin genişliği",
+        "predict": "Yarık sayısı artınca tepenin yönü mü genişliği mi daha çok değişir?",
+        "do": "Desen bölümünde Sıfırla'ya, sonra N = 2 düğmesine bas; grafik m = 0 ile m = 1 arasını gösterir. Tablodaki açı, Δ(sin θ) ve ikincil maksimum satırlarını oku. Ardından N = 10'a bas, Grafik aralığını 'Seçili ana maksimumun çevresi' yap ve tepenin daralışına bak.",
         "observe": "Kuram iki durumda da θ₁ = 7.2709° der. N = 2'de ölçülen tepe 7.0462° (−3.09 %), Δ(sin θ) 0.063280, ikincil maksimum 0; N = 10'da 7.2638° (−0.10 %), Δ(sin θ) 0.012656, yani tam beş kat dar, ve 8 ikincil maksimum. İki durumda da Δ(sin θ) satırının farkı 0.00 %'dır; merkez tepe kartı N² = 4'ten 100'e çıkar.",
-        "explain": "Tepelerin yerini d belirler, N değil. N, fazör zincirinin ne çabuk kapandığını belirler: ilk sıfır Nφ = 2π'de, yani λ/(Nd)'dedir. Sıfırlar ızgara çarpanından geldiği için zarf onları kaydıramaz. Tepenin içeri kayması ise tek yarık zarfının eğiminden gelir ve tepe daraldıkça kabaca 1/N² ile söner: N = 100'de ölçülen açı 7.2708°'dir, kuramdan yalnız 0.0001° içeride."
+        "explain": "Tepelerin yerini d belirler, N değil. N, fazör zincirinin ne çabuk kapandığını belirler: ilk sıfır Nφ = 2π'de, yani λ/(Nd)'dedir. Sıfırlar ızgara çarpanından geldiği için zarf onları kaydıramaz. Tepenin içeri kayması ise tek yarık zarfının eğiminden gelir ve tepe daraldıkça kabaca 1/N² ile söner: N = 100'de ölçülen açı 7.2708°'dir, kuramdan yalnız 0.0001° içeride.",
+        "id": "deney-iki-yariktan-on-yariga"
       },
       {
-        "title": "Sodyum çiftini ayır, sonra ölç",
-        "predict": "Na çiftinde λ/Δλ = 986.4. W = 2.00 mm'de (N = 1200) çift birinci mertebede ayrılır mı, ölçüt hangi W'de bozulur? Sınırda profildeki çukur, eşit parlak iki çizgideki gibi 19 % mu olur? 0.01°'lik ölçek Δλ = 0.597 nm'yi hangi mertebede daha doğru verir?",
-        "do": "Spektrometre sekmesinde Sıfırla'ya, sonra 'Na çifti, m = 1' düğmesine bas; 'Kıl çizgisinde' kartını ve durum satırını oku. Kıl çizgisini çizgiye hizala'ya bas, 'Tek okumadan λ' kartını not et; −0.01°'ye iki kez basıp öbür çizgiyi oku. W'yi 1.65 ve 1.64 mm yapıp her seferinde 'Na çifti, m = 1'e yeniden bas. Son olarak W = 2.00 mm'de 'Na çifti, m = 2'ye bas, hizala; +0.1°'ye bir kez basıp yeniden hizala.",
+        "title": "Sarı çizgi çifti",
+        "predict": "Aydınlatılan ızgara genişliği azalınca iki yakın çizgi hâlâ seçilir mi?",
+        "do": "Spektrometre bölümünde Sıfırla'ya, sonra 'Na çifti, m = 1' düğmesine bas; 'Kıl çizgisinde' kartını ve durum satırını oku. Kıl çizgisini çizgiye hizala'ya bas, 'Tek okumadan λ' kartını not et; −0.01°'ye iki kez basıp öbür çizgiyi oku. W'yi 1.65 ve 1.64 mm yapıp her seferinde 'Na çifti, m = 1'e yeniden bas. Son olarak W = 2.00 mm'de 'Na çifti, m = 2'ye bas, hizala; +0.1°'ye bir kez basıp yeniden hizala.",
         "observe": "W = 2.00 mm'de kart 'Na D₂ ile Na D₁ arası, m = +1' der; durum satırı R = 1200 ≥ 986.4 ve çukur %39.7 verir. Hizalama D₁'i 20.72°'de 589.67 nm, iki adım sonra D₂'yi 20.70°'de 589.12 nm okur: fark 0.55 nm, gerçeğinden %8 az. 1.65 mm'de ölçüt hâlâ 'çözülür', çukur yalnız %2.0; 1.64 mm'de kart 'Na D₂ + Na D₁, m = +1' ve 'çözülmemiş: tek çizgi gibi görünür' der. İkinci mertebede 588.95 ve 589.56 nm: fark 0.61 nm, sapma %2.",
-        "explain": "Rayleigh sınırı N = λ/(mΔλ)'dır: birinci mertebede 990 çizgi geçer, 984 geçemez. D₂, D₁'den iki kat parlak olduğundan sınırdaki çukur eşit çizgilerdeki 19 % değil, 2 % kadardır; ölçüt bir uzlaşımdır. Okumada asıl sınır ölçektir: birinci mertebedeki 0.022°'lik aralık 0.01°'lik adımlarla 0.02° okunur. İkinci mertebede açısal dağıtım m/(d·cos θ) 2.6 kat büyür, aralık 0.058°'ye çıkar ve aynı yuvarlama Δλ'yı yalnız %2 bozar."
+        "explain": "Rayleigh sınırı N = λ/(mΔλ)'dır: birinci mertebede 990 çizgi geçer, 984 geçemez. D₂, D₁'den iki kat parlak olduğundan sınırdaki çukur eşit çizgilerdeki 19 % değil, 2 % kadardır; ölçüt bir uzlaşımdır. Okumada asıl sınır ölçektir: birinci mertebedeki 0.022°'lik aralık 0.01°'lik adımlarla 0.02° okunur. İkinci mertebede açısal dağıtım m/(d·cos θ) 2.6 kat büyür, aralık 0.058°'ye çıkar ve aynı yuvarlama Δλ'yı yalnız %2 bozar.",
+        "id": "deney-sodyum-ciftini-ayir-sonra-olc"
       },
       {
-        "title": "Rydberg sabiti ve protonun kütlesi",
-        "predict": "Hidrojen çizgilerinden bulunacak R, sonsuz ağır çekirdeğin R<sub>∞</sub> = 1.09737 × 10⁷ m⁻¹ değerine mi, indirgenmiş kütleli R<sub>H</sub> = 1.09678 × 10⁷ m⁻¹ değerine mi yakın çıkar? Fark yalnız 0.054 %; 0.01° okuyan bir ölçek bunu ayırabilir mi?",
-        "do": "Spektrometre sekmesinde Sıfırla'ya bas (hidrojen, 600 çizgi/mm, W = 2.00 mm) ve Bütün çizgileri ölç düğmesine bas. Kayıt tablosunu ve Rydberg tablosunu oku. Sonra Ölçeğin sıfırı kaymış kutusunu işaretle (kayıtlar silinir), yeniden ölç ve Hα satırına bak.",
+        "title": "Tayftan sabite",
+        "predict": "Aynı çizgiyi iki yanda ölçmek başlangıç yönü hatasına karşı nasıl yardımcı olur?",
+        "do": "Spektrometre bölümünde Sıfırla'ya bas (hidrojen, 600 çizgi/mm, W = 2.00 mm) ve Bütün çizgileri ölç düğmesine bas. Kayıt tablosunu ve Rydberg tablosunu oku. Sonra Ölçeğin sıfırı kaymış kutusunu işaretle (kayıtlar silinir), yeniden ölç ve Hα satırına bak.",
         "observe": "28 okuma ve sıfır okuması gelir: Hα iki, öbür dört çizgi üçer mertebede, her biri iki yandan. Hα, m = 1: θ = 23.190°, λ = 656.30 nm, NIST'ten +0.003 %. Rydberg tablosu R = 1.09672 × 10⁷ m⁻¹ gösterir: R<sub>H</sub>'den −0.005 %, R<sub>∞</sub>'dan −0.059 %. Sıfır hatasıyla Hα okumaları +23.49° ve −22.89° olur, ama θ ve R hiç değişmez.",
-        "explain": "Ölçüm R<sub>H</sub>'yi seçer: çekirdek sonsuz ağır değildir. Bunu görmek iki dikkat ister. Hava–vakum dönüşümü atlansa R 0.028 % büyürdü. θ = (φ₊ − φ₋)/2 ise ölçeğin sıfır hatasını götürür; sıfır düzeltmesi yapmadan yalnız + yandaki okumalar kullanılsaydı hata −1.07 % olurdu, aranan etkinin yirmi katı."
+        "explain": "Ölçüm R<sub>H</sub>'yi seçer: çekirdek sonsuz ağır değildir. Bunu görmek iki dikkat ister. Hava–vakum dönüşümü atlansa R 0.028 % büyürdü. θ = (φ₊ − φ₋)/2 ise ölçeğin sıfır hatasını götürür; sıfır düzeltmesi yapmadan yalnız + yandaki okumalar kullanılsaydı hata −1.07 % olurdu, aranan etkinin yirmi katı.",
+        "id": "deney-rydberg-sabiti-ve-protonun-kutlesi"
       },
       {
-        "title": "Bir CD'nin iz aralığını cetvelle ölç",
-        "predict": "CD'nin iz aralığı p = 1.6 µm, lazer 650 nm. Duvar diskten D = 10 cm uzaktayken ±1 lekeleri merkezden kaç cm uzağa düşer? Blu-ray'de (p = 0.32 µm) hangi lazerle birinci mertebe görürsün?",
-        "do": "CD, DVD ve Blu-ray sekmesinde Sıfırla'ya bas ve tablodaki iz aralığını oku (imleçler ±4.0 cm'de). İmleçleri ±1 lekelerine koy düğmesine bas. D'yi 30 cm yapıp düğmeye yeniden bas. Son olarak Disk menüsünden DVD'yi, sonra Blu-ray'i seç ve üç lazeri dene.",
+        "title": "Disk izleri",
+        "predict": "İki yandaki lekelerin uzaklığı büyürse hesaplanan iz aralığı nasıl değişir?",
+        "do": "CD, DVD ve Blu-ray bölümünde Sıfırla'ya bas ve tablodaki iz aralığını oku (imleçler ±4.0 cm'de). İmleçleri ±1 lekelerine koy düğmesine bas. D'yi 30 cm yapıp düğmeye yeniden bas. Son olarak Disk menüsünden DVD'yi, sonra Blu-ray'i seç ve üç lazeri dene.",
         "observe": "Kartlar θ₁ = 23.97° ve y₁ = 4.446 cm der. İmleçler ±4.0 cm'deyken p = 1750 nm (+9.39 %); lekelere konunca ±4.4 cm ve p = 1614 nm (+0.87 %), cetvel belirsizliği ± 10.6 nm. D = 30 cm'de ±13.3 cm ve p = 1604 nm (+0.24 %, ± 3.5 nm). DVD 650 nm'de tek mertebe verir, 61.45°'de. Blu-ray hiçbir lazerle birinci mertebe vermez.",
-        "explain": "p = λ/sin(atan(Δy/2D)). Cetvelin ±0.5 mm hatası sabittir; D büyüdükçe lekeler açılır ve göreli hata küçülür. Blu-ray'de λ/p, 405 nm için 1.27, 650 nm için 2.03'tür ve sin θ 1'i aşamaz: dik gelişte renk yoktur. Eğik gelişte iki sinüsün farkı 2'ye kadar çıkabildiğinden koşul λ < 2p = 640 nm'ye gevşer; Blu-ray'in parıltısı eğik bakıştan gelir."
+        "explain": "p = λ/sin(atan(Δy/2D)). Cetvelin ±0.5 mm hatası sabittir; D büyüdükçe lekeler açılır ve göreli hata küçülür. Blu-ray'de λ/p, 405 nm için 1.27, 650 nm için 2.03'tür ve sin θ 1'i aşamaz: dik gelişte renk yoktur. Eğik gelişte iki sinüsün farkı 2'ye kadar çıkabildiğinden koşul λ < 2p = 640 nm'ye gevşer; Blu-ray'in parıltısı eğik bakıştan gelir.",
+        "id": "deney-bir-cd-nin-iz-araligini-cetvelle-olc"
       }
     ]
   },
@@ -98,16 +116,13 @@ window.ACELYA_DIGEST["kirinim-izgarasi"] = {
     }
   ],
   "worked": {
-    "title": "Sodyum çiftini ayırmak için kaç çizgi?",
-    "prompt": "Sodyumun iki sarı çizgisinin dalga boyları 588,9950 ve 589,5924 nm. Milimetrede 600 çizgili bir ızgarayı dik aydınlatıyorsun. Birinci ve ikinci mertebede bu çifti ayırmak için en az kaç çizgi aydınlanmalı? Dürbünün açısını 0,01° aralıklarla okuyabiliyorsan iki tepe arasına kaç adım sığar?",
+    "title": "Sekiz okun ilk dönüşü",
+    "prompt": "Sekiz yarık eşit katkı yapıyor. İlk tam sönme için iki komşu arasındaki yol farkı ne olmalı?",
+    "result": "Yol farkı λ/8 olmalı. Örneğin 560 nm için bu 70 nm eder.",
     "steps": [
-      "Ortalama dalga boyu 589,2937 nm. Aradaki fark yalnızca 0,5974 nm. Oranları yaklaşık 986,43 olduğu için Rayleigh ölçütüne göre mN en az bu değere ulaşmalı.",
-      "Çizgi sayısını yukarı yuvarla. Birinci mertebede 987 çizgi, ikinci mertebede 494 çizgi gerekiyor. Milimetreye 600 çizgi sığdığı için aydınlatılan genişlikler sırasıyla 987/600 = 1,645 mm ve 494/600 ≈ 0,8233 mm.",
-      "d = 1/600 mm için sin θ = mλ/d bağıntısını kullan. Birinci mertebede 20,6952° ve 20,7172° bulursun. Araları yaklaşık 0,022°. İkinci mertebede 44,9747° ile 45,0328° arasındaki fark yaklaşık 0,058°.",
-      "Dürbündeki ölçekte ilk fark iki, ikinci fark altı adıma yakın. Ama tek bir geniş tepe görüyorsan daha ince işaretler onu ikiye ayıramaz. Önce ızgaranın yeterince dar tepeler üretmesi gerekiyor.",
-      "Spektrometrede <strong>Na çifti, m = 1</strong> düğmesine bas. Genişliği 1,65 mm’den 1,64 mm’ye indir. Aydınlanan çizgi sayısı 990’dan 984’e düşüp 987 eşiğinin altına indiğinde Rayleigh kartını yeniden oku."
-    ],
-    "result": "Sodyum çiftini ideal ızgarada ayırmak için birinci mertebede en az 987, ikinci mertebede 494 çizginin aydınlanması gerekir. İkinci mertebede çizgilerin açısal aralığı da 0,022°’den 0,058°’ye çıkar. Aydınlatılan çizgi sayısını ve açıyı okuduğun ölçeğin çözünürlüğünü iki ayrı sınır olarak karşılaştır."
+      "Bir tam tur 360°. Sekiz eşit adıma bölünce 45° bulunur.",
+      "45° bir dönemin sekizde biridir. Aynı payı dalga boyundan al."
+    ]
   },
   "misconceptions": [
     {
@@ -178,15 +193,15 @@ window.ACELYA_DIGEST["kirinim-izgarasi"] = {
   },
   "quiz": [
     {
-      "question": "Bir ızgarada N = 10 iken birinci ana tepeden ilk sıfıra uzaklık Δ(sin θ) = 0.0127. d ve λ aynı kalırken yarık sayısı 100'e çıkarsa ne olur?",
-      "options": [
-        "Tepe yerinde kalır, Δ(sin θ) 0.00127'ye iner ve iki ana tepe arasında 98 ikincil maksimum olur",
-        "Tepe on kat uzağa kayar ve genişliği değişmez",
-        "Tepe yerinde kalır, yalnız parlaklaşır; genişliği değişmez",
-        "Tepe yerinde kalır, Δ(sin θ) 0.00127'ye iner ve iki ana tepe arasında 99 ikincil maksimum olur"
-      ],
+      "question": "Beş eşit okla ilk kapanışta komşu faz farkı kaç derecedir?",
       "answer": 0,
-      "explanation": "Ana tepenin yeri d·sin θ = mλ'dan gelir ve N içermez. İlk sıfır Nφ = 2π'de, yani Δ(sin θ) = λ/(Nd)'dedir: N on katına çıkınca tepe on kat incelir, 0.0127'den 0.00127'ye. İki ana tepe arasında N − 1 = 99 sıfır vardır; ikincil maksimumlar bu sıfırların arasında kaldığı için sayıları bir eksik, N − 2 = 98'dir. Sayfa N = 100'de tam bunları ölçer."
+      "options": [
+        "72°",
+        "36°",
+        "90°",
+        "120°"
+      ],
+      "explanation": "360 dereceyi beş eşit adıma ayırınca 72 derece çıkar."
     },
     {
       "question": "Milimetrede 600 çizgilik bir ızgaraya beyaz ışık (380–750 nm) dik geliyor. Hangisi doğrudur?",
@@ -267,5 +282,12 @@ window.ACELYA_DIGEST["kirinim-izgarasi"] = {
       "question": "İlk üçgenin kapandığı kareye dön. Altıgenin kapanması için gereken faz farkının kaç katını kullandın?",
       "description": "Üç ok 120° faz farkında üçgeni kapatıyor. Gözlem yönü yaklaşık 9,6°. Gösterge ilk sıfırı işaretliyor."
     }
+  },
+  "reading": {
+    "question": "Izgaraya daha çok yarık eklemek ilk karanlığı neden merkeze yaklaştırır?",
+    "intro": "Eşit uzunlukta birkaç oku uç uca diz. Başlangıçta hepsi ileri baksın. Her yeni oku bir öncekine göre aynı miktarda döndür. İlk kez başlangıca dönmen için ok başına ne kadar dönmek gerekir?",
+    "lens": "Son okun ucunu başlangıç halkasına kadar izle. Üç ve altı yarıkta okların kapandığı anlarda faz farkını ve gözlem yönünü karşılaştır.",
+    "practice": "Ok zincirini kapat",
+    "takeaway": "İlk kapanışta bir tam dönüş yarıklar arasında eşit paylaşılır. Daha fazla yarıkla daha küçük faz farkı yeter. Böylece aynı aralıklı ızgarada ana tepenin iki yanındaki ilk karanlıklar yaklaşır."
   }
 };

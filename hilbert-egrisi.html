@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Hilbert Eğrisi: Çizgiden Kareye</title>
-  <meta name="description" content="Hilbert eğrisini adım adım kur; yol uzunluğunu hesapla, sonlu çizimle alan dolduran limiti ayır ve hücre komşuluğunu üç farklı sıralamada karşılaştır.">
+  <meta name="description" content="Ortak duvarı olan iki oda yol boyunca ne kadar uzak olabilir? Alt sırada yan yana iki oda seç.">
   <link rel="stylesheet" href="shared/theme.css">
   <style>
     .lab-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.lab-tabs button{padding:10px 16px;font:inherit;border:1px solid var(--border);border-radius:9px;cursor:pointer;background:var(--bg-card);color:var(--text)}.lab-tabs button[aria-selected=true]{background:var(--accent);color:#081522}.lab-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:18px;align-items:start}.lab-stage,.lab-panel{min-width:0;display:grid;gap:14px}.lab-panel{padding:20px;border:1px solid var(--border);background:var(--bg-card);border-radius:14px}.lab-panel h2{font-size:1.05rem;margin:0}.lab-field{display:grid;gap:7px}.lab-field label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.lab-field output{color:var(--accent);font-variant-numeric:tabular-nums}.lab-field input[type=range]{width:100%;margin:0}.lab-field select,.lab-field input[type=text]{box-sizing:border-box;min-width:0;width:100%;font:inherit;padding:9px 10px}.lab-row{display:flex;gap:8px;flex-wrap:wrap}.lab-row button{font:inherit;padding:8px 13px;cursor:pointer}.lab-canvas{width:100%;display:block;aspect-ratio:3/2;border:1px solid var(--border);border-radius:14px;background:var(--bg-card)}.lab-canvas.short{aspect-ratio:2/1}.lab-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lab-readout{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);min-width:0}.lab-readout small{display:block;color:var(--text-muted);font-size:.76rem;margin-bottom:6px}.lab-readout strong{font-size:1.12rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.lab-note{font-size:.87rem;line-height:1.65;margin:0}.lab-status{padding:13px 16px;border-left:3px solid var(--accent);background:var(--bg-card);font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}.lab-formula{font-size:1.1rem;line-height:1.8;padding:14px;background:var(--bg-input);border-radius:9px;overflow-wrap:anywhere}.lab-table-wrap{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:10px}.lab-table{width:100%;border-collapse:collapse;font-size:.85rem}.lab-table th,.lab-table td{text-align:left;border-bottom:1px solid var(--border);padding:8px 12px;overflow-wrap:anywhere}.lab-table th{background:var(--bg-input)}.lab-table tr.current{background:var(--bg-input)}.lab-sources{font-size:.85rem;line-height:1.6;margin-top:22px}.lab-grid button:focus-visible,.lab-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.lab-panel{padding:16px}.lab-canvas{aspect-ratio:1/1}.lab-canvas.short{aspect-ratio:4/3}.lab-tabs button{flex:1;padding:10px 8px;font-size:.85rem}}
@@ -16,6 +16,7 @@
   @media(max-width:760px){.hilbert-stats strong{font-size:1rem}.lab-table td,.lab-table th{padding:7px 6px;font-size:.76rem}}
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-oruntu.js"></script>
@@ -23,7 +24,26 @@
 <body class="app-page" data-page="hilbert-egrisi">
 <div class="app-content">
   <h1>Hilbert Eğrisi: Çizgiden Kareye</h1>
-  <p class="hint">Bir kalemi kaldırmadan bütün hücrelere uğra. Sonra hücreleri küçült: yol uzarken kare aynı kalır. Ekrandaki sonlu çizim ile alanı dolduran matematiksel limit arasında ne var?</p>
+  <section class="field-study" data-after-concepts id="komsu-odalar" aria-labelledby="komsu-odalar-baslik">
+  <h3 id="komsu-odalar-baslik">Sergideki iki vitrin</h3>
+  <p>Alt sırada yan yana iki oda seç. Rota numaralarını çıkarıp aynı duvarı paylaşan en uzak çifti ara.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dörde dört veya sekize sekiz karede Hilbert sırası ve yan yana iki seçili oda" aria-describedby="komsu-odalar-sonuc">
+    <defs><linearGradient id="komsu-odalar-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#komsu-odalar-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="komsu-odalar-a">Komşu çifti <b></b></label><input id="komsu-odalar-a" type="range" min="1" max="3" step="1" value="2" data-unit=""></div>
+  <label for="komsu-odalar-b"><input type="checkbox" id="komsu-odalar-b">Sekize sekiz kare</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Alt sırayı dolaş">Alt sırayı dolaş</button>
+    <label for="komsu-odalar-hiz">Hız</label>
+    <select id="komsu-odalar-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="komsu-odalar-sonuc" for="komsu-odalar-a komsu-odalar-b"></output>
+  <p>Sıra sıfırdan başlıyor. Etiketler soldaki ve sağdaki odaların ziyaret numaralarını gösteriyor.</p>
+</section>
   <div class="lab-tabs" role="tablist" aria-label="Hilbert deneyleri">
     <button class="app-btn-ghost" id="tab-path" role="tab" aria-controls="path-panel" aria-selected="true">Hücreleri dolaş</button>
     <button class="app-btn-ghost" id="tab-limit" role="tab" aria-controls="limit-panel" aria-selected="false" tabindex="-1">Sonlu yol ve limit</button>
@@ -136,6 +156,29 @@ $('pathCanvas').onclick=e=>{const n=+$('pathOrder').value,m=2**n,cv=$('pathCanva
 ['limitOrder','limitSide'].forEach(id=>$(id).oninput=updateLimit);$('nextOrder').onclick=()=>{$('limitOrder').value=Math.min(7,+$('limitOrder').value+1);updateLimit();};$('limitReset').onclick=()=>{$('limitOrder').value=3;$('limitSide').value=10;updateLimit();};
 ['localOrder','ordering','ax','ay','bx','by'].forEach(id=>$(id).oninput=updateLocal);$('farNeighbors').onclick=()=>{const d=furthestNeighbors(+$('localOrder').value,$('ordering').value);['ax','ay','bx','by'].forEach(id=>$(id).value=d[id]);updateLocal();};$('localReset').onclick=()=>{$('localOrder').value=3;$('ordering').value='hilbert';['ax','ay','by'].forEach(id=>$(id).value=0);$('bx').value=1;updateLocal();};
 const tabs=[...document.querySelectorAll('[role=tab]')];function selectTab(b){stop();tabs.forEach(t=>{const on=b===t;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;});requestAnimationFrame(drawAll);}tabs.forEach((b,i)=>{b.onclick=()=>selectTab(b);b.onkeydown=e=>{let j=i;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();selectTab(tabs[j]);tabs[j].focus();};});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});updatePath();updateLimit();updateLocal();new ResizeObserver(drawAll).observe(document.querySelector('.app-content'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});updatePath();updateLimit();updateLocal();new ResizeObserver(() => requestAnimationFrame(drawAll)).observe(document.querySelector('.app-content'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("komsu-odalar", ({path,label,dot,box,gold,mint,grid},largeStep,big)=>{
+    const n=big?8:4,w=200/n,p=[],ids=[],a=(largeStep-1)*(n/2-1);
+    for(let i=0;i<n*n;i++){
+      let x=0,y=0,t=i;
+      for(let s=1;s<n;s*=2){
+        const u=(t>>1)&1,v=(t^u)&1;
+        if(!v){if(u){x=s-1-x;y=s-1-y;}[x,y]=[y,x];}
+        x+=s*u;y+=s*v;t>>=2;
+      }
+      p.push([28+w*(x+.5),224-w*(y+.5)]);
+      if(y===0)ids[x]=i;
+    }
+    for(let i=0;i<=n;i++) {path([[28,24+w*i],[228,24+w*i]],grid,1);path([[28+w*i,24],[28+w*i,224]],grid,1);}
+    path(p,mint,2);
+    for(const j of [0,1])dot(...p[ids[a+j]],7,gold);
+    const d=Math.abs(ids[a]-ids[a+1]);
+    label(287,76,"Sıralar");label(287,106,ids[a]+" ve "+ids[a+1],gold);label(287,165,d+" adım",mint);
+    return "Ortak duvar bir tane. Yol üzerinde "+d+" adım var.";
+  });
 </script>
 </body></html>

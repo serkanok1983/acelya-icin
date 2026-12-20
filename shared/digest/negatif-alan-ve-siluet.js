@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["negatif-alan-ve-siluet"] = {
   "predict": "Orta şerit bir parçanın enine ulaştığında iki dış kenarda kaçar birim yer kalmış olacak?",
   "transfer": {
-    "prompt": "Bir amblemde iki siyah profil birbirine bakıyor. Tasarımcı yalnızca burun uçlarını birbirine yaklaştırıyor. Arada beliren beyaz vazonun hangi bölümü değişir?",
-    "answer": "İki burun ucunun arasındaki beyaz boşluk daralır. Vazonun kenarını aynı zamanda profillerin iç sınırları oluşturduğundan, bu yükseklikteki daralma vazoya daha ince bir boyun kazandırabilir. Beyaz bölgeyi ayrıca boyamak gerekmez."
+    "prompt": "Bir afişte iki siyah şekli de beşer birim sağa kaydırdın. Ortadaki beyaz harf nasıl değişir?",
+    "answer": "İki sınır aynı yönde aynı miktarda ilerlediği için harfin genişliği korunur. Harfin merkezi sağa kayar ve dıştaki sağ boşluk daralır."
   },
   "slug": "negatif-alan-ve-siluet",
   "title": "Negatif alan ve siluet",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki lacivert kâğıdı kaydırıp aralarında bir geçit aç. Açıklık büyürken afişin hangi bölümünden yer aldığını kenar paylarını ölçerek bul.",
-  "hook": "Afişte iki lacivert parça var. Aralarına üçüncü bir parça sığdırmak için ikisini de küçültmen gerekir mi?",
-  "bigIdea": "Boşluğu da bir biçim gibi okuyabilirsin. İki parçayı dışa doğru kaydırdığında aralarındaki biçim genişler. Afişin iki yanında kalan boşluk da aynı miktarda küçülür.",
+  "tagline": "Çizmediğin vazonun biçimini nasıl değiştirirsin? İki iç kenarı uzaklaştır. Sonra renkleri tersine çevirip aynı kesitten tekrar ölç.",
+  "hook": "Çizmediğin vazonun biçimini nasıl değiştirirsin? İki koyu kâğıt parçasını masaya koydun. Aralarında açık renk bir vazo belirdi. Vazonun boynunu kalınlaştırmak için makasa ihtiyacın var mı?",
+  "bigIdea": "Bir kenar aynı anda iki biçimin sınırı olabilir. Ortadaki açıklığı büyütürken iki yan parçanın genişliğini korursan dış paylar küçülür.",
   "story": [
     "Bir tiyatro afişine sahneye açılan bir geçit çizmen isteniyor. Masanda aynı boyda iki lacivert kâğıt var. Bunları iki yana koyup gözlerini kıs. Önce iki kanat görebilirsin. Şimdi yalnızca aradaki aydınlık şeride odaklan. Şeridin sağ sınırını kalemle izlesen hangi kanadın kenarından geçersin?",
     "Kâğıtları dışa doğru kaydırırken gözünü afişin kenarına çevir. Ortaya ışık doluyor gibi görünse de zeminin açık renkli bölümüne tek bir santimetrekare eklemedin. İçeride kazandığın genişliği, dışarıda bıraktığın paylardan aldın. Bunu kanıtlamak için şeridin ve iki kanadın aynı yükseklikte olduğu bir sıradan yatay ölçü al.",
@@ -32,31 +32,55 @@ window.ACELYA_DIGEST["negatif-alan-ve-siluet"] = {
       "body": "Parçaların hizasında soldan sağa beş uzunluk say. Dış pay, parça, açıklık, parça ve ikinci dış pay. İki parçanın toplam eni 120, afişinki 300 birim. Dolayısıyla üç açık bölüm aralarında 180 birimi paylaşır.",
       "formula": "Sol pay + açıklık + sağ pay = 180",
       "formulaNote": "Orta şeridin yüksekliği 96 birim kaldığı için burada enin dört katına çıkması alanı da dört katına çıkarır."
+    },
+    {
+      "heading": "Bakışla ölçüyü ayır",
+      "body": "Vazoyu görmeyi bırakıp yanlardaki kâğıtları birer şekil olarak okumayı dene. Gözün hangi bölümü öne alırsa alsın cetvelin iki ucunu aynı kenarlara koyarsan aynı genişliği ölçersin.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Başlığa yer aç</strong>",
+        "Genişliği 300 birim olan afişte her iki kanat 60’ar birim. Ortadaki başlık için 90 birim yer istiyorsun. Solda 55 birim pay kalmalı. Sağ pay ne olur?",
+        "İki kanat için 120 birim ayır. Geriye 180 birim açık alan genişliği kalır.",
+        "Başlık için 90 birimi ortaya ver. İki dış payın toplamı artık 90 birim.",
+        "Sol payı 55 birime sabitle. Sağda 90 − 55 = 35 birim kalır.",
+        "Başlık sığar. Orta şeridin sol sınırı 115, sağ sınırı 205 birimdedir. Şeridin merkezi afişin merkezinden 10 birim sağa kayar."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#atolye'>İki açıklığı karşılaştır.</a> Önce yalnız ortayı, sonra iki dış payı oku. Çizimin altındaki notu ölçümünü yaptıktan sonra aç.",
+    "intro": "İlk soruda <a href=\"#vazo-araligi\">Boşlukta bir vazo</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
       {
-        "title": "Dar açıklık · ilk okuma",
+        "title": "Boşlukta bir vazo",
+        "id": "deney-vazo-araligi",
+        "predict": "Renkler yer değiştirdiğinde vazonun boyun genişliğinin aynı kaldığını nasıl gösterirsin?",
+        "do": "İki iç kenarı uzaklaştır. Sonra renkleri tersine çevirip aynı kesitten tekrar ölç.",
+        "observe": "40 birimi seçtiğinde iki görünümde de merkezin her iki yanında 20 birim kalır.",
+        "explain": "İç kenarların konumunu değiştirmek açıklığı etkiler. Renkleri tersine çevirmek hangi bölümü önde gördüğünü etkileyebilir."
+      },
+      {
+        "title": "Dar açıklık",
         "predict": "Dar açıklığa bir kanadın eninin ne kadarı sığar?",
         "do": "“Dar açıklık” seçiliyken bir kanadın enini gözünle üçe böl. Bir dilimi ortaya taşıdığını düşün.",
         "observe": "20 birimlik dilim açık şeride tam sığar. Tek kanat bu dilimlerden üçünü içerir.",
-        "explain": "Tek bir parçayı ölçü olarak seçtiğinde görüntüyü büyütsen bile üçte bir ilişkisi korunur."
+        "explain": "Tek bir parçayı ölçü olarak seçtiğinde görüntüyü büyütsen bile üçte bir ilişkisi korunur.",
+        "id": "deney-dar-aciklik-ilk-okuma"
       },
       {
-        "title": "Geniş açıklık · karşılaştırma",
+        "title": "Geniş açıklık",
         "predict": "Geniş açıklığa aynı kâğıttan bir tane daha sığar mı?",
         "do": "“Geniş açıklık” görünümünde yeni kanadı ortala. İki yanında kalacak aralıkları hesapla.",
         "observe": "80 birimden 60 çıkınca 20 kalır. Ortalarsan iki yanda 10’ar birim görünür.",
-        "explain": "Dar açıklığın tamamını bu kez iki ince açıklığa paylaştırmış olursun."
+        "explain": "Dar açıklığın tamamını bu kez iki ince açıklığa paylaştırmış olursun.",
+        "id": "deney-genis-aciklik-karsilastirma"
       },
       {
-        "title": "İç kenar · sınır",
+        "title": "İç kenar",
         "predict": "Ortadaki artışın ne kadarı soldan geldi?",
         "do": "“Yan yana” görünümünde yalnız sol dış kenara bak. Kılavuzlu animasyonun ilk ve son karelerini karşılaştır.",
         "observe": "Sol pay 80’den 50’ye düştü. Sağ pay da 30 birim azaldı.",
-        "explain": "İki kanadın birlikte hareketi ortayı 60 birim açar. Yalnız birini aynı kadar kaydırsan 30 birim kazanırdın."
+        "explain": "İki kanadın birlikte hareketi ortayı 60 birim açar. Yalnız birini aynı kadar kaydırsan 30 birim kazanırdın.",
+        "id": "deney-ic-kenar-sinir"
       }
     ]
   },
@@ -75,14 +99,14 @@ window.ACELYA_DIGEST["negatif-alan-ve-siluet"] = {
     }
   ],
   "worked": {
-    "title": "Başlığa yer aç",
-    "prompt": "Genişliği 300 birim olan afişte her iki kanat 60’ar birim. Ortadaki başlık için 90 birim yer istiyorsun. Solda 55 birim pay kalmalı. Sağ pay ne olur?",
+    "title": "İki yandan açılan boyun",
+    "prompt": "Vazonun boynu 24 birim. Sağ ve sol kenarları merkezden altışar birim uzaklaştırırsan yeni açıklık kaç olur?",
     "steps": [
-      "İki kanat için 120 birim ayır. Geriye 180 birim açık alan genişliği kalır.",
-      "Başlık için 90 birimi ortaya ver. İki dış payın toplamı artık 90 birim.",
-      "Sol payı 55 birime sabitle. Sağda 90 − 55 = 35 birim kalır."
+      "İlk durumda merkezin iki yanında 12’şer birim var.",
+      "Her yarıya altı birim ekle. Yeni yarı genişlik 18 birim.",
+      "İki payı topla. Boyun genişliği 36 birime çıktı."
     ],
-    "result": "Başlık sığar. Orta şeridin sol sınırı 115, sağ sınırı 205 birimdedir. Şeridin merkezi afişin merkezinden 10 birim sağa kayar."
+    "result": "İki kenar ters yönlere gittiği için açıklık 12 birim arttı. İkisini aynı yöne taşısaydın açıklık korunurdu."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["negatif-alan-ve-siluet"] = {
   },
   "quiz": [
     {
-      "question": "Yan yana görünümde hangi karşılaştırmayı doğrulayabilirsin?",
+      "question": "Boyun genişliğini hangi iki nokta belirler?",
       "options": [
-        "Şeridi genişletmek için parçaların enini artırmak gerekir",
-        "Geniş açıklıkta ortadaki şerit bir koyu parçadan daha enli görünüyor.",
-        "Açık alan dört kat genişlediğinde her koyu parça da dört kat büyür"
+        "En dıştaki iki köşe",
+        "Aynı yükseklikte iki iç kenar",
+        "Kâğıdın üst ve alt ucu"
       ],
       "answer": 1,
-      "explanation": "80 birimlik şerit 60 birimlik kanattan 20 birim daha geniştir."
+      "explanation": "Yatay bir kesitte iç kenarlar arasındaki uzaklık o kesitin açıklığıdır."
     },
     {
       "question": "İki lacivert kanat arasında kalan biçime ne ad verilir?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["negatif-alan-ve-siluet"] = {
       "question": "İki dış paydan eksilen genişliği toplarsan orta şeritteki artışı bulabilir misin?",
       "description": "Ortadaki taralı alanın eni 68, iki dış payın her biri 56 birim. Başlangıçta dış paylar 80’er birimdi."
     }
+  },
+  "reading": {
+    "question": "Çizmediğin vazonun biçimini nasıl değiştirirsin?",
+    "intro": "İki koyu kâğıt parçasını masaya koydun. Aralarında açık renk bir vazo belirdi. Vazonun boynunu kalınlaştırmak için makasa ihtiyacın var mı?",
+    "lens": "Orta şeridi iki iç kenardan ölç. Parçalar uzaklaşırken dış paylarda kaybolan genişliği bul.",
+    "practice": "Boşluğun iki kenarını izle",
+    "takeaway": "Bir kenar aynı anda iki biçimin sınırı olabilir. Ortadaki açıklığı büyütürken iki yan parçanın genişliğini korursan dış paylar küçülür."
   }
 };

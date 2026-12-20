@@ -2,15 +2,15 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
   "predict": "Bir öğrencinin dört sınıf arkadaşıyla benzerliği artarken 100 yanıtın ortalaması kaç bağımsız yanıtın ortalaması kadar bilgi taşıyacak?",
   "transfer": {
-    "prompt": "Yüz öğrenciyi 20 sınıftan beşer kişi yerine 50 sınıftan ikişer kişi seçtin. Sınıf içi korelasyon 0,5 ise etkin büyüklük nasıl değişir?",
-    "answer": "İkişerli sınıflarda her öğrencinin tek bir sınıf arkadaşı var. Tasarım etkisi 1 + 1 × 0,5 = 1,5 olur. Etkin büyüklük 100 / 1,5 ≈ 66,67. Beşerli düzende değer 33,33 civarındaydı. Daha çok bağımsız sınıfa ulaşmak burada etkin büyüklüğü iki katına çıkarır."
+    "prompt": "On sınıfta onar kişi var. Her sınıfta yanıtlar özdeşse iki kat öğrenciye aynı sınıflarda ulaşmak ne sağlar?",
+    "answer": "Sınıf içi korelasyon 1 iken etkin büyüklük sınıf sayısıdır. Sınıf başına 20 kişiyle 200/20 = 10 çıkar. Yeni bir bağımsız sınıf eklenmemiştir."
   },
   "slug": "kume-ici-benzerlik-ve-etkin-buyukluk",
   "title": "Küme İçi Benzerlik ve Etkin Büyüklük",
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Yirmi sınıftan beşer öğrenciye aynı soruyu sor. Ortak deneyimler yüz yanıtın taşıdığı bağımsız bilgiyi nasıl değiştirir?",
+  "tagline": "Yüz öğrenciye aynı soruyu sormanın kaç ayrı sınıfa girdiğinle ne ilgisi var? Korelasyonu 0,5’te tut. Her sınıftan önce bir, sonra beş kişi seç.",
   "moments": {
     "Tam benzerlik": {
       "at": 500,
@@ -23,8 +23,8 @@ window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
       "description": "Korelasyon 0,25. Tasarım etkisi 2 ve etkin büyüklük 50."
     }
   },
-  "hook": "Yirmi sınıftan beşer öğrenciye teneffüs gürültüsünü sordun. Aynı sınıftaki beş öğrenci aynı koridoru duyuyor. Yüz yanıt topladın. Bu yanıtların ortalaması, yüz ayrı sınıftan birer kişinin ortalaması kadar kesin mi?",
-  "bigIdea": "Bir öğrencinin yanıtı değiştiğinde aynı sınıftaki dört arkadaşının yanıtı da benzer yönde değişebilir. Bu ortaklık ortalamanın örneklemden örnekleme ne kadar oynadığını etkiler. <strong>Etkin büyüklük</strong>, aynı oynaklığı verecek bağımsız gözlem sayısını ifade eder.",
+  "hook": "Yüz öğrenciye aynı soruyu sormanın kaç ayrı sınıfa girdiğinle ne ilgisi var? Dersliklerin sıcaklığını öğrencilerden öğreniyorsun. Aynı odadaki beş kişinin termometreleri farklı olabilir. Yine de o odanın açık penceresi beş ölçümü birden etkiler. Peki yüz termometreyi nereye dağıtırsın?",
+  "bigIdea": "Sınıflar arası bağımsızlık ve eşit sınıf büyüklüğü varsayımıyla aynı sınıftaki yanıtların pozitif korelasyonu arttıkça ortalama için etkin örneklem küçülür.",
   "story": [
     "İki okulda aynı soruyu soruyorsun. Birinde derslikler farklı bahçelere açılıyor. Diğerinde her öğrencinin duyduğu ses sınıftaki yerine göre değişiyor. Gürültüye ilişkin yanıtlarda ortak koşulların payını anlamak için yalnızca görüşme sayısını bilmek yetmez. Kimlerin birlikte bulunduğunu da kaydetmen gerekir.",
     "Modeli sadeleştirelim. Yirmi sınıf birbirinden bağımsız olsun. Her sınıftan beş öğrenci seçelim. Her yanıtın varyansı aynı, aynı sınıftaki her iki farklı yanıtın korelasyonu da aynı ρ değeri olsun. Böylece sınıf içindeki benzerliği değiştirirken öğrenci sayısını sabit tutabiliriz."
@@ -49,11 +49,32 @@ window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
     {
       "heading": "Hesabın sınırı",
       "body": "Bu kısa formül eşit büyüklükteki kümelere, eşit ağırlıklara ve sınıflar arası bağımsızlığa dayanıyor. Sınıf büyüklükleri ya da seçim olasılıkları farklıysa örnekleme düzenini doğrudan hesaba katmak gerekir. Temsil sorunu da sırf kişi sayısını artırınca çözülmez."
+    },
+    {
+      "heading": "Bir ölçümün komşuları",
+      "body": "Sınıf başına m öğrenci düştüğünde her öğrencinin aynı sınıfta m − 1 arkadaşı vardır. Her bir ikilinin korelasyonu ρ ise ortalamanın varyansı bağımsız örneğe göre 1 + (m − 1)ρ katına çıkar. Bu çarpana desen etkisi diyoruz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Hangi düzende daha çok bilgi var?</strong>",
+        "Aynı yüz öğrenci ve ρ = 0,2 için yirmi sınıftan beşer kişiyle on sınıftan onar kişiyi karşılaştır. Hangi ortalamanın varyansı daha küçük?",
+        "Yirmi sınıftan beşer kişi seçildiğinde etki 1 + 4 × 0,2 = 1,8 olur.",
+        "On sınıftan onar kişi seçildiğinde etki 1 + 9 × 0,2 = 2,8 olur.",
+        "Etkin büyüklükleri 100 / 1,8 ≈ 55,56 ve 100 / 2,8 ≈ 35,71 olarak bulursun.",
+        "Yirmi ayrı sınıfa ulaşan düzen daha küçük varyans verir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Sınıftaki bağları incele</a>. Bir öğrencinin kendisini ve dört sınıf arkadaşını ayrı ayrı sayarak başla.",
+    "intro": "İlk soruda <a href=\"#sinif-dagilimi\">Yüz öğrenciye kaç sınıftan ulaştın?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Yüz öğrenciye kaç sınıftan ulaştın?",
+        "id": "deney-sinif-dagilimi",
+        "predict": "Yirmi sınıftan beşer yanıt topladın. Her sınıfta yanıtlar özdeşse kaç bağımsız yanıtın olur?",
+        "do": "Korelasyonu 0,5’te tut. Her sınıftan önce bir, sonra beş kişi seç.",
+        "observe": "Sınıf sayısı 100’den 20’ye düşer. Etkin büyüklük yaklaşık üçte bire iner.",
+        "explain": "Çizimde çerçeveler sınıfları gösteriyor. Korelasyonu sıfıra aldığında sınıflar aynı kalsa da ortak etkinin hesaptaki payı kaybolur."
+      },
       {
         "id": "deney-bagimsiz-sinif-arkadaslari",
         "title": "Bağlar yokken",
@@ -95,14 +116,14 @@ window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
     }
   ],
   "worked": {
-    "title": "Hangi düzende daha çok bilgi var?",
-    "prompt": "Aynı yüz öğrenci ve ρ = 0,2 için yirmi sınıftan beşer kişiyle on sınıftan onar kişiyi karşılaştır. Hangi ortalamanın varyansı daha küçük?",
+    "title": "Açık pencerenin payı",
+    "prompt": "Yirmi sınıftan beşer öğrenci seçildi. Sınıf içi korelasyon 0,5 ise ortalama kaç bağımsız yanıt kadar bilgi taşır?",
     "steps": [
-      "Yirmi sınıftan beşer kişi seçildiğinde etki 1 + 4 × 0,2 = 1,8 olur.",
-      "On sınıftan onar kişi seçildiğinde etki 1 + 9 × 0,2 = 2,8 olur.",
-      "Etkin büyüklükleri 100 / 1,8 ≈ 55,56 ve 100 / 2,8 ≈ 35,71 olarak bulursun."
+      "Her öğrencinin örnekte dört sınıf arkadaşı var.",
+      "Desen etkisi 1 + 4 × 0,5 = 3 olur.",
+      "Yüzü üçe bölerek etkin büyüklüğü bul."
     ],
-    "result": "Yirmi ayrı sınıfa ulaşan düzen daha küçük varyans verir."
+    "result": "Yaklaşık 33,33 elde edersin. Bu sayı ortalamanın varyansını karşılaştırıyor. Yüz yanıtın hepsini kullandın."
   },
   "misconceptions": [
     {
@@ -149,14 +170,14 @@ window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
   },
   "quiz": [
     {
-      "question": "Korelasyon bir iken etkin büyüklük kaçtır?",
+      "question": "Hangi durumda bu modelde desen etkisi her sınıf büyüklüğünde 1 olur?",
       "options": [
-        "5 kişi",
-        "20 kişi",
-        "100 kişi"
+        "Yüz öğrencinin hepsi tek sınıftaysa",
+        "Sınıf içi korelasyon sıfırsa",
+        "Her sınıfta beş öğrenci varsa"
       ],
       "answer": 1,
-      "explanation": "Her sınıfta beş kişi aynı türden bilgi taşıyınca yirmi bağımsız sınıf kalır."
+      "explanation": "Korelasyon sıfırken sınıf arkadaşlarının sayısı ne olursa olsun ek terim sıfır kalır."
     },
     {
       "question": "Korelasyon sıfır iken tasarım etkisi nedir?",
@@ -203,5 +224,12 @@ window.ACELYA_DIGEST["kume-ici-benzerlik-ve-etkin-buyukluk"] = {
       "note": "Sonlu bir evrenden seçim ve ortalamanın örnekleme varyansını ele alır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Yüz öğrenciye aynı soruyu sormanın kaç ayrı sınıfa girdiğinle ne ilgisi var?",
+    "intro": "Dersliklerin sıcaklığını öğrencilerden öğreniyorsun. Aynı odadaki beş kişinin termometreleri farklı olabilir. Yine de o odanın açık penceresi beş ölçümü birden etkiler. Peki yüz termometreyi nereye dağıtırsın?",
+    "lens": "Sınıf içindeki noktalar birbirine yaklaştıkça dışarıdaki bağımsız sınıf sayısını ve etkin büyüklüğü karşılaştır.",
+    "practice": "Yüz yanıtı sınıflara dağıt",
+    "takeaway": "Sınıflar arası bağımsızlık ve eşit sınıf büyüklüğü varsayımıyla aynı sınıftaki yanıtların pozitif korelasyonu arttıkça ortalama için etkin örneklem küçülür."
+  }
 };

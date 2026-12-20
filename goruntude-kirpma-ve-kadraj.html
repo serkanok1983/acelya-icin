@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kırpma ve kadrajın tanıklığı</title>
-  <meta name="description" content="Tek bir park resminden iki farklı haber çıkar mı? Bankı yakın plana al, tabelanın görüntüden çıktığı ânı bul ve alt yazının sınırını çiz.">
+  <meta name="description" content="Tek fotoğraf aynı durağı hem boş hem kalabalık gösterebilir mi? Sol sınırı 70’e getir. Kesiti daraltıp durak levhasını ve sayılan başları izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="goruntude-kirpma-ve-kadraj">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kırpma ve kadrajın tanıklığı</h1><p>Bir park broşüründe bankı görüyorsun, yön tabelasını göremiyorsun. Bu resme bakarak parkta tabela bulunmadığını söyleyebilir misin?</p></header>
+    <section class="field-study" data-after-concepts id="kesitin-disinda" aria-labelledby="kesitin-disinda-baslik">
+  <h3 id="kesitin-disinda-baslik">Fotoğrafta kim bekliyor?</h3>
+  <p>Sol sınırı 70’e getir. Kesiti daraltıp durak levhasını ve sayılan başları izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir durağın geniş görünümü üzerinde hareket eden aydınlık seçim alanı" aria-describedby="kesitin-disinda-sonuc">
+    <defs><linearGradient id="kesitin-disinda-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kesitin-disinda-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kesitin-disinda-a">Sol sınır <b></b></label><input id="kesitin-disinda-a" type="range" min="0" max="180" step="1" value="72" data-unit=" birim"></div>
+  <label for="kesitin-disinda-b"><input type="checkbox" id="kesitin-disinda-b">Kesiti 120 yerine 80 birim yap</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kadrajı kaydır">Kadrajı kaydır</button>
+    <label for="kesitin-disinda-hiz">Hız</label>
+    <select id="kesitin-disinda-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kesitin-disinda-sonuc" for="kesitin-disinda-a kesitin-disinda-b"></output>
+  <p>Sayımda baş merkezleri ve iki sınır dahil. Karartılmış bölüm kesitin dışında kalan özgün görüntüyü gösterir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Alt yazı hangi görüntüye dayanıyor?</h2>
       <p>“Dar kadraj” seçeneğini aç. “Bu bankın sağında tabela yok” cümlesinin nerede sınanabileceğini düşün. Sonra “Geniş kadraj” ile kontrol et.</p>
@@ -26,5 +46,21 @@
       <details><summary>Yorumun sınırı</summary><p>İki görüntü aynı çizimden türetildi. Gerçek bir haberde farklı zamanlarda çekilmiş iki kareyi karşılaştırmadan önce kayıt zamanlarını da araştır.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kesitin-disinda", ({box,label,line,dot,mint,blue,gold,red},x,narrow)=>{
+ const w=narrow?80:120;
+ box(26,43,300,142,"#345875");box(26,158,300,27,"#74818c",0);
+ for(const X of [74,179,268]){
+  dot(X,107,9,gold);box(X-7,118,14,26,red);for(let d of [-1,1])line(X+d*4,142,X+d*6,158,gold,4);
+ }
+ line(126,76,126,156,blue,4);box(111,66,30,21,mint);
+ for(let [a,b] of [[26,x],[26+x+w,300-x-w]])box(a,43,b,142,"#041020d6",0);
+ for(const a of [26+x,26+x+w])line(a,37,a,191,mint,2);
+ const count=[48,153,242].filter(u=>u>=x&&u<=x+w).length;
+ label(176,26,"Kadraj  "+x+" – "+(x+w));label(176,219,count+" kişi",mint,18);
+ return "Üç kişiden "+count+" kişinin baş merkezi kesitte. "+(x<=85&&x+w>=115?"Durak levhası bütünüyle görünüyor.":"Levhanın bir kısmı veya tamamı kesitin dışında.");
+});
+</script>
 </body>
 </html>

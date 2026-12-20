@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Young'un Çift Yarık Deneyi: Işığın Girişimi</title>
-  <meta name="description" content="Bir iğne deliği, iki yarık ve bir cetvel: nanometrelik dalga boyu milimetrelik saçaklara dönüşür. Young'ın kart deneyinden bir yıldızın çapını ölçen aynalara uzanan Δy = λL/d'nin hikâyesi.">
+  <meta name="description" content="Merkezden ilk karanlığa kadar ilerle. Yarıkların aralığını küçültünce perdedeki saçakların neden açıldığını ölç.">
   <style>
     .lab {
       display: grid;
@@ -91,6 +91,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -99,7 +100,26 @@
 
 <div class="app-content">
   <h1>Young'un Çift Yarık Deneyi: Işığın Girişimi</h1>
-  <p class="hint">Dalga boyunu, yarık genişliğini, yarık aralığını ve ekran uzaklığını değiştir. Ekrandan ölçülen saçak aralığını Δy = λL/d ile karşılaştır; A ve B imleçlerini şerit ya da grafik üzerinde sürükleyerek konum ölç.</p>
+  <section class="field-study" data-after-concepts id="karanlik-serit" aria-labelledby="karanlik-serit-baslik">
+  <h3 id="karanlik-serit-baslik">Parlaklıktan karanlığa</h3>
+  <p>Perde uzaklığı 2 m ve dalga boyu 600 nm. Ölçeri merkezden sağa kaydır. İlk karanlığı bulunca yarık aralığını yarıya indir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Saçaklar ve ölçerin bulunduğu noktadaki bağıl şiddet eğrisi." aria-describedby="karanlik-serit-sonuc">
+    <defs><linearGradient id="karanlik-serit-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#karanlik-serit-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="karanlik-serit-a">Merkezden uzaklık <b></b></label><input id="karanlik-serit-a" type="range" min="0" max="6" step="0.05" value="1.5" data-unit=" mm"></div>
+  <div class="field-row"><label for="karanlik-serit-b">Yarık aralığı <b></b></label><input id="karanlik-serit-b" type="range" min="0.2" max="0.6" step="0.1" value="0.4" data-unit=" mm"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Perdeyi tara">Perdeyi tara</button>
+    <label for="karanlik-serit-hiz">Hız</label>
+    <select id="karanlik-serit-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="karanlik-serit-sonuc" for="karanlik-serit-a karanlik-serit-b"></output>
+  <p>Çok dar yarıklar, eş genlikler ve merkeze yakın küçük açılar için hesaplıyoruz.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1160,12 +1180,25 @@
   }
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   [stage, strip, chart].forEach((c) => ro.observe(c));
   readControls(null);
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("karanlik-serit", ({line,path,box,label,mint,gold,grid,fmt,pi},x,d)=>{
+  const gap=1.2/d,I=u=>Math.cos(pi*u/gap)**2;
+  for(let j=0;j<150;j++)box(26+j*2,40,2,54,"rgba(255,125,82,"+I(j/25)+")",0);
+  path(Array.from({length:151},(_,j)=>[26+j*2,189-75*I(j/25)]),mint,3);
+  line(26,189,326,189,grid);
+  line(26+50*x,34,26+50*x,195,gold,3);
+  label(176,23,"Ölçer "+fmt(x)+" mm",gold);
+  label(176,225,"Bağıl şiddet "+fmt(I(x)),mint);
+  return "Saçak aralığı "+fmt(gap)+" mm. İlk karanlık merkezden "+fmt(gap/2)+" mm uzakta.";
+});
 </script>
 </body>
 </html>

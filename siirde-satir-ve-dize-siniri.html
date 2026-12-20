@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Şiirde Fiziksel Satır ve Dize Sınırı</title>
-  <meta name="description" content="Bir şiir geniş kâğıda iki dize halinde yazılıyor. Dar bir sütunda alta düşen sözcüğü ayrı dize sanırsan şiirin hangi örüntüsü değişir?">
+  <meta name="description" content="Bir şiir telefonda neden daha uzun görünüyor? Sütunu daraltıp genişlet. Dize sonu imlerini açarak son sözcüklerin değişip değişmediğini gör.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="siirde-satir-ve-dize-siniri">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Şiirde Fiziksel Satır ve Dize Sınırı</h1><p>Dar bir sütunda alta düşen sözcüğü ayrı dize sanırsan şiirin hangi örüntüsü değişir?</p></header>
+    <section class="field-study" data-after-concepts id="dize-ayraci" aria-labelledby="dize-ayraci-baslik">
+  <h3 id="dize-ayraci-baslik">Dizeyi hangi sözcük bitiriyor?</h3>
+  <p>Sütunu daraltıp genişlet. Dize sonu imlerini açarak son sözcüklerin değişip değişmediğini gör.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki dizenin sütuna göre bölünen satırları ve özgün dize sonları" aria-describedby="dize-ayraci-sonuc">
+    <defs><linearGradient id="dize-ayraci-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#dize-ayraci-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="dize-ayraci-a">Sütun genişliği <b></b></label><input id="dize-ayraci-a" type="range" min="10" max="22" step="1" value="14" data-unit=" karakter"></div>
+  <label for="dize-ayraci-b"><input type="checkbox" id="dize-ayraci-b">Dize sınırlarını işaretle</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sütunu genişlet">Sütunu genişlet</button>
+    <label for="dize-ayraci-hiz">Hız</label>
+    <select id="dize-ayraci-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="dize-ayraci-sonuc" for="dize-ayraci-a dize-ayraci-b"></output>
+  <p>Örnekte her harf ve boşluk bir hücre tutar. ¶ işaretlerini sütunun dışında gösterdik. Bu imler şiirin bu aktarımındaki dize sınırını korur.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Metnin iki okuması</h2>
       <p>Bir şiir geniş kâğıda iki dize halinde yazılıyor. Aynı şiir küçük bir ajandaya aktarılınca ilk dize kâğıdın sağına sığmıyor. Bir yayımcı sayfanın düzenini, bir başkası şiirin dize yapısını inceliyor. İki tür sınırın bağımsız tutulması her ikisinin de işine yarar.</p>
@@ -28,5 +48,28 @@ Kıyıda kamış sustu</blockquote><details><summary>Okuma notu</summary><p>⏎ 
       <details><summary>Yorumun sınırı</summary><p>Her kısa satır taşma değildir. Burada geniş kopyayla karşılaştırma yapılabiliyor. Tek tanık varsa girinti, noktalama veya başka bölüm düzenleri de incelenir.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("dize-ayraci", ({box,label,line,mint,gold,grid},n,show)=>{
+ const poem=["Kıyıda bir iz kaldı","Deniz geri çekildi"];
+ const w=n*12;
+ box(176-w/2-13,18,w+26,169,"#f7efd6");
+ let row=0;
+ for (const words of poem){
+   const rows=[""];
+   for(const word of words.split(" ")){
+     const test=(rows.at(-1)+" "+word).trim();
+     if(test.length>n)rows.push(word);else rows[rows.length-1]=test;
+   }
+   for(const [i,part] of rows.entries()){
+     label(176,49+row*39,part,"#2b2631",16);
+     if(show&&i===rows.length-1)label(176+w/2+24,49+row*39,"¶",gold,19);
+     row++;
+   }
+ }
+ label(176,221,row+" satır"+(show?" · 2 dize":""),mint,18);
+ return "Sütun "+n+" karakter alıyor. "+(show?"İki im hep “kaldı” ile “çekildi” sözcüklerinin ardından geliyor.":"Kaç satır gördüğünü say. Şimdi sınırları aç ve son sözcükleri bul.");
+});
+</script>
 </body>
 </html>

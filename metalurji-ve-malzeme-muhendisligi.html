@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Malzeme Bilimi: Faz Diyagramı, Çekme Deneyi ve Difüzyon</title>
-<meta name="description" content="Aynı çelikten iki şerit, aynı gerilme. Yük kalkınca biri uzun kalıyor. Önce kristallerin nerede buluştuğunu izle, sonra tane çapıyla akma sınırını ilişkilendir.">
+<meta name="description" content="Bir metal soğurken iki kristal çekirdeğinin büyümesini izle. Geç başlayan tanenin sınırı nerede oluşuyor?">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -61,6 +61,7 @@ body.app-page canvas.mm-strip{aspect-ratio:3}
 .mm-table td,.mm-table th{padding:8px 6px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-muhendislik.js"></script>
@@ -68,7 +69,26 @@ body.app-page canvas.mm-strip{aspect-ratio:3}
 <body class="app-page" data-page="metalurji-ve-malzeme-muhendisligi">
 <main class="app-content">
 <h1>Malzeme Bilimi: Faz Diyagramı, Çekme Deneyi ve Difüzyon</h1>
-<p class="hint">İki şeridin tane çaplarını karşılaştır. Sonra çeliğin bileşimini faz diyagramında seç, çekme deneyinde daralan kesiti izle ve karbonun zamanla ne kadar derine yayıldığını ölç.</p>
+<section class="field-study" data-after-concepts id="tane-siniri" aria-labelledby="tane-siniri-baslik">
+  <h3 id="tane-siniri-baslik">Geç başlayan çekirdek</h3>
+  <p>100 µm aralıkta soldaki hemen büyüyor. Sağdaki için bir gecikme seç. Sınırı önce tahmin et, sonra zamanı ilerlet.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yatay kesitte iki ayrı kristal yönü ve iki cephenin arasında kalan sıvı." aria-describedby="tane-siniri-sonuc">
+    <defs><linearGradient id="tane-siniri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#tane-siniri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="tane-siniri-a">Süre <b></b></label><input id="tane-siniri-a" type="range" min="0" max="8" step="0.1" value="6" data-unit=" s"></div>
+  <div class="field-row"><label for="tane-siniri-b">Gecikme <b></b></label><input id="tane-siniri-b" type="range" min="0" max="4" step="0.5" value="2" data-unit=" s"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Taneleri büyüt">Taneleri büyüt</button>
+    <label for="tane-siniri-hiz">Hız</label>
+    <select id="tane-siniri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="tane-siniri-sonuc" for="tane-siniri-a tane-siniri-b"></output>
+  <p>Her cephe 10 µm/s ilerliyor. Çizimde yalnız iki çekirdeği birleştiren doğrultuyu inceliyoruz. İlk temas sonrası sınırı sabit tutuyoruz.</p>
+</section>
 
 <div class="mm-tabs" role="tablist" aria-label="Malzeme bilimi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-faz" role="tab" aria-controls="panel-faz" aria-selected="true" tabindex="0">01 · Faz diyagramı</button>
@@ -276,7 +296,7 @@ body.app-page canvas.mm-strip{aspect-ratio:3}
   </div>
 </section>
 
-<details class="mm-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details data-reading-sources class="mm-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Faz diyagramı: değişmez noktalar çizelgeden alındı (ötektoid 0,76 % C / 727 °C; ötektik 4,30 % C / 1148 °C; ferritte en çok 0,022 % C; sementit 6,70 % C; peritektik 0,16 % C / 1493 °C; saf demir 912, 1394 ve 1538 °C; ostenitte en çok 2,14 % C). Sınır eğrileri bu noktalar arasında doğru parçası alındı: gerçek A₃ ve A_cm eğrileri hafifçe eğridir, ara sıcaklıklarda okunan bileşimler onda bir puan mertebesinde sapabilir. Peritektik köşe (δ fazı) çözülmez. Sementitin sıvılaşma eğrisinin sağ ucu (1227 °C) şematiktir; ferritin 727 °C altındaki çözünürlük sınırı 0 °C'de 0,005 % değerine doğrusal iner. Sayı biçimi: ondalık virgül, binlik ayırıcı yok.</p>
 <p>Çekme modeli: malzeme değerleri (E, K, n, kopma uzaması) gerçek bir standarttan değil, tipik büyüklükleri taşıyan öğretim değerleridir. Boyundan sonraki mühendislik eğrisi, en büyük gerilmeden onun 0,8 katına inen şematik bir paraboldür. Difüzyon: çiftlerin D₀ ve Q değerleri aşağıdaki problem setinde verilen sayılardır; γ-Fe içinde karbon değeri (2,3 × 10⁻⁵ m²/s; 148 kJ/mol) Callister'in Tablo 5.2'sine dayanan ders slaytlarında bu sayılarla geçer; problem seti de aynı tabloya gönderme yapar, ama tablonun kendisi açılmadığı için değer öğretim değeri olarak etiketlendi.</p>
 <ul>
@@ -598,7 +618,7 @@ function updateHP(){const L=MalzemeLab,c={d:num('hpD'),s0:num('hpS0'),k:num('hpK
 function updateDif(){updateArr();updateKarb();updateHP();}
 
 /* ── Ortak ── */
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>put(e.id+'Out',fmt(+e.value,+e.dataset.d)+(e.dataset.unit||'')));}
+function outputs(){document.querySelectorAll('[role=tabpanel] input[type=range]').forEach(e=>put(e.id+'Out',fmt(+e.value,+e.dataset.d)+(e.dataset.unit||'')));}
 function render(){outputs();if(active==='faz')updateFaz();else if(active==='cekme')updateCekme();else updateDif();}
 const defaults={faz:{fazC:.4,fazT:750,fazZoom:'celik',fazGrid:'10'},cekme:{cekMat:'celik',cekE:200,cekK:800,cekN:.19,cekEf:35,cekUn:50,cekZoom:'tum'},difuzyon:{arrPair:'CgFe',arrT:1000,arrHalf:150,arrNoise:10,karbT:950,karbCs:1,karbC0:.2,karbt:8,karbCx:.4,karbDx:'0.1',karbR:.4,hpD:25,hpS0:70,hpK:.74,hpNoise:3}};
 function values(v){Object.entries(v).forEach(([id,x])=>{$(id).value=x;});render();}
@@ -625,7 +645,7 @@ $('karb2').onclick=()=>values({karbt:2});$('karb8').onclick=()=>values({karbt:8}
  window.AcelyaTouch?.guard(cv,nearPt);let tap=null;
  cv.addEventListener('pointerdown',ev=>{if(touchMode(ev)&&!nearPt(ev.clientX,ev.clientY)){tap=ev.pointerId;return;}drag=true;cv.setPointerCapture(ev.pointerId);move(ev);});cv.addEventListener('pointermove',ev=>{if(drag)move(ev);});const up=()=>{drag=false;};cv.addEventListener('pointerup',ev=>{if(tap!==null&&ev.pointerId===tap){tap=null;move(ev);}up();});cv.addEventListener('pointercancel',()=>{tap=null;up();});}
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button,a,textarea,summary')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='r')reset(active);if(e.code==='Space'&&active==='cekme'){e.preventDefault();if(anim.prog>=1)startAnim();else togglePause();}});
-new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));
+new ResizeObserver(() => requestAnimationFrame(() => render())).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
 
@@ -661,6 +681,23 @@ for (const button of stripTrial.querySelectorAll('[data-sac-serit]')) {
   });
 }
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("tane-siniri", ({box,line,label,blue,mint,gold,fmt},t,d)=>{
+  const stop=5+d/2, a=10*Math.min(t,stop), b=10*Math.max(0,Math.min(t,stop)-d);
+  box(26,59,300,102,"#15273e");
+  for(const [x,w,dir,c] of [[26,a,1,blue],[326,b,-1,mint]]){
+    box(Math.min(x,x+3*w*dir),59,3*w,102,c+"44",0);
+    for(let j=5;j<3*w-12;j+=12)line(x+j*dir,65,x+(j+12)*dir,155,c,2);
+    line(x+3*w*dir,55,x+3*w*dir,165,c,3);
+  }
+  line(176,41,176,179,gold,1,"4 4");
+  label(176,25,"Başlangıç aralığı 100 µm",gold);
+  label(92,200,"Sol "+fmt(a)+" µm",blue);label(260,200,"Sağ "+fmt(b)+" µm",mint);
+  label(176,231,"Kalan "+fmt(100-a-b)+" µm");
+  return t>=stop?"Sınır soldan "+fmt(a)+" µm uzakta.":"İlk temas için "+fmt(stop-t)+" saniye daha gerekiyor.";
+});
 </script>
 </body>
 </html>

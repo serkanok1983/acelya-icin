@@ -4,18 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aynı ezgide iki farklı vurgu</title>
-  <meta name="description" content="Dört kez aynı do. Birini öne çıkarınca tempo da değişir mi? Telin titreşimini izle, sonra dört sesin başlangıçlarını karşılaştır.">
+  <meta name="description" content="Dört eşit aralıklı notada güçlü vuruşu taşıyıp son giriş zamanını kontrol ediyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
   <script src="shared/app.js"></script>
   <script defer src="shared/insan-karsilastirma.js"></script>
+<script defer src="shared/ezgi-dinle.js"></script>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-musiki.js"></script>
 </head>
 <body class="app-page" data-page="icrada-vurgu-ve-aksan">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Aynı ezgide iki farklı vurgu</h1><p>Masaya eşit aralıklarla dört kez vur. Önce ilk, sonra üçüncü vuruşu güçlendir. Elin hızlandı mı?</p></header>
+<section id="vurgu-saati" class="field-study" data-after-concepts aria-labelledby="vurgu-saati-baslik">
+  <h3 id="vurgu-saati-baslik">Dört vuruş, tek yıldız</h3>
+  <p>Giriş aralığını sabitle. Birinci ve üçüncü sese sırayla vurgu ver. En son girişin zamanını kontrol et.</p>
+  <svg viewBox="0 0 352 192" role="img" aria-label="Dört vuruşun başlangıcı, güçlü sesin yıldızı ve seslerin genliğini gösteren eş merkezli halkalar" aria-describedby="vurgu-saati-sonuc"></svg>
+  <label for="vurgu-saati-a">Güçlü vuruş</label>
+  <select id="vurgu-saati-a"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+  <label for="vurgu-saati-b">Giriş aralığı</label>
+  <select id="vurgu-saati-b"><option value="400">400 ms</option><option value="300">300 ms</option><option value="600">600 ms</option></select>
+  <button class="app-btn-ghost" type="button" data-ezgi aria-pressed="false" style="min-height:44px;margin-bottom:.6rem">Seçimini dinle</button><span role="status"></span>
+  <output id="vurgu-saati-sonuc" for="vurgu-saati-a vurgu-saati-b"></output>
+  <p>Renkli halkanın çapı göreli genliği gösterir. Her sesin süresi 0,22 saniye.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki icrayı karşılaştır</h2>
       <p>Bir prova kaydında müzisyen dört kez aynı tuşa basıyor. İkinci kayıtta da sesler aynı anlarda başlıyor ve aynı uzunlukta sürüyor. Gruba bir icra yönergesi yazmadan önce farkı kulakla bul. Sonra çubukların başlangıçlarını ve kalınlıklarını ayrı ayrı karşılaştır.</p>
@@ -26,5 +39,35 @@
       <details><summary>Yorumun sınırı</summary><p>Tek bir güçlü sesten yola çıkarak eserin ölçü işaretini kesinleştiremeyiz. Benzer grupların nasıl tekrarlandığı ve başka seslerin vuruşlarla ilişkisi de dinlenmelidir.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("vurgu-saati");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const button = box.querySelector("[data-ezgi]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const beat = +first.value, gap = +second.value;
+    const duration=gap*3/1000+.22;
+    const notes=Array.from({length:4},(_,i)=>[i*gap/1000,60,.22,i===beat-1?1:.34]);
+    svg.innerHTML=notes.map(([t,,,level],i)=>{
+      const x=56+i*80;
+      return `<g data-nota="${i}"><text x="${x}" y="27">${level===1?"★":i+1}</text>
+      <circle cx="${x}" cy="78" r="31" stroke="#467491" fill="none"/>
+      <circle class="${level===1?"vurgu":"hafif"}" cx="${x}" cy="78" r="${30*level}" fill="${level===1?"#ffcd78":"#66d5c7"}"/>
+      <text x="${x}" y="139">${fmt(t)} s</text></g>`;
+    }).join("")+`<text x="176" y="176">Aralık · ${gap} ms</text>`;
+    if(!reduce.matches)svg.querySelector(".vurgu").animate([{opacity:.2},{opacity:1}],360);
+    result.textContent="Vurgu "+fmt((beat-1)*gap)+" ms anında. Son do "+fmt(3*gap)+" ms anında başlıyor.";
+    button.dataset.ezgi = JSON.stringify(notes);
+    button.dataset.sure = String(duration);
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?">
+  <meta name="description" content="Tek bir pikselin yeri dosyanın boyunu değiştirir mi? On iki piksellik satırda koyu kareyi baştan sona taşı.">
   <title>Tekrar Dizilerini Koşu Uzunluğuyla Kodlamak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="kosu-uzunlugu-kodlamasi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Tekrar Dizilerini Koşu Uzunluğuyla Kodlamak</h1><p>Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?</p></header>
+<section class="field-study" data-after-concepts id="bir-renk-degisir" aria-labelledby="bir-renk-degisir-baslik">
+  <h3 id="bir-renk-degisir-baslik">Tek kareyi kaydır</h3>
+  <p>On iki piksellik satırda koyu kareyi baştan sona taşı. Her renk değişiminde yeni bir kutu açıldığını izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki renkli satır, koşuların sınırları ve her kayıttaki tekrar sayısı" aria-describedby="bir-renk-degisir-sonuc">
+    <defs><linearGradient id="bir-renk-degisir-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#bir-renk-degisir-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="bir-renk-degisir-a">Koyu kare <b></b></label><input id="bir-renk-degisir-a" type="range" min="1" max="12" step="1" value="5" data-unit=""></div>
+  <label for="bir-renk-degisir-b"><input type="checkbox" id="bir-renk-degisir-b">Son kareyi de koyu yap</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Pikseli kaydır">Pikseli kaydır</button>
+    <label for="bir-renk-degisir-hiz">Hız</label>
+    <select id="bir-renk-degisir-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="bir-renk-degisir-sonuc" for="bir-renk-degisir-a bir-renk-degisir-b"></output>
+  <p>Açık ve koyu pikselin her biri ham gösterimde bir bayt. Renk ve sayaç için birer bayt ayırıyoruz.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">On iki simgenin dizilişi</h2>
       <p>Bir dokuma tezgâhının tek satırlık deseninde A ve B simgeleri kullanılıyor. Ham kayıtta her hücre bir bayt. Yeni kayıtta her kesintisiz koşu için bir simge baytı ile bir sayaç baytı ayrılıyor.</p>
@@ -43,5 +64,24 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("bir-renk-degisir", ({box,label,line,grid,gold,mint,ink},n,extra)=>{
+    const runs=[];
+    for(let i=1;i<=12;i++){
+      const dark=i===n||extra&&i===12,c=dark?grid:mint;
+      box(8+28*(i-1),38,26,40,c,2);
+      if(runs.at(-1)?.c===c)runs.at(-1).k++;
+      else runs.push({c,k:1});
+    }
+    let x=8;
+    for(const {c,k} of runs){
+      line(x+3,90,x+k*28-5,90,gold);box(x,107,k*28-3,40,c);label(x+k*14-1,133,k,c===mint?"#102032":ink);x+=k*28;
+    }
+    label(176,23,"Ham veri 12 bayt");label(176,185,runs.length+" koşu");label(176,221,2*runs.length+" bayt",gold,19);
+    return "Tekrar sayıları "+runs.map(x=>x.k).join(", ")+".";
+  });
+</script>
 </body>
 </html>

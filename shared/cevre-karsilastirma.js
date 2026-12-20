@@ -526,7 +526,12 @@
     draw();
   }
   slider.addEventListener("input",update);
-  new ResizeObserver(draw).observe(canvas);
+  // Tuvalin piksel boyutunu WebKit'in ölçüm döngüsü bittikten sonra ayarla.
+  let resizeFrame;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(draw);
+  }).observe(canvas);
   new MutationObserver(draw).observe(document.documentElement, {attributes:true,attributeFilter:["data-theme"]});
   update();
 })();

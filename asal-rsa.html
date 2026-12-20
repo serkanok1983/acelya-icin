@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Asal Sayılar ve RSA: Elekten Şifreye</title>
-  <meta name="description" content="İki asalı çarpmak bir an sürer, çarpımdan asalları geri bulmak yıllar. Eratosthenes'in eleğinden Riemann'ın sorusuna, 561'in hilesinden RSA anahtarına uzanan yol bu asimetride saklı.">
+  <meta name="description" content="Bir hesapta büyük bir sonucu neden küçük bir sayıyla gösterebiliriz? Bir sayı seç ve küpünü 33 işaretli çemberde göster.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -176,6 +176,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-geometri.js"></script>
@@ -184,7 +185,26 @@
 
 <div class="app-content">
   <h1>Asal Sayılar ve RSA: Elekten Şifreye</h1>
-  <p class="hint">Bir sekme seç. Eratosthenes eleğini adım adım çalıştır ve 10⁷ sınırına kadar sayılan asalları asal sayı teoremiyle karşılaştır; Öklid algoritmasını, Euler teoremini ve hızlı üs almayı tabloda izle; iki asaldan RSA anahtarı kur, şifrele, imzala ve küçük bir anahtarı çarpanlarına ayırarak kır.</p>
+  <section class="field-study" data-after-concepts id="kalan-saati" aria-labelledby="kalan-saati-baslik">
+  <h3 id="kalan-saati-baslik">Küçük bir sayısal örnek</h3>
+  <p>Bir sayı seç ve küpünü 33 işaretli çemberde göster. Alt sırada tam tur sayısını, üstte son konumu izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Girdinin küpünün 33 eşit konumlu sayı çemberinde gösterimi" aria-describedby="kalan-saati-sonuc">
+    <defs><linearGradient id="kalan-saati-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kalan-saati-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kalan-saati-a">Girdi <b></b></label><input id="kalan-saati-a" type="range" min="1" max="8" step="1" value="4" data-unit=""></div>
+  <label for="kalan-saati-b"><input type="checkbox" id="kalan-saati-b">Önceki tam turları göster</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Girdileri sırayla göster">Girdileri sırayla göster</button>
+    <label for="kalan-saati-hiz">Hız</label>
+    <select id="kalan-saati-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kalan-saati-sonuc" for="kalan-saati-a kalan-saati-b"></output>
+  <p>Buradaki açık anahtar örneğinde modül 33, üs 3. Bu yalnızca ileri yöndeki tamsayı işlemini gösteren bir ders modeli.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-elek" data-tab="elek" aria-selected="true" aria-controls="labPanel">Asal elek ve dağılım</button>
@@ -244,7 +264,7 @@
           <label for="aN"><span class="lt">Üst sınır N</span><output id="aNOut" for="aN">100</output></label>
           <div class="num-row">
             <input type="range" id="aN" min="10" max="400" step="1" value="100">
-            <input type="text" class="txt" id="aNNum" inputmode="numeric" autocomplete="off" spellcheck="false" value="100" aria-label="N değerini yaz (10–400)">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="aNNum">N değerini yaz (10–400)</label><input type="text" class="txt" id="aNNum" inputmode="numeric" autocomplete="off" spellcheck="false" value="100" aria-label="N değerini yaz (10–400)">
           </div>
         </div>
         <div class="field">
@@ -273,7 +293,7 @@
           <label for="aX"><span class="lt">Sınır x</span><output id="aXOut" for="aX">x = 1 000 000</output></label>
           <div class="num-row">
             <input type="range" id="aX" min="2" max="7" step="0.001" value="6">
-            <input type="text" class="txt" id="aXNum" inputmode="numeric" autocomplete="off" spellcheck="false" value="1000000" aria-label="x değerini yaz (100 – 10 000 000)">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="aXNum">x değerini yaz (100 – 10 000 000)</label><input type="text" class="txt" id="aXNum" inputmode="numeric" autocomplete="off" spellcheck="false" value="1000000" aria-label="x değerini yaz (100 – 10 000 000)">
           </div>
         </div>
         <div class="presets" role="group" aria-label="Hazır x değerleri">
@@ -305,17 +325,17 @@
           <label for="bN"><span class="lt">Modül n</span><output id="bNOut" for="bN">15</output></label>
           <div class="num-row">
             <input type="range" id="bN" min="2" max="50" step="1" value="15">
-            <input type="text" class="txt" id="bNNum" inputmode="numeric" autocomplete="off" spellcheck="false" value="15" aria-label="n değerini yaz (2–50)">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="bNNum">n değerini yaz (2–50)</label><input type="text" class="txt" id="bNNum" inputmode="numeric" autocomplete="off" spellcheck="false" value="15" aria-label="n değerini yaz (2–50)">
           </div>
         </div>
         <div class="field">
           <label for="bA"><span class="lt">Taban a</span><output id="bAOut" for="bA">2</output></label>
           <div class="num-row">
             <input type="range" id="bA" min="1" max="14" step="1" value="2">
-            <input type="text" class="txt" id="bANum" inputmode="numeric" autocomplete="off" spellcheck="false" value="2" aria-label="a değerini yaz (1 ile n − 1 arası)">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="bANum">a değerini yaz (1 ile n − 1 arası)</label><input type="text" class="txt" id="bANum" inputmode="numeric" autocomplete="off" spellcheck="false" value="2" aria-label="a değerini yaz (1 ile n − 1 arası)">
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="bAll"> n ile ortak böleni olan a'ları da göster</label>
+        <label class="check" for="bAll"><input type="checkbox" id="bAll"> n ile ortak böleni olan a'ları da göster</label>
         <div class="presets" role="group" aria-label="Hazır modüller">
           <button type="button" class="app-btn-ghost" data-bn="5">n = 5</button>
           <button type="button" class="app-btn-ghost" data-bn="10">n = 10</button>
@@ -2633,13 +2653,30 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "elek", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
   window.__asal = { A, Bm, C, S, selectTab, setN, setX, setEuler, setTest, gridStep, onKeyChange, startAttack, startSweep, sweepStats, distStats, li, Li, twinHL };
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kalan-saati", ({line,dot,label,gold,mint,pi,ink,grid},m,show)=>{
+    const p=m**3,r=p%33,t=Math.floor(p/33);
+    for(let i=0;i<33;i++){
+      const a=i*2*pi/33;
+      dot(115+88*Math.sin(a),120-88*Math.cos(a),i===r?6:3,i===r?gold:i<r?mint:grid);
+    }
+    label(115,19,"0");label(115,125,"Kalan "+r,gold,19);
+    label(281,70,m+"³ = "+p,ink,16);label(281,106,t+" tur",mint);
+    label(281,135,"+"+r+" adım",gold);
+    if(show)for(let i=0;i<t;i++)dot(243+(i%5)*18,159+18*Math.floor(i/5),6,"none",mint);
+    label(176,236,t+" × 33 + "+r+" = "+p);
+    return "Küp "+p+". Son işaret "+r+". "+(show?"Her küçük halka tam bir tur.":"Kadrandaki sarı nokta kalanı gösteriyor.");
+  });
 </script>
 </body>
 </html>

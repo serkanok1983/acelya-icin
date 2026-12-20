@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Son işlem uzadıkça on taşın denge noktası kayıyor. İki uçtaki taşı kaldır. Yeni merkezle günün gerçek iş yükünü ayrı ayrı hesapla.">
+  <meta name="description" content="En uzun beklemeyi hesaptan çıkarınca hangi kısa beklemeyi de çıkarırsın? Her uçtan iki süre çıkar. En uzun beklemeyi 40’tan 70’e yükselt.">
   <title>Kırpılmış Ortalama</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="kirpilmis-ortalama">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kırpılmış Ortalama</h1><p>Son işlem uzadıkça on taşın denge noktası kayıyor. İki uçtaki taşı kaldır. Yeni merkezle günün gerçek iş yükünü ayrı ayrı hesapla.</p></header>
+    <section class="field-study" data-after-concepts id="kirpma-payi" aria-labelledby="kirpma-payi-baslik">
+  <h3 id="kirpma-payi-baslik">Kaç süreyi dışarıda bıraktın?</h3>
+  <p>Her uçtan iki süre çıkar. En uzun beklemeyi 40’tan 70’e yükselt.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="On sıralı sürede hesapta kalan ve dışarıda bırakılan kayıtlar" aria-describedby="kirpma-payi-sonuc">
+    <defs><linearGradient id="kirpma-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kirpma-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kirpma-payi-a">Son süre <b></b></label><input id="kirpma-payi-a" type="range" min="10" max="70" step="1" value="40" data-unit=" dk"></div>
+  <div class="field-row"><label for="kirpma-payi-b">Her uçtan çıkar <b></b></label><input id="kirpma-payi-b" type="range" min="0" max="3" step="1" value="1" data-unit=" adet"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Gecikmeyi artır">Gecikmeyi artır</button>
+    <label for="kirpma-payi-hiz">Hız</label>
+    <select id="kirpma-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kirpma-payi-sonuc" for="kirpma-payi-a kirpma-payi-b"></output>
+  <p>Koyu çubuklar asıl kayıtlarda duruyor. Yalnızca seçtiğin özetin dışında kalıyorlar.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="trim">
       <h2 id="inceleme-baslik">Kaç dakika gerçekten çalışıldı?</h2>
       <p>İlk dokuz işlem 4’ten 12’ye kadar birer dakika artıyor. Son işleme daha çok zaman ayır. Tüm işlemlerin ortalamasıyla her uçtan birer işlem ayırdığındaki ortalamayı karşılaştır.</p>
@@ -39,5 +59,15 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Kırpınca 5’ten 12’ye kadar sekiz süre kalır. Bunların toplamı 68 dakika. Sekize bölünce 8,5 dakika bulursun.</p><p>Son işlem 30 dakika sürerse on işlemin ortalaması 10,2 dakika olur. Günün toplamını bulmak için bu ortalamayı onla çarp. Yalnızca içteki sekiz işlemi kullanırsan toplamda kaç dakika eksik kalır?</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kirpma-payi", ({label,box,line,mint,gold,grid,fmt},a,k)=>{
+ const v=[1,2,3,4,5,6,7,8,9,a],m=v.slice(k,10-k),avg=m.reduce((s,x)=>s+x,0)/m.length;
+ v.forEach((x,i)=>{const c=i<k||i>=10-k?grid:mint;box(19+32*i,163-2*x,24,2*x,c,1);label(31+32*i,187,x,c===grid?"#a9b9cc":mint)});
+ line(16+k*32,163-2*avg,336-k*32,163-2*avg,gold);
+ label(176,224,"Kalan  "+m.length+" kayıt",gold,18);
+ return "Tam ortalama "+fmt((45+a)/10)+" dk. Seçilen ortalama "+fmt(avg)+" dk. "+(k?"İki uçtan da eşit sayıda süre çıkarıldı.":"Bütün süreler hesapta.");
+});
+</script>
 </body>
 </html>

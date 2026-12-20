@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Baskı kalıbında ters görüntü</title>
-  <meta name="description" content="Bir okla küçük bir noktanın kalıptan kâğıda geçişini izle. İki işareti birlikte okuyarak ayna görüntüsünü yarım tur dönüşten ayır.">
+  <meta name="description" content="Ok sola döndüğünde nokta neden hâlâ üstte? Altın noktayı merkeze taşı. Baskıyla yarım tur dönüşü karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="baski-kalibinda-ters-goruntu">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Baskı kalıbında ters görüntü</h1><p>Kâğıtta sola bakan bir ok istiyorsun. Sağa bakan kalıbı yarım tur döndürmekle aynı sonucu alır mısın? Okun üstündeki nokta karar vermene yardım edecek.</p></header>
+    <section class="field-study" data-after-concepts id="kalip-izi" aria-labelledby="kalip-izi-baslik">
+  <h3 id="kalip-izi-baslik">Kalıbı çevir, izi bul</h3>
+  <p>Altın noktayı merkeze taşı. Baskıyla yarım tur dönüşü karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kalıptaki asimetrik ok ve noktayı baskıyla karşılaştıran iki cetvel" aria-describedby="kalip-izi-sonuc">
+    <defs><linearGradient id="kalip-izi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kalip-izi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kalip-izi-a">Noktanın soldan uzaklığı <b></b></label><input id="kalip-izi-a" type="range" min="10" max="90" step="1" value="30" data-unit=" mm"></div>
+  <label for="kalip-izi-b"><input type="checkbox" id="kalip-izi-b">Aynı deseni düzlemde yarım tur döndür</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Noktayı kaydır">Noktayı kaydır</button>
+    <label for="kalip-izi-hiz">Hız</label>
+    <select id="kalip-izi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kalip-izi-sonuc" for="kalip-izi-a kalip-izi-b"></output>
+  <p>Yalnız yatay cetvelde iki işlem aynı sonucu verir. Okun üstündeki iz düşey konumu da sınamana yarar.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Sağı ve üstü ayrı ayrı denetle</h2>
       <p>“Kalıbın yüzü” ile noktanın yerini tarif et. “Kâğıttaki iz” seçeneğine geç. En son iki çizimi birlikte açıp noktaların üst kenara uzaklıklarını karşılaştır.</p>
@@ -26,5 +46,20 @@
       <details><summary>Yorumun sınırı</summary><p>Tek doğrudan aktarımda ve aynı üst yönü koruduğunda bu ilişki geçerli. Bir ara yüzey daha kullanırsan aktarım sayısını da hesaba kat.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kalip-izi", ({box,line,dot,arrow,label,mint,gold,blue},a,r)=>{
+ for(const x of [20,192]){
+  const b=x>100;
+  box(x,57,140,120,"#2a425e");
+  for(let j=0;j<=10;j++)line(x+14*j,167,x+14*j,177,blue);
+  arrow(x+(b?113:27),113,x+(b?27:113),113,mint);
+  dot(x+1.4*(b?100-a:a),b&&r?143:82,8,gold);
+  label(x+70,37,b?(r?"Yarım tur":"Baskı"):"Kalıp");
+  label(x+70,207,(b?100-a:a)+" mm",gold,18);
+ }
+ return "Nokta soldan "+(100-a)+" mm uzakta. "+(r?"Yarım turda okun altına geçti.":"Baskıda okun üstünde kaldı.");
+});
+</script>
 </body>
 </html>

@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Penrose Döşemesi Laboratuvarı</title>
-<meta name="description" content="Robinson üçgenlerini altın oranla böl; Penrose yamasını kur, sayıları geometriyle karşılaştır ve işaretsiz dörtgenlerin neden periyodik döşenebildiğini keşfet.">
+<meta name="description" content="Çarkın tek dilimi bütün parçaların oranını verir mi? Bir ince üçgenden başla ve her turda oluşan iki türün sayısını bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <style>
 .pr-intro{display:flex;gap:20px;justify-content:space-between;align-items:center;border-block:1px solid var(--border);padding:16px 0;margin:22px 0}.pr-intro p{margin:0;line-height:1.65;max-width:690px}.pr-phi{font-size:1.5rem;white-space:nowrap;color:var(--accent-warm)}.pr-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}.pr-tabs button{font:inherit;text-align:left;padding:13px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:8px;cursor:pointer}.pr-tabs small{display:block;color:var(--text-muted);font-size:.7rem;margin-bottom:5px}.pr-tabs [aria-selected=true]{border-color:var(--accent-warm);box-shadow:inset 0 -3px var(--accent-warm)}.pr-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:20px;align-items:start}.pr-stage,.pr-panel{min-width:0;display:grid;gap:14px}.pr-panel{padding:20px;border:1px solid var(--border);background:var(--bg-card);border-radius:12px}.pr-panel h2{font-size:1.15rem;margin:0}.pr-note,.pr-caption{font-size:.85rem;line-height:1.65;margin:0}.pr-caption{color:var(--text-muted)}.pr-field{display:grid;gap:7px}.pr-field label{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}.pr-field output{font-variant-numeric:tabular-nums;color:var(--accent-warm)}.pr-field input[type=range]{width:100%;margin:0}.pr-field select{width:100%;font:inherit;padding:9px;min-width:0}.pr-actions{display:flex;gap:8px;flex-wrap:wrap}.pr-actions button{font:inherit;font-size:.85rem;padding:9px 12px;cursor:pointer}.pr-actions button:disabled{opacity:.4;cursor:default}.pr-check{display:flex;gap:9px;align-items:center;font-size:.85rem}.pr-check input{width:auto}.pr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pr-stat{border:1px solid var(--border);padding:13px;border-radius:9px;background:var(--bg-card);min-width:0}.pr-stat small{display:block;color:var(--text-muted);font-size:.75rem;margin-bottom:6px}.pr-stat strong{font-size:1.1rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.pr-status{padding:13px 16px;line-height:1.65;font-size:.86rem;background:var(--bg-card);border-left:3px solid var(--accent-warm);margin:0;overflow-wrap:anywhere}.pr-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem}.pr-legend span:before{content:'';display:inline-block;width:12px;height:12px;background:#d6a353;margin-right:7px;vertical-align:-1px}.pr-legend .pr-b:before{background:#467b8c}.pr-legend .pr-line:before{height:2px;background:var(--accent-warm);vertical-align:4px}.pr-formula{background:var(--bg-input);padding:13px;line-height:1.8;overflow-wrap:anywhere;border-radius:8px;font-size:.94rem}.pr-table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}.pr-table th,.pr-table td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--border)}.pr-table th:first-child,.pr-table td:first-child{text-align:left}.pr-table tr.pr-current td{background:var(--bg-input);color:var(--accent-warm)}.pr-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.pr-notes article{border-top:1px solid var(--border);padding-top:15px}.pr-notes h2{font-size:1.03rem;margin:0 0 9px}.pr-sources{font-size:.82rem;line-height:1.7;margin-top:24px}.pr-sources a{overflow-wrap:anywhere}.pr-sources summary{cursor:pointer;color:var(--accent)}body.app-page canvas.pr-canvas{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid var(--border);border-radius:12px;touch-action:manipulation}body.app-page canvas.pr-rule-canvas{aspect-ratio:6/5}
 @media(max-width:760px){.pr-grid{grid-template-columns:1fr}.pr-panel{padding:16px}.pr-tabs{gap:6px}.pr-tabs button{font-size:.8rem;padding:10px 8px}.pr-tabs small{font-size:.64rem}.pr-intro{display:block}.pr-phi{display:block;margin-top:10px;font-size:1.3rem}.pr-notes{grid-template-columns:1fr}.pr-stat strong{font-size:1rem}.pr-table th,.pr-table td{padding:7px 5px;font-size:.76rem}}
 </style>
 <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-oruntu.js"></script>
@@ -18,7 +19,26 @@
 <body class="app-page" data-page="penrose-dosemesi">
 <div class="app-content">
 <h1>Penrose Döşemesi</h1>
-<p class="hint">İki üçgeni aynı kuralla tekrar tekrar böl. Desen büyümeden ayrıntı kazanır; sayılar altın orana yaklaşır. Peki düzenli olmak, öteleyince kendisiyle çakışmak demek mi?</p>
+<section class="field-study" data-after-concepts id="ucgen-aileleri" aria-labelledby="ucgen-aileleri-baslik">
+  <h3 id="ucgen-aileleri-baslik">Bir dilimden say</h3>
+  <p>Bir ince üçgenden başla ve her turda oluşan iki türün sayısını bul. On dilime geçtiğinde oranın değişip değişmediğini kontrol et.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir dilimin sayımında her ince ve geniş üçgenin yerini alan yeni üçgen simgeleri" aria-describedby="ucgen-aileleri-sonuc">
+    <defs><linearGradient id="ucgen-aileleri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ucgen-aileleri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ucgen-aileleri-a">Kuşak <b></b></label><input id="ucgen-aileleri-a" type="range" min="0" max="5" step="1" value="2" data-unit=""></div>
+  <label for="ucgen-aileleri-b"><input type="checkbox" id="ucgen-aileleri-b">Toplamları on dilim için ver</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kuşakları ilerlet">Kuşakları ilerlet</button>
+    <label for="ucgen-aileleri-hiz">Hız</label>
+    <select id="ucgen-aileleri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ucgen-aileleri-sonuc" for="ucgen-aileleri-a ucgen-aileleri-b"></output>
+  <p>Çizim hep bir dilimi gösterir. Kutuyu işaretleyince sayılar on dilimin toplamını verir. Üçgenlerin çizimdeki konumu döşemedeki gerçek konumlarını göstermez.</p>
+</section>
 <div class="pr-intro"><p>Burada <strong>yönlü Robinson üçgenleriyle</strong> sonlu Penrose yamaları kurulur. İki üçgen biçiminin her birinde iki ayna yönü vardır. Sonsuz döşeme hakkındaki teorem ile sonlu hesap ayrı tutulur.</p><span class="pr-phi">φ = (1 + √5) / 2</span></div>
 <div class="pr-tabs" role="tablist" aria-label="Penrose deneyleri">
 <button class="app-btn-ghost" id="tab-patch" role="tab" aria-controls="panel-patch" aria-selected="true"><small>01 · Geometriden sayıya</small>Yamayı kur</button>
@@ -83,7 +103,7 @@
 <div class="pr-notes"><article><h2>Aperiyodiklik nereden gelir?</h2><p class="pr-note">Penrose'un uygun işaretlerle eşlenmiş karoları sonsuz düzlemde sıfırdan farklı hiçbir ötelemeyle bütünüyle çakışmaz. Teorem eşleme kurallarına ve zorladıkları hiyerarşiye dayanır. Bu sayfa serbest karo yerleştirme veya eşleme oklarını denetleme aracı değildir; ilk iki sekmede uyumlu yönlü bölme kuralı uygulanır.</p></article><article><h2>Bir oran neleri kanıtlamaz?</h2><p class="pr-note">İrrasyonel karo sıklığı, sonlu temel hücreli iki yönlü periyodik örgüyle bağdaşmaz. Bu argüman tek başına her tür tek yönlü öteleme simetrisini dışlamaz. Sonlu yamanın görünüşü ve ekrandaki B / A oranı, sonsuz Penrose döşemesinin aperiyodiklik ispatı yerine geçmez.</p></article></div>
 </section>
 <p class="pr-status" style="margin-top:23px"><strong>Modelin sınırı.</strong> En çok 7 bölme, sonlu üçgenler ve çift duyarlıklı koordinatlar kullanılır. İlk sekmedeki sayımlar kırpılmamış yamanın tamamına aittir; yakınlaştırma sayıları değiştirmez. Eşlenen dörtgen sayısı ile üçgen sayısı, sınır yarımları yüzünden aynı oranı vermek zorunda değildir. <kbd>R</kbd> açık sekmeyi sıfırlar; form denetimlerinde kısayol devreye girmez.</p>
-<details class="pr-sources"><summary>Geometri ve teorem için kaynaklar</summary><ul>
+<details data-reading-sources class="pr-sources"><summary>Geometri ve teorem için kaynaklar</summary><ul>
 <li><a href="https://www.math.utah.edu/~treiberg/PenroseSlides.pdf" target="_blank" rel="noopener">Andrejs Treibergs · University of Utah · Penrose Tiling</a> — yarım dörtgenler, bölme, sayım ve hiyerarşi; slayt 28–31, 42–45, 49–51.</li>
 <li><a href="https://tilings.math.uni-bielefeld.de/substitution/robinson-triangle/" target="_blank" rel="noopener">Bielefeld Tilings Encyclopedia · Robinson Triangle</a> — iki biçimin sol/sağ yönleri ve bölmedeki zorunlu ayrım.</li>
 <li><a href="https://personal.math.ubc.ca/~cass/courses/m308-02b/projects/schweber/penrose.html" target="_blank" rel="noopener">Ianiv Schweber · University of British Columbia · Penrose Tilings</a> — dört yönlü üçgen türü, eşleme ve yerine koyma.</li>
@@ -133,8 +153,29 @@ const tabs=['patch','rule','period'];function openTab(name,focus=false){state.ta
 tabs.forEach((name,i)=>{$('tab-'+name).addEventListener('click',()=>openTab(name));$('tab-'+name).addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%3;else if(e.key==='ArrowLeft')next=(i+2)%3;else if(e.key==='Home')next=0;else if(e.key==='End')next=2;else return;e.preventDefault();openTab(tabs[next],true);});});
 for(const id of ['patchDepth','patchZoom','patchView','ruleType','ruleHand','ruleDepth','ruleLength','periodType','periodA','periodB'])$(id).addEventListener('input',()=>{state[id]=id==='patchView'?$(id).value:Number($(id).value);render();});$('ruleGuides').addEventListener('change',()=>{state.ruleGuides=$('ruleGuides').checked;render();});
 for(const tab of tabs)$(tab+'Reset').addEventListener('click',()=>reset(tab));$('patchNext').addEventListener('click',()=>{state.patchDepth=Math.min(7,state.patchDepth+1);sync();render();});$('ruleNext').addEventListener('click',()=>{state.ruleDepth=Math.min(4,state.ruleDepth+1);sync();render();});for(const[id,n]of [['patchStart',0],['patchThree',3],['patchSeven',7]])$(id).addEventListener('click',()=>{state.patchDepth=n;state.patchZoom=1;sync();render();});for(const[id,a]of [['periodUnit',1],['periodHalf',.5],['periodZero',0]])$(id).addEventListener('click',()=>{state.periodA=a;state.periodB=0;sync();render();});
-window.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,a,[contenteditable=true]'))return;if(e.key.toLowerCase()==='r')reset(state.tab);});const ro=new ResizeObserver(()=>render());['patchCanvas','ruleCanvas','periodCanvas'].forEach(id=>ro.observe($(id)));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});window.PenroseLab.getState=()=>({...state});sync();render();
+window.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,a,[contenteditable=true]'))return;if(e.key.toLowerCase()==='r')reset(state.tab);});const ro=new ResizeObserver(() => requestAnimationFrame(()=>render()));['patchCanvas','ruleCanvas','periodCanvas'].forEach(id=>ro.observe($(id)));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});window.PenroseLab.getState=()=>({...state});sync();render();
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ucgen-aileleri", ({path,label,box,mint,gold,fmt},n,all)=>{
+    let a=1,b=0;
+    for(let j=0;j<n;j++)[a,b]=[a+b,a+2*b];
+    const k=all?10:1;
+    label(176,25,"Tek dilim · "+n+". kuşak");
+    const count=a+b,cols=Math.min(count,15),rows=Math.ceil(count/cols);
+    const cell=Math.min(96,315/cols,132/rows);
+    for(let i=0;i<count;i++){
+      const row=Math.floor(i/cols),len=Math.min(cols,count-row*cols);
+      const x=176+cell*(i%cols-(len-1)/2),y=101+cell*(row-(rows-1)/2);
+      const w=cell*(i<a ? .19 : .42),h=cell*.38,c=i<a?gold:mint;
+      path([[x-w,y+h],[x,y-h],[x+w,y+h],[x-w,y+h]],c,1,c);
+    }
+    label(87,192,"İnce "+k*a,gold);label(263,192,"Geniş "+k*b,mint);
+    label(176,226,"Oran "+fmt(b/a));
+    return k+" dilimde "+k*(a+b)+" üçgen. Geniş / ince = "+k*b+" / "+k*a+".";
+  });
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Dalga Süperpozisyonu: Girişim, Vuru ve Dalga Paketleri</title>
-  <meta name="description" content="Bir ipte karşılaşan iki atmayı durdur. İp dümdüz göründüğünde hız okları ne söylüyor? Bir sonraki kareyi kestir, sonra aynı toplamayı iki sesle dene.">
+  <meta name="description" content="İki atmayı ipin ortasında buluştur. Bir anlığına kaybolan şekillerin neden yeniden ortaya çıktığını hareketten oku.">
   <style>
     .ds-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .ds-tabs button { flex: 1; padding: 13px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -66,6 +66,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -74,7 +75,26 @@
 
 <div class="app-content">
   <h1>Dalga Süperpozisyonu: Girişim, Vuru ve Dalga Paketleri</h1>
-  <p class="hint">Karşılaşma anında ipi durdur ve hız eğrisini oku. Sonra iki sürekli dalgayı üst üste getir. Aynı yerde sessiz kalan bir noktayla düzenli aralıklarla güçlenen bir sesi nasıl ayırt edersin?</p>
+  <section class="field-study" data-after-concepts id="iki-atma" aria-labelledby="iki-atma-baslik">
+  <h3 id="iki-atma-baslik">Tam ortada durdur</h3>
+  <p>İlk atma +3 cm. İkinciyi seç. Süreyi 1 saniyeye getir, sonra biraz ilerlet. Düz çizgi kalıcı mı?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üstte iki bağımsız atma, altta aynı ipte üst üste geldiklerinde oluşan toplam." aria-describedby="iki-atma-sonuc">
+    <defs><linearGradient id="iki-atma-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-atma-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-atma-a">Süre <b></b></label><input id="iki-atma-a" type="range" min="0" max="2" step="0.02" value="0.8" data-unit=" s"></div>
+  <div class="field-row"><label for="iki-atma-b">Sağdan gelen atma <b></b></label><input id="iki-atma-b" type="range" min="-3" max="3" step="0.5" value="-3" data-unit=" cm"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Atmaları geçir">Atmaları geçir</button>
+    <label for="iki-atma-hiz">Hız</label>
+    <select id="iki-atma-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-atma-sonuc" for="iki-atma-a iki-atma-b"></output>
+  <p>Yansımaları ve enerji kayıplarını dışarıda bıraktık. Ölçek iki çizimde de aynı.</p>
+</section>
 
   <div class="ds-tabs" role="tablist" aria-label="Süperpozisyon deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-sum" role="tab" aria-controls="panel-sum" aria-selected="true" tabindex="0">01 · İki dalganın toplamı</button>
@@ -336,7 +356,7 @@
     </div>
   </section>
 
-  <details class="ds-sources">
+  <details data-reading-sources class="ds-sources">
     <summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
     <p>Bütün deneyler doğrusal ortam varsayar: süperpozisyon tam olarak geçerlidir. Gerçek ipte sönüm, sertlik ve büyük genlikte gerilim değişimi; gerçek su dalgasında kırılma, yüzey gerilimi ve sığ dip bu resmi bozar. Sayılar ondalık virgülle yazılır; ölçülen ve kuram değerleri aynı yuvarlama kuralıyla gösterilir. v, c, μ, T ve α öğretim değerleridir; g = 9,81 m/s² alınmıştır.</p>
     <ul id="dsSources">
@@ -931,10 +951,25 @@
   }
   sumCalc(); beatCalc(); pulseInit(); packetInit();
   for (const name of ["sum", "beat", "pulse", "packet"]) setRun(name, true);
-  new ResizeObserver(drawActive).observe(document.querySelector(".app-content"));
+  new ResizeObserver(() => requestAnimationFrame(() => drawActive())).observe(document.querySelector(".app-content"));
   new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-atma", ({line,path,label,blue,mint,gold,grid,fmt,pi},t,b)=>{
+  const wave=(x,c)=>Math.abs(x-c)<35?(1+Math.cos((x-c)*pi/35))/2:0;
+  const u=176+102*(t-1),v=352-u;
+  for(const y of [57,162])line(24,y,328,y,grid);
+  line(176,18,176,213,grid,1,"5 4");
+  for(const [y,L,R,c]of [[57,3,0,blue],[57,0,b,gold],[162,3,b,mint]]){
+    path(Array.from({length:153},(_,j)=>{const x=24+2*j;return [x,y-8*(L*wave(x,u)+R*wave(x,v))]}),c,3);
+  }
+  const m=(3+b)*wave(176,u);
+  label(176,235,"Ortada "+fmt(m)+" cm",mint,17);
+  return t===1?(b===-3?"İp bir an düz. Zamanı ilerlet.":"Merkezler çakıştı."):"Atmalar "+(t<1?"yaklaşıyor.":"ayrılıyor.");
+});
 </script>
 </body>
 </html>

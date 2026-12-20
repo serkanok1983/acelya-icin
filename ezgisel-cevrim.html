@@ -4,18 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Eksen çevresinde ezgisel çevrim</title>
-  <meta name="description" content="Bir besteci re notasını başlangıç ve ayna noktası seçiyor. Bir ezginin iniş ve çıkışlarını tersine çevirirken aynı yarım ses uzaklıklarını nasıl korursun?">
+  <meta name="description" content="Ayna çizgisini değiştirerek aynı seslerin hangi yönde ve kaç yarım ses kaydığını dinliyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
   <script src="shared/app.js"></script>
   <script defer src="shared/insan-karsilastirma.js"></script>
+<script defer src="shared/ezgi-dinle.js"></script>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-musiki.js"></script>
 </head>
 <body class="app-page" data-page="ezgisel-cevrim">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Eksen çevresinde ezgisel çevrim</h1><p>Bir ezginin iniş ve çıkışlarını tersine çevirirken aynı yarım ses uzaklıklarını nasıl korursun?</p></header>
+<section id="ezgi-aynasi" class="field-study" data-after-concepts aria-labelledby="ezgi-aynasi-baslik">
+  <h3 id="ezgi-aynasi-baslik">Re’nin iki yanı</h3>
+  <p>İlk ses hep re. İlk motifin son sesini ve kesikli ekseni değiştir. Hangi seçimde aynadaki ilk ses de re kalıyor?</p>
+  <svg viewBox="0 0 352 222" role="img" aria-label="Sarı ezgi ve mavi çevrimin kesikli eksene göre yarım ses uzaklıkları" aria-describedby="ezgi-aynasi-sonuc"></svg>
+  <label for="ezgi-aynasi-a">Son ses</label>
+  <select id="ezgi-aynasi-a"><option value="67">Sol</option><option value="65">Fa</option><option value="64">Mi</option></select>
+  <label for="ezgi-aynasi-b">Eksen</label>
+  <select id="ezgi-aynasi-b"><option value="62">Re</option><option value="63">Mi bemol</option></select>
+  <button class="app-btn-ghost" type="button" data-ezgi aria-pressed="false" style="min-height:44px;margin-bottom:.6rem">Seçimini dinle</button><span role="status"></span>
+  <output id="ezgi-aynasi-sonuc" for="ezgi-aynasi-a ezgi-aynasi-b"></output>
+  <p>Sarı çizgi kaynağı, mavi çizgi dinleyeceğin çevrimi gösteriyor. İlk notada renkler çakışırsa başlangıç perdesi korunmuştur.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki icrayı karşılaştır</h2>
       <p>Bir besteci re notasını başlangıç ve ayna noktası seçiyor. Üç seslik ilk motifte re, mi ve sol duyuluyor. Önce komşu sesler arasındaki adımı say. Ardından re’den başlayarak aynı adımları bu kez karşı yönde atan ikinci motifi dinle.</p>
@@ -26,5 +39,31 @@
       <details><summary>Yorumun sınırı</summary><p>Bu karşılaştırmada kromatik yarım sesler esas alındı. Bir dizinin içinde derece sayarak yapılan çevrimde adım adları korunurken yarım ses uzaklıkları farklı çıkabilir.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("ezgi-aynasi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const button = box.querySelector("[data-ezgi]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const last = +first.value, axis = +second.value;
+    const name=n=>["la","si♭","si","do","do♯","re","mi♭","mi","fa","fa♯","sol"][n-57];
+    const tones=[62,64,last], inv=tones.map(n=>2*axis-n);
+    const notes=inv.map((n,i)=>[i*.4,n,.32,.65]), duration=1.2;
+    const y=n=>121-12*(n-62);
+    const row=(pitches,color,mirror)=>`<polyline points="${pitches.map((n,i)=>[68+i*108,y(n)].join(",")).join(" ")}" stroke="${color}" stroke-width="3" fill="none"/>`+pitches.map((n,i)=>`<g ${mirror?'data-nota="'+i+'"':""}><circle cx="${68+i*108}" cy="${y(n)}" r="${mirror?5:9}" fill="${color}"/><text x="${68+i*108}" y="${y(n)+(mirror?(n>tones[i]?-14:25):(n<inv[i]?25:-14))}" fill="${color}">${name(n)}</text></g>`).join("");
+    svg.innerHTML=`<text x="176" y="22">Eksen · ${name(axis)}</text><path d="M16 ${y(axis)}H336" stroke="#b5c7d7" stroke-dasharray="5 5"/>`+row(tones,"#ffd182",false)+row(inv,"#79ebdb",true);
+    if(!reduce.matches)svg.querySelectorAll("[data-nota]").forEach((g,i)=>g.animate([{transform:"translateY("+(y(tones[i])-y(inv[i]))+"px)"},{transform:"none"}],470));
+    result.textContent="Çevrim "+inv.map(name).join(" · ")+". Son ses eksenin "+Math.abs(last-axis)+" yarım ses altında.";
+    button.dataset.ezgi = JSON.stringify(notes);
+    button.dataset.sure = String(duration);
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

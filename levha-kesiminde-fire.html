@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Levha Yerleşiminde Kesim Firesi · Açelya’nın Yeri</title>
-  <meta name="description" content="72 × 60 cm’lik bir levhaya on parça sığacak kadar alan var. Bütün parçaları aynı yöne çevirince neden dokuzda kalıyorsun? Son sırayı döndürmeyi dene.">
+  <meta name="description" content="Bir çizginin kalınlığı kaç parçaya mal olur? Eni 72 cm yapıp kesim payını ekle. Sonra eni bir santimetre artır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="levha-kesiminde-fire">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Levha Yerleşiminde Kesim Firesi</h1><p>24 × 18 cm parçaları iki yönde yerleştir. Önce artan şeridi ölç, sonra bir sırayı döndürerek yeni bir plan çiz.</p></header>
+    <section class="field-study" data-after-concepts id="kesim-payi" aria-labelledby="kesim-payi-baslik">
+  <h3 id="kesim-payi-baslik">Testere payını ekle</h3>
+  <p>Eni 72 cm yapıp kesim payını ekle. Sonra eni bir santimetre artır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İkişer sıra hâlinde yan yana sığan 18 cm genişliğinde dikdörtgenler" aria-describedby="kesim-payi-sonuc">
+    <defs><linearGradient id="kesim-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kesim-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kesim-payi-a">Levha eni <b></b></label><input id="kesim-payi-a" type="range" min="58" max="78" step="1" value="72" data-unit=" cm"></div>
+  <label for="kesim-payi-b"><input type="checkbox" id="kesim-payi-b">Aralara 2 mm kesim payı koy</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Levhayla birlikte say">Levhayla birlikte say</button>
+    <label for="kesim-payi-hiz">Hız</label>
+    <select id="kesim-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kesim-payi-sonuc" for="kesim-payi-a kesim-payi-b"></output>
+  <p>Şema yalnız en boyunca iç aralıkları ayırıyor. İki sıranın yüksekliği için gereken yerin hazır olduğunu varsayıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="cm" data-unit="parça" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Yüksekliği sabitle, eni değiştir</h2>
       <p>Bu kez levhanın yüksekliği 60 cm’de kalıyor. Enini seç. 24 × 18 cm’lik parçalar bir planda hep yatay, diğerinde hep düşey. Eni artırdığında ilk yeni sütun hangi planda açılıyor?</p>
@@ -45,5 +65,19 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Her yerleşimde bir sıraya sığan tam parça sayısını tam sıra sayısıyla çarp.</p><p>Yatay dizilimde bir sıraya ⌊en/24⌋, düşey dizilimde ⌊en/18⌋ parça girer. 60 cm yükseklikte sırasıyla üç ve iki sıra sığar.</p><p>Parçaları farklı yönlerde birlikte yerleştirme, desen yönü, kesim izi ve malzeme kusurları bu iki planın dışında.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kesim-payi", ({box,label,line,gold,mint,fmt},w,k)=>{
+ const d=k?.2:0,n=Math.floor((w+d)/(18+d)),used=n*18+(n-1)*d;
+ box(20,44,w*4,136,"#815743",0);
+ for(let i=0;i<n;i++){
+   for(let y of [46,113])box(21+4*i*(18+d),y,70,64,"#68c7b2",1);
+   if(i&&k)line(20+4*i*(18+d)-.4,44,20+4*i*(18+d)-.4,180,gold,1);
+ }
+ label(176,27,"Bir sırada  "+n+" parça");
+ label(176,217,"Kenar artığı  "+fmt(w-used)+" cm",mint);
+ return "İki sırada "+2*n+" parça. Bir sıra için en az "+fmt(used)+" cm gerekiyor. "+(k?"Her iç kesim 0,2 cm yer kaplıyor.":"İç kesimler genişlik kaybettirmiyor.");
+});
+</script>
 </body>
 </html>
