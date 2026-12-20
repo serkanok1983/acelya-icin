@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 212/500 ders tamamlandı.** İlk sekiz dersin ardından on yedi turda 204 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada makineler, taşıtlar ve otomatik kontrol var. Kalan 288 ders 24 tura ayrıldı.
+**20 Aralık 2026 · 224/500 ders tamamlandı.** İlk sekiz dersin ardından on sekiz turda 216 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada matrisler, analiz ve matematiksel yapılar var. Kalan 276 ders 23 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -405,6 +405,31 @@ Gökyüzündeki iki hilal de aynı soruyu başka bir biçimde sorduruyor. Aydın
 390 × 844 piksel Chromium görünümünde `9d16b32` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 6,51 ekrandan 1,69 ekrana, çözümlü örneğinki 18,89 ekrandan 4,02 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Sayfa başından ortalama uzaklığı 6,57 ekrandan 16,59 ekrana çıktı. Bunlar yerleşim ölçümleri. Öğrenmeyi değerlendirirken öğrencinin tahminini değiştirip değiştirmediğine ve bunun nedenini hangi ölçümle açıkladığına bakacağız.
 
 48 deney ve 12 yorum sorusu için eski sürümdeki sorulara deneme yanıtları ve gözlemler kaydettik. Yeni sorulara farklı yanıtlar verdik. 60 kaydın her birinde önceki soru, yanıt ve gözlem korundu. Eski ve yeni yanıtları defterde birlikte açtık. Önceki sürümün önbelleğiyle başladığımız ayrı bir denemede 12 derse güncellemeden sonra çevrimdışıyken de eriştik.
+
+## Makineler, taşıtlar ve otomatik kontrol turu
+
+Banttan iki kutu geçti. Sayaçta neden bir yazıyor? Kutuları görünce saymak kolay. Denetleyici ise yalnızca okuma anlarında ışığın kesilip kesilmediğini biliyor. Öğrenci kutuların arasını açmadan ilk okuma anını kaydırıyor. İki kutu arasındaki boşluğa bir okuma denk geldiğinde sayacın ikinci kutuyu da fark ettiğini görüyor. Ardından aynı sorunu bir serginin girişinde, ziyaretçileri sayarken çözmeye çalışıyor.
+
+Bu turdaki her derste öğrencinin ilk açıklamasını sınayabileceği ikinci bir durum var. Örneğin yaylı kamerayı daha az sarsan ayar, zemin daha hızlı titreşince ne yapar? Aynı miktarda enerji geri kazanabilecek iki otomobilin bataryalarında farklı miktarda boş yer varsa durduklarında ne ölçeriz?
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Makine mühendisliği](https://serkanok1983.github.io/acelya-icin/makine-muhendisligi.html#kameranin-yayi) | Yaylı kameranın altındaki platformun titreşim frekansını seçip iki sönüm ayarını karşılaştırıyor. | Sönümü artırmak 10 Hz’te kamerayı sakinleştirirken 30 Hz’te neden daha çok hareket iletiyor? |
+| [Hidrolik sistemler](https://serkanok1983.github.io/acelya-icin/hidrolik-sistemler.html#milin-payi) | Mil kesitini ve hareket yönünü değiştirip pistonun aldığı yolu giren ve çıkan yağ hacimleriyle eşleştiriyor. | Piston geri çekilirken silindirden nasıl girenden fazla yağ çıkabilir? |
+| [PLC, hidrolik, pnömatik, CNC ve CAD/CAM](https://serkanok1983.github.io/acelya-icin/plc-hidrolik-pnomatik-cnc-cadcam.html#iki-kutuyu-say) | Kutuların arasındaki süreyi ve ilk okuma anını seçip sayacı artıran geçişleri izliyor. | Algılayıcı ışığın kesildiğini dört kez bildirdiği hâlde sayaç neden iki kutudan yalnız birini sayıyor? |
+| [Mekatronik](https://serkanok1983.github.io/acelya-icin/mekatronik-muhendisligi.html#milin-iki-acisi) | Bir milin iki fotoğrafını aynı sayaçla okuyor. Çizgi sayısını artırıp ilk kez hangi ayarda iki farklı sayım aldığını buluyor. | Tur başına 24 çizgi, 42° ile 54°’yi ayırabiliyor. Peki 42° ile 44°’yi hangi yeni ölçüm ayırır? |
+| [Robotik ve kinematik](https://serkanok1983.github.io/acelya-icin/robotik-ve-kinematik.html#dirsek-siniri) | İki çemberin kesişimlerini izleyerek kalemin hem en uzak hem en yakın erişim sınırını buluyor. Parça boylarını eşitleyip tabanı hedefliyor. | Kalem tabana döndüğünde eşit boydaki iki parçanın dirseği neden tek bir noktaya bağlı kalmaz? |
+| [Otomotiv mühendisliği](https://serkanok1983.github.io/acelya-icin/otomotiv-muhendisligi.html#ceyrek-tur) | Krankı döndürüp pistonu yarı yolda durduruyor. Aynı hareketi kısa ve uzun biyelle tekrarlıyor. | Krank çeyrek tur döndüğünde piston yarı yolu niçin çoktan geçmiş oluyor? |
+| [Elektrikli araçlar](https://serkanok1983.github.io/acelya-icin/elektrikli-araclar.html#fren-paylari) | Bir otomobili yavaşlatıyor, bataryadaki boş yeri değiştirip başlangıçtaki 100 Wh’nin nasıl paylaşıldığını izliyor. | %70 geri kazanımda ve yarı hızda bataryaya 52,5 Wh yerine 40 Wh dönmesini nasıl açıklarsın? |
+| [Aerodinamik](https://serkanok1983.github.io/acelya-icin/ucak-muhendisligi-ve-aerodinamik.html#kanadin-iki-yarisi) | Kanadın ön ve arka yarısındaki basınç farklarını değiştirip kaldırmayı 20 N düzeyinde tutuyor. | Kaldırma değişmediği hâlde basınç merkezi nasıl 25 cm geriye kayabilir? |
+| [Gemi makineleri](https://serkanok1983.github.io/acelya-icin/gemi-makineleri-isletme-muhendisligi.html#duba-dengesi) | Aynı açıda yatmış bir dubanın ağırlık merkezini yükseltiyor, iki kuvvetin etki doğrularını karşılaştırıyor. | Sağa yatan dubada mavi ok sarının soluna geçince momentin yönü neden değişir? |
+| [Otonom araçlar ve İHA](https://serkanok1983.github.io/acelya-icin/otonom-araclar-ve-iha.html#koridorda-konum) | Müzedeki aracın konumunu tekerlek ve kamera verileriyle kestiriyor. Kameranın hata payını değiştirip zemin kaydını açıyor. | Tahmin aralığı daralırken tahminin gerçek konuma uzaklığı neden artabiliyor? |
+| [Kontrol kuramı](https://serkanok1983.github.io/acelya-icin/kontrol-kurami.html#rafin-hizasi) | Yük platformunun raf hizasına ilk ve son girişlerini buluyor. Kabul aralığını değiştirip aynı hareketi yeniden inceliyor. | Sönüm oranı 0,70 iken aynı platformun yerleşme süresi neden 5,98 saniyeden 2,90 saniyeye iniyor? |
+| [Elektronik mühendisliği](https://serkanok1983.github.io/acelya-icin/elektronik-muhendisligi.html#tek-yonlu-dalga) | Diyotu ters çevirip kaynak ve direnç gerilimlerini aynı anda okuyor. İdeal diyotla 0,7 V düşümlü modeli karşılaştırıyor. | Hangi yarım dalganın geçtiğini ve tepe geriliminin ne kadar azaldığını devrenin hangi özellikleri belirliyor? |
+
+390 × 844 piksel Chromium görünümünde `bfc4c2c` sürümüyle karşılaştırdık. Bu 12 derste sayfa başından ana fikir başlığına ortalama uzaklık 7,42 ekrandan 1,71 ekrana, çözümlü örneğe uzaklık 19,64 ekrandan 4,09 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Düğmenin sayfa başına uzaklığı 7,48 ekrandan 17,35 ekrana çıktı. Bu ölçümler sayfa düzenini gösteriyor. Öğrenmeyi değerlendirirken öğrencinin yeni durum için hangi gözlemi kullandığına bakacağız.
+
+48 deney ve 12 yorum sorusu için önceki sürümdeki sorulara deneme yanıtları ve gözlemler kaydettik. Güncel soruları yanıtladıktan sonra eski ve yeni kayıtları defterde birlikte açtık. Önceki sürümün önbelleğini güncelleyip bağlantıyı kestiğimizde 12 ders de yeniden açıldı.
 
 ## Her ders için çalışma biçimi
 

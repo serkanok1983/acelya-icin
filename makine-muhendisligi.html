@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Makine Mühendisliği: Çevrim, Dişli, Titreşim ve Isı</title>
-<meta name="description" content="Gaz türbininde verim neden sıcaklığa değil basınç oranına bakar, yay titreşimi ne zaman keser, beş santim köpük neden tuğla duvardan çok yalıtır? Dört deneyde önce ölç, sonra formülle karşılaştır.">
+<meta name="description" content="Titreşen bir kızağın üstünde kamerayı sabit tutmayı dene. Ardından türbinde, dişlide ve ısı geçişinde giriş ile çıkışın nasıl değiştiğini izle.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -63,6 +63,7 @@ body.app-page canvas.mm-canvas.mm-low{aspect-ratio:1.5}
 .mm-table td,.mm-table th{padding:8px 6px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-muhendislik.js"></script>
@@ -70,7 +71,48 @@ body.app-page canvas.mm-canvas.mm-low{aspect-ratio:1.5}
 <body class="app-page" data-page="makine-muhendisligi">
 <main class="app-content">
 <h1>Makine Mühendisliği: Çevrim, Dişli, Titreşim ve Isı</h1>
-<p class="hint">Dört deney, tek alışkanlık: önce ölç, sonra formülle karşılaştır. Çevrimin alanını say, dişlinin turunu say, titreşimin genliğini ve duvardan geçen ısıyı sayısal çözümden oku; kuram yanında dursun.</p>
+<section class="field-study" id="kameranin-yayi" data-after-concepts aria-labelledby="tit-baslik">
+  <h3 id="tit-baslik">Kamerayı en az hangi ayarda sarsarsın?</h3>
+  <p>Bir kameranın altındaki platform 2 mm genlikle titriyor. Kamera ile yay birlikte saniyede 10 kez salınma eğiliminde. Önce platformu bu hızda titreştir. Sönümü artırınca ne oluyor? Aynı deneyi 30 Hz’te tekrarla.</p>
+  <svg viewBox="0 0 352 265" role="img" aria-label="Yay ve sönümleyici üstündeki kamera. Sağda iki hareketin orta çizgiden en büyük uzaklıkları aynı ölçekte." aria-describedby="tit-sonuc">
+    <defs>
+      <linearGradient id="tit-metal"><stop stop-color="#7299bd"/><stop offset=".45" stop-color="#e1f8ff"/><stop offset="1" stop-color="#54718a"/></linearGradient>
+      <radialGradient id="tit-mercek"><stop stop-color="#121936"/><stop offset=".45" stop-color="#2d6390"/><stop offset=".86" stop-color="#131e36"/><stop offset="1" stop-color="#85edd2"/></radialGradient>
+    </defs>
+    <path d="M16 12H173V243H16Z" fill="#0a1728"/>
+    <path d="M28 18V240M160 18V240" stroke="url(#tit-metal)" stroke-width="6"/>
+    <g id="tit-sinir" fill="#67efd9" opacity=".12"><rect x="34" width="120"/></g>
+    <path d="M28 80H170M28 216H170" stroke="#afcae0" stroke-dasharray="4 4"/>
+    <g id="tit-kamera">
+      <rect x="42" y="-19" width="104" height="38" rx="6" fill="#346d77" stroke="#6ce9cc" stroke-width="2"/>
+      <path d="M67 -19L73 -26H108L114 -19" fill="#7db8bb"/>
+      <circle cx="93" r="17" fill="url(#tit-mercek)"/><circle cx="87" cy="-6" r="3.5" fill="#f9fffb" opacity=".7"/>
+      <circle cx="135" cy="-9" r="3" fill="#ff9a81"/><path d="M49 5H68M49 10H68" stroke="#96c9c4" stroke-width="2"/>
+    </g>
+    <path id="tit-yay" stroke="#70efcf" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <path id="tit-kol" stroke="#d3e5ed" stroke-width="4"/>
+    <g id="tit-zemin">
+      <rect x="108" y="-47" width="25" height="43" rx="3" fill="url(#tit-metal)"/>
+      <rect id="tit-fren" x="111" y="-44" width="19" height="36" fill="#bb7831"/>
+      <rect x="16" y="-6" width="157" height="12" rx="4" fill="#80bcff"/>
+    </g>
+    <g fill="#b9d4ec"><text x="260" y="26">Genlik</text><text x="260" y="215">Kamera / zemin</text></g>
+    <g fill="#67efd9"><text x="260" y="58">Kamera</text><text id="tit-mm" x="260" y="84" font-size="21"/></g>
+    <g fill="#8fc6ff"><text x="260" y="136">Zemin</text><text x="260" y="162" font-size="21">2 mm</text></g>
+    <path d="M193 102H327M193 180H327" stroke="#32516c" stroke-width="10"/>
+    <rect x="193" y="97" height="10" fill="#67efd9" id="tit-bar"/>
+    <rect x="193" y="175" height="10" width="44" fill="#8fc6ff"/>
+    <text id="tit-oran" x="260" y="244" fill="#ffda84" font-size="22"/>
+  </svg>
+  <div class="field-row"><label for="tit-hz">Zeminin frekansı <b id="tit-frekans"></b></label>
+    <input type="range" id="tit-hz" min="4" max="30" step=".5" value="10"></div>
+  <label for="tit-sonum"><input type="checkbox" id="tit-sonum"> Sönüm oranını 0,18’den 0,50’ye çıkar</label>
+  <button id="tit-oynat" type="button" class="app-btn-ghost" style="min-height:44px;margin-bottom:.6rem">Bir salınımı izle</button>
+  <output id="tit-sonuc" for="tit-hz tit-sonum"></output>
+  <p>Yeşil kuşak, merceğin merkezinin gezdiği aralık. Hareketi düzenli hâle geldikten sonra izliyoruz. Her çevrimi ekranda aynı sürede gösteriyoruz. Böylece genlikleri farklı hızlarda bile karşılaştırabilirsin.</p>
+</section>
+<p>Ardından titreşim yalıtımı bölümünde gerçek bir yay sabiti ve kütle seç. Diğer üç bölümde enerjinin nereye gittiğini çevrim, dişli takımı ve ısı geçişi üzerinden incele.</p>
+
 
 <div class="mm-tabs" role="tablist" aria-label="Makine mühendisliği deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-cyc" role="tab" aria-controls="panel-cyc" aria-selected="true" tabindex="0">01 · Güç çevrimleri</button>
@@ -243,7 +285,8 @@ body.app-page canvas.mm-canvas.mm-low{aspect-ratio:1.5}
 <div class="mm-bottom"><article><h2>Isı da akım gibi dirençle karşılaşır</h2><p class="mm-note">Düz duvarda iletim direnci L/k, yüzeyde taşınım direnci 1/h'dir; seri bağlı dirençler toplanır ve ısı akısı q = ΔT/ΣR olur. Sıcaklık en çok, direnci en büyük katmanda düşer. Kanat bu fikrin tersidir: yüzeyi büyüterek taşınım direncini küçültür, ama kanat boyunca iletim direnci yüzünden uç soğur; kanat verimi bu kaybın ölçüsüdür. Biot sayısı aynı iki direncin oranıdır: Bi = (iç iletim direnci)/(yüzey taşınım direnci).</p></article><article><h2>Model sınırları</h2><p class="mm-note">Kararlı duvar ve kanat problemleri tek boyutludur; ışınım, temas direnci, nem ve ısı köprüsü yoktur, k sıcaklıkla değişmez, h yüzey boyunca sabittir. Kanatta kesit içi sıcaklık farkı yok sayılır (enine Biot sayısı küçük olmalı; durum satırı denetler). Küre deneyinde h sabit, ortam sıcaklığı sabit, özellikler sabittir; faz değişimi yoktur.</p></article></div>
 </section>
 
-<details class="mm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="mm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p><a href="https://www.purdue.edu/freeform/ervibrations/chapter-v-animations/vibration-isolation/">Purdue Üniversitesi · Titreşim yalıtımı</a> · Taban hareketi, doğal frekans ve sönümün genlik oranına etkisi.</p>
 <p>Bu sayfa bir öğretim laboratuvarıdır; hiçbir sonucu tasarım ya da güvenlik hesabı yerine geçmez. Ondalık ayırıcı virgüldür, binlik ayırıcı kullanılmaz; birimler SI'dır (basınç kPa, güç kW, uzunluk tabloda mm ya da cm olarak yazılır). R tuşu etkin sekmeyi sıfırlar, boşluk tuşu canlandırmayı durdurur ya da sürdürür (imleç bir form denetimindeyken ikisi de çalışmaz).</p>
 <ul id="mmSources">
 <li>Hava için R = 0,287 kJ/(kg·K) ve k = 1,4: soğuk hava standardı öğretim değerleri.</li>
@@ -543,7 +586,7 @@ function reset(name){if(name==='gear')gear.run=true;if(name==='vib')vib.run=true
 const tabs=['cyc','gear','vib','heat'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});render(true);}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
-for(const e of document.querySelectorAll('input,select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{if(e.id==='cycKind'){Object.entries(cycDefaults[e.value]).forEach(([id,x])=>{$(id).value=x;});$('cycEtaC').value=100;$('cycEtaT').value=100;$('cycEps').value=0;}if(e.id==='gearSpeed'){return;}render(true);});
+for(const e of document.querySelectorAll('[role=tabpanel] input,[role=tabpanel] select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{if(e.id==='cycKind'){Object.entries(cycDefaults[e.value]).forEach(([id,x])=>{$(id).value=x;});$('cycEtaC').value=100;$('cycEtaT').value=100;$('cycEps').value=0;}if(e.id==='gearSpeed'){return;}render(true);});
 $('cycBest').onclick=()=>{const c=cycCfg();let best=null,bw=-Infinity;for(let x=2;x<=30+1e-9;x+=.5){const t=K.cycleTheory({...c,r:x});if(t.valid&&t.w>bw){bw=t.w;best=x;}}if(best!==null)values({cycR:best});};
 $('cycReal').onclick=()=>values({cycKind:'brayton',cycR:10,cycTmax:1400,cycEtaC:85,cycEtaT:88,cycEps:0});
 $('cycRegen').onclick=()=>values({cycKind:'brayton',cycR:5,cycTmax:1400,cycEtaC:85,cycEtaT:88,cycEps:80});
@@ -557,8 +600,86 @@ $('wBare').onclick=()=>values({heatExp:'wall',wL3:0});$('wThick').onclick=()=>va
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')reset(active);else if(e.key===' '&&(active==='gear'||active==='vib')){e.preventDefault();$(active+'Toggle').click();}});
 let lastTs=0,liveTick=0;
 function loop(ts){const el=Math.min(.05,lastTs?(ts-lastTs)/1000:0);lastTs=ts;if(active==='gear'){if(gear.run){advanceGear(el);drawGear();if(ts-liveTick>120){liveTick=ts;gearLive();}}}else if(active==='vib'&&vib.run){advanceVib(el);drawVibStage();drawVibTrace();}requestAnimationFrame(loop);}
-new ResizeObserver(()=>render(false)).observe(document.querySelector('.app-content'));new MutationObserver(()=>render(false)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let labWidth, labFrame;
+new ResizeObserver(([entry]) => {
+  if (labWidth===entry.contentRect.width) return;
+  labWidth=entry.contentRect.width;
+  cancelAnimationFrame(labFrame);
+  labFrame=requestAnimationFrame(() => render(false));
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(()=>render(false)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render(true);requestAnimationFrame(loop);
 })();</script>
+
+<script>
+(() => {
+  const get = part => document.getElementById("tit-" + part);
+  const fmt = x => x.toLocaleString("tr-TR",{maximumFractionDigits:2});
+  let ratio, lag, frame, step = 0;
+  const button = get("oynat"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const idle = () => button.textContent = reduced.matches ? "Çeyrek tur ilerle" : "Bir salınımı izle";
+  function draw(phase) {
+    // Bir milimetre 9 çizim birimi. Açı sıfırken zemin üst uçta.
+    const theta = phase * 2 * Math.PI;
+    const base = 216 - 18 * Math.cos(theta), y = 80 - 18 * ratio * Math.cos(theta - lag);
+    get("kamera").setAttribute("transform","translate(0 " + y + ")");
+    get("zemin").setAttribute("transform","translate(0 " + base + ")");
+    const span = base - y - 41;
+    let spring = "M66 " + (y + 19) + "v8";
+    for (let i=1; i<13; i++) spring += "L" + (i % 2 ? 51 : 81) + " " + (y + 27 + i * span / 13);
+    get("yay").setAttribute("d",spring + "L66 " + (base - 14) + "v8");
+    get("kol").setAttribute("d","M120.5 " + (y + 19) + "V" + (base - 47));
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    idle();
+  }
+  function update() {
+    stop(); step = 0;
+    const f = +get("hz").value, r = f / 10;
+    // Mutlak hareket genliğinin taban genliğine oranı ve faz gecikmesi.
+    function response(z) {
+      const b = 2*z*r;
+      return Math.hypot(1,b) / Math.hypot(1-r*r,b);
+    }
+    const strong = get("sonum").checked, z = strong ? .5 : .18;
+    ratio = response(z);
+    lag = Math.atan2(2*z*r,1-r*r) - Math.atan(2*z*r);
+    get("frekans").textContent = fmt(f) + " Hz";
+    get("hz").setAttribute("aria-valuetext",fmt(f) + " hertz");
+    get("mm").textContent = fmt(2*ratio) + " mm";
+    get("oran").textContent = fmt(ratio);
+    get("bar").setAttribute("width",ratio * 44);
+    const band = get("sinir").firstElementChild;
+    band.setAttribute("y",80 - ratio*18);
+    band.setAttribute("height",36*ratio);
+    get("fren").setAttribute("fill",strong ? "#ffbd61" : "#986544");
+    const effect = ratio > 1 ? "Kamera zeminden daha çok sallanıyor." : "Kameranın genliği zeminden küçük.";
+    const compare = " Sönüm artınca genlik " + (ratio > 1 ? "azalıyor" : "artıyor") +
+      ". İki ayarda sırasıyla " + fmt(2*response(.18)) + " ve " + fmt(2*response(.5)) + " mm ölçersin.";
+    get("sonuc").textContent = effect + (strong ? compare :
+      (f === 10 ? " Doğal frekanstaki bu büyümeyi sönümle ne kadar azaltabilirsin?" : " Sönümü artırırsan kamera daha mı az hareket eder?"));
+    draw(0);
+  }
+  get("hz").addEventListener("input",update);
+  get("sonum").addEventListener("change",update);
+  button.addEventListener("click", () => {
+    if (frame) { stop(); return; }
+    if (reduced.matches) { step = (step+1)%4; draw(step/4); return; }
+    const start = performance.now();
+    button.textContent = "Durdur";
+    function advance(now) {
+      const phase = Math.max(0,Math.min(1,(now - start)/3000));
+      draw(phase);
+      if (phase < 1) frame = requestAnimationFrame(advance);
+      else stop();
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  reduced.addEventListener("change",update);
+  update();
+})();
+</script>
 </body>
 </html>

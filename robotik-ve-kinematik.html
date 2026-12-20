@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Robotik ve Kinematik: Eklem Açılarından Uç Noktaya ve Geri</title>
-<meta name="description" content="Açılardan uç noktaya gitmek tek satırlık bir hesap; geri dönmek ise iki, bir ya da hiç çözümü olan bir bulmaca. Jacobian bu iki yönü birbirine bağlar ve kolun nerede çaresiz kaldığını söyler.">
+<meta name="description" content="Kalem iki uca değebiliyor. Peki aradaki çizgiyi tamamlayabilir mi? İki çemberle dirseğin yerini bul, sonra robotun uzanamadığı bölgeyi keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -58,6 +58,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page canvas.rb-canvas.is-low{aspect-ratio:1.6}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
@@ -65,7 +66,48 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="robotik-ve-kinematik">
 <main class="app-content">
 <h1>Robotik ve Kinematik</h1>
-<p class="hint">Bir robot kolu yalnız eklem açılarını bilir; iş ise uç noktada, bir koordinatta yapılır. Açılardan konuma gitmek kolaydır (ileri kinematik). Konumdan açılara dönmek zordur: bazen iki çözüm vardır, bazen hiç yoktur. Jacobian ikisini birbirine bağlar ve kolun "kilitlendiği" yerleri haber verir.</p>
+<section class="field-study" data-after-concepts id="dirsek-siniri" aria-labelledby="dirsek-baslik">
+  <h3 id="dirsek-baslik">Kalem tabana ne kadar yaklaşabilir?</h3>
+  <p>Tabandan dirseğe 6 cm, dirsekten kaleme 4 cm var. Hedefi tabana kadar çek. Kalem nerede duruyor? Sonra ikinci parçayı da 6 cm yapıp yeniden dene.</p>
+  <svg viewBox="0 0 352 254" role="img" aria-label="Yukarıdan görülen robot kolu. Mavi ve sarı çemberlerin ortak noktaları olası dirsek yerleridir. Kırmızı halka hedefi gösterir." aria-describedby="dirsek-sonuc">
+    <defs>
+      <pattern id="dirsek-izgara" width="13" height="13" patternUnits="userSpaceOnUse" x="90" y="111">
+        <path d="M0 13V0H13" fill="none" stroke="#1e3a52"/>
+      </pattern>
+      <g id="dirsek-pim">
+        <circle r="7.5" fill="#ffe09b" stroke="#443925" stroke-width="1.5"/><circle r="3.5" fill="#725129"/>
+      </g>
+    </defs>
+    <rect width="352" height="254" fill="url(#dirsek-izgara)"/>
+    <text x="90" y="21" fill="#85d7ff">Tabandan 6 cm</text>
+    <text x="257" y="21" fill="#ffda88" id="dirsek-yari"></text>
+    <path d="M90 111H259" stroke="#7999b5" stroke-width="2" stroke-dasharray="3 5"/>
+    <circle cx="90" cy="111" r="78" stroke="#85d7ff" stroke-width="2.5" fill="#85d7ff0b"/>
+    <circle id="dirsek-ikinci" cy="111" stroke="#ffda88" stroke-dasharray="6 4" stroke-width="2.5" fill="#ffda880e"/>
+    <path id="dirsek-diger" fill="none" stroke="#d0e8fb" stroke-width="3" stroke-dasharray="6 4"/>
+    <path id="dirsek-govde" fill="none" stroke="#07162c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="dirsek-kol" fill="none" stroke="#5be0c9" stroke-width="8"/>
+    <path id="dirsek-uc" fill="none" stroke="#ecd398" stroke-width="5"/>
+    <use id="dirsek-eklem" href="#dirsek-pim"/>
+    <circle cx="90" cy="111" r="7" fill="#b0defb" stroke="#102032" stroke-width="2"/>
+    <circle id="dirsek-kalem" cy="111" r="4" fill="#fff"/>
+    <circle id="dirsek-hedef" cy="111" r="9.5" fill="none" stroke="#ff8886" stroke-width="3"/>
+    <path d="M90 207H259M90 202V212M259 202V212" stroke="#8498a9" stroke-width="2"/>
+    <path id="dirsek-erisim" stroke="#59daca" stroke-width="7"/>
+    <path id="dirsek-ok" d="M-6 219L0 209L6 219Z" fill="#ff8886"/>
+    <text id="dirsek-etiket" x="176" y="241"></text>
+  </svg>
+  <div class="field-row"><label for="dirsek-uzak">Hedef uzaklığı <b id="dirsek-oku"></b></label>
+    <input id="dirsek-uzak" type="range" min="0" max="13" step="1" value="7">
+  </div>
+  <div class="field-row"><label for="dirsek-boy">İkinci parça</label>
+    <select id="dirsek-boy"><option value="4">4 cm</option><option value="6">6 cm</option></select>
+  </div>
+  <label for="dirsek-dal"><input type="checkbox" id="dirsek-dal">Dirseği altta göster</label>
+  <output id="dirsek-sonuc" for="dirsek-uzak dirsek-boy dirsek-dal"></output>
+  <p>Her kare 1 cm. Kırmızı halka hedefi, beyaz nokta kalemi gösteriyor. Hedefe erişilemiyorsa kol en yakın duruşta kalır. Çubukları ince, eklemleri serbestçe dönebilir kabul ettik.</p>
+</section>
+<p>Şimdi kalemden bir çizgi çizmesini iste. İki uca ulaşabilse bile aradaki bütün noktaları izleyebilir mi? Önce kendi erişim sınırlarını bul, ardından çizim masasındaki iki yolu karşılaştır.</p>
 
 <div class="rb-tabs" role="tablist" aria-label="Robotik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-fk" role="tab" aria-controls="panel-fk" aria-selected="true" tabindex="0">01 · İleri kinematik</button>
@@ -302,10 +344,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
 </section>
 
-<details class="rb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="rb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Farklar (ölçülen − kuram)/kuram olarak yüzdeyle verilir; kuram sıfır ya da tanımsızsa fark yazılmaz. Açılar derece, uzunluklar metre, hızlar m/s ve rad/s, kuvvet newton, tork N·m'dir. R tuşu, form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <p>Bu sayfa yalnız kinematiği (ve dördüncü sekmede zamanlamayı) inceler: kütle, eylemsizlik, motor torku sınırı, esneklik, dişli boşluğu ve kontrol döngüsü yoktur. Gerçek kollar altı eklemli ve üç boyutludur; aynı fikirler (homojen matrisler, Jacobian, tekillik, ters kinematik dalları) orada 4×4 matrislerle sürer.</p>
 <ul id="rbSourceList">
+<li><a href="https://motion.cs.illinois.edu/RoboticSystems/InverseKinematics.html">Illinois Üniversitesi · Ters kinematik</a>. İki eklemli düzlemsel kolda çözüm sayısı, tekillikler ve sayısal yöntemler.</li>
 <li>Wikipedia, "Inverse kinematics" (açıldı: 12 Kasım 2026): Jacobian tersi ve Moore–Penrose sözde tersiyle yinelemeli çözüm; analitik çözücülerin sonlu sayıda çözüm verdiği. Sayfadaki Jᵀ, DLS ve Newton güncellemeleri ders kitabı biçimleridir.</li>
 <li>Jᵀ adım boyu α = ⟨e, JJᵀe⟩/|JJᵀe|² ve DLS güncellemesi S. R. Buss'un "Introduction to Inverse Kinematics with Jacobian Transpose, Pseudoinverse and Damped Least Squares methods" (2004) notlarında anlatılır; bu sayfa yazılırken o belge açılamadı, formüller burada kendi kodumuzla sınandı.</li>
 <li>Kübik ve beşinci derece zaman profilleri, yöndürülebilirlik elipsi ve τ = JᵀF: standart robotik ders konuları (genel arka plan). Kol boyutları, hız sınırı ve engel öğretim değerleridir; belirli bir robotu temsil etmez.</li>
@@ -954,7 +997,13 @@ $("trPlay").onclick = () => {
   anim.on = true; anim.last = 0; put("trPlay", "Duraklat"); requestAnimationFrame(animFrame);
 };
 document.addEventListener("keydown", (e) => { if ((e.key === "r" || e.key === "R") && !e.target.closest("input,select,button,a,textarea,summary") && !e.ctrlKey && !e.metaKey && !e.altKey) reset(active); });
-new ResizeObserver(render).observe(document.querySelector(".app-content"));
+let resizeFrame, previousWidth;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === previousWidth) return;
+  previousWidth = entry.contentRect.width;
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(render);
+}).observe(document.querySelector(".app-content"));
 new MutationObserver(() => { wsCache.theme = null; render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 renderNow();
 
@@ -992,6 +1041,68 @@ for (const button of plotter.querySelectorAll("[data-cizici-cizgi]")) {
     $("trajStage").focus();
   });
 }
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("dirsek-" + key);
+  const range = get("uzak"), link = get("boy"), branch = get("dal");
+  const X = d => 90 + d * 13;
+  let shown, frame;
+  function draw(d, b) {
+    const lo = 6 - b, hi = 6 + b;
+    const r = Math.min(hi, Math.max(d, lo));
+    // Taban ile hedefi birleştiren doğruya dirseğin izdüşümü.
+    // Eşit parçalar katlandığında tek bir duruşu örnek olarak çiz.
+    const x = r === 0 ? 0 : (r*r + 36 - b*b) / (2*r);
+    const h = Math.sqrt(Math.max(0, 36-x*x)), y = 111 + 13 * h * (branch.checked ? 1 : -1);
+    const shoulder = "M90 111L", tip = "L" + X(r) + " 111";
+    const elbow = X(x) + " " + y;
+    get("ikinci").setAttribute("cx",X(d));
+    get("ikinci").setAttribute("r",13*b);
+    get("hedef").setAttribute("cx",X(d));
+    get("kalem").setAttribute("cx",X(r));
+    get("erisim").setAttribute("d","M" + X(lo) + " 207H" + X(hi));
+    get("ok").setAttribute("transform","translate(" + X(d) + " 0)");
+    get("govde").setAttribute("d",shoulder + elbow + tip);
+    get("kol").setAttribute("d",shoulder + elbow);
+    get("uc").setAttribute("d","M" + elbow + tip);
+    get("eklem").setAttribute("x",X(x));
+    get("eklem").setAttribute("y",y);
+    get("diger").setAttribute("d", h > 0 && r > 0 ? shoulder + X(x) + " " + (222 - y) + tip : "");
+    shown = d;
+  }
+  function update(animate = false) {
+    cancelAnimationFrame(frame);
+    const d = +range.value, b = +link.value, lo = 6 - b, hi = 6 + b;
+    const two = d > lo && d < hi;
+    branch.disabled = !two && !(b === 6 && d === 0);
+    get("oku").textContent = d + " cm";
+    range.setAttribute("aria-valuetext", d + " santimetre");
+    get("yari").textContent = "Hedeften " + b + " cm";
+    get("etiket").textContent = "Erişilebilen uzaklık " + lo + "–" + hi + " cm";
+    const result = d < lo ? "Hedef fazla yakın. Küçük çember büyük çemberin içinde kalıyor. Katlanmış kol bile hedefi " + (lo - d) + " cm geçiyor."
+      : d > hi ? "Hedef fazla uzak. Kol tam açıldığında bile " + (d - hi) + " cm eksik kalıyor."
+      : !d ? "Sonsuz duruş var. İki çember çakıştı. Dirsek çemberin neresinde olursa olsun ikinci parça tabana geri dönebilir."
+      : two ? "İki duruş var. Çemberler iki noktada kesişiyor. Kesikli kolu seçtiğinde kalemin yerini kontrol et."
+      : d === lo ? "Tek duruş var. Çemberler içten teğet. Katlanmış kolun ucuyla taban arasında 6 − " + b + " = " + lo + " cm kalıyor."
+      : "Tek duruş var. Çemberler dıştan teğet. İki parça uç uca 6 + " + b + " = " + hi + " cm uzanıyor.";
+    get("sonuc").textContent = result;
+    if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return draw(d,b);
+    // Ara karelerde de çubuk boylarını koru.
+    const from = shown, start = performance.now();
+    function advance(now) {
+      const t = Math.max(0,Math.min(1,(now-start)/220));
+      draw(t === 1 ? d : from + (d-from) * t * (2-t), b);
+      if (t < 1) frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  }
+  range.addEventListener("input",() => update(true));
+  link.addEventListener("change",() => update());
+  branch.addEventListener("change",() => update());
+  update();
 })();
 </script>
 </body>

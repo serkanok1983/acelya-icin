@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PLC, Hidrolik, Pnömatik, CNC ve CAD/CAM Sistemleri</title><meta name="description" content="Bir parça algılayıcının önünden geçtiği hâlde kayıtta görünmeyebilir. Bantla denetleyicinin saatlerini karşılaştır, sonra hareket sıralarını ve takım yollarını incele."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PLC, Hidrolik, Pnömatik, CNC ve CAD/CAM Sistemleri</title><meta name="description" content="Banttan geçen iki kutunun tek kutu gibi görünmesine yol açan eksik kaydı bul. Tarama anını değiştir, sonra aynı mantığı hareket sırasına ve takım yoluna taşı."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .ot-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
 .ot-tabs button{flex:1 1 150px;padding:14px 8px;font:inherit;font-size:.86rem}
 .ot-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
@@ -57,10 +57,38 @@ body.app-page canvas.ot-sq{aspect-ratio:1.45}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 @media(max-width:760px){.ot-grid,.ot-bottom{grid-template-columns:1fr}.ot-panel{padding:16px}.ot-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.ot-stat strong{font-size:.98rem}body.app-page canvas.ot-canvas{aspect-ratio:1.15}body.app-page canvas.ot-wide{aspect-ratio:1.5}body.app-page canvas.ot-sq{aspect-ratio:1.05}body.app-page canvas.ot-ladder{aspect-ratio:auto}.ot-table{font-size:.74rem}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<style>@media (prefers-reduced-motion: no-preference) { #say-paketler g { transition: transform .25s ease-out; } .say-artis { animation: say-belir .4s ease-out; } } @keyframes say-belir { from { stroke-width:6; opacity:.3 } }</style>
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
-</head><body class="app-page" data-page="plc-hidrolik-pnomatik-cnc-cadcam"><main class="app-content"><h1>PLC, Hidrolik, Pnömatik, CNC ve CAD/CAM Sistemleri</h1><p class="hint">Bir geçişin ne zaman kayda girdiğini izle. Denetleyicinin okuma anlarını, silindirlerin hareket sırasını ve çizimdeki sınırla takım merkezinin yolunu ayrı ayrı karşılaştır.</p>
+</head><body class="app-page" data-page="plc-hidrolik-pnomatik-cnc-cadcam"><main class="app-content"><h1>PLC, Hidrolik, Pnömatik, CNC ve CAD/CAM Sistemleri</h1><section class="field-study" id="iki-kutuyu-say" data-after-concepts aria-labelledby="say-baslik">
+  <h3 id="say-baslik">İkinci kutuyu saydır</h3>
+  <p>Her kutu ışığı 17 ms kesiyor. Denetleyici her 10 ms’de bir okuma yapıyor. Sayaç yalnızca bir önceki okuma 0 ve yenisi 1 ise artıyor. İki kutu da kayıtta görünüyor. Öyleyse sayaç neden birde kaldı?</p>
+  <svg viewBox="0 0 352 250" role="img" aria-label="İki kutunun ışığı kestiği zaman aralıkları, okunan sıfır ve birler, sayaç artışları" aria-describedby="say-sonuc">
+    <defs>
+      <linearGradient id="say-bant" x2="0" y2="1"><stop stop-color="#43617c"/><stop offset="1" stop-color="#1e3852"/></linearGradient>
+      <linearGradient id="say-kutu"><stop stop-color="#ffdf91"/><stop offset="1" stop-color="#e59a59"/></linearGradient>
+    </defs>
+    <text x="21" y="25" text-anchor="start">Işığın kesildiği süreler</text>
+    <g id="say-paketler"></g>
+    <rect x="13" y="77" width="326" height="9" rx="4.5" fill="url(#say-bant)"/>
+    <text x="21" y="109" text-anchor="start">Okunan değer</text>
+    <text x="330" y="109" text-anchor="end" fill="#9ae6df" id="say-okuma"></text>
+    <g id="say-noktalar"></g>
+    <path d="M23 169H329" stroke="#bfd1eb"/>
+    <g id="say-cetvel" fill="#c3d9f1"></g>
+    <rect x="13" y="207" width="326" height="33" rx="9" fill="#081728"/>
+    <text x="176" y="229" id="say-toplam" fill="#8dffe2" font-size="17"></text>
+  </svg>
+  <div class="field-row"><label for="say-ara">İki kutu arası <b id="say-bosluk"></b></label><input type="range" min="2" max="22" step="1" value="4" id="say-ara"></div>
+  <div class="field-row"><label for="say-ilk">İlk okuma <b id="say-faz"></b></label><input type="range" min="0" max="9" step="1" value="4" id="say-ilk"></div>
+  <output id="say-sonuc" for="say-ara say-ilk"></output>
+  <p>Boşluğu 4 ms’de bırakıp okuma anlarını kaydır. Sonra kutular arasındaki süreyi 10 ms’ye çıkar. Artık ilk okuma hangi ana denk gelirse gelsin sayaç ikiyi buluyor mu?</p>
+  <p>Yatay eksen zamanı gösteriyor. Her kutunun ön kenarında ışık kesik, arka kenarında açık sayılıyor. Yeşil halkalar yeni bir kutu sayılan anları gösteriyor.</p>
+</section>
+<p>Şimdi PLC benzetiminde bir taramadan diğerine hangi bilginin taşındığını izle. Bu kez kısa düğme dokunuşları ilk okumaya kadar saklanıyor. Bant örneğinde böyle bir bellek yoktu.</p>
+
 <div class="ot-tabs" role="tablist" aria-label="Otomasyon deneyleri"><button type="button" class="app-btn-ghost" id="tab-plc" role="tab" aria-controls="panel-plc" aria-selected="true" tabindex="0">01 · Merdiven mantığı (PLC)</button><button type="button" class="app-btn-ghost" id="tab-pn" role="tab" aria-controls="panel-pn" aria-selected="false" tabindex="-1">02 · Pnömatik sıralama</button><button type="button" class="app-btn-ghost" id="tab-cnc" role="tab" aria-controls="panel-cnc" aria-selected="false" tabindex="-1">03 · CNC ve G-kodu</button><button type="button" class="app-btn-ghost" id="tab-cam" role="tab" aria-controls="panel-cam" aria-selected="false" tabindex="-1">04 · CAM: kesme ve takım yolu</button></div>
 
 <section id="panel-plc" role="tabpanel" aria-labelledby="tab-plc"><div class="ot-grid"><div>
@@ -156,7 +184,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </aside></div>
 <div class="ot-bottom"><article><h2>Telafi: çizilen kontur ile gidilen yol aynı değildir</h2><p class="ot-note">Takım bir noktayla değil bir daireyle keser; merkezi konturdan bir yarıçap kadar uzakta gitmelidir. Takım köşenin dışından dolanıyorsa merkez, köşe çevresinde r yarıçaplı bir yay çizer ve köşe keskin kalır. Takım köşenin içine giriyorsa merkez yolu keskin döner ama parçada r yarıçaplı bir kavis kalır: dönen bir takım kendi yarıçapından daha dar bir iç köşeyi açamaz. Tasarımcının iç köşelere yarıçap vermesinin nedeni budur.</p></article><article><h2>Bu hesapların söylemediği</h2><p class="ot-note">Kesme hızı ve diş başına ilerleme buradaki listede öğretim değerleridir; gerçek değerler takım üreticisinin kataloğundan, kaplamaya, tutucuya ve tezgâhın rijitliğine göre seçilir. Kesme kuvveti, iş mili gücü, takım sehimi, ısı ve takım ömrü hesaplanmaz. Zikzak yolunda dalma, köşe yavaşlaması ve finiş paso yoktur. Çizelgeleme ve hat dengeleme için <a href="uretim-planlama-ve-endustri-muhendisligi.html">üretim planlama laboratuvarına</a> geç.</p></article></div></section>
 
-<details class="ot-sources"><summary>Model sınırları ve gösterim</summary><p>Bu sayfa bir eğitim laboratuvarıdır; gerçek bir tezgâhı, valf adasını ya da güvenlik devresini devreye almak için kullanılamaz. PLC sekmesi tek görevli, sabit tarama süreli bir yorumlayıcıdır: kesme, iletişim ve analog giriş yoktur; simgeler IEC 61131-3 merdiven diyagramı geleneğini izler. Pnömatik simgeler ISO 1219-1 geleneğiyle, kapı numaraları ISO 5599 düzeniyle çizilmiştir. G-kodu ISO 6983 (RS-274) ailesinin küçük bir alt kümesidir; gerçek kontrolcüler arasında ayrıntılar değişir. Kesme verileri öğretim değerleridir. Sayı biçimi: ondalık virgül, binlik nokta (G-kodu metninin içinde ondalık nokta). 1 bar = 100.000 Pa.</p></details>
+<details data-reading-sources class="ot-sources"><summary>Model sınırları ve gösterim</summary>
+<p><a href="https://infosys.beckhoff.com/content/1033/tcplclib_tc2_standard/74391563.html">Beckhoff · Yükselen kenarın algılanması</a> · R_TRIG bloğunda yeni geçişin bir çevrim süren çıkışa nasıl dönüştüğü.</p><p>Bu sayfa bir eğitim laboratuvarıdır; gerçek bir tezgâhı, valf adasını ya da güvenlik devresini devreye almak için kullanılamaz. PLC sekmesi tek görevli, sabit tarama süreli bir yorumlayıcıdır: kesme, iletişim ve analog giriş yoktur; simgeler IEC 61131-3 merdiven diyagramı geleneğini izler. Pnömatik simgeler ISO 1219-1 geleneğiyle, kapı numaraları ISO 5599 düzeniyle çizilmiştir. G-kodu ISO 6983 (RS-274) ailesinin küçük bir alt kümesidir; gerçek kontrolcüler arasında ayrıntılar değişir. Kesme verileri öğretim değerleridir. Sayı biçimi: ondalık virgül, binlik nokta (G-kodu metninin içinde ondalık nokta). 1 bar = 100.000 Pa.</p></details>
 </main><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -877,6 +906,79 @@ function frame(now){requestAnimationFrame(frame);const el=Math.min(.05,Math.max(
   else if(active==='pn'&&pn.st){if(pn.running&&(pneuNextEvent(pn.st)<Infinity||pn.st.startHold>0||pn.st.cfg.continuous)){pneuAdvance(pn.st,el);pn.dirty=true;}if(pn.dirty)pnRender();}
   else if(active==='cnc'&&cnc.prog&&cnc.running){cnc.t+=el*num('cncSpeed');if(cnc.t>=cnc.prog.time){cnc.t=cnc.prog.time;cnc.running=false;}cncRender();}}
 $('plcSrc').value=PLC_PRESETS.seal;plcLoad();$('cncSrc').value=CNC_PRESETS.square;cncLoad();pnRebuild();
-new ResizeObserver(render).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let labWidth, labFrame;
+new ResizeObserver(([entry]) => {
+  if (labWidth===entry.contentRect.width) return;
+  labWidth=entry.contentRect.width;
+  cancelAnimationFrame(labFrame);
+  labFrame=requestAnimationFrame(() => render());
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 requestAnimationFrame(frame);
-})();</script></body></html>
+})();</script>
+<script>
+(() => {
+  const get = key => document.getElementById("say-" + key);
+  const x = ms => 23 + 3.825*ms;
+  const ns = "http://www.w3.org/2000/svg";
+  function add(parent, tag, attrs, text) {
+    const n = document.createElementNS(ns,tag);
+    for (const [name,value] of Object.entries(attrs)) n.setAttribute(name,value);
+    if (text !== undefined) n.textContent = text;
+    parent.append(n);
+    return n;
+  }
+  for (let t=0; t<=80; t+=10) {
+    add(get("cetvel"),"path",{d:"M"+x(t)+" 169v5",stroke:"#bfd1eb"});
+    if (t%20===0) add(get("cetvel"),"text",{x:x(t),y:193},t);
+  }
+  add(get("cetvel"),"text",{x:x(70),y:193},"ms");
+  function boxAt(t,label) {
+    const g=add(get("paketler"),"g",{});
+    g.style.transform="translateX(" + x(t) + "px)";
+    add(g,"rect",{width:x(17)-x(0),height:36,y:40,rx:3,fill:"url(#say-kutu)"});
+    add(g,"path",{d:"M24 40h16v13l-8 -3 -8 3Z",fill:"#93603b"});
+    add(g,"text",{x:32.5,y:71,fill:"#1b3042"},label);
+    return g;
+  }
+  boxAt(12,"A");
+  const box = boxAt(33,"B");
+  function update() {
+    const gap = +get("ara").value, shift = +get("ilk").value, b = 29 + gap;
+    const board = get("noktalar");
+    board.replaceChildren();
+    box.style.transform = "translateX(" + x(b) + "px)";
+    get("bosluk").textContent = gap + " ms";
+    get("faz").textContent = shift + " ms";
+    get("ara").setAttribute("aria-valuetext",gap + " milisaniye");
+    get("ilk").setAttribute("aria-valuetext",shift + " milisaniye");
+    let previous = false;
+    const hits = [], empty = [], passes = [];
+    for (let t = shift; t<=80; t+=10) {
+      const aHit = t>=12 && t<29, bHit = t>=b && t<b+17;
+      const occupied = aHit || bHit;
+      const rising = occupied && !previous;
+      if (rising) hits.push(t);
+      if (t>=29 && t<b) empty.push(t);
+      if (occupied) passes.push(t);
+      const group = add(board,"g",{transform:"translate(" + x(t) + " 0)"});
+      if (occupied) add(group,"path",{d:"M0 75V89M0 115V125",stroke:"#ffd889","stroke-dasharray":"3 2"});
+      add(group,"circle",{cy:138,r:11,fill:occupied ? "#ffd889" : "#264765"});
+      if (rising) add(group,"circle",{cy:138,r:14.5,stroke:"#76f0d4","stroke-width":2.5,fill:"none","class":"say-artis"});
+      add(group,"text",{y:143,fill:occupied?"#142436":"#f1f9ff"},occupied?1:0);
+      add(group,"path",{d:"M0 156V169",stroke:"#8babc9"});
+      previous = occupied;
+    }
+    get("okuma").textContent = hits.length + " artış";
+    get("toplam").textContent = "Dolu okuma " + passes.length + "   ·   Sayaç " + hits.length;
+    const gapNote = empty.length ? "İki kutu arasında 0 okunan anlar (ms) → " + empty.join(", ") + ". Sayaç ikinci kutuda yeni bir 0 → 1 geçişi gördü." :
+      "Arada hiç 0 okunmadı. İki kutu tek uzun kesinti gibi göründü.";
+    get("sonuc").textContent = "A, 12 ile 29 ms arasında, B ise " + b + " ile " + (b+17) + " ms arasında ışığı kesiyor. " +
+      "Sayaç " + hits.join(" ve ") + " ms’de arttı. " + gapNote;
+  }
+  get("ara").addEventListener("input",update);
+  get("ilk").addEventListener("input",update);
+  update();
+})();
+</script>
+</body></html>

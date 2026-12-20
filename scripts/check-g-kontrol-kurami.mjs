@@ -26,7 +26,8 @@ ok(/<body class="app-page" data-page="kontrol-kurami">/.test(html), "data-page")
 const title = html.match(/<title>([^<]+)<\/title>/)[1];
 ok(title.startsWith("Kontrol Kuramı: ") && [...title].length <= 80, "başlık biçimi ve uzunluğu");
 ok(/name="description"/.test(html) && /shared\/theme\.css/.test(html) && /shared\/app\.js/.test(html) && /viewport-fit=cover/.test(html), "meta, theme.css, app.js");
-ok((html.match(/<p class="hint">/g) || []).length === 1, "tek hint paragrafı");
+ok((html.match(/<h1>/g) || []).length === 1 && (html.match(/data-after-concepts/g) || []).length === 1 &&
+  html.includes('id="rafin-hizasi"') && !html.includes('<p class="hint">'), "tek başlık ve kavramlardan sonra raf uygulaması");
 ok(!/fonts\.googleapis|cdn\.|unpkg|jsdelivr|<script src="http/.test(html), "CDN yok");
 ok(!/[̀-ͯ⃗]/.test(html), "birleşik işaret yok");
 ok(!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(html), "emoji yok");

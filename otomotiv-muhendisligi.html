@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Otomotiv Mühendisliği: Motor, Aktarma ve Araç Dinamiği</title>
-<meta name="description" content="Krank-biyel mekanizmasını ölçekli çiz, piston hızının neden 90°'de tepe yapmadığını ölç; tork eğrisinden çekiş kuvvetine, azami hıza ve 0-100 süresine git; durma mesafesini, fren dağılımını ve viraj sınırlarını sına.">
+<meta name="description" content="Krank dönerken pistonun yarı yolu geçtiği anı bul. Biyelin eğimiyle başlayan farkı ölç ve tekerleğe iletilen kuvvetin izini sür.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -73,14 +73,62 @@ body.app-page canvas.om-sq{aspect-ratio:1.1}
 .om-table td,.om-table th{padding:8px 7px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-muhendislik.js"></script>
 </head>
 <body class="app-page" data-page="otomotiv-muhendisligi">
 <main class="app-content">
-<h1>Otomotiv Mühendisliği: Motor, Aktarma ve Araç Dinamiği</h1>
-<p class="hint">Pistonun doğrusal hareketi nasıl dönmeye, dönme nasıl çekiş kuvvetine, kuvvet nasıl hıza ve durma mesafesine dönüşür? Üç sekmede her sayıyı önce ölç, sonra formülle karşılaştır.</p>
+<h1>Otomotiv mühendisliği · Pistondan yola</h1>
+<section class="field-study" data-after-concepts id="ceyrek-tur" aria-labelledby="biyel-baslik">
+  <h3 id="biyel-baslik">Yarım yolu yakala</h3>
+  <p>Krank yarıçapı 40 mm. Piston sağ uçtan sola doğru yola çıkıyor. Çeyrek turu izle. Ardından pistonu 40 mm işaretine en çok yarım milimetre kalacak biçimde yerleştir.</p>
+  <svg viewBox="0 0 352 250" role="img" aria-label="Krank piminden pistona uzanan biyel ve pistonun o anki konumu. Alttaki cetvelde sağ uçtan itibaren alınan yol gösteriliyor." aria-describedby="biyel-sonuc">
+    <defs>
+      <linearGradient id="biyel-celik" x2="0" y2="1">
+        <stop stop-color="#acbcd1"/><stop offset=".28" stop-color="#f5f8fb"/><stop offset="1" stop-color="#6889a6"/>
+      </linearGradient>
+      <pattern id="biyel-tarama" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#557d9d" stroke-width="2"/></pattern>
+    </defs>
+    <text x="67" y="25" fill="#ffda89">Krank</text>
+    <text id="biyel-rod" x="236" y="25" fill="#75ead8"></text>
+    <circle cx="66" cy="93" r="43.2" fill="#1c3550" stroke="#90afda" stroke-width="2"/>
+    <path d="M15 93H340" stroke="#91a7c8" stroke-dasharray="4 4"/>
+    <g id="biyel-silindir">
+      <path d="M-24 63H110V72H-24ZM-24 114H110V123H-24Z" fill="url(#biyel-tarama)"/>
+      <path d="M-24 72H110M-24 114H110" stroke="#92bdd7" stroke-width="3"/>
+      <path d="M0 55V139M43.2 55V139M86.4 55V139" stroke="#92bdd7" stroke-dasharray="3 4"/>
+    </g>
+    <path id="biyel-yatay" stroke="#82d6fc" stroke-width="2" stroke-dasharray="4 3" fill="#4daee333"/>
+    <path id="biyel-krank" stroke="#ffcd69" stroke-width="9"/>
+    <path id="biyel-kol" stroke="#6fe4cd" stroke-width="7"/>
+    <g id="biyel-piston">
+      <rect x="-10" y="-19" width="23" height="38" rx="3" fill="url(#biyel-celik)"/>
+      <path d="M7 -18V18M10 -18V18" stroke="#334b68" stroke-width="1.5"/>
+      <circle r="4.5" fill="#294865" stroke="#edf6ff" stroke-width="2"/>
+    </g>
+    <circle cx="66" cy="93" r="7" fill="#ffda89" stroke="#322516" stroke-width="2"/>
+    <circle id="biyel-pim" r="7" fill="#ff8b78" stroke="#47242b" stroke-width="2"/>
+    <text id="biyel-izdusum" x="176" y="163"></text>
+    <rect x="32" y="184" width="288" height="10" fill="#39516b" rx="4"/>
+    <rect id="biyel-alinan" y="184" height="10" fill="#70e2cf"/>
+    <path d="M32 181V201M176 179V201M320 181V201" stroke="#dce8f5" stroke-width="2"/>
+    <path id="biyel-imlec" d="M-6 173H6L0 184Z" fill="#ffda89"/>
+    <text x="32" y="222">80</text><text x="176" y="222">40</text><text x="320" y="222">0</text>
+    <text id="biyel-yol" x="176" y="241" fill="#70e2cf"></text>
+  </svg>
+  <div class="field-row"><label for="biyel-uzunluk">Biyel boyu <b id="biyel-boy"></b></label>
+    <input id="biyel-uzunluk" type="range" min="80" max="200" step="10" value="140">
+  </div>
+  <div class="field-row"><label for="biyel-aci">Krank açısı <b id="biyel-derece"></b></label>
+    <input id="biyel-aci" type="range" min="0" max="180" step="1" value="90">
+  </div>
+  <button id="biyel-izle" class="app-btn-ghost" style="min-height:44px;margin-bottom:.6rem" type="button">Çeyrek turu izle</button>
+  <output id="biyel-sonuc" for="biyel-aci biyel-uzunluk"></output>
+  <p>Her boyda silindir, pistonun yeni uç konumlarına göre yerleşiyor. Alt cetvel büyütülmüş. Mavi üçgenin yatay kenarı biyelin yatayda kapladığı mesafe. Biyeli kısaltınca çeyrek turdaki yol nasıl değişiyor?</p>
+</section>
+<p>Şimdi aynı hareketin hızına bak. Krank açısını değiştirirken pistonun en hızlı olduğu anı ve yarı yolu geçtiği anı karşılaştır.</p>
 
 <div class="om-tabs" role="tablist" aria-label="Otomotiv deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-engine" role="tab" aria-controls="panel-engine" aria-selected="true" tabindex="0">01 · Krank-biyel ve dört zaman</button>
@@ -326,7 +374,7 @@ body.app-page canvas.om-sq{aspect-ratio:1.1}
 </div>
 </section>
 
-<details class="om-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details data-reading-sources class="om-sources"><summary>Model sınırları ve kaynaklar</summary><p><a href="https://www.grc.nasa.gov/www/K-12/BGP/stroke.html">NASA Glenn · Piston stroku ve silindir hacmi</a> · <a href="https://libres.uncg.edu/ir/wcu/f/Myers2019.pdf#page=50">Myers · Krank ve biyelin geometrisi</a> · <a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158">The Highway Code · Durma mesafesini etkileyen koşullar</a> (kural 126).</p>
 <p>Bu sayfa bir öğretim laboratuvarıdır. Motor bölümü soğuk hava standardı Otto çevrimini, aktarma bölümü parabolik bir öğretim tork eğrisini ve noktasal kütleli aracı, fren ve viraj bölümü rijit iki akslı aracı ve Coulomb sürtünmesini kullanır. Araç parametreleri hiçbir markaya ya da modele ait değildir. Aktarma bölümünde çekiş sınırı duran aracın (statik) aks yüküyle hesaplanır, vites geçişi anlık sayılır, dönen kütlelerin ataleti yoktur ve kalkışta debriyaj kayarken motor tepe tork devrinde tutulur; 0–100 süreleri bu yüzden iyimserdir. Sayılar ondalık virgül ve binlik noktayla yazılır. Sitedeki Termodinamik sayfası çevrimleri, Elektrikli Araçlar sayfası direnç kuvvetlerini ve menzili ayrıntılı işler; burada yinelenmez.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Piston_motion_equations">Wikipedia · Piston motion equations</a>: krank açısına göre tam konum, hız ve ivme bağıntıları; l = 6, r = 2 için en büyük hızın 73,1753°'de olduğu örnek.</li>
@@ -621,7 +669,7 @@ function renderBrake(){const S=brk.S,c=S.c,th=S.th,sim=S.sim,AX={front:'Ön aks'
 function setStopRunning(run){brk.running=run;$('stopToggle').textContent=run?'Duraklat':'Freni oynat';$('stopToggle').setAttribute('aria-pressed',String(run));}
 
 /* ===================== ortak ===================== */
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{if(e.id==='crankDeg')return;put(e.id+'Out',fmt(+e.value,+e.dataset.d||0)+(e.dataset.unit||''));});}
+function outputs(){document.querySelectorAll('[role=tabpanel] input[type=range]').forEach(e=>{if(e.id==='crankDeg')return;put(e.id+'Out',fmt(+e.value,+e.dataset.d||0)+(e.dataset.unit||''));});}
 const TAB_OF={};document.querySelectorAll('[role=tabpanel]').forEach(p=>p.querySelectorAll('input,select').forEach(e=>TAB_OF[e.id]=p.id.replace('panel-','')));
 function recompute(name){if(name==='engine')computeEngine();else if(name==='drive')computeDrive();else computeBrake();dirty[name]=true;}
 function render(){outputs();if(!dirty[active])return;dirty[active]=false;if(active==='engine')renderEngine();else if(active==='drive')renderDrive();else renderBrake();}
@@ -631,7 +679,7 @@ function reset(name){setValues(name,defaults[name]);if(name==='engine'){eng.thet
 const tabs=['engine','drive','brake'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});dirty[name]=true;render();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
-for(const e of document.querySelectorAll('input,select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{const name=TAB_OF[e.id];if(e.id==='crankDeg'){eng.theta=+e.value;setEngRunning(false);dirty.engine=true;render();return;}if(e.id==='animSpeed'){dirty.engine=true;render();return;}recompute(name);render();});
+for(const e of document.querySelectorAll('[role=tabpanel] input, [role=tabpanel] select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{const name=TAB_OF[e.id];if(e.id==='crankDeg'){eng.theta=+e.value;setEngRunning(false);dirty.engine=true;render();return;}if(e.id==='animSpeed'){dirty.engine=true;render();return;}recompute(name);render();});
 $('engToggle').onclick=()=>setEngRunning(!eng.running);
 function stepCrank(dir){setEngRunning(false);const t=eng.theta/30,n=dir>0?Math.floor(t+1e-9)+1:Math.ceil(t-1e-9)-1;eng.theta=((n*30)%720+720)%720;dirty.engine=true;render();}
 $('stepBack').onclick=()=>stepCrank(-1);$('stepFwd').onclick=()=>stepCrank(1);
@@ -656,6 +704,76 @@ const redrawAll=()=>{dirty[active]=true;};
 new ResizeObserver(redrawAll).observe(document.querySelector('.app-content'));
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 tabs.forEach(recompute);setEngRunning(eng.running);render();requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("biyel-" + key);
+  const length = get("uzunluk"), angle = get("aci"), play = get("izle");
+  const fmt = n => n.toLocaleString("tr-TR",{maximumFractionDigits:2});
+  let frame;
+  function draw(degrees, report = true) {
+    const b = +length.value, a = degrees * Math.PI / 180;
+    const dx = 40 * Math.cos(a), dy = 40 * Math.sin(a);
+    // Pimin düşey konumu üçgenin bir kenarı. Diğeri biyelin izdüşümü.
+    const span = Math.sqrt(b*b - dy*dy);
+    const x = 66 + 1.08*dx, y = 93 - 1.08*dy, end = x + 1.08*span;
+    const travel = b + 40 - dx - span, mark = 320 - travel * 3.6;
+    get("silindir").setAttribute("transform","translate(" + (66 + 1.08*(b - 40)) + " 0)");
+    get("pim").setAttribute("cx",x);
+    get("pim").setAttribute("cy",y);
+    get("krank").setAttribute("d","M66 93L" + x + " " + y);
+    get("kol").setAttribute("d","M" + x + " " + y + "L" + end + " 93");
+    get("yatay").setAttribute("d","M" + end + " 93H" + x + "V" + y + "Z");
+    get("piston").setAttribute("transform","translate(" + end + " 93)");
+    get("imlec").setAttribute("transform","translate(" + mark + " 0)");
+    get("alinan").setAttribute("x",mark);
+    get("alinan").setAttribute("width",travel * 3.6);
+    get("boy").textContent = b + " mm";
+    get("rod").textContent = "Biyel " + b + " mm";
+    get("izdusum").textContent = "Yatay izdüşüm " + fmt(span) + " mm";
+    get("derece").textContent = Math.round(degrees) + "°";
+    get("yol").textContent = "Alınan yol " + fmt(travel) + " mm";
+    angle.setAttribute("aria-valuetext", Math.round(degrees) + " derece");
+    length.setAttribute("aria-valuetext", b + " milimetre");
+    if (!report) return;
+    const gap = travel - 40;
+    const reason = degrees === 90
+      ? "Çeyrek turda biyelin yatay izdüşümü " + fmt(span) + " mm. Başlangıca göre " + fmt(gap) + " mm kısaldı. Piston yarı yolu bu kadar geçti."
+      : Math.abs(gap) <= .5 ? "Yarı yolu yakaladın. " + degrees + "°’de piston " + fmt(travel) + " mm ilerledi. Bunu 90°’den önce başardı."
+      : gap > 0 ? "Orta noktayı " + fmt(gap) + " mm geçtin. Açıyı küçült." : "Orta noktaya " + fmt(-gap) + " mm kaldı. Açıyı büyüt.";
+    get("sonuc").textContent = reason;
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = "Çeyrek turu izle";
+    draw(+angle.value);
+  }
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      angle.value = "90";
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara konumları açı ayarıyla inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Pim çemberin tepesine gelene kadar alttaki işareti izle.";
+    const start = performance.now();
+    function advance(now) {
+      const degrees = Math.min(90,Math.max(0,now-start) * 90 / 2400);
+      angle.value = Math.round(degrees);
+      if (degrees === 90) return stop();
+      draw(degrees,false);
+      frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  length.addEventListener("input",stop);
+  angle.addEventListener("input",stop);
+  stop();
 })();
 </script>
 </body>

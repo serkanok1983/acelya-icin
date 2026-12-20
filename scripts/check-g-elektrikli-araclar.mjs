@@ -117,7 +117,17 @@ if(process.argv.includes('--browser')){
  try{browser=await chromium.launch();const before=checks;
  for(const[width,theme]of[[390,'light'],[1280,'dark']]){const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:width<500?2:1});await page.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))errors.push(m.text());});await page.goto(`http://127.0.0.1:${server.address().port}/elektrikli-araclar.html`);
   const click=id=>page.locator('#'+id).click(),read=id=>page.locator('#'+id).textContent(),range=(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v),has=async(id,text)=>{const t=await read(id);assert(t.includes(text),`${width}px ${id}: "${t}" içinde "${text}" yok`);checks++;};
-  const clean=async tag=>{const bad=await page.evaluate(()=>[...document.querySelectorAll('section:not([hidden]) strong[id],section:not([hidden]) em[id],section:not([hidden]) [role=status],section:not([hidden]) td,section:not([hidden]) output,section:not([hidden]) caption')].filter(e=>/NaN|undefined|Infinity|null/.test(e.textContent)||(e.matches('strong[id],[role=status],output')&&!e.textContent.trim())).map(e=>(e.id||e.tagName)+': '+e.textContent));assert.deepEqual(bad,[],width+'px '+tag);checks++;eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+'px taşma '+tag);assert.deepEqual(errors,[],width+'px '+tag);checks++;};
+  const clean=async tag=>{
+   // Dersin dış bölümü gizli sekmeleri de kapsar. Yalnız etkin laboratuvar panelini oku.
+   const panel=page.locator('section[role=tabpanel]:not([hidden])');
+   eq(await panel.count(),1,width+'px etkin panel '+tag);
+   const bad=await panel.evaluate(p=>[...p.querySelectorAll('strong[id],em[id],[role=status],td,output,caption')]
+    .filter(e=>/NaN|undefined|Infinity|null/.test(e.textContent)||(e.matches('strong[id],[role=status],output')&&!e.textContent.trim()))
+    .map(e=>(e.id||e.tagName)+': '+e.textContent));
+   assert.deepEqual(bad,[],width+'px '+tag);checks++;
+   eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,width+'px taşma '+tag);
+   assert.deepEqual(errors,[],width+'px '+tag);checks++;
+  };
   const painted=async id=>{eq(assertCanvasDrawn(await canvasInk(page,'#'+id),{minDistinct:4,label:width+'px tuval '+id}),true,width+'px tuval '+id);};
   // erişilebilirlik: her denetimin etiketi, her tuvalin rolü
   eq(await page.evaluate(()=>[...document.querySelectorAll('main.app-content input,main.app-content select,main.app-content textarea')].every(e=>e.id&&document.querySelector('label[for="'+e.id+'"]'))),true,'etiketler');eq(await page.evaluate(()=>[...document.querySelectorAll('main.app-content canvas')].every(c=>c.getAttribute('role')==='img'&&!!c.getAttribute('aria-label'))),true);eq(await page.evaluate(()=>document.querySelectorAll('main.app-content input[type=range]').length),35);

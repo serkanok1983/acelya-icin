@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Elektronik Mühendisliği: Analog Devre Laboratuvarı</title>
-  <meta name="description" content="Bir kum tanesine birkaç yabancı atom karıştır: önce akımı tek yöne geçiren bir kapı, sonra işareti iki yüz kat büyüten bir yükselteç çıkar. Dört analog devrede el hesabını ölçümle yarıştır.">
+  <meta name="description" content="Diyotu ters çevir, gerilim dalgasının hangi yarısının dirençte kaldığını gör. Ardından 0,7 V yaklaşımını gerçekçi bir eğriyle karşılaştır.">
   <script src="shared/app.js"></script>
   <style>
     .el-tabs { display: flex; gap: 8px; margin: 26px 0 20px; flex-wrap: wrap; }
@@ -54,6 +54,8 @@
       body.app-page canvas.el-ckt { aspect-ratio: 1.6; }
     }
   </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<style>#dalga-diyot { transform-origin: 168px 22px; } @media (prefers-reduced-motion: no-preference) { #dalga-diyot { transition: transform .3s; } }</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
@@ -61,7 +63,47 @@
 <body class="app-page" data-page="elektronik-muhendisligi">
 <main class="app-content">
   <h1>Elektronik Mühendisliği: Analog Devre Laboratuvarı</h1>
-  <p class="hint">Dört devre, tek soru: el hesabındaki kısa formül, devrenin gerçekten yaptığı şeye ne kadar yakın? Her sekmede benzetimden ölçülen değer, kuramın verdiği değerin yanında durur.</p>
+  <section class="field-study" data-after-concepts id="tek-yonlu-dalga" aria-labelledby="dalga-baslik">
+  <h3 id="dalga-baslik">Dalganın hangi kısmı geçer?</h3>
+  <p>Kaynağın gerilimi bir çevrimde +2 V ile −2 V arasında değişiyor. Devredeki 1 kΩ dirençte gerilimi ölçüyorsun. İlk çeyrekteki ve üçüncü çeyrekteki okumaları karşılaştır. Diyotu ters çevirirsen ne değişir?</p>
+  <svg viewBox="0 0 352 283" role="img" aria-label="Bir diyot ve bir direncin seri bağlandığı devre. Kesikli eğri kaynak gerilimi, sürekli eğri direnç gerilimi." aria-describedby="dalga-sonuc">
+    <defs>
+      <linearGradient id="dalga-panel" x2="0" y2="1"><stop stop-color="#122939"/><stop offset="1" stop-color="#091625"/></linearGradient>
+      <pattern width="18" height="18" patternUnits="userSpaceOnUse" id="dalga-kare"><path d="M0 18V0H18" fill="none" stroke="#29455a" stroke-width="1.2"/></pattern>
+    </defs>
+    <path d="M51 45V22H301V108H51V85" stroke="#7298b5" stroke-width="3" fill="none"/>
+    <path id="dalga-akim" d="M51 65V22H301V108H51V65" stroke="#91fbd1" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 14" fill="none"/>
+    <circle cx="51" cy="65" r="20" stroke="#ffcb7a" stroke-width="2" fill="#102032"/>
+    <path d="M39 65Q45 47 51 65T63 65" fill="none" stroke="#ffcb7a" stroke-width="2.5"/>
+    <text x="22" y="42">+</text><text x="22" y="98">−</text>
+    <g id="dalga-diyot">
+      <path d="M152 6L182 22L152 38Z" fill="#a9d5ff" stroke="#a9d5ff" stroke-width="3"/>
+      <path d="M184 5V39" stroke="#a9d5ff" stroke-width="4"/>
+    </g>
+    <rect x="290" y="42" width="22" height="45" rx="4" stroke="#79eeda" fill="#154f53" stroke-width="2"/>
+    <path d="M290 52H312M290 60H312M290 69H312" stroke="#75bdaa" stroke-width="3"/>
+    <text x="330" y="42">+</text><text x="330" y="98">−</text>
+    <text x="117" y="64" fill="#ffcb7a">Kaynak</text><text x="229" y="64" fill="#87efdc">Direnç</text>
+    <text x="117" y="89" id="dalga-giris" font-size="18"/><text x="229" y="89" id="dalga-cikis" font-size="18"/>
+    <rect x="10" y="123" width="332" height="151" rx="10" fill="url(#dalga-panel)"/>
+    <rect x="46" y="132" width="288" height="108" fill="url(#dalga-kare)"/>
+    <path d="M46 132V240M46 186H334" stroke="#7794aa"/>
+    <g font-size="13"><text x="27" y="142">+2 V</text><text x="27" y="190">0</text><text x="27" y="236">−2 V</text><text x="49" y="260">0°</text><text x="118" y="260">90°</text><text x="190" y="260">180°</text><text x="262" y="260">270°</text><text x="319" y="260">360°</text></g>
+    <path id="dalga-kaynak" stroke="#ffcb7a" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+    <path id="dalga-direnc" stroke="#7ff2d5" stroke-width="3" fill="none"/>
+    <g id="dalga-an">
+      <path d="M0 132V240" stroke="#f5faff"/>
+      <circle id="dalga-ilk" r="4.5" fill="#ffcb7a"/>
+      <circle id="dalga-son" r="5" fill="#7ff2d5" stroke="#082132" stroke-width="1.5"/>
+    </g>
+  </svg>
+  <div class="field-row"><label for="dalga-aci">Çevrimdeki açı <b id="dalga-oku"></b></label><input type="range" id="dalga-aci" min="0" max="360" step="15" value="90"></div>
+  <label for="dalga-ters"><input type="checkbox" id="dalga-ters">Diyotu ters çevir</label>
+  <label for="dalga-ideal"><input type="checkbox" id="dalga-ideal">İdeal diyot kullan (iletimde 0 V)</label>
+  <output id="dalga-sonuc" for="dalga-aci dalga-ters dalga-ideal"></output>
+  <p>Kesikli sarı çizgi kaynağı, turkuaz çizgi direnci gösteriyor. İki gerilimi de üst uçtan alt uca ölçüyoruz. Noktaların hareketi geleneksel akım yönünü gösteriyor. Çizgiler üst üste geldiğinde aynı gerilimi okuyorsun.</p>
+</section>
+<p>Gerçek bir diyotta akım keskin bir eşikte başlamaz. İlk laboratuvarda 0,7 V yaklaşımını diyotun akım eğrisiyle karşılaştır. Ardından bir kondansatörün iki tepe arasındaki gerilim düşüşünü nasıl azalttığına bak.</p>
 
   <div class="el-tabs" role="tablist" aria-label="Analog elektronik deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-diode" role="tab" aria-controls="panel-diode" aria-selected="true" tabindex="0">01 · Diyot ve doğrultucu</button>
@@ -301,8 +343,10 @@
     </div>
   </section>
 
-  <details class="el-sources">
+  <details data-reading-sources class="el-sources">
     <summary>Model sınırları, sayı biçimi ve okuma önerileri</summary>
+<p><a href="https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/2609ddcd6251a7d22face815c591baf7_MIT6_012F09_lec05.pdf">MIT · p–n ekleminde yük taşıyıcıları (PDF)</a></p>
+<p><a href="https://ittc.ku.edu/~jstiles/312/handouts/section3_3Modeling_the_Diode_Forward_package.pdf">Kansas Üniversitesi · Diyot için sabit gerilim düşümü yaklaşımı (PDF)</a></p>
     <p>Bu laboratuvar ideal elemanlarla çalışan bir öğretim benzetimidir: parazitik sığa ve endüktans, gürültü, ısınma, eleman toleransı ve kaynak iç direnci yoktur. Diyot yalnız Shockley denklemidir; transistör Early etkisiz Ebers–Moll modelidir; işlemsel yükselteç tek kutupludur. Gerçek bir devre tasarımında üretici veri sayfası ve tam bir SPICE modeli gerekir.</p>
     <p>Sabitler 2019 SI tanım değerleridir: k = 1.380649×10⁻²³ J/K, q = 1.602176634×10⁻¹⁹ C. Sayılar ondalık noktayla ve dört anlamlı basamakla yazılır; SI ön ekleri f, p, n, µ, m, k, M kullanılır; eleman değerleri E12 dizisindendir. "Fark", (ölçülen − kuram)/|kuram| oranıdır; diyot ve transistör kartlarındaki 0.7 V el hesabı satırlarında ise el hesabının çözümden sapmasıdır: (el hesabı − çözüm)/|çözüm|. R tuşu, bir form denetiminin içinde değilken açık sekmeyi sıfırlar.</p>
     <ul>
@@ -1264,6 +1308,49 @@ let timer = 0; const redraw = () => { clearTimeout(timer); timer = setTimeout(re
 new ResizeObserver(redraw).observe(document.querySelector('.app-content'));
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 render();
+})();
+</script>
+
+<script>
+(() => {
+  const el = name => document.getElementById("dalga-" + name);
+  const input = a => a % 180 === 0 ? 0 : 2 * Math.sin(a * Math.PI / 180);
+  const fmt = val => val === 0 ? "0" : Number(val.toFixed(2)).toLocaleString("tr-TR").replace("-", "−");
+  const x = a => 46 + .8*a, y = v => 186 - 25*v;
+  const path = fn => Array.from({length:361}, (_,a) =>
+    (a ? "L" : "M") + x(a).toFixed(1) + " " + y(fn(a)).toFixed(2)).join("");
+  const flow = el("akim");
+  let motion;
+  function draw() {
+    const reversed = el("ters").checked, sign = reversed ? -1 : 1;
+    const drop = el("ideal").checked ? 0 : .7, angle = +el("aci").value;
+    const output = a => sign * Math.max(0, sign * input(a) - drop);
+    const source = input(angle), load = output(angle);
+    const conducting = Math.abs(load) > 1e-9;
+    el("diyot").style.transform = "scaleX(" + sign + ")";
+    el("direnc").setAttribute("d",path(output));
+    el("an").setAttribute("transform","translate(" + x(angle) + " 0)");
+    el("ilk").setAttribute("cy",y(source));
+    el("son").setAttribute("cy",y(load));
+    el("oku").textContent = angle + "°";
+    el("giris").textContent = fmt(source) + " V";
+    el("cikis").textContent = fmt(load) + " V";
+    motion?.cancel();
+    flow.setAttribute("visibility",conducting ? "visible" : "hidden");
+    if (conducting && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      motion = flow.animate([{strokeDashoffset:0},{strokeDashoffset:-sign*72}],{duration:1200});
+    }
+    const why = conducting ? (drop ? "Diyot üzerinde 0,7 V kalıyor." : "İdeal diyot iletimde gerilim düşürmüyor.") :
+      Math.abs(source) < 1e-9 ? "Kaynak şu anda sıfırda." :
+      source*sign < 0 ? "Diyot ters yönde kutuplandı. Bu modelde ters akım yok." :
+      "Kaynak doğru yönde ama gerilim 0,7 V’a ulaşmadı.";
+    el("sonuc").textContent = why + " Dirençte " + fmt(load) + " V okursun. " +
+      (conducting ? "Akım " + fmt(Math.abs(load)) + " mA. Dirençte " + (reversed ? "alttan üste" : "üstten alta") + " akıyor." :
+       "Dirençten akım geçmiyor.");
+  }
+  el("kaynak").setAttribute("d",path(input));
+  el("aci").closest("section").addEventListener("input",draw);
+  draw();
 })();
 </script>
 </body>

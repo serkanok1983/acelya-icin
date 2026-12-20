@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Otonom Araçlar ve İHA Laboratuvarı</title>
-<meta name="description" content="Sürücüsüz araç da drone da aynı döngüyü döndürür: algıla, kestir, planla, denetle. Dört canlı deneyde PID'yi, Kalman süzgecini, yol izlemeyi ve durma mesafesini önce ölç, sonra kuramla karşılaştır.">
+<meta name="description" content="Bir müze arabasının tekerlekleri ve kamerası farklı konumlar bildiriyor. İki ölçümü birleştir, ardından bağımsız bir kayıtla tahminini sına.">
 <style>
 .oa-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
 .oa-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.86rem}
@@ -73,6 +73,8 @@ body.app-page canvas.oa-strip{aspect-ratio:3.2}
 }
 </style>
 <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<style>@media (prefers-reduced-motion: no-preference) { #koridor-araba, #koridor-kilavuz, #koridor-olcek g g { transition: transform .32s ease-out; } }</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
@@ -80,8 +82,53 @@ body.app-page canvas.oa-strip{aspect-ratio:3.2}
 <body class="app-page" data-page="otonom-araclar-ve-iha">
 <div class="app-content">
 <h1>Otonom Araçlar ve İHA Laboratuvarı</h1>
-<p class="hint">Sürücüsüz bir araç da, kendi kendine havada duran bir drone da aynı döngüyü döndürür: algıla, kestir, planla, denetle. Dört sekmede bu halkaları tek tek kur; her sayıyı önce benzetimde ölç, sonra kuramın söylediğiyle karşılaştır.</p>
-<p class="oa-lead">Döngünün planlama halkası (ızgarada en kısa yol, A* ve Dijkstra) ayrı bir laboratuvardır: <a href="yol-bulma-algoritmalari.html">Yol Bulma</a>. Kanat ve itki için <a href="ucak-muhendisligi-ve-aerodinamik.html">Uçak Mühendisliği</a>, fren ve lastik için <a href="otomotiv-muhendisligi.html">Otomotiv Mühendisliği</a> sayfalarına bak. Buradaki bütün araç ve sensör sayıları öğretim değeridir; belirli bir ürünü anlatmaz.</p>
+<section class="field-study" data-after-concepts id="koridorda-konum" aria-labelledby="koridor-baslik">
+  <h3 id="koridor-baslik">Araba hangi vitrinin önünde?</h3>
+  <p>Tekerlek sayacı 6 metreyi gösteriyor. Kameraya göre araba 10. metrede. İkisini birden kullanırken hangi okumaya ne kadar ağırlık verirsin?</p>
+  <svg role="img" aria-label="Koridorda tahmin edilen konum. Üç konumun iki yanına birer standart sapma eklenmiş." aria-describedby="koridor-sonuc" viewBox="0 0 352 273">
+    <defs>
+      <linearGradient id="koridor-duvar" x2="0" y2="1"><stop stop-color="#0a1525"/><stop offset="1" stop-color="#285269"/></linearGradient>
+      <linearGradient id="koridor-isik" x2="0" y2="1"><stop stop-color="#ffdda1" stop-opacity=".65"/><stop offset="1" stop-color="#ffdda1" stop-opacity=".03"/></linearGradient>
+      <g id="koridor-vitrin">
+        <path d="M-25 76V39a25 25 0 0 1 50 0v37Z" stroke="#528699" fill="#102335"/>
+        <path d="M-5 14L-26 74H26L5 14Z" fill="url(#koridor-isik)"/>
+        <path d="M-5 14H5" stroke="#ffe4bc" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-16 73v-8h32v8" fill="#748897"/>
+      </g>
+      <g id="koridor-teker"><circle r="7" fill="#050e1c" stroke="#adcde6" stroke-width="1.5"/><circle r="2.5" fill="#8edbff"/></g>
+    </defs>
+    <rect height="85" width="352" fill="url(#koridor-duvar)"/>
+    <g transform="translate(16)">
+      <use href="#koridor-vitrin" x="32"/><use href="#koridor-vitrin" x="96"/><use href="#koridor-vitrin" x="160"/><use href="#koridor-vitrin" x="224"/><use href="#koridor-vitrin" x="288"/>
+      <g fill="#f3b577"><path d="M26 65C12 48 30 50 26 38H38C34 50 52 48 38 65Z"/><path d="M218 65l-6 -23h24l-6 23Z"/></g>
+      <g fill="#afdade"><path d="M82 65L96 37L110 65Z"/><circle cx="160" cy="52" r="13"/><rect x="279" y="42" width="18" height="18" transform="rotate(45 288 51)"/></g>
+    </g>
+    <path d="M8 93H344" stroke="#5a879a" stroke-width="2"/>
+    <g id="koridor-cetvel" stroke="#93afc6"></g>
+    <g id="koridor-araba">
+      <rect x="-23" y="67" width="46" height="17" rx="6" fill="#60edce"/>
+      <path d="M-16 67L-11 54H9L18 67Z" fill="#24415c" stroke="#adf8ec" stroke-width="2"/>
+      <circle cx="19" cy="73" r="3" fill="#fff6c1"/>
+      <use href="#koridor-teker" x="-13" y="86"/><use href="#koridor-teker" x="13" y="86"/>
+    </g>
+    <g id="koridor-gercek" visibility="hidden">
+      <path d="M176 29V96" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="125" y="6" width="102" height="24" rx="8" fill="#183355"/>
+      <text x="176" y="23">Kayıt 7 m</text>
+    </g>
+    <g fill="#cbe0f0"><text x="22" y="120">0</text><text x="110" y="120">4</text><text x="198" y="120">8</text><text x="286" y="120">12 m</text></g>
+    <g id="koridor-olcek"></g>
+    <path id="koridor-kilavuz" stroke="#76ecdb" stroke-dasharray="3 4" d="M0 93V104M0 151V209M0 244V257" opacity=".6"/>
+  </svg>
+  <div class="field-row"><label for="koridor-okuma">Kamera <b id="koridor-deger"></b></label><input id="koridor-okuma" type="range" min="4" max="10" step="1" value="10"></div>
+  <div class="field-row"><label for="koridor-sapma">Kameranın hata payı <b id="koridor-pay"></b></label><input id="koridor-sapma" type="range" min="1" max="4" step="1" value="2"></div>
+  <label for="koridor-kayit"><input type="checkbox" id="koridor-kayit">Zemindeki bağımsız kaydı göster</label>
+  <output id="koridor-sonuc" for="koridor-okuma koridor-sapma koridor-kayit"></output>
+  <p>Her çizgi, ortadaki değerin iki yanına birer standart sapma uzanıyor. Tekerleğinki 2 m. Çizgiler olası bütün konumları kapsamaz. Burada iki hatanın birbirinden bağımsız olduğunu ve uzun vadede bir yöne kaymadığını varsayıyoruz.</p>
+</section>
+<p>Şimdi bir hava aracının yüksekliğini nasıl koruduğuna bak. Ardından “Durum kestirimi” adımında süzgecin bildirdiği hata payını yüzlerce denemeden ölçülen hatayla karşılaştır.</p>
+<div data-reading-sources><p><a href="https://www.ittc.ku.edu/~frost/EECS_861/Derivation%20of%201D%20Kalman%20Filter%20Equations.pdf">Kansas Üniversitesi · Tek boyutta Kalman süzgeci ve hata varyansı (PDF)</a></p></div>
+<p data-reading-next class="oa-lead">Döngünün planlama halkası (ızgarada en kısa yol, A* ve Dijkstra) ayrı bir laboratuvardır: <a href="yol-bulma-algoritmalari.html">Yol Bulma</a>. Kanat ve itki için <a href="ucak-muhendisligi-ve-aerodinamik.html">Uçak Mühendisliği</a>, fren ve lastik için <a href="otomotiv-muhendisligi.html">Otomotiv Mühendisliği</a> sayfalarına bak. Buradaki bütün araç ve sensör sayıları öğretim değeridir; belirli bir ürünü anlatmaz.</p>
 
 <div class="oa-tabs" role="tablist" aria-label="Otonom araç deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-pid" role="tab" aria-controls="panel-pid" aria-selected="true" tabindex="0">01 · Denetim (PID)</button>
@@ -1641,6 +1688,54 @@ new ResizeObserver(() => { dirty = dirtyAll = true; }).observe(document.querySel
 new MutationObserver(() => { dirty = dirtyAll = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 selectTab("pid");
 requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("koridor-" + key);
+  const x = meters => 22 + 22 * meters;
+  const fmt = value => value.toLocaleString("tr-TR",{maximumFractionDigits:2});
+  const bands = [
+    ["Tekerlek", "#a8caff"], ["Kamera", "#ffd28d"], ["Birleşik konum", "#6cebd4"]
+  ];
+  get("cetvel").innerHTML = Array.from({ length:15 }, (_,i) =>
+    '<path d="M' + x(i) + ' 93v' + (i%4 ? 5 : 10) + '"/>').join("");
+  get("olcek").innerHTML = bands.map(([label,color],i) =>
+    '<g transform="translate(0 ' + (157+i*47) + ')" fill="' + color + '">' +
+    '<text x="16" text-anchor="start" y="-11">' + label + '</text>' +
+    '<text x="337" text-anchor="end" y="-11"></text>' +
+    '<path d="M22 1H330" stroke="#36526c" stroke-width="2"/>' +
+    '<g><rect height="7" rx="3" y="-3"/><circle r="6" stroke="#102032" stroke-width="2"/></g></g>').join("");
+  function render() {
+    const z = +get("okuma").value, noise = +get("sapma").value;
+    const gain = 4 / (4 + noise ** 2);
+    const estimate = 6 + gain * (z - 6), uncertainty = Math.sqrt(4 * (1 - gain));
+    const known = get("kayit").checked;
+    get("deger").textContent = z + " m";
+    get("pay").textContent = noise + " m";
+    get("gercek").setAttribute("visibility", known ? "visible" : "hidden");
+    get("araba").style.transform = "translateX(" + x(estimate) + "px)";
+    get("kilavuz").style.transform = get("araba").style.transform;
+    [[6,2],[z,noise],[estimate,uncertainty]].forEach(([position,sigma],i) => {
+      const row = get("olcek").children[i];
+      row.children[1].textContent = fmt(position) + " ± " + fmt(sigma) + " m";
+      row.lastElementChild.style.transform = "translateX(" + x(position) + "px)";
+      const band = row.querySelector("rect");
+      band.setAttribute("x", -22 * sigma);
+      band.setAttribute("width", 44 * sigma);
+    });
+    const offset = estimate - 6, error = Math.abs(estimate-7);
+    get("sonuc").textContent = "Kameranın ağırlığı %" + fmt(100*gain) + ". " +
+      (offset === 0 ? "İki okuma aynı. Yalnızca belirsizlik azaldı." :
+       "6 metreden " + fmt(Math.abs(offset)) + " m " + (offset>0 ? "ileri" : "geri") + " kaydık. Yeni tahmin " + fmt(estimate) + " m.") +
+      (known ? " Zemin kaydıyla fark " + fmt(error) + " m. " +
+        (error > uncertainty ? "Gerçek konum turkuaz aralığın dışında. Küçük bir hata payı doğruluğu garanti etmez." :
+         "Tek bir kayıt, hata payının her denemede doğru hesaplandığını göstermeye yetmez.") :
+        "Okumayı sabit tutup kameranın hata payını değiştir. Tahmin hangi uca yaklaşıyor?");
+  }
+  get("okuma").closest("section").addEventListener("input", render);
+  render();
 })();
 </script>
 </body>

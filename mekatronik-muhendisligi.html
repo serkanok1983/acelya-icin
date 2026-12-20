@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mekatronik Mühendisliği Laboratuvarı</title>
-<meta name="description" content="Motor, sensör ve denetleyici tek döngüde: DC motorun iki zaman sabiti, enkoderin sayım hatası, ADC'nin örtüşmesi, ayrık PID'nin kararlılık sınırı ve en iyi dişli oranı, hepsi ölçülüp kuramla karşılaştırılıyor.">
+<meta name="description" content="İbrenin döndüğünü görüyorsun ama sayaç aynı sayıda kalıyor. İki açıyı ayıran çizgiyi bul. Ardından motorun hatayı nasıl düzelttiğini izle.">
 <style>
 .mk-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
 .mk-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.86rem}
@@ -67,16 +67,60 @@ body.app-page canvas.mk-disk{aspect-ratio:1.6}
 @media(max-width:480px){.mk-stats{grid-template-columns:1fr}}
 </style>
 <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<style>@media (prefers-reduced-motion: no-preference) { #mil-ibre { transition: transform .16s ease-out; } }</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
 </head>
 <body class="app-page" data-page="mekatronik-muhendisligi">
 <div class="app-content">
-<h1>Mekatronik Mühendisliği Laboratuvarı</h1>
-<p class="hint">Mekatronik, motoru, sensörü ve denetleyiciyi tek bir döngüde buluşturur. Dört sekmede bu parçaları sırayla kur: önce motorun kendi fiziğini ölç, sonra mili sayıya çeviren sensörleri, ardından ikisini kapalı döngüde birleştiren konum denetimini, en sonda adım motoru ve dişli seçimini. Her sayıyı önce benzetimde ölç, sonra kuramın söylediğiyle karşılaştır.</p>
-<p class="mk-lead">Komşu laboratuvarlar: irtifa PID'si, Kalman süzgeci ve yol izleme <a href="otonom-araclar-ve-iha.html">Otonom Araçlar ve İHA</a>; PLC merdiven mantığı, pnömatik ve G-kodu <a href="plc-hidrolik-pnomatik-cnc-cadcam.html">PLC, Hidrolik, CNC</a>; diş sayısıyla devir ve tork aktarımı <a href="makine-muhendisligi.html">Makine Mühendisliği</a>; işlemsel yükselteç ve süzgeçler <a href="elektronik-muhendisligi.html">Elektronik Mühendisliği</a>. Buradaki motor ve sensör sayıları öğretim değeridir; belirli bir ürünün veri sayfasından alınmamıştır.</p>
+<h1>Mekatronik ve geri besleme</h1>
+<section class="field-study" data-after-concepts id="milin-iki-acisi" aria-labelledby="mil-baslik">
+  <h3 id="mil-baslik">İki fotoğrafı sayaçtan ayırt et</h3>
+  <p>Birinci karede mil 42°’de. İkincisinde 54°’ye gelmiş. Önce çizgi sayısını değiştir. Sayaç hangi ayarda ilk kez farklı iki değer gösteriyor?</p>
+  <svg viewBox="0 0 352 273" role="img" aria-label="Kesikli ışın ilk açıyı, sarı ibre ikinci açıyı gösteriyor. Alttaki şerit aynı sayımı veren açı aralığını açıyor." aria-describedby="mil-sonuc">
+    <defs>
+      <radialGradient id="mil-disk" cx=".32" cy=".3" r=".7"><stop stop-color="#38546b"/><stop offset="1" stop-color="#15273f"/></radialGradient>
+      <linearGradient id="mil-gobek"><stop stop-color="#8cacc1"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#829eb9"/></linearGradient>
+      <path id="mil-cizgi" d="M0 -83V-68" stroke-linecap="round"/>
+    </defs>
+    <circle cx="108" cy="108" r="89" fill="url(#mil-disk)" stroke="#658299" stroke-width="2"/>
+    <path id="mil-dilim" fill="#ffd379" fill-opacity=".3" stroke="#ffd379"/>
+    <g id="mil-cizgiler" transform="translate(108 108)" stroke="#b9d6e8"></g>
+    <g transform="translate(108 108)">
+      <path d="M0 -47V-70" stroke="#c8dae8" stroke-width="2"/>
+      <path d="M0 0V-89" stroke="#88fff0" stroke-width="4" stroke-dasharray="4 3" transform="rotate(42)"/>
+      <path id="mil-ibre" d="M-3 7L-2 -72L-6 -72L0 -88L6 -72L2 -72L3 7Z" fill="#ffd379"/>
+      <circle r="14" fill="url(#mil-gobek)" stroke="#102032" stroke-width="3"/><circle r="4" fill="#1d3042"/>
+    </g>
+    <text x="108" y="15" fill="#d8e9fb">0°</text>
+    <rect x="212" y="19" width="128" height="178" rx="10" fill="#071528"/>
+    <g fill="#88fff0"><text x="276" y="44">İlk kare · 42°</text><text id="mil-ilk" x="276" y="68" font-size="18"></text></g>
+    <path stroke="#38516c" d="M225 83H327M225 144H327"/>
+    <g fill="#ffd379"><text id="mil-ikinci" x="276" y="105"></text><text id="mil-son" x="276" y="130" font-size="18"></text></g>
+    <text id="mil-adim" x="276" y="177"></text>
+    <rect x="23" y="222" width="306" height="12" rx="4" fill="#38516c"/>
+    <rect id="mil-aralik" y="222" height="12" fill="#ffca70"/>
+    <g id="mil-tikler" stroke="#c1e3eb"></g>
+    <path d="M87 210H102L94.4 221Z" fill="#88fff0"/>
+    <path id="mil-isaret" d="M-7 247H7L0 236Z" fill="#ffca70"/>
+    <text x="24" y="263">0°</text><text x="176" y="263">90°</text><text x="325" y="263">180°</text>
+  </svg>
+  <div class="field-row">
+    <label for="mil-siklik">Tur başına çizgi</label>
+    <select id="mil-siklik"><option>12</option><option>24</option><option>36</option><option>72</option></select>
+  </div>
+  <div class="field-row"><label for="mil-aci">İkinci açı <b id="mil-okuma"></b></label>
+    <input type="range" id="mil-aci" min="0" max="179" step="1" value="54">
+  </div>
+  <output id="mil-sonuc" for="mil-aci mil-siklik"></output>
+  <p>Her kare ayrı bir deneme. Mil sıfırdan saat yönünde dönüyor. Çizgiler burada sabit bir ölçek. Çizgiye vardığında sayaç artar. Şimdi ikinci açıyı 44° yap. En sık çizgili ölçekte bile farkı yakalayabildin mi?</p>
+</section>
+<p>Aynı sınırı hız ölçümünde de ara. Sensörler ve sinyal adımında “Yavaş mil”i seç. Çok kısa bir sürede bazen bir, bazen iki çizgi saymanın nedenini düşün.</p>
+<p data-reading-next class="mk-lead">İlgili uygulamalar · irtifa PID'si, Kalman süzgeci ve yol izleme <a href="otonom-araclar-ve-iha.html">Otonom Araçlar ve İHA</a>; PLC merdiven mantığı, pnömatik ve G-kodu <a href="plc-hidrolik-pnomatik-cnc-cadcam.html">PLC, Hidrolik, CNC</a>; diş sayısıyla devir ve tork aktarımı <a href="makine-muhendisligi.html">Makine Mühendisliği</a>; işlemsel yükselteç ve süzgeçler <a href="elektronik-muhendisligi.html">Elektronik Mühendisliği</a>. Buradaki motor ve sensör sayıları öğretim değeridir; belirli bir ürünün veri sayfasından alınmamıştır.</p>
 
+<p data-reading-sources><a href="https://download.ni.com/support/manuals/322504b.pdf#page=32">National Instruments · Enkoder girişleri</a> (s. 32). Bir çizgiden birden fazla sayım elde eden iki kanallı okumayı açıklar.</p>
 <div class="mk-tabs" role="tablist" aria-label="Mekatronik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-dc" role="tab" aria-controls="panel-dc" aria-selected="true" tabindex="0">01 · DC motor</button>
 <button type="button" class="app-btn-ghost" id="tab-sn" role="tab" aria-controls="panel-sn" aria-selected="false" tabindex="-1">02 · Sensörler ve sinyal</button>
@@ -1632,6 +1676,44 @@ new ResizeObserver(() => { dirty = true; }).observe(document.querySelector(".app
 new MutationObserver(() => { dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 selectTab("dc");
 requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("mil-" + key);
+  const angle = get("aci"), divisions = get("siklik");
+  function render() {
+    const n = +divisions.value, step = 360 / n;
+    const a = +angle.value, first = Math.floor(42 / step), last = Math.floor(a / step);
+    const left = last * step, right = left + step;
+    if (get("cizgiler").childElementCount !== n) {
+      get("cizgiler").innerHTML = Array.from({length:n}, (_,i) =>
+        '<use href="#mil-cizgi" transform="rotate(' + i * step + ')" stroke-width="' + (n > 36 ? 2 : 3) + '"/>').join("");
+      get("tikler").innerHTML = Array.from({length:n / 2 + 1}, (_,i) =>
+        '<path d="M' + (23 + 1.7 * i * step) + ' 222v12"/>').join("");
+    }
+    get("dilim").setAttribute("d","M108 108L108 20A88 88 0 0 1 " +
+      (108 + 88 * Math.sin(2*Math.PI/n)) + " " + (108 - 88 * Math.cos(2*Math.PI/n)) + "Z");
+    get("dilim").setAttribute("transform","rotate(" + left + " 108 108)");
+    get("ibre").style.transform = "rotate(" + a + "deg)";
+    get("aralik").setAttribute("x",23 + 1.7 * left);
+    get("aralik").setAttribute("width",1.7 * step);
+    get("isaret").setAttribute("transform","translate(" + (23 + 1.7 * a) + " 0)");
+    get("ilk").textContent = first + " sayım";
+    get("ikinci").textContent = "Son kare · " + a + "°";
+    get("son").textContent = last + " sayım";
+    get("adim").textContent = "Bir adım " + step + "°";
+    get("okuma").textContent = a + "°";
+    angle.setAttribute("aria-valuetext",a + " derece");
+    const note = a === 42 ? "İki karede mil aynı açıda." : first === last
+      ? "Açılar farklı ama sayaç ikisini de " + first + " olarak gösteriyor."
+      : "Sayaç iki açıyı ayırdı. Arada " + Math.abs(last-first) + " sayım fark var.";
+    get("sonuc").textContent = note + " İkinci açı en az " + left + "° ve " + right + "°’den küçükken sayaç " + last + " gösterir.";
+  }
+  angle.addEventListener("input",render);
+  divisions.addEventListener("change",render);
+  render();
 })();
 </script>
 </body>

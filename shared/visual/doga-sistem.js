@@ -133,50 +133,57 @@
   );
   add(
     "elektronik-muhendisligi",
-    "Diyotun boşalma bölgesini izle",
-    "Bir p–n birleşimine uygulanan gerilimin yönünü değiştir. Hareketli yüklerin az olduğu bölge nasıl tepki verir?",
+    "Diyotun içinde iki sınır",
+    "Ortadaki şeritte hareket edebilen yükler seyrek. Sarı işaretlere bakarak gerilimin bu şeridi nasıl değiştirdiğini izle.",
     [
-      [
-        "Birleşimi bul",
-        "Modelde p ve n bölgelerinin ortasında hareketli taşıyıcıların az olduğu bir boşalma bölgesi bulunur.",
-      ],
-      [
-        "Sınırları izle",
-        "İleri kutuplama seçtiğinde iki sınır merkeze doğru gelir. Ters kutuplamada aynı okların uçlarına bak. Şeridin genişliği nasıl değişiyor?",
-      ],
-      [
-        "Taşıyıcıları karşılaştır",
-        "Soldaki halkalar delikleri, sağdaki noktalar elektronları temsil ediyor. Ortadaki bölgede hareketli taşıyıcı sayısı her iki yandakinden çok daha azdır.",
-      ],
+      ["Birleşimi bul", "Solda delikler, sağda elektronlar çoğunlukta. Şeritte gördüğün küçük eksi ve artı işaretleri kristale bağlı iyonları gösteriyor."],
+      ["Gerilimi artır", "Kaynağın artı ucu p tarafına bağlı. İleri gerilim artarken hareketli yükler birleşime yaklaşıyor. Sarı sınırlar arasındaki uzaklığı izle."],
+      ["İlk genişlikle karşılaştır", "İleri yönde enerji engeli azalıyor. Aynı yönde akım hızla büyüyebilir. Çizim genişliğin nasıl değiştiğini gösteriyor, akımın büyüklüğünü ölçmüyor."],
     ],
     (p, t) => {
-      const w = 64 + (p.choice ? 67 : -39) * t;
-      p.box(89, 118, 311, 121, "#634846", null, 0);
-      p.box(400, 118, 311, 121, water, null, 0);
-      p.box(400 - w, 118, 2 * w, 121, stone, null, 0);
-      for (const i of seq(24)) {
-        const X = 104 + (i % 12) * 23,
-          Y = 141 + Math.floor(i / 12) * 55;
-        if (X < 391 - w) p.ellipse(X, Y, 5, 5, null, red, 2);
-        const N = 792 - X;
-        if (N > 409 + w) p.dot(N, Y, 4, sky);
+      // Ani p–n eklemi, eşit katkılama. W / W0 = √(1 − V / Vbi).
+      const ratio = Math.sqrt(1 - (p.choice ? -1.25 : .75)*t);
+      const w = 80 * ratio;
+      p.box(75,103,325,137,"#5e3d43",null,0);
+      p.box(400,103,325,137,water,null,0);
+      p.box(400-w,103,2*w,137,"#243448",null,0);
+      for (const sign of [-1,1]) {
+        const col = sign < 0 ? red : sky;
+        const terminal = sign * (p.choice ? 1 : -1);
+        p.text(400+sign*222,52,(terminal>0 ? "+  " : "−  ") + (sign < 0 ? "p  ·  Delikler" : "n  ·  Elektronlar"),24,col);
+        for (let row=0;row<3;row++) {
+          const y = 128+row*43;
+          for(let i=0;i<8;i++) {
+            const u=(i+.5+.16*Math.sin(8*t+i+row*2))/8, x=400+sign*(w+10+(306-w)*u);
+            if(sign<0) p.ellipse(x,y,6,6,null,col,3);
+            else p.dot(x,y,5,col);
+          }
+          for(let offset=14; offset<w-4; offset+=26) {
+            const x=400+sign*offset;
+            p.line(x-6,y,x+6,y,white,2);
+            if(sign>0) p.line(x,y-6,x,y+6,white,2);
+          }
+        }
+        p.line(400+sign*w,88,400+sign*w,254,sun,3);
+        p.arrow(400,86,400+sign*w,86,sun,3);
+        p.dash(400+sign*80,259,400+sign*80,289,faint);
       }
-      p.text(173, 68, "p   ·   Delikler", 22, red);
-      p.text(618, 68, "n   ·   Elektronlar", 22, sky);
-      p.arrow(400, 96, 400 - w, 96, sun);
-      p.arrow(400, 96, 400 + w, 96, sun);
-      p.line(400 - w, 97, 400 - w, 251, sun, 2);
-      p.line(400 + w, 97, 400 + w, 251, sun, 2);
-      p.text(389, 285, "Boşalma bölgesi", 19, sun);
-      p.text(400, 349, p.choice ? "Ters kutup • genişleyen bölge" : "İleri kutup • daralan bölge", 22);
+      p.line(400-w,273,400+w,273,sun,5);
+      p.text(400,320,"Genişlik   × " + fmt(ratio,2),26,sun);
+      p.text(400,362, "Kesikli izler başlangıç sınırları",21,faint);
     },
     {
       label: "Kutuplama",
       options: ["İleri", "Ters"],
       results: [
-        "İleri kutuplama arttıkça birleşme bölgesindeki iki sınır birbirine yaklaşır. Taşıyıcıların az olduğu şerit daralır.",
-        "Ters kutuplamada sınırlar birbirinden uzaklaşır. Birleşme çevresindeki boşalma bölgesi genişler.",
+        "İleri gerilim, yerleşik gerilimin dörtte üçüne ulaştı. İdeal eklem modelinde şeridin genişliği başlangıcın yarısına indi.",
+        "Ters gerilimin büyüklüğü yerleşik gerilimin 1,25 katına ulaştı. Şerit ilk genişliğinin 1,5 katına çıktı. Sabit iyonlar yerlerinde kaldı.",
       ],
+      captions: [null, [
+        "Bu kez kaynağın eksi ucu p tarafında. Başlangıç genişliğini taşıyan kesikli izlere bak.",
+        "Ters kutuplamada elektronlar ve delikler birleşimden uzaklaşıyor. Hareketli yüklerin azaldığı bölge genişliyor.",
+        "Daha geniş bir bölgede kristale bağlı iyonları görüyorsun. Bu modelde ters gerilim, kırılma bölgesine ulaşmıyor.",
+      ]],
     },
   );
   add(
@@ -481,74 +488,58 @@
   );
   add(
     "otonom-araclar-ve-iha",
-    "Bir servis aracının belirsizlik payı",
-    "Kapalı bir müze koridorundaki servis arabasının konum kestirimini izle. Yeni konum ölçümü geldiğinde belirsizlik aralığı nasıl değişir?",
+    "Arabanın izini ne kadar daraltabilirsin?",
+    "Müze koridorunda her metreyi tekerlek dönüşlerinden kestir. Beyaz nokta tahmini, turkuaz çizgi her iki yönde bir standart sapmayı gösteriyor.",
     [
-      [
-        "Başlangıç izini gör",
-        "Üstte araba, altta beyaz noktayla konum tahmini var. Turkuaz çizgi, tahminin ne kadar belirsiz olduğunu gösteriyor.",
-      ],
-      [
-        "Teker sayımıyla ilerle",
-        "Tekerlek hareketinden hesap yapılırken küçük hatalar birikir ve aralık genişler.",
-      ],
-      [
-        "Yer işaretini oku",
-        "Araba işareti okuyunca konum tahminini düzeltir. Daralan aralığın yolun kalanında yeniden genişlemesine dikkat et.",
-      ],
+      ["İki konumu ayır", "Araba ile beyaz nokta birlikte yola çıkıyor. Mavi çizgi, gerçek konumu görebilmen için çizildi. Arabanın kendi sayacında bu bilgi yok."],
+      ["Tekerlek sayacını izle", "Bu yolculukta tekerlek sayacı fazla yol yazıyor. Araba altıncı metreye yaklaştıkça tahmin ne kadar öne geçti? Aralığın genişliğine de bak."],
+      ["Zemin işaretini oku", "Sayaç 6,6 m derken işaret 6 m gösterdi. Ölçüme %80 ağırlık verildi. Tahmin 6,12 metreye çekildi. Sonraki metrelerde yeni bilgi gelmiyor."],
     ],
     (p, t) => {
-      const event = 0.58,
-        x = 119 + 451 * t,
-        corrected = !p.choice && t >= event,
-        age = corrected ? t - event : t,
-        w = (corrected ? 12 : 16) + age * 103,
-        shift = corrected ? -4 + 14 * (t - event) : 26 * t;
-      p.box(62, 133, 680, 99, deep, dim, 12);
-      p.line(87, 211, 720, 211, faint, 3);
-      const marker = 119 + 451 * event;
-      p.path(
-        [
-          [marker, 215],
-          [marker - 9, 229],
-          [marker + 9, 229],
-        ],
-        sun,
-        2,
-        sun,
-      );
-      if (p.choice) p.box(marker - 14, 213, 28, 20, stone);
-      p.cart(x, 199, 57, sky, 14 * t);
-      p.line(x + shift - w, 263, x + shift + w, 263, sea, 6);
-      p.dot(x + shift, 263, 8, white);
-      p.dash(x, 212, x, 293, sky);
-      for (const edge of [x + shift - w, x + shift + w]) p.line(edge, 251, edge, 275, sea, 3);
-      p.text(400, 63, "Belirsizlik aralığı", 21, white);
-      p.line(274, 98, 526, 98, dim, 4);
-      p.line(400 - w, 98, 400 + w, 98, sea, 6);
-      p.text(547, 98, fmt(w * 2, 0) + " birim", 19, sea, "left");
-      p.text(
-        400,
-        335,
-        t < event ? "Tekerlek dönüşleri sayılıyor" : corrected ? "İşaret okundu · tahmin düzeltildi" : "İşaret örtülü · yeni ölçüm yok",
-        20,
-      );
+      const distance = 10*t, known = !p.choice && t >= .6;
+      // Her metrede süreç varyansı 0,5 m² artar. 6. metrede P = 4 m²,
+      // ölçüm varyansı 1 m². Tek bir skaler güncelleme yapılıyor.
+      const estimate = 1.1*distance - (known ? .48 : 0);
+      const sigma = Math.sqrt(known ? .8 + .5*(distance-6) : 1 + .5*distance);
+      const X = value => 105 + 46*value, x = X(distance), center = X(estimate);
+      p.box(28,88,744,136,deep,dim,12);
+      for (let i=0; i<5; i++) {
+        const u=105+148*i;
+        p.box(u-49,101,98,83,water,dim,6);
+        p.path([[u-12,105],[u+12,105],[u+39,179],[u-39,179]],null,0,"#ffda7c12");
+        p.line(u-12,106,u+12,106,sun,3);
+        if(i%2) p.path([[u-16,167],[u,133],[u+16,167]],sea,3,"#66d7e343");
+        else p.dot(u,151,15,"#ffc57533",sun,2);
+      }
+      p.line(51,206,746,206,faint,3);
+      for(let i=0;i<=13;i++) {
+        p.line(X(i),207,X(i),i%2 ? 215 : 222,dim,2);
+        if(i%2===0) p.text(X(i),246,String(i),19,faint);
+      }
+      const m = X(6);
+      p.path([[m,209],[m-10,225],[m+10,225]],sun,2,sun);
+      if (p.choice) p.box(m-15,209,30,19,stone);
+      p.cart(x,194,57,sky,14*t);
+      p.dash(x,211,x,308,sky);
+      p.line(center-46*sigma,285,center+46*sigma,285,sea,7);
+      for(const edge of [-1,1]) p.line(center+edge*46*sigma,271,center+edge*46*sigma,299,sea,3);
+      p.dot(center,285,8,white);
+      p.text(33,51,"Konum  " + fmt(distance,1) + " m",24,sky,"left");
+      p.text(768,51,"Tahmin  " + fmt(estimate,2) + " ± " + fmt(sigma,2) + " m",24,sea,"right");
+      p.text(400,351,t < .6 ? "Yeni ölçüm bekleniyor" : known ? "6. metrede tahmin düzeltildi" : "İşaret örtülü kaldı",23,white);
     },
     {
       label: "Zemindeki konum işaretinin okunması",
       options: ["İşaret okunuyor", "İşaret örtülü"],
       results: [
-        "Araba işareti okuduğunda konum tahminini düzeltir. Turkuaz aralık daralır, yolun kalanında yeniden genişler.",
-        "İşaretin üstünden ölçüm almadan geçince aralık daralmaz. Model teker sayımından gelen belirsizliği biriktirmeye devam eder.",
+        "İşaret okununca hata payı 2 metreden yaklaşık 0,89 metreye düştü. Onuncu metreye gelindiğinde tahmin 10,52 m, hata payı 1,67 m oldu.",
+        "Düzeltme yapılmadı. Araba 10 metre ilerlediğinde sayaç 11 metreyi gösterdi. Hata payı yaklaşık 2,45 metreye çıktı.",
       ],
-      captions: [
-        null,
-        [
-          "Teker sayımından yararlanan araç, konumu bilinen ama örtülü işarete yaklaşır.",
-          "Gri örtü nedeniyle yeni bir yer ölçümü gelmez. Turkuaz aralığı izlemeyi sürdür.",
-          "İşaretin üstünden ölçüm almadan geçince aralık daralmaz. Model teker sayımından gelen belirsizliği biriktirmeye devam eder.",
-        ],
-      ],
+      captions: [null, [
+        "Bu kez altıncı metredeki işaret kapalı. Tekerlek sayacının tek başına ne söyleyeceğini tahmin et.",
+        "Turkuaz çizgi iki yana uzuyor. Mavi kılavuz ile beyaz nokta arasındaki açıklığı da izle.",
+        "İşaretin üzerindeki örtü okumayı engelledi. Beyaz nokta önde kaldı ve belirsizlik artmayı sürdürdü.",
+      ]],
     },
   );
   add(

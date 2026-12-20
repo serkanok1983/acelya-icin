@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 17).flat()];
+const lessons = [...pilots, ...groups.slice(0, 18).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -3176,6 +3176,293 @@ const clicks = async (page, slug) => {
       assert.match(await text("#yolcu-sonuc"), /7,5 yıl.*4,5 yıl/);
       break;
     }
+    case "makine-muhendisligi": {
+      await checkExperimentIds([
+        "deney-sicaklik-mi-basinc-orani-mi",
+        "deney-avara-disli-neyi-degistirir-neyi-degistirmez",
+        "deney-yay-ne-zaman-yalitir",
+        "deney-bir-kure-ne-zaman-tek-sicakliktadir"
+      ]);
+      assert.equal(await text("#tit-mm"), "5,9 mm");
+      const initial = await el("#tit-zemin").getAttribute("transform");
+      await el("#tit-oynat").press("Enter");
+      assert.notEqual(await el("#tit-zemin").getAttribute("transform"), initial);
+      for (const damping of [.18, .5]) {
+        await el("#tit-sonum").setChecked(damping === .5);
+        for (const hz of [4.5, 10, 14, 14.5, 30]) {
+          await range("#tit-hz", hz);
+          const r = hz / 10, b = 2*damping*r;
+          const ratio = Math.sqrt((1+b*b)/((1-r*r)**2+b*b));
+          assert.ok(Math.abs(Number(await el("#tit-bar").getAttribute("width")) - 44*ratio) < .0001);
+          assert.ok(Math.abs(Number((await text("#tit-oran")).replace(",", ".")) - ratio) <= .005);
+          if (damping === .5) assert.ok((await text("#tit-sonuc")).includes(r < Math.SQRT2 ? "azalıyor" : "artıyor"));
+        }
+      }
+      break;
+    }
+    case "hidrolik-sistemler": {
+      await checkExperimentIds([
+        "deney-ayni-debi-iki-farkli-hiz",
+        "deney-hacim-verimi-ile-mekanik-verimi-ayir",
+        "deney-yavaslayan-silindir-artan-motor-gucu",
+        "deney-uc-ayri-durma"
+      ]);
+      const value = async id => parseFloat((await text(id)).replace(",", "."));
+      for (const back of [false, true]) {
+        await el("#mil-geri").setChecked(back);
+        for (const rod of [5, 10, 30, 20]) {
+          await range("#mil-alan", rod);
+          assert.equal(await value("#mil-kalan"), 40-rod);
+          for (const percent of [0, 50, 100]) {
+            await range("#mil-zaman", percent);
+            const travel = 2*percent / (back ? 40-rod : 40);
+            assert.ok(Math.abs(await value("#mil-yazi") - travel) < .0051);
+            assert.equal(await value("#mil-giren"), 2*percent);
+            assert.ok(Math.abs(await value("#mil-cikan") - 2*percent - (back ? 1 : -1)*rod*travel) < .0051);
+          }
+        }
+      }
+      assert.match(await text("#mil-sonuc"), /İki kat hıza/);
+      break;
+    }
+    case "plc-hidrolik-pnomatik-cnc-cadcam": {
+      await checkExperimentIds([
+        "deney-muhur-durdurma-ve-kopan-kablo",
+        "deney-kagitta-dogru-devrede-takilan-sira",
+        "deney-yay-tutmazsa-tezgah-durur",
+        "deney-takimin-yaricapi-telafi-ve-iz-yuksekligi"
+      ]);
+      assert.match(await text("#say-toplam"), /Dolu okuma 4.*Sayaç 1/);
+      for (const gap of [2, 4, 9, 10, 22]) {
+        await range("#say-ara", gap);
+        for (const shift of [0, 3, 4, 9, 1]) {
+          await range("#say-ilk", shift);
+          const seesGap = (shift+1)%10 < gap;
+          assert.equal(await el("#say-noktalar .say-artis").count(), seesGap ? 2 : 1);
+          assert.ok((await text("#say-sonuc")).includes(seesGap ? "0 okunan anlar" : "hiç 0 okunmadı"));
+        }
+      }
+      break;
+    }
+    case "mekatronik-muhendisligi": {
+      await checkExperimentIds(["deney-diyotlu-pwm-motoru-neden-hizlandirir",
+        "deney-yavas-milde-sayim-hizli-milde-saat",
+        "deney-ornekleme-suresi-bir-kazanctir",
+        "deney-en-iyi-disli-orani-hareketin-uzunluguna-bagli-mi"]);
+      for (const n of [12,24,36,72]) {
+        await el("#mil-siklik").selectOption(String(n));
+        for (const a of [0,29,30,42,44,54,179]) {
+          await range("#mil-aci",a);
+          assert.equal(await text("#mil-ilk"), Math.floor(42*n/360)+" sayım");
+          assert.equal(await text("#mil-son"), Math.floor(a*n/360)+" sayım");
+          assert.equal((await text("#mil-sonuc")).includes("Sayaç iki açıyı ayırdı"), Math.floor(42*n/360)!==Math.floor(a*n/360));
+        }
+      }
+      await el("#mil-siklik").selectOption("24");
+      await range("#mil-aci",54);
+      break;
+    }
+    case "robotik-ve-kinematik": {
+      await checkExperimentIds(["deney-halkanin-alani-ve-izgaranin-payi",
+        "deney-iki-cozum-uc-yontem",
+        "deney-gergin-kolda-patlayan-eklem-hizi",
+        "deney-acilari-duz-cizgide-mi-ucu-duz-cizgide-mi-goturmeli"]);
+      for (const b of [6,4]) {
+        await el("#dirsek-boy").selectOption(String(b));
+        for (const d of [0,1,2,6,10,12,13]) {
+          await range("#dirsek-uzak",d);
+          const expected = d < 6-b ? "Hedef fazla yakın." : d > 6+b ? "Hedef fazla uzak." : d === 0 ? "Sonsuz duruş var." : Math.abs(d-6) === b ? "Tek duruş var." : "İki duruş var.";
+          assert.ok((await text("#dirsek-sonuc")).startsWith(expected),expected);
+          assert.equal(Number(await el("#dirsek-kalem").getAttribute("cx")),90+13*Math.max(6-b,Math.min(6+b,d)));
+        }
+      }
+      await range("#dirsek-uzak",7);
+      await el("#dirsek-dal").check();
+      assert.ok(Number(await el("#dirsek-eklem").getAttribute("y"))>111);
+      assert.equal(await el('#defter-laboratuvar a[href="#cizici-atolyesi"]').count(),1);
+      break;
+    }
+    case "otomotiv-muhendisligi": {
+      await checkExperimentIds(["deney-piston-en-hizli-90-de-mi",
+        "deney-sikistirma-orani-mi-gaz-kelebegi-mi",
+        "deney-5-252-nereden-cikar-vites-ne-zaman-degismeli",
+        "deney-durma-mesafesi-kilitlenen-aks-kayma-ve-devrilme"]);
+      for (const b of [80,100,140,200]) {
+        await range("#biyel-uzunluk",b);
+        for (const a of [0,45,90,150,180]) {
+          await range("#biyel-aci",a);
+          const n = Number((await text("#biyel-yol")).match(/[0-9,]+/)[0].replace(",","."));
+          const rad = a*Math.PI/180;
+          assert.ok(Math.abs(n - (b+40-40*Math.cos(rad)-Math.sqrt(b*b-(40*Math.sin(rad))**2))) < .0051);
+        }
+      }
+      await range("#biyel-uzunluk",140);
+      await range("#biyel-aci",82);
+      assert.match(await text("#biyel-sonuc"),/Yarı yolu yakaladın/);
+      await el("#biyel-izle").press("Enter");
+      assert.equal(await el("#biyel-aci").inputValue(),"90");
+      assert.match(await text("#biyel-yol"),/45,84/);
+      break;
+    }
+    case "elektrikli-araclar": {
+      await checkExperimentIds(["deney-en-uzun-menzil-hangi-hizda-kis-onu-nereye-tasir","deney-sehir-mi-pahali-otoyol-mu-cevap-mevsime-bagli",
+        "deney-son-yuzde-20-neden-uzun-surer-800-volt-neyi-degistirir","deney-disli-neyi-degistirir-fren-enerjisinin-ne-kadari-geri-gelir"]);
+      for (const v of [0,54,36]) {
+        await el("#fren-son").selectOption(String(v));
+        const kinetic = 900 * (v/3.6)**2 / 3600;
+        for (const room of [0,60,100,40]) {
+          await el("#fren-yer").selectOption(String(room));
+          const stored = Math.min(room, .7*(100-kinetic));
+          const values = await el("#fren-a, #fren-b, #fren-c").allTextContents();
+          const [a,b,c] = values.map(s=>parseFloat(s.replace(",",".")));
+          assert.ok(Math.abs(kinetic-a)<.0051 && Math.abs(stored-b)<.0051 && Math.abs(a+b+c-100)<.011);
+          const widths = await el("#fren-hareket, #fren-pil, #fren-kayip").evaluateAll(parts=>parts.map(r=>Number(r.getAttribute("width"))));
+          assert.ok(Math.abs(widths.reduce((x,y)=>x+y,0)-320)<1e-6);
+        }
+      }
+      await el("#fren-oynat").press("Enter");
+      assert.match(await text("#fren-sonuc"),/40 Wh.*12,5 Wh.*35 Wh/);
+      break;
+    }
+    case "ucak-muhendisligi-ve-aerodinamik": {
+      await checkExperimentIds(["deney-ustteki-hava-alttakini-bekler-mi","deney-suruklemenin-cukuru-ve-uzun-kanat",
+        "deney-60-yatis-iki-kat-agirlik-ucte-bir-yaricap","deney-breguet-ne-zaman-tam-tutar"]);
+      for (const [front,rear] of [[0,0],[40,0],[0,40],[20,20],[40,40],[10,30],[30,10]]) {
+        await range("#yuk-on",front);
+        await range("#yuk-arka",rear);
+        const force = (front+rear)/2;
+        if (!force) {
+          assert.equal(await el("#yuk-merkez").getAttribute("visibility"),"hidden");
+          assert.equal(await text("#yuk-yeri"),"Bileşke yok");
+          continue;
+        }
+        assert.equal(await el("#yuk-merkez").getAttribute("visibility"),"visible");
+        const x = await el("#yuk-merkez").evaluate(async node => {
+          await new Promise(requestAnimationFrame);
+          await Promise.all(node.getAnimations().map(a => a.finished));
+          return new DOMMatrix(getComputedStyle(node).transform).e;
+        });
+        const moment = (front*.25 + rear*.75)/2;
+        assert.ok(Math.abs(force*(x-40)/272 - moment) < .0001);
+        assert.ok((await text("#yuk-sonuc")).includes("= "+force+" N"));
+      }
+      assert.match(await text("#yuk-sonuc"),/37,5 cm.*Hedefe ulaştın/);
+      // Basınç etkinliğinin sürgüleri ayrıntılı profil deneyinin girdileri değildir.
+      assert.equal(await text("#clP"), "0,7227");
+      break;
+    }
+    case "gemi-makineleri-isletme-muhendisligi": {
+      await checkExperimentIds(["deney-ayni-sikistirma-uc-farkli-isi-girisi","deney-hizin-beste-biri-yakitin-ucte-biri",
+        "deney-yavaslamanin-dibi-yardimci-makineler","deney-metasantr-nereye-kadar-dogru-soyler"]);
+      await range("#duba-aci",0);
+      assert.match(await text("#duba-sonuc"),/çakışıyor/);
+      for (const angle of [5,15,25,20]) {
+        await range("#duba-aci",angle);
+        const coord = id=>el(id).evaluate(node=>node.transform.baseVal.getItem(0).matrix.e);
+        const center = await coord("#duba-b");
+        for (const h of [1.5,2.5,3.5,2]) {
+          await range("#duba-kg",h);
+          const arm = (center-await coord("#duba-g"))/29;
+          assert.equal(await coord("#duba-b"),center);
+          const rad = angle*Math.PI/180;
+          assert.ok(Math.abs(arm - (2.5-h+.75*Math.tan(rad)**2)*Math.sin(rad)) < .00001);
+          const zoom = await el("#duba-kol").evaluate(node=>node.x2.baseVal.value-node.x1.baseVal.value);
+          assert.ok(Math.abs(zoom - arm*145)<.001);
+          const result = await text("#duba-sonuc");
+          assert.ok(result.includes(arm>0?"doğrultma":"artırma"));
+        }
+      }
+      break;
+    }
+    case "otonom-araclar-ve-iha": {
+      await checkExperimentIds([
+        "deney-asim-formulu-ne-zaman-tam-tutar-01-denetim",
+        "deney-suzgec-kendine-ne-kadar-guvenmeli-02-durum-kestirimi",
+        "deney-hangi-aks-yolun-ustunde-03-yol-izleme",
+        "deney-menzil-hizi-nasil-sinirlar-ince-bir-direk-nasil-kacar-04-algilama",
+      ]);
+      assert.match(await text("#koridor-sonuc"), /Kameranın ağırlığı %50/);
+      assert.equal(await el("#koridor-gercek").getAttribute("visibility"), "hidden");
+      for (const sigma of [4, 3, 2, 1]) {
+        await range("#koridor-sapma", sigma);
+        for (let z = 4; z <= 10; z++) {
+          await range("#koridor-okuma", z);
+          const combined = el("#koridor-olcek > g").nth(2);
+          const [estimate, uncertainty] = (await combined.locator("text").nth(1).textContent())
+            .split(" ± ").map(x => parseFloat(x.replace(",", ".")));
+          const precision = 1 / 4 + 1 / sigma ** 2;
+          assert(Math.abs(estimate - (6 / 4 + z / sigma ** 2) / precision) < .0051);
+          assert(Math.abs(uncertainty - 1 / Math.sqrt(precision)) < .0051);
+        }
+      }
+      await el("#koridor-kayit").check();
+      assert.equal(await el("#koridor-gercek").getAttribute("visibility"), "visible");
+      assert.match(await text("#koridor-sonuc"), /fark 2,2 m\. Gerçek konum turkuaz aralığın dışında/);
+      break;
+    }
+    case "kontrol-kurami": {
+      await checkExperimentIds([
+        "deney-asmayi-yalniz-aci-belirler",
+        "deney-sanal-ekseni-hangi-kazanc-gecer",
+        "deney-gecikme-faz-payini-yer-nyquist-sayar",
+        "deney-ziegler-nichols-ve-sisen-integral",
+      ]);
+      // Birim basamak yanıtında ilk giriş, son giriş ve kesintisiz aralık sayısı.
+      for (const [ratio, narrow, wide] of [
+        [0.26, [1.87, 14.05, 5], [1.82, 10.73, 4]],
+        [0.5, [2.36, 8.08, 3], [2.27, 5.29, 2]],
+        [0.7, [3.11, 5.98, 2], [2.9, 2.9, 1]],
+        [0.8, [3.76, 3.76, 1], [3.39, 3.39, 1]],
+        [1, [5.84, 5.84, 1], [4.75, 4.75, 1]],
+      ]) {
+        await el("#raf-sonum").selectOption(String(ratio));
+        for (const expanded of [false, true]) {
+          const [first, last, count] = expanded ? wide : narrow;
+          await el("#raf-genis").setChecked(expanded);
+          assert.equal(await el("#raf-iz rect").count(), count);
+          await el("#raf-ilk").press("Enter");
+          assert.equal(Number(await el("#raf-saat").inputValue()), first);
+          if (count > 1) assert.match(await text("#raf-sonuc"), /yeniden çıkacak/);
+          await el("#raf-son").press("Enter");
+          assert.equal(Number(await el("#raf-saat").inputValue()), last);
+          assert.match(await text("#raf-sonuc"), /Artık aralıkta kalacak/);
+        }
+      }
+      await el("#raf-hiz").selectOption("4");
+      await el("#raf-oynat").press("Enter");
+      assert.equal(await text("#raf-oynat"), "Durdur");
+      await el("#raf-oynat").press("Enter");
+      assert.equal(await text("#raf-oynat"), "Hareketi izle");
+      assert.equal(await el('#defter-laboratuvar a[href="#pikap-hizi-atolyesi"]').count(), 1);
+      break;
+    }
+    case "elektronik-muhendisligi": {
+      await checkExperimentIds([
+        "deney-0-7-v-kurali-ne-zaman-yaniltir",
+        "deney-kazanci-kim-belirliyor-transistor-mu-direncler-mi",
+        "deney-altin-kurallarin-bedeli-kazanc-ve-bant-genisligi",
+        "deney-3-db-nin-iki-yuzu-ve-q-nun-bedeli",
+      ]);
+      for (const sign of [1, -1]) {
+        await el("#dalga-ters").setChecked(sign < 0);
+        for (const drop of [0.7, 0]) {
+          await el("#dalga-ideal").setChecked(drop === 0);
+          for (let angle = 0; angle <= 360; angle += 15) {
+            await range("#dalga-aci", angle);
+            const input = 2 * Math.sin(angle * Math.PI / 180);
+            const current = sign > 0 ? Math.max(0, input - drop) : Math.min(0, input + drop);
+            const reading = await text("#dalga-cikis");
+            if (angle % 180 === 0) assert.equal(await text("#dalga-giris"), "0 V");
+            if (Math.abs(current) < 1e-9) assert.equal(reading, "0 V");
+            const volts = parseFloat(reading.replace("−", "-").replace(",", "."));
+            assert(Math.abs(volts - current) < .0051);
+            assert.equal(await el("#dalga-akim").getAttribute("visibility"), Math.abs(current) > 1e-9 ? "visible" : "hidden");
+            if (sign < 0 && angle === 270) assert.match(await text("#dalga-sonuc"), /alttan üste/);
+          }
+        }
+      }
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -3282,7 +3569,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(11, 17).some(group => group.includes(slug)) && width === 390) {
+        if (groups.slice(11, 18).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -3304,7 +3591,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 17).some(group => group.includes(slug))) {
+        if (groups.slice(1, 18).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

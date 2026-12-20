@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kontrol Kuramı: Transfer Fonksiyonu, Kök Yeri, Bode ve PID</title>
-<meta name="description" content="Bir ibre hedefe hemen varıyor, öteki yavaşça yaklaşıyor. İki ibrenin bıraktığı izlerden hangisinin önce durulduğunu bul.">
+<meta name="description" content="Bir yük platformunu rafa getir. İlk geçişi son girişle karşılaştır, sönüm ve kabul aralığının yerleşme süresine etkisini ölç.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -66,6 +66,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page canvas.kk-canvas.is-sq{aspect-ratio:1.05}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<style>#rafin-hizasi .kk-row { margin-block: .6rem; }</style>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
@@ -73,8 +75,61 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="kontrol-kurami">
 <main class="app-content">
 <h1>Kontrol Kuramı</h1>
-<p class="hint">İbrelerin ilk tepesini ve son salınımını karşılaştır. Ardından pikap örneğinde aynı yüke iki farklı denetleyicinin nasıl karşılık verdiğini izle.</p>
-<p class="kk-lead">Komşu laboratuvarlar: gecikmeli oransal denetim ve salınım eşiği K<sub>c</sub> <a href="homeostaz-ve-geri-besleme.html">Homeostaz ve Geri Besleme</a>; enkoderli ayrık PID ile servo konumlama <a href="mekatronik-muhendisligi.html">Mekatronik Mühendisliği</a>; doğrusal sistemler ve faz portresi <a href="diferansiyel-denklemler.html">Diferansiyel Denklemler</a>; s düzlemindeki sayıların geometrisi <a href="karmasik-sayilar.html">Karmaşık Sayılar</a>; endüstride mantık denetimi <a href="plc-hidrolik-pnomatik-cnc-cadcam.html">PLC, Hidrolik, CNC</a>.</p>
+<section class="field-study" data-after-concepts id="rafin-hizasi" aria-labelledby="raf-baslik">
+  <h3 id="raf-baslik">Kutu rafa ne zaman aktarılabilir?</h3>
+  <p>Platformun üzerindeki turuncu çizginin hedefi 100 mm. Çizgi yeşil aralığa girdikten sonra bir daha dışarı çıkmamalı. Sönüm oranını değiştir. İlk geçişi hızlandıran ayar, kutuyu da daha erken hazırlar mı?</p>
+  <svg viewBox="0 0 352 266" role="img" aria-label="Kutu taşıyan platform, rafın kabul aralığı ve zaman boyunca içeride kalınan aralıklar" aria-describedby="raf-sonuc">
+    <defs>
+      <linearGradient id="raf-metal"><stop stop-color="#456682"/><stop offset=".5" stop-color="#bad0e2"/><stop offset="1" stop-color="#365169"/></linearGradient>
+      <pattern id="raf-desen" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-1 12L12 -1M11 13L13 11" stroke="#8eead8" stroke-width="3"/></pattern>
+    </defs>
+    <rect x="51" y="10" width="10" height="193" rx="3" fill="url(#raf-metal)"/>
+    <rect x="170" y="10" width="10" height="193" rx="3" fill="url(#raf-metal)"/>
+    <path d="M40 203H191" stroke="#6387a0" stroke-width="5"/>
+    <g fill="#ccdfeb" font-size="14"><text x="23" y="56">150</text><text x="23" y="102">100</text><text x="23" y="148">50</text><text x="23" y="194">0</text></g>
+    <path d="M39 51h9M39 97h9M39 143h9M39 189h9" stroke="#afcfe6" stroke-width="2"/>
+    <rect id="raf-bant" x="44" width="293" fill="#6ef2d6" opacity=".45"/>
+    <path d="M48 97H337" stroke="#8affdf" stroke-dasharray="4 3"/>
+    <path d="M200 101H334V109H212V135H205V109H200Z" fill="#588397"/>
+    <path d="M212 135L241 109" stroke="#588397" stroke-width="5"/>
+    <text x="267" y="85" fill="#99ffdf" id="raf-hedef"></text>
+    <text x="267" y="30" fill="#c8dbf0">Konum</text>
+    <text x="267" y="55" id="raf-konum" font-size="20"></text>
+    <text x="267" y="158" fill="#c8dbf0">Son giriş</text>
+    <text x="267" y="184" id="raf-giris" font-size="21" fill="#7bf3d6"></text>
+    <g id="raf-platform">
+      <rect x="49" y="0" width="134" height="9" rx="2" fill="#486479"/>
+      <rect x="91" y="-26" width="50" height="26" rx="3" fill="#dda469"/>
+      <rect x="112" y="-26" width="8" height="26" fill="#ffe1a0"/>
+      <path d="M48 0H191" stroke="#ffc377" stroke-width="3"/>
+      <path d="M196 0L185 -6V6Z" fill="#ffc377"/>
+    </g>
+    <text x="18" y="224" text-anchor="start" fill="#95f3d7">Aralıkta kaldığı süreler</text>
+    <text x="333" y="224" text-anchor="end" id="raf-an"></text>
+    <rect x="17" y="235" width="318" height="14" rx="4" fill="#36516c"/>
+    <g id="raf-iz"></g>
+    <path id="raf-imlec" stroke="#ffc377" stroke-width="3" d="M0 230V255"/>
+  </svg>
+  <div class="field-row"><label for="raf-sonum">Sönüm oranı</label>
+    <select id="raf-sonum">
+      <option value="0.26">0,26</option><option value="0.5">0,50</option><option value="0.7">0,70</option><option value="0.8">0,80</option><option value="1">1,00</option>
+    </select>
+  </div>
+  <div class="field-row"><label for="raf-saat">Zaman <b id="raf-zaman"></b></label><input id="raf-saat" type="range" min="0" max="16" step=".01" value="6"></div>
+  <div class="field-row"><label for="raf-hiz">Oynatma hızı</label>
+    <select id="raf-hiz"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+  <div class="kk-row">
+    <button type="button" class="app-btn-ghost" id="raf-ilk">İlk giriş</button>
+    <button type="button" class="app-btn-ghost" id="raf-son">Son giriş</button>
+    <button type="button" class="app-btn-ghost" id="raf-oynat">Hareketi izle</button>
+  </div>
+  <label for="raf-genis"><input type="checkbox" id="raf-genis">Kabul aralığını 95–105 mm’ye genişlet</label>
+  <output id="raf-sonuc" for="raf-saat raf-genis raf-sonum"></output>
+  <p>Turkuaz bölümler platformun aralıkta kaldığı zamanları gösterir. Sonuncusu taralı. Modelde doğal açısal frekans 1 rad/s. Düğmeler, geçişten hemen sonraki ilk 0,01 saniyelik adımı gösterir.</p>
+</section>
+<p>Aynı sönüm oranını koruyup doğal frekansı artırırsan bu zamanlar nasıl değişir? Aşağıdaki basamak yanıtında iki frekansı karşılaştır.</p>
+<p data-reading-next class="kk-lead">Komşu laboratuvarlar: gecikmeli oransal denetim ve salınım eşiği K<sub>c</sub> <a href="homeostaz-ve-geri-besleme.html">Homeostaz ve Geri Besleme</a>; enkoderli ayrık PID ile servo konumlama <a href="mekatronik-muhendisligi.html">Mekatronik Mühendisliği</a>; doğrusal sistemler ve faz portresi <a href="diferansiyel-denklemler.html">Diferansiyel Denklemler</a>; s düzlemindeki sayıların geometrisi <a href="karmasik-sayilar.html">Karmaşık Sayılar</a>; endüstride mantık denetimi <a href="plc-hidrolik-pnomatik-cnc-cadcam.html">PLC, Hidrolik, CNC</a>.</p>
 
 <div class="kk-tabs" role="tablist" aria-label="Kontrol kuramı deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-tf" role="tab" aria-controls="panel-tf" aria-selected="true" tabindex="0">01 · Transfer fonksiyonu ve basamak yanıtı</button>
@@ -315,7 +370,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
 </section>
 
-<details class="kk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="kk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p><a href="https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&amp;section=SystemAnalysis">Michigan Üniversitesi · Basamak yanıtı, aşım ve yerleşme süresi</a></p>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Farklar (ölçülen − kuram)/|kuram| olarak yüzdeyle verilir; kuram sıfır ya da tanımsızsa fark yazılmaz (aşmada fark yüzde puandır). Süreler, tesisin ölçeğine göre s ya da ms ile yazılır. R tuşu, form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşları, Home ve End ile gezilir.</p>
 <p>Bütün tesisler doğrusal ve zamanla değişmeyendir; yalnız dördüncü sekmedeki doyma doğrusal değildir. Gerçek denetim sistemlerinde ölçüm gürültüsü, örnekleme (sayısal denetleyici), sürtünme, boşluk ve parametre belirsizliği önemlidir; bu sayfada yoktur (örnekleme etkisi için mekatronik sayfasının servo sekmesine bak). Kararlılık sınırlarının benzetimle ölçümü sonlu süreli bir benzetimin genlik oranına dayanır; sınıra çok yakın kazançlarda sonuç benzetim süresine bağlıdır.</p>
 <ul>
@@ -1214,6 +1270,101 @@ for (const button of turntableWorkshop.querySelectorAll("[data-pikap-ayari]")) {
 new ResizeObserver(render).observe(document.querySelector(".app-content"));
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 renderNow();
+})();
+</script>
+
+<script>
+(() => {
+  const el = name => document.getElementById("raf-" + name);
+  const clock = el("saat"), play = el("oynat");
+  const fmt = x => x.toFixed(2).replace(".",",");
+  let response, spans, frame, tolerance;
+  const step = t => Math.ceil(t * 100) / 100;
+  function setup() {
+    stop();
+    const z = +el("sonum").value, b = Math.sqrt(1 - z*z);
+    tolerance = el("genis").checked ? 5 : 2;
+    response = b === 0 ? t => 100 * (1 - (1+t)*Math.exp(-t))
+      : t => 100 * (1 - Math.exp(-z*t) * (Math.cos(b*t) + z/b*Math.sin(b*t)));
+    // Ardışık tepeler arasında konum tek yönde değişir.
+    // Her iki sınırı ayrı ayrı çözerek çok kısa geçişleri de koru.
+    const turns = [0];
+    if (b) for (let t = Math.PI / b; t < 16; t += Math.PI / b) turns.push(t);
+    turns.push(16);
+    const times = [];
+    for (let i=1; i<turns.length; i++) {
+      for (const target of [100-tolerance,100+tolerance]) {
+        let left = turns[i-1], right = turns[i];
+        if ((response(left)-target)*(response(right)-target) >= 0) continue;
+        const increasing = response(left) < target;
+        for (let n=0;n<36;n++) {
+          const mid = (left+right)/2;
+          if ((response(mid) < target) === increasing) left = mid;
+          else right = mid;
+        }
+        times.push((left+right)/2);
+      }
+    }
+    // En az sönümde bile t ≥ 16 için hata zarfı 2 mm'nin altında.
+    times.sort((a,b) => a-b);
+    spans = [];
+    for (let i=0;i<times.length;i+=2) spans.push([times[i],times[i+1] ?? 16]);
+    el("bant").setAttribute("y",97 - tolerance*.92);
+    el("bant").setAttribute("height",tolerance*1.84);
+    el("hedef").textContent = (100-tolerance) + "–" + (100+tolerance) + " mm";
+    el("iz").innerHTML = spans.map(([a,b],i) =>
+      '<rect x="' + (17+a*318/16) + '" y="235" width="' + (b-a)*318/16 + '" height="14" fill="' +
+      (i === spans.length-1 ? 'url(#raf-desen)' : '#81f1d2') + '"/>').join("");
+    el("giris").textContent = fmt(step(spans.at(-1)[0])) + " s";
+    render();
+  }
+  function render() {
+    const time = +clock.value, position = response(time);
+    const last = spans.at(-1)[0], inRange = Math.abs(position-100) <= tolerance;
+    el("platform").setAttribute("transform","translate(0 " + (189 - .92*position) + ")");
+    el("konum").textContent = fmt(position) + " mm";
+    el("imlec").setAttribute("transform","translate(" + (17+time*318/16) + " 0)");
+    el("an").textContent = el("zaman").textContent = fmt(time) + " s";
+    clock.setAttribute("aria-valuetext", fmt(time) + " saniye");
+    const caption = spans.length === 1 ? "İlk giriş aynı zamanda son giriş." :
+      "İlk girişten sonra " + (spans.length - 1) + " kez dışarı çıkıyor.";
+    const now = time >= last ? "Artık aralıkta kalacak." : inRange ? "Şu an içeride ama yeniden çıkacak." : "Şu an aralığın dışında.";
+    el("sonuc").textContent = now + " İlk giriş " + fmt(step(spans[0][0])) + " s. " + caption +
+      " Yerleşme süresi " + fmt(step(last)) + " s.";
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = "Hareketi izle";
+    el("sonuc").removeAttribute("aria-live");
+  }
+  function jump(t) {
+    stop();
+    clock.value = step(t);
+    render();
+  }
+  el("sonum").addEventListener("change",setup);
+  el("genis").addEventListener("change",setup);
+  clock.addEventListener("input",() => { stop(); render(); });
+  el("ilk").addEventListener("click",() => jump(spans[0][0]));
+  el("son").addEventListener("click",() => jump(spans.at(-1)[0]));
+  play.addEventListener("click",() => {
+    if (frame) {stop(); return;}
+    let previous = performance.now(), elapsed = 0;
+    el("sonuc").setAttribute("aria-live","off");
+    play.textContent = "Durdur";
+    function tick(now) {
+      elapsed += Math.max(0,now - previous) * +el("hiz").value / 1000;
+      previous = now;
+      clock.value = Math.min(16,elapsed);
+      if (+clock.value >= 16) stop();
+      else frame = requestAnimationFrame(tick);
+      render();
+    }
+    tick(previous);
+  });
+  document.addEventListener("visibilitychange",() => { if (document.hidden) stop(); });
+  setup();
 })();
 </script>
 </body>

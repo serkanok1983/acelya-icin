@@ -303,6 +303,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 18. tur · Makineler, taşıtlar ve otomatik kontrol
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#makineler-taşıtlar-ve-otomatik-kontrol-turu) ile birlikte 224 ders hazır. Kalan 23 turda 276 ders var.
+
 1. [Makine Mühendisliği: Çevrim, Dişli, Titreşim ve Isı](https://serkanok1983.github.io/acelya-icin/makine-muhendisligi.html)
 2. [Hidrolik Sistemler: Debi, Yük ve Güç](https://serkanok1983.github.io/acelya-icin/hidrolik-sistemler.html)
 3. [Otomasyon: Beyin, Kas ve Dijital Köprü](https://serkanok1983.github.io/acelya-icin/plc-hidrolik-pnomatik-cnc-cadcam.html)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Uçak Mühendisliği ve Aerodinamik: Kanat, Performans ve Menzil</title>
-<meta name="description" content="Bir hava izinin kanattan sonra ne kadar aşağı saptığını ölç. Ardından kanadın yukarı doğru aldığı kuvveti hesapla ve basınç dağılımıyla karşılaştır.">
+<meta name="description" content="Hava aşağı saparken kanadın kazandığı kaldırmayı hesapla. İki bölgede basıncı değiştirip aynı kuvveti kanadın farklı yerlerine taşı.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -68,6 +68,7 @@ body.app-page canvas.ae-wide{aspect-ratio:1.3}
 .ae-table td,.ae-table th{padding:8px 7px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-muhendislik.js"></script>
@@ -75,7 +76,35 @@ body.app-page canvas.ae-wide{aspect-ratio:1.3}
 <body class="app-page" data-page="ucak-muhendisligi-ve-aerodinamik">
 <main class="app-content">
 <h1>Uçak Mühendisliği ve Aerodinamik: Kanat, Performans ve Menzil</h1>
-<p class="hint">Kanadın iki yanından geçen hava aynı anda mı varıyor? İki işaretin süresini ölç. Sonra kaldırmayı basınçlardan hesapla ve başka bir sınır seçince hangi terimleri eklemen gerektiğini araştır.</p>
+<section class="field-study" data-after-concepts id="kanadin-iki-yarisi" aria-labelledby="yuk-baslik">
+  <h3 id="yuk-baslik">Kuvveti koru, etki yerini değiştir</h3>
+  <p>Bir metre uzunluğunda, bir metre genişliğinde bir kanat parçası düşün. Ön ve arka yarıların her birinde alt yüzey basıncıyla üst yüzey basıncı arasındaki farkı ayrı ayrı seç. Toplam kaldırma 20 N kalırken sarı işareti ön kenara yaklaştırabilir misin?</p>
+  <svg viewBox="0 0 352 251" role="img" aria-label="İki yarım metrekarelik bölgenin ayrı kaldırma kuvvetleri ve toplam kuvvetin etki noktası" aria-describedby="yuk-sonuc">
+    <defs>
+      <linearGradient id="yuk-profil" x2="0" y2="1"><stop stop-color="#d7e6ff"/><stop offset="1" stop-color="#6397ba"/></linearGradient>
+    </defs>
+    <rect width="352" height="251" fill="#0f2338"/>
+    <path d="M20 46H332M20 73H332M20 100H332" stroke="#28415a" stroke-dasharray="4 6"/>
+    <text id="yuk-on-n" x="108" y="28" fill="#6de6d1"></text>
+    <text id="yuk-arka-n" x="244" y="28" fill="#b5ccff"></text>
+    <path d="M312 137Q172 92 86 110C23 122 24 155 83 148Q193 134 312 137Z" fill="url(#yuk-profil)" stroke="#fff" stroke-width="1.4"/>
+    <path d="M176 109V152" stroke="#203444" stroke-width="2" stroke-dasharray="3 3"/>
+    <g id="yuk-oklar"></g>
+    <text x="108" y="174">Ön yarı</text><text x="244" y="174">Arka yarı</text>
+    <path d="M40 195H312M40 187v16M108 190v10M176 187v16M244 190v10M312 187v16" stroke="#c4dafa" stroke-width="2"/>
+    <g id="yuk-merkez" fill="#ffcf78">
+      <path d="M0 117V196" stroke="#ffcf78" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M0 186L8 199H-8Z"/><circle cy="130" r="6" stroke="#643d16" stroke-width="2"/>
+    </g>
+    <text x="40" y="226">0</text><text x="312" y="226">1 m</text>
+    <text id="yuk-yeri" x="176" y="226" fill="#ffcf78"></text>
+  </svg>
+  <div class="field-row"><label for="yuk-on">Önde basınç farkı <b id="yuk-on-pa"></b></label><input id="yuk-on" type="range" min="0" max="40" step="5" value="20"></div>
+  <div class="field-row"><label for="yuk-arka">Arkada basınç farkı <b id="yuk-arka-pa"></b></label><input id="yuk-arka" type="range" min="0" max="40" step="5" value="20"></div>
+  <output id="yuk-sonuc" for="yuk-on yuk-arka"></output>
+  <p>İki oku tek bir kuvvetle değiştirdiğinde hem toplam kuvvet hem döndürme etkisi korunmalı. Sarı işaret bu tek kuvvetin yerini gösteriyor. Her yarıda basınç farkını sabit aldık. Bu değerler örnek ölçümler.</p>
+</section>
+<p>Şimdi kanat profilindeki gerçek dağılıma bir adım yaklaş. Hücum açısını değiştirip basınç eğrisinin en çok hangi bölgede değiştiğini bul. Havanın iki taraftaki geçiş sürelerini karşılaştır.</p>
 
 <div class="ae-tabs" role="tablist" aria-label="Aerodinamik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-foil" role="tab" aria-controls="panel-foil" aria-selected="true" tabindex="0">01 · Kanat profili (potansiyel akış)</button>
@@ -332,7 +361,11 @@ body.app-page canvas.ae-wide{aspect-ratio:1.3}
 </div>
 </section>
 
-<details class="ae-sources"><summary>Kaynaklar ve sabitler</summary>
+<details data-reading-sources class="ae-sources"><summary>Kaynaklar ve sabitler</summary>
+<p><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-drag/" rel="noopener">NASA Glenn · Aerodinamik kuvvetler</a> · Yüzeydeki yerel basınçları toplayarak bileşkeyi bulma, kaldırma ve sürükleme bileşenleri.</p>
+
+<p><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/trimmed-aircraft/" rel="noopener">NASA Glenn · Kaldırma, basınç merkezi ve moment</a> · Birden çok kuvvetin bileşkesi ve ağırlık merkezi çevresindeki döndürme etkileri.</p>
+
 <p>Standart atmosfer sabitleri ve tablo değerleri: <a href="https://en.wikipedia.org/wiki/International_Standard_Atmosphere" rel="noopener">Wikipedia, “International Standard Atmosphere”</a> (ISO 2533:1975). Tablo değerleri: 11 km'de −56,5 °C, 22.632 Pa, 0,3639 kg/m³; 20 km'de −56,5 °C, 5.474,9 Pa, 0,0880 kg/m³. Joukowski dönüşümü, Kutta koşulu, parabolik kutup eğrisi ve Breguet denklemleri standart ders kitabı bağıntılarıdır; sayfadaki bütün uçaklar öğretim değerleridir.</p>
 </details>
 </main>
@@ -715,8 +748,11 @@ function renderRange(){const D=rng.D,c=D.c,C=D.C,L=D.L,mt=D.mtow,jet=c.engine===
  put('rangeStatus',msg);drawCruise();drawPR();drawTO();}
 
 /* ===================== ortak ===================== */
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>put(e.id+'Out',fmt(+e.value,+e.dataset.d||0)+(e.dataset.unit||'')));}
-const TAB_OF={};document.querySelectorAll('[role=tabpanel]').forEach(p=>p.querySelectorAll('input,select').forEach(e=>TAB_OF[e.id]=p.id.replace('panel-','')));
+// Yalnız atölyedeki denetimleri dinle. Ders içindeki basınç alıştırması bağımsızdır.
+const tabs=['foil','perf','atmo','range'];
+const labControls=tabs.flatMap(t=>[...$('panel-'+t).querySelectorAll('input,select')]);
+const labRanges=labControls.filter(e=>e.type==='range');
+function outputs(){labRanges.forEach(e=>put(e.id+'Out',fmt(+e.value,+e.dataset.d||0)+(e.dataset.unit||'')));}
 const COMPUTE={foil:computeFoil,perf:computePerf,atmo:computeAtmo,range:computeRange},RENDER={foil:renderFoil,perf:renderPerf,atmo:renderAtmo,range:renderRange};
 function recompute(name){COMPUTE[name]();dirty[name]=true;}
 function render(){outputs();if(!dirty[active])return;dirty[active]=false;RENDER[active]();}
@@ -724,10 +760,9 @@ const defaults={foil:{alpha:4,epsT:.1,kapC:.04,ctrlK:3,showCp:true,showSmoke:tru
  range:{rEngine:'prop',rProgram:'cl',rCt:17,rCp:270,rEta:.8,rMtow:1.1,rS:16.2,rAR:7.5,rCd0:.03,rE:.8,rEmpty:62,rPayMax:27,rTank:14,rPay:20,rAlt:2000,rV:55,tTw:.3,tMu:.03,tClmax:1.6,tClg:.3,tElev:0}};
 function setValues(name,v){Object.entries(v).forEach(([id,x])=>{const e=$(id);if(e.type==='checkbox')e.checked=!!x;else e.value=x;});recompute(name);render();}
 function reset(name){setValues(name,defaults[name]);if(name==='foil'){foil.phase=0;setFoilRunning(!reduced);dirty.foil=true;render();}}
-const tabs=['foil','perf','atmo','range'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});dirty[name]=true;render();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>reset(t);$('tab-'+t).onkeydown=e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
-for(const e of document.querySelectorAll('input,select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{if(e.id==='showCp'||e.id==='showSmoke'){dirty.foil=true;render();return;}recompute(TAB_OF[e.id]);render();});
+for(const e of labControls)e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{if(e.id==='showCp'||e.id==='showSmoke'){dirty.foil=true;render();return;}recompute(e.closest('[role=tabpanel]').id.slice('panel-'.length));render();});
 $('foilToggle').onclick=()=>setFoilRunning(!foil.running);
 $('preSym').onclick=()=>setValues('foil',{epsT:.1,kapC:0});$('preThin').onclick=()=>setValues('foil',{epsT:.05,kapC:.08});$('preThick').onclick=()=>setValues('foil',{epsT:.2,kapC:.04});
 $('goZero').onclick=()=>setValues('foil',{alpha:Math.max(-10,Math.min(20,Math.round(foil.F.a0*2)/2))});
@@ -752,6 +787,58 @@ const redrawAll=()=>{dirty[active]=true;};
 new ResizeObserver(redrawAll).observe(document.querySelector('.app-content'));
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 tabs.forEach(t=>COMPUTE[t]());setFoilRunning(foil.running);render();requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const el = id => document.getElementById("yuk-" + id);
+  const fmt = n => n.toLocaleString("tr-TR",{maximumFractionDigits:2});
+  const marker = el("merkez");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let previous;
+  function region(id,x,color) {
+    const pressure = +el(id).value, force = pressure * .5;
+    el(id+"-pa").textContent = pressure + " Pa";
+    el(id+"-n").textContent = fmt(force) + " N";
+    if (force) {
+      const height = force*3.6;
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg","path");
+      arrow.setAttribute("fill",color);
+      arrow.setAttribute("d","M"+x+" "+(118-height)+"l-10 12h6v"+height+"h8v-"+height+"h6Z");
+      el("oklar").append(arrow);
+    }
+    return force;
+  }
+  function update() {
+    el("oklar").replaceChildren();
+    const front = region("on",108,"#6de6d1"), rear = region("arka",244,"#b5ccff");
+    const total = front+rear;
+    marker.setAttribute("visibility",total ? "visible" : "hidden");
+    marker.getAnimations().forEach(a => a.cancel());
+    if (!total) {
+      previous = null;
+      el("yeri").textContent = "Bileşke yok";
+      el("sonuc").textContent = "İki bölgede de basınç farkı sıfır. Kaldırma yok. Tek bir etki noktası belirleyemezsin.";
+      return;
+    }
+    // İlk yarının orta noktası ön kenardan 25 cm, ikinci yarınınki 75 cm uzakta.
+    const center = (front*25 + rear*75)/total;
+    const x = 40 + 2.72*center;
+    marker.style.transform = "translateX("+x+"px)";
+    if (!reduce.matches && previous != null && x!==previous)
+      marker.animate([{transform:"translateX("+previous+"px)"},{transform:marker.style.transform}],{duration:360,easing:"ease-out"});
+    previous=x;
+    el("yeri").textContent = "Ön kenardan " + fmt(center) + " cm";
+    const cue = total !== 20 ? "Ön ve arka basınç farklarının toplamını 40 Pa yapmayı dene." :
+      front > rear ? "Hedefe ulaştın. Ön yarının payı arttığı için etki noktası ortaya göre öne kaydı." :
+      front === rear ? "İki yarı da eşit pay taşıyor. Öndeki farkı 10 Pa artırıp arkadakini bir o kadar azalt." :
+      "Arka yarı daha çok yük taşıyor. Basınç farklarını birbiriyle değiştirirsen işaret nereye gider?";
+    el("sonuc").textContent = "Kaldırma " + fmt(front) + " + " + fmt(rear) + " = " + fmt(total) +
+      " N. Etki noktası ön kenardan " + fmt(center) + " cm uzakta. " + cue;
+  }
+  for (const id of ["on","arka"]) el(id).addEventListener("input",update);
+  update();
 })();
 </script>
 </body>
