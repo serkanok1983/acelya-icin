@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Enzim Kinetiği Laboratuvarı</title>
-  <meta name="description" content="Dört enzimin bağlanma ceplerini izle. Sarı parçalar daha sık geldiğinde ürün sayısının hangi süre kısaldığı için arttığını bul.">
+  <meta name="description" content="Bir enzimin bekleme süresini yarıya indirmek ürün sayısını ikiye katlar mı? Bir cebin zamanını bölüştür.">
   <style>
     .ek-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .ek-tabs button { flex: 1 1 160px; padding: 12px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -69,6 +69,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -77,7 +78,23 @@
 
 <div class="app-content">
   <h1>Enzim Kinetiği Laboratuvarı</h1>
-  <p class="hint">Ürün eğrisinin ilk eğimini incele. Başlangıç hızını formülün verdiği değerle karşılaştır. Hazır durumu değiştirdiğinde iki tahmin hangi koşulda birbirinden uzaklaşıyor?</p>
+  <section class="field-study" id="cep-takvimi" data-after-concepts aria-labelledby="cep-takvimi-baslik">
+  <h3 id="cep-takvimi-baslik">Yarım kalan çevrimi bul</h3>
+  <p>Tek bir cep her çevrimde 1,5 birim meşgul. Önce zaman çizgisinde kaç tam çevrim gördüğünü tahmin et, sonra saati sona götür.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Tek bir bağlanma cebinin durumu, zaman şeridindeki çentikler ve tamamlanan ürünler" aria-describedby="cep-takvimi-sonuc">
+    <defs><linearGradient id="cep-takvimi-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#cep-takvimi-fon)"/>
+    <g id="cep-takvimi-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="cep-takvimi-x">Boş bekleme <b id="cep-takvimi-x-deger"></b></label>
+    <input type="range" id="cep-takvimi-x" min="0" max="2.5" value="1.5" step="0.5" data-unit="birim"></div>
+  <div class="field-row"><label for="cep-takvimi-y">Geçen zaman <b id="cep-takvimi-y-deger"></b></label>
+    <input type="range" id="cep-takvimi-y" min="0" max="12" value="12" step="0.25" data-unit="birim"></div>
+  <button type="button" id="cep-takvimi-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Saati başlat</button>
+  <output id="cep-takvimi-sonuc" for="cep-takvimi-x cep-takvimi-y"></output>
+  <p>İnce çizgi boş beklemeyi, kalın çizgi dolu geçen zamanı, çentik biten ürünü gösteriyor. Düzenli aralıklarla çalışan bu çizim ortalama davranışı düşünmek için kurulmuş bir benzetme.</p>
+</section>
+<p>Aşağıdaki eğride artışın giderek yavaşladığı bölümü bul. Düzenli bir saatle gerçek bir enzim arasındaki farkı düşün.</p>
 
   <div class="ek-tabs" role="tablist" aria-label="Enzim kinetiği deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-mm" role="tab" aria-controls="panel-mm" aria-selected="true" tabindex="0">01 · Michaelis–Menten</button>
@@ -390,7 +407,7 @@
     </div>
   </section>
 
-  <details class="ek-sources">
+  <details data-reading-sources class="ek-sources">
     <summary>Model sınırları ve kaynaklar</summary>
     <p>Bütün diferansiyel denklemler dördüncü mertebe Runge–Kutta (RK4) ile çözülür; adım, en hızlı kipe göre küçük başlar ve ön kararlı evreden sonra büyür. Tepe ve eşik anları adımın içinde kübik Hermite ara değeriyle bulunur. Derişimler µM, zaman s birimindedir. Sayılar ondalık noktayla yazılır, binlik ayırıcı kullanılmaz; çok büyük ve çok küçük değerler 1.23×10⁻⁴ biçimindedir. “Fark”, (ölçülen − kuram)/kuram oranıdır. Gürültüler tohumludur: aynı ayarlar ve aynı tohum hep aynı sonucu verir. Sıcaklık ve pH sekmesindeki eğriler, gerçek enzimlere uydurulmuş ölçümler değil, mekanizmayı gösteren öğretim modelleridir.</p>
     <ul>
@@ -1380,11 +1397,94 @@
     requestAnimationFrame(loop);
   }
   const redraw = () => { for (const t of TABS) LABS[t].dirty = true; };
-  new ResizeObserver(redraw).observe(document.querySelector(".app-content"));
+  let labWidth, labFrame;
+new ResizeObserver(([entry]) => {
+  if (labWidth === entry.contentRect.width) return;
+  labWidth = entry.contentRect.width;
+  cancelAnimationFrame(labFrame);
+  labFrame = requestAnimationFrame(() => redraw());
+}).observe(document.querySelector(".app-content"));
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   syncLast();
   for (const t of TABS) LABS[t].reset();
   requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("cep-takvimi");
+  const get=s=>stage.querySelector("#cep-takvimi-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const box=(x,y,width,height,fill,rx=3)=>add("rect",{x,y,width,height,rx,fill});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  const path=(d,c=dim,w=2,fill="none")=>add("path",{d,fill,stroke:c,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round"});
+  function draw(wait,t){
+    const T=wait+1.5,n=Math.floor(t/T),busy=t%T>=wait;
+    const X=s=>24+26*s;
+    txt(180,24,busy?"Cep dolu":"Cep boş",busy?gold:sky,17);
+    path("M152 54V71Q152 100 180 100Q208 100 208 71V54",aqua,12);
+    if(busy)dot(180,70,19,gold);
+    for(let j=0;j<n;j++)dot(180+(j-(n-1)/2)*28,128,8,aqua);
+    line(24,168,336,168,dim);
+    for(let i=0;i<=n;i++){
+      const s=i*T;
+      line(X(s),168,X(Math.min(t,s+wait)),168,sky,3);
+      if(s+wait<t)box(X(s+wait),160,26*(Math.min(T,t-s)-wait),16,gold,2);
+      if(i<n)line(X(s+T),153,X(s+T),183,white,3);
+    }
+    for(let i=0;i<=12;i+=3)txt(X(i),199,i,white,13);
+    txt(180,226,n+" ürün · çevrim "+fmt(T)+" birim",aqua);
+    return fmt(t)+" birimde "+n+" ürün tamamlandı. Çevrim "+fmt(wait)+" + 1,5 = "+fmt(T)+" birim. "+(busy?"Cep dolu, sıradaki ürün henüz tamamlanmadı.":"");
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Saati başlat";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

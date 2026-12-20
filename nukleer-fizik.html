@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Çekirdek Bağlanma Enerjisi: Kütle Açığı, Fisyon ve Füzyon</title>
-  <meta name="description" content="Bir helyum çekirdeği, kendisini oluşturan iki proton ve iki nötrondan binde 7.5 hafiftir. Bu eksik kütle yıldızları yakar, reaktörleri ısıtır; eğrinin tepesi hangi tepkimenin enerji vereceğini söyler.">
+  <meta name="description" content="İki çekirdeği oluşturan proton ve nötronları say. Toplam bağlanma enerjisini parçacık başına hesapladığında fark nasıl değişiyor?">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -153,6 +153,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -161,7 +162,26 @@
 
 <div class="app-content">
   <h1>Çekirdek Bağlanma Enerjisi: Kütle Açığı, Fisyon ve Füzyon</h1>
-  <p class="hint">Bir çekirdek, proton ve nötronlarının toplamından hafiftir; bu kütle açığının enerji karşılığı bağlanma enerjisi B'dir. Ölçülen (AME2020) B'yi sıvı damla formülüyle karşılaştır, β bozunmasının yönünü ve tepkimelerin enerjisini bul.</p>
+  <section class="field-study" data-after-concepts id="bagin-payini-bul" aria-labelledby="bagin-payini-bul-baslik">
+  <h3 id="bagin-payini-bul-baslik">Tartıyı parçacık başına oku</h3>
+  <p>Helyum, karbon ve oksijen çekirdeklerinin tümünü ayırmak için gereken enerjiyi karşılaştır. Sonra bir tek nükleona düşen ortalama paya bak. Aradaki fark nasıl değişiyor?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Seçilen çekirdekteki proton ve nötronların sayımı ile toplam veya nükleon başına bağlanma enerjisi" aria-describedby="bagin-payini-bul-sonuc">
+    <defs><linearGradient id="bagin-payini-bul-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#bagin-payini-bul-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="bagin-payini-bul-a">Örnek numarası <b></b></label><input id="bagin-payini-bul-a" type="range" min="1" max="4" step="1" value="2" data-unit=""></div>
+  <label for="bagin-payini-bul-b"><input type="checkbox" id="bagin-payini-bul-b">Nükleon başına göster</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Örnekleri karşılaştır">Örnekleri karşılaştır</button>
+    <label for="bagin-payini-bul-hiz">Hız</label>
+    <select id="bagin-payini-bul-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="bagin-payini-bul-sonuc" for="bagin-payini-bul-a bagin-payini-bul-b"></output>
+  <p>Bunlar yaklaşık deneysel değerler. Küreler sayım için dizildi. Tek bir nükleonu çıkarmak için gereken enerji, bütün çekirdeğin ortalamasından farklı olabilir.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Laboratuvar bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-baglanma" data-tab="baglanma" aria-selected="true" aria-controls="labPanel">Bağlanma enerjisi</button>
@@ -2064,12 +2084,29 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "baglanma", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("bagin-payini-bul", ({label,dot,line,box,red,blue,mint,grid,fmt},i,each)=>{
+  const data=[["Döteryum",2,2.2246],["Helyum-4",4,28.296],["Karbon-12",12,92.162],["Oksijen-16",16,127.62]];
+  const [name,n,b]=data[i-1];
+  label(176,25,name+" · "+n+" nükleon",mint,17);
+  for(let k=0;k<n;k++)dot(176+(k-(n-1)/2)*19,53,8,k%2?blue:red);
+  data.forEach(([s,a,e],j)=>{
+    const y=91+34*j,v=each?e/a:e;
+    label(61,y,s,j===i-1?mint:blue,14);
+    box(117,y-11,145,11,grid);box(117,y-11,145*v/(each?8:130),11,j===i-1?mint:blue);
+    label(303,y,fmt(v),j===i-1?mint:blue,14);
+  });
+  label(176,230,each?"Nükleon başına enerji (MeV)":"Toplam bağlanma enerjisi (MeV)");
+  return name+" için toplam "+fmt(b)+" MeV. "+n+" nükleona bölünce ortalama "+fmt(b/n)+" MeV düşüyor. "+(each?"Karbon ve oksijenin çubukları birbirine yaklaştı.":"Burada hem nükleon sayısı hem ortalama bağlanma etkili.");
+});
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Salgın Modelleri (SIR): R₀, Sürü Bağışıklığı, Rastlantı ve Ağlar</title>
-<meta name="description" content="Üç kutu, iki hız ve tek bir eşik: SIR modeli bir salgının ne zaman büyüdüğünü, neden zirveden sonra da sürdüğünü ve şansın onu nasıl söndürebildiğini hesaplatır.">
+<meta name="description" content="On iki kaydı izle. Anlık sayım ile birikimli toplamı ayır, okunamayan satırlar için alt ve üst sınır bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -56,6 +56,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page canvas.ep-canvas.is-wide{aspect-ratio:1.5}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -63,7 +64,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="salgin-modelleri-sir">
 <main class="app-content">
 <h1>Salgın Modelleri (SIR)</h1>
-<p class="hint">Bir topluluğu üç kutuya böl: duyarlı (S), enfekte (I), iyileşmiş ya da bağışık (R). İki hız, bulaşma β ve iyileşme γ, salgının bütün hikâyesini yazar. R₀ eşiğini, zirveyi, son büyüklüğü, aşılamanın eşiğini, rastlantının şansını ve temas ağının etkisini burada ölç; her kartta ölçülen değer kuramın yanında durur. Bu sayfa matematiksel bir modeldir, hiçbir hastalık için tahmin ya da sağlık önerisi değildir.</p>
+<section id="eksik-kayit" class="field-study" data-after-concepts aria-labelledby="eksik-kayit-baslik">
+  <h3 id="eksik-kayit-baslik">Kapalı kartlardaki belirsizlik</h3>
+  <p>On iki karttan beşi S, üçü I ve ikisi R. Kalan iki kartı önce kapalı bırak. Birini açınca hangi sınır değişiyor?</p>
+  <svg viewBox="0 0 352 226" role="img" aria-label="On iki durum kartı ile R sayısının alt ve üst sınırlarını gösteren sayı doğrusu" aria-describedby="eksik-kayit-sonuc"></svg>
+  <label for="eksik-kayit-a">Birinci kart</label>
+  <select id="eksik-kayit-a"><option value="0">Kapalı</option><option value="1">S</option><option value="2">I</option><option value="3">R</option></select>
+  <label for="eksik-kayit-b">İkinci kart</label>
+  <select id="eksik-kayit-b"><option value="0">Kapalı</option><option value="1">S</option><option value="2">I</option><option value="3">R</option></select>
+  <output id="eksik-kayit-sonuc" for="eksik-kayit-a eksik-kayit-b"></output>
+  <p>Soru işareti yeni bir durum sayılmaz. Kapalı kartların önceki durumları hakkında ek bilgi verilmedi.</p>
+</section>
 
 <div class="ep-tabs" role="tablist" aria-label="Salgın modeli deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-sir" role="tab" aria-controls="panel-sir" aria-selected="true" tabindex="0">01 · SIR ve R₀</button>
@@ -191,7 +202,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="ep-bottom"><article><h2>Model, kehanet değil</h2><p class="ep-note">Bu sayfadaki her sayı seçtiğin varsayımlardan hesaplanır. Gerçek salgınlarda insanlar eşit karışmaz; davranış, mevsim, yaş yapısı ve önlemler β'yı zamanla değiştirir; bağışıklık kısmi ya da geçici olabilir; R₀ hastalığın değil, hastalık ile bir topluluğun birlikte özelliğidir ve ölçümü belirsizdir. Burada hiçbir hastalık için tahmin, risk değerlendirmesi ya da sağlık önerisi yoktur; böyle sorular için sağlık otoritelerinin güncel kaynaklarına başvurulmalıdır.</p></article><article><h2>Komşu sayfalar</h2><p class="ep-note">SIR, iki türün etkileşimini anlatan <a href="av-avci-lotka-volterra.html">av–avcı modeli</a> ile aynı aileden doğrusal olmayan bir denklem sistemidir; denge kararlılığı ve sayısal çözüm için <a href="diferansiyel-denklemler.html">Diferansiyel Denklemler</a>, rastlantının toplam davranışı için <a href="rastgele-yuruyus.html">Rastgele Yürüyüş</a>, temas ağlarının yapısı için <a href="cizge-teorisi.html">Çizge Teorisi</a> sayfasına bak.</p></article></div>
 </section>
 
-<details class="ep-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ep-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük tam sayılarda binler dar boşlukla ayrılır; yüzdeler "12,3 %" biçimindedir; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Göreli farklar (ölçülen − kuram)/kuram olarak yüzdeyle verilir. Zaman birimi gündür; β, γ, σ, ω ve τ gün başına hızlardır. Bütün parametreler öğretim değerleridir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; boşluk tuşu ilk sekmede oynatmayı duraklatır.</p>
 <ul>
 <li>Wikipedia, "Compartmental models in epidemiology" (12 Kasım 2026'da okundu): SIR modeli ve Kermack ile McKendrick'e (1927) dayanışı; son büyüklük bağıntısı s∞ = s₀ exp(−R₀(r∞ − r₀)); aşılama eşiği P* = 1 − 1/R₀; gizli dönemli SEIR modeli.</li>
@@ -1039,6 +1050,32 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 s1Start(); s2Update(); s3Start(); s4Start();
 setTab('sir');
 requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("eksik-kayit");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const left = +first.value, right = +second.value;
+    const cards = [1,1,1,1,1,2,2,2,3,3,left,right];
+    const min = cards.filter(k=>k===3).length, max = min+cards.filter(k=>!k).length;
+    const colors = ["#ffd287","#a7c8ff","#ff9b9f","#71eacf"];
+    svg.innerHTML = cards.map((k,i)=>`<g transform="translate(${18+i%6*54} ${15+Math.floor(i/6)*51})">
+      <rect width="45" height="42" rx="8" fill="${colors[k]}" fill-opacity="${k?.23:.06}" stroke="${colors[k]}"/>
+      <text x="22" y="28" font-size="21" fill="${colors[k]}">${"?SIR"[k]}</text></g>`).join("") +
+      `<text x="176" y="145">Olası R sayıları</text><path d="M48 174H304" stroke="#88a2c4"/>` +
+      [0,1,2,3,4].map(n=>`<text x="${48+64*n}" y="209">${n}</text>`+
+      (n>=min && n<=max ? `<circle cx="${48+64*n}" cy="174" r="9" fill="#71eacf"/>` : "")).join("");
+    if(!reduce.matches) svg.querySelectorAll("g:nth-of-type(n+11)").forEach(g=>g.animate([{opacity:.1},{opacity:1}],390));
+    result.textContent = "Toplam 12 kart. "+(min===max ? "R sayısı kesin olarak "+min+"." : "R sayısı "+min+" ile "+max+" arasında. "+(max-min)+" kart daha açılabilir.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

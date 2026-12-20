@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Atom Orbitalleri: Hidrojen Benzeri Atomun Kesin Çözümü</title><meta name="description" content="Tek elektronlu atom, Schrödinger denkleminin kâğıt üstünde tam çözülebilen nadir problemlerinden biridir. Düğümleri say, olasılık bulutunu örnekle, hidrojenin kırmızı çizgisini NIST ölçümüyle karşılaştır."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Atom Orbitalleri: Hidrojen Benzeri Atomun Kesin Çözümü</title><meta name="description" content="Birer birer beliren konum izlerinde düğümü bul. Sonra hidrojenin en yoğun noktasıyla elektronun en sık ölçüldüğü uzaklığı karşılaştır."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .ao-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.ao-tabs button{flex:1;min-width:0;padding:14px 8px;font:inherit;font-size:.86rem}.ao-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .ao-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:20px;align-items:start}.ao-grid>div{min-width:0}
 .ao-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:16px;min-width:0}.ao-panel h2,.ao-plate h2{font-size:1.05rem;margin:0}
@@ -16,10 +16,30 @@ body.app-page canvas.ao-canvas{display:block;width:100%;height:auto;aspect-ratio
 .ao-swatch{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-.1em;margin-right:6px;border:1px solid var(--border)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.ao-grid,.ao-bottom{grid-template-columns:1fr}.ao-panel{padding:16px}.ao-tabs button{font-size:.76rem;padding:12px 6px;flex-basis:40%}.ao-stat strong{font-size:.98rem}body.app-page canvas.ao-canvas{aspect-ratio:1.3}body.app-page canvas.ao-3d{aspect-ratio:1}body.app-page canvas.ao-wide{aspect-ratio:1.6}.ao-table{font-size:.75rem}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
-</head><body class="app-page" data-page="atom-orbitalleri"><main class="app-content"><h1>Atom Orbitalleri: Hidrojen Benzeri Atomun Kesin Çözümü</h1><p class="hint">Tek elektronlu bir atom için Schrödinger denklemi tam olarak çözülür: ψ = R<sub>nℓ</sub>(r)·Y<sub>ℓm</sub>(θ, φ). Bu sayfa her şeyi bu kesin formüllerden hesaplar; düğümleri sayar, integralleri sayısal alır, olasılık bulutunu rastgele örnekler ve her ölçümün yanına kuramın verdiği değeri ve farkı yazar. Elektron bir yörüngede dönmez: orbital, bulunma olasılığının haritasıdır.</p>
+</head><body class="app-page" data-page="atom-orbitalleri"><main class="app-content"><h1>Atom Orbitalleri: Hidrojen Benzeri Atomun Kesin Çözümü</h1><section class="field-study" data-after-concepts id="kabugun-payi" aria-labelledby="kabugun-payi-baslik">
+  <h3 id="kabugun-payi-baslik">Noktayı mı, kabuğu mu sayıyorsun?</h3>
+  <p>Uzaklık cetvelini çekirdekten dışarı kaydır. Turkuaz halka çok ince bir küresel kabuğun kesiti. Aynı kalınlıkta en çok ölçümü hangi kabukta beklersin?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Tek elektronlu bir atomda 1s durumunun nokta yoğunluğu ve ince kabuk ağırlığı" aria-describedby="kabugun-payi-sonuc">
+    <defs><linearGradient id="kabugun-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kabugun-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kabugun-payi-a">Uzaklık <b></b></label><input id="kabugun-payi-a" type="range" min="0" max="3" step="0.05" value="1.5" data-unit=" a₀"></div>
+  <label for="kabugun-payi-b"><input type="checkbox" id="kabugun-payi-b">Çekirdek yükünü iki katına çıkar (He⁺)</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Dışarı doğru tara">Dışarı doğru tara</button>
+    <label for="kabugun-payi-hiz">Hız</label>
+    <select id="kabugun-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kabugun-payi-sonuc" for="kabugun-payi-a kabugun-payi-b"></output>
+  <p>a₀ Bohr yarıçapıdır. İki ölçüyü de kendi tepesine böldük. Yüzdeler tek başına kabuğun olasılığı değildir. Merkezde sıfır olan, birim uzaklığa düşen kabuk ağırlığıdır.</p>
+</section>
 <div class="ao-tabs" role="tablist" aria-label="Orbital deneyleri"><button type="button" class="app-btn-ghost" id="tab-radial" role="tab" aria-controls="panel-radial" aria-selected="true" tabindex="0">01 · Radyal dağılım</button><button type="button" class="app-btn-ghost" id="tab-angular" role="tab" aria-controls="panel-angular" aria-selected="false" tabindex="-1">02 · Açısal şekiller</button><button type="button" class="app-btn-ghost" id="tab-cloud" role="tab" aria-controls="panel-cloud" aria-selected="false" tabindex="-1">03 · Olasılık bulutu</button><button type="button" class="app-btn-ghost" id="tab-energy" role="tab" aria-controls="panel-energy" aria-selected="false" tabindex="-1">04 · Enerji ve spektrum</button></div>
 
 <section id="panel-radial" role="tabpanel" aria-labelledby="tab-radial"><div class="ao-grid"><div>
@@ -92,7 +112,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="ao-table-wrap" tabindex="0" role="region" aria-label="Balmer çizgileri: model ve NIST ölçümleri"><table class="ao-table"><caption id="e4Caption"></caption><thead><tr><th scope="col">Çizgi</th><th scope="col">Model (hava) / nm</th><th scope="col">NIST gözlenen / nm</th><th scope="col">Fark / nm</th><th scope="col">İnce yapılı model / nm</th><th scope="col">NIST 2p₃/₂–nd₅/₂ / nm</th><th scope="col">Fark / nm</th></tr></thead><tbody id="e4Rows"></tbody></table></div>
 <div class="ao-bottom"><article><h2>İndirgenmiş kütle ve ince yapı</h2><p class="ao-note">Çekirdek sonsuz ağır değildir: elektron ve proton ortak kütle merkezi çevresinde hareket eder, bu yüzden mₑ yerine μ = mₑM/(mₑ + M) girer. Bu düzeltme hidrojen çizgilerini mₑ/m<sub>p</sub> ≈ %0,054 oranında (Hα’da 0,36 nm) uzatır; ölçüm bu farkı açıkça görür. Geriye kalan birkaç pikometrelik fark göreli etkilerden gelir: “İnce yapılı model” sütunu Dirac kuramının (Zα)² düzeyindeki düzeltmesini en güçlü bileşen 2p₃/₂ → nd₅/₂ için ekler ve NIST bileşen değerine 0,02 pm’den yakın düşer. Kalan küçük fark Lamb kayması gibi kuantum elektrodinamiği etkilerine bırakılır; burada hesaplanmaz.</p></article><article><h2>Çok elektronlu atomlarda kesin çözüm yok</h2><p class="ao-note">Bu sayfadaki her formül tek elektronlu atom (H, He⁺, Li²⁺ …) içindir. İki ya da daha çok elektronda elektronlar birbirini de iter ve Schrödinger denklemi kapalı biçimde çözülemez. Kimyacıların “orbital” dediği şey bu durumda bir yaklaşımdır: her elektron, çekirdeğin ve öteki elektronların ortalama alanında (perdelenmiş, etkin Z ile) tek elektronlu bir durum gibi ele alınır (Hartree–Fock ve benzeri yöntemler). Perdeleme aynı n’deki s, p, d enerjilerini ayırır; dolma sırası ve periyodik eğilimler <a href="periyodik-tablo.html">Periyodik Tablo</a> sayfasındadır. Orbitaller tek elektronlu matematiksel durumlardır; çok elektronlu dalga fonksiyonu bunların toplamı değil, kendi başına bir fonksiyondur.</p></article></div></section>
 
-<details class="ao-sources"><summary>Model sınırları ve kaynaklar</summary><p>Model: göreli olmayan Schrödinger denklemi, noktasal çekirdek, Coulomb potansiyeli, spin yok. Radyal ve açısal fonksiyonlar kesin; ölçülen değerlerdeki farklar yalnızca sayısal integral, tarama adımı ve rastgele örnekleme hatasıdır. 1–3. sekmelerde çekirdek sonsuz ağır sayılır (a₀ ölçeği); 4. sekmede indirgenmiş kütle seçilebilir. Sayı biçimi: Türkçe ondalık virgül (13,6 eV), binlik ayırıcı nokta. Klavye: sekmelerde ok tuşları, Home ve End; R tuşu (form denetimi dışındayken) etkin sekmeyi sıfırlar; 3B tuvallerde ok tuşları döndürür.</p><ul>
+<details data-reading-sources class="ao-sources"><summary>Model sınırları ve kaynaklar</summary><p>Model: göreli olmayan Schrödinger denklemi, noktasal çekirdek, Coulomb potansiyeli, spin yok. Radyal ve açısal fonksiyonlar kesin; ölçülen değerlerdeki farklar yalnızca sayısal integral, tarama adımı ve rastgele örnekleme hatasıdır. 1–3. sekmelerde çekirdek sonsuz ağır sayılır (a₀ ölçeği); 4. sekmede indirgenmiş kütle seçilebilir. Sayı biçimi: Türkçe ondalık virgül (13,6 eV), binlik ayırıcı nokta. Klavye: sekmelerde ok tuşları, Home ve End; R tuşu (form denetimi dışındayken) etkin sekmeyi sıfırlar; 3B tuvallerde ok tuşları döndürür.</p><ul>
 <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?ryd">NIST CODATA 2022 · Rydberg sabiti R∞</a> ve <a href="https://physics.nist.gov/cgi-bin/cuu/Value?rydhcev">R∞hc (eV)</a></li>
 <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?bohrrada0">NIST CODATA 2022 · Bohr yarıçapı a₀</a>, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?mpsme">m<sub>p</sub>/mₑ</a>, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?mdsme">m<sub>d</sub>/mₑ</a>, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?alph">ince yapı sabiti α</a></li>
 <li><a href="https://physics.nist.gov/PhysRefData/ASD/lines_form.html">NIST Atomic Spectra Database · H I çizgileri</a> (380–700 nm, havada) ve <a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html">H I iyonlaşma enerjisi</a> 13,598434599702 eV</li>
@@ -328,5 +348,23 @@ $('e4Ha').onclick=()=>{lastE='';values({e4Z:1,e4Up:3,e4Low:2});};$('e4La').oncli
 rotHandlers($('a2Canvas'),'a2Az','a2El',()=>{put('a2AzOut',num('a2Az')+'°');put('a2ElOut',num('a2El')+'°');drawAngular();});rotHandlers($('c3Canvas'),'c3Az','c3El',()=>{put('c3AzOut',num('c3Az')+'°');put('c3ElOut',num('c3El')+'°');drawCloud({n:num('c3N'),l:num('c3L'),m:+$('c3M').value.split(',')[1],N:num('c3Count'),R:num('c3R')});});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary,canvas')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset(active);});
 syncM();$('c3M').value='1,0';$('c3M').dataset.l='1';
-new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
-})();</script></body></html>
+new ResizeObserver(() => requestAnimationFrame(() => render())).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
+})();</script><script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kabugun-payi", ({dot,line,label,path,blue,gold,mint,fmt},r,ion)=>{
+  const z=ion?2:1,x=z*r,local=u=>Math.exp(-2*u),radial=u=>u*u*Math.exp(2*(1-u));
+  label(87,25,ion?"He⁺ · 1s":"H · 1s");
+  for(let i=45;i>0;i--)dot(88,119,i*1.74,"rgba(89,180,255,"+.19*local(z*i/15)+")");
+  dot(88,119,4,gold);dot(88,119,r*26,"none",mint,3);
+  label(260,25,"Göreli değer");
+  line(185,43,185,177);line(185,177,335,177);
+  for(const [f,c] of [[local,blue],[radial,mint]]){
+    path(Array.from({length:121},(_,i)=>[185+1.25*i,177-132*f(z*i/40)]),c);
+    dot(185+50*r,177-132*f(x),4,c);
+  }
+  label(90,220,"Nokta %"+fmt(100*local(x)),blue);
+  label(262,220,"Kabuk %"+fmt(100*radial(x)),mint);
+  return "Noktadaki yoğunluk dışarı doğru azalıyor. İnce kabuğun alanı ise uzaklığın karesiyle büyüyor. "+(Math.abs(x-1)<.001?"Kabuk eğrisinin tepesindesin.":x<1?"Şimdilik alanın büyümesi ağır basıyor.":"Tepeyi geçtin. Yoğunluk daha hızlı azalıyor.")+" Tepe uzaklığı "+fmt(1/z)+" a₀.";
+});
+</script>
+</body></html>

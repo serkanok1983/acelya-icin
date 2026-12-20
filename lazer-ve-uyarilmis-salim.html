@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lazer ve Uyarılmış Salım: Einstein Katsayılarından Rezonatöre</title>
-<meta name="description" content="Einstein 1916–1917'de Planck yasasını tutarlı kılmak için ışığa bir terim ekledi: gelen foton, uyarılmış bir atomdan kendi kopyasını koparabiliyordu. Lazer, o terimin kırk yıl sonra bir aynalı kutuda büyütülmesidir.">
+<meta name="description" content="Bir ışık paketi bir atomdan geçerken foton sayısı değişebilir. On iki karşılaşmayı izleyip kayıpları karşılayacak uyarılmış atom sayısını bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -54,6 +54,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page canvas.lz-canvas.is-low{aspect-ratio:1.8}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -61,7 +62,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="lazer-ve-uyarilmis-salim">
 <main class="app-content">
 <h1>Lazer ve Uyarılmış Salım</h1>
-<p class="hint">Uyarılmış bir atomun yanından geçen foton, atomu kendisiyle aynı yönde, aynı frekansta ve aynı evrede ikinci bir foton salmaya zorlayabilir. Lazer bu tek süreçten doğar; ama önce atomların çoğunu yukarıda tutmak, sonra ışığı iki ayna arasında kazançtan çok kaybetmeden döndürmek gerekir.</p>
+<section class="field-study" data-after-concepts id="isik-bilancosu" aria-labelledby="isik-bilancosu-baslik">
+  <h3 id="isik-bilancosu-baslik">Işık hangi koşulda çoğalır?</h3>
+  <p>12 atomun her birine geçiş enerjisiyle uyumlu bir foton gönder. Bu sayım oyununda her karşılaşma bir kez gerçekleşiyor. Aynalar arasındaki kaybı da hesaba kattığında 12 fotonu nasıl korursun?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="On iki karşılaşmada uyarılmış ve alt düzeydeki atomlar ile çıkan fotonlar" aria-describedby="isik-bilancosu-sonuc">
+    <defs><linearGradient id="isik-bilancosu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#isik-bilancosu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="isik-bilancosu-a">Uyarılmış atom <b></b></label><input id="isik-bilancosu-a" type="range" min="0" max="12" step="1" value="6" data-unit=""></div>
+  <div class="field-row"><label for="isik-bilancosu-b">Çıkışta kaybolan pay <b></b></label><input id="isik-bilancosu-b" type="range" min="0" max="50" step="5" value="25" data-unit=" %"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Uyarılmış sayısını artır">Uyarılmış sayısını artır</button>
+    <label for="isik-bilancosu-hiz">Hız</label>
+    <select id="isik-bilancosu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="isik-bilancosu-sonuc" for="isik-bilancosu-a isik-bilancosu-b"></output>
+  <p>Üstteki atom gelen fotona bir eş katıyor. Alttaki atom fotonu soğuruyor. Kayıptan sonraki değer çok sayıda özdeş denemenin ortalaması. Kendiliğinden salımı bu hesapta dışarıda bırakıyoruz.</p>
+</section>
 
 <div class="lz-tabs" role="tablist" aria-label="Lazer deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ein" role="tab" aria-controls="panel-ein" aria-selected="true" tabindex="0">01 · Einstein katsayıları</button>
@@ -284,7 +304,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
-<details class="lz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="lz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Farklar (ölçülen − kuram)/kuram olarak yüzdeyle verilir; kuram sıfır ya da tanımsızsa fark yazılmaz. Fiziksel sabitler SI 2019 tanımlarındandır: h = 6,62607015 × 10⁻³⁴ J·s, c = 299 792 458 m/s, k = 1,380649 × 10⁻²³ J/K. R tuşu, form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <p>Bu sayfa eğitim modelleridir: hız denklemleri ışığı foton sayısı olarak izler, evreyi ve uzaysal kip yapısını yalnız dördüncü sekmenin oyuncak modellerinde ele alır. Gerçek lazerlerde ısıl mercek, uzaysal oyuk yakma (spatial hole burning), kip yarışması ve pompa soğurmasının dağılımı önemlidir; burada yoktur.</p>
 <ul>
@@ -865,6 +885,26 @@ new ResizeObserver(render).observe(document.querySelector(".app-content"));
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 renderNow();
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("isik-bilancosu", ({dot,line,label,box,arrow,mint,gold,blue,grid,fmt},n,loss)=>{
+  label(84,24,"Önce");label(254,24,"Karşılaşma sonrası");
+  for(let i=0;i<12;i++){
+    const x=28+i%4*34,y=56+Math.floor(i/4)*41,up=i<n,c=up?gold:blue;
+    line(x-9,y-8,x+9,y-8,grid);line(x-9,y+8,x+9,y+8,grid);
+    dot(x,y+(up?-8:8),6,c);
+    dot(x+177,y,6,up?blue:gold);
+    if(up){dot(x+188,y-5,3,mint);dot(x+188,y+5,3,mint);}
+  }
+  arrow(159,99,179,99);
+  label(81,175,n+" üst · "+(12-n)+" alt",gold);
+  label(260,175,2*n+" foton",mint);
+  const kept=2*n*(100-loss)/100;
+  box(20,192,312,11,grid);box(20,192,kept*13,11,mint);line(176,186,176,209,gold);
+  label(176,230,"Kayıptan sonra "+fmt(kept)+" foton",mint);
+  return n+" salım, "+(12-n)+" soğurma. Kayıptan önce 12 + "+n+" − "+(12-n)+" = "+2*n+" foton var. Kayıptan sonra ortalama "+fmt(kept)+" kaldı. "+(kept===12?"Başlangıç sayısını korudun.":kept>12?"Işık bu turda güçlendi.":"Bu turdaki kazanç kaybı karşılamadı.");
+});
 </script>
 </body>
 </html>

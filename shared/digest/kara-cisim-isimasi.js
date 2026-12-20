@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
   "slug": "kara-cisim-isimasi",
-  "predict": "Başlangıçta bir kutuluk güç yayılıyor. Isınma bittiğinde kaç kutu dolacak? Tepeyi gösteren nokta renk kuşağının neresinde duracak?",
+  "predict": "Sıcaklığı iki katına çıkardığında tepenin dalga boyu ile birim yüzeyden yayılan güç aynı oranda mı değişir?",
   "transfer": {
-    "prompt": "Bir cismin ışık yayan yüzeyi iki katına çıktı. Tayfın tepesi aynı dalga boyunda kaldı. Kara cisim modeli geçerliyse birim alandan çıkan güç ve cismin toplam gücü nasıl değişir?",
-    "answer": "Aynı tayf tepesi aynı sıcaklığa işaret eder. Birim alan başına güç σT⁴ olarak kalır. Bu değeri iki kat alanla çarptığında cismin tamamından yayılan güç iki katına çıkar."
+    "prompt": "İkinci yıldızın dalga boyu başına ışıma tepesi ilkinin yarısında. İdeal iki yıldızın toplam ışıma güçleri eşitse yarıçapları arasında nasıl bir ilişki var?",
+    "answer": "Tepe yarıya indiği için sıcaklık iki katına çıkar. Birim alandan 16 kat güç yayılır. Toplam eşit kalıyorsa alan 1/16, yarıçap 1/4 olmalı. Görünen parlaklıktan bu sonuca varmak için uzaklıkları da bilmek gerekir."
   },
   "title": "Kara Cisim Işıması: Kuantumun Doğduğu Eğri",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 45,
-  "tagline": "Sıcaklığı iki katına çıkar. Tayfın tepesi yarı dalga boyuna kayarken birim yüzeyden yayılan gücün kaç kutuya sığdığını say.",
-  "hook": "Sıcaklığı iki katına çıkan bir cismin ışığını tek bir dalga boyunda ölçüyorsun. Arkadaşın bütün dalga boylarını topluyor. İkiniz de gücün aynı oranda arttığını mı bulursunuz?",
-  "bigIdea": "Bir tayfta üç farklı ölçü var. Tepenin <strong>yeri</strong> hangi dalga boyunda ışınımın en güçlü olduğunu, <strong>yüksekliği</strong> o dalga boyundaki tayfsal değeri gösterir. Tüm dalga boylarını hesaba kattığında toplam gücü bulursun.",
+  "tagline": "İki yüzeyin sıcaklığını ve alanını birlikte düşün. Işımaları aynı güce ulaşınca en çok hangi dalga boylarında enerji yaydıklarını karşılaştır.",
+  "hook": "Daha sıcak bir cisim daha az enerji yayabilir mi? Bir fırının içindeki ince tel, geniş metal duvardan daha sıcak ve parlak görünüyor. İkisini de ideal yayıcı kabul et. Bir saniye içinde hangisinin çevreye daha çok enerji verdiğini bulmak için başka neyi ölçmelisin?",
+  "bigIdea": "İdeal bir kara cisim için dalga boyu eksenindeki tepenin yeri sıcaklığı bildirir. Birim yüzeyin gücü sıcaklığın dördüncü kuvvetiyle artar. Toplam gücü bulmak için yüzey alanını da bilmelisin.",
   "story": [
     "Bir fırının duvarında küçük bir delik düşün. Dışarıdan bu deliğe giren ışık duvarlardan defalarca yansır. Her çarpışmada birazı soğurulur. Yeniden deliği bulup çıkma olasılığı küçüktür. Bu yüzden delik, üzerine düşen ışığın neredeyse tamamını soğuran bir yüzey gibi davranır.",
     "Şimdi fırını ısıtıp aynı delikten dışarı çıkan ışığı incele. Bir prizmanın ardından yan yana çok dar ışık algılayıcıları dizdiğini hayal et. Her algılayıcı aynı genişlikte bir dalga boyu aralığını ölçüyor. En çok enerji alan algılayıcının sırası, tayfın tepesini verir. Hepsinin toplamıysa başka bir soruyu yanıtlar.",
@@ -20,67 +20,84 @@ window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
   ],
   "core": [
     {
-      "heading": "Kara cisim neden ışık verir?",
-      "body": "Adındaki kara sözcüğü, cismin üzerine gelen ışığı soğurmasını anlatır. Isıl dengede belirli bir dalga boyunda iyi bir soğurucu aynı koşullarda iyi bir yayıcıdır. Bu modelde ideal yüzey tüm dalga boylarını soğurur. Gerçek bir yüzey için aynı sıcaklıktaki kara cismin verdiği değeri yüzeyin o dalga boyundaki yayma katsayısıyla çarparsın.",
-      "formula": "ε(λ, T) = α(λ, T);  M<sub>λ</sub> = ε·M<sub>λ</sub><sup>kara cisim</sup>",
-      "formulaNote": "Isıl dengede yayma katsayısı ε ile soğurma katsayısı α aynı dalga boyu ve yön için eşittir."
+      "heading": "Fırının deliğinden bak",
+      "body": "Duvarları aynı sıcaklıkta tutulan bir oyuktaki ışık defalarca soğurulup yeniden yayılır. Küçük bir delikten dışarı çıkan ışığın dağılımı kara cisim ışımasına yaklaşır. Buradaki kara sözcüğü gelen ışığı çok iyi soğurduğunu anlatır.",
+      "more": "Kara cisim neden ışık verir?",
+      "further": [
+        "<strong>Kara cisim neden ışık verir?</strong> Adındaki kara sözcüğü, cismin üzerine gelen ışığı soğurmasını anlatır. Isıl dengede belirli bir dalga boyunda iyi bir soğurucu aynı koşullarda iyi bir yayıcıdır. Bu modelde ideal yüzey tüm dalga boylarını soğurur. Gerçek bir yüzey için aynı sıcaklıktaki kara cismin verdiği değeri yüzeyin o dalga boyundaki yayma katsayısıyla çarparsın.",
+        "ε(λ, T) = α(λ, T);  M<sub>λ</sub> = ε·M<sub>λ</sub><sup>kara cisim</sup>",
+        "Isıl dengede yayma katsayısı ε ile soğurma katsayısı α aynı dalga boyu ve yön için eşittir.",
+        "<strong>Kısa dalga boylarında eğriyi ne büker?</strong> Planck yasasında x = hc/(λkT) oranını izle. Dalga boyu uzadığında x küçülür. Paydadaki üstel ifadeyi x ile yaklaştırınca Rayleigh–Jeans yasası çıkar. Aynı yaklaşımı kısa dalga boylarına taşımak, orada ölçülenden çok daha büyük değerler verir. Gerçek formülde x büyüdüğünde üstel terim baskın gelir ve eğri yeniden aşağı iner. Bu farkı atölyede imleçle ölçebilirsin.",
+        "B<sub>λ</sub> = (2hc²/λ⁵) · 1/(e<sup>x</sup> − 1),  x = hc/(λkT)",
+        "x ≪ 1 ise e<sup>x</sup> − 1 ≈ x ve B<sub>λ</sub> ≈ 2ckT/λ⁴ (Rayleigh–Jeans); x ≫ 1 ise B<sub>λ</sub> ≈ (2hc²/λ⁵)e<sup>−x</sup> (Wien). Klasik yasanın Planck'a oranı (e<sup>x</sup> − 1)/x'tir."
+      ]
     },
     {
-      "heading": "Kısa dalga boylarında eğriyi ne büker?",
-      "body": "Planck yasasında x = hc/(λkT) oranını izle. Dalga boyu uzadığında x küçülür. Paydadaki üstel ifadeyi x ile yaklaştırınca Rayleigh–Jeans yasası çıkar. Aynı yaklaşımı kısa dalga boylarına taşımak, orada ölçülenden çok daha büyük değerler verir. Gerçek formülde x büyüdüğünde üstel terim baskın gelir ve eğri yeniden aşağı iner. Bu farkı atölyede imleçle ölçebilirsin.",
-      "formula": "B<sub>λ</sub> = (2hc²/λ⁵) · 1/(e<sup>x</sup> − 1),  x = hc/(λkT)",
-      "formulaNote": "x ≪ 1 ise e<sup>x</sup> − 1 ≈ x ve B<sub>λ</sub> ≈ 2ckT/λ⁴ (Rayleigh–Jeans); x ≫ 1 ise B<sub>λ</sub> ≈ (2hc²/λ⁵)e<sup>−x</sup> (Wien). Klasik yasanın Planck'a oranı (e<sup>x</sup> − 1)/x'tir."
+      "heading": "Tepenin yerini oku",
+      "body": "Wien yasasına göre dalga boyu başına yayın en yüksek olduğu dalga boyuyla mutlak sıcaklığın çarpımı yaklaşık sabittir. Yatay ekseni frekans olarak değiştirirsen aralıkların genişlikleri de değişir. Yeni tepeyi ayrıca bulmalısın.",
+      "more": "Tepe hangi eksende?",
+      "further": [
+        "<strong>Tepe hangi eksende?</strong> Dalga boyuna göre çizilen eğride tepe konumu ile sıcaklığın çarpımı sabittir. 3.400 K için 2.897.772 nm·K değerini 3.400’e böl. Yaklaşık 852 nm bulursun. Sıcaklık iki katına çıktığında bu uzaklık yarıya iner. Frekans eksenine geçersen eşit aralıklar artık eşit dalga boyu aralıklarını kapsamaz. Bu nedenle frekans dağılımının tepesini bulmak için c’yi 852 nm’ye bölmek yetmez.",
+        "λ<sub>max</sub>·T = b = 2.898×10⁻³ m·K;  ν<sub>max</sub> = 2.821·kT/h = (58.79 GHz/K)·T",
+        "b = hc/(4.965 k). İki tepenin oranı her sıcaklıkta λ<sub>max</sub>ν<sub>max</sub>/c = 2.821/4.965 = 0.5683'tür. Logaritmik aralık başına gücün (λB<sub>λ</sub>) tepesi ise x = 3.921'de, Güneş için 636 nm'dedir."
+      ]
     },
     {
-      "heading": "Tepe hangi eksende?",
-      "body": "Dalga boyuna göre çizilen eğride tepe konumu ile sıcaklığın çarpımı sabittir. 3.400 K için 2.897.772 nm·K değerini 3.400’e böl. Yaklaşık 852 nm bulursun. Sıcaklık iki katına çıktığında bu uzaklık yarıya iner. Frekans eksenine geçersen eşit aralıklar artık eşit dalga boyu aralıklarını kapsamaz. Bu nedenle frekans dağılımının tepesini bulmak için c’yi 852 nm’ye bölmek yetmez.",
-      "formula": "λ<sub>max</sub>·T = b = 2.898×10⁻³ m·K;  ν<sub>max</sub> = 2.821·kT/h = (58.79 GHz/K)·T",
-      "formulaNote": "b = hc/(4.965 k). İki tepenin oranı her sıcaklıkta λ<sub>max</sub>ν<sub>max</sub>/c = 2.821/4.965 = 0.5683'tür. Logaritmik aralık başına gücün (λB<sub>λ</sub>) tepesi ise x = 3.921'de, Güneş için 636 nm'dedir."
-    },
-    {
-      "heading": "Bir kutudan on altı kutuya",
-      "body": "Aynı yüzeyden çıkan ışınımı bütün dalga boyları ve dışarı bakan bütün yönler boyunca topladığında birim alan başına M gücünü elde edersin. Oran alırsan σ sabiti sadeleşir. Sıcaklık 1,5 katına ulaştığında M tam 1,5⁴ = 5,0625 katına ulaşır. Animasyonda beş kutunun üstündeki ince şerit bu yüzden var. İki kat sıcaklıkta dört satırın tamamı dolar.",
-      "formula": "M = σT⁴,  σ = 2π⁵k⁴/(15c²h³) = 5.670×10⁻⁸ W·m⁻²·K⁻⁴",
-      "formulaNote": "π çarpanı, parlaklığın yarım küre üzerinde cos θ ağırlığıyla toplanmasından gelir: ∫cos θ dΩ = π. Gerçek bir yüzey için M = εσT⁴."
-    },
-    {
-      "heading": "Yıldızdan gezegene enerji dengesi",
-      "body": "Kara cisim yasaları dokunmadan sıcaklık ölçtürür. Gözde üç tür koni hücresi olduğundan bir tayfın rengi üç sayıyla belirlenir; standart CIE 1931 gözlemcisinin renk eşleme fonksiyonları bu sayıları verir. Her sıcaklığın bir rengi vardır ve renk diyagramında bu renklerin çizdiği yola da Planck eğrisi denir: 2700 K'lik akkor lamba turuncumsu, 5772 K'lik Güneş beyaza yakın, 12 100 K'lik Rigel mavimsi beyaz. Bir ışığın rengini aynı renkte parlayan kara cismin sıcaklığıyla anmaya <strong>renk sıcaklığı</strong> denir. Aynı yasalar gezegenleri de anlatır. Dünya Güneş ışığını kesit alanı πr² ile yakalar, Bond albedosu kadarını yansıtır, kalanını bütün yüzeyinden (4πr²) kızılötesinde geri yayar. NASA'nın güncel albedosu 0.294 ile bu dengeden 255.1 K çıkar; gözlenen 288 K'lik ortalama 33 K daha sıcaktır ve aradaki fark atmosferin kızılötesini tutmasından, sera etkisinden gelir. Bu karşılaştırma ışığın bir kısmını yansıtan bulutları yerinde bırakır; gerçekten atmosfersiz bir Dünya daha koyu olurdu. Güneş ışığının yüzde 99'u 4 µm'nin altında, Dünya ışımasının yüzde 99.96'sı 4 µm'nin üstündedir: iki trafiğin şeridi ayrıdır.",
-      "formula": "T<sub>eq</sub> = T★ · (1 − A)<sup>1/4</sup> · √(R★/2D)",
-      "formulaNote": "Soğurulan (1 − A)·S·πr² ile yayılan 4πr²·σT<sub>eq</sub>⁴ eşitlenir ve S = σT★⁴(R★/D)² konur. Gezegenin yarıçapı r sadeleşir; geriye albedo ile yıldızın sıcaklığı ve gökteki açısal büyüklüğü (R★/D) kalır."
+      "heading": "İki ayrı alanı karıştırma",
+      "body": "Bir spektrum eğrisinin altındaki alan birim yüzeyden yayılan gücü verir. Yayıcının kendi alanı ise metrekareyle ölçülür. Örneğin sıcaklık iki katına çıktığında her metrekare 16 kat güç yayar. Yüzey yarıya inerse toplam artış sekiz kat olur.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Bir kutudan on altı kutuya</strong> Aynı yüzeyden çıkan ışınımı bütün dalga boyları ve dışarı bakan bütün yönler boyunca topladığında birim alan başına M gücünü elde edersin. Oran alırsan σ sabiti sadeleşir. Sıcaklık 1,5 katına ulaştığında M tam 1,5⁴ = 5,0625 katına ulaşır. Animasyonda beş kutunun üstündeki ince şerit bu yüzden var. İki kat sıcaklıkta dört satırın tamamı dolar.",
+        "M = σT⁴,  σ = 2π⁵k⁴/(15c²h³) = 5.670×10⁻⁸ W·m⁻²·K⁻⁴",
+        "π çarpanı, parlaklığın yarım küre üzerinde cos θ ağırlığıyla toplanmasından gelir: ∫cos θ dΩ = π. Gerçek bir yüzey için M = εσT⁴.",
+        "<strong>Yıldızdan gezegene enerji dengesi</strong> Kara cisim yasaları dokunmadan sıcaklık ölçtürür. Gözde üç tür koni hücresi olduğundan bir tayfın rengi üç sayıyla belirlenir; standart CIE 1931 gözlemcisinin renk eşleme fonksiyonları bu sayıları verir. Her sıcaklığın bir rengi vardır ve renk diyagramında bu renklerin çizdiği yola da Planck eğrisi denir: 2700 K'lik akkor lamba turuncumsu, 5772 K'lik Güneş beyaza yakın, 12 100 K'lik Rigel mavimsi beyaz. Bir ışığın rengini aynı renkte parlayan kara cismin sıcaklığıyla anmaya <strong>renk sıcaklığı</strong> denir. Aynı yasalar gezegenleri de anlatır. Dünya Güneş ışığını kesit alanı πr² ile yakalar, Bond albedosu kadarını yansıtır, kalanını bütün yüzeyinden (4πr²) kızılötesinde geri yayar. NASA'nın güncel albedosu 0.294 ile bu dengeden 255.1 K çıkar; gözlenen 288 K'lik ortalama 33 K daha sıcaktır ve aradaki fark atmosferin kızılötesini tutmasından, sera etkisinden gelir. Bu karşılaştırma ışığın bir kısmını yansıtan bulutları yerinde bırakır; gerçekten atmosfersiz bir Dünya daha koyu olurdu. Güneş ışığının yüzde 99'u 4 µm'nin altında, Dünya ışımasının yüzde 99.96'sı 4 µm'nin üstündedir: iki trafiğin şeridi ayrıdır.",
+        "T<sub>eq</sub> = T★ · (1 − A)<sup>1/4</sup> · √(R★/2D)",
+        "Soğurulan (1 − A)·S·πr² ile yayılan 4πr²·σT<sub>eq</sub>⁴ eşitlenir ve S = σT★⁴(R★/D)² konur. Gezegenin yarıçapı r sadeleşir; geriye albedo ile yıldızın sıcaklığı ve gökteki açısal büyüklüğü (R★/D) kalır.",
+        "<strong>Güneş’in açısal çapından iki sıcaklığa</strong>",
+        "Dünya yörüngesinde Güneş ışınlarına dik bir metrekareye 1.361 W düşüyor. Güneş’in açısal çapı 0,533°. Kara cisim yaklaşımıyla Güneş’in sıcaklığını ve tayf tepesini bul. Işığın %29,4’ünü yansıtan, kalan enerjiyi tüm yüzeyinden eşit yayan bir gezegenin denge sıcaklığı ve tayf tepesi ne olur? σ ≈ 5,67 × 10⁻⁸ W/(m²·K⁴) ve b ≈ 2,898 × 10⁻³ m·K.",
+        "Geometri: Güneş'in yarıçapı R, uzaklığı D ise küçük açı için θ = 2R/D (radyan). θ = 0.533° × π/180° = 9.303×10⁻³ rad, yani R/D = 4.651×10⁻³: Güneş'in yarıçapı uzaklığının yaklaşık 215'te biridir.",
+        "Enerji korunumu: Güneş'in yüzeyinden çıkan güç L = 4πR²·σT⁴, D yarıçaplı kürenin her yerinden geçer: L = 4πD²·S. Eşitle: σT⁴ = S·(D/R)² = 1361 W/m² ÷ (4.651×10⁻³)² = 6.291×10⁷ W/m². Güneş yüzeyinin her metrekaresi yaklaşık 63 MW yayar.",
+        "T⁴ = 6.291×10⁷ W/m² ÷ 5.670×10⁻⁸ W·m⁻²·K⁻⁴ = 1.109×10¹⁵ K⁴; dördüncü kök T ≈ 5771 K. Wien: λ<sub>max</sub> = b/T = 2.898×10⁻³ m·K ÷ 5771 K ≈ 5.02×10⁻⁷ m = 502 nm. Sayfa 5772 K için M = 62.94 MW/m² ve λ<sub>max</sub> = 502.0 nm yazar.",
+        "Dünya kesit alanı πr² ile S'yi yakalar, A kadarını yansıtır, kalanını bütün yüzeyinden yayar: (1 − A)·S·πr² = 4πr²·σT<sub>eq</sub>⁴. r sadeleşir: T<sub>eq</sub> = [(1 − A)S/(4σ)]<sup>1/4</sup> = [0.706 × 1361 W/m² ÷ (4 × 5.670×10⁻⁸ W·m⁻²·K⁻⁴)]<sup>1/4</sup> = (4.237×10⁹ K⁴)<sup>1/4</sup> ≈ 255.1 K. Aynı sayı T☉(1 − A)<sup>1/4</sup>√(R/2D) = 5771 K × 0.9166 × 0.04823 ile de çıkar.",
+        "Dünya'nın kendi tayfı: λ<sub>max</sub> = 2.898×10⁻³ m·K ÷ 255.1 K ≈ 11.36 µm, ısıl kızılötesi. Gözlenen ortalama 288 K'dir; aradaki 32.9 K sera etkisidir. Gezegen sıcaklığı sekmesi aynısını yazar: S = 1.361 kW/m², T<sub>eq</sub> = 255.1 K, λ<sub>max</sub> = 11.36 µm, sera farkı +32.9 K.",
+        "Güneş tayfının dalga boyuna göre tepesi yaklaşık 502 nm’de, Dünya’nın bu enerji bütçesine karşılık gelen tepesi 11,4 µm’dedir. Biri görünür ışık, öteki kızılötesidir. Dünya için bulunan 255 K, seçilen yansıtıcılıkla uzaya yayılan güce karşılık gelen etkin sıcaklıktır. Yüzeye konan bir termometrenin ne göstereceğini tek başına belirlemez."
+      ]
     }
   ],
   "lab": {
-    "intro": "Sahnedeki eğrilerin tepelerini eşitlemiştik. Şimdi <strong>Planck eğrisi</strong> bölümünde gerçek yüksekliklerini karşılaştır. Sonra ışığın tüm renklerini birlikte görmek için cismin renk örneğine geç.",
+    "intro": "Tepeyi önce dalga boyuna, sonra frekansa göre bul. Son deneyde bir gezegenin soğurduğu ve yaydığı güçleri karşılaştır.",
     "experiments": [
       {
-        "title": "Aynı ısınma için üç ayrı oran",
-        "predict": "Sıcaklık 3.400 K’den 6.800 K’ye çıkarsa dalga boyuna göre tayfın tepe yüksekliği de toplam güç gibi 16 katına mı ulaşır?",
+        "title": "Üç oranı ayır",
+        "predict": "Sıcaklık iki katına çıktığında tepe dalga boyu ile toplam yayım gücü nasıl değişir?",
         "do": "Dalga boyu ekseninde <strong>Hazır cisim</strong> listesinden sahnenin başlangıcını seç. <strong>Karşılaştırmaya ekle</strong> düğmesine bas. Ardından 6.800 K’yi seçip karşılaştırma tablosunu oku.",
         "observe": "Tepe yaklaşık 852 nm’den 426 nm’ye iner. Toplam güç 16 katına ulaşır. İki tepenin gerçek yüksekliklerinin oranı ise 32’dir.",
         "explain": "Her iki tepe için λT aynı olduğundan Planck bağıntısındaki üstel çarpan değişmez. Geriye 1/λ⁵ kalır. Dalga boyu yarıya inince tepe 2⁵ = 32 katına çıkar.",
         "id": "deney-sicakligi-ikiye-katla-tepe-yariya-guc-on-alti-katina"
       },
       {
-        "title": "Morötesi felaketi imlecin ucunda",
-        "predict": "Klasik Rayleigh–Jeans yasası Güneş tayfında nerede doğruya yakındır, nerede felakettir: kısa dalga boyunda mı, uzunda mı? 300 nm'de Planck'tan kaç kat sapar?",
+        "title": "Kısa dalga boyuna git",
+        "predict": "Klasik yaklaşım ile Planck eğrisi arasındaki fark spektrumun hangi ucunda büyür?",
         "do": "Sıfırla'ya bas (Güneş, Doğrusal · 0–3 µm, Rayleigh–Jeans açık). <strong>İmleç</strong> kaydırıcısını λ = 300.0 nm'ye getir, <strong>Wien yaklaşımı</strong>'nı da işaretle; kutuları ve durum satırını oku. Sonra <strong>Ölçek ve aralık</strong>'tan Doğrusal · 0–100 µm'yi seç ve imleci en sağa, λ = 100.0 µm'ye çek.",
         "observe": "300 nm'de x = 8.309, Rayleigh–Jeans ÷ Planck = 488.5, Wien ÷ Planck = 0.9998; kesikli kırmızı eğri grafiğin tepesinden çıkar ve 'Rayleigh–Jeans → ∞' etiketi belirir. 100 µm'de x = 0.02493: durum satırı 'Rayleigh–Jeans Planck'tan yalnız 1.26 % büyük' der, Wien için ise 'Planck'tan 97.5 % küçük: x ≫ 1 değil, yaklaşım geçersiz'.",
-        "explain": "Klasik yasanın Planck'a oranı (e<sup>x</sup> − 1)/x'tir ve yalnız x = hc/λkT'ye bağlıdır. x ≪ 1'de foton enerjisi kT'nin yanında küçüktür; mod klasik davranır ve ortalama kT taşır. x ≫ 1'de hν kT'nin birkaç katıdır, mod neredeyse hiç uyarılmaz ve Planck eğrisi üstel düşerken klasik yasa λ⁻⁴ ile büyür. Wien yaklaşımı tam tersidir: kısa dalgada iyi, uzunda kötü. Planck'ın 1900 formülü bu iki ucu tek eğride birleştirdi."
+        "explain": "Klasik yasanın Planck'a oranı (e<sup>x</sup> − 1)/x'tir ve yalnız x = hc/λkT'ye bağlıdır. x ≪ 1'de foton enerjisi kT'nin yanında küçüktür; mod klasik davranır ve ortalama kT taşır. x ≫ 1'de hν kT'nin birkaç katıdır, mod neredeyse hiç uyarılmaz ve Planck eğrisi üstel düşerken klasik yasa λ⁻⁴ ile büyür. Wien yaklaşımı tam tersidir: kısa dalgada iyi, uzunda kötü. Planck'ın 1900 formülü bu iki ucu tek eğride birleştirdi.",
+        "id": "deney-morotesi-felaketi-imlecin-ucunda"
       },
       {
-        "title": "Güneş en çok hangi renkte ışır?",
-        "predict": "Güneş'in B<sub>λ</sub> tepesi 502 nm'de, mavi-yeşilde. Tayfı frekansa göre çizersen tepe yine orada mı olur? Sayfa Güneş'i hangi renge boyar, 2700 K'lik bir lambayı hangisine?",
-        "do": "Planck eğrisi sekmesinde Sıfırla'ya bas ve c/ν<sub>max</sub> kutusunu oku; sonra <strong>Yatay eksen</strong>'i Frekans ν yap. Ardından <strong>Yıldızlar ve renk</strong> sekmesinde Hazır cisim'den Güneş'i, sonra Akkor lamba'yı seç; Algılanan renk, Görünür pay ve Işık verimi kutularını oku.",
+        "title": "Eksen değişince",
+        "predict": "Frekans tepesini dalga boyuna çevirirsen dalga boyu eğrisinin tepesini tam olarak bulur musun?",
+        "do": "Planck eğrisi bölümünde Sıfırla'ya bas ve c/ν<sub>max</sub> kutusunu oku; sonra <strong>Yatay eksen</strong>'i Frekans ν yap. Ardından <strong>Yıldızlar ve renk</strong> bölümünde Hazır cisim'den Güneş'i, sonra Akkor lamba'yı seç; Algılanan renk, Görünür pay ve Işık verimi kutularını oku.",
         "observe": "Frekans çiziminde tepe 339.3 THz'de, görünür bandın solunda, yani kızılötesindedir: c/ν<sub>max</sub> = 883.5 nm, λ<sub>max</sub>·ν<sub>max</sub>/c = 0.5683. Mavi noktalı c/λ<sub>max</sub> çizgisi 597 THz civarındadır. Güneş #FFF1EA ile beyaza yakın boyanır; görünür pay 43.77 %, ışık verimi 92.0 lm/W. Lamba #FFAD59 ile turuncumsu sarıdır; görünür pay 7.02 %, 12.4 lm/W.",
-        "explain": "B<sub>ν</sub> = B<sub>λ</sub>·λ²/c: kısa dalga boylarında eşit bir dλ aralığı daha geniş bir dν aralığına yayıldığı için frekans çiziminde tepe kırmızıya kayar. 'Tepenin rengi' hesap biçimine bağlıdır; göz ise görünür tayfın tamamını üç koni türüyle tartar. Güneş'in tayfı görünür bölgede düze yakındır, sonuç beyazdır. Lambanın tepesi 1.073 µm'dedir; gücünün yüzde 93'ü kızılötesine, yani ısıya gider."
+        "explain": "B<sub>ν</sub> = B<sub>λ</sub>·λ²/c: kısa dalga boylarında eşit bir dλ aralığı daha geniş bir dν aralığına yayıldığı için frekans çiziminde tepe kırmızıya kayar. 'Tepenin rengi' hesap biçimine bağlıdır; göz ise görünür tayfın tamamını üç koni türüyle tartar. Güneş'in tayfı görünür bölgede düze yakındır, sonuç beyazdır. Lambanın tepesi 1.073 µm'dedir; gücünün yüzde 93'ü kızılötesine, yani ısıya gider.",
+        "id": "deney-gunes-en-cok-hangi-renkte-isir"
       },
       {
-        "title": "Venüs neden Dünya'dan soğuk çıkıyor?",
-        "predict": "Venüs Güneş'e Dünya'dan yüzde 28 yakındır ve metrekaresine neredeyse iki kat ışık düşer. Denge sıcaklığı Dünya'nınkinden yüksek mi olur, düşük mü? Gözlenen yüzey sıcaklıkları ne der?",
-        "do": "<strong>Gezegen sıcaklığı</strong> sekmesinde açılıştaki Dünya'yı oku; sonra <strong>Hazır gezegen</strong>'den Venüs'ü ve Mars'ı seç, Ölçülen ve Kuram sütunlarını, <em>Gözlenen ortalama yüzey sıcaklığı</em> ve <em>Sera farkı</em> kutularını karşılaştır. Son olarak Dünya'ya dön ve <strong>Bond albedosu A</strong>'yı ok tuşuyla 12 adımda NASA'nın eski değeri 0.306'ya çıkar.",
+        "title": "Gezegenin enerji dengesi",
+        "predict": "Gelen ışığın büyük kısmını yansıtan bir gezegenin denge sıcaklığı nasıl değişir?",
+        "do": "<strong>Gezegen sıcaklığı</strong> bölümünde açılıştaki Dünya'yı oku; sonra <strong>Hazır gezegen</strong>'den Venüs'ü ve Mars'ı seç, Ölçülen ve Kuram sütunlarını, <em>Gözlenen ortalama yüzey sıcaklığı</em> ve <em>Sera farkı</em> kutularını karşılaştır. Son olarak Dünya'ya dön ve <strong>Bond albedosu A</strong>'yı ok tuşuyla 12 adımda NASA'nın eski değeri 0.306'ya çıkar.",
         "observe": "Dünya: S = 1.361 kW/m², soğurulan 240.2 W/m², T<sub>eq</sub> = 255.1 K (−18.0 °C), tayf tepesi 11.36 µm; yüzey 288 K, sera farkı +32.9 K. Venüs: S = 2.602 kW/m² ama soğurulan yalnız 149.6 W/m², T<sub>eq</sub> = 226.6 K; yüzey 737 K, fark +510.4 K. Mars: 209.8 K'e karşı 214 K, fark +4.2 K. A = 0.306'da seçim Serbest'e döner, gözlenen sıcaklık kutusu 'yalnız hazır gezegenlerde' der ve T<sub>eq</sub> 254.0 K olur: alttaki tablonun <em>T<sub>eq</sub>, NASA</em> sütunundaki sayı.",
-        "explain": "T<sub>eq</sub> ∝ (1 − A)<sup>1/4</sup>/√D. Venüs'ün bulutları gelen ışığın yüzde 77'sini geri yansıtır: (0.23/0.706)<sup>1/4</sup> × √(1/0.7233) = 0.8883 ve 255.1 K × 0.8883 = 226.6 K. Sera farkı atmosferin işidir: kalın CO₂ örtüsü Venüs'ün yüzeyini 510 K ısıtır, Mars'ın ince atmosferi yalnız birkaç kelvin (+4.2 K); NASA'nın kendi tabloları da Mars için 208 ile 214 K arasında değer verir. Albedodaki 0.01'lik artış T<sub>eq</sub>'yi yaklaşık 0.9 K düşürür; NASA tablosundaki 254.0 K ile sayfanın 255.1 K'si arasındaki 1.1 K, albedonun 0.306'dan 0.294'e güncellenmesinden gelir."
+        "explain": "T<sub>eq</sub> ∝ (1 − A)<sup>1/4</sup>/√D. Venüs'ün bulutları gelen ışığın yüzde 77'sini geri yansıtır: (0.23/0.706)<sup>1/4</sup> × √(1/0.7233) = 0.8883 ve 255.1 K × 0.8883 = 226.6 K. Sera farkı atmosferin işidir: kalın CO₂ örtüsü Venüs'ün yüzeyini 510 K ısıtır, Mars'ın ince atmosferi yalnız birkaç kelvin (+4.2 K); NASA'nın kendi tabloları da Mars için 208 ile 214 K arasında değer verir. Albedodaki 0.01'lik artış T<sub>eq</sub>'yi yaklaşık 0.9 K düşürür; NASA tablosundaki 254.0 K ile sayfanın 255.1 K'si arasındaki 1.1 K, albedonun 0.306'dan 0.294'e güncellenmesinden gelir.",
+        "id": "deney-venus-neden-dunya-dan-soguk-cikiyor"
       }
     ]
   },
@@ -99,16 +116,14 @@ window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
     }
   ],
   "worked": {
-    "title": "Güneş’in açısal çapından iki sıcaklığa",
-    "prompt": "Dünya yörüngesinde Güneş ışınlarına dik bir metrekareye 1.361 W düşüyor. Güneş’in açısal çapı 0,533°. Kara cisim yaklaşımıyla Güneş’in sıcaklığını ve tayf tepesini bul. Işığın %29,4’ünü yansıtan, kalan enerjiyi tüm yüzeyinden eşit yayan bir gezegenin denge sıcaklığı ve tayf tepesi ne olur? σ ≈ 5,67 × 10⁻⁸ W/(m²·K⁴) ve b ≈ 2,898 × 10⁻³ m·K.",
+    "title": "İki küreyi karşılaştır",
+    "prompt": "İkinci kürenin yarıçapı ilkinin üçte biri, mutlak sıcaklığı iki katı. İkinci küre bir saniyede kaç kat enerji yayar?",
     "steps": [
-      "Geometri: Güneş'in yarıçapı R, uzaklığı D ise küçük açı için θ = 2R/D (radyan). θ = 0.533° × π/180° = 9.303×10⁻³ rad, yani R/D = 4.651×10⁻³: Güneş'in yarıçapı uzaklığının yaklaşık 215'te biridir.",
-      "Enerji korunumu: Güneş'in yüzeyinden çıkan güç L = 4πR²·σT⁴, D yarıçaplı kürenin her yerinden geçer: L = 4πD²·S. Eşitle: σT⁴ = S·(D/R)² = 1361 W/m² ÷ (4.651×10⁻³)² = 6.291×10⁷ W/m². Güneş yüzeyinin her metrekaresi yaklaşık 63 MW yayar.",
-      "T⁴ = 6.291×10⁷ W/m² ÷ 5.670×10⁻⁸ W·m⁻²·K⁻⁴ = 1.109×10¹⁵ K⁴; dördüncü kök T ≈ 5771 K. Wien: λ<sub>max</sub> = b/T = 2.898×10⁻³ m·K ÷ 5771 K ≈ 5.02×10⁻⁷ m = 502 nm. Sayfa 5772 K için M = 62.94 MW/m² ve λ<sub>max</sub> = 502.0 nm yazar.",
-      "Dünya kesit alanı πr² ile S'yi yakalar, A kadarını yansıtır, kalanını bütün yüzeyinden yayar: (1 − A)·S·πr² = 4πr²·σT<sub>eq</sub>⁴. r sadeleşir: T<sub>eq</sub> = [(1 − A)S/(4σ)]<sup>1/4</sup> = [0.706 × 1361 W/m² ÷ (4 × 5.670×10⁻⁸ W·m⁻²·K⁻⁴)]<sup>1/4</sup> = (4.237×10⁹ K⁴)<sup>1/4</sup> ≈ 255.1 K. Aynı sayı T☉(1 − A)<sup>1/4</sup>√(R/2D) = 5771 K × 0.9166 × 0.04823 ile de çıkar.",
-      "Dünya'nın kendi tayfı: λ<sub>max</sub> = 2.898×10⁻³ m·K ÷ 255.1 K ≈ 11.36 µm, ısıl kızılötesi. Gözlenen ortalama 288 K'dir; aradaki 32.9 K sera etkisidir. Gezegen sıcaklığı sekmesi aynısını yazar: S = 1.361 kW/m², T<sub>eq</sub> = 255.1 K, λ<sub>max</sub> = 11.36 µm, sera farkı +32.9 K."
+      "Küre yüzeyi yarıçapın karesiyle orantılı. İkinci kürenin alanı ilkinin dokuzda biri.",
+      "Birim alan başına çıkan güç oranı 2⁴ = 16.",
+      "Bir saniyede çıkan enerjilerin oranı 16 × 1/9 = 16/9."
     ],
-    "result": "Güneş tayfının dalga boyuna göre tepesi yaklaşık 502 nm’de, Dünya’nın bu enerji bütçesine karşılık gelen tepesi 11,4 µm’dedir. Biri görünür ışık, öteki kızılötesidir. Dünya için bulunan 255 K, seçilen yansıtıcılıkla uzaya yayılan güce karşılık gelen etkin sıcaklıktır. Yüzeye konan bir termometrenin ne göstereceğini tek başına belirlemez."
+    "result": "Küçük küre yaklaşık 1,78 kat enerji yayar. Dalga boyu eksenindeki tepesi de ilk değerin yarısındadır."
   },
   "misconceptions": [
     {
@@ -180,15 +195,15 @@ window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
   },
   "quiz": [
     {
-      "question": "Bir kara cismin sıcaklığı 3000 K'den 6000 K'e çıkınca bir metrekaresinden yayılan toplam güç M 16 katına çıkar. Eğrinin tepesindeki spektral parlaklık B<sub>λ</sub>(λ<sub>max</sub>) kaç katına çıkar?",
+      "question": "Sıcaklığı sabit kalan ideal bir kürenin yarıçapı iki katına çıktı. Toplam ışıma gücü ne olur?",
       "options": [
-        "2 katına",
-        "16 katına, toplam güçle aynı",
-        "32 katına",
-        "Değişmez; tepe yalnızca kısa dalga boylarına kayar"
+        "İki katına çıkar.",
+        "Değişmez.",
+        "Dört katına çıkar.",
+        "On altı katına çıkar."
       ],
       "answer": 2,
-      "explanation": "Tepe yüksekliği B<sub>λ</sub>(λ<sub>max</sub>) = (2hc²/λ<sub>max</sub>⁵)/(e<sup>4.965</sup> − 1)'dir ve λ<sub>max</sub> = b/T olduğundan T⁵ ile büyür: 2⁵ = 32. Alan yalnız 16 kat büyür, çünkü eğri aynı anda 1/T ile daralır: yükseklik × genişlik ∝ T⁵ × T⁻¹ = T⁴. Sayfada tepe 9.952×10⁵'ten 3.185×10⁷ W·m⁻²·sr⁻¹·µm⁻¹'ye, M 4.593'ten 73.49 MW/m²'ye çıkar."
+      "explanation": "Sıcaklık aynı kaldığından her metrekarenin gücü aynı kalır. Yarıçapın iki katına çıkması dört kat yüzey verir."
     },
     {
       "question": "Güneş tayfında Rayleigh–Jeans yasası 100 µm'de Planck'tan yalnız yüzde 1.3 büyükken 300 nm'de 488 katı büyüktür. En iyi açıklama hangisidir?",
@@ -269,5 +284,12 @@ window.ACELYA_DIGEST["kara-cisim-isimasi"] = {
       "question": "Başlangıç sıcaklığına göre dörtte birlik artış kutularda nasıl görünüyor? Tepe hangi yönde yer değiştirmiş?",
       "description": "4.250 K’de tepe yaklaşık 682 nm’de. İki tam kutu ve üçüncünün yaklaşık %44’ü dolu."
     }
+  },
+  "reading": {
+    "question": "Daha sıcak bir cisim daha az enerji yayabilir mi?",
+    "intro": "Bir fırının içindeki ince tel, geniş metal duvardan daha sıcak ve parlak görünüyor. İkisini de ideal yayıcı kabul et. Bir saniye içinde hangisinin çevreye daha çok enerji verdiğini bulmak için başka neyi ölçmelisin?",
+    "lens": "İki eğrinin tepe yüksekliği çizimde eşitlendi. Solda tepenin yatay konumunu, sağda birim alandan yayılan gücü gösteren kutuları izle.",
+    "practice": "Sıcaklıkla alanı dengele",
+    "takeaway": "Önce kelvin cinsinden sıcaklıkların oranını al. Tersini kullanarak tepe dalga boylarını, dördüncü kuvvetini kullanarak birim alan güçlerini karşılaştır. Toplam güçte alanı da hesaba kat."
   }
 };

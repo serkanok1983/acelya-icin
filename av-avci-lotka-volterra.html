@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Av–Avcı Modeli: Lotka–Volterra Döngüleri ve Ötesi</title>
-  <meta name="description" content="Balıkçılık azalınca neden köpekbalıkları çoğalır? İki denklem, av ile avcının birbirini nasıl döngüye soktuğunu, hasadın avı neden artırdığını ve bol besinin dengeyi neden bozduğunu anlatır.">
+  <meta name="description" content="Gölette iki balık grubunu say. Avcı sayısının av azalmaya başladıktan sonra da artabildiği bölgeyi bul.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -143,6 +143,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -151,7 +152,17 @@
 
 <div class="app-content">
   <h1>Av–Avcı Modeli: Lotka–Volterra Döngüleri ve Ötesi</h1>
-  <p class="hint">Av x ve avcı y bin birey, zaman yıl cinsinden. Faz diyagramına dokunarak ya da kaydırıcılarla başlangıç noktasını seç (telefonda noktayı tutup sürükle ya da boş yere kısa dokun; parmağı kaydırmak sayfayı kaydırır); ölçülen periyot, döngü ortalamaları, kararlılık ve son durum kuramla yan yana yazılır.</p>
+  <section id="golet-esikleri" class="field-study" data-after-concepts aria-labelledby="golet-esikleri-baslik">
+  <h3 id="golet-esikleri-baslik">Göletin dört bölgesi</h3>
+  <p>Her iki grubu da kendi eşiğinin üstüne çıkar. Beyaz ok hangi yöne bakıyor?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Av ve avcı bolluğuna göre iki değişimin yönünü birlikte gösteren faz düzlemi" aria-describedby="golet-esikleri-sonuc"></svg>
+  <label for="golet-esikleri-a">Av sayısı</label>
+  <select id="golet-esikleri-a"><option value="30">30 bin</option><option value="40">40 bin</option><option value="50">50 bin</option></select>
+  <label for="golet-esikleri-b">Avcı sayısı</label>
+  <select id="golet-esikleri-b"><option value="8">8 bin</option><option value="10">10 bin</option><option value="12">12 bin</option></select>
+  <output id="golet-esikleri-sonuc" for="golet-esikleri-a golet-esikleri-b"></output>
+  <p>Sayılar bin birey cinsinden. Ok her eksende değişimin yalnız yönünü gösterir. Ortak dengede okun yerinde bir halka kalır.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-lotka-volterra" data-tab="lotka-volterra" aria-selected="true" aria-controls="labPanel">Lotka–Volterra</button>
@@ -1838,12 +1849,45 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "lotka-volterra", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  let pendingLabSize = 0;
+  const ro = new ResizeObserver(() => {
+    if (pendingLabSize) return;
+    pendingLabSize = requestAnimationFrame(() => {
+      pendingLabSize = 0;
+      resize();
+    });
+  });
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
   window.__lv = { A, B, C, S, selectTab, applyPresetA, applyPresetB, applyPresetC, measureLV, measureRM, rmTheory, coTheory, skip };
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("golet-esikleri");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const prey = +first.value, hunter = +second.value;
+    const x=180+3.4*(prey-40), y=117-18*(hunter-10), dx=Math.sign(10-hunter), dy=Math.sign(prey-40);
+    const word=n=>n>0?"artar":n<0?"azalır":"değişmez";
+    svg.innerHTML=`<rect x="55" y="28" width="250" height="178" rx="12" fill="#193751"/>
+      <path d="M55 117H305M180 28V206" stroke="#89b5c9" stroke-dasharray="6 4"/>
+      <text x="180" y="20" fill="#ffda88">Avcı sayısı ↑</text>
+      <text x="29" y="122">10</text><text x="180" y="226">40</text><text x="284" y="237" fill="#74e6d8">Av sayısı →</text>
+      <text x="92" y="51">↙</text><text x="268" y="51">↖</text><text x="92" y="193">↘</text><text x="268" y="193">↗</text>
+      <circle cx="${x}" cy="${y}" r="7" fill="#ffce76" stroke="white"/>
+      ${dx||dy?`<g transform="translate(${x} ${y}) rotate(${Math.atan2(-dy,dx)*180/Math.PI})"><path d="M8-2H31V-9L44 0L31 9V2H8Z"/></g>`:""}`;
+    if(!reduce.matches && svg.querySelector("g")) svg.querySelector("g path").animate([{transform:"scaleX(.15)"},{transform:"scaleX(1)"}],450);
+    result.textContent = "Av "+word(dx)+", avcı "+word(dy)+". "+(dx===0&&dy===0?"İki grup da dengede.":"Av için avcı eşiğine, avcı için av eşiğine bak.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

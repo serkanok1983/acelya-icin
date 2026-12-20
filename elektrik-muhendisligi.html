@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Elektrik Mühendisliği: Güç, İletim ve Dönüşüm</title>
-  <meta name="description" content="Üç fazlı gücün neden titreşmediğini ölç, kompanzasyonla hat akımını düşür, iletim kaybının gerilimin karesiyle nasıl azaldığını gör ve bir transformatörün verim tepesini bul.">
+  <meta name="description" content="Üç fazın anlık güçlerini tek tek oku. Fazlardan birini ayırdığında toplamın hangi anda en düşük değere indiğini keşfet.">
   <style>
     .em-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .em-tabs button { flex: 1 1 0; min-width: 0; padding: 13px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -70,6 +70,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
@@ -78,7 +79,17 @@
 
 <div class="app-content">
   <h1>Elektrik Mühendisliği: Güç, İletim ve Dönüşüm</h1>
-  <p class="hint">Üç deney, tek soru: enerjiyi en az kayıpla nasıl taşırız? Üç fazın anlık gücünü topla, iletim gerilimini yükselt, transformatörün verim tepesini ara; her ölçümün yanında kuramın verdiği değeri bulacaksın.</p>
+  <section id="faz-gucu" class="field-study" data-after-concepts aria-labelledby="faz-gucu-baslik">
+  <h3 id="faz-gucu-baslik">Aynı anda üç okuma</h3>
+  <p>Faz başına tepe gücü 400 W. Birinci fazın açısını değiştir. Sonra yalnız ilk iki fazı bağlı bırakıp en düşük toplamı ara.</p>
+  <svg viewBox="0 0 352 229" role="img" aria-label="Üç fazın anlık güçleri ve ortak ölçekte yan yana eklenmiş katkıları" aria-describedby="faz-gucu-sonuc"></svg>
+  <label for="faz-gucu-a">Birinci fazın açısı</label>
+  <select id="faz-gucu-a"><option value="0">0°</option><option value="30">30°</option><option value="60">60°</option><option value="90">90°</option><option value="120">120°</option><option value="150">150°</option><option value="180">180°</option></select>
+  <label for="faz-gucu-b">Etkin faz sayısı</label>
+  <select id="faz-gucu-b"><option value="3">Üç faz</option><option value="2">İki faz</option></select>
+  <output id="faz-gucu-sonuc" for="faz-gucu-a faz-gucu-b"></output>
+  <p>Yükler eşit dirençler. Her aktif fazın gerilimi sabit bir nötr noktasına göre belirleniyor. Kesilen fazın gücü sıfır.</p>
+</section>
 
   <div class="em-tabs" role="tablist" aria-label="Güç mühendisliği deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-phase" role="tab" aria-controls="panel-phase" aria-selected="true" tabindex="0">01 · Üç faz ve güç üçgeni</button>
@@ -352,7 +363,7 @@
     </div>
   </section>
 
-  <details class="em-sources">
+  <details data-reading-sources class="em-sources">
     <summary>Sayısal değerlerin kaynakları</summary>
     <p>Özdirençler (20 °C; bakır 1.68×10⁻⁸, tavlı bakır 1.72×10⁻⁸, alüminyum 2.82×10⁻⁸ Ω·m): <a href="https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity" rel="noopener">Wikipedia, "Electrical resistivity and conductivity"</a> sayfasındaki çizelge. Türkiye iletim şebekesinin 400 kV ve 154 kV ile çalıştığı, dağıtımın 36 kV'a kadar olduğu ve şebeke frekansının 50 Hz olduğu: <a href="https://en.wikipedia.org/wiki/Electricity_sector_in_Turkey" rel="noopener">Wikipedia, "Electricity sector in Turkey"</a>. 0.4 kV ve 34.5 kV sınıfları, 500 mm² kesit ve transformatörün anma değerleri ile yüzde parametreleri öğretim değerleridir; belirli bir cihazın ya da hattın verisi değildir.</p>
   </details>
@@ -1294,10 +1305,46 @@
     }
     requestAnimationFrame(frame);
   }
-  new ResizeObserver(render).observe(document.querySelector(".app-content"));
+  let pendingLabSize = 0;
+  new ResizeObserver(() => {
+    if (pendingLabSize) return;
+    pendingLabSize = requestAnimationFrame(() => {
+      pendingLabSize = 0;
+      render();
+    });
+  }).observe(document.querySelector(".app-content"));
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   render();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("faz-gucu");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const angle = +first.value, count = +second.value;
+    const p=[0,1,2].map(i=>i<count?Math.round(400*Math.sin((angle+120*i)*Math.PI/180)**2):0);
+    const colors=["#60e6c9","#ffca79","#ff8e90"];
+    let x=26;
+    svg.innerHTML=p.map((n,i)=>{
+      const cx=67+109*i;
+      const layer=`<circle cx="${cx}" cy="72" r="39" fill="none" stroke="#37506a" stroke-width="7"/>
+        <circle cx="${cx}" cy="72" r="39" fill="none" stroke="${colors[i]}" stroke-width="7" pathLength="400" stroke-dasharray="${n} 400" transform="rotate(-90 ${cx} 72)"/>
+        <text x="${cx}" y="77">${n} W</text><text x="${cx}" y="140">Faz ${i+1}</text>
+        <rect x="${x}" y="161" height="14" width="${n/2}" fill="${colors[i]}"/>`;
+      x+=n/2;
+      return layer;
+    }).join("")+`<text x="176" y="207">${p.join(" + ")} = ${p[0]+p[1]+p[2]} W</text>`;
+    if(!reduce.matches) svg.querySelectorAll("rect").forEach(r=>r.animate([{opacity:.1},{opacity:1}],500));
+    result.textContent="Toplam "+(p[0]+p[1]+p[2])+" W. "+(count===3?"Katkılar değişse de toplam aynı kalır.":"Üçüncü faz bağlı olsaydı "+(600-p[0]-p[1])+" W eklerdi.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "112 çekirdeği izle. Tek sayımın basamaklarını beklenen eğriyle karşılaştır. Yarı ömür dolduğunda neden tam 56 çekirdek kalması gerekmediğini araştır.",
-  "hook": "İki arkadaşın aynı türden 112’şer çekirdeği izliyor. Bir yarı ömür sonra biri 60, öteki 53 çekirdek sayıyor. İkisinin de doğru saymış olması mümkün mü?",
-  "predict": "Sürenin sonunda 112 çekirdekten kaçının kalmasını beklersin? Parlak noktaların sayısı bu beklentiden ne kadar sapabilir?",
+  "tagline": "Bir yarı ömür geçtiğinde 64 çekirdeğin tam 32’si mi kalır? İki ayrı örneği say, rastlantının eğri üzerinde bıraktığı izi gör.",
+  "hook": "Yarı ömür dolduğunda saati kim duyuyor? Aynı türden 64 çekirdeğin her birini bir ışıkla temsil edelim. Bir çekirdek başka bir çekirdeğe dönüştüğünde ışığı sönsün. Saatin sonunda kaç ışık açık kalacağını söyleyebilir misin?",
+  "predict": "112 çekirdekle başlarsan iki yarı ömür sonunda yaklaşık kaç tanesinin kalmasını beklersin?",
   "transfer": {
-    "prompt": "İlk 112 çekirdekten bir yarı ömrün sonunda yalnız 50’si kalmış olsaydı bir yarı ömür daha geçince kaç tane kalmasını beklerdin? İlk tahminin olan 28 neden değişti?",
-    "answer": "Yeni ölçümden sonra 50 çekirdeğin her biri için kalma olasılığı ½. Güncel beklenti 25. En başta hesapladığın 28, ilk sayımı henüz bilmezken bütün olası ilk sayımların katkısını içeriyordu."
+    "prompt": "İki örnekte ilk yarı ömür sonunda 38 ve 27 çekirdek kaldı. Bir sonraki aralığın sonunda 13,5 çekirdek beklemek ne anlama gelir?",
+    "answer": "İlk grupta ortalama 19, ikincide 13,5 çekirdek beklerim. İkinci gruptaki 27 çekirdekle deneyi çok kez başlatırsam tam sayılı sayımların ortalaması 13,5’e yaklaşır."
   },
-  "bigIdea": "Bir yarı ömür, tek bir çekirdeğin o süre boyunca bozunmadan kalma olasılığını ½ yapar. <strong>Beklenen sayı</strong>, deneyi aynı koşullarda tekrar tekrar yapsaydın sayımların yaklaşacağı ortalamadır.",
+  "bigIdea": "Bir yarı ömür boyunca her çekirdeğin bozunmadan kalma olasılığı yarıdır. Çok sayıda özdeş denemenin ortalamasını bu olasılık belirler. Tek tek sayımlar ortalamanın çevresinde dalgalanır.",
   "story": [
     "Bir kâğıda yan yana iki sütun çiz. İlkine her saniyenin sonunda saydığın parlak noktaları, ikincisine aynı sayımı bin kez tekrarladığında çıkan ortalamayı yaz. İlk sütundaki sayılar hep tam sayı. İkinci sütunda ise virgülden sonra rakam görmen olağan. Yarım çekirdek saymadan da böyle bir sonuç elde edebilirsin.",
     "Örneğin bir yarı ömür sonunda üç ayrı sayımda 53, 55 ve 60 çekirdek kalmış olsun. Ortalamaları tam 56 eder. Oysa tek bir sayımda bile 56 görmedin. Bir fizik yasası tek tek olayların zamanını söylemeden bu ortalamayı nasıl bu kadar iyi tarif edebilir?",
@@ -20,67 +20,84 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
   ],
   "core": [
     {
-      "heading": "Beklemiş olmak sırayı yaklaştırır mı?",
-      "body": "Sabit bozunma hızına sahip tek tür düşün. Bir çekirdek ilk yarı ömrü atlattıysa ikinci yarı ömrü de atlatma olasılığı yine ½ olur. İki aralığın başından sonuna kadar kalması ise iki koşulu birden gerektirir. Bu yüzden en baştan bakıldığında olasılık ½ × ½ = ¼ olur.",
-      "formula": "P(T > t) = e<sup>−λt</sup>  ·  P(T > t + s | T > t) = e<sup>−λs</sup>",
-      "formulaNote": "T bozunma anı, λ bozunma sabitidir. Koşullu olasılıkta ilk t süresinin sağ tarafta kaybolduğuna dikkat et."
+      "heading": "Tek bir ışık için soru",
+      "body": "Henüz sönmemiş herhangi bir ışığı seç. Klasik üstel bozunma modelinde önündeki bir yarı ömür boyunca açık kalma olasılığı yine yarıdır. Önceki iki aralığı atlatmış olması bu hesabı değiştirmez.",
+      "more": "Beklemiş olmak sırayı yaklaştırır mı?",
+      "further": [
+        "<strong>Beklemiş olmak sırayı yaklaştırır mı?</strong> Sabit bozunma hızına sahip tek tür düşün. Bir çekirdek ilk yarı ömrü atlattıysa ikinci yarı ömrü de atlatma olasılığı yine ½ olur. İki aralığın başından sonuna kadar kalması ise iki koşulu birden gerektirir. Bu yüzden en baştan bakıldığında olasılık ½ × ½ = ¼ olur.",
+        "P(T > t) = e<sup>−λt</sup>  ·  P(T > t + s | T > t) = e<sup>−λs</sup>",
+        "T bozunma anı, λ bozunma sabitidir. Koşullu olasılıkta ilk t süresinin sağ tarafta kaybolduğuna dikkat et.",
+        "<strong>Basamaklardan düzgün eğriye</strong> Sarı çizgiyi çizerken N ile ortalamayı gösteriyoruz. Çok kısa bir Δt aralığında beklenen kayıp yaklaşık λNΔt olur. Kaybı zaman aralığına bölersen eğimi elde edersin. Buradan üstel azalma çıkar. İki tarafın doğal logaritmasını alırsan doğrunun eğimi −λ olur. Tek denemedeki son nokta sıfıra inerse logaritması tanımsızdır, o noktayı bu grafikte göremezsin.",
+        "dN/dt = −λN  ⇒  N(t) = N₀·e<sup>−λt</sup>  ⇔  ln N = ln N₀ − λt",
+        "λ'nın birimi zamanın tersidir (s⁻¹, min⁻¹, yıl⁻¹). Logaritmik eksende eğri doğru olur; eğimden λ, ondan da yarı ömür okunur."
+      ]
     },
     {
-      "heading": "Basamaklardan düzgün eğriye",
-      "body": "Sarı çizgiyi çizerken N ile ortalamayı gösteriyoruz. Çok kısa bir Δt aralığında beklenen kayıp yaklaşık λNΔt olur. Kaybı zaman aralığına bölersen eğimi elde edersin. Buradan üstel azalma çıkar. İki tarafın doğal logaritmasını alırsan doğrunun eğimi −λ olur. Tek denemedeki son nokta sıfıra inerse logaritması tanımsızdır, o noktayı bu grafikte göremezsin.",
-      "formula": "dN/dt = −λN  ⇒  N(t) = N₀·e<sup>−λt</sup>  ⇔  ln N = ln N₀ − λt",
-      "formulaNote": "λ'nın birimi zamanın tersidir (s⁻¹, min⁻¹, yıl⁻¹). Logaritmik eksende eğri doğru olur; eğimden λ, ondan da yarı ömür okunur."
+      "heading": "Kalanın yarısını al",
+      "body": "64 ışıkla başlarsan ilk aralığın sonunda ortalama 32, ikinci aralığın sonunda 16 ışık beklersin. İkinci aralıkta yine yarısı sönüyor ama sönenlerin beklenen sayısı ilk aralığa göre azaldı. Bu yüzden eğri giderek yatıklaşır.",
+      "more": "Üç ayrı zaman sorusu",
+      "further": [
+        "<strong>Üç ayrı zaman sorusu</strong> Başlangıç sayısı 112 iken beklentinin 56’ya inmesi bir yarı ömür sürer. Tek bir çekirdeğin bozunmasına kadar geçen sürenin ortalaması ise 1/λ, yani yaklaşık 1,44 yarı ömürdür. Birim zamanda kaç dönüşüm beklendiğini merak ediyorsan kalan sayıyı λ ile çarp. Buna aktivite denir. λ’yı saniyenin tersi cinsinden yazarsan sonucu bekerel olarak bulursun.",
+        "T½ = ln 2/λ ≈ 0.693/λ  ·  τ = 1/λ  ·  A = λN = A₀e<sup>−λt</sup>",
+        "Eski aktivite birimi curie, yaklaşık bir gram radyumun aktivitesidir: 1 Ci = 3.7×10¹⁰ Bq."
+      ]
     },
     {
-      "heading": "Üç ayrı zaman sorusu",
-      "body": "Başlangıç sayısı 112 iken beklentinin 56’ya inmesi bir yarı ömür sürer. Tek bir çekirdeğin bozunmasına kadar geçen sürenin ortalaması ise 1/λ, yani yaklaşık 1,44 yarı ömürdür. Birim zamanda kaç dönüşüm beklendiğini merak ediyorsan kalan sayıyı λ ile çarp. Buna aktivite denir. λ’yı saniyenin tersi cinsinden yazarsan sonucu bekerel olarak bulursun.",
-      "formula": "T½ = ln 2/λ ≈ 0.693/λ  ·  τ = 1/λ  ·  A = λN = A₀e<sup>−λt</sup>",
-      "formulaNote": "Eski aktivite birimi curie, yaklaşık bir gram radyumun aktivitesidir: 1 Ci = 3.7×10¹⁰ Bq."
-    },
-    {
-      "heading": "Dört fazla çekirdek şaşırtıcı mı?",
-      "body": "Aynı sürede her çekirdek bağımsız olarak q olasılıkla kalıyorsa toplam sayı binom dağılımına uyar. İlk yarı ömürde q = ½ al. 112 çekirdekte standart sapma √28 ≈ 5,29 olur. Örnek sayımdaki 60 değeri beklenen 56’dan yalnızca 4 fazla. Bu fark tek bir standart sapmadan küçük. Örnek büyüdükçe sayı cinsinden dalgalanma artabilir, fakat ortalamaya oranı küçülür.",
-      "formula": "σ = √(N₀q(1 − q)),  q = e<sup>−λt</sup>  ·  t = T½ iken σ/<span class=ov>N</span> = 1/√N₀",
-      "formulaNote": "Poisson sınırında (q ≪ 1) σ ≈ √<span class=ov>N</span>. Ortalaması m olan bir sayımın göreli gürültüsü kabaca 1/√m'dir."
-    },
-    {
-      "heading": "Bir tür azalırken öteki nasıl artar?",
-      "body": "Ana çekirdek A, kendisi de radyoaktif olan bir B kızına dönüşüyorsa B'nin sayısı iki akışın farkıyla değişir: A'dan gelenler eksi bozunanlar. Mo-99 bozunmalarının yalnızca f = %87.6'sı Tc-99m'ye gider, kalanı doğrudan Tc-99'a iner. Bu doğrusal sistemi 1910'da Bateman çözdü. Yeni sağılmış bir jeneratörde B önce birikir, sonra tepe yapar; türevi sıfıra eşitlersen t<sub>max</sub> = ln(λ<sub>B</sub>/λ<sub>A</sub>)/(λ<sub>B</sub> − λ<sub>A</sub>) çıkar ve o anda λ<sub>B</sub>N<sub>B</sub> = f·λ<sub>A</sub>N<sub>A</sub> olur. Ana daha uzun yaşıyorsa birkaç B yarı ömrü sonra e<sup>−λ<sub>B</sub>t</sup> terimi söner ve B annesinin yarı ömrüyle azalır: <strong>geçici denge</strong>, A<sub>B</sub>/A<sub>A</sub> → fλ<sub>B</sub>/(λ<sub>B</sub> − λ<sub>A</sub>). Mo-99/Tc-99m için bu oran 1.100'dür (f = 1), gerçek dallanmayla 0.964. Ana çok daha uzun yaşıyorsa (U-238 ile zincirin aşağısındaki Ra-226 gibi) oran f'ye iner: <strong>seküler denge</strong>. Ana kızdan kısa yaşıyorsa denge kurulmaz; kız sonunda kendi yarı ömrüyle söner.",
-      "formula": "dN<sub>B</sub>/dt = fλ<sub>A</sub>N<sub>A</sub> − λ<sub>B</sub>N<sub>B</sub>  ⇒  N<sub>B</sub>(t) = fN₀·λ<sub>A</sub>/(λ<sub>B</sub> − λ<sub>A</sub>)·(e<sup>−λ<sub>A</sub>t</sup> − e<sup>−λ<sub>B</sub>t</sup>)",
-      "formulaNote": "Başlangıçta B hiç yok sayılmıştır (yeni sağılmış jeneratör). İki yarı ömür eşitse çözüm f·N₀·λt·e^(−λt) olur ve tepe t = 1/λ anındadır."
+      "heading": "İki farklı tahmin",
+      "body": "Deneye başlamadan iki aralık sonrası için bir sayı verdin. İlk aralığın sonunda durup kaç ışık kaldığını sayarsan yeni bir bilgin olur. Sıradaki aralık için yaptığın tahmini artık bu sayıya dayandırabilirsin.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Dört fazla çekirdek şaşırtıcı mı?</strong> Aynı sürede her çekirdek bağımsız olarak q olasılıkla kalıyorsa toplam sayı binom dağılımına uyar. İlk yarı ömürde q = ½ al. 112 çekirdekte standart sapma √28 ≈ 5,29 olur. Örnek sayımdaki 60 değeri beklenen 56’dan yalnızca 4 fazla. Bu fark tek bir standart sapmadan küçük. Örnek büyüdükçe sayı cinsinden dalgalanma artabilir, fakat ortalamaya oranı küçülür.",
+        "σ = √(N₀q(1 − q)),  q = e<sup>−λt</sup>  ·  t = T½ iken σ/<span class=ov>N</span> = 1/√N₀",
+        "Poisson sınırında (q ≪ 1) σ ≈ √<span class=ov>N</span>. Ortalaması m olan bir sayımın göreli gürültüsü kabaca 1/√m'dir.",
+        "<strong>Bir tür azalırken öteki nasıl artar?</strong> Ana çekirdek A, kendisi de radyoaktif olan bir B kızına dönüşüyorsa B'nin sayısı iki akışın farkıyla değişir: A'dan gelenler eksi bozunanlar. Mo-99 bozunmalarının yalnızca f = %87.6'sı Tc-99m'ye gider, kalanı doğrudan Tc-99'a iner. Bu doğrusal sistemi 1910'da Bateman çözdü. Yeni sağılmış bir jeneratörde B önce birikir, sonra tepe yapar; türevi sıfıra eşitlersen t<sub>max</sub> = ln(λ<sub>B</sub>/λ<sub>A</sub>)/(λ<sub>B</sub> − λ<sub>A</sub>) çıkar ve o anda λ<sub>B</sub>N<sub>B</sub> = f·λ<sub>A</sub>N<sub>A</sub> olur. Ana daha uzun yaşıyorsa birkaç B yarı ömrü sonra e<sup>−λ<sub>B</sub>t</sup> terimi söner ve B annesinin yarı ömrüyle azalır: <strong>geçici denge</strong>, A<sub>B</sub>/A<sub>A</sub> → fλ<sub>B</sub>/(λ<sub>B</sub> − λ<sub>A</sub>). Mo-99/Tc-99m için bu oran 1.100'dür (f = 1), gerçek dallanmayla 0.964. Ana çok daha uzun yaşıyorsa (U-238 ile zincirin aşağısındaki Ra-226 gibi) oran f'ye iner: <strong>seküler denge</strong>. Ana kızdan kısa yaşıyorsa denge kurulmaz; kız sonunda kendi yarı ömrüyle söner.",
+        "dN<sub>B</sub>/dt = fλ<sub>A</sub>N<sub>A</sub> − λ<sub>B</sub>N<sub>B</sub>  ⇒  N<sub>B</sub>(t) = fN₀·λ<sub>A</sub>/(λ<sub>B</sub> − λ<sub>A</sub>)·(e<sup>−λ<sub>A</sub>t</sup> − e<sup>−λ<sub>B</sub>t</sup>)",
+        "Başlangıçta B hiç yok sayılmıştır (yeni sağılmış jeneratör). İki yarı ömür eşitse çözüm f·N₀·λt·e^(−λt) olur ve tepe t = 1/λ anındadır.",
+        "<strong>Bozunma zincirinde ikinci türün en yüksek sayısı</strong>",
+        "Bir bilgisayar modelinde başlangıçta 2.500 A çekirdeği var, B yok. A’nın yarı ömrü 65,924 saat, B’ninki 6,0072 saat. Önce her A’nın B’ye dönüştüğünü düşün. B’nin beklenen sayısı ne zaman en yüksek değerine ulaşır? O sırada iki türün aktivitelerini karşılaştır. Uzun vadede B’nin aktivitesinin A’nınkine oranı nedir? Dönüşümlerin yalnız %87,6’sı B’ye giderse sonuç nasıl değişir?",
+        "Bozunma sabitleri: λ<sub>A</sub> = ln 2 / 65.924 h = 0.010514 h⁻¹ ve λ<sub>B</sub> = ln 2 / 6.0072 h = 0.11539 h⁻¹. Tc-99m'nin dengesi dN<sub>B</sub>/dt = λ<sub>A</sub>N<sub>A</sub> − λ<sub>B</sub>N<sub>B</sub>; N<sub>B</sub>(0) = 0 koşuluyla çözüm Bateman formülüdür: N<sub>B</sub>(t) = N₀·λ<sub>A</sub>/(λ<sub>B</sub> − λ<sub>A</sub>)·(e<sup>−λ<sub>A</sub>t</sup> − e<sup>−λ<sub>B</sub>t</sup>).",
+        "Tepe için türevi sıfıra eşitle: λ<sub>B</sub>e<sup>−λ<sub>B</sub>t</sup> = λ<sub>A</sub>e<sup>−λ<sub>A</sub>t</sup>, yani e<sup>(λ<sub>B</sub> − λ<sub>A</sub>)t</sup> = λ<sub>B</sub>/λ<sub>A</sub>. Buradan t<sub>max</sub> = ln(λ<sub>B</sub>/λ<sub>A</sub>)/(λ<sub>B</sub> − λ<sub>A</sub>) = ln 10.974 / 0.10487 h⁻¹ = 2.3955 / 0.10487 h⁻¹ ≈ 22.84 h. Sayfanın Tc-99m tepesi t<sub>max</sub> kartı da 22.84 h yazar.",
+        "Tepedeki sayı: tepe koşulu e<sup>−λ<sub>A</sub>t</sup> = (λ<sub>B</sub>/λ<sub>A</sub>)·e<sup>−λ<sub>B</sub>t</sup> çözüme konunca şık bir sadeleşme çıkar: N<sub>B</sub>(t<sub>max</sub>) = N₀e<sup>−λ<sub>B</sub>t<sub>max</sub></sup> = 2500 × e<sup>−2.6357</sup> = 2500 × 0.07167 ≈ 179.2 çekirdek. Bu, sayfanın Bateman değeridir; Tohum 1938 ile ölçülen 182.",
+        "Aktiviteler: tepede dN<sub>B</sub>/dt = 0 olduğu için λ<sub>B</sub>N<sub>B</sub> = λ<sub>A</sub>N<sub>A</sub>. Sayılarla N<sub>A</sub> = 2500 × e<sup>−0.24017</sup> ≈ 1966; A<sub>A</sub> = 0.010514 h⁻¹ × 1966 ≈ 20.7 h⁻¹ ve A<sub>B</sub> = 0.11539 h⁻¹ × 179.2 ≈ 20.7 h⁻¹. İki aktivite tam bu anda eşittir; bundan sonra Tc-99m'ninki Mo-99'unkini geçer.",
+        "Uzun sürede e<sup>−λ<sub>B</sub>t</sup> söner: N<sub>B</sub>/N<sub>A</sub> → λ<sub>A</sub>/(λ<sub>B</sub> − λ<sub>A</sub>), yani A<sub>B</sub>/A<sub>A</sub> → λ<sub>B</sub>/(λ<sub>B</sub> − λ<sub>A</sub>) = 0.11539/0.10487 ≈ 1.100. Gerçek dallanmada N<sub>B</sub> her an f katına iner; t<sub>max</sub> değişmez, oran 0.876 × 1.100 ≈ 0.964 olur. Oranın %99'una t = ln 100/(λ<sub>B</sub> − λ<sub>A</sub>) ≈ 43.9 h'te varılır.",
+        "Modelde yavru çekirdek sayısı önce artar, sonra azalır. Eğrinin tepesinde eğim sıfırdır. Bu anda üretim ve bozunma hızları eşittir, iki çekirdek türünün sayılarının eşit olması gerekmez. Simülasyondaki tek koşunun tam sayılı çıktısı ile sürekli kuramsal eğriyi bu ayrımı koruyarak oku."
+      ]
     }
   ],
   "lab": {
-    "intro": "Animasyonda aynı örneği geri sarabiliyorsun. Atölyede <strong>Tohum</strong> değerini değiştirerek yeni bir örnek oluştur. Kuramsal eğriyi ve tek sayımı iki ayrı sütuna yaz.",
+    "intro": "Her denemede kuramsal eğriyi tek bir sayımla karşılaştır. Son deneyde yeni çekirdeklerin de oluştuğu bir zinciri izle.",
     "experiments": [
       {
-        "title": "Bir yarı ömür daha bekle",
-        "predict": "Başlangıçta 1.000 çekirdek varsa birinci, ikinci ve üçüncü yarı ömür sonunda beklenen sayılar kaçtır? Tek denemede de her oran ½ olur mu?",
+        "title": "Kalanlardan yola çık",
+        "predict": "Bir yarı ömür daha geçince başlangıçtaki mi, son sayımdaki mi çekirdeklerin yarısını beklersin?",
         "do": "Tek çekirdek türü için F-18, 1.000 çekirdek ve 1938 tohumunu kullan. Sıfırla düğmesine bas. <strong>+1 T½</strong> ile üç kez ilerle. Her defasında kalan sayıyı kaydet.",
         "observe": "Bu örnekte 494, 263 ve 139 çekirdek kalıyor. Kuramsal ortalamalar 500, 250 ve 125. Farkın işareti ikinci adımda değişiyor.",
         "explain": "Tek koşuda önceki sayım bir sonraki sayının başlangıcıdır. İlk adımda gerçekten 494 kaldığını öğrendiğinde bir adım sonrası için yeni beklentin 247 olur. Bu, başlangıçtan hesaplanan 250 ile aynı bilgiyi kullanmıyor.",
         "id": "deney-her-yari-omurde-yarisi-ama-tam-yarisi-degil"
       },
       {
-        "title": "ln N doğrusundan yarı ömür ve izotopların ortak saati",
-        "predict": "Logaritmik eksende N(t) nasıl görünür? Eğimden bulunan T½ gerçek değere ne kadar yakın çıkar? F-18 yerine C-14 seçsen ama tohumu aynı bıraksan koşu değişir mi?",
+        "title": "Eğrinin eğimini oku",
+        "predict": "Düşey eksene kalan sayının doğal logaritmasını koyunca beklenen eğri nasıl görünür?",
         "do": "Tohum 1938, N₀ = 1000, F-18 iken <strong>Logaritmik eksen: ln N – t</strong> kutusunu işaretle, Sıfırla'ya, ardından bir kez +1 T½ düğmesine bas. λ ve T½ = ln2/λ (uydurma) kartlarını oku, imleci N(t) grafiğinde ilk kesikli dikey çizgiye getir. Sonra +1 T½ düğmesine yedi kez daha basıp koşuyu bitir. En son İzotop menüsünden C-14'ü seç ve +1 T½ düğmesine bir kez bas.",
         "observe": "Ölçülen amber merdiven bir doğru boyunca iner; pembe kesikli uydurma doğrusu turkuaz kuram doğrusunun hemen yanından geçer, bant geç zamanlarda genişler. 1 T½'de λ = 6.25×10⁻³ /min (−1.0 %), T½ = 110.90 min (+1.0 %); imleç kutusu 'ln N = 6.203 · kuram 6.215' yazar. Koşu sonunda uydurma 111.50 min (+1.6 %). C-14'te Zaman t kartı 5700 yıl gösterir, N yine 494; uydurma 5759 yıl (+1.0 %), N ≤ N₀/2 anı 5672 yıl (−0.5 %).",
-        "explain": "ln N = ln N₀ − λt olduğu için eğim doğrudan −λ'yı verir. Sayfanın uydurması koşu sonunda tohumdan tohuma yaklaşık %4 oynar (N₀ = 1000); birkaç yüzdelik fark bu yüzden beklenen bir şeydir. Model zamanı T½ biriminde saydığı için aynı tohum ve N₀ her izotopta aynı koşuyu üretir: yasa evrenseldir, yalnızca saatin birimi değişir."
+        "explain": "ln N = ln N₀ − λt olduğu için eğim doğrudan −λ'yı verir. Sayfanın uydurması koşu sonunda tohumdan tohuma yaklaşık %4 oynar (N₀ = 1000); birkaç yüzdelik fark bu yüzden beklenen bir şeydir. Model zamanı T½ biriminde saydığı için aynı tohum ve N₀ her izotopta aynı koşuyu üretir: yasa evrenseldir, yalnızca saatin birimi değişir.",
+        "id": "deney-ln-n-dogrusundan-yari-omur-ve-izotoplarin-ortak-saati"
       },
       {
-        "title": "Az çekirdek titrer, çok çekirdek çizgiye yapışır",
-        "predict": "N₀'ı 100'den 2500'e, yani 25 katına çıkarırsan t = T½'deki dalgalanma σ kaç katına çıkar? Göreli dalgalanma σ/N kaç kat küçülür?",
+        "title": "Örneği büyüt",
+        "predict": "Başlangıç sayısı yüz katına çıktığında oransal dalgalanma nasıl değişir?",
         "do": "Hız en solda kalsın (izotop fark etmez). Tohum'a 1 yazıp Enter'a bas, sonra N₀'ı 100'e getir (liste silinir, tohum 1 baştan başlar) ve +1 T½ düğmesine bas. Ardından Tohum'a sırayla 2, 3, 4, 5, 6 yaz; her birinde Enter ve +1 T½. Koşular arası N(T½) kartını oku. Sonra N₀'ı 2500'e çek (tohum 6 baştan başlar), +1 T½ düğmesine bas ve 1'den 5'e kadar tohumları aynı yolla ekle.",
         "observe": "N₀ = 100'de N(T½) = 54, 55, 45, 49, 46, 51; kart s = 4.1 (8.2 %), kuram σ = 5.0 (10.0 %). N₀ = 2500'de 1232, 1249, 1284, 1258, 1213, 1267; s = 25.3 (2.0 %), kuram σ = 25.0 (2.0 %). Beklenen dalgalanma kartı da ±5.0 (10.0 %) ve ±25.0 (2.0 %) yazar.",
-        "explain": "T½'de σ = √N₀/2: N₀ 25 kat büyüyünce σ 5 kat büyür (5 → 25) ama göreli σ = 1/√N₀ 5 kat küçülür (%10 → %2). Altı tohumdan hesaplanan s'nin kendisi de yaklaşık ±%30 belirsizdir; 4.1 ile 5.0 arasındaki fark bu yüzden olağandır. Yeni tohum ve +1 T½ ile koşu ekledikçe s kurama yaklaşır."
+        "explain": "T½'de σ = √N₀/2: N₀ 25 kat büyüyünce σ 5 kat büyür (5 → 25) ama göreli σ = 1/√N₀ 5 kat küçülür (%10 → %2). Altı tohumdan hesaplanan s'nin kendisi de yaklaşık ±%30 belirsizdir; 4.1 ile 5.0 arasındaki fark bu yüzden olağandır. Yeni tohum ve +1 T½ ile koşu ekledikçe s kurama yaklaşır.",
+        "id": "deney-az-cekirdek-titrer-cok-cekirdek-cizgiye-yapisir"
       },
       {
-        "title": "Hastanedeki inek: Mo-99 → Tc-99m jeneratörü",
-        "predict": "Yeni sağılmış bir jeneratörde (içinde hiç Tc-99m yokken) Tc-99m sayısı kaç saat sonra en büyük olur? Birkaç gün sonra Tc-99m aktivitesi Mo-99'unkinden küçük mü, ona eşit mi, büyük mü olur?",
+        "title": "Oluşanları ve bozunanları say",
+        "predict": "Bir bozunma zincirinde ortadaki türün sayısı hangi iki hız eşitlenirken en yüksek değerine ulaşır?",
         "do": "Tohum'a 1938 yazıp Enter'a bas. Mod menüsünden Bozunma zinciri A → B → C'yi seç (Zincir: Mo-99 → Tc-99m → Tc-99), N₀'ı 2500 yap ve koşunun bitmesini bekle (varsayılan hızda yaklaşık 15 saniye). Tc-99m tepesi t<sub>max</sub> ve Denge oranı A<sub>B</sub>/A<sub>A</sub> kartlarını oku. Sonra <strong>Gerçek dallanma</strong> kutusunu işaretle; koşu baştan başlar, yine sonuna kadar bekle.",
         "observe": "Tepe kartı 22.84 h, alt satırı 'ölçülen 182 · Bateman 179.2'. Aktivite grafiğinde kesikli Bateman eğrileri t max çizgisinde kesişir; sonra Tc-99m eğrisi Mo-99'unkinin üstünde kalır. Log ekseni açıksa mor ln N(Tc-99m) çizgisi yaklaşık 44 saatten sonra amber Mo-99 doğrusuna paralel iner. Koşu 201.92 h'te biter: denge oranı 1.099 ± 0.011, kuram 1.100. Dallanmayla tepe yine 22.84 h'te ama 153 çekirdekte (Bateman 157.0); oran 0.980 ± 0.014, kuram 0.964.",
-        "explain": "Tc-99m (6 saat) annesinden (66 saat) çok hızlı bozunur; birikim, kaybın kazanca yetiştiği t<sub>max</sub>'ta durur. f = 1 iken o anda iki aktivite eşittir; dallanmayla A<sub>B</sub> = 0.876·A<sub>A</sub> olur. Birkaç Tc-99m yarı ömrü sonra Tc-99m annesinin yarı ömrüyle azalır, aktiviteler sabit oranda kilitlenir: geçici denge. Oranın 1'i aşması, önceden birikmiş Tc-99m stoğunun da azalarak bozunmaya katkı vermesindendir; gerçek dallanmada bozunmaların %12.4'ü Tc-99m'yi atladığından oran 1'in altına iner."
+        "explain": "Tc-99m (6 saat) annesinden (66 saat) çok hızlı bozunur; birikim, kaybın kazanca yetiştiği t<sub>max</sub>'ta durur. f = 1 iken o anda iki aktivite eşittir; dallanmayla A<sub>B</sub> = 0.876·A<sub>A</sub> olur. Birkaç Tc-99m yarı ömrü sonra Tc-99m annesinin yarı ömrüyle azalır, aktiviteler sabit oranda kilitlenir: geçici denge. Oranın 1'i aşması, önceden birikmiş Tc-99m stoğunun da azalarak bozunmaya katkı vermesindendir; gerçek dallanmada bozunmaların %12.4'ü Tc-99m'yi atladığından oran 1'in altına iner.",
+        "id": "deney-hastanedeki-inek-mo-99-tc-99m-jeneratoru"
       }
     ]
   },
@@ -99,16 +116,14 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
     }
   ],
   "worked": {
-    "title": "Bozunma zincirinde ikinci türün en yüksek sayısı",
-    "prompt": "Bir bilgisayar modelinde başlangıçta 2.500 A çekirdeği var, B yok. A’nın yarı ömrü 65,924 saat, B’ninki 6,0072 saat. Önce her A’nın B’ye dönüştüğünü düşün. B’nin beklenen sayısı ne zaman en yüksek değerine ulaşır? O sırada iki türün aktivitelerini karşılaştır. Uzun vadede B’nin aktivitesinin A’nınkine oranı nedir? Dönüşümlerin yalnız %87,6’sı B’ye giderse sonuç nasıl değişir?",
+    "title": "Ara sayım tahmini değiştiriyor",
+    "prompt": "112 çekirdekle başladın. Bir yarı ömür sonra saydığında 60 tane kaldı. Bir yarı ömür daha geçince kaç tane beklersin?",
     "steps": [
-      "Bozunma sabitleri: λ<sub>A</sub> = ln 2 / 65.924 h = 0.010514 h⁻¹ ve λ<sub>B</sub> = ln 2 / 6.0072 h = 0.11539 h⁻¹. Tc-99m'nin dengesi dN<sub>B</sub>/dt = λ<sub>A</sub>N<sub>A</sub> − λ<sub>B</sub>N<sub>B</sub>; N<sub>B</sub>(0) = 0 koşuluyla çözüm Bateman formülüdür: N<sub>B</sub>(t) = N₀·λ<sub>A</sub>/(λ<sub>B</sub> − λ<sub>A</sub>)·(e<sup>−λ<sub>A</sub>t</sup> − e<sup>−λ<sub>B</sub>t</sup>).",
-      "Tepe için türevi sıfıra eşitle: λ<sub>B</sub>e<sup>−λ<sub>B</sub>t</sup> = λ<sub>A</sub>e<sup>−λ<sub>A</sub>t</sup>, yani e<sup>(λ<sub>B</sub> − λ<sub>A</sub>)t</sup> = λ<sub>B</sub>/λ<sub>A</sub>. Buradan t<sub>max</sub> = ln(λ<sub>B</sub>/λ<sub>A</sub>)/(λ<sub>B</sub> − λ<sub>A</sub>) = ln 10.974 / 0.10487 h⁻¹ = 2.3955 / 0.10487 h⁻¹ ≈ 22.84 h. Sayfanın Tc-99m tepesi t<sub>max</sub> kartı da 22.84 h yazar.",
-      "Tepedeki sayı: tepe koşulu e<sup>−λ<sub>A</sub>t</sup> = (λ<sub>B</sub>/λ<sub>A</sub>)·e<sup>−λ<sub>B</sub>t</sup> çözüme konunca şık bir sadeleşme çıkar: N<sub>B</sub>(t<sub>max</sub>) = N₀e<sup>−λ<sub>B</sub>t<sub>max</sub></sup> = 2500 × e<sup>−2.6357</sup> = 2500 × 0.07167 ≈ 179.2 çekirdek. Bu, sayfanın Bateman değeridir; Tohum 1938 ile ölçülen 182.",
-      "Aktiviteler: tepede dN<sub>B</sub>/dt = 0 olduğu için λ<sub>B</sub>N<sub>B</sub> = λ<sub>A</sub>N<sub>A</sub>. Sayılarla N<sub>A</sub> = 2500 × e<sup>−0.24017</sup> ≈ 1966; A<sub>A</sub> = 0.010514 h⁻¹ × 1966 ≈ 20.7 h⁻¹ ve A<sub>B</sub> = 0.11539 h⁻¹ × 179.2 ≈ 20.7 h⁻¹. İki aktivite tam bu anda eşittir; bundan sonra Tc-99m'ninki Mo-99'unkini geçer.",
-      "Uzun sürede e<sup>−λ<sub>B</sub>t</sup> söner: N<sub>B</sub>/N<sub>A</sub> → λ<sub>A</sub>/(λ<sub>B</sub> − λ<sub>A</sub>), yani A<sub>B</sub>/A<sub>A</sub> → λ<sub>B</sub>/(λ<sub>B</sub> − λ<sub>A</sub>) = 0.11539/0.10487 ≈ 1.100. Gerçek dallanmada N<sub>B</sub> her an f katına iner; t<sub>max</sub> değişmez, oran 0.876 × 1.100 ≈ 0.964 olur. Oranın %99'una t = ln 100/(λ<sub>B</sub> − λ<sub>A</sub>) ≈ 43.9 h'te varılır."
+      "İlk sayımı görmeden önce iki yarı ömür için 112 ÷ 4 = 28 bekliyordun.",
+      "Ara sayımda 56 yerine 60 çekirdek gördün.",
+      "Bu 60 çekirdeğin her birinin bir sonraki aralığı atlatma olasılığı 1/2."
     ],
-    "result": "Modelde yavru çekirdek sayısı önce artar, sonra azalır. Eğrinin tepesinde eğim sıfırdır. Bu anda üretim ve bozunma hızları eşittir, iki çekirdek türünün sayılarının eşit olması gerekmez. Simülasyondaki tek koşunun tam sayılı çıktısı ile sürekli kuramsal eğriyi bu ayrımı koruyarak oku."
+    "result": "Yeni beklentin 30 çekirdek. Ekranda 25 görmen mümkün. Tek bir örneğin sonucu, sayımdan önce hesapladığın ortalamadan sapabilir."
   },
   "misconceptions": [
     {
@@ -180,15 +195,15 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
   },
   "quiz": [
     {
-      "question": "Sayfadaki F-18 koşusu (Tohum 1938, N₀ = 1000) 8 T½ sonunda 7 çekirdekle bitiyor. Bu 'dayanıklı' yedi çekirdekten her birinin önümüzdeki 109.77 dakikada bozunma olasılığı nedir?",
+      "question": "Üç yarı ömür sonunda başlangıçtaki çekirdeklerin ortalama hangi payı kalır?",
       "options": [
-        "1/2'den az: bu kadar dayananlar sağlam çekirdeklerdir",
-        "1/2'den çok: sıraları gelmiştir",
-        "Tam 1/2: geçmiş, geleceği değiştirmez",
-        "255/256: sekiz yarı ömrü geride bıraktılar"
+        "Üçte biri",
+        "Altıda biri",
+        "Sekizde biri",
+        "Dörtte biri"
       ],
       "answer": 2,
-      "explanation": "Bütün F-18 çekirdekleri özdeş ve hafızasızdır: hayatta kalan her birinin bir sonraki yarı ömürde bozunma olasılığı 1/2'dir. Hayatta kalanlar 'ayıklanmış' sağlam çekirdekler değildir; ayıklanma ancak farklı izotopların karışımında olur, orada uzun ömürlüler gerçekten kalanların arasında birikir. 255/256 ise yeni bir çekirdeğin sekiz yarı ömür içinde bozunma olasılığıdır."
+      "explanation": "Üç aralıkta da kalan payı ikiye böleriz. Yarım, dörtte bir ve sekizde bir elde ederiz."
     },
     {
       "question": "Sayfada N₀'ı 100'den 2500'e çıkarıyorsun. t = T½ anında kalan çekirdek sayısının göreli dalgalanması (σ/<span class=ov>N</span>) nasıl değişir?",
@@ -269,5 +284,12 @@ window.ACELYA_DIGEST["radyoaktif-bozunma"] = {
       "question": "Sürenin yarısında 80 nokta parlak. Aynı duvar saati süresinde öteki koşuldan daha fazla noktanın kalmasını hangi eksen açıklıyor?",
       "description": "Yarım yarı ömür geçti. Tek sayım 80, kuramsal ortalama yaklaşık 79,2."
     }
+  },
+  "reading": {
+    "question": "Yarı ömür dolduğunda saati kim duyuyor?",
+    "intro": "Aynı türden 64 çekirdeğin her birini bir ışıkla temsil edelim. Bir çekirdek başka bir çekirdeğe dönüştüğünde ışığı sönsün. Saatin sonunda kaç ışık açık kalacağını söyleyebilir misin?",
+    "lens": "Parlak noktaları sayan göstergeyle sarı eğriyi karşılaştır. İki denemede zaman ekseninin sonundaki sayıya da bak.",
+    "practice": "İki örneği aynı anda durdur",
+    "takeaway": "Geçen süreyi yarı ömür cinsinden oku. Her adımda elde kalan sayının yarısını bekle. Aynı deneyi tekrarladığında ortalamanın çevresinde ne kadar saçılma gördüğünü de belirt."
   }
 };

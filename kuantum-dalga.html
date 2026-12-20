@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kuantum Dalga Fonksiyonu: Kuyular, Süperpozisyon ve Tünelleme</title>
-  <meta name="description" content="Bir elektronu nanometrelik kuyulara kapat: enerji basamaklara bölünür, tek basamakta hiçbir şey kıpırdamaz, iki basamak karışınca olasılık çalkalanır ve elektron ince bir duvarın ardındaki kuyuya tünelleyerek geçer.">
+  <meta name="description" content="İki kutudaki parçacıkların enerjilerini eşitle. Bir kutunun tam ortasında ölçüm olasılığı en yüksekken ötekinin ortasında neden bir düğüm var?">
   <style>
     .app-content {
       --q-re: #60a5fa; --q-im: #f472b6; --q-prob: #fbbf24; --q-s1: #5eead4; --q-s2: #a78bfa; --q-s3: #a3e635;
@@ -105,6 +105,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -113,7 +114,26 @@
 
 <div class="app-content">
   <h1>Kuantum Dalga Fonksiyonu: Kuyular, Süperpozisyon ve Tünelleme</h1>
-  <p class="hint">Bir potansiyel seç; Schrödinger denklemi ızgara üzerinde sayısal çözülür ve özdeğerler kesin değerlerle karşılaştırılır. Tek bir özdurumda |ψ|² zamanla değişmez; iki özdurum karışınca |ψ|², T = h/(E₂ − E₁) periyoduyla çalkalanır. ⟨x⟩ ise yalnız ⟨φₘ|x|φₙ⟩ ≠ 0 iken salınır: bakışımlı kuyuda iki durumun paritesi zıt olmalı, osilatörde ayrıca |m − n| = 1.</p>
+  <section class="field-study" data-after-concepts id="kutuda-dugum" aria-labelledby="kutuda-dugum-baslik">
+  <h3 id="kutuda-dugum-baslik">Farklı iki kutuda aynı enerji</h3>
+  <p>Kutuya kaç yarım dalga sığacağını düzey numarası seçiyor. Genişliği ve düzeyi birlikte değiştirerek enerjiyi ilk kutunun temel enerjisine eşitle. Ortadaki olasılık da aynı mı?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kutu içinde işaret değiştiren dalga fonksiyonu ve altında konum olasılık yoğunluğu" aria-describedby="kutuda-dugum-sonuc">
+    <defs><linearGradient id="kutuda-dugum-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kutuda-dugum-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kutuda-dugum-a">Kutu genişliği <b></b></label><input id="kutuda-dugum-a" type="range" min="1" max="3" step="0.1" value="1" data-unit=" L₀"></div>
+  <div class="field-row"><label for="kutuda-dugum-b">Düzey <b></b></label><input id="kutuda-dugum-b" type="range" min="1" max="4" step="1" value="2" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kutuyu genişlet">Kutuyu genişlet</button>
+    <label for="kutuda-dugum-hiz">Hız</label>
+    <select id="kutuda-dugum-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kutuda-dugum-sonuc" for="kutuda-dugum-a kutuda-dugum-b"></output>
+  <p>Parçacığın kütlesi sabit. Duvarlar aşılmaz. Mavi eğri dalga fonksiyonunu, turkuaz eğri mutlak değerinin karesini gösteriyor. İç düğüm sayısına duvarları katma.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1999,13 +2019,31 @@
   });
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   [levelsCanvas, waveCanvas, chartCanvas].forEach((c) => ro.observe(c));
   syncPotentialControls();
   syncSlotOutputs();
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kutuda-dugum", ({line,dot,path,box,label,blue,gold,mint,pi,fmt},L,n)=>{
+  const x0=176-50*L,x1=176+50*L,E=(n/L)**2;
+  label(176,24,"Enerji  "+fmt(E)+" E₀",gold,17);
+  for(let x of [x0,x1])box(x-3,35,6,157,"#7394b7");
+  line(x0,75,x1,75);line(x0,185,x1,185);
+  const curve=(base,k,f)=>Array.from({length:161},(_,j)=>[x0+100*L*j/160,base-k*f(Math.sin(n*pi*j/160))]);
+  path(curve(75,34,y=>y/Math.sqrt(L)),blue,2.5);
+  path(curve(185,57,y=>y*y/L),mint,2.5,"#6cebd42b");
+  for(let j=1;j<n;j++){
+    const x=x0+100*L*j/n;
+    line(x,75,x,185,gold,1,"3 4");dot(x,185,4,gold);
+  }
+  label(176,219,"İç düğüm sayısı  "+(n-1),mint);
+  return "Düzeyin genişliğe oranının karesi ("+n+" ÷ "+fmt(L)+")² = "+fmt(E)+". "+(n%2?"Ortada olasılık yoğunluğu en yüksek değerine ulaşıyor.":"Ortada bir düğüm var. Oradaki yoğunluk sıfır.")+(n===L&&n>1?" Enerjiyi eşitledin. Dalganın kaç parçaya ayrıldığına bak.":"");
+});
 </script>
 </body>
 </html>

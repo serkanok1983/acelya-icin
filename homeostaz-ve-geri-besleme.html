@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Homeostaz ve Geri Besleme: Döngü, Glukoz–İnsülin, Isı ve İki Durumluluk</title>
-<meta name="description" content="Ayar noktası, algılayıcı, denetleyici ve etkileyici: aynı döngü glukozu, vücut ısısını ve iki durumlu bir anahtarı yönetir. Kazancın hatayı nasıl böldüğünü, gecikmenin neden salınım doğurduğunu ölç.">
+<meta name="description" content="Sıcaklığın hedefe ne kadar yaklaştığını ölç. Isı kaynağı açıkken kalan farktan düzeltme gücünü bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -67,6 +67,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .hm-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -74,7 +75,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="homeostaz-ve-geri-besleme">
 <main class="app-content">
 <h1>Homeostaz ve Geri Besleme</h1>
-<p class="hint">Vücut sıcaklığı, kandaki glukoz, kan basıncı: hepsi bir ayar noktası çevresinde tutulur. Bunu yapan, sapmayı ölçüp ona karşı koyan bir döngüdür. Önce soyut bir döngünün kazancını ve gecikmesini değiştir, sonra aynı ilkeyi glukoz–insülin ve ısı dengesi modellerinde, son olarak kendini besleyen bir anahtarda gör. Her kartta ölçülen değer kuramın yanında durur. Bunlar basitleştirilmiş öğretim modelleridir; tıbbi yorum, tanı ya da beslenme önerisi için kullanılamaz.</p>
+<section id="denge-payi" class="field-study" data-after-concepts aria-labelledby="denge-payi-baslik">
+  <h3 id="denge-payi-baslik">Dengeyi iki kuvvetle kur</h3>
+  <p>Sürekli 12 birimlik yükü karşıla. Mavi düzeltmeyi güçlendirirken sarı payı 2 birime indirebilir misin?</p>
+  <svg viewBox="0 0 352 222" role="img" aria-label="Yüke karşı kendiliğinden tepki ve ek düzeltmenin dairesel dağılımı" aria-describedby="denge-payi-sonuc"></svg>
+  <label for="denge-payi-a">Sürekli yük</label>
+  <select id="denge-payi-a"><option value="12">12</option><option value="6">6</option><option value="24">24</option></select>
+  <label for="denge-payi-b">Ek düzeltme kazancı</label>
+  <select id="denge-payi-b"><option value="3">3</option><option value="0">0</option><option value="1">1</option><option value="5">5</option><option value="11">11</option></select>
+  <output id="denge-payi-sonuc" for="denge-payi-a denge-payi-b"></output>
+  <p>Bu hesapta ölçüm gecikmiyor. Yük sabit, doğal tepki sapmaya eşit. Kadran son dengeyi gösteriyor.</p>
+</section>
 
 <div class="hm-tabs" role="tablist" aria-label="Homeostaz deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-loop" role="tab" aria-controls="panel-loop" aria-selected="true" tabindex="0">01 · Geri besleme döngüsü</button>
@@ -224,7 +235,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="hm-bottom"><article><h2>Pozitif geri besleme ne zaman işe yarar?</h2><p class="hm-note">Negatif geri besleme bir değeri korur; pozitif geri besleme bir süreci bitirir. Kavramsal iki örnek: doğumda bebeğin rahim ağzına baskısı oksitosin salgılatır, oksitosin kasılmaları güçlendirir, güçlenen kasılmalar baskıyı artırır; döngü doğumla sona erer. Kan pıhtılaşmasında her etkinleşen pıhtılaşma etkeni bir sonrakini etkinleştirir; çığ hasarlı bölgeyle sınırlı kalır. Bu sekmedeki tek değişkenli anahtar bu tür çığların ortak mantığını gösterir: bir eşik aşılınca sistem kendiliğinden öteki duruma geçer.</p></article><article><h2>Bellek ve geri dönüşsüzlük</h2><p class="hm-note">İki kararlı durum arasında kalan girdilerde sistemin hangi durumda olduğu geçmişine bağlıdır: bu, histerezistir. Kapanma noktası a↓ sıfırın altına düşerse girdi tamamen kesilse bile anahtar açık kalır; geçici bir darbe kalıcı bir değişim bırakır. Hücre farklılaşması gibi bir kez verilen kararlar böyle modellerle tartışılır. Bunun için kendini besleyen bir halka ve yeterli işbirliği (n &gt; 1) gerekir: n = 1'de tek bir denge vardır. İki genin birbirini baskıladığı anahtar ve repressilatör için <a href="gen-ifadesi-ve-molekuler-biyoloji.html">Gen İfadesi</a> sayfasının gen ağları sekmesine bak.</p></article></div>
 </section>
 
-<details class="hm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="hm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük sayılarda binler dar boşlukla ayrılır. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; boşluk tuşu ilk sekmedeki oynatmayı duraklatır. Bütün modeller basitleştirilmiştir ve öğretim amaçlıdır. Hiçbir sayı tanı ölçütü, tedavi ya da beslenme önerisi değildir.</p>
 <ul>
 <li>OpenStax, <em>Anatomy and Physiology 2e</em>, 1.5 "Homeostasis" (12 Kasım 2026'da okundu): ayar noktası, algılayıcı, denetim merkezi ve etkileyici tanımları; vücut sıcaklığı yaklaşık 37 °C; glukozun insülinle negatif geri beslemesi; doğumda oksitosin ve kan pıhtılaşması pozitif geri besleme örnekleri; terleme, damar genişlemesi ve titreme.</li>
@@ -1102,6 +1113,32 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 s1Start(); s2Update(); s3Update(); s4Update();
 setTab('loop');
 requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("denge-payi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const load = +first.value, gain = +second.value;
+    const gap = load/(gain+1), extra = load-gap;
+    svg.innerHTML = `<g fill="none" stroke-width="16" transform="rotate(-90 176 90)">
+      <circle cx="176" cy="90" r="62" stroke="#ffce77"/>
+      <circle cx="176" cy="90" r="62" stroke="#63d6ff" pathLength="100" stroke-dasharray="${100*extra/load} 100"/>
+    </g>
+    <text x="176" y="82">Sapma</text><text x="176" y="113" font-size="26">${fmt(gap)}</text>
+    <text x="176" y="186" fill="#ffce77">Doğal tepki · ${fmt(gap)}</text>
+    <text x="176" y="209" fill="#63d6ff">Ek düzeltme · ${fmt(extra)}</text>`;
+    if (!reduce.matches) svg.querySelector("circle:last-of-type").animate([{strokeDashoffset:100}, {strokeDashoffset:0}], {duration:620,easing:"ease-out"});
+    result.textContent = "Fark "+fmt(gap)+" birim. Doğal tepki ile ek düzeltmenin toplamı "+fmt(gap)+" + "+fmt(extra)+" = "+load+".";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

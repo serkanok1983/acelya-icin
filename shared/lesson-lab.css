@@ -183,3 +183,13 @@ body.app-page .lesson-data th, body.app-page .lesson-data td {
   .field-study .field-row { grid-template-columns: minmax(0, 1fr); }
   .field-study .field-row label { min-height: 1.8rem; }
 }
+
+.field-study .olcum-oynat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+  margin-block: .65rem;
+}
+.field-study .olcum-oynat button { min-height: 44px; flex: 1 1 9rem; }
+.field-study .olcum-oynat select { width: auto; min-width: 4.6rem; }

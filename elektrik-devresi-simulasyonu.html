@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DC Devre Laboratuvarı: Ohm ve Kirchhoff Yasaları</title>
-  <meta name="description" content="Bir pil, birkaç direnç ve tel: hepsi iki korunum yasasına ve tek bir doğrusal denklem sistemine iner. Ohm'un termoçiftinden Wheatstone köprüsüne, en büyük güç aktarımından SPICE'a uzanan bir yol.">
+  <meta name="description" content="Bir düğümde akımı iki kola ayır. Bir kolun direnci artarken öteki koldaki akımın hangi koşulda sabit kaldığını keşfet.">
   <style>
     .lab {
       display: grid;
@@ -111,6 +111,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-alanlar.js"></script>
@@ -119,7 +120,17 @@
 
 <div class="app-content">
   <h1>DC Devre Laboratuvarı: Ohm ve Kirchhoff Yasaları</h1>
-  <p class="hint">Bir devre seç; ε, r ve dirençleri değiştir. Akımlar düğüm analiziyle çözülür: ölçülen değerleri formüllerle, Kirchhoff toplamlarını sıfırla karşılaştır. Şemada bir elemana dokununca gerilimi, akımı ve gücü görünür.</p>
+  <section id="dugumde-yuk" class="field-study" data-after-concepts aria-labelledby="dugumde-yuk-baslik">
+  <h3 id="dugumde-yuk-baslik">Bir saniyelik sayım</h3>
+  <p>İdeal kaynağa iki paralel direnç bağlı. Üst kol 6 Ω. Noktalar bir saniyede geçen birer coulomb yükü gösteriyor. Alt kolu değiştir.</p>
+  <svg viewBox="0 0 352 221" role="img" aria-label="Paralel iki koldaki akımı ve birleşen toplam akımı gösteren yük paketleri" aria-describedby="dugumde-yuk-sonuc"></svg>
+  <label for="dugumde-yuk-a">Uç gerilimi</label>
+  <select id="dugumde-yuk-a"><option value="12">12 V</option><option value="24">24 V</option></select>
+  <label for="dugumde-yuk-b">Alt kol direnci</label>
+  <select id="dugumde-yuk-b"><option value="12">12 Ω</option><option value="6">6 Ω</option><option value="3">3 Ω</option></select>
+  <output id="dugumde-yuk-sonuc" for="dugumde-yuk-a dugumde-yuk-b"></output>
+  <p>Noktalar sayımı temsil eder. Hareket süresi gerçek yüklerin tel boyunca ilerleme süresini vermez.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1647,12 +1658,45 @@
   }
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  let pendingLabSize = 0;
+  const ro = new ResizeObserver(() => {
+    if (pendingLabSize) return;
+    pendingLabSize = requestAnimationFrame(() => {
+      pendingLabSize = 0;
+      resize();
+    });
+  });
   ro.observe(canvas);
   ro.observe(chart);
   applySettings(DEFAULTS);
   resize();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("dugumde-yuk");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const v = +first.value, r = +second.value;
+    const a=v/6,b=v/r;
+    const row=(n,y,color)=>Array.from({length:n},(_,i)=>`<circle cx="${217+13*i}" cy="${y}" r="5" fill="${color}"/>`).join("");
+    svg.innerHTML=`<path d="M6 106H26V53H326V160H26V106M326 106H346" fill="none" stroke="#9aaeca" stroke-width="3"/>
+    <rect x="58" y="37" width="100" height="32" rx="6" fill="#21516a"/><text x="108" y="58">6 Ω</text>
+    <rect x="58" y="144" width="100" height="32" rx="6" fill="#21516a"/><text x="108" y="165">${r} Ω</text>
+    <path d="M194 34V73M194 141V180" stroke="#ffd278" stroke-width="4"/>
+    ${row(a,53,"#71e8ca")}${row(b,160,"#ffa98a")}
+    <text x="176" y="111">${a} A + ${b} A = ${a+b} A</text>
+    <text x="176" y="205">Bir nokta · 1 C</text>`;
+    if(!reduce.matches) svg.querySelectorAll("circle").forEach((c,i)=>c.animate([{transform:"translateX(-54px)",opacity:0},{transform:"translateX(0)",opacity:1}],{duration:490,delay:i*30,fill:"backwards"}));
+    result.textContent="Kaynak akımı "+(a+b)+" A. Üst koldan "+a+" C, alt koldan "+b+" C geçti.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

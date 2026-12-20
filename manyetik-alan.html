@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Manyetik Alan Laboratuvarı: Akımdan Alana, Alandan Akıma</title>
-  <meta name="description" content="Telin çevresinde dört pusula, dört ayrı yön. Akımın sana doğru mu, senden uzağa mı aktığını ibrelerin kırmızı uçlarından bul.">
+  <meta name="description" content="Bir telin iki yanındaki pusulaları izle. İkinci telden geçen akımı çevirerek ortadaki alanın ne zaman sıfırlandığını bul.">
   <style>
     .ma-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .ma-tabs button { flex: 1 1 140px; padding: 13px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -62,6 +62,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-alanlar.js"></script>
@@ -70,7 +71,17 @@
 
 <div class="app-content">
   <h1>Manyetik Alan Laboratuvarı: Akımdan Alana, Alandan Akıma</h1>
-  <p class="hint">Pusulayı telin çevresinde gezdirdin. Şimdi çemberi kareye ya da yıldıza çevir. Yolun her adımında alanın yürüdüğün yön boyunca ne kadar katkı yaptığını ölç. Yolun çevrelediği akım değişmeden toplam değişebilir mi?</p>
+  <section id="iki-tel" class="field-study" data-after-concepts aria-labelledby="iki-tel-baslik">
+  <h3 id="iki-tel-baslik">Ortadaki pusulanın kararı</h3>
+  <p>Sol telde 2 A akım sayfadan dışarı çıkıyor. Sağ telin akımını ayarla. Ortadaki alanı önce sıfırla, sonra aşağı yönelt.</p>
+  <svg viewBox="0 0 352 235" role="img" aria-label="İki telin ortasındaki alana ayrı ayrı yaptığı katkılar ve toplam alan yönü" aria-describedby="iki-tel-sonuc"></svg>
+  <label for="iki-tel-a">Sağ akımın yönü</label>
+  <select id="iki-tel-a"><option value="1">Dışarı</option><option value="-1">İçeri</option></select>
+  <label for="iki-tel-b">Sağ akımın büyüklüğü</label>
+  <select id="iki-tel-b"><option value="2">2 A</option><option value="1">1 A</option><option value="4">4 A</option></select>
+  <output id="iki-tel-sonuc" for="iki-tel-a iki-tel-b"></output>
+  <p>İki uzun telin her biri ölçüm noktasından 10 cm uzakta. Dünya’nın alanını dışarıda bıraktık. Nokta dışarı, çarpı içeri giden akımı gösteriyor.</p>
+</section>
 
   <div class="ma-tabs" role="tablist" aria-label="Manyetik alan deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-bs" role="tab" aria-controls="panel-bs" aria-selected="true" tabindex="0">01 · Akımın alanı</button>
@@ -416,7 +427,7 @@
     </div>
   </section>
 
-  <details class="ma-sources">
+  <details data-reading-sources class="ma-sources">
     <summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
     <p>Sayılar ondalık noktayla yazılır, binlik ayırıcı kullanılmaz; çok küçük ve çok büyük sayılar ×10ⁿ biçimindedir, eksi işareti “−”dir. “Fark”, (ölçülen − kuram)/kuram oranıdır. Kuram sıfırken yüzde tanımsızdır; o zaman mutlak fark yazılır.</p>
     <p>μ₀ = 1.25663706127×10⁻⁶ N/A² (CODATA 2022, göreli belirsizlik 1.6×10⁻¹⁰). 20 Mayıs 2019'dan önce amper, iki paralel tel arasındaki kuvvetle tanımlanıyordu ve μ₀ tanım gereği tam 4π×10⁻⁷ N/A² idi. 2019'dan bu yana amper temel yük e = 1.602176634×10⁻¹⁹ C'nin sabitlenmesiyle tanımlanır; μ₀ artık ölçülen bir niceliktir ve 4π×10⁻⁷'den yaklaşık 1.3×10⁻¹⁰ oranında küçüktür.</p>
@@ -1601,6 +1612,33 @@
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   BS.reset(); AP.reset(); PR.reset(); IN.reset();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("iki-tel");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const dir = +first.value, amps = +second.value;
+    const net=4-2*dir*amps;
+    const arrow=(x,n,color)=>n?`<g transform="translate(${x} 115) scale(1 ${-Math.sign(n)})"><path d="M-2 0H2V${Math.abs(n)*5-7}H7L0 ${Math.abs(n)*5}L-7 ${Math.abs(n)*5-7}H-2Z" fill="${color}"/></g>`:"";
+    svg.innerHTML=`<g stroke="#6583a3" fill="none" stroke-dasharray="5 3"><circle cx="50" cy="115" r="126"/><circle cx="302" cy="115" r="126"/></g>
+    <text x="176" y="24">Sol · Toplam · Sağ</text>
+    <circle cx="50" cy="115" r="20" fill="#78cfec"/><circle cx="302" cy="115" r="20" fill="#ffbe7e"/>
+    <g font-size="25" fill="#102032"><text x="50" y="123">●</text><text x="302" y="123">${dir>0?"●":"×"}</text></g>
+    <path d="M115 115H237" stroke="#7197b2"/><rect x="175" width="2" y="${115-Math.max(0,net)*5}" height="${Math.abs(net)*5}"/>
+    ${arrow(135,4,"#78cfec")}${arrow(176,net,"white")}${arrow(217,-2*dir*amps,"#ffbe7e")}
+    <text x="176" y="211">${fmt(4)} ${dir>0?"−":"+"} ${2*amps} = ${fmt(net)} µT</text>`;
+    if(!reduce.matches) svg.querySelectorAll("g path").forEach(p=>p.animate([{transform:"scaleY(.1)"},{transform:"scaleY(1)"}],420));
+    result.textContent = net ? "Toplam alan "+Math.abs(net)+" µT "+(net>0?"yukarı.":"aşağı.") : "Toplam alan sıfır. Model bu noktada bir yön belirlemiyor.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

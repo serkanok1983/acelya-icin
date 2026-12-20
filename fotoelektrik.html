@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Fotoelektrik Olay: Planck Sabitini Ölç</title>
-  <meta name="description" content="Üç kırmızı fotonun çıkaramadığı elektronu tek bir mor foton nasıl çıkarabilir? Sodyum yüzeyinde enerjiyi ölç, ardından akımı durduran gerilimi bul.">
+  <meta name="description" content="Foton enerjisini ve karşı gerilimi ayrı ayrı ayarla. Elektronun yüzeyden çıkıp çıkmadığını, çıktıysa neden karşıya varamadığını izle.">
   <style>
     .lab {
       display: grid;
@@ -107,6 +107,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -115,7 +116,26 @@
 
 <div class="app-content">
   <h1>Fotoelektrik Olay: Planck Sabitini Ölç</h1>
-  <p class="hint">Sodyumu seç. Işığın dalga boyunu değiştirirken ampermetreyi izle. Akım gördüğünde anodu yavaşça eksi gerilime getir. Son elektronların da geri döndüğü sınırı bul.</p>
+  <section class="field-study" data-after-concepts id="ters-gerilim" aria-labelledby="ters-gerilim-baslik">
+  <h3 id="ters-gerilim-baslik">Son elektronu durdur</h3>
+  <p>Yüzeyden ayrılmanın enerji bedeli 2 eV. Işığın enerjisini seç, sonra karşı gerilimi yükselt. Elektronun hiç çıkmadığı durumla çıkıp karşıya varamadığı durumu nasıl ayırırsın?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yüzeyde ve karşı alanda harcanan enerjiyle en hızlı elektronun kalan enerjisi" aria-describedby="ters-gerilim-sonuc">
+    <defs><linearGradient id="ters-gerilim-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ters-gerilim-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ters-gerilim-a">Karşı gerilim <b></b></label><input id="ters-gerilim-a" type="range" min="0" max="3" step="0.1" value="0.5" data-unit=" V"></div>
+  <div class="field-row"><label for="ters-gerilim-b">Fotonun enerjisi <b></b></label><input id="ters-gerilim-b" type="range" min="1" max="5" step="0.1" value="3" data-unit=" eV"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Gerilimi yükselt">Gerilimi yükselt</button>
+    <label for="ters-gerilim-hiz">Hız</label>
+    <select id="ters-gerilim-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ters-gerilim-sonuc" for="ters-gerilim-a ters-gerilim-b"></output>
+  <p>Tek fotonun tek elektronla etkileştiği ideal modelde en yüksek kinetik enerjiyi izliyorsun. Eşikte elektronun yüzeyden uzaklaşacak kinetik enerjisi kalmıyor.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1512,13 +1532,30 @@
   ivCanvas.addEventListener("pointercancel", endScrub);
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   [canvas, ivCanvas, fitCanvas].forEach((c) => ro.observe(c));
   readControls();
   computeFits();
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ters-gerilim", ({line,dot,box,label,arrow,red,gold,mint,blue,grid,fmt},v,e)=>{
+  const k=Math.max(0,e-2), passes=k>v+1e-9;
+  label(65,25,"Yüzey",blue);label(278,25,"Toplayıcı",blue);
+  box(55,40,24,83,grid);box(266,40,24,83,grid);
+  for(let j=0;j<3;j++)arrow(236,54+27*j,214,54+27*j,red);
+  arrow(14,79,53,79,gold);
+  const x=k===0?68:passes?277:80+183*k/v;
+  if(k>0)line(79,81,x,81,mint,2,"5 4");
+  dot(x,81,7,mint);
+  label(174,146,k===0?"Çıkış yok":passes?"Toplayıcıya ulaştı":"Alan durdurdu",mint,17);
+  box(26,166,300,16,grid);box(26,166,60*Math.min(e,2),16,gold);box(146,166,60*Math.min(k,v),16,red);box(146+60*Math.min(k,v),166,60*Math.max(0,k-v),16,mint);
+  [["Yüzey",gold,Math.min(e,2)],["Alan",red,Math.min(k,v)],["Kalan",mint,Math.max(0,k-v)]].forEach(([s,c,t],j)=>{label(62+j*114,207,s,c);label(62+j*114,229,fmt(t)+" eV",c)});
+  return k===0?"Foton enerjisi yüzeyden kinetik enerjiyle ayrılmaya yetmedi. Gerilimi sıfırlasan da karşıya ulaşan elektron yok.":"En hızlı elektron "+fmt(k)+" eV ile ayrıldı. "+(passes?"Karşıya "+fmt(k-v)+" eV ile ulaşıyor.":"Karşı alan bu enerjinin tamamını geri aldı.")+" Durdurma geriliminin büyüklüğü "+fmt(k)+" V.";
+});
 </script>
 </body>
 </html>

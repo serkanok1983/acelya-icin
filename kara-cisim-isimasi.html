@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kara Cisim Işıması: Planck, Wien ve Stefan–Boltzmann</title>
-  <meta name="description" content="Sıcaklığı iki katına çıkar. Tayfın tepesi yarı dalga boyuna kayarken birim yüzeyden yayılan gücün kaç kutuya sığdığını say.">
+  <meta name="description" content="İki yüzeyin sıcaklığını ve alanını birlikte düşün. Işımaları aynı güce ulaşınca en çok hangi dalga boylarında enerji yaydıklarını karşılaştır.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -168,6 +168,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -176,7 +177,26 @@
 
 <div class="app-content">
   <h1>Kara Cisim Işıması: Planck, Wien ve Stefan–Boltzmann</h1>
-  <p class="hint">Planck eğrisinde önce 3.400 K’yi karşılaştırmaya ekle. 5.100 K ve 6.800 K için tepenin yerini, yüksekliğini ve toplam gücü ayrı ayrı oku. Bu kez iki eğri aynı düşey ölçeği kullanıyor.</p>
+  <section class="field-study" data-after-concepts id="iki-isinici" aria-labelledby="iki-isinici-baslik">
+  <h3 id="iki-isinici-baslik">Sıcak yüzeyi küçült</h3>
+  <p>İlk yüzey 3.000 K sıcaklıkta. İkinci yüzeyi daha sıcak ama daha küçük yap. İkisi bir saniyede aynı enerjiyi yayarken ışımalarının tepe noktaları aynı yerde olabilir mi?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki ideal yayıcının göreli yüzey alanları, spektral tepeleri ve toplam güçleri" aria-describedby="iki-isinici-sonuc">
+    <defs><linearGradient id="iki-isinici-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-isinici-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-isinici-a">Sıcaklık <b></b></label><input id="iki-isinici-a" type="range" min="3000" max="6000" step="100" value="4500" data-unit=" K"></div>
+  <div class="field-row"><label for="iki-isinici-b">İkinci yüzeyin alanı <b></b></label><input id="iki-isinici-b" type="range" min="1" max="16" step="1" value="4" data-unit=" / 16"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yüzeyi ısıt">Yüzeyi ısıt</button>
+    <label for="iki-isinici-hiz">Hız</label>
+    <select id="iki-isinici-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-isinici-sonuc" for="iki-isinici-a iki-isinici-b"></output>
+  <p>Daire alanları ışıyan yüzeylerin oranını temsil ediyor. Alttaki işaretler birim dalga boyu başına yayımın tepesini gösteriyor. Güç, bütün dalga boylarının toplamından geliyor.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-planck" data-tab="planck" aria-selected="true" aria-controls="labPanel">Planck eğrisi</button>
@@ -2252,12 +2272,27 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "planck", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-isinici", ({dot,line,label,box,mint,gold,blue,grid,fmt},t,n)=>{
+  const p=n/16*(t/3000)**4,peak=2898000/t;
+  for(const [x,r,k,z,c] of [[82,46,3000,966,gold],[267,46*Math.sqrt(n/16),t,peak,mint]]){
+    dot(x,71,r+7,c+"20");dot(x,71,r,c+"66",c);dot(x,71,r*.78,c+"55");
+    label(x,142,fmt(k)+" K",c);
+    const u=26+300*(z-400)/650;
+    line(26,x===82?175:202,326,x===82?175:202,grid,5);dot(u,x===82?175:202,7,c);
+  }
+  label(175,22,"Güç oranı");label(175,72,fmt(p)+" ×",mint,17);
+  label(55,231,"400 nm",blue);label(284,231,"1.050 nm",gold);
+  return "İkinci yüzeyin birim alanı "+fmt((t/3000)**4)+" kat güç yayıyor. Alan payıyla çarpınca toplam güç oranı "+fmt(p)+". Tepeler 966 nm ve "+fmt(peak)+" nm. "+(p===1&&t>3000?"Güçler eşit, tepeler ayrı.":"Sıcaklığı 6.000 K yapıp tek bir alan dilimi bırakmayı dene.");
+});
 </script>
 </body>
 </html>

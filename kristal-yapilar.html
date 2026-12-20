@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kristal Yapılar: Birim Hücre, Paketleme ve X-Işını Kırınımı</title>
-  <meta name="description" content="Bir milimetrelik tuz kristali, aynı küçük kutunun milyarlarca milyar kez tekrarıdır. Küreleri istifle, düzlemleri çiz, X ışınlarının yansıdığı açıları ölç: atomları görmeden dizilişlerini böyle okuruz.">
+  <meta name="description" content="Kristal küpünü döndür. Köşedeki bir atomun kaç komşuya ait olduğunu bulup aynı kuralı yüzlere ve gövde merkezine uygula.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
@@ -164,6 +164,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -172,7 +173,26 @@
 
 <div class="app-content">
   <h1>Kristal Yapılar: Birim Hücre, Paketleme ve X-Işını Kırınımı</h1>
-  <p class="hint">Bir sekme seç. Birim hücre'de yapıyı döndür, küreleri temas ettir; hücredeki atom sayısını, komşu sayısını ve doluluğu geometriden ölçüp kuramla karşılaştır. Düzlemler'de bir (hkl) ailesini çiz, aralığını ve atom yoğunluğunu ölç. X-ışını kırınımı'nda toz desenini Bragg yasası ve yapı çarpanıyla üret, tepeleri indisle, örgü sabitini uydur.</p>
+  <section class="field-study" data-after-concepts id="kupun-payi" aria-labelledby="kupun-payi-baslik">
+  <h3 id="kupun-payi-baslik">Yüzdeki atom kime ait?</h3>
+  <p>Sekiz köşede atom var. Önce gövdeye, sonra yüzlerin ortasına atom ekle. Küpü döndür. Arkada kalan yüzleri de sayınca bir hücreye toplam kaç atom düşüyor?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dönen kübik hücrede sekiz köşe ile seçime göre gövde ve yüz merkezlerinin payları" aria-describedby="kupun-payi-sonuc">
+    <defs><linearGradient id="kupun-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kupun-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kupun-payi-a">Dönüş açısı <b></b></label><input id="kupun-payi-a" type="range" min="0" max="180" step="1" value="30" data-unit="°"></div>
+  <div class="field-row"><label for="kupun-payi-b">Yapı numarası <b></b></label><input id="kupun-payi-b" type="range" min="1" max="3" step="1" value="3" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Küpü döndür">Küpü döndür</button>
+    <label for="kupun-payi-hiz">Hız</label>
+    <select id="kupun-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kupun-payi-sonuc" for="kupun-payi-a kupun-payi-b"></output>
+  <p>1 basit küp, 2 hacim merkezli küp, 3 yüzey merkezli küp. Nokta boyları atom yarıçapı değildir. Atomları birim hücrelere paylaştırmak için merkezlerini işaretledik.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-hucre" data-tab="hucre" aria-selected="true" aria-controls="labPanel">Birim hücre</button>
@@ -2309,13 +2329,36 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "hucre", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
   window.__kristal = { STRUCTS, MATS, A, B, C, ST, selectTab, geomA, measureA, computeB, computeC, packingGrid, countAtoms, touching, shells, reflections, findPeaks, indexPeaks, planeAnalysis };
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kupun-payi", ({dot,line,label,box,blue,gold,mint,grid,fmt,pi},a,type)=>{
+  const t=a*pi/180,cos=Math.cos(t),sin=Math.sin(t);
+  function project(x,y,z){
+    const u=x*cos-z*sin,v=z*cos+x*sin;
+    return [110+60*u,123+55*y-23*v,23*y+55*v];
+  }
+  const corners=Array.from({length:8},(_,k)=>project(k&1?1:-1,k&2?1:-1,k&4?1:-1));
+  for(let i=0;i<8;i++)for(const b of [1,2,4]) if(!(i&b))line(...corners[i].slice(0,2),...corners[i+b].slice(0,2),grid);
+  const nodes=corners.map(p=>[...p,blue]);
+  if(type===2)nodes.push(...[[...project(0,0,0),mint]]);
+  if(type===3)for(const k of [-1,1])for(const v of [[k,0,0],[0,k,0],[0,0,k]])nodes.push([...project(...v),gold]);
+  for(const [x,y,z,c] of nodes.sort((a,b)=>a[2]-b[2])){
+    dot(x,y,8+z/42,c);dot(x-2,y-2,2,"#ffffffb0");
+  }
+  const extra=[0,1,3][type-1];
+  label(270,48,"Köşeler",blue);label(270,73,"8 × ⅛ = 1",blue);
+  label(270,115,["Ek yok","Gövde","Yüzler"][type-1],gold);label(270,138,["0","1 × 1 = 1","6 × ½ = 3"][type-1],gold);
+  box(211,166,129,41,"#224b53");label(275,192,(1+extra)+" atom",mint,19);
+  return "Sekiz köşenin katkısı bir atom. "+["Başka merkez yok.","Gövde merkezindeki atomun tamamı içeride.","Her yüzü iki komşu paylaşıyor. Altı yarım pay üç atom eder."][type-1]+" Hücre başına "+(1+extra)+" atom düşüyor. Bakış yönü sayımı değiştirmiyor.";
+});
 </script>
 </body>
 </html>

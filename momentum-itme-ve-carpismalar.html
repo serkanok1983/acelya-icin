@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Momentum, İtme ve Çarpışmalar: Kuvvetin Zamandaki İzi</title><meta name="description" content="Hava yastığı darbeyi küçültmez, yalnız zamana yayar. Kuvvet–zaman alanını ölç, arabaları ve diskleri çarpıştır, roketi yakıtını geriye atarak hızlandır: momentum hep korunur, enerji her zaman korunmaz."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Momentum, İtme ve Çarpışmalar: Kuvvetin Zamandaki İzi</title><meta name="description" content="İki vagon çarpışıp durduğunda hareket enerjileri nereye gider? İki vagonu çarpışma noktasında tut."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .mo-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.mo-tabs button{flex:1 1 150px;padding:14px 8px;font:inherit;font-size:.86rem}.mo-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .mo-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start}.mo-grid>div{min-width:0}
 .mo-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:15px}.mo-panel h2,.mo-plate h2{font-size:1.05rem;margin:0}
@@ -15,11 +15,28 @@ body.app-page canvas.mo-canvas{display:block;width:100%;height:auto;aspect-ratio
 .mo-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.mo-sources summary{cursor:pointer;color:var(--accent)}.mo-sources a{overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}kbd{border:1px solid var(--border);border-radius:4px;padding:0 5px;font:inherit;font-size:.8rem}
 @media(max-width:760px){.mo-grid,.mo-bottom{grid-template-columns:1fr}.mo-panel{padding:16px}.mo-tabs button{font-size:.76rem;padding:12px 6px}.mo-stat strong{font-size:.9rem}body.app-page canvas.mo-canvas{aspect-ratio:1.3}body.app-page canvas.mo-chart{aspect-ratio:1.6}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
 </head>
-<body class="app-page" data-page="momentum-itme-ve-carpismalar"><main class="app-content"><h1>Momentum, İtme ve Çarpışmalar: Kuvvetin Zamandaki İzi</h1><p class="hint">Bir çarpışmayı ağır çekimde izle, kuvvet–zaman eğrisinin altındaki alanı ölç; arabaları ve diskleri çarpıştırıp neyin korunduğunu, neyin kaybolduğunu say; bir roketi yakıtını geriye fırlatarak hızlandır. Her deneyde simülasyondan ölçülen değer, kuramın verdiği değerin yanında durur.</p>
+<body class="app-page" data-page="momentum-itme-ve-carpismalar"><main class="app-content"><h1>Momentum, İtme ve Çarpışmalar: Kuvvetin Zamandaki İzi</h1><section class="field-study" id="kenetlenen-vagonlar" data-after-concepts aria-labelledby="kenetlenen-vagonlar-baslik">
+  <h3 id="kenetlenen-vagonlar-baslik">Yönün değiştiği anı bul</h3>
+  <p>Sol vagon 2 kg ve sağa 3 m/s ile geliyor. Sağdaki vagonun süratini seç. Oklar momentumu gösteriyor. Alt rayda iki vagonun kenetlendiği anı görüyorsun.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Karşılaşan iki vagonun ayrı momentum okları ve kenetlendikten sonraki net momentum oku" aria-describedby="kenetlenen-vagonlar-sonuc">
+    <defs><linearGradient id="kenetlenen-vagonlar-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#kenetlenen-vagonlar-fon)"/>
+    <g id="kenetlenen-vagonlar-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="kenetlenen-vagonlar-x">Sağdaki kütle <b id="kenetlenen-vagonlar-x-deger"></b></label>
+    <input type="range" id="kenetlenen-vagonlar-x" min="1" max="6" value="3" step="1" data-unit="kg"></div>
+  <div class="field-row"><label for="kenetlenen-vagonlar-y">Sola doğru sürat <b id="kenetlenen-vagonlar-y-deger"></b></label>
+    <input type="range" id="kenetlenen-vagonlar-y" min="0" max="6" value="1" step="0.25" data-unit="m/s"></div>
+  <button type="button" id="kenetlenen-vagonlar-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Sağdakini hızlandır</button>
+  <output id="kenetlenen-vagonlar-sonuc" for="kenetlenen-vagonlar-x kenetlenen-vagonlar-y"></output>
+  <p>Her okun uzunluğu momentumun büyüklüğüyle orantılı. Çarpışma boyunca dışarıdan itme almadıklarını varsayıyoruz.</p>
+</section>
+<p>Şimdi itme deneyinde aynı momentum değişimini farklı sürelere yay.</p>
 <div class="mo-tabs" role="tablist" aria-label="Momentum deneyleri"><button type="button" class="app-btn-ghost" id="tab-pulse" role="tab" aria-controls="panel-pulse" aria-selected="true" tabindex="0">01 · İtme ve momentum (F–t alanı)</button><button type="button" class="app-btn-ghost" id="tab-c1d" role="tab" aria-controls="panel-c1d" aria-selected="false" tabindex="-1">02 · 1-B çarpışmalar</button><button type="button" class="app-btn-ghost" id="tab-c2d" role="tab" aria-controls="panel-c2d" aria-selected="false" tabindex="-1">03 · 2-B çarpışma ve kütle merkezi</button><button type="button" class="app-btn-ghost" id="tab-rocket" role="tab" aria-controls="panel-rocket" aria-selected="false" tabindex="-1">04 · Roket denklemi</button></div>
 
 <section id="panel-pulse" role="tabpanel" aria-labelledby="tab-pulse"><div class="mo-grid"><div>
@@ -107,7 +124,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="mo-bottom"><article><h2>Roket neye dayanarak itilir?</h2><p class="mo-note">Hiçbir şeye. Roket ile fırlattığı gaz bir sistemdir; dış kuvvet (kütleçekimi) yokken toplam momentum başta sıfırsa hep sıfır kalır. Kütlesi m olan roket Δm kadar gazı kendine göre u hızıyla geriye atınca m·Δv = u·Δm kadar hız kazanır. Paketleri küçültüp sayısını artırınca toplam integrale döner: Δv = u·ln(m₀/m_f). Logaritma acımasızdır: hızı iki katına çıkarmak için kütle oranının karesini almak gerekir.</p></article><article><h2>Kütleçekimi kaybı ve kademeler</h2><p class="mo-note">Düzgün g altında dikey yanmada Δv = u·ln(m₀/m_f) − g·t_y olur: yakıt ne kadar yavaş yanarsa kütleçekimine o kadar çok hız kaptırılır. Kademelemenin kazancı başka yerden gelir: boşalan tankı atınca sonraki kademe artık o ölü kütleyi hızlandırmak zorunda kalmaz. Aynı yakıt ve aynı yapı kütlesiyle iki kütle oranının çarpımı tek kademenin oranından büyüktür.</p></article></div></section>
 
 <p class="mo-note" style="margin-top:22px">Bu sayfa Temel Fizik önşartındaki mekanik rotasında bir duraktır: rotanın tamamı için <a href="onsart.html#temel-fizik">Önşart: Temel Fizik</a>. Kuvvetlerin kendisi için <a href="newton-hareket-yasalari.html">Newton'un hareket yasaları</a>, iş ve enerji dengesi için <a href="is-enerji.html">iş ve enerji</a> sayfalarına geç.</p>
-<details class="mo-sources"><summary>Model sınırları ve kaynaklar</summary><p>Bütün cisimler katı ve öteleme yapar; dönme, yuvarlanma, sürtünme ve hava direnci yoktur. 1. sekmede kuvvet atımı önceden verilir (dikdörtgen, üçgen, yarım sinüs) ya da doğrusal bir yaydan gelir; hareket RK4 ile 2000 adımda integre edilir, itme aynı örneklerden yamuk kuralıyla ayrıca hesaplanır. 2. sekmede tampon iki doğrulu (yüklenirken k, boşalırken k/e²) kütlesiz bir yaydır; temas RK4 ile 1000 + 1000 adımda çözülür ve temasın başlangıç, en büyük sıkışma ve bitiş anları adımın içinde ikiye bölme yöntemiyle bulunur. Gerçek malzemelerde e hıza ve sıcaklığa bağlıdır; burada sabittir. 3. sekmede diskler sürtünmesiz, eşit yarıçaplı ve pürüzsüzdür; çarpışmalar olay güdümlüdür: temas anı adımın içinde ikinci derece denklemle bulunur, itme merkezler doğrultusundadır. 4. sekmede itki sabittir, g yükseklikle değişmez, hava yoktur; kademe ayrılması anlıktır. Sayılar Türkçe yazımla, ondalık virgülle gösterilir; eksi işareti için “−” kullanılır.</p><ul><li><a href="https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions">OpenStax · University Physics Volume 1, 9.2 Impulse and Collisions</a> — itmenin kuvvetin zamana göre integrali olarak tanımı, itme–momentum teoremi ve çarpışma süresini uzatmanın kuvveti azaltması.</li><li><a href="https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion">OpenStax · University Physics Volume 1, 9.7 Rocket Propulsion</a> — egzoz hızının rokete göre ölçülmesi, Δv = u·ln(m₀/m) ve düzgün kütleçekiminde −g·Δt terimi.</li></ul></details></main><script>
+<details data-reading-sources class="mo-sources"><summary>Model sınırları ve kaynaklar</summary><p>Bütün cisimler katı ve öteleme yapar; dönme, yuvarlanma, sürtünme ve hava direnci yoktur. 1. sekmede kuvvet atımı önceden verilir (dikdörtgen, üçgen, yarım sinüs) ya da doğrusal bir yaydan gelir; hareket RK4 ile 2000 adımda integre edilir, itme aynı örneklerden yamuk kuralıyla ayrıca hesaplanır. 2. sekmede tampon iki doğrulu (yüklenirken k, boşalırken k/e²) kütlesiz bir yaydır; temas RK4 ile 1000 + 1000 adımda çözülür ve temasın başlangıç, en büyük sıkışma ve bitiş anları adımın içinde ikiye bölme yöntemiyle bulunur. Gerçek malzemelerde e hıza ve sıcaklığa bağlıdır; burada sabittir. 3. sekmede diskler sürtünmesiz, eşit yarıçaplı ve pürüzsüzdür; çarpışmalar olay güdümlüdür: temas anı adımın içinde ikinci derece denklemle bulunur, itme merkezler doğrultusundadır. 4. sekmede itki sabittir, g yükseklikle değişmez, hava yoktur; kademe ayrılması anlıktır. Sayılar Türkçe yazımla, ondalık virgülle gösterilir; eksi işareti için “−” kullanılır.</p><ul><li><a href="https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions">OpenStax · University Physics Volume 1, 9.2 Impulse and Collisions</a> — itmenin kuvvetin zamana göre integrali olarak tanımı, itme–momentum teoremi ve çarpışma süresini uzatmanın kuvveti azaltması.</li><li><a href="https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion">OpenStax · University Physics Volume 1, 9.7 Rocket Propulsion</a> — egzoz hızının rokete göre ölçülmesi, Δv = u·ln(m₀/m) ve düzgün kütleçekiminde −g·Δt terimi.</li></ul></details></main><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 (function(root){
@@ -427,7 +444,7 @@ function onInput(e){const id=e.id;
  else if(id.startsWith('t3')){if(['t3m1','t3m2','t3u','t3b','t3e'].includes(id))$('t3preset').value='custom';paused.c2d=false;t3Init();}
  else if(id.startsWith('t4')){paused.rocket=false;t4Init();}
  render();}
-for(const e of document.querySelectorAll('.app-content input,.app-content select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>onInput(e));
+for(const e of document.querySelectorAll('[role=tabpanel] input,[role=tabpanel] select'))e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>onInput(e));
 $('t1Go').onclick=()=>{if(T1.phase==='play'){T1.tp=T1.win[0];paused.pulse=false;}else t1Go();render();};
 $('t2Go').onclick=()=>{if(T2.phase==='play'){T2.phase='idle';}t2Go();render();};
 $('t3Go').onclick=()=>{t3Init();T3.phase='play';paused.c2d=false;render();};
@@ -440,5 +457,89 @@ let last=0;
 function tick(el){if(active==='pulse')t1Tick(el);else if(active==='c1d')t2Tick(el);else if(active==='c2d')t3Tick(el);else t4Tick(el);}
 function frame(now){if(!last)last=now;const el=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!window.AcelyaPause?.isPaused?.())tick(el);render();requestAnimationFrame(frame);}
 Object.defineProperty(window,'MomentumLabUI',{value:Object.freeze({state:()=>({pulse:{phase:T1.phase,tp:T1.tp,run:T1.run&&{J:T1.run.J,dp:T1.run.dp,peak:T1.run.peak,tc:T1.run.tc,vEnd:T1.run.vEnd}},c1d:{phase:T2.phase,t:T2.t,run:T2.run},c2d:{phase:T3.phase,mode:T3.mode,st:T3.st,drift:T3.drift,tColl:T3.tColl},rocket:{phase:T4.phase,tp:T4.tp,a:T4.runs.a.dv,b:T4.runs.b?T4.runs.b.dv:null}}),advance:sec=>{for(let i=0;i<Math.round(sec/.05);i++)tick(.05);render();}})});
-t1Init();t2Init();t3Init();t4Init();render();new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});requestAnimationFrame(frame);
-})();</script></body></html>
+t1Init();t2Init();t3Init();t4Init();render();let labWidth, labFrame;
+new ResizeObserver(([entry]) => {
+  if (labWidth === entry.contentRect.width) return;
+  labWidth = entry.contentRect.width;
+  cancelAnimationFrame(labFrame);
+  labFrame = requestAnimationFrame(() => render());
+}).observe(document.querySelector(".app-content"));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});requestAnimationFrame(frame);
+})();</script>
+<script>
+(() => {
+  const stage=document.getElementById("kenetlenen-vagonlar");
+  const get=s=>stage.querySelector("#kenetlenen-vagonlar-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const box=(x,y,width,height,fill,rx=3)=>add("rect",{x,y,width,height,rx,fill});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  function arrow(x,y,X,Y,c){
+    const a=Math.atan2(Y-y,X-x), r=Math.min(10,Math.hypot(Y-y,X-x)*.7);
+    line(x,y,X,Y,c,3);
+    for (const b of [a-.46,a+.46]) line(X,Y,X-r*Math.cos(b),Y-r*Math.sin(b),c,3);
+  }
+  function draw(m,v){
+    const p=6-m*v,u=p/(m+2),loss=9+m*v*v/2-(m+2)*u*u/2;
+    function car(x,y,k,c){
+      box(x-26,y-28,52,24,c);txt(x,y-11,k+" kg",ink,13);
+      for(const j of [-15,15])dot(x+j,y,5,ink,c);
+    }
+    for(const y of [91,181])line(16,y+6,344,y+6,dim,3);
+    car(63,91,2,aqua);car(290,91,m,gold);
+    arrow(63,49,87,49,aqua);arrow(290,49,290-m*v*4,49,gold);
+    txt(87,23,"+6 kg·m/s",aqua);txt(270,23,fmt(-v*m)+" kg·m/s",gold);
+    car(154,181,2,aqua);car(206,181,m,gold);
+    if(p)arrow(180,136,180+p*4,136,white);else txt(180,136,"Durdu");
+    txt(180,219,"Ortak hız "+fmt(u)+" m/s",white,17);
+    return "Toplam momentum "+fmt(p)+" kg·m/s. "+(p===0?"Vagonlar durdu.":p>0?"Sağa gidiyorlar.":"Sola gidiyorlar.")+" Başka biçimlere dönüşen enerji "+fmt(loss)+" J.";
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Sağdakini hızlandır";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
+})();
+</script>
+</body></html>

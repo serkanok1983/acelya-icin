@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Besin Ağı ve Enerji Akışı Laboratuvarı</title>
-<meta name="description" content="Bir çayır besin ağında enerji yollarını izle, trofik aktarım verimini hesapla ve bir canlı grubu çıkarıldığında üreticilere bağlı kalan yolları karşılaştır.">
+<meta name="description" content="İki besin yolunu izle. Üç geçişli kolun iki geçişli kolu hangi başlangıç payında yakaladığını bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <style>
@@ -13,15 +13,26 @@ body.app-page .app-content{max-width:1160px;padding-bottom:36px}.eco-lab{--leaf:
 </style>
 <script src="shared/app.js"></script>
 <script src="shared/workshop-response.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
 </head>
 <body class="app-page" data-page="besin-agi">
 <div class="app-content eco-lab">
-<p class="eco-kicker">EKOLOJİ LABORATUVARI</p>
-<h1>Bir lokmanın<br>izlediği yollar.</h1>
-<p class="hint">Bir baykuşa ulaşan enerji hangi yollardan gelir? Bir ağı izle, her aktarımın bütçesini hesapla ve bir bağlantı kaybolduğunda geriye ne kaldığını araştır.</p>
+
+<h1>Besin Ağı</h1>
+<section id="iki-besin-yolu" class="field-study" data-after-concepts aria-labelledby="iki-besin-yolu-baslik">
+  <h3 id="iki-besin-yolu-baslik">Yollar baykuşta birleşiyor</h3>
+  <p>1.200 birimi iki yola paylaştır. Her adımın verimi aynı. Baykuşa iki yoldan eşit katkı getirebilir misin?</p>
+  <svg viewBox="0 0 352 246" role="img" aria-label="Üstte fareden, altta çekirge ve kurbağadan geçen iki yol ve her düğümde kalan enerji" aria-describedby="iki-besin-yolu-sonuc"></svg>
+  <label for="iki-besin-yolu-a">Fare yoluna ayrılan pay</label>
+  <select id="iki-besin-yolu-a"><option value="600">600</option><option value="100">100</option><option value="200">200</option><option value="400">400</option><option value="1000">1000</option></select>
+  <label for="iki-besin-yolu-b">Her geçişin verimi</label>
+  <select id="iki-besin-yolu-b"><option value="20">%20</option><option value="10">%10</option><option value="50">%50</option></select>
+  <output id="iki-besin-yolu-sonuc" for="iki-besin-yolu-a iki-besin-yolu-b"></output>
+  <p>Yüzdeler yalnız bu örnek için seçildi. Üstte iki, altta üç geçiş var. Sayılar her yoldan gelen enerjiyi gösteriyor.</p>
+</section>
 <div class="eco-tabs" role="tablist" aria-label="Besin ağı deneyleri">
 <button class="app-btn-ghost" type="button" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true" tabindex="0">01 · Besin ağını oku</button>
 <button class="app-btn-ghost" type="button" role="tab" id="tab-energy" aria-controls="panel-energy" aria-selected="false" tabindex="-1">02 · Enerjiyi hesapla</button>
@@ -104,7 +115,7 @@ body.app-page .app-content{max-width:1160px;padding-bottom:36px}.eco-lab{--leaf:
     <button type="button" class="app-btn-ghost" id="inspectWithoutGrasshopper">Çekirgesiz ağı incele</button>
   </div>
 </section>
-<details class="eco-sources"><summary>Modelin dayanakları ve sınırları</summary><ul>
+<details data-reading-sources class="eco-sources"><summary>Modelin dayanakları ve sınırları</summary><ul>
 <li><a href="https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems" target="_blank" rel="noopener">OpenStax Biology 2e · 46.1 Ecology of Ecosystems</a> — zincir, ağ ve model türleri. Buradaki sekiz düğümlü ağ özgün bir öğretim örneğidir.</li>
 <li><a href="https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems" target="_blank" rel="noopener">OpenStax Biology 2e · 46.2 Energy Flow through Ecosystems</a> — üretim ve trofik aktarım verimi. Laboratuvarın sayıları ölçüm verisi değildir.</li>
 <li><a href="https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles" target="_blank" rel="noopener">OpenStax Biology 2e · 46.3 Biogeochemical Cycles</a> — enerji akışı ile madde döngüsünün ayrımı.</li>
@@ -277,8 +288,41 @@ body.app-page .app-content{max-width:1160px;padding-bottom:36px}.eco-lab{--leaf:
       ];
     },
   });
-  const observer=new ResizeObserver(renderCanvas);canvases.forEach(canvas=>observer.observe(canvas));new MutationObserver(renderCanvas).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("resize",renderCanvas);if(document.fonts?.ready)document.fonts.ready.then(renderCanvas);
+  let pendingLabSize = 0;
+  const observer=new ResizeObserver(() => {
+    if (pendingLabSize) return;
+    pendingLabSize = requestAnimationFrame(() => {
+      pendingLabSize = 0;
+      renderCanvas();
+    });
+  });canvases.forEach(canvas=>observer.observe(canvas));new MutationObserver(renderCanvas).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("resize",renderCanvas);if(document.fonts?.ready)document.fonts.ready.then(renderCanvas);
   updateWeb();updateEnergy();updateRemoval();
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("iki-besin-yolu");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const short = +first.value, percent = +second.value;
+    const r=percent/100, long=1200-short, a=short*r*r, b=long*r**3;
+    const tag=(x,y,label,n)=>`<text x="${x}" y="${y}">${label}</text><text x="${x}" y="${y+20}" fill="#ffdd95">${fmt(n)}</text>`;
+    svg.innerHTML=`<g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M35 98Q46 53 136 53H210Q304 53 309 98" stroke="#85d8fb"/>
+    <path d="M35 142Q55 191 114 191H238Q291 191 309 142" stroke="#80e8b4"/></g>
+    ${tag(38,113,"Ot",1200)}${tag(174,22,"Fare",short*r)}${tag(106,212,"Çekirge",long*r)}${tag(240,212,"Kurbağa",long*r*r)}
+    <text x="174" y="81" fill="#85d8fb">${short} → ${fmt(a)}</text><text x="174" y="164" fill="#80e8b4">${long} → ${fmt(b)}</text>
+    <text x="306" y="113">Baykuş</text><text x="306" y="133" class="son" fill="#ffdd95">${fmt(a+b)}</text>`;
+    if(!reduce.matches) svg.querySelectorAll("path").forEach((p,i)=>p.animate([{strokeDasharray:"400 400",strokeDashoffset:400},{strokeDasharray:"400 400",strokeDashoffset:0}],500+i*250));
+    result.textContent="Baykuşa "+fmt(a)+" + "+fmt(b)+" = "+fmt(a+b)+" birim ulaştı. "+(Math.abs(a-b)<1e-7?"İki katkı eşit.":a>b?"Kısa yol önde.":"Uzun yol önde.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

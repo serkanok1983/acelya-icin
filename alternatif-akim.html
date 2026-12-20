@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Alternatif Akım: RLC Devresi, Fazörler ve Rezonans</title>
-  <meta name="description" content="Gerilimin tepesiyle akımın tepesi arasındaki süreyi ölç. Bir bobinin geciktirdiği akımı kondansatörle nasıl yeniden aynı faza getirirsin?">
+  <meta name="description" content="Bir gerilim tepesine işaret koy. Direnç, bobin ve kondansatör için akımın tepesini bulup aradaki süreyi ölç.">
   <style>
     .lab {
       display: grid;
@@ -111,6 +111,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-alanlar.js"></script>
@@ -119,7 +120,17 @@
 
 <div class="app-content">
   <h1>Alternatif Akım: RLC Devresi, Fazörler ve Rezonans</h1>
-  <p class="hint">Önce yalnız direnci seç. Dalga tepelerini say, sonra devreye bobini ve kondansatörü ekle. Rezonans düğmesine bastığında akımın tepe zamanı ve büyüklüğü nasıl değişiyor?</p>
+  <section id="faz-cetveli" class="field-study" data-after-concepts aria-labelledby="faz-cetveli-baslik">
+  <h3 id="faz-cetveli-baslik">İki tepe arasında</h3>
+  <p>Bir gerilim tepesiyle ona en yakın akım tepesini bul. Frekansı ikiye katladığında aradaki süre ve açı nasıl değişiyor?</p>
+  <svg viewBox="0 0 352 235" role="img" aria-label="Sinüs biçimli gerilim ve akımın tepeleri arasındaki zaman aralığı" aria-describedby="faz-cetveli-sonuc"></svg>
+  <label for="faz-cetveli-a">Eleman</label>
+  <select id="faz-cetveli-a"><option value="1">Bobin</option><option value="0">Direnç</option><option value="-1">Kondansatör</option></select>
+  <label for="faz-cetveli-b">Frekans</label>
+  <select id="faz-cetveli-b"><option value="50">50 Hz</option><option value="100">100 Hz</option></select>
+  <output id="faz-cetveli-sonuc" for="faz-cetveli-a faz-cetveli-b"></output>
+  <p>Kalıcı durumda ideal elemanlar kullanılıyor. İki dalga kendi tepe değerine bölünerek aynı yüksekliğe getirildi.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1593,7 +1604,14 @@
   resCanvas.addEventListener("pointercancel", endDrag);
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  let pendingLabSize = 0;
+  const ro = new ResizeObserver(() => {
+    if (pendingLabSize) return;
+    pendingLabSize = requestAnimationFrame(() => {
+      pendingLabSize = 0;
+      resize();
+    });
+  });
   [circuit, scope, resCanvas, phasor].forEach((c) => ro.observe(c));
   readParams();
   showFreq();
@@ -1601,6 +1619,32 @@
   setRunning(true);
   resize();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("faz-cetveli");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const phase = +first.value, freq = +second.value;
+    const gap=250/freq, x=102+phase*14*gap;
+    const wave=(k,y,color)=>`<polyline fill="none" stroke="${color}" stroke-width="3" points="${Array.from({length:161},(_,i)=>[32+280*i/160,y-23*Math.cos(2*Math.PI*freq*((20*i/160)-5)/1000-k*Math.PI/2)].join(",")).join(" ")}"/>`;
+    svg.innerHTML=`<text x="176" y="23" fill="#ffd278">Gerilim</text><text x="176" y="121" fill="#6cdfce">Akım</text>
+    <path d="M32 59H312M32 158H312M102 36V91M${x} 91V135" stroke="#9aadc7" fill="none" stroke-dasharray="4 3"/>
+    ${wave(0,59,"#ffd278")}${wave(phase,158,"#6cdfce")}
+    <line x1="102" x2="${x}" y1="91" y2="91" stroke="white" stroke-width="3"/>
+    <circle cx="102" cy="36" r="5"/><circle cx="${x}" cy="135" r="5"/>
+    ${[0,5,10,15,20].map(t=>`<text x="${32+14*t}" y="211">${t} ms</text>`).join("")}`;
+    if(!reduce.matches) svg.querySelectorAll("polyline").forEach(p=>p.animate([{strokeDasharray:"450 450",strokeDashoffset:450},{strokeDasharray:"450 450",strokeDashoffset:0}],700));
+    result.textContent= phase ? "Akım "+fmt(gap)+" ms "+(phase>0?"geride":"ileride")+". Bu süre çeyrek dönem, yani 90°." : "Tepeler çakışıyor. Faz farkı 0°.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

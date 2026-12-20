@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sinir Hücresi ve Aksiyon Potansiyeli: Nernst, Hodgkin–Huxley, Eşik ve İletim</title>
-<meta name="description" content="Bir sinir hücresinin içi dışına göre yaklaşık 65 mV negatiftir; bir milisaniyelik akım bunu +40 mV'ye fırlatır ve uyarı aksonda saniyede metrelerle ilerler. Üçünün de arkasında birkaç iyon ve bir kondansatör vardır.">
+<meta name="description" content="İletim hızını ölçmek için tek bir saatin gösterdiği varış zamanı yeterli mi? İki kayıt arasındaki gecikmeyi ölç.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -65,6 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .nr-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -72,7 +73,23 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="sinir-hucresi-ve-aksiyon-potansiyeli">
 <main class="app-content">
 <h1>Sinir Hücresi ve Aksiyon Potansiyeli</h1>
-<p class="hint">Bir sinir hücresinin içi dışına göre yaklaşık 65 mV negatiftir. Bu gerilim iyon derişimlerinden ve zarın hangi iyonu ne kadar geçirdiğinden gelir. Kısa bir akım darbesi onu bir milisaniyede +40 mV'ye fırlatıp geri getirir; uyarı aksonda saniyede metrelerle yol alır. Dört deneyde bu üç olguyu ölçüyorsun: dinlenim, ateşleme ve iletim. Her kartta ölçülen değer kuramın yanında durur.</p>
+<section class="field-study" id="iki-kayit" data-after-concepts aria-labelledby="iki-kayit-baslik">
+  <h3 id="iki-kayit-baslik">İkinci işaretin zamanını bul</h3>
+  <p>İlk işaret 3 ms’de yanıt veriyor. İkinci işareti taşı. Önce varış anını tahmin et, sonra saati ilerlet. Her iki işaret için ilk yükselişi ölçüyoruz.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="İki sabit işaretten geçen uyarı ve başlangıçları farklı iki zaman kaydı" aria-describedby="iki-kayit-sonuc">
+    <defs><linearGradient id="iki-kayit-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#iki-kayit-fon)"/>
+    <g id="iki-kayit-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="iki-kayit-x">İşaretlerin arası <b id="iki-kayit-x-deger"></b></label>
+    <input type="range" id="iki-kayit-x" min="2" max="12" value="8" step="1" data-unit="cm"></div>
+  <div class="field-row"><label for="iki-kayit-y">Saat <b id="iki-kayit-y-deger"></b></label>
+    <input type="range" id="iki-kayit-y" min="0" max="10" value="7" step="0.1" data-unit="ms"></div>
+  <button type="button" id="iki-kayit-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">İletiyi izle</button>
+  <output id="iki-kayit-sonuc" for="iki-kayit-x iki-kayit-y"></output>
+  <p>Çizimde hız sabit. Alttaki iki kayıt yalnız varış zamanını göstermek için çizilmiş, gerçek bir hücrenin gerilim ölçümü değil.</p>
+</section>
+<p>Şimdi zar geriliminin hangi geçişlere bağlı olduğunu incele. Son bölümde ise aksonun iletim hızını belirleyen özelliklere dön.</p>
 
 <div class="nr-tabs" role="tablist" aria-label="Sinir hücresi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-nernst" role="tab" aria-controls="panel-nernst" aria-selected="true" tabindex="0">01 · Nernst ve GHK</button>
@@ -151,8 +168,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="nr-field"><label for="t2Amp"><span>Uyarı genliği</span> <output id="t2AmpOut"></output></label><input id="t2Amp" type="range" min="0" max="100" step="0.1" value="10"></div>
 <div class="nr-field"><label for="t2Dur"><span>Uyarı süresi</span> <output id="t2DurOut"></output></label><input id="t2Dur" type="range" min="0.1" max="10" step="0.1" value="1"></div>
 <div class="nr-field"><label for="t2T"><span>Sıcaklık</span> <output id="t2TOut"></output></label><input id="t2T" type="range" min="0" max="30" step="0.1" value="6.3"></div>
-<label class="nr-check"><input type="checkbox" id="t2Ttx"> <span>TTX: Na⁺ kanalları kapalı (g<sub>Na</sub> = 0)</span></label>
-<label class="nr-check"><input type="checkbox" id="t2Tea"> <span>TEA: K⁺ kanalları kapalı (g<sub>K</sub> = 0)</span></label>
+<label class="nr-check" for="t2Ttx"><input type="checkbox" id="t2Ttx"> <span>TTX: Na⁺ kanalları kapalı (g<sub>Na</sub> = 0)</span></label>
+<label class="nr-check" for="t2Tea"><input type="checkbox" id="t2Tea"> <span>TEA: K⁺ kanalları kapalı (g<sub>K</sub> = 0)</span></label>
 <div class="nr-row"><button type="button" class="app-btn-ghost" id="t2Below">Eşiğin hemen altı</button><button type="button" class="app-btn-ghost" id="t2Above">Eşiğin hemen üstü</button><button type="button" class="app-btn-ghost" id="t2Reset">Varsayılana dön</button></div>
 <div class="nr-formula">C dV/dt = I − g<sub>Na</sub>m³h(V − E<sub>Na</sub>) − g<sub>K</sub>n⁴(V − E<sub>K</sub>) − g<sub>L</sub>(V − E<sub>L</sub>)<br>dx/dt = α<sub>x</sub>(V)(1 − x) − β<sub>x</sub>(V) x,  x = m, h, n<br>Hızlar 3<sup>(T − 6,3 °C)/10</sup> ile çarpılır</div>
 <p class="nr-note">Model, Hodgkin ve Huxley'nin 1952'de kalamar dev aksonu için kurduğu denklemlerdir; modern işaretle yazılmıştır (iç, dışa göre; dinlenim yaklaşık −65 mV). C = 1 µF/cm², g<sub>Na</sub> = 120, g<sub>K</sub> = 36, g<sub>L</sub> = 0,3 mS/cm², E<sub>Na</sub> = 50, E<sub>K</sub> = −77, E<sub>L</sub> = −54,3 mV. Zar tek bir yama gibi alınır (uzay kenetli). Uyarı 2 ms'de başlar. Tümleme RK4, dt = 0,01 ms. Tepe ölçütü, gerilimin 0 mV'yi yukarı doğru geçmesi ve bu sırada Na⁺ iletkenliğinin K⁺ iletkenliğini aşmasıdır.</p>
@@ -242,7 +259,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="nr-bottom"><article><h2>Kalınlık mı, yalıtım mı?</h2><p class="nr-note">Kablo denkleminde çap d büyüyünce iç direnç d² ile düşer, zarın yüklenmesi gereken alanı ise d ile artar. Bu yüzden boyutlar ölçeklenince hız √d ile büyür: hızı iki katına çıkarmak için dört kat kalın bir akson gerekir. Kalamar bu yolu seçmiştir. Omurgalılar ise aksonu miyelinle sarar: zar sığası yüzlerce kat azalır ve uyarı yalnız düğümlerde yeniden üretilip düğümden düğüme sıçrar. Bu modelde hız çapla doğrusal büyür.</p></article><article><h2>Sıcaklık ve hız</h2><p class="nr-note">HH kapılarının hızları her 10 °C'de 3 kat artar. Sıcak bir aksonda tepe daha kısa sürer ve uyarı daha hızlı ilerler. Kaynaklar 0,5 mm'lik tipik bir kalamar aksonu için yaklaşık 25 m/s verir; modelin 6,3 °C ve 18,5 °C'deki hızlarını bu sayıyla karşılaştır. Model tek bir aksondur: gerçek bir sinirde binlerce akson, farklı çaplar ve sıcaklıklar vardır.</p></article></div>
 </section>
 
-<details class="nr-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="nr-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p><a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK537273/">Ranvier düğümleri</a> · Miyelinli aksonda düğümlerin yerel gerilim değişimiyle ilişkisi.</p>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Negatif sayılar eksi işaretiyle (−) yazılır. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Boşluk tuşu ilk sekmede oyuncağı, dördüncü sekmede oynatmayı duraklatır.</p>
 <p>Hodgkin–Huxley denklemleri bir kalamar aksonu yamasının modelidir: kanallar sürekli iletkenlik olarak alınır, gürültü yoktur, derişimler değişmez. Nöronların çoğu başka kanal türleri de taşır. Sayfadaki her şey bir öğrenme modelidir; tıbbi bir bilgi ya da öneri içermez.</p>
 <ul>
@@ -1197,6 +1215,91 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 t1Update(); t1ToyStart(); t4Fields(); t4SweepRead();
 setTab('nernst');
 requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("iki-kayit");
+  const get=s=>stage.querySelector("#iki-kayit-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const box=(x,y,width,height,fill,rx=3)=>add("rect",{x,y,width,height,rx,fill});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  const path=(d,c=dim,w=2,fill="none")=>add("path",{d,fill,stroke:c,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round"});
+  function draw(d,t){
+    const T=3+d/2,b=76+18*d;
+    box(18,53,324,30,"#1c5871",15);
+    const u=76+36*(t-3);
+    for(let i=0;i<42;i++){
+      const x=27+i*7.4;
+      dot(x,68,Math.abs(x-u)<16?8:3,Math.abs(x-u)<16?pink:sky);
+    }
+    line(76,43,b,43,white,1);txt((76+b)/2,29,d+" cm");
+    for(const [x,y,title,s,c] of [[76,138,"A",3,gold],[b,194,"B",T,aqua]]){
+      line(x,40,x,95,c,3);txt(x,110,title,c,14);
+      txt(21,y+4,title,c);
+      line(47,y,337,y,dim,1,"3 4");
+      const X=z=>47+29*z;
+      let a="M47 "+y;
+      for(let i=1;i<=Math.round(10*t);i++){
+        const z=i/10,h=z<s?0:Math.max(0,1-Math.abs(z-s-.3)/.3);
+        a+="L"+X(z)+" "+(y-22*h);
+      }
+      path(a,c,3);
+      if(t>=s)dot(X(s),y,4,c);
+    }
+    line(47+t*29,116,47+t*29,199,white,1);
+    txt(180,225,"A  "+(t>=3?"3 ms":"…")+"     B  "+(t>=T?fmt(T)+" ms":"…"));
+    return t<3?"İlk işarete henüz ulaşmadı.":t<T?"A yanıt verdi. B henüz bekliyor.":"B "+fmt(T)+" ms’de yanıt verdi. Fark "+fmt(T-3)+" ms. Hız "+d+" ÷ "+fmt(T-3)+" = 2 cm/ms = 20 m/s.";
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "İletiyi izle";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

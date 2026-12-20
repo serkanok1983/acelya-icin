@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["fotoelektrik"] = {
   "slug": "fotoelektrik",
-  "predict": "Birer elektrona ulaşan üç fotondan kaçının enerjisi kopma çizgisini geçecek? En hızlı elektrona ne kadar enerji kalabilir?",
+  "predict": "Bir paket eşikten aşağıda kalırsa başka elektronlara gelen iki paket o farkı kapatabilir mi?",
   "transfer": {
-    "prompt": "Aynı metalden elektron koparabilen iki tek renkli ışık düşün. Biri mavi, öteki mor. Mor ışığın şiddeti daha düşükse en hızlı elektronları yine de o mu çıkarabilir?",
-    "answer": "Tek fotonlu modelde mor ışığın frekansı daha yüksek olduğundan her fotonu daha fazla enerji taşır. Aynı metal için kopma işi sabittir. En yüksek elektron enerjisi bu yüzden mor ışıkta daha büyüktür."
+    "prompt": "Aynı frekanstaki ışık ilk yüzeyde 0,8 V, ikinci yüzeyde 0,3 V durdurma gerilimi veriyor. Hangi yüzeyden çıkmak daha pahalı ve ne kadar?",
+    "answer": "İki fotonun enerjisi eşit. İkinci yüzeyden çıkan en hızlı elektron 0,5 eV daha az kinetik enerji taşıyor. O hâlde ikinci yüzeyin iş fonksiyonu 0,5 eV daha yüksek."
   },
   "title": "Fotoelektrik Olay: Akım ve Durdurma Gerilimi",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Üç kırmızı fotonun çıkaramadığı elektronu tek bir mor foton nasıl çıkarabilir? Sodyum yüzeyinde enerjiyi ölç, ardından akımı durduran gerilimi bul.",
-  "hook": "Aynı sodyum yüzeye önce seyrek mor ışık, sonra çok daha parlak kırmızı ışık gönderiyorsun. Mor ışıkta ölçülen akım, kırmızıya geçince sıfıra düşüyor. Işığı artırdığın hâlde elektronlar neden durdu?",
-  "bigIdea": "Bir elektronun sodyum yüzeyinden ayrılması için gereken en düşük enerjiye <strong>iş fonksiyonu</strong> denir. Tek fotonlu modelde bu enerjiyi bir kerede sağlamak gerekir. Fotonun enerjisinden kopma işini çıkarınca elektronun alabileceği en büyük hareket enerjisini bulursun.",
+  "tagline": "Foton enerjisini ve karşı gerilimi ayrı ayrı ayarla. Elektronun yüzeyden çıkıp çıkmadığını, çıktıysa neden karşıya varamadığını izle.",
+  "hook": "Akım yoksa metalden hiç elektron çıkmamış mıdır? Bir fotoselde ışık metal bir levhaya düşüyor. Elektronlar ikinci levhaya varırsa akım ölçüyorsun. Gösterge sıfırda. Işığın rengini mi değiştirirsin, iki levha arasındaki gerilimi mi?",
+  "bigIdea": "Tek fotonlu modelde bir foton enerjisini bir elektrona verir. Elektronun yüzeyden çıkması için gereken en küçük enerjiye <strong>iş fonksiyonu</strong> denir. Kalan enerji, elektronun en çok ne kadar hızlanabileceğini belirler.",
   "story": [
     "Ampermetre bir saniyede toplanan yükü ölçüyor. İbre iki katına çıkarsa her elektron iki kat hızlı mı geliyor? Aynı sürede iki kat fazla elektron toplanması da aynı sonucu verir. Bu iki açıklamayı ayırmak için tüpün içindeki elektrik alanını tersine çevirebilirsin.",
     "Anot elektronları geri itecek kadar eksi olduğunda önce yavaş elektronlar elenir. Gerilimin büyüklüğünü artırınca hızlılar da geri döner. Akımın sıfıra düştüğü sınır, en hızlı elektronun bile ne kadar enerjiye sahip olabileceğini söyler. Artık aynı ışık için iki ayrı ölçümün var.",
@@ -20,67 +20,84 @@ window.ACELYA_DIGEST["fotoelektrik"] = {
   ],
   "core": [
     {
-      "heading": "Işığı biraz daha açık bıraksak?",
-      "body": "Bir elektronun, tek bir atomun kapladığı alana düşen ışığın enerjisini yavaş yavaş topladığını düşün. Yarıçapı 0,1 nm alırsan bu alan yaklaşık 3,14 × 10⁻²⁰ m² olur. Metrekareye 1 mW düştüğünde elektrona saniyede ancak 3,14 × 10⁻²³ joule düşerdi. 2,36 eV biriktirmek için üç saatten fazla beklemek gerekirdi. Oysa eşik aşıldığında zayıf ışıkta bile böyle bir bekleme görülmez.",
-      "formula": "t ≈ φ / (I·πr²) ≈ 1.2×10⁴ s",
-      "formulaNote": "Bu süre varsayımsal bir birikim hesabıdır. I ışığın şiddeti, r alanı belirleyen yarıçaptır."
+      "heading": "Renk ile parlaklığı ayır",
+      "body": "Aynı renkte daha parlak bir demette saniyede daha çok foton gelebilir. Renk aynı kaldığından her foton aynı enerjiyi taşır. Işığın frekansını artırdığında ise bir tek fotonun enerjisi de artar.",
+      "more": "Işığı biraz daha açık bıraksak?",
+      "further": [
+        "<strong>Işığı biraz daha açık bıraksak?</strong> Bir elektronun, tek bir atomun kapladığı alana düşen ışığın enerjisini yavaş yavaş topladığını düşün. Yarıçapı 0,1 nm alırsan bu alan yaklaşık 3,14 × 10⁻²⁰ m² olur. Metrekareye 1 mW düştüğünde elektrona saniyede ancak 3,14 × 10⁻²³ joule düşerdi. 2,36 eV biriktirmek için üç saatten fazla beklemek gerekirdi. Oysa eşik aşıldığında zayıf ışıkta bile böyle bir bekleme görülmez.",
+        "t ≈ φ / (I·πr²) ≈ 1.2×10⁴ s",
+        "Bu süre varsayımsal bir birikim hesabıdır. I ışığın şiddeti, r alanı belirleyen yarıçaptır.",
+        "<strong>Cetveldeki beyaz çizgi</strong> Bir fotonun enerjisi E = hf = hc/λ. Dalga boyunu nanometre ile yazdığında 1.240’ı bu sayıya bölerek enerjiyi yaklaşık eV cinsinden bulabilirsin. 400 nm’de 3,10 eV elde edersin. Sodyum için çizimde kullandığımız 2,36 eV’u çıkarınca en çok 0,74 eV kalır. 620 nm’de ise foton yalnız 2,00 eV taşır. Bu durumda negatif hareket enerjili bir elektron çıkmasını bekler miydin?",
+        "K<sub>max</sub> = hf − φ  ·  f<sub>0</sub> = φ/h  ·  λ<sub>0</sub> = hc/φ",
+        "Eşik altında bu yolla elektron çıkmaz. Kₘₐₓ ifadesi ancak hf ≥ φ olduğunda kullanılır."
+      ]
     },
     {
-      "heading": "Cetveldeki beyaz çizgi",
-      "body": "Bir fotonun enerjisi E = hf = hc/λ. Dalga boyunu nanometre ile yazdığında 1.240’ı bu sayıya bölerek enerjiyi yaklaşık eV cinsinden bulabilirsin. 400 nm’de 3,10 eV elde edersin. Sodyum için çizimde kullandığımız 2,36 eV’u çıkarınca en çok 0,74 eV kalır. 620 nm’de ise foton yalnız 2,00 eV taşır. Bu durumda negatif hareket enerjili bir elektron çıkmasını bekler miydin?",
-      "formula": "K<sub>max</sub> = hf − φ  ·  f<sub>0</sub> = φ/h  ·  λ<sub>0</sub> = hc/φ",
-      "formulaNote": "Eşik altında bu yolla elektron çıkmaz. Kₘₐₓ ifadesi ancak hf ≥ φ olduğunda kullanılır."
+      "heading": "Çıkışta ne kalır?",
+      "body": "Fotonun enerjisi yüzeyin iş fonksiyonunu aştığında en hızlı elektron aradaki farkı kinetik enerji olarak alabilir. Daha derinden gelen elektronlar yüzeye ulaşana kadar enerji kaybedebilir. Ölçülen hızlar bu yüzden farklıdır.",
+      "more": "Elektronu durdurup enerjisini ölç",
+      "further": [
+        "<strong>Elektronu durdurup enerjisini ölç</strong> Elektronun yükünün büyüklüğünü e ile gösterelim. Elektron ters yöndeki bir potansiyel farkını aşarken her volt başına 1 eV hareket enerjisi harcar. İdeal tüpte 0,74 eV’luk en hızlı elektronları durdurmak için anodu katoda göre −0,74 V’a getirmek gerekir. Durdurma gerilimini yazarken bu değerin büyüklüğünü alırız.",
+        "eV<sub>0</sub> = K<sub>max</sub> = ½ m<sub>e</sub> v<sub>max</sub><sup>2</sup>",
+        "Uygulanan gerilim eksi olabilir. Durdurma gerilimi V₀ pozitif büyüklük olarak verilir."
+      ]
     },
     {
-      "heading": "Elektronu durdurup enerjisini ölç",
-      "body": "Elektronun yükünün büyüklüğünü e ile gösterelim. Elektron ters yöndeki bir potansiyel farkını aşarken her volt başına 1 eV hareket enerjisi harcar. İdeal tüpte 0,74 eV’luk en hızlı elektronları durdurmak için anodu katoda göre −0,74 V’a getirmek gerekir. Durdurma gerilimini yazarken bu değerin büyüklüğünü alırız.",
-      "formula": "eV<sub>0</sub> = K<sub>max</sub> = ½ m<sub>e</sub> v<sub>max</sub><sup>2</sup>",
-      "formulaNote": "Uygulanan gerilim eksi olabilir. Durdurma gerilimi V₀ pozitif büyüklük olarak verilir."
-    },
-    {
-      "heading": "Bir metalden ötekine ne değişir?",
-      "body": "Aynı yüzeyde iki frekans seç. İkinci ölçümden ilkini çıkarınca φ terimi kaybolur. Geriye ΔV₀ = (h/e)Δf kalır. Yatay eksene frekansı, düşey eksene durdurma gerilimini koyarsan noktaların eğiminden h’yi hesaplayabilirsin. Başka bir metalin iş fonksiyonu değiştiğinde doğrunun frekans eksenini kestiği nokta da yer değiştirir. Eğim aynı kalır.",
-      "formula": "V<sub>0</sub> = (h/e)·f − φ/e",
-      "formulaNote": "h/e = 4.136×10⁻¹⁵ V·s. Sayfanın Millikan grafiği bu doğruyu her metal için ayrı uydurur; 'Ortak eğim' satırı bütün metallere tek bir eğim dayatır."
-    },
-    {
-      "heading": "İdeal tüpten gerçek yüzeye",
-      "body": "Gerçek bir fototüp sayfadaki kadar temiz değildir. Birincisi, <strong>iş fonksiyonu yüzeye bağlıdır</strong>: gümüşün çok kristalli yüzeyinde 4.26 eV, (111) kristal yüzünde 4.74 eV ölçülür; oksit ve kirlilik değeri onda birkaç eV kaydırır. Tablolar bu yüzden anlaşamaz: sodyum için bu sayfa (CRC, çok kristalli yüzey) 2.36, OpenStax 2.46, İngilizce Vikipedi 2.75 eV yazar. İkincisi, oda sıcaklığında (kT ≈ 0.026 eV) Fermi düzeyinin biraz üstünde de elektron bulunur; gerçek akım V₀'da keskin bir köşeyle değil, yumuşak bir kuyrukla söner. Üçüncüsü ve en şaşırtıcısı <strong>temas potansiyelidir</strong>. Voltmetre iki elektrotun Fermi düzeyleri arasındaki farkı okur; elektronun aşması gereken engel ise anodun önündeki vakum düzeyidir. Enerjileri katodun Fermi düzeyinden say: elektron hf kadar yükselir; geciktirici gerilim anodun Fermi düzeyini e|V| yukarı taşır, vakum düzeyi de ondan φ<sub>anot</sub> kadar yukarıdadır. Engeli aşma koşulu hf ≥ e|V| + φ<sub>anot</sub>'tur: katodun φ'si denklemden düşer, eğim yine h/e'dir ama kesişim anodun iş fonksiyonunu verir.",
-      "formula": "eV<sub>0, ölçülen</sub> = hf − φ<sub>anot</sub>",
-      "formulaNote": "Geciktirici modda ölçülen V₀ toplayıcı elektrodun iş fonksiyonuna bağlıdır; eşiği ise katot belirler, f₀ = φ(katot)/h. Sayfa temas potansiyelini ihmal eder, bu yüzden kesişimden katodun φ'sini okursun."
+      "heading": "Elektronu elektrik alanıyla tart",
+      "body": "Elektronun hareketine karşı koyan alanı güçlendir. En hızlı elektron da toplayıcıya ulaşamaz olduğunda durdurma gerilimini bulursun. Bir elektronun bir voltluk karşı gerilimde kaybettiği enerji bir elektronvolttur.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Bir metalden ötekine ne değişir?</strong> Aynı yüzeyde iki frekans seç. İkinci ölçümden ilkini çıkarınca φ terimi kaybolur. Geriye ΔV₀ = (h/e)Δf kalır. Yatay eksene frekansı, düşey eksene durdurma gerilimini koyarsan noktaların eğiminden h’yi hesaplayabilirsin. Başka bir metalin iş fonksiyonu değiştiğinde doğrunun frekans eksenini kestiği nokta da yer değiştirir. Eğim aynı kalır.",
+        "V<sub>0</sub> = (h/e)·f − φ/e",
+        "h/e = 4.136×10⁻¹⁵ V·s. Sayfanın Millikan grafiği bu doğruyu her metal için ayrı uydurur; 'Ortak eğim' satırı bütün metallere tek bir eğim dayatır.",
+        "<strong>İdeal tüpten gerçek yüzeye</strong> Gerçek bir fototüp sayfadaki kadar temiz değildir. Birincisi, <strong>iş fonksiyonu yüzeye bağlıdır</strong>: gümüşün çok kristalli yüzeyinde 4.26 eV, (111) kristal yüzünde 4.74 eV ölçülür; oksit ve kirlilik değeri onda birkaç eV kaydırır. Tablolar bu yüzden anlaşamaz: sodyum için bu sayfa (CRC, çok kristalli yüzey) 2.36, OpenStax 2.46, İngilizce Vikipedi 2.75 eV yazar. İkincisi, oda sıcaklığında (kT ≈ 0.026 eV) Fermi düzeyinin biraz üstünde de elektron bulunur; gerçek akım V₀'da keskin bir köşeyle değil, yumuşak bir kuyrukla söner. Üçüncüsü ve en şaşırtıcısı <strong>temas potansiyelidir</strong>. Voltmetre iki elektrotun Fermi düzeyleri arasındaki farkı okur; elektronun aşması gereken engel ise anodun önündeki vakum düzeyidir. Enerjileri katodun Fermi düzeyinden say: elektron hf kadar yükselir; geciktirici gerilim anodun Fermi düzeyini e|V| yukarı taşır, vakum düzeyi de ondan φ<sub>anot</sub> kadar yukarıdadır. Engeli aşma koşulu hf ≥ e|V| + φ<sub>anot</sub>'tur: katodun φ'si denklemden düşer, eğim yine h/e'dir ama kesişim anodun iş fonksiyonunu verir.",
+        "eV<sub>0, ölçülen</sub> = hf − φ<sub>anot</sub>",
+        "Geciktirici modda ölçülen V₀ toplayıcı elektrodun iş fonksiyonuna bağlıdır; eşiği ise katot belirler, f₀ = φ(katot)/h. Sayfa temas potansiyelini ihmal eder, bu yüzden kesişimden katodun φ'sini okursun.",
+        "<strong>İki ölçümle Planck sabitini bul</strong>",
+        "Sodyumlu bir fototüpte 404,7 nm için 0,705 V, 253,7 nm için 2,525 V ölçtün. Bu iki noktadan h’yi, kopma işini ve eşik dalga boyunu hesapla. İkinci ölçümde en hızlı elektronun sürati ne olur? c = 2,9979 × 10⁸ m/s, e = 1,6022 × 10⁻¹⁹ C ve elektron kütlesi 9,109 × 10⁻³¹ kg.",
+        "Her dalga boyunu metreye çevirip f = c/λ bağıntısını kullan. Frekanslar 7,408 × 10¹⁴ ve 11,817 × 10¹⁴ Hz. İkinci değerden ilkini çıkarınca Δf ≈ 4,409 × 10¹⁴ Hz bulursun.",
+        "Einstein denklemi V₀ = (h/e)f − φ/e doğrusaldır; iki noktadan eğim ΔV₀/Δf = (2.525 − 0.705) V / (4.409×10¹⁴ Hz) = 4.128×10⁻¹⁵ V·s. Planck sabiti h = e × eğim = (1.6022×10⁻¹⁹ C)(4.128×10⁻¹⁵ V·s) = 6.614×10⁻³⁴ J·s; C·V = J olduğundan birim J·s çıkar. Kesin değer 6.626×10⁻³⁴ J·s'den yaklaşık yüzde 0.2 düşük.",
+        "Bu fark hata mı? Her V₀ ± 0.005 V'luk bir aralığa yuvarlanmıştır; aralıkta düzgün dağılan bir hatanın standart sapması 0.005 V/√3 ≈ 0.0029 V'tur. İki bağımsız hatanın farkı √2 kat büyür: eğimin standart hatası √2 × 0.0029 V / 4.409×10¹⁴ Hz ≈ 9.3×10⁻¹⁸ V·s, yani yüzde 0.22. Sonuç h = (6.614 ± 0.015)×10⁻³⁴ J·s; kesin değer bu aralığın içinde kalır, fark ölçümün kendi belirsizliği kadardır.",
+        "İş fonksiyonu: eV₀ = hf − φ ⇒ φ/e = (h/e)f₁ − V₀₁ = (4.128×10⁻¹⁵ V·s)(7.408×10¹⁴ Hz) − 0.705 V = 3.058 V − 0.705 V = 2.353 V, yani φ = 2.353 eV. Eşik: f₀ = (φ/e)/(h/e) = 2.353 V / 4.128×10⁻¹⁵ V·s = 5.700×10¹⁴ Hz ve λ₀ = c/f₀ ≈ 526 nm, yeşil ışık.",
+        "En hızlı elektron: ½m<sub>e</sub>v² = eV₀ ⇒ v = √(2eV₀/m<sub>e</sub>) = √(2 × 1.6022×10⁻¹⁹ C × 2.525 V / 9.109×10⁻³¹ kg) ≈ 9.42×10⁵ m/s. Bu, ışık hızının binde 3'ü kadardır; göreli düzeltme gerekmez.",
+        "İki çizginin durdurma geriliminden h ≈ 6,614 × 10⁻³⁴ J·s, iş fonksiyonu yaklaşık 2,35 eV ve eşik dalga boyu yaklaşık 526 nm bulunur. İki noktadan geçen doğru iki ölçümü de tam karşılar. Doğrusallığı veriye karşı sınamak için başka bir frekansta bağımsız bir gerilim ölçümü gerekir."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce <strong>Hazır dalga boyu</strong> listesindeki iki sahneyi dene. Ardından cıva çizgilerine geç. Bir sütuna toplanan akımı, ötekine onu sıfıra indiren gerilimin büyüklüğünü yaz.",
+    "intro": "Önce ışığın şiddetini değiştir. Ardından farklı renkler ve metallerle aynı durdurma ölçümünü tekrarla.",
     "experiments": [
       {
-        "title": "Kırmızı ışığı yüz kat artır",
-        "predict": "Mor ışığın şiddetini %1’e indirip kırmızıyı %100’e çıkarırsan hangi renkte elektron toplayabilirsin?",
+        "title": "Işık sayısı ve eşik",
+        "predict": "Eşik altındaki kırmızı ışığın şiddetini artırırsan artı gerilim altındaki akım değişir mi?",
         "do": "Katot olarak sodyumu seç. Gerilimi +5 V yap. Hazır dalga boylarından önce 620 nm’yi %100 şiddette, sonra 400 nm’yi %1 şiddette dene. Her ikisinde enerji çubuğunun ucunu incele.",
         "observe": "Kırmızı ışıkta akım sıfır. Mor ışıkta daha az foton gönderdiğin hâlde akım oluşuyor. Bir foton için çubuk sırasıyla 2,00 ve 3,10 eV’a uzanıyor.",
         "explain": "Fotonları farklı elektronlar soğurduğunda enerjileri tek bir elektronda birikmez. 2,36 eV sınırını mor foton tek başına geçebilir.",
         "id": "deney-esigin-altinda-parlaklik-artarsa-ne-olur"
       },
       {
-        "title": "Şiddet akımı büyütür, durdurma gerilimini değil",
-        "predict": "Işığı dört kat güçlendirirsen durdurma gerilimi ne olur: dört katına mı çıkar, iki katına mı, yoksa aynı mı kalır? Akım ne olur?",
+        "title": "En hızlı elektronu bul",
+        "predict": "Aynı dalga boyunda şiddeti iki katına çıkarırsan doyma akımı ile durdurma geriliminin hangisi değişir?",
         "do": "Sayfayı yenile: açılış ayarı sodyum, λ = 400.0 nm. Işık şiddeti'ni 25 % yap. Gerilim 0.00 V'ta ve +5.00 V'ta Akım I'yı oku, sonra <strong>Otomatik tarama</strong>'ya bas ve V₀ ölçülen'i yaz. Şiddeti 100 % yap; gerilimi önce 0.00, sonra +5.00 V'a getirip akımı oku ve taramayı tekrarla.",
         "observe": "25 % şiddette 3.76 nA (0 V) ve 4.42 nA (+5 V), 100 % şiddette 15.0 ve 17.7 nA: tam dört kat. İki taramada da durum satırı 'akım V = −0.74 V'ta sıfırlandı, V₀ = 0.735 ± 0.005 V' der; V₀ kuram 0.740 V, Fark −0.62 %. I–V grafiğinde iki eğri farklı yükseklikte ama aynı noktada sıfıra iner. Dikkat: tarama V'yi −0.74 V'ta bıraktığı için şiddeti artırdığın an akım yine 0 nA görünür.",
-        "explain": "Sayfadaki şiddet ışık gücüdür; aynı dalga boyunda saniyede gelen foton sayısıyla orantılıdır. Her foton en çok bir elektron koparır, bu yüzden akım şiddetle orantılıdır. En hızlı elektronun enerjisi ise tek fotonun getirdiği hf − φ = 3.100 − 2.36 = 0.740 eV'tur. Fark kutusundaki −0.62 % fizikten değil gerilim adımından gelir: V 0.01 V'luk adımlarla değiştiği için gerçek değer 0.73 ile 0.74 V arasında bir yerdedir ve sayfa ortayı, 0.735 V'u yazar."
+        "explain": "Sayfadaki şiddet ışık gücüdür; aynı dalga boyunda saniyede gelen foton sayısıyla orantılıdır. Her foton en çok bir elektron koparır, bu yüzden akım şiddetle orantılıdır. En hızlı elektronun enerjisi ise tek fotonun getirdiği hf − φ = 3.100 − 2.36 = 0.740 eV'tur. Fark kutusundaki −0.62 % fizikten değil gerilim adımından gelir: V 0.01 V'luk adımlarla değiştiği için gerçek değer 0.73 ile 0.74 V arasında bir yerdedir ve sayfa ortayı, 0.735 V'u yazar.",
+        "id": "deney-siddet-akimi-buyutur-durdurma-gerilimini-degil"
       },
       {
-        "title": "Beş çizgi, bir doğru: Planck sabitini ölç",
-        "predict": "Sodyumda yalnız birbirine yakın iki çizgiyle h'yi kaç yüzde doğru bulursun? Beş çizgiye çıkınca hata ne kadar küçülür? Kesişimden okunacak φ tablodaki 2.36 eV'a ne kadar yaklaşır?",
+        "title": "Doğrunun eğimini ölç",
+        "predict": "Frekansı eşit adımlarla artırdığında durdurma geriliminin artışları birbirine yakın mı?",
         "do": "<strong>Temizle</strong>'ye bas. Sodyumda Hazır dalga boyu listesinden Hg 435.8 nm'yi seçip <strong>Ölçümü kaydet</strong>'e bas (tarama kendiliğinden yapılır), aynısını 404.7 nm için yap; Ölçülen h, Fark (h) ve belirsizliği not et. Sonra 365.0, 312.6 ve 253.7 nm'yi de kaydedip aynı kutuları yeniden oku.",
         "observe": "V₀ sırasıyla 0.485, 0.705, 1.035, 1.605 ve 2.525 V çıkar. İki yakın çizgiyle h = 6.668×10⁻³⁴ J·s, Fark +0.63 %, belirsizlik ± 1.86 %, kesişimden φ = 2.378 eV. Beş çizgiyle h = 6.618×10⁻³⁴ J·s, Fark −0.12 %, belirsizlik ± 0.18 %: on kat daha iyi. Kesişimden φ = 2.356 eV (tablo ≈ 2.36 eV), Eşik f₀ = 5.704×10¹⁴ Hz (kuram 5.706).",
-        "explain": "Einstein denklemi V₀ = (h/e)f − φ/e eğimi h/e olan bir doğrudur: eğimi e ile çarparsan h'yi, kesişimi −e ile çarparsan φ'yi bulursun. Her V₀ ± 0.005 V'luk bir aralığa yuvarlanmıştır ve eğimin hatası bu yuvarlamanın frekans yayılımına oranıdır. 435.8 ile 404.7 nm arasında yalnız 0.53×10¹⁴ Hz vardır; 253.7 nm'ye uzanınca yayılım 4.9×10¹⁴ Hz'e çıkar ve aynı yuvarlama eğimi çok daha az oynatır."
+        "explain": "Einstein denklemi V₀ = (h/e)f − φ/e eğimi h/e olan bir doğrudur: eğimi e ile çarparsan h'yi, kesişimi −e ile çarparsan φ'yi bulursun. Her V₀ ± 0.005 V'luk bir aralığa yuvarlanmıştır ve eğimin hatası bu yuvarlamanın frekans yayılımına oranıdır. 435.8 ile 404.7 nm arasında yalnız 0.53×10¹⁴ Hz vardır; 253.7 nm'ye uzanınca yayılım 4.9×10¹⁴ Hz'e çıkar ve aynı yuvarlama eğimi çok daha az oynatır.",
+        "id": "deney-bes-cizgi-bir-dogru-planck-sabitini-olc"
       },
       {
-        "title": "Metali değiştir: eğim aynı, eşik farklı",
-        "predict": "Sezyumda ve çinkoda doğru aynı eğimle mi çıkar? Sodyuma hiçbir şey yaptırmayan sarı ışık sezyumda ne yapar? Morötesi bir çizgi çinkodan her zaman elektron koparır mı?",
+        "title": "Yüzeyleri karşılaştır",
+        "predict": "Aynı ışık çizgilerini iki farklı metalde ölçersen doğruların eğimleri mi, yatay ekseni kestikleri yerler mi değişir?",
         "do": "Sodyumun beş noktası dururken <strong>Katot metali</strong>'ni Sezyum yap ve 579.1, 546.1, 435.8, 404.7, 365.0 nm'de Ölçümü kaydet'e bas. Sonra Çinko'yu seç; önce 365.0, sonra 312.6 ve 253.7 nm'yi kaydetmeyi dene. Millikan grafiğine ve altındaki listeye bak.",
         "observe": "Sezyumda sarı çizgi bile V₀ = 0.195 V verir; doğru h = 6.595×10⁻³⁴ J·s (−0.48 %), φ = 1.935 eV, f₀ = 4.702×10¹⁴ Hz. Çinkoda 365.0 nm morötesi olduğu hâlde 'Hiçbir gerilimde akım yok' yazar; 312.6 ve 253.7 nm 0.335 ve 1.255 V verir: h = 6.620×10⁻³⁴ J·s (−0.09 %), φ = 3.628 eV. Üç doğru paraleldir; liste 'Ortak eğim (3 metal, 12 nokta, paralel doğrular) · h = 6.612×10⁻³⁴ J·s (−0.21 %)' der.",
-        "explain": "Eğim h/e evrenseldir; metalin kimliği yalnız kesişimde, yani φ'de saklıdır. Einstein 1905'te tam bunu öngörmüştü. Sayfadaki çinkonun eşiği 341.6 nm'dir; 365.0 nm'lik foton 3.397 eV getirir, 3.63 eV'luk bedeli ödeyemez. Sezyumun eğimi en çok sapar: beş çizgisi yalnız 3.0×10¹⁴ Hz'lik bir aralığa yayılır (sodyumda 4.9×10¹⁴ Hz) ve yuvarlama hataları doğruyu yatıracak biçimde dizilir. Düşük frekanslarda V₀ yukarı yuvarlanır (579.1 nm'de kuram 0.191 V, ölçülen 0.195 V), en yüksek frekansta aşağı (365.0 nm'de 1.447 yerine 1.445 V)."
+        "explain": "Eğim h/e evrenseldir; metalin kimliği yalnız kesişimde, yani φ'de saklıdır. Einstein 1905'te tam bunu öngörmüştü. Sayfadaki çinkonun eşiği 341.6 nm'dir; 365.0 nm'lik foton 3.397 eV getirir, 3.63 eV'luk bedeli ödeyemez. Sezyumun eğimi en çok sapar: beş çizgisi yalnız 3.0×10¹⁴ Hz'lik bir aralığa yayılır (sodyumda 4.9×10¹⁴ Hz) ve yuvarlama hataları doğruyu yatıracak biçimde dizilir. Düşük frekanslarda V₀ yukarı yuvarlanır (579.1 nm'de kuram 0.191 V, ölçülen 0.195 V), en yüksek frekansta aşağı (365.0 nm'de 1.447 yerine 1.445 V).",
+        "id": "deney-metali-degistir-egim-ayni-esik-farkli"
       }
     ]
   },
@@ -99,16 +116,14 @@ window.ACELYA_DIGEST["fotoelektrik"] = {
     }
   ],
   "worked": {
-    "title": "İki ölçümle Planck sabitini bul",
-    "prompt": "Sodyumlu bir fototüpte 404,7 nm için 0,705 V, 253,7 nm için 2,525 V ölçtün. Bu iki noktadan h’yi, kopma işini ve eşik dalga boyunu hesapla. İkinci ölçümde en hızlı elektronun sürati ne olur? c = 2,9979 × 10⁸ m/s, e = 1,6022 × 10⁻¹⁹ C ve elektron kütlesi 9,109 × 10⁻³¹ kg.",
+    "title": "Gösterge neden sustu?",
+    "prompt": "Bir yüzeyin iş fonksiyonu 2,3 eV. Foton başına 3,1 eV geliyor. Karşı gerilim 0,5 V iken en hızlı elektron toplayıcıya ulaşabilir mi?",
     "steps": [
-      "Her dalga boyunu metreye çevirip f = c/λ bağıntısını kullan. Frekanslar 7,408 × 10¹⁴ ve 11,817 × 10¹⁴ Hz. İkinci değerden ilkini çıkarınca Δf ≈ 4,409 × 10¹⁴ Hz bulursun.",
-      "Einstein denklemi V₀ = (h/e)f − φ/e doğrusaldır; iki noktadan eğim ΔV₀/Δf = (2.525 − 0.705) V / (4.409×10¹⁴ Hz) = 4.128×10⁻¹⁵ V·s. Planck sabiti h = e × eğim = (1.6022×10⁻¹⁹ C)(4.128×10⁻¹⁵ V·s) = 6.614×10⁻³⁴ J·s; C·V = J olduğundan birim J·s çıkar. Kesin değer 6.626×10⁻³⁴ J·s'den yaklaşık yüzde 0.2 düşük.",
-      "Bu fark hata mı? Her V₀ ± 0.005 V'luk bir aralığa yuvarlanmıştır; aralıkta düzgün dağılan bir hatanın standart sapması 0.005 V/√3 ≈ 0.0029 V'tur. İki bağımsız hatanın farkı √2 kat büyür: eğimin standart hatası √2 × 0.0029 V / 4.409×10¹⁴ Hz ≈ 9.3×10⁻¹⁸ V·s, yani yüzde 0.22. Sonuç h = (6.614 ± 0.015)×10⁻³⁴ J·s; kesin değer bu aralığın içinde kalır, fark ölçümün kendi belirsizliği kadardır.",
-      "İş fonksiyonu: eV₀ = hf − φ ⇒ φ/e = (h/e)f₁ − V₀₁ = (4.128×10⁻¹⁵ V·s)(7.408×10¹⁴ Hz) − 0.705 V = 3.058 V − 0.705 V = 2.353 V, yani φ = 2.353 eV. Eşik: f₀ = (φ/e)/(h/e) = 2.353 V / 4.128×10⁻¹⁵ V·s = 5.700×10¹⁴ Hz ve λ₀ = c/f₀ ≈ 526 nm, yeşil ışık.",
-      "En hızlı elektron: ½m<sub>e</sub>v² = eV₀ ⇒ v = √(2eV₀/m<sub>e</sub>) = √(2 × 1.6022×10⁻¹⁹ C × 2.525 V / 9.109×10⁻³¹ kg) ≈ 9.42×10⁵ m/s. Bu, ışık hızının binde 3'ü kadardır; göreli düzeltme gerekmez."
+      "Yüzeyden çıkışta en çok 3,1 − 2,3 = 0,8 eV kalır.",
+      "Karşı gerilim her elektrondan 0,5 eV alır.",
+      "En hızlı elektronun geriye 0,3 eV enerjisi kaldı. Bu elektron toplayıcıya ulaşır."
     ],
-    "result": "İki çizginin durdurma geriliminden h ≈ 6,614 × 10⁻³⁴ J·s, iş fonksiyonu yaklaşık 2,35 eV ve eşik dalga boyu yaklaşık 526 nm bulunur. İki noktadan geçen doğru iki ölçümü de tam karşılar. Doğrusallığı veriye karşı sınamak için başka bir frekansta bağımsız bir gerilim ölçümü gerekir."
+    "result": "Akımı kesmek için gerilimin büyüklüğünü 0,8 V’a çıkarmak gerekir. Daha yavaş elektronlar bu değerden önce geri döner."
   },
   "misconceptions": [
     {
@@ -180,15 +195,15 @@ window.ACELYA_DIGEST["fotoelektrik"] = {
   },
   "quiz": [
     {
-      "question": "Sodyum katotta 400 nm ışık V₀ = 0.74 V veriyor (φ ≈ 2.36 eV). Şiddeti iki katına çıkarıp dalga boyunu 200 nm'ye indirirsen V₀ yaklaşık kaç volt olur?",
+      "question": "Bir yüzeyin iş fonksiyonu 2 eV. Gelen foton 3,2 eV taşıyor. Akımı kesecek karşı gerilimin büyüklüğü kaç volttur?",
       "options": [
-        "0.74 V; ne şiddet ne dalga boyu V₀'ı değiştirir",
-        "1.48 V; frekans iki katına çıktığı için V₀ da iki katına çıkar",
-        "3.84 V; şiddet etkisizdir, fotonun fazladan getirdiği 3.10 eV olduğu gibi V₀'a eklenir",
-        "2.96 V; şiddetin ve frekansın etkileri çarpılır"
+        "2 V",
+        "3,2 V",
+        "1,2 V",
+        "5,2 V"
       ],
       "answer": 2,
-      "explanation": "Şiddet V₀'ı etkilemez, frekans etkiler. 200 nm'lik foton 1239.84/200 = 6.20 eV taşır; en büyük kinetik enerji 6.20 − 2.36 = 3.84 eV, yani V₀ = 3.84 V. Frekans iki katına çıkınca V₀ beş kattan fazla büyür, çünkü denklemde sabit bir −φ terimi var: V₀ frekansın doğrusal bir fonksiyonudur ama frekansla orantılı değildir. Sayfada λ'yı 200.0 nm'ye getir: V₀ kuram 3.839 V."
+      "explanation": "En büyük kinetik enerji 3,2 − 2 = 1,2 eV olur. Bu enerjiyi geri alan karşı gerilim 1,2 V’tur."
     },
     {
       "question": "620 nm ışık sodyuma foton başına yaklaşık 2,00 eV aktarıyor. Kopma işi 2,36 eV. Saniyedeki foton sayısı üç katına çıkarsa bu modelde ne görürsün?",
@@ -268,5 +283,12 @@ window.ACELYA_DIGEST["fotoelektrik"] = {
       "question": "İki fotonun toplam enerjisi kopma işini aşıyor. Hangi ayrıntı bu toplamı tek elektron için kullanamayacağını gösteriyor?",
       "description": "İki kırmızı foton iki ayrı noktaya ulaştı. Her birinin enerjisi eşiğin 0,36 eV altında ve elektron sayacı sıfırda."
     }
+  },
+  "reading": {
+    "question": "Akım yoksa metalden hiç elektron çıkmamış mıdır?",
+    "intro": "Bir fotoselde ışık metal bir levhaya düşüyor. Elektronlar ikinci levhaya varırsa akım ölçüyorsun. Gösterge sıfırda. Işığın rengini mi değiştirirsin, iki levha arasındaki gerilimi mi?",
+    "lens": "Her paketin karşısındaki enerji işaretini beyaz eşikle karşılaştır. Yüzeyden çıkan noktaların sayısını ve her birine kalan enerjiyi ayrı oku.",
+    "practice": "Çıkış ile varışı ayır",
+    "takeaway": "Önce fotonun yüzeyden elektron çıkarıp çıkaramayacağını belirle. Sonra en hızlı elektronun karşı alanı aşacak enerjisi olup olmadığını sor. Akımın kesilmesi bu iki aşamadan birinde açıklanabilir."
   }
 };

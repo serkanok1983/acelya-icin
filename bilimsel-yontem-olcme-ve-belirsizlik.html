@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bilimsel Yöntem, Ölçme ve Belirsizlik: Basamak, Yayılım, Hata ve Uydurma</title>
-<meta name="description" content="Her ölçüm üç şey taşır: sayı, birim ve belirsizlik. Bir ölçeği oku, belirsizliği formülden ve Monte Carlo ile geçir, sistematik hatayı kalibrasyonla yakala, modelini artıklara sorgulat.">
+<meta name="description" content="Aynı kenarı defalarca ölç. Ortalamanın bir değerde toplanmasıyla doğru değere yaklaşması arasındaki farkı referans çizgisinden oku.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -66,6 +66,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .mb-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -73,7 +74,30 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="bilimsel-yontem-olcme-ve-belirsizlik">
 <main class="app-content">
 <h1>Bilimsel Yöntem, Ölçme ve Belirsizlik</h1>
-<p class="hint">Bir ölçüm üç şey taşır: sayı, birim ve belirsizlik. Burada dördünü de ölçerek göreceksin: bir ölçeği okumanın belirsizliğini, formülden geçen belirsizliği, ortalamanın neyi düzeltip neyi düzeltemediğini ve bir modelin veriye gerçekten uyup uymadığını. Her kartta ölçülen değer kuramın yanında durur. Bu sayfa <a href="onsart.html#temel-fizik">Temel Fizik</a> önşartındaki mekanik rotasının ilk durağıdır.</p>
+<section class="field-study" data-after-concepts id="cetvelin-sifiri" aria-labelledby="cetvelin-sifiri-baslik">
+  <h3 id="cetvelin-sifiri-baslik">Açıklığı değiştirmeden düzelt</h3>
+  <p>Referans uzunluk 50 mm. İlk 12 okumayı topla ve sabit düzeltmeyi artır. Beyaz elması sarı çizgi üzerine getir. En sağ ve en sol okumaların arası değişti mi?</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Sarı referans çizgisinin çevresinde her satır bir okumayı gösterir. Alttaki şerit açıklığı, elmas ortalamayı gösteriyor." aria-describedby="cetvelin-sifiri-sonuc">
+    <defs>
+      <linearGradient id="cetvelin-sifiri-zemin" x2=".9" y2="1">
+        <stop stop-color="#1d3d57"/><stop offset="1" stop-color="#091628"/>
+      </linearGradient>
+    </defs>
+    <rect width="352" height="258" fill="url(#cetvelin-sifiri-zemin)"/>
+    <g id="cetvelin-sifiri-sahne"></g>
+  </svg>
+  <div class="field-row">
+    <label for="cetvelin-sifiri-a">Okuma <b id="cetvelin-sifiri-a-deger"></b></label>
+    <input id="cetvelin-sifiri-a" type="range" min="1" max="12" step="1" value="6">
+  </div>
+  <div class="field-row">
+    <label for="cetvelin-sifiri-b">Çıkarılan pay <b id="cetvelin-sifiri-b-deger"></b></label>
+    <input id="cetvelin-sifiri-b" type="range" min="0" max="1" step="0.05" value="0.25">
+  </div>
+  <button id="cetvelin-sifiri-oynat" type="button" style="min-height:44px;margin:.55rem 0" class="app-btn-ghost">Okumaları ekle</button>
+  <output id="cetvelin-sifiri-sonuc" for="cetvelin-sifiri-a cetvelin-sifiri-b"></output>
+  <p>Bu örnekte referansın belirsizliğini ihmal ettik. Ortalamayı bu sayıya eşitlemek, başka uzunluklarda da doğru ölçtüğünü tek başına göstermez. Ölçmeyi hareket deneylerinde de kullanmak için <a href="onsart.html#temel-fizik">Temel Fizik rotasını</a> izleyebilirsin.</p>
+</section>
 
 <div class="mb-tabs" role="tablist" aria-label="Ölçme ve belirsizlik deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-read" role="tab" aria-controls="panel-read" aria-selected="true" tabindex="0">01 · Anlamlı basamak ve yuvarlama</button>
@@ -299,7 +323,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
 </section>
 
-<details class="mb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="mb-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Kutulara ondalık virgül ya da nokta yazabilirsin. Bütün rastgele süreçler tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. Normal sayılar Box–Muller dönüşümüyle üretilir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; boşluk tuşu 03. sekmedeki ölçümü duraklatır.</p>
 <p>Okuyucu modeli algı hatası içermez; gerçek bir okuyucuda paralaks ve kestirim alışkanlıkları ek belirsizlik getirir. Monte Carlo girdileri normal dağılımlıdır; GUM Ek 1, dikdörtgen ya da üçgen dağılımlı girdilere de izin verir. Kalibrasyonda referans mastarların belirsizliği ihmal edilir. Uydurmada x hatasızdır. Komşu sayfalar: <a href="normal-dagilim.html">Normal Dağılım</a> (σ/√n ve merkezî limit), <a href="sarkac.html">Sarkaç</a> (g ölçümünün arkasındaki fizik), <a href="rastgele-yuruyus.html">Rastgele Yürüyüş</a> (√n yasası), rotanın sonraki durağı <a href="vektorler.html">Vektörler</a>.</p>
 <ul>
@@ -1295,6 +1319,84 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 rdRestart(); sfUpdate(true); rnUpdate(); prLoadDefaults('pendulum'); prCompute(); syStart(false); ftCompute();
 setTab('read');
 requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("cetvelin-sifiri-" + key);
+  const first = get("a"), second = get("b"), play = get("oynat");
+  const label = play.textContent, units = ["","mm"];
+  const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 4 });
+  const f = x => number.format(Math.abs(x) < 0.00005 ? 0 : x);
+  const gold = "#ffdb85", mint = "#74edda", blue = "#94cdff", coral = "#ff9687", grid = "#547492";
+  function render(report = true) {
+    [first,second].forEach((input,i) => {
+      const value = (f(+input.value) + " " + units[i]).trim();
+      get(i ? "b-deger" : "a-deger").textContent = value;
+      input.setAttribute("aria-valuetext",value);
+    });
+    const a = +first.value, b = +second.value;
+    let svg = "";
+    const dot = (x,y,c,r=5) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+    const line = (x,y,u,v,c,w=2,d="") => svg += '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+    const path = (d,c,w=2,fill="none") => svg += '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round"/>';
+    const text = (x,y,t,c="#f1f7ff",s=15) => svg += '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+    const data=[6,8,5,7,3,4,6,2,7,4,5,3].slice(0,a).map(t=>50+t/10-b);
+    const x=v=>176+170*(v-50);
+    const mean=data.reduce((s,v)=>s+v,0)/a, lo=Math.min(...data), hi=Math.max(...data);
+    for(let j=-8;j<=8;j++){
+      line(176+j*17,28,176+j*17,28+(j%4===0?11:6),blue,1);
+      if(j%4===0) text(176+j*17,20,f(50+j/10),blue,13);
+    }
+    line(176,38,176,224,gold,2,"4 3");
+    data.forEach((v,i)=>{
+      const y=51+i*12;
+      line(x(v),y,x(v+b),y,grid,2);
+      dot(x(v+b),y,grid,3);
+      dot(x(v),y,mint,4);
+    });
+    line(x(lo),209,x(hi),209,mint,5);
+    for(const v of [lo,hi]) line(x(v),201,x(v),217,mint);
+    path("M"+x(mean)+" 200l9 9-9 9-9-9Z","white",1,"white");
+    text(176,242,"Ortalama  "+f(mean)+" mm");
+    const result = "Ortalama "+f(mean)+" mm. Açıklık "+f(hi-lo)+" mm. "+(Math.abs(mean-50)<1e-8?"Ortalama referansla çakışıyor.":"Referanstan fark "+f(mean-50)+" mm.");
+    get("sahne").innerHTML = svg;
+    if (report) get("sonuc").textContent = result;
+  }
+  let frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = label;
+    render();
+  }
+  first.addEventListener("input",stop);
+  second.addEventListener("input",stop);
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      first.value = first.max;
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara adımları elle inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Ara değerleri okumak için hareketi durdurabilirsin.";
+    const start = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, Math.max(0, now-start) / 3600);
+      const value = +first.min + Math.round(progress*(first.max-first.min)/first.step)*first.step;
+      if (+first.value !== value) {
+        first.value = value;
+        render(false);
+      }
+      if (progress === 1) stop();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  render();
 })();
 </script>
 </body>
