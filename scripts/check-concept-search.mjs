@@ -100,6 +100,29 @@ async function checkSearch(browser, width, height) {
       await page.waitForFunction(href => document.activeElement?.getAttribute("href") === href, href);
     }
 
+    // Ders içindeki bölüm geçişleri tarayıcıda geri alınabilir. Üst çubuktaki
+    // Ana sayfa ise tek dokunuşla aramaya ve seçilen karta dönmeli.
+    await search.fill("otonom");
+    const lesson = body.locator('a.menu-card[href="otonom-araclar-ve-iha.html"]');
+    await lesson.click();
+    const sections = page.locator(".reading-map");
+    const practice = sections.getByRole("link", { name: "Dene", exact: true });
+    if (mobile) await practice.tap();
+    else await practice.press("Enter");
+    await page.waitForURL(url => url.hash === "#uygulama-baslik");
+    if (!mobile) {
+      await sections.getByRole("link", { name: "Sınama" }).press("Enter");
+      await page.goBack();
+      await page.waitForURL(url => url.hash === "#uygulama-baslik");
+      await sections.getByRole("link", { name: "Örnek" }).press("Enter");
+    }
+    const back = page.getByRole("link", { name: "Ana sayfaya dön" });
+    if (mobile) await back.tap();
+    else await back.click();
+    await page.waitForURL(home, { timeout: 6000 });
+    assert.equal(await search.inputValue(), "otonom");
+    await page.waitForFunction(() => document.activeElement?.getAttribute("href") === "otonom-araclar-ve-iha.html");
+
     await search.fill("boş iskele");
     if (mobile) await page.getByRole("combobox", { name: "Kategori", exact: true }).selectOption("mat");
     else await page.locator('#categoryTabs [data-cat="mat"]').press("Enter");

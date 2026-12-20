@@ -870,10 +870,31 @@ window.AcelyaTouch = (function () {
       const catalogPath = new URL(".", home.href).pathname;
       if (referrer.origin === location.origin &&
           (referrer.pathname === catalogPath || referrer.pathname === new URL(home.href).pathname)) {
+        // Bölüm bağlantıları da geçmişe girer. Her adımda kataloğa olan uzaklığı
+        // sakla. Geri ve ileri gezinirken eski değeri yeniden kullan.
+        let steps = 0;
+        function rememberCatalogDistance() {
+          const saved = history.state?.acelyaCatalogSteps;
+          if (Number.isInteger(saved) && saved > 0) {
+            steps = saved;
+            return;
+          }
+          steps++;
+          try {
+            history.replaceState({ ...history.state, acelyaCatalogSteps: steps }, "");
+          } catch (_) {
+            // Geçmişe yazılamıyorsa normal bağlantıyı kullan.
+            window.removeEventListener("hashchange", rememberCatalogDistance);
+          }
+        }
+        window.addEventListener("hashchange", rememberCatalogDistance);
+        rememberCatalogDistance();
         home.addEventListener("click", (event) => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const distance = history.state?.acelyaCatalogSteps;
+          if (!Number.isInteger(distance) || distance < 1 || distance >= history.length) return;
           event.preventDefault();
-          history.back();
+          history.go(-distance);
         });
       }
     }
