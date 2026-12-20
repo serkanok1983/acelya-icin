@@ -807,7 +807,7 @@
     [
       ["Bilet numarasını değiştir", "Numaranın başına M harfi geldi. Satış kaydını yazan kod da kapıdaki okuma yazılımı da bu numarayı alıyor. İki koldan birini seçip ilk durağını bul."],
       ["Doğrudan kullananı bul", "M053 kodunun sonundaki üç rakamı saklayan bir kayıt ile dört karakteri birden arayan bir okuyucu düşün. Hangi ikisini birlikte denersin?"],
-      ["Son kullanıcıya ulaş", "Dosyadan ekrana kadar bütün yolları say. Kasada kesilen biletin okunduğunu ve gün sonu toplamına bir kez girdiğini ayrı ayrı nasıl sınarsın?"],
+      ["Son kullanıcıya ulaş", "Kayıt 053’ü sakladı. Okuyucu M053 arıyor. Tek bir satış görüyorsun ama kapı kapalı. Hangi deneme farkı ortaya çıkardı?"],
     ],
     (p,t) => {
       // WebKit’te önceki karenin izi kalmasın diye zemini de her karede boya.
@@ -817,7 +817,7 @@
       const nodes=[[109,190,"Bilet"],[371,108,"Kayıt"],[371,282,"Okuma"],[669,85,"Gün sonu"],[669,198,"Kasa"],[669,311,"Giriş"]];
       const links=[[0,1],[0,2],[1,3],[1,4],[2,5]];
       const depth=[0,1,1,2,2,2].map((d,j)=>from ? (j===1 ? 0 : [3,4].includes(j) ? 1 : -1) : d);
-      const now=t*(from?1:2), lit=i=>depth[i]>=0&&depth[i]<=now;
+      const now=phase(t,0,0.88)*(from?1:2), lit=i=>depth[i]>=0&&depth[i]<=now;
       p.text(398,27,from?"Kayıt değişti   ·   Satış saati eklendi":"Biçim değişti   ·   053 → M053",22,sun);
       for(const [i,j] of links){
         const [x,y]=nodes[i], [xx,yy]=nodes[j], d=depth[i];
@@ -858,6 +858,19 @@
           p.arrow(x-9,y-13,x+10,y-13,col,3,7);
         }
         p.text(x,y+16,n,21,lit(i)?white:faint);
+        if (i===1 && lit(i)) p.text(x,y-58,from?"00.00":"053",21,sun);
+        if (i===2 && lit(i)) p.text(x,y-58,"M053",21,sea);
+      }
+      // Bir modüle ulaşmak ve iş kuralının sağlanması ayrı bulgulardır.
+      if(t>=0.88){
+        const results=from?["30 Nisan","1 Mayıs",""] : ["1 satış","M053","Kapalı"];
+        for (let j=0; j<3; j++) {
+          if(!results[j])continue;
+          const [,y] = nodes[j+3];
+          const failed = from ? j===0 : j===2;
+          p.box(457,y-18,124,36,deep,failed?red:sea,8);
+          p.text(519,y,results[j],21,failed?red:sea);
+        }
       }
       const count=d=>nodes.filter((_,j)=>lit(j)&&depth[j]===d).length;
       p.text(44,368,"Doğrudan  "+count(1),21,sea,"left");
@@ -874,7 +887,7 @@
       captions:[null,[
         "Bu kez satış kaydına işlem saati ekledik. Bilet numarası aynı. Sarı çerçeveden çıkıp ok yönünde ilerleyen iki paketi izle.",
         "İşlem gece yarısına denk gelirse satış hangi güne yazılır? Fişteki saatle gün sonu raporunu karşılaştırmayı düşün. Gri kalan kolu izle.",
-        "Kayıt doğrudan iki ekrana bilgi veriyor. Bu iki ekrandan başka bir parçaya giden ok var mı? Olası etkiyi sayarken değişikliğin başladığı parçayı dışarıda tut.",
+        "Kasada 1 Mayıs yazıyor. Aynı satış gün sonu raporunda 30 Nisan’a kaydı. Giriş kolu bu hatayı gösterebilir mi?",
       ]],
     },
   );

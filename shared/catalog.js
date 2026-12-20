@@ -1132,7 +1132,7 @@ window.ACELYA_CATALOG = {
   },
   "bicimsel-diller-ve-otomata-teorisi": {
     "title": "Otomatlar: Dört Daireyle Düşünen Makine",
-    "tagline": "Dört daire bir dizgiyi yargılar, bir yığın parantez sayar. Makineni kur; NFA'yı DFA'ya çevir, düzenli ifadeyi otomata dönüştür, ayrıştırma ağaçlarını say ve her iddiayı bütün kısa dizgilerde sına.",
+    "tagline": "Lamba düğmesiyle birlerin tek mi çift mi olduğunu izle. Sıfırlar için ikinci bir lamba ekle ve iki kabul kuralının nerede ayrıldığını bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -1203,7 +1203,7 @@ window.ACELYA_CATALOG = {
   },
   "bilgisayar-sistemleri-ve-mimarisi": {
     "title": "Bilgisayar Mimarisi: Bir Saat Çevriminin İçi",
-    "tagline": "Bir komut bitlerle başlar, saat çevrimleriyle biter. İkiye tümleyen ve kayan nokta, beş aşamalı boru hattı, önbellek ve Amdahl yasası: dört deneyde sayfanın saydığını kuramın söylediğiyle karşılaştır.",
+    "tagline": "Üç komutun aynı anda nerede olduğunu bul. Bir komutu öne alıp bekleme süresini değiştir, aynı verilerin ikinci okumada neden daha hızlı gelebileceğini dene.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -3977,7 +3977,7 @@ window.ACELYA_CATALOG = {
   },
   "hesaplama-teorisi": {
     "title": "Hesaplama Teorisi: Makinelerin Yapamayacağı Şeyler",
-    "tagline": "1936'da, ortada tek bir bilgisayar yokken 'hesaplamak' sözcüğü tanımlandı ve hiçbir makinenin cevaplayamayacağı bir soru bulundu. Burada o makineyi kendin kurar, o soruya köşegende kendi gözünle bakarsın.",
+    "tagline": "Şeritte tek bir kareye bakarak bir çizgi ekle. Son kuralı değiştir ve iki hücre arasında gidip gelen kafanın aynı yere ne zaman döndüğünü bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4372,7 +4372,7 @@ window.ACELYA_CATALOG = {
   },
   "internet-ve-ag-teknolojileri": {
     "title": "İnternet: Paket, Pencere, Önek, Ad",
-    "tagline": "Paket yolunu nasıl bulur, kaybolan veri nasıl tamamlanır, bir adres hangi ağa aittir, bir ad nasıl sayıya döner? Dört sekmeli öğretim ağında gecikmeyi, verimi, önekleri ve DNS sorgularını say, kuramla karşılaştır.",
+    "tagline": "KALEM’in parçalarını iki farklı sırada al. Bir harf eksikken uygulamanın ne okuyabildiğini bul, sonra KARTAL’ın bir parçasını iki kez teslim al.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4406,7 +4406,7 @@ window.ACELYA_CATALOG = {
   },
   "isaretciler-ve-bellek-yonetimi": {
     "title": "İşaretçiler ve Bellek: Adresi Elinde Tutmak",
-    "tagline": "Bir adresi elinde tutmak hem güç hem sorumluluktur. Bayt bayt görünen bir model bellekte işaretçiyi ilerlet, ayırıcının belleği nasıl parçaladığını say, taşmayı ve sarkan işaretçiyi adım adım izle.",
+    "tagline": "Aynı ölçümleri iki farklı boyda sakla. Bir işaretçiyle üçüncü değeri bul, son öğeyle dizinin bittiği sınırı ayır ve belleğin ne zaman bırakılabileceğini araştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4496,7 +4496,7 @@ window.ACELYA_CATALOG = {
   },
   "isletim-sistemleri-ve-linux": {
     "title": "İşletim Sistemi: Donanımı Paylaştıran Hakem",
-    "tagline": "Tek işlemci, sınırlı bellek, ortak bir sayaç, tek bir disk: işletim sistemi dördünü de paylaştırır. Bekleyişi, sayfa hatalarını, kaybolan güncellemeleri ve inode'ları say; her sayıyı kuramıyla karşılaştır.",
+    "tagline": "Tek işlemcide fotoğraf, ses ve bir harf sıraya giriyor. Harfin ilk ne zaman çizildiğini ölç. Zaman dilimini kısaltıp işler arasında geçişin maliyetini say.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5614,7 +5614,7 @@ window.ACELYA_CATALOG = {
   },
   "kuantum-hesaplama": {
     "title": "Kuantum Hesaplama: Kübit, Dolanıklık ve Girişim",
-    "tagline": "İki yarım ok bir çıkışta birleşiyor, ötekinde birbirini götürüyor. Araya Z kapısını koy. Tek bir işaret, ölçüm sonucunu nasıl değiştirir?",
+    "tagline": "İki Hadamard kapısı arasındaki açıyı değiştir. Genlik okları birbirini ne zaman götürüyor? Araya ölçüm koyunca sonucun neden değiştiğini gör.",
     "field": "Bilgisayar Bilimi",
     "level": "Lisans",
     "minutes": 40,
@@ -6001,7 +6001,7 @@ window.ACELYA_CATALOG = {
   },
   "makine-dili-assembly-c": {
     "title": "Makine Dili, Assembly ve C: Soyutlamanın Üç Katı",
-    "tagline": "Her program sonunda bir bayt dizisine iner. Küçük bir öğretim işlemcisine assembly yaz, aynı işlevi C ve x86-64 baytlarıyla satır satır eşleştir; yığını ve bayrakları kendin say.",
+    "tagline": "3 ile 4’ü toplarken hangisini koruyacağını seç. C’deki atamayı bir assembly komutuna ve iki bayta çevirip sonucu sekiz bitlik yazmaçlarda izle.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -6103,7 +6103,7 @@ window.ACELYA_CATALOG = {
   },
   "mantik-devresi": {
     "title": "Mantık Devresi: Kapılardan Hesaplamaya",
-    "tagline": "Yedi küçük kapı, iki voltaj seviyesi, bir doğruluk tablosu: 1847'de bir ayakkabıcının oğlunun kurduğu cebir, 1937'de 21 yaşındaki bir öğrencinin elinde devreye dönüştü. Bugün cebinde milyarlarca kopyası var.",
+    "tagline": "İki tünekteki kuşları iki lambayla say. Bir kuş uçunca hangi bilginin kaybolduğunu gör ve bunu saklayacak bir devre kur.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6120,7 +6120,7 @@ window.ACELYA_CATALOG = {
   },
   "mantik-kapilari": {
     "title": "Mantık Kapıları: Karardan Hesaba",
-    "tagline": "İki anahtar bir karar verir; aynı kapılar bir araya gelince toplama yapar. Doğruluk tablolarını, De Morgan eşdeğerliklerini ve dört bit boyunca ilerleyen taşımayı araştır.",
+    "tagline": "Dört ışıklı bir tabelada puanı bir artır. İki kapının her basamakta hangi kararı verdiğini bul, son eldeyi görünür kıl.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8300,20 +8300,20 @@ window.ACELYA_CATALOG = {
     ]
   },
   "siber-guvenlik": {
-    "title": "Siber Güvenlik: Tersi Zor Olan İşlemler",
-    "tagline": "Herkesin dinlediği hatta iki yabancı nasıl ortak sır kurar? Parola neden bitle ölçülür, tek bitlik değişiklik özetin yarısını neden çevirir? Hepsi tek fikre dayanır: bir yönde kolay, tersi zor işlem.",
+    "title": "Siber Güvenlik: Yedeğe Ne Zaman Güvenirsin?",
+    "tagline": "Konser programının üç belgesi de geri geldi. Kopyayı başka bir tarihin kaydıyla karşılaştır, eksik satırı ve eski sürümü birbirinden ayır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 40,
     "glossary": [
-      "Entropi (bit)",
-      "Çakışma indeksi (IC)",
+      "Yedek",
+      "Bütünlük",
       "Kriptografik özet (hash)",
-      "Tuz (salt)",
-      "Doğum günü sınırı",
-      "HMAC",
-      "Açık anahtarlı kriptografi",
-      "Ayrık logaritma"
+      "Gizlilik",
+      "Erişilebilirlik",
+      "Sayısal imza",
+      "Geri yükleme",
+      "Sürüm"
     ]
   },
   "sicim-teorisi": {
@@ -9839,7 +9839,7 @@ window.ACELYA_CATALOG = {
   },
   "yazilim-muhendisligi": {
     "title": "Yazılım Mühendisliği: Kodun Ötesindeki Zanaat",
-    "tagline": "Biletin üzerindeki tek bir harf hangi ekranları etkiler? Müze uygulamasında değişikliği izle, sonra fiş basıldığı hâlde girişin neden reddedilebildiğini araştır.",
+    "tagline": "M053 bileti kasada satılıyor ama kapıda okunmuyor. Değişikliği iki koldan izle, sonra gece yarısındaki hatayı ortaya çıkaran testi kur.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,

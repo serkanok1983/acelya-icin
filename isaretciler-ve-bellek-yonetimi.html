@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İşaretçiler ve Bellek Yönetimi Laboratuvarı</title>
-<meta name="description" content="Bir adresi elinde tutmak hem güç hem sorumluluktur. Bayt bayt görünen bir model bellekte işaretçiyi ilerlet, ayırıcının belleği nasıl parçaladığını say, taşmayı ve sarkan işaretçiyi adım adım izle.">
+<meta name="description" content="Aynı ölçümleri iki farklı boyda sakla. Bir işaretçiyle üçüncü değeri bul, son öğeyle dizinin bittiği sınırı ayır ve belleğin ne zaman bırakılabileceğini araştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -99,14 +99,35 @@ body.app-page canvas.pm-graph{aspect-ratio:1.45}
  body.app-page canvas.pm-graph{aspect-ratio:1.05}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
 </head>
 <body class="app-page" data-page="isaretciler-ve-bellek-yonetimi">
 <main class="app-content">
-<h1>İşaretçiler ve Bellek Yönetimi Laboratuvarı</h1>
-<p class="hint">Her şey, baytları tek tek görünen küçük bir <strong>model bellekte</strong> çalışır. Bir işaretçiyi ilerletip adresini ölç, bir ayırıcının belleği nasıl parçaladığını say, serbest bırakılmış belleğe erişimi ve taşmayı adım adım izle. Gerçek C'de buradaki hataların çoğu tanımsız davranıştır: sonuç garanti edilmez. Model her biri için tek bir sonuç seçer ve bunu açıkça yazar.</p>
+<h1>İşaretçiler ve Bellek Yönetimi</h1>
+<section class="field-study" id="olcum-adresi" data-after-concepts aria-labelledby="olcum-baslik">
+  <h3 id="olcum-baslik">108 adresinden 30 okuyabilir misin?</h3>
+  <p>Üç farklı dizide aynı dört ölçüm var. Hepsinin başlangıç adresi 100. Önce iki baytlık dizide 108’e git. Sonra aynı adreste 30 bulmak için öğe boyunu ve adım sayısını değiştir.</p>
+  <svg viewBox="0 0 346 227" role="img" aria-label="Dört öğenin başlangıç adresleri, baytları, ölçüm değerleri ve bitiş sınırı" aria-describedby="olcum-sonuc">
+    <text x="173" y="25" id="olcum-hesap" fill="#9cdefd"></text>
+    <g id="olcum-ok"></g>
+    <g id="olcum-dizi"></g>
+    <text x="173" y="207" id="olcum-deger" fill="#ffdc88"></text>
+  </svg>
+  <div class="field-row">
+    <label for="olcum-tur">Bir öğenin boyu</label>
+    <select id="olcum-tur"><option value="char">1 bayt</option><option value="short" selected>2 bayt</option><option value="int">4 bayt</option></select>
+  </div>
+  <div class="field-row">
+    <label for="olcum-adim">Adım sayısı <strong id="olcum-k"></strong></label>
+    <input id="olcum-adim" type="range" min="0" max="4" value="1">
+  </div>
+  <output id="olcum-sonuc" for="olcum-tur olcum-adim" aria-live="polite"></output>
+  <p>Üst sırada adres, alt sırada değer var. Aradaki her küçük kutu bir bayt. En sağdaki kesik çizgi son öğeden sonraki sınırı gösteriyor. Dört adım atınca bu çizgi neden hep okun altında kalıyor?</p>
+</section>
+<p class="hint">İşaretçi aritmetiği sekmesinde <strong>int</strong> dizisinin ilk adresini bul. Bu kez adresler onaltılık yazılıyor. İki adımın kaç bayt tuttuğunu ölçüp az önceki sonuçla karşılaştır.</p>
 
 <div class="pm-tabs" role="tablist" aria-label="Bellek deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-ptr" role="tab" aria-controls="panel-ptr" aria-selected="true" tabindex="0">01 · İşaretçi aritmetiği</button>
@@ -437,6 +458,9 @@ body.app-page canvas.pm-graph{aspect-ratio:1.45}
 </aside>
 </div>
 </section>
+<details data-reading-sources><summary>Bu dersteki modelin sınırları</summary>
+  <p>Bu çizimde üç ayrı dizi sırayla aynı başlangıç adresine yerleştiriliyor. Öğelerin boyları modelde char için 1, short için 2 ve int için 4 bayt. C’de kendi türünün boyunu sizeof ile bulabilirsin. Modelin gösterdiği sınır dışı sonuçlar gerçek bir C programı için geçerli öngörüler sayılmaz.</p>
+</details>
 </main>
 <script>
 /* KERNEL-BEGIN */
@@ -914,8 +938,54 @@ $('gcEdges').onclick=e=>{const b=e.target.closest('[data-edge]');if(b){G.note=''
 $('gcDropRoots').onclick=()=>{G.note='';G.roots=[];gcRender();};$('gcReset').onclick=()=>gcLoad('karma');
 
 P.mem=K.initMemory();ptDefaults();alDefaults();erDefaults();gcLoad('karma');tab('ptr');
-new ResizeObserver(render).observe(document.querySelector('.app-content'));
+
+let lastWidth, resizeFrame;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === lastWidth) return;
+  lastWidth = entry.contentRect.width;
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>
+<script>
+(() => {
+  const part = name => document.getElementById("olcum-" + name);
+  const values = [10, 20, 30, 40];
+  function draw() {
+    const type = part("tur").value, k = +part("adim").value;
+    const width = window.PointerLab.SIZES[type];
+    const address = i => window.PointerLab.advance(100, type, i);
+    const x = i => 32 + i * 70, end = k === values.length;
+    part("k").textContent = k;
+    part("hesap").textContent = "100 + " + k + " × " + width + " = " + address(k);
+    part("ok").innerHTML = '<g transform="translate(' + x(k) + ' 49)" fill="#ffdc88"><text>p + ' + k +
+      '</text><path d="M-2 5 H2 V11 H8 L0 21 L-8 11 H-2 Z"/></g>';
+    part("dizi").innerHTML = Array.from({length: values.length + 1}, (_, i) => {
+      const color = i === k ? "#ffdc88" : "#9be4d7";
+      let cells = "";
+      if (i === values.length) cells = '<path d="M0 99 V176" stroke="#b6c4da" stroke-width="2" stroke-dasharray="5 4"/>';
+      else {
+        const w = 62 / width;
+        for (let j = 0; j < width; j++) {
+          cells += '<rect x="' + (j * w - 7) + '" y="102" width="' + (w - 2) + '" height="25" rx="3" stroke="' +
+            color + '" fill="' + (i === k ? "#795012" : "#224966") + '"/>';
+        }
+        cells += '<text x="23" y="159" font-size="21" fill="' + color + '">' + values[i] + '</text>';
+      }
+      return '<g transform="translate(' + x(i) + ' 0)"><text y="91" fill="' + color + '">' + address(i) + '</text>' + cells + '</g>';
+    }).join("");
+    part("deger").textContent = end ? "Dizinin sonu  ·  okuma yok" : "a[" + k + "] = " + values[k];
+    part("sonuc").textContent = "p + " + k + " ile ulaşılan adres " + address(k) + ". " +
+      (end ? "Son öğenin bir ötesindesin. Bu işaretçiyi sınır olarak kullanabilirsin. Burada okuyabileceğin bir öğe yok."
+      : "Okunan değer " + values[k] + ". " + (address(k) === 108 ? "Buldun. İki adımda sekiz bayt geçtin."
+      : width === 1 ? "Bu dizinin sonu 104. Daha geniş öğeli bir dizi seç."
+      : width === 2 ? "Bu dizide 108 son öğenin hemen ötesinde." : "Üçüncü ölçüm için ilk iki öğeyi geç."));
+  }
+  part("adim").addEventListener("input", draw);
+  part("tur").addEventListener("change", draw);
+  draw();
+})();
 </script>
 </body>
 </html>

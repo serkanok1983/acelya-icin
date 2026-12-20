@@ -71,15 +71,34 @@
     @media(max-width:760px) { .logic-lab .lab-grid { grid-template-columns: 1fr; } .logic-lab .panel { padding: 14px; } .logic-lab [role="tab"] { flex-basis: 100%; padding: 9px 12px; } .logic-lab [role="tab"] small { display: inline; margin-right: 8px; } body.app-page .logic-lab.app-content { padding-top: 20px; } }
     @media(prefers-reduced-motion:reduce) { .logic-lab * { transition: none !important; } }
   </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
 </head>
 <body class="app-page" data-page="mantik-kapilari">
 <main class="app-content logic-lab" id="logicLab">
-  <p class="eyebrow">0 / 1 · SAYISAL MANTIK</p>
   <h1>Mantık Kapıları Laboratuvarı</h1>
-  <p class="hint">Bir kapı bir karar verir. Kapıları birleştirince iki sayı toplanabilir. Önce bütün olasılıkları gör, sonra aynı işi yapan farklı devreleri bul ve taşımanın bitler arasında nasıl ilerlediğini çöz.</p>
+  <section class="field-study" id="puan-tabelasi" data-after-concepts aria-labelledby="puan-baslik">
+    <h3 id="puan-baslik">Dört ışığın da değiştiği iki puanı bul</h3>
+    <p>Tabelada başlangıç puanını seç. Her seferinde bir puan kazanıyorsun. Sarı oklar eldenin yolunu gösteriyor. Önce dört ışıkla oyna, sonra beşinci ışığı bağla.</p>
+    <svg viewBox="0 0 340 212" role="img" aria-label="Bir puan eklemeden önce ve sonra yanan ışıklar, hane değerleri ve elde yönü" aria-describedby="puan-sonuc">
+      <text x="38" y="27" fill="#b5cde3">Değer</text>
+      <text x="38" y="76">Önce</text>
+      <text x="38" y="122" fill="#ffda83">Elde</text>
+      <text x="38" y="169">Sonra</text>
+      <g id="puan-iz"></g>
+      <text x="170" y="201" id="puan-ekran" fill="#92ecd4"></text>
+    </svg>
+    <div class="field-row">
+      <label for="puan-ilk">Başlangıç puanı <span id="puan-deger"></span></label>
+      <input type="range" id="puan-ilk" min="0" max="15" step="1" value="7">
+    </div>
+    <label for="puan-bes"><input id="puan-bes" type="checkbox">Beşinci ışığı bağla (16 puan)</label>
+    <output for="puan-ilk puan-bes" id="puan-sonuc"></output>
+    <p>Başlangıçtaki sayının en sağında yan yana kaç tane 1 var? Okların sayısıyla karşılaştır. Birler basamağı 0 ise kaç ok çıkıyor?</p>
+  </section>
+  <p>Şimdi tek bir haneye yaklaş. Önce OR ile XOR’u 11 girişinde karşılaştır. Ardından bitlerden toplama sekmesinde 7 + 1 ile 15 + 1 işlemlerinin son elde bitlerine bak.</p>
   <div class="tabs" role="tablist" aria-label="Mantık deneyleri">
     <button type="button" role="tab" id="tab-gates" aria-controls="panel-gates" aria-selected="true" tabindex="0"><small>01 / KARAR</small> Kapılar ve tablolar</button>
     <button type="button" role="tab" id="tab-demorgan" aria-controls="panel-demorgan" aria-selected="false" tabindex="-1"><small>02 / EŞDEĞERLİK</small> De Morgan yasaları</button>
@@ -176,7 +195,7 @@
       </div>
     </div>
   </section>
-  <aside class="model-note"><strong>Modelin sınırı.</strong> Devreler ideal, sıfır gecikmeli Boolean işlevleridir; giriş ve çıkışlar yalnız 0 ya da 1 olabilir. Gerilim, akım, güç, transistörler, yayılma gecikmesi ve geçici darbeler hesaplanmaz. Renk, elektriksel ölçüm değil mantık değeridir. Çizimlerdeki adlandırılmış kutular işlev bloklarıdır. Kısayollar: <kbd>Boşluk</kbd> sonraki giriş/basamak, <kbd>R</kbd> açık deneyin başlangıç ayarları; form denetimlerinde kendi klavye davranışları korunur.</aside>
+  <details class="model-note" data-reading-sources><summary>Modelin sınırı ve kısayollar</summary> Devreler ideal, sıfır gecikmeli Boolean işlevleridir; giriş ve çıkışlar yalnız 0 ya da 1 olabilir. Gerilim, akım, güç, transistörler, yayılma gecikmesi ve geçici darbeler hesaplanmaz. Renk, elektriksel ölçüm değil mantık değeridir. Çizimlerdeki adlandırılmış kutular işlev bloklarıdır. Kısayollar: <kbd>Boşluk</kbd> sonraki giriş/basamak, <kbd>R</kbd> açık deneyin başlangıç ayarları; form denetimlerinde kendi klavye davranışları korunur.</details>
 </main>
 <script>
 (() => {
@@ -388,9 +407,55 @@
   document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{const[a,b,c]=button.dataset.preset.split(',').map(Number);$('wordA').value=a;$('wordB').value=b;check('wordCin',c);$('bitSelect').value=0;renderAdders();}));
   window.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,a,[contenteditable="true"]'))return;if(e.code==='Space'){e.preventDefault();({gates:nextGates,demorgan:nextDM,adders:nextAdd})[active]();}if(e.key.toLowerCase()==='r')({gates:resetGates,demorgan:resetDM,adders:resetAdd})[active]();});
   function renderAll(){renderGates();renderDM();renderAdders();}
-  const observer=new ResizeObserver(()=>{drawGates();drawDM();drawAdder();});['gateCanvas','demorganCanvas','adderCanvas'].forEach(id=>observer.observe($(id)));
+  let resizeFrame;
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => { drawGates(); drawDM(); drawAdder(); });
+  });
+  ['gateCanvas','demorganCanvas','adderCanvas'].forEach(id=>observer.observe($(id)));
   new MutationObserver(()=>{drawGates();drawDM();drawAdder();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   renderAll();
+})();
+</script>
+<script>
+(() => {
+  const part = name => document.getElementById("puan-" + name);
+  function score() {
+    const n = Number(part("ilk").value), width = part("bes").checked ? 5 : 4;
+    const shown = (n + 1) % (2 ** width);
+    let carry = 1, changed = 0, path = "", arrows = 0;
+    for (let i = 0; i < 5; i++) {
+      const x = 310 - 52 * i, before = (n >> i) & 1;
+      path += '<text x="' + x + '" y="27" fill="#b5cde3">' + (2 ** i) + '</text>';
+      if (i === width) {
+        path += '<path d="M' + x + ' 41V187" stroke="#547891" stroke-width="2" stroke-dasharray="4 4"/>';
+        continue;
+      }
+      const after = before ^ carry;
+      for (const [y, bit, color] of [[70, before, "#9fcfff"], [163, after, "#92ecd4"]]) {
+        path += '<circle cx="' + x + '" cy="' + y + '" r="20" fill="' +
+          (bit ? color : "#102032") + '" stroke="' + color + '" stroke-width="2"/>' +
+          '<text x="' + x + '" y="' + (y + 6) + '" fill="' + (bit ? "#102032" : color) +
+          '" font-size="19">' + bit + '</text>';
+      }
+      changed += carry;
+      carry = before & carry;
+      if (carry) {
+        arrows++;
+        path += '<path d="M' + (x - 7) + ' 116h-38l9 -7m-9 7l9 7" stroke="#ffda83" fill="none" stroke-width="3" stroke-linecap="round"/>';
+      }
+    }
+    part("iz").innerHTML = path;
+    part("deger").textContent = n;
+    part("ekran").textContent = "Tabelada " + shown.toString(2).padStart(width, "0") + "₂ = " + shown;
+    part("sonuc").textContent = n + " + 1 = " + (n + 1) + ". " + changed + " ışık değişti. " +
+      (carry ? "Son elde dışarı çıktı. Dört ışıkta 0 görüyorsun. Beşinci ışığı bağlayıp bu eldeyi oku."
+        : !arrows ? "Birler hanesi boştu. Elde oluşmadı."
+        : "Elde " + arrows + " ok boyunca ilerledi ve " + (2 ** arrows) + " puanlık ışığı yaktı.");
+  }
+  part("ilk").addEventListener("input", score);
+  part("bes").addEventListener("change", score);
+  score();
 })();
 </script>
 </body>

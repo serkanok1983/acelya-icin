@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Makine Dili → Assembly → C</title>
-<meta name="description" content="Her program sonunda bir bayt dizisine iner. Küçük bir öğretim işlemcisine assembly yaz, aynı işlevi C ve x86-64 baytlarıyla satır satır eşleştir; yığını ve bayrakları kendin say.">
+<meta name="description" content="3 ile 4’ü toplarken hangisini koruyacağını seç. C’deki atamayı bir assembly komutuna ve iki bayta çevirip sonucu sekiz bitlik yazmaçlarda izle.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -131,14 +131,47 @@ details.ml-doc>div{display:grid;gap:10px;margin-top:10px}
  body.app-page table.ml-listing td{padding:2px 5px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
 </head>
 <body class="app-page" data-page="makine-dili-assembly-c">
 <main class="app-content">
-<h1>Makine Dili, Assembly ve C Laboratuvarı</h1>
-<p class="hint">Küçük bir öğretim işlemcisine assembly yaz, her satırın hangi iki bayta dönüştüğünü gör ve komutları tek tek yürüt. Sonra aynı işlevin C, x86-64 assembly ve makine kodu hâllerini satır satır eşleştir; yığının ve bayrakların ne zaman, neden değiştiğini say.</p>
+<h1>Makine Dili, Assembly ve C</h1>
+<section class="field-study" id="toplamin-hedefi" data-after-concepts aria-labelledby="topla-baslik">
+  <h3 id="topla-baslik">Toplamı sıfıra getir, 3’ü koru</h3>
+  <p>R1’de 3 var. İşaretsiz sekiz bitlik bir yazmaç en çok 255 tutuyor. Önce R2’yi artırarak toplamın son sekiz bitini sıfırla. Ardından 3’ü de korumak için hedefi seç.</p>
+  <svg viewBox="0 0 340 226" role="img" aria-label="C ifadesi, öğretim işlemcisinin komutu, iki baytı ve işlemden sonraki yazmaçlar" aria-describedby="topla-sonuc">
+    <text x="170" y="26" id="topla-c" fill="#9cdefd"></text>
+    <text x="170" y="54" id="topla-komut" font-size="18"></text>
+    <g font-family="monospace" font-size="18">
+      <rect x="26" y="66" width="138" height="34" rx="6" fill="#24445d"/>
+      <rect x="176" y="66" width="138" height="34" rx="6" fill="#24445d"/>
+      <text x="75" y="89" fill="#9cdefd">01000</text>
+      <text x="128" y="89" id="topla-hedef-bit" fill="#ffdb88"></text>
+      <text x="245" y="89" id="topla-kaynak-bit"></text>
+    </g>
+    <text x="170" y="129" id="topla-islem"></text>
+    <path id="topla-yol" stroke="#ffdb88" stroke-width="3" fill="none"/>
+    <g id="topla-yazmaclar"></g>
+  </svg>
+  <div class="field-row">
+    <label for="topla-sayi">Başlangıçta R2 <strong id="topla-deger"></strong></label>
+    <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px">
+      <button type="button" class="app-btn-ghost" id="topla-azalt" aria-label="R2’yi bir azalt" style="min-height:44px;padding:0">−1</button>
+      <input type="range" min="0" max="255" value="4" id="topla-sayi">
+      <button type="button" class="app-btn-ghost" id="topla-artir" aria-label="R2’yi bir artır" style="min-height:44px;padding:0">+1</button>
+    </div>
+  </div>
+  <div class="field-row">
+    <label for="topla-hedef">Sonucu yaz</label>
+    <select id="topla-hedef"><option value="1">R1’e (x)</option><option value="2">R2’ye (y)</option></select>
+  </div>
+  <output id="topla-sonuc" for="topla-sayi topla-hedef" aria-live="polite"></output>
+  <p>İlk kutudaki sarı üç bit hedefi seçer. Giriş değerlerini sabit tutup hedefi değiştir. Komutu bir kez daha çalıştırsaydın hangi iki sayıyı toplardın?</p>
+</section>
+<p class="hint">Küçük işlemcide <strong>Tek adım</strong> ile ilerle. Önce sıradaki komutun ilk yazmacını bul. Adımdan sonra o yazmaçta ne değişti?</p>
 
 <div class="ml-tabs" role="tablist" aria-label="Makine dili deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-cpu" role="tab" aria-controls="panel-cpu" aria-selected="true" tabindex="0">01 · Küçük işlemci</button>
@@ -471,6 +504,9 @@ C3             <span class="comment">; .done: ret</span></div>
  <p class="ml-note">Aynı sekiz bit iki ayrı sayı olarak okunabilir: işaretsiz (0 … 255) ya da ikiye tümleyenle işaretli (−128 … 127). Toplayıcı bu ayrımı bilmez; yalnızca bitleri toplar. <strong>C (elde/borç)</strong> işaretsiz okuyuşta sonucun 8 bite sığmadığını, <strong>V (taşma)</strong> işaretli okuyuşta sığmadığını söyler; ikisi birbirinden bağımsızdır. V, en üst basamağa giren elde ile oradan çıkan eldenin farklı olmasıdır. Bu sayfada çıkarmada C “borç” demektir (x86 ailesindeki gibi); bazı işlemci aileleri aynı bayrağı ters anlamla kurar. Kaydırmalarda V bu makinede şöyle tanımlıdır: sola kaydırmada işaret biti değiştiyse 1, sağa kaydırmada eski işaret biti. Bayrak tanımları mimariden mimariye değişir; buradakiler öğretim makinesinin tanımlarıdır.</p>
 </div>
 </section>
+<details data-reading-sources><summary>Bu dersteki modelin sınırları</summary>
+  <p>x ve y bu örnekte birer işaretsiz sekiz bitlik değer. Her denemede baştan yükleniyorlar. C ifadesini göstermek için x’i R1’e, y’yi R2’ye yerleştirdik. İki baytlık komutları ilk sekmedeki öğretim işlemcisi kodluyor. İkinci sekmenin x86-64 paneli kendi komut kümesini kullanıyor.</p>
+</details>
 </main>
 
 <script>
@@ -951,9 +987,55 @@ function frame(ts){const dt=Math.min(0.05,lastTs?(ts-lastTs)/1000:0);lastTs=ts;
  requestAnimationFrame(frame);}
 
 cpuDefaults();c2Defaults();stDefaults();
-new ResizeObserver(render).observe(document.querySelector('.app-content'));
+
+let lastWidth, resizeFrame;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === lastWidth) return;
+  lastWidth = entry.contentRect.width;
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>{A.maps={};render();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const part = name => document.getElementById("topla-" + name);
+  function draw() {
+    const start = +part("sayi").value, dest = +part("hedef").value;
+    const instruction = "ADD R" + dest + ", R" + (3 - dest);
+    const bytes = window.MachineLab.assemble(instruction).bytes;
+    const machine = window.MachineLab.createMachine(bytes);
+    machine.reg[1] = 3;
+    machine.reg[2] = start;
+    window.MachineLab.step(machine);
+    const [, x, y] = machine.reg, sum = start + 3;
+    part("deger").textContent = start;
+    part("azalt").disabled = start === 0;
+    part("artir").disabled = start === 255;
+    part("c").textContent = dest === 1 ? "x = x + y" : "y = y + x";
+    part("komut").textContent = instruction;
+    part("hedef-bit").textContent = (bytes[0] & 7).toString(2).padStart(3, "0");
+    part("kaynak-bit").textContent = bytes[1].toString(2).padStart(8, "0");
+    part("islem").textContent = "3 + " + start + " = " + sum + "   ·   elde " + machine.c;
+    part("yol").setAttribute("d", "M170 136 V149 H" + (dest === 1 ? 95 : 245) + " V165");
+    part("yazmaclar").innerHTML = [x, y].map((v, i) => {
+      const color = dest === i + 1 ? "#ffdb88" : "#87e6ce";
+      return '<g transform="translate(' + (95 + i * 150) + ' 188)"><rect x="-68" y="-23" width="136" height="46" rx="8" stroke="' +
+        color + '" stroke-width="2" fill="#19344a"/><text y="6" fill="' + color + '">R' + (i + 1) + ' = ' + v + '</text></g>';
+    }).join("");
+    const hint = sum < 256 ? "Toplam hâlâ bir bayta sığıyor. R2’yi biraz daha artır."
+      : sum > 256 ? "Bir elde çıktı. Yazmaçta " + (sum - 256) + " kaldı. R2’yi biraz azalt."
+      : dest === 1 ? "Son sekiz bit sıfır. 3’ü korumak için diğer yazmacı hedef seç."
+      : "İkisini de başardın. 256’nın alt sekiz biti sıfır, dokuzuncu bit elde bayrağında.";
+    part("sonuc").textContent = instruction + " sonrasında R1 = " + x + ", R2 = " + y + ". " + hint;
+  }
+  part("sayi").addEventListener("input", draw);
+  part("azalt").addEventListener("click", () => { part("sayi").stepDown(); draw(); });
+  part("artir").addEventListener("click", () => { part("sayi").stepUp(); draw(); });
+  part("hedef").addEventListener("change", draw);
+  draw();
 })();
 </script>
 </body>

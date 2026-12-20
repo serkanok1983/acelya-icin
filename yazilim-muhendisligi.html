@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yazılım Mühendisliği: Sürüm, Test, Tahmin ve Akış</title>
-<meta name="description" content="Biletin üzerindeki tek bir harf hangi ekranları etkiler? Müze uygulamasında değişikliği izle, sonra fiş basıldığı hâlde girişin neden reddedilebildiğini araştır.">
+<meta name="description" content="M053 bileti kasada satılıyor ama kapıda okunmuyor. Değişikliği iki koldan izle, sonra gece yarısındaki hatayı ortaya çıkaran testi kur.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -74,6 +74,7 @@ body.app-page canvas.se-canvas{aspect-ratio:1.25}
 .se-checks{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-sistem.js"></script>
@@ -81,7 +82,23 @@ body.app-page canvas.se-canvas{aspect-ratio:1.25}
 <body class="app-page" data-page="yazilim-muhendisligi">
 <main class="app-content">
 <h1>Yazılım Mühendisliği: Sürüm, Test, Tahmin ve Akış</h1>
-<p class="hint">Test ve kapsama bölümünde bir biletin kasadan girişe kadar izlediği yolu sına. Ardından üçgen örneğinde aynı beş testi iki kez çalıştır. Sonucu kontrol etmeyi bırakırsan hangi gösterge hâlâ tam puan verir?</p>
+<section class="field-study" data-after-concepts id="gece-yarisi" aria-labelledby="gece-baslik">
+  <h3 id="gece-baslik">Hangi satış günü değiştiriyor?</h3>
+  <p>Müze 30 Nisan raporunu kapatıyor. Saatler yerel, gece yarısı yeni güne ait. İlk denemede 23.59 ve 00.01 testleri geçiyor. Tam 00.00’daki satışı sınamadan rapora güvenir misin?</p>
+  <svg viewBox="0 0 352 207" role="img" aria-label="Gece yarısının iki yanında ve tam sınırda üç satışın beklenen ve raporlanan günü" aria-describedby="gece-sonuc">
+    <path d="M12 28H340" stroke="#597991" stroke-width="2"/>
+    <path d="M176 5V202" stroke="#ffdb8e" stroke-dasharray="4 5"/>
+    <g id="gece-satislar"></g>
+  </svg>
+  <div class="field-row"><label for="gece-kural">Mayıs’a geçiş</label>
+    <select id="gece-kural"><option value="gec">00.00’dan sonra</option><option value="tam">00.00 ve sonrası</option><option value="erken">23.59 ve sonrası</option></select>
+  </div>
+  <label for="gece-ekle"><input type="checkbox" id="gece-ekle">00.00 satışını da sına</label>
+  <label for="gece-tarih"><input type="checkbox" id="gece-tarih" checked>Fişin yanında rapordaki günü de denetle</label>
+  <output id="gece-sonuc" for="gece-kural gece-ekle gece-tarih"></output>
+  <p>Önce geçiş kuralını düzelt. Ardından 23.59’u seçip rapor denetimini kapat. Hatalı bir kural hangi koşulda bütün testleri geçiriyor?</p>
+</section>
+<p>İki sürümden birinde bu kuralın değiştiğini düşün. Önce hangi değişikliklerin birleştiğine, sonra biletin kapıda okunup okunmadığına bak.</p>
 
 <div class="se-tabs" role="tablist" aria-label="Yazılım mühendisliği deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-git" role="tab" aria-controls="panel-git" aria-selected="true" tabindex="0">01 · Sürüm denetimi (Git modeli)</button>
@@ -274,7 +291,8 @@ body.app-page canvas.se-canvas{aspect-ratio:1.25}
 </div>
 <p class="se-note">Tarih notu: Winston Royce 1970 tarihli makalesinde sıralı modeli ayrıntılı çizdi, ama onu savunmak için değil eleştirmek için. Testin en sona kaldığı bu düz akışı riskli ve başarısızlığa davet eden bir yol olarak niteledi; aşamalar arası geri dönüşleri, işi mümkünse iki kez yapmayı ve müşteriyi sürece katmayı önerdi. "Şelale" adı modele sonradan yerleşti.</p>
 
-<details class="se-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details data-reading-sources class="se-sources"><summary>Model sınırları ve kaynaklar</summary>
+<p><a href="https://sre.google/sre-book/testing-reliability/">Google · Yazılım güvenilirliğini sınamak</a></p>
 <p>Dört sekmenin dördü de öğretim modelidir. Sayı biçimi: ondalık virgül, binlik nokta; yüzdeler %78,4 biçiminde. R tuşu, bir form denetiminin içinde değilken etkin sekmeyi sıfırlar. Sekmeler arasında ok tuşları, Home ve End ile gezilir. Bütün rastgele sonuçlar tohumludur: aynı ayar hep aynı sayıyı verir.</p>
 <ul>
 <li><a href="https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging">Pro Git · Basic Branching and Merging</a> — ileri sarma, ortak ata ile üç yollu birleştirme, birden çok ebeveynli birleştirme commit'i, çakışma.</li>
@@ -705,7 +723,47 @@ $('kbPJackson').onclick=()=>values({...DEF.flow,kbLim1:10,kbLim2:10,kbLim3:10,kb
 
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset(active);});
 tasks=EST_DEFAULT.map(t=>({name:t[0],a:t[1],m:t[2],b:t[3]}));estLoad(EST_DEFAULT);G=gitBuild(GIT_PRESETS.def[0]);gitMsg=GIT_PRESETS.def[2];gitSync('özellik');
-new ResizeObserver(render).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
+let layoutFrame, lastWidth;
+new ResizeObserver(([entry]) => {
+  if (lastWidth === entry.contentRect.width) return;
+  lastWidth = entry.contentRect.width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
 })();</script>
+
+<script>
+(() => {
+  const get = id => document.getElementById("gece-" + id);
+  function compare() {
+    const cutoff = { erken: -1, tam: 0, gec: 1 }[get("kural").value];
+    const include = get("ekle").checked, checkDay = get("tarih").checked;
+    const errors = [];
+    const day = may => may ? "1 Mayıs" : "30 Nisan";
+    get("satislar").innerHTML = ["23.59", "00.00", "00.01"].map((time, i) => {
+      const minute = i - 1, expected = day(minute >= 0), report = day(minute >= cutoff);
+      const run = minute !== 0 || include, fail = run && checkDay && report !== expected;
+      if (fail) errors.push(time);
+      const color = !run ? "#b0c5dd" : fail ? "#ffac96" : "#74ead0";
+      const result = !run ? "Atlandı" : fail ? "Hata" : "Geçti";
+      const observed = !run ? "—" : checkDay ? report : "Fiş var";
+      return '<g transform="translate(' + (60 + 116 * i) + ' 28)"><circle r="7" fill="' + color +
+        '"/><rect x="-53" y="15" width="106" height="153" rx="9" fill="#193248" stroke="' + color +
+        '"/><text y="39" fill="#ffdb8e">' + time + '</text><text y="66" fill="#b2ccde" font-size="13">Beklenen</text>' +
+        '<text y="85">' + (checkDay ? expected : "Fiş var") + '</text><text y="109" fill="#b2ccde" font-size="13">Görülen</text>' +
+        '<text y="128">' + observed + '</text><text y="155" fill="' + color + '">' + result + '</text></g>';
+    }).join("");
+    const size = include ? 3 : 2;
+    get("sonuc").textContent = (size - errors.length) + "/" + size + " test geçti. " +
+      (errors.length ? errors[0] + " satışı yanlış güne yazıldı. Saat eşitse hangi gün seçiliyor?"
+      : !checkDay ? "Her satışta fiş çıktı. Bu testlerde raporun tarihine hiç bakmadın."
+      : !include ? "Gece yarısının iki yanını denedin. Tam 00.00’da olanları henüz bilmiyorsun."
+      : "Üç satış da doğru günde. Bu sonuç yalnızca denediğin saatler ve denetlediğin alanlar için kanıt sağlıyor.");
+  }
+  get("yarisi").addEventListener("change", compare);
+  compare();
+})();
+</script>
 </body>
 </html>
