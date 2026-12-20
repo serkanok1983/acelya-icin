@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir metin alanında tek bir işaret seçtiğin hâlde program neden iki ya da beş birim sayabilir?">
+  <meta name="description" content="İmleç bir adımda nasıl beş birim ilerler? İmleci dört işaret boyunca ilerlet.">
   <title>Bir Harfi Kaç Birimde Sayarız?</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="unicode-yazibirimi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Bir Harfi Kaç Birimde Sayarız?</h1><p>Bir metin alanında tek bir işaret seçtiğin hâlde program neden iki ya da beş birim sayabilir?</p></header>
+<section class="field-study" data-after-concepts id="imlecin-adimi" aria-labelledby="imlecin-adimi-baslik">
+  <h3 id="imlecin-adimi-baslik">Tek adımın içine bak</h3>
+  <p>İmleci dört işaret boyunca ilerlet. Aksanlı e’nin yazılışını değiştirip aynı imleç yerinde hangi iki sayının değiştiğini bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Metinde imlece kadar geçilen işaretler, Unicode kod noktaları ve UTF-16 birimleri" aria-describedby="imlecin-adimi-sonuc">
+    <defs><linearGradient id="imlecin-adimi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#imlecin-adimi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="imlecin-adimi-a">İmleç <b></b></label><input id="imlecin-adimi-a" type="range" min="0" max="4" step="1" value="2" data-unit=""></div>
+  <label for="imlecin-adimi-b"><input type="checkbox" id="imlecin-adimi-b">Aksanı ayrı kod noktasıyla yaz</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Metni oku">Metni oku</button>
+    <label for="imlecin-adimi-hiz">Hız</label>
+    <select id="imlecin-adimi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="imlecin-adimi-sonuc" for="imlecin-adimi-a imlecin-adimi-b"></output>
+  <p>Her küçük kutu bir UTF-16 birimi. Kutulardaki ortak numaralar bir kod noktasına ait parçaları bir arada gösterir. Emoji görünümü yazı tipine bağlıdır.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Ekranda görünen işaret</h2>
       <p>Bir müze, ziyaretçinin adını yazdığı yaka kartına uzunluk sınırı koyacak. Bir klavye aksanlı harfi tek kod noktasıyla, öteki harf ve birleşen aksanla gönderiyor. İki ziyaretçi de ekranda aynı harfi görüyor.</p>
@@ -54,5 +75,25 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("imlecin-adimi", ({box,label,line,grid,mint,gold,ink,blue},n,split)=>{
+    const s=["A",split?"e\u0301":"é","👩‍💻","Z"];let k=0,id=0;
+    s.forEach((g,j)=>{
+      label(56+80*j,53,g,j<n?gold:ink,28);
+      for(const c of g){
+        const x=31+k*36;
+        line(56+80*j,67,x+18*(c.length-1),112,j<n?gold:grid,1.5);id++;
+        for(let i=0;i<c.length;i++){box(16+k*36,115,31,33,j<n?mint:grid);label(31+36*k++,137,id,"#102032");}
+      }
+    });
+    line(16+80*n,22,16+80*n,66,gold,3);
+    const prefix=s.slice(0,n).join("");
+    label(176,193,n+" küme · "+[...prefix].length+" kod noktası",gold);
+    label(176,224,prefix.length+" UTF-16 birimi",mint);
+    return "İmleç "+n+" işaret geçti. UTF-16 konumu "+prefix.length+".";
+  });
+</script>
 </body>
 </html>

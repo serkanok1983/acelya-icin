@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["enigma-makinesi"] = {
   "slug": "enigma-makinesi",
-  "predict": "İki kez A’ya bastığında ikinci yolun ilkinden ayrıldığı yeri nerede görmeyi beklersin?",
+  "predict": "İlk ve ikinci A için sağdaki pencerede hangi harfler göründüğünde sinyal yol almaya başlar?",
   "transfer": {
-    "prompt": "Bir müze ziyaretçisi aynı metni aynı ayarlarla iki kez yazdığını söylüyor. İkinci denemede ilk harften başlayarak farklı bir çıktı almış. Hangi ayrıntıyı sormak istersin?",
-    "answer": "İlk metnin sonunda hareketli çarkların hangi konumda kaldığını sor. Başlangıç konumuna dönülmediyse ikinci metin farklı bir eşleme dizisinden geçer. Çarkların türü ve sırası tek başına başlangıç durumunu belirlemez."
+    "prompt": "Dördüncü basışın sonunda pencereler AAE ise beşinci basışın sinyali hangi konumda ilerler?",
+    "answer": "Beşinci basış AAE ile başlar. Bu örnekte sağ rotor bir adım daha ilerleyip F’ye gelir. Sinyal AAF konumundaki yoldan geçer."
   },
   "title": "Enigma: Her Harften Önce Değişen Yol",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 32,
-  "tagline": "Enigma’nın eğitim modelinde iki A’nın izini ayrı ayrı sür. Pencereleri, yansıtıcıyı ve yanan lambayı aynı tuş için adım tablosuyla karşılaştır.",
-  "hook": "A tuşuna bastığında B yandı. Hemen ardından yine A’ya bastın. Bu kez başka bir lamba yanıyorsa iki basış arasında ne değişti?",
-  "bigIdea": "Her tuşta önce rotorlar hareket eder. Ardından sinyal, o anda karşısına gelen bağlantılardan geçer. İki A farklı yollar izleyebilir. İlk yolu yeniden görmek için başlangıç ayarlarına dönmek gerekir.",
+  "tagline": "Aynı tuşa iki kez bastığında makinenin içinde ne değişir? Beş basışın her birinde hareketten hemen önceki ve sonraki pencereleri karşılaştır.",
+  "hook": "Aynı tuşa iki kez bastığında makinenin içinde ne değişir? Bir daktiloda aynı tuşa iki kez basarsan kâğıtta iki aynı harf görmeyi beklersin. Enigma’da tuşa her basışın bir de mekanik sonucu var. İki A arasındaki kısa sürede pencereleri izleyelim.",
+  "bigIdea": "Enigma’da bir tuşa basınca önce çarklar belirli bir düzenle ilerler. Ardından sinyal bu yeni konumda bir yol izler ve bir lamba yanar. Aynı tuşa yeniden bastığında çarkların konumu değişmiştir.",
   "story": [
     "Bir kişi tuşa bassın, bir kişi pencerelere baksın, bir başkası da yanan lambayı kaydetsin. İlk kişi defterine beş A yazarken sonuncusu beş farklı harf kaydediyor. Bu iki kaydı yan yana koyunca aradaki hareket kayboluyor. Pencereleri izleyen kişinin kaydı olsaydı ilk iki A’nın neden farklı lambaları yaktığını nerede arardın?",
     "Radyo bir mesajı hızla uzağa taşır; fakat aynı yayını başka bir alıcı da dinleyebilir. Science Museum küratörü Elizabeth Bruton'ın anlattığı tarihçe, Enigma'nın 1923'te sivil kullanımla ortaya çıkışını bu haberleşme ihtiyacına bağlar. Sonraki askerî modeller, hareketli rotorları ve elektrik devrelerini kullanarak sabit bir harf değiştirmeden çok daha karmaşık bir yapı kurdu. Bu sayfa, Enigma I ailesindeki üç tek çentikli rotorun eğitim modelidir; bütün Enigma çeşitlerini temsil etmez.",
@@ -21,22 +21,37 @@ window.ACELYA_DIGEST["enigma-makinesi"] = {
   ],
   "core": [
     {
-      "heading": "Tuş ile lamba arasında geçen an",
-      "body": "Başlangıçta üç pencerede de A görüyorsun. İlk tuşa bastığında sağdaki döner parça, yani rotor, bir adım ilerler. Elektrik yolu artık AAB konumunda kurulur. İkinci tuşta aynı rotor bir adım daha ilerler ve AAC görünür. Bir <strong>durum makinesi</strong> böyle çalışır. Çıktıyı bulmak için bastığın tuşla birlikte mekanizmanın o sıradaki durumunu da bilmelisin.",
+      "heading": "Pencere neyi gösterir?",
+      "body": "Rotor, üzerinde bir harf halkası taşıyan döner bir parçadır. Küçük pencerede bu halkadan tek bir harf görürsün. Üç pencereyi soldan sağa okuyunca makinenin o andaki konumunu kaydedebilirsin.",
       "formula": "s<sub>t+1</sub> = T(s<sub>t</sub>)<br>c<sub>t</sub> = F<sub>s(t+1)</sub>(p<sub>t</sub>)",
-      "formulaNote": "s rotor pencereleri, p giriş, c çıktı harfi. Sayfadaki küçük ASCII harfleri büyütülür; alfabe dışı simgeler korunur ve adım attırmaz. Bu son özellik ekran kolaylığıdır."
+      "formulaNote": "s rotor pencereleri, p giriş, c çıktı harfi. Sayfadaki küçük ASCII harfleri büyütülür; alfabe dışı simgeler korunur ve adım attırmaz. Bu son özellik ekran kolaylığıdır.",
+      "more": "Tuş ile lamba arasında geçen an",
+      "further": [
+        "Başlangıçta üç pencerede de A görüyorsun. İlk tuşa bastığında sağdaki döner parça, yani rotor, bir adım ilerler. Elektrik yolu artık AAB konumunda kurulur. İkinci tuşta aynı rotor bir adım daha ilerler ve AAC görünür. Bir <strong>durum makinesi</strong> böyle çalışır. Çıktıyı bulmak için bastığın tuşla birlikte mekanizmanın o sıradaki durumunu da bilmelisin."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Çift adım: iki tuşta iki hareket",
-      "body": "Sağ rotor her tuşta ilerler. Sağ rotor devir harfindeyse orta rotor da ilerler; orta rotor kendi devir harfindeyse hem kendisi hem sol rotor ilerler. Kararlar aynı <em>tuş öncesi</em> pencerelerden alınır. Böylece sağ rotor orta rotoru devir harfine getirince, izleyen tuşta orta tekrar ilerleyebilir. <strong>Çift adım</strong>, tek tuşta iki basamak atlamak değil iki ardışık tuşta birer basamak atmaktır.",
+      "heading": "İki anı ayır",
+      "body": "Başlangıçta pencerelerde AAA var. İlk A’ya bastığında sağdaki çark bir adım ilerliyor. Pencereler AAB olduğunda sinyal yolculuğuna başlıyor. İkinci basış aynı AAB konumundan başlıyor ama sinyal bu kez AAC konumunda yola çıkıyor.",
       "formula": "Sağ: daima<br>Orta: sağ devirde VEYA orta devirde<br>Sol: orta devirde",
-      "formulaNote": "I–V rotorlarının devir pencere harfleri Q, E, V, J, Z'dir. Halka ayarı bu pencere harflerini değiştirmez; çentik harf halkasına bağlıdır."
+      "formulaNote": "I–V rotorlarının devir pencere harfleri Q, E, V, J, Z'dir. Halka ayarı bu pencere harflerini değiştirmez; çentik harf halkasına bağlıdır.",
+      "more": "Çift adım: iki tuşta iki hareket",
+      "further": [
+        "Sağ rotor her tuşta ilerler. Sağ rotor devir harfindeyse orta rotor da ilerler; orta rotor kendi devir harfindeyse hem kendisi hem sol rotor ilerler. Kararlar aynı <em>tuş öncesi</em> pencerelerden alınır. Böylece sağ rotor orta rotoru devir harfine getirince, izleyen tuşta orta tekrar ilerleyebilir. <strong>Çift adım</strong>, tek tuşta iki basamak atlamak değil iki ardışık tuşta birer basamak atmaktır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Pencere ve halka aynı ayar değildir",
-      "body": "Rotorun kablo bağlantısı bir permütasyon w olsun. Pencerede p, halkada r varsa giriş x önce p−r kadar rotorun iç koordinatına kayar; kablodan geçer, çıkış tekrar dış koordinata döner. İleri yol w, geri yol w⁻¹ kullanır. Pencere ile halkayı aynı miktarda değiştirirsen p−r korunur, dolayısıyla sabit durum eşlemesi değişmez. Fakat hareket sırasında devir kararı pencere harfine bağlıdır; bu sabit-durum eşitliği bütün mesajların eşitliğini garanti etmez.",
+      "heading": "Bir ışığın izini sür",
+      "body": "Sinyal önce sağdaki III numaralı rotora girer. II ve I üzerinden yansıtıcıya ulaşır. Dönüşte rotorları ters sırayla geçip lambaya ulaşır. Çarklar tek basışın bu iki bölümünde aynı konumda kalır.",
       "formula": "R<sub>p, r</sub>(x) ≡ w(x+p−r)−p+r (mod 26)",
-      "formulaNote": "x, p, r için A=0,…, Z=25; hepsi boyutsuz indis. UI'da halka A=01 diye de etiketlenir; formülde A'nın indisi 0'dır."
+      "formulaNote": "x, p, r için A=0,…, Z=25; hepsi boyutsuz indis. UI'da halka A=01 diye de etiketlenir; formülde A'nın indisi 0'dır.",
+      "more": "Pencere ve halka aynı ayar değildir",
+      "further": [
+        "Rotorun kablo bağlantısı bir permütasyon w olsun. Pencerede p, halkada r varsa giriş x önce p−r kadar rotorun iç koordinatına kayar; kablodan geçer, çıkış tekrar dış koordinata döner. İleri yol w, geri yol w⁻¹ kullanır. Pencere ile halkayı aynı miktarda değiştirirsen p−r korunur, dolayısıyla sabit durum eşlemesi değişmez. Fakat hareket sırasında devir kararı pencere harfine bağlıdır; bu sabit-durum eşitliği bütün mesajların eşitliğini garanti etmez."
+      ],
+      "advancedFormula": true
     },
     {
       "heading": "Aynı eşleme neden kendini geri alır?",
@@ -52,7 +67,7 @@ window.ACELYA_DIGEST["enigma-makinesi"] = {
     }
   ],
   "lab": {
-    "intro": "İki A’nın izlerini önce yan yana oku. Ardından beş tuşun tamamını izle. Hareketsiz rotorlarla deneme yaparken pencerenin hangi anda okunduğuna özellikle dikkat et.",
+    "intro": "Atölyede aynı girişin art arda iki basışını izle. Önce pencereleri, ardından bu konumlarda yanan lambaları kaydet.",
     "experiments": [
       {
         "title": "Beş A ve doğru başlangıç",
@@ -99,16 +114,14 @@ window.ACELYA_DIGEST["enigma-makinesi"] = {
     }
   ],
   "worked": {
-    "title": "Bir harfi kablolardan geçir",
-    "prompt": "I–II–III dizilişini, UKW B yansıtıcısını ve AAA halka ayarını kullan. Fiş takma. Pencereler AAA’da sabitken G hangi lambayı yakar? Gidiş ve dönüş yolunu ayrı ayrı izle. Hareketli modelde ilk tuşta aynı yolu görmek için hangi konumdan başlarsın?",
+    "title": "İki A ve iki pencere",
+    "prompt": "Bu örnekte ilk iki A için hangi pencere konumu hangi lambayla eşleşir?",
     "steps": [
-      "Gidiş sağdan sola: III, G→C; II, C→D; I, D→F. Halka ve pencere indisleri 0 olduğundan ek koordinat kaydırması yoktur.",
-      "UKW B, F'yi S'ye bağlar. Bu bir çiftin öteki ucudur; yansıtıcı aynı kontağa geri bağlamaz.",
-      "Dönüşte ters kablolamayı kullan: I⁻¹, S→S; II⁻¹, S→E; III⁻¹, E→P. Fiş yok, dolayısıyla sonuç P. Duran rotorlar tablosundaki G→P ile karşılaştır.",
-      "Aynı sabit eşleme P'ye uygulanırsa yol ters yönde izlenir ve G döner. Bunun bütün harfler için nedeni F²=P⁻¹U²P=I'dır; yalnız bir başarılı örneğe dayanmıyoruz.",
-      "Mesaj ve yol sekmesinde Mesajı sıfırla, yalnız sağ Pencere'yi Z yap: başlangıç AAZ. Giriş metni G olduğunda önce AAZ→AAA adımı, ardından G→P olur. Başlangıç AAA seçmek farklı, AAB elektrik durumu kullanır."
+      "Birinci basışta sağ çark B konumuna gelir.",
+      "AAB konumundaki yolu izlediğinde B lambası yanar.",
+      "İkinci basışta sağ çark C’ye ilerler. AAC konumunda D lambası yanar."
     ],
-    "result": "Rotorlar sabitken G girişi P’yi, P girişi G’yi yakar. Gidiş ve dönüşü aynı kablolama durumunda karşılaştırmak bu eşleşmeyi görünür kılar. Mesaj sekmesindeyse tuş vuruşu önce rotoru ilerletir. Bu yüzden sabit AAA durumuyla aynı eşlemeyi görmek için başlangıç penceresini AAZ seçmek gerekir."
+    "result": "Aynı tuşla iki ayrı konumda B ve D lambaları yandı. İkinci basışta pencere harfi ile lamba harfi de farklı."
   },
   "misconceptions": [
     {
@@ -179,15 +192,15 @@ window.ACELYA_DIGEST["enigma-makinesi"] = {
   },
   "quiz": [
     {
-      "question": "I–II–III, halka AAA için tuş öncesi pencere AEW. Bir sonraki tuştan sonra hangisi olur?",
+      "question": "İkinci basışta pencereler hangi anda AAC olur?",
       "options": [
-        "AEX",
-        "AFY",
-        "BFX",
-        "BEX"
+        "Yansıtıcıya ulaşınca",
+        "Lamba söndükten sonra",
+        "Sinyal ilk rotora girmeden önce",
+        "Üçüncü tuşa basıldıktan sonra"
       ],
       "answer": 2,
-      "explanation": "Orta II rotoru kendi E devir harfinde: sol ve orta ilerler. Sağ her durumda ilerler. Böylece A→B, E→F, W→X; sonuç BFX. Orta tek tuşta yalnız bir basamak ilerler."
+      "explanation": "Önce sağ çark B’den C’ye ilerler. Sinyal bundan sonra yeni konumdaki yola girer."
     },
     {
       "question": "Sabit AAA/AAA ve BBB/BBB durumlarında 26 harfin eşlemeleri aynı. Buradan hangi sonuç çıkar?",
@@ -258,5 +271,12 @@ window.ACELYA_DIGEST["enigma-makinesi"] = {
       "question": "İki A’nın izleri daha ilk rotorda hangi harflerle birbirinden ayrılıyor?",
       "description": "Pencerelerde AAC yazıyor. İlk rotordan D çıktı. Yansıtıcıya gelen harf bu kez N."
     }
+  },
+  "reading": {
+    "question": "Aynı tuşa iki kez bastığında makinenin içinde ne değişir?",
+    "intro": "Bir daktiloda aynı tuşa iki kez basarsan kâğıtta iki aynı harf görmeyi beklersin. Enigma’da tuşa her basışın bir de mekanik sonucu var. İki A arasındaki kısa sürede pencereleri izleyelim.",
+    "lens": "Önce penceredeki üç harfi oku. Altın iz ilk rotordan çıktığı anda gördüğün harfi not et ve ikinci basışla karşılaştır.",
+    "practice": "Tuşun iki anını ayır",
+    "takeaway": "Bir basışı anlatırken önce pencereyi, sonra sinyalin izlediği yolu, en son yanan lambayı söyle. Pencerede gördüğün harfle lambanın gösterdiği harf farklı görevler üstlenir."
   }
 };

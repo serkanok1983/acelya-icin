@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Sekizinci teslimatı yavaşlat. Kutunun sağındaki çizgi bir süre uzuyor, sonra aniden kısalıyor. Hangi dakikada ne değişti?">
+  <meta name="description" content="En uzun süre artarken kutu grafiğinin bıyığı kısalır mı? Katsayıyı 1,5’te tut. Son değeri 21’den 22’ye alıp bıyığın ucunu bul.">
   <title>Çeyreklikler ve Tukey Çitleri</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="ceyreklikler-ve-tukey-citleri">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Çeyreklikler ve Tukey Çitleri</h1><p>Sekizinci teslimatı yavaşlat. Kutunun sağındaki çizgi bir süre uzuyor, sonra aniden kısalıyor. Hangi dakikada ne değişti?</p></header>
+    <section class="field-study" data-after-concepts id="biyigin-ucu" aria-labelledby="biyigin-ucu-baslik">
+  <h3 id="biyigin-ucu-baslik">Çit nerede, bıyık nerede?</h3>
+  <p>Katsayıyı 1,5’te tut. Son değeri 21’den 22’ye alıp bıyığın ucunu bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kutu, üst çit, gerçek gözlemde biten bıyık ve olası uç değer" aria-describedby="biyigin-ucu-sonuc">
+    <defs><linearGradient id="biyigin-ucu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#biyigin-ucu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="biyigin-ucu-a">Son gözlem <b></b></label><input id="biyigin-ucu-a" type="range" min="16" max="30" step="1" value="20" data-unit=" dk"></div>
+  <div class="field-row"><label for="biyigin-ucu-b">Çit katsayısı <b></b></label><input id="biyigin-ucu-b" type="range" min="1" max="2" step="0.25" value="1.5" data-unit=" ×"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Son değeri uzaklaştır">Son değeri uzaklaştır</button>
+    <label for="biyigin-ucu-hiz">Hız</label>
+    <select id="biyigin-ucu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="biyigin-ucu-sonuc" for="biyigin-ucu-a biyigin-ucu-b"></output>
+  <p>Katsayıyı değiştirmek karşılaştırma içindir. Farklı grafiklerde hangi çeyreklik ve çit kuralının kullanıldığını açıkla.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="quartile">
       <h2 id="inceleme-baslik">Son teslimat çiti aştı mı?</h2>
       <p>İlk yedi teslimatın süresi 3, 5, 6, 8, 10, 12 ve 13 dakika. En uzun teslimatın süresini değiştir. Ortanca ile kutunun iki kenarını izle.</p>
@@ -39,5 +59,18 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Gösterge, son kaydın üst çeyreğe uzaklığını kutunun genişliğine bölerek buluyor. Oran tam 1,5 ise son kayıt üst çitin üzerinde.</p><p>24 dakikayı seç. Üst sınırı bir dakika aşan bu teslimatı bir noktayla göster. Aynı gecikme düzenli olarak yaşanıyorsa teslimatın yapıldığı koşulları da kaydet.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("biyigin-ucu", ({label,line,box,dot,mint,gold,red,fmt},a,k)=>{
+ const x=v=>16+10*v,limit=12+6*k,tip=a>limit?15:a;
+ line(x(3),98,x(tip),98,mint,3);box(x(6),64,60,68,"#478e91",0);line(x(9),64,x(9),132,gold,3);
+ for(const n of [3,tip])line(x(n),82,x(n),114,mint,3);
+ line(x(limit),40,x(limit),166,red,2,"4 4");
+ for(const n of [3,5,7,8,10,11,13,15,a])dot(x(n),158,4,n>limit?red:mint);
+ if(a>limit)dot(x(a),98,6,red);
+ label(176,25,"Üst çit  "+fmt(limit),red);label(176,214,"Bıyık  "+tip,mint,18);
+ return "Q₁ = 6 ve Q₃ = 12. Üst çit "+fmt(limit)+". Son değer "+(a>limit?"çiti aştı. Ayrı bir nokta oldu.":"çitin içinde veya üzerinde.");
+});
+</script>
 </body>
 </html>

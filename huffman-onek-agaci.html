@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir harfe üç bit ayırarak iletiyi kısaltabilir misin? Ağaçta her harfin izlediği yolu bul, kaç kez kullanıldığını hesaba kat.">
+  <meta name="description" content="Bir harfi daha uzun yazmak bütün iletiyi kısaltabilir mi? Her harfte kökten başlayan yolu izle ve bitleri topla.">
   <title>Huffman Ağacında Sıklık ve Kod Uzunluğu</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="huffman-onek-agaci">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Huffman Ağacında Sıklık ve Kod Uzunluğu</h1><p>Bir harfe üç bit ayırarak iletiyi kısaltabilir misin? Ağaçta her harfin izlediği yolu bul, kaç kez kullanıldığını hesaba kat.</p></header>
+<section class="field-study" data-after-concepts id="dal-okuma" aria-labelledby="dal-okuma-baslik">
+  <h3 id="dal-okuma-baslik">Bir harfin maliyetini izle</h3>
+  <p>Her harfte kökten başlayan yolu izle ve bitleri topla. Harfleri ters sırayla gönderdiğinde ilk dört harfin ve tüm iletinin maliyetini karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört harfli kod ağacında seçili yol ve biriken bit sayısı" aria-describedby="dal-okuma-sonuc">
+    <defs><linearGradient id="dal-okuma-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#dal-okuma-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="dal-okuma-a">Okunan harf <b></b></label><input id="dal-okuma-a" type="range" min="1" max="12" step="1" value="4" data-unit=""></div>
+  <label for="dal-okuma-b"><input type="checkbox" id="dal-okuma-b">İletiyi ters sırayla gönder</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Harfleri sırayla oku">Harfleri sırayla oku</button>
+    <label for="dal-okuma-hiz">Hız</label>
+    <select id="dal-okuma-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="dal-okuma-sonuc" for="dal-okuma-a dal-okuma-b"></output>
+  <p>Sol dal 0, sağ dal 1. İki tarafın da ağacı bildiğini varsayıyoruz. Yalnız ileti için gereken bitleri sayıyoruz.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">A simgesinin sıklığı</h2>
       <p>Küçük bir işaret alfabesinde B üç, C iki, D bir kez kullanılıyor. A’nın sıklığını sen belirliyorsun. Bütün simgeler için aynı uzunluğu ayıran bir kodla Huffman ağacının ürettiği kod uzunluklarını karşılaştır.</p>
@@ -55,5 +76,30 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("dal-okuma", ({dot,line,label,mint,gold,grid,ink},n,rev)=>{
+ const s=rev?"DCCBBBAAAAAA":"AAAAAABBBCCD", words={A:"0",B:"10",C:"110",D:"111"},active=words[s[n-1]];
+ const tree=[[92,32],[26,85],[182,85],[118,136],[265,136],[214,188],[318,188]];
+ const paths=["","0","1","10","11","110","111"];
+ for(let i=1;i<7;i++){
+   const [x,y]=tree[i],[a,b]=tree[i-2+i%2],p=paths[i],color=active.startsWith(p)?mint:grid;
+   line(a,b,x,y,color,4);
+   label((a+x)/2+(i%2?-9:9),(b+y)/2-3,p.slice(-1),ink,14);
+ }
+ tree.forEach(([x,y],i)=>{
+   const a=Object.keys(words).find(k=>words[k]===paths[i]);
+   dot(x,y,a?14:7,active.startsWith(paths[i])?mint:grid);
+   if(a)label(x,y+5,a,a===s[n-1]?"#102032":ink);
+ });
+ let total=0;
+ [...s].forEach((a,i)=>{if(i<n)total+=words[a].length;label(36+25*i,232,a,i===n-1?gold:i<n?ink:grid,17)});
+ label(254,32,s[n-1]+" → "+active,gold,19);
+ label(254,56,total+" bit");
+ label(75,188,"Sabit kod "+2*n+" bit");
+ return n+" harf için "+total+" bit. Sabit kodla "+2*n+" bit gerekir.";
+});
+</script>
 </body>
 </html>

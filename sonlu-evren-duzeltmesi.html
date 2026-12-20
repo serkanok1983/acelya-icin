@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.">
+  <meta name="description" content="Son çekmeceyi açınca belirsizliğin hangi kısmı kaybolur? Örneklemi 25’e getir. Sonra arşivi 25 çekmeceye indir.">
   <title>Sonlu Evren Düzeltmesi</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="sonlu-evren-duzeltmesi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Sonlu Evren Düzeltmesi</h1><p>Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.</p></header>
+    <section class="field-study" data-after-concepts id="kalan-cekmece" aria-labelledby="kalan-cekmece-baslik">
+  <h3 id="kalan-cekmece-baslik">Açılmayan çekmeceleri say</h3>
+  <p>Örneklemi 25’e getir. Sonra arşivi 25 çekmeceye indir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki farklı büyüklükte arşivde yerine koymadan örneklemenin ortalama üzerindeki belirsizliği" aria-describedby="kalan-cekmece-sonuc">
+    <defs><linearGradient id="kalan-cekmece-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kalan-cekmece-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kalan-cekmece-a">Seçilen çekmece <b></b></label><input id="kalan-cekmece-a" type="range" min="1" max="25" step="1" value="10" data-unit=" tane"></div>
+  <label for="kalan-cekmece-b"><input type="checkbox" id="kalan-cekmece-b">Arşivi 25 çekmeceye indir</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sırayla örnekle">Sırayla örnekle</button>
+    <label for="kalan-cekmece-hiz">Hız</label>
+    <select id="kalan-cekmece-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kalan-cekmece-sonuc" for="kalan-cekmece-a kalan-cekmece-b"></output>
+  <p>Her çekilişte dosyayı geri koyarsan yirmi beş seçimde aynı dosya birkaç kez çıkabilir. Tam sayımda bile yanlış puan girişi kalabilir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="fpc">
       <h2 id="inceleme-baslik">Sonlu evren nasıl okunur?</h2>
       <p>Bir arşivde 100 dosyanın puanlarının evren standart sapması 10. Alt kümeleri eşit olasılıkla seçen bir denetçi okuduğu dosyayı ikinci kez çekemiyor. Diğer çizim her çekişte dosyayı geri koyan bir düzeni gösteriyor. Burada puanların kayıt hatası ayrı tutuluyor.</p>
@@ -39,5 +59,18 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Önce yerine koyarak seçim için 10 / √n hesapla. Yerine koymadan çekişte bu değeri √((100 − n) / 99) ile çarp. Paydada 99 görünmesi, verilen 10 puanlık standart sapmanın yüz dosyanın tamamı üzerinde N paydasıyla tanımlanmasına bağlıdır.</p><p>Sonlu evren düzeltmesi yalnız örnekleme belirsizliğini küçültür. Bir dosyada yanlış veri girişi varsa hepsine bakmak o yanlışı düzeltmez. Sonuç rastgele seçilmiş eşit olasılıklı dosyalar içindir. İlk çekmeceden ardışık dosyalar almak aynı güvenceyi vermez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kalan-cekmece", ({box,line,label,mint,gold,fmt},n,small)=>{
+ const N=small?25:100,e=10/Math.sqrt(n),s=e*Math.sqrt((N-n)/(N-1));
+ for(let i=0;i<N;i++)box(28+i%20*15,20+Math.floor(i/20)*15,12,12,i<n?mint:"#415e80",2);
+ label(176,116,(N-n)+" kapalı çekmece");
+ for(const [v,h,c,name] of [[e,143,gold,"Geri koyarak"],[s,202,mint,"Geri koymadan"]]){
+   label(176,h,name+"   "+fmt(v),c,15);
+   line(26,h+16,326,h+16);box(26,h+11,30*v,10,c,2);
+ }
+ return "Ortalamanın standart hatası "+fmt(s)+" puan. Seçim payı %"+fmt(100*n/N)+". Her iki arşivde de puanların standart sapması 10.";
+});
+</script>
 </body>
 </html>

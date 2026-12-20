@@ -4,20 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Tek Sayılardan Kareye</title>
-<meta name="description" content="Bir kareye yeni bir sıra ve sütun ekle. Köşe karosunu iki farklı biçimde say. İlk tek sayıların toplamının neden her seferinde bir kare verdiğini gör.">
+<meta name="description" content="Bir karenin kenarını birer birer büyüt. Köşeyi iki kez saymadan tek sayıların toplamıyla kare alanı arasındaki bağı keşfet.">
 <link rel="stylesheet" href="shared/theme.css">
 <style>
 .odd-lead{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:22px 0;border-block:1px solid var(--border);margin:25px 0}.odd-lead p{margin:0;max-width:610px;font-size:.9rem;line-height:1.8}.odd-equation{font:500 clamp(1.4rem,3.5vw,2.3rem) var(--font-display);color:var(--accent);white-space:nowrap}.odd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.odd-tabs button{padding:13px;text-align:left;font:inherit}.odd-tabs small{display:block;font-size:.7rem;margin-bottom:5px;color:var(--text-muted)}.odd-tabs button[aria-selected=true]{border-color:var(--accent);background:var(--bg-input);box-shadow:inset 0 -3px var(--accent)}.odd-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;align-items:start}.odd-stage{display:grid;gap:12px;min-width:0}.odd-panel{display:grid;gap:16px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);min-width:0}.odd-panel h2,.odd-plate h2{font-size:1.05rem;margin:0}.odd-plate{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;overflow:hidden}.odd-plate h2{padding:14px 16px;border-bottom:1px solid var(--border)}body.app-page canvas.odd-canvas{width:100%;height:auto;aspect-ratio:4/3;display:block;border:0;border-radius:0;box-shadow:none}.odd-caption{padding:12px 16px;font-size:.79rem;line-height:1.65;color:var(--text-muted);margin:0}.odd-field{display:grid;gap:7px}.odd-field label{display:flex;gap:12px;justify-content:space-between;font-size:.88rem}.odd-field output{font-variant-numeric:tabular-nums;color:var(--accent)}.odd-field input{width:100%;min-width:0;box-sizing:border-box;font:inherit}.odd-field input[type=text]{padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--bg-input);color:var(--text)}.odd-actions{display:flex;flex-wrap:wrap;gap:8px}.odd-actions button{padding:9px 12px;font:inherit;font-size:.82rem}.odd-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.odd-stat{padding:13px;border:1px solid var(--border);border-radius:9px;background:var(--bg-card);min-width:0}.odd-stat small{display:block;font-size:.74rem;line-height:1.5;color:var(--text-muted);margin-bottom:7px}.odd-stat strong{font-size:1.08rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.odd-note{font-size:.86rem;line-height:1.8;margin:0}.odd-formula{background:var(--bg-input);border-radius:8px;padding:13px;font-size:1rem;line-height:1.9;overflow-wrap:anywhere}.odd-status{margin:0;padding:13px 16px;border-left:3px solid var(--accent);background:var(--bg-card);font-size:.86rem;line-height:1.8;overflow-wrap:anywhere}.odd-table-wrap{max-height:330px;overflow:auto;margin:12px 0}.odd-table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}.odd-table th,.odd-table td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:right}.odd-table th:first-child{text-align:left}.odd-table caption{text-align:left;color:var(--text-muted);font-size:.78rem;line-height:1.6;padding:8px 0}.odd-table tr[aria-current=true]{background:var(--bg-input);color:var(--accent)}.odd-note summary,.odd-sources summary{cursor:pointer;color:var(--accent)}.odd-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.odd-pair .odd-plate h2{font-size:.9rem}.odd-pair canvas.odd-canvas{aspect-ratio:1}.odd-legend{font-size:.8rem;line-height:1.8;display:flex;gap:16px;flex-wrap:wrap;color:var(--text-muted)}.odd-legend b{color:var(--accent)}.odd-legend em{color:var(--accent-warm);font-style:normal}.odd-sources{font-size:.82rem;line-height:1.8;margin:24px 0}.odd-sources a{overflow-wrap:anywhere}.odd-error{min-height:1.4em;color:var(--accent-warm);font-size:.84rem;margin:0}.odd-bottom{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}.odd-bottom article{border-top:1px solid var(--border);padding-top:18px}.odd-bottom h2{font-size:1.05rem;margin:0 0 10px}.odd-proof{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:760px){.odd-grid,.odd-bottom,.odd-pair{grid-template-columns:1fr}.odd-lead{grid-template-columns:1fr;gap:10px}.odd-tabs{grid-template-columns:1fr}.odd-tabs button{display:flex;gap:13px;align-items:center;padding:11px 13px}.odd-tabs small{margin:0;width:102px;flex-shrink:0}.odd-panel{padding:16px}.odd-pair canvas.odd-canvas{aspect-ratio:4/3}.odd-table{font-size:.74rem}.odd-table th,.odd-table td{padding:8px 5px}.odd-stat strong{font-size:.96rem}}
 </style>
 <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-sayma.js"></script>
 </head>
 <body class="app-page" data-page="tek-sayi-toplam3">
 <div class="app-content">
 <h1>Tek Sayılardan Kareye</h1>
-<p class="hint">Bir köşeyi kime yazacağın sayımı değiştirir mi? Yeni katmanı iki ayrı biçimde say. Aynı karolarla bir dikdörtgen kur ve elindeki bütçeyle tamamlayabileceğin en büyük kareyi bul.</p>
+<section class="field-study" data-after-concepts id="kose-paylasimi" aria-labelledby="kose-paylasimi-baslik">
+  <h3 id="kose-paylasimi-baslik">Son karoyu yerine koy</h3>
+  <p>İlk karenin kenarını seç. Sarı karoları eklerken sağdan aşağıya, ardından alt sıra boyunca sola ilerle. Kaçıncı karoda boşluk kalmıyor?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Mavi karenin sağındaki ve altındaki boşluklara sırayla sarı karolar yerleşiyor." aria-describedby="kose-paylasimi-sonuc">
+    <defs><linearGradient id="kose-paylasimi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kose-paylasimi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kose-paylasimi-a">Yeni karo sayısı <b></b></label><input id="kose-paylasimi-a" type="range" min="0" max="18" step="1" value="7" data-unit=""></div>
+  <div class="field-row"><label for="kose-paylasimi-b">İlk karenin kenarı <b></b></label><input id="kose-paylasimi-b" type="range" min="2" max="8" step="1" value="4" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Karoları yerleştir">Karoları yerleştir</button>
+    <label for="kose-paylasimi-hiz">Hız</label>
+    <select id="kose-paylasimi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kose-paylasimi-sonuc" for="kose-paylasimi-a kose-paylasimi-b"></output>
+  <p>Çizim yalnız bir katman ekliyor. Tamamlandıktan sonra gelen karolar artan taşlar arasında sayılıyor.</p>
+</section>
 <div class="odd-lead"><p>Her karo bir birim kare. Bir kenardaki karo sayısına n diyelim. Animasyondaki 5 × 5 ya da 8 × 8 kareyi kur. Köşe karosunun üstündeki noktayı bul.</p><div class="odd-equation">n katman → n² hücre</div></div>
 <div class="odd-tabs" role="tablist" aria-label="Tek sayı ve kare deneyleri">
 <button type="button" class="app-btn-ghost" role="tab" id="tab-layers" aria-controls="panel-layers" aria-selected="true"><small>01 · Katman ekle</small>Kareyi kur</button>
@@ -79,7 +99,7 @@
 <div class="odd-table-wrap" tabindex="0" role="region" aria-label="Bütçe sınırları tablosu"><table class="odd-table"><caption>Bütün değerler tam sayıdır; yaklaşık karekök kullanılmaz.</caption><thead><tr><th scope="col">Kontrol</th><th scope="col">Tam değer</th></tr></thead><tbody id="budgetRows"></tbody></table></div>
 </section>
 <div class="odd-bottom"><article><h2>Gözlem, eşleme, kanıt</h2><p class="odd-note">Hücre sayımı seçilen örneği doğrular. Tümevarım, her doğal n için aynı sonucu verir. Halkadaki iki parça ise sonlu kümeler arasında bir <strong>birebir eşleme</strong> kurar: aynı alanı iki farklı çarpımla sayarsın.</p></article><article><h2>Sayımın birimi</h2><p class="odd-note">n ve m boyutsuz tam sayılardır. Bir hücrenin kenarı a uzunluk birimi seçilirse karenin kenarı na, alanı n²a² olur. Hücre sayısı değişmez. Bu sayfadaki çizimler a = 1 birim seçimini kullanır.</p></article></div>
-<details class="odd-sources"><summary>Kaynaklar ve kapsam</summary><p>Birinci sekmede en çok 16 × 16, ikinci sekmede 12 × 12 kaynak hücre çizilir. Bütçede n ≤ 16 ise bütün bütçe hücreleri ve sonraki katmanın boş yerleri çizilir; n &gt; 16 için hücre resmi üretilmez. Bu sınırlar çizim içindir; tam sayı hesabı 120 rakamlı bütçelere kadar sürer. Sekmeler bağımsızdır; form kontrollerinin dışında R açık sekmeyi sıfırlar.</p><ul>
+<details data-reading-sources class="odd-sources"><summary>Kaynaklar ve kapsam</summary><p>Birinci sekmede en çok 16 × 16, ikinci sekmede 12 × 12 kaynak hücre çizilir. Bütçede n ≤ 16 ise bütün bütçe hücreleri ve sonraki katmanın boş yerleri çizilir; n &gt; 16 için hücre resmi üretilmez. Bu sınırlar çizim içindir; tam sayı hesabı 120 rakamlı bütçelere kadar sürer. Sekmeler bağımsızdır; form kontrollerinin dışında R açık sekmeyi sıfırlar.</p><ul>
 <li><a href="https://ocw.mit.edu/courses/16-01-unified-engineering-i-ii-iii-iv-fall-2005-spring-2006/0599163e36acf0715fa1323a0e78fe3b_20_proofs.pdf" target="_blank" rel="noopener">MIT OCW · I. K. Lundqvist · Proofs</a> — PDF sayfa 10: n = 0 tabanı ve tek sayı toplamının tümevarımı.</li>
 <li><a href="https://theory.stanford.edu/~trevisan/cs103-14/keith.pdf" target="_blank" rel="noopener">Stanford CS103 · Keith Schwarz · Mathematical Foundations of Computing</a> — basılı sayfa 86–90: tek sayı toplamı ve L katmanının geometrisi.</li>
 <li><a href="https://docs.python.org/3.14/library/math.html#math.isqrt" target="_blank" rel="noopener">Python belgeleri · math.isqrt</a> — tam sayı karekökünün tanımı; bu sayfanın uygulaması JavaScript BigInt ile bağımsız yazılmıştır.</li>
@@ -137,8 +157,22 @@ $('layerN').addEventListener('input',updateLayers);$('layerPrev').addEventListen
 ['ringN','ringM'].forEach(id=>$(id).addEventListener('input',()=>updateRing()));$('cellChoice').addEventListener('input',updateChoice);$('ringReset').addEventListener('click',resetRing);$('ringEmpty').addEventListener('click',()=>{$('ringN').value=6;$('ringM').max=6;$('ringM').value=6;updateRing();});$('ringWhole').addEventListener('click',()=>{$('ringN').value=6;$('ringM').max=6;$('ringM').value=0;updateRing();});
 $('budgetForm').addEventListener('submit',e=>{e.preventDefault();applyBudget();});$('budgetReset').addEventListener('click',resetBudget);$('budgetBelow').addEventListener('click',()=>setBudget('80'));$('budgetPerfect').addEventListener('click',()=>setBudget('81'));$('budgetLarge').addEventListener('click',()=>setBudget('1000000000000000000000000000000'));
 window.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea,button,a,summary,[contenteditable]'))return;if(e.key.toLowerCase()==='r')({layers:resetLayers,ring:resetRing,budget:resetBudget}[active])();});
-updateLayers();updateRing();applyBudget();new ResizeObserver(drawActive).observe(document.querySelector('.app-content'));new MutationObserver(drawActive).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+updateLayers();updateRing();applyBudget();new ResizeObserver(() => requestAnimationFrame(() => drawActive())).observe(document.querySelector('.app-content'));new MutationObserver(drawActive).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kose-paylasimi", ({box,label,mint,blue,gold,grid},k,n)=>{
+  const u=176/(n+1),need=2*n+1;
+  for(let x=0;x<=n;x++)for(let y=0;y<=n;y++){
+    const j=x===n?y:2*n-x;
+    box(88+x*u,35+y*u,u-2,u-2,x<n&&y<n?blue:j<k?gold:grid,3);
+  }
+  label(176,23,n+"² + "+need+" = "+(n+1)+"²",mint);
+  const state=k<need?"Eksik "+(need-k):k===need?"Kare tamam":"Artan "+(k-need);
+  label(176,234,state,gold);
+  return n+" × "+n+" kareyi büyütmek için "+need+" yeni karo gerekiyor. "+state+".";
+});
 </script>
 </body>
 </html>

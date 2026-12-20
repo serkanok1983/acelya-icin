@@ -4,18 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ostinatonun üzerinde değişen ezgi</title>
-  <meta name="description" content="Bir bas kalıbının üç dönüşünü dinle. Bir el do–sol çiftini yinelerken diğer elin do, si ve la seslerinin hangi vuruşlarda girdiğini bul.">
+  <meta name="description" content="İki ve üç vuruşlu kalıpları birleştirip ilk ortak dönüşü sesle ve işaretlerle buluyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
   <script src="shared/app.js"></script>
   <script defer src="shared/insan-karsilastirma.js"></script>
+<script defer src="shared/ezgi-dinle.js"></script>
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-musiki.js"></script>
 </head>
 <body class="app-page" data-page="ostinato-ve-degisen-ezgi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Ostinatonun üzerinde değişen ezgi</h1><p>Bir el sürekli do–sol çalıyor. Öteki el üç basamak iniyor. Üstteki sesler dikkatini çekince altta aynı çiftin döndüğünü nasıl anlarsın?</p></header>
+<section id="kalip-donusu" class="field-study" data-after-concepts aria-labelledby="kalip-donusu-baslik">
+  <h3 id="kalip-donusu-baslik">Birlikte başa dön</h3>
+  <p>Her satırın ilk notasını sarı renkte izle. İlk çiftin yeniden başladığı sütunu bul.</p>
+  <svg viewBox="0 0 352 195" role="img" aria-label="İki satırda vuruş başına bir nota ve ilk notaların ortak dönüşü" aria-describedby="kalip-donusu-sonuc"></svg>
+  <label for="kalip-donusu-a">Alt kalıp</label>
+  <select id="kalip-donusu-a"><option value="2">Do · sol</option><option value="3">Do · sol · mi</option></select>
+  <label for="kalip-donusu-b">Üst kalıp</label>
+  <select id="kalip-donusu-b"><option value="3">Do · si · la</option><option value="2">Do · si</option></select>
+  <button class="app-btn-ghost" type="button" data-ezgi aria-pressed="false" style="min-height:44px;margin-bottom:.6rem">Seçimini dinle</button><span role="status"></span>
+  <output id="kalip-donusu-sonuc" for="kalip-donusu-a kalip-donusu-b"></output>
+  <p>Bu kısa denemede iki parti de döngülü. Alttaki hazır icrada üst ezgi her bas dönüşünde yeni bir adım atıyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki icrayı karşılaştır</h2>
       <p>Yalnız bası dinlerken her pes do’da masaya dokun. Aynı hareketi iki el birlikte çalarken de sürdür. Her dokunuşuna eşlik eden üst notayı sırayla söyle.</p>
@@ -26,5 +39,35 @@
       <details><summary>Yorumun sınırı</summary><p>Kısa bir parçadaki üç tekrar o bölüm için ostinato yorumunu destekler. Buradan daha uzun bir eserin her yerinde basın aynı kalacağı sonucuna ulaşılamaz.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("kalip-donusu");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const button = box.querySelector("[data-ezgi]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const bass = +first.value, treble = +second.value;
+    const cycle=bass===treble?bass:6, duration=(cycle+1)*.34,notes=[];
+    let content="";
+    for(const [period,y,pitches,labels] of [[treble,41,[72,71,69],["do","si","la"]],[bass,109,[48,55,52],["do","sol","mi"]]]){
+      for(let i=0;i<=cycle;i++){
+        const j=i%period, x=176+46*(i-cycle/2);
+        const index=notes.push([i*.34,pitches[j],.29,.62])-1;
+        content+=`<g data-nota="${index}"><rect x="${x-20}" y="${y}" width="40" height="33" rx="6" class="${y>50?"alt":"ust"}" fill="${j?"#38556a":"#f8d084"}"/><text x="${x}" y="${y+22}" fill="${j?"white":"#16253a"}">${labels[j]}</text></g>`;
+      }
+    }
+    svg.innerHTML=`<text x="176" y="23">Üst ezgi</text><text x="176" y="98">Bas</text>${content}<text x="176" y="174">Ortak dönüş · ${cycle+1}. vuruş</text>`;
+    if(!reduce.matches) svg.querySelectorAll("g").forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:180,delay:i%(cycle+1)*65,fill:"backwards"}));
+    result.textContent="İki kalıbın ilk sesleri "+(cycle+1)+". vuruşta yeniden buluşuyor. Bas "+cycle/bass+", üst ezgi "+cycle/treble+" tur tamamladı.";
+    button.dataset.ezgi = JSON.stringify(notes);
+    button.dataset.sure = String(duration);
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

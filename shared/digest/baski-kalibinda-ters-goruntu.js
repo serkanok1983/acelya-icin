@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["baski-kalibinda-ters-goruntu"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir okla küçük bir noktanın kalıptan kâğıda geçişini izle. İki işareti birlikte okuyarak ayna görüntüsünü yarım tur dönüşten ayır.",
-  "hook": "Kâğıtta sola bakan bir ok istiyorsun. Sağa bakan kalıbı yarım tur döndürmekle aynı sonucu alır mısın? Okun üstündeki nokta karar vermene yardım edecek.",
+  "tagline": "Ok sola döndüğünde nokta neden hâlâ üstte? Altın noktayı merkeze taşı. Baskıyla yarım tur dönüşü karşılaştır.",
+  "hook": "Ok sola döndüğünde nokta neden hâlâ üstte? Bir ok çizip üst köşesine nokta koydun. Damgayı kâğıda bastığında ok ters yöne bakıyor. Arkadaşın kâğıdı masada çevirerek aynı deseni yapabileceğini söylüyor.",
   "predict": "Baskıda ok sola baktığında kuyruk hizasındaki küçük nokta hangi köşeye geçmiş olacak?",
   "transfer": {
-    "prompt": "Bir damganın üzerindeki “R” harfini önce şeffaf bir ara yüzeye, ardından oradan kâğıda aktarıyorsun. Üst kenarlar aynı yönde tutulursa son harf nasıl görünür?",
-    "answer": "İlk aktarımda harfin sağ ve sol tarafları yer değiştirir. İkinci aktarım aynı yansımayı bir kez daha uygular. Böylece kâğıda baktığında harfi başlangıçta damganın yüzünde gördüğün yönde okursun."
+    "prompt": "Kalıpta yalnız merkeze yerleştirilmiş bir çember var. Bu iki işlemi ayırmak için nereye işaret koyarsın?",
+    "answer": "Üst kenara yakın bir nokta eklerim. Düşey eksene göre yansıma üst payı korur. Yarım tur dönüşte nokta alt kenara yaklaşır."
   },
-  "bigIdea": "Temas eden iki yüzü karşıdan ve üst kenarları yukarıda tutarak karşılaştır. Tek aktarımda soldaki işaret sağa geçer, üstteki üstte kalır. Düzlemde yarım tur dönüşte ikisi de yer değiştirir.",
+  "bigIdea": "Düşey eksene göre yansıma sağla solu değiştirir, yüksekliği korur. Yarım tur dönüşte yukarı ile aşağı da yer değiştirir.",
   "story": [
     "Bir sergi için yön kartı basıyorsun. Kalıba sağa bakan bir ok kestin. İlk deneme sola bakıyor. Arkadaşın “Kartı ters çeviririz,” diyor. Kartın üst köşesine küçük bir logo eklenecek olmasaydı bu çözüm akla yatardı. Logo yerini tutacak mı?",
     "Kalemle bir kâğıda sağa bakan ok çiz. Sol üst köşesine bir nokta koy. Kâğıdı masadan kaldırmadan yarım tur çevir. Ok artık sola, nokta sağ alta geçti. Şimdi ilk çizime dön ve kâğıdın arkasını ışığa tutarak desene öteki yüzden bak. Üst kenarı yukarıda tut. Nokta bu kez nereye gitti?",
@@ -32,31 +32,55 @@ window.ACELYA_DIGEST["baski-kalibinda-ters-goruntu"] = {
     {
       "heading": "Yanıltıcı simetri",
       "body": "Okun üst ve alt yarıları birbirine çok benzer. Bu yüzden oku tek başına gördüğünde yarım turla yansımayı karıştırabilirsin. Üstteki nokta simetriyi bozar. Yarım turda alta gideceği için sana ikinci bir denetim sağlar."
+    },
+    {
+      "heading": "Ölçüye bir yön ekle",
+      "body": "Kalıp ile kâğıdı karşılaştırmadan önce ikisinin de üst kenarını işaretle. Yönü belirlemeden tuttuğun cetvel bir uzaklık verir ama bu uzaklığın hangi kenardan ölçüldüğünü sonraki okura anlatmaz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Logoyu kalıba yerleştir</strong>",
+        "300 birimlik kartın sol kenarından 42, üstünden 18 birim içeride bir logo isteniyor. Tek doğrudan baskıda kalıbı nasıl hazırlarsın?",
+        "Sol ve sağ kenarın birbirine karşılık geldiğini belirle. Baskıdaki 42 birim kalıpta sağdan ölçülür.",
+        "Soldan ölçü istenirse 300 − 42 = 258 birim bulursun.",
+        "Üst kenarlar aynı yönde. Yukarıdan 18 birim ölçüp kalıpta noktayı işaretle.",
+        "Kalıptaki konum soldan 258, üstten 18 birim. Geriye doğru kontrol ettiğinde 300 − 258 = 42 elde edersin."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#atolye'>Kalıpla izi yan yana getir.</a> Okun ucunu parmağınla kapat. Sadece noktanın yerine bakarak hangi kartın baskı olduğunu bulmayı dene.",
+    "intro": "İlk soruda <a href=\"#kalip-izi\">Kalıbı çevir, izi bul</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
       {
-        "title": "Kalıbın yüzü · ilk okuma",
+        "title": "Kalıbı çevir, izi bul",
+        "id": "deney-kalip-izi",
+        "predict": "Ters dönen bir okun doğrudan baskı mı, yarım tur dönüş mü olduğunu hangi ikinci izle anlarsın?",
+        "do": "Altın noktayı merkeze taşı. Baskıyla yarım tur dönüşü karşılaştır.",
+        "observe": "Ortadaki nokta iki durumda da soldan 50 mm uzakta. Okun yanındaki konumu değişir.",
+        "explain": "Yalnız yatay cetvelde iki işlem aynı sonucu verir. Okun üstündeki iz düşey konumu da sınamana yarar."
+      },
+      {
+        "title": "Kalıbın yüzü",
         "predict": "Desen baskıda hangi işaret sayesinde ayırt edilebilir?",
         "do": "“Kalıbın yüzü” ile başla. Okun ucunu ve noktanın kuyrukla ilişkisini tarif et.",
         "observe": "Uç sağda, nokta solda ve kuyruğun üstünde duruyor.",
-        "explain": "Bir işaret yatay yönü, diğeri üst ve alt ayrımını sınamana yardım eder."
+        "explain": "Bir işaret yatay yönü, diğeri üst ve alt ayrımını sınamana yardım eder.",
+        "id": "deney-kalibin-yuzu-ilk-okuma"
       },
       {
-        "title": "Kâğıttaki iz · karşılaştırma",
+        "title": "Kâğıttaki iz",
         "predict": "Sola bakan baskıda nokta sağ alta inmiş olabilir mi?",
         "do": "“Kâğıttaki iz” görünümünde önce noktayı bul. Başlangıçtaki yüksekliğine bak.",
         "observe": "Nokta sağ üstte, okun ucu soldadır. Nokta yine kuyruğun üzerinde.",
-        "explain": "Düşey eksene göre yansıma, noktanın üst kenara uzaklığını korur."
+        "explain": "Düşey eksene göre yansıma, noktanın üst kenara uzaklığını korur.",
+        "id": "deney-kagittaki-iz-karsilastirma"
       },
       {
-        "title": "Asimetri · sınır",
+        "title": "Asimetri",
         "predict": "Aynı karta iki kez ayna işlemi uygularsan ne olur?",
         "do": "“Yan yana” ile baskıdaki noktanın yerine bak. Onu bir kez daha aynı eksenin karşı yanına taşı.",
         "observe": "İkinci yansımada nokta yeniden sol üstte, ok ucu sağdadır.",
-        "explain": "Her aktarım yatay konumun işaretini değiştirir. İkinci işaret değişimi ilkini geri alır."
+        "explain": "Her aktarım yatay konumun işaretini değiştirir. İkinci işaret değişimi ilkini geri alır.",
+        "id": "deney-asimetri-sinir"
       }
     ]
   },
@@ -75,14 +99,14 @@ window.ACELYA_DIGEST["baski-kalibinda-ters-goruntu"] = {
     }
   ],
   "worked": {
-    "title": "Logoyu kalıba yerleştir",
-    "prompt": "300 birimlik kartın sol kenarından 42, üstünden 18 birim içeride bir logo isteniyor. Tek doğrudan baskıda kalıbı nasıl hazırlarsın?",
+    "title": "Üst köşedeki yıldız",
+    "prompt": "100 mm genişliğinde ve 60 mm yüksekliğinde bir kalıpta yıldız soldan 15, üstten 8 mm uzakta. Baskıda nerede görünür?",
     "steps": [
-      "Sol ve sağ kenarın birbirine karşılık geldiğini belirle. Baskıdaki 42 birim kalıpta sağdan ölçülür.",
-      "Soldan ölçü istenirse 300 − 42 = 258 birim bulursun.",
-      "Üst kenarlar aynı yönde. Yukarıdan 18 birim ölçüp kalıpta noktayı işaretle."
+      "Sağ kenara kalan uzaklık 100 − 15 = 85 mm.",
+      "Bu pay baskıda sol kenarla yıldız arasına geçer.",
+      "Üst kenarın yönünü koruduğunda düşey uzaklık 8 mm kalır."
     ],
-    "result": "Kalıptaki konum soldan 258, üstten 18 birim. Geriye doğru kontrol ettiğinde 300 − 258 = 42 elde edersin."
+    "result": "Yarım tur çevirseydin üstten uzaklık 60 − 8 = 52 mm olurdu."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["baski-kalibinda-ters-goruntu"] = {
   },
   "quiz": [
     {
-      "question": "Kalıpla doğrudan baskısını üst kenarları yukarıda tutarak karşılaştırınca ne görürsün?",
+      "question": "Baskıda üst payı koruyan işlem hangisidir?",
       "options": [
-        "Kalın kâğıda baskı alınca okun yönü değişmez",
-        "Baskıdaki okun üst ve alt oranları korunurken ucu karşı yana geçer.",
-        "Kalıbı büyütmek sağa bakan oku sola çevirir"
+        "Yarım tur dönüş",
+        "Düşey eksene göre yansıma",
+        "Yatay eksene göre yansıma"
       ],
       "answer": 1,
-      "explanation": "Okun ucu eksenin öte yanına geçer. Üstteki noktanın yüksekliği korunur."
+      "explanation": "Sağ ve sol birbirinin yerini alırken üst kenara uzaklık sabit kalır."
     },
     {
       "question": "Mürekkebi taşıyıp kâğıda aktaran bölüme ne ad verilir?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["baski-kalibinda-ters-goruntu"] = {
       "question": "Uç eksenin hangi yanına geçti? Noktanın yüksekliği bu sırada değişti mi?",
       "description": "Kalıptaki uç +83’te. Dönen yüzün izdüşümünde uç yaklaşık −59’da. İki nokta aynı yatay kılavuz üzerinde duruyor."
     }
+  },
+  "reading": {
+    "question": "Ok sola döndüğünde nokta neden hâlâ üstte?",
+    "intro": "Bir ok çizip üst köşesine nokta koydun. Damgayı kâğıda bastığında ok ters yöne bakıyor. Arkadaşın kâğıdı masada çevirerek aynı deseni yapabileceğini söylüyor.",
+    "lens": "Ok ucuyla noktayı birlikte izle. Nokta orta çizgiyi geçerken üst kenardan ne kadar uzaklaşıyor?",
+    "practice": "İki dönüşümü ayır",
+    "takeaway": "Düşey eksene göre yansıma sağla solu değiştirir, yüksekliği korur. Yarım tur dönüşte yukarı ile aşağı da yer değiştirir."
   }
 };

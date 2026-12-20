@@ -405,6 +405,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 24. tur · Akışkanlar, ısı ve malzeme
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#akışkanlar-ısı-ve-malzeme-turu) ile birlikte 296 ders hazır. Kalan 17 turda 204 ders var.
+
 1. [Basınç: Derinlik, Pascal ve Hava Okyanusu](https://serkanok1983.github.io/acelya-icin/basinc.html)
 2. [Kaldırma Kuvveti: Suyun İçinde Tartmak](https://serkanok1983.github.io/acelya-icin/kaldirma-kuvveti.html)
 3. [Akışkanlar Mekaniği: Borudan Pompaya](https://serkanok1983.github.io/acelya-icin/akiskanlar-mekanigi.html)
@@ -419,6 +421,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Maden Mühendisliği: Kayadan Metale Giden Yol](https://serkanok1983.github.io/acelya-icin/maden-muhendisligi.html)
 
 ## 25. tur · Dalgalar, optik, ses ve renk
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#dalgalar-optik-ses-ve-renk-turu) ile birlikte 308 ders hazır. Kalan 16 turda 192 ders var.
 
 1. [Dalga Süperpozisyonu: Sesle Sessizlik Yapmak](https://serkanok1983.github.io/acelya-icin/dalga-superpozisyonu.html)
 2. [Duran Dalgalar: Tele ve Boruya Sığan Notalar](https://serkanok1983.github.io/acelya-icin/duran-dalgalar.html)
@@ -435,6 +439,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 26. tur · Sayı örüntüleri ve yakınsama
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#sayı-örüntüleri-ve-yakınsama-turu) ile birlikte 320 ders hazır. Kalan 15 turda 180 ders var.
+
 1. [Tek Sayılardan Kareye: Say, Eşle, Kanıtla](https://serkanok1983.github.io/acelya-icin/tek-sayi-toplam3.html)
 2. [Farklar ve Toplamlar: İki Yönde Hesap](https://serkanok1983.github.io/acelya-icin/tek-sayi-toplam4.html)
 3. [Tek Sayılar: Sonsuza Kalan Pay](https://serkanok1983.github.io/acelya-icin/tek-sayi-toplam5.html)
@@ -449,6 +455,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Sürekli Kesirle Karekök İkiye Yaklaşmak](https://serkanok1983.github.io/acelya-icin/surekli-kesir-yakinsaklari.html)
 
 ## 27. tur · Fraktallar, kaos ve geometrik örüntüler
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#fraktallar-kaos-ve-geometrik-örüntüler-turu) ile birlikte 332 ders hazır. Kalan 14 turda 168 ders var.
 
 1. [Mandelbrot: Bir Piksel Ne Kadarını Söyler?](https://serkanok1983.github.io/acelya-icin/mandelbrot-fraktali.html)
 2. [Julia: Aynı Kural, Ayrı Kaderler](https://serkanok1983.github.io/acelya-icin/julia-fraktali.html)
@@ -465,6 +473,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 28. tur · Bilginin gösterimi, sıkıştırma ve şifreleme
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#bilginin-gösterimi-sıkıştırma-ve-şifreleme-turu) ile birlikte 344 ders hazır. Kalan 13 turda 156 ders var.
+
 1. [Bilgi Kuramı ve Sıkıştırma: Şaşkınlığı Bitle Ölçmek](https://serkanok1983.github.io/acelya-icin/bilgi-kurami-ve-sikistirma.html)
 2. [Bir Harfi Kaç Birimde Sayarız?](https://serkanok1983.github.io/acelya-icin/unicode-yazibirimi.html)
 3. [Base64 Blokları ve Dolgu](https://serkanok1983.github.io/acelya-icin/base64-bloklari.html)
@@ -479,6 +489,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Gray Kodunda Komşu Sayaç Durumları](https://serkanok1983.github.io/acelya-icin/gray-kodu.html)
 
 ## 29. tur · Sesin yapısı ve müzikal icra
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#sesin-yapısı-ve-müzikal-icra-turu) ile birlikte 356 ders hazır. Kalan 12 turda 144 ders var.
 
 1. [Fourier: Bir Sesin İçindeki Sayılar](https://serkanok1983.github.io/acelya-icin/fourier-ses.html)
 2. [Ses Sentezi: Bir Notanın Yaşamı](https://serkanok1983.github.io/acelya-icin/ses-sentezleyici.html)
@@ -495,6 +507,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 30. tur · Arşiv kayıtları ve metin tanıkları
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#arşiv-kayıtları-ve-metin-tanıkları-turu) ile birlikte 368 ders hazır. Kalan 11 turda 132 ders var.
+
 1. [Arşiv Fonunda Belgenin Kökeni](https://serkanok1983.github.io/acelya-icin/arsiv-fonu-ve-koken.html)
 2. [Envanter ile Hane Kaydını Ayırmak](https://serkanok1983.github.io/acelya-icin/envanter-ve-hane-kaydi.html)
 3. [Dilekçede İmzalar ve Temsil](https://serkanok1983.github.io/acelya-icin/dilekce-ve-imza-listesi.html)
@@ -509,6 +523,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Satır Atlamasını Metinden Çıkarmak](https://serkanok1983.github.io/acelya-icin/satir-atlama-ve-goz-yanilmasi.html)
 
 ## 31. tur · Yazma eserler, çizgi ve baskı
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#yazma-eserler-çizgi-ve-baskı-turu) ile birlikte 380 ders hazır. Kalan 10 turda 120 ders var.
 
 1. [Hasarlı Metinde Editörün Tamamlaması](https://serkanok1983.github.io/acelya-icin/hasarli-metinde-tamamlama.html)
 2. [Yazmada Kısaltma Nasıl Açılır?](https://serkanok1983.github.io/acelya-icin/kisaltmalarin-acilimi.html)
@@ -525,6 +541,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 32. tur · Görüntü, ışık ve tasarım
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#görüntü-ışık-ve-tasarım-turu) ile birlikte 392 ders hazır. Kalan 9 turda 108 ders var.
+
 1. [İki renkli baskıda hizalama](https://serkanok1983.github.io/acelya-icin/iki-renkli-baskida-hizalama.html)
 2. [Döşeme motifinde tekrar adımı](https://serkanok1983.github.io/acelya-icin/doseme-motifi-ve-oteleme.html)
 3. [Kırpma ve kadrajın tanıklığı](https://serkanok1983.github.io/acelya-icin/goruntude-kirpma-ve-kadraj.html)
@@ -539,6 +557,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Meydanda Gölge ve Koltuk-Saat](https://serkanok1983.github.io/acelya-icin/meydanda-golgeli-oturma.html)
 
 ## 33. tur · Dağılımlar, ortalamalar ve örneklem
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#dağılımlar-ortalamalar-ve-örneklem-turu) ile birlikte 404 ders hazır. Kalan 8 turda 96 ders var.
 
 1. [Aynı Ortalama, Farklı Yayılım](https://serkanok1983.github.io/acelya-icin/ayni-ortalama-farkli-yayilim.html)
 2. [Görgül Dağılım ve Eşikler](https://serkanok1983.github.io/acelya-icin/birikimli-gorgul-dagilim.html)

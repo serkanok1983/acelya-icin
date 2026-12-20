@@ -30,6 +30,9 @@ for (const [slug, d] of Object.entries(digests)) {
   assert.deepEqual(terms, Array.from(catalog[slug].glossary), slug + " · aramadaki terimler");
   assert.equal(new Set(terms).size, terms.length, slug + " · terim kimlikleri");
   assert.ok(d.worked.result?.trim(), slug + " · çözümlü örneğin sonucu");
+  for (const item of d.core) {
+    if (item.more) assert.doesNotMatch(item.more, /<\/?[a-z][^>]*>/i, slug + " · ayrıntı düğmesinde HTML etiketi");
+  }
   assert.ok(d.predict?.endsWith("?") && d.predict !== d.transfer?.prompt, slug + " · sahneye özel tahmin sorusu");
   remember("predict", d.predict);
   for (const key of ["prompt", "answer"]) {

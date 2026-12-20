@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir pencereye iki farklı saçak tak. Güneş yükselirken ışığın duvara değdiği noktayı izle. Gölge ne zaman camın alt kenarına varır?",
-  "hook": "Sabah pencerenin önündeki kitabını güneşten korumak için masanın kenarına çekiyorsun. Güneş yükseldikçe dışarıdaki saçak masayı gölgelemeye başlıyor. Yerdeki gölgen kısalırken camdaki gölge nasıl uzayabilir?",
+  "tagline": "Gölge uzarken pencere hâlâ aydınlık kalabilir mi? Güneşi 45°’ye getir. Üst duvar payını değiştirip camın mavi bölümünü izle.",
+  "hook": "Gölge uzarken pencere hâlâ aydınlık kalabilir mi? Saçak ile cam arasında bir sıra tuğla var. Sabah ilk gölge bu tuğlaların üzerinde. Penceredeki ışık değişmeden duvardaki gölge uzayabilir.",
   "predict": "Güneş 45°’ye yükseldiğinde dört eşit pencere bölmesinin kaçı gölgede kalır? Seçtiğin saçağın hangi ölçüsünü kullandın?",
   "transfer": {
-    "prompt": "Bir pencerenin üst kenarı yatay saçağın 30 cm altında. Cepheye tam karşıdan gelen güneşin yüksekliği 45 derece, saçak derinliği 80 cm. Pencerenin ne kadarı gölgede kalır?",
-    "answer": "45 derecenin tanjantı 1 olduğu için gölge duvarda 80 cm aşağı uzanır. İlk 30 cm pencerenin üstündeki duvara düşer. Pencere yeterince yüksekse camın üstten 50 cm’lik kısmı gölgelenir."
+    "prompt": "Gölge duvarda 2,6 metre. İki metrelik cam yerden bağımsız olarak saçaktan 40 cm aşağıda başlıyorsa kaç metre cam gölgede?",
+    "answer": "2,6 − 0,4 = 2,2 metre bulurum. Bunun yalnız 2 metresi camdır. Kalan 20 cm alt duvarın üstüne düşer."
   },
-  "bigIdea": "Yatay saçağın ucundan geçen ışın duvara bir sınır çizer. Güneş cepheye tam karşıdan gelirken gölgenin düşey boyunu bulmak için saçağın derinliğini güneş yüksekliğinin tanjantıyla çarp.",
+  "bigIdea": "Duvardaki gölgenin cama düşen kısmını bulmak için önce pencerenin üstündeki payı çıkar. Bulduğun uzunluk sıfırla camın yüksekliği arasında kalmalı.",
   "story": [
     "Önce pencereye yandan bak. Soldaki çizimde camı ince bir dikey çizgi olarak görüyorsun. Saçağın ucu ile duvar arasına yatay bir doğru çiz. Saçağın ucuna değen ışın duvara varıncaya kadar ne kadar aşağı inerse camın üstünden o kadarlık bir bölüm gölgede kalır.",
     "Şimdi aynı pencerenin karşısına geç. Sağdaki görüntüde camı dört eşit bölmeye ayırdık. Her bölmenin yüksekliği yarım metre. Işıkla gölgenin birleştiği çizgiyi soldaki üçgenden sağdaki cama taşı. Güneş 45°’deyken gölgenin bittiği bölmeyi parmağınla göster.",
@@ -31,11 +31,32 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
     {
       "heading": "Camın bittiği yerde ölçüm durur",
       "body": "Gölge duvarda iki metreden daha aşağıya uzanabilir. Fakat bu pencerede gölge altında kalan camın yüksekliği en fazla iki metre. Saçakla pencerenin üst kenarı arasında bir duvar payı varsa önce bu payı gölge boyundan çıkar."
+    },
+    {
+      "heading": "İki sınır, üç durum",
+      "body": "Gölge üst pervaza ulaşıncaya kadar camın tamamı doğrudan ışık alır. İki pervaz arasındayken gölge boyundaki her artış cama yansır. Alt pervaz geçildikten sonra duvardaki ek gölge camın payını değiştirmez.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Pencere saçaktan aşağıda başlarsa</strong>",
+        "Saçak 1 m dışarı uzanıyor. Pencere üst kenarı saçaktan 0,25 m aşağıda. Güneş yüksekliği 45° olduğunda iki metrelik camın ne kadarı gölgede kalır?",
+        "45°’de tanjant 1. Gölge duvarda saçaktan başlayarak 1 m aşağıya iner.",
+        "İlk 0,25 m duvarın üstünde. Cama ulaşan bölüm 1 − 0,25 = 0,75 m.",
+        "0,75 m’yi 2 m’ye bölerek 0,375 oranını elde et.",
+        "Camın %37,5’i gölgede. Aynı saçak camın hemen üstünde olsaydı bu oran %50 olurdu."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#karsilastirma'>İki pencereyi yan yana aç</a>. İkisine de aynı açıyla ışık gelsin. Mavi alanın sınırını izle. Alt kenara ne zaman ulaştığını bulmak için grafiği ve tabloyu da açabilirsin.",
+    "intro": "İlk soruda <a href=\"#golge-camda\">Gölge gerçekten cama ulaştı mı?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Gölge gerçekten cama ulaştı mı?",
+        "id": "deney-golge-camda",
+        "predict": "Duvardaki gölge bir metre olduğunda iki metrelik camın yarısı mutlaka gölgede midir?",
+        "do": "Güneşi 45°’ye getir. Üst duvar payını değiştirip camın mavi bölümünü izle.",
+        "observe": "Üst pay bir metre olduğunda gölge cama ancak değiyor. Pay sıfırken camın yarısı örtülüyor.",
+        "explain": "Kesit cepheye tam karşıdan düşen ışığı gösterir. Camın mavi kısmı doğrudan güneş almıyor ama gökten ışık alabilir."
+      },
       {
         "title": "Sabahın ilk gölgesi",
         "predict": "15°’de uzun saçak bir bölmenin tamamını gölgeler mi?",
@@ -77,14 +98,14 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
     }
   ],
   "worked": {
-    "title": "Pencere saçaktan aşağıda başlarsa",
-    "prompt": "Saçak 1 m dışarı uzanıyor. Pencere üst kenarı saçaktan 0,25 m aşağıda. Güneş yüksekliği 45° olduğunda iki metrelik camın ne kadarı gölgede kalır?",
+    "title": "Bir sıra tuğlanın etkisi",
+    "prompt": "Bir metrelik saçak altında cam yarım metre aşağıda başlıyor. Güneş 45° yüksekteyken iki metrelik pencerenin ne kadarı gölgede?",
     "steps": [
-      "45°’de tanjant 1. Gölge duvarda saçaktan başlayarak 1 m aşağıya iner.",
-      "İlk 0,25 m duvarın üstünde. Cama ulaşan bölüm 1 − 0,25 = 0,75 m.",
-      "0,75 m’yi 2 m’ye bölerek 0,375 oranını elde et."
+      "45° için yatay ve düşey kenarlar eşit. Gölge bir metre.",
+      "Yarım metre tuğlayı çıkarınca cama yarım metre kalır.",
+      "0,5 metreyi 2 metreye böl. Sonuç 0,25."
     ],
-    "result": "Camın %37,5’i gölgede. Aynı saçak camın hemen üstünde olsaydı bu oran %50 olurdu."
+    "result": "Camın dörtte biri gölgede kalır. Tuğla sırasını kaldırınca pay iki katına çıkar."
   },
   "misconceptions": [
     {
@@ -131,14 +152,14 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
   },
   "quiz": [
     {
-      "question": "Yarım metrelik saçak 45°’de ne kadar gölge yapar?",
+      "question": "Gölge boyu 30 cm, üst pay 40 cm. Gölgeli cam kaç cm?",
       "options": [
-        "0,25 m",
-        "0,50 m",
-        "1,00 m"
+        "10 cm",
+        "0 cm",
+        "30 cm"
       ],
       "answer": 1,
-      "explanation": "45°’de tanjant 1 olduğu için düşey gölge yatay saçakla aynı uzunlukta."
+      "explanation": "Sınır camın üst kenarına henüz ulaşmadı. Arada on santimetre duvar kaldı."
     },
     {
       "question": "Saçak derinliği 1 m. Duvarda 3 m gölge var. İki metrelik camın ne kadarı gölgede?",
@@ -197,5 +218,12 @@ window.ACELYA_DIGEST["sacak-geometrisi-ve-golge"] = {
       "question": "30°’de birinci bölme mi, ikinci bölme mi kısmen aydınlık kalıyor?",
       "description": "Gölge yaklaşık 0,58 m aşağı inmiş. İlk bölmenin tümü ve ikinci bölmenin küçük bir parçası gölgede."
     }
+  },
+  "reading": {
+    "question": "Gölge uzarken pencere hâlâ aydınlık kalabilir mi?",
+    "intro": "Saçak ile cam arasında bir sıra tuğla var. Sabah ilk gölge bu tuğlaların üzerinde. Penceredeki ışık değişmeden duvardaki gölge uzayabilir.",
+    "lens": "Işının saçak ucundan başlayıp duvarda bittiği yeri bul. Her bölmenin yarım metre olduğuna dikkat et.",
+    "practice": "Camdaki payı bul",
+    "takeaway": "Duvardaki gölgenin cama düşen kısmını bulmak için önce pencerenin üstündeki payı çıkar. Bulduğun uzunluk sıfırla camın yüksekliği arasında kalmalı."
   }
 };

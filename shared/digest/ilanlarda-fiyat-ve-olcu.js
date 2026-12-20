@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ilanlarda-fiyat-ve-olcu"] = {
   "slug": "ilanlarda-fiyat-ve-olcu",
-  "predict": "Hanın paketindeki her bir metreye kaç kuruş düşer ve hangi dükkân metre başına daha az ister?",
+  "predict": "14 kuruş ödediğin pakette kaç metre bez olursa her metreye düşen tutar 6 kuruşun altına iner?",
   "transfer": {
-    "prompt": "Bir gazetede altı defter 42 kuruşa, başka bir ilanda dokuz defter 54 kuruşa sunuluyor. İkinci satıcının daha çok defter sattığı sonucuna varabilir misin?",
-    "answer": "İlk ilanda defter başına 7, ikincisinde 6 kuruş isteniyor. Teklifleri böyle karşılaştırabilirsin. Hangi satıcının daha çok defter sattığını öğrenmek için satış kayıtlarına da bakman gerekir."
+    "prompt": "İki kâğıt ilanından biri kilosunu, öbürü topunu fiyatlandırmış. Bunları ne zaman karşılaştırabilirsin?",
+    "answer": "Aynı tür ve nitelikte kâğıt için bir topun kaç kilo geldiğini bulurum. İki fiyatı da aynı ağırlığa çeviririm. Satış fiyatı için ayrıca bir fatura ararım."
   },
   "title": "Eski İlanda Fiyatın Birimi",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki kumaş ilanında 14 ve 18 kuruş yazıyor. Bezleri cetvelde aç, aynı uzunluğun bedelini bul ve ucuz görünen paketin hangi durumda pahalıya geldiğini gör.",
-  "hook": "Gazetede 14 kuruşluk bez, 18 kuruşluk bezden ucuz görünüyor. Kumaşları birer metrelik parçalara ayırınca aynı dükkân mı öne çıkar?",
-  "bigIdea": "Paketin toplam fiyatını uzunluğuna böldüğünde bir metreye düşen bedeli bulursun. Bu hesap iki teklifi aynı ölçüde karşılaştırır. Satışın gerçekleşip gerçekleşmediğini öğrenmek için ayrıca işlem kaydı gerekir.",
+  "tagline": "Metre fiyatını hesaplayıp bölünmeyen paketlerle gereken uzunluğu en az kaç kuruşa alabileceğini sınıyor.",
+  "hook": "En ucuz bez hangi dükkânda? Cebinde 15 kuruş var. Hanın 14 kuruşluk paketini alabiliyorsun. Köşedeki 18 kuruşluk paketi alamıyorsun. Peki bir metre için daha az ödeyeceğin dükkân hangisi?",
+  "bigIdea": "Toplam bedeli uzunluğa böldüğünde bir metrenin ilan fiyatını elde edersin. Metresi ucuz olan paket bütçeni aşabilir. İlanın gerçekten o fiyattan satış yapıldığını gösterip göstermediği de ayrı bir sorudur.",
   "story": [
     "Bir terzinin eski gazete kupürlerini düzenliyorsun. Köşedeki dükkân üç metre pamuklu bez için 18 kuruş, hanın içindeki dükkân iki metre için 14 kuruş istiyor. Hanın fiyatı kırmızı kalemle çevrilmiş. Yanında tek kelime var. “Ucuz!”",
     "Masaya iki şerit ser. Köşedeki dükkân için üç eşit parça çizip 18 kuruşu bunlara paylaştır. Hanın iki parçasına da 14 kuruşu bölüştür. Her iki şeridin yalnız ilk metresini açık bırak. Bu küçük kesitte fiyatların sırası tersine dönüyor.",
     "Şimdi ilanın ikinci baskısı geldiğini düşün. Hanın fiyatı hâlâ 14 kuruş ama bu kez aynı tutara dört metre bez veriyor. Terzinin “Ucuz!” derken paket için mi, aynı uzunluk için mi konuştuğunu anlayabilmek için ona ne sorardın?"
   ],
   "core": [
+    {
+      "heading": "Önce ne alacağını söyle",
+      "body": "İki metrelik perde dikeceğini ve satıcının paketi bölmediğini varsay. Üç metrelik paket metre başına ucuz olsa da artan kısmı kullanamayabilirsin. Alışveriş kararında hem gereken miktarı hem de kasadan çıkacak parayı hesaba kat."
+    },
     {
       "heading": "Bölmenin birimi",
       "body": "18 kuruşu üç metreye eşit dağıttığında her metreye 6 kuruş düşer. Sonucun yanına “kuruş/metre” yaz. Tersine, üç metreyi 18 kuruşa bölersen bir kuruş başına düşen uzunluğu bulursun. İki bölüm farklı soruları yanıtlar."
@@ -33,28 +37,31 @@ window.ACELYA_DIGEST["ilanlarda-fiyat-ve-olcu"] = {
     }
   ],
   "lab": {
-    "intro": "İki dükkân için paket fiyatıyla metre fiyatını ayrı ayrı yaz. Önce hangi tutarları böleceğini söyle, sonra kartlardaki hesabı aç.",
+    "intro": "Köşede ve handa satılan bezi aynı uzunlukta parçalar olarak düşün. Her adımda paket bedelini ve metre fiyatını ayrı yaz.",
     "experiments": [
       {
-        "title": "Köşe dükkânı · ilk okuma",
-        "predict": "Köşedeki dükkânın fiyatını üç eşit paya bölünce bir metrelik pay kaç kuruş eder?",
+        "title": "Üç metrelik paket",
+        "predict": "Köşedeki etiketin üçte biri hangi uzunluğun fiyatını verir?",
         "do": "“Köşe dükkânı”nı aç. Üç kutu çiz. Toplam 18 kuruşu kutulara eşit dağıt.",
         "observe": "Kutuların her birine 6 kuruş düşüyor. Üç kutu yine 18 kuruş ediyor.",
-        "explain": "Bu hesap bir metrenin paketteki payını gösterir. Satıcı tek metre kesip vermeyi kabul etmeyebilir."
+        "explain": "Bu hesap bir metrenin paketteki payını gösterir. Satıcı tek metre kesip vermeyi kabul etmeyebilir.",
+        "id": "deney-kose-dukkani-ilk-okuma"
       },
       {
-        "title": "Han içi dükkân · karşılaştırma",
-        "predict": "Paketine daha az ödediğin dükkânda metre fiyatı da daha düşük mü?",
+        "title": "Hanın iki metresi",
+        "predict": "Kasada dört kuruş az ödersen bir metrede de daha az mı ödersin?",
         "do": "“Han içi dükkân”ı aç. 14 kuruşu iki metreye böl. Sonra yan yana görünümde iki metre fiyatını karşılaştır.",
         "observe": "Hanın paketi 4 kuruş daha ucuz. Metresi ise 7 kuruşa geliyor ve köşeden 1 kuruş daha pahalı.",
-        "explain": "İlk fark paketler, ikinci fark eşit uzunluklar arasındadır. Rakamın yanına hangi miktara ait olduğunu yaz."
+        "explain": "İlk fark paketler, ikinci fark eşit uzunluklar arasındadır. Rakamın yanına hangi miktara ait olduğunu yaz.",
+        "id": "deney-han-ici-dukkan-karsilastirma"
       },
       {
-        "title": "İşlem fiyatı · sınır",
-        "predict": "Hanın paketi dört metreye çıkarsa etiket değişmeden fiyat sırası döner mi?",
+        "title": "Aynı bedel, uzun bez",
+        "predict": "Hanın paketi dört metre olursa metresi köşedekinden ne kadar ucuz olur?",
         "do": "Animasyonda “4 metre”yi seç. Dört paydan birine düşen tutarı hesapla ve 6 kuruşla karşılaştır.",
         "observe": "14 ÷ 4 = 3,5 kuruş. Hanın metre fiyatı köşenin 2,5 kuruş altına iniyor.",
-        "explain": "Toplam bedel sabitken miktar iki katına çıktı. Bir metreye düşen bedel yarıya indi."
+        "explain": "Toplam bedel sabitken miktar iki katına çıktı. Bir metreye düşen bedel yarıya indi.",
+        "id": "deney-islem-fiyati-sinir"
       }
     ]
   },
@@ -73,14 +80,13 @@ window.ACELYA_DIGEST["ilanlarda-fiyat-ve-olcu"] = {
     }
   ],
   "worked": {
-    "title": "İki metreye ihtiyacın varsa",
-    "prompt": "İlk ilanlarda paketler bozulmadan satılıyor. Yalnız iki metre bez gerekiyor. Bugün kasadan en az para hangi dükkânda çıkar?",
+    "title": "Metresi ucuz, paketi pahalı",
+    "prompt": "A dükkânı 3 metreyi 12 kuruşa, B dükkânı 5 metreyi 15 kuruşa veriyor. Tam 3 metreye ihtiyacın var. Paketler bölünmüyor. Ne seçersin?",
     "steps": [
-      "Köşede bir paket üç metre ve 18 kuruş. İhtiyacını karşılıyor, bir metre artıyor.",
-      "Handa bir paket iki metre ve 14 kuruş. İhtiyacın tam karşılanıyor.",
-      "Kumaşın kalanını sonradan kullanıp kullanamayacağını düşün. Şimdiki soru yalnız bugünkü ödemeyle ilgili."
+      "A’da metre fiyatı 12/3 = 4 kuruş. B’de 15/5 = 3 kuruş.",
+      "İki paket de ihtiyacı karşılıyor. B’yi alırsan 2 metre artar ve kasada 3 kuruş fazla ödersin."
     ],
-    "result": "Bugün handa 4 kuruş daha az öderim. Köşede ise aldığım her metreye düşen bedel daha düşük. İki kararın dayandığı ölçü farklı."
+    "result": "Artanı kullanamayacaksan A paketiyle ihtiyacını daha az harcayarak karşılarsın. B’nin metre fiyatı yine daha düşük."
   },
   "misconceptions": [
     {
@@ -193,5 +199,12 @@ window.ACELYA_DIGEST["ilanlarda-fiyat-ve-olcu"] = {
       "question": "Hanın toplam fiyatı aynı kalırken cetvelde kaç metreye yayıldı?",
       "description": "Alt şerit 4 metreye ulaşıyor. Üç iç çizgi dört adet bir metrelik pay oluşturuyor. Etikette 14 kuruş yazıyor."
     }
+  },
+  "reading": {
+    "question": "En ucuz bez hangi dükkânda?",
+    "intro": "Cebinde 15 kuruş var. Hanın 14 kuruşluk paketini alabiliyorsun. Köşedeki 18 kuruşluk paketi alamıyorsun. Peki bir metre için daha az ödeyeceğin dükkân hangisi?",
+    "lens": "Toplam bedeli sabit tutan etikete bak. Bez daha çok parçaya ayrıldıkça bir metrelik parçaya düşen kuruşları karşılaştır.",
+    "takeaway": "Bir paketi satın alıp alamayacağını toplam bedel söyler. Aynı nitelikte iki bezi uzunluk bakımından karşılaştırmak için ise metre fiyatını bulursun.",
+    "practice": "Hangi fiyatın değiştiğini bul"
   }
 };

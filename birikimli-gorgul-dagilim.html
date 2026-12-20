@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?">
+  <meta name="description" content="Bir sözcük değişince sayım neden üç kişi artıyor? Sınırı 5’e getir. Eşit olanları dışarıda bırakıp altın noktanın iki konumunu karşılaştır.">
   <title>Görgül Dağılım ve Eşikler</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="birikimli-gorgul-dagilim">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Görgül Dağılım ve Eşikler</h1><p>Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?</p></header>
+    <section class="field-study" data-after-concepts id="esik-kapisi" aria-labelledby="esik-kapisi-baslik">
+  <h3 id="esik-kapisi-baslik">Eşit olanlar içeri mi?</h3>
+  <p>Sınırı 5’e getir. Eşit olanları dışarıda bırakıp altın noktanın iki konumunu karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı değerde üç biletle basamaklı birikimli pay" aria-describedby="esik-kapisi-sonuc">
+    <defs><linearGradient id="esik-kapisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#esik-kapisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="esik-kapisi-a">Bekleme sınırı <b></b></label><input id="esik-kapisi-a" type="range" min="0" max="10" step="0.1" value="5" data-unit=" dk"></div>
+  <label for="esik-kapisi-b"><input type="checkbox" id="esik-kapisi-b">Sınırdakileri dışarıda bırak</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kapıyı ilerlet">Kapıyı ilerlet</button>
+    <label for="esik-kapisi-hiz">Hız</label>
+    <select id="esik-kapisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="esik-kapisi-sonuc" for="esik-kapisi-a esik-kapisi-b"></output>
+  <p>Mavi basamak eşitleri içeren birikimli payı gösterir. Altın nokta seçtiğin sayım kuralına uyar.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="ecdf">
       <h2 id="inceleme-baslik">Eşik nasıl okunur?</h2>
       <p>Gişede kaydedilen süreler 2, 4, 4, 7, 9 ve 10 dakika. Yönetici ortalamadan önce dört dakika içinde hizmet alanların payını istiyor. Her bekleyiş ayrı bir kayıt. İki kişinin aynı sürede hizmet alması veriyi teke indirmek için gerekçe oluşturmuyor.</p>
@@ -39,5 +59,20 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Bir eşik seç. O eşikten küçük veya ona eşit bütün süreleri say, sonra altıya böl. Eşiği iki farklı süre arasında oynatırsan sayım aynı kalır. Dörtte iki kayıt bulunduğundan birikimli pay orada iki kaydın payı kadar sıçrar.</p><p>Bu basamaklar altı gözleme aittir. Yeni bir ziyaretçinin dört dakika içinde işlem görme şansını değerlendirmek istiyorsan gişenin hangi saatlerde gözlendiğini de sor. Kapalı saatlerde hiç kayıt olmaması sıfır bekleme anlamına gelmez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("esik-kapisi", ({path,dot,line,label,mint,gold,blue},t,open)=>{
+ const xs=[1,3,5,5,5,8],n=xs.filter(v=>open?v<t:v<=t).length;
+ const x=v=>35+28*v,P=[[35,163]];
+ xs.forEach((v,j)=>{
+   P.push([x(v),163-18*j],[x(v),145-18*j]);
+   dot(x(v),184-(v===5?(j-2)*14:0),6,j<n?mint:blue);
+ });
+ P.push([315,55]);path(P,blue,3);
+ line(x(t),28,x(t),193,gold);dot(x(t),163-18*n,6,gold);
+ label(176,225,n+" / 6 bilet",mint,18);
+ return (open?"Sınırdan küçük":"Sınıra eşit veya daha küçük")+" süreleri saydın. "+(t===5?"Beş dakikalık üç bileti birlikte sayar ya da dışarıda bırakırsın.":"Aynı iki basamak arasında sayı sabit kalır.");
+});
+</script>
 </body>
 </html>

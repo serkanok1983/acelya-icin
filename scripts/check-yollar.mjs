@@ -338,7 +338,10 @@ if (process.argv.includes("--browser")) {
       await page.locator("#appDigestBtn").press("Enter");
       eq(await page.evaluate(() => document.activeElement.id), "kesif-defteri-baslik", `${width}: defter başlığına odaklanıyor`);
       await page.keyboard.press("Tab");
-      eq(await page.evaluate(() => document.activeElement.id), "digestDoneBtn", `${width}: Tab defterde ilerliyor`);
+      eq(await page.evaluate(() => document.activeElement.id), "digestListenBtn", `${width}: Tab başlıktan sesli anlatıma geçer`);
+      ok(await page.locator(".reading-finish #digestDoneBtn").evaluate(button =>
+        Boolean(document.getElementById("defter-sinav").compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING)
+      ), `${width}: tamamlama düğmesi sınamanın ardından gelir`);
       await openMenu();
       const lessonNav = page.getByRole("navigation", { name: "Ders içi gezinme" });
       await lessonNav.getByRole("link", { name: "Uygulama", exact: true }).press("Enter");

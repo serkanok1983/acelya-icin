@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Negatif alan ve siluet</title>
-  <meta name="description" content="İki lacivert kâğıdı kaydırıp aralarında bir geçit aç. Açıklık büyürken afişin hangi bölümünden yer aldığını kenar paylarını ölçerek bul.">
+  <meta name="description" content="Çizmediğin vazonun biçimini nasıl değiştirirsin? İki iç kenarı uzaklaştır. Sonra renkleri tersine çevirip aynı kesitten tekrar ölç.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="negatif-alan-ve-siluet">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Negatif alan ve siluet</h1><p>Afişte iki lacivert parça var. Aralarına üçüncü bir parça sığdırmak için ikisini de küçültmen gerekir mi?</p></header>
+    <section class="field-study" data-after-concepts id="vazo-araligi" aria-labelledby="vazo-araligi-baslik">
+  <h3 id="vazo-araligi-baslik">Boşlukta bir vazo</h3>
+  <p>İki iç kenarı uzaklaştır. Sonra renkleri tersine çevirip aynı kesitten tekrar ölç.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki lacivert parçanın iç kenarları arasındaki vazo kesiti" aria-describedby="vazo-araligi-sonuc">
+    <defs><linearGradient id="vazo-araligi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#vazo-araligi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="vazo-araligi-a">Boyun açıklığı <b></b></label><input id="vazo-araligi-a" type="range" min="8" max="88" step="1" value="32" data-unit=" birim"></div>
+  <label for="vazo-araligi-b"><input type="checkbox" id="vazo-araligi-b">Açık ve koyu yer değiştirsin</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Boynu genişlet">Boynu genişlet</button>
+    <label for="vazo-araligi-hiz">Hız</label>
+    <select id="vazo-araligi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="vazo-araligi-sonuc" for="vazo-araligi-a vazo-araligi-b"></output>
+  <p>İç kenarların konumunu değiştirmek açıklığı etkiler. Renkleri tersine çevirmek hangi bölümü önde gördüğünü etkileyebilir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Geçide üçüncü bir kanat sığar mı?</h2>
       <p>Önce “Dar açıklık” seçeneğini aç ve ortadaki şeritle tek bir kanadı karşılaştır. Sonra “Geniş açıklık” seçeneğine geç. “Yan yana” görünümünde genişliğin nereden kazanıldığını bul.</p>
@@ -26,5 +46,19 @@
       <details><summary>Yorumun sınırı</summary><p>Ölçüm, üçüncü kanadın sığıp sığmayacağını söyler. Okurun arada bir kapı mı yoksa ince bir ışık huzmesi mi gördüğünü öğrenmek için ona da sormak gerekir.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("vazo-araligi", ({label,box,path,line,mint,gold,fmt},w,rev)=>{
+ const bg=rev?"#16334e":"#ffe0ac",fg=rev?"#ffe0ac":"#16334e";
+ box(20,19,312,177,bg);
+ for(const s of [-1,1]){
+   const half=[[156,0],[74,0],[60,15],[w/2,26],[w/2,68],[68,87],[78,111],[75,135],[51,160],[65,177],[156,177]];
+   path(half.map(([x,y])=>[176+s*x,y+19]),fg,1,fg);
+ }
+ line(176-w/2,65,176+w/2,65,rev?gold:"#a13031",3);
+ label(176,225,"Açıklık  "+w,mint,18);
+ return (rev?"Koyu vazo öne çıkabilir. ":"Açık vazonun iki yanına bak. ")+"Bir kenar orta çizgiden "+fmt(w/2)+" birim uzakta. İki kenarın arasındaki uzaklık "+w+" birim.";
+});
+</script>
 </body>
 </html>

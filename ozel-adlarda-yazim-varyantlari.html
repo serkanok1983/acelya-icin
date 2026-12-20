@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Özel Adlarda Yazım ve Kimlik Eşleme</title>
-  <meta name="description" content="Bir harf yüzünden bir borç yanlış kişiye yazılabilir. Meryem ile Meriem’in kayıtlarında mahalleyi ve mesleği karşılaştır, hangi bilgiyi arayacağına karar ver.">
+  <meta name="description" content="Bir harf yüzünden birini gözden kaçırabilir misin? Lale adını ara. Mahalle ve mesleği ekledikten sonra Lâle yazımını da sonuçlara kat.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="ozel-adlarda-yazim-varyantlari">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Özel Adlarda Yazım ve Kimlik Eşleme</h1><p>Meryem kâğıt satın almış. Meriem’in hanesine cilt bezi borcu yazılmış. Bu iki kaydı aynı kişiye bağlamadan önce hangi ayrıntıyı kontrol edersin?</p></header>
+    <section class="field-study" data-after-concepts id="iki-defter" aria-labelledby="iki-defter-baslik">
+  <h3 id="iki-defter-baslik">Adı aynı olan kaç kişi var?</h3>
+  <p>Lale adını ara. Mahalle ve mesleği ekledikten sonra Lâle yazımını da sonuçlara kat.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Mahalle ve meslek bilgileri eklenince arama sonuçlarının değiştiği üç kayıt" aria-describedby="iki-defter-sonuc">
+    <defs><linearGradient id="iki-defter-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-defter-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-defter-a">Karşılaştırılan bilgi <b></b></label><input id="iki-defter-a" type="range" min="1" max="3" step="1" value="2" data-unit=" alan"></div>
+  <label for="iki-defter-b"><input type="checkbox" id="iki-defter-b">Adın eski yazımını da ara</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İpuçlarını ekle">İpuçlarını ekle</button>
+    <label for="iki-defter-hiz">Hız</label>
+    <select id="iki-defter-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-defter-sonuc" for="iki-defter-a iki-defter-b"></output>
+  <p>Bu kurmaca defterde yalnız üç kayıt var. Seçilen satır dışındaki belgelerde aynı özellikleri taşıyan biri bulunabilir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki defterden bir dizin oluştur</h2>
       <p>“Satış kaydı” ile başla. Müşterinin adını harf harf yaz. “Borç kaydı”nı da açınca değişen harfi göster ve iki kaydı birleştirmek için hangi ek bilgiyi isteyeceğini söyle.</p>
@@ -52,5 +72,23 @@ Bir cilt bezi</blockquote>
       </details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-defter", ({label,box,mint,blue,gold,grid},n,alt)=>{
+ let count=0;
+ label(176,26,"Aranan kayıt",blue);
+ const query=["Lale","Çınar","Terzi"];
+ const row=(v,y,col)=>v.forEach((s,j)=>label(76+j*100,y,s,col));
+ row(query.map((s,j)=>j<n?s:"—"),54,gold);
+ [["Lale","Göl","Terzi"],["Lale","Çınar","Dokumacı"],["Lâle","Çınar","Terzi"]].forEach((r,i)=>{
+  const ok=r.slice(0,n).every((s,j)=>s===query[j]||j===0&&alt);
+  if(ok)count++;
+  box(18,75+i*40,316,33,ok?"#175654":"#242e41");
+  row(r,97+i*40,ok?mint:blue);
+ });
+ label(176,226,count+" aday",gold,18);
+ return (alt?"İki yazım da aramada. ":"Yalnız Lale yazımı aranıyor. ")+(count===1?"Tek adayın belgesiyle aranan kaydın tarihini de karşılaştır.":count?"Mahalle ve mesleği sırayla kullan.":"Bu yazımla bütün alanlara uyan kayıt kalmadı. İkinci yazımı da dene.");
+});
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bilgi Kuramı ve Sıkıştırma: Entropi, Huffman, LZ ve Kanal Kapasitesi</title>
-<meta name="description" content="Bir mesaj kaç bite sığar, gürültülü bir hat saniyede kaç bit taşır? Shannon'ın iki sınırı, ZIP dosyasından cep telefonuna kadar her dijital iletişimin görünmez tavanıdır.">
+<meta name="description" content="Daha kısa bir kod neden daha büyük bir dosya üretebilir? AAAABBCD bloğunu tekrar et ve iki yöntemin toplamını karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -69,6 +69,7 @@ canvas.bk-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3
  .bk-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
@@ -76,7 +77,26 @@ canvas.bk-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3
 <body class="app-page" data-page="bilgi-kurami-ve-sikistirma">
 <main class="app-content">
 <h1>Bilgi Kuramı ve Sıkıştırma</h1>
-<p class="hint">Bir mesajın içindeki bilgi, alıcıyı ne kadar şaşırttığıyla ölçülür ve birimi bittir. Bu laboratuvarda bir kaynağın entropisini örnek çekerek ölçecek, Huffman ağacını adım adım kuracak, aritmetik kodlamayla aralığı daraltacak, LZ ile gerçek metinleri sıkıştıracak, rastgele verinin neden küçülmediğini sayacak ve gürültülü bir kanalda hata düzelten kodların bedelini Shannon sınırıyla karşılaştıracaksın. Her kartta ölçülen değer kuramın yanında durur.</p>
+<section class="field-study" data-after-concepts id="kod-tablosu-payi" aria-labelledby="kod-tablosu-payi-baslik">
+  <h3 id="kod-tablosu-payi-baslik">Sekizli blokları sırala</h3>
+  <p>AAAABBCD bloğunu tekrar et ve iki yöntemin toplamını karşılaştır. Değişken kod için bir kez 12 bitlik ek bilgi gerektiğini varsay.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki bitli sabit kod ile kısa yollar kullanan kodun toplam uzunluğu ve ek tablo payı" aria-describedby="kod-tablosu-payi-sonuc">
+    <defs><linearGradient id="kod-tablosu-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kod-tablosu-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kod-tablosu-payi-a">Blok <b></b></label><input id="kod-tablosu-payi-a" type="range" min="1" max="10" step="1" value="3" data-unit=""></div>
+  <label for="kod-tablosu-payi-b"><input type="checkbox" id="kod-tablosu-payi-b">Tablo önceden biliniyor</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İletiyi uzat">İletiyi uzat</button>
+    <label for="kod-tablosu-payi-hiz">Hız</label>
+    <select id="kod-tablosu-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kod-tablosu-payi-sonuc" for="kod-tablosu-payi-a kod-tablosu-payi-b"></output>
+  <p>Sabit kod önceden biliniyor. 12 bit bu örnek için varsayılan ek maliyet. Gerçek biçimlerde tablo boyu değişebilir.</p>
+</section>
 
 <section id="lz-ileti-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="lz-ileti-baslik">
 <h2 id="lz-ileti-baslik">Aynı harfler, aynı sayıda bit mi?</h2>
@@ -331,7 +351,7 @@ canvas.bk-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3
 <div class="bk-bottom"><article><h2>Gürültüye karşı fazlalık</h2><p class="bk-note">Sıkıştırma fazlalığı atar; hata düzeltme onu bilerek geri koyar. Tekrarlama kodu en saf örnektir: her biti üç kez gönder, çoğunluğa uy. p = 0,1'de bit hatası 0,1'den 0,028'e iner ama hız üçte bire düşer. Daha düşük hata için n'yi büyütmek gerekir ve hız sıfıra gider. 1948'e kadar mühendislerin sezgisi buydu: güvenilirlik hızdan ödünç alınır.</p></article><article><h2>Shannon'ın şaşırtıcı sonucu</h2><p class="bk-note">Shannon, kapasitenin altındaki her hızda hatanın sıfıra yaklaştırılabileceğini gösterdi: tekrarlama gibi hızı öldürmek gerekmez, uzun ve akıllı bloklar yeter. Grafikte tekrarlama noktaları sola, sıfır hıza doğru kaçarken Shannon bölgesi C hızına kadar bütün yüksekliği kapsar. Kanıt rastgele kodların ortalamasına dayanır, kodu inşa etmez; bu sınıra yaklaşan pratik kodlar (turbo kodlar, LDPC, kutupsal kodlar) ancak onlarca yıl sonra pratiğe girdi.</p></article></div>
 </section>
 
-<details class="bk-sources"><summary>Model sınırları, sayı biçimi, örnek metinler ve kaynaklar</summary>
+<details data-reading-sources class="bk-sources"><summary>Model sınırları, sayı biçimi, örnek metinler ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Yüzdeler "12,3 %" biçimindedir. Bütün rastgele veriler tohumlu bir üreteçle (mulberry32) üretilir: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.InformationLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Kaynaklar belleksizdir: semboller birbirinden bağımsız ve aynı dağılımla çekilir. Harf kaynakları bu varsayımla yalnız harf sıklıklarını taşır; gerçek dilin bağlamını taşımaz (bu yüzden blok kodlama da harfleri bağımsız sayar). Metin entropileri sıklıklardan hesaplanan (eklenti) kestirimlerdir ve kısa metinde aşağı sapar. Harf sıklıkları dışarıdan alınmış bir tablo değildir: aşağıdaki iki örnek metinden sayılır ve yalnız o metinleri temsil eder. LZ bit sayımları sabit genişlikli öğretim biçimleridir, gerçek bir dosya biçimi değildir. Kanal ikili simetrik ve belleksizdir; ölçülen hata oranları sonlu benzetimdir.</p>
 <p><b>Türkçe örnek metin</b> (bu sayfa için yazıldı): <span id="srcTr"></span></p>
@@ -1344,6 +1364,18 @@ for (const button of messageWorkshop.querySelectorAll('[data-lz-ileti]')) {
   });
 }
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kod-tablosu-payi", ({box,label,line,grid,gold,mint,blue},n,shared)=>{
+    const a=n*16,b=n*14,t=shared?0:12,m=a-b-t;
+    for(let i=0;i<n;i++){box(20+31*i,58,30,28,blue,2);box(20+27.125*i,141,26.125,28,mint,2);}
+    if(t)box(20+27.125*n,141,23,28,gold,2);
+    label(176,39,"Sabit "+a+" bit",blue);label(176,123,"Değişken "+(b+t)+" bit",mint);
+    label(176,195,"Tablo "+t+" bit",gold);label(176,228,m===0?"Eşit":Math.abs(m)+(m>0?" bit kazanç":" bit fazlalık"));
+    return "Toplam "+a+" ve "+(b+t)+" bit. "+(m>0?"Yeni kod kısa.":m===0?"Aynı uzunlukta.":"Sabit kod kısa.");
+  });
 </script>
 </body>
 </html>

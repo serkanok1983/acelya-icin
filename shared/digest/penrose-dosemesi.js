@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["penrose-dosemesi"] = {
-  "predict": "Beşinci bölünmede geniş üçgenlerin sayısı ince üçgenlerin kaç katına yaklaşacak?",
+  "predict": "Bütün çarkın geniş üçgen sayısı on kat büyükse genişlerin incelere oranı da on kat büyük müdür?",
   "transfer": {
-    "prompt": "Bir döşemenin fotoğrafında aynı yıldız motifini dört yerde buldun. Motiflerden birini ötekinin üzerine kaydırmak sana bütün döşemenin periyodik olduğunu gösterir mi?",
-    "answer": "Yıldızların çakışması yalnızca bir motifin tekrarlandığını gösterir. Ötelemenin bir periyot sayılması için aynı kaydırmayla bütün döşemenin kendisiyle çakışması gerekir. Tek bir kenarın bile uyuşmaması önerdiğin ötelemeyi eler."
+    "prompt": "Bir kuşakta 13 ince ve 21 geniş üçgen var. Bir önceki kuşakta kaç geniş üçgen vardı?",
+    "answer": "Yeni geniş sayısından yeni ince sayısını çıkarırım. Aradaki 21 − 13 = 8 farkı önceki geniş üçgen sayısıdır."
   },
   "slug": "penrose-dosemesi",
   "title": "Penrose: Periyotsuz Bir Düzen",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 30,
-  "tagline": "İki üçgeni aynı kuralla böl, sayılarının altın orana yaklaşmasını ölç. Sonra aynı dörtgenlerin neden bazen periyodik bir zemin oluşturabildiğini araştır.",
-  "hook": "Bir döşemenin ortasında on dilimli bir çark var. Her dilimi aynı kuralla tekrar tekrar bölersen üçgenlerin sayısı katlanır. Yalnızca bir dilimi izleyerek bütündeki iki üçgen türünün oranını bulabilir misin? Aynı biçimlerin tekrarlanması bütün desenin de tekrarlandığı anlamına gelir mi?",
-  "bigIdea": "İnce bir üçgen iki, geniş bir üçgen üç parçaya ayrılır. Bu kural yinelendikçe geniş üçgenlerin sayısının ince üçgenlerin sayısına oranı altın orana yaklaşır. Penrose döşemesinin tamamını anlamak için parçaların nasıl birleştiğine de bakmak gerekir.",
+  "tagline": "Çarkın tek dilimi bütün parçaların oranını verir mi? Bir ince üçgenden başla ve her turda oluşan iki türün sayısını bul.",
+  "hook": "Çarkın tek dilimi bütün parçaların oranını verir mi? On eş dilimden birini büyütecin altına aldın. Dilimdeki her üçgeni aynı kuralla bölüyorsun. Çarkın geri kalanını çizmeden hangi sayıları söyleyebilirsin?",
+  "bigIdea": "Bir ince üçgen bir ince ve bir geniş üçgene ayrılır. Geniş üçgen ise bir ince ve iki geniş üçgen verir. Yeni sayıları bulmak için önceki kuşakta her türden kaç tane olduğunu bilmen yeterlidir.",
   "story": [
     "Mutfak fayansında küçük bir bölgeyi kopyalayıp iki doğrultuda öteleyerek bütün zemini kurabilirsin. Roger Penrose'un 1970'lerde geliştirdiği döşemeler başka bir düzen olanağını gösterdi: parçalar kurallı biçimde birleşir, fakat sonsuz döşemenin tamamını kendisiyle çakıştıran sıfırdan farklı bir öteleme yoktur. Bu, her küçük motifin yalnız bir kez görüldüğü anlamına gelmez. Yerel bir desenin yeniden bulunmasıyla bütün zeminin bir periyodu olması ayrı şeylerdir.",
     "Tanıdık gösterimlerden biri ince ve kalın iki eşkenar dörtgen kullanır. Kenarlara konan eşleme işaretleri, komşu parçaların hangi yönlerde birleşebileceğini belirler. Bu işaretleri yok sayarsan aynı şekillerle sıradan periyodik zeminler de kurabilirsin. Laboratuvarın son deneyi tam bu karşı örneği görünür kılar: iki biçime sahip olmak tek başına aperiyodiklik demek değildir.",
@@ -20,66 +20,84 @@ window.ACELYA_DIGEST["penrose-dosemesi"] = {
   ],
   "core": [
     {
-      "heading": "İki üçgen, tek ortak kenar ölçeği",
-      "body": "A türü 36°–72°–72° açılı dar tepeli, B türü 108°–36°–36° açılı geniş tepeli ikizkenar üçgendir. İkisinin eşit kenarlarına s dersek tabanları aynı uzunlukta değildir. Uygun eş iki üçgen ortak tabanlarından birleşince ince veya kalın eşkenar dörtgen çıkar. Bu ayrım, üçgen sayısını neden doğrudan tam dörtgen sayısı diye okuyamayacağımızı da açıklar: sonlu yamanın kenarında eş bulamayan yarımlar kalabilir.",
-      "formula": "φ = (1 + √5)/2<br>taban(A) = s/φ<br>taban(B) = φs<br>alan(A) = ½s²sin 36°<br>alan(B) = ½s²sin 108° = φ·alan(A)",
-      "formulaNote": "s bir uzunluktur; alan s² birimindedir. Alan oranı φ, aynı ölçekteki iki üçgenin geometrik özelliğidir; sayıca B/A oranıyla karıştırma."
+      "heading": "İncelerin kısa yolu",
+      "body": "Her eski üçgenden yalnız bir ince üçgen çıkıyor. Önceki kuşaktaki bütün üçgenleri sayarsan yeni kuşaktaki ince sayısını hemen bulursun. Eski parçaların biçimlerini ayrı kaydetmeye gerek kalmaz.",
+      "more": "İki üçgen, tek ortak kenar ölçeği",
+      "further": [
+        "<strong>İki üçgen, tek ortak kenar ölçeği</strong> A türü 36°–72°–72° açılı dar tepeli, B türü 108°–36°–36° açılı geniş tepeli ikizkenar üçgendir. İkisinin eşit kenarlarına s dersek tabanları aynı uzunlukta değildir. Uygun eş iki üçgen ortak tabanlarından birleşince ince veya kalın eşkenar dörtgen çıkar. Bu ayrım, üçgen sayısını neden doğrudan tam dörtgen sayısı diye okuyamayacağımızı da açıklar: sonlu yamanın kenarında eş bulamayan yarımlar kalabilir.",
+        "φ = (1 + √5)/2<br>taban(A) = s/φ<br>taban(B) = φs<br>alan(A) = ½s²sin 36°<br>alan(B) = ½s²sin 108° = φ·alan(A)",
+        "s bir uzunluktur; alan s² birimindedir. Alan oranı φ, aynı ölçekteki iki üçgenin geometrik özelliğidir; sayıca B/A oranıyla karıştırma.",
+        "<strong>Alanı koruyarak ayrıntıyı artır</strong> Yerine koyma kuralı A'yı bir A ve bir B'ye; B'yi bir A ve iki B'ye ayırır. Yeni parçaların eşit kenarları eskisinin 1/φ katıdır. Daha küçük parçalar üretmek yamanın kapladığı alanı değiştirmez. Ancak köşelerin sırası da kuralın parçasıdır: aynı üçgeni ayna görüntüsündeki yönde bölmek komşularla birleşmesini etkiler.",
+        "A → A + B<br>B → A + 2B<br>sₙ = s₀φ⁻ⁿ<br>Yeni A alanı = eski A alanı / φ²",
+        "Okların sağındaki parçalar küçültülmüştür; aynı büyüklükteki alanları toplama. Sol/sağ yön bilgisini silerek yalnız renk saymak, geometrik döşemeyi üretmeye yetmez."
+      ]
     },
     {
-      "heading": "Alanı koruyarak ayrıntıyı artır",
-      "body": "Yerine koyma kuralı A'yı bir A ve bir B'ye; B'yi bir A ve iki B'ye ayırır. Yeni parçaların eşit kenarları eskisinin 1/φ katıdır. Daha küçük parçalar üretmek yamanın kapladığı alanı değiştirmez. Ancak köşelerin sırası da kuralın parçasıdır: aynı üçgeni ayna görüntüsündeki yönde bölmek komşularla birleşmesini etkiler.",
-      "formula": "A → A + B<br>B → A + 2B<br>sₙ = s₀φ⁻ⁿ<br>Yeni A alanı = eski A alanı / φ²",
-      "formulaNote": "Okların sağındaki parçalar küçültülmüştür; aynı büyüklükteki alanları toplama. Sol/sağ yön bilgisini silerek yalnız renk saymak, geometrik döşemeyi üretmeye yetmez."
+      "heading": "Genişlerin fazlası",
+      "body": "Her eski üçgenden en az bir geniş üçgen çıkar. Eskiden geniş olan her parça bir tane daha verir. Yeni genişlerle yeni incelerin sayıları arasındaki fark böylece önceki geniş sayısına eşittir.",
+      "more": "Sayıların içinden çıkan özdeğer",
+      "further": [
+        "<strong>Sayıların içinden çıkan özdeğer</strong> n. adımda A ve B sayıları aₙ ve bₙ olsun. Her eski A birer A ve B; her eski B bir A ve iki B verdiği için yeni sayıları bir matris belirler. Matrisin büyük özdeğeri φ², ona karşılık gelen yön (1, φ)'dir. Bu yüzden bu yerine koyma dizisinde bₙ/aₙ, φ'ye yaklaşır. Her sonlu adımda iki tam sayının oranı rasyoneldir; irrasyonel limit buna engel değildir.",
+        "aₙ₊₁ = aₙ + bₙ<br>bₙ₊₁ = aₙ + 2bₙ<br>M = [[1, 1], [1, 2]]<br>λ² − 3λ + 1 = 0 ⇒ λ = φ² veya φ⁻²",
+        "Sayı vektörünün sırası (A, B)'dir. Ters sırayla yazılmış bir kaynakta matrisin görünüşü değişebilir. Sonlu yamanın oranı genel olarak tam φ değildir."
+      ]
     },
     {
-      "heading": "Sayıların içinden çıkan özdeğer",
-      "body": "n. adımda A ve B sayıları aₙ ve bₙ olsun. Her eski A birer A ve B; her eski B bir A ve iki B verdiği için yeni sayıları bir matris belirler. Matrisin büyük özdeğeri φ², ona karşılık gelen yön (1, φ)'dir. Bu yüzden bu yerine koyma dizisinde bₙ/aₙ, φ'ye yaklaşır. Her sonlu adımda iki tam sayının oranı rasyoneldir; irrasyonel limit buna engel değildir.",
-      "formula": "aₙ₊₁ = aₙ + bₙ<br>bₙ₊₁ = aₙ + 2bₙ<br>M = [[1, 1], [1, 2]]<br>λ² − 3λ + 1 = 0 ⇒ λ = φ² veya φ⁻²",
-      "formulaNote": "Sayı vektörünün sırası (A, B)'dir. Ters sırayla yazılmış bir kaynakta matrisin görünüşü değişebilir. Sonlu yamanın oranı genel olarak tam φ değildir."
-    },
-    {
-      "heading": "Bir motifi tekrarlamak ile bir periyoda sahip olmak",
-      "body": "Bir öteleme periyodu t, bütün sonsuz döşemeyi t kadar kaydırınca parçaları ve birleşimlerini aynen korur. Yerel bir yıldızın başka yerde görülmesi bu koşulu sağlamaz. Penrose eşleme kurallarının sonucu, böyle sıfırdan farklı bir ötelemenin olmamasıdır. İşaretsiz bir eşkenar dörtgen ise iki kenar vektörü boyunca kopyalanarak periyodik bir örgü kurar.",
-      "formula": "Periyot: T + t = T, t ≠ 0<br>Periyodik örgü: m·u + n·v, m,n ∈ ℤ",
-      "formulaNote": "u ve v bağımsız kenar vektörleridir. Sonlu ekranın çerçevesi de kayar; periyot kavramı çerçevenin değil, sınırsız devam eden modelin özelliğidir."
-    },
-    {
-      "heading": "Bir sayı oranı neyi kanıtlar?",
-      "body": "Sonlu bir temel hücre iki bağımsız yönde tekrarlanıyorsa hücrede bulunan iki karo türünün sayı oranı rasyoneldir. Uygun büyük bölgelerde sınır etkisi küçüldüğünde aynı oran elde edilir. Penrose'daki irrasyonel sayı oranı böyle bir örgüyle bağdaşmaz. Fakat bu argüman tek başına yalnız bir yönde öteleme olasılığını dışlayan genel bir kanıt değildir; Penrose'un tam aperiyodiklik sonucu eşleme ve hiyerarşi yapısına ayrıca dayanır.",
-      "formula": "Sonlu hücrede b/a ∈ ℚ<br>Penrose sayı oranı limiti: b/a → φ ∉ ℚ",
-      "formulaNote": "Sonlu çizim, yakın bir ondalık sayı veya birkaç denenmiş kaydırma; sonsuz döşemenin bütün olası ötelemeleri için kanıt oluşturmaz."
+      "heading": "Sayımın sınırı",
+      "body": "İki parça türünün sayısı bir döşemenin tamamını tanımlamaz. Parçaların hangi kenarlardan birleştiği de önemlidir. Bir ötelemenin deseni koruduğunu söylemek için bütün düzeni karşılaştırman gerekir.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Bir motifi tekrarlamak ile bir periyoda sahip olmak</strong> Bir öteleme periyodu t, bütün sonsuz döşemeyi t kadar kaydırınca parçaları ve birleşimlerini aynen korur. Yerel bir yıldızın başka yerde görülmesi bu koşulu sağlamaz. Penrose eşleme kurallarının sonucu, böyle sıfırdan farklı bir ötelemenin olmamasıdır. İşaretsiz bir eşkenar dörtgen ise iki kenar vektörü boyunca kopyalanarak periyodik bir örgü kurar.",
+        "Periyot: T + t = T, t ≠ 0<br>Periyodik örgü: m·u + n·v, m,n ∈ ℤ",
+        "u ve v bağımsız kenar vektörleridir. Sonlu ekranın çerçevesi de kayar; periyot kavramı çerçevenin değil, sınırsız devam eden modelin özelliğidir.",
+        "<strong>Bir sayı oranı neyi kanıtlar?</strong> Sonlu bir temel hücre iki bağımsız yönde tekrarlanıyorsa hücrede bulunan iki karo türünün sayı oranı rasyoneldir. Uygun büyük bölgelerde sınır etkisi küçüldüğünde aynı oran elde edilir. Penrose'daki irrasyonel sayı oranı böyle bir örgüyle bağdaşmaz. Fakat bu argüman tek başına yalnız bir yönde öteleme olasılığını dışlayan genel bir kanıt değildir; Penrose'un tam aperiyodiklik sonucu eşleme ve hiyerarşi yapısına ayrıca dayanır.",
+        "Sonlu hücrede b/a ∈ ℚ<br>Penrose sayı oranı limiti: b/a → φ ∉ ℚ",
+        "Sonlu çizim, yakın bir ondalık sayı veya birkaç denenmiş kaydırma; sonsuz döşemenin bütün olası ötelemeleri için kanıt oluşturmaz.",
+        "<strong>Dört adımın hesabını çizimden önce yap</strong>",
+        "Yarıçapı 1 birim olan başlangıç ongeni 10 A üçgeninden oluşuyor. Dört bölmeden sonra iki türün sayılarını, eş kenarını ve toplam alanını hesapla. B/A'nın altın orana mutlak farkını bul.",
+        "Başlangıç (a₀,b₀) = (10,0). (a,b) → (a+b,a+2b) kuralını uygula: (10,10), (20,30), (50,80), (130,210). Dördüncü adımda toplam 340 üçgen vardır.",
+        "Eş kenar her adımda 1/φ ile küçülür: s₄ = φ⁻⁴ ≈ 0,145898034 birim. Bir A'nın alanı ½s₄²sin36° ≈ 0,006255868 birim²; bir B'ninki ½s₄²sin108° ≈ 0,010122207 birim²'dir.",
+        "Yuvarlanmamış değerlerle alanları topla: 130·alan(A) + 210·alan(B) ≈ 2,938926261 birim². Başlangıçta 10·½sin36° aynı alanı verir. Sayının büyümesi alanın büyümesi değildir.",
+        "B/A = 210/130 = 21/13 ≈ 1,615384615. Mutlak fark |φ − 21/13| ≈ 0,002649373'tür ve boyutsuzdur. Buradaki oran, iki tek üçgenin tam φ olan alan oranı değildir.",
+        "Yamayı kur sekmesinde Bölünme sayısı n'yi 4 yap. Çizilen A/B kartında 130/210, eş kenarda yaklaşık 0,145898 birim, fark kartında 0,002649373 görürsün. Panelin altındaki toplam alanla hesabını karşılaştır.",
+        "Dördüncü bölmede 340 üçgen aynı ongeni kaplar. Toplam alan yaklaşık 2,93893 birim² kalır. Yeni kenarlar eklenmesi alan yaratmaz, her adımda eski bir parçayı daha küçük parçalara böler. Üçgen sayılarını karşılaştırırken toplam alanı sabit bir kontrol olarak kullanabilirsin. Türlerin sayı oranı bu sonlu adımda φ’ye yalnızca yaklaşır."
+      ]
     }
   ],
   "lab": {
-    "intro": "Üç sekme bağımsızdır: Yamayı kur, on başlangıç üçgeninin bütününü; Bir üçgeni böl, tek bir kuralın geometrisini; Şekil mi, kural mı?, işaretsiz dörtgenlerin periyodik karşı örneğini gösterir. Her sekmenin sıfırlama düğmesi vardır. Sayımlar, yakınlaştırılmış pencereye değil bütün yamaya aittir.",
+    "intro": "Parçaların boyunu ve sayısını ayrı incele. Öteleme denemesinde hangi kenarların çakıştığına bak.",
     "experiments": [
       {
-        "title": "Aynı küçülme, farklı parça sayısı",
-        "predict": "İki üçgenin eşit kenarı da 1/φ ile küçülüyorsa her biri aynı sayıda alt parçaya mı ayrılır?",
-        "do": "Bir üçgeni böl sekmesinde Kuralı sıfırla'ya bas: A türü, birinci yön, k = 1, L = 1 birim. Sonra Ana üçgen menüsünden B türünü seç. Yeni eş kenar ve Alan toplamı kartlarını karşılaştır.",
+        "title": "İki başlangıç",
+        "predict": "İnce ve geniş üçgeni ayrı ayrı böldüğünde parça sayısı aynı mı?",
+        "do": "Bir üçgeni böl bölümünde Kuralı sıfırla'ya bas: A türü, birinci yön, k = 1, L = 1 birim. Sonra Ana üçgen menüsünden B türünü seç. Yeni eş kenar ve Alan toplamı kartlarını karşılaştır.",
         "observe": "A için 1 A + 1 B; B için 1 A + 2 B çıkar. İkisinde de yeni eş kenar yaklaşık 0,618034 birimdir. Toplam alanlar sırasıyla 0,293892626 ve 0,475528258 birim² olur; köşe koordinatlarından hesaplanan alan toplamı ile kuram gösterilen basamaklarda örtüşür.",
-        "explain": "A ve B'nin tepe açıları farklıdır. Aynı kenar ölçeğinde B'nin alanı φ kat büyüktür ve bölünme kuralı bir fazla B parçası içerir. İki örnekte de alt parçalar ana üçgenin alanını korur."
+        "explain": "A ve B'nin tepe açıları farklıdır. Aynı kenar ölçeğinde B'nin alanı φ kat büyüktür ve bölünme kuralı bir fazla B parçası içerir. İki örnekte de alt parçalar ana üçgenin alanını korur.",
+        "id": "deney-ayni-kuculme-farkli-parca-sayisi"
       },
       {
-        "title": "Büyütme ve aynalama neyi değiştirir?",
-        "predict": "Ana kenarı iki katına çıkarmak daha çok parça üretir mi? Bölme yönünü aynalamak sayı oranını değiştirir mi?",
+        "title": "Aynayı çevir",
+        "predict": "Bir dilimi aynalamak sayıları değiştirir mi?",
         "do": "Kuralı sıfırla ile A türü, k = 1, L = 1 durumuna dön. Ana eş kenar L'yi 2 birim yap. Sonra Bölme yönü menüsünden Aynalanmış yön'ü seç; çizgilerin ve okumaların değişimini karşılaştır.",
         "observe": "Sayılar 1 A ve 1 B olarak kalır. Yeni eş kenar 1,236068 birime, toplam alan 1,175570505 birim²'ye çıkar. Aynalama iç bölmeyi yansıtır; bu sayıları, kenar uzunluklarını ve alanı değiştirmez.",
-        "explain": "Uzunluklar iki katına çıkınca alan dört katına çıkar. Aynalama uzaklığı ve alanın mutlak değerini korur. Buna rağmen yön bilgisi gereksiz değildir: birden çok parçanın ortak sınırlarında hangi bölmenin oluşacağını belirler."
+        "explain": "Uzunluklar iki katına çıkınca alan dört katına çıkar. Aynalama uzaklığı ve alanın mutlak değerini korur. Buna rağmen yön bilgisi gereksiz değildir: birden çok parçanın ortak sınırlarında hangi bölmenin oluşacağını belirler.",
+        "id": "deney-buyutme-ve-aynalama-neyi-degistirir"
       },
       {
-        "title": "Rasyonel sayımlardan irrasyonel limite",
-        "predict": "Her adımda iki tam sayı sayıyorsak oranları irrasyonel bir sayıya yaklaşabilir mi? Yakınlaştırmak oranı değiştirmeli mi?",
-        "do": "Yamayı kur sekmesinde n = 0, n = 3 ve n = 7 düğmelerini sırayla kullan. n = 7'de Çizim biçimi'ni Bütün üçgen sınırları yap; sonra Yakınlaştırma'yı 2× yap. B / A kartını ve toplam yama uyarısını izle.",
+        "title": "Oranın gidişi",
+        "predict": "Kuşaklar ilerledikçe geniş sayısının ince sayısına oranı nereye yaklaşır?",
+        "do": "Yamayı kur bölümünde n = 0, n = 3 ve n = 7 düğmelerini sırayla kullan. n = 7'de Çizim biçimi'ni Bütün üçgen sınırları yap; sonra Yakınlaştırma'yı 2× yap. B / A kartını ve toplam yama uyarısını izle.",
         "observe": "(A, B) sayıları (10, 0) → (50, 80) → (2.330, 3.770); toplamlar 10 → 130 → 6.100'dür. B/A oranı 0 → 1,6 → 1,618025751 olur. n = 7'de φ'ye mutlak fark yaklaşık 0,000008238'dir. Çizim biçimi ve yakınlaştırma sayıları değiştirmez; dış ongenin alanı yaklaşık 2,938926261 birim² olarak kalır.",
-        "explain": "Yeni sayıları a′ = a + b, b′ = a + 2b belirler. Bu sayım dizisinin baskın yönü (1,φ)'dir. Sonlu oranların hepsi rasyoneldir; limitleri irrasyonel olabilir. Yakınlaştırma sadece görünen pencereyi değiştirir."
+        "explain": "Yeni sayıları a′ = a + b, b′ = a + 2b belirler. Bu sayım dizisinin baskın yönü (1,φ)'dir. Sonlu oranların hepsi rasyoneldir; limitleri irrasyonel olabilir. Yakınlaştırma sadece görünen pencereyi değiştirir.",
+        "id": "deney-rasyonel-sayimlardan-irrasyonel-limite"
       },
       {
-        "title": "Aynı şekillerle bir periyot bul",
-        "predict": "Penrose ile ilişkilendirilen ince dörtgeni kullanmak, tek başına periyodik bir zemin kurmayı engeller mi?",
-        "do": "Şekil mi, kural mı? sekmesinde Karşıörneği sıfırla'ya bas. Bir kenar ötele, Yarım kenar ötele ve Öteleme yok düğmelerini sırayla dene. Son olarak Bir kenar ötele'ye dönüp Serbest eşkenar dörtgen menüsünden Kalın seç.",
+        "title": "Ötelemeyi sına",
+        "predict": "Tek bir taşın biçimi bütün döşemenin tekrarını belirler mi?",
+        "do": "Şekil mi, kural mı? bölümünde Karşıörneği sıfırla'ya bas. Bir kenar ötele, Yarım kenar ötele ve Öteleme yok düğmelerini sırayla dene. Son olarak Bir kenar ötele'ye dönüp Serbest eşkenar dörtgen menüsünden Kalın seç.",
         "observe": "İnce dörtgende |t| sırasıyla 1, 0,5 ve 0 birimdir: ilkinde sıfırdan farklı periyot, ikincide çakışma yok, üçüncüde yalnız özdeşlik yazılır. Kalın dörtgende de bir kenarlık öteleme periyottur. Karo alanı ince türde 0,587785252, kalın türde 0,951056516 birim²'dir.",
-        "explain": "Bu sekmede eşleme işaretleri uygulanmaz. Tam sayı a ve b, kafes indislerini değiştirerek aynı sonsuz örgüyü verir. Yarım ötelemenin başarısız olması, başka bir ötelemenin de başarısız olacağını söylemez; bir kenarlık öteleme zaten karşı örnektir."
+        "explain": "Bu sekmede eşleme işaretleri uygulanmaz. Tam sayı a ve b, kafes indislerini değiştirerek aynı sonsuz örgüyü verir. Yarım ötelemenin başarısız olması, başka bir ötelemenin de başarısız olacağını söylemez; bir kenarlık öteleme zaten karşı örnektir.",
+        "id": "deney-ayni-sekillerle-bir-periyot-bul"
       }
     ]
   },
@@ -98,16 +116,14 @@ window.ACELYA_DIGEST["penrose-dosemesi"] = {
     }
   ],
   "worked": {
-    "title": "Dört adımın hesabını çizimden önce yap",
-    "prompt": "Yarıçapı 1 birim olan başlangıç ongeni 10 A üçgeninden oluşuyor. Dört bölmeden sonra iki türün sayılarını, eş kenarını ve toplam alanını hesapla. B/A'nın altın orana mutlak farkını bul.",
+    "title": "Üç kesim",
+    "prompt": "Tek ince dilimi üç kez bölersen kaç geniş üçgen oluşur?",
     "steps": [
-      "Başlangıç (a₀,b₀) = (10,0). (a,b) → (a+b,a+2b) kuralını uygula: (10,10), (20,30), (50,80), (130,210). Dördüncü adımda toplam 340 üçgen vardır.",
-      "Eş kenar her adımda 1/φ ile küçülür: s₄ = φ⁻⁴ ≈ 0,145898034 birim. Bir A'nın alanı ½s₄²sin36° ≈ 0,006255868 birim²; bir B'ninki ½s₄²sin108° ≈ 0,010122207 birim²'dir.",
-      "Yuvarlanmamış değerlerle alanları topla: 130·alan(A) + 210·alan(B) ≈ 2,938926261 birim². Başlangıçta 10·½sin36° aynı alanı verir. Sayının büyümesi alanın büyümesi değildir.",
-      "B/A = 210/130 = 21/13 ≈ 1,615384615. Mutlak fark |φ − 21/13| ≈ 0,002649373'tür ve boyutsuzdur. Buradaki oran, iki tek üçgenin tam φ olan alan oranı değildir.",
-      "Yamayı kur sekmesinde Bölünme sayısı n'yi 4 yap. Çizilen A/B kartında 130/210, eş kenarda yaklaşık 0,145898 birim, fark kartında 0,002649373 görürsün. Panelin altındaki toplam alanla hesabını karşılaştır."
+      "İlk kesimde bir ince ve bir geniş üçgen çıkar.",
+      "İkinci kesimde iki ince ve üç geniş olur.",
+      "Üçüncü turda ince sayısı 2 + 3 = 5, geniş sayısı 2 + 6 = 8."
     ],
-    "result": "Dördüncü bölmede 340 üçgen aynı ongeni kaplar. Toplam alan yaklaşık 2,93893 birim² kalır. Yeni kenarlar eklenmesi alan yaratmaz, her adımda eski bir parçayı daha küçük parçalara böler. Üçgen sayılarını karşılaştırırken toplam alanı sabit bir kontrol olarak kullanabilirsin. Türlerin sayı oranı bu sonlu adımda φ’ye yalnızca yaklaşır."
+    "result": "On dilimli çarkta 50 ince ve 80 geniş üçgen bulunur. İki durumda da oran 8/5."
   },
   "misconceptions": [
     {
@@ -178,15 +194,15 @@ window.ACELYA_DIGEST["penrose-dosemesi"] = {
   },
   "quiz": [
     {
-      "question": "On A ve hiç B yokken iki yerine koyma adımı yapılıyor. Hangi sayım elde edilir?",
+      "question": "İki ince ve bir geniş üçgenden sonraki turda kaç ince çıkar?",
       "options": [
-        "20 A ve 20 B",
-        "20 A ve 30 B",
-        "30 A ve 20 B",
-        "10 A ve 40 B"
+        "2 ince",
+        "3 ince",
+        "4 ince",
+        "5 ince"
       ],
       "answer": 1,
-      "explanation": "İlk adım (10,10), ikinci adım (10+10, 10+2·10) = (20,30) olur. İki tür aynı sayıda alt parça üretmez."
+      "explanation": "Her eski üçgen yeni kuşağa bir ince üçgen verir."
     },
     {
       "question": "İşaretsiz bir eşkenar dörtgen iki kenar vektörü boyunca tekrarlanarak periyodik bir zemin yaptı. Bu neyi gösterir?",
@@ -250,5 +266,24 @@ window.ACELYA_DIGEST["penrose-dosemesi"] = {
       "note": "İsveç Kraliyet Bilimler Akademisinin açıklaması: Shechtman'ın 1982 gözlemi, 2011 ödülü ve Penrose modelleriyle kuazikristaller arasındaki bağlantı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Çarkın tek dilimi bütün parçaların oranını verir mi?",
+    "intro": "On eş dilimden birini büyütecin altına aldın. Dilimdeki her üçgeni aynı kuralla bölüyorsun. Çarkın geri kalanını çizmeden hangi sayıları söyleyebilirsin?",
+    "lens": "Sarı ince üçgenlerle turkuaz geniş üçgenleri ayrı say. Tek dilime geçtiğinde sağdaki oranı izle.",
+    "practice": "İnce ve geniş üçgenleri say",
+    "takeaway": "Bir dilim yerine on eş dilim aldığında iki sayı da aynı katsayıyla çarpılır. Bölüm değişmez. Bu sayım, tek başına desenin ötelemeyle tekrarlanıp tekrarlanmadığını göstermez."
+  },
+  "moments": {
+    "On dilimli çark": {
+      "at": 610,
+      "question": "Üç tam bölme sonrasında çarkta kaç ince üçgen var?",
+      "description": "Her dilimde beş ince üçgen var. On dilimde toplam elli ince üçgen bulunuyor."
+    },
+    "Tek ince üçgen": {
+      "at": 610,
+      "question": "Üç bölme sonrasında tek dilimin oranı kaç?",
+      "description": "Sekiz geniş ve beş ince üçgen sayılıyor. Oran 8/5 = 1,6."
+    }
+  }
 };

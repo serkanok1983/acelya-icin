@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Yüz karoya 25 tane ekle. Eski yüzeyi geri kazanmak için şimdi yüzde kaçını ayırırsın? Aynı sonuca iki eşit oransal adımla ulaşmayı dene.">
+  <meta name="description" content="Önce yüzde yirmi ekleyip sonra yüzde yirmi çıkarırsan ne kalır? Azalışı %20’de tut. Artışı %20’den %25’e çıkarıp yeşil çizgiyi izle.">
   <title>Bileşik Değişimde Geometrik Ortalama</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="bilesik-buyume-ve-geometrik-ortalama">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Bileşik Değişimde Geometrik Ortalama</h1><p>Yüz karoya 25 tane ekle. Eski yüzeyi geri kazanmak için şimdi yüzde kaçını ayırırsın? Aynı sonuca iki eşit oransal adımla ulaşmayı dene.</p></header>
+    <section class="field-study" data-after-concepts id="esit-adim" aria-labelledby="esit-adim-baslik">
+  <h3 id="esit-adim-baslik">İki yolu aynı noktada buluştur</h3>
+  <p>Azalışı %20’de tut. Artışı %20’den %25’e çıkarıp yeşil çizgiyi izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı başlangıçtan ve aynı bitişten geçen iki yolun ortadaki farklı değerleri" aria-describedby="esit-adim-sonuc">
+    <defs><linearGradient id="esit-adim-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#esit-adim-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="esit-adim-a">İlk artış <b></b></label><input id="esit-adim-a" type="range" min="0" max="50" step="1" value="20" data-unit=" %"></div>
+  <div class="field-row"><label for="esit-adim-b">Sonraki azalış <b></b></label><input id="esit-adim-b" type="range" min="0" max="50" step="1" value="20" data-unit=" %"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İlk artışı büyüt">İlk artışı büyüt</button>
+    <label for="esit-adim-hiz">Hız</label>
+    <select id="esit-adim-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="esit-adim-sonuc" for="esit-adim-a esit-adim-b"></output>
+  <p>Yeşil çizgi eşdeğer bir hesap gösteriyor. Bu yolun ara değerleri kesirli olabilir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="geometric">
       <h2 id="inceleme-baslik">İki dönemde aynı oranda büyüseydi ne olurdu?</h2>
       <p>Endeks 100 ile başlıyor. İlk dönem sonunda 125’e çıkıyor. Sürgüyü önce eksi, sonra artı değerlere getir. Hangi ayarda ilk ve son miktarlar eşit?</p>
@@ -39,5 +59,21 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>İkinci değişimin hangi miktar üzerinden hesaplandığını ilk dönem sonundaki satırdan oku. Örneğin %10 düşüş için 125’ten 12,5 puan çıkarırsın.</p><p>Son endeksi ilk endekse böl. İki kez aynı oranı uygulamak istiyorsan bu bölümün karekökünü kullan. Bulduğun çarpandan 1 çıkarıp 100 ile çarptığında göstergeyi denetleyebilirsin.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("esit-adim", ({path,dot,label,line,mint,gold,fmt},a,b)=>{
+ const peak=100+a,end=peak*(1-b/100),mid=10*Math.sqrt(end),y=v=>316-1.8*v;
+ line(40,y(100),312,y(100),undefined,2,"4 6");
+ for(const [v,c] of [[peak,gold],[mid,mint]]){
+   path([[40,y(100)],[176,y(v)],[312,y(end)]],c,3);
+   dot(176,y(v),6,c);
+ }
+ dot(40,y(100),6,mint);dot(312,y(end),6,mint);
+ label(40,116,"100");label(176,y(peak)-19,fmt(peak),gold,17);
+ label(176,y(mid)+24,fmt(mid),mint,17);label(312,y(end)-17,fmt(end));
+ label(176,225,"Eşit adım  "+(mid<100?"−":"")+"%"+fmt(Math.abs(mid-100)),mint,17);
+ return "İki yol da "+fmt(end)+" değerine ulaştı. İlk yolda "+a+" birim ekledin, ardından "+fmt(peak*b/100)+" birim çıkardın.";
+});
+</script>
 </body>
 </html>

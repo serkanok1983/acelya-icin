@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kesik konturu gözle tamamlamak</title>
-  <meta name="description" content="Bir illüstratör çerçeveyi tek çizgide çizmiş, sağ kenarın ortasında kalemi kaldırmış. Bir kenarında açıklık bulunan çerçeveyi hangi izlerden yola çıkarak kapalı bir dikdörtgen gibi okursun?">
+  <meta name="description" content="Gözünün tamamladığı çizginin ne kadarı kâğıtta? Önce düz bir yol kur. Sonra yayı bük ve tahmini gizleyerek hangi izlerin kaldığını gör.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="kesik-kontur-ve-tamamlama">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kesik konturu gözle tamamlamak</h1><p>Bir kenarında açıklık bulunan çerçeveyi hangi izlerden yola çıkarak kapalı bir dikdörtgen gibi okursun?</p></header>
+    <section class="field-study" data-after-concepts id="eksik-yay" aria-labelledby="eksik-yay-baslik">
+  <h3 id="eksik-yay-baslik">Aynı uçlar, üç olasılık</h3>
+  <p>Önce düz bir yol kur. Sonra yayı bük ve tahmini gizleyerek hangi izlerin kaldığını gör.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Çizilmiş iki uç arasındaki boşluğu tamamlayan farklı kesikli yollar" aria-describedby="eksik-yay-sonuc">
+    <defs><linearGradient id="eksik-yay-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#eksik-yay-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="eksik-yay-a">Yayın ortasındaki sapma <b></b></label><input id="eksik-yay-a" type="range" min="-45" max="45" step="1" value="20" data-unit=" birim"></div>
+  <label for="eksik-yay-b"><input type="checkbox" id="eksik-yay-b">Tahmin çizgisini gizle</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yayı bük">Yayı bük</button>
+    <label for="eksik-yay-hiz">Hız</label>
+    <select id="eksik-yay-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="eksik-yay-sonuc" for="eksik-yay-a eksik-yay-b"></output>
+  <p>Sarı kesikler bir varsayımı gösterir. İki uç arası 160 birim, eğrinin uzunluğu ise seçilen yola bağlıdır.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki çizimi karşılaştır</h2>
       <p>Bir illüstratör çerçeveyi tek çizgide çizmiş, sağ kenarın ortasında kalemi kaldırmış. İki denemede köşeler ve diğer üç kenar aynı. Öyleyse gördüğün çizgiyle zihninde sürdürdüğün çizgiyi ayrı tarif edebilirsin. Açıklık büyüyünce bu tarifin nasıl değişiyor?</p>
@@ -26,5 +46,17 @@
       <details><summary>Yorumun sınırı</summary><p>Çerçeveyi tamamlayan hayalî kenar çizimde ölçülebilir bir mürekkep izi değildir. Bir izleyicinin nerede artık açık biçim gördüğünü yalnızca açıklığın uzunluğundan çıkaramayız.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("eksik-yay", ({label,line,mint,gold,dot,fmt},a,hide)=>{
+ line(25,115,96,115,mint,5);line(256,115,327,115,mint,5);
+ const y=i=>115-a*Math.sin(Math.PI*i/32)**2;
+ if(!hide)for(let i=0;i<32;i+=2)line(96+5*i,y(i),101+5*i,y(i+1),gold,3);
+ for(const x of [96,256])dot(x,115,5,gold);
+ label(176,29,hide?"İki uç":"Önerilen yol");
+ label(176,212,"Açıklık  160",mint,18);
+ return (hide?"Yalnız çizilmiş parçalar kaldı.":a===0?"Düz bir köprü kurdun.":"Yol orta noktada "+fmt(Math.abs(a))+" birim "+(a>0?"yukarı":"aşağı")+" sapıyor.")+" İki ucun konumu ve doğrultusu aynı.";
+});
+</script>
 </body>
 </html>

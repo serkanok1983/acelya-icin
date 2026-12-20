@@ -1,59 +1,79 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["goruntu-satir-hizasi"] = {
   "slug": "goruntu-satir-hizasi",
-  "predict": "İkinci satıra geçmeden önce ilk satıra kaç dolgu baytı eklemek gerekecek?",
+  "predict": "Üç pikseli dörde çıkarınca ikinci satırın başladığı adres değişir mi?",
   "transfer": {
-    "prompt": "Üç kanallı bir görüntüde her kanal bir bayt tutuyor. Satırlar dört baytın katına tamamlanıyorsa genişliği üç pikselden dörde çıkarmak satır başına kaç ek bayt gerektirir?",
-    "answer": "Üç piksel dokuz bayt tutar ve satır üç dolgu baytıyla on ikiye tamamlanır. Dört piksel de tam on iki bayt tutar. Yeni piksel dolgunun yerini aldığı için ek alan gerekmez."
+    "prompt": "Aynı çizimde genişlik beş piksele çıkarsa üçüncü satır hangi adresten başlar?",
+    "answer": "Her satıra 15 renk baytı ve bir dolgu baytı gerekir. İki satır geçince 2 × 16 = 32 adresine ulaşırsın."
   },
   "title": "Bir Piksel Satırında Hizalama ve Dolgu",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Her pikseli üç bayt olan bir resimde bir sonraki satırın adresi neden her zaman üç çarpı genişlik kadar ilerlemez?",
-  "hook": "Her pikseli üç bayt olan bir resimde bir sonraki satırın adresi neden her zaman üç çarpı genişlik kadar ilerlemez?",
-  "bigIdea": "Önce genişliği üçle çarparak gerçek piksel verisini bul. Bu sayının kendisine eşit veya kendisinden büyük en küçük dördün katını seç. İki değer arasındaki fark yalnız satır hizalamasına ayrılmıştır.",
+  "tagline": "Bir görüntüyü bir piksel genişletmek nasıl hiç ek yer tutmaz? Üç satırın başlangıç adreslerini oku ve son karelerdeki dolguyu say.",
+  "hook": "Bir görüntüyü bir piksel genişletmek nasıl hiç ek yer tutmaz? Bir bilgisayar çiziminde her satır üç renkli pikselden oluşuyor. Kenara bir piksel daha ekliyorsun. Her yeni piksel üç bayt istiyor ama satırın bellekte kapladığı alan aynı kalıyor. Yeni renkler nereye sığdı?",
+  "bigIdea": "Her satırı dört baytlık bir grubun başından başlatırsan son renk ile yeni satır arasına dolgu gerekebilir. Genişlik bir piksel arttığında yeni renkler bazen bu boşluğu doldurur.",
   "story": [
     "Bir çizim aracının sıkıştırılmamış 24 bitlik DIB görüntüsünü okuyorsun. Her piksel üç renk baytı taşıyor. Bu biçimde her satırın bellek uzunluğu dördün katına tamamlandığı için satır sonunda ek baytlar olabilir.",
     "Burada tek bir sıkıştırılmamış DIB düzeni incelenir. Dosya başlığı ve renk yönetimi verileri dahil değildir. Farklı görüntü biçimleri ile video yüzeylerinin satır adımları farklı kurallarla belirlenebilir."
   ],
   "core": [
     {
-      "heading": "Piksel",
-      "body": "Görüntü ızgarasındaki tek renk örneği. Önce genişliği üçle çarparak gerçek piksel verisini bul. Bu sayının kendisine eşit veya kendisinden büyük en küçük dördün katını seç. İki değer arasındaki fark yalnız satır hizalamasına ayrılmıştır."
+      "heading": "Bir pikseli aç",
+      "body": "Burada her piksel için kırmızı, yeşil ve mavi kanalların her birine bir bayt ayırıyoruz. Üç piksel dokuz bayt eder. Bir piksel iki grubun sınırına denk gelse de üç kanalı aralıksız yazarız.",
+      "more": "Piksel",
+      "further": [
+        "<strong>Piksel</strong> Görüntü ızgarasındaki tek renk örneği. Önce genişliği üçle çarparak gerçek piksel verisini bul. Bu sayının kendisine eşit veya kendisinden büyük en küçük dördün katını seç. İki değer arasındaki fark yalnız satır hizalamasına ayrılmıştır."
+      ]
     },
     {
-      "heading": "Kanal",
-      "body": "Bir pikselin renk bileşenlerinden biri. Bir satırda 15 bayt piksel verisi bulunur. En yakın üst dördün katı 16’dır. Her satırın sonuna bir bayt dolgu eklenir. On satır ayrı ayrı hizalanır."
+      "heading": "Son grubu tamamla",
+      "body": "Dokuz bayt için iki tam grup ve bir bayt gerekir. Dört baytlık üçüncü grubun üç yeri boş kalır. Satırın sonuna bu kadar dolgu eklersek sıradaki satırın başlangıç adresi 12 olur.",
+      "more": "Kanal",
+      "further": [
+        "<strong>Kanal</strong> Bir pikselin renk bileşenlerinden biri. Bir satırda 15 bayt piksel verisi bulunur. En yakın üst dördün katı 16’dır. Her satırın sonuna bir bayt dolgu eklenir. On satır ayrı ayrı hizalanır."
+      ]
     },
     {
-      "heading": "Satır adımı",
-      "body": "Ardışık iki satırın başlangıçları arasındaki bayt uzaklığı. On ikiden on altıya çıkarken üç yeni renk baytına bir de dolgu baytı katılır. Burada tek bir sıkıştırılmamış DIB düzeni incelenir. Dosya başlığı ve renk yönetimi verileri dahil değildir. Farklı görüntü biçimleri ile video yüzeylerinin satır adımları farklı kurallarla belirlenebilir."
+      "heading": "Adresi izle",
+      "body": "Bir alt satıra inmek için o satıra ayrılan toplam yer kadar ilerlersin. Bu mesafeye satır adımı denir. Dokuz baytlık renk verisinden hemen sonra okumaya başlarsan ilk üç dolgu baytını yanlışlıkla bir piksel olarak yorumlarsın.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Satır adımı</strong> Ardışık iki satırın başlangıçları arasındaki bayt uzaklığı. On ikiden on altıya çıkarken üç yeni renk baytına bir de dolgu baytı katılır. Burada tek bir sıkıştırılmamış DIB düzeni incelenir. Dosya başlığı ve renk yönetimi verileri dahil değildir. Farklı görüntü biçimleri ile video yüzeylerinin satır adımları farklı kurallarla belirlenebilir.",
+        "<strong>undefined</strong>",
+        "Beş piksel genişliğindeki on satır için kaç baytlık piksel alanı ayrılır?",
+        "Bir satırda 15 bayt piksel verisi bulunur. En yakın üst dördün katı 16’dır.",
+        "Her satırın sonuna bir bayt dolgu eklenir. On satır ayrı ayrı hizalanır.",
+        "On satır 160 bayt yer tutar. Bu alanın 150 baytı renk kanallarını taşır."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Görüntü eni (piksel) ayarını değiştirince “Satır başına bayt” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "Üç renk kanalının sonuncusuna bak. Ardından bir sonraki satır başına kadar kaç bayt kaldığını belirt.",
     "experiments": [
       {
-        "title": "Görüntü eni (piksel) · 1 piksel",
-        "predict": "Bir piksel genişliğinde satır sonuna kaç bayt gelir?",
+        "title": "Tek piksel",
+        "predict": "Bir piksel yazdıktan sonra ilk dört baytlık grupta kaç yer kalır?",
         "do": "“Görüntü eni (piksel)” ayarını 1 piksel olarak seç. Bu durumu karşılaştırma için sabitle.",
         "observe": "Piksel verisi = 3 / Satır sonu dolgusu = 1 / Bellekte satır = 4. 24 bit RGB satırı 4 bayt yer tutar. On satır 40 bayt.",
-        "explain": "Üç renk baytına bir hizalama baytı eklenir."
+        "explain": "Üç renk baytına bir hizalama baytı eklenir.",
+        "id": "deney-goruntu-eni-piksel-1-piksel"
       },
       {
-        "title": "Görüntü eni (piksel) · 4 piksel",
-        "predict": "Dört piksel genişliğinde dolgu niçin sıfır olur?",
+        "title": "Tam sınır",
+        "predict": "Dört piksel kaç tane tam dört baytlık grup tutar?",
         "do": "“Görüntü eni (piksel)” ayarını 4 piksel olarak seç. Sabit örnekle yan yana oku.",
         "observe": "Piksel verisi = 12 / Satır sonu dolgusu = 0 / Bellekte satır = 12. 24 bit RGB satırı 12 bayt yer tutar. On satır 120 bayt.",
-        "explain": "On iki bayt zaten dördün tam katıdır."
+        "explain": "On iki bayt zaten dördün tam katıdır.",
+        "id": "deney-goruntu-eni-piksel-4-piksel"
       },
       {
-        "title": "Görüntü eni (piksel) · 5 piksel",
-        "predict": "Beşinci piksel eklenince satır adımı üç mü dört mü büyür?",
+        "title": "Yeni grup",
+        "predict": "Beşinci pikseli ekleyince satır adımı kaç bayt artar?",
         "do": "“Görüntü eni (piksel)” ayarını 5 piksel olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
         "observe": "Piksel verisi = 15 / Satır sonu dolgusu = 1 / Bellekte satır = 16. 24 bit RGB satırı 16 bayt yer tutar. On satır 160 bayt.",
-        "explain": "On ikiden on altıya çıkarken üç yeni renk baytına bir de dolgu baytı katılır."
+        "explain": "On ikiden on altıya çıkarken üç yeni renk baytına bir de dolgu baytı katılır.",
+        "id": "deney-goruntu-eni-piksel-5-piksel"
       }
     ]
   },
@@ -72,12 +92,14 @@ window.ACELYA_DIGEST["goruntu-satir-hizasi"] = {
     }
   ],
   "worked": {
-    "prompt": "Beş piksel genişliğindeki on satır için kaç baytlık piksel alanı ayrılır?",
+    "title": "Aynı yere sığan iki çizim",
+    "prompt": "Dört bayta hizalanmış üç satırlık bir görüntüde en üçten dörde çıkarsa toplam yer nasıl değişir?",
     "steps": [
-      "Bir satırda 15 bayt piksel verisi bulunur. En yakın üst dördün katı 16’dır.",
-      "Her satırın sonuna bir bayt dolgu eklenir. On satır ayrı ayrı hizalanır."
+      "Üç pikselde 9 renk ve 3 dolgu baytı var.",
+      "Dört pikselde 12 renk baytı var. Dolgu kalmaz.",
+      "Her iki durumda da satır başları 0, 12 ve 24 olur."
     ],
-    "result": "On satır 160 bayt yer tutar. Bu alanın 150 baytı renk kanallarını taşır."
+    "result": "İki çizim de 36 bayt tutar. Dokuz dolgu baytını dokuz yeni renk baytı doldurur."
   },
   "misconceptions": [
     {
@@ -121,14 +143,14 @@ window.ACELYA_DIGEST["goruntu-satir-hizasi"] = {
   },
   "quiz": [
     {
-      "question": "Görüntü eni (piksel) → 1 piksel. “Bellekte satır” satırında hangi değeri bulursun?",
+      "question": "Bir satır altı piksel ve her piksel üç bayt. Dörde hizalamak için kaç dolgu baytı gerekir?",
       "options": [
-        "12 bayt",
-        "16 bayt",
-        "4 bayt"
+        "1 bayt",
+        "4 bayt",
+        "2 bayt"
       ],
       "answer": 2,
-      "explanation": "Üç renk baytına bir hizalama baytı eklenir. 24 bit RGB satırı 4 bayt yer tutar. On satır 40 bayt."
+      "explanation": "6 × 3 = 18 renk baytı gerekir. 20’ye tamamlamak için iki yer kalır."
     },
     {
       "question": "Bir Piksel Satırında Hizalama ve Dolgu örneğinden hangi yorum çıkarılabilir?",
@@ -175,5 +197,24 @@ window.ACELYA_DIGEST["goruntu-satir-hizasi"] = {
       "note": "Bellek satır adımının piksel başına bayt ile görüntü eninden neden ayrılabildiğini açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir görüntüyü bir piksel genişletmek nasıl hiç ek yer tutmaz?",
+    "intro": "Bir bilgisayar çiziminde her satır üç renkli pikselden oluşuyor. Kenara bir piksel daha ekliyorsun. Her yeni piksel üç bayt istiyor ama satırın bellekte kapladığı alan aynı kalıyor. Yeni renkler nereye sığdı?",
+    "lens": "Her renkli kareyi bir bayt say. İlk satırın son renginden sonraki kesikli sınıra kadar kaç kutu kaldığına bak.",
+    "practice": "Adresleri adım adım say",
+    "takeaway": "Önce renkler için gereken baytları say. Sonra satır adımını bul. Bir alt satırdaki aynı sütuna ulaşmak için bu adım kadar ilerlersin."
+  },
+  "moments": {
+    "3 piksel": {
+      "at": 930,
+      "question": "İlk satırın sonunda neden üç noktalı yer var?",
+      "description": "Dokuz renk baytı son gruptan bir yer kullanır. Geriye üç dolgu yeri kalır."
+    },
+    "4 piksel": {
+      "at": 930,
+      "question": "Son mavi kutudan sonra dolgu var mı?",
+      "description": "On iki renk baytı üç grubu tam dolduruyor. Sıradaki yer ikinci satıra ait."
+    }
+  }
 };

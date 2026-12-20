@@ -5,19 +5,23 @@ window.ACELYA_DIGEST["satir-atlama-ve-goz-yanilmasi"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir yol defterinde aynı fiil iki satır sonunda karşına çıkıyor. Bir kopyada eksik olan satırın iki yanında aynı söz varsa nasıl bir aktarım hatası düşünülebilir?",
-  "hook": "“Hanı geçtik. Çayı geçtik. Kaleye vardık.” Bir kopyada çaydan hiç söz edilmiyor. Kopyacının gözü ilk “geçtik”ten sonra nereye dönmüş olabilir?",
-  "predict": "Kopyacının gözü seçtiğin satıra döndüğünde hangi yolculuk ayrıntıları yeni nüshaya geçer?",
+  "tagline": "Kopyacının bakışını benzer sonlar arasında gezdirerek kısa metinde kaybolan cümleyi saptıyor.",
+  "hook": "Bir cümle iki “geçtik” arasında nasıl kaybolur? Yolcular hanı ve çayı geçip kaleye varmış. Bir kopyada ise handan doğruca kaleye gidiyorlar. Kopyacının gözünün izleyebileceği yolu sen de izleyebilir misin?",
+  "predict": "İlk satırın ardından kaleye varırsan yolculukta hangi duraktan hiç söz edilmeyecek?",
   "transfer": {
-    "prompt": "İki kopyadan birinde “Yol bitti. Gün bitti. Ateş söndü.”, diğerinde “Yol bitti. Ateş söndü.” yazıyor. Üçüncü kopyada “Gün bitti” satırını bulursan kısa metindeki eksikliği kesin olarak açıklamış olur musun?",
-    "answer": "Yinelenen “bitti” sözcüğü, kopyacının gözünün bir satırdan ötekine kaymış olabileceğini düşündürür. Fakat iki uzun kopya aynı örnekten türemiş olabilir. Kopyaların akrabalığı ve satır sonlarının yerleri bu açıklamayı sınamana yardım eder."
+    "prompt": "Yan yana aynı sözcükle biten üç dizeden ortadaki bir nüshada yok. Hangi ek kanıt işine yarar?",
+    "answer": "Başka bir nüshada dizeyi ve satır sonlarının yerini araştırırım. Bir düzeltme işareti, kenara geri alınan dize ya da kopyacının notu mekanizmayı sınamaya yardımcı olabilir."
   },
-  "bigIdea": "Kopyacı ilk bitişten sonra gözünü aynı bitişin ikincisine kaydırırsa aradaki parçayı yazmadan devam edebilir. Han ile kale korunmuş, “Çayı geçtik” cümlesi aradan çıkmıştır.",
+  "bigIdea": "Bir metni kopyalarken bakışını asıl sayfaya her dönüşte yeniden konumlandırırsın. İki satır aynı sözcükle bitiyorsa yanlış sona dönüp bir bölümü atlayabilirsin. Nüsha karşılaştırması böyle bir açıklamayı sınamaya yarar.",
   "story": [
     "Bir yol defterinde aynı fiil iki satır sonunda karşına çıkıyor. İkinci kopya birden daha kısa bir yolculuk anlatıyor. Kaybolan olayın sınırlarını gösterip olası kopyalama hareketini kurabilirsin. Kalemin niçin satır atladığı bulgulara dayanan bir varsayım olarak kalır.",
     "“Hanı geçtik. / Çayı geçtik. / Kaleye vardık.” “Hanı geçtik. / Kaleye vardık.” Eksilmenin sınırları iki benzer sonla çakışır. Benzer son nedeniyle atlama açıklaması, metinlerin bu düzeniyle sınanır. Kısa kopya bilinçli bir özet de olabilir. Benzer sonlar aktarım mekanizması için ipucudur. Aynı kopyada başka atlamaların ve özetleme alışkanlığının aranması gerekir."
   ],
   "core": [
+    {
+      "heading": "Aynı yere geri dönmek",
+      "body": "“Hanı geçtik” cümlesini kâğıdına geçir. Gözün aslına döndüğünde son yazdığın sözcüğü ararsın. Onu bir satır aşağıda da bulabilirsin. İkinci “geçtik”ten sonra devam edersen henüz yazmadığın bir cümleyi yazdığını sanırsın."
+    },
     {
       "heading": "Benzer son",
       "body": "Ardışık metin birimlerinin bitişinde yinelenen ortak sözcük veya harf dizisi. İki ardışık bölüm “geçtik” ile biter. Aradaki çay geçişi bağımsız bir olaydır. Kopyacı ilk bitişten sonra gözünü aynı bitişin ikincisine kaydırırsa aradaki parçayı yazmadan devam edebilir."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["satir-atlama-ve-goz-yanilmasi"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Uzun aktarımı yüksek sesle oku. Sonra kısa metindeki ortak başlangıcı ve bitişi uzun metinde işaretle.",
     "experiments": [
       {
-        "title": "Uzun aktarım · ilk okuma",
-        "predict": "Bir kopyada eksik olan satırın iki yanında aynı söz varsa nasıl bir aktarım hatası düşünülebilir?",
-        "do": "“Uzun aktarım” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "İki benzer durak",
+        "predict": "Uzun metinde hangi sözcüğe bakarak dönersen iki olası konum bulursun?",
+        "do": "Uzun aktarımda ilk iki cümlenin son sözcüklerini ayrı ayrı işaretle.",
         "observe": "İki ardışık bölüm “geçtik” ile biter. Aradaki çay geçişi bağımsız bir olaydır.",
-        "explain": "Kopyacı ilk bitişten sonra gözünü aynı bitişin ikincisine kaydırırsa aradaki parçayı yazmadan devam edebilir."
+        "explain": "Kopyacı ilk bitişten sonra gözünü aynı bitişin ikincisine kaydırırsa aradaki parçayı yazmadan devam edebilir.",
+        "id": "deney-uzun-aktarim-ilk-okuma"
       },
       {
-        "title": "Kısa aktarım · karşılaştırma",
-        "predict": "“Kısa aktarım” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? İki ardışık bölüm “geçtik” ile biter. Aradaki çay geçişi bağımsız bir olaydır.",
-        "do": "“Kısa aktarım” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "Kaleye giden kısa yol",
+        "predict": "Kısa aktarımda han ile kale arasından hangi olay çıkmış?",
+        "do": "Kısa kaydı uzunuyla yan yana getir. Ortak cümleleri aynı hizaya al.",
         "observe": "Han ile kale korunmuş, “Çayı geçtik” cümlesi aradan çıkmıştır.",
-        "explain": "Eksilmenin sınırları iki benzer sonla çakışır. Benzer son nedeniyle atlama açıklaması, metinlerin bu düzeniyle sınanır."
+        "explain": "Eksilmenin sınırları iki benzer sonla çakışır. Benzer son nedeniyle atlama açıklaması, metinlerin bu düzeniyle sınanır.",
+        "id": "deney-kisa-aktarim-karsilastirma"
       },
       {
-        "title": "Hizalama · sınır",
-        "predict": "Kısa kopyada iki satır arasına hangi eylemi kesin olarak yeniden yerleştirebilirsin?",
+        "title": "Eksik mi, ek mi?",
+        "predict": "Yalnız kısa kopyayı okusan bir satır eksik olduğunu anlayabilir misin?",
         "do": "Kısa tanığı kendi başına oku, ardından uzun tanığın ortadaki satırını çizelgene ekle.",
         "observe": "Çayı geçme eylemi uzun tanıkta vardır. Kısa tanığın bu eylemi hangi nedenle içermediği açık kalır.",
-        "explain": "Kısa kopya bilinçli bir özet de olabilir. Benzer sonlar aktarım mekanizması için ipucudur. Aynı kopyada başka atlamaların ve özetleme alışkanlığının aranması gerekir."
+        "explain": "Kısa kopya bilinçli bir özet de olabilir. Benzer sonlar aktarım mekanizması için ipucudur. Aynı kopyada başka atlamaların ve özetleme alışkanlığının aranması gerekir.",
+        "id": "deney-hizalama-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["satir-atlama-ve-goz-yanilmasi"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte benzer son",
-    "prompt": "“Yola baktı. / Göle baktı. / Kapıyı itti.” dizisini başka bir kopyada “Yola baktı. / Kapıyı itti.” diye buldun. Hangi özelliği incelemelisin?",
+    "title": "Kıyı yolunda",
+    "prompt": "Uzun metin “Kıyıya baktı. Dağa baktı. Eve döndü.” Kısa metin “Kıyıya baktı. Eve döndü.” Hangi parçayı hizalarsın?",
     "steps": [
-      "Her iki eski cümlenin sonunda aynı “baktı” fiili yer alır.",
-      "Kısa metindeki birleşme noktasını uzun metindeki iki bitişle hizala."
+      "Ortak başlangıcı ve ortak sonu alt alta yaz. Ortada eksik kalan “Dağa baktı” cümlesini işaretle.",
+      "İki “baktı”nın konumunu bul. İlkinden ikincisine sıçrayan bir bakış kısa metni üretir."
     ],
-    "result": "Aradaki cümlenin benzer son yüzünden atlanmış olabileceğini belirt, kesinlik bildirme."
+    "result": "Bu olası bir kopyalama açıklaması. Birinin metni bilerek kısaltmış olması veya uzun metne ek yapılmış olması da araştırılmalı."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["satir-atlama-ve-goz-yanilmasi"] = {
   },
   "quiz": [
     {
-      "question": "“Uzun aktarım” ile “Kısa aktarım” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Her kısa metnin mutlaka ilk biçim olduğunu söylemek",
-        "Han ile kale korunmuş, “Çayı geçtik” cümlesi aradan çıkmıştır.",
-        "Atlanan satır sayısını bilerek yazarı belirlemek"
-      ],
+      "question": "Kısa nüshada yalnız ortadaki cümle eksik. Bunu en açık nasıl gösterirsin?",
       "answer": 1,
-      "explanation": "Eksilmenin sınırları iki benzer sonla çakışır. Benzer son nedeniyle atlama açıklaması, metinlerin bu düzeniyle sınanır."
+      "options": [
+        "Sadece sayfaları sayarım",
+        "Ortak başlangıç ve bitişi hizalarım",
+        "Yalnız başlığın tarihini okurum"
+      ],
+      "explanation": "İki yandaki ortak parçalar hangi bölümün bir tanıkta bulunmadığını gösterir."
     },
     {
-      "question": "Ardışık metin birimlerinin bitişinde yinelenen ortak sözcük veya harf dizisi Bu tanım hangi terime ait?",
-      "options": [
-        "Atlama",
-        "Hizalama",
-        "Benzer son"
-      ],
+      "question": "İki ardışık satır aynı sözcükle bitiyor. Bundan ne çıkar?",
       "answer": 2,
-      "explanation": "Benzer son bu örnekte şöyle izlenebilir: İki ardışık bölüm “geçtik” ile biter. Aradaki çay geçişi bağımsız bir olaydır."
+      "options": [
+        "Mutlaka atlama olmuştur",
+        "Bir satır gereksizdir",
+        "Bakış yanlış satır sonuna dönebilir"
+      ],
+      "explanation": "Biçim bir atlama olasılığı yaratır. Hata olup olmadığını göstermek için kopyayı karşılaştırmak gerekir."
     },
     {
       "question": "“Yola baktı. / Göle baktı. / Kapıyı itti.” dizisini başka bir kopyada “Yola baktı. / Kapıyı itti.” diye buldun. Hangi özelliği incelemelisin?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["satir-atlama-ve-goz-yanilmasi"] = {
       "note": "Metindeki yayın kararını karşılaştırabileceğin bölüm: Birincil kaynakların aktarımı."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir cümle iki “geçtik” arasında nasıl kaybolur?",
+    "intro": "Yolcular hanı ve çayı geçip kaleye varmış. Bir kopyada ise handan doğruca kaleye gidiyorlar. Kopyacının gözünün izleyebileceği yolu sen de izleyebilir misin?",
+    "lens": "İlk “geçtik”ten sonra sağdaki metne bak. Kopya hangi satırla devam ediyor? Çayın geçtiği satırı iki tarafta da bulmaya çalış.",
+    "takeaway": "Yan yana iki benzer son, aradaki satırın gözden kaçmasına yol açabilir. Eksik satırı göstermekle onun neden atlandığını kanıtlamak farklı işlerdir.",
+    "practice": "Kısa kopyadaki boşluğu yerleştir"
+  },
+  "moments": {
+    "Üçüncü satıra": {
+      "at": 880,
+      "question": "Çay hangi kopyada kayboldu?",
+      "description": "Han ile kale arasında kalması gereken cümleyi ara."
+    },
+    "İkinci satıra": {
+      "at": 880,
+      "question": "Kopya hangi olayla devam etti?",
+      "description": "Çayı anlatan satırı iki tarafta da bul."
+    }
+  }
 };

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>İki renkli baskıda hizalama</title>
-  <meta name="description" content="İki ayrı renkle aynı üçgen basılacak. Bir baskının renkli kenarındaki çift çizginin desenden mi yoksa hizalama hatasından mı geldiğini nasıl sınarsın?">
+  <meta name="description" content="Bir köşesi doğru basılmış bir afiş neden çift görünür? Kalıbı eğik konuma getir. Düşey düzeltmeyi değiştirip iki uçta kalan farkları oku.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="iki-renkli-baskida-hizalama">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İki renkli baskıda hizalama</h1><p>Bir baskının renkli kenarındaki çift çizginin desenden mi yoksa hizalama hatasından mı geldiğini nasıl sınarsın?</p></header>
+    <section class="field-study" data-after-concepts id="iki-kayit-isareti" aria-labelledby="iki-kayit-isareti-baslik">
+  <h3 id="iki-kayit-isareti-baslik">İki artıyı çakıştır</h3>
+  <p>Kalıbı eğik konuma getir. Düşey düzeltmeyi değiştirip iki uçta kalan farkları oku.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki kayıt artısı arasında uzanan üçgenin iki renkteki izleri" aria-describedby="iki-kayit-isareti-sonuc">
+    <defs><linearGradient id="iki-kayit-isareti-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-kayit-isareti-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-kayit-isareti-a">Düşey düzeltme <b></b></label><input id="iki-kayit-isareti-a" type="range" min="-8" max="8" step="1" value="-6" data-unit=" mm"></div>
+  <label for="iki-kayit-isareti-b"><input type="checkbox" id="iki-kayit-isareti-b">Sağ işareti 8 mm aşağı al</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kalıbı kaydır">Kalıbı kaydır</button>
+    <label for="iki-kayit-isareti-hiz">Hız</label>
+    <select id="iki-kayit-isareti-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-kayit-isareti-sonuc" for="iki-kayit-isareti-a iki-kayit-isareti-b"></output>
+  <p>Şema yalnız düşey farkları büyüterek gösterir. İki ayrık işaret eğikliği fark ettirir. Kâğıdın kendisinin esneyip esnemediğini anlamak için başka işaretler gerekir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">İki çizimi karşılaştır</h2>
       <p>İki ayrı renkle aynı üçgen basılacak. Usta kâğıdın boş kenarına iki küçük artı işareti koyuyor. Deseni beğenip beğenmediğini bir an ertele. Önce soldaki ve sağdaki işaretlere, ardından renkli üçgenin kenarlarına bak. Aynı kaymayı üç yerde de bulabiliyor musun?</p>
@@ -26,5 +46,21 @@
       <details><summary>Yorumun sınırı</summary><p>Gerçek bir baskıda kâğıt uzayabilir veya dönebilir. İki işaret aynı ölçüde yatay kaymıyorsa tek ötelemenin yeterli olup olmadığını üçüncü bir işaretle sınamak gerekir.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-kayit-isareti", ({label,line,path,red,blue,gold,mint,fmt},dy,turn)=>{
+ const off=x=>dy+(turn?(x-50)/252*8:0);
+ for(const main of [false,true]){
+  const col=main?red:blue,y=(x,v)=>v+(main?5*off(x):0);
+  for(const x of [50,302]){
+   line(x-12,y(x-12,116),x+12,y(x+12,116),col,3);line(x,y(x,104),x,y(x,128),col,3);
+   if(main)label(x,225,fmt(off(x))+" mm",gold);
+  }
+  path([[100,140],[176,56],[252,140],[100,140]].map(([x,v])=>[x,y(x,v)]),col,3);
+ }
+ label(176,25,turn?"Eğik kalıp":"Paralel kalıp",mint);
+ return "Solda "+fmt(dy)+" mm, sağda "+fmt(off(302))+" mm fark var. "+(turn?"İki fark arasında 8 mm kalıyor. Önce eğimi düzelt.":dy===0?"İki işaret de çakıştı.":"İki işaret birlikte düzelebilir.");
+});
+</script>
 </body>
 </html>

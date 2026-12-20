@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["esit-mesafede-harmonik-ortalama"] = {
   "slug": "esit-mesafede-harmonik-ortalama",
   "predict": "Fenere kadar 12 kilometreyi bir saatte aldın. Seçtiğin dönüş süratiyle saat kaçta iskeleye varırsın? Bütün turdaki ortalama süratin kaç olur?",
   "transfer": {
-    "prompt": "Bir tren 90 kilometreyi saatte 45, sonraki 90 kilometreyi saatte 90 kilometre hızla gidiyor. Duraksız yolculuğun ortalama sürati neden 67,5 çıkmaz?",
-    "answer": "İlk bölüm iki saat, ikinci bölüm bir saat sürer. Tren 180 kilometreyi üç saatte aldığı için ortalama sürati saatte 60 kilometredir. Düşük hızda geçirilen süre iki kat olduğu için bu hızın ağırlığı da iki kattır."
+    "prompt": "İki eşit yolu 20 ve 60 km/sa süratle aldığında ortalaman 40’a ulaşır mı?",
+    "answer": "Yirmişer kilometre seçersem 60 ve 20 dakika harcarım. 40 kilometreyi 80 dakikada aldığım için ortalama 30 km/sa olur."
   },
   "title": "Eşit Mesafede Harmonik Ortalama",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bisikletle fenere gidip aynı yoldan geri dön. Dönüşte iki kat hızlı sürersen turun ortalama sürati neden saatte 18 kilometreye ulaşmıyor?",
-  "hook": "İskeleden saat 10’da yola çıktın. Deniz fenerine vardığında saatin 11’i gösteriyor. Dönüşte arkadaşınla yarışacaksın. O, bütün turu saatte ortalama 18 kilometreyle bitirebilmen için dönüşte 24 km/sa ile gitmenin yeteceğini söylüyor. Bunu yalnız saate bakarak nasıl sınarsın?",
-  "bigIdea": "Turun ortalama süratini bulmak için toplam yolu geçen süreye böl. Eşit uzunluktaki iki yolun yavaş olanında daha çok zaman geçirirsin. İki süratin harmonik ortalaması bunu hesaba katar.",
+  "tagline": "İki hızın ortalaması neden bazen tam aralarında kalmaz? İkinci hızı 30 yap. Önce iki eşit yol, sonra iki eşit süre seç.",
+  "hook": "İki hızın ortalaması neden bazen tam aralarında kalmaz? Gidiş ve dönüşte aynı yolu alıyorsun. Daha yavaş gittiğin yönde saatin daha uzun çalışıyor. Hızlara aynı ağırlığı verirsen bu süre farkını nasıl hesaba katmış olursun?",
+  "bigIdea": "Ortalama sürat toplam yolun toplam süreye bölümüdür. Eşit yollar için harmonik, eşit süreler için aritmetik ortalama aynı hesabı kısaltır.",
   "story": [
     "Gidiş yolunda her beş dakikada bir kilometre taşı geçiyorsun. On ikinci taşı görünce fenerdesin ve bir saat geçti. Mola vermeden geri dön. Saatte 24 kilometreyle sürersen aynı beş dakikaya iki kilometre taşı sığar. Böylece dönüş yarım saatte bitecek.",
     "Bisiklete bir kamera bağlayıp her beş dakikalık bölüm için bir kare alsaydın gidişten on iki, dönüşten yalnız altı kare görürdün. Kayıtlardan rastgele birini seçsen yavaş gittiğin bölüme denk gelme olasılığın iki kat. İki sürati toplarken neden ikisine aynı ağırlığı vermediğini bu karelerle açıklayabilirsin."
@@ -32,11 +32,32 @@ window.ACELYA_DIGEST["esit-mesafede-harmonik-ortalama"] = {
     {
       "heading": "Bir turun iki ölçüsü",
       "body": "Atölyede günlük dildeki “ortalama hız” ifadesi, toplam yolun geçen süreye oranını anlatıyor. Fizikte bu niceliğe <strong>ortalama sürat</strong> denir. Vektörel ortalama hız için başlangıçtan bitişe yer değiştirmeyi süreye bölmen gerekir. İskeleye döndüğünde yer değiştirmen sıfır, katettiğin yol 24 kilometredir."
+    },
+    {
+      "heading": "Gri şeritlerdeki ağırlık",
+      "body": "Renkli çubuklar kilometreleri, gri olanlar dakikaları karşılaştırıyor. İki gri çubuğun toplamının ne kadarı yavaş bölüme aitse ortalama süratte o bölümün ağırlığı da o kadar olur.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İskeleye 11.20’de varmak</strong>",
+        "Saat 10’da başladın. İlk 12 kilometre bir saat sürdü. Saat 11.20’de iskeleye varabilmek için dönüşteki sabit süratin ne olmalı? Turun ortalama süratini de hesapla.",
+        "Fenerde saat 11.00. Dönüş için 20 dakika, yani 1/3 saat var.",
+        "12 kilometreyi 1/3 saate böl. Gerekli sürat 36 km/sa.",
+        "İki yönde toplam süre 4/3 saat. 24 / (4/3) = 18 km/sa.",
+        "Saat 11.20’de iskeleye varmak için dönüşte saatte 36 kilometreyle gitmelisin. İki süratin harmonik ortalaması 18 km/sa."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Gidiş boyunca saat hep 60 dakika ilerliyor. Dönüş süratini değiştirirken önce toplam süreyi tahmin et. İkinci adımda saatte kaç kilometreye karşılık geldiğini bul.",
+    "intro": "İlk soruda <a href=\"#esit-yol-sure\">Aynı yolu mu, aynı süreyi mi?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Aynı yolu mu, aynı süreyi mi?",
+        "id": "deney-esit-yol-sure",
+        "predict": "20 ve 30 km/sa hızlarıyla yapılan yolculuğun ortalaması ne zaman 25 km/sa olur?",
+        "do": "İkinci hızı 30 yap. Önce iki eşit yol, sonra iki eşit süre seç.",
+        "observe": "Eşit yolda 40 km’yi 100 dakikada, eşit sürede 50 km’yi 120 dakikada alırsın.",
+        "explain": "Duraklamaları hesaba katmadık. Durursan yol sabit kalır ama toplam geçen süre artar."
+      },
       {
         "id": "deney-yavas-donus",
         "title": "Dönüş daha yavaşsa",
@@ -78,14 +99,14 @@ window.ACELYA_DIGEST["esit-mesafede-harmonik-ortalama"] = {
     }
   ],
   "worked": {
-    "title": "İskeleye 11.20’de varmak",
-    "prompt": "Saat 10’da başladın. İlk 12 kilometre bir saat sürdü. Saat 11.20’de iskeleye varabilmek için dönüşteki sabit süratin ne olmalı? Turun ortalama süratini de hesapla.",
+    "title": "Bir saat kırk dakika",
+    "prompt": "Yirmişer kilometrelik iki yolu 20 ve 30 km/sa ile geçtin. Ortalama kaç olur?",
     "steps": [
-      "Fenerde saat 11.00. Dönüş için 20 dakika, yani 1/3 saat var.",
-      "12 kilometreyi 1/3 saate böl. Gerekli sürat 36 km/sa.",
-      "İki yönde toplam süre 4/3 saat. 24 / (4/3) = 18 km/sa."
+      "İlk 20 kilometreyi 60 dakikada alırsın.",
+      "İkinci yol 20/30 saat, yani 40 dakika sürer.",
+      "Toplam 40 kilometreyi 100/60 saate böl."
     ],
-    "result": "Saat 11.20’de iskeleye varmak için dönüşte saatte 36 kilometreyle gitmelisin. İki süratin harmonik ortalaması 18 km/sa."
+    "result": "Sonuç 24 km/sa. Yavaş bölüm toplam sürenin %60’ını aldı."
   },
   "misconceptions": [
     {
@@ -132,14 +153,14 @@ window.ACELYA_DIGEST["esit-mesafede-harmonik-ortalama"] = {
   },
   "quiz": [
     {
-      "question": "Dönüş hızı 24 km/sa iken tur kaç dakika sürer?",
+      "question": "Hızlara eşit ağırlık vermek için hangi büyüklük eşit olmalı?",
       "options": [
-        "60 dakika",
-        "90 dakika",
-        "120 dakika"
+        "Alınan yol",
+        "Geçen süre",
+        "Araç sayısı"
       ],
       "answer": 1,
-      "explanation": "Gidişte bir saat, dönüşte yarım saat geçti. Bu iki süre 90 dakika eder."
+      "explanation": "Her iki sürati birer saat koruduğunda toplam yolu iki saate bölersin."
     },
     {
       "question": "Farklı süratlerle ilerlediğinde aritmetik ortalamayı hangi durumda kullanabilirsin?",
@@ -198,5 +219,12 @@ window.ACELYA_DIGEST["esit-mesafede-harmonik-ortalama"] = {
       "question": "Toplam 72 dakika geçti. Fenerden bu yana dönüş yolunun yarısını geçtin mi?",
       "description": "Dönüşte 12 dakika boyunca saatte 36 kilometreyle ilerledin. 7,2 kilometre aldın. Yarı yolu 1,2 kilometre geçtin."
     }
+  },
+  "reading": {
+    "question": "İki hızın ortalaması neden bazen tam aralarında kalmaz?",
+    "intro": "Gidiş ve dönüşte aynı yolu alıyorsun. Daha yavaş gittiğin yönde saatin daha uzun çalışıyor. Hızlara aynı ağırlığı verirsen bu süre farkını nasıl hesaba katmış olursun?",
+    "lens": "Fenerden dönerken saati izle. İki yolun uzunluğu aynıyken iki sürenin ne kadar farklı olduğuna bak.",
+    "practice": "Yol ile süreyi değiş tokuş et",
+    "takeaway": "Ortalama sürat toplam yolun toplam süreye bölümüdür. Eşit yollar için harmonik, eşit süreler için aritmetik ortalama aynı hesabı kısaltır."
   }
 };

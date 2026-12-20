@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["frekans-sayacinda-zaman-penceresi"] = {
   "slug": "frekans-sayacinda-zaman-penceresi",
-  "predict": "Sayaç fazladan bir darbe kaydetse iki ve beş saniyelik ölçümlerin hangisi daha çok değişir? Her birinde frekans kaç hertz artar?",
+  "predict": "Bir darbe daha saysaydın gösterge kaç hertz artardı? Bu farkı hangi iki sayıdan bulabilirsin?",
   "transfer": {
-    "prompt": "Bir turda bir kez işaret veren çarkı dört saniye boyunca sayıyorsun. Gösterge 39 yerine 40 işaret yakalasa hesaplanan devir hızı dakikada kaç tur değişir?",
-    "answer": "Bir işaretlik fark dört saniyede çeyrek tur/saniyeye karşılık gelir. Dakikaya çevirmek için 60 ile çarptığında 15 tur/dakika bulursun. Pencereyi iki katına çıkarırsan aynı sayım farkının etkisi yarıya iner."
+    "prompt": "Bir çarkın kenarında eşit aralıklı altı işaret var. Dört saniyede 72 darbe sayıyorsun. Çark saniyede kaç tur dönüyor?",
+    "answer": "Saniyede 72/4 = 18 işaret geçiyor. Bir tam turda altı işaret geçtiği için saniyede 18/6 = 3 tur bulunur."
   },
   "title": "Frekans Sayacında Zaman Penceresi",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "On iki işaretli bir çarkı sabit hızla döndür. Sayacı önce iki, sonra beş saniye açık tut. Tek bir darbe iki ölçümde neden farklı bir iz bırakıyor?",
-  "hook": "Çarktaki her işaret okuyucunun önünden geçtiğinde sayaca bir darbe ulaşıyor. İlk iki saniyede 25 darbe saydın. Çarkın hızına hiç dokunmadan beş saniyelik bir ölçüm yaptın ve 62 buldun. Biri saniyede 12,5 darbe, diğeri 12,4 darbe demek. İki sayım da doğru olabilir mi?",
-  "bigIdea": "Gösterge, bir süre boyunca sayılan tam darbe sayısını o süreye böler. Aynı pencere içinde bir fazla darbe göstergede 1/T hertz artış yaratır. Süreyi uzattığında bu basamak küçülür.",
+  "tagline": "Sabit aralıklı darbelerin üstünde ölçüm penceresini kaydırarak tek bir darbenin etkisini hesaplıyor.",
+  "hook": "Aynı çark iki ayrı hız gösterebilir mi? Çark hiç yavaşlamıyor. İki saniye boyunca 25, beş saniye boyunca 62 işaret saydın. Birinci sonuç 12,5 Hz, ikincisi 12,4 Hz. Farkı yalnız süreye bakarak açıklayabilir misin?",
+  "bigIdea": "Sabit hızda bile sayımın başladığı an önemlidir. Bir darbe pencerenin hemen içinde ya da dışında kalabilir. Daha uzun bir pencerede tek darbenin göstergeye etkisi küçülür.",
   "story": [
     "Bir şeride eşit aralıklarla noktalar bas. Sonra kâğıttan küçük bir pencere kesip şeridin üzerinde gezdir. Pencerenin boyu sabit kalsa bile sağdan yeni bir nokta içeri girdiğinde soldaki nokta henüz dışarı çıkmamış olabilir. O anda bir nokta fazla sayarsın.",
     "Şeritteki uzaklıkları zamana, noktaları çarktaki işaretlerin okuyucudan geçişlerine dönüştür. Bir saniyeye 12,4 darbe aralığı sığıyor. Sayaç ise 12 ya da 13 tam darbe görebilir. Pencereyi açtığın anda ilk darbenin ne kadar yakında olduğu bu iki sonuçtan hangisini okuyacağını belirler.",
     "Animasyonda okuyucu iki işaretin tam ortasında saymaya başlıyor. On iki işaret bir tam tura karşılık geliyor. Bu yüzden alttaki her on ikinci çizgi sarı. İki saniyede iki tam tur saydıktan sonra bir işaret daha görüyorsun."
   ],
   "core": [
+    {
+      "heading": "Sınırdaki darbe",
+      "body": "Yan yana iki zaman aralığı düşün. Tam birleşim anındaki darbeyi ikisinde de sayarsan toplam bir fazla çıkar. Soldaki ucu içeri alıp sağdakini dışarıda bırakmak, her darbeyi tek bir pencereye yazmanın yollarından biridir."
+    },
     {
       "heading": "Süreye bölmeden karşılaştırma",
       "body": "İki saniyelik pencereye düşen 25 darbeyi beş saniyede sayılan 62 darbeyle doğrudan karşılaştırmak yanıltır. Önce her birini kendi süresine böl. Elde ettiğin değer saniye başına düşen darbe sayısıdır. Birimi hertz, kısaca Hz.",
@@ -37,28 +41,28 @@ window.ACELYA_DIGEST["frekans-sayacinda-zaman-penceresi"] = {
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Sayım penceresini değiştir.</a> İki satırda aynı kaynağın farklı başlangıç anlarını görüyorsun. Önce çizgileri say, sonra iki frekansın ne zaman eşit olduğunu sınamaya çalış.",
+    "intro": "Yavaşlatılmış sayım cetvelinde sınır kararını incele. Ardından 12,4 Hz kaynağında farklı sürelerdeki bir sayımın karşılığını ölç.",
     "experiments": [
       {
         "id": "deney-kisa-kapi",
-        "title": "Dörtte bir saniyeye sığanlar",
-        "predict": "0,25 saniyede 3,1 darbe aralığı geçer. İki farklı başlangıçta kaç tam darbe saymayı beklersin?",
+        "title": "İlk çeyrek saniye",
+        "predict": "Üç ve dört darbe arasında göstergede neden 4 Hz fark oluşur?",
         "do": "Süreyi 0,25 s yap. Üst ve alt sıradaki çizgileri ayrı sayıp her sayıyı dörde katla.",
         "observe": "Bir sırada 3, öbüründe 4 darbe var. Gösterge 12 veya 16 Hz okuyor. Aradaki fark 4 Hz.",
         "explain": "Dörtte bir saniyede tek bir darbe, saniye başına dört darbe eder. Kaynak aynı hızla çalışırken pencerenin kenarına yakın bir darbe sonucu değiştirebilir."
       },
       {
         "id": "deney-tam-cevrim-kontrolu",
-        "title": "İki satır birleşince",
-        "predict": "2,5 saniyede iki başlangıcın da aynı sayımı vermesi, sayacın basamağını sıfıra indirir mi?",
+        "title": "Eşleşen satırlar",
+        "predict": "İki başlangıç anı 2,5 saniyede aynı darbe sayısını verebilir mi?",
         "do": "Süreyi 2 s seç, iki satırı oku. Ardından 2,5 s seçip darbe sayılarını ve tek darbenin etkisini karşılaştır.",
         "observe": "2 saniyede 24 veya 25 darbe görürsün. 2,5 saniyede iki sıra da 31 darbe ve 12,4 Hz verir. Bir sayımın karşılığı yine 0,4 Hz.",
         "explain": "İkinci pencerede tam 31 darbe aralığı var. Başlangıcı değiştirmek sayıyı değiştirmiyor. Buna rağmen 32 darbe yazarsan okumayı 1/2,5 = 0,4 Hz artırmış olursun."
       },
       {
         "id": "deney-uzun-kapi",
-        "title": "Daha uzun süre saymak",
-        "predict": "Pencereyi beş saniyeden on saniyeye çıkardığında sayım ve frekans adımı hangi yönlerde değişir?",
+        "title": "Süreyi iki katına çıkar",
+        "predict": "Beş saniye yerine on saniye sayınca göstergenin basamağı nasıl değişir?",
         "do": "5 s ve 10 s ayarlarında üst satırdaki darbe sayısını ve alttaki bir darbenin frekans karşılığını not et.",
         "observe": "62 darbe yerine 124 darbe sayılıyor. Bir sayımın karşılığı 0,2 Hz’den 0,1 Hz’ye iniyor. Frekans iki durumda da 12,4 Hz.",
         "explain": "Süre iki katına çıkınca aynı düzenli kaynaktan iki kat darbe alırsın. Bir ek darbenin payı ise daha uzun bir zaman aralığına bölünür."
@@ -80,14 +84,13 @@ window.ACELYA_DIGEST["frekans-sayacinda-zaman-penceresi"] = {
     }
   ],
   "worked": {
-    "title": "Bir çizgiye sığan fark",
-    "prompt": "İki saniye boyunca 12,4 Hz’lik kaynağı izle. Başlangıcı kaydırdığında hangi iki değeri okuyabilirsin?",
+    "title": "Komşu okumalar",
+    "prompt": "0,4 saniyelik bir ölçümde dört darbe sayıyorsun. Sınırdaki beşinci darbe de içeri girerse gösterge ne kadar değişir?",
     "steps": [
-      "12,4 × 2 = 24,8 darbe aralığı geçer.",
-      "İlk işarete yakın başlarsan 25, daha uzakta başlarsan 24 darbe sayabilirsin.",
-      "24/2 = 12 Hz ve 25/2 = 12,5 Hz. Fark 1/2 = 0,5 Hz."
+      "Dört darbe 4/0,4 = 10 Hz, beş darbe 5/0,4 = 12,5 Hz eder.",
+      "Fark 2,5 Hz. Tek adımın değerini 1/0,4 işlemi de verir."
     ],
-    "result": "Aynı kaynaktan 12 veya 12,5 Hz okuyabilirsin. İki sonuç arasında tam bir sayım basamağı var."
+    "result": "Sayımdaki bir birim, göstergede bir hertz olmak zorunda kalmaz."
   },
   "misconceptions": [
     {
@@ -200,5 +203,12 @@ window.ACELYA_DIGEST["frekans-sayacinda-zaman-penceresi"] = {
       "question": "Bir saniye geçti. İlk sarı çizgi kaçıncı darbeyi gösteriyor? Şimdiki okumayı kaynakla karşılaştırabilir misin?",
       "description": "Bir tam turda 12 darbe saydın. Bir saniyelik okuma 12 Hz. Kaynak 12,4 Hz olsa da sayaç bir darbenin kesrini yazamaz."
     }
+  },
+  "reading": {
+    "question": "Aynı çark iki ayrı hız gösterebilir mi?",
+    "intro": "Çark hiç yavaşlamıyor. İki saniye boyunca 25, beş saniye boyunca 62 işaret saydın. Birinci sonuç 12,5 Hz, ikincisi 12,4 Hz. Farkı yalnız süreye bakarak açıklayabilir misin?",
+    "lens": "Sayım kapısının kenarına yaklaşan son işareti izle. Kapı biraz daha açık kalsaydı bir darbe daha görecek miydin?",
+    "takeaway": "Frekansı bulmak için darbe sayısını pencere süresine böl. Bir darbenin göstergeyi ne kadar değiştirdiğini bulmak için aynı süreye bu kez 1’i böl.",
+    "practice": "Pencereyi bir darbenin üzerinden kaydır"
   }
 };

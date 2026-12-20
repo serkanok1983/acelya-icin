@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="M ile Man aynı sayıda Base64 karakteri kaplıyor. Sekizli bitleri altışarlı grupla, dolgu işaretlerinin hangi anda ortadan kalktığını gör.">
+  <meta name="description" content="Bir bayt daha ekleyince çıktı ne zaman dört işaret uzar? ManMan dizisinden sırayla birer bayt al.">
   <title>Base64 Blokları ve Dolgu</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="base64-bloklari">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Base64 Blokları ve Dolgu</h1><p>M harfini yazınca dört işaret çıktı. Yanına a ve n ekledin, çıktı yine dört işaret. İki yeni harf kendine nerede yer buldu?</p></header>
+<section class="field-study" data-after-concepts id="son-altili" aria-labelledby="son-altili-baslik">
+  <h3 id="son-altili-baslik">Bloğun sonunu bul</h3>
+  <p>ManMan dizisinden sırayla birer bayt al. İlk grubun sonuna geldiğinde dolgu yerlerini ve bir sonraki baytta açılan yeni bloğu izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki Base64 bloğunda veri bitleri, eklenen sıfırlar ve eşittir işaretleri" aria-describedby="son-altili-sonuc">
+    <defs><linearGradient id="son-altili-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#son-altili-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="son-altili-a">Giriş <b></b></label><input id="son-altili-a" type="range" min="1" max="6" step="1" value="1" data-unit=" bayt"></div>
+  <label for="son-altili-b"><input type="checkbox" id="son-altili-b">Tamamlayıcı sıfırları göster</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Baytları ekle">Baytları ekle</button>
+    <label for="son-altili-hiz">Hız</label>
+    <select id="son-altili-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="son-altili-sonuc" for="son-altili-a son-altili-b"></output>
+  <p>Turkuaz veri bitlerini, sarı ise altılıyı tamamlayan sıfırları gösteriyor. Gri kutulara henüz veri gelmedi. Eşittir işareti bir veri biti taşımaz.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Giriş uzunluğu (bayt)</h2>
       <p>Önce 1 baytı sabitle. Sonra 2, 3 ve 4 baytlık örnekleri sırayla aç. Hangi geçişte sondaki eşittir işaretlerinin sayısı azalıyor? Hangi geçişte dört yeni yer açılıyor?</p>
@@ -48,5 +69,26 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("son-altili", ({box,label,gold,mint,grid,ink},n,show)=>{
+    const bits=[..."ManMan".slice(0,n)].map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join("");
+    const k=Math.ceil(bits.length/6),size=4*Math.ceil(n/3),abc="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let result="";
+    for(let i=0;i<8;i++){
+      const x=16+81*(i%4),y=51+79*Math.floor(i/4);
+      for(let j=0;j<6;j++){
+        const v=bits[i*6+j],pad=i<k&&v===undefined;
+        box(x+j*12,y,11,21,v?mint:pad&&show?gold:grid,1);
+        if(v||show&&pad)label(x+5+j*12,y+15,v||0,"#102032",11);
+      }
+      const c=i<k?abc[parseInt(bits.slice(6*i,6*i+6).padEnd(6,"0"),2)]:i<size?"=":"";
+      result+=c;label(x+35,y+49,c,c==="="?gold:ink,21);
+    }
+    label(176,26,n+" bayt · "+size+" işaret");label(176,224,result,mint,21);
+    return size-k+" dolgu işareti. Eklenen sıfır sayısı "+(6*k-bits.length)+".";
+  });
+</script>
 </body>
 </html>

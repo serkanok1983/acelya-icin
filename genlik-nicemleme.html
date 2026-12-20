@@ -3,18 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?">
+  <meta name="description" content="Bir gerilimi kayıt basamaklarının arasında gezdir. Hata yönünün nasıl değiştiğini ve bir bitin hangi sınırı küçülttüğünü bul.">
   <title>Genlik Nicemlemesi ve Hata</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-kodlama.js"></script>
 </head>
 <body class="app-page" data-page="genlik-nicemleme">
   <main class="app-content compare-lab">
-    <header class="lesson-intro"><h1>Genlik Nicemlemesi ve Hata</h1><p>Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?</p></header>
+    <h1>Genlik Nicemlemesi ve Hata</h1>
+<section class="field-study" data-after-concepts id="kayit-basamagi" aria-labelledby="kayit-basamagi-baslik">
+  <h3 id="kayit-basamagi-baslik">Merdivendeki sıçrama</h3>
+  <p>Gerilimi sıfırdan 1 V’a çıkar. Turkuaz basamağın değiştiği yeri bul. Bir bit ekle ve aynı değere geri dön.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kesikli köşegen girişin aynısını, basamaklar cihazın kaydını gösteriyor. İki işaret arasındaki düşey çizgi hatadır." aria-describedby="kayit-basamagi-sonuc">
+    <defs><linearGradient id="kayit-basamagi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kayit-basamagi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kayit-basamagi-a">Giriş <b></b></label><input id="kayit-basamagi-a" type="range" min="0" max="1" step="0.01" value="0.36" data-unit=" V"></div>
+  <div class="field-row"><label for="kayit-basamagi-b">Kesir biti <b></b></label><input id="kayit-basamagi-b" type="range" min="1" max="4" step="1" value="2" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Gerilimi artır">Gerilimi artır</button>
+    <label for="kayit-basamagi-hiz">Hız</label>
+    <select id="kayit-basamagi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kayit-basamagi-sonuc" for="kayit-basamagi-a kayit-basamagi-b"></output>
+  <p>Bu modelde 0 V ile 1 V arasındayız. Tam ortadaki giriş üst düzeye yuvarlanır. Bit sayısı yalnız kesir bölümünü gösteriyor.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Kesir biti sayısı</h2>
       <p>Bir ses örnekleyicisinden gelen 0,13, 0,38, 0,63 ve 0,88 voltluk dört okumayı kayda geçireceksin. Ölçüm zamanları sabit. Yalnızca her okumanın hangi sayısal düzeye yazıldığı değişiyor.</p>
@@ -48,5 +69,24 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kayit-basamagi", ({line,dot,label,mint,gold,grid},v,b)=>{
+  const n=2**b,x=u=>38+276*u,y=u=>187-148*u;
+  const val=t=>t.toLocaleString("tr-TR",{maximumFractionDigits:4}).replace("-","−");
+  line(38,187,314,39,grid,2,"5 4");
+  for(let j=0;j<=n;j++){
+    const X=x(Math.min(1,(j+.5)/n));
+    line(x(Math.max(0,(j-.5)/n)),y(j/n),X,y(j/n),mint,2);
+    if(j<n)line(X,y(j/n),X,y((j+1)/n),mint,1);
+  }
+  const q=Math.round(v*n)/n;
+  line(x(v),y(q),x(v),y(v),gold,4);
+  dot(x(v),y(v),6,gold);dot(x(v),y(q),4,mint);
+  label(176,24,"Kayıt "+val(q)+" V",mint);
+  label(176,222,"Hata "+val(q-v)+" V",gold);
+  return "Adım "+val(1/n)+" V. Hata sınırı "+val(.5/n)+" V.";
+});
+</script>
 </body>
 </html>

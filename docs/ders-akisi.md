@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 284/500 ders tamamlandı.** İlk sekiz dersin ardından 23 turda 276 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada akışkanlar, ısı ve malzeme var. Kalan 216 ders 18 tura ayrıldı.
+**20 Aralık 2026 · 404/500 ders tamamlandı.** İlk sekiz dersin ardından 33 turda 396 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada istatistiksel çıkarım ve ölçüm hataları var. Kalan 96 ders 8 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -541,6 +541,202 @@ Kuantum dersinde bir çizginin iki farklı okuması var. Dalga fonksiyonu kutunu
 390 × 844 piksellik Chromium görünümünde 60 dersi `3ccdbbd` sürümüyle karşılaştırdık. Sayfa başından ana fikir başlığına ortalama uzaklık 6,36 ekrandan 1,64 ekrana, çözümlü örneğe uzaklık 18,77 ekrandan 3,48 ekrana indi. Tamamlama düğmesi sınamanın arkasına alındı. Düğmeye uzaklık 6,42 ekrandan 15,19 ekrana çıktı. Bu sayılar öğrencinin örneğe ne kadar kaydırarak ulaştığını gösteriyor. Konuyu öğrenip öğrenmediğini anlamak için yeni soruya verdiği gerekçeyi incelemek gerekiyor.
 
 240 deney ve 60 yorum sorusu için önceki sürümde deneme yanıtları ve gözlemler kaydettik. Güncel soruları yanıtladığımızda 300 kaydın her birinde iki yanıt da defterde yer aldı. Önceki sürümün önbelleğini güncelledikten sonra bağlantıyı kestik. 60 ders de eski yanıtlarla birlikte yeniden açıldı.
+
+## Akışkanlar, ısı ve malzeme turu
+
+İki sıvıyı aynı yüksekliğe getirdik. Altlarındaki basınçlar eşit mi? Öğrenci önce sıvıyı, ardından sütunun yüksekliğini değiştirerek basıncı eşitliyor. Boruda ise dar kesitten geçerken aynı miktarda suyun ne kadar uzadığını izliyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Basınç](https://serkanok1983.github.io/acelya-icin/basinc.html#es-basinc) | Su ve başka bir sıvı için aynı basıncı veren yükseklikleri buluyor. | Aynı basıncı elde etmek için iki kabı da aynı yüksekliğe kadar doldurmak gerekir mi? |
+| [Kaldırma kuvveti](https://serkanok1983.github.io/acelya-icin/kaldirma-kuvveti.html#sudaki-tarti) | Bir bloğu suya indiriyor. Taşan suyun ağırlığını tartıdaki azalmayla karşılaştırıyor. | Bir cismi suya daldırdığında tartıda kaybolan ağırlık nereye gider? |
+| [Akışkanlar mekaniği](https://serkanok1983.github.io/acelya-icin/akiskanlar-mekanigi.html#iki-kesit) | Çap ile kesit alanını ayırıyor. Dar boruda aynı suyun kapladığı uzunluğu ölçüyor. | Borunun çapını yarıya indirince su iki kat mı hızlanır? |
+| [İdeal gaz](https://serkanok1983.github.io/acelya-icin/ideal-gaz.html#sabit-basinci-bul) | Sıcaklığı değiştiriyor ve pistonu eski basınca döndüren hacmi buluyor. | Bir gazı ısıtırken basıncını aynı tutabilir misin? |
+| [Termodinamik](https://serkanok1983.github.io/acelya-icin/termodinamik.html#iki-genlesme) | Gazı aynı iki durum arasında iki ayrı yoldan götürüyor. İş farkını grafikteki alanla ölçüyor. | Gaz aynı yerden başlayıp aynı yerde bitiyorsa yaptığı iş de aynı mıdır? |
+| [Entropi](https://serkanok1983.github.io/acelya-icin/entropi-ve-istatistiksel-fizik.html#dort-pul) | Dört pulun bütün yüzlerini sayıp aynı sayıda altın renk veren düzenleri grupluyor. | Tek bir düzeni tahmin etmekle kaç pulun altın renkte olacağını tahmin etmek aynı şey mi? |
+| [Yenilenebilir enerji](https://serkanok1983.github.io/acelya-icin/yenilenebilir-enerji.html#iki-ruzgar) | Ortalama hızı koruyarak iki saatin rüzgâr hızlarını değiştiriyor. Taşınan enerjileri karşılaştırıyor. | Ortalama rüzgâr hızı aynı olan iki günde türbinin önünden aynı enerji mi geçer? |
+| [Statik](https://serkanok1983.github.io/acelya-icin/statik.html#destek-kaybi) | Bir yükü hareket ettiriyor. İkinci destek içeri çekilince ilkinin teması nerede kaybettiğini saptıyor. | Bir rafın iki desteğinden biri ne zaman yük taşımayı bırakır? |
+| [Mukavemet](https://serkanok1983.github.io/acelya-icin/mukavemet.html#cetveli-cevir) | Aynı cetveli yatık ve dik kullanıyor. Kesit oranını değiştirip uçların ne kadar eğildiğini ölçüyor. | Bir cetveli kenarı üzerine koyunca eğmek neden zorlaşır? |
+| [Çelik yapılar](https://serkanok1983.github.io/acelya-icin/celik-yapilar.html#liflerin-yolu) | Bir lifin orta çizgiye uzaklığını değiştiriyor. Eğilme yönü tersine dönünce boy değişimini izliyor. | Aynı çelik parçasının bir yüzü uzarken öteki nasıl kısalır? |
+| [Metalurji ve malzeme](https://serkanok1983.github.io/acelya-icin/metalurji-ve-malzeme-muhendisligi.html#tane-siniri) | Kristal çekirdeklerinden birinin büyümeye başlamasını geciktiriyor. Sınırın yerini ölçüyor. | İki kristal aynı hızla büyüyorsa aralarındaki sınır mutlaka ortada mı oluşur? |
+| [Maden mühendisliği](https://serkanok1983.github.io/acelya-icin/maden-muhendisligi.html#iki-urun) | Ayrılan ürünün kütlesini ve içerdiği metali değiştirerek tenör ile kazanımı ayırıyor. | Bir üründe daha çok metal topladığın hâlde metal oranı nasıl düşebilir? |
+
+## Dalgalar, optik, ses ve renk turu
+
+Bir telin ortasına takılan boncuk kimi notalarda kıpırdamıyor. Öğrenci titreşimin biçimini değiştirerek boncuğu düğüme denk getiriyor. Mercek deneyinde ise ışınların kesiştiği yere perdeyi kendi eliyle taşıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Dalga süperpozisyonu](https://serkanok1983.github.io/acelya-icin/dalga-superpozisyonu.html#iki-atma) | Bir ipte karşılaşan iki atmanın yüksekliğini topluyor. Tam çakışmadan sonraki hareketi inceliyor. | İp bir an dümdüz görünüyorsa dalgalar kaybolmuş mudur? |
+| [Duran dalgalar](https://serkanok1983.github.io/acelya-icin/duran-dalgalar.html#tel-boncugu) | Aynı telin ikinci ve üçüncü titreşim biçimlerinde ortadaki boncuğun hareketini izliyor. | Telin ortasına taktığın boncuk hangi notalarda yerinden hiç oynamaz? |
+| [Doppler etkisi](https://serkanok1983.github.io/acelya-icin/doppler-etkisi.html#sirenden-halkalar) | Hareketli kaynağın bıraktığı halkaları sayıyor ve ön ile arka dalga boylarını karşılaştırıyor. | Siren sana doğru gelirken sesin hızı mı değişir, iki tepe arasındaki uzaklık mı? |
+| [Metin karşıtlığı](https://serkanok1983.github.io/acelya-icin/metin-zemin-karsitligi.html#komsu-gri) | Ardışık iki gri koduyla metin yazıyor. Büyük metin eşiğine geçince sınırın nasıl kaydığını ölçüyor. | İkisi de 4,5 görünen iki oran nasıl farklı kararlar verebilir? |
+| [Yankılanma süresi](https://serkanok1983.github.io/acelya-icin/hacimde-yankilanma-suresi.html#alkis-izi) | Eşdeğer soğurma alanını seçiyor ve ses düzeyinin 60 dB azalması için geçen süreyi ölçüyor. | Aynı alkış boş salonda neden daha uzun sürer? |
+| [Yansıma ve kırılma](https://serkanok1983.github.io/acelya-icin/optik-yansima-kirilma.html#kritik-isik) | Işığı camdan havaya gönderiyor. İndisi değiştirerek kırılan ışının kaybolduğu açıyı buluyor. | Bir ışık ışını cama girebildiği hâlde neden her açıdan çıkamaz? |
+| [Mercekler](https://serkanok1983.github.io/acelya-icin/mercek-isinlari.html#perde-konumu) | Cismi merceğe yaklaştırıyor. İki ışının perdeye aynı yükseklikte ulaştığı konumu ölçüyor. | Cismi merceğe yaklaştırınca perdeyi hangi yöne kaydırmalısın? |
+| [Çift yarık](https://serkanok1983.github.io/acelya-icin/klasik-girisim.html#karanlik-serit) | Yarık aralığını değiştirip ilk karanlık şeridin merkeze uzaklığını ölçüyor. | İki yarığı birbirine yaklaştırınca parlak çizgiler de birbirine yaklaşır mı? |
+| [Kırınım ızgarası](https://serkanok1983.github.io/acelya-icin/kirinim-izgarasi.html#faz-halkasi) | Yarık sayısını seçiyor. Komşu oklar arasındaki açıyı artırıp ilk karanlığı buluyor. | Izgaraya daha çok yarık eklemek ilk karanlığı neden merkeze yaklaştırır? |
+| [Renk teorisi](https://serkanok1983.github.io/acelya-icin/renk-teorisi.html#mavi-kanal) | Kırmızı ile yeşili eşit tutuyor. Mavi kanalı değiştirerek rengin hangi kodda nötrleştiğini buluyor. | Sarı ışığa mavi eklersen hangi noktada renk kaybolur? |
+| [Genlik nicemlemesi](https://serkanok1983.github.io/acelya-icin/genlik-nicemleme.html#kayit-basamagi) | Giriş gerilimini değiştiriyor. Yeni bir kesir biti ekleyip ölçüm ile kayıt arasındaki farkı karşılaştırıyor. | Kayıt cihazına bir bit daha eklemek her ölçümün hatasını yarıya indirir mi? |
+| [Doğrusal ışık karışımı](https://serkanok1983.github.io/acelya-icin/dogrusal-isik-karisimi.html#gri-gecisi) | Beyazın payını ve ilk griyi değiştiriyor. Kod ortalamasıyla ışık ortalamasının hangi noktada ayrıldığını ölçüyor. | Siyahla beyazın tam ortasındaki gri neden iki ayrı sayı verebilir? |
+
+## Sayı örüntüleri ve yakınsama turu
+
+Pascal üçgenindeki bir hücreye kaç yoldan varılır? Öğrenci son adımı sağdan ve soldan gelen yolları ayırıp üst sıradaki iki sayının neden toplandığını açıklıyor. Yakınsama dersinde de bir kesrin √2’nin hangi yanında kaldığını karelerin alanlarıyla sınayabiliyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Tek sayılarla kare kurmak](https://serkanok1983.github.io/acelya-icin/tek-sayi-toplam3.html#kose-paylasimi) | Yeni karoları iki kenara yerleştiriyor. Bütçesinin bir üst kareye yetip yetmediğini eksik veya artan karolardan okuyor. | Dört karoluk bir kenarı beşe çıkarırken neden on karo gerekmez? |
+| [Tek sayılar ve sonlu farklar](https://serkanok1983.github.io/acelya-icin/tek-sayi-toplam4.html#ikili-basamak) | Ortak basamağı değiştiriyor. Kare ve küp dizilerinde ileri farktan geri farkı çıkararak hangi artışın sabit kaldığını sınıyor. | Aynı basamaktan bakınca bir adımın yüksekliği nasıl hem beş hem yedi olabilir? |
+| [Ağırlıklı tek sayılar](https://serkanok1983.github.io/acelya-icin/tek-sayi-toplam5.html#seri-kuyrugu) | Satır sayısını ve küçülme oranını değiştiriyor. İlk terimlerin sonsuz toplamın ne kadarını karşıladığını kalan payla karşılaştırıyor. | Her sıraya iki hücre eklerken toplam alan nasıl sınırlı kalır? |
+| [Fibonacci kareleri](https://serkanok1983.github.io/acelya-icin/fibo.html#kiris-yayi) | Çeyrek çemberin yarıçapını ve kiriş sayısını değiştiriyor. Eğriyi düz parçalarla ölçmenin ne kadar eksik sonuç verdiğini görüyor. | Bir kare eklemek dikdörtgenin bir sonraki kenarını nasıl belirler? |
+| [Fibonacci ve Pascal](https://serkanok1983.github.io/acelya-icin/fibo+pascal.html#domino-kumesi) | Şeridi uzatıyor. Kareyle ve dominoyla biten bütün dizilişleri iki ayrı grupta sayıp renk eklendiğinde sayının nasıl değiştiğini karşılaştırıyor. | Bir şeridi döşemenin kaç yolu olduğunu son taştan başlayarak bulabilir misin? |
+| [Pascal üçgeni](https://serkanok1983.github.io/acelya-icin/pascal-ucgeni.html#pascal-kavsagi) | Bir satır ve sağa dönüş sayısı seçiyor. Hedefe üst iki komşudan kaç yol geldiğini sınırdaki hücrelerle karşılaştırıyor. | Bir üçgende farklı yolların sayısını her yolu çizmeden nasıl bulursun? |
+| [Altın oran](https://serkanok1983.github.io/acelya-icin/altin-oran.html#kesilen-kare) | Kısa kenarı bir birim olan dikdörtgenin uzun kenarını değiştiriyor. | Kareyi çıkarınca aynı biçimi nasıl korursun? |
+| [Collatz](https://serkanok1983.github.io/acelya-icin/collatz.html#ortak-yol) | 6 ile başlayan yolu 5 veya 3 ile başlayan yolla karşılaştırıyor. | Aynı sayıda birleşen iki yolun hangisi önce biter? |
+| [Asal sayılar ve RSA](https://serkanok1983.github.io/acelya-icin/asal-rsa.html#kalan-saati) | Seçtiği sayının küpünü 33 işaretli çemberde gösteriyor. | Bir hesapta büyük bir sonucu neden küçük bir sayıyla gösterebiliriz? |
+| [π yaklaşımı](https://serkanok1983.github.io/acelya-icin/pi-yaklasimi.html#iki-cevre) | Bir çemberin içine ve dışına çizilen çokgenleri karşılaştırıyor. | Bir yaklaşık değerin kaç basamağına güvenebiliriz? |
+| [Karmaşık sayılar](https://serkanok1983.github.io/acelya-icin/karmasik-sayilar.html#iki-carpan) | Sağa bakan birim oku her adımda i ile çarpıyor. | Dört çeyrek tur atan bir ok başladığı yere döner mi? |
+| [Sürekli kesirler](https://serkanok1983.github.io/acelya-icin/surekli-kesir-yakinsaklari.html#iki-kare-farki) | Kesrin payını kenar uzunluğu olarak kullanıp bir kare, paydasıyla iki eş kare çiziyor. | Karekök ikinin rakamlarını bilmeden bir kesrin büyük mü küçük mü kaldığını nasıl anlarsın? |
+
+## Fraktallar, kaos ve geometrik örüntüler turu
+
+Bir üçgeni dörde ayırıp ortadaki parçayı çıkarıyoruz. Parça sayısı arttığı hâlde alanın neden azaldığını öğrenci birkaç adım sonra kendi ölçümleriyle anlatıyor. Lorenz dersinde iki yakın yörüngenin arasındaki açıklığı izliyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Mandelbrot](https://serkanok1983.github.io/acelya-icin/mandelbrot-fraktali.html#kacisin-ani) | Gerçek eksende iki farklı c değeri için sıfırın izini sürüyor. | Bir noktanın çembere değmesi kaçtığını gösterir mi? |
+| [Julia fraktalı](https://serkanok1983.github.io/acelya-icin/julia-fraktali.html#karede-iki-yon) | İki noktayı her adımda karelerini alarak ilerletiyor. | Bir çemberin iki yanındaki komşular nasıl uzaklaşır? |
+| [Koch kar tanesi](https://serkanok1983.github.io/acelya-icin/koch-kar-tanesi.html#kirik-cetvel) | 81 santimetrelik bir çizgiye yeni çıkıntılar ekliyor. | Aynı kıyıyı iki cetvelle ölçünce neden iki uzunluk bulursun? |
+| [Hilbert eğrisi](https://serkanok1983.github.io/acelya-icin/hilbert-egrisi.html#komsu-odalar) | Alt sırada yan yana iki oda seçip onları bağlayan yolu izliyor. | Ortak duvarı olan iki oda yol boyunca ne kadar uzak olabilir? |
+| [Sierpinski, Peano ve altın oran](https://serkanok1983.github.io/acelya-icin/sierpinski-fraktali-peano-egrisi-altin-oran.html#kalan-ucgenler) | Dört eş üçgenden ortadakini çıkarıp kalan alanı ölçüyor. | Üçgen sayısı artarken dolu alan nasıl azalır? |
+| [Barnsley eğreltiotu](https://serkanok1983.github.io/acelya-icin/barnsley-egreltiotu.html#sapin-sayaci) | İki ayrı seçim dizisinde sapı çizen kurala kaç kez sıra geldiğini sayıyor. | Yüz seçimde sapı hiç göremeyebilir misin? |
+| [Penrose döşemesi](https://serkanok1983.github.io/acelya-icin/penrose-dosemesi.html#ucgen-aileleri) | Bir ince üçgenle başlayıp her turda iki türden kaçar üçgen oluştuğunu buluyor. | Çarkın tek dilimi bütün parçaların oranını verir mi? |
+| [Lorenz çekicisi](https://serkanok1983.github.io/acelya-icin/lorenz-cekici.html#kanat-cifti) | İki farklı noktadan başlayan yörüngeleri karşılaştırıyor. | İki farklı yörünge aynı yüksekliği nasıl korur? |
+| [Lorenz ve faz uzayı](https://serkanok1983.github.io/acelya-icin/lorenz-cekici2.html#kesit-defteri) | Yörüngenin z = 27 düzlemini seçilen yönde kestiği noktaları sayıyor. | Bir düzlemden üç kez geçen yörünge neden iki iz bırakır? |
+| [Harita ve akış](https://serkanok1983.github.io/acelya-icin/mandelbrot+lorenz.html#kesirli-saat) | Saat iki tam sayı arasındayken üstteki son kartı ve alttaki eğriyi okuyor. | Saat iki buçuğu gösterdiğinde ikinci adımın neresindesin? |
+| [Farey komşuları](https://serkanok1983.github.io/acelya-icin/farey-komsulari.html#aralik-cetveli) | Bir cetveli eş parçalara bölüp açık aralığa giren çentikleri sayıyor. | İki kesrin arasına giren en küçük payda nasıl bulunur? |
+| [Pick teoremi](https://serkanok1983.github.io/acelya-icin/pick-teoremi.html#yarim-kafes) | Yüksekliği dört birim olan dikdörtgenin tabanını değiştiriyor. | Bir dikdörtgeni çapraz kesince içerideki noktalara ne olur? |
+
+## Bilginin gösterimi, sıkıştırma ve şifreleme turu
+
+Bir dosyanın sıkışıp sıkışmadığına karar vermeden önce kod tablosunu da saymak gerekiyor. Öğrenci aynı bloğu art arda yazarak bu ek yükün ne zaman karşılandığını buluyor. Yazıbirim dersinde imlecin tek adımıyla bellekteki birim sayısını karşılaştırıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Bilgi kuramı ve sıkıştırma](https://serkanok1983.github.io/acelya-icin/bilgi-kurami-ve-sikistirma.html#kod-tablosu-payi) | AAAABBCD bloğunu tekrarlayıp iki yöntemin toplam yer gereksinimini karşılaştırıyor. | Daha kısa bir kod neden daha büyük bir dosya üretebilir? |
+| [Unicode ve yazıbirimler](https://serkanok1983.github.io/acelya-icin/unicode-yazibirimi.html#imlecin-adimi) | İmleci dört işaret boyunca ilerletiyor. | İmleç bir adımda nasıl beş birim ilerler? |
+| [Base64 blokları](https://serkanok1983.github.io/acelya-icin/base64-bloklari.html#son-altili) | ManMan dizisinden sırayla birer bayt alıyor. | Bir bayt daha ekleyince çıktı ne zaman dört işaret uzar? |
+| [De Bruijn döngüsü](https://serkanok1983.github.io/acelya-icin/de-bruijn-dongusu.html#boncuk-okuma) | Son işareti farklı iki dizide aynı başlangıcı seçiyor. | Tek boncuğu değiştirdiğinde kaç okuma etkilenir? |
+| [Koşu uzunluğuyla kodlama](https://serkanok1983.github.io/acelya-icin/kosu-uzunlugu-kodlamasi.html#bir-renk-degisir) | On iki piksellik satırda koyu kareyi baştan sona taşıyor. | Tek bir pikselin yeri dosyanın boyunu değiştirir mi? |
+| [Huffman ağacı](https://serkanok1983.github.io/acelya-icin/huffman-onek-agaci.html#dal-okuma) | Her harfte kökten başlayan yolu izleyip bitleri topluyor. | Bir harfi daha uzun yazmak bütün iletiyi kısaltabilir mi? |
+| [İkinin tümleyeni](https://serkanok1983.github.io/acelya-icin/ikinin-tumleyeni.html#bit-cemberi) | On altı konumlu çemberde art arda iki deseni karşılaştırıyor. | Bir sayaç bir adım ilerlerken 7’den nasıl −8’e geçer? |
+| [İkili sabit nokta](https://serkanok1983.github.io/acelya-icin/ikili-sabit-nokta.html#iki-cetvel) | İki cetvelde aynı hedefe en yakın çentikleri buluyor. | Bir cetvele yeni çentikler eklemek her ölçümü iyileştirir mi? |
+| [Görüntüde satır hizası](https://serkanok1983.github.io/acelya-icin/goruntu-satir-hizasi.html#satir-bellek) | Üç satırın başlangıç adreslerini okuyup son karelerdeki dolguyu sayıyor. | Bir görüntüyü bir piksel genişletmek nasıl hiç ek yer tutmaz? |
+| [Sezar şifresi](https://serkanok1983.github.io/acelya-icin/sezar-sifre.html#harf-halkasi) | Y ve Z’yi aynı sayıda adım ilerletiyor. | Birbirinin komşusu iki harf, biri Z’yi geçince de komşu kalır mı? |
+| [Enigma makinesi](https://serkanok1983.github.io/acelya-icin/enigma-makinesi.html#rotor-penceresi) | Beş basışın her birinde hareketten hemen önceki ve sonraki pencereleri karşılaştırıyor. | Aynı tuşa iki kez bastığında makinenin içinde ne değişir? |
+| [Gray kodu](https://serkanok1983.github.io/acelya-icin/gray-kodu.html#gray-disk) | Seçili dilimden komşusuna geçerken kaç halkada rengin değiştiğine bakıyor. | On altı konumlu bir düğme her adımda tek lambayı değiştirebilir mi? |
+
+## Sesin yapısı ve müzikal icra turu
+
+İki ve üç vuruşluk kalıplar aynı anda giriyor. Bir sonraki ortak başlangıcı önce işaretleyip sonra dinleyebilirsin. Öğrenci kanonda da ikinci sesin girişini geciktirerek iki sesin kaç vuruş boyunca birlikte duyulduğunu sınıyor. Ses, okurun seçimiyle başlıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Fourier](https://serkanok1983.github.io/acelya-icin/fourier-ses.html#ucuncu-harmonik) | Üçüncü harmoniğin fazını ve genliğini seçip çeyrek dönemdeki değişimi ölçüyor. | Genlik artarken işaretli nokta neden düşebilir? |
+| [Ses sentezi](https://serkanok1983.github.io/acelya-icin/ses-sentezleyici.html#erken-birak) | Tuşu erken bırakarak sönmenin hangi kazanç düzeyinden başlayacağını belirliyor. | Yükseliş süresini iki katına çıkarınca aynı düzeye hangi anda ulaşırsın? |
+| [İcrada vurgu](https://serkanok1983.github.io/acelya-icin/icrada-vurgu-ve-aksan.html#vurgu-saati) | Dört eşit aralıklı notada güçlü vuruşu taşıyıp son giriş zamanını kontrol ediyor. | Vurgunun yer değiştirmesi son notayı erkene alıyor mu? |
+| [Ostinato](https://serkanok1983.github.io/acelya-icin/ostinato-ve-degisen-ezgi.html#kalip-donusu) | İki ve üç vuruşlu kalıpları birleştirip ilk ortak dönüşü sesle ve işaretlerle buluyor. | İki partinin de başlangıca dönmesi için kaç vuruş geçer? |
+| [Zamansal genişleme](https://serkanok1983.github.io/acelya-icin/motifte-zamansal-genisleme.html#motif-cetveli) | İlk iki notayı ve son notayı ayrı katsayılarla uzatıp süre oranlarını karşılaştırıyor. | Toplamı iki saniye yapan her ayar ritmi korur mu? |
+| [Ezgisel çevrim](https://serkanok1983.github.io/acelya-icin/ezgisel-cevrim.html#ezgi-aynasi) | Ayna çizgisini değiştirerek aynı seslerin hangi yönde ve kaç yarım ses kaydığını dinliyor. | Çevrilen ilk notanın yerinde kalması için eksen nereden geçmeli? |
+| [Kanon](https://serkanok1983.github.io/acelya-icin/kanonda-giris-araligi.html#kanon-ortak) | İki partinin giriş aralığını ve uzunluğunu değiştirerek ortak vuruşları duyuyor. | Ortak süreyi aynı tutarken parçayı uzatabilir misin? |
+| [Gürleşme ve sönme](https://serkanok1983.github.io/acelya-icin/gurlesme-ve-dinamik-yay.html#doruk-yeri) | Dört eşit süreli mi notasının doruğunu ve en hafif basışını değiştirip icrayı dinliyor. | Doruğu araya alınca çizginin yönü nerede değişir? |
+| [Pedal sesi](https://serkanok1983.github.io/acelya-icin/pedal-sesi-ve-armoni.html#bas-cizgisi) | Pes do’nun süresini belirleyip üst sesleri açarak farklı uyumları dinliyor. | Tek bir bas girişi üç farklı üst ses çiftine eşlik edebilir mi? |
+| [Sus ve cümleleme](https://serkanok1983.github.io/acelya-icin/sus-isareti-ve-fraz.html#sessiz-goz) | Tek bir sessiz vuruşu farklı konumlara taşıyıp son sesin girişini ölçüyor. | Mi aynı anda başlarken boşluk farklı yerlerde olabilir mi? |
+| [Geriye okuma](https://serkanok1983.github.io/acelya-icin/motifte-geriye-okuma.html#ters-dizi) | Dört sesin yerlerini ters çeviriyor, süreleri notalara bağlayıp ayrı bir icrayla karşılaştırıyor. | İlk notayla birlikte süresini de taşıdığında hangi ses uzar? |
+| [Frekans sayacı](https://serkanok1983.github.io/acelya-icin/frekans-sayacinda-zaman-penceresi.html#darbe-kapisi) | Sabit aralıklı darbelerin üstünde ölçüm penceresini kaydırarak tek bir darbenin etkisini hesaplıyor. | Aynı hızda hangi ölçüm süresinde başlangıçtan bağımsız bir sayı elde edersin? |
+
+## Arşiv kayıtları ve metin tanıkları turu
+
+Aynı yazının üç kurumda iz bırakması üç ayrı tanık olduğu anlamına gelir mi? Öğrenci her belgeyi geldiği dosyaya yerleştirip kayıtlar arasındaki bağı kuruyor. Gazete baskılarında aynı tarihli iki ilanı karşılaştırırken okurun doğru metne ulaşması için gereken bilgiyi seçiyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Arşiv fonu ve köken](https://serkanok1983.github.io/acelya-icin/arsiv-fonu-ve-koken.html#evrak-izleri) | Bir yazının kurumlar arasında bıraktığı kayıtları dosyalarına göre ayırıyor. | Üç kayıt bulmak üç tanık bulmak mıdır? |
+| [Envanter ve hane](https://serkanok1983.github.io/acelya-icin/envanter-ve-hane-kaydi.html#kapi-cetveli) | Eski ve yeni kapı numaralarını bir cetvelle eşleyip aynı hanede oturanları buluyor. | Kapı 4 hangi haneyi gösteriyor? |
+| [Dilekçede imzalar](https://serkanok1983.github.io/acelya-icin/dilekce-ve-imza-listesi.html#imza-evleri) | Sekiz kişinin imzasını altı hayalî eve dağıtıp kaç evden imza geldiğini sayıyor. | İki farklı listede aynı sayıda imza kaç evi temsil eder? |
+| [Posta damgası](https://serkanok1983.github.io/acelya-icin/posta-damgasi-ve-mektup-tarihi.html#davet-yolu) | Çıkış gününü ve postada geçen süreyi ayarlayıp varış tarihini davetle karşılaştırıyor. | Gecikme postadan önce mi başladı? |
+| [Sözlü tarih](https://serkanok1983.github.io/acelya-icin/sozlu-tarihte-gorusmeci.html#soru-sirasi) | Aynı kısa yanıtı farklı soruların ardından okuyup bir duyguyu ilk kimin adlandırdığını saptıyor. | Korku sözcüğünü tanık mı seçti? |
+| [Gazete baskıları](https://serkanok1983.github.io/acelya-icin/gazete-baskilari-ve-duzeltme.html#baski-kunyesi) | Aynı sayıdaki iki sergi ilanını baskı bilgisine göre ayırıp değişen sözcüğü buluyor. | Künye bir okuru doğru alıntıya götürüyor mu? |
+| [İlanlarda fiyat ve ölçü](https://serkanok1983.github.io/acelya-icin/ilanlarda-fiyat-ve-olcu.html#bez-paketleri) | Metre fiyatını hesaplayıp bölünmeyen paketlerle gereken uzunluğu en az kaç kuruşa alabileceğini sınıyor. | Metresi ucuz paket her zaman daha az masraf mı çıkarır? |
+| [Tarife ve seyir defteri](https://serkanok1983.github.io/acelya-icin/sefer-tarifesi-ve-seyir-defteri.html#gece-seferi) | Gece yarısını geçen bir seferde iki saati aynı eksene yerleştirip olayların eşleşmesini denetliyor. | İki saat arasındaki fark her zaman gecikme midir? |
+| [Müzede nesne biyografisi](https://serkanok1983.github.io/acelya-icin/muzede-nesne-biyografisi.html#kulp-izi) | Sürahinin iki görünümünü karşılaştırıp telin ne zaman takılmış olabileceğini araştırıyor. | Görünmeyen bir kulp tarihlendirmeyi nasıl etkiler? |
+| [Tarihî adres](https://serkanok1983.github.io/acelya-icin/tarihi-adres-ve-sokak-adi.html#han-parsel) | Yolun konumu ile kapı cetvelini ayrı değiştirerek eski 6 numaranın bugünkü karşılığını arıyor. | Aynı kapı numarası her zaman aynı parsel mi? |
+| [Nüsha farkları](https://serkanok1983.github.io/acelya-icin/nusha-farklari-ve-elestirel-aygit.html#tanigin-notu) | Üç kopyadaki farklı fiilleri nüsha işaretleriyle eşleyip kısa bir okuma notu oluşturuyor. | Ana metin değişirse hangi tanıklar yer değiştirir? |
+| [Satır atlama](https://serkanok1983.github.io/acelya-icin/satir-atlama-ve-goz-yanilmasi.html#kopyaci-gozu) | Kopyacının bakışını benzer sonlar arasında gezdirerek kısa metinde kaybolan cümleyi saptıyor. | Aynı sözcük hangi konumda yanıltıcı olur? |
+
+## Yazma eserler, çizgi ve baskı turu
+
+Bir yaprağın altında yazılı sözcük, sonraki yaprağın ilk sözcüğüyle örtüşüyor. Ya aynı sözcükle başlayan ikinci bir yaprak varsa? Öğrenci geriye kalan adayları sayıyor. Şiirde de sayfa genişliğini değiştirerek dizenin sonuyla basılı satırın sonunu birbirinden ayırıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Hasarlı metni tamamlama](https://serkanok1983.github.io/acelya-icin/hasarli-metinde-tamamlama.html#yitik-harfler) | Yırtık bir bilette kalan harfleri başka bir kayıtla karşılaştırıp editörün ekini sınırlıyor. | Çizelge değiştiğinde önerinin dayanağı ne olur? |
+| [Kısaltmaların açılımı](https://serkanok1983.github.io/acelya-icin/kisaltmalarin-acilimi.html#ambar-birimi) | Bir ambar kaydında kısaltmayı açmak için sütun başlığını ve komşu satırı ayrı ayrı inceliyor. | İki tekrar iki açık tanık sayılır mı? |
+| [Taslak ve düzeltme](https://serkanok1983.github.io/acelya-icin/yazar-duzeltmeleri-ve-taslaklar.html#silinti-izi) | İki farklı fiilin cümlenin sesine etkisini dinler gibi okuyup taslağı temiz kopyasıyla karşılaştırıyor. | Son cümlede hangi eski iz kayboldu? |
+| [Çevriyazı](https://serkanok1983.github.io/acelya-icin/diplomatik-ve-normallestirilmis-ceviriyazi.html#arama-bicimi) | Kaynağa yakın yazımı ve ortak dizin anahtarını ayrı ayrı arayıp eşleşen kayıtları sayıyor. | İki sonuç bulmak iki özdeş yazım mı demektir? |
+| [Kenar notu](https://serkanok1983.github.io/acelya-icin/kenar-notu-ve-ana-metin.html#sayfa-kenari) | Kenar notunu satıra alıp yayın açıklamasının kaybolan ilk okumayı nasıl geri getirdiğini inceliyor. | “Cuma” sözcüğünü sonraki okur nerede bulabilir? |
+| [Reddade ve yaprak sırası](https://serkanok1983.github.io/acelya-icin/reddade-ve-yaprak-sirasi.html#reddade-izleri) | Yaprağın altındaki kılavuz sözcüğü iki olası başlangıçla sınayıp elenmeyenleri sayıyor. | İki yaprak da uyuşursa nasıl karar verirsin? |
+| [Şiirde satır ve dize](https://serkanok1983.github.io/acelya-icin/siirde-satir-ve-dize-siniri.html#dize-ayraci) | Aynı iki dizeyi farklı genişliklerde dizip son sözcükleri işaretliyor. | Üç satır gördüğünde üçüncü bir dize başladığını hangi kanıtla söyleyebilirsin? |
+| [Özel adların yazımı](https://serkanok1983.github.io/acelya-icin/ozel-adlarda-yazim-varyantlari.html#iki-defter) | Yazım çeşitlerini aramaya katıp mahalle ve meslek sütunlarıyla adayları eliyor. | Bütün alanlara tek bir kayıt uyarsa iki belgenin aynı kişiden söz ettiği kesin mi? |
+| [Negatif alan](https://serkanok1983.github.io/acelya-icin/negatif-alan-ve-siluet.html#vazo-araligi) | Vazonun boynunu genişletiyor, sonra renkleri tersine çeviriyor. | Renkler yer değiştirdiğinde vazonun boyun genişliğinin aynı kaldığını nasıl gösterirsin? |
+| [Örtüşme](https://serkanok1983.github.io/acelya-icin/ortusme-ve-derinlik.html#iki-serit) | Kesişim yerini kaydırıyor ve üst üste gelen iki şeridin sırasını değiştiriyor. | Kavşak aynı yerde kalırken hangi iz önde gördüğün şeridi değiştirdi? |
+| [Tarama](https://serkanok1983.github.io/acelya-icin/tarama-cizgileri-ve-ton.html#tarama-dokusu) | İki farklı çizgi kalınlığıyla aynı kaplama oranını buluyor. | Çizgiyi kalınlaştırınca aynı ton oranını hangi adımla geri getirirsin? |
+| [Baskı kalıbı](https://serkanok1983.github.io/acelya-icin/baski-kalibinda-ters-goruntu.html#kalip-izi) | Kalıptaki noktanın yatay konumuyla okun hangi yanında kaldığını izliyor. | Ters dönen bir okun doğrudan baskı mı, yarım tur dönüş mü olduğunu hangi ikinci izle anlarsın? |
+
+## Görüntü, ışık ve tasarım turu
+
+Bir saçak duvara gölge düşürdüğünde camın hangi kısmı hâlâ ışık alır? Öğrenci önce ışının duvara değdiği yeri, sonra pencerenin üst kenarını işaretliyor. Meydandaki oturma yerlerinde de gölgenin süresiyle insanların orada olduğu sürenin kesişimini ölçüyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [İki renkli baskı](https://serkanok1983.github.io/acelya-icin/iki-renkli-baskida-hizalama.html#iki-kayit-isareti) | Kırmızı kalıbı kaydırıp iki kayıt işaretindeki düşey farkı okuyor. | Sol işaret tam oturunca sağdaki farkı da aynı kaydırmayla giderebilir misin? |
+| [Döşeme motifi](https://serkanok1983.github.io/acelya-icin/doseme-motifi-ve-oteleme.html#motif-donusu) | Yönü ve rengi farklı aralıklarla yinelenen taşları üst üste getiriyor. | Yön iki, renk üç adımda tekrarlanıyorsa desenin tamamı ilk kez kaç adımda eşleşir? |
+| [Kadraj](https://serkanok1983.github.io/acelya-icin/goruntude-kirpma-ve-kadraj.html#kesitin-disinda) | Durak görüntüsünü keserek fotoğraftaki sayımla seçilen alandaki sayımı karşılaştırıyor. | Bir durak kesitte boş görünüyorsa geniş görüntüde de boş mudur? |
+| [Saydam boya](https://serkanok1983.github.io/acelya-icin/saydam-boya-katmanlari.html#boya-sirasi) | İki katı ters sırayla sürüp kesişimde zeminden kalan payı inceliyor. | Renk değişirken kâğıdın görünen payı nasıl sabit kalır? |
+| [Kesik kontur](https://serkanok1983.github.io/acelya-icin/kesik-kontur-ve-tamamlama.html#eksik-yay) | Aynı iki uca uyan farklı çizgileri üst üste düşünüyor. | İki parçanın doğrultusu aynıysa aralarında düz bir çizgi olduğunu söyleyebilir misin? |
+| [Açık ve koyu kütleler](https://serkanok1983.github.io/acelya-icin/acik-koyu-kutleleri.html#ton-sinirlari) | Dört koyu karoyu yerleştirip açık karolarla paylaştıkları sınırı ölçüyor. | Aynı miktarda siyahla iki farklı sınır uzunluğu elde edebilir misin? |
+| [Saçak ve gölge](https://serkanok1983.github.io/acelya-icin/sacak-geometrisi-ve-golge.html#golge-camda) | Saçakla pencere arasındaki duvar payını değiştirerek cama ulaşan gölgeyi ölçüyor. | Duvardaki gölge bir metre olduğunda iki metrelik camın yarısı mutlaka gölgede midir? |
+| [Günışığı çarpanı](https://serkanok1983.github.io/acelya-icin/gunisigi-carpani.html#iki-isik-olcer) | Dışarıdaki ölçümü dondurup bulut geçerken oranın neden değiştiğini araştırıyor. | Sensörlerden biri eski değeri gösterirse odada değişiklik olmadığı hâlde oran artabilir mi? |
+| [Çatıda güneş](https://serkanok1983.github.io/acelya-icin/catida-gunes-sogurmasi.html#cati-enerjisi) | Gelen ışınımı ve yansıyan payı değiştirip güçleri topluyor. | Daha çok yansıtan bir çatı daha çok güç soğurabilir mi? |
+| [Levha kesimi](https://serkanok1983.github.io/acelya-icin/levha-kesiminde-fire.html#kesim-payi) | Parçalar arasındaki boşluğu hesaba katarak dördüncü parçanın sığdığı eni arıyor. | Dört parçanın toplam eni 72 cm iken 72 cm genişliğindeki levha neden yetmeyebilir? |
+| [Hedef genişliği](https://serkanok1983.github.io/acelya-icin/isaretlemede-hedef-genisligi.html#isabet-payi) | Simgesini değiştirmeden düğmenin etkin alanını genişletip aynı tıklamayı deniyor. | Çizimi aynı kalan bir düğmeye hangi değişiklikle daha kolay isabet edebilirsin? |
+| [Gölgeli oturma](https://serkanok1983.github.io/acelya-icin/meydanda-golgeli-oturma.html#ayni-saat) | İki saatlik oturmayı gün içinde kaydırıp gölgede geçirilen koltuk-saatleri topluyor. | Aynı süre kullanılan iki meydanda gölgede geçirilen toplam süre neden farklı olabilir? |
+
+## Dağılımlar, ortalamalar ve örneklem turu
+
+İki ekipten biri hem kolay hem zor işlerde daha başarılı. Buna rağmen bütün işlere bakınca diğer ekip önde görünüyor. Öğrenci yüz işi yeniden paylaştırıp sıralamanın değiştiği anı buluyor. Anket örneğinde ise gruplara eşit ağırlık verdikten sonra yanıtlamayanların hangi özelliğinin hâlâ bilinmediğini araştırıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Ortalama ve yayılım](https://serkanok1983.github.io/acelya-icin/ayni-ortalama-farkli-yayilim.html#varis-penceresi) | Ortalaması aynı iki tarifede farklı kalkış saatleri için yetişenleri sayıyor. | Dar dağılım her kalkış saatinde daha çok kişiyi vapura yetiştirir mi? |
+| [Birikimli dağılım](https://serkanok1983.github.io/acelya-icin/birikimli-gorgul-dagilim.html#esik-kapisi) | Aynı süreli üç bileti eşik üzerinde birlikte içeri alıyor veya dışarıda bırakıyor. | “Beş dakikadan az” ile “en çok beş dakika” arasındaki fark kaç bilettir? |
+| [Tukey çitleri](https://serkanok1983.github.io/acelya-icin/ceyreklikler-ve-tukey-citleri.html#biyigin-ucu) | Son değeri ve çit katsayısını değiştirip işaretlenen gözlemi buluyor. | Son değer bir dakika artınca bıyık neden altı dakika geri çekilebilir? |
+| [Ortanca mutlak sapma](https://serkanok1983.github.io/acelya-icin/ortanca-mutlak-sapma.html#ikinci-siralama) | Ölçümleri ve merkezden uzaklıklarını ayrı ayrı sıralayıp üçüncü değeri buluyor. | Son parçayı uzattığında ortanca uzaklığın değişmemesi bütün parçaların aynı kaldığını gösterir mi? |
+| [Kırpılmış ortalama](https://serkanok1983.github.io/acelya-icin/kirpilmis-ortalama.html#kirpma-payi) | Geciken kaydı değiştirip farklı kırpma oranlarında kalan süreleri inceliyor. | Kırpma oranı her uçta %20 ise on süreden kaçını ortalamaya katarsın? |
+| [Harmonik ortalama](https://serkanok1983.github.io/acelya-icin/esit-mesafede-harmonik-ortalama.html#esit-yol-sure) | İki sürati koruyup önce yolları, ardından süreleri eşitliyor. | 20 ve 30 km/sa hızlarıyla yapılan yolculuğun ortalaması ne zaman 25 km/sa olur? |
+| [Geometrik ortalama](https://serkanok1983.github.io/acelya-icin/bilesik-buyume-ve-geometrik-ortalama.html#esit-adim) | Farklı iki yüzdeyle aynı sonucu veren sabit değişim oranını buluyor. | Önce %20 artıp ardından %20 azalan bir değer başlangıca döner mi? |
+| [Standart puan](https://serkanok1983.github.io/acelya-icin/standart-puan-ve-referans-grubu.html#iki-cetvel) | Puanı ve ikinci grubun yayılımını değiştirip merkeze olan uzaklığı yeniden ölçüyor. | İki grubun ortalamaları farklıyken aynı puan iki grupta da ortalamanın iki standart sapma üstüne düşebilir mi? |
+| [Simpson paradoksu](https://serkanok1983.github.io/acelya-icin/simpson-paradoksu-ve-grup-bilesimi.html#is-karmasi) | İki ekibin başarı oranlarını sabit tutup üstlendikleri kolay ve zor işlerin sayısını değiştiriyor. | A her iki iş türünde de daha başarılıysa toplamda B hangi dağılımda öne geçer? |
+| [Sonlu evren](https://serkanok1983.github.io/acelya-icin/sonlu-evren-duzeltmesi.html#kalan-cekmece) | Aynı örneklem büyüklüğünde iki arşiv için ortalamanın standart hatasını karşılaştırıyor. | Yirmi beş çekmeceyi açmak hangi arşivde örnekleme hatasını sıfıra indirir? |
+| [Sınıf içi benzerlik](https://serkanok1983.github.io/acelya-icin/kume-ici-benzerlik-ve-etkin-buyukluk.html#sinif-dagilimi) | Sabit bütçeyle daha çok sınıfa gitmenin ortalamanın duyarlılığına etkisini araştırıyor. | Aynı sınıftaki yanıtlar birbirinin aynısıysa yüz öğrenciden kaç bağımsız sınıfı temsil eden bilgi edinirsin? |
+| [Yanıtlamama](https://serkanok1983.github.io/acelya-icin/yanitlamama-ve-grup-agirliklari.html#eksik-zarflar) | Yanıtlamayanların süresini değiştirerek grup ağırlıklarının hangi farkı düzeltebildiğini sınıyor. | Yanıt vermeyenler daha uzun yol geliyorsa iki gruba eşit ağırlık vermek gerçek ortalamayı bulmaya yeter mi? |
+
+## 24–33. turların ortak ölçümleri
+
+390 × 844 piksellik Chromium görünümünde bu 120 dersi `100aaf1` sürümüyle karşılaştırdık. Sayfa başından ana fikir başlığına uzaklık ortalama 4,42 ekrandan 1,59 ekrana, çözümlü örneğe uzaklık 11,57 ekrandan 3,14 ekrana indi. Tamamlama düğmesi artık sınamadan sonra geliyor. Düğmenin uzaklığı 4,48 ekrandan 11,62 ekrana çıktı. Bu ölçüm sayfa içindeki konumları gösterir. Öğrenme kazanımını ölçmek için öğrencinin yeni örneğe verdiği gerekçeyi incelemek gerekir.
+
+Önceki sürümdeki 406 deney ve 120 yeni örnek sorusuna deneme yanıtları ile gözlemler kaydettik. Güncel soruları yanıtladığımızda 526 kaydın tamamında eski ve yeni yanıtlar defterde birlikte açıldı.
 
 ## Her ders için çalışma biçimi
 

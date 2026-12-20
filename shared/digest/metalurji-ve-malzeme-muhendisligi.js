@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
-  "predict": "Sarı halkanın merkezine ilk hangi çekirdekler ulaşacak? Tam o noktadan geçen sınır hangi yönde uzanacak?",
+  "predict": "Dört çekirdek yerine iki çekirdekten büyüme başlarsa merkezdeki boşluk aynı anda kapanır mı?",
   "transfer": {
-    "prompt": "İki kristal çekirdeği 240 µm aralıklı. Birincisi, ikincisi daha büyümeye başlamadan 60 µm ilerliyor. Sonra ikisi de aynı hızla büyüyor. İlk temas hangi çekirdeğe kaç mikrometre uzakta olur?",
-    "answer": "İki cephe birlikte ilerlemeye başladığında aralarında 180 µm kalmış. Her biri 90 µm daha büyür. İlk çekirdekten 60 + 90 = 150 µm, ikinciden 90 µm uzakta buluşurlar. Eşit hız, tek başına ortada buluşmak için yeterli değildir."
+    "prompt": "Aynı düzende sınır soldan 60 µm uzakta oluştuysa sağ çekirdek kaç saniye geç başladı?",
+    "answer": "Soldan 60, sağdan 40 µm yol alındı. Yollar arasındaki 20 µm fark, saniyede 10 µm ilerleyen cephe için 2 saniyelik bir başlangıç farkıdır."
   },
   "slug": "metalurji-ve-malzeme-muhendisligi",
   "title": "Metalurji ve Malzeme: Atomların Dizilişi, Çeliğin Kaderi",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Aynı çelikten iki şerit, aynı gerilme. Yük kalkınca biri uzun kalıyor. Önce kristallerin nerede buluştuğunu izle, sonra tane çapıyla akma sınırını ilişkilendir.",
-  "hook": "Bir çelik levhadan alınan kesitte, birbirine değen renkli bölgeler görüyorsun. Her bölgenin ortasında kristalleşmenin başladığı yeri işaretlesek aralarındaki sınırı yalnızca bu noktalarla çizebilir miydin?",
-  "bigIdea": "Aynı anda ve aynı hızla büyüyen kristallerden bir noktaya ilk ulaşan, orayı kendi tanesine katar. Komşu tanelerin buluştuğu sınırlar metalin kalıcı biçim değiştirmesini etkileyebilir. Sınırların yerini bulmakla malzemenin akma dayanımını bulmak için farklı verilere ihtiyaç duyarsın.",
+  "tagline": "Bir metal soğurken iki kristal çekirdeğinin büyümesini izle. Geç başlayan tanenin sınırı nerede oluşuyor?",
+  "hook": "İki kristal aynı hızla büyüyorsa aralarındaki sınır mutlaka ortada mı oluşur? Bir metal soğurken iki kristal çekirdeği oluştu. İlk çekirdek bir süre yalnız büyüdü. Öteki de büyümeye başladığında iki cephenin birbirine yaklaşmasını izleyelim.",
+  "bigIdea": "Bir kristalin büyüyen yüzü komşu kristalle karşılaştığında aralarında bir <strong>tane sınırı</strong> oluşabilir. Buluşma yerini başlangıç konumları, büyüme hızları ve başlangıç zamanları birlikte belirler.",
   "story": [
     "Önce yalnız sağdaki ve soldaki iki çekirdeği düşün. Aralarında 480 µm var. Eş hızla ve aynı anda her yöne büyüdüklerinde ilk buluşma iki merkezin tam ortasında olur. Sonra bu noktanın biraz üstüne bak. Oraya ulaşmak için ikisinin de biraz daha büyümesi gerekir. İki yolun uzunlukları hâlâ eşit mi?",
     "Üste ve alta iki çekirdek daha eklediğinde ortadaki nokta yine sağa ve sola eşit uzaklıkta. Ama bu kez üstten ve alttan gelenler daha erken varıyor. Bir sınır çizebilmek için iki çekirdeğe eşit uzaklıkta olmanın yanında üçüncü bir çekirdeğe daha yakın olmamak da gerekiyor.",
@@ -21,66 +21,83 @@ window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
   ],
   "core": [
     {
-      "heading": "Tane ile fazı nasıl ayırırsın?",
-      "body": "Komşu iki ferrit tanesinde atomların diziliş yönü farklı olabilir. Yine de ikisi aynı <strong>faz</strong>a aittir. Demir–sementit diyagramında yatay eksen kütlece karbon yüzdesi, düşey eksen sıcaklıktır. İki fazlı bölgede yatay bir çizgi çek. Uçlar her fazın bileşimini, aradaki konumun ise hangi fazdan ne kadar bulunduğunu gösterir. Bileşimi C₀ olan alaşım için W₁ + W₂ = 1 ve W₁c₁ + W₂c₂ = C₀ yaz. Bu iki denklemi çözünce kaldıraç kuralına ulaşırsın. %0,40 karbonlu çelikte 750 °C için model uçları %0,0193 ve %0,6655. Ferritin payı (0,6655 − 0,40) / (0,6655 − 0,0193) ≈ %41,1. Geri kalan %58,9 ostenit.",
-      "formula": "W₁ = (c₂ − C₀) / (c₂ − c₁)  ·  W₂ = (C₀ − c₁) / (c₂ − c₁)",
-      "formulaNote": "Kaldıraç kuralı; yalnızca dengede (yavaş soğutmada) ve iki fazlı alanda geçerlidir. Ötektoid çelikte (C₀ = 0,76): W<sub>α</sub> = (6,70 − 0,76) / (6,70 − 0,022) = 0,889; perlit ağırlıkça yüzde 88,9 ferrit, yüzde 11,1 sementittir. Ötektik sıcaklığını kimi kaynak 1147, kimi 1148 °C yazar; sayfa 1148 °C kullanır."
+      "heading": "Tane ile fazı ayır",
+      "body": "İki komşu kristalde aynı tür atomlar aynı düzende sıralanabilir. Sıralar farklı yönlere bakıyorsa iki ayrı tane görürsün. Arada tane sınırı bulunması mutlaka kimyasal bileşimin ya da fazın değiştiği anlamına gelmez.",
+      "more": "Tane ile fazı nasıl ayırırsın?",
+      "further": [
+        "<strong>Tane ile fazı nasıl ayırırsın?</strong> Komşu iki ferrit tanesinde atomların diziliş yönü farklı olabilir. Yine de ikisi aynı <strong>faz</strong>a aittir. Demir–sementit diyagramında yatay eksen kütlece karbon yüzdesi, düşey eksen sıcaklıktır. İki fazlı bölgede yatay bir çizgi çek. Uçlar her fazın bileşimini, aradaki konumun ise hangi fazdan ne kadar bulunduğunu gösterir. Bileşimi C₀ olan alaşım için W₁ + W₂ = 1 ve W₁c₁ + W₂c₂ = C₀ yaz. Bu iki denklemi çözünce kaldıraç kuralına ulaşırsın. %0,40 karbonlu çelikte 750 °C için model uçları %0,0193 ve %0,6655. Ferritin payı (0,6655 − 0,40) / (0,6655 − 0,0193) ≈ %41,1. Geri kalan %58,9 ostenit.",
+        "W₁ = (c₂ − C₀) / (c₂ − c₁)  ·  W₂ = (C₀ − c₁) / (c₂ − c₁)",
+        "Kaldıraç kuralı; yalnızca dengede (yavaş soğutmada) ve iki fazlı alanda geçerlidir. Ötektoid çelikte (C₀ = 0,76): W<sub>α</sub> = (6,70 − 0,76) / (6,70 − 0,022) = 0,889; perlit ağırlıkça yüzde 88,9 ferrit, yüzde 11,1 sementittir. Ötektik sıcaklığını kimi kaynak 1147, kimi 1148 °C yazar; sayfa 1148 °C kullanır.",
+        "<strong>Denge diyagramına zaman ekle</strong> Ötektoid bileşimdeki ostenit, yavaş soğuduğunda ferrit ve sementit katmanlarına dönüşebilir. Bu katmanlı yapıya <strong>perlit</strong> denir. Karbonun yer değiştirmesi için zaman gerekir. Yeterince hızlı soğutmada ve uygun sıcaklık aralığında ostenit, karbonun uzun mesafelere yayılmasına gerek kalmadan martenzite dönüşebilir. Sertlik artarken tokluk azalabilir. Başka sıcaklık ve sürelerde beynit gibi yapılar da oluşabilir. Hangi yapının ne kadar oluşacağını bulmak için soğuma geçmişini bilmelisin. Denge diyagramı tek başına bu geçmişi vermez.",
+        "γ → α + Fe<sub>3</sub>C  ·  γ → martenzit",
+        "İlk dönüşümde karbon atomları fazlar arasında dağılır. İkincisinde kristal örgü, uzun mesafeli difüzyon olmadan yeniden düzenlenir."
+      ]
     },
     {
-      "heading": "Denge diyagramına zaman ekle",
-      "body": "Ötektoid bileşimdeki ostenit, yavaş soğuduğunda ferrit ve sementit katmanlarına dönüşebilir. Bu katmanlı yapıya <strong>perlit</strong> denir. Karbonun yer değiştirmesi için zaman gerekir. Yeterince hızlı soğutmada ve uygun sıcaklık aralığında ostenit, karbonun uzun mesafelere yayılmasına gerek kalmadan martenzite dönüşebilir. Sertlik artarken tokluk azalabilir. Başka sıcaklık ve sürelerde beynit gibi yapılar da oluşabilir. Hangi yapının ne kadar oluşacağını bulmak için soğuma geçmişini bilmelisin. Denge diyagramı tek başına bu geçmişi vermez.",
-      "formula": "γ → α + Fe<sub>3</sub>C  ·  γ → martenzit",
-      "formulaNote": "İlk dönüşümde karbon atomları fazlar arasında dağılır. İkincisinde kristal örgü, uzun mesafeli difüzyon olmadan yeniden düzenlenir."
+      "heading": "Karşılaşma anını hesapla",
+      "body": "İki çekirdeği bir çizgiyle birleştir. Cephelerden her birinin bu çizgide ilerlediği mesafeyi ölç. İki mesafenin toplamı çekirdekler arası uzaklığa ulaştığında ilk teması bulursun.",
+      "more": "Bir tane sınırı kaymayı nasıl etkiler?",
+      "further": [
+        "<strong>Bir tane sınırı kaymayı nasıl etkiler?</strong> Halıdaki küçük bir kıvrımı bir uçtan ötekine yürüttüğünde halının tümünü aynı anda sürüklemeden de yerini değiştirebilirsin. Kristalde bir çizgi kusurunun, yani <strong>dislokasyonun</strong> ilerlemesi de kalıcı kayma yaratır. Komşu tanede kayma düzlemleri başka doğrultuda olabilir. Bu yüzden bir tane sınırından geçiş ek gerilme gerektirebilir. İnce taneli bir metalde aynı uzunlukta daha çok sınıra rastlarsın. Bunu sınamak için ortalama tane çapını değiştirirken öteki malzeme özelliklerini sabit tut.",
+        "σ<sub>akma</sub> = σ<sub>0</sub> + k · d<sup>−1/2</sup>",
+        "Hall–Petch modelinde d metre cinsinden ortalama tane çapı. Taban gerilmesi 70 MPa, k = 0,74 MPa·m<sup>½</sup>. Çap 100 µm’den 25 µm’ye düşünce katkı 74 MPa’dan 148 MPa’ya, akma sınırı ise 144 MPa’dan 218 MPa’ya çıkıyor. Bu bağıntıyı her boyuta genelleyemezsin.",
+        "<strong>Daralan kesitte gerilmeyi ölç</strong> Mühendislik gerilmesini bulmak için kuvveti ilk kesite, gerçek gerilmeyi bulmak için o andaki kesite böl. Homojen uzama ve sabit hacim varsayımında σ<sub>g</sub> = σ<sub>m</sub>(1 + ε<sub>m</sub>) olur. Bir yandan plastik biçim değişimi daha fazla gerilme gerektirir. Buna <strong>pekleşme</strong> denir. Öte yandan kuvveti taşıyan alan küçülür. F = σ<sub>g</sub>A en yüksek değerine geldiğinde dF = 0 koşulu, dσ<sub>g</sub>/σ<sub>g</sub> = −dA/A = dε<sub>g</sub> verir. Bu, boyun vermenin başlangıcı için Considère ölçütüdür. Bir bölgede daralma yoğunlaştıktan sonra bütün numunenin uzamasından o bölgenin kesitini çıkaramazsın.",
+        "dσ<sub>g</sub>/dε<sub>g</sub> = σ<sub>g</sub>  ⇒  ε<sub>g</sub> = n  ·  σ<sub>ç</sub> = K·n<sup>n</sup>·e<sup>−n</sup>",
+        "K = 800 MPa, n = 0,19 için çekme dayanımı 800 × 0,19<sup>0,19</sup> × e<sup>−0,19</sup> = 482,54 MPa, düzgün uzama e<sup>0,19</sup> − 1 = yüzde 20,925. Bu sonuç elastik uzamayı yok sayar; onu da katınca boyun ε<sub>g</sub> = n + (1 − n)·σ<sub>g</sub>/E değerine kayar. Sayfa ikisini yan yana ölçer."
+      ]
     },
     {
-      "heading": "Bir tane sınırı kaymayı nasıl etkiler?",
-      "body": "Halıdaki küçük bir kıvrımı bir uçtan ötekine yürüttüğünde halının tümünü aynı anda sürüklemeden de yerini değiştirebilirsin. Kristalde bir çizgi kusurunun, yani <strong>dislokasyonun</strong> ilerlemesi de kalıcı kayma yaratır. Komşu tanede kayma düzlemleri başka doğrultuda olabilir. Bu yüzden bir tane sınırından geçiş ek gerilme gerektirebilir. İnce taneli bir metalde aynı uzunlukta daha çok sınıra rastlarsın. Bunu sınamak için ortalama tane çapını değiştirirken öteki malzeme özelliklerini sabit tut.",
-      "formula": "σ<sub>akma</sub> = σ<sub>0</sub> + k · d<sup>−1/2</sup>",
-      "formulaNote": "Hall–Petch modelinde d metre cinsinden ortalama tane çapı. Taban gerilmesi 70 MPa, k = 0,74 MPa·m<sup>½</sup>. Çap 100 µm’den 25 µm’ye düşünce katkı 74 MPa’dan 148 MPa’ya, akma sınırı ise 144 MPa’dan 218 MPa’ya çıkıyor. Bu bağıntıyı her boyuta genelleyemezsin."
-    },
-    {
-      "heading": "Daralan kesitte gerilmeyi ölç",
-      "body": "Mühendislik gerilmesini bulmak için kuvveti ilk kesite, gerçek gerilmeyi bulmak için o andaki kesite böl. Homojen uzama ve sabit hacim varsayımında σ<sub>g</sub> = σ<sub>m</sub>(1 + ε<sub>m</sub>) olur. Bir yandan plastik biçim değişimi daha fazla gerilme gerektirir. Buna <strong>pekleşme</strong> denir. Öte yandan kuvveti taşıyan alan küçülür. F = σ<sub>g</sub>A en yüksek değerine geldiğinde dF = 0 koşulu, dσ<sub>g</sub>/σ<sub>g</sub> = −dA/A = dε<sub>g</sub> verir. Bu, boyun vermenin başlangıcı için Considère ölçütüdür. Bir bölgede daralma yoğunlaştıktan sonra bütün numunenin uzamasından o bölgenin kesitini çıkaramazsın.",
-      "formula": "dσ<sub>g</sub>/dε<sub>g</sub> = σ<sub>g</sub>  ⇒  ε<sub>g</sub> = n  ·  σ<sub>ç</sub> = K·n<sup>n</sup>·e<sup>−n</sup>",
-      "formulaNote": "K = 800 MPa, n = 0,19 için çekme dayanımı 800 × 0,19<sup>0,19</sup> × e<sup>−0,19</sup> = 482,54 MPa, düzgün uzama e<sup>0,19</sup> − 1 = yüzde 20,925. Bu sonuç elastik uzamayı yok sayar; onu da katınca boyun ε<sub>g</sub> = n + (1 − n)·σ<sub>g</sub>/E değerine kayar. Sayfa ikisini yan yana ölçer."
-    },
-    {
-      "heading": "Karbon ne kadar derine ulaşır?",
-      "body": "Karbon atomları kristal içinde bir arayerden ötekine sıçrayabilir. Sıcaklık yükseldiğinde enerji engelini aşma olasılıkları artar. Arrhenius bağıntısı D = D₀ exp(−Q/RT) bu etkiyi difüzyon katsayısına bağlar. ln D ile 1/T grafiğinin eğimi −Q/R olur. Sabit D için Fick denklemi ∂C/∂t = D ∂²C/∂x² biçimindedir. Sabit yüzey derişiminde ve yeterince kalın numunede çözüm, derinliği √(Dt) ile karşılaştırır. Aynı derişimi iki kat derinde görmek için aynı sıcaklıkta dört kat süre gerekir.",
-      "formula": "C(x,t) = C<sub>s</sub> − (C<sub>s</sub> − C<sub>0</sub>) · erf[x / (2√(Dt))]",
-      "formulaNote": "Varsayımlar: D sabit, yüzey ilk andan beri C<sub>s</sub>, parça yarı sonsuz ve tek fazlı. Sayfa γ-demirde karbon için D₀ = 2,3 × 10⁻⁵ m²/s ve Q = 148 kJ/mol kullanır; bu sayılar Callister'in ders kitabına dayanan ders slaytlarında geçer; kitaptaki çizelgenin kendisi açılıp denetlenmediği için sayfa onları 'öğretim değeri' diye etiketler. Bu değerlerle 1000 °C'de D = 1,95 × 10⁻¹¹ m²/s'dir ve 100 °C'lik artış onu 2,8 katına çıkarır."
+      "heading": "İç yapı davranışı etkiler",
+      "body": "Metalin kalıcı biçim değiştirmesinde kristal içindeki çizgisel kusurların hareketi rol oynar. Komşu tanenin atom dizilimi farklı yönde olduğunda bu hareket zorlaşabilir. Tane boyu bu yüzden mekanik davranışı etkileyen değişkenlerden biridir.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Karbon ne kadar derine ulaşır?</strong> Karbon atomları kristal içinde bir arayerden ötekine sıçrayabilir. Sıcaklık yükseldiğinde enerji engelini aşma olasılıkları artar. Arrhenius bağıntısı D = D₀ exp(−Q/RT) bu etkiyi difüzyon katsayısına bağlar. ln D ile 1/T grafiğinin eğimi −Q/R olur. Sabit D için Fick denklemi ∂C/∂t = D ∂²C/∂x² biçimindedir. Sabit yüzey derişiminde ve yeterince kalın numunede çözüm, derinliği √(Dt) ile karşılaştırır. Aynı derişimi iki kat derinde görmek için aynı sıcaklıkta dört kat süre gerekir.",
+        "C(x,t) = C<sub>s</sub> − (C<sub>s</sub> − C<sub>0</sub>) · erf[x / (2√(Dt))]",
+        "Varsayımlar: D sabit, yüzey ilk andan beri C<sub>s</sub>, parça yarı sonsuz ve tek fazlı. Sayfa γ-demirde karbon için D₀ = 2,3 × 10⁻⁵ m²/s ve Q = 148 kJ/mol kullanır; bu sayılar Callister'in ders kitabına dayanan ders slaytlarında geçer; kitaptaki çizelgenin kendisi açılıp denetlenmediği için sayfa onları 'öğretim değeri' diye etiketler. Bu değerlerle 1000 °C'de D = 1,95 × 10⁻¹¹ m²/s'dir ve 100 °C'lik artış onu 2,8 katına çıkarır.",
+        "<strong>Bir dişlide karbon profilini oku</strong>",
+        "Yüzey karbon oranı %1,00, başlangıç oranı %0,20. 950 °C’de D ≈ 1,0994 × 10⁻¹¹ m²/s. Model %0,40 karbonu 8 saatte hangi derinlikte gösterir? Aynı değeri 1,5 mm derinlikte görmek için kaç saat gerekir?",
+        "Aranan oran (1,00 − 0,40) / (1,00 − 0,20) = 0,75. Hata fonksiyonunda erf(0,8134) ≈ 0,75 olduğundan x / (2√(Dt)) ≈ 0,8134.",
+        "Süre 8 × 3.600 = 28.800 s. Difüzyon uzunluğu √(Dt) ≈ 0,5627 mm. Aranan derinlik 2 × 0,8134 × 0,5627 ≈ 0,915 mm.",
+        "Aynı sıcaklıkta süre derinliğin karesiyle orantılı. Yeni süre 8 × (1,5 / 0,915)² ≈ 21,5 saat.",
+        "Modelde 1.050 °C için D ≈ 3,30 × 10⁻¹¹ m²/s. D üç katına çıkarsa aynı Dt çarpımına sürenin üçte birinde ulaşılır.",
+        "Modelde 1,5 mm için ilk sıcaklıkta 21,5 saat, ikinci sıcaklıkta yaklaşık 7,2 saat bulursun. Bu karşılaştırma yüzey derişimini ve malzeme fazını sabit kabul ediyor."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce <a href='#sac-serit-atolyesi'>iki sac şeridin nasıl uzayacağını tahmin et</a>. Ortalama tane çapı 100 ve 25 µm olan iki şeritte 180 MPa gerilmenin akma sınırını aşıp aşmadığını kontrol et. Ardından alaşımın bileşimini, çekme sırasında biçimini ve zamanla karbon dağılımını ayrı deneylerde değiştir.",
+    "intro": "Büyümenin ardından fazları, çekme deneyini ve karbonun malzemeye yayılmasını incele. <a href='#sac-serit-atolyesi'>iki sac şeridin nasıl uzayacağını tahmin et</a>",
     "experiments": [
       {
-        "title": "727 °C'yi bir derece yukarıdan, bir derece aşağıdan geç",
-        "predict": "Ferrit ve ostenit paylarını 728 °C’de bulduğun yöntem tam 727 °C’de de tek bir sonuç verir mi?",
+        "title": "Sınırı geç",
+        "predict": "727 °C’nin iki yanında çelikte hangi fazların payı değişir?",
         "do": "Faz diyagramında %0,40 karbonu seç. Sıcaklığı 728, 727 ve 726 °C’ye getir. Her adımda önce faz adlarına, sonra yüzdelere bak.",
         "observe": "728 °C’de ferrit %48,5, ostenit %51,5. Tam 727 °C’de model üç fazın birlikte bulunabildiğini gösteriyor. 726 °C’de ferritle sementit görüyorsun.",
-        "explain": "İki bilinmeyen payı toplam kütle ve karbon dengesiyle bulursun. Üç fazın birlikte bulunabildiği sıcaklıkta iki denklem tek başına üç payı belirleyemez."
+        "explain": "İki bilinmeyen payı toplam kütle ve karbon dengesiyle bulursun. Üç fazın birlikte bulunabildiği sıcaklıkta iki denklem tek başına üç payı belirleyemez.",
+        "id": "deney-727-c-yi-bir-derece-yukaridan-bir-derece-asagidan-gec"
       },
       {
-        "title": "Boyun nerede başlar?",
-        "predict": "Numune en büyük kuvveti taşıdığı anda kopmuş olur mu?",
+        "title": "Boyun oluşumu",
+        "predict": "Numune yerel olarak daralırken başlangıç alanına göre hesaplanan gerilme nasıl değişir?",
         "do": "Çekme deneyinde yumuşak çelik örneğini seç. Deneyi başlat. Eğrinin tepesinden sonra numunenin nerede inceldiğini izle.",
         "observe": "Mühendislik gerilmesi yaklaşık 481 MPa ile tepeye ulaşıyor. Düzgün uzama yaklaşık %21,2 iken belirgin daralma başlıyor.",
-        "explain": "Numune bir süre daha yük taşıyor. Daralan yerde kuvvet daha küçük bir alana yayıldığından mühendislik gerilmesindeki düşüş, gerçek gerilmenin de azaldığını kanıtlamaz."
+        "explain": "Numune bir süre daha yük taşıyor. Daralan yerde kuvvet daha küçük bir alana yayıldığından mühendislik gerilmesindeki düşüş, gerçek gerilmenin de azaldığını kanıtlamaz.",
+        "id": "deney-boyun-nerede-baslar"
       },
       {
-        "title": "Boşalt, yeniden yükle: numune hatırlar",
-        "predict": "Yükün tamamını kaldırırsan bütün uzama geri döner mi?",
+        "title": "Yükü kaldır",
+        "predict": "Çekme kuvveti sıfıra indiğinde bütün uzama geri döner mi?",
         "do": "Yumuşak çelik örneğinde boşaltma noktasını düzgün uzamanın %50’sine getir. Mor çizginin yatay ekseni kestiği noktayı oku.",
         "observe": "Yaklaşık %10,61 uzamanın 0,28 yüzde puanı geri dönüyor. %10,32 dolayında kalıcı uzama kalıyor.",
-        "explain": "Sıfır gerilmede kalan uzama plastik paydır. Pekleşme nedeniyle yeniden aynı yönde yüklenen numunede kalıcı uzama daha yüksek gerilmede başlar."
+        "explain": "Sıfır gerilmede kalan uzama plastik paydır. Pekleşme nedeniyle yeniden aynı yönde yüklenen numunede kalıcı uzama daha yüksek gerilmede başlar.",
+        "id": "deney-bosalt-yeniden-yukle-numune-hatirlar"
       },
       {
-        "title": "İki kat derinlik, dört kat süre; bir de sabırsız adım",
-        "predict": "Süreyi 2 saatten 8 saate çıkarırsan aynı karbon düzeyine erişilen derinlik kaç katına çıkar?",
+        "title": "Derine ilerle",
+        "predict": "Aynı karbon düzeyini iki kat derinlikte görmek için ne kadar süre gerekir?",
         "do": "Difüzyon bölümündeki karbon profilinde sırayla 2, 8 ve 32 saati seç. Sayısal derinlikle hata fonksiyonunun verdiği derinliği karşılaştır.",
         "observe": "Sayısal derinlikler 0,466, 0,919 ve 1,833 mm. Kuramsal değerler yaklaşık 0,458, 0,915 ve 1,831 mm.",
-        "explain": "Dört kat sürede derinliğin iki katına çıkmasını bekliyorduk. Özellikle ilk değerdeki farkı incelemek için uzay adımını küçültüp hesap süresinin nasıl değiştiğine de bak."
+        "explain": "Dört kat sürede derinliğin iki katına çıkmasını bekliyorduk. Özellikle ilk değerdeki farkı incelemek için uzay adımını küçültüp hesap süresinin nasıl değiştiğine de bak.",
+        "id": "deney-iki-kat-derinlik-dort-kat-sure-bir-de-sabirsiz-adim"
       }
     ]
   },
@@ -99,15 +116,13 @@ window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
     }
   ],
   "worked": {
-    "title": "Bir dişlide karbon profilini oku",
-    "prompt": "Yüzey karbon oranı %1,00, başlangıç oranı %0,20. 950 °C’de D ≈ 1,0994 × 10⁻¹¹ m²/s. Model %0,40 karbonu 8 saatte hangi derinlikte gösterir? Aynı değeri 1,5 mm derinlikte görmek için kaç saat gerekir?",
+    "title": "Bir saniyelik fark",
+    "prompt": "Aralarında 100 µm bulunan iki cephe saniyede 10 µm ilerliyor. Sağdaki 1 saniye geç başlıyor. Soldan kaç mikrometrede buluşurlar?",
+    "result": "Soldaki toplam 5,5 saniye büyüyüp 55 µm yol alır. Sağdaki 45 µm ilerler.",
     "steps": [
-      "Aranan oran (1,00 − 0,40) / (1,00 − 0,20) = 0,75. Hata fonksiyonunda erf(0,8134) ≈ 0,75 olduğundan x / (2√(Dt)) ≈ 0,8134.",
-      "Süre 8 × 3.600 = 28.800 s. Difüzyon uzunluğu √(Dt) ≈ 0,5627 mm. Aranan derinlik 2 × 0,8134 × 0,5627 ≈ 0,915 mm.",
-      "Aynı sıcaklıkta süre derinliğin karesiyle orantılı. Yeni süre 8 × (1,5 / 0,915)² ≈ 21,5 saat.",
-      "Modelde 1.050 °C için D ≈ 3,30 × 10⁻¹¹ m²/s. D üç katına çıkarsa aynı Dt çarpımına sürenin üçte birinde ulaşılır."
-    ],
-    "result": "Modelde 1,5 mm için ilk sıcaklıkta 21,5 saat, ikinci sıcaklıkta yaklaşık 7,2 saat bulursun. Bu karşılaştırma yüzey derişimini ve malzeme fazını sabit kabul ediyor."
+      "İlk saniyede sol cephe 10 µm ilerler. Arada 90 µm kalır.",
+      "Birlikte her saniye 20 µm kapatırlar. 90/20 = 4,5 saniye daha gerekir."
+    ]
   },
   "misconceptions": [
     {
@@ -175,14 +190,15 @@ window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
   },
   "quiz": [
     {
-      "question": "100 µm çaplı tanelerde taban gerilmesi 70 MPa, sınırların katkısı 74 MPa. Çapı 25 µm yapınca toplam akma sınırı kaç MPa olur?",
-      "options": [
-        "144 MPa",
-        "218 MPa",
-        "288 MPa"
-      ],
+      "question": "İki cephe aynı anda başlıyor. Soldaki iki kat hızlı. Sınır nerede oluşur?",
       "answer": 1,
-      "explanation": "Katkı iki katına çıkar, taban gerilmesi sabit kalır. 70 + 148 = 218 MPa."
+      "options": [
+        "Tam ortada",
+        "Sağ çekirdeğe daha yakın",
+        "Sol çekirdeğin üzerinde",
+        "Sınır oluşmaz"
+      ],
+      "explanation": "Soldaki aynı sürede iki kat yol alır. Aralığın üçte ikisini o kapatır."
     },
     {
       "question": "Bir metalin gerçek gerilme-şekil değiştirme eğrisi σ = K·ε<sup>n</sup> yasasına uyuyor ve n = 0,10. Bu metalden bir çubuk boyun vermeden önce düzgün olarak yaklaşık yüzde kaç uzar?",
@@ -263,5 +279,12 @@ window.ACELYA_DIGEST["metalurji-ve-malzeme-muhendisligi"] = {
       "question": "İki cephe 150’şer µm ilerledi. Aralarındaki boşluk kaç mikrometre? Bu boşluk kapandığında ilk temas noktasını nerede beklersin?",
       "description": "Merkezler 480 µm aralıklı. Her cephe 150 µm ilerledi. Aralarında 180 µm, her biriyle sarı halka arasında 90 µm boşluk kaldı."
     }
+  },
+  "reading": {
+    "question": "İki kristal aynı hızla büyüyorsa aralarındaki sınır mutlaka ortada mı oluşur?",
+    "intro": "Bir metal soğurken iki kristal çekirdeği oluştu. İlk çekirdek bir süre yalnız büyüdü. Öteki de büyümeye başladığında iki cephenin birbirine yaklaşmasını izleyelim.",
+    "lens": "Sarı işarete en yakın iki çekirdeği bul. Her biri aynı yarıçapa ulaştığında hangi bölgede boşluk kaldığını kontrol et.",
+    "practice": "İki tanenin buluşmasını izle",
+    "takeaway": "Eş hızlar yalnızca eşit sürede alınan yolları eşitler. Bir çekirdek önce büyümeye başladıysa iki cephenin buluştuğu yer geç başlayana daha yakın olur."
   }
 };

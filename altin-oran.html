@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Altın Oran: φ Sayısı, Sarmallar ve Yaprak Dizilimi</title><meta name="description" content="Bir doğru parçasını aşırı ve orta oranda böl, φ'yi sürekli kesirle sına, gerçek altın sarmalı çeyrek çember yaklaşımıyla karşılaştır ve 137,5°'lik açının tohumları neden düzgün dizdiğini ölç."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Altın Oran: φ Sayısı, Sarmallar ve Yaprak Dizilimi</title><meta name="description" content="Kareyi çıkarınca aynı biçimi nasıl korursun? Kısa kenarı 1 olan bir dikdörtgenin uzun kenarını değiştir."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .go-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.go-tabs button{flex:1;padding:14px 8px;font:inherit;font-size:.86rem}.go-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .go-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:20px;align-items:start;margin-bottom:26px}.go-grid>div,.go-grid>aside{min-width:0}
 .go-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:15px}.go-panel h2,.go-plate h2,.go-sec{font-size:1.05rem;margin:0}
@@ -17,10 +17,30 @@ body.app-page canvas.go-canvas{display:block;width:100%;height:auto;border:0;bor
 .go-sources{margin-top:22px;font-size:.85rem;line-height:1.9}.go-sources summary{cursor:pointer;color:var(--accent)}.go-sources a{overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.go-grid{grid-template-columns:1fr}.go-panel{padding:16px}.go-tabs button{font-size:.76rem;padding:12px 6px}.go-stat strong{font-size:.98rem}.go-a22{aspect-ratio:1.5}.go-a16{aspect-ratio:1.15}.go-a20{aspect-ratio:1.35}.go-a13{aspect-ratio:1.05}.go-table{font-size:.74rem}.go-table td,.go-table th{padding:8px 7px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-geometri.js"></script>
-</head><body class="app-page" data-page="altin-oran"><main class="app-content"><h1>Altın Oran: φ Sayısı, Sarmallar ve Yaprak Dizilimi</h1><p class="hint">Kesim noktasını sürükle, sürekli kesirleri karşılaştır, sarmalın büyüme katsayısını ve tohumların açısını değiştir. Her kartta ölçülen değer kuramın yanında durur: φ nerede gerçekten var, nerede yalnızca söyleniyor?</p>
+</head><body class="app-page" data-page="altin-oran"><main class="app-content"><h1>Altın Oran: φ Sayısı, Sarmallar ve Yaprak Dizilimi</h1><section class="field-study" data-after-concepts id="kesilen-kare" aria-labelledby="kesilen-kare-baslik">
+  <h3 id="kesilen-kare-baslik">İki biçimi üst üste getir</h3>
+  <p>Kısa kenarı 1 olan bir dikdörtgenin uzun kenarını değiştir. Kareyi kestikten sonra kalan parçayı aynı yüksekliğe getirince hangi kenar dışarı taşıyor?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir kare kesildikten sonra kalan dikdörtgenin ve ilk biçimin eş yükseklikte karşılaştırılması" aria-describedby="kesilen-kare-sonuc">
+    <defs><linearGradient id="kesilen-kare-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kesilen-kare-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kesilen-kare-a">Uzun kenar <b></b></label><input id="kesilen-kare-a" type="range" min="1.4" max="1.9" step="0.01" value="1.6" data-unit=""></div>
+  <label for="kesilen-kare-b"><input type="checkbox" id="kesilen-kare-b">Altın oranı yanına ekle</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Uzun kenarı büyüt">Uzun kenarı büyüt</button>
+    <label for="kesilen-kare-hiz">Hız</label>
+    <select id="kesilen-kare-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kesilen-kare-sonuc" for="kesilen-kare-a kesilen-kare-b"></output>
+  <p>Turkuaz parça kesimden sonra kalan, sarı çizgi ilk levhanın sınırıdır. Sayılar yuvarlandığında eşit görünebilir. Altın oranı ayrı bir örnekte görmek için kutuyu işaretle.</p>
+</section>
 <div class="go-tabs" role="tablist" aria-label="Altın oran deneyleri"><button type="button" class="app-btn-ghost" id="tab-phi" role="tab" aria-controls="panel-phi" aria-selected="true" tabindex="0">01 · φ ve en irrasyonel sayı</button><button type="button" class="app-btn-ghost" id="tab-spiral" role="tab" aria-controls="panel-spiral" aria-selected="false" tabindex="-1">02 · Sarmallar</button><button type="button" class="app-btn-ghost" id="tab-leaf" role="tab" aria-controls="panel-leaf" aria-selected="false" tabindex="-1">03 · Yaprak dizilimi</button></div>
 
 <section id="panel-phi" role="tabpanel" aria-labelledby="tab-phi">
@@ -53,7 +73,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 
 <section class="go-myth" aria-labelledby="mythTitle"><h2 id="mythTitle">Efsane ve kanıt</h2><p>Bu sayfadaki her φ ölçülebilir: kesim noktasında, beşgenin köşegeninde, sürekli kesirde, sarmalın çeyrek turunda ve tohumların açısında. Aşağıdaki yaygın iddialar ise ölçümle desteklenmiyor:</p><ul><li><strong>Parthenon ve Mısır piramitleri:</strong> oranlarının altın orana göre tasarlandığı iddiası büyük ölçüde çürütülmüştür; Büyük Piramit için günümüz araştırmacılarının ortak görüşü, oranların altın orana dayanmadığıdır.</li><li><strong>Leonardo:</strong> Vitruvius Adamı'nın oranları altın oranla uyuşmaz; çizime eşlik eden metin yalnız tam sayı oranlarından söz eder.</li><li><strong>İnsan bedeni:</strong> örneğin parmak kemiklerinin altın orana uyduğu söylenir; gerçek ölçümlerde büyük bir değişkenlik vardır ve oran çoğu zaman altın orandan belirgin biçimde farklıdır. Hayvan ölçülerinde görüldüğü ileri sürülen altın oranların birçoğu da uydurmadır.</li><li><strong>“En güzel dikdörtgen”:</strong> Fechner'in 19. yüzyıl deneyleri altın orana yakın dikdörtgenlere bir eğilim bulmuştu; sonraki dikkatli sınamalar en iyi ihtimalle sonuçsuz kaldı.</li><li><strong>Nautilus kabuğu:</strong> logaritmik sarmaldır, ama kabuk ölçümleri altın sarmal iddiasını desteklemez (Sarmallar sekmesi).</li></ul><p id="mythTol"></p><p>Kaynak: Wikipedia, “Golden ratio” maddesi, özellikle “Disputed observations” bölümü (11 Kasım 2026'da açıldı). Bu panel yalnız o maddede okunanı aktarır; başka bir yayın açılmadı ve adı verilmedi.</p></section>
 
-<details class="go-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary><p>Bütün hesaplar tarayıcıda yapılır. Ondalık ayırıcı virgüldür; çok küçük sayılar 2,67 × 10⁻⁷ biçiminde yazılır. Kutulara virgül ya da nokta ile yazabilirsin. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar. Sürekli kesirler 70 basamaklı tam sayı aritmetiğiyle, geometri ve sarmal ölçümleri çift duyarlıklı kayan noktayla hesaplanır. Nautilus için g = 3 bir öğretim değeridir.</p><ul><li><a href="https://en.wikipedia.org/wiki/Golden_ratio">Wikipedia · Golden ratio</a> — Hurwitz eşitsizliğinin uç durumu, küçük sürekli kesir terimleri ve yavaş yakınsama; “Disputed observations” bölümü.</li><li><a href="https://en.wikipedia.org/wiki/Golden_spiral">Wikipedia · Golden spiral</a> — b = ln φ/(π/2) ≈ 0,3063489, eğim açısı ≈ 17,03239° (tümleri ≈ 73°); kabukların farklı açılarla logaritmik büyümesi.</li><li><a href="https://en.wikipedia.org/wiki/Phyllotaxis">Wikipedia · Phyllotaxis</a> — Hofmeister (1868), oksin ve Douady ile Couder'in kendiliğinden örgütlenme sonucu.</li></ul><p>İlgili sayfalar: <a href="fibo.html">Fibonacci kareleri ve eğrilik</a>, <a href="fibo+pascal.html">Fibonacci ve Pascal</a>, <a href="penrose-dosemesi.html">Penrose döşemesi</a>, <a href="sierpinski-fraktali-peano-egrisi-altin-oran.html">Fibonacci oranlarının φ'ye yakınsaması</a>.</p></details></main><script>
+<details data-reading-sources class="go-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary><p>Bütün hesaplar tarayıcıda yapılır. Ondalık ayırıcı virgüldür; çok küçük sayılar 2,67 × 10⁻⁷ biçiminde yazılır. Kutulara virgül ya da nokta ile yazabilirsin. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar. Sürekli kesirler 70 basamaklı tam sayı aritmetiğiyle, geometri ve sarmal ölçümleri çift duyarlıklı kayan noktayla hesaplanır. Nautilus için g = 3 bir öğretim değeridir.</p><ul><li><a href="https://en.wikipedia.org/wiki/Golden_ratio">Wikipedia · Golden ratio</a> — Hurwitz eşitsizliğinin uç durumu, küçük sürekli kesir terimleri ve yavaş yakınsama; “Disputed observations” bölümü.</li><li><a href="https://en.wikipedia.org/wiki/Golden_spiral">Wikipedia · Golden spiral</a> — b = ln φ/(π/2) ≈ 0,3063489, eğim açısı ≈ 17,03239° (tümleri ≈ 73°); kabukların farklı açılarla logaritmik büyümesi.</li><li><a href="https://en.wikipedia.org/wiki/Phyllotaxis">Wikipedia · Phyllotaxis</a> — Hofmeister (1868), oksin ve Douady ile Couder'in kendiliğinden örgütlenme sonucu.</li></ul><p>İlgili sayfalar: <a href="fibo.html">Fibonacci kareleri ve eğrilik</a>, <a href="fibo+pascal.html">Fibonacci ve Pascal</a>, <a href="penrose-dosemesi.html">Penrose döşemesi</a>, <a href="sierpinski-fraktali-peano-egrisi-altin-oran.html">Fibonacci oranlarının φ'ye yakınsaması</a>.</p></details></main><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 const PHI=(1+Math.sqrt(5))/2,HURWITZ=1/Math.sqrt(5),GOLDEN_ANGLE=360/(PHI*PHI),HEX=Math.sqrt(2*Math.PI/Math.sqrt(3)),TAU=2*Math.PI;
@@ -194,4 +214,28 @@ tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>res
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary,canvas')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset(active);});
 {const t2=GoldenLab.nearRatios(.02),t5=GoldenLab.nearRatios(.05);put('mythTol','Tolerans tuzağı: bir yapıda ya da resimde ölçülecek uzunluk seçmenin çok yolu vardır ve ölçüm birkaç yüzde belirsizdir. Paydası 10’u geçmeyen kesirlerden '+t2.length+' tanesi φ’nin ±%2 yakınındadır ('+t2.join(', ')+'), ±%5 yakınında ise '+t5.length+' tanesi ('+t5.join(', ')+'). Yaklaşık 1,6’lık bir oran bulmak, tasarımcının φ’yi kullandığını göstermez; bunun için belge ya da toleransı baştan belirlenmiş bir ölçüm gerekir.');}
 let raf=0;const again=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(render);};new ResizeObserver(again).observe(document.querySelector('.app-content'));new MutationObserver(again).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
-})();</script></body></html>
+})();</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kesilen-kare", ({line,box,label,fmt,grid,mint,gold,ink},x,exact)=>{
+  const b=1/(x-1),a=91*x,h=91*b;
+  const left=exact?35:176-57*x/2;
+  label(left+57*x/2,25,"Kesim · "+fmt(x)+" × 1",ink,16);
+  box(left,40,57,57,grid,0);box(left+57,40,57*(x-1),57,mint,0);
+  label(left+28.5,74,"1");
+  if(exact){
+    const phi=(1+Math.sqrt(5))/2,u=36*phi;
+    label(259,25,"Altın oran",gold,16);
+    box(259-u/2,35,u,36,gold,0);
+    box(261-u/2,37,u-4,32,"#3f918e",0);
+    label(259,94,"Kalan "+fmt(phi),gold);
+  }
+  box(55,114,h,91,"#3f918e",0);
+  // İki dikdörtgenin yükseklikleri ve ölçekleri aynı.
+  line(55,114,55+a,114,gold,3);line(55+a,114,55+a,205,gold,3);line(55,205,55+a,205,gold,3);line(55,114,55,205,gold,3);
+  label(90,233,"Kalan "+fmt(b));
+  label(260,233,"İlk oran "+fmt(x),gold);
+  return "Yeni oran "+fmt(b)+". "+(b>x?"Kalan parça dışarı taşıyor.":"Kalan parça daha kısa.")+(exact?" Altın oran örneğinde iki biçim tam çakışıyor.":"");
+});
+</script>
+</body></html>

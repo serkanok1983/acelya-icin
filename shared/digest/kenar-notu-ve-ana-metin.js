@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kenar-notu-ve-ana-metin"] = {
-  "predict": "Yeni kopyada yalnız bir mevsim gören okur, eski sayfadaki anlaşmazlığı fark edebilir mi?",
+  "predict": "Alt kopyada iki ayrı mevsimi ve “Hayır” sözünü bulmayı bekliyor musun?",
   "transfer": {
-    "prompt": "Bir seyahatnamede “üç gün kaldık” yazıyor. Kenarda başka bir el “beş gün” demiş ama hiçbir satırı işaretlememiş. Ziyaretin süresini nasıl aktarırsın?",
-    "answer": "Ana metindeki üç günlük süreyi aktarırken kenardaki beş gün kaydını ayrıca belirtebilirsin. İki ifade aynı ziyarete ait olmayabilir. Bir bağlantı işareti ya da ikinci bir nüsha bu belirsizliği azaltabilir."
+    "prompt": "Bir fotoğrafın arkasında “1912”, hemen yanında kurşun kalemle “1913?” yazıyor. Müze kaydına nasıl geçirirsin?",
+    "answer": "İkisini de konumları, yazı araçları ve soru işaretiyle kaydederim. Fotoğrafın hangi yıl çekildiği için tarihli bir albüm ya da çekim defteri ararım."
   },
   "slug": "kenar-notu-ve-ana-metin",
   "title": "Kenar Notu Kimin Sesi?",
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Köprü yazın mı bitti, güzün mü? Bir kenar notunu kopyalarken yerini değiştir ve yeni okurun hangi itirazı artık göremediğini bul.",
-  "hook": "Yolcu “Köprü o yaz tamamlandı.” yazmış. Kenarda kırmızı mürekkeple “Hayır, güzde!” diyor. Bu iki sözü tek cümleye indirirsen kimin sözünü aktarmış olursun?",
-  "bigIdea": "Notun sayfadaki yeri, kimin neyi ileri sürdüğünü yorumlamamıza yardım eder. Bir kenar notu ana satıra geçtiğinde önceki okuma ve ona yöneltilen itiraz görünmez olabilir.",
+  "tagline": "Kenar notunu satıra alıp yayın açıklamasının kaybolan ilk okumayı nasıl geri getirdiğini inceliyor.",
+  "hook": "Sayfa kenarındaki itiraz metne taşınırsa ne kaybederiz? Yolcu “Köprü o yaz tamamlandı” yazmış. Kenarda kırmızı bir ses yükseliyor. “Hayır, güzde!” Bu itirazı haklı bulup cümlede “yaz” yerine “güz” yazsan bir sonraki okur tartışmayı görebilir mi?",
+  "bigIdea": "Ana satır ile kenarındaki not birbiriyle konuşabilir. İkisini ayırarak yayımlamak hem ilk cümleyi hem de ona getirilen itirazı görünür tutar. Yer veya renk farkı tek başına yazan kişiyi belirlemez.",
   "story": [
     "Kütüphanede bir yolculuk defterini temize çekiyorsun. Ana satırda köprünün o yaz bittiği yazılı. Hemen sağında kırmızı mürekkeple iki kelime var. “Hayır, güzde!” Kalemini kaldırıyorsun. Kopya kâğıdında sağa bu kadar geniş bir boşluk bırakmadın.",
     "İlk denemende “Köprü o güzde tamamlandı.” yazdın. Sayfayı yanındaki okura verdin. Köprünün ne zaman bittiğini sorunca “Güzde.” dedi. Peki, sayfada bu konuda tartışan kaç ses duydun? Okur şaşırdı. Yazdığın cümlede bir anlaşmazlığın izi kalmamıştı.",
     "İkinci kez kopyalarken satırı olduğu gibi koru. Bu kez alta bir açıklama ekle. “Sağ kenarda, ‘o yaz’ sözünün hizasında kırmızı mürekkeple ‘Hayır, güzde!’ yazıyor.” Okur artık mevsimlerden hangisini seçeceğine karar vermeden önce iki iddiayı da görebilir."
   ],
   "core": [
+    {
+      "heading": "Kenar boşluğu da bir ipucu",
+      "body": "Bir satırın tam karşısında “Hayır” yazması, hangi ifadeye itiraz edildiğini düşündürebilir. İtirazı bağlayan bir ok veya aynı küçük işaret iki yerde de varsa ilişkinin dayanağı güçlenir. Bu ipucu, notu yazanın adını henüz vermez."
+    },
     {
       "heading": "Yer de bilgi taşır",
       "body": "Bir notun hangi satırın yanında durduğunu, metinde bir işarete bağlanıp bağlanmadığını ve sözlerinin hangi ifadeye uyduğunu ayrı ayrı kaydet. “Güzde” zaman bildiriyor. Yanındaki “o yaz” sözüyle anlam bakımından da ilişki kurabiliyoruz."
@@ -33,28 +37,31 @@ window.ACELYA_DIGEST["kenar-notu-ve-ana-metin"] = {
     }
   ],
   "lab": {
-    "intro": "Bir sayfayı iki ayrı biçimde kopyala. Ana satırla kenar kaydını ayrı ayrı açıp her birini kendi sözcükleriyle aktar.",
+    "intro": "Yaz ve güz ifadelerini yerine koy. Bir sözcüğün yerini kaydetmekle onu kimin yazdığını belirlemek arasındaki farkı gözle.",
     "experiments": [
       {
-        "title": "Ana satır · ilk okuma",
-        "predict": "Yalnız ana satırdan hareketle okura hangi mevsimi bildirirsin?",
+        "title": "Yolcunun cümlesi",
+        "predict": "İlk satırda köprünün tamamlanması hangi mevsime bağlanmış?",
         "do": "“Ana satır”ı seç. Cümledeki zaman ifadesini bul ve aynen yaz.",
         "observe": "“O yaz” sözü tamamlanma eylemini bir mevsime yerleştiriyor.",
-        "explain": "Yolcunun iddiasını aktardın. Bunu bir takvim yılına çevirecek bilgi henüz yok."
+        "explain": "Yolcunun iddiasını aktardın. Bunu bir takvim yılına çevirecek bilgi henüz yok.",
+        "id": "deney-ana-satir-ilk-okuma"
       },
       {
-        "title": "Kenar kaydı · karşılaştırma",
-        "predict": "Kenardaki “Hayır” sözü cümlenin hangi kısmına karşı çıkıyor?",
+        "title": "İtirazı yerleştir",
+        "predict": "“Güzde”yi ana satıra alırsan eylem mi, zaman mı değişir?",
         "do": "“Kenar kaydı”nı aç. Sonra iki parçayı yan yana getir ve “güzde”yi ilk cümlede uygun bir yere koy.",
         "observe": "Mevsimi değiştirince köprü ve tamamlanma eylemi aynı kalıyor.",
-        "explain": "Konum ve anlam aynı bağı destekliyor. Yine de notu yazanın adını bu yolla öğrenemeyiz."
+        "explain": "Konum ve anlam aynı bağı destekliyor. Yine de notu yazanın adını bu yolla öğrenemeyiz.",
+        "id": "deney-kenar-kaydi-karsilastirma"
       },
       {
-        "title": "Yazı eli · sınır",
-        "predict": "İtirazı yazanın başka bir kişi olduğunu hangi karşılaştırmayla sınarsın?",
+        "title": "El yazısına dön",
+        "predict": "Dizilmiş iki sözcüğün benzer biçimi aynı kişinin yazdığını kanıtlar mı?",
         "do": "İki kayıttaki “a” harfini bul. Ekranda gördüğün biçimle asıl sayfadaki el yazısı arasındaki farkı düşün.",
         "observe": "Ekranda “yaz” ve “Hayır” aynı yazı tipiyle dizilmiş. Eski harflerin kalem hareketlerini göremiyoruz.",
-        "explain": "Yazı elini araştırmak için sayfanın görüntüsüne dönüp tekrar eden harf örneklerini karşılaştırmak gerekir."
+        "explain": "Yazı elini araştırmak için sayfanın görüntüsüne dönüp tekrar eden harf örneklerini karşılaştırmak gerekir.",
+        "id": "deney-yazi-eli-sinir"
       }
     ]
   },
@@ -73,14 +80,13 @@ window.ACELYA_DIGEST["kenar-notu-ve-ana-metin"] = {
     }
   ],
   "worked": {
-    "title": "Han mı, köy mü?",
-    "prompt": "“Sabah hana vardık.” satırında “hana” sözcüğünün üstünde bir yıldız var. Sayfanın altında aynı yıldızla “köye” yazılmış. Bunu nasıl yayımlarsın?",
+    "title": "Vapurun günü",
+    "prompt": "Ana satırda “Cuma ayrıldık”, kenarda “Salı!” yazıyor. Yeni bir kopyada yalnız “Salı ayrıldık” var. Hangi iki bilgiyi yitiriyorsun?",
     "steps": [
-      "Satırı yıldızıyla birlikte aktar. Alttaki notu da ayrı bir yerde göster.",
-      "İki yıldız, “köye” ile “hana” arasında açık bir bağ kuruyor. Bir yer adıyla zaman ifadesini eşleştirme ihtimali azalıyor.",
-      "Ana satır silinmiş mi, üstü çizilmiş mi, incele. Örnekte böyle bir iz bildirilmemiş."
+      "İlk satırdaki cuma günü artık görünmüyor. Okur başka bir günün de yazılmış olduğunu öğrenemiyor.",
+      "“Salı!” ifadesinin kenarda ve ünlemli olduğu bilgisi de ortadan kalkmış."
     ],
-    "result": "“Sabah hana* vardık.” satırına “* Sayfa altında aynı işaretin yanında ‘köye’ yazılı.” açıklamasını eklerim. İki okuma da görülebilir."
+    "result": "Yeni kopya tek günü aktarır. İki okuma arasındaki ilişkiyi korumak için ilk satırı ve notun konumunu ayrıca göster."
   },
   "misconceptions": [
     {
@@ -193,5 +199,12 @@ window.ACELYA_DIGEST["kenar-notu-ve-ana-metin"] = {
       "question": "Üst yapraktaki “Hayır” sözüne alt yaprakta ne oldu?",
       "description": "Yeni satırda “o güzde” okunuyor. Kopyanın kenarında bir itiraz yok. Üst satırdaki “yaz” da kopyaya geçmemiş."
     }
+  },
+  "reading": {
+    "question": "Sayfa kenarındaki itiraz metne taşınırsa ne kaybederiz?",
+    "intro": "Yolcu “Köprü o yaz tamamlandı” yazmış. Kenarda kırmızı bir ses yükseliyor. “Hayır, güzde!” Bu itirazı haklı bulup cümlede “yaz” yerine “güz” yazsan bir sonraki okur tartışmayı görebilir mi?",
+    "lens": "Üst yaprakta iki mevsimi bul. Alt yaprağa geçerken “Hayır” sözcüğünün ve ilk mevsimin izini sür. Hangileri geride kalıyor?",
+    "takeaway": "Kenar notunu yeriyle kaydet. Böylece tartışmanın iki tarafını korur, notun kime ait olduğunu ve hangi mevsimin doğru olduğunu ayrıca araştırabilirsin.",
+    "practice": "İtirazın değiştirdiği sözü bul"
   }
 };

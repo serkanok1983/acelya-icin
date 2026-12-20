@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
   "slug": "tarihi-adres-ve-sokak-adi",
-  "predict": "Kemer Han’ın avlularını üst üste getirdiğinde iki yolun çizgileri nasıl görünecek? Bu görüntü 6 numaralı kapıyı bulmana yetecek mi?",
+  "predict": "İki plandaki hanlar hizalanınca eski ve yeni yollar hangi tarafta buluşacak? Buluşmaları kapıyı bulmaya yeter mi?",
   "transfer": {
-    "prompt": "Bir fotoğrafta “Çınar Sokak 12” tabelalı evin yanında bir çeşme görüyorsun. Bugün aynı numaranın yanında çeşme yok. Evin yıkıldığına karar vermeden önce hangi izleri ararsın?",
-    "answer": "Eski numaralarla yenilerini eşleyen bir kayıt ve dönem haritalarındaki parsel sınırlarını ara. Çeşmenin taşınması ya da kapı numarasının değişmesi de farkı açıklayabilir. Fotoğraftaki adresi özgün hâliyle sakla ki eşlemeyi yeniden denetleyebilesin."
+    "prompt": "Bir meydanın yeni ve eski adları aynı öğrenci fotoğrafının arkasına yazılmış. İki adın aynı yeri gösterdiğini nasıl sınarsın?",
+    "answer": "Ad değişikliği kararını ve iki döneme ait planları ararım. Fotoğraftaki sabit yapıların cephelerini ve meydana giren sokakları planlardaki konumlarıyla karşılaştırırım."
   },
   "title": "Tarihsel Adreste Değişen Sokak Adları",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki planda da Pınar Sokağı yazıyor. Haritaları hanın avlusuna göre hizala. Eski dükkânı hangi kapıda ararsın?",
-  "hook": "Eski bir faturayı dükkâna ulaştırman gerekiyor. Adreste Değirmen Sokağı 6 yazıyor. Bugün mahallede Pınar Sokağı 6 var. Zarfı bu kapıya bırakmadan önce iki haritada neyi karşılaştırırsın?",
-  "bigIdea": "Sokağın adını, izlediği yolu ve dükkânın kapı numarasını ayrı ayrı doğrula. İki adın aynı yola verildiğini belgeleyen bir belediye kararı bulsan bile kapı numaralarının değişip değişmediğini ayrıca araştır.",
+  "tagline": "Yolun konumu ile kapı cetvelini ayrı değiştirerek eski 6 numaranın bugünkü karşılığını arıyor.",
+  "hook": "Sokak adı değişince kapı aynı yerde mi kalır? Eski bir faturada Değirmen Sokağı 6 yazıyor. Mahallede bugün Pınar Sokağı 6 var. İkisinin de Kemer Han’a yakın olduğunu öğrendin. Dükkânın yerini bulmuş sayılır mısın?",
+  "bigIdea": "Eski bir adresi bugünkü haritaya taşırken önce yerinde kaldığını doğrulayabildiğin yapılardan başla. Sokağın güzergâhı, adı ve kapı numaraları birbirinden bağımsız değişebilir.",
   "story": [
     "Adres defterinde üç ipucu var. Çam Mahallesi arayacağın bölgeyi daraltıyor. Değirmen Sokağı 6 seni bir kapıya yöneltiyor. “Kemer Han yanı” ise farklı tarihlerde hazırlanmış planları karşılaştırmak için bir komşu yapı veriyor. Hanın yerinde kaldığını varsayarak avluları çakıştır. Kavşaklar da aynı yere geliyor mu?",
     "İlk planda Pınar adı, hanın önünde kıvrılan yolun yeni adı. İkinci olasılıkta hanın arkasında ayrı bir yol açılıyor. Hayalî planlardaki bu iki durumdan hangisinin belgedeki karara uyduğunu sınamak için cümlenin fiiline bak. Bir yolun adını değiştirmekle yeni bir yol açmak farklı izler bırakır."
   ],
   "core": [
+    {
+      "heading": "Krokide iki dayanak",
+      "body": "Bir hanın köşesiyle bir çeşmenin yerini bulduğunu düşün. Yalnız hanı çakıştırırsan ikinci haritayı köşenin çevresinde döndürebilirsin. Çeşmenin de üst üste gelmesi yönü sınar. Sonra kavşaklara bakarak hizalamayı yeniden denetle."
+    },
     {
       "heading": "Numarataj",
       "body": "Bir belediye, aynı sokakta yeni girişler açıldığında kapı numaralarını yeniden düzenleyebilir. Eski 6 numara bugünkü 10 numara olduysa iki kaydı bağlayacak en yararlı belge, eski ve yeni numaraları yan yana veren bir numarataj cetvelidir."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
     }
   ],
   "lab": {
-    "intro": "Bu ders için hazırlanan adresi ve belediye kararını yan yana aç. Haritadaki iki olasılıktan hangisinin karardaki ifadeyle uyumlu olduğunu düşün.",
+    "intro": "Kayıtta kalıcı olabilecek bir komşuyu bul. Kararın bildirdiği değişikliği kendi cümlenle yazarken kapı numarasına ne olduğuna dikkat et.",
     "experiments": [
       {
-        "title": "Eski adres defteri · ilk okuma",
-        "predict": "Sokak tabelası kaybolursa dükkânı aramaya nereden başlarsın?",
+        "title": "Hanı referans al",
+        "predict": "Sokak adını kapatsan hangi iki bilgiyle aramaya devam edersin?",
         "do": "“Eski adres defteri” kaydında sokak adını kapat. Mahalle ve komşu yapıyı ayır.",
         "observe": "Çam Mahallesi ile Kemer Han bilgisi kalıyor. “Han yanı” ifadesi yapının hangi tarafını arayacağını söylemiyor.",
-        "explain": "Komşu yapı arama alanını daraltır. Hanın çevresinde birden çok kapı bulunabilir."
+        "explain": "Komşu yapı arama alanını daraltır. Hanın çevresinde birden çok kapı bulunabilir.",
+        "id": "deney-eski-adres-defteri-ilk-okuma"
       },
       {
-        "title": "Ad değişimi kararı · karşılaştırma",
-        "predict": "Karardaki hangi ifade iki sokak adını tek yola bağlıyor?",
+        "title": "İki adı bağlayan söz",
+        "predict": "Karar mevcut bir yolu mu adlandırıyor, yeni bir yol mu açıyor?",
         "do": "“Ad değişimi kararı” kaydını oku. “Bundan böyle” sözünün önündeki ve arkasındaki adları karşılaştır.",
         "observe": "Cümle Değirmen Sokağı’nın Pınar adını alacağını söylüyor. Yeni bir yol açıldığını bildirmiyor.",
-        "explain": "Planları üst üste getirdiğinde iki yolun çakıştığı örnek bu kararla uyumlu. Kararın hangi mahalleye ait olduğunu da kontrol et."
+        "explain": "Planları üst üste getirdiğinde iki yolun çakıştığı örnek bu kararla uyumlu. Kararın hangi mahalleye ait olduğunu da kontrol et.",
+        "id": "deney-ad-degisimi-karari-karsilastirma"
       },
       {
-        "title": "Toponim · sınır",
-        "predict": "Sokak adı değiştiğinde dükkânın numarasını da yeni adrese aynen geçirir misin?",
+        "title": "Kapı numarasının izi",
+        "predict": "6 numaranın korunduğunu göstermek için kararda ne ararsın?",
         "do": "Kararda 6 sayısını ara. Eski ve yeni numaraların birlikte görülebileceği bir belge öner.",
         "observe": "Eski adres kaydında 6 yazıyor. Ad değişimi kararında kapılardan söz edilmiyor.",
-        "explain": "Eski ve yeni numaraları eşleyen bir cetvel ya da dönem planı olmadan yeni kapı numarası belirsiz kalır."
+        "explain": "Eski ve yeni numaraları eşleyen bir cetvel ya da dönem planı olmadan yeni kapı numarası belirsiz kalır.",
+        "id": "deney-toponim-sinir"
       }
     ]
   },
@@ -72,14 +79,13 @@ window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
     }
   ],
   "worked": {
-    "title": "İskele Yolu’ndaki eski kapı",
-    "prompt": "İskele Yolu’nun adı Liman Caddesi oldu. Bir numarataj cetvelinde “eski 8, yeni 14” yazıyor. Haritanda eski 8 numaralı dükkânın yerini nasıl gösterirsin?",
+    "title": "Ad aynı, kapı farklı",
+    "prompt": "1910’da Çınar Sokağı 8’in karşısında çeşme var. 1930 planında çeşmenin karşısında 10 yazıyor. Neyi ararsın?",
     "steps": [
-      "Kararın ve cetvelin aynı mahalleye ve aynı yola ait olduğunu doğrula.",
-      "Eski kaydın cetveldeki değişiklikten önce düzenlendiğini kontrol et.",
-      "Eski 8’i aynı satırdaki yeni 14 ile eşleştir."
+      "Önce çeşmenin taşınmadığını ve aynı cepheye baktığını doğrula. Sokağın iki ucunu da karşılaştır.",
+      "Sonra numaralandırma cetvelinde eski 8’i ara. Yeni 10’la aynı parsele kaydedilmiş mi?"
     ],
-    "result": "İskele Yolu 8 kaydını korur, yanına Liman Caddesi 14 eşlemesini ve kayıt tarihlerini eklerim. Dükkânı aynı kişinin işlettiğini bu bilgilerle söyleyemem."
+    "result": "Cetvel iki kapıyı ilişkilendirirse yer konusunda dayanağın güçlenir. Aynı yapının ayakta kalıp kalmadığı ayrı bir inceleme gerektirir."
   },
   "misconceptions": [
     {
@@ -180,5 +186,24 @@ window.ACELYA_DIGEST["tarihi-adres-ve-sokak-adi"] = {
       "note": "Yazar, tarih ve amaç üzerine soruları belgenin içinden gösterebildiğin izlerle yanıtla."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Sokak adı değişince kapı aynı yerde mi kalır?",
+    "intro": "Eski bir faturada Değirmen Sokağı 6 yazıyor. Mahallede bugün Pınar Sokağı 6 var. İkisinin de Kemer Han’a yakın olduğunu öğrendin. Dükkânın yerini bulmuş sayılır mısın?",
+    "lens": "Han avlusunun köşeleri çakışıncaya kadar bekle. Sonra yol çizgilerini izle. İkisi de hanın aynı yüzünden geçiyor mu?",
+    "takeaway": "Bir sokağın adını haritayla ve kararla izlersin. Tek bir kapının izini sürmek içinse eski ve yeni numaraları bağlayan ayrıca bir kayda ihtiyaç duyabilirsin.",
+    "practice": "Ad değişikliği kararını oku"
+  },
+  "moments": {
+    "Sokak yeniden adlandırılmış": {
+      "at": 935,
+      "question": "İki adın yolu hanın hangi yanında çakıştı?",
+      "description": "Kavşakları ve han önündeki iki güzergâhı eşleştir."
+    },
+    "Ayrı bir sokak açılmış": {
+      "at": 935,
+      "question": "Aynı mahallede hangi iki güzergâhı görüyorsun?",
+      "description": "Hanın önündeki yol ile arkasındaki yolu ayır."
+    }
+  }
 };

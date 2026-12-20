@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Saçağın Cepheye Düşürdüğü Gölge · Açelya’nın Yeri</title>
-  <meta name="description" content="Bir pencereye iki farklı saçak tak. Güneş yükselirken ışığın duvara değdiği noktayı izle. Gölge ne zaman camın alt kenarına varır?">
+  <meta name="description" content="Gölge uzarken pencere hâlâ aydınlık kalabilir mi? Güneşi 45°’ye getir. Üst duvar payını değiştirip camın mavi bölümünü izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="sacak-geometrisi-ve-golge">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Saçağın Cepheye Düşürdüğü Gölge</h1><p>Yandan gördüğün üçgeni karşıdan bakılan pencereye taşı. Saçağın ucundan geçen ışın camı nerede kesiyor?</p></header>
+    <section class="field-study" data-after-concepts id="golge-camda" aria-labelledby="golge-camda-baslik">
+  <h3 id="golge-camda-baslik">Gölge gerçekten cama ulaştı mı?</h3>
+  <p>Güneşi 45°’ye getir. Üst duvar payını değiştirip camın mavi bölümünü izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir metre derinlikteki saçak, iki metre yüksekliğindeki cam ve gölge sınırı" aria-describedby="golge-camda-sonuc">
+    <defs><linearGradient id="golge-camda-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#golge-camda-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="golge-camda-a">Güneş yüksekliği <b></b></label><input id="golge-camda-a" type="range" min="10" max="70" step="1" value="45" data-unit="°"></div>
+  <div class="field-row"><label for="golge-camda-b">Üst duvar payı <b></b></label><input id="golge-camda-b" type="range" min="0" max="1" step="0.05" value="0.5" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Güneşi yükselt">Güneşi yükselt</button>
+    <label for="golge-camda-hiz">Hız</label>
+    <select id="golge-camda-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="golge-camda-sonuc" for="golge-camda-a golge-camda-b"></output>
+  <p>Kesit cepheye tam karşıdan düşen ışığı gösterir. Camın mavi kısmı doğrudan güneş almıyor ama gökten ışık alabilir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="°" data-unit="m" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Pencere üstündeki dik üçgen</h2>
       <p>Düşey bir pencerenin yüksekliği iki metre. Üst kenarında dışarı uzanan yatay saçağın derinliği bir tasarımda 0,5 m, diğerinde 1 m. Güneş ışınları cephenin karşısından geliyor. Güneşin ufukla yaptığı açıyı değiştir.</p>
@@ -45,5 +65,18 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Cephedeki düşey gölge, saçağın yatay derinliğiyle güneş yüksekliğinin tanjantının çarpımıdır. Pencere üzerinde sayılacak gölge pencerenin alt kenarında sona erer.</p><p>Gölgeli pencere yüksekliği = en küçük(2 m, saçak derinliği × tan(güneş yüksekliği)).</p><p>Güneş ışınlarının yatay izdüşümünün cepheye dik olduğu tek bir kesit ele alınır. Yandan gelen güneş, çevre gölgesi ve yayılı ışık modele girmez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("golge-camda", ({box,line,label,blue,gold,mint,pi,fmt},a,h)=>{
+ const l=Math.tan(a*pi/180),s=Math.max(0,Math.min(2,l-h));
+ box(218,28,108,181,"#917966");
+ box(218,28+h*60,65,120,gold,0);box(218,28+h*60,65,60*s,blue,0);
+ box(158,20,125,8,mint,0);
+ line(158,28,218,28+60*l,gold,2);line(145,28+60*l,328,28+60*l,mint,2,"4 4");
+ label(78,74,"Gölge boyu");label(78,101,fmt(l)+" m",blue,20);
+ label(176,233,"Gölgeli cam  %"+fmt(s*50),mint);
+ return "Duvarda "+fmt(l)+" m gölge var. "+(s===0?"Sınır henüz camı geçmedi.":s===2?"Pencerenin tümü gölgede.":"Camda kalan bölüm "+fmt(s)+" m.");
+});
+</script>
 </body>
 </html>

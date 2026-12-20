@@ -140,7 +140,7 @@ if (process.argv.includes('--browser')) {
       page.on('response', (r) => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
       page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
       await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
-      await page.waitForSelector('section.digest', { timeout: 8000 }); checks++;
+      await page.waitForSelector('section.reading-lesson .digest-idea', { timeout: 8000 }); checks++;
       { const body = await page.evaluate(() => document.querySelector('main').textContent); ok(!/Enigma/.test(body) && !/"ğ"den sonra/.test(body), 'yanlış ğ/Enigma cümlesi'); ok(body.includes('ortalama L yine aynıdır'), 'Huffman tekliği notu'); ok(body.includes('kuramsal bit hatası (128 desen)'), 'Hamming etiketi bit hatası'); }
       const txt = (id) => page.locator('#' + id).textContent();
       const is = async (id, v) => { await page.waitForFunction(([i, x]) => document.getElementById(i)?.textContent === x, [id, v], { timeout: 4000 }).catch(() => {}); eq(await txt(id), v, id); };

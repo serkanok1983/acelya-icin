@@ -5,19 +5,23 @@ window.ACELYA_DIGEST["reddade-ve-yaprak-sirasi"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir yazmanın gevşeyen yapraklarını sıralayan görevlinin elinde iki aday var. Sayfa altındaki tek sözcük, karışmış iki yaprağın hangi sıraya girebileceğini nasıl gösterir?",
-  "hook": "Sayfa altındaki tek sözcük, karışmış iki yaprağın hangi sıraya girebileceğini nasıl gösterir?",
-  "predict": "Seçtiğin yaprağın ilk sözcüğü sayfa altındaki işareti nasıl destekler ya da zayıflatır?",
+  "tagline": "Yaprağın altındaki kılavuz sözcüğü iki olası başlangıçla sınayıp elenmeyenleri sayıyor.",
+  "hook": "Bir sözcük karışan yaprakları sıraya koyabilir mi? Yazmanın cildi gevşemiş. “Çarşı boşaldı” cümlesinden sonra iki yapraktan hangisi gelmeli? Gözünü son satırdan biraz aşağı indir. Köşede tek başına duran sözcüğün sana bir önerisi var.",
+  "predict": "Sayfanın altındaki “Sonra”, hangi ilk sözcükle örtüşecek? Bu benzerliğin tek başına gücü ne kadar?",
   "transfer": {
-    "prompt": "Bir yazmanın sayfa dibinde “İşte” yazıyor. Sonraki yaprak “İşte o gün...” diye başlıyor. Bir okur neden metni “İşte işte o gün” diye aktarmamalı?",
-    "answer": "Dipteki sözcük bir reddade olabilir. Kopyacı, yaprak sırasını göstermek için sonraki sayfanın ilk sözcüğünü metin alanının dışında bir kez daha yazmış olabilir. Öteki sayfaların diplerini karşılaştırarak bu düzenin sürüp sürmediğini sınayabilirsin."
+    "prompt": "Altta “Böylece” yazıyor ama eldeki üç yapraktan hiçbiri bu sözcükle başlamıyor. Ne araştırırsın?",
+    "answer": "Okumamı ve bu yazmada reddadenin nasıl kullanıldığını denetlerim. Ardından kayıp yaprak, farklı cilt sırası veya kopyalama hatası olasılıklarını başka nüshalarla sınarım."
   },
-  "bigIdea": "Eski yazmalarda sayfanın altına bazen bir sonraki sayfanın ilk sözcüğü yazılır. Bu işarete <strong>reddade</strong> denir. Aday yaprağın ilk sözcüğüyle reddadenin eşleşmesi, yaprak sırasını destekleyen bir ipucudur. Son cümlenin nasıl devam ettiğini de kontrol ederek bu ipucunu sınayabilirsin.",
+  "bigIdea": "Bir yazmanın sayfa altına bazen sonraki sayfanın ilk sözcüğü yazılır. Bu kılavuza reddade denir. Başlangıçları karşılaştırıp olası devamı bulabilir, sonra metnin akışı ve yaprakların fiziksel düzeniyle önerini sınayabilirsin.",
   "story": [
     "Bir yazmanın gevşeyen yapraklarını sıralayan görevlinin elinde iki aday var. Alt köşede ana cümleye katılmayan tek sözcük görünüyor. Reddade, izleyen sayfanın başlangıcını önceden bildirebilir. Örtüşmenin gücü aynı sözcüğün komşu adaylarda da bulunup bulunmadığına bağlıdır.",
     "“Son satır “Çarşı boşaldı.” / Alt köşe “Sonra”” “Yaprak K “Derken kapı açıldı.” / Yaprak M “Sonra yağmur başladı.”” Reddade bir sıralama kanıtıdır. Sayfa numarası, yaprak yapısı ve cümle akışı gibi başka ipuçlarıyla birlikte değerlendirilir. İki aday da aynı sözcükle başlıyorsa bu tek reddade aralarında seçim yapamaz. Genellikle yinelenen bağlaçlar özel adlardan daha az ayırt edicidir."
   ],
   "core": [
+    {
+      "heading": "İki kez yazılır, bir kez okunur",
+      "body": "Sayfa dibinde “İşte” var. Karşı sayfa da “İşte o gün” diye başlıyor. İki sözcüğü de cümleye katarsan “İşte işte o gün” dersin. Komşu sayfaların altında da aynı işlevde sözcükler bulursan bunların metni sıralamaya yardımcı olduğunu anlayabilirsin."
+    },
     {
       "heading": "Reddade",
       "body": "İzleyen sayfa veya yaprağın başlangıcını haber veren kılavuz sözcük. “Sonra” satırın dışında ayrı durur. Bir sonraki yaprağın başlangıcı için okunacak aday budur. Sözcüğü son cümleye eklemek yerine olası devamın ilk sözcüğüyle karşılaştırmak yaprak düzenini sınar."
@@ -28,32 +32,35 @@ window.ACELYA_DIGEST["reddade-ve-yaprak-sirasi"] = {
     },
     {
       "heading": "Forma",
-      "body": "Bir kitabın dikim için bir araya getirilen katlanmış yaprak grubu. Bu karşılaştırma adayları aynı ölçüde destekler. İki aday da aynı sözcükle başlıyorsa bu tek reddade aralarında seçim yapamaz. Genellikle yinelenen bağlaçlar özel adlardan daha az ayırt edicidir."
+      "body": "Bir forma, dikim için bir araya getirilen katlanmış yapraklardan oluşur. Birbiriyle bağlantılı iki yaprağın konumu, sıraya ilişkin önerini sınamaya yardım eder. Özellikle iki aday aynı sözcükle başlıyorsa bu fiziksel izi de araştır."
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Ana satırın sonundaki “boşaldı” ile köşedeki “Sonra”yı ayır. K ve M adaylarını bu kez iki ayrı ölçütle sınayacaksın.",
     "experiments": [
       {
-        "title": "İlk yaprak · ilk okuma",
-        "predict": "Sayfa altındaki tek sözcük, karışmış iki yaprağın hangi sıraya girebileceğini nasıl gösterir?",
-        "do": "“İlk yaprak” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "Alt köşe",
+        "predict": "Son cümlenin dışında duran hangi sözcük devamı öngörüyor?",
+        "do": "İlk yaprakta son satır ile alt köşeyi ayrı ayrı oku.",
         "observe": "“Sonra” satırın dışında ayrı durur. Bir sonraki yaprağın başlangıcı için okunacak aday budur.",
-        "explain": "Sözcüğü son cümleye eklemek yerine olası devamın ilk sözcüğüyle karşılaştırmak yaprak düzenini sınar."
+        "explain": "Sözcüğü son cümleye eklemek yerine olası devamın ilk sözcüğüyle karşılaştırmak yaprak düzenini sınar.",
+        "id": "deney-ilk-yaprak-ilk-okuma"
       },
       {
-        "title": "İki aday · karşılaştırma",
-        "predict": "“İki aday” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? “Sonra” satırın dışında ayrı durur. Bir sonraki yaprağın başlangıcı için okunacak aday budur.",
-        "do": "“İki aday” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "K mı M mi?",
+        "predict": "İki adaydan hangisi alt köşedeki sözcüğü ilk sırada taşıyor?",
+        "do": "İki adayı aç. Her birinin ilk sözcüğünü reddadeyle karşılaştır.",
         "observe": "Yalnız M yaprağı bildirilen sözcükle başlar. Bu ölçüte göre M daha güçlü bir devam adayıdır.",
-        "explain": "Reddade bir sıralama kanıtıdır. Sayfa numarası, yaprak yapısı ve cümle akışı gibi başka ipuçlarıyla birlikte değerlendirilir."
+        "explain": "Reddade bir sıralama kanıtıdır. Sayfa numarası, yaprak yapısı ve cümle akışı gibi başka ipuçlarıyla birlikte değerlendirilir.",
+        "id": "deney-iki-aday-karsilastirma"
       },
       {
-        "title": "Forma · sınır",
-        "predict": "Bir sonraki yaprağı seçerken çarşının boşalması mı, alt köşe sözcüğü mü daha ayırt edici?",
+        "title": "Yanlış ölçütü dene",
+        "predict": "“Sonra” yerine “boşaldı”yı kullansaydın adayları ayırabilir miydin?",
         "do": "Adayların ilk sözcüklerini ana satırdaki son sözcük ve alt köşedeki sözcükle sırayla eşleştir.",
         "observe": "“Boşaldı” iki adayın başlangıcıyla da örtüşmez. Alt köşedeki “Sonra” yalnız M adayının başıyla eşleşir.",
-        "explain": "İki aday da aynı sözcükle başlıyorsa bu tek reddade aralarında seçim yapamaz. Genellikle yinelenen bağlaçlar özel adlardan daha az ayırt edicidir."
+        "explain": "İki aday da aynı sözcükle başlıyorsa bu tek reddade aralarında seçim yapamaz. Genellikle yinelenen bağlaçlar özel adlardan daha az ayırt edicidir.",
+        "id": "deney-forma-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["reddade-ve-yaprak-sirasi"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte reddade",
-    "prompt": "Sayfa altı “Deniz”, iki adayın başlangıçları “Deniz kabardı” ve “Deniz çekildi”. Birini kesin olarak öne alabilir misin?",
+    "title": "Ortak başlayan iki yaprak",
+    "prompt": "Sayfanın altında “Deniz” var. Bir yaprak “Deniz sakindi”, öteki “Deniz kıyısında” diye başlıyor. Hangi yaprağı önce koyarsın?",
     "steps": [
-      "Her iki başlangıç da alt köşedeki bildirilen sözcüğü karşılar.",
-      "Bu karşılaştırma adayları aynı ölçüde destekler."
+      "İki adayın ilk sözcüğü de reddadeyi karşılıyor. İkisini de olası devamlar olarak işaretle.",
+      "Önceki cümlenin nasıl tamamlandığına, varsa yaprak numaralarına ve forma düzenine bak."
     ],
-    "result": "Devamı seçmek için sayfa numarası, formanın yapısı veya metnin akışını ayrıca kontrol et."
+    "result": "Bir adayı öne çıkaracak başka ipucu yoksa iki olasılığı da korurum. Sonraki sayfalara uzanan bağlantılar yeni bilgi verebilir."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["reddade-ve-yaprak-sirasi"] = {
   },
   "quiz": [
     {
-      "question": "“İlk yaprak” ile “İki aday” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Reddadeyi her durumda son cümlenin devamı saymak",
-        "Yalnız M yaprağı bildirilen sözcükle başlar. Bu ölçüte göre M daha güçlü bir devam adayıdır.",
-        "Benzer ilk sözcüklerden kesin tarih çıkarmak"
-      ],
+      "question": "İlk satır “İşte o gün” diye açılıyor. Önceki sayfanın dibindeki “İşte” bir reddade. Nasıl okursun?",
       "answer": 1,
-      "explanation": "Reddade bir sıralama kanıtıdır. Sayfa numarası, yaprak yapısı ve cümle akışı gibi başka ipuçlarıyla birlikte değerlendirilir."
+      "options": [
+        "İşte işte o gün",
+        "İşte o gün",
+        "O gün"
+      ],
+      "explanation": "Dipteki sözcük gelecek sayfayı haber verir. Aynı sözcüğü art arda seslendirmek metne fazladan bir tekrar katar."
     },
     {
-      "question": "İzleyen sayfa veya yaprağın başlangıcını haber veren kılavuz sözcük Bu tanım hangi terime ait?",
-      "options": [
-        "Yaprak",
-        "Forma",
-        "Reddade"
-      ],
+      "question": "İki aday da reddadeyle uyuşuyor. Hangisi ayırt etmene yardım edebilir?",
       "answer": 2,
-      "explanation": "Reddade bu örnekte şöyle izlenebilir: “Sonra” satırın dışında ayrı durur. Bir sonraki yaprağın başlangıcı için okunacak aday budur."
+      "options": [
+        "Ortak sözcüğün hece sayısı",
+        "Ortak sözcüğün anlamı",
+        "Yaprakların forma içindeki yerleri"
+      ],
+      "explanation": "Dikiş ve kat düzeni gibi maddi ipuçları birbirini izleyen yaprakları araştırmaya yardım eder."
     },
     {
       "question": "Sayfa altı “Deniz”, iki adayın başlangıçları “Deniz kabardı” ve “Deniz çekildi”. Birini kesin olarak öne alabilir misin?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["reddade-ve-yaprak-sirasi"] = {
       "note": "Metindeki yayın kararını karşılaştırabileceğin bölüm: Yazma betimleme."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir sözcük karışan yaprakları sıraya koyabilir mi?",
+    "intro": "Yazmanın cildi gevşemiş. “Çarşı boşaldı” cümlesinden sonra iki yapraktan hangisi gelmeli? Gözünü son satırdan biraz aşağı indir. Köşede tek başına duran sözcüğün sana bir önerisi var.",
+    "lens": "Alt köşedeki sözcüğü seçtiğin yaprağın başlangıcıyla karşılaştır. İkisi uyuşuyorsa o sözcüğü metni seslendirirken kaç kez okuyacaksın?",
+    "takeaway": "Reddade, ardından gelecek metnin başını haber verir. Aynı sözcükle başlayan iki yaprak varsa başka izlere dönmen gerekir.",
+    "practice": "İki adayın ilk sözcüğünü sına"
+  },
+  "moments": {
+    "“Sonra” ile başlıyor": {
+      "at": 900,
+      "question": "Adayın başlangıcı hangi işaretle örtüşüyor?",
+      "description": "Ana cümlenin altındaki sözcüğü yeni yaprakta bul."
+    },
+    "“Önce” ile başlıyor": {
+      "at": 900,
+      "question": "Alttaki sözcükle hangi noktada ayrıldın?",
+      "description": "Adayın ilk sözcüğünü alt köşeye taşıdığını düşün."
+    }
+  }
 };

@@ -5,17 +5,18 @@ window.ACELYA_DIGEST["birikimli-gorgul-dagilim"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
-  "hook": "Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
+  "tagline": "Bir sözcük değişince sayım neden üç kişi artıyor? Sınırı 5’e getir. Eşit olanları dışarıda bırakıp altın noktanın iki konumunu karşılaştır.",
+  "hook": "Bir sözcük değişince sayım neden üç kişi artıyor? Gişede bekleme hedefi beş dakika. Tam beş dakikada bilet alan üç kişi var. Yönetim raporuna bu üç kişiyi katıp katmayacağını hangi ifade belirler?",
   "predict": "Eşiğe eşit kayıtları da sayınca altı ölçümün kaçını içeri alacaksın?",
   "transfer": {
-    "prompt": "Bir kütüphanede beş kitabın iade süreleri 2, 3, 3, 3 ve 6 gün. “Üç günden kısa” ile “en çok üç gün” koşullarını sağlayanların oranları neden bu kadar farklı?",
-    "answer": "Üç günden kısa sürede yalnız bir kitap dönmüş, dolayısıyla ilk oran yüzde 20. Tam üçüncü günde dönen üç kitabı da sayınca oran yüzde 80’e çıkıyor. Görgül dağılımdaki basamağın yüksekliği bu üç kitabın payıdır."
+    "prompt": "On kaydın dördü bir eşikten küçük, yedisi o eşiği aşmıyor. Kaçı eşikte?",
+    "answer": "Yedi kayıttan dördü zaten solda. Kalan üç kayıt eşik değerinde olmalı. Sıçrama 3/10 olur."
   },
-  "bigIdea": "Görgül dağılım, eşiği aşmayan kayıtların payını verir; tekrarlanan değerlerde daha büyük bir basamak oluşur.",
+  "bigIdea": "Görgül dağılım fonksiyonu seçilen değere eşit veya ondan küçük gözlemlerin payını verir. Bir basamağın yüksekliği o değerin kaç kez tekrarlandığını gösterir.",
   "story": [
     "Gişede kaydedilen süreler 2, 4, 4, 7, 9 ve 10 dakika. Yönetici ortalamadan önce dört dakika içinde hizmet alanların payını istiyor. Her bekleyiş ayrı bir kayıt. İki kişinin aynı sürede hizmet alması veriyi teke indirmek için gerekçe oluşturmuyor.",
-    "Bu basamaklar altı gözleme aittir. Yeni bir ziyaretçinin dört dakika içinde işlem görme şansını değerlendirmek istiyorsan gişenin hangi saatlerde gözlendiğini de sor. Kapalı saatlerde hiç kayıt olmaması sıfır bekleme anlamına gelmez."
+    "Bu basamaklar altı gözleme aittir. Yeni bir ziyaretçinin dört dakika içinde işlem görme şansını değerlendirmek istiyorsan gişenin hangi saatlerde gözlendiğini de sor. Kapalı saatlerde hiç kayıt olmaması sıfır bekleme anlamına gelmez.",
+    "Gişedeki saat yalnızca tam dakikaları basıyor. Görevli aynı dakikaya düşen üç bileti ayırıp bana uzattı. Biri öbüründen birkaç saniye önce kesilmiş olabilir. Kayıt çizelgesinden bu sırayı çıkaramam. Üçünü de aynı basamağa koymamın nedeni bu."
   ],
   "core": [
     {
@@ -29,31 +30,55 @@ window.ACELYA_DIGEST["birikimli-gorgul-dagilim"] = {
     {
       "heading": "Basamak",
       "body": "Dört ile beş arasında yeni ziyaret süresi bulunmuyor. Payda ve sayım aynı kalır. On dakikadan sonra altı kaydın her biri eşik altında kalır. Bu basamaklar altı gözleme aittir."
+    },
+    {
+      "heading": "Bir basamağın iki yanı",
+      "body": "Bir değerin hemen solundaki pay ile değerin üzerindeki payı karşılaştır. Fark yalnız o noktaya düşen gözlemlerden gelir. Gözlemler aynı süreye yuvarlanmışsa basamağın iriliğinde ölçüm çözünürlüğünün de payı olabilir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Görgül Dağılım ve Eşikler · hesabı kur</strong>",
+        "Aynı dakikada iki ziyaretçi. Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
+        "Eşik 4 dakikada 2, 4 ve 4 listede kalır.",
+        "Üç kaydı altıya böldüğünde %50 bulursun.",
+        "Eşiği 3 dakikaya indirince yalnız ilk kişi kalır.",
+        "Görgül dağılım, eşiği aşmayan kayıtların payını verir; tekrarlanan değerlerde daha büyük bir basamak oluşur."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
+    "intro": "İlk soruda <a href=\"#esik-kapisi\">Eşit olanlar içeri mi?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Eşit olanlar içeri mi?",
+        "id": "deney-esik-kapisi",
+        "predict": "“Beş dakikadan az” ile “en çok beş dakika” arasındaki fark kaç bilettir?",
+        "do": "Sınırı 5’e getir. Eşit olanları dışarıda bırakıp altın noktanın iki konumunu karşılaştır.",
+        "observe": "İki sayım arasındaki fark üç bilettir. Sınırı altıya alınca fark kaybolur.",
+        "explain": "Mavi basamak eşitleri içeren birikimli payı gösterir. Altın nokta seçtiğin sayım kuralına uyar."
+      },
       {
         "title": "İlk kayıttan önce",
         "predict": "“Bekleme eşiği” için 1 dk seçildiğinde eşiği aşmayanların payı için hangi değeri beklersin?",
         "do": "“Bekleme eşiği” sürgüsünü ilk konuma (1 dk) al. Tablodaki girdileri incele ve sonucu hesapla.",
         "observe": "Kayıt sırası sırasıyla okunduğunda bekleme süresi (dk) için tabloda şu değerler görülür: 1 → 2 dk, 2 → 4 dk, 3 → 4 dk, 4 → 7 dk, 5 → 9 dk, 6 → 10 dk. Hesabın sonucu 0 %.",
-        "explain": "Her satır bir kişi. Aynı süre, basamağın yüksekliğine iki kişinin katkı yapmasını sağlar. Eşik 4 dakikada 2, 4 ve 4 listede kalır. Üç kaydı altıya böldüğünde %50 bulursun. Eşiği 3 dakikaya indirince yalnız ilk kişi kalır."
+        "explain": "Her satır bir kişi. Aynı süre, basamağın yüksekliğine iki kişinin katkı yapmasını sağlar. Eşik 4 dakikada 2, 4 ve 4 listede kalır. Üç kaydı altıya böldüğünde %50 bulursun. Eşiği 3 dakikaya indirince yalnız ilk kişi kalır.",
+        "id": "deney-ilk-kayittan-once"
       },
       {
         "title": "Aynı dakikada iki ziyaretçi",
         "predict": "Bekleme eşiği 1 dk yerine 5 dk olduğunda eşiği aşmayanların payı nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
         "do": "İlk ayarı (1 dk) oku. Ardından 5 dk seçerek aynı göstergeyi karşılaştır.",
         "observe": "Eşiği aşmayanların payı ilk ayarda 0 %, 5 dk seçildiğinde 50 %. İki durumda da hesap kuralı aynı.",
-        "explain": "Bir eşik seç. O eşikten küçük veya ona eşit bütün süreleri say, sonra altıya böl. Eşiği iki farklı süre arasında oynatırsan sayım aynı kalır. Dörtte iki kayıt bulunduğundan birikimli pay orada iki kaydın payı kadar sıçrar."
+        "explain": "Bir eşik seç. O eşikten küçük veya ona eşit bütün süreleri say, sonra altıya böl. Eşiği iki farklı süre arasında oynatırsan sayım aynı kalır. Dörtte iki kayıt bulunduğundan birikimli pay orada iki kaydın payı kadar sıçrar.",
+        "id": "deney-ayni-dakikada-iki-ziyaretci"
       },
       {
         "title": "Son kişiye ulaşmak",
         "predict": "“Bekleme eşiği” için 10 dk seçildiğinde elde edeceğin eşiği aşmayanların payı hangi varsayıma bağlı kalır?",
         "do": "“Bekleme eşiği” sürgüsünde 10 dk seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
         "observe": "10 dk ayarında eşiği aşmayanların payı 100 % olarak okunur. Başlangıç ayarındaki gösterge 50 % idi.",
-        "explain": "Bu basamaklar altı gözleme aittir. Yeni bir ziyaretçinin dört dakika içinde işlem görme şansını değerlendirmek istiyorsan gişenin hangi saatlerde gözlendiğini de sor. Kapalı saatlerde hiç kayıt olmaması sıfır bekleme anlamına gelmez."
+        "explain": "Bu basamaklar altı gözleme aittir. Yeni bir ziyaretçinin dört dakika içinde işlem görme şansını değerlendirmek istiyorsan gişenin hangi saatlerde gözlendiğini de sor. Kapalı saatlerde hiç kayıt olmaması sıfır bekleme anlamına gelmez.",
+        "id": "deney-son-kisiye-ulasmak"
       }
     ]
   },
@@ -72,14 +97,14 @@ window.ACELYA_DIGEST["birikimli-gorgul-dagilim"] = {
     }
   ],
   "worked": {
-    "title": "Görgül Dağılım ve Eşikler · hesabı kur",
-    "prompt": "Aynı dakikada iki ziyaretçi. Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
+    "title": "Saat tam beşi gösterdiğinde",
+    "prompt": "1, 3, 5, 5, 5 ve 8 dakikalık sürelerde beşinci dakikadaki sıçrama hangi büyüklükte?",
     "steps": [
-      "Eşik 4 dakikada 2, 4 ve 4 listede kalır.",
-      "Üç kaydı altıya böldüğünde %50 bulursun.",
-      "Eşiği 3 dakikaya indirince yalnız ilk kişi kalır."
+      "Beşten küçük iki kayıt buldun.",
+      "Eşitleri ekleyince altı kaydın beşine ulaşırsın.",
+      "İki payı çıkar. 5/6 − 2/6 = 3/6."
     ],
-    "result": "Görgül dağılım, eşiği aşmayan kayıtların payını verir; tekrarlanan değerlerde daha büyük bir basamak oluşur."
+    "result": "Basamak bütün örneğin yarısı kadar yükselir."
   },
   "misconceptions": [
     {
@@ -126,14 +151,14 @@ window.ACELYA_DIGEST["birikimli-gorgul-dagilim"] = {
   },
   "quiz": [
     {
-      "question": "Eşik 4 iken eşit sürelerin kaçı sayılır?",
+      "question": "İki gözlem arasında neden yatay çizgi var?",
       "options": [
-        "İkisi de",
-        "Yalnız biri",
-        "Hiçbiri"
+        "Sayım yeni kayıt almadı",
+        "O aralıkta süre ölçülemiyor",
+        "Bütün gözlemler eşit"
       ],
       "answer": 0,
-      "explanation": "Her satır bir kişi. Aynı süre, basamağın yüksekliğine iki kişinin katkı yapmasını sağlar."
+      "explanation": "Eşiği değiştirmek, yeni bir gözlem aşılana ya da eşitlik sağlanana kadar payı değiştirmez."
     },
     {
       "question": "Hangi iki eşik aynı birikimli payı verir?",
@@ -180,5 +205,24 @@ window.ACELYA_DIGEST["birikimli-gorgul-dagilim"] = {
       "note": "Sıra değerlerinden çeyreklik ve yüzdelik üretme yöntemlerini karşılaştırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir sözcük değişince sayım neden üç kişi artıyor?",
+    "intro": "Gişede bekleme hedefi beş dakika. Tam beş dakikada bilet alan üç kişi var. Yönetim raporuna bu üç kişiyi katıp katmayacağını hangi ifade belirler?",
+    "lens": "Kapı dörde vardığında aynı konumdaki iki boncuğun rengini izle. Kapı yediye kadar ilerlerse sayı ne zaman yeniden değişir?",
+    "practice": "Kapının kuralını seç",
+    "takeaway": "Görgül dağılım fonksiyonu seçilen değere eşit veya ondan küçük gözlemlerin payını verir. Bir basamağın yüksekliği o değerin kaç kez tekrarlandığını gösterir."
+  },
+  "moments": {
+    "10 birim": {
+      "at": 500,
+      "question": "Kapı beşi gösterdiğinde iki tane dört de içeri girdi mi?",
+      "description": "İki tane dört ve bir tane iki içeride. Altı kaydın üçü sayıldı."
+    },
+    "4 birim": {
+      "at": 500,
+      "question": "Kapı ikinci birime geldiğinde sınıra değen boncuk sayılıyor mu?",
+      "description": "İlk boncuk sınırın tam üzerinde. Eşitlik dahil olduğu için pay 1/6 oldu."
+    }
+  }
 };

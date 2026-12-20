@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Doppler Etkisi: Dalga Cepheleri ve Ses Patlaması</title>
-  <meta name="description" content="Bir sireni yolun iki ucundan kaydet. Aynı sürede gelen dalga tepelerini sayarak kaynağın hangi yöne gittiğini bul.">
+  <meta name="description" content="Hareket eden bir kaynağın bıraktığı dalgaları izle. Kaynak hızını tersine çevirince halkaların aralığı hangi yanda daralıyor?">
   <style>
     .lab {
       display: grid;
@@ -100,6 +100,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -108,7 +109,26 @@
 
 <div class="app-content">
   <h1>Doppler Etkisi: Dalga Cepheleri ve Ses Patlaması</h1>
-  <p class="hint">Önce iki mikrofonun kaydını karşılaştır. Sonra C’yi yolun dışına sürükle. Kaynak C’ye en yakın noktayı geçtiğinde duyduğun ses ne zaman değişiyor?</p>
+  <section class="field-study" data-after-concepts id="sirenden-halkalar" aria-labelledby="sirenden-halkalar-baslik">
+  <h3 id="sirenden-halkalar-baslik">Hangi halka nerede doğdu?</h3>
+  <p>Saniyede iki halka yayan kaynağın hızını seç. Dalgalar saniyede 10 m ilerliyor. Merkezlerdeki küçük işaretleri izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İç içe dalga cepheleri, ilk yayım konumları ve hareketli kaynak." aria-describedby="sirenden-halkalar-sonuc">
+    <defs><linearGradient id="sirenden-halkalar-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sirenden-halkalar-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sirenden-halkalar-a">Süre <b></b></label><input id="sirenden-halkalar-a" type="range" min="0" max="3" step="0.02" value="2" data-unit=" s"></div>
+  <div class="field-row"><label for="sirenden-halkalar-b">Kaynak hızı <b></b></label><input id="sirenden-halkalar-b" type="range" min="-5" max="5" step="1" value="2" data-unit=" m/s"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Halkaları yay">Halkaları yay</button>
+    <label for="sirenden-halkalar-hiz">Hız</label>
+    <select id="sirenden-halkalar-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sirenden-halkalar-sonuc" for="sirenden-halkalar-a sirenden-halkalar-b"></output>
+  <p>Negatif hız sola hareketi gösterir. Göstergeler yatay doğrultudaki ardışık tepelerin aralığını verir.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1368,7 +1388,7 @@
 
   window.addEventListener("resize", resize);
   if (window.ResizeObserver) {
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
     [stage, chart, passCv].forEach((cv) => ro.observe(cv));
   }
   configureRange(ui.vs, 343, 2, 0.5);
@@ -1377,6 +1397,22 @@
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sirenden-halkalar", ({line,dot,label,mint,blue,gold,grid,fmt},t,v)=>{
+  line(26,119,326,119,grid);
+  for(let j=0;j<=2*t;j++){
+    const x=176+1.45*v*j;
+    dot(x,119,29*(t-j/2),"none",j%2?blue:mint,2);
+    dot(x,119,2.5,blue);
+  }
+  dot(176+2.9*v*t,119,6,gold);
+  label(176,20,"Kaynak "+fmt(v)+" m/s",gold);
+  label(85,230,"Sol "+fmt(5+v/2)+" m",blue);
+  label(264,230,"Sağ "+fmt(5-v/2)+" m",mint);
+  return (v===0?"İki aralık eşit.":v>0?"Sağ tarafta dalga boyu daha kısa.":"Sol tarafta dalga boyu daha kısa.")+" Bu örnekte dalga hızı her iki yönde de 10 m/s.";
+});
 </script>
 </body>
 </html>

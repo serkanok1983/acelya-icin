@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
-  "predict": "Aynı ışın 60° ile önce suya, sonra cama gelsin. Kırılan ışının çemberle buluştuğu nokta hangi ortamda kesikli çizgiye daha yakın olur?",
+  "predict": "Aynı açıyla havadan suya ve cama gönderilen ışınlardan hangisi dik çizgiye daha çok yaklaşır?",
   "transfer": {
-    "prompt": "Havadan cama tam dik gelen tek renkli bir ışık demetinin yönü değişmiyor. Yine de camın içine giren dalganın boyu kısalabilir mi?",
-    "answer": "Dik gelişte kırılan ışın yüzeye dik kalır. Camın kırılma indisi havanınkinden büyükse ışığın yayılma hızı azalır. Frekans aynı kaldığı için bir dönem içinde katettiği yol, yani dalga boyu kısalır."
+    "prompt": "Aynı ışını havadan bu ortama 30° ile gönderirsen yine sınırda kalır mı?",
+    "answer": "Bu yönde sinüs 0,5/2 = 0,25 olur. Kırılma açısı yaklaşık 14,5°’dir. Işın normale yaklaşarak içeri girer."
   },
   "slug": "optik-yansima-kirilma",
   "title": "Sınırdaki Işık: Snell'den Optik Fibere",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Işığı aynı açıyla suya ve cama gönder. İki açı arasındaki ilişkiyi bir çemberin içine çizdiğin yatay parçaları ölçerek bul.",
-  "hook": "Bir havuzun basamağına yukarıdan bakıyorsun. Suya girince ayağın beklediğinden daha aşağıda yere değiyor. Basamaktan gelip gözüne ulaşan ışık, suyun yüzeyinde nasıl bir yol izledi? Önce ışığı ters yönde, havadan suya gönder. Yönü ne kadar değişiyor?",
-  "bigIdea": "Geliş ve kırılma açılarını yüzeye dik çizgiden, yani normalden ölç. Her ışının aynı yarıçaplı çemberle kesiştiği noktayı bul. Bu noktalardan normale uzanan yatay parçaların uzunlukları, açının sinüsüyle orantılıdır. Snell yasasını artık bir cetvelle sınayabilirsin.",
+  "tagline": "Işığı bu kez içeriden havaya gönder. Yüzeye paralel çıkan ışının ne zaman yerini tam iç yansımaya bıraktığını bul.",
+  "hook": "Bir ışık ışını cama girebildiği hâlde neden her açıdan çıkamaz? Bir akvaryumun dibinden yukarı bakan dalgıç, su üstündeki dünyayı sınırlı bir açıklıktan görür. Açıklığın çevresi ise ayna gibi davranır. Bu sınırı hangi açı belirler?",
+  "bigIdea": "Işık daha büyük kırılma indisinden daha küçüğüne geçerken yüzeyin dikinden uzaklaşır. Geliş açısı <strong>kritik açıyı</strong> aşarsa ikinci ortama ilerleyen bir ışın kalmaz.",
   "story": [
     "Bir iletki olmadan ışığın kırılmasını nasıl ölçerdin? 10. yüzyılda Bağdat’ta çalışan İbn Sehl’in mercekler üzerine metninde bu soruya yaklaşmanın bir yolu var. Bilim tarihçisi Roshdi Rashed’in yorumuna göre çizimde iki dik üçgenin hipotenüsleri arasındaki oran sabit tutuluyor. Sen de aynı ilişkiyi başka türlü çizebilirsin. Hipotenüsleri bir çemberin yarıçapı kadar alıp bu kez yatay kenarları karşılaştır. Açılar değişse de oran sabit. Avrupa’da Thomas Harriot ve Willebrord Snellius da kırılma bağıntısını incelediler. René Descartes yasayı 1637’de <em>La Dioptrique</em> adlı eserinde yayımladı.",
     "Descartes'ın türetmesinin tuhaf bir yanı vardı: ışığın hızını sonsuz sayarken yoğun ortamda daha hızlı gittiğini varsayıyordu. Pierre de Fermat buna itiraz etti ve 1 Ocak 1662 tarihli bir mektupta aynı yasayı tek bir ilkeden çıkardı: ışık iki nokta arasında en kısa sürede gidilen yolu izler. Fermat'ın hesabı tersini gerektiriyordu: camda ve suda ışık yavaşlamalıydı. Christiaan Huygens 1678'de dalga cepheleriyle aynı sonuca vardı; Newton'un parçacık kuramı ise Descartes'ın safındaydı, çünkü yoğun ortamın ışık parçacıklarını çekip hızlandırdığını söylüyordu. İki görüş de aynı sinüs yasasını öngördüğü için açıları ölçmek tartışmayı bitiremezdi; hızları doğrudan karşılaştırmak gerekiyordu. 1850'de Léon Foucault dönen bir aynayla ışığın suda havadakinden yavaş gittiğini gösterdi; deney, parçacık kuramının tabutuna çakılan son çivi sayıldı. Bugün bu yavaşlama tek bir sayıyla anlatılır, <strong>kırılma indisiyle</strong>: BK7 camında n = 1.5168, yani ışık camda saniyede yaklaşık 197 600 km yol alır.",
@@ -21,66 +21,84 @@ window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
   ],
   "core": [
     {
-      "heading": "Kırılma indisi: ışığın camdaki temposu",
-      "body": "Işık boşlukta saniyede 299 792 km gider; camda, suda, elmasta daha yavaştır. İki hızın oranına <strong>kırılma indisi</strong> denir: n = c/v. BK7 camında n = 1.5168 ve ışık saniyede yaklaşık 197 600 km gider; elmasta (2.417) 124 000 km. Yavaşlamanın kaynağı mikroskobiktir: gelen dalga camdaki elektronları titretir, titreşen elektronlar aynı frekansta ama biraz gecikmeli yeni dalgalar yayar ve toplam dalganın tepeleri daha yavaş ilerler. Frekansı kaynak belirler ve sınırda değişmez; değişen dalga boyudur: 589 nm'lik sodyum sarısı camda yaklaşık 388 nm'ye kısalır. Sayfadaki dalga cepheleri tam bunu gösterir: cepheler yoğun ortamda sıklaşır ama sınırda kopmaz. n'nin dalga boyuyla değişmesi, yani dispersiyon, beşinci kartın konusudur.",
-      "formula": "n = c/v  ·  λ<sub>ortam</sub> = λ₀/n  ·  f değişmez",
-      "formulaNote": "c = 299 792 458 m/s tanım gereği tamdır. Havanın indisi 0 °C ve 1 atm'de 1.000293'tür (sayfanın kullandığı değer); çoğu hesapta 1 alınır."
+      "heading": "Dik çizgiden ölç",
+      "body": "Işığın yüzeye çarptığı noktadan yüzeye dik bir doğru geçir. Buna normal denir. Işın yüzeye dik geldiğinde normale göre geliş açısı sıfırdır. Bu durumda ışığın yayılma hızı değişebilir ama yönü değişmez.",
+      "more": "Kırılma indisi: ışığın camdaki temposu",
+      "further": [
+        "<strong>Kırılma indisi: ışığın camdaki temposu</strong> Işık boşlukta saniyede 299 792 km gider; camda, suda, elmasta daha yavaştır. İki hızın oranına <strong>kırılma indisi</strong> denir: n = c/v. BK7 camında n = 1.5168 ve ışık saniyede yaklaşık 197 600 km gider; elmasta (2.417) 124 000 km. Yavaşlamanın kaynağı mikroskobiktir: gelen dalga camdaki elektronları titretir, titreşen elektronlar aynı frekansta ama biraz gecikmeli yeni dalgalar yayar ve toplam dalganın tepeleri daha yavaş ilerler. Frekansı kaynak belirler ve sınırda değişmez; değişen dalga boyudur: 589 nm'lik sodyum sarısı camda yaklaşık 388 nm'ye kısalır. Sayfadaki dalga cepheleri tam bunu gösterir: cepheler yoğun ortamda sıklaşır ama sınırda kopmaz. n'nin dalga boyuyla değişmesi, yani dispersiyon, beşinci kartın konusudur.",
+        "n = c/v  ·  λ<sub>ortam</sub> = λ₀/n  ·  f değişmez",
+        "c = 299 792 458 m/s tanım gereği tamdır. Havanın indisi 0 °C ve 1 atm'de 1.000293'tür (sayfanın kullandığı değer); çoğu hesapta 1 alınır.",
+        "<strong>İki açıyı bir cetvelle karşılaştır</strong> Çemberin yarıçapını bir birim kabul et. Kesikli çizgiye olan yatay uzaklık, açıya karşılık gelen sinüs değeridir. Örneğin geliş açısı 30° iken sarı parça 0,5 birim. Kırılma indisini havada 1, camda 1,50 alırsan mavi parçanın boyu 0,5/1,50, yani üçte bir birim olur. Bunun karşılığı yaklaşık 19,5°. Açının kendisini 1,50’ye bölseydin 20° bulurdun. Farkı büyütmek için şimdi 60° ile dene. Peki neden sinüs? Eğik gelen dalganın tepeleri, iki ortamın sınırında aynı noktalarda buluşmalıdır. Sınır boyunca iki tepenin arasını üstten ölçersen λ₁/sin θ₁, alttan ölçersen λ₂/sin θ₂ elde edersin. Bu iki uzunluğu eşitle. Tek renkli ışığın dalga boyu ortamın indisiyle ters orantılı olduğu için geriye <strong>Snell yasası</strong> kalır.",
+        "n₁ sin θ₁ = n₂ sin θ₂",
+        "Dik gelişte her iki sinüs de sıfır. Oran almak yerine çarpımları karşılaştır. Atölyedeki Fermat deneyi aynı kırılma açısını, ışığın iki nokta arasındaki geçiş süresini en aza indiren yolu arayarak bulur."
+      ]
     },
     {
-      "heading": "İki açıyı bir cetvelle karşılaştır",
-      "body": "Çemberin yarıçapını bir birim kabul et. Kesikli çizgiye olan yatay uzaklık, açıya karşılık gelen sinüs değeridir. Örneğin geliş açısı 30° iken sarı parça 0,5 birim. Kırılma indisini havada 1, camda 1,50 alırsan mavi parçanın boyu 0,5/1,50, yani üçte bir birim olur. Bunun karşılığı yaklaşık 19,5°. Açının kendisini 1,50’ye bölseydin 20° bulurdun. Farkı büyütmek için şimdi 60° ile dene. Peki neden sinüs? Eğik gelen dalganın tepeleri, iki ortamın sınırında aynı noktalarda buluşmalıdır. Sınır boyunca iki tepenin arasını üstten ölçersen λ₁/sin θ₁, alttan ölçersen λ₂/sin θ₂ elde edersin. Bu iki uzunluğu eşitle. Tek renkli ışığın dalga boyu ortamın indisiyle ters orantılı olduğu için geriye <strong>Snell yasası</strong> kalır.",
-      "formula": "n₁ sin θ₁ = n₂ sin θ₂",
-      "formulaNote": "Dik gelişte her iki sinüs de sıfır. Oran almak yerine çarpımları karşılaştır. Atölyedeki Fermat deneyi aynı kırılma açısını, ışığın iki nokta arasındaki geçiş süresini en aza indiren yolu arayarak bulur."
+      "heading": "İki ortamı bağla",
+      "body": "Snell yasası, geliş tarafındaki kırılma indisi ile geliş açısının sinüsünün çarpımını karşı taraftaki aynı çarpıma eşitler. Işığın havaya geçebilmesi için hesapladığın sinüsün en fazla 1 olması gerekir.",
+      "more": "Tam iç yansıma ve sönümlenen dalga",
+      "further": [
+        "<strong>Tam iç yansıma ve sönümlenen dalga</strong> Yoğun ortamdan seyrek ortama çıkan ışın normalden uzaklaşır. Geliş açısı büyüdükçe kırılan ışın sınıra yatar; sin θ₂ = 1 olduğu açı <strong>kritik açıdır</strong>. Daha büyük açılarda Snell yasası sin θ₂ > 1 ister, kırılan ışın yoktur ve gelen gücün tamamı geri döner. İyi bir gümüş ayna ışığın yüzde 90 küsurunu yansıtıp gerisini soğurur; tam iç yansıma ise kayıpsız bir aynadır. BK7 → hava için θ<sub>c</sub> = 41.26°, su → hava için 48.63°, elmas → hava için 24.45°. Alan sınırda aniden sıfırlanamaz: öbür tarafta yüzeye paralel ilerleyen, derinlikle üstel olarak sönen bir <strong>sönümlenen dalga</strong> kalır. Zaman ortalamasında sınırdan enerji taşımaz; ama ikinci bir cam birkaç yüz nanometreye yaklaştırılırsa ışık aradaki boşluğu aşar (engellenmiş tam iç yansıma), tıpkı kuantum tünellemedeki gibi. TIRF denen floresan mikroskopi, hücrenin cama değen zarını bu ince ışık tabakasıyla aydınlatır. Yansıyan dalga tam güçle döner ama fazı kayar: Fresnel 1823'te formüllerinin kritik açının ötesinde büyüklüğü 1 olan karmaşık sayılar verdiğini görmüş ve bu fazı deneyle doğrulamıştı.",
+        "θ<sub>c</sub> = arcsin(n₂/n₁)  ·  d = λ₀ / (2π√(n₁² sin²θ₁ − n₂²))",
+        "d, sönümlenen dalganın genliğinin 1/e'ye indiği derinlik; şiddet bunun yarısında 1/e'ye iner. Sayfada BK7 → hava, θ₁ = 50° ve λ₀ = 589 nm için d = 159 nm.",
+        "<strong>Fresnel denklemleri, kutuplanma ve Brewster açısı</strong> Snell yasası ışığın nereye gittiğini söyler, ne kadarının gittiğini söylemez. Bunun için ışığı elektromanyetik dalga olarak ele alıp sınırda elektrik ve manyetik alanların yüzeye paralel bileşenlerini sürekli tutmak gerekir; çıkan formüller <strong>Fresnel denklemleridir</strong>. İki kutuplanma ayrı davranır: elektrik alanı geliş düzlemine dik, yani yüzeye paralel salınan <em>s</em> ışığı ve geliş düzleminde salınan <em>p</em> ışığı. Dik gelişte ikisi aynıdır: R₀ = ((n₁ − n₂)/(n₁ + n₂))²; havadan BK7'ye 4.21 %, elmasa 17.19 %. Eğik gelişte p ışığının yansıması azalır ve <strong>Brewster açısında</strong> sıfıra iner. O açıda yansıyan ve kırılan ışınlar birbirine diktir: p ışığının camda titrettiği elektronlar tam yansıma doğrultusunda salınır ve bir dipol kendi salınım ekseni boyunca ışıma yapmaz. Yoldan ve sudan yansıyan parıltı bu yüzden büyük ölçüde s kutupludur, yani elektrik alanı yataydır; geçiş ekseni dikey olan kutuplayıcı güneş gözlükleri onu keser.",
+        "r<sub>s</sub> = (n₁cos θ₁ − n₂cos θ₂)/(n₁cos θ₁ + n₂cos θ₂)  ·  r<sub>p</sub> = (n₂cos θ₁ − n₁cos θ₂)/(n₂cos θ₁ + n₁cos θ₂)  ·  tan θ<sub>B</sub> = n₂/n₁",
+        "R = r²; kutuplanmamış ışıkta R = (R<sub>s</sub> + R<sub>p</sub>)/2. Soğurmayan, manyetik olmayan ortamlar için geçerlidir. Hava → BK7: θ<sub>B</sub> = 56.60°."
+      ]
     },
     {
-      "heading": "Tam iç yansıma ve sönümlenen dalga",
-      "body": "Yoğun ortamdan seyrek ortama çıkan ışın normalden uzaklaşır. Geliş açısı büyüdükçe kırılan ışın sınıra yatar; sin θ₂ = 1 olduğu açı <strong>kritik açıdır</strong>. Daha büyük açılarda Snell yasası sin θ₂ > 1 ister, kırılan ışın yoktur ve gelen gücün tamamı geri döner. İyi bir gümüş ayna ışığın yüzde 90 küsurunu yansıtıp gerisini soğurur; tam iç yansıma ise kayıpsız bir aynadır. BK7 → hava için θ<sub>c</sub> = 41.26°, su → hava için 48.63°, elmas → hava için 24.45°. Alan sınırda aniden sıfırlanamaz: öbür tarafta yüzeye paralel ilerleyen, derinlikle üstel olarak sönen bir <strong>sönümlenen dalga</strong> kalır. Zaman ortalamasında sınırdan enerji taşımaz; ama ikinci bir cam birkaç yüz nanometreye yaklaştırılırsa ışık aradaki boşluğu aşar (engellenmiş tam iç yansıma), tıpkı kuantum tünellemedeki gibi. TIRF denen floresan mikroskopi, hücrenin cama değen zarını bu ince ışık tabakasıyla aydınlatır. Yansıyan dalga tam güçle döner ama fazı kayar: Fresnel 1823'te formüllerinin kritik açının ötesinde büyüklüğü 1 olan karmaşık sayılar verdiğini görmüş ve bu fazı deneyle doğrulamıştı.",
-      "formula": "θ<sub>c</sub> = arcsin(n₂/n₁)  ·  d = λ₀ / (2π√(n₁² sin²θ₁ − n₂²))",
-      "formulaNote": "d, sönümlenen dalganın genliğinin 1/e'ye indiği derinlik; şiddet bunun yarısında 1/e'ye iner. Sayfada BK7 → hava, θ₁ = 50° ve λ₀ = 589 nm için d = 159 nm."
-    },
-    {
-      "heading": "Fresnel denklemleri, kutuplanma ve Brewster açısı",
-      "body": "Snell yasası ışığın nereye gittiğini söyler, ne kadarının gittiğini söylemez. Bunun için ışığı elektromanyetik dalga olarak ele alıp sınırda elektrik ve manyetik alanların yüzeye paralel bileşenlerini sürekli tutmak gerekir; çıkan formüller <strong>Fresnel denklemleridir</strong>. İki kutuplanma ayrı davranır: elektrik alanı geliş düzlemine dik, yani yüzeye paralel salınan <em>s</em> ışığı ve geliş düzleminde salınan <em>p</em> ışığı. Dik gelişte ikisi aynıdır: R₀ = ((n₁ − n₂)/(n₁ + n₂))²; havadan BK7'ye 4.21 %, elmasa 17.19 %. Eğik gelişte p ışığının yansıması azalır ve <strong>Brewster açısında</strong> sıfıra iner. O açıda yansıyan ve kırılan ışınlar birbirine diktir: p ışığının camda titrettiği elektronlar tam yansıma doğrultusunda salınır ve bir dipol kendi salınım ekseni boyunca ışıma yapmaz. Yoldan ve sudan yansıyan parıltı bu yüzden büyük ölçüde s kutupludur, yani elektrik alanı yataydır; geçiş ekseni dikey olan kutuplayıcı güneş gözlükleri onu keser.",
-      "formula": "r<sub>s</sub> = (n₁cos θ₁ − n₂cos θ₂)/(n₁cos θ₁ + n₂cos θ₂)  ·  r<sub>p</sub> = (n₂cos θ₁ − n₁cos θ₂)/(n₂cos θ₁ + n₁cos θ₂)  ·  tan θ<sub>B</sub> = n₂/n₁",
-      "formulaNote": "R = r²; kutuplanmamış ışıkta R = (R<sub>s</sub> + R<sub>p</sub>)/2. Soğurmayan, manyetik olmayan ortamlar için geçerlidir. Hava → BK7: θ<sub>B</sub> = 56.60°."
-    },
-    {
-      "heading": "Dispersiyon, Sellmeier ve en küçük sapma",
-      "body": "Camın indisi dalga boyuyla değişir: BK7'de mavi F çizgisi (486.1 nm) için 1.52238, kırmızı C çizgisi (656.3 nm) için 1.51432. Nedeni, camdaki elektronların morötesinde, atomlar arası bağların titreşimlerinin kızılötesinde rezonans yapmasıdır; görünür ışık morötesi rezonanslara yaklaştıkça indis artar. <strong>Sellmeier denklemi</strong> her rezonansı bir terimle yazar; BK7'nin katsayıları yaklaşık 77 ve 141 nm'de (morötesi) ve 10.2 µm'de (kızılötesi) birer etkin rezonans içerir. Dar bir aralıkta Cauchy'nin n ≈ A + B/λ² yaklaşımı da iş görür. Renk ayrımını tek sayıyla özetleyen <strong>Abbe sayısıdır</strong>: büyükse cam renkleri az ayırır (BK7 taç camı 64.17), küçükse çok (N-SF11 çakmaktaşı camı 25.68). Prizmadaki sapma, ışın prizmayı simetrik geçtiğinde en küçüktür ve ölçülen δ<sub>min</sub> indisi doğrudan verir. Simetrinin nedeni tersinirliktir: en küçük sapma simetrik olmayan bir yolda olsaydı, ters çevrilmiş yol aynı sapmayı başka bir giriş açısında verirdi ve eğrinin tek olan çukuru iki olurdu.",
-      "formula": "n²(λ) = 1 + Σ B<sub>i</sub>λ²/(λ² − C<sub>i</sub>)  ·  n = sin((A + δ<sub>min</sub>)/2) / sin(A/2)  ·  V<sub>d</sub> = (n<sub>d</sub> − 1)/(n<sub>F</sub> − n<sub>C</sub>)",
-      "formulaNote": "A prizmanın tepe açısı. δ<sub>min</sub>'de θ₂ = θ₃ = A/2: ikizkenar prizmada içerideki ışın tabana paraleldir."
+      "heading": "Sınırda ilerle",
+      "body": "Kırılan ışın yüzeye paralel olduğunda kırılma açısı 90°’dir. Daha büyük geliş açılarında ikinci ortamda yüzeyden uzağa enerji taşıyan ışın kalmaz. Yüzeyin hemen ötesinde hızla sönümlenen bir alan yine de vardır.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Dispersiyon, Sellmeier ve en küçük sapma</strong> Camın indisi dalga boyuyla değişir: BK7'de mavi F çizgisi (486.1 nm) için 1.52238, kırmızı C çizgisi (656.3 nm) için 1.51432. Nedeni, camdaki elektronların morötesinde, atomlar arası bağların titreşimlerinin kızılötesinde rezonans yapmasıdır; görünür ışık morötesi rezonanslara yaklaştıkça indis artar. <strong>Sellmeier denklemi</strong> her rezonansı bir terimle yazar; BK7'nin katsayıları yaklaşık 77 ve 141 nm'de (morötesi) ve 10.2 µm'de (kızılötesi) birer etkin rezonans içerir. Dar bir aralıkta Cauchy'nin n ≈ A + B/λ² yaklaşımı da iş görür. Renk ayrımını tek sayıyla özetleyen <strong>Abbe sayısıdır</strong>: büyükse cam renkleri az ayırır (BK7 taç camı 64.17), küçükse çok (N-SF11 çakmaktaşı camı 25.68). Prizmadaki sapma, ışın prizmayı simetrik geçtiğinde en küçüktür ve ölçülen δ<sub>min</sub> indisi doğrudan verir. Simetrinin nedeni tersinirliktir: en küçük sapma simetrik olmayan bir yolda olsaydı, ters çevrilmiş yol aynı sapmayı başka bir giriş açısında verirdi ve eğrinin tek olan çukuru iki olurdu.",
+        "n²(λ) = 1 + Σ B<sub>i</sub>λ²/(λ² − C<sub>i</sub>)  ·  n = sin((A + δ<sub>min</sub>)/2) / sin(A/2)  ·  V<sub>d</sub> = (n<sub>d</sub> − 1)/(n<sub>F</sub> − n<sub>C</sub>)",
+        "A prizmanın tepe açısı. δ<sub>min</sub>'de θ₂ = θ₃ = A/2: ikizkenar prizmada içerideki ışın tabana paraleldir.",
+        "<strong>Spektrometreyle camın indisini ve Abbe sayısını ölçmek</strong>",
+        "60° tepe açılı BK7 prizmasında her rengin en küçük sapmasını en yakın yay dakikasına yuvarladın. Sarı d çizgisinde 38°39′, mavi F çizgisinde 39°08′, kırmızı C çizgisinde 38°26′ ölçtün. Camın kırılma indisini ve renkleri ne ölçüde ayırdığını gösteren Abbe sayısını bul. Hangisi yuvarlamadan daha çok etkileniyor?",
+        "En küçük sapmada ışın prizmayı simetrik geçer. İç açılar A/2 = 30° ve giriş açısı çıkış açısına eşittir. Sapma δ için giriş açısı (A + δ)/2 olur. Havada indisi 1 alırsan Snell yasasından n = sin((A + δ)/2)/sin(A/2) bulursun.",
+        "Önce sarı ışığın açısını dereceye çevir. 39′ = 39/60° = 0,65°. Giriş açısı (60° + 38,65°)/2 = 49,325°. Buradan n<sub>d</sub> = 2 sin 49,325° ≈ 1,51684.",
+        "Bir yay dakikası yaklaşık 0,000291 radyan. Bu kadar değişim indisi yaklaşık cos(49,325°) × 0,000291 ≈ 0,00019 değiştirir. En yakın dakikaya yuvarladığın için hata bunun yarısını, yaklaşık 0,000095’i geçmez.",
+        "Aynı hesap mavi için 1,52232, kırmızı için 1,51437 verir. V<sub>d</sub> = (n<sub>d</sub> − 1)/(n<sub>F</sub> − n<sub>C</sub>) ≈ 0,51684/0,00795 ≈ 65. İki indis küçük bir farkın iki ucunda. Biri yukarı, öbürü aşağı yuvarlanırsa farkın kendisi yaklaşık %2,4 değişebilir.",
+        "Her açıyı yarım dakika aşağı ve yukarı oynattığında Abbe sayısı yaklaşık 63,5 ile 66,6 arasında kalır. <strong>Prizma ve dispersiyon</strong> bölümünde F ve C düğmelerini dene. Yuvarlamasız hesapla bulunan 64,17 bu aralıkta mı?",
+        "Camın d çizgisindeki kırılma indisi 1,5168 ± 0,0001, Abbe sayısı yaklaşık 65 ± 1,6 bulunur. İndisteki küçük belirsizlik aynı hassasiyetle bir Abbe sayısı vermez. İki yakın indisi çıkarınca paydadaki küçük farkın göreli belirsizliği büyür."
+      ]
     }
   ],
   "lab": {
-    "intro": "<strong>Su · 1,33</strong> ile <strong>Cam · 1,50</strong> düğmeleri geliş açısını 60° yapar. Animasyonla aynı sayıları kullanabilmen için hava indisi 1’e yuvarlanır. Bu yüzden ortamlarda <strong>Özel</strong> yazar. Kırılma açısını oku, sonra listedeki gerçek malzeme değerlerine geç. Sonuç hangi basamakta değişiyor? <strong>Prizma ve dispersiyon</strong> bölümünde ışığın rengini değiştir. <strong>Optik fiber</strong> bölümünde ışığın çekirdekten kılıfa hangi koşulda geçebildiğini araştır.",
+    "intro": "Önce ışığın yönünü, sonra yansıyan payı ve farklı renklerin ayrılmasını ölç.",
     "experiments": [
       {
-        "title": "Snell yasasını Fermat'a sor",
-        "predict": "Varsayılan ayarda ışık havadan (n₁ = 1.000293) BK7 camına (n₂ = 1.5168) 45° ile giriyor. θ₂'yi Snell yasasıyla hesapla. Işık sınırı, çarptığı noktanın 1.6 cm ya da 3.2 cm yanından kesseydi optik yol ne kadar uzardı: fazlalık uzaklıkla mı, uzaklığın karesiyle mi büyür?",
-        "do": "Arayüz sekmesinde Sıfırla'ya bas. Kırılma açısı θ₂ kartını ve tablonun 'Kırılma açısı θ₂: Fermat çizimi ile Snell' satırını oku. Sonra 'Fermat: komşu yolları ve fazla optik yollarını göster' kutusunu işaretle; kesikli mor yolların altındaki milimetreleri oku.",
+        "title": "En kısa süre",
+        "predict": "Yolculuk süresini en küçük yapan ışın Snell yasasıyla aynı yönü verir mi?",
+        "do": "Arayüz bölümünde Sıfırla'ya bas. Kırılma açısı θ₂ kartını ve tablonun 'Kırılma açısı θ₂: Fermat çizimi ile Snell' satırını oku. Sonra 'Fermat: komşu yolları ve fazla optik yollarını göster' kutusunu işaretle; kesikli mor yolların altındaki milimetreleri oku.",
         "observe": "θ₂ = 27.80°. Tabloda Fermat aramasının bulduğu açı 27.796°, Snell'inki 27.796°, Fark 0.00 %. Komşu yolların hepsi daha uzundur: 1.6 cm yanda +2.13 ve +2.21 mm, 3.2 cm yanda +8.45 ve +9.03 mm optik yol fazlası. Kesişme noktası iki kat uzaklaşınca fazlalık yaklaşık dört katına çıkar.",
-        "explain": "sin θ₂ = 1.000293 · sin 45°/1.5168 = 0.4663, θ₂ = 27.80° (havanın indisini 1 alırsan 27.79°). Sayfa ışını Snell formülüyle çizmez; n₁|SP| + n₂|PD|'yi en küçük yapan noktayı sayısal olarak arar. Aynı açıyı bulması, Fermat ilkesiyle Snell yasasının aynı şey olduğunu gösterir. Fazlalığın x² ile büyümesi durağanlığın imzasıdır: en iyi yolda birinci türev sıfırdır, geriye ikinci mertebe terim kalır. İki yan arasındaki küçük fark üçüncü mertebe terimden gelir."
+        "explain": "sin θ₂ = 1.000293 · sin 45°/1.5168 = 0.4663, θ₂ = 27.80° (havanın indisini 1 alırsan 27.79°). Sayfa ışını Snell formülüyle çizmez; n₁|SP| + n₂|PD|'yi en küçük yapan noktayı sayısal olarak arar. Aynı açıyı bulması, Fermat ilkesiyle Snell yasasının aynı şey olduğunu gösterir. Fazlalığın x² ile büyümesi durağanlığın imzasıdır: en iyi yolda birinci türev sıfırdır, geriye ikinci mertebe terim kalır. İki yan arasındaki küçük fark üçüncü mertebe terimden gelir.",
+        "id": "deney-snell-yasasini-fermat-a-sor"
       },
       {
-        "title": "Camın içinden: Brewster'dan tam iç yansımaya",
-        "predict": "Ortamları değiştirince ışık camdan havaya çıkar. Brewster açısını arctan(1.000293/1.5168), kritik açıyı arcsin(1.000293/1.5168) ile hesapla: hangisi önce gelir? 50°'de ışığın ne kadarı yansır ve sınırın öbür yanındaki sönümlenen dalga kaç nanometrede 1/e'ye iner?",
+        "title": "İçeriden dışarı",
+        "predict": "Tek kutuplanma bileşeninin yansıması kaybolduğunda tam iç yansıma başlamış mıdır?",
         "do": "Sıfırla'ya, sonra Ortamları değiştir'e bas. Gelen ışığın kutuplanması menüsünden 'p kutuplu' seçeneğini seç ve Brewster açısına git'e bas; yansıyan demete, menünün yanındaki R'ye ve θ₂'ye bak. Ardından Kritik açıya git'e bas, kartları ve durum metnini oku. Son olarak Geliş açısı θ₁ kaydırıcısını önce 41.2°'ye, sonra 50°'ye getir; R kartını ve durum metnini izle.",
         "observe": "Brewster açısı 33.40°: menünün yanında R = 0.00 %, yansıyan demetin kalınlığı sıfıra iner (yalnızca görünsün diye çizilen ince çizgi kalır), θ₂ = 56.60°. Kritik açıya git 41.26°'ye götürür: R kartı 100.00 %, θ₂ kartı 'yok (tam iç yansıma)', durum metni 'Kritik açıdasın' der; tabloda T'nin sıfıra indiği açı da 41.260°. 41.2°'de R kartı 75.82 %, θ₂ = 87.20°. 50°'de R = 100.00 % ve durum metni sönümlenen dalganın genliğinin yaklaşık 159 nm'de 1/e'ye indiğini yazar.",
-        "explain": "Aynı oran n₂/n₁ = 0.6595 Brewster'da tanjanta, kritik açıda sinüse eşitlenir; tan x hep sin x'ten büyük olduğu için θ<sub>B</sub> hep θ<sub>c</sub>'den küçüktür. 33.40° + 56.60° = 90°: içerideki Brewster açısı, dışarıdaki Brewster açısında camın içindeki kırılma açısıdır; Brewster açısında duran bir cam levha p ışığını iki yüzünden de kayıpsız geçirir. Tam kritik açıda kırılan ışın sınırı sıyırır ve güç taşımaz, bu yüzden θ₂ kartı 'yok' yazar. Ötesinde d = λ₀/(2π√(n₁² sin²θ₁ − n₂²)) = 159 nm."
+        "explain": "Aynı oran n₂/n₁ = 0.6595 Brewster'da tanjanta, kritik açıda sinüse eşitlenir; tan x hep sin x'ten büyük olduğu için θ<sub>B</sub> hep θ<sub>c</sub>'den küçüktür. 33.40° + 56.60° = 90°: içerideki Brewster açısı, dışarıdaki Brewster açısında camın içindeki kırılma açısıdır; Brewster açısında duran bir cam levha p ışığını iki yüzünden de kayıpsız geçirir. Tam kritik açıda kırılan ışın sınırı sıyırır ve güç taşımaz, bu yüzden θ₂ kartı 'yok' yazar. Ötesinde d = λ₀/(2π√(n₁² sin²θ₁ − n₂²)) = 159 nm.",
+        "id": "deney-camin-icinden-brewster-dan-tam-ic-yansimaya"
       },
       {
-        "title": "Prizmada renk yarışı: en küçük sapma ve Abbe sayısı",
-        "predict": "60°'lik BK7 prizmasında (n<sub>d</sub> = 1.51680) en küçük sapmayı δ<sub>min</sub> = 2 arcsin(n sin 30°) − 60° ile hesapla. Mavi F ve kırmızı C ışınları arasındaki açı 1°'den büyük mü? N-SF11'in Abbe sayısı (25.68) BK7'ninkinin (64.17) 2.5'te biri; renk ayrımı da 2.5 kat mı artar?",
-        "do": "Prizma ve dispersiyon sekmesinde Sıfırla'ya, ardından En küçük sapmaya getir'e bas. Kartlarda θ₂ / θ₃'ü, tabloda δ<sub>min</sub>, 'n = sin((A + δ<sub>min</sub>)/2)/sin(A/2) ile Sellmeier', 'Renk ayrımı δ<sub>F</sub> − δ<sub>C</sub>' ve 'Abbe sayısı' satırlarını oku. Sonra Cam menüsünden N-SF11'i seçip En küçük sapmaya getir'e yeniden bas.",
+        "title": "Prizmada renkler",
+        "predict": "En küçük sapmada prizmanın içindeki iki açı nasıl karşılaştırılır?",
+        "do": "Prizma ve dispersiyon bölümünde Sıfırla'ya, ardından En küçük sapmaya getir'e bas. Kartlarda θ₂ / θ₃'ü, tabloda δ<sub>min</sub>, 'n = sin((A + δ<sub>min</sub>)/2)/sin(A/2) ile Sellmeier', 'Renk ayrımı δ<sub>F</sub> − δ<sub>C</sub>' ve 'Abbe sayısı' satırlarını oku. Sonra Cam menüsünden N-SF11'i seçip En küçük sapmaya getir'e yeniden bas.",
         "observe": "BK7'de θ₁ = 49.32°, θ₂ / θ₃ = 30.00° / 30.00°, δ<sub>min</sub> = 38.647° (formül de 38.647°) ve geri hesaplanan indis 1.51680. Renk ayrımı 0.710° (42.6′), Abbe sayısı 64.17. N-SF11'de θ₁ = 63.17°, δ<sub>min</sub> = 66.342°, renk ayrımı 4.001° (240.1′), Abbe sayısı 25.68: renkler BK7'dekinin 5.6 katı açılır.",
-        "explain": "En küçük sapmada ışın içeride tabana paraleldir (θ₂ = θ₃ = A/2) ve n = sin 49.323°/sin 30° = 1.5168. Renk ayrımı yaklaşık 2 sin(A/2)·(n<sub>F</sub> − n<sub>C</sub>)/cos θ₁'dir. N-SF11'de n<sub>F</sub> − n<sub>C</sub> 3.8 kat büyüktür, çünkü hem Abbe sayısı küçük hem n − 1 büyüktür; üstelik ışın prizmaya daha eğik girer (63.17°) ve 1/cos θ₁ çarpanı 1.44 kat büyür. 3.8 × 1.44 ≈ 5.5; tam ışın izleme 5.6 verir. Abbe sayısı camı tanıtır, ama yelpazenin genişliğini tek başına belirlemez."
+        "explain": "En küçük sapmada ışın içeride tabana paraleldir (θ₂ = θ₃ = A/2) ve n = sin 49.323°/sin 30° = 1.5168. Renk ayrımı yaklaşık 2 sin(A/2)·(n<sub>F</sub> − n<sub>C</sub>)/cos θ₁'dir. N-SF11'de n<sub>F</sub> − n<sub>C</sub> 3.8 kat büyüktür, çünkü hem Abbe sayısı küçük hem n − 1 büyüktür; üstelik ışın prizmaya daha eğik girer (63.17°) ve 1/cos θ₁ çarpanı 1.44 kat büyür. 3.8 × 1.44 ≈ 5.5; tam ışın izleme 5.6 verir. Abbe sayısı camı tanıtır, ama yelpazenin genişliğini tek başına belirlemez.",
+        "id": "deney-prizmada-renk-yarisi-en-kucuk-sapma-ve-abbe-sayisi"
       },
       {
-        "title": "Fiberde ışık hapsi: kabul konisi ve gecikme",
-        "predict": "Varsayılan fiberde çekirdek 1.48, kılıf 1.46. NA = √(1.48² − 1.46²) ve kabul yarı açısı θ<sub>a</sub> = arcsin(NA/n₀) kaç olur? θ₀ = 10° ile giren ışın 50 µm'lik çekirdekte metrede kaç kez yansır, eksenel ışından kilometrede kaç nanosaniye geç kalır? Kabul açısını 0.1° aşınca ne değişir?",
-        "do": "Optik fiber sekmesinde Sıfırla'ya bas ve kartları oku. Havadan giriş açısı θ₀'ı sırayla 10°, 14.0° ve 14.1° yap; her seferinde Durum kartını, '1 m sonra kalan güç' kartını ve tablonun yansıma sayısı ile gecikme satırlarını not et. Grafikte turuncu güç eğrisinin θ<sub>a</sub> çizgisinde nasıl düştüğüne bak.",
+        "title": "Fiberin girişi",
+        "predict": "Giriş açısını artırmak ışığın kılavuz içinde kalmasını her zaman sağlar mı?",
+        "do": "Optik fiber bölümünde Sıfırla'ya bas ve kartları oku. Havadan giriş açısı θ₀'ı sırayla 10°, 14.0° ve 14.1° yap; her seferinde Durum kartını, '1 m sonra kalan güç' kartını ve tablonun yansıma sayısı ile gecikme satırlarını not et. Grafikte turuncu güç eğrisinin θ<sub>a</sub> çizgisinde nasıl düştüğüne bak.",
         "observe": "NA = 0.2425, θ<sub>a</sub> = 14.03°, çekirdek–kılıf kritik açısı 80.57°. 10°'de φ = 83.26°, 'kılavuzlanır'; sayım 2364 /m (kuram 2363.6 /m), gecikme 34.36 ns/km, kalan güç 96.26 %. 14.0°'de 3315 /m ve 67.35 ns/km. 14.1°'de Durum 'kılıfa sızar' olur: durum metnine göre her çarpmada yansıyan pay 66.82 %, 1 m sonra kalan güç ≈ 0.",
-        "explain": "Girişteki n₀ sin θ₀ = n₁ sin θ<sub>r</sub> ile duvardaki φ = 90° − θ<sub>r</sub> ≥ θ<sub>c</sub> şartı birleşince n₀ sin θ<sub>a</sub> = √(n₁² − n₂²) çıkar. Metredeki yansıma sayısı tan θ<sub>r</sub>/d'dir; sayfa çarpmaları tek tek saydığı için tamsayı bulur, Fark +0.02 %. Soğurma yok sayıldığından kılavuzlanan ışının tek kaybı giriş yüzündeki 3.74 %'lük Fresnel yansımasıdır. Eğik ışın 1/cos θ<sub>r</sub> kat uzun yol alır; koninin kenarındaki ışın 67.6 ns/km geç kalır. Sınırın hemen ötesinde her çarpmada gücün üçte biri kılıfa geçer; 3339 çarpmadan sonra kalan pay 10<sup>−500</sup>'ün de altındadır; bilgisayar bunu sıfırdan ayıramaz, sayfa ≈ 0 yazar."
+        "explain": "Girişteki n₀ sin θ₀ = n₁ sin θ<sub>r</sub> ile duvardaki φ = 90° − θ<sub>r</sub> ≥ θ<sub>c</sub> şartı birleşince n₀ sin θ<sub>a</sub> = √(n₁² − n₂²) çıkar. Metredeki yansıma sayısı tan θ<sub>r</sub>/d'dir; sayfa çarpmaları tek tek saydığı için tamsayı bulur, Fark +0.02 %. Soğurma yok sayıldığından kılavuzlanan ışının tek kaybı giriş yüzündeki 3.74 %'lük Fresnel yansımasıdır. Eğik ışın 1/cos θ<sub>r</sub> kat uzun yol alır; koninin kenarındaki ışın 67.6 ns/km geç kalır. Sınırın hemen ötesinde her çarpmada gücün üçte biri kılıfa geçer; 3339 çarpmadan sonra kalan pay 10<sup>−500</sup>'ün de altındadır; bilgisayar bunu sıfırdan ayıramaz, sayfa ≈ 0 yazar.",
+        "id": "deney-fiberde-isik-hapsi-kabul-konisi-ve-gecikme"
       }
     ]
   },
@@ -99,16 +117,13 @@ window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
     }
   ],
   "worked": {
-    "title": "Spektrometreyle camın indisini ve Abbe sayısını ölçmek",
-    "prompt": "60° tepe açılı BK7 prizmasında her rengin en küçük sapmasını en yakın yay dakikasına yuvarladın. Sarı d çizgisinde 38°39′, mavi F çizgisinde 39°08′, kırmızı C çizgisinde 38°26′ ölçtün. Camın kırılma indisini ve renkleri ne ölçüde ayırdığını gösteren Abbe sayısını bul. Hangisi yuvarlamadan daha çok etkileniyor?",
+    "title": "Otuz derecelik sınır",
+    "prompt": "Kırılma indisi 2 olan saydam bir ortamdan havaya bakıyorsun. Havanın indisini 1 al. Kritik açı nedir?",
+    "result": "Kritik açı 30° çıkar. Normalden 35° uzakta gelen ışın bu sınırı aştığı için içeride yansır.",
     "steps": [
-      "En küçük sapmada ışın prizmayı simetrik geçer. İç açılar A/2 = 30° ve giriş açısı çıkış açısına eşittir. Sapma δ için giriş açısı (A + δ)/2 olur. Havada indisi 1 alırsan Snell yasasından n = sin((A + δ)/2)/sin(A/2) bulursun.",
-      "Önce sarı ışığın açısını dereceye çevir. 39′ = 39/60° = 0,65°. Giriş açısı (60° + 38,65°)/2 = 49,325°. Buradan n<sub>d</sub> = 2 sin 49,325° ≈ 1,51684.",
-      "Bir yay dakikası yaklaşık 0,000291 radyan. Bu kadar değişim indisi yaklaşık cos(49,325°) × 0,000291 ≈ 0,00019 değiştirir. En yakın dakikaya yuvarladığın için hata bunun yarısını, yaklaşık 0,000095’i geçmez.",
-      "Aynı hesap mavi için 1,52232, kırmızı için 1,51437 verir. V<sub>d</sub> = (n<sub>d</sub> − 1)/(n<sub>F</sub> − n<sub>C</sub>) ≈ 0,51684/0,00795 ≈ 65. İki indis küçük bir farkın iki ucunda. Biri yukarı, öbürü aşağı yuvarlanırsa farkın kendisi yaklaşık %2,4 değişebilir.",
-      "Her açıyı yarım dakika aşağı ve yukarı oynattığında Abbe sayısı yaklaşık 63,5 ile 66,6 arasında kalır. <strong>Prizma ve dispersiyon</strong> bölümünde F ve C düğmelerini dene. Yuvarlamasız hesapla bulunan 64,17 bu aralıkta mı?"
-    ],
-    "result": "Camın d çizgisindeki kırılma indisi 1,5168 ± 0,0001, Abbe sayısı yaklaşık 65 ± 1,6 bulunur. İndisteki küçük belirsizlik aynı hassasiyetle bir Abbe sayısı vermez. İki yakın indisi çıkarınca paydadaki küçük farkın göreli belirsizliği büyür."
+      "Sınırda havadaki açı 90° ve sinüsü 1 olur.",
+      "İçeride 2 × sin θ = 1 gerekir. Buradan sin θ = 0,5."
+    ]
   },
   "misconceptions": [
     {
@@ -180,15 +195,15 @@ window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
   },
   "quiz": [
     {
-      "question": "Işık camdan havaya çıkarken Brewster açısı θ<sub>B</sub> ile kritik açı θ<sub>c</sub> arasındaki ilişki hangisidir?",
-      "options": [
-        "Her zaman θ<sub>B</sub> < θ<sub>c</sub>",
-        "Her zaman θ<sub>B</sub> > θ<sub>c</sub>",
-        "İkisi her zaman eşittir",
-        "Camın indisine göre bazen büyük, bazen küçüktür"
-      ],
+      "question": "Camdan havaya kritik açı 42°. Normalden 50° ile gelen ışına ne olur?",
       "answer": 0,
-      "explanation": "İki açıyı da aynı oran belirler: tan θ<sub>B</sub> = n₂/n₁ = sin θ<sub>c</sub>. 0° ile 90° arasında tan x her zaman sin x'ten büyüktür; aynı değere tanjant daha küçük bir açıda ulaşır. BK7 → hava için 33.40° ve 41.26°, su → hava için 36.88° ve 48.63°. Grafikte R<sub>p</sub> önce sıfıra iner, yaklaşık 8° sonra kritik açıda 100 %'e tırmanır."
+      "options": [
+        "Tam iç yansıma olur.",
+        "Yüzeye paralel gider.",
+        "Dik çıkar.",
+        "Kırılma açısı 8° olur."
+      ],
+      "explanation": "Geliş açısı kritik değeri aştığından havaya ilerleyen kırılmış ışın yoktur."
     },
     {
       "question": "Çekirdeği n₁ = 1.48 olan bir fiberde kılıf indisini 1.46'dan 1.47'ye çıkarırsan ne olur?",
@@ -269,5 +284,12 @@ window.ACELYA_DIGEST["optik-yansima-kirilma"] = {
       "question": "30°’yi doğrudan 1,5’e böl. Bulduğun sayıyla camdaki açı aynı mı? Hangi iki uzunluğun oranı gerçekten 1,5?",
       "description": "Cam modelinde mavi çubuk yaklaşık 0,333 yarıçap. Kırılma açısı 19,5° ve geliş açısı 30°."
     }
+  },
+  "reading": {
+    "question": "Bir ışık ışını cama girebildiği hâlde neden her açıdan çıkamaz?",
+    "intro": "Bir akvaryumun dibinden yukarı bakan dalgıç, su üstündeki dünyayı sınırlı bir açıklıktan görür. Açıklığın çevresi ise ayna gibi davranır. Bu sınırı hangi açı belirler?",
+    "lens": "Işın havadan daha büyük indisli ortama geçerken açıları yüzeye dik çizgiden oku. Aynı geliş açısında mavi çubuk hangi denemede daha kısa?",
+    "practice": "İçeriden yüzeye bak",
+    "takeaway": "Önce ışığın hangi ortamdan geldiğine bak. Geliş açısını yüzey normalinden ölç. Yoğun optik ortamdan havaya geçişte kritik açının üzerindeki ışınlar tam iç yansımaya uğrar."
   }
 };

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sefer Tarifesi ile Seyir Defteri</title>
-  <meta name="description" content="Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?">
+  <meta name="description" content="Gece yarısını geçen bir seferde iki saati aynı eksene yerleştirip olayların eşleşmesini denetliyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="sefer-tarifesi-ve-seyir-defteri">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Sefer Tarifesi ile Seyir Defteri</h1><p>Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?</p></header>
+<section id="gece-seferi" class="field-study" data-after-concepts aria-labelledby="gece-seferi-baslik">
+  <h3 id="gece-seferi-baslik">Gece yarısı çizgisini geç</h3>
+  <p>Saat 23.55 için duyurulan bir seferi incele. Kayıt türünü değiştirince aynı zamanı hâlâ gecikme diye okuyabilir misin?</p>
+  <svg viewBox="0 0 352 214" role="img" aria-label="Gece yarısının iki yanında tarifedeki kalkışın ve seçilen kaydın dakika konumları" aria-describedby="gece-seferi-sonuc"></svg>
+  <label for="gece-seferi-a">Kayıt zamanı</label>
+  <select id="gece-seferi-a"><option value="-8">23.52</option><option value="0">00.00</option><option value="8">00.08</option></select>
+  <label for="gece-seferi-b">Kayıt türü</label>
+  <select id="gece-seferi-b"><option value="1">Vapur kalktı</option><option value="0">Yolcu alımı bitti</option></select>
+  <output id="gece-seferi-sonuc" for="gece-seferi-a gece-seferi-b"></output>
+  <p>Tek bir iskele ve aynı sefer kullanılıyor. Kayıtlar aynı saat düzenine göre tutulmuş.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Kayıtları karşılaştır</h2>
       <p>Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Bir belge yolcunun bekleyebileceği saati düzenler, öteki belirli bir seferde görülen zamanı bildirir. Aynı tarihe, yöne ve iskeleye bakmak iki belgenin karşılaştırılmasını sağlar.</p>
@@ -30,5 +41,24 @@ halatlar alındı 09.22</blockquote><details><summary>Okuma notu</summary><p>Kay
       <details><summary>Yorumun sınırı</summary><p>Tek seferin on iki dakika gecikmesi bütün hattın genel dakikliğini göstermez. Bunun için farklı günlerde aynı kuralla toplanmış çok sayıda gerçek kalkış gerekir.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("gece-seferi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const minute = +first.value, departed = +second.value;
+    const x=176+15*minute,d=minute+5,t=minute<0?"23.52":minute?"00.08":"00.00";
+    svg.innerHTML=`<rect x="9" y="9" width="167" height="194" fill="#463858"/><rect x="176" y="9" width="167" height="194" fill="#245264"/><text x="91" y="35">Cuma</text><text x="259" y="35">Cumartesi</text><path d="M26 107H326M176 51V121 M176 157V174" stroke="#e3ebf0"/><path d="M101 80V107" stroke="#ffce81" stroke-width="4"/><text x="101" y="70" fill="#ffce81">23.55</text><circle cx="${x}" cy="107" r="9" fill="#9aefd7"/><text x="${x}" y="145">${t}</text><text x="176" y="191">${departed?"Kalkış":"Yolcu alımı sonu"}</text>`;
+    if(!reduce.matches)svg.querySelector("circle").animate([{transform:"translateX("+(101-x)+"px)"},{transform:"translateX(0)"}],400);
+    result.textContent=departed?"Kayıt − tarife = "+d+" dakika. Vapur "+Math.abs(d)+" dakika "+(d<0?"erken":"geç")+" kalkmış.":"Saatler arasında "+Math.abs(d)+" dakika var. Kalkış saati kayıtta geçmediği için gecikme hesaplanamaz.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

@@ -5,19 +5,23 @@ window.ACELYA_DIGEST["posta-damgasi-ve-mektup-tarihi"] = {
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
-  "hook": "Mektubun başında 4 Mayıs yazıyor. Zarfın üzerinde ise iki ayrı damga var. Postada geçen süreyi hesaplarken hangi tarihi başlangıç almalısın?",
-  "predict": "Çıkış ve varış damgalarına göre mektup kaç gün yolda kalmış olur?",
+  "tagline": "Çıkış gününü ve postada geçen süreyi ayarlayıp varış tarihini davetle karşılaştırıyor.",
+  "hook": "Mektubun “yarın”ı okurun eline ne zaman geçer? “Yarın seni görmeye geleceğim.” Zarfı açtığın gün yola çıksan belki çok geç kalırsın. Bu sözü kâğıdın üzerindeki hangi tarihle birlikte okumalısın?",
+  "predict": "Gösterilen varış tarihiyle çıkış arasında kaç gün var? Yazı tarihinden başlasaydın kaç gün fazla sayardın?",
   "transfer": {
-    "prompt": "“Yarın yola çıkıyorum” yazan 4 Mayıs tarihli mektubun çıkış damgası 6 Mayıs. Yazarın yolculuğunu iki gün ertelediğini söyleyebilir misin?",
-    "answer": "“Yarın” sözü yazıldığı güne göre 5 Mayıs’a işaret eder ve bir niyeti bildirir. Mektubu bir başkası daha sonra postaya vermiş olabilir. Yolculuğun ne zaman başladığını saptamak için örneğin yazarın yolda tuttuğu günlüğe bakabilirsin."
+    "prompt": "Bir e-postanın taslağı cuma yazılmış, pazartesi yollanmış. “Yarın teslim ederim” sözü için neyi doğrulamalısın?",
+    "answer": "Cümlenin ne zaman yazıldığını ve gönderilmeden önce güncellenip güncellenmediğini araştırırım. Gönderim saati tek başına “yarın”ın hangi gün olduğunu çözemeyebilir."
   },
-  "bigIdea": "Mektubun içindeki tarih, yazarın verdiği bilgidir. Zarfın üzerindeki iki damga ise posta işlemlerine aittir. 4 Mayıs ile 6 Mayıs arasında geçen iki günü yol süresine eklememelisin. Varış damgası şubeye ulaşmayı belgeler. Alıcının mektubu ne zaman açtığı bilinmiyor.",
+  "bigIdea": "Bir mektubun yazılışı ile postaya verilişi arasında günler geçebilir. Metindeki “yarın”ı yazarın gününden, postadaki süreyi ise zarftaki çıkış ve varış kayıtlarından hareketle yorumlarız.",
   "story": [
     "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Yazar yazmayı bitirmiş olabilir, posta şubesi zarfı daha sonra işleme alabilir ve alıcı açılışı hiç kaydetmeyebilir. Bu anları tek tarihe indirirsen belgenin dolaşımına ait ayrıntıları kaybedersin.",
     "““4 Mayıs, akşam. Yarın dükkâna uğrayacağım.”” “Çıkış şubesi 6 Mayıs / Varış şubesi 8 Mayıs” Şube damgaları zarfın işlem gördüğü anları destekler. Alıcının zarfı tam olarak ne zaman okuduğunu bu iki damga göstermez. Zarfın gerçekten içindeki mektuba ait olduğu doğrulanmalıdır. Ayrı dosyadan gelen bir zarf yanlış mektupla birleştirilmişse bütün kronoloji yanıltır."
   ],
   "core": [
+    {
+      "heading": "Bir tarihin başına fiil koy",
+      "body": "Notlarına yalnızca “4 Mayıs, 6 Mayıs, 8 Mayıs” yazdığında birkaç gün sonra neyi ölçtüğünü unutabilirsin. “Yazar tarih attı”, “postane çıkışı damgaladı”, “varış postanesi kaydetti” diye yaz. Böylece son damganın mektubun okunduğu günü göstermediğini de fark edersin."
+    },
     {
       "heading": "İç tarih",
       "body": "Belgeyi yazanın metin içinde verdiği zaman bilgisi. Yazar satırı 4 Mayıs akşamı diye tarihlemiştir. Yarın sözü bu iç tarihe göre yorumlanır. İç tarih yazanın verdiği zamandır. Sözü edilen gelecekteki ziyaretin gerçekleştiği ayrıca belgelenmelidir."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["posta-damgasi-ve-mektup-tarihi"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Mektubun içindeki sözü okuyup bir tarih yaz. Zarfı açtığında bu tarihle karşılaştırabileceğin iki yeni tarih göreceksin.",
     "experiments": [
       {
-        "title": "Mektubun içi · ilk okuma",
-        "predict": "Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
-        "do": "“Mektubun içi” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "Yazarın takvimi",
+        "predict": "“Yarın” sözü mektubu yazanın hangi gününü anlatıyor?",
+        "do": "Mektubun içindeki tarihi bulup bir gün ileri git.",
         "observe": "Yazar satırı 4 Mayıs akşamı diye tarihlemiştir. Yarın sözü bu iç tarihe göre yorumlanır.",
-        "explain": "İç tarih yazanın verdiği zamandır. Sözü edilen gelecekteki ziyaretin gerçekleştiği ayrıca belgelenmelidir."
+        "explain": "İç tarih yazanın verdiği zamandır. Sözü edilen gelecekteki ziyaretin gerçekleştiği ayrıca belgelenmelidir.",
+        "id": "deney-mektubun-ici-ilk-okuma"
       },
       {
-        "title": "Zarf ve damga · karşılaştırma",
-        "predict": "“Zarf ve damga” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Yazar satırı 4 Mayıs akşamı diye tarihlemiştir. Yarın sözü bu iç tarihe göre yorumlanır.",
-        "do": "“Zarf ve damga” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "İki damga arası",
+        "predict": "Yazım ile çıkış ve çıkış ile varış arasında aynı sayıda gün mü var?",
+        "do": "Zarftaki damgaları sırala. İlkinden mektubun tarihini çıkar, sonra ikinci damgadan ilkini çıkar.",
         "observe": "Posta işlemleri arasındaki fark iki gündür. Yazı tarihinden çıkış damgasına da iki gün vardır.",
-        "explain": "Şube damgaları zarfın işlem gördüğü anları destekler. Alıcının zarfı tam olarak ne zaman okuduğunu bu iki damga göstermez."
+        "explain": "Şube damgaları zarfın işlem gördüğü anları destekler. Alıcının zarfı tam olarak ne zaman okuduğunu bu iki damga göstermez.",
+        "id": "deney-zarf-ve-damga-karsilastirma"
       },
       {
-        "title": "Varış kaydı · sınır",
-        "predict": "“Yarın” sözü çıkış damgasındaki tarihe göre mi, yazıldığı tarihe göre mi okunur?",
+        "title": "Bir niyetin izi",
+        "predict": "Geciken bir zarf, yazarın ziyaretini de ertelediğini gösterir mi?",
         "do": "Mektuptaki zaman sözünü kendi tarihine bağla. Ardından varış damgasıyla arasındaki günleri işaretle.",
         "observe": "4 Mayıs akşamındaki “yarın”, 5 Mayıs’a işaret eder. 8 Mayıs varış damgası niyet edilen ziyaretin gerçekleştiğini göstermez.",
-        "explain": "Zarfın gerçekten içindeki mektuba ait olduğu doğrulanmalıdır. Ayrı dosyadan gelen bir zarf yanlış mektupla birleştirilmişse bütün kronoloji yanıltır."
+        "explain": "Zarfın gerçekten içindeki mektuba ait olduğu doğrulanmalıdır. Ayrı dosyadan gelen bir zarf yanlış mektupla birleştirilmişse bütün kronoloji yanıltır.",
+        "id": "deney-varis-kaydi-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["posta-damgasi-ve-mektup-tarihi"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte i̇ç tarih",
-    "prompt": "İç tarih 11 Haziran, çıkış damgası 12 Haziran, varış damgası 15 Haziran. Hangi süreyi üç gün olarak verebilirsin?",
+    "title": "Geç yollanan davet",
+    "prompt": "2 Haziran tarihli bir kartta “üç gün sonra” yazıyor. Çıkış 4, varış 7 Haziran. Davetin günü ile varış arasında ne var?",
     "steps": [
-      "On ikisi ile on beşi arasındaki fark üç takvim günüdür.",
-      "İç tarihten varışa dört gün vardır; bu iki süre farklı olayları karşılaştırır."
+      "Yazarın takviminde üç gün sonrasını bul. 2 + 3 = 5 Haziran.",
+      "Varış günü 7 Haziran. Aradaki fark 7 − 5 = 2 gün."
     ],
-    "result": "Üç günü çıkış ve varış posta işlemleri arasındaki fark olarak tanımla."
+    "result": "Kart davette sözü edilen tarihten iki gün sonra varış kaydına geçmiş. Zarf, buluşmanın gerçekleşip gerçekleşmediğini söylemiyor."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["posta-damgasi-ve-mektup-tarihi"] = {
   },
   "quiz": [
     {
-      "question": "“Mektubun içi” ile “Zarf ve damga” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Varış damgasını okurun mektubu açtığı saat saymak",
-        "Posta işlemleri arasındaki fark iki gündür. Yazı tarihinden çıkış damgasına da iki gün vardır.",
-        "Mektuptaki gelecek tasarısını gerçekleşmiş ziyaret gibi aktarmak"
-      ],
+      "question": "Mektup 1 Mayıs tarihli. Çıkış 3 Mayıs, varış 7 Mayıs. Damgalar arasında kaç gün var?",
       "answer": 1,
-      "explanation": "Şube damgaları zarfın işlem gördüğü anları destekler. Alıcının zarfı tam olarak ne zaman okuduğunu bu iki damga göstermez."
+      "options": [
+        "Altı gün",
+        "Dört gün",
+        "İki gün"
+      ],
+      "explanation": "İç tarih ile varış arasında altı gün var. İki posta işleminin gün farkı ise 7 − 3 = 4."
     },
     {
-      "question": "Belgeyi yazanın metin içinde verdiği zaman bilgisi Bu tanım hangi terime ait?",
-      "options": [
-        "Çıkış damgası",
-        "Varış kaydı",
-        "İç tarih"
-      ],
+      "question": "Varış damgasından sonra hangi işlem hâlâ belirsizdir?",
       "answer": 2,
-      "explanation": "İç tarih bu örnekte şöyle izlenebilir: Yazar satırı 4 Mayıs akşamı diye tarihlemiştir. Yarın sözü bu iç tarihe göre yorumlanır."
+      "options": [
+        "Zarfın varış işlemi",
+        "Üzerindeki damganın tarihi",
+        "Alıcının mektubu ne zaman okuduğu"
+      ],
+      "explanation": "Postane kaydı alıcının okuma anını göstermez. Bunun için söz gelimi tarihli bir cevap mektubu aranabilir."
     },
     {
       "question": "İç tarih 11 Haziran, çıkış damgası 12 Haziran, varış damgası 15 Haziran. Hangi süreyi üç gün olarak verebilirsin?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["posta-damgasi-ve-mektup-tarihi"] = {
       "note": "Yazar, tarih ve amaç üzerine soruları belgenin içinden gösterebildiğin izlerle yanıtla."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Mektubun “yarın”ı okurun eline ne zaman geçer?",
+    "intro": "“Yarın seni görmeye geleceğim.” Zarfı açtığın gün yola çıksan belki çok geç kalırsın. Bu sözü kâğıdın üzerindeki hangi tarihle birlikte okumalısın?",
+    "lens": "Mektuptaki günü bir kenara ayır. Zarfın üzerine basılmış iki damganın arasını say. Varışı değiştirince yazarın “yarın”ı da yer değiştiriyor mu?",
+    "takeaway": "İç tarih, çıkış damgası ve varış damgası üç ayrı olaya işaret eder. Olayların günlerini birbirinden çıkarabilirsin. Saat bilgisi yoksa tam kaç saat geçtiğini bilemezsin.",
+    "practice": "Tarihleri sahiplerine geri ver"
+  },
+  "moments": {
+    "8 Mayıs": {
+      "at": 880,
+      "question": "İki damga arasında kaç gün var?",
+      "description": "6 ve 8 Mayıs’ı mektubun içinden değil, zarfın üzerinden oku."
+    },
+    "10 Mayıs": {
+      "at": 880,
+      "question": "Hangi tarih yerinde kaldı?",
+      "description": "Çıkış damgasıyla varış damgası arasındaki yeni farkı bul."
+    }
+  }
 };

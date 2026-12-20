@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["muzede-nesne-biyografisi"] = {
-  "predict": "Seçtiğin dosyayla tasın yaşamındaki hangi olaya bir yıl verebilirsin, hangisinin tarihi açık kalır?",
+  "predict": "Kabul fişinde tarih görmek onarım yılını da doldurmaya yeter mi? Hangi ayrıntıyı arayacaksın?",
   "transfer": {
-    "prompt": "Bir müzede sergilenen fincanın kulpu 1950 tarihli fotoğrafta sağlam, 1960 tarihli fotoğrafta onarılmış görünüyor. İki fotoğraf aynı fincana aitse onarım için ne söyleyebilirsin?",
-    "answer": "İlk fotoğrafta onarım izinin bulunmadığı doğrulanırsa iki görüntü işlemin tarihini on yıllık bir aralığa indirir. Onarımı kimin yaptığını öğrenmek içinse bir atölye kaydı ya da işleme ilişkin başka bir belge gerekir."
+    "prompt": "Bir saatin iç kapağında 1961, müze defterinde 1980 yazıyor. Saatin yapım yılını hangi belgeyle sınarsın?",
+    "answer": "Kasa ve mekanizma numaralarını bir üretim kaydıyla eşleştiririm. İç kapaktaki yazı bir bakım tarihi, müze defterindeki ise edinim tarihi olabilir."
   },
   "slug": "muzede-nesne-biyografisi",
   "title": "Müze Nesnesinin Yaşam Öyküsü",
   "field": "Tarih ve Toplum",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir bakır tas, iki perçin ve 1972 tarihli bir fiş. Yüzeydeki izlerle arşiv kayıtlarını eşleştir ve tasın yaşamında hangi yılların hâlâ eksik olduğunu bul.",
-  "hook": "Vitrinde bakır bir tasın yanında yalnız “1972” yazıyor. Bu yıl tasın yapıldığı, yamasının takıldığı ya da müzeye girdiği yıl olabilir. Nasıl ayırt edersin?",
-  "bigIdea": "Bir nesnenin yapımı, kullanımı, onarımı ve el değiştirmesi ayrı olaylardır. Her tarihi, belgenin anlattığı eylemle birlikte kaydet. Yüzeydeki izleri bir tarihe bağlamak için aynı nesneyi tarif eden bir kayıt ara.",
+  "tagline": "Sürahinin iki görünümünü karşılaştırıp telin ne zaman takılmış olabileceğini araştırıyor.",
+  "hook": "Vitrindeki tarih tasın yaşı mı? Bakır tasın kenarında iki perçin, tabanında aşınmış bir halka var. Yanındaki kartta 1972 yazıyor. Bu tarih tasın ilk kez çekiçlendiği güne mi, yoksa ömrünün çok daha sonraki bir anına mı ait?",
+  "bigIdea": "Nesne biyografisi, eşyanın başından geçenleri yüzeyindeki izleri ve ona ilişkin belgeleri birlikte okuyarak araştırır. Bir yama sana bir onarım öyküsü anlatabilir. Tarih ve onaran kişi için başka kanıtlar ararsın.",
   "story": [
     "Müzede yeni vitrin etiketleri hazırlanıyor. Önünde bakır bir tas var. Eğilip bakınca kenarında küçük bir yama, üzerinde de iki yuvarlak baş görüyorsun. Yanındaki kartta iri rakamlarla 1972 yazıyor. İlk cümlen “Bu tas 1972’de…” diye başlıyor. Hangi fiili seçeceksin?",
     "Kartı eline alıp küçük yazıyı okuyorsun. A. K. tası müzeye bağışlamış. Şimdi bir cümleyi bitirebilirsin. Ama tasın kenarındaki iki perçin hâlâ orada. Onları takan kişinin adı, tamirin yapıldığı yer ve tarih bu kartta yok.",
     "Bağış dosyasından bir tamir kaydı da çıktığını düşün. Aynı tasın iki perçinli yamasını tarif ediyor. Yılı 1956. Vitrin etiketinde 1972’yi silmeden ikinci bir tarih için yer açman gerekiyor. Hangi olayın tarihi hâlâ eksik?"
   ],
   "core": [
+    {
+      "heading": "Bir iz için iki soru",
+      "body": "Çukurun kenarındaki çiziklerin bir alete ait olduğunu düşündün. Önce biçimi betimle. Sonra bu biçimi açıklayabilecek başka kullanımlar ara. Bir fotoğrafta aynı çizikleri görürsen fotoğrafın çekildiği gün izlerin çoktan orada olduğunu da söyleyebilirsin."
+    },
     {
       "heading": "Nesnenin yüzeyi",
       "body": "Bir perçin, parçaları birbirine tutturan bağlantı elemanıdır. Burada iki perçin bir yamayı tutuyor. Yamayı ve perçinleri doğrudan tarif edebilirsin. Yamanın hangi hasar yüzünden takıldığı ve onarımın nerede yapıldığı için başka bilgi ararsın."
@@ -33,28 +37,31 @@ window.ACELYA_DIGEST["muzede-nesne-biyografisi"] = {
     }
   ],
   "lab": {
-    "intro": "Önce tası yalnız yüzeyinden tanımla. Kabul fişini ayrı açıp yılı bir fiille eşleştir. Sonra yeni bir belgenin hangi eksikliği gidereceğini söyle.",
+    "intro": "Tası tarif ederken tarih kullanmadan başlayabilirsin. Sonra kayıt fişini ekle ve her yılı yalnızca bağlayabildiğin olayın yanına yaz.",
     "experiments": [
       {
-        "title": "Nesnenin yüzeyi · ilk okuma",
-        "predict": "Yalnız yüzeye bakarak hangi işlemi tarif edebilirsin?",
+        "title": "Perçinleri say",
+        "predict": "Yüzeydeki onarımı göstermek için hangi iki ayrıntıyı aktarırsın?",
         "do": "“Nesnenin yüzeyi”ni aç. Yamayı tutan parçaları say ve tabandaki izi ayrı bir cümleyle yaz.",
         "observe": "Kenarda iki perçinli yama, tabanda aşınma görülüyor. Yüzeyde bir tarih yok.",
-        "explain": "Yama bir onarımı düşündürüyor. Aşınmayı sayarak kaç yıllık kullanım olduğunu bulamazsın."
+        "explain": "Yama bir onarımı düşündürüyor. Aşınmayı sayarak kaç yıllık kullanım olduğunu bulamazsın.",
+        "id": "deney-nesnenin-yuzeyi-ilk-okuma"
       },
       {
-        "title": "Müze kayıt fişi · karşılaştırma",
-        "predict": "1972’yi “yapıldı”, “onarıldı” ve “bağışlandı” fiillerinden hangisine bağlarsın?",
+        "title": "Yılın yanındaki fiil",
+        "predict": "Kayıt fişindeki 1972’yi hangi işlemle eşleştireceksin?",
         "do": "“Müze kayıt fişi”ni seç. Yılı, edinim biçimini ve bağışçının baş harflerini birlikte oku.",
         "observe": "1972’de A. K. tarafından müzeye bağışlanan bakır bir tas kaydedilmiş.",
-        "explain": "Fiş koleksiyona giriş olayına tarih veriyor. Üretim tarihi için ustanın işaretini veya yapım kaydını arayabilirsin."
+        "explain": "Fiş koleksiyona giriş olayına tarih veriyor. Üretim tarihi için ustanın işaretini veya yapım kaydını arayabilirsin.",
+        "id": "deney-muze-kayit-fisi-karsilastirma"
       },
       {
-        "title": "Kullanım izi · sınır",
-        "predict": "Yeni belge 1956’daki onarımı doğrularsa tasın yaşını hesaplayabilir misin?",
+        "title": "İki olay arası",
+        "predict": "İki tarih arasındaki fark tasın bütün yaşını verir mi?",
         "do": "Kartları yan yana getir. Animasyonda “Tarihli tamir kaydı”nı seçip iki tarihi ait oldukları olaylarla yaz.",
         "observe": "Onarım 1956’da, bağış 1972’de. Takvim yılları arasındaki fark 16.",
-        "explain": "Tas onarım sırasında zaten vardı. Yapım yılı bilinmediği için 16 yılı tasın yaşı diye yazamayız."
+        "explain": "Tas onarım sırasında zaten vardı. Yapım yılı bilinmediği için 16 yılı tasın yaşı diye yazamayız.",
+        "id": "deney-kullanim-izi-sinir"
       }
     ]
   },
@@ -73,14 +80,13 @@ window.ACELYA_DIGEST["muzede-nesne-biyografisi"] = {
     }
   ],
   "worked": {
-    "title": "Sandığın değişen kilidi",
-    "prompt": "Aynı ahşap sandığın 1930 tarihli fotoğrafında tek kilit var. 1944 tarihli fotoğrafta iki kilit görünüyor. Sandık müzeye 1961’de girmiş. İkinci kilit için nasıl bir tarih yazarsın?",
+    "title": "Fotoğraftaki kulp",
+    "prompt": "Aynı sürahinin 1930 tarihli fotoğrafında kulp sağlam. 1942 tarihli başka bir fotoğrafta kulpta bir tel var. Ne kadar kesin konuşabilirsin?",
     "steps": [
-      "Fotoğraflarda sandığın aynı yüzünün eksiksiz göründüğünü ve ikinci kilidin ilk karede bulunmadığını doğrula.",
-      "İlk fotoğraftan sonra, ikinci fotoğraf çekilene kadar en az bir değişiklik yapılmış.",
-      "1961’i koleksiyona giriş için ayır. Kilidin ustasına ya da takıldığı güne dair ek bilgi var mı, kontrol et."
+      "İki fotoğrafın aynı kulbu aynı açıdan gösterdiğini ve telin ilkinde görülebileceğini doğrula.",
+      "Gözlemini tarihlendir. İlkinde tel görünmüyor, ikincisinde görünüyor."
     ],
-    "result": "İkinci kilit 1930’daki çekimden sonra, en geç 1944’teki çekim sırasında yerindeydi. Daha dar bir aralık için ara tarihli bir görüntü ararım."
+    "result": "Telin bu aralıkta eklenmiş olması makul. Yalnız fotoğraflardan takıldığı günü ve bunu yapan kişiyi çıkaramazsın."
   },
   "misconceptions": [
     {
@@ -193,5 +199,12 @@ window.ACELYA_DIGEST["muzede-nesne-biyografisi"] = {
       "question": "Yüzeyde saydığın iki parçayı hangi tarihli kayıt anıyor?",
       "description": "1956 tarihli tamir kaydında iki perçin yazıyor. Alttaki 1972 tarihli fişte bağış ve A. K. harfleri bulunuyor."
     }
+  },
+  "reading": {
+    "question": "Vitrindeki tarih tasın yaşı mı?",
+    "intro": "Bakır tasın kenarında iki perçin, tabanında aşınmış bir halka var. Yanındaki kartta 1972 yazıyor. Bu tarih tasın ilk kez çekiçlendiği güne mi, yoksa ömrünün çok daha sonraki bir anına mı ait?",
+    "lens": "Önce yamayı tutan iki parçayı say. Sonra çizgilerin tarihleri nereye bağladığına bak. Hangi kayıtta bu iki parçayı yeniden buldun?",
+    "takeaway": "Bir nesnenin yapımı, onarımı ve müzeye kabulü farklı tarihler taşıyabilir. Bir tarihi nesneye bağlarken onun hangi olayı gösterdiğini de söyle.",
+    "practice": "Yamadan kayıt fişine geç"
   }
 };

@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="shared/workshop-response.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Termodinamik: PV Diyagramı, İş, Isı ve Çevrimler</title>
-  <meta name="description" content="Isı enerjidir ama çevrimle çalışan hiçbir makine onu tamamen işe çeviremez. Bir gazı PV diyagramında adım adım yönet, birinci yasanın defterini tut; Carnot, Otto ve Stirling'in yüzde yüze neden ulaşamadığını ölç.">
+  <meta name="description" content="İki farklı yolu aynı son duruma getir. Gazın yaptığı işler arasındaki farkı basınç ve hacim grafiğinden oku.">
   <style>
     .app-content { --c-isoT: #5eead4; --c-adiab: #a78bfa; --c-isoP: #fbbf24; --c-isoV: #f472b6; }
     [data-theme="light"] .app-content { --c-isoT: #0d9488; --c-adiab: #7c3aed; --c-isoP: #d97706; --c-isoV: #db2777; }
@@ -103,6 +103,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -111,7 +112,26 @@
 
 <div class="app-content">
   <h1>Termodinamik: PV Diyagramı, İş, Isı ve Çevrimler</h1>
-  <p class="hint">Bir süreç seç, hedefi kaydırıcıyla ya da diyagramda sürükleyerek belirle ve Uygula'ya bas. Telefonda hedef noktasını sürükle ya da diyagramda istediğin yere dokun; boş yerde parmak sayfayı kaydırır. Gazın yaptığı iş eğrinin altındaki alandır; yol başlangıca dönünce çevrelenen alan net iştir.</p>
+  <section class="field-study" data-after-concepts id="iki-genlesme" aria-labelledby="iki-genlesme-baslik">
+  <h3 id="iki-genlesme-baslik">Önce basınç mı, hacim mi?</h3>
+  <p>İki yol da 1 L ve 100 kPa ile başlıyor. Birinde önce basıncı artır, ötekinde önce genleş. İki yolun arasındaki alanı izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı iki köşeyi birleştiren iki basamaklı yol ve aradaki iş farkına karşılık gelen taralı alan." aria-describedby="iki-genlesme-sonuc">
+    <defs><linearGradient id="iki-genlesme-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-genlesme-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-genlesme-a">Son hacim <b></b></label><input id="iki-genlesme-a" type="range" min="1" max="4" step="0.1" value="3" data-unit=" L"></div>
+  <div class="field-row"><label for="iki-genlesme-b">Son basınç <b></b></label><input id="iki-genlesme-b" type="range" min="100" max="200" step="10" value="150" data-unit=" kPa"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Hacmi artır">Hacmi artır</button>
+    <label for="iki-genlesme-hiz">Hız</label>
+    <select id="iki-genlesme-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-genlesme-sonuc" for="iki-genlesme-a iki-genlesme-b"></output>
+  <p>Yalnız yatay parçalar iş yapıyor. Düşey parçalarda hacim değişmiyor.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1647,7 +1667,7 @@
   }
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   [pvC, cyC, tsC].forEach((c) => ro.observe(c));
 
   readGas();
@@ -1662,6 +1682,32 @@
   snapView();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-genlesme", ({line,path,label,box,dot,mint,gold,blue,grid,fmt},v,p)=>{
+  const x=53+(v-1)*85,y=187-(p-100)*1.32,d=(p-100)*(v-1);
+  for(const j of [100,150,200]){
+    const b=187-(j-100)*1.32;
+    line(51,b,311,b,grid,1);
+    label(26,b+4,j,blue,12);
+  }
+  for(let j=1;j<=4;j++){
+    const a=53+(j-1)*85;
+    line(a,50,a,187,grid,1);
+    label(a,204,j+" L",blue,12);
+  }
+  label(26,37,"kPa",blue,12);
+  box(53,y,x-53,187-y,"#7beec933",0);
+  for(let j=62;j<x;j+=10)line(j,y,j,187,grid,1);
+  path([[53,187],[53,y],[x,y]],gold,4);
+  path([[53,187],[x,187],[x,y]],mint,3);
+  dot(53,187,5,"white");dot(x,y,4,gold);
+  label(176,27,"Önce basınç "+fmt(p*(v-1))+" J",gold);
+  label(176,221,"Önce hacim "+fmt(100*(v-1))+" J",mint);
+  label(176,241,"Fark "+fmt(d)+" J",blue);
+  return "İş farkı "+fmt(d)+" J. "+(d?"İlk yol daha yüksek basınca karşı genleşiyor.":"İki yol çakışıyor.");
+});
 </script>
 </body>
 </html>

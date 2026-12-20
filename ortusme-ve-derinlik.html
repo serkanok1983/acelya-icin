@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Örtüşmeden derinlik okumak</title>
-  <meta name="description" content="İki renkli kâğıdı yerinden oynatmadan öndekini değiştir. Büyüteçte bir yayın ve düz bir kenarın kesişmesiyle derinliği nasıl okuduğunu keşfet.">
+  <meta name="description" content="Düz bir kâğıtta neyin önde olduğunu nasıl görüyorsun? Mavi şeridi ortaya getir. Sarıyı öne alıp dört kavşaktaki kırmızı çizgilerin yönünü karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="ortusme-ve-derinlik">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Örtüşmeden derinlik okumak</h1><p>Sarı bir levha ile mavi bir disk aynı yerde duruyor. Çizimin yalnızca küçücük bir köşesine bakarak hangisinin önde olduğunu söyleyebilir misin?</p></header>
+    <section class="field-study" data-after-concepts id="iki-serit" aria-labelledby="iki-serit-baslik">
+  <h3 id="iki-serit-baslik">Hangi şerit kesildi?</h3>
+  <p>Mavi şeridi ortaya getir. Sarıyı öne alıp dört kavşaktaki kırmızı çizgilerin yönünü karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üst üste gelen yatay ve düşey iki şeridin kenarlarında kesilen çizgiler" aria-describedby="iki-serit-sonuc">
+    <defs><linearGradient id="iki-serit-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-serit-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-serit-a">Mavi şeridin merkezi <b></b></label><input id="iki-serit-a" type="range" min="44" max="308" step="1" value="150" data-unit=" birim"></div>
+  <label for="iki-serit-b"><input type="checkbox" id="iki-serit-b">Sarı şeridi öne al</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Şeridi kaydır">Şeridi kaydır</button>
+    <label for="iki-serit-hiz">Hız</label>
+    <select id="iki-serit-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-serit-sonuc" for="iki-serit-a iki-serit-b"></output>
+  <p>Öne alınan şeridin görünür kenarları sürer. Bununla iki şerit arasındaki fiziksel uzaklığı ölçemezsin.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Üst kavşağı oku, alt kavşakta sına</h2>
       <p>Önce “Disk önde” ile sarı levhanın üst kenarını sağdan sola izle. Sonra “Levha önde” ile aynı yolu tekrarla. “Yan yana” görünümünde iki alt kavşağı da sınamayı unutma.</p>
@@ -26,5 +46,15 @@
       <details><summary>Yorumun sınırı</summary><p>Kavşak ön ve arka sırasına ipucu verir. İki parça arasındaki uzaklığı ölçmek için bu bilgi tek başına yetmez.</p></details>
     </section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-serit", ({label,box,line,blue,gold,mint},x,over)=>{
+ const vertical=()=>box(x-24,18,48,164,blue,0),horizontal=()=>box(35,73,282,54,gold,0);
+ if(over){vertical();horizontal()}else{horizontal();vertical()}
+ for(const i of [-1,1])for(const j of [-1,1])if(x+i*24>35&&x+i*24<317)line(x+i*24-(over?9:0),100+j*27-(over?0:9),x+i*24+(over?9:0),100+j*27+(over?0:9),"#9d2542",3);
+ label(176,218,over?"Yatay kenar sürüyor":"Düşey kenar sürüyor",mint,17);
+ return (over?"Mavi şerit kesildi.":"Sarı şerit kesildi.")+" Kırmızı çizgiler kesintisiz kalan kenarı izliyor. "+(x<59||x>293?"Bir kavşak çifti örtüşme bölgesinden çıktı.":"Dört kavşağı da görebilirsin.");
+});
+</script>
 </body>
 </html>

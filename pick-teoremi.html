@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?">
+  <meta name="description" content="Bir dikdörtgeni çapraz kesince içerideki noktalara ne olur? Yüksekliği dört birim olan dikdörtgenin tabanını değiştir.">
   <title>Kafes Noktalarından Alan: Pick Teoremi</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="pick-teoremi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Kafes Noktalarından Alan: Pick Teoremi</h1><p>Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?</p></header>
+<section class="field-study" data-after-concepts id="yarim-kafes" aria-labelledby="yarim-kafes-baslik">
+  <h3 id="yarim-kafes-baslik">Köşegeni izle</h3>
+  <p>Yüksekliği dört birim olan dikdörtgenin tabanını değiştir. Köşegenden kesince hangi iç noktaların sınır rengine geçtiğini bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kareli zeminde iç noktaları ve kenar noktaları farklı renkli dikdörtgen ve dik üçgen" aria-describedby="yarim-kafes-sonuc">
+    <defs><linearGradient id="yarim-kafes-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#yarim-kafes-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="yarim-kafes-a">Taban <b></b></label><input id="yarim-kafes-a" type="range" min="1" max="8" step="1" value="4" data-unit=""></div>
+  <label for="yarim-kafes-b"><input type="checkbox" id="yarim-kafes-b">Köşegenden kes</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Tabanı uzat">Tabanı uzat</button>
+    <label for="yarim-kafes-hiz">Hız</label>
+    <select id="yarim-kafes-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="yarim-kafes-sonuc" for="yarim-kafes-a yarim-kafes-b"></output>
+  <p>Sarı sınır noktalarını köşelerle birlikte yalnız bir kez say. Turkuaz noktalar içeride. Gri olanlar çokgenin dışında.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Dikdörtgenin eni</h2>
       <p>Yüksekliği iki birim olan bir dikdörtgen çiz. Bütün köşeler ızgara kesişimlerinde bulunuyor. Eni birer birim artırırken sınırda ve içte kalan kesişimleri say. Her köşe iki kenara ait görünse de sınır listesine yalnız bir kez girer.</p>
@@ -44,5 +65,21 @@
       });
     }
   </script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("yarim-kafes", ({line,path,dot,label,gold,mint,grid},w,cut)=>{
+    const X=i=>176+(i-w/2)*36,Y=j=>190-j*36;
+    const p=[[X(0),Y(0)],[X(w),Y(0)],[X(0),Y(4)],[X(0),Y(0)]];
+    if(!cut)p.splice(2,0,[X(w),Y(4)]);path(p,mint,2,"#245562");
+    let a=0,b=0;
+    for(let i=0;i<=w;i++)for(let j=0;j<=4;j++){
+      const k=4*i+w*j,on=cut?k<=4*w:true,edge=!i||!j||(cut?k===4*w:i===w||j===4);
+      if(on)edge?b++:a++;dot(X(i),Y(j),5,!on?grid:edge?gold:mint);
+    }
+    label(176,24,"İç "+a+" · Sınır "+b);label(176,228,"Alan "+(a+b/2-1),gold);
+    return a+" + "+b+" ÷ 2 − 1 = "+(a+b/2-1)+" birimkare.";
+  });
+</script>
 </body>
 </html>

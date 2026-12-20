@@ -1,24 +1,28 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
   "slug": "kanonda-giris-araligi",
-  "predict": "Üstteki do başladığında altta hangi nota çalıyor olacak? İki ses kaç vuruşu paylaşacak?",
+  "predict": "Üstteki ilk do, alttaki hangi notayla buluşacak? Birlikte kaç vuruş kalacak?",
   "transfer": {
-    "prompt": "Bir koroda üç grup aynı sekiz vuruşluk cümleye ikişer vuruş arayla giriyor. Üç grubu birden kaç vuruş boyunca duyarsın?",
-    "answer": "Üçüncü grup başladığında ilk grup dört vuruşu tamamlamıştır. İlk grubun cümlesi bitene kadar dört vuruş daha geçer. Üç sesin üst üste geldiği bölüm bu dört vuruştur."
+    "prompt": "İki kişi beşer saniye boyunca konuşuyor. İkinci kişi ilkinden üç saniye sonra başlıyor. Sekiz saniyelik kayıtta neden on saniyelik konuşma var?",
+    "answer": "Üçüncü saniyeden beşinciye kadar iki kişi birlikte konuşur. Bu iki saniye iki konuşmacının sürelerine de dâhildir. Kaydın süresini bulurken beş artı beşten iki çıkarılır."
   },
   "title": "Kanonda ikinci ses ne zaman girer?",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki çalgı, tek ezgi. İkinci çalgının girişini bir vuruş geciktir. Hangi notaların birlikte duyulduğunu bul ve ortak süreyi ölç.",
-  "hook": "Sen do, re, mi diye söylerken arkadaşın aynı ezgiye senin re notanda katılıyor. Bir dahaki denemede mi notasını bekliyor. Birlikte söylemek için kaç vuruşunuz kaldı?",
-  "bigIdea": "Kanonda bir ses ezgiyi başlatır, diğeri onu belirli bir gecikmeyle izler. Üçer notalık bu iki cümlede beklediğin her vuruş, birlikte çalabileceğin süreden bir vuruş eksiltir.",
+  "tagline": "İki partinin giriş aralığını ve uzunluğunu değiştirerek ortak vuruşları duyuyor.",
+  "hook": "Bir ezgiyi geç başlatınca neresi iki sesli kalır? Sen do, re, mi söyle. Arkadaşın ilk notanı bir oktav yukarıdan tekrarlasın ama ikinci vuruşu beklesin. Onun ilk do’su hangi sesinle buluşacak?",
+  "bigIdea": "Kanonda sonraki ses bir öncekinin ezgisini belirli bir gecikmeyle izler. Bu gecikme, ayrı ayrı aynı diziyi söyleyen iki kişinin birlikte hangi aralıkları duyuracağını belirler.",
   "story": [
     "Masaya iki elini koy. Sol elinin üç parmağıyla sırayla do, re, mi seslerini temsil et. Sol elin re’ye geldiğinde sağ elin do ile başlasın. İki elin aynı anda masaya değdiği anları say. Bitirdiğinde sağ elinin son parmağı bir an tek başına kalacak.",
     "Bir kez daha dene. Sağ elini bu kez sol elin mi’ye ulaşıncaya kadar beklet. Her iki el yine üçer kez masaya vurdu. Peki iki elin birlikte vurduğu kaç an kaldı? Altı ayrı notayı saymak sana bunu söyleyemez. Hangi iki notanın aynı anda başladığını da bilmen gerekiyor.",
     "Bir kanonu dinlerken kulağını iki türlü kullanabilirsin. Bir çalgıyı başından sonuna izlersen ezginin nasıl tekrarlandığını duyarsın. Her vuruşta iki çalgıya birden kulak verirsen aynı ezgiden doğan farklı ses çiftlerini yakalarsın. Çizimi durdur ve bir sütunu yukarıdan aşağıya oku."
   ],
   "core": [
+    {
+      "heading": "İki şeridi kaydır",
+      "body": "Notaları iki ayrı kâğıda eşit aralıklarla yaz. Kâğıtları aynı hizaya koyarsan ilk nota ilk notayla buluşur. İkinci kâğıdı bir göz sağa çekince onun ilk notası üsttekinin ikincisiyle aynı sütuna düşer."
+    },
     {
       "heading": "Beklediğin vuruşu da say",
       "body": "Öncü ses ilk vuruşta başlıyor. İzleyen ses bir vuruş beklerse ikinci vuruşta, iki vuruş beklerse üçüncüde girer. Gecikmeyi bulmak için girişlerin sıra numaralarını birbirinden çıkar. İki diye sayarken başlamak bir vuruş beklemek demektir."
@@ -33,27 +37,27 @@ window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
     }
   ],
   "lab": {
-    "intro": "Animasyonda birlikte çalınan notaları bağlantı çizgilerinden bul. Alttaki icralar aynı cümleyi daha hızlı çalıyor. Süreyi hesaplarken bu kayıtlarda bir vuruşun 0,4 saniye olduğunu kullan.",
+    "intro": "Kısa ezgiyi bir ve iki vuruş gecikmeyle dinle. Alttaki iki icrada da ilk ortak nota çiftini bul.",
     "experiments": [
       {
-        "title": "İlk ortak notayı yakala",
-        "predict": "Bir vuruş bekleyen çalgı alttaki hangi sesle birlikte girecek?",
+        "title": "Üst sesin girişi",
+        "predict": "Bir vuruşluk beklemeden sonra altta hangi tuş yanar?",
         "do": "Bir vuruş sonra seçeneğini aç. Üstteki ilk çubuğun sol kenarından aşağı bak.",
         "observe": "Üstte do, altta re aynı anda başlıyor. Bir sonraki sütunda üstte re, altta mi var.",
         "explain": "İki çalgının da duyulduğu iki sütun buldun. Her biri 0,4 saniye sürdüğüne göre ortak süre 0,8 saniye.",
         "id": "deney-bir-vurus-sonra-ilk-okuma"
       },
       {
-        "title": "Tek başına kalan notalar",
-        "predict": "İkinci giriş için iki vuruş beklersen üst ezginin hangi notalarını yalnız duyarsın?",
+        "title": "Yalnız biten sesler",
+        "predict": "İki vuruş bekleyen partinin kaç notası ilk ses sustuktan sonra çalınır?",
         "do": "İki vuruş sonra seçeneğinde alttaki mi’nin sağ ucundan yukarı bir çizgi çek.",
         "observe": "Üstteki re ve mi bu çizginin sağında. Alttaki ses sustuktan sonra ikisini tek başına duyarsın.",
         "explain": "Giriş iki vuruş gecikince üst sesin son iki vuruşu yalnız kalır. İkinci çalgı ezgiyi yetiştirmek için hızlanmıyor.",
         "id": "deney-iki-vurus-sonra-karsilastirma"
       },
       {
-        "title": "Boş sütunu açıkla",
-        "predict": "Bir vuruş gecikmeli icra neden iki saniyelik cetvelin sonuna kadar uzanmıyor?",
+        "title": "Son sütun",
+        "predict": "Bir vuruş ek beklemek bitişi kaç vuruş geciktirir?",
         "do": "Yan yana görünümde iki kaydın son notasının nerede bittiğine bak. Beşinci vuruşu bul.",
         "observe": "İlkinde dört vuruş sonunda sesler kesiliyor. İkincisinde beşinci vuruşta üstteki mi sürüyor.",
         "explain": "İki kaydı aynı cetvelde görmek için uzun olanın süresini kullandık. İlkinde en sağdaki boşluk ek bir nota sayılmaz.",
@@ -76,14 +80,13 @@ window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
     }
   ],
   "worked": {
-    "title": "Son notayı kim taşıyor?",
-    "prompt": "İki çalgı da beş vuruşluk aynı cümleyi birer kez çalıyor. İkincisi üç vuruş bekliyor. Bir vuruş yarım saniyeyse birlikte ve toplam ne kadar çalarlar?",
+    "title": "Dört notalık bir kanon",
+    "prompt": "İki parti dörder vuruş sürüyor. İkinci parti iki vuruş beklerse birlikte geçirilen süre ve toplam süre kaç vuruş?",
     "steps": [
-      "İlk çalgı 1’den 5’e kadar çalar. İkincisi 4’te girer, 8’in sonunda susar.",
-      "Ortak sütunlar 4 ve 5. İki vuruş yarımşar saniyeden bir saniye eder.",
-      "İlk sesten son sesin bitimine kadar sekiz vuruş geçti. Toplam süre dört saniye."
+      "İlk parti 1–4, ikincisi 3–6 arasındaki sütunları doldurur.",
+      "3 ve 4. sütunlar ortaktır. Başlangıçtan sona altı ayrı sütun bulunur."
     ],
-    "result": "Bir saniye birlikte çaldılar. Tek tek süreleri toplarsan beş saniye bulursun, çünkü birlikte çaldıkları bir saniyeyi iki kere saymış olursun."
+    "result": "Sekiz ayrı nota duyulur. İkili vuruşları bir kez sayınca toplam süre altı vuruştur."
   },
   "misconceptions": [
     {
@@ -196,5 +199,12 @@ window.ACELYA_DIGEST["kanonda-giris-araligi"] = {
       "question": "Üstteki do ile alttaki mi’den sonra bir bağlantı daha kurulabilir mi?",
       "description": "Üçüncü sütunda üstteki do alttaki mi ile eşleşiyor. Alttaki ezginin son notasına geldik."
     }
+  },
+  "reading": {
+    "question": "Bir ezgiyi geç başlatınca neresi iki sesli kalır?",
+    "intro": "Sen do, re, mi söyle. Arkadaşın ilk notanı bir oktav yukarıdan tekrarlasın ama ikinci vuruşu beklesin. Onun ilk do’su hangi sesinle buluşacak?",
+    "lens": "İki satırı aynı anda kesen dikey çizgiyi izle. İlk ikiliyi bulduktan sonra dolu iki kutusu olan sütunları say.",
+    "takeaway": "Her partinin süresi sabit kalsa bile giriş geciktikçe ortak bölüm kısalır. Girişe kadar tek başına duyduğun seslerle iki partinin birlikte söylediği vuruşları ayır.",
+    "practice": "Ortak vuruşların yerini seç"
   }
 };

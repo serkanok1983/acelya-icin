@@ -1,59 +1,79 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["farey-komsulari"] = {
   "slug": "farey-komsulari",
-  "predict": "İki komşunun arasında beliren ilk kesrin paydası kaç olacak?",
+  "predict": "Aralığı 1/3 ile 1/2 arasına taşırsan gereken ilk payda da değişir mi?",
   "transfer": {
-    "prompt": "Bir cetvelde birimin 2/5’i ile 3/7’si arasına yeni bir işaret koyacaksın. Paydası en çok 10 olan bir kesirle bunu yapabilir misin?",
-    "answer": "Çapraz çarpımların farkı 3 × 5 − 2 × 7 = 1’dir. Bu iki komşunun arasına girecek bir kesrin paydası en az 5 + 7 = 12 olmalıdır. İlk mümkün işaret 5/12’dir."
+    "prompt": "Bu kuralı 1/4 ile 3/4 için doğrudan kullanabilir misin?",
+    "answer": "Çapraz çarpımların farkı 8. Koşul sağlanmıyor. 4/8 içeride olsa da aynı değeri 1/2 diye yazabilirim. En küçük payda 8 olamaz."
   },
   "title": "Farey Komşuları ve Aradaki İlk Kesir",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?",
-  "hook": "İki komşu kesrin arasına bir çentik daha koymak istiyorsun. Cetveli kaç eşit parçaya bölersen ilk kez bu aralığın içine bir çentik düşer? Bir uca değen çentikle aralığın içine giren çentiği ayır.",
-  "bigIdea": "Pozitif paydalı a/b ile c/d için payları ve paydaları ayrı toplayarak (a + c)/(b + d) elde edilir. bc − ad = 1 ise aralarında bulunan her indirgenmiş kesrin paydası en az b + d olur.",
+  "tagline": "İki kesrin arasına giren en küçük payda nasıl bulunur? Bir cetveli eş parçalara böl ve açık aralığa giren çentikleri say.",
+  "hook": "İki kesrin arasına giren en küçük payda nasıl bulunur? Bir cetvelde yarım ile üçte iki arasına bir çentik koyacaksın. Cetveli olabildiğince az eş parçaya bölmek istiyorsun. Uçlardan birine denk gelmek yeterli değil.",
+  "bigIdea": "İki sade kesri çapraz çarptığında sonuçlar arasında tam bir birim fark varsa bu Farey komşularının arasına girebilen en küçük payda, iki paydanın toplamıdır.",
   "story": [
     "Bir cetvelin sol işareti 1/2, sağ işareti x/(2x − 1). İki işaret yaklaştıkça araya ilk hangi paydalı işaretin sığacağını araştırıyorsun. Sağdaki sayının payını seç ve üç değerin sırasını karşılaştır. Sağ uç 2/3 iken yeni kesir kaçtır?",
     "Arada sonsuz sayıda kesir vardır. Komşuluk, paydalara bir üst sınır koyduğunda anlam kazanır. Burada b + d − 1 sınırına kadar iki uç komşudur. Sınır b + d'ye çıkarılınca yeni kesir araya girer. Aradaki u/v kesri için bu − av ve cv − du sayıları pozitif tam sayıdır. Bunları sırasıyla d ve b ile çarpıp topla. bc − ad = 1 olduğunda toplam v eder. Böylece v ≥ b + d sınırı doğrudan tam sayıların yapısından çıkar."
   ],
   "core": [
     {
-      "heading": "Farey dizisi",
-      "body": "Sıfır ile bir arasındaki indirgenmiş kesirleri, paydaları verilen sınırı aşmayacak biçimde sıralayan dizi. Pozitif paydalı a/b ile c/d için payları ve paydaları ayrı toplayarak (a + c)/(b + d) elde edilir. bc − ad = 1 ise aralarında bulunan her indirgenmiş kesrin paydası en az b + d olur."
+      "heading": "Çarpımları karşılaştır",
+      "body": "Yarım ile üçte ikiyi altıda üç ve altıda dört diye yaz. Çapraz çarpımlar 3 ve 4 olduğu için aralarında bir birim fark var. Bu, komşuluk koşulunun gerçekleştiğini gösterir.",
+      "more": "Farey dizisi",
+      "further": [
+        "<strong>Farey dizisi</strong> Sıfır ile bir arasındaki indirgenmiş kesirleri, paydaları verilen sınırı aşmayacak biçimde sıralayan dizi. Pozitif paydalı a/b ile c/d için payları ve paydaları ayrı toplayarak (a + c)/(b + d) elde edilir. bc − ad = 1 ise aralarında bulunan her indirgenmiş kesrin paydası en az b + d olur."
+      ]
     },
     {
-      "heading": "Ara kesir",
-      "body": "İki kesrin paylarını ve paydalarını ayrı toplayarak elde edilen kesir. Çapraz farkı hesapla. 2 × 4 − 1 × 7 = 1 olduğundan komşuluk koşulu sağlanır. Payları toplayınca 5, paydaları toplayınca 9 elde edilir. 1/2 < 5/9 < 4/7 sırasını çapraz çarparak denetle."
+      "heading": "Ara kesri yerleştir",
+      "body": "Payları toplayınca 1 + 2 = 3, paydaları toplayınca 2 + 3 = 5 bulunur. Böylece 3/5 elde edilir. İki uçla çapraz çarparak bu kesrin gerçekten arada olduğunu sınayabilirsin.",
+      "more": "Ara kesir",
+      "further": [
+        "<strong>Ara kesir</strong> İki kesrin paylarını ve paydalarını ayrı toplayarak elde edilen kesir. Çapraz farkı hesapla. 2 × 4 − 1 × 7 = 1 olduğundan komşuluk koşulu sağlanır. Payları toplayınca 5, paydaları toplayınca 9 elde edilir. 1/2 < 5/9 < 4/7 sırasını çapraz çarparak denetle."
+      ]
     },
     {
-      "heading": "Çapraz fark",
-      "body": "Sağ pay ile sol paydanın çarpımından diğer çapraz çarpımın çıkarılması. Farkın payı çapraz çarpım farkı olan birdir. Payda 2 × 13, uzaklık 1/26 olur. Arada sonsuz sayıda kesir vardır. Komşuluk, paydalara bir üst sınır koyduğunda anlam kazanır. Burada b + d − 1 sınırına kadar iki uç komşudur. Sınır b + d'ye çıkarılınca yeni kesir araya girer."
+      "heading": "Daha küçüğünü ele",
+      "body": "p/q aradaysa 2p − q ile 2q − 3p pozitif tam sayılardır. İlkinin üç katıyla ikincinin iki katını topla. Sonuç q olur. Her fark en az bir olduğundan q en az 3 + 2 olmalı.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Çapraz fark</strong> Sağ pay ile sol paydanın çarpımından diğer çapraz çarpımın çıkarılması. Farkın payı çapraz çarpım farkı olan birdir. Payda 2 × 13, uzaklık 1/26 olur. Arada sonsuz sayıda kesir vardır. Komşuluk, paydalara bir üst sınır koyduğunda anlam kazanır. Burada b + d − 1 sınırına kadar iki uç komşudur. Sınır b + d'ye çıkarılınca yeni kesir araya girer.",
+        "<strong>undefined</strong>",
+        "1/2 ile 4/7 arasında paydası en küçük kesir hangisidir?",
+        "Çapraz farkı hesapla. 2 × 4 − 1 × 7 = 1 olduğundan komşuluk koşulu sağlanır.",
+        "Payları toplayınca 5, paydaları toplayınca 9 elde edilir. 1/2 < 5/9 < 4/7 sırasını çapraz çarparak denetle.",
+        "En küçük mümkün payda 9'dur ve 5/9 bu paydaya ulaşır."
+      ]
     }
   ],
   "lab": {
-    "intro": "Önce tahminini kaydet. Sağ kesrin payı ayarını değiştirince “Kesrin değeri” satırlarını aynı ölçek üzerinde karşılaştırabilirsin.",
+    "intro": "Sağdaki komşuyu değiştirip aralık daralırken ilk paydayı izle.",
     "experiments": [
       {
-        "title": "Sağ kesrin payı · 2",
-        "predict": "Sağ uç 2/3 iken yeni kesir kaçtır?",
+        "title": "İlk işaret",
+        "predict": "Yarım ile üçte iki arasına beşten küçük bir payda sığar mı?",
         "do": "“Sağ kesrin payı” ayarını 2 olarak seç. Bu durumu karşılaştırma için sabitle.",
         "observe": "Sol kesir 1/2 = 0,5 / Ara kesir = 0,6 / Sağ kesir 2/3 = 0,666667. Ara kesir 3/5. Çapraz çarpım farkı 1.",
-        "explain": "Paylar 1 + 2, paydalar 2 + 3 olur. 3/5 iki uç arasına girer."
+        "explain": "Paylar 1 + 2, paydalar 2 + 3 olur. 3/5 iki uç arasına girer.",
+        "id": "deney-sag-kesrin-payi-2"
       },
       {
-        "title": "Sağ kesrin payı · 4",
-        "predict": "Sağ uç 4/7 olunca araya paydası 8 olan bir kesir sığar mı?",
+        "title": "Sağ uç yaklaşırsa",
+        "predict": "Sağ uç 4/7 iken ilk iç kesrin paydası ne olur?",
         "do": "“Sağ kesrin payı” ayarını 4 olarak seç. Sabit örnekle yan yana oku.",
         "observe": "Sol kesir 1/2 = 0,5 / Ara kesir = 0,555556 / Sağ kesir 4/7 = 0,571429. Ara kesir 5/9. Çapraz çarpım farkı 1.",
-        "explain": "Çapraz fark birdir ve aradaki paydanın en az dokuz olması gerekir."
+        "explain": "Çapraz fark birdir ve aradaki paydanın en az dokuz olması gerekir.",
+        "id": "deney-sag-kesrin-payi-4"
       },
       {
-        "title": "Sağ kesrin payı · 7",
-        "predict": "Sağdaki pay 7 iken uçlar birbirinden ne kadar uzaktadır?",
+        "title": "Dar aralığı ölç",
+        "predict": "Sağ uç 7/13 olunca içerideki ilk çentik hangi paydada görünür?",
         "do": "“Sağ kesrin payı” ayarını 7 olarak seç. İlk tahmininde hangi sayı ya da ilişkinin değiştiğini belirt.",
         "observe": "Sol kesir 1/2 = 0,5 / Ara kesir = 0,533333 / Sağ kesir 7/13 = 0,538462. Ara kesir 8/15. Çapraz çarpım farkı 1.",
-        "explain": "Farkın payı çapraz çarpım farkı olan birdir. Payda 2 × 13, uzaklık 1/26 olur."
+        "explain": "Farkın payı çapraz çarpım farkı olan birdir. Payda 2 × 13, uzaklık 1/26 olur.",
+        "id": "deney-sag-kesrin-payi-7"
       }
     ]
   },
@@ -72,12 +92,14 @@ window.ACELYA_DIGEST["farey-komsulari"] = {
     }
   ],
   "worked": {
-    "prompt": "1/2 ile 4/7 arasında paydası en küçük kesir hangisidir?",
+    "title": "İki komşu daha",
+    "prompt": "1/2 ile 3/5 arasındaki en küçük paydalı kesir nedir?",
     "steps": [
-      "Çapraz farkı hesapla. 2 × 4 − 1 × 7 = 1 olduğundan komşuluk koşulu sağlanır.",
-      "Payları toplayınca 5, paydaları toplayınca 9 elde edilir. 1/2 < 5/9 < 4/7 sırasını çapraz çarparak denetle."
+      "Çarpımlar 1 × 5 = 5 ve 2 × 3 = 6. Fark bir.",
+      "Payların toplamı 4, paydaların toplamı 7.",
+      "4/7 yarımdan büyük çünkü 8 > 7. Aynı zamanda 3/5’ten küçük çünkü 20 < 21."
     ],
-    "result": "En küçük mümkün payda 9'dur ve 5/9 bu paydaya ulaşır."
+    "result": "Aradaki ilk payda 7 ve ilk çentik 4/7 olur."
   },
   "misconceptions": [
     {
@@ -121,14 +143,14 @@ window.ACELYA_DIGEST["farey-komsulari"] = {
   },
   "quiz": [
     {
-      "question": "Sağ kesrin payı → 2. “Ara kesir” satırında hangi değeri bulursun?",
+      "question": "1/3 ile 1/2 arasındaki ilk ara kesir hangisidir?",
       "options": [
-        "≈ 0,6",
-        "≈ 0,555556",
-        "≈ 0,533333"
+        "2/5",
+        "1/4",
+        "2/3"
       ],
       "answer": 0,
-      "explanation": "Paylar 1 + 2, paydalar 2 + 3 olur. 3/5 iki uç arasına girer. Ara kesir 3/5. Çapraz çarpım farkı 1."
+      "explanation": "Çapraz çarpımların farkı bir. Payların toplamı iki, paydaların toplamı beş."
     },
     {
       "question": "Farey Komşuları ve Aradaki İlk Kesir örneğinden hangi yorum çıkarılabilir?",
@@ -175,5 +197,24 @@ window.ACELYA_DIGEST["farey-komsulari"] = {
       "note": "Payları ve paydaları ayrı ayrı toplayarak ara kesrin nasıl kurulduğunu tanımlar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İki kesrin arasına giren en küçük payda nasıl bulunur?",
+    "intro": "Bir cetvelde yarım ile üçte iki arasına bir çentik koyacaksın. Cetveli olabildiğince az eş parçaya bölmek istiyorsun. Uçlardan birine denk gelmek yeterli değil.",
+    "lens": "Soluk çentiklerden hangilerinin aralığın sınırlarına değdiğini izle. İlk iç çentiğin paydasını bul.",
+    "practice": "İlk ara kesri yakala",
+    "takeaway": "Uçlarla aynı değeri veren yazımları ele. Çapraz çarpımların farkı tam birse payları ve paydaları ayrı ayrı toplayarak ilk ara kesri bulabilirsin."
+  },
+  "moments": {
+    "1/2 ve 2/3": {
+      "at": 740,
+      "question": "Dördüncü paydanın hangi çentiği sol uçta kaldı?",
+      "description": "2/4 tam olarak 1/2 eder. Açık aralığın içine henüz girmedi."
+    },
+    "1/3 ve 1/2": {
+      "at": 740,
+      "question": "Aynı 2/4 çentiği bu kez nerede?",
+      "description": "Bu kez sağ uç 1/2. 2/4 çentiği sağ uçta kaldığı için yine sayılmıyor."
+    }
+  }
 };

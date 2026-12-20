@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Maden Mühendisliği: Tenör, Açık Ocak ve Cevher Hazırlama</title><meta name="description" content="Bir ton cevherden kaç kilo konsantre çıkar, ocak nereye kadar kazılır, değirmen ve fan ne kadar elektrik ister? Kütle dengesi, nihai ocak sınırı, Bond yasası ve havalandırma hesabını kendin yap."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Maden Mühendisliği: Tenör, Açık Ocak ve Cevher Hazırlama</title><meta name="description" content="Bir ürünün metal oranı düşerken daha çok metal toplayabilir misin? Ürün kütlesiyle kazanımı ayrı ayrı değiştir."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
 .mm-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.mm-tabs button{flex:1;padding:14px 8px;font:inherit;font-size:.86rem}.mm-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .mm-h{font-size:1.12rem;margin:30px 0 14px}.mm-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:start}.mm-grid>div{min-width:0}
 .mm-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:16px;min-width:0}.mm-panel h3,.mm-plate h3{font-size:1.02rem;margin:0}
@@ -15,10 +15,30 @@ body.app-page canvas.mm-canvas{display:block;width:100%;height:auto;aspect-ratio
 .mm-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.mm-sources summary{cursor:pointer;color:var(--accent)}.mm-sources a{overflow-wrap:anywhere}
 button:focus-visible,select:focus-visible,input:focus-visible,.mm-table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.mm-grid,.mm-bottom{grid-template-columns:1fr}.mm-panel{padding:16px}.mm-tabs button{font-size:.76rem;padding:12px 6px}.mm-stat strong{font-size:1rem}body.app-page canvas.mm-canvas{aspect-ratio:1.15}body.app-page canvas.mm-canvas.mm-short{aspect-ratio:1.5}.mm-table{font-size:.75rem}.mm-table td,.mm-table th{padding:8px 6px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-muhendislik.js"></script>
-</head><body class="app-page" data-page="maden-muhendisligi"><main class="app-content"><h1>Maden Mühendisliği: Tenör, Açık Ocak ve Cevher Hazırlama</h1><p class="hint">Yüz ton kayanın bir tonu bakır. O bir tonu bulmak, kazmak ve ayırmak için kaç ton kaya, kaç kilovatsaat ve kaç metreküp hava gerekir? Üç sekmede hesabı kendin yap.</p><div class="mm-tabs" role="tablist" aria-label="Maden mühendisliği deneyleri"><button type="button" class="app-btn-ghost" id="tab-conc" role="tab" aria-controls="panel-conc" aria-selected="true" tabindex="0">01 · Tenör ve verim</button><button type="button" class="app-btn-ghost" id="tab-pit" role="tab" aria-controls="panel-pit" aria-selected="false" tabindex="-1">02 · Açık ocak</button><button type="button" class="app-btn-ghost" id="tab-mill" role="tab" aria-controls="panel-mill" aria-selected="false" tabindex="-1">03 · Ufalama ve hava</button></div>
+</head><body class="app-page" data-page="maden-muhendisligi"><main class="app-content"><h1>Maden Mühendisliği: Tenör, Açık Ocak ve Cevher Hazırlama</h1><section class="field-study" data-after-concepts id="iki-urun" aria-labelledby="iki-urun-baslik">
+  <h3 id="iki-urun-baslik">İki paydayı dene</h3>
+  <p>100 ton beslemede 5 ton metal var. Ürün kütlesini artır, sonra ürüne geçen metali değiştir. %80 kazanım ve %20 tenör sağlayan ikiliyi bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Sarı bölümler metali gösteriyor. Üst çubuk ürünün, alt çubuk ilk metalin tamamını temsil eder." aria-describedby="iki-urun-sonuc">
+    <defs><linearGradient id="iki-urun-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-urun-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-urun-a">Ürün kütlesi <b></b></label><input id="iki-urun-a" type="range" min="5" max="25" step="1" value="10" data-unit=" t"></div>
+  <div class="field-row"><label for="iki-urun-b">Üründeki metal <b></b></label><input id="iki-urun-b" type="range" min="1" max="5" step="0.5" value="3" data-unit=" t"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Ürünü büyüt">Ürünü büyüt</button>
+    <label for="iki-urun-hiz">Hız</label>
+    <select id="iki-urun-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-urun-sonuc" for="iki-urun-a iki-urun-b"></output>
+  <p>Çubukların ölçekleri farklı. Birinde bütün ürün, diğerinde yalnız metal yüzde yüz sayılıyor.</p>
+</section><div class="mm-tabs" role="tablist" aria-label="Maden mühendisliği deneyleri"><button type="button" class="app-btn-ghost" id="tab-conc" role="tab" aria-controls="panel-conc" aria-selected="true" tabindex="0">01 · Tenör ve verim</button><button type="button" class="app-btn-ghost" id="tab-pit" role="tab" aria-controls="panel-pit" aria-selected="false" tabindex="-1">02 · Açık ocak</button><button type="button" class="app-btn-ghost" id="tab-mill" role="tab" aria-controls="panel-mill" aria-selected="false" tabindex="-1">03 · Ufalama ve hava</button></div>
 <section id="panel-conc" role="tabpanel" aria-labelledby="tab-conc">
 <h2 class="mm-h">A · İki ürün formülü: üç tenörden bütün tesis</h2>
 <div class="mm-grid"><div><div class="mm-plate"><h3>Kütle ve metal nereye gidiyor?</h3><canvas class="mm-canvas " id="sankeyCanvas" role="img" aria-label="Kütle ve metal nereye gidiyor?"></canvas><p class="mm-caption">Üstte kütle, altta metal akışı; bant kalınlığı akışla orantılıdır. Kütlenin küçük bir dilimi metalin büyük bölümünü taşır: zenginleştirme budur.</p></div>
@@ -71,7 +91,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.mm-table-wrap:foc
 <div class="mm-formula">Δp = R·Q², R = k·L·Ç/A³<br>Seri: R = ΣRᵢ; paralel: 1/√R = Σ 1/√Rᵢ<br>Hava gücü = Δp·Q = R·Q³<br>Q_gerekli = q·(1 − c_sınır)/c_sınır</div>
 <p class="mm-note">Ç çevre, A kesit alanıdır. Galeriler 4 m × 3 m (A = 12 m², Ç = 14 m); kuyular daireseldir. Fan eğrisi p = s²·p₀·(1 + 0,3x − 0,5x² − 0,8x³), x = Q/(s·250 m³/s), s devir oranı: gerçek bir fanın kataloğu değil, öğretim eğrisi. Hava sıkışmaz (1,2 kg/m³), kaçak ve doğal çekiş yok.</p>
 <p class="mm-note">Metan sınırı ülkeye, ocağın yerine ve mevzuata göre değişir; buradaki kaydırıcı yalnız hesabı gösterir, bir yönetmelik değeri değildir. Giren hava metansız, pano iyi karışmış tek hacim sayılır; gerçekte tavanda biriken metan tabakası ortalamadan çok daha zengin olabilir.</p></aside></div></section>
-<details class="mm-sources"><summary>Model sınırları ve kaynaklar</summary><p>Bu sayfa bir hesap laboratuvarıdır; gerçek bir ocağın, tesisin ya da havalandırma planının tasarımı için kullanılamaz. Bütün fiyatlar, maliyetler, tenörler, iş indeksleri, sürtünme katsayıları ve fan eğrisi öğretim değeridir; hiçbiri belirli bir işletmeye, ülkeye ya da yıla ait değildir. Sayılar Türkçe yazımla gösterilir: ondalık virgül, binlik nokta. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p><ul><li><a href="https://en.wikipedia.org/wiki/Comminution">Wikipedia · Comminution</a>: Bond yasasının sözlü ifadesi (kırılma işi, ürün tane çapının karekökü ile ters orantılı) ve Kick ile Rittinger yasaları.</li><li><a href="https://en.wikipedia.org/wiki/Mill_(grinding)">Wikipedia · Mill (grinding)</a>: bilyalı değirmen gücü için kullanılan 10·W_i katsayılı Bond bağıntısı; enerji ve iş indeksi metrik ya da kısa ton başına kWh, F₈₀ ve P₈₀ mikrometre. Üç yasanın her birinin dar bir tane boyu aralığını betimleyebileceği (Hukki) notu da oradadır.</li><li><a href="https://en.wikipedia.org/wiki/Atkinson_resistance">Wikipedia · Atkinson resistance</a>: kare yasası, R = k·L·S/A³ bağıntısı ve N·s²/m⁸ birimi.</li><li><a href="https://en.wikipedia.org/wiki/Closure_problem">Wikipedia · Closure problem</a>: açık ocağın blok modeli olarak kurulması, Lerchs ve Grossmann (1965), en büyük akışa indirgeme (Picard, 1976).</li><li><a href="https://en.wikipedia.org/wiki/Cut-off_grade">Wikipedia · Cut-off grade</a>: kesme tenörünün tanımı.</li><li><a href="https://en.wikipedia.org/wiki/Firedamp">Wikipedia · Firedamp</a>: grizunun %4 ile %16 arasındaki derişimlerde patlayıcı olduğu bilgisi; sayfadaki sınır kaydırıcısı bu aralığın çok altında kalır.</li></ul><p>Kaynaklar 11 Kasım 2026'da açıldı.</p></details></main><script>
+<details data-reading-sources class="mm-sources"><summary>Model sınırları ve kaynaklar</summary><p>Bu sayfa bir hesap laboratuvarıdır; gerçek bir ocağın, tesisin ya da havalandırma planının tasarımı için kullanılamaz. Bütün fiyatlar, maliyetler, tenörler, iş indeksleri, sürtünme katsayıları ve fan eğrisi öğretim değeridir; hiçbiri belirli bir işletmeye, ülkeye ya da yıla ait değildir. Sayılar Türkçe yazımla gösterilir: ondalık virgül, binlik nokta. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p><ul><li><a href="https://en.wikipedia.org/wiki/Comminution">Wikipedia · Comminution</a>: Bond yasasının sözlü ifadesi (kırılma işi, ürün tane çapının karekökü ile ters orantılı) ve Kick ile Rittinger yasaları.</li><li><a href="https://en.wikipedia.org/wiki/Mill_(grinding)">Wikipedia · Mill (grinding)</a>: bilyalı değirmen gücü için kullanılan 10·W_i katsayılı Bond bağıntısı; enerji ve iş indeksi metrik ya da kısa ton başına kWh, F₈₀ ve P₈₀ mikrometre. Üç yasanın her birinin dar bir tane boyu aralığını betimleyebileceği (Hukki) notu da oradadır.</li><li><a href="https://en.wikipedia.org/wiki/Atkinson_resistance">Wikipedia · Atkinson resistance</a>: kare yasası, R = k·L·S/A³ bağıntısı ve N·s²/m⁸ birimi.</li><li><a href="https://en.wikipedia.org/wiki/Closure_problem">Wikipedia · Closure problem</a>: açık ocağın blok modeli olarak kurulması, Lerchs ve Grossmann (1965), en büyük akışa indirgeme (Picard, 1976).</li><li><a href="https://en.wikipedia.org/wiki/Cut-off_grade">Wikipedia · Cut-off grade</a>: kesme tenörünün tanımı.</li><li><a href="https://en.wikipedia.org/wiki/Firedamp">Wikipedia · Firedamp</a>: grizunun %4 ile %16 arasındaki derişimlerde patlayıcı olduğu bilgisi; sayfadaki sınır kaydırıcısı bu aralığın çok altında kalır.</li></ul><p>Kaynaklar 11 Kasım 2026'da açıldı.</p></details></main><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
 function need(ok,msg){if(!ok)throw new RangeError(msg);}
@@ -314,7 +334,7 @@ function updMill(){const Wi=num('bWi'),sizes=[num('bF')*1000,150000,num('bPc')*1
  const v={R,Rs,op,split,p0,Qmax,sp,cA,lim};drawVent(v);drawNet(v);}
 
 /* ───────── Ortak ───────── */
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>put(e.id+'Out',(e.dataset.pre||'')+fmt(+e.value,+(e.dataset.d||0))+(e.dataset.unit||'')));}
+function outputs(){document.querySelectorAll('[role=tabpanel] input[type=range]').forEach(e=>put(e.id+'Out',(e.dataset.pre||'')+fmt(+e.value,+(e.dataset.d||0))+(e.dataset.unit||'')));}
 function render(){outputs();if(active==='conc')updConc();else if(active==='pit')updPit();else updMill();}
 const defaults={conc:{cF:1000,cf:1,cc:25,ct:0.08,kv:1,kg:0.002,rinf:95,tau:10,ncell:4,cPrice:9000,cTc:140},pit:{pPrice:9000,pRec:88,pProc:12,pMine:2.5,pGrade:0.6,pGrid:'mid',pSlope:'1',pSeed:1,pPeak:0.8,pDepth:60},mill:{bWi:14,bF:500,bPc:12,bPg:100,bTph:1000,vK:'0.012',vLs:600,vD:5,vLa:1500,vLb:2500,vP0:2000,vSpeed:100,vq:0.3,vLim:1}};
 function values(v){Object.entries(v).forEach(([id,x])=>{$(id).value=x;});render();}
@@ -328,5 +348,18 @@ on('cShort',()=>values({tau:3}));on('cLong',()=>values({tau:30}));on('cOne',()=>
 on('pLow',()=>values({pPrice:6000}));on('pHigh',()=>values({pPrice:12000}));on('pSmall',()=>values({pGrid:'small'}));on('pSmallHard',()=>values(Object.assign({},defaults.pit,{pGrid:'small',pPrice:5500,pMine:5})));on('pDeep',()=>values({pDepth:80}));
 on('bSoft',()=>values({bWi:10}));on('bMid',()=>values({bWi:14}));on('bHard',()=>values({bWi:18}));on('bFine',()=>values({bPg:25}));on('vHalf',()=>values({vSpeed:50}));on('vGas',()=>values({vq:1.5}));
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)reset(active);});
-new ResizeObserver(render).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
-})();</script></body></html>
+new ResizeObserver(() => requestAnimationFrame(() => render())).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
+})();</script><script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-urun", ({box,label,gold,mint,blue,fmt},p,m)=>{
+  const grade=100*m/p,recovery=20*m;
+  for(const [y,c,t,k]of [[56,blue,"Ürün "+fmt(p)+" t",grade],[161,mint,"İlk metal 5 t",recovery]]){
+    label(176,y-20,t,c);
+    box(25,y,302,24,c,0);
+    box(25,y,k*3.02,24,gold,0);
+    label(176,y+51,(y===56?"Tenör %":"Kazanım %")+fmt(k),gold,17);
+  }
+  return (grade===20&&recovery===80?"İki hedef de tamam. ":"")+"Artıkta "+fmt(5-m)+" ton metal var.";
+});
+</script>
+</body></html>

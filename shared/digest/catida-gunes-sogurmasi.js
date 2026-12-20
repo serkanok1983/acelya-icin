@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Güneşte duran iki opak çatının üzerinden dönen ışığı say. Yansımayan payın nereye gittiğini bul ve buradan sıcaklık hakkında ne söyleyebileceğini tart.",
-  "hook": "İki komşu damı güneş altında fotoğraflıyorsun. Biri gözünü alıyor, öbürü koyu görünüyor. Fotoğrafın yanında her yüzeyden ne kadar ışığın geri döndüğünü gösteren bir ölçüm olsa neyi hesaplayabilirdin?",
+  "tagline": "Açık renkli bir çatıya iki kat ışık düşerse ne olur? Önce ışınımı sabitle ve yansıyan payı artır. Ardından ışınımı da değiştir.",
+  "hook": "Açık renkli bir çatıya iki kat ışık düşerse ne olur? İki çatının kaplamasını karşılaştırıyorsun. Birinde ölçümü sabah, diğerinde öğlen yaptın. Daha çok güç soğuranın yüzeyi hakkında karar vermeden önce hangi sayıyı eşitlemelisin?",
   "predict": "Açık çatıda kaç işaret yukarı dönecek? Çatıda kalan işaretlerin temsil ettiği güç ile koyu çatının soğurduğu güç arasında kaç watt fark olacak?",
   "transfer": {
-    "prompt": "Bir gölgeliğin opak yüzeyine metrekare başına 600 W güneş ışınımı düşüyor. Boya değişince yansıtıcılık 0,3’ten 0,5’e çıkıyor. Soğurulan güç metrekare başına ne kadar azalır?",
-    "answer": "Önce ışınımın yüzde 70’i, sonra yüzde 50’si soğurulur. Aradaki 20 yüzde puanlık fark, metrekare başına 120 W eder. Yüzey sıcaklığının ne kadar değişeceğini bulmak için çevreyle ısı alışverişini de bilmek gerekir."
+    "prompt": "Çatı 400 W gücü yarım saat boyunca sabit soğuruyor. Bir saatin sonunda 400 Wh soğurduğunu söyleyebilir misin?",
+    "answer": "İlk yarım saatin katkısı 400 × 0,5 = 200 Wh. İkinci yarım saatteki gücü bilmeden toplam enerjiyi belirleyemem."
   },
-  "bigIdea": "Işığı geçirmeyen bir yüzeyde yansıyan ve soğurulan güçlerin toplamı gelen gücü verir. Yansıtıcılığı bilirsen bu iki payı ayırabilirsin. Yüzeyin sıcaklığı için ayrıca çevreyle nasıl ısı alışverişi yaptığını bilmen gerekir.",
+  "bigIdea": "Opak yüzeyde gelen güneş gücü yansıyan ve soğurulan iki parçaya ayrılır. Oranları karşılaştırırken yüzey alanı ve gelen ışınımı da hesaba kat.",
   "story": [
     "İki damdan birer metrekarelik bölüm seç. Bu bölümler aynı anda, aynı açıyla, eşit miktarda güneş ışığı alsın. Çatıların altına ışık sızmadığını da biliyorsun. Böylece tek bir soruya odaklanabilirsin. Güneşten gelen gücün ne kadarı yeniden gökyüzüne yöneliyor?",
     "Her bir çatıya 800 W ulaştığını düşün. Açık çatıdan 600 W geri dönüyorsa bir saniyede gelen 800 joule enerjinin 200 joule’ü yüzeyde soğuruldu. Koyu çatıdan yalnızca 200 W geri dönüyor. Aynı çıkarma işlemini onun için de yap. Bu kez neden daha büyük bir sayı buldun?",
@@ -32,11 +32,32 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
     {
       "heading": "Turuncu nokta neyi anlatıyor?",
       "body": "Turuncu bir işaret, gelen gücün 100 W’lık bölümünün yüzeyde soğurulduğunu anlatır. Bu enerji daha sonra çevredeki havaya, çatı katmanlarına veya ısıl ışınımla gökyüzüne aktarılabilir. Noktaların sayısı bize kaç derecelik bir sıcaklık artışı olduğunu söylemez."
+    },
+    {
+      "heading": "Birimi izleyerek denetle",
+      "body": "Yüzeye gelen ışınımı metrekare başına watt cinsinden al. Alanla çarpınca watt bulursun. Bu anlık güçten gün boyunca alınan enerjiye geçmek için her güç düzeyinin ne kadar sürdüğünü de bilmen gerekir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Yansıtıcılığı geriye doğru bul</strong>",
+        "İki metrekarelik opak bir yüzeye metrekare başına 600 W düşüyor. Tamamında 300 W soğurulduğunu ölçtün. Güneş yansıtıcılığı kaçtır?",
+        "Yüzeye gelen güç 2 × 600 = 1.200 W.",
+        "Işık arkaya geçemiyor. Yansıyan güç 1.200 − 300 = 900 W.",
+        "Geri dönen gücü gelen güce böl. 900 / 1.200 = 0,75.",
+        "Yüzey 0,75 yansıtıcılığa sahip. Önce alanı hesaba katmasaydın 300 W’ı 600 W/m² ile karşılaştırıp yanlış bir oran bulurdun."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Işınımı değiştir</a>. Çatıların alanı ve yansıtıcılıkları aynı kaldı. Animasyonda her işaret 100 W gösteriyordu. Bu çizimde her çizgi 62,5 W gösteriyor. Soğurulan güçleri bul, sonra grafikte iki doğrunun eğimlerini karşılaştır.",
+    "intro": "İlk soruda <a href=\"#cati-enerjisi\">Yansıyanı bütünden çıkar</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Yansıyanı bütünden çıkar",
+        "id": "deney-cati-enerjisi",
+        "predict": "Daha çok yansıtan bir çatı daha çok güç soğurabilir mi?",
+        "do": "Önce ışınımı sabitle ve yansıyan payı artır. Ardından ışınımı da değiştir.",
+        "observe": "600 W/m² altında yansıma %30’dan %70’e çıkınca soğurulan güç 840 W’tan 360 W’a iner.",
+        "explain": "Bu denge güneşten gelen kısa dalgalı ışınıma ait. Çatının sıcaklığını hesaplamak için çevreyle ısı alışverişini de bilmek gerekir."
+      },
       {
         "id": "deney-gunessiz-andaki-durum",
         "title": "Güneş battığında",
@@ -78,14 +99,14 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
     }
   ],
   "worked": {
-    "title": "Yansıtıcılığı geriye doğru bul",
-    "prompt": "İki metrekarelik opak bir yüzeye metrekare başına 600 W düşüyor. Tamamında 300 W soğurulduğunu ölçtün. Güneş yansıtıcılığı kaçtır?",
+    "title": "Farklı iki saat",
+    "prompt": "İki metrekarelik bir çatıya sabah 300 W/m² düşüyor ve %20 yansıyor. Öğlen 800 W/m² düşüp %60 yansırsa hangisinde soğurulan güç fazla?",
     "steps": [
-      "Yüzeye gelen güç 2 × 600 = 1.200 W.",
-      "Işık arkaya geçemiyor. Yansıyan güç 1.200 − 300 = 900 W.",
-      "Geri dönen gücü gelen güce böl. 900 / 1.200 = 0,75."
+      "Sabah toplam 600 W gelir. %80’i 480 W eder.",
+      "Öğlen toplam 1.600 W gelir. Bunun %40’ı kalır.",
+      "Öğlen soğurulan 640 W ile sabahki 480 W’ı karşılaştır."
     ],
-    "result": "Yüzey 0,75 yansıtıcılığa sahip. Önce alanı hesaba katmasaydın 300 W’ı 600 W/m² ile karşılaştırıp yanlış bir oran bulurdun."
+    "result": "Öğlen 160 W daha çok soğuruldu. Gelen gücün artması oran düşüşünü aştı."
   },
   "misconceptions": [
     {
@@ -132,14 +153,14 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
   },
   "quiz": [
     {
-      "question": "400 W gelen opak bir çatıda 100 W yansıyorsa kaç watt soğurulur?",
+      "question": "Toplam 900 W gücün 270 W’ı yansıyor. Ne kadarı soğurulur?",
       "options": [
-        "100",
-        "300",
-        "500"
+        "270 W",
+        "630 W",
+        "1.170 W"
       ],
       "answer": 1,
-      "explanation": "Yansıyan 100 W’ı gelen 400 W’tan çıkarırsan 300 W kalır."
+      "explanation": "Opak yüzeyde yansıyan 270 wattı 900 wattan çıkarırsın."
     },
     {
       "question": "3 m² yüzeye metrekare başına 500 W düşüyor. Toplam güç nedir?",
@@ -198,5 +219,12 @@ window.ACELYA_DIGEST["catida-gunes-sogurmasi"] = {
       "question": "Açık çatının geri yolladığı gücün aynısını öteki çatıda hangi işaretler gösteriyor?",
       "description": "Açık çatıda üç mavi ok 300 W yansımayı gösteriyor. Koyu çatıdaki üç turuncu nokta da 300 W soğurmayı gösteriyor."
     }
+  },
+  "reading": {
+    "question": "Açık renkli bir çatıya iki kat ışık düşerse ne olur?",
+    "intro": "İki çatının kaplamasını karşılaştırıyorsun. Birinde ölçümü sabah, diğerinde öğlen yaptın. Daha çok güç soğuranın yüzeyi hakkında karar vermeden önce hangi sayıyı eşitlemelisin?",
+    "lens": "Çatının alanına bak. Her metrekareye gelen güç artarken iki renkteki payların toplamını izle.",
+    "practice": "Çatının güç hesabını kapat",
+    "takeaway": "Opak yüzeyde gelen güneş gücü yansıyan ve soğurulan iki parçaya ayrılır. Oranları karşılaştırırken yüzey alanı ve gelen ışınımı da hesaba kat."
   }
 };

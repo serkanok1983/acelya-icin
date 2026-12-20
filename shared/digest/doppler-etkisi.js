@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir sireni yolun iki ucundan kaydet. Aynı sürede gelen dalga tepelerini sayarak kaynağın hangi yöne gittiğini bul.",
-  "hook": "Bir kayıtta siren tiz, öbüründe pes duyuluyor. İki mikrofon da aynı anda çalışmış. Sürücü tek bir düğmeye basmış. Fotoğrafa bakmadan aracın hangi mikrofona yaklaştığını anlayabilir misin? Önce sirenin değişmediğini doğrulayacak bir ölçü bul.",
-  "predict": "İki mikrofon 1,5 saniye açık. Kaynak saniyede dört tepe yayıyor. Sağdaki kayıtta altıdan fazla tepe sayarsan solda tam olarak o kadar tepe mi eksilir?",
+  "tagline": "Hareket eden bir kaynağın bıraktığı dalgaları izle. Kaynak hızını tersine çevirince halkaların aralığı hangi yanda daralıyor?",
+  "hook": "Siren sana doğru gelirken sesin hızı mı değişir, iki tepe arasındaki uzaklık mı? Her yarım saniyede bir işaret veren kaynak sağa doğru hareket ediyor. İlk işaret yoluna devam ederken kaynak biraz daha yakından yenisini yayıyor. İki işaret kulağına hangi aralıkla varır?",
+  "predict": "Kaynak sağa giderken hangi tarafta daha sık tepe duyulur? Tek tek tepelerin yayılma hızı değişir mi?",
   "transfer": {
-    "prompt": "Durgun havada bir bisiklet zili, aynı hızla peşinden giden başka bir bisikletliye daha pes mi duyulur?",
-    "answer": "Kaynak uzaklaştığı için arkasındaki dalga tepelerinin arası açılır. Arkadaki bisikletli de bu tepelere doğru ilerlediğinden onlarla daha sık karşılaşır. Hızlar eşitse iki etki tam dengelenir ve zilin kendi frekansını duyar."
+    "prompt": "Aynı kaynağın solundaki sabit gözlemci için tepeler hangi aralıkla gelir?",
+    "answer": "Kaynak soldaki gözlemciden uzaklaşır. Tepeler arasındaki mesafe 5 + 1 = 6 m. Bir tepenin bu yolu alması 6/10 = 0,6 saniye sürer."
   },
-  "bigIdea": "Bir dalga tepesinin yeri, sesin çıktığı noktaya ve o andan beri geçen süreye bağlı. Kaynak hareket ettikçe yeni tepeler farklı yerlerden yola çıkar. Durgun bir mikrofon, tepelerin arasındaki uzaklığı onların varışları arasında geçen süreye dönüştürür.",
+  "bigIdea": "Kaynağın ilerlemesi, ardışık dalgaların farklı merkezlerden yayılmasına yol açar. Durgun havada öndeki tepeler sıklaşır ve sabit dinleyicinin duyduğu <strong>frekans</strong> artar.",
   "story": [
     "Bir yıldızın ışığındaki değişimle bir trenin sesindeki değişim arasında nasıl bir bağ olabilir? Christian Doppler 1842’de Prag’da sunduğu çalışmada, bir kaynağın hareketinin gözlemciye ulaşan dalgaların sıklığını değiştirebileceğini öne sürdü. Çift yıldızların renklerini bu yolla açıklamak istedi. Bir yıldız çok geniş bir aralıkta ışık yaydığı için görünür rengindeki küçük kaymayı ayırt etmek güçtü. Ses içinse değişimi izlemek daha kolaydı. Nota tutabilen bir müzisyen, trenin yaklaşırken ve uzaklaşırken çıkardığı iki sesi karşılaştırabilirdi.",
     "1845’te Buys Ballot, Utrecht ile Maarssen arasındaki demiryolunda bir deney düzenledi. Bazı müzisyenler açık bir vagonda, bazıları hattın kenarındaydı. Vagondaki müzisyen aynı notayı çalarken yol kenarındakiler duydukları perdeyi kaydetti. Tren yaklaşırken ses tiz, uzaklaşırken pes duyuldu. Farkı kendin hesapla. Saatte 70 kilometre, saniyede yaklaşık 19,4 metre eder. Sesin hızını 343 m/s alırsan doğrudan dinleyiciye yaklaşan bir kaynak için frekans oranı 343/(343 − 19,4) ≈ 1,06 olur. Bu, eşit aralıklı düzende yaklaşık bir yarım ses demektir. Deneyi düzenleyen kişi, Doppler’in açıklamasına kuşkuyla yaklaşan bir fizikçiydi.",
@@ -21,66 +21,84 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
   ],
   "core": [
     {
-      "heading": "Bir tepe yola çıktıktan sonra merkezi nerede kalır?",
-      "body": "Kaynak iki tepe arasında çeyrek saniye bekliyor. O sırada ilk tepe havada bir yol alıyor. Bu uzaklığa bir birim de. Kaynak ses hızının yarısıyla sağa gidiyorsa ikinci tepeyi yarım birim ileriden yollar. Böylece önde tepelerin arası yarım birim, arkada bir buçuk birim olur. Her iki yönde sesin yayılma hızı aynı. Öndeki mikrofon bir sonraki tepeyi ne kadar bekler? Arkadaki mikrofonun bekleyişi kaç kat uzun sürer? <strong>Dalga boyu</strong>, aynı anda baktığında art arda iki tepe arasında ölçtüğün uzaklıktır. Kayıtta doğrudan ölçebildiğin ise bu tepelerin mikrofona varışları arasındaki süredir.",
-      "formula": "λ<sub>ön</sub> = (c − v<sub>s</sub>)/f₀<br>λ<sub>arka</sub> = (c + v<sub>s</sub>)/f₀",
-      "formulaNote": "Kaynak ses hızından yavaş ve iki mikrofonun arasındayken bu bağıntıları kullan. c ortamdaki ses hızı, vₛ kaynağın ortama göre sürati, f₀ kaynağın frekansı."
+      "heading": "Önce kaynağı durdur",
+      "body": "Sesin hızı ile iki tepenin yayılması arasında geçen süreyi çarp. Durgun bir kaynağın iki tepesi arasındaki mesafeyi bulursun. Bir tam dalganın kapladığı bu uzaklığa dalga boyu denir.",
+      "more": "Bir tepe yola çıktıktan sonra merkezi nerede kalır?",
+      "further": [
+        "<strong>Bir tepe yola çıktıktan sonra merkezi nerede kalır?</strong> Kaynak iki tepe arasında çeyrek saniye bekliyor. O sırada ilk tepe havada bir yol alıyor. Bu uzaklığa bir birim de. Kaynak ses hızının yarısıyla sağa gidiyorsa ikinci tepeyi yarım birim ileriden yollar. Böylece önde tepelerin arası yarım birim, arkada bir buçuk birim olur. Her iki yönde sesin yayılma hızı aynı. Öndeki mikrofon bir sonraki tepeyi ne kadar bekler? Arkadaki mikrofonun bekleyişi kaç kat uzun sürer? <strong>Dalga boyu</strong>, aynı anda baktığında art arda iki tepe arasında ölçtüğün uzaklıktır. Kayıtta doğrudan ölçebildiğin ise bu tepelerin mikrofona varışları arasındaki süredir.",
+        "λ<sub>ön</sub> = (c − v<sub>s</sub>)/f₀<br>λ<sub>arka</sub> = (c + v<sub>s</sub>)/f₀",
+        "Kaynak ses hızından yavaş ve iki mikrofonun arasındayken bu bağıntıları kullan. c ortamdaki ses hızı, vₛ kaynağın ortama göre sürati, f₀ kaynağın frekansı.",
+        "<strong>Genel formül ve işaret kuralı</strong> Duyulan frekans, kulağa saniyede giren tepe sayısıdır. Kaynağa vₒ hızıyla koşan gözlemci, aralarında λ olan tepelerle c + vₒ hızıyla karşılaşır: f = (c + vₒ)/λ. λ'yı birinci karttan koyunca genel formül çıkar. İşaret kuralı tek cümledir: <strong>yaklaşma frekansı artırır</strong>. Paydaki hız gözlemcinin, paydadaki kaynağındır ve ikisi de ortama göre ölçülür. Hareket bir açıyla olursa yalnızca görüş doğrultusundaki bileşen sayılır; durgun gözlemci için f = f₀/(1 − M cos θ). Buradaki θ, sesin <em>yayıldığı</em> andaki açıdır: siren tam karşından geçerken duyduğun ses, o hâlâ yaklaşırken yayılmıştır ve f₀'dan tizdir; tam f₀'ı d/c sonra duyarsın. Sayfadaki C satırı bu ifadeyi kullanır: θ yaklaşık 90° iken C neredeyse tam f₀ ölçer.",
+        "f = f₀ · (c + v<sub>o</sub>) / (c − v<sub>s</sub>)",
+        "Hızlar ortama göre ve birbirine doğru pozitif alınır; uzaklaşmada işaretler döner. vₛ → c iken payda sıfıra gider ve formül ses duvarında bozulur."
+      ]
     },
     {
-      "heading": "Genel formül ve işaret kuralı",
-      "body": "Duyulan frekans, kulağa saniyede giren tepe sayısıdır. Kaynağa vₒ hızıyla koşan gözlemci, aralarında λ olan tepelerle c + vₒ hızıyla karşılaşır: f = (c + vₒ)/λ. λ'yı birinci karttan koyunca genel formül çıkar. İşaret kuralı tek cümledir: <strong>yaklaşma frekansı artırır</strong>. Paydaki hız gözlemcinin, paydadaki kaynağındır ve ikisi de ortama göre ölçülür. Hareket bir açıyla olursa yalnızca görüş doğrultusundaki bileşen sayılır; durgun gözlemci için f = f₀/(1 − M cos θ). Buradaki θ, sesin <em>yayıldığı</em> andaki açıdır: siren tam karşından geçerken duyduğun ses, o hâlâ yaklaşırken yayılmıştır ve f₀'dan tizdir; tam f₀'ı d/c sonra duyarsın. Sayfadaki C satırı bu ifadeyi kullanır: θ yaklaşık 90° iken C neredeyse tam f₀ ölçer.",
-      "formula": "f = f₀ · (c + v<sub>o</sub>) / (c − v<sub>s</sub>)",
-      "formulaNote": "Hızlar ortama göre ve birbirine doğru pozitif alınır; uzaklaşmada işaretler döner. vₛ → c iken payda sıfıra gider ve formül ses duvarında bozulur."
+      "heading": "Öndeki aralığı ölç",
+      "body": "Kaynak bir sonraki tepeyi yayana dek ilk dalga bir dalga boyu ilerler. Kaynak da aynı yöne giderse yeni tepe ilkine daha yakın başlar. Kaynağın aldığı yolu durgun hâldeki dalga boyundan çıkar.",
+      "more": "Ortam ayrıcalıklı bir çerçevedir",
+      "further": [
+        "<strong>Ortam ayrıcalıklı bir çerçevedir</strong> Aynı yaklaşma hızı u ile iki deney düşün. Kaynak gelir, sen durursun: f = f₀·c/(c − u). Sen koşarsın, kaynak durur: f = f₀·(c + u)/c. u = 0.5c için sonuçlar 2.000 f₀ ve 1.500 f₀'dır ve sayfa ikisini de ölçer. Bu, Galileo göreliliğinin bozulduğu anlamına gelmez: ses havaya göre c hızıyla yayılır ve hava gerçek bir maddedir; havaya göre kimin hareket ettiğini yüzüne çarpan rüzgârdan anlarsın. Aynı mantıkla, kaynak da dinleyici de yere göre dururken esen düzgün bir rüzgâr dalga boyunu değiştirir ama frekansı değiştirmez. Küçük hızlarda iki formül birinci mertebede aynıdır; fark ikinci mertebeden gelir.",
+        "c/(c − u) − (c + u)/c = u² / [c(c − u)] ≈ (u/c)²",
+        "u = 0.5c'de fark 0.5 f₀. Otoyol hızında (u = 30 m/s) yalnızca yüzde 0.8 kadardır; iki durumu kulakla ayırmak bu yüzden zordur.",
+        "<strong>Ses duvarı, Mach konisi ve şok dalgası</strong> vₛ = c olduğunda kaynak tepeleriyle yan yana gider; öndeki tepeler üst üste binip düz bir duvar olur. vₛ > c olduğunda kaynak tepelerini geride bırakır: bir tepe yayıldıktan t süre sonra yarıçapı ct'dir ama kaynak vₛt ilerlemiştir. Bütün çemberlere teğet yüzey, tepe noktası kaynakta olan bir konidir. Tepeler bu yüzeyde aynı anda üst üste geldiği için basınç orada birden sıçrar: <strong>şok dalgası</strong>. Koninin dışındaki gözlemci hiçbir şey duymaz; koni üzerinden geçince sesi bir patlama olarak alır. Yoldan d uzaklıktaki biri için şok, kaynak en yakın noktadan geçtikten d√(M² − 1)/vₛ sonra gelir: d = 20 m ve M = 2 için 50 ms. Çember resmi doğrusal akustiktir ve modelin sınırı burada başlar: gerçek bir şokta sıkışmış bölgelerde ses daha hızlı ilerler, arkadaki sıkışmalar öndekilere yetişir ve cephe kendiliğinden dikleşir.",
+        "sin μ = c/v<sub>s</sub> = 1/M",
+        "M = 1'de μ = 90° (düz duvar), M = 2'de 30°, M = 4'te yaklaşık 14.5°: kaynak hızlandıkça koni daralır, ama açı hızla ters orantılı değildir."
+      ]
     },
     {
-      "heading": "Ortam ayrıcalıklı bir çerçevedir",
-      "body": "Aynı yaklaşma hızı u ile iki deney düşün. Kaynak gelir, sen durursun: f = f₀·c/(c − u). Sen koşarsın, kaynak durur: f = f₀·(c + u)/c. u = 0.5c için sonuçlar 2.000 f₀ ve 1.500 f₀'dır ve sayfa ikisini de ölçer. Bu, Galileo göreliliğinin bozulduğu anlamına gelmez: ses havaya göre c hızıyla yayılır ve hava gerçek bir maddedir; havaya göre kimin hareket ettiğini yüzüne çarpan rüzgârdan anlarsın. Aynı mantıkla, kaynak da dinleyici de yere göre dururken esen düzgün bir rüzgâr dalga boyunu değiştirir ama frekansı değiştirmez. Küçük hızlarda iki formül birinci mertebede aynıdır; fark ikinci mertebeden gelir.",
-      "formula": "c/(c − u) − (c + u)/c = u² / [c(c − u)] ≈ (u/c)²",
-      "formulaNote": "u = 0.5c'de fark 0.5 f₀. Otoyol hızında (u = 30 m/s) yalnızca yüzde 0.8 kadardır; iki durumu kulakla ayırmak bu yüzden zordur."
-    },
-    {
-      "heading": "Ses duvarı, Mach konisi ve şok dalgası",
-      "body": "vₛ = c olduğunda kaynak tepeleriyle yan yana gider; öndeki tepeler üst üste binip düz bir duvar olur. vₛ > c olduğunda kaynak tepelerini geride bırakır: bir tepe yayıldıktan t süre sonra yarıçapı ct'dir ama kaynak vₛt ilerlemiştir. Bütün çemberlere teğet yüzey, tepe noktası kaynakta olan bir konidir. Tepeler bu yüzeyde aynı anda üst üste geldiği için basınç orada birden sıçrar: <strong>şok dalgası</strong>. Koninin dışındaki gözlemci hiçbir şey duymaz; koni üzerinden geçince sesi bir patlama olarak alır. Yoldan d uzaklıktaki biri için şok, kaynak en yakın noktadan geçtikten d√(M² − 1)/vₛ sonra gelir: d = 20 m ve M = 2 için 50 ms. Çember resmi doğrusal akustiktir ve modelin sınırı burada başlar: gerçek bir şokta sıkışmış bölgelerde ses daha hızlı ilerler, arkadaki sıkışmalar öndekilere yetişir ve cephe kendiliğinden dikleşir.",
-      "formula": "sin μ = c/v<sub>s</sub> = 1/M",
-      "formulaNote": "M = 1'de μ = 90° (düz duvar), M = 2'de 30°, M = 4'te yaklaşık 14.5°: kaynak hızlandıkça koni daralır, ama açı hızla ters orantılı değildir."
-    },
-    {
-      "heading": "Işıkta ortam yok: yalnızca bağıl hız",
-      "body": "Işık boşlukta yayılır ve her gözlemci onun hızını aynı değerde ölçer (bu kartta c ışık hızıdır); ışık için 'durgun ortam' diye bir çerçeve yoktur. Bu yüzden ışıkta 'kaynak mı hareket ediyor, gözlemci mi' sorusunun fiziksel bir anlamı olamaz; sonuç yalnızca bağıl hıza, β = v/c'ye bağlı olmalıdır. İki klasik formül bunu sağlamaz, zaman genişlemesi sağlar. Hareketli kaynağın saati γ kat yavaş işlediği için kaynak formülü √(1 − β²) çarpanıyla aşağı iner; hareketli gözlemcinin saati yavaş olduğu için gözlemci formülü γ ile çarpılıp yukarı çıkar. İkisi aynı sonuçta, iki klasik sonucun tam geometrik ortalamasında buluşur. Ayrıca gözlemciye göre tam yandan yayılan ışıkta bile frekans 1/γ çarpanıyla düşer; seste böyle bir enine kayma yoktur.",
-      "formula": "f = f₀ · √((1 + β)/(1 − β))",
-      "formulaNote": "β = 0.5 için √3 ≈ 1.732 f₀: sayfadaki 1.500 ve 2.000 değerlerinin geometrik ortalaması. Küçük β'da f ≈ f₀(1 + β), sesle aynı."
+      "heading": "Dinleyici yürürse",
+      "body": "Durgun bir kaynağa doğru yürüdüğünde havadaki halkaların aralıklarını değiştirmezsin. Buna karşılık aynı sürede daha çok tepeyle karşılaşırsın. Ses için kaynak hareketiyle dinleyici hareketini havaya göre ayrı düşünmek gerekir.",
+      "more": "Ayrıntıları ve ikinci örneği incele",
+      "further": [
+        "<strong>Işıkta ortam yok: yalnızca bağıl hız</strong> Işık boşlukta yayılır ve her gözlemci onun hızını aynı değerde ölçer (bu kartta c ışık hızıdır); ışık için 'durgun ortam' diye bir çerçeve yoktur. Bu yüzden ışıkta 'kaynak mı hareket ediyor, gözlemci mi' sorusunun fiziksel bir anlamı olamaz; sonuç yalnızca bağıl hıza, β = v/c'ye bağlı olmalıdır. İki klasik formül bunu sağlamaz, zaman genişlemesi sağlar. Hareketli kaynağın saati γ kat yavaş işlediği için kaynak formülü √(1 − β²) çarpanıyla aşağı iner; hareketli gözlemcinin saati yavaş olduğu için gözlemci formülü γ ile çarpılıp yukarı çıkar. İkisi aynı sonuçta, iki klasik sonucun tam geometrik ortalamasında buluşur. Ayrıca gözlemciye göre tam yandan yayılan ışıkta bile frekans 1/γ çarpanıyla düşer; seste böyle bir enine kayma yoktur.",
+        "f = f₀ · √((1 + β)/(1 − β))",
+        "β = 0.5 için √3 ≈ 1.732 f₀: sayfadaki 1.500 ve 2.000 değerlerinin geometrik ortalaması. Küçük β'da f ≈ f₀(1 + β), sesle aynı.",
+        "<strong>Yankıda neden iki kez Doppler kayması var?</strong>",
+        "Bir ultrason modelinde 5 MHz’lik ses, proba doğru 0,50 m/s süratle akan kandan yansıyor. Akışın prob doğrultusuyla yaptığı açı 60°, sesin hızı 1.540 m/s. Yankı hangi frekansta döner? Aynı kaydı 55° ve 65° varsayarak çözersen hız tahminlerin nasıl değişir?",
+        "Akışın prob doğrultusundaki payını ayır. v<sub>r</sub> = v·cos θ = 0,50 × 0,50 = 0,25 m/s. Akışın öteki bileşeni demete dik olduğu için bu hesapta frekansı değiştirmez.",
+        "Önce hücreyi dinleyici olarak düşün. Yaklaşan hücre f′ = f₀(c + v<sub>r</sub>)/c frekansını algılar. Şimdi hücreyi yankının kaynağı olarak düşün. Proba ulaşan frekans f″ = f′·c/(c − v<sub>r</sub>) olur.",
+        "İki bağıntıyı birleştirip ilk frekansı çıkar. Δf = 2f₀v<sub>r</sub>/(c − v<sub>r</sub>) ≈ 1.623,64 Hz. Paydada 1.539,75 yerine 1.540 kullandığında sonuç yalnızca 0,26 Hz değişir.",
+        "Kaynak ve yankı frekansları işitme aralığının çok üstünde. İkisinin farkıysa yaklaşık 1,62 kHz. Duyabildiğin bir tona dönüştürülebilen nicelik bu farktır.",
+        "Aynı 0,25 m/s değerini bu kez varsaydığın açının kosinüsüne böl. 55° seçersen yaklaşık 0,44 m/s, 65° seçersen 0,59 m/s bulursun. Ölçtüğün yankı aynı kaldı. Hız tahminindeki değişimi yalnızca açıya ilişkin varsayımın yarattı.",
+        "Hesaplanan yankı 5,0016 MHz dolayındadır. 5,00 MHz’lik kaynaktan farkı, yaklaşık 1,62 kHz’dir. Ölçüm, hızın ses demeti doğrultusundaki bileşenini verir. Demet akışa dik olursa akış sürerken bile bu modelde frekans kayması sıfıra iner."
+      ]
     }
   ],
   "lab": {
-    "intro": "<strong>Sağa doğru · 4 Hz</strong> ile başla. Sağdaki A ve soldaki B’nin kayıtlarında iki komşu çizgi seç. Aralarındaki süreyi okuyup tersini al. Bulduğun frekanslar animasyondaki 8 Hz ve yaklaşık 2,67 Hz ile uyuşuyor mu? <strong>Durgun · 4 Hz</strong> ile karşılaştır. C’yi yolun dışına sürükle. Şimdi C’nin araca göre yönü değiştiği için iki tepe arasındaki ortalama frekansla tek bir an için hesaplanan değer biraz ayrılabilir. Çizimde tepeleri sayabilmen için düşük bir frekans seçtik. Ses açıkken duyduğun ton aynı oranda değişiyor.",
+    "intro": "Kaynağı ve dinleyiciyi ayrı ayrı hareket ettir. Ardından yanından geçen bir sireni izle.",
     "experiments": [
       {
-        "title": "Önde sıkışma, arkada seyrelme",
-        "predict": "Kaynak ses hızının beşte biriyle ilerlerse öndeki dalga boyu %20 kısalır, arkadaki %20 uzar. Ölçtüğün frekanslar da %20 değişir mi?",
+        "title": "İki yönde aralık",
+        "predict": "Ön ve arka dalga boylarının ortalaması durgun kaynağın dalga boyuna eşit mi?",
         "do": "Kaynak frekansını 4 Hz, ortamı 20 °C hava seç. <strong>M = 0.2</strong> düğmesine basıp A ve B’nin ölçümlerini bekle. Sonra ortamı 20 °C tatlı suyla değiştir. Mach sayısı sabit kalırken kaynak hızının nasıl değiştiğini kontrol et.",
         "observe": "Havada tepelerin arası önde 68,6 m, arkada 102,9 m. Frekanslar A’da 5 Hz, B’de yaklaşık 3,33 Hz. Suda aralıklar 296 ve 444 metreye çıktı. İki mikrofon da önceki frekanslarını ölçtü.",
-        "explain": "Durgun kaynağa göre öndeki dalga boyu 0,8 katına inince frekans 1/0,8 = 1,25 katına çıkıyor. Arkadaki dalga boyu 1,2 katına çıkınca frekans 1/1,2 katına düşüyor. Artış %25, azalma yaklaşık %16,7. Kaynağın süratiyle sesin hızı aynı oranda değiştiğinde bu kesirler korunur."
+        "explain": "Durgun kaynağa göre öndeki dalga boyu 0,8 katına inince frekans 1/0,8 = 1,25 katına çıkıyor. Arkadaki dalga boyu 1,2 katına çıkınca frekans 1/1,2 katına düşüyor. Artış %25, azalma yaklaşık %16,7. Kaynağın süratiyle sesin hızı aynı oranda değiştiğinde bu kesirler korunur.",
+        "id": "deney-onde-sikisma-arkada-seyrelme"
       },
       {
-        "title": "Kim koşuyor: kaynak mı, gözlemci mi?",
-        "predict": "Kaynak durgun A'ya 0.5c ile yaklaşsa da, A durgun kaynağa 0.5c ile koşsa da aradaki yaklaşma hızı 171.5 m/s'dir. A iki durumda aynı frekansı mı ölçer? Hangisinde dalga boyu değişir?",
+        "title": "Hareket eden kim?",
+        "predict": "Aynı hızla yaklaşan kaynak ve dinleyici örneklerinde duyulan frekanslar eşit olur mu?",
         "do": "Önce <strong>Kaynak 0.5c</strong>, sonra <strong>Gözlemci 0.5c</strong> düğmesine bas; her seferinde f, A ve λ önde satırlarını ve tablonun altındaki notu oku. Sonra <strong>M = 0.2</strong>'ye basıp <strong>Gözlemci hızı vₒ</strong> kaydırıcısını 102.9 m/s (0.30c) yap: yaklaşma hızı yine 171.5 m/s olur.",
         "observe": "Kaynak 0.5c: f, A 8.000 Hz (2.000 f₀), λ önde 42.9 m. Gözlemci 0.5c: A ve B 6.000 Hz (1.500 f₀) ölçer, dalga boyu her yönde 85.8 m'de, yani λ₀'da kalır. Karışık ayarda A 6.500 Hz (1.625 f₀) ölçer; not üç değeri yan yana yazar: yalnız kaynak 2.000 f₀, yalnız gözlemci 1.500 f₀, bu ayarda 1.625 f₀.",
-        "explain": "Ses havaya göre c hızıyla gider; hava ayrıcalıklı bir çerçevedir. Kaynağın hareketi havadaki tepeleri sıkıştırır: λ = (c − vₛ)/f₀. Gözlemcinin hareketi tepelere dokunmaz, yalnızca onlarla c + vₒ hızıyla karşılaşmasını sağlar. Karışık ayar iki etkinin çarpımıdır: (1 + 0.3)/(1 − 0.2) = 1.625."
+        "explain": "Ses havaya göre c hızıyla gider; hava ayrıcalıklı bir çerçevedir. Kaynağın hareketi havadaki tepeleri sıkıştırır: λ = (c − vₛ)/f₀. Gözlemcinin hareketi tepelere dokunmaz, yalnızca onlarla c + vₒ hızıyla karşılaşmasını sağlar. Karışık ayar iki etkinin çarpımıdır: (1 + 0.3)/(1 − 0.2) = 1.625.",
+        "id": "deney-kim-kosuyor-kaynak-mi-gozlemci-mi"
       },
       {
-        "title": "Ses duvarı ve Mach konisi",
-        "predict": "Kaynak tam ses hızında (M = 1) ve iki katında (M = 2) giderse öndeki A ne duyar? M = 2'de koninin yarı açısı kaç derece olur? Yoldan uzaktaki C, koni gelmeden önce bir şey duyar mı?",
+        "title": "Tepelerin birleşmesi",
+        "predict": "Kaynak dalga hızına eriştiğinde öndeki tepelerin aralığı ne olur?",
         "do": "<strong>M = 1</strong>'e, ardından <strong>M = 2</strong>'ye bas. Sonra <strong>Oynatma hızı</strong> menüsünden 0.25× (ağır çekim) seç, M = 2'ye yeniden bas ve pembe C'yi izle (C'yi yerinden oynatmadıysan).",
         "observe": "M = 1: λ önde 0.0 m (tepeler üst üste), f, A 'sessiz', f, B 2.000 Hz (0.500 f₀), μ 90.0° (düz duvar). M = 2: 'önde dalga yok', λ arkada 257.3 m (3.000 λ₀), f, B 1.333 Hz (0.333 f₀), μ ölçülen ve kuram 30.0°. C satırı 'koni henüz gelmedi' der; koni C'ye t ≈ 1.3 s'de ulaşır ve not 'C şu anda koninin içinde: sesi duyuyor' olur.",
-        "explain": "M ≥ 1'de kaynak kendi tepelerine yetişir; c − vₛ ≤ 0 olduğundan önde dalga kalmaz. t sürede tepe ct, kaynak vₛt yol aldığı için bütün çemberlere teğet doğru sin μ = ct/(vₛt) = 1/M açısını yapar. Tepelerin üst üste bindiği bu yüzey şok cephesidir. Koni C'ye, kaynak C'nin yatay konumunu h√(M² − 1) kadar geçtiğinde varır; h, C'nin eksene uzaklığıdır."
+        "explain": "M ≥ 1'de kaynak kendi tepelerine yetişir; c − vₛ ≤ 0 olduğundan önde dalga kalmaz. t sürede tepe ct, kaynak vₛt yol aldığı için bütün çemberlere teğet doğru sin μ = ct/(vₛt) = 1/M açısını yapar. Tepelerin üst üste bindiği bu yüzey şok cephesidir. Koni C'ye, kaynak C'nin yatay konumunu h√(M² − 1) kadar geçtiğinde varır; h, C'nin eksene uzaklığıdır.",
+        "id": "deney-ses-duvari-ve-mach-konisi"
       },
       {
-        "title": "Geçen sirenin perdesi",
-        "predict": "Yoldan 20 m uzakta duruyorsun ve kaynak 0.5c ile geçiyor. Perde yaklaşırken yükselir mi, sabit mi kalır? Yanından geçerken birden mi düşer? Yoldan 100 m uzakta dursaydın ne değişirdi?",
+        "title": "Yoldan uzaklaş",
+        "predict": "Yola daha uzaktan bakınca sirenin perde değişimi daha ani mi olur?",
         "do": "<strong>Kaynak 0.5c</strong>'ye bas, <em>Geçen siren</em> grafiğini incele ve <strong>Geçiş sesi</strong> ile dinle. Sonra <strong>Geçiş uzaklığı d</strong>'yi 100 m yapıp eğriyi karşılaştır. En son d'yi 20 m'ye geri al (hazır deney düğmeleri d'yi değiştirmez), <strong>M = 2</strong>'ye bas ve geçiş sesini yeniden çal.",
         "observe": "d = 20 m'de not 1.999 f₀ → 0.667 f₀ (880 Hz → 294 Hz) der: eğri uzun süre 2 f₀'a yakın durur, 0 s çizgisinde tam 1'den geçer ve inişin büyük kısmı yaklaşık 0.3 s'de biter. d = 100 m'de uçlar 1.983 f₀ ve 0.677 f₀ olur, aynı iniş yaklaşık 1.3 s'ye yayılır. M = 2'de grafiğin başı boştur; not, şokun en yakın geçişten 50 ms sonra geldiğini yazar (d = 100 m'de 252 ms). Ardından iki dal duyulur: geç dal 0.333 f₀'a iner, erken dal ters sırada çalarak 1.000 f₀'a yaklaşır.",
-        "explain": "Perdeyi uzaklık değil, hızın sana doğru bileşeni vₛcos θ belirler; uzaktayken θ ≈ 0 ve f ≈ f₀/(1 − M). En yakın noktada yayılan ses θ = 90° ile tam f₀ olarak, d/c = 58 ms sonra gelir. Geometrideki tek uzunluk d olduğundan geçişin süresi d/vₛ ile ölçeklenir: d'yi 5 katına çıkarmak eğriyi zamanda tam 5 kat yayar. Ses üstünde önce yayılan sesler sonra varır; erken dal bu yüzden ters sırada duyulur."
+        "explain": "Perdeyi uzaklık değil, hızın sana doğru bileşeni vₛcos θ belirler; uzaktayken θ ≈ 0 ve f ≈ f₀/(1 − M). En yakın noktada yayılan ses θ = 90° ile tam f₀ olarak, d/c = 58 ms sonra gelir. Geometrideki tek uzunluk d olduğundan geçişin süresi d/vₛ ile ölçeklenir: d'yi 5 katına çıkarmak eğriyi zamanda tam 5 kat yayar. Ses üstünde önce yayılan sesler sonra varır; erken dal bu yüzden ters sırada duyulur.",
+        "id": "deney-gecen-sirenin-perdesi"
       }
     ]
   },
@@ -99,16 +117,13 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
     }
   ],
   "worked": {
-    "title": "Yankıda neden iki kez Doppler kayması var?",
-    "prompt": "Bir ultrason modelinde 5 MHz’lik ses, proba doğru 0,50 m/s süratle akan kandan yansıyor. Akışın prob doğrultusuyla yaptığı açı 60°, sesin hızı 1.540 m/s. Yankı hangi frekansta döner? Aynı kaydı 55° ve 65° varsayarak çözersen hız tahminlerin nasıl değişir?",
+    "title": "Küçük bir dalga modeli",
+    "prompt": "Dalgalar saniyede 10 m, kaynak sağa saniyede 2 m ilerliyor. Saniyede iki tepe gönderiliyor. Ön tarafta dalga boyu kaç metre?",
+    "result": "Öndeki uzaklık 5 − 1 = 4 m. Sağdaki sabit gözlemci bir saniyede 10/4 = 2,5 tepe algılar.",
     "steps": [
-      "Akışın prob doğrultusundaki payını ayır. v<sub>r</sub> = v·cos θ = 0,50 × 0,50 = 0,25 m/s. Akışın öteki bileşeni demete dik olduğu için bu hesapta frekansı değiştirmez.",
-      "Önce hücreyi dinleyici olarak düşün. Yaklaşan hücre f′ = f₀(c + v<sub>r</sub>)/c frekansını algılar. Şimdi hücreyi yankının kaynağı olarak düşün. Proba ulaşan frekans f″ = f′·c/(c − v<sub>r</sub>) olur.",
-      "İki bağıntıyı birleştirip ilk frekansı çıkar. Δf = 2f₀v<sub>r</sub>/(c − v<sub>r</sub>) ≈ 1.623,64 Hz. Paydada 1.539,75 yerine 1.540 kullandığında sonuç yalnızca 0,26 Hz değişir.",
-      "Kaynak ve yankı frekansları işitme aralığının çok üstünde. İkisinin farkıysa yaklaşık 1,62 kHz. Duyabildiğin bir tona dönüştürülebilen nicelik bu farktır.",
-      "Aynı 0,25 m/s değerini bu kez varsaydığın açının kosinüsüne böl. 55° seçersen yaklaşık 0,44 m/s, 65° seçersen 0,59 m/s bulursun. Ölçtüğün yankı aynı kaldı. Hız tahminindeki değişimi yalnızca açıya ilişkin varsayımın yarattı."
-    ],
-    "result": "Hesaplanan yankı 5,0016 MHz dolayındadır. 5,00 MHz’lik kaynaktan farkı, yaklaşık 1,62 kHz’dir. Ölçüm, hızın ses demeti doğrultusundaki bileşenini verir. Demet akışa dik olursa akış sürerken bile bu modelde frekans kayması sıfıra iner."
+      "Tepeler arasında 0,5 saniye geçer. Önceki tepe 5 m yol alır.",
+      "Kaynak da bu sürede 1 m ilerler."
+    ]
   },
   "misconceptions": [
     {
@@ -181,15 +196,15 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
   },
   "quiz": [
     {
-      "question": "Sen ve bir siren yere göre duruyorsunuz; sirenden sana doğru 10 m/s'lik düzgün bir rüzgâr esiyor. Duyduğun frekans ne olur?",
-      "options": [
-        "Yükselir, çünkü ses rüzgârla birlikte sana daha hızlı ulaşır",
-        "Düşer, çünkü rüzgâr dalga boyunu uzatır",
-        "Değişmez: dalga boyu uzar ama tepeler sana aynı oranda daha hızlı gelir",
-        "Biraz yükselir; fark (w/c)² mertebesinde kalır"
-      ],
+      "question": "Kaynak yaklaşırken dalga boyu yarıya iniyor. Ortam ve dinleyici durgunsa duyulan frekans nasıl değişir?",
       "answer": 2,
-      "explanation": "Havanın çerçevesinden bak: hava durgun, sen ve siren ise rüzgârın tersine aynı hızla, w = 10 m/s ile kayıyorsunuz. Siren senden uzaklaşır, sen ona yaklaşırsın: f = f₀(c + w)/(c + w) = f₀. Yerden bakınca da sonuç aynı: dalga boyu (c + w)/f₀'a uzar, ama tepeler sana c + w hızıyla gelir. İkiniz de yere göre duruyorsanız aradaki havada tepe birikemez; saniyede kaç tepe yayılıyorsa o kadarı gelir."
+      "options": [
+        "Yarıya iner.",
+        "Aynı kalır.",
+        "İki katına çıkar.",
+        "Dört katına çıkar."
+      ],
+      "explanation": "Yayılma hızı sabittir. Frekans hızın dalga boyuna bölümüdür."
     },
     {
       "question": "Mach 2 ile uçan bir jetin Mach konisinin yarı açısı 30°'dir. Jet Mach 4'e hızlanırsa yarı açı yaklaşık kaç derece olur?",
@@ -270,5 +285,12 @@ window.ACELYA_DIGEST["doppler-etkisi"] = {
       "question": "Çizgileri üst üste getirsen kaç eşleşme olur? Sonraki eşleşme hangi saniyede gerçekleşir?",
       "description": "İki kayıtta da üç çizgi aynı zamanlara denk geliyor. Her iki tarafta son çizgi 0,75 saniyede."
     }
+  },
+  "reading": {
+    "question": "Siren sana doğru gelirken sesin hızı mı değişir, iki tepe arasındaki uzaklık mı?",
+    "intro": "Her yarım saniyede bir işaret veren kaynak sağa doğru hareket ediyor. İlk işaret yoluna devam ederken kaynak biraz daha yakından yenisini yayıyor. İki işaret kulağına hangi aralıkla varır?",
+    "lens": "Soldaki ve sağdaki kayıt çizgilerini say. Kaynak durduğunda aynı süre boyunca iki tarafta kaç tepe algılanıyor?",
+    "practice": "Halkaların merkezini bul",
+    "takeaway": "Yeni halka kaynağın o anki konumunda doğar. Daha önce yayılan halka merkezini korur. İki merkez arasındaki kayma, ön tarafta aralığı daraltırken arkada genişletir."
   }
 };

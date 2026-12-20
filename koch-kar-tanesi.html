@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Koch Kar Tanesi: Uzunluk, Alan ve Ölçek Laboratuvarı</title>
-<meta name="description" content="Koch eğrisini adım adım kur; köşelerden hesaplanan çevre ve alanı bağıntılarla karşılaştır. Sonlu çizim, sonsuz limit ve ölçüm ölçeği arasındaki farkı keşfet.">
+<meta name="description" content="Aynı kıyıyı iki cetvelle ölçünce neden iki uzunluk bulursun? Başlangıcı 81 cm olan bir çizgiye çıkıntılar ekle.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <style>
@@ -12,6 +12,7 @@ body.app-page .app-content{max-width:1160px;padding-bottom:40px}.koch-lab{--ice:
 @media(max-width:760px){.koch-grid,.koch-notes{grid-template-columns:1fr}.koch-panel{padding:16px}body.app-page canvas.koch-canvas{height:355px}body.app-page canvas.koch-canvas.short{height:240px}.koch-tabs button{font-size:.83rem}.koch-lab h1{font-size:2.4rem}}@media(max-width:420px){.koch-stat{padding:11px}.koch-stat strong{font-size:1.05rem}.koch-stage-head{padding:13px}.koch-table th,.koch-table td{padding:9px 4px;font-size:.71rem}}
 </style>
 <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-oruntu.js"></script>
@@ -20,7 +21,26 @@ body.app-page .app-content{max-width:1160px;padding-bottom:40px}.koch-lab{--ice:
 <div class="app-content koch-lab">
 <p class="koch-kicker">GEOMETRİ LABORATUVARI</p>
 <h1>Bir sınır uzar.<br>İçindeki alan durulur.</h1>
-<p class="hint">Bir kenarın ortasına küçük bir tepe ekle. Tekrarla. Çevre her adımda büyürken alan nasıl sonlu kalır? Koch kar tanesini kur, ölç ve ekrandaki sonlu çizimi matematiksel limitten ayır.</p>
+<section class="field-study" data-after-concepts id="kirik-cetvel" aria-labelledby="kirik-cetvel-baslik">
+  <h3 id="kirik-cetvel-baslik">Görünmeyen köşeleri say</h3>
+  <p>Başlangıcı 81 cm olan bir çizgiye çıkıntılar ekle. Yalnız ilk turdaki köşeleri birleştiren cetvelle bütün köşeleri izleyen yolu karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Koch eğrisinin ayrıntılı yolu ve birinci turun köşeleri arasındaki kirişler" aria-describedby="kirik-cetvel-sonuc">
+    <defs><linearGradient id="kirik-cetvel-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kirik-cetvel-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kirik-cetvel-a">Tur <b></b></label><input id="kirik-cetvel-a" type="range" min="0" max="4" step="1" value="2" data-unit=""></div>
+  <label for="kirik-cetvel-b"><input type="checkbox" id="kirik-cetvel-b">Yalnız ilk turun köşelerini izle</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Ayrıntıları ekle">Ayrıntıları ekle</button>
+    <label for="kirik-cetvel-hiz">Hız</label>
+    <select id="kirik-cetvel-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kirik-cetvel-sonuc" for="kirik-cetvel-a kirik-cetvel-b"></output>
+  <p>Sarı çizgi seçtiğin ölçüm yoludur. Kaba ölçümde ilk turdan sonraki köşeleri atlıyoruz.</p>
+</section>
 <div class="koch-tabs" role="tablist" aria-label="Koch laboratuvarı deneyleri">
 <button class="app-btn-ghost" id="tab-build" role="tab" aria-controls="panel-build" aria-selected="true" tabindex="0">01 · Yap ve ölç</button>
 <button class="app-btn-ghost" id="tab-limit" role="tab" aria-controls="panel-limit" aria-selected="false" tabindex="-1">02 · Limite yaklaş</button>
@@ -122,7 +142,7 @@ body.app-page .app-content{max-width:1160px;padding-bottom:40px}.koch-lab{--ice:
     <button type="button" class="app-btn-ghost" data-kiyi="b">B kıyısını cetvelle aç</button>
   </div>
 </section>
-<details class="koch-sources"><summary>Model, yöntem ve kaynaklar</summary><p>Dışa büyüyen standart Koch yapımı kullanılır. Uzunluklar cm, alanlar cm² cinsindedir; ölçek keyfîdir, bir kar kristalinin fizik modeli değildir. Üç sekmenin ayarları bağımsızdır. R, bir form denetimi odakta değilken açık sekmeyi sıfırlar.</p><ul>
+<details data-reading-sources class="koch-sources"><summary>Model, yöntem ve kaynaklar</summary><p>Dışa büyüyen standart Koch yapımı kullanılır. Uzunluklar cm, alanlar cm² cinsindedir; ölçek keyfîdir, bir kar kristalinin fizik modeli değildir. Üç sekmenin ayarları bağımsızdır. R, bir form denetimi odakta değilken açık sekmeyi sıfırlar.</p><ul>
 <li><a href="https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series" target="_blank" rel="noopener">OpenStax · Calculus 2, §5.2: sonsuz seriler ve Koch alanı</a></li>
 <li><a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf" target="_blank" rel="noopener">MIT · Mathematics for Computer Science, Problem 5.12</a> — n = 0 tanımı ve alan bağıntısı.</li>
 <li><a href="https://pi.math.cornell.edu/~erin/docs/dimension.pdf" target="_blank" rel="noopener">Erin Pearse · Boyut kuramı ve fraktal geometri</a> — kendine benzerlik, uzunluk ölçeği ve boyut.</li>
@@ -196,7 +216,26 @@ for (const button of coastWorkshop.querySelectorAll('[data-kiyi]')) {
     $('rulerStatus').focus();
   });
 }
-updateBuild();updateLimit();updateRuler();new ResizeObserver(drawAll).observe(document.querySelector('.koch-lab'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+updateBuild();updateLimit();updateRuler();new ResizeObserver(() => requestAnimationFrame(drawAll)).observe(document.querySelector('.koch-lab'));new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kirik-cetvel", ({path,label,line,mint,gold,fmt},n,rough)=>{
+    let p=[[18,154],[334,154]],q=p;
+    for(let i=1;i<=n;i++){
+      const next=[p[0]];
+      for(let k=1;k<p.length;k++){
+        const [x,y]=p[k-1],[u,v]=p[k],a=(u-x)/3,b=(v-y)/3,h=Math.sqrt(3)/2;
+        next.push([x+a,y+b],[x+1.5*a+b*h,y+1.5*b-a*h],[x+2*a,y+2*b],p[k]);
+      }
+      p=next;if(i===1)q=next;
+    }
+    path(p,mint,3);path(rough?q:p,gold,1.5);
+    const L=81*(4/3)**n,M=rough&&n?108:L;
+    label(176,27,4**n+" parça");label(176,198,"Tam yol "+fmt(L)+" cm",mint);label(176,226,"Ölçüm "+fmt(M)+" cm",gold);
+    return "Ölçülen yol "+fmt(M)+" cm. Aradaki fark "+fmt(L-M)+" cm.";
+  });
 </script>
 </body>
 </html>

@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
-  "predict": "Seçtiğin icrada ikinci ve üçüncü vuruşlarda hangi iki tuşa basılacak? Ezgi bu adımda yükselecek mi, alçalacak mı?",
+  "predict": "İkinci ve üçüncü tuşlar hangi sırada yanacak? Orta adımda yarım ses yükselecek misin?",
   "transfer": {
-    "prompt": "Bir ezginin ilk beş sesi do–mi–sol–mi–do. Bu sesleri tersten çaldığında değişiklik duymadın. Geriye okumayı işiterek sınamak için tek bir sesi nerede değiştirirsin?",
-    "answer": "İkinci sesi re yaparsan ileri sıra do–re–sol–mi–do olur. Geriye okumada re dördüncü sıraya geçer. Yalnız ortadaki sesi değiştirseydin o ses iki yönde de üçüncü sırada kalacağı için simetri korunurdu."
+    "prompt": "Sondan başa çaldığın ezgide ilk nota eskisinin sonuncusu kadar kısa. Bu, sürelerin de tersine döndüğünü gösterir mi?",
+    "answer": "İlk eşleşme yeterli olmaz. Öteki notaların da sürelerini ilk dizinin sonundan geriye doğru kontrol ederim. Eşit süreli notalar iki işlemi ayırt etmeme yetmeyebilir."
   },
   "slug": "motifte-geriye-okuma",
   "title": "Motifi sondan başa duymak",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir çellist dört notayı sondan başa çalıyor. İlk ve son ses doğruysa ortada bir hata kalmış olabilir mi? İki icrayı dinle.",
-  "hook": "Bir çellist re–fa–mi–la motifini duyuyor. Arkadaşı “Tersten çaldım” diyerek la–fa–mi–re ile karşılık veriyor. İlk ve son ses yerli yerinde. Peki ortada ne oldu?",
-  "bigIdea": "Bir motifi sondan başa okurken her ses, öteki uçtan aynı sıradaki yere geçer. Dört sesli bir dizide ikinci ve üçüncü ses de yer değiştirir. Bunu işitmenin bir yolu, ortadaki iki sesin yükselip alçaldığını dinlemektir.",
+  "tagline": "Dört sesin yerlerini ters çeviriyor, süreleri notalara bağlayıp ayrı bir icrayla karşılaştırıyor.",
+  "hook": "İlk ve son notayı değiştirmen yeter mi? Re, fa, mi, la dizisini tersinden çalmak isteyen biri la, fa, mi, re ile karşılık veriyor. Uçlar yer değişti. Ortadaki adım hâlâ aynı yöne gidiyor olabilir mi?",
+  "bigIdea": "Bir motifin başını ve sonunu değiştirince dış çerçevesi ters görünür. Gerçekten sondan başa gidildiğini göstermek için her konumdaki sesin karşılığını ve varsa süresini izle.",
   "story": [
     "Çellistin dört notayı ayrı kartlara yazdığını düşün. Kartlar masada re, fa, mi, la sırasıyla duruyor. Son kartı alıp önüne koy. Masanın sağından bir kart daha alacaksın. Elin fa’ya mı, mi’ye mi gidiyor?",
     "Sağdan ikinci kart mi. Dolayısıyla doğru yanıt la–mi–fa–re olur. Arkadaşının la–fa–mi–re dizisinde yalnızca uçlar yer değiştirmiş. Tam da bu yüzden ortadaki iki sesi tek başına dinlemek, burada dört sesi yeniden dinlemekten daha açıklayıcı."
   ],
   "core": [
+    {
+      "heading": "Kendine karşılık gelen ses",
+      "body": "Beş notalık bir motifte ilk ile sonu, ikinci ile dördüncüyü eşleştir. Üçüncü notaya geldiğinde yeri değişmez. Merkezde aynı sesi duymak bu yüzden geriye okuma savını tek başına çürütmez."
+    },
     {
       "heading": "Aynı tuşlar, başka bir yol",
       "body": "Dört tuşa birer kez basman, hangi sırayla bastığını söylemez. Motifi tarif ederken seslerin yanında sıra numaralarını da tut. İlk vuruşa 1, son vuruşa 4 yaz."
@@ -32,28 +36,28 @@ window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
     }
   ],
   "lab": {
-    "intro": "<a href=\"#atolye\">İki icrayı aç</a>. Önce dört sesi, sonra yalnız ortadaki ikisini dinle. Dilersen ses açmadan, çubukların yüksekliği ve altlarındaki nota adlarıyla aynı denetimi yap.",
+    "intro": "Önce uçları, sonra içteki çifti de değiştir. İki hazır kayıtta yalnız orta sesleri dinleyerek sınamayı tekrarla.",
     "experiments": [
       {
         "id": "deney-ileri-sira-ilk-okuma",
-        "title": "İlk icranın orta sesleri",
-        "predict": "Re’den sonra klavyede fa’ya çıktın. Bir sonraki tuş fa’nın hangi yanında kalır?",
+        "title": "İç adım",
+        "predict": "İleri çalarken fa’dan mi’ye hangi yönde gidiyorsun?",
         "do": "İleri sırada “Orta iki sesi dinle” düğmesini kullan. İkinci çubuktan üçüncüye bakarken sesleri mırıldan.",
         "observe": "Önce fa, sonra mi duyulur. Üçüncü çubuk ikinciden biraz daha aşağıdadır.",
         "explain": "Mi, fa’nın hemen solundaki beyaz tuştur. Aradaki tek basamak, yarım seslik inişi gösterir."
       },
       {
         "id": "deney-geriye-okuma-karsilastirma",
-        "title": "Aynı iki ses ters yönde",
-        "predict": "İlk icradaki üçüncü notanın geriye okumada hangi vuruşa düşeceğini tahmin et.",
+        "title": "İki komşuyu değiştir",
+        "predict": "Sondan başlarsan fa ve mi hangi sırada gelir?",
         "do": "Geriye okumayı aç. Yalnız orta iki sesi dinle, ardından dört sesin tümünde aynı ikiliyi ara.",
         "observe": "Mi ikinci, fa üçüncü vuruşta. Bu kez çizgi yukarı çıkıyor.",
         "explain": "İlk motifin sonundan saydığında önce la’ya, sonra mi’ye ulaşırsın. Ortadaki çift ters sıraya girer."
       },
       {
         "id": "deney-perde-sirasi-sinir",
-        "title": "Süreler de taşınırsa",
-        "predict": "İlk dizide yalnız re iki vuruş sürseydi, her notayı süresiyle birlikte ters çevirince uzun ses nerede olurdu?",
+        "title": "Uzun nota",
+        "predict": "Süreler de ters çevrilirse ilk uzun ses nerede duyulur?",
         "do": "Bir kâğıda re’nin altına iki çizgi, diğer notaların altına birer çizgi koy. Kartları sonuncudan başlayarak kopyala.",
         "observe": "Son sırada bu kez uzun bir re var. Sadece perde sırasını değiştirip ritmi yerinde tutsaydın uzun nota ilk sıradaki la olurdu.",
         "explain": "Kayıtta bütün sesler aynı uzunlukta. İki farklı ters çevirme kuralı burada aynı duyulur. Bir tek süreyi değiştirmek kuralları ayırt etmeye yeter."
@@ -75,14 +79,13 @@ window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
     }
   ],
   "worked": {
-    "title": "İki ucun gizlediği yanlış",
-    "prompt": "Do–re–fa–sol–mi dizisini bir öğrenci mi–re–fa–sol–do diye yazmış. Hangi iki kartı değiştirirse tam bir geriye okuma elde eder?",
+    "title": "Beş konumu denetle",
+    "prompt": "Do, re, sol, mi, la dizisi geriye okunuyor. Yeni üçüncü ve dördüncü sesler nedir?",
     "steps": [
-      "Uçları denetle. Son ses mi başa, ilk ses do sona geçmiş.",
-      "Beş vuruşta eş konumların toplamı 6. İkinci vuruştaki re dördüncüye, dördüncüdeki sol ikinciye gitmeli.",
-      "Üçüncü konumun eşi yine üçüncü. Ortadaki fa yerinde kalır."
+      "Son sıradan başla. Beşinci la, dördüncü mi ilk iki yere gelir.",
+      "Üçüncü sol yerinde kalır. Dördüncü sıraya eski ikinci ses re gelir."
     ],
-    "result": "İkinci ve dördüncü kartı değiştir. Doğru sıra mi–sol–fa–re–do olur."
+    "result": "Yeni dizi la, mi, sol, re, do. İki yönde de ortadaki sol sabit kaldı."
   },
   "misconceptions": [
     {
@@ -183,5 +186,24 @@ window.ACELYA_DIGEST["motifte-geriye-okuma"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında motif bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İlk ve son notayı değiştirmen yeter mi?",
+    "intro": "Re, fa, mi, la dizisini tersinden çalmak isteyen biri la, fa, mi, re ile karşılık veriyor. Uçlar yer değişti. Ortadaki adım hâlâ aynı yöne gidiyor olabilir mi?",
+    "lens": "İkinci vuruşla üçüncü arasına bak. İki tuşun adlarını sırayla söyle ve hareketin yönünü belirle.",
+    "takeaway": "Geriye okumada ilk ile son, ikinci ile sondan ikinci yer değiştirir. Sürelerin de notalarla birlikte mi taşındığını ayrıca belirt.",
+    "practice": "Hangi notaların taşındığını bul"
+  },
+  "moments": {
+    "İleri sıra": {
+      "at": 615,
+      "question": "İkinci tuşa göre üçüncü tuş ne kadar aşağıda?",
+      "description": "Fa’dan mi’ye yarım ses iniliyor."
+    },
+    "Geriye okuma": {
+      "at": 615,
+      "question": "İkinci tuştan üçüncüye hangi yönde gittin?",
+      "description": "Mi’den fa’ya yarım ses çıkılıyor."
+    }
+  }
 };

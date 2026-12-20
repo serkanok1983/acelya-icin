@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
-  "predict": "İlk saniye dolduğunda seçtiğin icrada fa yeni mi başlayacak, yoksa bitmiş mi olacak?",
+  "predict": "İlk saniye bittiğinde fa notasının hangi ucundasın? Seçtiğin şeridin hangi kısmı henüz çalınmadı?",
   "transfer": {
-    "prompt": "Bir davul kalıbında üç vuruşun süreleri sırasıyla 1, 2 ve 1 birim. Davulcu her süreye birer birim ekliyor. Duyduğun şey aynı kalıbın orantılı genişlemesi mi?",
-    "answer": "Yeni süreler 2, 3 ve 2 birim olur. Ortadaki vuruş önceden komşularının iki katı sürerken şimdi bir buçuk katı sürer. Oranı koruyarak iki kat genişletmek için 2, 4 ve 2 birim gerekir."
+    "prompt": "Bir koreograf iki kısa adımla uzun bir adımı 1, 1, 2 vuruştan 3, 3, 6 vuruşa taşıdı. Adımların toplam içindeki payları değişti mi?",
+    "answer": "Her süre üçe katlandı. Son adım başta 2/4, sonra 6/12 ile dizinin yarısını kaplıyor. İlk iki adımın her biri de toplamın dörtte biri olarak kaldı."
   },
   "slug": "motifte-zamansal-genisleme",
   "title": "Motifin süresini genişletmek",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Üç notayı iki ayrı zaman ölçeğinde dinle. Fa’ya ne zaman ulaştığını ve orada ne kadar kaldığını ölçerek motifin ritmini nasıl koruduğunu bul.",
-  "hook": "Bir saniye doldu. İlk piyanist elini tuşlardan çekiyor, ikincisi tam o anda fa’ya basıyor. Bu iki cümlenin aynı motiften geldiğini nasıl gösterirsin?",
-  "bigIdea": "Do ve re birer birim, fa iki birim sürüyor. Birimi çeyrek saniyeden yarım saniyeye çıkarınca her nota iki kat uzuyor. Fa her iki icrada da motifin tam ortasında başlıyor.",
+  "tagline": "İlk iki notayı ve son notayı ayrı katsayılarla uzatıp süre oranlarını karşılaştırıyor.",
+  "hook": "İki kat uzun çalınan ezgi aynı motif midir? Piyanist ilk iki notayı kısa, sonuncuyu uzun tutuyor. Bir ikinci piyanist bitişi geciktiriyor. Bütün cümleyi mi genişletti, yoksa yalnız son sesi mi uzattı?",
+  "bigIdea": "Zamansal genişletmede bir motifin bütün süreleri aynı sayıyla çarpılır. Perde sırası ve uzunlukların birbirine oranı korunur. Yalnız son sesi uzatmak da bitişi geciktirir ama cümlenin iç dengesini değiştirir.",
   "story": [
     "Bir kâğıt şeridi dörde katla. Açtığında ilk bölmeye do, ikinciye re, son iki bölmeye birlikte fa yaz. Şeridi soldan sağa parmağınla tara. Son iki bölmenin ortasındaki kat çizgisinden geçerken yeni bir tuşa basma. Fa’yı sürdür. Dört eşit bölmeye üç nota yerleştirdin.",
     "Şimdi ilk şeridin iki katı uzunlukta bir şerit hazırla ve aynı yerlerden katla. Parmağını aynı hızla gezdirirsen ikinci şeridi bitirdiğinde iki kat zaman geçmiş olur. Birinciyi bitirdiğin anda ikincinin ortasına, tam da fa’nın başlayacağı yere gelirsin. İki şeridi soldan hizalayınca bu ilişkiyi görebilirsin."
   ],
   "core": [
+    {
+      "heading": "Cetvelleri hizala",
+      "body": "İki şerit aynı genişlikte basılmış olabilir. Önce sağ uçlarındaki süreleri oku. Biri bir, öteki iki saniye gösteriyorsa aynı genişlikteki iki parça farklı süreler demektir. Bu yüzden başlangıçları ortak bir saniye cetveline taşı."
+    },
     {
       "heading": "Ritmik genişletme",
       "body": "Bir motifin sürelerini aynı katsayıyla çarptığında ritmik genişletme elde edersin. Do 0,25 yerine 0,50 saniye, re 0,25 yerine 0,50 saniye, fa ise 0,50 yerine 1 saniye çalınır."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
     }
   ],
   "lab": {
-    "intro": "<a href=\"#atolye\">İki icrayı karşılaştır</a>. Kartlarda her kayıt kendi süresinde biter. Animasyonda iki kayıt aynı iki saniyelik cetveli paylaşır.",
+    "intro": "Önce iki çarpanı eşitle. Sonra ilkini koruyup yalnız son çarpanı değiştir. Hazır iki icrayı dinlerken cetvellerin sağ uçlarını da oku.",
     "experiments": [
       {
-        "title": "Kısa biçim · ilk okuma",
-        "predict": "Kısa motifin ilk yarısı kaç ayrı sesle dolacak?",
+        "title": "Son sesin payı",
+        "predict": "Kısa örnekte fa, do ile re’nin toplamı kadar sürer mi?",
         "do": "Kısa biçimi dinle. Do ve re’den sonra fa başladığında masaya bir kez vur.",
         "observe": "Do ve re birer çeyrek saniye, fa tek başına yarım saniye sürer.",
-        "explain": "Birbirini izleyen ilk iki notanın toplamı son notanın süresine eşit."
+        "explain": "Birbirini izleyen ilk iki notanın toplamı son notanın süresine eşit.",
+        "id": "deney-kisa-bicim-ilk-okuma"
       },
       {
-        "title": "Genişletilmiş biçim · karşılaştırma",
-        "predict": "Genişletilmiş biçimde fa ilk notanın kaç katı sürer?",
+        "title": "Üç süreyi böl",
+        "predict": "Genişletilmiş örnekte son süre ilk sürenin kaç katıdır?",
         "do": "İkinci karttaki üç süreyi oku. Hepsini bu karttaki do’nun süresine böl.",
         "observe": "Yarım, yarım ve bir saniye için sırasıyla 1, 1 ve 2 bulursun.",
-        "explain": "Uzun biçimde saydığın birim büyüdü. Birimlerin dizilişi korundu."
+        "explain": "Uzun biçimde saydığın birim büyüdü. Birimlerin dizilişi korundu.",
+        "id": "deney-genisletilmis-bicim-karsilastirma"
       },
       {
-        "title": "Motif sınırı · sınır",
-        "predict": "İki şerit aynı genişlikteyse aynı süreyi mi gösterir?",
+        "title": "Aynı boyda iki şerit",
+        "predict": "İki icra aynı genişlikte çizilmişse toplam süreleri de eşit midir?",
         "do": "Kartların sağ ucunu oku. Ardından animasyonda bir saniye çizgisini bul.",
         "observe": "Kartlardaki bir tam genişlik önce bir, sonra iki saniyeye karşılık gelir.",
-        "explain": "Ortak cetvelde kısa şerit uzun olanın yarısı kadar yer kaplar. Farklı ölçeklerdeki uzunlukları doğrudan karşılaştıramazsın."
+        "explain": "Ortak cetvelde kısa şerit uzun olanın yarısı kadar yer kaplar. Farklı ölçeklerdeki uzunlukları doğrudan karşılaştıramazsın.",
+        "id": "deney-motif-siniri-sinir"
       }
     ]
   },
@@ -72,14 +79,13 @@ window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
     }
   ],
   "worked": {
-    "title": "Toplam süre yeter mi?",
-    "prompt": "Biri 0,50 + 0,50 + 1,00, öteki 0,25 + 0,25 + 1,50 saniye süren iki do–re–fa kaydı var. Hangisi kısa motifin iki kat genişletilmiş hâli?",
+    "title": "İki yol, iki saniye",
+    "prompt": "Bir motif 0,25 + 0,25 + 0,5 saniye sürüyor. İkinci biçim 0,25 + 0,25 + 1,5 saniye. Tam genişleme var mı?",
     "steps": [
-      "İki kaydın süresini topla. İkisi de iki saniye sürer.",
-      "Her kayıtta fa’nın başladığı anı bul. İlkinde bir saniye, ikincide yalnızca yarım saniye geçti.",
-      "İlk kayıtta fa motifin yarısını, ikincide dörtte üçünü doldurur."
+      "İlk iki sesin süre oranı 1. Son sesinki 1,5/0,5 = 3.",
+      "Oysa süreleri ikiye katlasaydın 0,5 + 0,5 + 1 saniye duyardın."
     ],
-    "result": "İlk kayıt 1, 1, 2 oranını korur. İkinci kayıt yalnızca son sesi uzatmış."
+    "result": "Her iki yeni toplam da iki saniye eder. İlk iki notanın girişleri hangi işlemin yapıldığını gösterir."
   },
   "misconceptions": [
     {
@@ -192,5 +198,12 @@ window.ACELYA_DIGEST["motifte-zamansal-genisleme"] = {
       "question": "Aynı anda uzun şeridin hangi notasındasın?",
       "description": "Saat 1,10 saniyeyi gösteriyor. İmleç alt şeritteki fa’ya yeni girmiş."
     }
+  },
+  "reading": {
+    "question": "İki kat uzun çalınan ezgi aynı motif midir?",
+    "intro": "Piyanist ilk iki notayı kısa, sonuncuyu uzun tutuyor. Bir ikinci piyanist bitişi geciktiriyor. Bütün cümleyi mi genişletti, yoksa yalnız son sesi mi uzattı?",
+    "lens": "Birinci saniyede iki şeridin aynı yerine bak. Hangi fa henüz başlıyor? İki motifin son sesine ayırdığı payı karşılaştır.",
+    "takeaway": "Toplam süreyi bilmek yetmez. Her notanın yeni süresini kendi eski süresine böldüğünde aynı çarpanı buluyorsan ritim oranları korunmuştur.",
+    "practice": "Son notayı ayrı uzatmayı dene"
   }
 };

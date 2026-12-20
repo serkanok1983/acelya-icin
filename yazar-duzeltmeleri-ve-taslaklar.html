@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yazarın Taslağında Düzeltme Katmanları</title>
-  <meta name="description" content="Bir yazarın temize çekilmemiş taslağında aynı cümle iki eylem taşır. Üstü çizilmiş bir fiille satır üstüne eklenen fiili ayrı okuyunca anlatıcının kararı nasıl değişir?">
+  <meta name="description" content="İki farklı fiilin cümlenin sesine etkisini dinler gibi okuyup taslağı temiz kopyasıyla karşılaştırıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="yazar-duzeltmeleri-ve-taslaklar">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Yazarın Taslağında Düzeltme Katmanları</h1><p>Üstü çizilmiş bir fiille satır üstüne eklenen fiili ayrı okuyunca anlatıcının kararı nasıl değişir?</p></header>
+<section id="silinti-izi" class="field-study" data-after-concepts aria-labelledby="silinti-izi-baslik">
+  <h3 id="silinti-izi-baslik">Sesin şiddeti değişince</h3>
+  <p>Aynı cümlenin son fiilini değiştir. Düzeltmeli sayfayı temiz kopyayla karşılaştır. İlk fiili nerede doğrudan gösterebilirsin?</p>
+  <svg viewBox="0 0 352 210" role="img" aria-label="Birden sözcüğünün yanında silinmiş fiil ve üzerinde yeni fiil bulunan taslak ile temiz kopya" aria-describedby="silinti-izi-sonuc"></svg>
+  <label for="silinti-izi-a">Yeni fiil</label>
+  <select id="silinti-izi-a"><option value="0">fısıldadı</option><option value="1">seslendi</option></select>
+  <label for="silinti-izi-b">Yaprak</label>
+  <select id="silinti-izi-b"><option value="0">Düzeltmeli</option><option value="1">Temize çekilmiş</option></select>
+  <output id="silinti-izi-sonuc" for="silinti-izi-a silinti-izi-b"></output>
+  <p>Kurgusal bir düzeltme. Buradaki çizgi eski fiilin geri çekildiğini, ok yeni fiilin yerini gösteriyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Metnin iki okuması</h2>
       <p>Bir yazarın temize çekilmemiş taslağında aynı cümle iki eylem taşır. Basılı cümle bunlardan birini seçer. Silinmiş söz yeniden okunduğunda metnin daha önceki bir kararı görünür olur. Yazım sırasını kâğıttaki izlerden, niyeti ise ancak ek kanıtlardan araştırabilirsin.</p>
@@ -27,5 +38,24 @@
       <details><summary>Yorumun sınırı</summary><p>Tereddüt sözcüğün taşıdığı bir okumadır. Yazarın bu değişikliği hangi kaygıyla yaptığı, taslağın yüzeyinden tek başına bilinemez.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("silinti-izi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const word = +first.value, clean = +second.value;
+    const verb=word?"seslendi":"fısıldadı";
+    svg.innerHTML=`<rect x="16" y="18" width="320" height="173" rx="6" fill="#f1dfbd"/><path d="M35 136H317 M35 166H317" stroke="#ad967b"/><text x="86" y="123" font-size="20" fill="#192739">Birden</text><text x="217" y="123" font-size="20" fill="#192739">${clean?verb:'bağırdı'}.</text>`+(clean?"":`<g><line x1="170" x2="264" y1="118" y2="112" stroke="#a74332" stroke-width="3"/><path d="M211 66l-4 27m-5-7 5 7 8-5" stroke="#a74332" fill="none" stroke-width="2"/><text x="218" y="54" font-size="20" fill="#97322d">${verb}</text></g>`);
+    if(!clean&&!reduce.matches)svg.querySelector("g").animate([{opacity:0},{opacity:1}],430);
+    result.textContent=(clean?"İlk fiil görünmüyor. ":"“Bağırdı” hâlâ çizginin altında. ")+(word?"“Seslendi” sesin yüksekliğini açık bırakıyor.":"“Fısıldadı” çok daha düşük bir ses düşündürüyor.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

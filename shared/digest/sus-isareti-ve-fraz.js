@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sus-isareti-ve-fraz"] = {
   "slug": "sus-isareti-ve-fraz",
-  "predict": "Mi notasına gelmeden önce klavye bir vuruş boyunca karanlık kalacak mı?",
+  "predict": "Seçtiğin dizide mi’den önce bir tam sessiz vuruş olacak mı? Mi kaçıncı gözde başlayacak?",
   "transfer": {
-    "prompt": "Dört eşit vuruşa do, re, mi ve bir vuruşluk sus yerleştiriyorsun. Susu sona koymak yerine başa aldığında diziyi art arda tekrarlarsan iki mi arasında geçen süre değişir mi?",
-    "answer": "İki durumda da mi sesi dört vuruşta bir gelir. Susun yerini değiştirince mi’nin ölçü içindeki yeri değişir. Ölçü başını elinle vurarak aynı ses dizisinin vurguyla ilişkisini duyabilirsin."
+    "prompt": "Bir oyuncu iki sözcük arasına yarım saniyelik sus ekleyip cümle sonundaki beklemeyi aynı miktarda kısaltıyor. Süreden ne anlayabilirsin?",
+    "answer": "Toplam süre aynı kalabilir. Susun yeri ikinci sözcüğün girişini değiştirir. Vurguyu tartışmak için sözcüklerin başlangıçlarına da bakarım."
   },
   "title": "Susun yeri ve müzik cümlesi",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Dört eşit zaman gözünden oluşan kısa bir çağrı besteleniyor. Aynı üç notaya ayrılmış tek bir boşluğu dizinin ortasına taşıdığında cümlenin bitişini nerede duyarsın?",
-  "hook": "Aynı üç notaya ayrılmış tek bir boşluğu dizinin ortasına taşıdığında cümlenin bitişini nerede duyarsın?",
-  "bigIdea": "Do, re ve mi seslerini aynı sırayla çalarken bir vuruşluk sessizliğin yerini değiştir. Sondaki sus üç sesi bir arada duymana yardım eder. Mi sesinden önce beklersen son ses ayrı bir cümlenin başlangıcı gibi duyulabilir.",
+  "tagline": "Tek bir sessiz vuruşu farklı konumlara taşıyıp son sesin girişini ölçüyor.",
+  "hook": "Sessizliği taşırsan cümle nerede nefes alır? Bir arkadaşın üç nota söylüyor. Son heceden önce duruyor. Sen aynı boşluğu sona alıyorsun. İkinizin de eli aynı anda dördüncü vuruşu tamamlayabilir mi?",
+  "bigIdea": "Susun ne kadar sürdüğünü ve hangi iki notayı ayırdığını birlikte tarif et. Ezginin son sesiyle ölçünün sonu farklı anlara denk gelebilir.",
   "story": [
     "Dört eşit zaman gözünden oluşan kısa bir çağrı besteleniyor. Ses sırası do, re, mi olarak korunacak ve gözlerden biri sessiz kalacak. İlk çağrıda sus sonda, diğerinde son sesten hemen önce. Gözleri eşit vurarak boşluğu da sayımın içine al.",
     "“Dört göz sırayla do, re, mi, sus. Her göz 0,4 saniye.” “Dört göz sırayla do, re, sus, mi. Her göz yine 0,4 saniye.” Aynı dört göz içinde bekleyişin yerini değiştirmek son mi’yi önceki iki sesten ayırabilir. Üç perdenin sırası korunmuştur. Bir susun yazılmış olması bütün yorumcuların aynı yerde cümle sınırı duyacağını belirlemez. Eşlik, artikülasyon, tempo ve sonraki cümlenin gelişi bu duyumu değiştirebilir."
   ],
   "core": [
+    {
+      "heading": "İki bitişi işaretle",
+      "body": "Parmağınla dört eşit vuruş say. Sonuncusu bir sus ise kulağın üçüncü sesin bitiminde dinlenmeye geçer ama elin saymayı sürdürür. Son duyulan anla dört vuruşluk sürenin sonunu iki ayrı çizgiyle göster."
+    },
     {
       "heading": "Susun süresi",
       "body": "Müzikal zaman içinde belirlenmiş bir sessizlik süresi. Mi üçüncü gözde başlar. Dördüncü göz sessiz olduğu için sonrasında bir bekleme alanı vardır. Dizinin sonuna konan sus, üç sesi tek küme olarak duyup ardından beklemeye elverişli bir zaman düzeni sunar."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["sus-isareti-ve-fraz"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Dört vuruşu elinle sayarak dinle. İki hazır örnekte mi’den sonra ne kadar zaman kaldığını karşılaştır.",
     "experiments": [
       {
-        "title": "Sonda sus · ilk okuma",
-        "predict": "Aynı üç notaya ayrılmış tek bir boşluğu dizinin ortasına taşıdığında cümlenin bitişini nerede duyarsın?",
-        "do": "“Sonda sus” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "Son vuruş",
+        "predict": "Üçüncü nota bittikten sonra hangi göz boş kalacak?",
+        "do": "Sonda sus örneğinin ilk ve son ses başlangıçlarını bul.",
         "observe": "Mi üçüncü gözde başlar. Dördüncü göz sessiz olduğu için sonrasında bir bekleme alanı vardır.",
-        "explain": "Dizinin sonuna konan sus, üç sesi tek küme olarak duyup ardından beklemeye elverişli bir zaman düzeni sunar."
+        "explain": "Dizinin sonuna konan sus, üç sesi tek küme olarak duyup ardından beklemeye elverişli bir zaman düzeni sunar.",
+        "id": "deney-sonda-sus-ilk-okuma"
       },
       {
-        "title": "Mi öncesinde sus · karşılaştırma",
-        "predict": "“Mi öncesinde sus” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Mi üçüncü gözde başlar. Dördüncü göz sessiz olduğu için sonrasında bir bekleme alanı vardır.",
-        "do": "“Mi öncesinde sus” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "İçteki sus",
+        "predict": "Sus ortaya geçince mi kaçıncı vuruşa taşınır?",
+        "do": "Mi öncesinde sus seçeneğinde boş gözün iki yanındaki sesleri oku.",
         "observe": "İkinci icrada sessiz göz re ile mi arasına girer. Mi dördüncü gözün başına ötelenir.",
-        "explain": "Aynı dört göz içinde bekleyişin yerini değiştirmek son mi’yi önceki iki sesten ayırabilir. Üç perdenin sırası korunmuştur."
+        "explain": "Aynı dört göz içinde bekleyişin yerini değiştirmek son mi’yi önceki iki sesten ayırabilir. Üç perdenin sırası korunmuştur.",
+        "id": "deney-mi-oncesinde-sus-karsilastirma"
       },
       {
-        "title": "Cümleleme · sınır",
-        "predict": "Son mi’nin gecikmesinden tüm cümlenin uzadığını çıkarabilir misin?",
+        "title": "Cümlenin boyu",
+        "predict": "Sus yer değiştirince toplam süre uzar mı?",
         "do": "Her iki dökümde dört zaman gözünü de say. Sonda sessiz kalan gözü atlamadan toplam süreyi bul.",
         "observe": "Mi farklı gözde başlasa da dört gözün toplamı her iki icrada 1,6 saniyedir.",
-        "explain": "Bir susun yazılmış olması bütün yorumcuların aynı yerde cümle sınırı duyacağını belirlemez. Eşlik, artikülasyon, tempo ve sonraki cümlenin gelişi bu duyumu değiştirebilir."
+        "explain": "Bir susun yazılmış olması bütün yorumcuların aynı yerde cümle sınırı duyacağını belirlemez. Eşlik, artikülasyon, tempo ve sonraki cümlenin gelişi bu duyumu değiştirebilir.",
+        "id": "deney-cumleleme-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["sus-isareti-ve-fraz"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte sus",
-    "prompt": "Altı gözün ilk ikisinde sol ve la, beşincisinde si duyuluyor. La ile si arasında kaç tam sessiz göz var?",
+    "title": "Bir saniye sonra",
+    "prompt": "Her vuruş 0,5 saniye. Do, re, sus, mi dizisinde mi ne zaman başlar? Sus en sona taşınırsa ne değişir?",
     "steps": [
-      "La’nın bulunduğu ikinci göz ile si’nin bulunduğu beşinci gözü işaretle.",
-      "İki başlangıç arasındaki tam boş gözler üçüncü ve dördüncü gözlerdir."
+      "Dördüncü vuruş üç aralık sonradır. Mi ilkinde 1,5 saniyede başlar.",
+      "Sus sondayken mi üçüncü vuruşta, yani 1 saniyede başlar."
     ],
-    "result": "Arada iki tam göz sus vardır. Si beşinci gözün başında duyulur."
+    "result": "Mi yarım saniye öne alınır. Her iki cümle için ayrılan toplam süre iki saniyedir."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["sus-isareti-ve-fraz"] = {
   },
   "quiz": [
     {
-      "question": "“Sonda sus” ile “Mi öncesinde sus” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Bir sus geldiğinde vuruş sayımı da durmalıdır",
-        "İkinci icrada sessiz göz re ile mi arasına girer. Mi dördüncü gözün başına ötelenir.",
-        "Ses sırası aynıysa dört gözün içinde susun nerede olduğu işitilemez"
-      ],
+      "question": "Do, sus, re, mi sırasındaki üçüncü vuruş nedir?",
       "answer": 1,
-      "explanation": "Aynı dört göz içinde bekleyişin yerini değiştirmek son mi’yi önceki iki sesten ayırabilir. Üç perdenin sırası korunmuştur."
-    },
-    {
-      "question": "Müzikal zaman içinde belirlenmiş bir sessizlik süresi Bu tanım hangi terime ait?",
       "options": [
-        "Zaman gözü",
-        "Cümleleme",
+        "Mi",
+        "Re",
         "Sus"
       ],
+      "explanation": "İkinci vuruştaki boşluk süre kapladığı için re üçüncü sırada yer alır."
+    },
+    {
+      "question": "Her vuruş 0,4 saniye ise dört göz kaç saniye sürer?",
       "answer": 2,
-      "explanation": "Sus bu örnekte şöyle izlenebilir: Mi üçüncü gözde başlar. Dördüncü göz sessiz olduğu için sonrasında bir bekleme alanı vardır."
+      "options": [
+        "1,2 saniye",
+        "2 saniye",
+        "1,6 saniye"
+      ],
+      "explanation": "Sessiz göz de aynı 0,4 saniyeyi kaplar."
     },
     {
       "question": "Altı gözün ilk ikisinde sol ve la, beşincisinde si duyuluyor. La ile si arasında kaç tam sessiz göz var?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["sus-isareti-ve-fraz"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında müzik cümlesi bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Sessizliği taşırsan cümle nerede nefes alır?",
+    "intro": "Bir arkadaşın üç nota söylüyor. Son heceden önce duruyor. Sen aynı boşluğu sona alıyorsun. İkinizin de eli aynı anda dördüncü vuruşu tamamlayabilir mi?",
+    "lens": "Her karanlık tuş aralığı tam bir sus mu? İki ses arasındaki kısa boşlukla bir vuruş boyunca boş kalan gözü karşılaştır.",
+    "takeaway": "Yazılı bir sus cümlede süre kaplar. Yerini değiştirince toplamı koruyabilir, bir notanın girişini geciktirebilir ve dinleyicinin cümleyi farklı gruplamasına yol açabilirsin.",
+    "practice": "Sessizliğin yeni yerini dinle"
+  },
+  "moments": {
+    "Sonda sus": {
+      "at": 625,
+      "question": "Üçüncü gözde hangi ses var?",
+      "description": "Mi üçüncü vuruşta çalıyor. Sus henüz gelmedi."
+    },
+    "Mi öncesinde sus": {
+      "at": 625,
+      "question": "Hangi iki notanın arasındasın?",
+      "description": "Üçüncü göz sus. Re bitti, mi henüz başlamadı."
+    }
+  }
 };

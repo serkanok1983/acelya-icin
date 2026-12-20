@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
-  "predict": "İkinci dönüş başlarken pes do’ya hangi ses eşlik edecek? Kulağını hangi vuruşa hazırlarsın?",
+  "predict": "İkinci bas do’su geldiğinde üst ses de ilk notasına dönmüş olacak mı? Hangi iki başlangıcı kıyasladın?",
   "transfer": {
-    "prompt": "Bir piyanist sol eliyle sürekli do–sol–la çalıyor. Sağ eli dört notalık bir cümleyi yineliyor. Eller aynı anda başlayıp eşit aralıklarla çalarsa iki kalıp kaç vuruş sonra yeniden birlikte başlar?",
-    "answer": "Sol el üç, sağ el dört vuruşta başa döner. Üç ile dördün en küçük ortak katı 12’dir. On iki vuruş tamamlandığında sol el kalıbı dört, sağ el cümlesi üç kez çalmış olur."
+    "prompt": "Dört adımda yinelenen bir dansa üç vuruşluk bir ritim eşlik ediyor. Aynı ayak ve ilk vuruş ne zaman yeniden buluşur?",
+    "answer": "Her adım bir vuruşa denk geliyorsa ilk ortak süre 12 vuruştur. Dans üçüncü, ritim dördüncü dönüşünü aynı anda tamamlar."
   },
   "slug": "ostinato-ve-degisen-ezgi",
   "title": "Ostinatonun üzerinde değişen ezgi",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir bas kalıbının üç dönüşünü dinle. Bir el do–sol çiftini yinelerken diğer elin do, si ve la seslerinin hangi vuruşlarda girdiğini bul.",
-  "hook": "Bir el sürekli do–sol çalıyor. Öteki el üç basamak iniyor. Üstteki sesler dikkatini çekince altta aynı çiftin döndüğünü nasıl anlarsın?",
-  "bigIdea": "Pes do ve sol her 0,70 saniyede aynı sırayla geri gelir. Üst ezgideki do, si ve la bu dönüşlerin başına yerleşir. Tekrarı duymak için bir sesin yüksekliğini ve giriş anını birlikte izleyebilirsin.",
+  "tagline": "İki ve üç vuruşlu kalıpları birleştirip ilk ortak dönüşü sesle ve işaretlerle buluyor.",
+  "hook": "Üstteki ezgi her değiştiğinde müzik başa mı dönüyor? İki piyanist aynı anda çalıyor. Soldaki iki tuş arasında gidip geliyor. Sağdaki her dönüşte başka bir nota tutuyor. Hangisinin ne zaman başa döndüğünü nasıl anlarsın?",
+  "bigIdea": "Ostinato, müziğin bir bölümünde ısrarla tekrarlanan kısa bir kalıptır. İki notalık bir basın üzerinde üç notalık bir ezgi dönerse, iki parti tek başına tekrar ettiği hâlde bütün doku bir süre değişir.",
   "story": [
     "Sol elinin iki parmağıyla masaya sırayla vur. Her ilk parmak vuruşunda sağ elini de masaya değdir. Sol elin altı kez dokunduğunda sağ elin yalnız üç kez dokunmuş olacak. Şimdi sol elin her dönüşüne başka bir hece söyle. Bir elin düzeni sürerken üstüne yeni bir cümle kurdun.",
     "Piyanoda sol elin ilk vuruşunu pes do, ikincisini sol yapalım. Sağ eldeki tiz do ilk pes do’yla birlikte başlar. Sonra soldaki el başa dönerken sağdaki bir basamak iner. İkinci kez pes do’ya si, üçüncü kez la eşlik eder. Birkaç kez dinle. Bu defa üst sesi mırıldanırken masaya yalnızca pes do’larda vurmayı dene."
   ],
   "core": [
+    {
+      "heading": "Her dönüşü ayrı işaretle",
+      "body": "Bir satıra do, sol, do, sol yaz. Altına da do, si, la, do yaz. İki satır üçüncü sütuna vardığında birinin başa döndüğünü, ötekinin hâlâ ilk yürüyüşünü tamamladığını görürsün. Kalıbı hangi partide aradığın sonucu değiştirir."
+    },
     {
       "heading": "Ostinato",
       "body": "Kısa bir ritim ya da ezgi parçası bir bölüm boyunca dönüp durduğunda ona ostinato denir. Burada iki sesin adını bilmek yetmez. Bir sonraki dönüşte seslerin aynı sırayla, aynı zaman aralıklarıyla geldiğini de görmek gerekir."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
     }
   ],
   "lab": {
-    "intro": "<a href=\"#atolye\">İki icrayı karşılaştır</a>. Her kartta bir örnek dinlersin. Animasyondaki tam bir dinleyişte soldaki ibre üç tur atar.",
+    "intro": "Seçiminde iki satırı ayrı ayrı oku. Sonra aşağıdaki kayıtlarda bas kalıbı aynı kalırken üstteki notanın süresini izle.",
     "experiments": [
       {
-        "title": "Yalnız bas kalıbı · ilk okuma",
-        "predict": "İki pes do arasına kaç sol girecek?",
+        "title": "Pes do’ya dönüş",
+        "predict": "Bir sonraki do duyulana kadar kaç bas notası başladı?",
         "do": "Yalnız bas kalıbını aç. Birinci do’dan ikinci do’ya kadar duyduklarını say.",
         "observe": "Do’dan 0,35 saniye sonra sol gelir. İkinci do, 0,70’inci saniyede girer.",
-        "explain": "Aynı yere dönebilmek için iki başlangıç aralığını geçmen gerekir."
+        "explain": "Aynı yere dönebilmek için iki başlangıç aralığını geçmen gerekir.",
+        "id": "deney-yalniz-bas-kalibi-ilk-okuma"
       },
       {
-        "title": "Bas ve üst ezgi · karşılaştırma",
-        "predict": "İkinci dönüşte üst ses inerken basın ilk sesi de değişecek mi?",
+        "title": "Aynı bas, başka üst ses",
+        "predict": "İkinci ve üçüncü dönüşlerde pes do’ya aynı nota mı katılır?",
         "do": "Bas ve üst ezgiyi aç. Grafikte 0,70 ile 1,40 saniyedeki girişleri iki ayrı sütun gibi oku.",
         "observe": "İki sütunda da altta pes do var. Üstte ilkinde si, ikincisinde la başlıyor.",
-        "explain": "Basın iki dönüşünü aynı yapan, eşlik eden üst seslerden bağımsız izleyebildiğin sıra ve ritimdir."
+        "explain": "Basın iki dönüşünü aynı yapan, eşlik eden üst seslerden bağımsız izleyebildiğin sıra ve ritimdir.",
+        "id": "deney-bas-ve-ust-ezgi-karsilastirma"
       },
       {
-        "title": "Üst ses · sınır",
-        "predict": "İkinci sol başladığında üstteki si susmuş olur mu?",
+        "title": "Aynı anda başlamak gerekir mi?",
+        "predict": "Bas sol’e geçtiğinde üstteki si bitmiş olur mu?",
         "do": "İkinci sütunda si’nin sağ ucunu alttaki sol başlangıcıyla karşılaştır.",
         "observe": "Si 0,70’te başlar ve 1,24’e kadar sürer. Sol 1,05’te girer.",
-        "explain": "İki ses 0,19 saniye birlikte duyulur. Üst ses bir bas notasından ötekine uzanır."
+        "explain": "İki ses 0,19 saniye birlikte duyulur. Üst ses bir bas notasından ötekine uzanır.",
+        "id": "deney-ust-ses-sinir"
       }
     ]
   },
@@ -72,14 +79,13 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
     }
   ],
   "worked": {
-    "title": "Üstteki la hangi vuruşa denk gelir?",
-    "prompt": "Pes do ile sol 0,35 saniye arayla dönüşümlü çalıyor. Her do’da üstte yeni bir ses başlıyor. Do, si, la dizisinin son sesi kaçıncı bas vuruşunda girer?",
+    "title": "Başlangıç çifti bir daha ne zaman gelir?",
+    "prompt": "Bas iki, üst çizgi üç vuruşta başa dönüyor. Birinci vuruşta birlikte başlıyorlar. İlk ortak dönüş hangi vuruşta?",
     "steps": [
-      "Üstteki do, ilk bas vuruşuyla birlikte başlar.",
-      "Si için bir do–sol çifti geçer. Şimdi üçüncü bas vuruşundasın.",
-      "İkinci çift de bitince dört aralık geçmiş olur. 4 × 0,35 = 1,40 saniye."
+      "Bas 3, 5, 7. vuruşlarda başa döner. Üst çizgi 4 ve 7. vuruşlarda döner.",
+      "İki listenin ilk ortak sayısı 7. Başlangıçtan buraya altı vuruş geçti."
     ],
-    "result": "La beşinci bas vuruşunda pes do ile birlikte girer. Başlangıçtaki ilk vuruşu da saydın."
+    "result": "Birlikte dönüş için iki döngünün sürelerinin ortak katını buldun."
   },
   "misconceptions": [
     {
@@ -192,5 +198,12 @@ window.ACELYA_DIGEST["ostinato-ve-degisen-ezgi"] = {
       "question": "Aynı anda başlayan iki nota hangileri?",
       "description": "Yaklaşık 0,81 saniyede ikinci sütunda altta pes do, üstte si aydınlanıyor."
     }
+  },
+  "reading": {
+    "question": "Üstteki ezgi her değiştiğinde müzik başa mı dönüyor?",
+    "intro": "İki piyanist aynı anda çalıyor. Soldaki iki tuş arasında gidip geliyor. Sağdaki her dönüşte başka bir nota tutuyor. Hangisinin ne zaman başa döndüğünü nasıl anlarsın?",
+    "lens": "Basın her do notasına parmağınla eşlik et. Yukarıda ilk döngüdeki sesi duyuyor musun? Bir sonraki dönüşte ne oldu?",
+    "takeaway": "Bir ostinatoyu bulmak için yalnız bir partiyi izle. Öteki partiler değişirken aynı notaların aynı ritimle hangi aralıkta geri geldiğini göster.",
+    "practice": "İki farklı döngüyü buluştur"
   }
 };

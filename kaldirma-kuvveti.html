@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kaldırma Kuvveti: Arşimet İlkesi ve Yüzme</title>
-  <meta name="description" content="Bir bloğu suya indirirken taşan suyu ölç. Blok derine gitmeye devam ederken kaldırma kuvvetinin neden sabit kaldığını iki yüzündeki basınçtan bul.">
+  <meta name="description" content="Bir bloğu suya daldırırken tartıdaki eksilmeyi ölç. Bloğun tamamı battıktan sonra neden daha fazla su taşmadığını açıkla.">
   <style>
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
     .tabs .tab { padding: 8px 14px; border-radius: 999px; font-size: 0.88rem; }
@@ -115,6 +115,7 @@
   </style>
   <script src="shared/app.js"></script>
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -123,7 +124,26 @@
 
 <div class="app-content">
   <h1>Kaldırma Kuvveti: Arşimet İlkesi ve Yüzme</h1>
-  <p class="hint">Dinamometreye asılı silindiri yavaşça indir. Teraziye düşen her damla dinamometrenin gösterdiği ağırlığı nasıl değiştiriyor? Sonra kralın tacını tart ve bu ilişkiyi kullanarak tacın hacmini bul.</p>
+  <section class="field-study" data-after-concepts id="sudaki-tarti" aria-labelledby="sudaki-tarti-baslik">
+  <h3 id="sudaki-tarti-baslik">Son damla ne zaman düşer?</h3>
+  <p>20 N ağırlığındaki blok 10 cm yüksekliğinde. Alt yüzü indir. Suya giren hacim hangi noktada sabitleniyor?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Suya inen blok, taşan suyu gösteren sağ kap ve görünür ağırlık." aria-describedby="sudaki-tarti-sonuc">
+    <defs><linearGradient id="sudaki-tarti-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sudaki-tarti-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sudaki-tarti-a">Alt yüzün derinliği <b></b></label><input id="sudaki-tarti-a" type="range" min="0" max="16" step="0.5" value="7" data-unit=" cm"></div>
+  <div class="field-row"><label for="sudaki-tarti-b">Taban alanı <b></b></label><input id="sudaki-tarti-b" type="range" min="50" max="150" step="10" value="100" data-unit=" cm²"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Bloğu indir">Bloğu indir</button>
+    <label for="sudaki-tarti-hiz">Hız</label>
+    <select id="sudaki-tarti-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sudaki-tarti-sonuc" for="sudaki-tarti-a sudaki-tarti-b"></output>
+  <p>Yerçekimi ivmesi 10 m/s². Bir santimetreküp suyun kütlesi bir gram. Blok kabın dibine değmiyor.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deneyler">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-serbest" data-tab="serbest" aria-controls="labPanel" aria-selected="true">Serbest bırak</button>
@@ -1891,7 +1911,7 @@
   stage.addEventListener("pointercancel", release);
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   ro.observe(stage);
   ro.observe(chart);
   restartA();
@@ -1905,5 +1925,22 @@
 
 <script src="shared/workshop-response.js"></script>
 <script src="shared/workshop-case.js"></script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sudaki-tarti", ({box,path,line,label,mint,blue,gold,fmt},d,A)=>{
+  const v=Math.min(d,10)*A, w=A*.64;
+  box(24,89,148,111,blue+"65");
+  path([[24,89],[24,200],[172,200],[172,89],[212,89]],blue);
+  line(98,16,98,29+d*6,gold);
+  box(98-w/2,29+d*6,w,60,gold+"da");
+  line(24,89,172,89,mint,3);
+  box(220,200-v*.06,105,v*.06,mint+"a0");
+  path([[220,99],[220,200],[325,200],[325,99]],mint,3);
+  label(268,43,"Taşan su",blue);
+  label(268,68,fmt(v)+" mL",mint);
+  label(176,230,"Tartı "+fmt(20-v/100)+" N",gold,18);
+  return "Su "+fmt(v/100)+" N taşıyor. "+(d>=10?"Blok tamamen battı. Artık su taşmıyor.":"Blok henüz tam batmadı.");
+});
+</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yazmada Kısaltma Nasıl Açılır?</title>
-  <meta name="description" content="Defterdeki “kr.” neyin kısaltması? Elif’in satırını ve sütun başlığını incele. Açılımını hangi sözcüğe dayandırıyorsun?">
+  <meta name="description" content="Bir ambar kaydında kısaltmayı açmak için sütun başlığını ve komşu satırı ayrı ayrı inceliyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="kisaltmalarin-acilimi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Yazmada Kısaltma Nasıl Açılır?</h1><p>Bir teslim kaydındaki “kr.” işaretini hangi komşu kayıt para birimi olarak okumayı destekler?</p></header>
+<section id="ambar-birimi" class="field-study" data-after-concepts aria-labelledby="ambar-birimi-baslik">
+  <h3 id="ambar-birimi-baslik">Bir işarete iki dayanak</h3>
+  <p>“ad.” için “adet” önerisini sına. Başlık veya komşu kayıt tek başına ne söylüyor? İkisinin de kapalı olduğu duruma dön.</p>
+  <svg viewBox="0 0 352 211" role="img" aria-label="Ambar defterinde sabun ve kova kayıtlarının yanında açık yazılan birimlere çizilen çerçeveler" aria-describedby="ambar-birimi-sonuc"></svg>
+  <label for="ambar-birimi-a">Sütun başlığı</label>
+  <select id="ambar-birimi-a"><option value="0">Miktar</option><option value="1">Adet</option></select>
+  <label for="ambar-birimi-b">Kova satırı</label>
+  <select id="ambar-birimi-b"><option value="0">2 ad.</option><option value="1">2 adet</option></select>
+  <output id="ambar-birimi-sonuc" for="ambar-birimi-a ambar-birimi-b"></output>
+  <p>Çerçeve yalnızca tam yazılan birim adını gösterir. Sayı bir güven puanı değildir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Metnin iki okuması</h2>
       <p>Kısaltılmış bir metin hem kâğıttan hem emekten tasarruf sağlar. Yüzyıllar sonra işaretin açılımını seçmek için cümlenin görevini, yanındaki sayıyı ve tam biçimin başka yerlerde kullanılışını birlikte incelemek gerekir. Bir yazıcı aynı kısaltmayı farklı defterlerde farklı amaçla kullanabilir.</p>
@@ -29,5 +40,26 @@ Elif 8 kuruş</blockquote><details><summary>Okuma notu</summary><p>Başlık ve k
       <details><summary>Yorumun sınırı</summary><p>İşaretin okunması ile adlandırdığı paranın günümüzdeki satın alma gücü farklı sorulardır. Açılımı çözmek ikinci sorunun cevabını vermez.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("ambar-birimi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const heading = +first.value, row = +second.value;
+    svg.innerHTML=`<path d="M22 13H330V195H22Z" fill="#f1dfb8"/><path d="M35 72H317 M35 130H317 M164 22V185" stroke="#9c846b"/>`+["Mal",heading?"Adet":"Miktar","Sabun","3 ad.","Kova",row?"2 adet":"2 ad."].map((s,i)=>{
+     const x=i%2?242:94,y=50+57*Math.floor(i/2);
+     return ((i===1&&heading)||(i===5&&row)?`<rect x="${x-50}" y="${y-24}" width="100" height="35" rx="6" stroke="#317a72" stroke-width="3" fill="#a5e5ca"/>`:"")+`<text x="${x}" y="${y}" fill="#263741">${s}</text>`;
+    }).join("");
+    if(!reduce.matches)svg.querySelectorAll("rect").forEach(r=>r.animate([{opacity:0},{opacity:1}],380));
+    result.textContent="“ad.” işaretinin açılımı için "+["tam bir sözcük okunmuyor. Yalnız işaret tekrarlanıyor.","başlık “Adet” diyor. Tutarların ikisinde de kısaltma var.","komşu satırda “adet” yazılı. Başlık daha genel.","iki yerde “adet” yazılı. Sabun satırında yine sadece “ad.” görünüyor."][heading+2*row];
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

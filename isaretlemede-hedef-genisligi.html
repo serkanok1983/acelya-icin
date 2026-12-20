@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>İşaretlemede Hedef Genişliği ve Fitts Yasası · Açelya’nın Yeri</title>
-  <meta name="description" content="İşaretçi aynı uzaklığı katederken düğmenin genişlemesi seçim hareketini ne kadar kolaylaştırır? İşaretleme hareketinin uzaklık ve hedef genişliğinden hesaplanan model değeri.">
+  <meta name="description" content="Simgeye dokunmadan düğmeye basabilir misin? İmleci 160 piksele taşı. Etkin alanı genişletip aynı konumda sonucu karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="isaretlemede-hedef-genisligi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İşaretlemede Hedef Genişliği ve Fitts Yasası</h1><p>İşaretçi aynı uzaklığı katederken düğmenin genişlemesi seçim hareketini ne kadar kolaylaştırır?</p></header>
+    <section class="field-study" data-after-concepts id="isabet-payi" aria-labelledby="isabet-payi-baslik">
+  <h3 id="isabet-payi-baslik">Görünen düğme, çalışan alan</h3>
+  <p>İmleci 160 piksele taşı. Etkin alanı genişletip aynı konumda sonucu karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı düğmenin çizilen sınırları ve tıklamayı kabul eden alan" aria-describedby="isabet-payi-sonuc">
+    <defs><linearGradient id="isabet-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#isabet-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="isabet-payi-a">Tıklama konumu <b></b></label><input id="isabet-payi-a" type="range" min="0" max="240" step="1" value="156" data-unit=" px"></div>
+  <label for="isabet-payi-b"><input type="checkbox" id="isabet-payi-b">Etkin alanı iki yana genişlet</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İmleci ilerlet">İmleci ilerlet</button>
+    <label for="isabet-payi-hiz">Hız</label>
+    <select id="isabet-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="isabet-payi-sonuc" for="isabet-payi-a isabet-payi-b"></output>
+  <p>Örnek yatay uzaklığı inceler. Gösterilen indis bir süre ölçümü değildir. Gerçek kullanıcıların hızını anlamak için ayrıca zaman tutmalısın.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="px" data-unit="bit" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Uzaklık ve hedef oranı</h2>
       <p>Bir çizim aracında imleçten düğme merkezine uzaklık ilk yerleşimde 96, diğerinde 192 pikseldir. İmleç yatay hareket ediyor. Her iki yerleşimde de düğmenin yatay genişliğini aynı miktarda değiştir ve seçimin kuramsal güçlük indisini karşılaştır.</p>
@@ -45,5 +65,18 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Fitts yasasının Shannon biçiminde güçlük indisi, hedefe uzaklığın hareket doğrultusundaki hedef genişliğine oranıyla belirlenir. Gerçek hareket süresine geçmek için ölçümle elde edilen katsayılar gerekir.</p><p>Güçlük indisi = log₂(1 + D/W). D imleçten merkeze uzaklık, W hareket doğrultusundaki seçilebilir hedef genişliğidir. Oran için ikisini aynı birimde kullan.</p><p>Bu düzen tek boyutlu bir işaretleme modeli kullanır. Ölçülen süre, hata oranı ve kullanıcılar arasındaki farklar grafikte yoktur. Çıkan bit değeri bir erişilebilirlik uygunluk ölçütü değildir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("isabet-payi", ({box,label,line,dot,mint,blue,gold,fmt},a,wide)=>{
+ const w=wide?48:24,hit=Math.abs(a-180)<=w/2;
+ box(245-w*.7,66,w*1.4,84,"#205c61");
+ box(233,90,24,36,blue);line(65,168,245,168,blue);
+ dot(65,168,5,blue);line(65+a,48,65+a,155,gold,3);dot(65+a,109,6,gold);
+ label(176,26,"Etkin en  "+w+" px");
+ label(155,192,"180 px");
+ label(176,225,hit?"İsabet":"Dışarıda",mint,18);
+ return "Merkeze uzaklık "+Math.abs(a-180)+" px. Kabul sınırı "+w/2+" px. Başlangıçtan hedefe güçlük indisi "+fmt(Math.log2(1+180/w))+" bit.";
+});
+</script>
 </body>
 </html>

@@ -1,23 +1,27 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["pedal-sesi-ve-armoni"] = {
-  "predict": "Üstte re ve fa başladığında altta hangi tuş yanacak?",
+  "predict": "Üstte ikinci ses çifti başladığında bas çizgisinde do mu, re mi duyacaksın?",
   "transfer": {
-    "prompt": "Bir koroda üst sesler akor değiştirirken baslar aynı re sesini sürdürüyor. Bir yerde re ile üst sesler arasında gerilim duyup sonra rahatlıyorsun. Baslar perdeyi değiştirmediyse kulağın neyi izliyor?",
-    "answer": "Üst sesler değiştikçe sabit re ile kurdukları aralıklar da değişir. Bir akorun içinde uyumlu duyulan re, sonraki akorda yabancı kalabilir. Gerilimin çözülmesi için pedal sesinin hareket etmesi gerekmez."
+    "prompt": "Dört akorda aynı sol notası hep en yukarıda duyuluyor. Bas her seferinde başka bir tuşa geçiyor. Sabit sesi nasıl gösterirsin?",
+    "answer": "En üst çizgideki sol notalarını birleştiririm. Bu kez süren ses üst partidedir. Bas hareket ederken aynı sol farklı aralıkların parçası olur."
   },
   "slug": "pedal-sesi-ve-armoni",
   "title": "Pedal sesi altında değişen uyum",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir klavyeci sol eliyle tek bir pes do tutuyor. Üstteki sesler üç kez değişirken aşağıda bir sesin kalıp kalmadığını en kolay hangi hattı izleyerek anlarsın?",
-  "hook": "Üstteki sesler üç kez değişirken aşağıda bir sesin kalıp kalmadığını en kolay hangi hattı izleyerek anlarsın?",
-  "bigIdea": "Üst seslerin değişimine karşı korunan ortak bas, bu kesitte pedal sesi işlevi görür ve sesler arası ilişkileri değiştikçe duyurur. İkinci örnekte her üst çiftin başlangıcında bas da yeni bir perdeye geçer.",
+  "tagline": "Pes do’nun süresini belirleyip üst sesleri açarak farklı uyumları dinliyor.",
+  "hook": "Üst sesler değişirken pes do nereye gidiyor? Bir koroda alttaki ses aynı notayı uzatıyor. Üstteki iki kişi başka notalara geçince alttaki ses de değişmiş gibi gelebilir. Hangi çizgi kulağını sınar?",
+  "bigIdea": "Pedal sesi, çevresinde başka sesler hareket ederken aynı perdede sürer veya yinelenir. Duyulan uyum değiştiğinde önce pes hattı izle. Üstteki tek bir hareket bile tutulan sesin çevresindeki aralıkları değiştirebilir.",
   "story": [
     "Bir klavyeci sol eliyle tek bir pes do tutuyor. Sağ eli do–mi, re–fa, mi–sol çiftlerini sırayla çalıyor. İkinci geçişte sağ elini aynı bırakıp sol elde üç ayrı bas sesi kullanıyor. Önce üstteki çiftleri say, sonra pes çizginin bu sınırları nasıl geçtiğini dinle.",
     "“Pes do 1,2 saniye sürer. Üstte her 0,4 saniyede do–mi, re–fa, mi–sol çiftlerinden biri başlar.” “Üstte aynı çiftler varken pes ses do–re–mi diye 0,4 saniyelik adımlarla ilerler.” Üst sesler eş olduğu halde hareket eden bas önceki örneğin uzun ortak dayanağını kaldırır. Her dikey ses birleşimi yeniden okunur. Tek bir uzun ses gördüğün için kısacık bir alıntının tonunu veya bütün akorların işlevini kesin adlandırmak güçtür. Önce ve sonra gelen cümleler o işlevleri değiştirebilir."
   ],
   "core": [
+    {
+      "heading": "İki yönde oku",
+      "body": "Üst üste gelen sesleri bir sütunda toplarsan bir andaki uyumu görürsün. Aynı çalgının izini soldan sağa okursan onun ezgisel hareketi ortaya çıkar. Pedalı yakalamak için bu iki okumayı birlikte kullan."
+    },
     {
       "heading": "Pedal sesi",
       "body": "Diğer sesler değişirken tutulan veya tekrarlanan dayanak perde. Pes do çubuğu üç üst ses çifti boyunca kesintisiz uzanır. Üst seslerin değişimine karşı korunan ortak bas, bu kesitte pedal sesi işlevi görür ve sesler arası ilişkileri değiştikçe duyurur."
@@ -32,28 +36,31 @@ window.ACELYA_DIGEST["pedal-sesi-ve-armoni"] = {
     }
   ],
   "lab": {
-    "intro": "Örnekler bu ders için hazırlandı. Seçiciyle birini tek başına aç veya ikisini karşılaştır. Her örneğin altındaki okuma notunu, önce kendi dayanağını belirledikten sonra açabilirsin.",
+    "intro": "Sürdürdüğün bası alt çizgide izle. Sonra hazır icralardaki aynı üst çiftlerin altında duyduklarını karşılaştır.",
     "experiments": [
       {
-        "title": "Tek pes do · ilk okuma",
-        "predict": "Üstteki sesler üç kez değişirken aşağıda bir sesin kalıp kalmadığını en kolay hangi hattı izleyerek anlarsın?",
-        "do": "“Tek pes do” seçeneğine geç. Açıklamayı açmadan önce örnekte gösterebileceğin ayrıntıyı seç.",
+        "title": "İlk çizgi",
+        "predict": "Pes do kaç üst ses çifti boyunca kesilmeden sürüyor?",
+        "do": "İlk icrada en alttaki çubuğun iki ucunu üstteki çiftlerle hizala.",
         "observe": "Pes do çubuğu üç üst ses çifti boyunca kesintisiz uzanır.",
-        "explain": "Üst seslerin değişimine karşı korunan ortak bas, bu kesitte pedal sesi işlevi görür ve sesler arası ilişkileri değiştikçe duyurur."
+        "explain": "Üst seslerin değişimine karşı korunan ortak bas, bu kesitte pedal sesi işlevi görür ve sesler arası ilişkileri değiştikçe duyurur.",
+        "id": "deney-tek-pes-do-ilk-okuma"
       },
       {
-        "title": "Hareketli bas · karşılaştırma",
-        "predict": "“Hareketli bas” örneğine geçtiğinde şu ilk gözlemin hangi kısmı değişir? Pes do çubuğu üç üst ses çifti boyunca kesintisiz uzanır.",
-        "do": "“Hareketli bas” seçeneğini aç. Seçtiğin ayrıntıyı ilk örnekteki karşılığıyla eşleştir.",
+        "title": "Yeni bas",
+        "predict": "İkinci çift geldiğinde bas hangi tuşa geçiyor?",
+        "do": "Hareketli bas çizgisinde her sütundaki en pes notayı bul.",
         "observe": "İkinci örnekte her üst çiftin başlangıcında bas da yeni bir perdeye geçer.",
-        "explain": "Üst sesler eş olduğu halde hareket eden bas önceki örneğin uzun ortak dayanağını kaldırır. Her dikey ses birleşimi yeniden okunur."
+        "explain": "Üst sesler eş olduğu halde hareket eden bas önceki örneğin uzun ortak dayanağını kaldırır. Her dikey ses birleşimi yeniden okunur.",
+        "id": "deney-hareketli-bas-karsilastirma"
       },
       {
-        "title": "Hareketli bas · sınır",
-        "predict": "İlk üst ses çifti ve ilk bas iki icrada da aynıysa ayrışma ilk ne zaman başlar?",
+        "title": "İlk ayrılık",
+        "predict": "İki bas başlangıçtan kaç saniye sonra ayrılır?",
         "do": "Sıfır anını ve sonraki akor başlangıcını incele. Alt çizginin yönünü bu iki anda karşılaştır.",
         "observe": "Başlangıçta iki bas da pes do’dur. 0,4 saniyede hareketli bas re’ye geçerken pedal örneğinde pes do sürer.",
-        "explain": "Tek bir uzun ses gördüğün için kısacık bir alıntının tonunu veya bütün akorların işlevini kesin adlandırmak güçtür. Önce ve sonra gelen cümleler o işlevleri değiştirebilir."
+        "explain": "Tek bir uzun ses gördüğün için kısacık bir alıntının tonunu veya bütün akorların işlevini kesin adlandırmak güçtür. Önce ve sonra gelen cümleler o işlevleri değiştirebilir.",
+        "id": "deney-hareketli-bas-sinir"
       }
     ]
   },
@@ -72,13 +79,13 @@ window.ACELYA_DIGEST["pedal-sesi-ve-armoni"] = {
     }
   ],
   "worked": {
-    "title": "Yeni bir örnekte pedal sesi",
-    "prompt": "Bir bölümde sağ el dört kez değişirken sol el her vuruşta aynı la perdesine yeniden basıyor. Pedal yorumu tümüyle elenir mi?",
+    "title": "İkinci sütunu dinle",
+    "prompt": "Üst sıra do, re, mi. Alt sıra sürekli bir oktav pes do. İki sesin arasındaki uzaklık sabit midir?",
     "steps": [
-      "Basın her vuruşta yeniden başladığını ve perdesini ayrı ayrı kaydet.",
-      "Değişen üst sesler altında aynı la perdesinin sürdürülen dayanak olup olmadığını dinle."
+      "Başta iki do arasında 12 yarım ses var. Üst re’ye geçince uzaklığa iki yarım ses eklenir.",
+      "Mi geldiğinde pes do ile arası 16 yarım sestir."
     ],
-    "result": "Pedal bir perdeyi yineleyerek de kurulabilir. Yeniden basılması tek başına bu yorumu elemez."
+    "result": "Bas aynı tuşta kaldığı hâlde aralık 12, 14 ve 16 yarım ses oldu."
   },
   "misconceptions": [
     {
@@ -125,24 +132,24 @@ window.ACELYA_DIGEST["pedal-sesi-ve-armoni"] = {
   },
   "quiz": [
     {
-      "question": "“Tek pes do” ile “Hareketli bas” arasındaki ilişkiyi hangi gözlem destekler?",
-      "options": [
-        "Üstteki ses değişince alttaki ses aynı perdede kalamaz",
-        "İkinci örnekte her üst çiftin başlangıcında bas da yeni bir perdeye geçer.",
-        "Bir pedal sesinin bulunması tek başına eserin tonunu kesinleştirir"
-      ],
+      "question": "İki üst ses değişirken aynı do uzuyorsa ne duyarsın?",
       "answer": 1,
-      "explanation": "Üst sesler eş olduğu halde hareket eden bas önceki örneğin uzun ortak dayanağını kaldırır. Her dikey ses birleşimi yeniden okunur."
+      "options": [
+        "Tam sessizlik",
+        "Pedal sesi",
+        "Hızlanma"
+      ],
+      "explanation": "Do aynı perdede sürerken çevresindeki aralıklar değişir."
     },
     {
-      "question": "Diğer sesler değişirken tutulan veya tekrarlanan dayanak perde Bu tanım hangi terime ait?",
-      "options": [
-        "Dikey birleşim",
-        "Hareketli bas",
-        "Pedal sesi"
-      ],
+      "question": "Pedalı bulmak için önce hangi izi izlersin?",
       "answer": 2,
-      "explanation": "Pedal sesi bu örnekte şöyle izlenebilir: Pes do çubuğu üç üst ses çifti boyunca kesintisiz uzanır."
+      "options": [
+        "Tek bir sütunu",
+        "Yalnız toplam süreyi",
+        "Aynı partinin ardışık perdelerini"
+      ],
+      "explanation": "Tutulan bir sesi görmek için zaman boyunca aynı çizgiyi izlersin."
     },
     {
       "question": "Bir bölümde sağ el dört kez değişirken sol el her vuruşta aynı la perdesine yeniden basıyor. Pedal yorumu tümüyle elenir mi?",
@@ -179,5 +186,24 @@ window.ACELYA_DIGEST["pedal-sesi-ve-armoni"] = {
       "note": "Robert Hutchinson’ın açık ders kitabında armonik ritim bölümündeki gösterim ve müzikal örnekler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Üst sesler değişirken pes do nereye gidiyor?",
+    "intro": "Bir koroda alttaki ses aynı notayı uzatıyor. Üstteki iki kişi başka notalara geçince alttaki ses de değişmiş gibi gelebilir. Hangi çizgi kulağını sınar?",
+    "lens": "İki üst ses re ve fa’ya geçtiği anda alttaki tuşu bul. Son akora kadar aynı tuş yanıyor mu?",
+    "takeaway": "Bir pedal sesinin üzerinde farklı uyumlar kurulabilir. Her anda duyulan akoru ve tüm akorlar boyunca süren sesi ayrı ayrı tarif et.",
+    "practice": "Basın nerede değişeceğine karar ver"
+  },
+  "moments": {
+    "Tek pes do": {
+      "at": 500,
+      "question": "Re ve fa sırasında pes ses değişti mi?",
+      "description": "İkinci üst çiftin altında ilk do hâlâ sürüyor."
+    },
+    "Hareketli bas": {
+      "at": 500,
+      "question": "İlk akorun pes do’sunun yerine hangi nota geldi?",
+      "description": "İkinci üst çiftle birlikte bas re’ye çıktı."
+    }
+  }
 };

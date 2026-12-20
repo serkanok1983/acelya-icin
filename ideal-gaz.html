@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>İdeal Gaz: Moleküllerden Basınca (Kinetik Teori)</title>
-  <meta name="description" content="Basınç, birim duvar yüzeyine saniyede yağan momentumdur; sıcaklık, ortalama hareket enerjisinin ölçüsü. Düz bir sert disk gazında PV = nRT'nin iki boyutlu hâlini, Maxwell–Boltzmann dağılımını ve ideallikten sapmayı ölç.">
+  <meta name="description" content="Pistonu oynatarak gazı ısıtırken basıncı sabit tut. Sıcaklığın her değerine hangi hacmin karşılık geldiğini bul.">
   <style>
     .lab {
       display: grid;
@@ -95,6 +95,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -103,7 +104,26 @@
 
 <div class="app-content">
   <h1>İdeal Gaz: Moleküllerden Basınca</h1>
-  <p class="hint">İki boyutlu kutudaki her disk argon benzeri bir atomdur; duvarlara ve birbirine esnek çarpar, basınç duvarlara aktarılan momentumdan ölçülür. Pistonu sağdan sürükle, sıcaklığı değiştir ve “Herkese aynı hız” düğmesiyle hız dağılımının birkaç çarpışmada Maxwell–Boltzmann biçimine dönüşünü izle.</p>
+  <section class="field-study" data-after-concepts id="sabit-basinci-bul" aria-labelledby="sabit-basinci-bul-baslik">
+  <h3 id="sabit-basinci-bul-baslik">Göstergeyi 100’e getir</h3>
+  <p>Başlangıçta 300 K ve 2 litre için gösterge 100 kPa okuyor. Sıcaklığı seçip pistonu bu basıncı yeniden elde edene kadar ilerlet.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Solda hacme göre yer değiştiren piston. Sağda basınç ve 100 kPa işareti." aria-describedby="sabit-basinci-bul-sonuc">
+    <defs><linearGradient id="sabit-basinci-bul-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sabit-basinci-bul-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sabit-basinci-bul-a">Hacim <b></b></label><input id="sabit-basinci-bul-a" type="range" min="1" max="4" step="0.1" value="2" data-unit=" L"></div>
+  <div class="field-row"><label for="sabit-basinci-bul-b">Sıcaklık <b></b></label><input id="sabit-basinci-bul-b" type="range" min="150" max="600" step="30" value="450" data-unit=" K"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Pistonu ilerlet">Pistonu ilerlet</button>
+    <label for="sabit-basinci-bul-hiz">Hız</label>
+    <select id="sabit-basinci-bul-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sabit-basinci-bul-sonuc" for="sabit-basinci-bul-a sabit-basinci-bul-b"></output>
+  <p>Noktalar aynı sayıda taneciği temsil ediyor. Her ayarda denge basıncını karşılaştırıyoruz.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1459,7 +1479,7 @@
   stage.addEventListener("pointerleave", () => stage.classList.remove("near-piston"));
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   [stage, histC, timeC].forEach((c) => ro.observe(c));
   view.simSpeed = Number(ui.speed.value);
   view.showTracer = ui.tracer.checked;
@@ -1467,6 +1487,23 @@
   fullReset();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sabit-basinci-bul", ({box,dot,line,label,gold,mint,grid,blue,fmt},v,t)=>{
+  const p=100*t/150/v, w=v*48;
+  label(120,32,fmt(v)+" L",mint,18);
+  box(20,57,w,124,"#092038");
+  for(let j=0;j<30;j++)dot(26+(w-12)*(j*.618%1),63+112*(j*.427%1),3,j%4?mint:gold);
+  line(20+w,49,20+w,189,blue,9);
+  line(26+w,119,237,119,blue,4);
+  box(270,46,21,152,grid);
+  box(270,198-.38*p,21,.38*p,gold);
+  line(259,160,302,160,"white");
+  label(279,29,fmt(p)+" kPa",gold);
+  label(176,227,"Sıcaklık "+fmt(t)+" K",blue);
+  return "Basınç "+fmt(p)+" kPa. "+(Math.abs(p-100)<.01?"İlk basıncı buldun.":p>100?"Hacmi büyüt.":"Hacmi küçült.");
+});
 </script>
 </body>
 </html>

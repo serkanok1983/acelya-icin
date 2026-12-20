@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Çatı Rengi ve Soğurulan Güneş Gücü · Açelya’nın Yeri</title>
-  <meta name="description" content="Güneşte duran iki opak çatının üzerinden dönen ışığı say. Yansımayan payın nereye gittiğini bul ve buradan sıcaklık hakkında ne söyleyebileceğini tart.">
+  <meta name="description" content="Açık renkli bir çatıya iki kat ışık düşerse ne olur? Önce ışınımı sabitle ve yansıyan payı artır. Ardından ışınımı da değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="catida-gunes-sogurmasi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Çatı Rengi ve Soğurulan Güneş Gücü</h1><p>İki çatıya eşit miktarda güneş ışığı düşüyor. Geri yansıyan paydan yola çıkarak yüzeylerin soğurduğu gücü hesapla.</p></header>
+    <section class="field-study" data-after-concepts id="cati-enerjisi" aria-labelledby="cati-enerjisi-baslik">
+  <h3 id="cati-enerjisi-baslik">Yansıyanı bütünden çıkar</h3>
+  <p>Önce ışınımı sabitle ve yansıyan payı artır. Ardından ışınımı da değiştir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Gelen ışınımın yansıyan ve soğurulan güce ayrıldığı iki metrekarelik çatı" aria-describedby="cati-enerjisi-sonuc">
+    <defs><linearGradient id="cati-enerjisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#cati-enerjisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="cati-enerjisi-a">Gelen ışınım <b></b></label><input id="cati-enerjisi-a" type="range" min="0" max="1000" step="10" value="600" data-unit=" W/m²"></div>
+  <div class="field-row"><label for="cati-enerjisi-b">Yansıyan pay <b></b></label><input id="cati-enerjisi-b" type="range" min="0" max="100" step="1" value="30" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Işınımı artır">Işınımı artır</button>
+    <label for="cati-enerjisi-hiz">Hız</label>
+    <select id="cati-enerjisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="cati-enerjisi-sonuc" for="cati-enerjisi-a cati-enerjisi-b"></output>
+  <p>Bu denge güneşten gelen kısa dalgalı ışınıma ait. Çatının sıcaklığını hesaplamak için çevreyle ısı alışverişini de bilmek gerekir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="W/m²" data-unit="W" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Işık iki katına çıkarsa</h2>
       <p>İki yüzeyin alanı birer metrekare. Koyu olan gelen güneş ışınımının dörtte birini, açık olan dörtte üçünü yansıtıyor. Birim alana düşen gücü değiştir. Her ayarda soğurulan iki gücü karşılaştır.</p>
@@ -45,5 +65,18 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Işığı geçirmeyen çatıya gelen gücü yansıyan ve soğurulan paylara ayırıyoruz.</p><p>Bu örnekte soğurulan güç = ışınım × 1 m² × (1 − yansıtıcılık).</p><p>Yüzeylerin yansıtıcılıklarını bildiğimizi varsayıyoruz. Görünür renk tek başına tüm güneş ışınımının ne kadarının yansıyacağını belirlemiyor.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("cati-enerjisi", ({line,label,box,arrow,mint,gold,red,fmt},x,p)=>{
+ const a=2*x*p/100,b=2*x-a;
+ box(38,133,276,12,"#77859b");label(176,26,"Gelen  "+2*x+" W");
+ arrow(110,47,176,130,gold);
+ if(a)arrow(176,130,176+100*a/2000,130-86*a/2000,mint);
+ if(b)arrow(176,148,176,148+b*.023,red);
+ box(26,200,300*a/2000,8,mint,0);box(26+300*a/2000,200,300*b/2000,8,red,0);
+ label(90,236,"Yansıyan "+fmt(a)+" W",mint,14);label(259,236,"Kalan "+fmt(b)+" W",red,14);
+ return "İki metrekarede "+fmt(a)+" W yansıdı ve "+fmt(b)+" W soğuruldu. "+(x?"İkisinin toplamı gelen gücü verir.":"Gelen güç sıfırken yüzde ayarı sonucu değiştirmez.");
+});
+</script>
 </body>
 </html>

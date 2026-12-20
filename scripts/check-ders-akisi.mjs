@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 23).flat()];
+const lessons = [...pilots, ...groups.slice(0, 33).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -4238,6 +4238,909 @@ const clicks = async (page, slug) => {
       await checkMeasure("kupun-payi", [[0,1,"bir atom","1 atom"],[60,2,"tamamı içeride","2 atom"],[120,3,"Altı yarım pay","4 atom"]]);
       break;
     }
+    case "basinc": {
+      await checkExperimentIds(["deney-kabin-bicimi-taban-basincini-degistirir-mi",
+        "deney-bilinmeyen-yagi-tartmadan-tart",
+        "deney-pascal-in-yuz-adami-147-n-ile-bir-otomobil",
+        "deney-torricelli-nin-iki-tupu-ve-everest-in-havasi"]);
+      await checkMeasure("es-basinc", [[2,1.5,"eşit","2 m"],[3,2,"60 kPa","60 kPa"],[6,0.5,"eşit","6 m"],[1,1,"artır","10 kPa"]]);
+      break;
+    }
+    case "kaldirma-kuvveti": {
+      await checkExperimentIds(["deney-yuzen-cismin-saati",
+        "deney-buz-ve-demir-karari-yogunluk-orani-verir",
+        "deney-derinlik-kaldirma-kuvvetini-artirir-mi",
+        "deney-kral-taci-hangi-dinamometre-hileyi-yakalar"]);
+      await checkMeasure("sudaki-tarti", [[0,100,"henüz","Tartı 20 N"],[10,100,"tamamen","Tartı 10 N"],[14,50,"5 N","500 mL"]]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-kup"]').count(),1);
+      break;
+    }
+    case "akiskanlar-mekanigi": {
+      await checkExperimentIds(["deney-bogazi-yariya-daralt-hiz-iki-kat-mi-dort-kat-mi",
+        "deney-dort-kat-yukseklik-iki-kat-sure-gercek-delikte-ne-degisir",
+        "deney-yaricap-yariya-debi-on-altida-bire-bal-on-binde-bire",
+        "deney-vanayi-kis-debi-duser-peki-guc"]);
+      await checkMeasure("iki-kesit", [[4,0.5,"Hedefe","Çıkış 2 m"],[8,1,"1 m/s","Hız oranı 1"],[4,1,"4 m/s","Hız oranı 4"]]);
+      assert.equal(await el('#defter-laboratuvar a[href="#yukselen-bogaz-atolyesi"]').count(),1);
+      break;
+    }
+    case "ideal-gaz": {
+      await checkExperimentIds(["deney-boyle-u-molekullerle-sina",
+        "deney-herkese-ayni-hiz-duzen-kac-carpismada-cozulur",
+        "deney-kalabalik-gaz-ideal-yasa-ne-kadar-yanilir",
+        "deney-isitmadan-isitmak-yalitilmis-gazi-sikistir"]);
+      await checkMeasure("sabit-basinci-bul", [[2,300,"buldun","100 kPa"],[2,450,"büyüt","150 kPa"],[3,450,"buldun","3 L"]]);
+      break;
+    }
+    case "termodinamik": {
+      await checkExperimentIds(["deney-ayni-genlesme-iki-yol-izotermal-ve-adyabatik",
+        "deney-ayni-iki-uc-uc-farkli-yol",
+        "deney-kendi-isi-makineni-kur-dikdortgen-cevrim",
+        "deney-carnot-otto-ve-stirling-verim-neye-bagli"]);
+      await checkMeasure("iki-genlesme", [[3,150,"100 J","Fark 100 J"],[1,200,"çakışıyor","Fark 0 J"],[4,200,"300 J","Önce basınç 600 J"]]);
+      assert.equal(await el('#defter-laboratuvar a[href="#isi-makinesi-atolyesi"]').count(),1);
+      break;
+    }
+    case "entropi-ve-istatistiksel-fizik": {
+      await checkExperimentIds(["deney-dort-paradan-iki-bin-paraya",
+        "deney-esit-paylasim-boltzmann-egrisine-dagilir",
+        "deney-faz-gecisini-sonlu-orgude-yakalamak",
+        "deney-geri-donus-dort-parcacik-ve-on-alti-top"]);
+      await checkMeasure("dort-pul", [[16,2,"sayısı 6","Eşleşen 6 / 16"],[16,1,"sayısı 4","Eşleşen 4 / 16"],[16,0,"sayısı 1","Eşleşen 1 / 16"]]);
+      break;
+    }
+    case "yenilenebilir-enerji": {
+      await checkExperimentIds(["deney-ruzgari-ne-kadar-yavaslatmali",
+        "deney-sicak-catida-gunes-hucresi",
+        "deney-kisin-panel-neden-egik",
+        "deney-turbin-secimi-ve-gunluk-depo"]);
+      await checkMeasure("iki-ruzgar", [[0,5,"eşit","Enerji oranı 1"],[2,5,"1,48 kat","Enerji oranı 1,48"],[5,5,"4 kat","Enerji oranı 4"]]);
+      assert.equal(await el('#defter-laboratuvar a[href="#depo-atolyesi"]').count(),1);
+      break;
+    }
+    case "statik": {
+      await checkExperimentIds(["deney-ayni-12-kn-farkli-etki-noktasi",
+        "deney-denge-var-temas-mumkun-mu",
+        "deney-ucgeni-yassilastirinca-ne-buyur",
+        "deney-uc-bilinmeyen-iki-bagimsiz-etki"]);
+      await checkMeasure("destek-kaybi", [[2,6,"4 kN","Sol 8 kN   ·   Sağ 4 kN"],[3,3,"boşaldı","12 kN"],[6,3,"çekemez","Sol −12 kN   ·   Sağ 24 kN"]]);
+      break;
+    }
+    case "mukavemet": {
+      await checkExperimentIds(["deney-alan-iki-kat-enerji-de-iki-kat-mi",
+        "deney-ayni-alan-dort-kat-sehim",
+        "deney-agi-incelt-fiziksel-modeli-degistirme",
+        "deney-uc-kosulu-ile-malzeme-sinirini-ayir"]);
+      await checkMeasure("cetveli-cevir", [[100,2,"4 katı","Sehim 0,25"],[100,4,"16 katı","Sehim 0,06"],[0,3,"düz","Sehim 0"]]);
+      break;
+    }
+    case "celik-yapilar": {
+      await checkExperimentIds(["deney-ayni-i-kesiti-baska-yonde-eg",
+        "deney-bulonlari-hangi-yonde-cogalttigin-onemlidir",
+        "deney-boyu-ikiye-katla-sonra-zayif-yonu-bagla",
+        "deney-daha-cok-bag-modelin-disina-cikarabilir"]);
+      await checkMeasure("liflerin-yolu", [[0.02,20,"uzadı","Boy değişimi 0,4 mm"],[-0.02,20,"kısaldı","Boy değişimi −0,4 mm"],[0.04,0,"sabit","Boy değişimi 0 mm"]]);
+      break;
+    }
+    case "metalurji-ve-malzeme-muhendisligi": {
+      await checkExperimentIds(["deney-727-c-yi-bir-derece-yukaridan-bir-derece-asagidan-gec",
+        "deney-boyun-nerede-baslar",
+        "deney-bosalt-yeniden-yukle-numune-hatirlar",
+        "deney-iki-kat-derinlik-dort-kat-sure-bir-de-sabirsiz-adim"]);
+      await checkMeasure("tane-siniri", [[5,0,"50 µm","Sol 50 µm"],[5,2,"1 saniye","Kalan 20 µm"],[8,4,"70 µm","Sağ 30 µm"]]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sac-serit-atolyesi"]').count(),1);
+      break;
+    }
+    case "maden-muhendisligi": {
+      await checkExperimentIds(["deney-daha-uzun-yuzdurmek-daha-cok-kazandirir-mi",
+        "deney-esigi-gecen-her-blok-kazilir-mi",
+        "deney-elektrik-faturasinin-92-si-nereye-gidiyor",
+        "deney-fani-yari-devre-almak-kaca-patlar"]);
+      await checkMeasure("iki-urun", [[10,3,"2 ton","Tenör %30"],[20,4,"tamam","Kazanım %80"],[15,4.5,"0,5 ton","Tenör %30"]]);
+      break;
+    }
+    case "dalga-superpozisyonu": {
+      await checkExperimentIds(["deney-sessizlik-enerjiyi-yok-eder-mi",
+        "deney-dort-vuru-iki-hertzlik-kosinus",
+        "deney-dumduz-ipte-dalga-nerede",
+        "deney-tepeler-paketten-hizli-kosuyor"]);
+      await checkMeasure("iki-atma", [[1,-3,"düz","Ortada 0 cm"],[1,2,"çakıştı","Ortada 5 cm"],[2,-3,"ayrılıyor","Ortada 0 cm"]]);
+      break;
+    }
+    case "duran-dalgalar": {
+      await checkExperimentIds(["deney-dugumler-rezonansi-bekler-mi",
+        "deney-dort-kat-gerilme-iki-kat-frekans",
+        "deney-rezonans-tupuyle-sesin-hizi",
+        "deney-teli-nereden-cektigin-neyi-susturur"]);
+      await checkMeasure("tel-boncugu", [[25,2,"düğüm","3 düğüm"],[25,3,"karın","Orta nokta −1"],[50,3,"farklı","Orta nokta 0"]]);
+      break;
+    }
+    case "doppler-etkisi": {
+      await checkExperimentIds(["deney-onde-sikisma-arkada-seyrelme",
+        "deney-kim-kosuyor-kaynak-mi-gozlemci-mi",
+        "deney-ses-duvari-ve-mach-konisi",
+        "deney-gecen-sirenin-perdesi"]);
+      await checkMeasure("sirenden-halkalar", [[2,0,"eşit","Sağ 5 m"],[2,2,"Sağ tarafta","Sol 6 m"],[3,-4,"Sol tarafta","Sağ 7 m"]]);
+      break;
+    }
+    case "metin-zemin-karsitligi": {
+      await checkExperimentIds(["deney-metnin-gri-kodu-0-gri-kodu",
+        "deney-metnin-gri-kodu-118-gri-kodu",
+        "deney-metnin-gri-kodu-119-gri-kodu"]);
+      await checkMeasure("komsu-gri", [[118,false,"Yalnız","4,542"],[118,true,"İkisi de geçti","Eşik 3"],[148,true,"Yalnız","Kod 149"],[145,false,"altında","Kod 145"]]);
+      break;
+    }
+    case "hacimde-yankilanma-suresi": {
+      await checkExperimentIds(["deney-baslangictaki-iki-salon",
+        "deney-sogurmayi-ikiye-katlamak",
+        "deney-hacim-oraninin-izi"]);
+      await checkMeasure("alkis-izi", [[1,30,"henüz","Süre 1 s"],[1,50,"ulaştın","Düşüş 60 dB"],[0,45,"henüz","Düşüş 0 dB"]]);
+      break;
+    }
+    case "optik-yansima-kirilma": {
+      await checkExperimentIds(["deney-snell-yasasini-fermat-a-sor",
+        "deney-camin-icinden-brewster-dan-tam-ic-yansimaya",
+        "deney-prizmada-renk-yarisi-en-kucuk-sapma-ve-abbe-sayisi",
+        "deney-fiberde-isik-hapsi-kabul-konisi-ve-gecikme"]);
+      await checkMeasure("kritik-isik", [[30,2,"Sınırda","Kritik açı 30°"],[31,2,"Tam iç","Kritik açı 30°"],[0,1.5,"0°","Kritik açı 41,81°"]]);
+      break;
+    }
+    case "mercek-isinlari": {
+      await checkExperimentIds(["deney-cisim-yaklastikca-goruntu-nereye-kacar",
+        "deney-ayni-mercek-havada-suda-ve-yagda",
+        "deney-mikroskop-iki-kez-buyutmek",
+        "deney-kepler-mi-galileo-mu"]);
+      await checkMeasure("perde-konumu", [[9,18,"0,5","Perde 9 cm"],[18,9,"birleşti","Perde 18 cm"],[11,12,"uzaklaştır","Perde 11 cm"]]);
+      assert.equal(await el('#defter-laboratuvar a[href="#perdede-netlik-atolyesi"]').count(),1);
+      break;
+    }
+    case "klasik-girisim": {
+      await checkExperimentIds(["deney-sacak-araligini-iki-katina-cikarmanin-iki-yolu",
+        "deney-parlak-tepeler-neden-yuzde-2-iceride",
+        "deney-kaybolan-sacak-d-a-3",
+        "deney-beyaz-isik-young-in-renk-dizisini-bul"]);
+      await checkMeasure("karanlik-serit", [[1.5,0.4,"3 mm","Bağıl şiddet 0"],[1.5,0.2,"6 mm","Bağıl şiddet 0,5"],[1,0.6,"2 mm","Bağıl şiddet 0"]]);
+      break;
+    }
+    case "kirinim-izgarasi": {
+      await checkExperimentIds(["deney-iki-yariktan-on-yariga",
+        "deney-sodyum-ciftini-ayir-sonra-olc",
+        "deney-rydberg-sabiti-ve-protonun-kutlesi",
+        "deney-bir-cd-nin-iz-araligini-cetvelle-olc"]);
+      await checkMeasure("faz-halkasi", [[60,6,"kapandı","Şiddet %0"],[0,3,"açık","Şiddet %100"],[120,3,"120°","Şiddet %0"]]);
+      break;
+    }
+    case "renk-teorisi": {
+      await checkExperimentIds(["deney-renk-ayni-kalirken-sayilar-degisebilir-mi",
+        "deney-beyazin-yarisi-neden-188",
+        "deney-ortalama-ile-toplama-arasindaki-fark",
+        "deney-beyazi-filtrelerle-tart"]);
+      await checkMeasure("mavi-kanal", [[0,255,"Sarı","#FFFF00"],[200,200,"Nötr","#C8C8C8"],[255,255,"Beyaz","#FFFFFF"]]);
+      assert.equal(await el('#defter-laboratuvar a[href="#gri-harita-atolyesi"]').count(),1);
+      break;
+    }
+    case "genlik-nicemleme": {
+      await checkExperimentIds(["deney-kesir-biti-sayisi-2-bit",
+        "deney-kesir-biti-sayisi-3-bit",
+        "deney-kesir-biti-sayisi-6-bit"]);
+      await checkMeasure("kayit-basamagi", [[0.36,2,"0,125 V","Hata −0,11 V"],[0.36,3,"0,0625 V","Kayıt 0,375 V"],[0.26,3,"0,125 V","Hata −0,01 V"]]);
+      break;
+    }
+    case "dogrusal-isik-karisimi": {
+      await checkExperimentIds(["deney-beyazin-payi-0",
+        "deney-beyazin-payi-50",
+        "deney-beyazin-payi-100"]);
+      await checkMeasure("gri-gecisi", [[50,0,"60 kod","Kod 188"],[25,0,"73 kod","Kod 137"],[100,80,"Aynı","Fark 0"]]);
+      break;
+    }
+    case "tek-sayi-toplam3": {
+      await checkExperimentIds(["deney-bir-sonraki-kare-kac-hucre-ister",
+        "deney-40-hucre-gercekten-ayni-40-hucre-mi",
+        "deney-kalan-katman-maliyeti-eksik",
+        "deney-resim-bittiginde-hesap-da-biter-mi"]);
+      await checkMeasure("kose-paylasimi", [[7,4,"9 yeni","Eksik 2"],[9,4,"Kare tamam","Kare tamam"],[18,8,"17 yeni","Artan 1"]]);
+      break;
+    }
+    case "tek-sayi-toplam4": {
+      await checkExperimentIds(["deney-7-mi-9-mu-farkin-yonunu-izle",
+        "deney-sifir-toplam-bos-toplam-degildir",
+        "deney-dort-dikdortgen-tam-alani-bulabilir-mi",
+        "deney-ayni-dort-dikdortgen-bu-kez-yaniliyor"]);
+      await checkMeasure("ikili-basamak", [[3,false,"ileri fark 7","İkinci fark 2"],[5,true,"ileri fark 91","İkinci fark 30"],[10,true,"Geri","İkinci fark 60"]]);
+      break;
+    }
+    case "tek-sayi-toplam5": {
+      await checkExperimentIds(["deney-agirligi-kaldirinca-ne-degisir",
+        "deney-otuzuncu-terim-neden-gerekli",
+        "deney-ayni-hedef-icin-yuz-terim-yetmeyebilir",
+        "deney-katki-mi-tutulanlarin-ortalamasi-mi"]);
+      await checkMeasure("seri-kuyrugu", [[3,0.5,"%62,5","Kalan %37,5"],[1,0.25,"%45","Kalan %55"],[1,0.75,"%3,57","Kalan %96,43"]]);
+      break;
+    }
+    case "fibo": {
+      await checkExperimentIds(["deney-buyutmek-mi-bir-kare-eklemek-mi",
+        "deney-yuz-terim-tek-carpim-ve-bos-toplam",
+        "deney-bir-egriyi-sekiz-dogruyla-olcmek",
+        "deney-kose-yoksa-egrilik-de-surekli-midir"]);
+      await checkMeasure("kiris-yayi", [[1,5,"%9,97","7,85 cm"],[2,10,"0,4 cm","Eksik %2,55"],[8,5,"0,01 cm","7,84 cm"]]);
+      break;
+    }
+    case "fibo+pascal": {
+      await checkExperimentIds(["deney-34-u-ucgenin-hangi-hucreleri-yapar",
+        "deney-bir-binom-katsayisinin-alti-nesnesi",
+        "deney-sifir-uzunluk-ve-cizimin-siniri",
+        "deney-iki-renk-sayimi-iki-katina-mi-cikarir"]);
+      await checkMeasure("domino-kumesi", [[4,false,"5 döşeme","3 + 2 = 5"],[5,false,"8 döşeme","5 + 3 = 8"],[5,true,"21 döşeme","11 + 10 = 21"]]);
+      break;
+    }
+    case "pascal-ucgeni": {
+      await checkExperimentIds(["deney-56-nin-iki-kaynagi",
+        "deney-ortalama-ayni-dagilim-farkli-olabilir",
+        "deney-agirliklari-degistir-sonra-sinir-durumunu-dene",
+        "deney-bir-satir-ekle-dolu-kenari-delik-bir-kenara-cevir"]);
+      await checkMeasure("pascal-kavsagi", [[2,5,"10 yol","4 + 6 = 10"],[0,7,"1 yol","0 + 1 = 1"],[7,5,"0 yol","Hedef yok"]]);
+      break;
+    }
+    case "altin-oran": {
+      await checkExperimentIds(["deney-alti-basamak-yeter-mi-kesim-ve-kararsiz-dikdortgen","deney-mi-daha-inatci-mi","deney-logaritmik-ama-altin-degil","deney-0-2-derecenin-bedeli"]);
+      await checkMeasure("kesilen-kare", [[1.6,false,"taşıyor","Kalan 1,67"],[1.8,false,"daha kısa","Kalan 1,25"],[1.7,true,"tam çakışıyor","Kalan 1,62"]]);
+      break;
+    }
+    case "collatz": {
+      await checkExperimentIds(["deney-27-ile-97-iki-ayri-saat","deney-100-adimda-durmak-karsi-ornek-mi","deney-son-basamak-kaybolursa-yol-degisir","deney-yarim-kalanlari-ortalamadan-cikarinca"]);
+      await checkMeasure("ortak-yol", [[2,false,"Henüz","İlerlet"],[3,false,"sayı 5","Fark 3 adım"],[8,true,"sayı 3","Fark 1 adım"]]);
+      break;
+    }
+    case "asal-rsa": {
+      await checkExperimentIds(["deney-neden-p2-den-baslanir-neden-n-de-durulur","deney-gauss-un-yogunlugu-x-ln-x-mi-li-x-mi","deney-561-in-hilesi-fermat-kanar-miller-rabin-yakalar","deney-40-bitlik-anahtari-kir-egimi-olc"]);
+      await checkMeasure("kalan-saati", [[4,false,"işaret 31","1 tur"],[5,true,"işaret 26","3 tur"],[8,true,"işaret 17","15 tur"]]);
+      break;
+    }
+    case "pi-yaklasimi": {
+      await checkExperimentIds(["deney-1000-nokta-bir-milyon-nokta-sans-ve-kuram","deney-ayni-noktalardan-iki-tahmin-sonra-igneler","deney-yaris-leibniz-monte-carlo-ya-karsi","deney-96-kenar-iki-kesir-ve-bozulan-bir-formul"]);
+      await checkMeasure("iki-cevre", [[0,false,"3,0000","6 kenar"],[0,true,"2,5980","3 kenar"],[4,false,"3,1410","96 kenar"]]);
+      break;
+    }
+    case "karmasik-sayilar": {
+      await checkExperimentIds(["deney-1-i-ile-carpmak-45-dondur-2-kat-buyut","deney-euler-serisi-1-e-kac-terimde-varir","deney-kokler-bir-cokgen-kurar-toplamlari-sifirdir","deney-kucuk-kare-z2-1-i-cevresinde-ne-yapar"]);
+      await checkMeasure("iki-carpan", [[2,false,"Boy 1","180°"],[4,true,"uç farklı","16"],[3,true,"Boy 8","270°"]]);
+      break;
+    }
+    case "surekli-kesir-yakinsaklari": {
+      await checkExperimentIds(["deney-yaklasim-sira-numarasi-0","deney-yaklasim-sira-numarasi-3","deney-yaklasim-sira-numarasi-7"]);
+      await checkMeasure("iki-kare-farki", [[2,false,"49 ve 50","Fark −1"],[3,true,"289 ve 288","Fark +1"],[4,false,"altında","41/29"]]);
+      break;
+    }
+    case "mandelbrot-fraktali": {
+      await checkExperimentIds(["deney-ayni-cembere-degen-iki-farkli-gelecek","deney-koyu-bir-aday-otuz-ucuncu-adimda-kacar","deney-sinirli-olmak-durmak-degildir","deney-yuz-adim-sakin-karar-yine-de-disarida"]);
+      await checkMeasure("kacisin-ani", [[2,-2,"Sınıra","Adım 2"],[3,1,"Kaçış","Adım 3"],[5,0.5,"Kaçış","Adım 5"],[4,0,"Henüz","Adım 4"]]);
+      break;
+    }
+    case "julia-fraktali": {
+      await checkExperimentIds(["deney-diskin-ici-siniri-ve-disi","deney-ikiyi-gormek-kacisi-gormek-degildir","deney-yirmi-adimin-sessizligi","deney-daha-cok-piksel-daha-uzun-gecmis-degildir"]);
+      await checkMeasure("karede-iki-yon", [[2,0.1,"0,66","Dış 1,46"],[0,0,"çakıştılar","Adım 0"],[5,0.2,"aştı","Adım 5"]]);
+      break;
+    }
+    case "koch-kar-tanesi": {
+      await checkExperimentIds(["deney-kuculen-parcalarin-buyuyen-toplami","deney-buyutmek-ile-yeni-ayrinti-eklemek","deney-alanin-binde-birine-ulasmak","deney-daha-ince-cetvel-ne-zaman-yeni-uzunluk-bulamaz"]);
+      await checkMeasure("kirik-cetvel", [[2,true,"fark 36","16 parça"],[3,false,"fark 0","Ölçüm 192 cm"],[4,true,"fark 148","256 parça"]]);
+      break;
+    }
+    case "hilbert-egrisi": {
+      await checkExperimentIds(["deney-dort-hucreye-kac-baglanti-gerekir","deney-yaklasma-siniri-kuculurken-uzunluk","deney-yan-yana-ama-sirada-elli-uc-adim-uzakta","deney-tek-bir-en-iyi-siralama-var-mi"]);
+      await checkMeasure("komsu-odalar", [[2,false,"adım","13 adım"],[2,true,"adım","53 adım"],[1,false,"adım","1 adım"]]);
+      break;
+    }
+    case "sierpinski-fraktali-peano-egrisi-altin-oran": {
+      await checkExperimentIds(["deney-alani-cikar-olceklemeyi-ayri-dene","deney-yuzde-yuz-hucre-ortusu-sifir-cizgi-alani","deney-hedefe-ilk-hangi-oran-ulasir","deney-yakinsayan-bir-dizinin-ilk-hatasi-buyuyebilir"]);
+      await checkMeasure("kalan-ucgenler", [[2,false,"56,25","9 parça"],[3,true,"57,81","27 parça"],[0,false,"100","1 parça"]]);
+      break;
+    }
+    case "barnsley-egreltiotu": {
+      await checkExperimentIds(["deney-yuz-secimde-kaybolan-sap","deney-alan-kuculurken-bir-yon-buyuyebilir","deney-ayni-cekici-farkli-ziyaret-ortalamasi","deney-dort-kuraldan-yalniz-biri-kalirsa"]);
+      await checkMeasure("sapin-sayaci", [[100,false,"sayı 1.","100 adım"],[100,true,"sayı 1.","100 adım"],[1000,true,"sayı 10.","1000 adım"]]);
+      break;
+    }
+    case "penrose-dosemesi": {
+      await checkExperimentIds(["deney-ayni-kuculme-farkli-parca-sayisi","deney-buyutme-ve-aynalama-neyi-degistirir","deney-rasyonel-sayimlardan-irrasyonel-limite","deney-ayni-sekillerle-bir-periyot-bul"]);
+      await checkMeasure("ucgen-aileleri", [[3,false,"13 üçgen","İnce 5"],[3,true,"130 üçgen","Geniş 80"],[0,false,"1 üçgen","Oran 0"]]);
+      break;
+    }
+    case "lorenz-cekici": {
+      await checkExperimentIds(["deney-ortalama-yukseklik-neden-27-degil","deney-kararli-denge-ama-kim-yakalanir","deney-milyarda-bir-fark-ongoru-ufku","deney-bir-tepe-sonrakini-soyler-harita-ve-tarama"]);
+      await checkMeasure("kanat-cifti", [[0,false,"eşit","Ortak z = 1"],[1,true,"merkezde","Üstten"],[3,false,"Zaman 3.","Yandan"]]);
+      break;
+    }
+    case "lorenz-cekici2": {
+      await checkExperimentIds(["deney-kamera-mi-degisti-durum-mu","deney-bir-duzlemden-kac-kez-gecildi","deney-rk4-icin-neden-yaklasik-16","deney-tam-cozumle-hesap-makinesini-sina"]);
+      await checkMeasure("kesit-defteri", [[0.5,false,"1 geçiş","Kayıt 1"],[0.5,true,"0 geçiş","Kayıt 0"],[2,false,"27.","Yukarı"]]);
+      break;
+    }
+    case "mandelbrot+lorenz": {
+      await checkExperimentIds(["deney-ayni-kural-iki-farkli-baslangic","deney-yirmi-adimin-sakladigi-kacis","deney-baslangicta-durmak-durmaya-devam-etmek-mi","deney-iki-tam-cozumle-siniri-yerli-yerine-koy"]);
+      await checkMeasure("kesirli-saat", [[1.5,true,"1 işlem","Yükseklik 0,22"],[2,false,"2 işlem","3 kart"],[3.5,true,"3 işlem","4 kart"]]);
+      break;
+    }
+    case "farey-komsulari": {
+      await checkExperimentIds(["deney-sag-kesrin-payi-2","deney-sag-kesrin-payi-4","deney-sag-kesrin-payi-7"]);
+      await checkMeasure("aralik-cetveli", [[4,false,"yok","İlk çentik yok"],[5,false,"3/5","İlk çentik 3/5"],[7,true,"4/7","İlk çentik 4/7"]]);
+      break;
+    }
+    case "pick-teoremi": {
+      await checkExperimentIds(["deney-dikdortgenin-eni-1","deney-dikdortgenin-eni-4","deney-dikdortgenin-eni-10"]);
+      await checkMeasure("yarim-kafes", [[4,true,"3 + 12","Alan 8"],[4,false,"9 + 16","Alan 16"],[5,true,"6 + 10","Alan 10"]]);
+      break;
+    }
+    case "bilgi-kurami-ve-sikistirma": {
+      await checkExperimentIds(["deney-hileli-para-kac-bit","deney-harf-mi-harf-cifti-mi","deney-kim-neyi-sikistirir","deney-hizdan-odunc-guvenilirlik"]);
+      await checkMeasure("kod-tablosu-payi", [[6,false,"Aynı","Eşit"],[7,false,"112 ve 110","2 bit kazanç"],[1,true,"Yeni","Tablo 0 bit"]]);
+      break;
+    }
+    case "unicode-yazibirimi": {
+      await checkExperimentIds(["deney-ekranda-gorunen-isaret-e-tek-kod-noktasi","deney-ekranda-gorunen-isaret-e-birlesen-aksan","deney-ekranda-gorunen-isaret-birlesik-emoji"]);
+      await checkMeasure("imlecin-adimi", [[3,false,"konumu 7","7 UTF-16 birimi"],[3,true,"konumu 8","8 UTF-16 birimi"],[4,false,"konumu 8","4 küme · 6 kod noktası"]]);
+      break;
+    }
+    case "base64-bloklari": {
+      await checkExperimentIds(["deney-giris-uzunlugu-bayt-1-bayt","deney-giris-uzunlugu-bayt-3-bayt","deney-giris-uzunlugu-bayt-4-bayt"]);
+      await checkMeasure("son-altili", [[1,true,"2 dolgu","TQ=="],[3,false,"0 dolgu","TWFu"],[4,true,"2 dolgu","TWFuTQ=="],[5,true,"1 dolgu","TWFuTWE="]]);
+      break;
+    }
+    case "de-bruijn-dongusu": {
+      await checkExperimentIds(["deney-okunan-pencere-sayisi-1","deney-okunan-pencere-sayisi-6","deney-okunan-pencere-sayisi-8"]);
+      await checkMeasure("boncuk-okuma", [[5,false,"011 ve 011","Aynı"],[6,false,"111 ve 110","Farklı"],[8,false,"100 ve 000","Farklı"],[7,true,"bitti","Eksik"]]);
+      break;
+    }
+    case "kosu-uzunlugu-kodlamasi": {
+      await checkExperimentIds(["deney-on-iki-simgenin-dizilisi-aaaaaaaaaaaa","deney-on-iki-simgenin-dizilisi-aabbaabbaabb","deney-on-iki-simgenin-dizilisi-abababababab"]);
+      await checkMeasure("bir-renk-degisir", [[5,false,"4, 1, 7","6 bayt"],[1,false,"1, 11","4 bayt"],[5,true,"4, 1, 6, 1","4 koşu"]]);
+      break;
+    }
+    case "huffman-onek-agaci": {
+      await checkExperimentIds(["deney-a-simgesinin-sikligi-1-kez","deney-a-simgesinin-sikligi-6-kez","deney-a-simgesinin-sikligi-12-kez"]);
+      await checkMeasure("dal-okuma", [[1,false,"1 bit.","A → 0"],[3,true,"9 bit.","C → 110"],[12,false,"21 bit.","D → 111"]]);
+      break;
+    }
+    case "ikinin-tumleyeni": {
+      await checkExperimentIds(["deney-bit-deseninin-isaretsiz-degeri-7-isaretsiz-deger","deney-bit-deseninin-isaretsiz-degeri-8-isaretsiz-deger","deney-bit-deseninin-isaretsiz-degeri-15-isaretsiz-deger"]);
+      await checkMeasure("bit-cemberi", [[7,false,"7 → −8","1000"],[7,true,"7 → 8","0111"],[15,false,"−1 → 0","0000"]]);
+      break;
+    }
+    case "ikili-sabit-nokta": {
+      await checkExperimentIds(["deney-kesir-biti-sayisi-1-bit","deney-kesir-biti-sayisi-3-bit","deney-kesir-biti-sayisi-4-bit"]);
+      await checkMeasure("iki-cetvel", [[2,false,"0,05 → 0,05","2 bit · 1/4 = 0,25"],[3,false,"0,05 → 0,0125","4 bit · 5/16 = 0,3125"],[2,true,"0 → 0","3 bit · 2/8 = 0,25"]]);
+      break;
+    }
+    case "goruntu-satir-hizasi": {
+      await checkExperimentIds(["deney-goruntu-eni-piksel-1-piksel","deney-goruntu-eni-piksel-4-piksel","deney-goruntu-eni-piksel-5-piksel"]);
+      await checkMeasure("satir-bellek", [[3,false,"9 renk ve 3","Toplam 36 bayt"],[4,false,"12 renk ve 0","Toplam 36 bayt"],[4,true,"12 renk ve 4","Toplam 48 bayt"],[5,true,"15 renk ve 1","Toplam 48 bayt"]]);
+      break;
+    }
+    case "sezar-sifre": {
+      await checkExperimentIds(["deney-z-den-sonra-hangi-harf-gelir","deney-turkce-harfi-kaydirmak-ve-silmek","deney-26-anahtar-bazen-tek-farkli-sonuc","deney-etiket-degissin-oran-degismesin"]);
+      await checkMeasure("harf-halkasi", [[0,false,"YZ → YZ","Y → Y"],[1,false,"YZ → ZA","Z → A"],[5,true,"XY → CD","X → C"],[26,true,"XY → XY","26 adım"]]);
+      break;
+    }
+    case "enigma-makinesi": {
+      await checkExperimentIds(["deney-bes-a-ve-dogru-baslangic","deney-orta-rotorun-iki-komsu-adimi","deney-rotorlari-durdur-g-ile-p-bir-cift","deney-halka-degisince-pencere-de-degismeli-mi"]);
+      await checkMeasure("rotor-penceresi", [[1,true,"önce AAA","1. basış · Hareketten önce"],[2,false,"sonra AAC","2. basış · Hareketten sonra"],[5,false,"sonra AAF","5. basış · Hareketten sonra"]]);
+      break;
+    }
+    case "gray-kodu": {
+      await checkExperimentIds(["deney-gecisten-onceki-sayac-degeri-0","deney-gecisten-onceki-sayac-degeri-7","deney-gecisten-onceki-sayac-degeri-14"]);
+      await checkMeasure("gray-disk", [[7,false,"0100 → 1100","1 değişim"],[7,true,"0111 → 1000","4 değişim"],[15,false,"1000 → 0000","1 değişim"],[3,true,"0011 → 0100","3 değişim"]]);
+      break;
+    }
+    case "fourier-ses": {
+      await checkExperimentIds(["deney-fazi-degistir-ortalama-kareyi-izle","deney-ayni-sesin-iki-kaydinda-tepe-nerede","deney-pencere-mi-daha-uzun-kayit-mi","deney-canli-analizor-ayni-olcegi-kullaniyor-mu"]);
+      for (const [a,b,needle,expected] of [["0","50","0,5",91],["180","100","2",25],["90","50","1",69]]) {
+        await el("#ucuncu-harmonik-a").selectOption(a);
+        await el("#ucuncu-harmonik-b").selectOption(b);
+        assert.ok((await text("#ucuncu-harmonik-sonuc")).includes(needle),needle);
+        const drawn = await el("#ucuncu-harmonik svg").evaluate(svg => +svg.querySelector("circle").getAttribute("cy"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "ses-sentezleyici": {
+      await checkExperimentIds(["deney-cizilen-zarf-gercekten-uygulaniyor-mu","deney-tepeye-varmadan-birak","deney-filtrenin-kesiminde-ne-yarilanir","deney-oktav-hertz-farki-degildir"]);
+      for (const [a,b,needle,expected] of [["400","100","0,25",125],["200","100","0,5",95],["100","400","400 ms",35]]) {
+        await el("#erken-birak-a").selectOption(a);
+        await el("#erken-birak-b").selectOption(b);
+        assert.ok((await text("#erken-birak-sonuc")).includes(needle),needle);
+        const drawn = await el("#erken-birak svg").evaluate(svg => +svg.querySelector("circle").getAttribute("cy"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "icrada-vurgu-ve-aksan": {
+      await checkExperimentIds(["deney-ilk-sese-vurgu-ilk-okuma","deney-ucuncu-sese-vurgu-karsilastirma","deney-baslangic-araligi-sinir"]);
+      for (const [a,b,needle,expected] of [["1","400","1.200 ms",56],["3","300","900 ms",216],["4","600","1.800 ms",296]]) {
+        await el("#vurgu-saati-a").selectOption(a);
+        await el("#vurgu-saati-b").selectOption(b);
+        assert.ok((await text("#vurgu-saati-sonuc")).includes(needle),needle);
+        const drawn = await el("#vurgu-saati svg").evaluate(svg => +svg.querySelector("circle.vurgu").getAttribute("cx"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "ostinato-ve-degisen-ezgi": {
+      await checkExperimentIds(["deney-yalniz-bas-kalibi-ilk-okuma","deney-bas-ve-ust-ezgi-karsilastirma","deney-ust-ses-sinir"]);
+      for (const [a,b,needle,expected] of [["2","3","7. vuruş",6],["2","2","3. vuruş",2],["3","2","7. vuruş",6],["3","3","4. vuruş",3]]) {
+        await el("#kalip-donusu-a").selectOption(a);
+        await el("#kalip-donusu-b").selectOption(b);
+        assert.ok((await text("#kalip-donusu-sonuc")).includes(needle),needle);
+        const drawn = await el("#kalip-donusu svg").evaluate(svg => svg.querySelectorAll("rect.alt").length-1);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "motifte-zamansal-genisleme": {
+      await checkExperimentIds(["deney-kisa-bicim-ilk-okuma","deney-genisletilmis-bicim-karsilastirma","deney-motif-siniri-sinir"]);
+      for (const [a,b,needle,expected] of [["1","3","2 s",150],["2","2","korundu",100],["3","1","değişti",50]]) {
+        await el("#motif-cetveli-a").selectOption(a);
+        await el("#motif-cetveli-b").selectOption(b);
+        assert.ok((await text("#motif-cetveli-sonuc")).includes(needle),needle);
+        const drawn = await el("#motif-cetveli svg").evaluate(svg => +Array.from(svg.querySelectorAll("rect")).at(-1).getAttribute("width"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "ezgisel-cevrim": {
+      await checkExperimentIds(["deney-yukari-yuruyus-ilk-okuma","deney-asagi-cevrim-karsilastirma","deney-kromatik-aralik-sinir"]);
+      for (const [a,b,needle,expected] of [["67","62","la",181],["65","62","si",157],["64","63","re",121]]) {
+        await el("#ezgi-aynasi-a").selectOption(a);
+        await el("#ezgi-aynasi-b").selectOption(b);
+        assert.ok((await text("#ezgi-aynasi-sonuc")).includes(needle),needle);
+        const drawn = await el("#ezgi-aynasi svg").evaluate(svg => +Array.from(svg.querySelectorAll("circle")).at(-1).getAttribute("cy"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "kanonda-giris-araligi": {
+      await checkExperimentIds(["deney-bir-vurus-sonra-ilk-okuma","deney-iki-vurus-sonra-karsilastirma","deney-ortusme-suresi-sinir"]);
+      for (const [a,b,needle,expected] of [["3","1","2 ortak",2],["4","2","2 ortak",2],["3","3","0 ortak",0]]) {
+        await el("#kanon-ortak-a").selectOption(a);
+        await el("#kanon-ortak-b").selectOption(b);
+        assert.ok((await text("#kanon-ortak-sonuc")).includes(needle),needle);
+        const drawn = await el("#kanon-ortak svg").evaluate(svg => svg.querySelectorAll(".ortak").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "gurlesme-ve-dinamik-yay": {
+      await checkExperimentIds(["deney-gurlesen-cizgi-ilk-okuma","deney-sonen-cizgi-karsilastirma","deney-dinamik-egri-sinir"]);
+      for (const [a,b,needle,expected] of [["4","25","gürleşme",290],["2","50","sonra",138],["1","70","sönme",62]]) {
+        await el("#doruk-yeri-a").selectOption(a);
+        await el("#doruk-yeri-b").selectOption(b);
+        assert.ok((await text("#doruk-yeri-sonuc")).includes(needle),needle);
+        const drawn = await el("#doruk-yeri svg").evaluate(svg => +svg.querySelector(".tepe").getAttribute("cx"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "pedal-sesi-ve-armoni": {
+      await checkExperimentIds(["deney-tek-pes-do-ilk-okuma","deney-hareketli-bas-karsilastirma","deney-hareketli-bas-sinir"]);
+      for (const [a,b,needle,expected] of [["3","1","1 giriş",1],["1","0","3 giriş",3],["2","1","2 giriş",2]]) {
+        await el("#bas-cizgisi-a").selectOption(a);
+        await el("#bas-cizgisi-b").selectOption(b);
+        assert.ok((await text("#bas-cizgisi-sonuc")).includes(needle),needle);
+        const drawn = await el("#bas-cizgisi svg").evaluate(svg => svg.querySelectorAll(".bas").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "sus-isareti-ve-fraz": {
+      await checkExperimentIds(["deney-sonda-sus-ilk-okuma","deney-mi-oncesinde-sus-karsilastirma","deney-cumleleme-sinir"]);
+      for (const [a,b,needle,expected] of [["3","400","1,2 saniye",196],["4","400","0,8 saniye",276],["2","500","1,5 saniye",116]]) {
+        await el("#sessiz-goz-a").selectOption(a);
+        await el("#sessiz-goz-b").selectOption(b);
+        assert.ok((await text("#sessiz-goz-sonuc")).includes(needle),needle);
+        const drawn = await el("#sessiz-goz svg").evaluate(svg => +svg.querySelector(".sus").getAttribute("x"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "motifte-geriye-okuma": {
+      await checkExperimentIds(["deney-ileri-sira-ilk-okuma","deney-geriye-okuma-karsilastirma","deney-perde-sirasi-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","fa · mi",68],["1","0","mi · fa",68],["1","1","mi · fa",34]]) {
+        await el("#ters-dizi-a").selectOption(a);
+        await el("#ters-dizi-b").selectOption(b);
+        assert.ok((await text("#ters-dizi-sonuc")).includes(needle),needle);
+        const drawn = await el("#ters-dizi svg").evaluate(svg => +svg.querySelector("rect").getAttribute("width"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "frekans-sayacinda-zaman-penceresi": {
+      await checkExperimentIds(["deney-kisa-kapi","deney-tam-cevrim-kontrolu","deney-uzun-kapi"]);
+      for (const [a,b,needle,expected] of [["250","0","12 Hz",3],["250","25","8 Hz",2],["300","75","10 Hz",3],["400","50","10 Hz",4]]) {
+        await el("#darbe-kapisi-a").selectOption(a);
+        await el("#darbe-kapisi-b").selectOption(b);
+        assert.ok((await text("#darbe-kapisi-sonuc")).includes(needle),needle);
+        const drawn = await el("#darbe-kapisi svg").evaluate(svg => svg.querySelectorAll("circle").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "arsiv-fonu-ve-koken": {
+      await checkExperimentIds(["deney-belediyenin-gelen-evraki-ilk-okuma","deney-degirmenin-giden-evraki-karsilastirma","deney-suret-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","2 kayıt",2],["0","1","3 kayıt",3],["1","1","1 kayıt",1],["2","1","2 kayıt",2]]) {
+        await el("#evrak-izleri-a").selectOption(a);
+        await el("#evrak-izleri-b").selectOption(b);
+        assert.ok((await text("#evrak-izleri-sonuc")).includes(needle),needle);
+        const drawn = await el("#evrak-izleri svg").evaluate(svg => svg.querySelectorAll("g").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "envanter-ve-hane-kaydi": {
+      await checkExperimentIds(["deney-esya-dokumu-ilk-okuma","deney-hane-dokumu-karsilastirma","deney-sayim-birimi-sinir"]);
+      for (const [a,b,needle,expected] of [["4","0","bilinmiyor",0],["4","1","4 kişi",2],["4","2","3 kişi",2],["3","2","4 kişi",2]]) {
+        await el("#kapi-cetveli-a").selectOption(a);
+        await el("#kapi-cetveli-b").selectOption(b);
+        assert.ok((await text("#kapi-cetveli-sonuc")).includes(needle),needle);
+        const drawn = await el("#kapi-cetveli svg").evaluate(svg => svg.querySelectorAll("line").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "dilekce-ve-imza-listesi": {
+      await checkExperimentIds(["deney-imza-sayfasi-ilk-okuma","deney-toplama-gunlugu-karsilastirma","deney-temsil-sinir"]);
+      for (const [a,b,needle,expected] of [["0","2","2 ev",2],["1","2","1 ev",1],["1","6","3 ev",3],["0","8","6 ev",6]]) {
+        await el("#imza-evleri-a").selectOption(a);
+        await el("#imza-evleri-b").selectOption(b);
+        assert.ok((await text("#imza-evleri-sonuc")).includes(needle),needle);
+        const drawn = await el("#imza-evleri svg").evaluate(svg => svg.querySelectorAll("g[data-dolu]").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "posta-damgasi-ve-mektup-tarihi": {
+      await checkExperimentIds(["deney-mektubun-ici-ilk-okuma","deney-zarf-ve-damga-karsilastirma","deney-varis-kaydi-sinir"]);
+      for (const [a,b,needle,expected] of [["2","2","önce",135],["2","4","aynı gün",205],["5","4","sonra",310]]) {
+        await el("#davet-yolu-a").selectOption(a);
+        await el("#davet-yolu-b").selectOption(b);
+        assert.ok((await text("#davet-yolu-sonuc")).includes(needle),needle);
+        const drawn = await el("#davet-yolu svg").evaluate(svg => +svg.querySelector("circle").getAttribute("cx"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "sozlu-tarihte-gorusmeci": {
+      await checkExperimentIds(["deney-yonlendiren-soru-ilk-okuma","deney-acik-cagri-karsilastirma","deney-yonlendirme-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","bilinmiyor",1],["0","1","görüşmeci",2],["1","1","uykusuzluğun",2],["2","1","eksik",2]]) {
+        await el("#soru-sirasi-a").selectOption(a);
+        await el("#soru-sirasi-b").selectOption(b);
+        assert.ok((await text("#soru-sirasi-sonuc")).includes(needle),needle);
+        const drawn = await el("#soru-sirasi svg").evaluate(svg => svg.querySelectorAll("path").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "gazete-baskilari-ve-duzeltme": {
+      await checkExperimentIds(["deney-sabah-baskisi-ilk-okuma","deney-aksam-baskisi-karsilastirma","deney-kunye-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","iki baskı",2],["0","1","bulunmuyor",1],["0","2","bulundu",1],["1","0","hiçbirinde",2]]) {
+        await el("#baski-kunyesi-a").selectOption(a);
+        await el("#baski-kunyesi-b").selectOption(b);
+        assert.ok((await text("#baski-kunyesi-sonuc")).includes(needle),needle);
+        const drawn = await el("#baski-kunyesi svg").evaluate(svg => svg.querySelectorAll("g[stroke-width]").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "ilanlarda-fiyat-ve-olcu": {
+      await checkExperimentIds(["deney-kose-dukkani-ilk-okuma","deney-han-ici-dukkan-karsilastirma","deney-islem-fiyati-sinir"]);
+      for (const [a,b,needle,expected] of [["3","3","12 kuruş",3],["5","3","15 kuruş",5],["3","4","24 kuruş",6],["5","6","30 kuruş",10]]) {
+        await el("#bez-paketleri-a").selectOption(a);
+        await el("#bez-paketleri-b").selectOption(b);
+        assert.ok((await text("#bez-paketleri-sonuc")).includes(needle),needle);
+        const drawn = await el("#bez-paketleri svg").evaluate(svg => svg.querySelectorAll("rect").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "sefer-tarifesi-ve-seyir-defteri": {
+      await checkExperimentIds(["deney-basili-tarife-ilk-okuma","deney-sefer-kaydi-karsilastirma","deney-olay-tanimi-sinir"]);
+      for (const [a,b,needle,expected] of [["-8","1","3 dakika erken",56],["8","1","13 dakika geç",296],["0","1","5 dakika geç",176],["0","0","hesaplanamaz",176]]) {
+        await el("#gece-seferi-a").selectOption(a);
+        await el("#gece-seferi-b").selectOption(b);
+        assert.ok((await text("#gece-seferi-sonuc")).includes(needle),needle);
+        const drawn = await el("#gece-seferi svg").evaluate(svg => +svg.querySelector("circle").getAttribute("cx"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "muzede-nesne-biyografisi": {
+      await checkExperimentIds(["deney-nesnenin-yuzeyi-ilk-okuma","deney-muze-kayit-fisi-karsilastirma","deney-kullanim-izi-sinir"]);
+      for (const [a,b,needle,expected] of [["1930","0","12 yıl",1],["1938","0","4 yıl",1],["1938","1","başlangıcı",1],["1930","2","1930 yılında",2]]) {
+        await el("#kulp-izi-a").selectOption(a);
+        await el("#kulp-izi-b").selectOption(b);
+        assert.ok((await text("#kulp-izi-sonuc")).includes(needle),needle);
+        const drawn = await el("#kulp-izi svg").evaluate(svg => svg.querySelectorAll(".wire").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "tarihi-adres-ve-sokak-adi": {
+      await checkExperimentIds(["deney-eski-adres-defteri-ilk-okuma","deney-ad-degisimi-karari-karsilastirma","deney-toponim-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","B parseli 6",163],["0","1","B parseli 8",163],["1","0","başka",56],["0","2","belirsiz",163]]) {
+        await el("#han-parsel-a").selectOption(a);
+        await el("#han-parsel-b").selectOption(b);
+        assert.ok((await text("#han-parsel-sonuc")).includes(needle),needle);
+        const drawn = await el("#han-parsel svg").evaluate(svg => +svg.querySelector("line").getAttribute("y1"));
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "nusha-farklari-ve-elestirel-aygit": {
+      await checkExperimentIds(["deney-kiyi-nushasi-ilk-okuma","deney-tepe-nushasi-karsilastirma","deney-elestirel-aygit-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","geçtim A C",2],["1","0","gördüm B C",1],["1","1","gördüm B C",2],["0","1","gördüm B",1]]) {
+        await el("#tanigin-notu-a").selectOption(a);
+        await el("#tanigin-notu-b").selectOption(b);
+        assert.ok((await text("#tanigin-notu-sonuc")).includes(needle),needle);
+        const drawn = await el("#tanigin-notu svg").evaluate(svg => svg.querySelectorAll("circle").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "satir-atlama-ve-goz-yanilmasi": {
+      await checkExperimentIds(["deney-uzun-aktarim-ilk-okuma","deney-kisa-aktarim-karsilastirma","deney-hizalama-sinir"]);
+      for (const [a,b,needle,expected] of [["0","1","Üç satır",3],["0","2","benzer",2],["1","2","farklı",2]]) {
+        await el("#kopyaci-gozu-a").selectOption(a);
+        await el("#kopyaci-gozu-b").selectOption(b);
+        assert.ok((await text("#kopyaci-gozu-sonuc")).includes(needle),needle);
+        const drawn = await el("#kopyaci-gozu svg").evaluate(svg => svg.querySelectorAll("g").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "hasarli-metinde-tamamlama": {
+      await checkExperimentIds(["deney-korunan-iz-ilk-okuma","deney-editorun-onerisi-karsilastirma","deney-isaret-anahtari-sinir"]);
+      for (const [a,b,needle,expected] of [["2","17","[kara?]",4],["4","17","[ra?]",2],["5","19","zayıf",1]]) {
+        await el("#yitik-harfler-a").selectOption(a);
+        await el("#yitik-harfler-b").selectOption(b);
+        assert.ok((await text("#yitik-harfler-sonuc")).includes(needle),needle);
+        const drawn = await el("#yitik-harfler svg").evaluate(svg => svg.querySelectorAll("g").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "kisaltmalarin-acilimi": {
+      await checkExperimentIds(["deney-belirsiz-kayit-ilk-okuma","deney-sutun-basligiyla-karsilastirma","deney-paralel-kullanim-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","okunmuyor",0],["0","1","komşu",1],["1","0","başlık",1],["1","1","iki yerde",2]]) {
+        await el("#ambar-birimi-a").selectOption(a);
+        await el("#ambar-birimi-b").selectOption(b);
+        assert.ok((await text("#ambar-birimi-sonuc")).includes(needle),needle);
+        const drawn = await el("#ambar-birimi svg").evaluate(svg => svg.querySelectorAll("rect").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "yazar-duzeltmeleri-ve-taslaklar": {
+      await checkExperimentIds(["deney-ilk-katman-ilk-okuma","deney-duzeltilmis-katman-karsilastirma","deney-yazim-katmani-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","düşük",1],["1","0","sesin",1],["1","1","görünmüyor",0]]) {
+        await el("#silinti-izi-a").selectOption(a);
+        await el("#silinti-izi-b").selectOption(b);
+        assert.ok((await text("#silinti-izi-sonuc")).includes(needle),needle);
+        const drawn = await el("#silinti-izi svg").evaluate(svg => svg.querySelectorAll("line").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "diplomatik-ve-normallestirilmis-ceviriyazi": {
+      await checkExperimentIds(["deney-yazimi-koruyan-aktarim-ilk-okuma","deney-arama-icin-duzenleme-karsilastirma","deney-arama-anahtari-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","1 sonuç",1],["0","1","2 sonuç",2],["1","0","1 sonuç",1],["1","1","0 sonuç",0]]) {
+        await el("#arama-bicimi-a").selectOption(a);
+        await el("#arama-bicimi-b").selectOption(b);
+        assert.ok((await text("#arama-bicimi-sonuc")).includes(needle),needle);
+        const drawn = await el("#arama-bicimi svg").evaluate(svg => svg.querySelectorAll("circle").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "kenar-notu-ve-ana-metin": {
+      await checkExperimentIds(["deney-ana-satir-ilk-okuma","deney-kenar-kaydi-karsilastirma","deney-yazi-eli-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","kenarda",2],["1","0","kayboldu",1],["1","1","açıklamada",2]]) {
+        await el("#sayfa-kenari-a").selectOption(a);
+        await el("#sayfa-kenari-b").selectOption(b);
+        assert.ok((await text("#sayfa-kenari-sonuc")).includes(needle),needle);
+        const drawn = await el("#sayfa-kenari svg").evaluate(svg => svg.querySelectorAll(".day").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "reddade-ve-yaprak-sirasi": {
+      await checkExperimentIds(["deney-ilk-yaprak-ilk-okuma","deney-iki-aday-karsilastirma","deney-forma-sinir"]);
+      for (const [a,b,needle,expected] of [["0","0","iki aday",2],["0","1","İlk aday",1],["1","0","Hiçbiri",0],["1","1","İkinci aday",1]]) {
+        await el("#reddade-izleri-a").selectOption(a);
+        await el("#reddade-izleri-b").selectOption(b);
+        assert.ok((await text("#reddade-izleri-sonuc")).includes(needle),needle);
+        const drawn = await el("#reddade-izleri svg").evaluate(svg => svg.querySelectorAll("line").length);
+        assert.ok(Math.abs(drawn-expected) < .001,drawn+" ≠ "+expected);
+      }
+      break;
+    }
+    case "siirde-satir-ve-dize-siniri": {
+      await checkExperimentIds(["deney-dize-ayraci","deney-genis-sutun-ilk-okuma","deney-dar-sutun-karsilastirma","deney-sutun-genisligi-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#dize-ayraci"]').count(),1);
+      await checkMeasure("dize-ayraci", [[10,false,"10 karakter","4 satır"],[18,true,"İki im","3 satır · 2 dize"],[22,true,"çekildi","2 satır · 2 dize"]]);
+      break;
+    }
+    case "ozel-adlarda-yazim-varyantlari": {
+      await checkExperimentIds(["deney-iki-defter","deney-satis-kaydi-ilk-okuma","deney-borc-kaydi-karsilastirma","deney-yetke-kaydi-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-defter"]').count(),1);
+      await checkMeasure("iki-defter", [[1,false,"Yalnız","2 aday"],[3,false,"kalmadı","0 aday"],[3,true,"Tek aday","1 aday"]]);
+      break;
+    }
+    case "negatif-alan-ve-siluet": {
+      await checkExperimentIds(["deney-vazo-araligi","deney-dar-aciklik-ilk-okuma","deney-genis-aciklik-karsilastirma","deney-ic-kenar-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#vazo-araligi"]').count(),1);
+      await checkMeasure("vazo-araligi", [[20,false,"10 birim","Açıklık  20"],[40,false,"20 birim","Açıklık  40"],[40,true,"Koyu vazo","Açıklık  40"]]);
+      break;
+    }
+    case "ortusme-ve-derinlik": {
+      await checkExperimentIds(["deney-iki-serit","deney-disk-onde-ilk-okuma","deney-levha-onde-karsilastirma","deney-derinlik-ipucu-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-serit"]').count(),1);
+      await checkMeasure("iki-serit", [[150,false,"Sarı şerit","Düşey kenar sürüyor"],[150,true,"Mavi şerit","Yatay kenar sürüyor"],[300,true,"Bir kavşak","Yatay kenar sürüyor"]]);
+      break;
+    }
+    case "tarama-cizgileri-ve-ton": {
+      await checkExperimentIds(["deney-tarama-dokusu","deney-seyrek-tarama-ilk-okuma","deney-sik-tarama-karsilastirma","deney-ton-degeri-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#tarama-dokusu"]').count(),1);
+      await checkMeasure("tarama-dokusu", [[8,false,"sıklığı","Eşit pay"],[8,true,"8 birimde 4","%50"],[16,true,"iri","Eşit pay"]]);
+      break;
+    }
+    case "baski-kalibinda-ters-goruntu": {
+      await checkExperimentIds(["deney-kalip-izi","deney-kalibin-yuzu-ilk-okuma","deney-kagittaki-iz-karsilastirma","deney-asimetri-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kalip-izi"]').count(),1);
+      await checkMeasure("kalip-izi", [[20,false,"üstünde","80 mm"],[20,true,"altına","Yarım tur"],[50,true,"50 mm","50 mm"]]);
+      break;
+    }
+    case "iki-renkli-baskida-hizalama": {
+      await checkExperimentIds(["deney-iki-kayit-isareti","deney-cakisan-isaretler-ilk-okuma","deney-saga-kayan-katman-karsilastirma","deney-oteleme-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-kayit-isareti"]').count(),1);
+      await checkMeasure("iki-kayit-isareti", [[-4,false,"birlikte","−4 mm"],[0,false,"çakıştı","0 mm"],[0,true,"8 mm","Eğik kalıp"]]);
+      break;
+    }
+    case "doseme-motifi-ve-oteleme": {
+      await checkExperimentIds(["deney-motif-donusu","deney-tek-yonlu-bordur-ilk-okuma","deney-donusumlu-bordur-karsilastirma","deney-yon-dizisi-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#motif-donusu"]').count(),1);
+      await checkMeasure("motif-donusu", [[2,true,"Renk farklı","2 adım"],[3,true,"ters yöne","3 adım"],[6,true,"Bütün desen","6 adım"]]);
+      break;
+    }
+    case "goruntude-kirpma-ve-kadraj": {
+      await checkExperimentIds(["deney-kesitin-disinda","deney-genis-kadraj-ilk-okuma","deney-dar-kadraj-karsilastirma","deney-baglam-kaybi-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kesitin-disinda"]').count(),1);
+      await checkMeasure("kesitin-disinda", [[40,false,"bütünüyle","2 kişi"],[70,true,"bütünüyle","0 kişi"],[150,false,"dışında","2 kişi"]]);
+      break;
+    }
+    case "saydam-boya-katmanlari": {
+      await checkExperimentIds(["deney-boya-sirasi","deney-mavi-ustte-ilk-okuma","deney-sari-ustte-karsilastirma","deney-katman-sirasi-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#boya-sirasi"]').count(),1);
+      await checkMeasure("boya-sirasi", [[50,false,"Mavi","Kâğıt  %25"],[50,true,"Sarı","Kâğıt  %25"],[80,true,"alt kat %16","Kâğıt  %4"]]);
+      break;
+    }
+    case "kesik-kontur-ve-tamamlama": {
+      await checkExperimentIds(["deney-eksik-yay","deney-kisa-kesinti-ilk-okuma","deney-uzun-kesinti-karsilastirma","deney-algisal-tamamlama-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#eksik-yay"]').count(),1);
+      await checkMeasure("eksik-yay", [[0,false,"Düz","Önerilen yol"],[30,false,"yukarı","Açıklık  160"],[30,true,"Yalnız","İki uç"]]);
+      break;
+    }
+    case "acik-koyu-kutleleri": {
+      await checkExperimentIds(["deney-ton-sinirlari","deney-damali-yerlesim-ilk-okuma","deney-iki-bitisik-kutle-karsilastirma","deney-alan-orani-sinir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ton-sinirlari"]').count(),1);
+      await checkMeasure("ton-sinirlari", [[1,true,"10 farklı","10 sınır"],[3,true,"4 farklı","4 sınır"],[4,true,"2 farklı","2 sınır"]]);
+      break;
+    }
+    case "sacak-geometrisi-ve-golge": {
+      await checkExperimentIds(["deney-golge-camda","deney-alcak-gunesin-kisa-golgesi","deney-pencere-ustundeki-dik-ucgen","deney-alt-kenara-ulasan-golge"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#golge-camda"]').count(),1);
+      await checkMeasure("golge-camda", [[45,0.5,"0,5 m","Gölgeli cam  %25"],[45,1,"henüz","Gölgeli cam  %0"],[45,0,"1 m","Gölgeli cam  %50"]]);
+      break;
+    }
+    case "gunisigi-carpani": {
+      await checkExperimentIds(["deney-iki-isik-olcer","deney-los-gokte-iki-masa","deney-dis-olcumu-iceri-tasimak","deney-parlak-kapali-gok"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-isik-olcer"]').count(),1);
+      await checkMeasure("iki-isik-olcer", [[4000,false,"120 lx","Oran  %3"],[4000,true,"Payda","Oran  %1,5"],[16000,true,"480 lx","Oran  %6"]]);
+      break;
+    }
+    case "catida-gunes-sogurmasi": {
+      await checkExperimentIds(["deney-cati-enerjisi","deney-gunessiz-andaki-durum","deney-gelen-gucu-iki-paya-bol","deney-ogle-isiniminda-sogurma"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#cati-enerjisi"]').count(),1);
+      await checkMeasure("cati-enerjisi", [[600,30,"840 W","Yansıyan 360 W"],[600,70,"360 W","Kalan 360 W"],[0,70,"sıfırken","Gelen  0 W"]]);
+      break;
+    }
+    case "levha-kesiminde-fire": {
+      await checkExperimentIds(["deney-kesim-payi","deney-dar-levhada-iki-yon","deney-ayni-alanda-farkli-yerlesim","deney-genis-levhanin-son-satiri"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kesim-payi"]').count(),1);
+      await checkMeasure("kesim-payi", [[72,false,"8 parça","Kenar artığı  0 cm"],[72,true,"6 parça","Bir sırada  3 parça"],[73,true,"72,6 cm","Kenar artığı  0,4 cm"]]);
+      break;
+    }
+    case "isaretlemede-hedef-genisligi": {
+      await checkExperimentIds(["deney-isabet-payi","deney-dar-hedefe-uzanmak","deney-uzaklik-ve-hedef-orani","deney-genis-dugmenin-siniri"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#isabet-payi"]').count(),1);
+      await checkMeasure("isabet-payi", [[160,false,"12 px","Dışarıda"],[160,true,"24 px","İsabet"],[180,false,"0 px","Etkin en  24 px"]]);
+      break;
+    }
+    case "meydanda-golgeli-oturma": {
+      await checkExperimentIds(["deney-ayni-saat","deney-sabah-golgesinin-ilk-saati","deney-ogle-sinirinda-cakisma","deney-kullanimdan-sonra-gelen-golge"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ayni-saat"]').count(),1);
+      await checkMeasure("ayni-saat", [[11,12,"2 saat","24 koltuk-saat"],[12.5,10,"0,5 saat","5 koltuk-saat"],[13,10,"0 saat","0 koltuk-saat"]]);
+      break;
+    }
+    case "ayni-ortalama-farkli-yayilim": {
+      await checkExperimentIds(["deney-varis-penceresi","deney-simetriyi-koru","deney-dakikalar-geri-gelsin","deney-baglantiya-yetismek"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#varis-penceresi"]').count(),1);
+      await checkMeasure("varis-penceresi", [[12,false,"18 dakika","3 kişi yetişti"],[14,false,"2 kişi","3 kişi yetişti"],[14,true,"0 kişi","5 kişi yetişti"]]);
+      break;
+    }
+    case "birikimli-gorgul-dagilim": {
+      await checkExperimentIds(["deney-esik-kapisi","deney-ilk-kayittan-once","deney-ayni-dakikada-iki-ziyaretci","deney-son-kisiye-ulasmak"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#esik-kapisi"]').count(),1);
+      await checkMeasure("esik-kapisi", [[5,false,"üç bilet","5 / 6 bilet"],[5,true,"küçük","2 / 6 bilet"],[6,true,"sabit","5 / 6 bilet"]]);
+      break;
+    }
+    case "ceyreklikler-ve-tukey-citleri": {
+      await checkExperimentIds(["deney-biyigin-ucu","deney-kutunun-kenarlari","deney-en-uzun-teslimati-buyut","deney-citin-otesi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#biyigin-ucu"]').count(),1);
+      await checkMeasure("biyigin-ucu", [[21,1.5,"üzerinde","Bıyık  21"],[22,1.5,"aştı","Bıyık  15"],[22,2,"içinde","Üst çit  24"]]);
+      break;
+    }
+    case "ortanca-mutlak-sapma": {
+      await checkExperimentIds(["deney-ikinci-siralama","deney-en-kisa-uc-farki","deney-ortancayi-yeniden-bul","deney-uc-kaydi-zorla"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ikinci-siralama"]').count(),1);
+      await checkMeasure("ikinci-siralama", [[12,false,"sıfır","Merkez  10 mm"],[12,true,"Üçüncü","Ortanca uzaklık  1 mm"],[40,true,"30 mm","40 mm"]]);
+      break;
+    }
+    case "kirpilmis-ortalama": {
+      await checkExperimentIds(["deney-kirpma-payi","deney-kisa-son-islem","deney-uclari-ayir","deney-gunluk-yuk-ile-olagan-hizmet"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kirpma-payi"]').count(),1);
+      await checkMeasure("kirpma-payi", [[40,0,"8,5 dk","Kalan  10 kayıt"],[40,1,"5,5 dk","Kalan  8 kayıt"],[70,3,"11,5 dk","Kalan  4 kayıt"]]);
+      break;
+    }
+    case "esit-mesafede-harmonik-ortalama": {
+      await checkExperimentIds(["deney-esit-yol-sure","deney-yavas-donus","deney-esit-mesafe-ve-sure","deney-hizli-donusun-siniri"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#esit-yol-sure"]').count(),1);
+      await checkMeasure("esit-yol-sure", [[30,false,"100 dakika","Ortalama  24 km/sa"],[30,true,"50 km","Ortalama  25 km/sa"],[60,false,"80 dakika","Ortalama  30 km/sa"]]);
+      break;
+    }
+    case "bilesik-buyume-ve-geometrik-ortalama": {
+      await checkExperimentIds(["deney-esit-adim","deney-once-artis-sonra-kayip","deney-baslangici-yakala","deney-iki-artisin-bileskesi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#esit-adim"]').count(),1);
+      await checkMeasure("esit-adim", [[20,20,"24 birim","Eşit adım  −%2,02"],[25,20,"100 değerine","Eşit adım  %0"],[44,0,"144 değerine","Eşit adım  %20"]]);
+      break;
+    }
+    case "standart-puan-ve-referans-grubu": {
+      await checkExperimentIds(["deney-iki-cetvel","deney-iki-merkezden-asagida","deney-gruplar-arasinda-yer-degisimi","deney-yayilimin-etkisi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-cetvel"]').count(),1);
+      await checkMeasure("iki-cetvel", [[70,5,"70 puan","B   ·   z = 0"],[80,5,"80 puan","B   ·   z = 2"],[80,10,"80 puan","B   ·   z = 1"]]);
+      break;
+    }
+    case "simpson-paradoksu-ve-grup-bilesimi": {
+      await checkExperimentIds(["deney-is-karmasi","deney-kolay-isi-olmayan-ekip","deney-siralamanin-bulustugu-yer","deney-ayni-ekip-icin-yeni-bilesim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#is-karmasi"]').count(),1);
+      await checkMeasure("is-karmasi", [[20,80,"B ekibi 20","A  %50     B  %70"],[60,80,"eşit","A  %70     B  %70"],[80,80,"A ekibi 10","A  %80     B  %70"]]);
+      break;
+    }
+    case "sonlu-evren-duzeltmesi": {
+      await checkExperimentIds(["deney-kalan-cekmece","deney-tek-dosya","deney-arsivi-paylasmak","deney-tam-sayim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kalan-cekmece"]').count(),1);
+      await checkMeasure("kalan-cekmece", [[1,true,"10 puan","24 kapalı çekmece"],[25,false,"1,74 puan","75 kapalı çekmece"],[25,true,"0 puan","0 kapalı çekmece"]]);
+      break;
+    }
+    case "kume-ici-benzerlik-ve-etkin-buyukluk": {
+      await checkExperimentIds(["deney-sinif-dagilimi","deney-bagimsiz-sinif-arkadaslari","deney-yuz-gozlemin-bilgi-karsiligi","deney-ayni-yaniti-veren-besli"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sinif-dagilimi"]').count(),1);
+      await checkMeasure("sinif-dagilimi", [[1,0.5,"100 sınıfa","Etkin büyüklük  100"],[4,0.5,"20 sınıfa","Etkin büyüklük  33,33"],[5,1,"10 sınıfa","Etkin büyüklük  10"]]);
+      break;
+    }
+    case "yanitlamama-ve-grup-agirliklari": {
+      await checkExperimentIds(["deney-eksik-zarflar","deney-az-sayida-aksam-yaniti","deney-yanit-sayisini-artir","deney-esit-temsil"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#eksik-zarflar"]').count(),1);
+      await checkMeasure("eksik-zarflar", [[10,20,"30 akşam","Gelen zarflar   12 dk"],[10,28,"3 dakika","Tüm grup   18 dk"],[40,28,"0 akşam","Gelen zarflar   15 dk"]]);
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -4344,7 +5247,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(11, 23).some(group => group.includes(slug)) && width === 390) {
+        if (groups.slice(11, 33).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -4366,7 +5269,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 23).some(group => group.includes(slug))) {
+        if (groups.slice(1, 33).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];
@@ -4396,8 +5299,12 @@ try {
               }, selector);
             }
           }
-          await page.locator('[role=tabpanel]:visible .reading-continue').press("Enter");
-          assert.equal(await page.locator('.reading-steps [role=tab]').nth(2).getAttribute("aria-selected"), "true");
+          const nextStep = page.locator('[role=tabpanel]:visible .reading-continue');
+          const hasThird = await page.locator('.reading-steps [role=tab]').count() > 2;
+          if (!hasThird) assert.equal(await nextStep.getAttribute("href"), "#defter-laboratuvar");
+          await nextStep.press("Enter");
+          if (hasThird) assert.equal(await page.locator('.reading-steps [role=tab]').nth(2).getAttribute("aria-selected"), "true");
+          else await page.waitForFunction(() => location.hash === "#defter-laboratuvar");
           if (["normal-dagilim", "rastgele-yuruyus", "pisagor", "birim-cember", "konik-kesitler"].includes(slug)) {
             const action = page.locator("#labPanel .reading-continue");
             assert.equal(await action.count(), 1);

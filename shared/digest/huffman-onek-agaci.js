@@ -1,59 +1,76 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["huffman-onek-agaci"] = {
   "slug": "huffman-onek-agaci",
-  "predict": "Ağacın hangi yaprakları kökten en uzakta kalacak ve ileti toplam kaç bit tutacak?",
+  "predict": "Harfler eşit sıklıkta kullanılsaydı hangi yaprak köke daha yakın olurdu?",
   "transfer": {
-    "prompt": "Bir mesajda zil 8, düdük 4, alkış ve gong ikişer kez geçiyor. Huffman ağacında hangi sesi tek bitle kodlayabilirsin?",
-    "answer": "Önce alkışla gongu birleştirerek 4 ağırlığında bir dal kurarsın. Düdükle bu dal birleşince ağırlık 8 olur. Kökün iki dalından biri doğrudan zile ulaştığı için zili tek bitle kodlayabilirsin."
+    "prompt": "Aynı ağaçta yalnız üç D daha gönderirsen kazanç ne olur?",
+    "answer": "Her D sabit koda göre bir ek bit gerektirir. Üç D kazancın tamamını götürür. İki gösterim de 30 bit tutar."
   },
   "title": "Huffman Ağacında Sıklık ve Kod Uzunluğu",
   "field": "Bilgisayar Bilimi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir harfe üç bit ayırarak iletiyi kısaltabilir misin? Ağaçta her harfin izlediği yolu bul, kaç kez kullanıldığını hesaba kat.",
-  "hook": "On iki harflik bir iletiyi ikişer bit kullanarak 24 bitle gönderebilirsin. C ve D için üçer bit harcasan yine de 24 bitin altına inebilir misin? Önce bu iki harfin kaç kez geçtiğine bak, sonra hangi harfin kodunu kısaltacağını seç.",
-  "bigIdea": "Huffman ağacı her adımda en küçük iki ağırlığı birleştirir. Bu iki dalın altındaki her harfin yolu bir kenar uzar. Birleşen ağırlıkların toplamı da iletiye eklenen bit sayısını verir. Bütün birleşmeleri toplamakla her harfin kod uzunluğunu kullanım sayısıyla çarpıp toplamak aynı sonucu verir.",
+  "tagline": "Bir harfi daha uzun yazmak bütün iletiyi kısaltabilir mi? Her harfte kökten başlayan yolu izle ve bitleri topla.",
+  "hook": "Bir harfi daha uzun yazmak bütün iletiyi kısaltabilir mi? On iki harflik bir iletiyi gönderiyorsun. Harflerin yarısı A. Her A için bir bit kazansan arada bir kullandığın harflere fazladan kaç bit ayırabilirsin?",
+  "bigIdea": "Ağaçta her çatala geldiğinde bir bit okursun. Kısa bir yolu sık geçen bir harfe ayırdığında aynı kazancı defalarca elde edersin. Huffman ağacı en hafif iki dalı birleştirerek bu yolları kurar.",
   "story": [
     "A harfi altı kez geçiyorsa kodunu bir bit kısaltmak altı bit kazandırır. İki C ve bir D için birer bit fazla harcarsan kazancın üç bite iner. Önemli bir soru daha var. Alıcı, aralarında boşluk olmayan kodların sınırlarını nasıl bilecek?",
     "Ağacın kökünden başlayıp her 0’da sola, her 1’de sağa ilerle. Bir yaprağa gelince harfi yaz ve köke dön. Bunu yapabilmek için iki tarafın aynı ağacı bilmesi gerekir. Ağaç da iletiyle birlikte gönderilecekse toplam maliyete onu da eklemelisin."
   ],
   "core": [
     {
-      "heading": "Nerede duracağını bilmek",
-      "body": "A için 0, B için 10, C için 110 ve D için 111 kullan. 010110 dizisini soldan okumaya başla. 0 tek başına bir harfi tamamlıyor. Sonraki 1 henüz bir harf vermiyor. 10 ve ardından 110 ile iki harfi daha çözünce ABC elde edersin."
+      "heading": "Bir yaprakta dur",
+      "body": "0 gördüğünde A’ya ulaşıyorsun. 1 gördüğünde ise bir seçim daha yapman gerekiyor. Çünkü harfleri yalnız yapraklara yazdık. Hiçbir harfin kodu başka bir kodun başı olamaz. Ayraç kullanmadan her yaprakta yeni harfe geçebilirsin.",
+      "more": "Nerede duracağını bilmek",
+      "further": [
+        "<strong>Nerede duracağını bilmek</strong> A için 0, B için 10, C için 110 ve D için 111 kullan. 010110 dizisini soldan okumaya başla. 0 tek başına bir harfi tamamlıyor. Sonraki 1 henüz bir harf vermiyor. 10 ve ardından 110 ile iki harfi daha çözünce ABC elde edersin."
+      ]
     },
     {
-      "heading": "Neden yalnız yapraklar?",
-      "body": "Hiçbir harf kodu başka bir harfin kodunun başlangıcı olmasın istiyoruz. Bu özelliğe önek koşulu denir. 11’i de bir harfe verirsen 110’un ilk iki bitinde durup duramayacağını bilemezsin. Harfleri yalnız uç düğümlere, yani yapraklara koymak bu belirsizliği önler."
+      "heading": "Dalları tart",
+      "body": "C iki, D bir kez geçsin. Bu ikisini ortak bir dala bağladığında her C ve D için birer ek seçim gerekir. İletiye üç bit eklersin. Bir sonraki adımda bu dalı ağırlığı üç olan tek bir parça gibi kullan.",
+      "more": "Neden yalnız yapraklar?",
+      "further": [
+        "<strong>Neden yalnız yapraklar?</strong> Hiçbir harf kodu başka bir harfin kodunun başlangıcı olmasın istiyoruz. Bu özelliğe önek koşulu denir. 11’i de bir harfe verirsen 110’un ilk iki bitinde durup duramayacağını bilemezsin. Harfleri yalnız uç düğümlere, yani yapraklara koymak bu belirsizliği önler."
+      ]
     },
     {
-      "heading": "Her birleşmenin bedeli",
-      "body": "C ile D’yi birleştirince iki C ve bir D için birer bit eklenir. Bu üç bitlik katkıyı, yeni dalı B ile birleştirdiğinde altı bit daha izler. Son birleşme on iki harfin tamamına birer bit ekler. Böylece yaprak derinliklerini tek tek saymadan 3 + 6 + 12 = 21 bit bulursun."
+      "heading": "Sırayı ve sıklığı ayır",
+      "body": "AAA ile CCD üçer harf taşır. A için tek bit, C ve D için üçer bit kullanırsan ilk parça üç, ikincisi dokuz bit tutar. Parçaların yerini değiştirince ilk okuduğun bölümün maliyeti değişir. Bütünün toplamı aynı kalır.",
+      "more": "İkinci örneği ve ayrıntıları incele",
+      "further": [
+        "<strong>Her birleşmenin bedeli</strong> C ile D’yi birleştirince iki C ve bir D için birer bit eklenir. Bu üç bitlik katkıyı, yeni dalı B ile birleştirdiğinde altı bit daha izler. Son birleşme on iki harfin tamamına birer bit ekler. Böylece yaprak derinliklerini tek tek saymadan 3 + 6 + 12 = 21 bit bulursun.",
+        "<strong>undefined</strong>",
+        "A, B, C ve D sırasıyla 6, 3, 2 ve 1 kez kullanılıyor. İletinin uzunluğunu iki farklı yoldan bulabilir misin?",
+        "En küçük iki ağırlığı birleştir. 1 + 2 = 3, sonra 3 + 3 = 6 ve son olarak 6 + 6 = 12. Üç birleşmenin ağırlıklarını toplayınca 3 + 6 + 12 = 21 çıkar.",
+        "Ağaçta A için bir, B için iki, C ve D için üçer ayrım say. Her harfin kullanım sayısını bu uzunlukla çarp. 6 × 1 + 3 × 2 + 2 × 3 + 1 × 3 = 21.",
+        "Her iki hesap da 21 bit verir. İkişer bitlik sabit kod 24 bit gerektirirdi. Kodlama tablosu iki tarafta da varsa kazanç üç bittir."
+      ]
     }
   ],
   "lab": {
-    "intro": "B, C ve D’nin sıklıkları sırasıyla 3, 2 ve 1 olarak kalsın. Yalnız A’nın sıklığını değiştir. Ağacın ne zaman biçim değiştirdiğini ve kod uzunlukları aynı kalsa bile toplam kazancın nasıl değiştiğini araştır.",
+    "intro": "A’nın sayısını değiştir. Önce hangi harfin köke en yakın olduğuna, ardından toplam bite bak.",
     "experiments": [
       {
         "id": "deney-a-simgesinin-sikligi-1-kez",
-        "title": "En seyrek iki yaprak",
-        "predict": "A da D gibi bir kez geçtiğinde hangi harf tek bitlik kodu alır?",
+        "title": "Seyrek bir A",
+        "predict": "A yalnız bir kez görünürse en kısa yolu hangi harf kullanır?",
         "do": "A’nın sıklığını 1 yap. En kısa kodu ve ona karşılık gelen sıklığı bul.",
         "observe": "B bir, C iki, A ile D üçer bitle yazılır. Yedi harf 14 yerine 13 bit tutar.",
         "explain": "A ve D ilk birleşmede kardeş olur. B üç kez geçtiği için onun yolunu kısa tutmak daha çok bit kazandırır."
       },
       {
         "id": "deney-a-simgesinin-sikligi-6-kez",
-        "title": "A köke yaklaşıyor",
-        "predict": "A altı kez geçtiğinde hangi iki harf en derinde kalır?",
+        "title": "Altı A",
+        "predict": "A altı kez kullanıldığında hangi iki harf en uzun yolu paylaşır?",
         "do": "Sıklığı 6’ya getir. A ve B’nin köke olan uzaklığını ilk denemenle karşılaştır.",
         "observe": "A bir, B iki, C ile D üçer bit kullanır. On iki harf için toplam 21 bit gerekir.",
         "explain": "D ile C birleştiğinde elde edilen ağırlık 3’tür. Artık bu dal B ile aynı ağırlıktadır. İkisini birlikte bir kez daha birleştirirsin."
       },
       {
         "id": "deney-a-simgesinin-sikligi-12-kez",
-        "title": "Aynı ağaç, başka kazanç",
-        "predict": "A’nın sıklığını 6’dan 12’ye çıkarınca harf başına kod uzunlukları değişir mi?",
+        "title": "On iki A",
+        "predict": "A sayısını iki katına çıkarınca yeni A’lar toplam kaç bit kazandırır?",
         "do": "Sıklığı 12 yap. Önce dört kod uzunluğunu, sonra sabit kodla aradaki farkı oku.",
         "observe": "Uzunluklar yine 1, 2, 3 ve 3 bittir. İleti sabit kodla 36 bit, Huffman koduyla 27 bit tutar.",
         "explain": "Yeni eklenen altı A’nın her birinden bir bit kazanırsın. Önceki üç bitlik tasarruf dokuz bite çıkar."
@@ -75,12 +92,14 @@ window.ACELYA_DIGEST["huffman-onek-agaci"] = {
     }
   ],
   "worked": {
-    "prompt": "A, B, C ve D sırasıyla 6, 3, 2 ve 1 kez kullanılıyor. İletinin uzunluğunu iki farklı yoldan bulabilir misin?",
+    "title": "Altı kez kazan, üç kez harca",
+    "prompt": "A altı, B üç, C iki, D bir kez geçiyor. Kaç bit kazanırsın?",
     "steps": [
-      "En küçük iki ağırlığı birleştir. 1 + 2 = 3, sonra 3 + 3 = 6 ve son olarak 6 + 6 = 12. Üç birleşmenin ağırlıklarını toplayınca 3 + 6 + 12 = 21 çıkar.",
-      "Ağaçta A için bir, B için iki, C ve D için üçer ayrım say. Her harfin kullanım sayısını bu uzunlukla çarp. 6 × 1 + 3 × 2 + 2 × 3 + 1 × 3 = 21."
+      "Sabit kodla 12 × 2 = 24 bit gerekir.",
+      "A için altı bit kazanırsın. B aynı uzunlukta kalır.",
+      "C ve D toplam üç kez geçer. Üç ek bit gerekir."
     ],
-    "result": "Her iki hesap da 21 bit verir. İkişer bitlik sabit kod 24 bit gerektirirdi. Kodlama tablosu iki tarafta da varsa kazanç üç bittir."
+    "result": "Net kazanç 6 − 3 = 3 bit. İleti 21 bit tutar."
   },
   "misconceptions": [
     {
@@ -124,14 +143,14 @@ window.ACELYA_DIGEST["huffman-onek-agaci"] = {
   },
   "quiz": [
     {
-      "question": "A simgesinin sıklığı → 1 kez. “B · 3 kez” satırında hangi değeri bulursun?",
+      "question": "Bir harfin kodu 10, diğerininki 101 olabilir mi? Her kodun bir yaprakta bitmesi gerekiyor.",
       "options": [
-        "2 bit",
-        "3 bit",
-        "1 bit"
+        "Evet, uzunlukları farklıdır.",
+        "Evet, son bitleri farklıdır.",
+        "Hayır, 10 bir dalın üzerinde kalır."
       ],
       "answer": 2,
-      "explanation": "Düşük sıklıklı bir yaprağı öne almak daha sık kullanılan simgelere ek maliyet yükleyebilir. Kodlu ileti 13 bit. İki bitlik sabit kod 14 bit."
+      "explanation": "101’e ulaşmak için 10’dan sonra bir seçim daha yapmak gerekir. Bu durumda 10 bir yaprak olamaz."
     },
     {
       "question": "Huffman Ağacında Sıklık ve Kod Uzunluğu örneğinden hangi yorum çıkarılabilir?",
@@ -178,5 +197,24 @@ window.ACELYA_DIGEST["huffman-onek-agaci"] = {
       "note": "Sıklıklardan ağaç kurmayı ve bir iletinin bit maliyetini adım adım gösterir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir harfi daha uzun yazmak bütün iletiyi kısaltabilir mi?",
+    "intro": "On iki harflik bir iletiyi gönderiyorsun. Harflerin yarısı A. Her A için bir bit kazansan arada bir kullandığın harflere fazladan kaç bit ayırabilirsin?",
+    "lens": "Her birleşmede bağlı yapraklara bak. Yolu uzayan harflerin kullanım sayılarını topla.",
+    "practice": "Ağaçtan iletiye geç",
+    "takeaway": "Bir kodun katkısını bulmak için yol uzunluğunu harfin kullanım sayısıyla çarp. Karşılaştırmaya her harfin payını kat."
+  },
+  "moments": {
+    "6, 3, 2, 1": {
+      "at": 430,
+      "question": "C ile D birleşti. Bu dalın ağırlığı hangi harfle aynı oldu?",
+      "description": "C ve D toplam üç kez kullanılıyor. B de üç kez geçiyor."
+    },
+    "Her harften üç": {
+      "at": 430,
+      "question": "A ve B’yi birleştiren dal kaç kullanımı temsil ediyor?",
+      "description": "Üç A ve üç B ortak dala altı birim ağırlık veriyor."
+    }
+  }
 };

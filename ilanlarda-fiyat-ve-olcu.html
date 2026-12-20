@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Eski İlanda Fiyatın Birimi</title>
-  <meta name="description" content="İki kumaş ilanında 14 ve 18 kuruş yazıyor. Bezleri cetvelde aç, aynı uzunluğun bedelini bul ve ucuz görünen paketin hangi durumda pahalıya geldiğini gör.">
+  <meta name="description" content="Metre fiyatını hesaplayıp bölünmeyen paketlerle gereken uzunluğu en az kaç kuruşa alabileceğini sınıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="ilanlarda-fiyat-ve-olcu">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Eski İlanda Fiyatın Birimi</h1><p>Gazetede 14 kuruşluk bez, 18 kuruşluk bezden ucuz görünüyor. Kumaşları birer metrelik parçalara ayırınca aynı dükkân mı öne çıkar?</p></header>
+<section id="bez-paketleri" class="field-study" data-after-concepts aria-labelledby="bez-paketleri-baslik">
+  <h3 id="bez-paketleri-baslik">Perdelik bezi topuyla al</h3>
+  <p>Artan bezi kullanamayacaksın. Gereken uzunluğu ve dükkânı seç. Metresi ucuz olan bezin kasada daha pahalıya geldiği bir durum bul.</p>
+  <svg viewBox="0 0 352 209" role="img" aria-label="Her metresi işaretlenmiş kumaş paketlerinin toplam uzunluğu ve kesim yeri" aria-describedby="bez-paketleri-sonuc"></svg>
+  <label for="bez-paketleri-a">Paket</label>
+  <select id="bez-paketleri-a"><option value="3">3 metre · 12 kuruş</option><option value="5">5 metre · 15 kuruş</option></select>
+  <label for="bez-paketleri-b">Gereken</label>
+  <select id="bez-paketleri-b"><option value="3">3 metre</option><option value="4">4 metre</option><option value="6">6 metre</option></select>
+  <output id="bez-paketleri-sonuc" for="bez-paketleri-a bez-paketleri-b"></output>
+  <p>Her renkli bölüm bir metre. Beyaz çizgi kesim yerini gösteriyor. Bu kurgusal dükkânlarda paketler bölünmüyor.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Paketleri birer metreye böl</h2>
       <p>Önce her dükkânın kartını tek başına açıp bir metreye düşen tutarı hesapla. “Yan yana” görünümünde paket ve metre fiyatlarını iki ayrı satırda karşılaştır.</p>
@@ -52,5 +63,24 @@ Peşin</blockquote>
       </details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("bez-paketleri");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const size = +first.value, need = +second.value;
+    const packs=Math.ceil(need/size),price=size===3?12:15, total=size*packs;
+    svg.innerHTML=`<text x="176" y="29">${packs} paket · ${total} metre</text>`+Array.from({length:total},(_,i)=>`<g transform="translate(${16+32*i},72)"><rect width="31" height="76" fill="${i<need?'#7cdcc8':'#db9a77'}"/><path d="M0 17L31 2M0 53L31 38M0 68L31 53" stroke="#1a3849" opacity=".45"/><text x="15" y="39" fill="#17283b">${i+1}</text></g>`).join("")+`<path d="M${16+32*need} 52v110" stroke="white" stroke-width="3"/><text x="176" y="187">Gereken ${need} m · Artan ${total-need} m</text>`;
+    if(!reduce.matches)svg.querySelectorAll("g").forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:220,delay:i*42,fill:"backwards"}));
+    result.textContent="Metresi "+(price/size)+" kuruş. Kasada "+(price*packs)+" kuruş ödersin. "+(total===need?"Tam gereken kadar aldın.":(total-need)+" metre kumaş artıyor.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

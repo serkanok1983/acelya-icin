@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="stylesheet" href="shared/theme.css">
   <title>Julia Kümeleri Laboratuvarı</title>
-  <meta name="description" content="z² − 1 kuralında iki başlangıcı karşılaştır. İlk dönüşü ve ilk kaçışı hesapla. Haritadaki koyu alan ile o alanın sınırının neden farklı sorulara karşılık geldiğini gör.">
+  <meta name="description" content="Bir çemberin iki yanındaki komşular nasıl uzaklaşır? Yalnızca kare alan kuralla iki noktayı ilerlet.">
   <script src="shared/app.js"></script>
   <style>
     .ju-rule { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:22px; padding:22px; border:1px solid var(--border); border-radius:14px; background:var(--bg-card); margin:24px 0 16px; }
@@ -59,6 +59,7 @@
     .ju-sources a { overflow-wrap:anywhere; }
     @media(max-width:760px) { .ju-grid,.ju-rule { grid-template-columns:1fr; } .ju-rule,.ju-panel { padding:16px; } .ju-tabs button { flex-basis:100%; } .ju-notes { grid-template-columns:1fr; } }
   </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-oruntu.js"></script>
@@ -66,7 +67,26 @@
 <body class="app-page" data-page="julia-fraktali">
 <div class="app-content">
 <h1>Julia Kümeleri</h1>
-<p class="hint">Kuralı z² − 1 olarak sabitle. İki başlangıcı da bir adım ilerletip ilk sonuçları karşılaştır. Yörünge tablosu ilk kaçışta durur. Alttaki işlem, animasyondaki ikinci adımı ayrıca gösterir.</p>
+<section class="field-study" data-after-concepts id="karede-iki-yon" aria-labelledby="karede-iki-yon-baslik">
+  <h3 id="karede-iki-yon-baslik">Sınırdan eşit uzaklıkta</h3>
+  <p>Yalnızca kare alan kuralla iki noktayı ilerlet. Başlangıçta 1’in iki yanına eşit uzaklıkta duran sayılardan hangisi daha hızlı uzaklaşıyor?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Birim çemberin yarıçapı üzerinde ve uzantısında iki başlangıcın ardışık kareleri" aria-describedby="karede-iki-yon-sonuc">
+    <defs><linearGradient id="karede-iki-yon-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#karede-iki-yon-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="karede-iki-yon-a">Adım <b></b></label><input id="karede-iki-yon-a" type="range" min="0" max="5" step="1" value="1" data-unit=""></div>
+  <div class="field-row"><label for="karede-iki-yon-b">Başlangıç uzaklığı <b></b></label><input id="karede-iki-yon-b" type="range" min="0" max="0.2" step="0.01" value="0.1" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kareleri al">Kareleri al</button>
+    <label for="karede-iki-yon-hiz">Hız</label>
+    <select id="karede-iki-yon-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="karede-iki-yon-sonuc" for="karede-iki-yon-a karede-iki-yon-b"></output>
+  <p>Çizim üç birimin ötesinde duruyor. Çemberin yatay yarıçapı üzerinde çalışıyoruz.</p>
+</section>
 <div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">0’dan başla</button><button type="button" class="app-btn-ghost" data-scene-example="1">1,8’den başla</button></div>
 <section class="ju-rule" aria-label="Ortak kural ve hesap ayarları">
   <div><h2>zₙ₊₁ = zₙ² + c</h2><p class="ju-small">Julia düzleminde <strong>c sabittir</strong>; her piksel başka bir başlangıç z₀'dır. Bütün sayılar boyutsuzdur. Ondalık virgül veya nokta kullanabilirsin.</p><p class="ju-small" id="currentRule" aria-live="polite"></p></div>
@@ -144,7 +164,7 @@
   </aside></div>
 </section>
 <aside class="ju-status" style="margin-top:22px"><strong>Hesabın sınırı.</strong> Sayfa IEEE 754 çift duyarlıklı aritmetik, sonlu N ve piksel merkezleri kullanır. Yuvarlama özellikle sınıra yakın yörüngeleri etkileyebilir. “Kaçış saptandı” bir sayısal sonuçtur; aralık aritmetiğiyle belgelenmiş bir bilgisayar ispatı değildir. “Kaçış saptanmadı”, sonsuza kadar sınırlı kalındığını veya periyot bulunduğunu söylemez. Yakınlaştırma genişliği 0,02 ile 24 arasında sınırlıdır. <kbd>Boşluk</kbd>: yörünge sekmesinde bir adım; <kbd>R</kbd>: açık deneyin sıfırlaması. Form kontrollerinin klavye davranışları korunur.</aside>
-<details class="ju-sources"><summary>Matematiksel dayanaklar</summary><ul>
+<details data-reading-sources class="ju-sources"><summary>Matematiksel dayanaklar</summary><ul>
   <li><a href="https://dummit.cos.northeastern.edu/teaching_su23_3543/dynamics_5_introduction_to_complex_dynamics_v2.00.pdf" target="_blank" rel="noopener">Evan Dummit · Introduction to Complex Dynamics</a> — Northeastern University ders notları; s. 13 disk/çember, s. 15 kaçış eşiği ve sonlu hesap, s. 22–23 kritik yörünge ve Mandelbrot bağlantısı.</li>
   <li><a href="https://math.bu.edu/DYSYS/FRACGEOM2/node2.html" target="_blank" rel="noopener">Robert L. Devaney · Role of the Critical Orbit</a> — Boston University; ikinci derece ailede kritik yörünge ve bağlantılılık teoremi.</li>
 </ul></details>
@@ -225,9 +245,22 @@ document.querySelectorAll('[data-scene-example]').forEach(button => {
   $('toOrbit').addEventListener('click',()=>openTab('orbit',true));$('stepRange').addEventListener('input',()=>{state.step=Number($('stepRange').value);render();});$('stepNext').addEventListener('click',()=>{state.step=Math.min(state.step+1,trace.points.length-1);render();});$('stepEnd').addEventListener('click',()=>{state.step=trace.points.length-1;render();});$('orbitReset').addEventListener('click',()=>{state.step=0;render();});$('cyclePreset').addEventListener('click',()=>setPreset('basilica'));$('edgePreset').addEventListener('click',()=>setPreset('segment'));$('radiusPreset').addEventListener('click',()=>setPreset('radius',state.N,[3,0]));$('criticalOrbit').addEventListener('click',()=>{state.z=[0,0];syncInputs();recompute();openTab('orbit',true);});$('criticalReset').addEventListener('click',()=>setPreset('basilica',160));$('shortBudget').addEventListener('click',()=>setPreset('outside',20));$('longBudget').addEventListener('click',()=>setPreset('outside',40));
   for(const kind of ['map','critical']){const canvas=$(maps[kind].id);canvas.addEventListener('click',event=>{const r=canvas.getBoundingClientRect(),b=plotBox(r.width,r.height),v=mapView(kind),px=event.clientX-r.left,py=event.clientY-r.top;if(px<b.x||px>b.x+b.size||py<b.y||py>b.y+b.size)return;const point=[v.x-v.span/2+(px-b.x)/b.size*v.span,v.y+v.span/2-(py-b.y)/b.size*v.span].map(n=>Math.round(n*1e6)/1e6);if(point.some(n=>Math.abs(n)>8))return;if(kind==='map')state.z=point;else state.c=point;syncInputs();recompute();});canvas.addEventListener('keydown',e=>{const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];if(!delta)return;e.preventDefault();const field=kind==='map'?'z':'c',step=kind==='map'?state.view.span/40:.01;state[field]=state[field].map((n,i)=>Math.max(-8,Math.min(8,Math.round((n+delta[i]*step)*1e6)/1e6)));syncInputs();recompute();});}
   window.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,a,[contenteditable="true"]'))return;if(e.code==='Space'&&state.tab==='orbit'){e.preventDefault();$('stepNext').click();}if(e.key.toLowerCase()==='r')$(state.tab==='map'?'viewReset':state.tab==='orbit'?'orbitReset':'criticalReset').click();});
-  const resizeObserver=new ResizeObserver(()=>{if(state.tab==='orbit')drawOrbit();else drawMap(state.tab);});['juliaCanvas','orbitCanvas','parameterCanvas'].forEach(id=>resizeObserver.observe($(id)));new MutationObserver(()=>{Object.values(maps).forEach(m=>{m.key='';m.job++;m.image=null;});render();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  const resizeObserver=new ResizeObserver(() => requestAnimationFrame(()=>{if(state.tab==='orbit')drawOrbit();else drawMap(state.tab);}));['juliaCanvas','orbitCanvas','parameterCanvas'].forEach(id=>resizeObserver.observe($(id)));new MutationObserver(()=>{Object.values(maps).forEach(m=>{m.key='';m.job++;m.image=null;});render();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   syncInputs();recompute();
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("karede-iki-yon", ({line,label,dot,fmt,gold,mint,grid,ink},n,d)=>{
+    const a=(1-d)**(2**n),b=(1+d)**(2**n);
+    dot(104,114,80,"none",grid);line(24,114,344,114);
+    line(184,60,184,166,gold,1,"3 3");
+    dot(104,114,4,ink);dot(104+80*a,114,7,mint);dot(104+80*Math.min(3,b),114,4,gold);
+    label(184,51,"1",gold);label(176,23,"Adım "+n);
+    label(94,224,"İç "+fmt(a),mint);label(260,224,"Dış "+fmt(b),gold);
+    return "İç "+fmt(a)+", dış "+fmt(b)+". "+(!d?"Sınırda çakıştılar.":b>3?"Dış nokta ölçeği aştı.":"Değerler yuvarlanarak gösteriliyor.");
+  });
 </script>
 </body>
 </html>

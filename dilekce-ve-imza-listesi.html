@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dilekçede İmzalar ve Temsil</title>
-  <meta name="description" content="Meydanın aydınlatılması için on iki kişi imza verdi. İmzaları evlerle eşleştir. Kaç ayrı hane temsil ediliyor?">
+  <meta name="description" content="Sekiz kişinin imzasını altı hayalî eve dağıtıp kaç evden imza geldiğini sayıyor.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/insan-karsilastirma.css">
@@ -16,6 +16,17 @@
 <body class="app-page" data-page="dilekce-ve-imza-listesi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Dilekçede İmzalar ve Temsil</h1><p>Bir meydanın aydınlatılmasını isteyen on iki imza hangi grubun sesini belgeliyor?</p></header>
+<section id="imza-evleri" class="field-study" data-after-concepts aria-labelledby="imza-evleri-baslik">
+  <h3 id="imza-evleri-baslik">Altı evde sekiz imza</h3>
+  <p>İmza sırasını adım adım izle. Altıncı imza geldiğinde kaç evden en az bir kişi katılmış olacak?</p>
+  <svg viewBox="0 0 352 219" role="img" aria-label="İmza sırasına göre içinde bir veya birden fazla imza beliren altı ev" aria-describedby="imza-evleri-sonuc"></svg>
+  <label for="imza-evleri-a">Liste</label>
+  <select id="imza-evleri-a"><option value="0">Komşular sırayla</option><option value="1">Aynı evden art arda</option></select>
+  <label for="imza-evleri-b">İmzaları göster</label>
+  <select id="imza-evleri-b"><option value="2">İlk iki</option><option value="4">İlk dört</option><option value="6">İlk altı</option><option value="8">Sekizi de</option></select>
+  <output id="imza-evleri-sonuc" for="imza-evleri-a imza-evleri-b"></output>
+  <p>Her nokta ayrı bir kişi. Boş bir ev, o evden henüz imza gelmediği anlamına gelir.</p>
+</section>
     <section id="atolye" class="lesson-lab insan-lab" aria-labelledby="atolye-baslik">
       <h2 id="atolye-baslik">Kayıtları karşılaştır</h2>
       <p>Bir mahalle dilekçesinden ortak bir talebi öğrenirsin. Ancak imza toplama biçimi sonuçları doğrudan etkiler. Sayının neyi saydığını sormak için başlık, imza türü ve araştırdığın nüfus arasındaki bağı kur. Sessizlik, bazen fırsat yokluğundan da doğabilir.</p>
@@ -28,5 +39,25 @@ Mahallede 80 hane</blockquote><details><summary>Okuma notu</summary><p>Dilekçed
       <details><summary>Yorumun sınırı</summary><p>İmza vermemek karşı çıkmakla eş anlamlı değildir. Dilekçeyi görmemek, çekinmek veya o gün mahallede bulunmamak da aynı görünür sonucu doğurabilir.</p></details>
     </section>
   </main>
+
+<script>
+(() => {
+  const box = document.getElementById("imza-evleri");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function draw() {
+    const list = +first.value, step = +second.value;
+    const votes=(list?[0,0,0,1,2,2,3,4]:[0,1,2,3,4,5,0,5]).slice(0,step);
+    const homes=new Set(votes);
+    svg.innerHTML=Array.from({length:6},(_,i)=>`<g transform="translate(${65+i%3*111},${65+100*Math.floor(i/3)})" ${homes.has(i)?'data-dolu="1"':''}><path d="M-47 32V-15L0-48 47-15V32Z" stroke="${homes.has(i)?'#ffdb82':'#869cad'}" fill="${homes.has(i)?'#26536b':'#203142'}" stroke-width="2"/><text x="0" y="-9">Ev ${i+1}</text>${votes.filter(j=>j===i).map((_,k,a)=>`<circle cx="${(k-(a.length-1)/2)*25}" cy="13" r="9" fill="#ffdb82"/>`).join("")}</g>`).join("");
+    if(!reduce.matches)svg.querySelectorAll("circle").forEach((c,i)=>c.animate([{opacity:0},{opacity:1}],{duration:220,delay:45*i,fill:"backwards"}));
+    result.textContent=step+" imza, "+homes.size+" ev. "+(step>homes.size?"İlk imzadan sonra aynı evlerden "+(step-homes.size)+" ek imza geldi.":"Şimdilik her imza farklı bir evden geldi.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

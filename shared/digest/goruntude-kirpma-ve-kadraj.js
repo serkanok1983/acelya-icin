@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
   "slug": "goruntude-kirpma-ve-kadraj",
   "predict": "Kadraj daralırken tabelanın sağ kenarı kesildiği anda direği hâlâ görebilecek misin?",
   "transfer": {
-    "prompt": "Bir fotoğrafta yarışın bitiş çizgisini geçen tek bir koşucu görüyorsun. Fotoğrafın kenarları kesilmişse “yarışı tek başına tamamladı” başlığını nasıl sınarsın?",
-    "answer": "Önce geniş kadrajı ararım. Kırpılan bölümde aynı anda bitiren başka koşucular bulunabilir. Tam görüntüde de kimse görünmüyorsa yarışın tamamı hakkında konuşmak için başka anlara ait kayıtlar gerekir."
+    "prompt": "Bir karede oyuncunun uzattığı el görünüyor. Tokalaştığını söylemek için başka ne ararsın?",
+    "answer": "Kesilmemiş karede ikinci bir el ve temas noktası ararım. Yalnız uzanmış bir el, tokalaşma ile bir şeyi işaret etme arasında karar vermeye yetmez."
   },
   "title": "Kırpma ve kadrajın tanıklığı",
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Tek bir park resminden iki farklı haber çıkar mı? Bankı yakın plana al, tabelanın görüntüden çıktığı ânı bul ve alt yazının sınırını çiz.",
-  "hook": "Bir park broşüründe bankı görüyorsun, yön tabelasını göremiyorsun. Bu resme bakarak parkta tabela bulunmadığını söyleyebilir misin?",
-  "bigIdea": "Kırpma, bir görüntünün hangi bölümünü görebildiğini değiştirir. Yakın kesitte yer almayan bir nesnenin sahnede bulunup bulunmadığını sınamak için kaynak görüntüye dön.",
+  "tagline": "Tek fotoğraf aynı durağı hem boş hem kalabalık gösterebilir mi? Sol sınırı 70’e getir. Kesiti daraltıp durak levhasını ve sayılan başları izle.",
+  "hook": "Tek fotoğraf aynı durağı hem boş hem kalabalık gösterebilir mi? Gazetede bir durak fotoğrafı var. Levha görünüyor ama altında bekleyen kimse yok. Fotoğrafçı sana kesilmemiş kareyi gönderdiğinde ilk bakacağın yer neresi olur?",
+  "bigIdea": "Kadraj bir seçimin sınırını gösterir. Bir nesnenin görünmediğini söylerken hangi görüntü alanını incelediğini de belirtirsen bir başkası gözlemini sınayabilir.",
   "story": [
     "Bir parkın girişine yeni bir tabela kondu. Broşürün kapağında ise yalnızca bir bank ve ardındaki tepeler görünüyor. Editörün “Tabela söküldü mü?” diye soruyor. Önünde aynı çizimden hazırlanmış iki görüntü var. Yanıtı ararken önce bankın ayaklarını bul. İki görüntüde de aralarındaki yolun ve oturma tahtasının konumuna bak.",
     "Soldaki çizim sabit kalsın. Sağdaki çerçeve yaklaşırken tabelanın okunu takip et. Bir an gelir ki ok kesilir ama direk hâlâ görünür. Biraz sonra direkte de aynı şeyi görürsün. Tabelayı yerinden kaldıran birini hiç görmedin. Sadece hangi bölümün görüntüye girdiğini değiştirdin.",
@@ -32,31 +32,55 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
       "body": "Kaynakta bir noktanın soldan uzaklığına x diyelim. Kesitin sol sınırı 27 ve genişliği 144 birimse sağ sınır 171’dedir. Tabelanın en soldaki noktası 214’te başlar. Bu yüzden genişliğin tamamı kadrajın dışında kalır.",
       "formula": "Sağ sınır = sol sınır + genişlik",
       "formulaNote": "Bir noktanın kadraja girmesi için yüksekliği de üst ve alt sınırlar arasında kalmalı."
+    },
+    {
+      "heading": "Kıyıda kalanları saymak",
+      "body": "Çerçeve bir insanın omzunu kesiyorsa sayımda onu nasıl ele alacaksın? Her başın merkezini bir işaret kabul et. İki okur aynı kuralı kullandığında kesitte buldukları sayıları karşılaştırabilirler.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Bir başlığı sınamak</strong>",
+        "Bir gazete, “Tabelasız park” başlığına kanıt olarak soldan 190’da başlayan ve 40 birim genişliğindeki bir kesiti veriyor. Levha 214 ile 245 arasında. Bu kesit levhanın ne kadarını tutar?",
+        "Sağ sınırı bul. 190 + 40 = 230 birim.",
+        "Levha 214’te başlıyor. Kesitte 214 ile 230 arası görünür. Yüksekliğin tamamını içerdiğini varsay.",
+        "230 − 214 = 16 birim görünür. Geriye kalan 15 birim çerçevenin dışında.",
+        "Levhanın yarıdan fazlası bu kesitte. Görünen kısmı tanıyamamak, yokluk iddiasını doğrulamaz. Başlığı sınamadan önce kaynak resmi iste."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#atolye'>İki park çizimini aç.</a> İlk okumanı dar kadrajla yap. Geniş kadrajı açtığında alt yazında değiştireceğin tek ifadeyi seç.",
+    "intro": "İlk soruda <a href=\"#kesitin-disinda\">Fotoğrafta kim bekliyor?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
       {
-        "title": "Geniş kadraj · ilk okuma",
+        "title": "Fotoğrafta kim bekliyor?",
+        "id": "deney-kesitin-disinda",
+        "predict": "Bir durak kesitte boş görünüyorsa geniş görüntüde de boş mudur?",
+        "do": "Sol sınırı 70’e getir. Kesiti daraltıp durak levhasını ve sayılan başları izle.",
+        "observe": "Sağ kenar 190’dan 150’ye gelirken ortadaki yolcu sayımın dışında kalır.",
+        "explain": "Sayımda baş merkezleri ve iki sınır dahil. Karartılmış bölüm kesitin dışında kalan özgün görüntüyü gösterir."
+      },
+      {
+        "title": "Geniş kadraj",
         "predict": "Geniş kadrajdan bankın ve tabelanın hangi ilişkisini çıkarırsın?",
         "do": "“Geniş kadraj” görünümünde bankın sağ ayağını ve tabela direğini bul. Soldan sağa sırala.",
         "observe": "Bankın sağ ayağı solda, direk onun sağında kalır. İkisi aynı zeminde görünür.",
-        "explain": "Çizim iki konumun resimdeki sırasını verir. Aralarındaki mesafeyi metreyle okumak için ölçek gerekir."
+        "explain": "Çizim iki konumun resimdeki sırasını verir. Aralarındaki mesafeyi metreyle okumak için ölçek gerekir.",
+        "id": "deney-genis-kadraj-ilk-okuma"
       },
       {
-        "title": "Dar kadraj · karşılaştırma",
+        "title": "Dar kadraj",
         "predict": "Dar kesitte hangi gözlem hâlâ doğrulanabilir?",
         "do": "“Dar kadraj” görünümünde bankın kaç ayağını görebildiğini say. Tabelanın yerine bakmayı dene.",
         "observe": "Bankın iki ayağı da seçilir. Sağdaki tabela için artık kadrajda bir yer gösteremezsin.",
-        "explain": "Aynı kesit bazı gözlemleri korur, başkaları için gereken çevre bilgisini kaybettirir."
+        "explain": "Aynı kesit bazı gözlemleri korur, başkaları için gereken çevre bilgisini kaybettirir.",
+        "id": "deney-dar-kadraj-karsilastirma"
       },
       {
-        "title": "Bağlam kaybı · sınır",
+        "title": "Bağlam kaybı",
         "predict": "Kaybın nedeni kırpma mı, nesnenin taşınması mı?",
         "do": "“Yan yana” seçeneğinde bankın tahta uçlarını eşleştir. Animasyonda beyaz çerçeveyi son kareye kadar izle.",
         "observe": "Kaynak çizimde direk yerinde durur. Sağ kenar direği geçip bankın yakınına gelir.",
-        "explain": "İki görüntünün aynı kaynaktan alındığını bildiğimiz için kaybı yeniden kırparak açıklayabiliriz."
+        "explain": "İki görüntünün aynı kaynaktan alındığını bildiğimiz için kaybı yeniden kırparak açıklayabiliriz.",
+        "id": "deney-baglam-kaybi-sinir"
       }
     ]
   },
@@ -75,14 +99,14 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
     }
   ],
   "worked": {
-    "title": "Bir başlığı sınamak",
-    "prompt": "Bir gazete, “Tabelasız park” başlığına kanıt olarak soldan 190’da başlayan ve 40 birim genişliğindeki bir kesiti veriyor. Levha 214 ile 245 arasında. Bu kesit levhanın ne kadarını tutar?",
+    "title": "Levha var, yolcu yok",
+    "prompt": "Üç yolcunun baş merkezleri soldan 48, 153 ve 242 birimde. 70 ile 150 arasındaki kesite kaçı girer?",
     "steps": [
-      "Sağ sınırı bul. 190 + 40 = 230 birim.",
-      "Levha 214’te başlıyor. Kesitte 214 ile 230 arası görünür. Yüksekliğin tamamını içerdiğini varsay.",
-      "230 − 214 = 16 birim görünür. Geriye kalan 15 birim çerçevenin dışında."
+      "İlk merkez 70’in solunda kalır.",
+      "İkinci merkez sınırı yalnız üç birim aşar.",
+      "Son merkez sağ kenardan 92 birim uzakta."
     ],
-    "result": "Levhanın yarıdan fazlası bu kesitte. Görünen kısmı tanıyamamak, yokluk iddiasını doğrulamaz. Başlığı sınamadan önce kaynak resmi iste."
+    "result": "Kuralımıza göre bu kesitte kimse sayılmıyor. Kesilmemiş fotoğrafta üç kişi var."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
   },
   "quiz": [
     {
-      "question": "Dar kesiti geniş kadrajla karşılaştırdığında hangi gözlemi doğrularsın?",
+      "question": "Görüntüyü kesmek hangi sayıyı değiştirebilir?",
       "options": [
-        "Kırpılan nesne görüntüden çıkarsa sahneden kaldırıldığı kesinleşir",
-        "Dar kesitte bankın ayrıntısı belirginleşirken tabela görünmez oluyor.",
-        "Yakın kadraj her durumda daha fazla çevre bilgisi verir"
+        "Çekim anındaki yolcu sayısını",
+        "Kesitte sayılan başları",
+        "Kaynak karenin çekim saatini"
       ],
       "answer": 1,
-      "explanation": "Kaynakta tabela bankın sağındadır. Dar kesit bu bölgeye ulaşmadan biter."
+      "explanation": "Çerçevenin kenarı bir başın merkezini geçtiğinde seçili alandaki sayım değişebilir."
     },
     {
       "question": "Sahnenin görüntüye giren bölümünü belirleyen çerçevenin adı nedir?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["goruntude-kirpma-ve-kadraj"] = {
       "question": "Sağ sınır 223 dolayına indiğinde tabelanın sol ucuyla direğinden hangisi içeride?",
       "description": "Sol uç 214’te, direk 226’da başlıyor. Beyaz çerçevenin sağ kenarı bu iki konumun arasından geçiyor."
     }
+  },
+  "reading": {
+    "question": "Tek fotoğraf aynı durağı hem boş hem kalabalık gösterebilir mi?",
+    "intro": "Gazetede bir durak fotoğrafı var. Levha görünüyor ama altında bekleyen kimse yok. Fotoğrafçı sana kesilmemiş kareyi gönderdiğinde ilk bakacağın yer neresi olur?",
+    "lens": "Bankı sabit bir işaret olarak kullan. Beyaz çerçevenin sağ sınırı tabelaya yaklaşırken önce hangi ayrıntının kaybolduğunu izle.",
+    "practice": "Çerçeveye geri dön",
+    "takeaway": "Kadraj bir seçimin sınırını gösterir. Bir nesnenin görünmediğini söylerken hangi görüntü alanını incelediğini de belirtirsen bir başkası gözlemini sınayabilir."
   }
 };

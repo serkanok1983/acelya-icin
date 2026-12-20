@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Basınç: Hidrostatik, Pascal İlkesi ve Hidrolik</title>
-  <meta name="description" content="Bir boruda ve geniş bir haznede aynı derinliğe in. İki ibrenin ne zaman ayrıldığını bul. Ardından suyun ağırlığını kabın tabanı ile duvarları arasında paylaştır.">
+  <meta name="description" content="İki farklı sıvı sütununu aynı basınca getir. Sıvı ağırlaştıkça hangi yükseklikte dengeye ulaştığını ölç.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -126,6 +126,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -134,7 +135,26 @@
 
 <div class="app-content">
   <h1>Basınç: Hidrostatik, Pascal İlkesi ve Hidrolik</h1>
-  <p class="hint">Sondayı sıvının içinde sürükle. Derinliği sabit tutup kabın biçimini değiştir. Gösterge basıncıyla toplam su ağırlığından hangisi değişti? Telefonda sayfayı kaydırmak için tutamağın dışına dokun.</p>
+  <section class="field-study" data-after-concepts id="es-basinc" aria-labelledby="es-basinc-baslik">
+  <h3 id="es-basinc-baslik">İbreleri buluştur</h3>
+  <p>Solda 3 m su sabit. Sağdaki sıvının yoğunluğunu suya göre seç. Yüksekliği değiştirerek her iki tarafta 30 kPa elde et.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki kaptaki derinlikler ve tabandaki basınç artışlarına karşılık gelen düşey göstergeler." aria-describedby="es-basinc-sonuc">
+    <defs><linearGradient id="es-basinc-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#es-basinc-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="es-basinc-a">Sağdaki yükseklik <b></b></label><input id="es-basinc-a" type="range" min="0" max="6" step="0.1" value="2" data-unit=" m"></div>
+  <div class="field-row"><label for="es-basinc-b">Yoğunluk oranı <b></b></label><input id="es-basinc-b" type="range" min="0.5" max="2" step="0.25" value="1.5" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kabı doldur">Kabı doldur</button>
+    <label for="es-basinc-hiz">Hız</label>
+    <select id="es-basinc-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="es-basinc-sonuc" for="es-basinc-a es-basinc-b"></output>
+  <p>Yerçekimi ivmesini 10 m/s² aldık. Ölçerlerin ikisi de açık havada sıfır gösteriyor.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deney senaryoları">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-derinlik" data-tab="derinlik" aria-selected="true" aria-controls="labPanel">Derinlik ve kap biçimi</button>
@@ -2288,12 +2308,31 @@
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "derinlik", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => resize()));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("es-basinc", ({box,line,path,label,dot,mint,gold,blue,grid,fmt},h,r)=>{
+  const p=10*h*r;
+  for(const [x,d,c,v] of [[33,3,blue,30],[203,h,mint,p]]){
+    box(x,192-24*d,77,24*d,c+"80",0);
+    path([[x,40],[x,192],[x+77,192],[x+77,40]],c,3);
+    for(let i=1;i<=6;i++)line(x,192-24*i,x+9,192-24*i,c);
+    line(x,192-24*d,x+77,192-24*d,c);
+    label(x+38,26,fmt(d)+" m",c);
+    dot(x+38,192,6,gold);
+    box(x+98,48,15,144,grid);
+    box(x+98,192-v*1.2,15,v*1.2,gold);
+    line(x+90,156,x+121,156,"white",2);
+    label(x+56,226,fmt(v)+" kPa",gold,18);
+  }
+  return "Sağda "+fmt(p)+" kPa. "+(Math.abs(p-30)<.001?"Basınçlar eşit. Yükseklik ile yoğunluk oranının çarpımı 3.":p<30?"Yüksekliği artır.":"Biraz sıvı azalt.");
+});
 </script>
 </body>
 </html>

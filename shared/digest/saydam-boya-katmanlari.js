@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["saydam-boya-katmanlari"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki saydam fırça izinin hangi sırayla sürüldüğünü kesişimlerinden oku. Üç noktayı karşılaştırıp son rengin neden daha baskın kaldığını hesapla.",
-  "hook": "Bir afişin iki baskısı elinde. Sol köşelerde aynı mavi, sağ köşelerde aynı sarı var. Ortadaki düğüm birinde soğuk, ötekinde sıcak. Çizer tek bir rengin ayarına dokunmadan bunu nasıl yaptı?",
+  "tagline": "İki yarı saydam kat bütün beyazı örter mi? Örtücülüğü %80 yap. Üstteki rengi değiştirirken beyaz şeridin boyunu izle.",
+  "hook": "İki yarı saydam kat bütün beyazı örter mi? Beyaz zeminin üzerine iki renk sürüyorsun. Her biri alttakinin yarısını gizliyor. İkinci fırça ilkinde kalan beyazın ne kadarını örtebilir?",
   "predict": "İkisi de %58 örtücü olan bir mavi, bir sarı izin sırasını ters çevirince hangi noktalar renk değiştirir?",
   "transfer": {
-    "prompt": "Bir fotoğrafın üstüne %50 örtücü bir başlık şeridi, onun da üzerine %50 örtücü bir gölge ekledin. Alt fotoğraftan gelen payı %50’ye çıkarmak için gölgeyi şeridin altına taşımak yeterli mi?",
-    "answer": "İki sıra da fotoğraftan 0,50 × 0,50 = 0,25 pay bırakır. Şerit ve gölge farklı renklerdeyse son renk değişebilir. Fotoğrafın payını artırmak için katmanlardan en az birinin örtücülüğünü azaltmalısın."
+    "prompt": "Birinci kat %60, ikinci kat %25 örtüyor. Zemin payını değiştirmeden sıralarını tersine çevirebilir misin?",
+    "answer": "%40 × %75 = %30 kalır. Çarpanların sırasını değiştirsem de aynı payı bulurum. Üstte kalan rengin katkısı ise değişir."
   },
-  "bigIdea": "Ekranda bir saydam katman altındaki görünümün bir bölümünü örter. Önceki boya da o görünümün içinde kaldığından, aynı örtücülükteki iki rengin kesişiminde son sürülen rengin payı daha büyüktür.",
+  "bigIdea": "Her yeni kat altta gördüğü rengin bir bölümünü geçirir. Zeminden gelen payı bulmak için geçirgenlikleri çarp. En üstteki renk bir sonraki katla örtülmez.",
   "story": [
     "Bir dijital afişe çapraz iki fırça izi attığını düşün. Sarı sağdan, mavi soldan geliyor. İlk kopyada sarıyı bitirip üzerine mavi çekiyorsun. İkinci kopyada renklerin yerini, saydamlığını ve biçimini koruyup yalnızca katmanların sırasını değiştiriyorsun.",
     "Arkadaşına afişin yalnızca tek renkli uçlarını göster. Hangi kopyada mavinin üstte olduğunu ayırt edebilir mi? Şimdi ortadaki kesişimi aç. Aynı iki uç arasındaki bu küçük bölge, resmin yapılma sırasını ele veren bir kayıt gibi çalışıyor.",
@@ -30,31 +30,55 @@ window.ACELYA_DIGEST["saydam-boya-katmanlari"] = {
     {
       "heading": "Ekrandan boya kutusuna",
       "body": "Burada normal birleştirme kipinde, opak bir zemin üzerinde renk bileşenlerinin sayısal ağırlıklarını izliyorsun. Kâğıt üzerinde aynı iki boyayı sürersen emilim ve pigmentlerin ışığı saçması da devreye girer. Sayısal ağırlıkları boya miktarı diye okuyamazsın."
+    },
+    {
+      "heading": "Şeridi bir bütüne tamamla",
+      "body": "Pay şeridindeki ilk parça üstteki boya, ikincisi alttaki boyadan görünen bölüm. Beyaz parça iki kattan da geçen zemin. Bu üçünü topladığında bütün şeridi elde edersin.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İlk rengin ne kadarı kaldı?</strong>",
+        "Önce %60 örtücü mavi, ardından %25 örtücü sarı sürüyorsun. Üstte olmasına rağmen sarının payı mavininkinden küçük olabilir mi?",
+        "Sarı son görünümün %25’ini alır. Önceki görünümün %75’i kalır.",
+        "Mavi başlangıçta %60 paya sahipti. Son payı 0,60 × 0,75 = 0,45 olur.",
+        "Zemin için 0,40 × 0,75 = 0,30 kalır. Üç payın toplamı %100 eder.",
+        "Mavinin payı %45, sarınınki %25, zeminin payı %30. Üst katın daha büyük pay alması iki iz aynı örtücülükteyken yaptığın karşılaştırmanın sonucuydu."
+      ]
     }
   ],
   "lab": {
-    "intro": "Burada fırça izlerinin yerini iki dikdörtgen alıyor. Kesişimi elinle kapatıp iki örneği yan yana incele. Sırayı tahmin ettikten sonra elini çek. Hangi renk değişimi sana ipucu verdi?",
+    "intro": "İlk soruda <a href=\"#boya-sirasi\">En alttaki beyazı bul</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
       {
-        "title": "Mavi üstte · ilk okuma",
+        "title": "En alttaki beyazı bul",
+        "id": "deney-boya-sirasi",
+        "predict": "Renk değişirken kâğıdın görünen payı nasıl sabit kalır?",
+        "do": "Örtücülüğü %80 yap. Üstteki rengi değiştirirken beyaz şeridin boyunu izle.",
+        "observe": "İki kez %20 geçirildiğinde başlangıçtaki zeminden %4 kalır.",
+        "explain": "Bu bir sayısal katman modelidir. Gerçek pigmentlerin ışığı soğurma ve saçma özelliklerini ayrıca ölçmek gerekir."
+      },
+      {
+        "title": "Mavi üstte",
         "predict": "Soldaki mavi uçtan ortaya ilerlerken sarının başladığı yeri nereden anlarsın?",
         "do": "Mavi üstte görünümünü seç. Mavi alanın ortasından sağa yatay bir çizgi izlediğini düşün.",
         "observe": "Kesişime girerken mavi görünüm değişiyor. Sarı iz, mavinin bitiminden önce seçilmeye başlıyor.",
-        "explain": "Mavi katman alttaki görünümün %42’sini geçiriyor. Altında sarı bulunan noktayla yalnızca zemin bulunan nokta farklı görünüyor."
+        "explain": "Mavi katman alttaki görünümün %42’sini geçiriyor. Altında sarı bulunan noktayla yalnızca zemin bulunan nokta farklı görünüyor.",
+        "id": "deney-mavi-ustte-ilk-okuma"
       },
       {
-        "title": "Sarı üstte · karşılaştırma",
+        "title": "Sarı üstte",
         "predict": "Sarı üstteyken dikdörtgenlerin konumlarını eski görüntüden ayırt edebilir misin?",
         "do": "İki resmi yan yana aç. Önce üst sol köşeleri, sonra kesişimlerin tam ortalarını karşılaştır.",
         "observe": "Tek katlı köşe aynı mavi kalıyor. Ortada sarı daha baskın hâle geliyor.",
-        "explain": "İki resimde de sınırlar aynı yerde. Kesişimde %58 pay alan renk değişince aynı biçim başka bir renk taşıyor."
+        "explain": "İki resimde de sınırlar aynı yerde. Kesişimde %58 pay alan renk değişince aynı biçim başka bir renk taşıyor.",
+        "id": "deney-sari-ustte-karsilastirma"
       },
       {
-        "title": "Katman sırası · sınır",
+        "title": "Katman sırası",
         "predict": "Mavinin tek başına olduğu köşe de değişseydi sıra değişikliği bunu açıklar mıydı?",
         "do": "Mavi üstte ve Sarı üstte seçenekleri arasında geçiş yap. Mavinin üst kenarına yakın bir noktayı izle.",
         "observe": "Sarı o noktaya hiç değmediği için mavi köşede renk değişimi yok.",
-        "explain": "Tek katlı bölgede de fark görseydin örtücülük, zemin veya renk ayarı gibi ikinci bir değişkeni araştırman gerekirdi."
+        "explain": "Tek katlı bölgede de fark görseydin örtücülük, zemin veya renk ayarı gibi ikinci bir değişkeni araştırman gerekirdi.",
+        "id": "deney-katman-sirasi-sinir"
       }
     ]
   },
@@ -73,14 +97,14 @@ window.ACELYA_DIGEST["saydam-boya-katmanlari"] = {
     }
   ],
   "worked": {
-    "title": "İlk rengin ne kadarı kaldı?",
-    "prompt": "Önce %60 örtücü mavi, ardından %25 örtücü sarı sürüyorsun. Üstte olmasına rağmen sarının payı mavininkinden küçük olabilir mi?",
+    "title": "İki kez yarıya indir",
+    "prompt": "Her kat görünümün yarısını örtüyorsa üç bileşenin son payları nedir?",
     "steps": [
-      "Sarı son görünümün %25’ini alır. Önceki görünümün %75’i kalır.",
-      "Mavi başlangıçta %60 paya sahipti. Son payı 0,60 × 0,75 = 0,45 olur.",
-      "Zemin için 0,40 × 0,75 = 0,30 kalır. Üç payın toplamı %100 eder."
+      "İlk katın ardından yarısı boya, yarısı zemin.",
+      "İkinci kat iki payın da yarısını geçirir. İkisi de dörtte bire iner.",
+      "Üstteki renk görünümün kalan yarısını sağlar."
     ],
-    "result": "Mavinin payı %45, sarınınki %25, zeminin payı %30. Üst katın daha büyük pay alması iki iz aynı örtücülükteyken yaptığın karşılaştırmanın sonucuydu."
+    "result": "Üst kat %50, alt kat %25, zemin %25. Renk sırasını ters çevirdiğinde en büyük pay el değiştirir."
   },
   "misconceptions": [
     {
@@ -127,14 +151,14 @@ window.ACELYA_DIGEST["saydam-boya-katmanlari"] = {
   },
   "quiz": [
     {
-      "question": "İki katın hangi sırayla sürüldüğünü en iyi nereden sınarsın?",
+      "question": "İki katın her biri %90 örtüyor. Beyazın payı kaçtır?",
       "options": [
-        "Yalnız mavi uçtan",
-        "İki izin kesişiminden",
-        "Boyasız zeminden"
+        "%10",
+        "%1",
+        "%20"
       ],
       "answer": 1,
-      "explanation": "İki katı birlikte taşıyan alan, sıra değişince rengin değişebileceği tek bölgedir."
+      "explanation": "Her geçişte payın onda biri kalır. İki geçişin ardından yüzde bir kalır."
     },
     {
       "question": "İki kat da %50 örtücü. İlk rengin son görüntüdeki payı ne kadar?",
@@ -198,5 +222,12 @@ window.ACELYA_DIGEST["saydam-boya-katmanlari"] = {
       "question": "Alttaki şeritlerin hangi bölümü aynı genişlikte kalırken renk değiştirdi?",
       "description": "İki şeritte de ilk bölüm %58 genişlikte. Bu bölüm solda mavi, sağda sarı."
     }
+  },
+  "reading": {
+    "question": "İki yarı saydam kat bütün beyazı örter mi?",
+    "intro": "Beyaz zeminin üzerine iki renk sürüyorsun. Her biri alttakinin yarısını gizliyor. İkinci fırça ilkinde kalan beyazın ne kadarını örtebilir?",
+    "lens": "İki resmin kesişen bölgelerini karşılaştır. Bir tek fırçanın geçtiği uçları renk örneği olarak kullan.",
+    "practice": "Zeminin payını ölç",
+    "takeaway": "Her yeni kat altta gördüğü rengin bir bölümünü geçirir. Zeminden gelen payı bulmak için geçirgenlikleri çarp. En üstteki renk bir sonraki katla örtülmez."
   }
 };

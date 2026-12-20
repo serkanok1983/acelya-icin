@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Lorenz Çekicisi: Kaos ve Kelebek Etkisi</title>
-  <meta name="description" content="Aynı akışa yandan ve yukarıdan bak. İki başlangıç arasındaki simetrinin neden hiç bozulmadığını üç denklemde ara.">
+  <meta name="description" content="İki farklı yörünge aynı yüksekliği nasıl korur? İki başlangıçtan çıkan noktaların izini sür.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -149,6 +149,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-oruntu.js"></script>
@@ -157,7 +158,26 @@
 
 <div class="app-content">
   <h1>Lorenz Çekicisi: Kaos ve Kelebek Etkisi</h1>
-  <p class="hint">İki başlangıç da aynı üç denkleme uyuyor. <strong>xz</strong> görünümünde yüksekliği, <strong>xy</strong> görünümünde noktanın merkeze göre yerini izle. Kelebek etkisini araştırırken yalnız bir kopyanın başlangıcına küçük bir fark ekle.</p>
+  <section class="field-study" data-after-concepts id="kanat-cifti" aria-labelledby="kanat-cifti-baslik">
+  <h3 id="kanat-cifti-baslik">İki görünümde bir hareket</h3>
+  <p>İki başlangıçtan çıkan noktaların izini sür. Üstten görünüme geçtiğinde onları bağlayan çizginin orta noktasını bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Lorenz denklemlerinin yarım turla ilişkili iki çözümünün aynı ölçekte izdüşümü" aria-describedby="kanat-cifti-sonuc">
+    <defs><linearGradient id="kanat-cifti-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kanat-cifti-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kanat-cifti-a">Zaman <b></b></label><input id="kanat-cifti-a" type="range" min="0" max="8" step="0.05" value="1" data-unit=""></div>
+  <label for="kanat-cifti-b"><input type="checkbox" id="kanat-cifti-b">Üstten görünüm</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İki izi çiz">İki izi çiz</button>
+    <label for="kanat-cifti-hiz">Hız</label>
+    <select id="kanat-cifti-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kanat-cifti-sonuc" for="kanat-cifti-a kanat-cifti-b"></output>
+  <p>Başlangıçlar (1, 1, 1) ile (−1, −1, 1). Standart katsayılarla ilk izi 0,01 zaman adımlı RK4 hesabından, eşini yarım tur simetrisinden elde ettik.</p>
+</section>
 <div class="scene-examples" role="group" aria-label="Animasyondaki denemeler"><button type="button" class="app-btn-ghost" data-scene-example="0">İlk iz · x ve y pozitif</button><button type="button" class="app-btn-ghost" data-scene-example="1">Eş iz · x ve y negatif</button></div>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
@@ -231,21 +251,21 @@
           <label for="aSigma"><span class="lt">Prandtl sayısı σ</span><output id="aSigmaOut" for="aSigma">10</output></label>
           <div class="num-row">
             <input type="range" id="aSigma" min="0.5" max="30" step="0.1" value="10">
-            <input type="text" id="aSigmaNum" autocomplete="off" spellcheck="false" value="10" inputmode="decimal" aria-label="σ değerini yaz">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="aSigmaNum">σ değerini yaz</label><input type="text" id="aSigmaNum" autocomplete="off" spellcheck="false" value="10" inputmode="decimal" aria-label="σ değerini yaz">
           </div>
         </div>
         <div class="field">
           <label for="aRho"><span class="lt">Rayleigh oranı ρ</span><output id="aRhoOut" for="aRho">28</output></label>
           <div class="num-row">
             <input type="range" id="aRho" min="0" max="200" step="0.01" value="28">
-            <input type="text" id="aRhoNum" autocomplete="off" spellcheck="false" value="28" inputmode="decimal" aria-label="ρ değerini yaz">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="aRhoNum">ρ değerini yaz</label><input type="text" id="aRhoNum" autocomplete="off" spellcheck="false" value="28" inputmode="decimal" aria-label="ρ değerini yaz">
           </div>
         </div>
         <div class="field">
           <label for="aBeta"><span class="lt">Geometri çarpanı β</span><output id="aBetaOut" for="aBeta">8/3 ≈ 2.6667</output></label>
           <div class="num-row">
             <input type="range" id="aBeta" min="0.1" max="10" step="0.01" value="2.67">
-            <input type="text" id="aBetaNum" autocomplete="off" spellcheck="false" value="2.666667" inputmode="decimal" aria-label="β değerini yaz">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="aBetaNum">β değerini yaz</label><input type="text" id="aBetaNum" autocomplete="off" spellcheck="false" value="2.666667" inputmode="decimal" aria-label="β değerini yaz">
           </div>
         </div>
         <div class="field">
@@ -339,14 +359,14 @@
           <label for="cSigma"><span class="lt">Prandtl sayısı σ</span><output id="cSigmaOut" for="cSigma">10</output></label>
           <div class="num-row">
             <input type="range" id="cSigma" min="0.5" max="30" step="0.1" value="10">
-            <input type="text" id="cSigmaNum" autocomplete="off" spellcheck="false" value="10" inputmode="decimal" aria-label="σ değerini yaz">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cSigmaNum">σ değerini yaz</label><input type="text" id="cSigmaNum" autocomplete="off" spellcheck="false" value="10" inputmode="decimal" aria-label="σ değerini yaz">
           </div>
         </div>
         <div class="field">
           <label for="cBeta"><span class="lt">Geometri çarpanı β</span><output id="cBetaOut" for="cBeta">8/3 ≈ 2.6667</output></label>
           <div class="num-row">
             <input type="range" id="cBeta" min="0.1" max="10" step="0.01" value="2.67">
-            <input type="text" id="cBetaNum" autocomplete="off" spellcheck="false" value="2.666667" inputmode="decimal" aria-label="β değerini yaz">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cBetaNum">β değerini yaz</label><input type="text" id="cBetaNum" autocomplete="off" spellcheck="false" value="2.666667" inputmode="decimal" aria-label="β değerini yaz">
           </div>
         </div>
         <h3>Lorenz haritası</h3>
@@ -354,7 +374,7 @@
           <label for="cRho"><span class="lt">Haritanın ρ değeri</span><output id="cRhoOut" for="cRho">28</output></label>
           <div class="num-row">
             <input type="range" id="cRho" min="0" max="200" step="0.01" value="28">
-            <input type="text" id="cRhoNum" autocomplete="off" spellcheck="false" value="28" inputmode="decimal" aria-label="Haritanın ρ değerini yaz">
+            <label style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cRhoNum">Haritanın ρ değerini yaz</label><input type="text" id="cRhoNum" autocomplete="off" spellcheck="false" value="28" inputmode="decimal" aria-label="Haritanın ρ değerini yaz">
           </div>
         </div>
         <div class="row" role="group" aria-label="Haritanın ρ değeri için hazır değerler">
@@ -2109,13 +2129,38 @@ document.querySelectorAll('[data-scene-example]').forEach(button => {
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "cekici", false, false);
   readoutsC();
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   requestAnimationFrame(frame);
   window.__lorenz = { A, B, C, S, makeP, theoryOf, cEig, rhoHopf, applyPresetA, selectTab, setRhoC, lyapValue, analyzeMap, sweepFindings };
 })();
+</script>
+
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kanat-cifti", ({line,path,label,dot,mint,red,fmt,grid},t,top)=>{
+    function trace(steps){
+      const F=([x,y,z])=>[10*(y-x),x*(28-z)-y,x*y-8*z/3],h=.01;
+      let p=[1,1,1],pts=[p];
+      for(let j=0;j<steps;j++){
+        const at=(k,v)=>p.map((a,i)=>a+v*h*k[i]);
+        const a=F(p),b=F(at(a,.5)),c=F(at(b,.5)),d=F(at(c,1));
+        p=p.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+        pts.push(p);
+      }
+      return pts;
+    }
+    const p=trace(Math.round(t*100));
+    const points=s=>p.map(([x,y,z])=>[176+s*x*5,top?120-s*y*3.15:202-z*3.35]);
+    const a=points(1),b=points(-1);
+    line(176,29,176,208,grid,1,"4 4");line(40,top?120:202,312,top?120:202);
+    path(a,mint,1.5);path(b,red,1.5);
+    line(...a.at(-1),...b.at(-1),grid,2,"3 3");dot(...a.at(-1),5,mint);dot(...b.at(-1),5,red);
+    label(176,22,top?"Üstten":"Yandan");label(176,232,"Ortak z = "+fmt(p.at(-1)[2]));
+    return "Zaman "+fmt(t)+". "+(top?"Orta nokta merkezde.":"İki yükseklik eşit.");
+  });
 </script>
 </body>
 </html>

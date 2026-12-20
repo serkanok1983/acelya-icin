@@ -5,7 +5,7 @@
 window.ACELYA_CATALOG = {
   "acik-koyu-kutleleri": {
     "title": "Açık ve koyu kütleleri saymak",
-    "tagline": "Bir kitap kapağı için sekiz eş karodan asimetrik bir işaret tasarlanıyor. Dört açık ve dört koyu kareyi yeniden dizerken alan oranını koruyup açık-koyu sınırını ne kadar değiştirebilirsin?",
+    "tagline": "Aynı dört koyu karo neden bir desende daha hareketli görünüyor? Deseni değiştirmeden sınırları say. Sonra işaretleri açarak dört düzeni karşılaştır.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -73,7 +73,7 @@ window.ACELYA_CATALOG = {
   },
   "akiskanlar-mekanigi": {
     "title": "Akışkanlar Mekaniği: Borudan Pompaya",
-    "tagline": "Daralan boruyu, boşalan tankı ve viskoz akışı karşılaştır. Boru kayıplarını hesaba kat, pompanın çalışma debisini iki eğrinin kesişiminden bul; enerji bütçesini ve model sınırlarını denetle.",
+    "tagline": "Dar bir borudan bir saniyede geçen suyu işaretle. Çapın değişimiyle suyun kapladığı uzunluk arasındaki ilişkiyi ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 50,
@@ -252,7 +252,7 @@ window.ACELYA_CATALOG = {
   },
   "altin-oran": {
     "title": "Altın Oran: Kendine Benzeyen Sayı",
-    "tagline": "Bir çubuğu öyle böl ki kalan parça bütünün küçük kopyası olsun: φ = 1,618… Beşgende, Fibonacci dizisinde ve ayçiçeğinin sarmallarında gerçekten var; Parthenon'da ve insan yüzünde ise çoğunlukla sonradan uydurulmuş.",
+    "tagline": "Kareyi çıkarınca aynı biçimi nasıl korursun? Kısa kenarı 1 olan bir dikdörtgenin uzun kenarını değiştir.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -552,7 +552,7 @@ window.ACELYA_CATALOG = {
   },
   "arsiv-fonu-ve-koken": {
     "title": "Arşiv Fonunda Belgenin Kökeni",
-    "tagline": "Bir kasabada derenin taşmasına ilişkin dosya hazırlıyorsun. Aynı dereyle ilgili iki mektubu aynı klasöre koymak, hangi kurumun ne bildiğini görmeni zorlaştırır mı?",
+    "tagline": "Bir yazının kurumlar arasında bıraktığı kayıtları dosyalarına göre ayırıyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -601,7 +601,7 @@ window.ACELYA_CATALOG = {
   },
   "asal-rsa": {
     "title": "Asal Sayılar ve RSA: Elekten Şifreye",
-    "tagline": "İki asalı çarpmak bir an sürer, çarpımdan asalları geri bulmak yıllar. Eratosthenes'in eleğinden Riemann'ın sorusuna, 561'in hilesinden RSA anahtarına uzanan yol bu asimetride saklı.",
+    "tagline": "Bir hesapta büyük bir sonucu neden küçük bir sayıyla gösterebiliriz? Bir sayı seç ve küpünü 33 işaretli çemberde göster.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -808,7 +808,7 @@ window.ACELYA_CATALOG = {
   },
   "ayni-ortalama-farkli-yayilim": {
     "title": "Aynı Ortalama, Farklı Yayılım",
-    "tagline": "Beş otobüsün yolculuğu ortalama 12 dakika sürüyor. Aktarmaya 14 dakika kala yola çıksan hangi tarifede herkes yetişir?",
+    "tagline": "Ortalama yolculuk süresi değişmeden son vapura yetişenler değişir mi? Sınırı önce 9 sonra 14 yap. İki tarifedeki yeşil noktaları karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -892,7 +892,7 @@ window.ACELYA_CATALOG = {
   },
   "barnsley-egreltiotu": {
     "title": "Barnsley: Rastgele Seçimden Bir Yaprak",
-    "tagline": "Eğreltiotunu nokta nokta büyüt. Aynı tohumla iki seçim düzenini dene. Dallara düşen noktaları sayarak yaprağın biçimiyle yoğunluğunu karşılaştır.",
+    "tagline": "Yüz seçimde sapı hiç göremeyebilir misin? İki ayrı seçim dizisinde sapı çizen kurala kaç kez sıra geldiğini say.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -909,7 +909,7 @@ window.ACELYA_CATALOG = {
   },
   "base64-bloklari": {
     "title": "Base64 Blokları ve Dolgu",
-    "tagline": "M ile Man aynı sayıda Base64 karakteri kaplıyor. Sekizli bitleri altışarlı grupla, dolgu işaretlerinin hangi anda ortadan kalktığını gör.",
+    "tagline": "Bir bayt daha ekleyince çıktı ne zaman dört işaret uzar? ManMan dizisinden sırayla birer bayt al.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -923,7 +923,7 @@ window.ACELYA_CATALOG = {
   },
   "basinc": {
     "title": "Basınç: Derinlik, Pascal ve Hava Okyanusu",
-    "tagline": "Bir boruda ve geniş bir haznede aynı derinliğe in. İki ibrenin ne zaman ayrıldığını bul. Ardından suyun ağırlığını kabın tabanı ile duvarları arasında paylaştır.",
+    "tagline": "İki farklı sıvı sütununu aynı basınca getir. Sıvı ağırlaştıkça hangi yükseklikte dengeye ulaştığını ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -971,7 +971,7 @@ window.ACELYA_CATALOG = {
   },
   "baski-kalibinda-ters-goruntu": {
     "title": "Baskı kalıbında ters görüntü",
-    "tagline": "Bir okla küçük bir noktanın kalıptan kâğıda geçişini izle. İki işareti birlikte okuyarak ayna görüntüsünü yarım tur dönüşten ayır.",
+    "tagline": "Ok sola döndüğünde nokta neden hâlâ üstte? Altın noktayı merkeze taşı. Baskıyla yarım tur dönüşü karşılaştır.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1149,7 +1149,7 @@ window.ACELYA_CATALOG = {
   },
   "bilesik-buyume-ve-geometrik-ortalama": {
     "title": "Bileşik Değişimde Geometrik Ortalama",
-    "tagline": "Yüz karoya 25 tane ekle. Eski yüzeyi geri kazanmak için şimdi yüzde kaçını ayırırsın? Aynı sonuca iki eşit oransal adımla ulaşmayı dene.",
+    "tagline": "Önce yüzde yirmi ekleyip sonra yüzde yirmi çıkarırsan ne kalır? Azalışı %20’de tut. Artışı %20’den %25’e çıkarıp yeşil çizgiyi izle.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1163,7 +1163,7 @@ window.ACELYA_CATALOG = {
   },
   "bilgi-kurami-ve-sikistirma": {
     "title": "Bilgi Kuramı ve Sıkıştırma: Şaşkınlığı Bitle Ölçmek",
-    "tagline": "Bir mesaj kaç bite sığar, gürültülü bir hat saniyede kaç bit taşır? Shannon'ın iki sınırı, ZIP dosyasından cep telefonuna kadar her dijital iletişimin görünmez tavanıdır.",
+    "tagline": "Daha kısa bir kod neden daha büyük bir dosya üretebilir? AAAABBCD bloğunu tekrar et ve iki yöntemin toplamını karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1357,7 +1357,7 @@ window.ACELYA_CATALOG = {
   },
   "birikimli-gorgul-dagilim": {
     "title": "Görgül Dağılım ve Eşikler",
-    "tagline": "Altı kişi için bir bekleme süresi hedefi konuyor. Tam dört dakika bekleyen iki kişiyi dört dakikalık hedefi tutturmuş saymak grafiği nasıl değiştirir?",
+    "tagline": "Bir sözcük değişince sayım neden üç kişi artıyor? Sınırı 5’e getir. Eşit olanları dışarıda bırakıp altın noktanın iki konumunu karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1601,7 +1601,7 @@ window.ACELYA_CATALOG = {
   },
   "catida-gunes-sogurmasi": {
     "title": "Çatı Rengi ve Soğurulan Güneş Gücü",
-    "tagline": "Güneşte duran iki opak çatının üzerinden dönen ışığı say. Yansımayan payın nereye gittiğini bul ve buradan sıcaklık hakkında ne söyleyebileceğini tart.",
+    "tagline": "Açık renkli bir çatıya iki kat ışık düşerse ne olur? Önce ışınımı sabitle ve yansıyan payı artır. Ardından ışınımı da değiştir.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1632,7 +1632,7 @@ window.ACELYA_CATALOG = {
   },
   "celik-yapilar": {
     "title": "Çelik Yapılar: Kesit, Bağlantı ve Kararlılık",
-    "tagline": "Bir kirişi iki yönde eğ. Ortadaki lifin boyu aynı kalırken üstteki ve alttaki liflerin nasıl değiştiğini izle.",
+    "tagline": "Aynı çelik şeridin liflerini takip et. Ortaya uzaklığı ve eğilme yönünü değiştirerek hangi liflerin kısaldığını ölç.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1649,7 +1649,7 @@ window.ACELYA_CATALOG = {
   },
   "ceyreklikler-ve-tukey-citleri": {
     "title": "Çeyreklikler ve Tukey Çitleri",
-    "tagline": "Sekizinci teslimatı yavaşlat. Kutunun sağındaki çizgi bir süre uzuyor, sonra aniden kısalıyor. Hangi dakikada ne değişti?",
+    "tagline": "En uzun süre artarken kutu grafiğinin bıyığı kısalır mı? Katsayıyı 1,5’te tut. Son değeri 21’den 22’ye alıp bıyığın ucunu bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -1783,7 +1783,7 @@ window.ACELYA_CATALOG = {
   },
   "collatz": {
     "title": "Collatz: İki Kural, Bitmeyen Soru",
-    "tagline": "İki sayıya aynı tek ve çift kurallarını uygula. Yollar bir kez buluştuğunda işlem sayıları da eşitlenir mi?",
+    "tagline": "Aynı sayıda birleşen iki yolun hangisi önce biter? 6 ile başlayan yolu 5 veya 3 ile başlayan yolla karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1848,7 +1848,7 @@ window.ACELYA_CATALOG = {
   },
   "dalga-superpozisyonu": {
     "title": "Dalga Süperpozisyonu: Sesle Sessizlik Yapmak",
-    "tagline": "Bir ipte karşılaşan iki atmayı durdur. İp dümdüz göründüğünde hız okları ne söylüyor? Bir sonraki kareyi kestir, sonra aynı toplamayı iki sesle dene.",
+    "tagline": "İki atmayı ipin ortasında buluştur. Bir anlığına kaybolan şekillerin neden yeniden ortaya çıktığını hareketten oku.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1893,7 +1893,7 @@ window.ACELYA_CATALOG = {
   },
   "de-bruijn-dongusu": {
     "title": "Sekiz İşarette Bütün İkili Üçlüler",
-    "tagline": "Sekiz boncukla sekiz farklı üçlü oluşturabilir misin? Son boncuğu değiştir, pencere başa dönerken hangi üçlünün eksildiğini izle.",
+    "tagline": "Tek boncuğu değiştirdiğinde kaç okuma etkilenir? Son işareti farklı iki dizide aynı başlangıcı seç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2098,7 +2098,7 @@ window.ACELYA_CATALOG = {
   },
   "dilekce-ve-imza-listesi": {
     "title": "Dilekçede İmzalar ve Temsil",
-    "tagline": "Meydanın aydınlatılması için on iki kişi imza verdi. İmzaları evlerle eşleştir. Kaç ayrı hane temsil ediliyor?",
+    "tagline": "Sekiz kişinin imzasını altı hayalî eve dağıtıp kaç evden imza geldiğini sayıyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2129,7 +2129,7 @@ window.ACELYA_CATALOG = {
   },
   "diplomatik-ve-normallestirilmis-ceviriyazi": {
     "title": "Diplomatik ve Normalleştirilmiş Çevriyazı",
-    "tagline": "Eski harfli bir belgenin yazım özelliklerini bugünkü bir çevriyazıda gösterdiğini düşün. Bir dizinde kolay arama yapmak için yazımı birleştirirken belgenin hangi özelliğini ayrıca korumalısın?",
+    "tagline": "Kaynağa yakın yazımı ve ortak dizin anahtarını ayrı ayrı arayıp eşleşen kayıtları sayıyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2191,7 +2191,7 @@ window.ACELYA_CATALOG = {
   },
   "dogrusal-isik-karisimi": {
     "title": "Griyi Işıkta ve sRGB Kodunda Karıştırmak",
-    "tagline": "Aynı beyaz payını iki yoldan tek piksele indir. Ekran kodlarını ve ışık miktarlarını ayrı ayrı karıştırıp iki griyi karşılaştır.",
+    "tagline": "İki gri arasında geçiş yap. Renk kodunu doğrudan değiştirirken ve ışık miktarını karıştırırken ekranda beliren tonları karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2266,7 +2266,7 @@ window.ACELYA_CATALOG = {
   },
   "doppler-etkisi": {
     "title": "Doppler Etkisi: Sirenden Yıldızlara",
-    "tagline": "Bir sireni yolun iki ucundan kaydet. Aynı sürede gelen dalga tepelerini sayarak kaynağın hangi yöne gittiğini bul.",
+    "tagline": "Hareket eden bir kaynağın bıraktığı dalgaları izle. Kaynak hızını tersine çevirince halkaların aralığı hangi yanda daralıyor?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2283,7 +2283,7 @@ window.ACELYA_CATALOG = {
   },
   "doseme-motifi-ve-oteleme": {
     "title": "Döşeme motifinde tekrar adımı",
-    "tagline": "Bir seramik bordürünün ortasından bakıyorsun. Komşu iki motifin merkezleri aynı uzaklıktayken desenin kendini hangi kaydırmada yinelediğini nasıl bulursun?",
+    "tagline": "Bir taşın yerine oturması bütün deseni eşleştirir mi? Her üçüncü taşı boya. İlk taşın kopyasını ikinci, üçüncü ve altıncı adımlarda karşılaştır.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2348,7 +2348,7 @@ window.ACELYA_CATALOG = {
   },
   "duran-dalgalar": {
     "title": "Duran Dalgalar: Tele ve Boruya Sığan Notalar",
-    "tagline": "Telin ortasına hafif bir boncuk tak. Duran dalgayı ağır çekimde izlerken tel dümdüz göründüğü anda hangi noktaların en hızlı hareket ettiğini bul.",
+    "tagline": "Bir telin ortasındaki boncuğu takip et. Boncuğun bir an durduğu konumla hiç hareket etmediği düğümü ayır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2744,7 +2744,7 @@ window.ACELYA_CATALOG = {
   },
   "enigma-makinesi": {
     "title": "Enigma: Her Harften Önce Değişen Yol",
-    "tagline": "Enigma’nın eğitim modelinde iki A’nın izini ayrı ayrı sür. Pencereleri, yansıtıcıyı ve yanan lambayı aynı tuş için adım tablosuyla karşılaştır.",
+    "tagline": "Aynı tuşa iki kez bastığında makinenin içinde ne değişir? Beş basışın her birinde hareketten hemen önceki ve sonraki pencereleri karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -2761,7 +2761,7 @@ window.ACELYA_CATALOG = {
   },
   "entropi-ve-istatistiksel-fizik": {
     "title": "Entropi: Sayarak Anlaşılan Yasa",
-    "tagline": "Bir kutudaki gazın her iki yarıya yayılması için kaç farklı düzen vardır? Tanecikleri sayarak küçük bir sistemde sık görülen düzeni, büyük bir sistemde ise entropinin neyi ölçtüğünü araştır.",
+    "tagline": "Dört pulun on altı düzenini tek tek say. Her biri aynı şansa sahipken bazı sonuçların daha sık çıkmasını açıkla.",
     "field": "Fizik",
     "level": "Lisans",
     "minutes": 45,
@@ -2778,7 +2778,7 @@ window.ACELYA_CATALOG = {
   },
   "envanter-ve-hane-kaydi": {
     "title": "Envanter ile Hane Kaydını Ayırmak",
-    "tagline": "Bir sokağın geçmiş nüfusunu bulmak istiyorsun. Bir defterde her ev için bir tencere yazması, evlerde yalnızca birer kişinin yaşadığını gösterir mi?",
+    "tagline": "Eski ve yeni kapı numaralarını bir cetvelle eşleyip aynı hanede oturanları buluyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -2894,7 +2894,7 @@ window.ACELYA_CATALOG = {
   },
   "esit-mesafede-harmonik-ortalama": {
     "title": "Eşit Mesafede Harmonik Ortalama",
-    "tagline": "Bisikletle fenere gidip aynı yoldan geri dön. Dönüşte iki kat hızlı sürersen turun ortalama sürati neden saatte 18 kilometreye ulaşmıyor?",
+    "tagline": "İki hızın ortalaması neden bazen tam aralarında kalmaz? İkinci hızı 30 yap. Önce iki eşit yol, sonra iki eşit süre seç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3021,7 +3021,7 @@ window.ACELYA_CATALOG = {
   },
   "ezgisel-cevrim": {
     "title": "Eksen çevresinde ezgisel çevrim",
-    "tagline": "Bir besteci re notasını başlangıç ve ayna noktası seçiyor. Bir ezginin iniş ve çıkışlarını tersine çevirirken aynı yarım ses uzaklıklarını nasıl korursun?",
+    "tagline": "Ayna çizgisini değiştirerek aynı seslerin hangi yönde ve kaç yarım ses kaydığını dinliyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3035,7 +3035,7 @@ window.ACELYA_CATALOG = {
   },
   "farey-komsulari": {
     "title": "Farey Komşuları ve Aradaki İlk Kesir",
-    "tagline": "İki kesrin arasına payı ve paydası küçük yeni bir kesir yerleştirmek istesen nereden başlarsın?",
+    "tagline": "İki kesrin arasına giren en küçük payda nasıl bulunur? Bir cetveli eş parçalara böl ve açık aralığa giren çentikleri say.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3183,7 +3183,7 @@ window.ACELYA_CATALOG = {
   },
   "fibo+pascal": {
     "title": "Fibonacci ve Pascal: Taşların Saydığı Özdeşlik",
-    "tagline": "Pascal'ın sığ köşegenlerini domino döşemeleriyle açıkla; renk seçeneklerinden bir polinom, bir üreteç fonksiyonu ve ortalama domino sayısı çıkar.",
+    "tagline": "Kare ve dominolarla bir şeridi döşe. Aynı dizilişleri hem son taşa hem domino sayısına göre gruplayıp Fibonacci ile Pascal arasındaki bağı gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3200,7 +3200,7 @@ window.ACELYA_CATALOG = {
   },
   "fibo": {
     "title": "Fibonacci: Bir Resimden Üç Ayrı Matematik",
-    "tagline": "Yedi karenin alanını tek çarpımla bul; kirişlerle yay uzunluğunu ölç, teğeti kesintisiz bir eğrinin eğriliğinin neden sıçrayabildiğini keşfet.",
+    "tagline": "Fibonacci karelerinin alanını iki yoldan hesapla. Çeyrek çember yayını kirişlerle ölçerek uzunluk hesabındaki eksikliği bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3402,7 +3402,7 @@ window.ACELYA_CATALOG = {
   },
   "fourier-ses": {
     "title": "Fourier: Bir Sesin İçindeki Sayılar",
-    "tagline": "Dönen üç okun düşey bileşenlerini topla. Tek bir sinüs eğrisi hangi katkılarla kare dalgaya yaklaşır?",
+    "tagline": "Üçüncü harmoniğin fazını ve genliğini seçip çeyrek dönemdeki değişimi ölçüyor.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3448,7 +3448,7 @@ window.ACELYA_CATALOG = {
   },
   "frekans-sayacinda-zaman-penceresi": {
     "title": "Frekans Sayacında Zaman Penceresi",
-    "tagline": "On iki işaretli bir çarkı sabit hızla döndür. Sayacı önce iki, sonra beş saniye açık tut. Tek bir darbe iki ölçümde neden farklı bir iz bırakıyor?",
+    "tagline": "Sabit aralıklı darbelerin üstünde ölçüm penceresini kaydırarak tek bir darbenin etkisini hesaplıyor.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3476,7 +3476,7 @@ window.ACELYA_CATALOG = {
   },
   "gazete-baskilari-ve-duzeltme": {
     "title": "Gazete Baskıları ve Düzeltme Haberi",
-    "tagline": "Tek bir gazete adı ile tarih bazen bir nüshayı ayırt etmeye yetmez. Aynı gün yayımlanan iki gazete nüshasında toplantı saati değişiyorsa bunu hangi sırayla aktarırsın?",
+    "tagline": "Aynı sayıdaki iki sergi ilanını baskı bilgisine göre ayırıp değişen sözcüğü buluyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3608,7 +3608,7 @@ window.ACELYA_CATALOG = {
   },
   "genlik-nicemleme": {
     "title": "Genlik Nicemlemesi ve Hata",
-    "tagline": "Aynı dört gerilimi daha ince bir ızgaraya yuvarlarsan hangi ayrıntıyı geri kazanabilirsin?",
+    "tagline": "Bir gerilimi kayıt basamaklarının arasında gezdir. Hata yönünün nasıl değiştiğini ve bir bitin hangi sınırı küçülttüğünü bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3769,7 +3769,7 @@ window.ACELYA_CATALOG = {
   },
   "goruntu-satir-hizasi": {
     "title": "Bir Piksel Satırında Hizalama ve Dolgu",
-    "tagline": "Her pikseli üç bayt olan bir resimde bir sonraki satırın adresi neden her zaman üç çarpı genişlik kadar ilerlemez?",
+    "tagline": "Bir görüntüyü bir piksel genişletmek nasıl hiç ek yer tutmaz? Üç satırın başlangıç adreslerini oku ve son karelerdeki dolguyu say.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3783,7 +3783,7 @@ window.ACELYA_CATALOG = {
   },
   "goruntude-kirpma-ve-kadraj": {
     "title": "Kırpma ve kadrajın tanıklığı",
-    "tagline": "Tek bir park resminden iki farklı haber çıkar mı? Bankı yakın plana al, tabelanın görüntüden çıktığı ânı bul ve alt yazının sınırını çiz.",
+    "tagline": "Tek fotoğraf aynı durağı hem boş hem kalabalık gösterebilir mi? Sol sınırı 70’e getir. Kesiti daraltıp durak levhasını ve sayılan başları izle.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3797,7 +3797,7 @@ window.ACELYA_CATALOG = {
   },
   "gray-kodu": {
     "title": "Gray Kodunda Komşu Sayaç Durumları",
-    "tagline": "Sayaç 7’den 8’e geçerken bir anlığına sıfır okunabilir mi? İkili gösterimde ve Gray kodunda değişen bitleri say.",
+    "tagline": "On altı konumlu bir düğme her adımda tek lambayı değiştirebilir mi? Seçili dilimden komşusuna geçerken kaç halkada rengin değiştiğine bak.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3845,7 +3845,7 @@ window.ACELYA_CATALOG = {
   },
   "gunisigi-carpani": {
     "title": "Günışığı Çarpanı ile İç Mekânı Okumak",
-    "tagline": "Kapalı gökyüzünde dışarıdaki aydınlık değişirken bir odanın iki masasındaki ölçümler nasıl ölçeklenir? Günışığı çarpanı belirli bir gökyüzü koşulunda iç aydınlığın dış yatay aydınlığa oranıdır.",
+    "tagline": "Daha aydınlık bir masa her zaman daha iyi günışığı alıyor mu? Dış okumayı dondurup göğü aydınlat. Sonra iki sensörü eşzamanlı çalıştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3859,7 +3859,7 @@ window.ACELYA_CATALOG = {
   },
   "gurlesme-ve-dinamik-yay": {
     "title": "Gürleşme ve sönmenin yönü",
-    "tagline": "Bir kısa filmin aynı sahnesinde dört eşit mi sesi yer alıyor. Aynı dört notanın perde ve süresini sabit tutarak cümlenin sonunu yaklaşan veya uzaklaşan bir olay gibi duyurabilir misin?",
+    "tagline": "Dört eşit süreli mi notasının doruğunu ve en hafif basışını değiştirip icrayı dinliyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3873,7 +3873,7 @@ window.ACELYA_CATALOG = {
   },
   "hacimde-yankilanma-suresi": {
     "title": "Bir Odanın Yankılanma Süresi",
-    "tagline": "Aynı miktarda soğurucu yüzey eklemek küçük ve büyük salonda aynı yankılanma süresini sağlar mı? Sabine yaklaşımında yankılanma süresi hacimle doğru, toplam eşdeğer soğurma alanıyla ters orantılıdır.",
+    "tagline": "Aynı salona soğurucu malzeme ekle. Bir alkışın düzeyi 60 desibel düşene kadar geçen süreyi ölç ve iki salonu karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -3921,7 +3921,7 @@ window.ACELYA_CATALOG = {
   },
   "hasarli-metinde-tamamlama": {
     "title": "Hasarlı Metinde Editörün Tamamlaması",
-    "tagline": "“İki çuval”dan sonra kâğıt yırtılmış. Bir ambar pusulası ile bir makbuzu karşılaştır, baskıda hangi harfleri ayraç içine alacağına karar ver.",
+    "tagline": "Yırtık bir bilette kalan harfleri başka bir kayıtla karşılaştırıp editörün ekini sınırlıyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4011,7 +4011,7 @@ window.ACELYA_CATALOG = {
   },
   "hilbert-egrisi": {
     "title": "Hilbert Eğrisi: Bir Çizgi Kareyi Doldurabilir mi?",
-    "tagline": "Dört hücreden binlercesine: aynı yolu küçültüp döndür. Uzunluğun büyümesini ölç, alan dolduran limiti sonlu çizimden ayır ve komşuluğun neden tek yönde korunduğunu sınayarak gör.",
+    "tagline": "Ortak duvarı olan iki oda yol boyunca ne kadar uzak olabilir? Alt sırada yan yana iki oda seç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4091,7 +4091,7 @@ window.ACELYA_CATALOG = {
   },
   "huffman-onek-agaci": {
     "title": "Huffman Ağacında Sıklık ve Kod Uzunluğu",
-    "tagline": "Bir harfe üç bit ayırarak iletiyi kısaltabilir misin? Ağaçta her harfin izlediği yolu bul, kaç kez kullanıldığını hesaba kat.",
+    "tagline": "Bir harfi daha uzun yazmak bütün iletiyi kısaltabilir mi? Her harfte kökten başlayan yolu izle ve bitleri topla.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4195,7 +4195,7 @@ window.ACELYA_CATALOG = {
   },
   "icrada-vurgu-ve-aksan": {
     "title": "Aynı ezgide iki farklı vurgu",
-    "tagline": "Dört kez aynı do. Birini öne çıkarınca tempo da değişir mi? Telin titreşimini izle, sonra dört sesin başlangıçlarını karşılaştır.",
+    "tagline": "Dört eşit aralıklı notada güçlü vuruşu taşıyıp son giriş zamanını kontrol ediyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4209,7 +4209,7 @@ window.ACELYA_CATALOG = {
   },
   "ideal-gaz": {
     "title": "İdeal Gaz: Çarpışma Kaosundan Basit Bir Yasa",
-    "tagline": "Basınç, birim duvar yüzeyine saniyede yağan momentumdur; sıcaklık, ortalama hareket enerjisinin ölçüsü. Düz bir sert disk gazında PV = nRT'nin iki boyutlu hâlini, Maxwell–Boltzmann dağılımını ve ideallikten sapmayı ölç.",
+    "tagline": "Pistonu oynatarak gazı ısıtırken basıncı sabit tut. Sıcaklığın her değerine hangi hacmin karşılık geldiğini bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4254,7 +4254,7 @@ window.ACELYA_CATALOG = {
   },
   "iki-renkli-baskida-hizalama": {
     "title": "İki renkli baskıda hizalama",
-    "tagline": "İki ayrı renkle aynı üçgen basılacak. Bir baskının renkli kenarındaki çift çizginin desenden mi yoksa hizalama hatasından mı geldiğini nasıl sınarsın?",
+    "tagline": "Bir köşesi doğru basılmış bir afiş neden çift görünür? Kalıbı eğik konuma getir. Düşey düzeltmeyi değiştirip iki uçta kalan farkları oku.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4282,7 +4282,7 @@ window.ACELYA_CATALOG = {
   },
   "ikili-sabit-nokta": {
     "title": "İkili Sabit Noktada Onda Üç",
-    "tagline": "Ondalık sistemde tek basamakla yazılan 0,3 değerini ikili sabit noktada neden tam tutturamayız?",
+    "tagline": "Bir cetvele yeni çentikler eklemek her ölçümü iyileştirir mi? İki cetvelde aynı hedefin en yakın çentiklerini bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4296,7 +4296,7 @@ window.ACELYA_CATALOG = {
   },
   "ikinin-tumleyeni": {
     "title": "Dört Bitte İkinin Tümleyeni",
-    "tagline": "Aynı dört bit nasıl hem 13 hem −3 gösterebilir? En soldaki bitin değeri değişince sayı doğrusundaki okun ucunu izle.",
+    "tagline": "Bir sayaç bir adım ilerlerken 7’den nasıl −8’e geçer? On altı konumlu çemberde art arda iki deseni karşılaştır.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4327,7 +4327,7 @@ window.ACELYA_CATALOG = {
   },
   "ilanlarda-fiyat-ve-olcu": {
     "title": "Eski İlanda Fiyatın Birimi",
-    "tagline": "İki kumaş ilanında 14 ve 18 kuruş yazıyor. Bezleri cetvelde aç, aynı uzunluğun bedelini bul ve ucuz görünen paketin hangi durumda pahalıya geldiğini gör.",
+    "tagline": "Metre fiyatını hesaplayıp bölünmeyen paketlerle gereken uzunluğu en az kaç kuruşa alabileceğini sınıyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4423,7 +4423,7 @@ window.ACELYA_CATALOG = {
   },
   "isaretlemede-hedef-genisligi": {
     "title": "İşaretlemede Hedef Genişliği ve Fitts Yasası",
-    "tagline": "İşaretçi aynı uzaklığı katederken düğmenin genişlemesi seçim hareketini ne kadar kolaylaştırır? İşaretleme hareketinin uzaklık ve hedef genişliğinden hesaplanan model değeri.",
+    "tagline": "Simgeye dokunmadan düğmeye basabilir misin? İmleci 160 piksele taşı. Etkin alanı genişletip aynı konumda sonucu karşılaştır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4620,7 +4620,7 @@ window.ACELYA_CATALOG = {
   },
   "julia-fraktali": {
     "title": "Julia: Aynı Kural, Ayrı Kaderler",
-    "tagline": "z² − 1 kuralında iki başlangıcı karşılaştır. İlk dönüşü ve ilk kaçışı hesapla. Haritadaki koyu alan ile o alanın sınırının neden farklı sorulara karşılık geldiğini gör.",
+    "tagline": "Bir çemberin iki yanındaki komşular nasıl uzaklaşır? Yalnızca kare alan kuralla iki noktayı ilerlet.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4651,7 +4651,7 @@ window.ACELYA_CATALOG = {
   },
   "kaldirma-kuvveti": {
     "title": "Kaldırma Kuvveti: Suyun İçinde Tartmak",
-    "tagline": "Bir bloğu suya indirirken taşan suyu ölç. Blok derine gitmeye devam ederken kaldırma kuvvetinin neden sabit kaldığını iki yüzündeki basınçtan bul.",
+    "tagline": "Bir bloğu suya daldırırken tartıdaki eksilmeyi ölç. Bloğun tamamı battıktan sonra neden daha fazla su taşmadığını açıkla.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4754,7 +4754,7 @@ window.ACELYA_CATALOG = {
   },
   "kanonda-giris-araligi": {
     "title": "Kanonda ikinci ses ne zaman girer?",
-    "tagline": "İki çalgı, tek ezgi. İkinci çalgının girişini bir vuruş geciktir. Hangi notaların birlikte duyulduğunu bul ve ortak süreyi ölç.",
+    "tagline": "İki partinin giriş aralığını ve uzunluğunu değiştirerek ortak vuruşları duyuyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -4941,7 +4941,7 @@ window.ACELYA_CATALOG = {
   },
   "karmasik-sayilar": {
     "title": "Karmaşık Sayılar: Çarpmak Döndürmektir",
-    "tagline": "i ve −i ile çarpılan iki ok ters yönlerde dönüyor. Her çeyrek turda bıraktıkları izleri takip et. Hangi adımlarda buluşuyorlar?",
+    "tagline": "Dört çeyrek tur atan bir ok başladığı yere döner mi? Bir birim sağa bakan oku her adımda i ile çarp.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4998,7 +4998,7 @@ window.ACELYA_CATALOG = {
   },
   "kenar-notu-ve-ana-metin": {
     "title": "Kenar Notu Kimin Sesi?",
-    "tagline": "Köprü yazın mı bitti, güzün mü? Bir kenar notunu kopyalarken yerini değiştir ve yeni okurun hangi itirazı artık göremediğini bul.",
+    "tagline": "Kenar notunu satıra alıp yayın açıklamasının kaybolan ilk okumayı nasıl geri getirdiğini inceliyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5061,7 +5061,7 @@ window.ACELYA_CATALOG = {
   },
   "kesik-kontur-ve-tamamlama": {
     "title": "Kesik konturu gözle tamamlamak",
-    "tagline": "Bir illüstratör çerçeveyi tek çizgide çizmiş, sağ kenarın ortasında kalemi kaldırmış. Bir kenarında açıklık bulunan çerçeveyi hangi izlerden yola çıkarak kapalı bir dikdörtgen gibi okursun?",
+    "tagline": "Gözünün tamamladığı çizginin ne kadarı kâğıtta? Önce düz bir yol kur. Sonra yayı bük ve tahmini gizleyerek hangi izlerin kaldığını gör.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5126,7 +5126,7 @@ window.ACELYA_CATALOG = {
   },
   "kirinim-izgarasi": {
     "title": "Kırınım Izgarası: Işığın Parmak İzini Okuyan Çizgiler",
-    "tagline": "Üç ışık dalgasını üç okla çiz. Oklar bir üçgeni kapattığında kaybolan ışığın izini sür. Altı yarığı açınca ilk karanlık nereye gider?",
+    "tagline": "Bir kırınım ızgarasındaki dalgaları uç uca ekle. Ok sayısı arttıkça ilk sönme için gereken faz farkının nasıl değiştiğini ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5183,7 +5183,7 @@ window.ACELYA_CATALOG = {
   },
   "kirpilmis-ortalama": {
     "title": "Kırpılmış Ortalama",
-    "tagline": "Son işlem uzadıkça on taşın denge noktası kayıyor. İki uçtaki taşı kaldır. Yeni merkezle günün gerçek iş yükünü ayrı ayrı hesapla.",
+    "tagline": "En uzun beklemeyi hesaptan çıkarınca hangi kısa beklemeyi de çıkarırsın? Her uçtan iki süre çıkar. En uzun beklemeyi 40’tan 70’e yükselt.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5197,7 +5197,7 @@ window.ACELYA_CATALOG = {
   },
   "kisaltmalarin-acilimi": {
     "title": "Yazmada Kısaltma Nasıl Açılır?",
-    "tagline": "Defterdeki “kr.” neyin kısaltması? Elif’in satırını ve sütun başlığını incele. Açılımını hangi sözcüğe dayandırıyorsun?",
+    "tagline": "Bir ambar kaydında kısaltmayı açmak için sütun başlığını ve komşu satırı ayrı ayrı inceliyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5225,7 +5225,7 @@ window.ACELYA_CATALOG = {
   },
   "klasik-girisim": {
     "title": "Young'ın Çift Yarığı: Işığı Cetvelle Ölçmek",
-    "tagline": "Bir iğne deliği, iki yarık ve bir cetvel: nanometrelik dalga boyu milimetrelik saçaklara dönüşür. Young'ın kart deneyinden bir yıldızın çapını ölçen aynalara uzanan Δy = λL/d'nin hikâyesi.",
+    "tagline": "Merkezden ilk karanlığa kadar ilerle. Yarıkların aralığını küçültünce perdedeki saçakların neden açıldığını ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5274,7 +5274,7 @@ window.ACELYA_CATALOG = {
   },
   "koch-kar-tanesi": {
     "title": "Koch Kar Tanesi: Alan ve Sınır",
-    "tagline": "Her adımda sınırı uzat, eklenen alanı küçült. Koch yapımı, sonsuz çevreyle sonlu alanın nasıl bir arada bulunabildiğini ve ölçüm ölçeğinin neden önemli olduğunu gösterir.",
+    "tagline": "Aynı kıyıyı iki cetvelle ölçünce neden iki uzunluk bulursun? Başlangıcı 81 cm olan bir çizgiye çıkıntılar ekle.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -5435,7 +5435,7 @@ window.ACELYA_CATALOG = {
   },
   "kosu-uzunlugu-kodlamasi": {
     "title": "Tekrar Dizilerini Koşu Uzunluğuyla Kodlamak",
-    "tagline": "Aynı uzunluktaki iki desenin biri neden altı kat küçülürken öteki iki kat büyür?",
+    "tagline": "Tek bir pikselin yeri dosyanın boyunu değiştirir mi? On iki piksellik satırda koyu kareyi baştan sona taşı.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5686,7 +5686,7 @@ window.ACELYA_CATALOG = {
   },
   "kume-ici-benzerlik-ve-etkin-buyukluk": {
     "title": "Küme İçi Benzerlik ve Etkin Büyüklük",
-    "tagline": "Yirmi sınıftan beşer öğrenciye aynı soruyu sor. Ortak deneyimler yüz yanıtın taşıdığı bağımsız bilgiyi nasıl değiştirir?",
+    "tagline": "Yüz öğrenciye aynı soruyu sormanın kaç ayrı sınıfa girdiğinle ne ilgisi var? Korelasyonu 0,5’te tut. Her sınıftan önce bir, sonra beş kişi seç.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -5814,7 +5814,7 @@ window.ACELYA_CATALOG = {
   },
   "levha-kesiminde-fire": {
     "title": "Levha Yerleşiminde Kesim Firesi",
-    "tagline": "72 × 60 cm’lik bir levhaya on parça sığacak kadar alan var. Bütün parçaları aynı yöne çevirince neden dokuzda kalıyorsun? Son sırayı döndürmeyi dene.",
+    "tagline": "Bir çizginin kalınlığı kaç parçaya mal olur? Eni 72 cm yapıp kesim payını ekle. Sonra eni bir santimetre artır.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -5936,7 +5936,7 @@ window.ACELYA_CATALOG = {
   },
   "lorenz-cekici": {
     "title": "Lorenz Çekicisi: Üç Denklemin Garip Kelebeği",
-    "tagline": "Aynı akışa yandan ve yukarıdan bak. İki başlangıç arasındaki simetrinin neden hiç bozulmadığını üç denklemde ara.",
+    "tagline": "İki farklı yörünge aynı yüksekliği nasıl korur? İki başlangıçtan çıkan noktaların izini sür.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 40,
@@ -5953,7 +5953,7 @@ window.ACELYA_CATALOG = {
   },
   "lorenz-cekici2": {
     "title": "Lorenz: Görüntüden Ölçüme",
-    "tagline": "Lorenz yörüngesini belirli bir yükseklikte yakala. Bir yöndeki geçişleri kâğıda aktarınca karmaşık bir izden hangi desenin çıktığını gör.",
+    "tagline": "Bir düzlemden üç kez geçen yörünge neden iki iz bırakır? Yükseklik çizgisi boyunca ilerleyip z = 27 çizgisini seçilen yönde kesen noktaları say.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5984,7 +5984,7 @@ window.ACELYA_CATALOG = {
   },
   "maden-muhendisligi": {
     "title": "Maden Mühendisliği: Kayadan Metale Giden Yol",
-    "tagline": "Yüz ton kayanın bir tonu bakırsa hangi blok kazılır, hangi tane yüzdürülür, değirmen ve fan kaç kilovat ister? Üç sekmeli laboratuvarda madenciliğin hesabını kütle dengesi ve parayla kendin yap.",
+    "tagline": "Bir ürünün metal oranı düşerken daha çok metal toplayabilir misin? Ürün kütlesiyle kazanımı ayrı ayrı değiştir.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6069,7 +6069,7 @@ window.ACELYA_CATALOG = {
   },
   "mandelbrot+lorenz": {
     "title": "Harita ve Akış: Kuraldan Yörüngeye",
-    "tagline": "Kare alma işlemini bir saatle yan yana koy. Bir dizinin adımlarını, bir akışın belirli anlarda alınan örneklerinden ayır.",
+    "tagline": "Saat iki buçuğu gösterdiğinde ikinci adımın neresindesin? Saat tam sayılar arasındayken üstteki son kartı ve alttaki eğriyi oku.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6086,7 +6086,7 @@ window.ACELYA_CATALOG = {
   },
   "mandelbrot-fraktali": {
     "title": "Mandelbrot: Bir Piksel Ne Kadarını Söyler?",
-    "tagline": "Bir piksel seç ve sıfırın yörüngesini bul. İki adımda tekrarlanan bir sayıyla beşinci adımda kaçan bir sayının haritada bıraktığı izleri karşılaştır.",
+    "tagline": "Bir noktanın çembere değmesi kaçtığını gösterir mi? Gerçek eksende iki farklı c değeri için sıfırın izini sür.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6290,7 +6290,7 @@ window.ACELYA_CATALOG = {
   },
   "mercek-isinlari": {
     "title": "Mercek ve Görüntü: Gözlükten Teleskoba",
-    "tagline": "Bir deniz fenerinin ters görüntüsünü perdede net tut. Fener merceğe yaklaşırken perdeyi hangi yönde ve ne kadar kaydırman gerekir?",
+    "tagline": "İki ışık noktasını birleştirerek net görüntüyü bul. Cisim merceğe yaklaşırken perdeyi ne kadar taşıdığını ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6331,7 +6331,7 @@ window.ACELYA_CATALOG = {
   },
   "metalurji-ve-malzeme-muhendisligi": {
     "title": "Metalurji ve Malzeme: Atomların Dizilişi, Çeliğin Kaderi",
-    "tagline": "Aynı çelikten iki şerit, aynı gerilme. Yük kalkınca biri uzun kalıyor. Önce kristallerin nerede buluştuğunu izle, sonra tane çapıyla akma sınırını ilişkilendir.",
+    "tagline": "Bir metal soğurken iki kristal çekirdeğinin büyümesini izle. Geç başlayan tanenin sınırı nerede oluşuyor?",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6372,7 +6372,7 @@ window.ACELYA_CATALOG = {
   },
   "metin-zemin-karsitligi": {
     "title": "Beyaz Zeminde Gri Metnin Karşıtlığı",
-    "tagline": "Beyaz üzerindeki iki griyi karşılaştır. Bir ondalığa yuvarlandığında aynı görünen iki oran aynı eşiği geçebilir mi?",
+    "tagline": "Bir griyi tek kod aç. Karşıtlık oranını üç ondalıkla gör. Aynı iki renk için metin boyutunun hangi kararı değiştirdiğini bul.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6425,7 +6425,7 @@ window.ACELYA_CATALOG = {
   },
   "meydanda-golgeli-oturma": {
     "title": "Meydanda Gölge ve Koltuk-Saat",
-    "tagline": "Gölge iki saat sürüyor. Peki o sırada banklarda kim var? On koltuğun dolu olduğu saatleri gölgenin geçtiği aralıkla karşılaştır.",
+    "tagline": "Gölge geldiğinde bankta hâlâ biri var mı? İki saatlik oturmayı öğlene doğru kaydır. Turkuaz şeridi en uzun hâline getir.",
     "field": "Toplum ve Ekonomi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6642,7 +6642,7 @@ window.ACELYA_CATALOG = {
   },
   "motifte-geriye-okuma": {
     "title": "Motifi sondan başa duymak",
-    "tagline": "Bir çellist dört notayı sondan başa çalıyor. İlk ve son ses doğruysa ortada bir hata kalmış olabilir mi? İki icrayı dinle.",
+    "tagline": "Dört sesin yerlerini ters çeviriyor, süreleri notalara bağlayıp ayrı bir icrayla karşılaştırıyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6656,7 +6656,7 @@ window.ACELYA_CATALOG = {
   },
   "motifte-zamansal-genisleme": {
     "title": "Motifin süresini genişletmek",
-    "tagline": "Üç notayı iki ayrı zaman ölçeğinde dinle. Fa’ya ne zaman ulaştığını ve orada ne kadar kaldığını ölçerek motifin ritmini nasıl koruduğunu bul.",
+    "tagline": "İlk iki notayı ve son notayı ayrı katsayılarla uzatıp süre oranlarını karşılaştırıyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6684,7 +6684,7 @@ window.ACELYA_CATALOG = {
   },
   "mukavemet": {
     "title": "Mukavemet: Kuvvetten Şekil Değiştirmeye",
-    "tagline": "Bir cetveli yan çevir. Aynı yükle ucu bu kez dört kat aşağı inebilir. Kesitte malzemenin nerede toplandığına bakarak farkı açıkla.",
+    "tagline": "Dik ve yatık cetvelleri aynı yükle eğ. Aynı miktarda malzemenin farklı yüksekliklerde neden farklı davrandığını keşfet.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6701,7 +6701,7 @@ window.ACELYA_CATALOG = {
   },
   "muzede-nesne-biyografisi": {
     "title": "Müze Nesnesinin Yaşam Öyküsü",
-    "tagline": "Bir bakır tas, iki perçin ve 1972 tarihli bir fiş. Yüzeydeki izlerle arşiv kayıtlarını eşleştir ve tasın yaşamında hangi yılların hâlâ eksik olduğunu bul.",
+    "tagline": "Sürahinin iki görünümünü karşılaştırıp telin ne zaman takılmış olabileceğini araştırıyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6756,7 +6756,7 @@ window.ACELYA_CATALOG = {
   },
   "negatif-alan-ve-siluet": {
     "title": "Negatif alan ve siluet",
-    "tagline": "İki lacivert kâğıdı kaydırıp aralarında bir geçit aç. Açıklık büyürken afişin hangi bölümünden yer aldığını kenar paylarını ölçerek bul.",
+    "tagline": "Çizmediğin vazonun biçimini nasıl değiştirirsin? İki iç kenarı uzaklaştır. Sonra renkleri tersine çevirip aynı kesitten tekrar ölç.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6868,7 +6868,7 @@ window.ACELYA_CATALOG = {
   },
   "nusha-farklari-ve-elestirel-aygit": {
     "title": "Nüsha Farkları ve Eleştirel Aygıt",
-    "tagline": "Kasabanın çeşmesi hakkında iki kısa anlatıyı yayıma hazırlıyorsun. İki yazmada tek bir sözcük değişince editör hangi okumayı seçtiğini nasıl gösterebilir?",
+    "tagline": "Üç kopyadaki farklı fiilleri nüsha işaretleriyle eşleyip kısa bir okuma notu oluşturuyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -6936,7 +6936,7 @@ window.ACELYA_CATALOG = {
   },
   "optik-yansima-kirilma": {
     "title": "Sınırdaki Işık: Snell'den Optik Fibere",
-    "tagline": "Işığı aynı açıyla suya ve cama gönder. İki açı arasındaki ilişkiyi bir çemberin içine çizdiğin yatay parçaları ölçerek bul.",
+    "tagline": "Işığı bu kez içeriden havaya gönder. Yüzeye paralel çıkan ışının ne zaman yerini tam iç yansımaya bıraktığını bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7015,7 +7015,7 @@ window.ACELYA_CATALOG = {
   },
   "ortanca-mutlak-sapma": {
     "title": "Ortanca Mutlak Sapma",
-    "tagline": "Bir parçayı uzatırken beş boyu ve merkeze uzaklıklarını ayrı ayrı sırala. Hangi ortanca neden yerinde kalıyor?",
+    "tagline": "En uzun parça uzarken tipik sapma aynı kalabilir mi? Son ölçüyü 40’a getir. Uzaklıkları sıralayıp ortadaki değeri bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7029,7 +7029,7 @@ window.ACELYA_CATALOG = {
   },
   "ortusme-ve-derinlik": {
     "title": "Örtüşmeden derinlik okumak",
-    "tagline": "İki renkli kâğıdı yerinden oynatmadan öndekini değiştir. Büyüteçte bir yayın ve düz bir kenarın kesişmesiyle derinliği nasıl okuduğunu keşfet.",
+    "tagline": "Düz bir kâğıtta neyin önde olduğunu nasıl görüyorsun? Mavi şeridi ortaya getir. Sarıyı öne alıp dört kavşaktaki kırmızı çizgilerin yönünü karşılaştır.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7043,7 +7043,7 @@ window.ACELYA_CATALOG = {
   },
   "ostinato-ve-degisen-ezgi": {
     "title": "Ostinatonun üzerinde değişen ezgi",
-    "tagline": "Bir bas kalıbının üç dönüşünü dinle. Bir el do–sol çiftini yinelerken diğer elin do, si ve la seslerinin hangi vuruşlarda girdiğini bul.",
+    "tagline": "İki ve üç vuruşlu kalıpları birleştirip ilk ortak dönüşü sesle ve işaretlerle buluyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7198,7 +7198,7 @@ window.ACELYA_CATALOG = {
   },
   "ozel-adlarda-yazim-varyantlari": {
     "title": "Özel Adlarda Yazım ve Kimlik Eşleme",
-    "tagline": "Bir harf yüzünden bir borç yanlış kişiye yazılabilir. Meryem ile Meriem’in kayıtlarında mahalleyi ve mesleği karşılaştır, hangi bilgiyi arayacağına karar ver.",
+    "tagline": "Bir harf yüzünden birini gözden kaçırabilir misin? Lale adını ara. Mahalle ve mesleği ekledikten sonra Lâle yazımını da sonuçlara kat.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7279,7 +7279,7 @@ window.ACELYA_CATALOG = {
   },
   "pascal-ucgeni": {
     "title": "Pascal Üçgeni: Saymak, Tartmak, Desen Bulmak",
-    "tagline": "İki komşunun toplamı nasıl seçimleri sayar, olasılık dağılımına dönüşür ve tek sayılardan bir fraktal çıkarır? Pascal üçgenini kombinasyondan Lucas teoremine kadar izle.",
+    "tagline": "Bir hedefe kaç farklı yoldan ulaşabileceğini son adımı ayırarak bul. Pascal üçgeninin kenar ve iç hücrelerini yol sayılarıyla karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7296,7 +7296,7 @@ window.ACELYA_CATALOG = {
   },
   "pedal-sesi-ve-armoni": {
     "title": "Pedal sesi altında değişen uyum",
-    "tagline": "Bir klavyeci sol eliyle tek bir pes do tutuyor. Üstteki sesler üç kez değişirken aşağıda bir sesin kalıp kalmadığını en kolay hangi hattı izleyerek anlarsın?",
+    "tagline": "Pes do’nun süresini belirleyip üst sesleri açarak farklı uyumları dinliyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7310,7 +7310,7 @@ window.ACELYA_CATALOG = {
   },
   "penrose-dosemesi": {
     "title": "Penrose: Periyotsuz Bir Düzen",
-    "tagline": "İki üçgeni aynı kuralla böl, sayılarının altın orana yaklaşmasını ölç. Sonra aynı dörtgenlerin neden bazen periyodik bir zemin oluşturabildiğini araştır.",
+    "tagline": "Çarkın tek dilimi bütün parçaların oranını verir mi? Bir ince üçgenden başla ve her turda oluşan iki türün sayısını bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -7414,7 +7414,7 @@ window.ACELYA_CATALOG = {
   },
   "pi-yaklasimi": {
     "title": "π'yi Hesaplamak: Hata Hangi Hızla Küçülür?",
-    "tagline": "Bir milyon rastgele nokta π'nin tipik olarak 2.8 basamağını verir. Chudnovsky serisinin tek terimi 13.2 basamak getirir. Dokuz yöntemi yarıştır; Arşimet'in sınırlarını ve kayan noktanın tuzağını ölç.",
+    "tagline": "Bir yaklaşık değerin kaç basamağına güvenebiliriz? Bir çemberin iç ve dış çokgenlerini karşılaştır.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -7431,7 +7431,7 @@ window.ACELYA_CATALOG = {
   },
   "pick-teoremi": {
     "title": "Kafes Noktalarından Alan: Pick Teoremi",
-    "tagline": "Noktalı kâğıttaki bir bölgenin alanını yalnız sınırdaki ve içerideki noktaları sayarak bulabilir misin?",
+    "tagline": "Bir dikdörtgeni çapraz kesince içerideki noktalara ne olur? Yüksekliği dört birim olan dikdörtgenin tabanını değiştir.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7553,7 +7553,7 @@ window.ACELYA_CATALOG = {
   },
   "posta-damgasi-ve-mektup-tarihi": {
     "title": "Posta Damgası ve Mektubun Zamanı",
-    "tagline": "Bir mektuba tarih verirken elindeki günün hangi eyleme ait olduğunu düşün. Bir zarfın üstündeki tarih ile mektubun içindeki tarih uyuşmadığında gönderim öyküsünü nasıl kurarsın?",
+    "tagline": "Çıkış gününü ve postada geçen süreyi ayarlayıp varış tarihini davetle karşılaştırıyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7816,7 +7816,7 @@ window.ACELYA_CATALOG = {
   },
   "reddade-ve-yaprak-sirasi": {
     "title": "Reddade ile Yaprak Sırasını Kurmak",
-    "tagline": "Bir yazmanın gevşeyen yapraklarını sıralayan görevlinin elinde iki aday var. Sayfa altındaki tek sözcük, karışmış iki yaprağın hangi sıraya girebileceğini nasıl gösterir?",
+    "tagline": "Yaprağın altındaki kılavuz sözcüğü iki olası başlangıçla sınayıp elenmeyenleri sayıyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -7869,7 +7869,7 @@ window.ACELYA_CATALOG = {
   },
   "renk-teorisi": {
     "title": "Renk: Kodun Yarısı, Işığın Yarısı",
-    "tagline": "Siyahla beyazın ortası neden bazen 128, bazen 188? Renk koordinatlarını, ışıkta karışımı ve ideal filtreleri aynı hesapta birbirinden ayır.",
+    "tagline": "Kırmızı ve yeşil eşitken maviyi artır. Sarı karışımın hangi noktada nötr griye, hangi noktada beyaza döndüğünü sınayabilirsin.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -8061,7 +8061,7 @@ window.ACELYA_CATALOG = {
   },
   "sacak-geometrisi-ve-golge": {
     "title": "Saçağın Cepheye Düşürdüğü Gölge",
-    "tagline": "Bir pencereye iki farklı saçak tak. Güneş yükselirken ışığın duvara değdiği noktayı izle. Gölge ne zaman camın alt kenarına varır?",
+    "tagline": "Gölge uzarken pencere hâlâ aydınlık kalabilir mi? Güneşi 45°’ye getir. Üst duvar payını değiştirip camın mavi bölümünü izle.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8120,7 +8120,7 @@ window.ACELYA_CATALOG = {
   },
   "satir-atlama-ve-goz-yanilmasi": {
     "title": "Satır Atlamasını Metinden Çıkarmak",
-    "tagline": "Bir yol defterinde aynı fiil iki satır sonunda karşına çıkıyor. Bir kopyada eksik olan satırın iki yanında aynı söz varsa nasıl bir aktarım hatası düşünülebilir?",
+    "tagline": "Kopyacının bakışını benzer sonlar arasında gezdirerek kısa metinde kaybolan cümleyi saptıyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8134,7 +8134,7 @@ window.ACELYA_CATALOG = {
   },
   "saydam-boya-katmanlari": {
     "title": "Saydam boya katmanlarının sırası",
-    "tagline": "İki saydam fırça izinin hangi sırayla sürüldüğünü kesişimlerinden oku. Üç noktayı karşılaştırıp son rengin neden daha baskın kaldığını hesapla.",
+    "tagline": "İki yarı saydam kat bütün beyazı örter mi? Örtücülüğü %80 yap. Üstteki rengi değiştirirken beyaz şeridin boyunu izle.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8193,7 +8193,7 @@ window.ACELYA_CATALOG = {
   },
   "sefer-tarifesi-ve-seyir-defteri": {
     "title": "Sefer Tarifesi ile Seyir Defteri",
-    "tagline": "Bir iskelenin eski ulaşım düzenini anlatırken günlük tarife ile gemide tutulan seyir kaydına rastlıyorsun. Tarifede yazan saatle kaptanın kayıt saati farklıysa gecikmeyi hangi iki değerle hesaplarsın?",
+    "tagline": "Gece yarısını geçen bir seferde iki saati aynı eksene yerleştirip olayların eşleşmesini denetliyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8253,7 +8253,7 @@ window.ACELYA_CATALOG = {
   },
   "ses-sentezleyici": {
     "title": "Ses Sentezi: Bir Notanın Yaşamı",
-    "tagline": "Aynı notanın başlangıcını sert ya da yumuşak yap. Sesin yüksekliğini ve perdesini dalga üzerinden nasıl ayırırsın?",
+    "tagline": "Tuşu erken bırakarak sönmenin hangi kazanç düzeyinden başlayacağını belirliyor.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8270,7 +8270,7 @@ window.ACELYA_CATALOG = {
   },
   "sezar-sifre": {
     "title": "Sezar: Harflerin Saklayamadığı İz",
-    "tagline": "İki halkayı Y harfinde hizala ve içtekini kaydır. Türkçe ve A–Z alfabelerinde aynı adım sayısının hangi harfe denk geldiğini karşılaştır.",
+    "tagline": "Birbirinin komşusu iki harf, biri Z’yi geçince de komşu kalır mı? Y ve Z’yi aynı sayıda adım ilerlet.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 28,
@@ -8335,7 +8335,7 @@ window.ACELYA_CATALOG = {
   },
   "sierpinski-fraktali-peano-egrisi-altin-oran": {
     "title": "Üç Yapım: Limite Ne Kalır?",
-    "tagline": "Alanı azalan bir üçgen, limitte kareyi örten bir yol ve altın orana yaklaşan sayılar. Üç deneyde sonlu hesabı, geometrik ölçüyü ve yakınsama hatasını birbirinden ayır.",
+    "tagline": "Üçgen sayısı artarken dolu alan nasıl azalır? Dört eş üçgenden ortadakini çıkar.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8385,7 +8385,7 @@ window.ACELYA_CATALOG = {
   },
   "siirde-satir-ve-dize-siniri": {
     "title": "Şiirde Fiziksel Satır ve Dize Sınırı",
-    "tagline": "Bir şiir geniş kâğıda iki dize halinde yazılıyor. Dar bir sütunda alta düşen sözcüğü ayrı dize sanırsan şiirin hangi örüntüsü değişir?",
+    "tagline": "Bir şiir telefonda neden daha uzun görünüyor? Sütunu daraltıp genişlet. Dize sonu imlerini açarak son sözcüklerin değişip değişmediğini gör.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8399,7 +8399,7 @@ window.ACELYA_CATALOG = {
   },
   "simpson-paradoksu-ve-grup-bilesimi": {
     "title": "Simpson Paradoksu ve Grup Bileşimi",
-    "tagline": "Her zorluk düzeyinde A ekibinin başarı oranı daha yüksek. Bütün işler aynı sepete konunca B nasıl öne geçebilir?",
+    "tagline": "Her iki iş türünde de önde olan ekip toplamda nasıl geriye düşer? B’yi 80’de tut. A’nın kolay iş sayısını 20’den 60’a, ardından 80’e getir.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8655,7 +8655,7 @@ window.ACELYA_CATALOG = {
   },
   "sonlu-evren-duzeltmesi": {
     "title": "Sonlu Evren Düzeltmesi",
-    "tagline": "Yüz dosyalık bir arşivin tamamını okuyunca örneklem ortalamasının örnekleme hatası kalır mı? Aynı dosyayı tekrar seçme olanağını ayrı düşün.",
+    "tagline": "Son çekmeceyi açınca belirsizliğin hangi kısmı kaybolur? Örneklemi 25’e getir. Sonra arşivi 25 çekmeceye indir.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -8785,7 +8785,7 @@ window.ACELYA_CATALOG = {
   },
   "sozlu-tarihte-gorusmeci": {
     "title": "Sözlü Tarihte Görüşmecinin Sorusu",
-    "tagline": "İskeledeki şenlikten geriye fenerler mi kaldı, korku mu? Soruyu değiştir ve her ayrıntıyı konuşmaya ilk kimin kattığını izle.",
+    "tagline": "Aynı kısa yanıtı farklı soruların ardından okuyup bir duyguyu ilk kimin adlandırdığını saptıyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8840,7 +8840,7 @@ window.ACELYA_CATALOG = {
   },
   "standart-puan-ve-referans-grubu": {
     "title": "Standart Puanın Referans Grubu",
-    "tagline": "İki sınıfta aynı ham puanı alan bir öğrenci neden iki farklı standart puan görür? Ortalamayı ve yayılımı ayrı ayrı hesaba kat.",
+    "tagline": "Bir sınav kâğıdına neden iki ayrı standart puan yazılabilir? Puanı 80 yap. B grubunun standart sapmasını 5’ten 10’a çıkar.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8854,7 +8854,7 @@ window.ACELYA_CATALOG = {
   },
   "statik": {
     "title": "Statik: Denge Neyin Cevabıdır?",
-    "tagline": "Bir sandığı kiriş üzerinde kaydır. Uçlardaki tartıları okuyarak sandığın yerini bul. Sonra aynı okumaları veren yayılı bir yük kur.",
+    "tagline": "Yükü kiriş boyunca kaydır. Desteği içeri çektiğinde kaldıramadığı kuvvetin yönünü ve temasın kesildiği noktayı bul.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8885,7 +8885,7 @@ window.ACELYA_CATALOG = {
   },
   "surekli-kesir-yakinsaklari": {
     "title": "Sürekli Kesirle Karekök İkiye Yaklaşmak",
-    "tagline": "Payda büyürken bir kesrin karekök ikiye hangi yönden ve ne hızla yaklaştığını nasıl ölçersin?",
+    "tagline": "Karekök ikinin rakamlarını bilmeden bir kesrin büyük mü küçük mü kaldığını nasıl anlarsın? Kesrin payından bir kare, paydasından iki eş kare oluştur.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8899,7 +8899,7 @@ window.ACELYA_CATALOG = {
   },
   "sus-isareti-ve-fraz": {
     "title": "Susun yeri ve müzik cümlesi",
-    "tagline": "Dört eşit zaman gözünden oluşan kısa bir çağrı besteleniyor. Aynı üç notaya ayrılmış tek bir boşluğu dizinin ortasına taşıdığında cümlenin bitişini nerede duyarsın?",
+    "tagline": "Tek bir sessiz vuruşu farklı konumlara taşıyıp son sesin girişini ölçüyor.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8970,7 +8970,7 @@ window.ACELYA_CATALOG = {
   },
   "tarama-cizgileri-ve-ton": {
     "title": "Tarama çizgileriyle ton kurmak",
-    "tagline": "Bir vazonun gölgesini tek kalemle koyulaştır. Çizgi aralarını büyütüp incele, ton değişimini kâğıtta kalan açık alanla açıkla.",
+    "tagline": "Daha kalın çizgi her zaman daha koyu bir yüzey mi verir? Sağdaki çizgiyi kalınlaştır. Sol örneğin koyu alan payını yeniden yakalamak için aralığı değiştir.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -8984,7 +8984,7 @@ window.ACELYA_CATALOG = {
   },
   "tarihi-adres-ve-sokak-adi": {
     "title": "Tarihsel Adreste Değişen Sokak Adları",
-    "tagline": "İki planda da Pınar Sokağı yazıyor. Haritaları hanın avlusuna göre hizala. Eski dükkânı hangi kapıda ararsın?",
+    "tagline": "Yolun konumu ile kapı cetvelini ayrı değiştirerek eski 6 numaranın bugünkü karşılığını arıyor.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9078,7 +9078,7 @@ window.ACELYA_CATALOG = {
   },
   "tek-sayi-toplam3": {
     "title": "Tek Sayılardan Kareye: Say, Eşle, Kanıtla",
-    "tagline": "Bir kareye yeni bir sıra ve sütun ekle. Köşe karosunu iki farklı biçimde say. İlk tek sayıların toplamının neden her seferinde bir kare verdiğini gör.",
+    "tagline": "Bir karenin kenarını birer birer büyüt. Köşeyi iki kez saymadan tek sayıların toplamıyla kare alanı arasındaki bağı keşfet.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9095,7 +9095,7 @@ window.ACELYA_CATALOG = {
   },
   "tek-sayi-toplam4": {
     "title": "Farklar ve Toplamlar: İki Yönde Hesap",
-    "tagline": "Karelerin arasından tek sayıları çıkar; işaretli terimleri eşleştir ve aynı tek sayıları bir integralde bul. Sonlu fark ile türevi, tam eşitlik ile yaklaşımı ayır.",
+    "tagline": "Bir basamağın öncesi ve sonrasındaki artışları ölç. Karelerle küpler arasındaki ayrımı ikinci farkı izleyerek bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9112,7 +9112,7 @@ window.ACELYA_CATALOG = {
   },
   "tek-sayi-toplam5": {
     "title": "Tek Sayılar: Sonsuza Kalan Pay",
-    "tagline": "Tek sayıları geometrik ağırlıklarla topla. Sonlu hesabın kalanını ölç, gereken ilk terim sayısını bul; olasılık, ortalamaya katkı ve koşullu ortalamayı ayır.",
+    "tagline": "Tek sayılar büyürken hücre alanını küçült. İlk satırların sonsuz toplamın yüzde kaçını kapladığını ve ne kadarının geriye kaldığını incele.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9143,7 +9143,7 @@ window.ACELYA_CATALOG = {
   },
   "termodinamik": {
     "title": "Termodinamik: Isıyı İşe Çevirmenin Bedeli",
-    "tagline": "Isı enerjidir ama çevrimle çalışan hiçbir makine onu tamamen işe çeviremez. Bir gazı PV diyagramında adım adım yönet, birinci yasanın defterini tut; Carnot, Otto ve Stirling'in yüzde yüze neden ulaşamadığını ölç.",
+    "tagline": "İki farklı yolu aynı son duruma getir. Gazın yaptığı işler arasındaki farkı basınç ve hacim grafiğinden oku.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9467,7 +9467,7 @@ window.ACELYA_CATALOG = {
   },
   "unicode-yazibirimi": {
     "title": "Bir Harfi Kaç Birimde Sayarız?",
-    "tagline": "Bir metin alanında tek bir işaret seçtiğin hâlde program neden iki ya da beş birim sayabilir?",
+    "tagline": "İmleç bir adımda nasıl beş birim ilerler? İmleci dört işaret boyunca ilerlet.",
     "field": "Bilgisayar Bilimi",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9695,7 +9695,7 @@ window.ACELYA_CATALOG = {
   },
   "yanitlamama-ve-grup-agirliklari": {
     "title": "Yanıtlamama ve Grup Ağırlıkları",
-    "tagline": "Sabah ve akşam grupları aynı büyüklükteyken sabah anketi daha sık dönüyorsa bütün yanıtları tek listede toplamak neyi değiştirir?",
+    "tagline": "Anket zarfları eksikken bir grubun sesini nasıl geri getirirsin? Zarf sayısını 10’a indir. Eksik grubun ortalamasını 20’den 28’e çıkar.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 25,
@@ -9825,7 +9825,7 @@ window.ACELYA_CATALOG = {
   },
   "yazar-duzeltmeleri-ve-taslaklar": {
     "title": "Yazarın Taslağında Düzeltme Katmanları",
-    "tagline": "Bir yazarın temize çekilmemiş taslağında aynı cümle iki eylem taşır. Üstü çizilmiş bir fiille satır üstüne eklenen fiili ayrı okuyunca anlatıcının kararı nasıl değişir?",
+    "tagline": "İki farklı fiilin cümlenin sesine etkisini dinler gibi okuyup taslağı temiz kopyasıyla karşılaştırıyor.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 25,
@@ -9856,7 +9856,7 @@ window.ACELYA_CATALOG = {
   },
   "yenilenebilir-enerji": {
     "title": "Yenilenebilir Enerji: Rüzgâr, Güneş Hücresi ve Hidroelektrik",
-    "tagline": "Rüzgâr, güneş ışığı ve yüksekteki su: üçü de fiziğin koyduğu sınırlarla elektriğe döner. Bir rotor rüzgârın en çok 16/27'sini alabilir, bir hücre ısındıkça gerilim kaybeder, su ise yüksekliği kadar enerji taşır.",
+    "tagline": "Aynı ortalama hızla esen düzenli ve değişken rüzgârları karşılaştır. Hızdaki farkı büyütürken toplam enerjinin izini sür.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
