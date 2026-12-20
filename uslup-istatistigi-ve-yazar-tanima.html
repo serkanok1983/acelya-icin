@@ -6,6 +6,7 @@
 <title>Üslup İstatistiği ve Yazar Tanıma: Sözcük Sayarak Yazarı Bulmak</title>
 <meta name="description" content="İki metinde aynı sözcüğü say. Ortak bir uzunluğa geçince sıralamanın nasıl değiştiğini gör. İmzasız bir metnin yazarını tahmin edip yöntemini sına.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
 <style>
@@ -92,7 +93,74 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="uslup-istatistigi-ve-yazar-tanima">
 <main class="app-content">
 <h1>Üslup İstatistiği ve Yazar Tanıma</h1>
-<p class="hint">Bir yazıda “on” sözcüğünün altını 16 kez, ötekinde yalnız altı kez çizdin. İngilizcedeki bu sözcüğe satır satır okurken hangi yazıda daha sık rastlarsın? Karar vermeden önce iki metnin uzunluğuna bak.</p>
+<section class="field-study" id="dort-sayfa" data-after-concepts aria-labelledby="mektup-soru">
+  <h3 id="mektup-soru">Son sayfayı da okuyunca kimi seçersin?</h3>
+  <p>Bu kurmaca mektubun her sayfasında 250 sözcük var. Birer sayfa aç. Her nokta bir “ve” kullanımını gösteriyor. Kesikli çizgi, açtığın sayfalarda bin sözcük başına düşen ortalamayı gösteriyor.</p>
+  <svg viewBox="0 0 320 245" role="img" aria-labelledby="mektup-soru" aria-describedby="mektup-yorum">
+    <g id="mektup-iz"></g>
+  </svg>
+  <label for="mektup-sayfa">Açık sayfa sayısı <b id="mektup-sayi"></b></label>
+  <input type="range" id="mektup-sayfa" min="1" max="4" step="1" value="1">
+  <label for="mektup-ekle"><input type="checkbox" id="mektup-ekle"> Cem’in yazısını da karşılaştırmaya kat</label>
+  <output id="mektup-yorum" for="mektup-sayfa mektup-ekle" aria-live="polite"></output>
+  <p>İki sayfada eşit uzaklıkta kalan adaylar hangileri? Dört sayfayı da aç. Cem’i listeye alınca mektupta saydığın hiçbir sözcük değişmedi. Peki tahminin değişti mi?</p>
+  <details class="reading-further">
+    <summary>Mektubun imzasını aç</summary>
+    <p>Mektubu Cem yazdı. İlk sayfada “ve” bir kez geçiyor, üçüncüde dört kez. Tek bir sayfa seni Ayla’ya götürebiliyor. Cem listede yoksa son sayfaya geldiğinde bile iki adaydan birini seçmeye zorlanıyorsun. Hangi başka sözcüğü sayarak bu tahmini sınardın?</p>
+  </details>
+</section>
+<script>
+(() => {
+  const get = name => document.getElementById("mektup-" + name);
+  const counts = [1, 3, 4, 2];
+  const fmt = number => number.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+  function draw() {
+    const n = Number(get("sayfa").value);
+    const open = counts.slice(0, n), count = open.reduce((sum, k) => sum + k, 0);
+    const size = n * 250, rate = count * 1000 / size;
+    const candidates = [["Ayla", 4], ["Bora", 12]];
+    if (get("ekle").checked) candidates.push(["Cem", 10]);
+    const min = Math.min(...candidates.map(([, value]) => Math.abs(value - rate)));
+    const nearest = candidates.filter(([, value]) => Math.abs(value - rate) === min).map(([name]) => name);
+    get("sayi").textContent = n + " / 4";
+    let picture = counts.map((k, i) => {
+      const x = 12 + 76 * i;
+      let marks = "";
+      if (i < n) for (let j = 0; j < k; j++) {
+        marks += `<circle cx="${x + 32 + (j - (k - 1)/2) * 14}" cy="48" r="5" fill="#102032"/>`;
+      }
+      return `<g data-page-index="${i + 1}">
+        <path d="M${x} 9 h52 l12 12 v41 h-64 Z" fill="${i < n ? "#ffcf77" : "#284056"}"/>
+        <text x="${x + 32}" y="31" fill="${i < n ? "#102032" : "#d0dbe9"}">${i + 1}. s.</text>
+        ${marks}
+      </g>`;
+    }).join("");
+    const at = value => 81 + 14 * value;
+    picture += '<text x="160" y="87">Bin sözcükte “ve” sayısı</text>';
+    for (let k = 0; k <= 12; k += 4) {
+      picture += `<text x="${at(k)}" y="111">${k}</text>`;
+    }
+    picture += `<path d="M${at(rate)} 117 V230" stroke="#ffcf77" stroke-width="2" stroke-dasharray="4 3"/>`;
+    [["Mektup", rate], ...candidates].forEach(([name, value], i) => {
+      const y = 130 + 30 * i, color = i ? "#6cdccd" : "#ffcf77";
+      picture += `<g data-line="${name}">
+        <text x="40" y="${y + 5}" fill="${color}">${name}</text>
+        <path d="M81 ${y} H249" stroke="#8299ae" stroke-width="1.5"/>
+        <path d="M81 ${y} H${at(value)}" stroke="${color}" stroke-width="4"/>
+        <circle cx="${at(value)}" cy="${y}" r="6" fill="${color}"/>
+        <text x="286" y="${y + 5}">${fmt(value)}</text>
+      </g>`;
+    });
+    get("iz").innerHTML = picture;
+    const match = nearest.length > 1 ? nearest.join(" ve ") + " eşit uzaklıkta." : "En yakın aday " + nearest[0] + ".";
+    get("yorum").textContent = "Sayfa başına sayımlar " + open.join(", ") + ". " +
+      size + " sözcükte " + count + " kez “ve” geçiyor. Bin sözcükte " + fmt(rate) + ". " +
+      candidates.map(([name, value]) => name + " " + value).join(", ") + ". " + match;
+  }
+  document.getElementById("dort-sayfa").addEventListener("input", draw);
+  draw();
+})();
+</script>
 
 <div class="us-tabs" role="tablist" aria-label="Üslup istatistiği bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-u" role="tab" aria-controls="panel-u" aria-selected="true" tabindex="0">01 · Sözcük uzunluğu</button>
@@ -282,7 +350,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <article><h3>Mahkemede ve basında</h3><p>Bir olasılık bir kanıt değildir. Yöntemin bilinen metinlerdeki hata oranı, metnin uzunluğu, aday listesinin nasıl kurulduğu ve metin sürümü bilinmeden verilen "yazarı bulduk" haberleri yanıltır. Bu sayfa yalnız ölümünün üzerinden 70 yıldan çok geçmiş yazarların kamu malı metinlerini kullanır; senin metnini istemez, kimseyi tanımaya çalışmaz.</p></article>
 </div>
 
-<details class="us-sources" id="sources">
+<details class="us-sources" id="sources" data-reading-sources>
 <summary>Metinler, kamu malı dayanakları ve kaynaklar</summary>
 <p><b>Federalist metni:</b> Project Gutenberg e-kitabı #1404, <i>The Federalist Papers</i> (<a href="https://www.gutenberg.org/ebooks/1404">gutenberg.org/ebooks/1404</a>). Yazılar 1787–88'de yayımlandı; yazarları 1804 (Hamilton), 1829 (Jay) ve 1836'da (Madison) öldü: her ülkede kamu malıdır. Gutenberg başlık ve lisans metni, yazı başlıkları, gazete satırı, "To the People of the State of New York" hitabı, yazar adı satırı, "PUBLIUS" imzası ve dipnotlar atıldı; Gutenberg'in iki sürüm verdiği beş yerde (36, 56, 68, 70, 77) ilk sürüm tutuldu. Sayfadaki yazılar: <span id="srcFed"></span>. Hamilton'ın 51 yazısından, sayfa boyutunu sınırlamak için yalnız 2 200 sözcükten kısa olan <span id="srcFedH"></span> yazı alındı. Yazar atamaları Douglass Adair'in 1944 listesine dayanan Wikipedia maddesinden: Hamilton 1, 6–9, 11–13, 15–17, 21–36, 59–61, 65–85; Madison 10, 14, 37–48; Jay 2–5, 64; ortak 18–20; tartışmalı 49–58, 62, 63 (modern uzlaşı Madison).</p>
 <p><b>Türkçe metinler</b> (Vikikaynak'tan; site ABD'de barındırıldığı için yalnız hem Türkiye'de, yazarı 1956'dan önce ölmüş, hem ABD'de, 1930 ya da öncesinde yayımlanmış metinler): <span id="srcTr"></span>. Ziya Paşa (1825–1880), Ömer Seyfettin (1884–1920), Ahmet Rasim (1865–1932) ve Ahmet Haşim (1887–1933) 1956'dan önce öldü. Ziya Paşa ve Ömer Seyfettin metinleri, sitenin <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf yasası sayfasında</a> ilk yayım yeri ve tarihi ya da Osmanlıca aslı doğrulanarak seçilen metinlerin aynısıdır. Ahmet Haşim'in yazıları 1928'de <i>Bize Göre</i> kitabında toplandı; üçü Vikikaynak'ta taranmış bir MEGSB "Türk Klasikleri" baskısının sayfalarından okunmuştur, öteki altısı için Vikikaynak baskı belirtmez. Ahmet Rasim'in yazısı 1914'te <i>Tasfir-i Efkâr</i>'da çıktı; Vikikaynak çeviriyazıyı B. Ayvazoğlu'nun 2018 tarihli yayınından aldığını yazar. Bütün bu metinler Osmanlı harfleriyle basıldı; buradakiler sonradan yapılmış Latin harfli çeviriyazılardır. Sayfa düzeni, başlıklar, dipnot imleri ve Vikikaynak biçimlendirmesi atıldı. Ziya Paşa'nın tek makalesi, bir metni dışarıda bırakarak sınayabilmek için ortadan iki yarıya bölündü.</p>
@@ -302,8 +370,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <li><a href="https://en.wikipedia.org/wiki/Stylometry">Wikipedia: Stylometry</a> (Lutosławski, Morton, 1901 "'em" örneği, karşıt stilometri, mahremiyet); <a href="https://en.wikipedia.org/wiki/Henry_VI,_Part_1">Wikipedia: Henry VI, Part 1</a> (Taylor 1995, New Oxford Shakespeare 2016, Tobin); <a href="https://en.wikipedia.org/wiki/The_Cuckoo%27s_Calling">Wikipedia: The Cuckoo's Calling</a> ve <a href="https://en.wikipedia.org/wiki/Patrick_Juola">Wikipedia: Patrick Juola</a>.</li>
 <li><a href="https://tr.wikipedia.org/wiki/Ahmet_Ha%C5%9Fim">Vikipedi: Ahmet Haşim</a> ve <a href="https://tr.wikipedia.org/wiki/Bize_G%C3%B6re">Bize Göre</a>; <a href="https://tr.wikipedia.org/wiki/Ahmet_Rasim">Ahmet Rasim</a>; <a href="https://tr.wikipedia.org/wiki/%C3%96mer_Seyfettin">Ömer Seyfettin</a> (doğum ve ölüm tarihleri).</li>
 </ul>
-<p>İlgili sayfalar: <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf yasası ve dil istatistiği</a> (sıklık–sıra ve Heaps yasası burada yinelenmiyor), <a href="bayes-olasilik.html">Bayes olasılığı</a>, <a href="regresyon-ve-korelasyon.html">regresyon ve korelasyon</a> (z puanları), <a href="hipotez-testi-ve-guven-araligi.html">hipotez testi ve güven aralığı</a>.</p>
 </details>
+<ul data-reading-next>
+  <li><a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf yasası ve dil istatistiği</a></li>
+  <li><a href="bayes-olasilik.html">Bayes olasılığı</a></li>
+  <li><a href="hipotez-testi-ve-guven-araligi.html">Hipotez testi ve güven aralığı</a></li>
+  <li>İki ölçü arasındaki ilişkiyi değerlendirmek için <a href="regresyon-ve-korelasyon.html">regresyon ve korelasyon</a> dersine geçebilirsin.</li>
+</ul>
 </section>
 <section id="imzasiz-parca-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="imzasiz-parca-baslik">
 <h2 id="imzasiz-parca-baslik">Bir musiki gecesini kim anlatıyor?</h2>
@@ -657,7 +730,7 @@ function uCompute() {
   if (a === b) st = 'İki metin aynı. B için başka bir yazar seç; A\'nın kendi grupları arasındaki farka (gürültü) bak.';
   else if (cross) st = `İngilizce ile Türkçe arasındaki fark ${fmtU(ab, 3)}: aynı dildeki iki yazar arasındaki farkların çok üstünde. Türkçe sözcükler eklerle uzar; bu eğri burada yazarı değil dili ölçüyor. Moritz'in uyarısının büyütülmüş hali: biçim ve dil farkı yazar farkını boğar.`;
   else if (!noise.length) st = `${AN[a]} metni ${int(g)} sözcüklük gruplara bölünemeyecek kadar kısa (${int(ta.length)} sözcük). Grup boyunu küçült.`;
-  else if (ab < nz) st = `${AN[a]} ile ${AN[b]} arasındaki fark (${fmtU(ab, 3)}), ${AN[a]}'nın kendi ${int(g)} sözcüklük grupları arasındaki ortalama farktan (${fmtU(nz, 3)}) küçük: bu boyda bir metin parçasının eğrisi iki yazarı ayırt edemez. Grup boyunu büyütünce gürültü azalır.`;
+  else if (ab < nz) st = `${AN[a]} ile ${AN[b]} arasındaki fark ${fmtU(ab, 3)}. Yalnız ${AN[a]} yazılarını ${int(g)} sözcüklük gruplara ayırdığında bile ortalama fark daha büyük (${fmtU(nz, 3)}). Tek bir parçanın eğrisinden yazarı seçmek bu yüzden güç. Grup boyunu değiştirip yeniden karşılaştır.`;
   else st = `${AN[a]} ile ${AN[b]} arasındaki fark (${fmtU(ab, 3)}), ${AN[a]}'nın kendi ${int(g)} sözcüklük grupları arasındaki ortalama farktan (${fmtU(nz, 3)}) büyük. Ama bu bir yazar farkı mı, yoksa tür, konu, dönem ya da baskı farkı mı? Eğri bunu söylemez.`;
   put('uStatus', st);
   put('uCap', `${AN[a]}: kalın düz çizgi, ince çizgiler ilk ${groups.length} ardışık ${int(g)} sözcüklük grup. ${AN[b]}: kesik çizgi. Mendenhall'ın grafikleri gibi, yatay eksen harf sayısı, dikey eksen yüzdedir.`);

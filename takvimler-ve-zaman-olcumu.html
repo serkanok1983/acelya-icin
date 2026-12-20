@@ -1,5 +1,5 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Takvimler ve Zaman Ölçümü: Jülyen, Gregoryen, Hicrî, Rumî ve Tarih Çevirme</title><meta name="description" content="Bir belgedeki 26 Kânunuevvel 1341 tarihini üç takvimde izle. Günleri aynı çizgiye getir, sonra on üç günlük farkın hangi yıllarda değiştiğini bul."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
-.tk-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.tk-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.tk-intro h2{font-size:.95rem;margin:0 0 6px}.tk-intro p{font-size:.84rem;line-height:1.7;margin:0}
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Takvimler ve Zaman Ölçümü: Jülyen, Gregoryen, Hicrî, Rumî ve Tarih Çevirme</title><meta name="description" content="4 Ekim’de uyuyup 15 Ekim’de uyanabilir misin? Bir takvim değişikliğini gece gece izle. Farklı tarihler yazan iki belgenin aynı güne ait olup olmadığını sınamayı öğren."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
+
 .tk-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.tk-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.tk-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .tk-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:18px;align-items:start}.tk-grid>div,.tk-grid>aside{min-width:0}
 .tk-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}.tk-panel h2,.tk-panel h3{font-size:1rem;margin:0}
@@ -31,13 +31,34 @@ body.app-page canvas.tk-canvas{display:block;width:100%;height:auto;aspect-ratio
 .tk-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--text-muted);margin:6px 0 0}.tk-legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 .tk-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.tk-sources summary{cursor:pointer;color:var(--accent);min-height:36px}.tk-sources a{color:var(--accent)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
-@media(max-width:760px){.tk-intro,.tk-grid,.tk-cards,.tk-steps{grid-template-columns:1fr}.tk-grid.in1>aside{order:-1}.tk-panel{padding:14px}.tk-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}body.app-page canvas.tk-canvas{aspect-ratio:1.4}.tk-cycle{grid-template-columns:repeat(6,minmax(0,1fr))}}
-</style><script defer src="shared/visual/player.js"></script>
+@media(max-width:760px){.tk-grid,.tk-cards,.tk-steps{grid-template-columns:1fr}.tk-grid.in1>aside{order:-1}.tk-panel{padding:14px}.tk-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}body.app-page canvas.tk-canvas{aspect-ratio:1.4}.tk-cycle{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
-<body class="app-page" data-page="takvimler-ve-zaman-olcumu"><main class="app-content"><h1>Takvimler ve Zaman Ölçümü</h1><p class="hint">Bir tarih başka bir takvimde nasıl yazılır? Belgedeki günü sabit tutarak cetvelleri hizala. Ardından artık yıl kurallarını değiştir ve bir günün yüzyıllar boyunca nasıl bir fark yarattığını gör.</p>
+<body class="app-page" data-page="takvimler-ve-zaman-olcumu"><main class="app-content"><h1>Takvimler ve Zaman Ölçümü</h1>
+<section class="field-study" id="gece-sayaci" data-after-concepts aria-labelledby="gece-baslik">
+  <h3 id="gece-baslik">Bir gece, iki takvim</h3>
+  <p>Şehirde Jülyen takvimin kullanıldığı son akşam bir otele giriş yaptın. Bir gece ilerle. Makbuzdaki tarih değişirken gün sayacına ve haftanın gününe ne oldu?</p>
+  <label for="gece-yer">Takvim değişikliği</label>
+  <select id="gece-yer">
+    <option value="0">İspanya · 1582</option>
+    <option value="2">Büyük Britanya · 1752</option>
+    <option value="4">Rusya · 1918</option>
+  </select>
+  <svg viewBox="0 0 360 208" role="img" aria-label="Aynı konaklamanın yerel tarihleri ve art arda gelen gün numaraları" aria-describedby="gece-sonuc">
+    <g id="gece-yaprak"></g>
+  </svg>
+  <div class="field-row"><label for="gece-adim">Gece sayısı <b id="gece-sayi"></b></label>
+    <input type="range" id="gece-adim" min="0" max="3" step="1" value="0"></div>
+  <label for="gece-esle"><input type="checkbox" id="gece-esle">Girişi de Gregoryen takvimle yaz</label>
+  <output id="gece-sonuc" for="gece-yer gece-adim gece-esle" aria-live="polite"></output>
+  <p>Gece sayısını birde tutup üç ülkeyi sırayla dene. Hangi ülkede tek bir gecede ayın adı bile değişti?</p>
+</section>
+<p data-reading-next>Gökyüzündeki döngüleri <a href="ay-evreleri.html">Ay Evreleri, Tutulmalar ve Mevsimler</a>, <a href="kepler-yasalari.html">Kepler Yasaları</a> ve <a href="gunes-sistemi.html">Güneş Sistemi</a> derslerinde izle.</p>
 
-<section class="tk-intro" aria-label="Alanın temel soruları"><article><h2>Üç saat, ortak bölen yok</h2><p>Gün Dünya'nın dönüşünden, ay Ay'ın evrelerinden, yıl mevsimlerden gelir. Ortalama tropik yıl 365,2421897 gün, ortalama sinodik ay 29,530588861 gündür (ikisi de 2000 başı için). Bu oranlar tam sayı değildir; her takvim bir yaklaşıklık seçer ve hatasını biriktirir.</p></article><article><h2>Alan nasıl bilir?</h2><p>Takvim bilimi gökbilimin ölçtüğü sürelerle kuralların aritmetiğini karşılaştırır. Tarihçi ise bir belgedeki tarihi, o belgenin hangi takvimi, hangi yılbaşını ve hangi gün başlangıcını kullandığını bilerek çevirir; haftanın günü gibi bağımsız bir bilgi çevirinin sağlamasıdır.</p></article><article><h2>Komşu sayfalar ve tarafsızlık</h2><p>Ay'ın evreleri ve mevsimler için <a href="ay-evreleri.html">Ay Evreleri, Tutulmalar ve Mevsimler</a>, yörüngeler için <a href="kepler-yasalari.html">Kepler Yasaları</a> ve <a href="gunes-sistemi.html">Güneş Sistemi</a>. Dinî takvimlerde sayfa yalnız yayımlanmış aritmetik kuralları hesaplar; dinî uygulamanın nasıl belirleneceğine karar vermez.</p></article></section>
+
+
 
 <div class="tk-tabs" role="tablist" aria-label="Takvim bölümleri"><button type="button" class="app-btn-ghost" id="tab-gok" role="tab" aria-controls="panel-gok" aria-selected="true" tabindex="0">01 · Gökteki üç saat</button><button type="button" class="app-btn-ghost" id="tab-jg" role="tab" aria-controls="panel-jg" aria-selected="false" tabindex="-1">02 · Jülyen ve Gregoryen</button><button type="button" class="app-btn-ghost" id="tab-ay" role="tab" aria-controls="panel-ay" aria-selected="false" tabindex="-1">03 · Hicrî, Rumî ve ötekiler</button><button type="button" class="app-btn-ghost" id="tab-cevir" role="tab" aria-controls="panel-cevir" aria-selected="false" tabindex="-1">04 · Tarih çevirici</button><button type="button" class="app-btn-ghost" id="tab-tarihci" role="tab" aria-controls="panel-tarihci" aria-selected="false" tabindex="-1">05 · Tarihçinin işi</button></div>
 
@@ -57,7 +78,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="tk-stats" aria-live="polite"><div class="tk-stat"><small>Hesap: 86&#8239;400 × Y / (Y + 1)</small><strong id="sdCalc"></strong></div><div class="tk-stat"><small>Kaynaktaki değer</small><strong id="sdSrc"></strong></div><div class="tk-stat"><small>Fark</small><strong id="sdDiff"></strong></div><div class="tk-stat"><small>Güneş günü − yıldız günü</small><strong id="sdGap"></strong></div></div>
 </section>
 
-<section class="tk-sec"><h2>Ayışık takvim: kaç yılda kaç ay?</h2>
+<section class="tk-sec"><h2>Ay ve Güneş takvimini uzlaştırmak için kaç ay gerekir?</h2>
 <p class="tk-note">Ay ile yılı birlikte izleyen bir takvim, Y yılda tam M ay sayar ve bu döngüyü yineler. Tropik yılın sinodik aya oranı 12,368266…; zincir kesir yaklaşımları bu oranın en iyi kesirleridir. Bir satır seç ya da kendi döngünü yaz.</p>
 <div class="tk-table-wrap"><table class="tk-table"><caption>Zincir kesir yaklaşımları: M / Y ≈ 12,368266. Hata, M sinodik ay ile Y tropik yıl arasındaki farktır (+: aylar uzun).</caption><thead><tr><th class="l" scope="col">Döngü</th><th scope="col">Ortalama yıl</th><th scope="col">Döngü başına hata</th><th scope="col">1 günlük kayma</th></tr></thead><tbody id="cfRows"></tbody></table></div>
 </section>
@@ -145,10 +166,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <p class="tk-quote">“Hicrii kamerî takvim ötedenberi olduğu üzere ahvali mahsusada kullanılır.” (698 sayılı Kanun, 3. madde; Resmî Ceride, 2 Ocak 1926, sayı 260)</p></article></div>
 </section>
 
-<section class="tk-sec"><h2>Başka ayışık ve güneş takvimleri</h2>
+<section class="tk-sec"><h2>Ay ve Güneş döngülerini izleyen takvimler</h2>
 <div class="tk-grid"><div class="tk-cards" style="grid-template-columns:1fr">
-<article class="tk-card"><h3>İbrani takvimi: Metonik döngü</h3><p>Bugün Yahudi dinî yaşamında kullanılan ayışık takvim. 19 yıllık döngünün 3., 6., 8., 11., 14., 17. ve 19. yılları 13 aylıktır (eklenen ay I. Adar). Ortalama ay (molad aralığı) 29 gün 12 saat 793 “parça”, yaklaşık 29,530594 gün; buradan çıkan ortalama yıl yaklaşık 365,2468 gün, yani takvim yaklaşık 216 yılda bir gün kayar. Ortak yıl 353, 354 ya da 355 gün, artık yıl 383–385 gün sürer.</p></article>
-<article class="tk-card"><h3>Çin takvimi</h3><p>Ayışık: aylar yeni ay gününde başlar ve takvim hesaplandığı yere duyarlıdır. Yıl 12 ya da 13 ay, 353–355 ya da 383–385 gündür. Artık ay, ana güneş terimlerinden (<em>zhongqi</em>) hiçbirini içermeyen ilk aydır. 1645–1913 arasında Shíxiàn takvimi kullanıldı.</p></article>
+<article class="tk-card"><h3>İbrani takvimi: Metonik döngü</h3><p>Bugün Yahudi dinî yaşamında kullanılan ay-güneş takvimi. 19 yıllık döngünün 3., 6., 8., 11., 14., 17. ve 19. yılları 13 aylıktır (eklenen ay I. Adar). Ortalama ay (molad aralığı) 29 gün 12 saat 793 “parça”, yaklaşık 29,530594 gün; buradan çıkan ortalama yıl yaklaşık 365,2468 gün, yani takvim yaklaşık 216 yılda bir gün kayar. Ortak yıl 353, 354 ya da 355 gün, artık yıl 383–385 gün sürer.</p></article>
+<article class="tk-card"><h3>Çin takvimi</h3><p>Aylar yeni ay gününde başlar. Hesapta gözlem yeri önemlidir. Yıl 12 ya da 13 ay, 353–355 ya da 383–385 gündür. Artık ay, ana güneş terimlerinden (<em>zhongqi</em>) hiçbirini içermeyen ilk aydır. 1645–1913 arasında Shíxiàn takvimi kullanıldı.</p></article>
 <article class="tk-card"><h3>İran'ın Hicrî şemsî takvimi</h3><p>Yıl kuzey yarıkürenin ilkbahar ılımında, Gregoryen 21 Mart dolaylarında başlar; ılım Tahran saatiyle öğleden önceyse o gün 1 Ferverdin'dir. İlk altı ay 31, sonraki beş ay 30, son ay 29 ya da 30 gün. 31 Mart 1925'te yasalaştı; çıkış noktası 622'deki Hicret. Artık yılı bir kural değil gökbilimsel hesap belirler.</p></article>
 </div>
 <aside class="tk-panel"><h2>İbrani yılı Metonik döngüde</h2>
@@ -254,7 +275,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="tk-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
+<details class="tk-sources" data-reading-sources><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Tropical_year" rel="noopener">Tropical year</a>, <a href="https://en.wikipedia.org/wiki/Lunar_month" rel="noopener">Lunar month</a>, <a href="https://en.wikipedia.org/wiki/Sidereal_time" rel="noopener">Sidereal time</a>, <a href="https://en.wikipedia.org/wiki/Metonic_cycle" rel="noopener">Metonic cycle</a>, <a href="https://en.wikipedia.org/wiki/Julian_calendar" rel="noopener">Julian calendar</a>, <a href="https://en.wikipedia.org/wiki/Gregorian_calendar" rel="noopener">Gregorian calendar</a>, <a href="https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar" rel="noopener">Adoption of the Gregorian calendar</a>, <a href="https://en.wikipedia.org/wiki/Julian_day" rel="noopener">Julian day</a>, <a href="https://en.wikipedia.org/wiki/Date_of_Easter" rel="noopener">Date of Easter</a>, <a href="https://en.wikipedia.org/wiki/Islamic_calendar" rel="noopener">Islamic calendar</a>, <a href="https://en.wikipedia.org/wiki/Tabular_Islamic_calendar" rel="noopener">Tabular Islamic calendar</a>, <a href="https://en.wikipedia.org/wiki/Rumi_calendar" rel="noopener">Rumi calendar</a>, <a href="https://en.wikipedia.org/wiki/Hebrew_calendar" rel="noopener">Hebrew calendar</a>, <a href="https://en.wikipedia.org/wiki/Chinese_calendar" rel="noopener">Chinese calendar</a>, <a href="https://en.wikipedia.org/wiki/Solar_Hijri_calendar" rel="noopener">Solar Hijri calendar</a>, <a href="https://en.wikipedia.org/wiki/Year_zero" rel="noopener">Year zero</a>, <a href="https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates" rel="noopener">Old Style and New Style dates</a>.</li>
 <li>Vikipedi (Türkçe): <a href="https://tr.wikipedia.org/wiki/Rumi_takvim" rel="noopener">Rumi takvim</a> (125 sayılı kanun, ay adları ve gün sayıları).</li>
 <li>TDV İslâm Ansiklopedisi: <a href="https://islamansiklopedisi.org.tr/takvim" rel="noopener">Takvim</a> (Osmanlı malî yılı: 1677 fermanı, 1 Mart yılbaşı, sıvış yılları 1255, 1288, 1321).</li>
@@ -444,7 +465,48 @@ function resetGok(){$('lsY').value=19;$('lsM').value=235;$('lrTarget').value='tr
 $('gokReset').onclick=resetGok;
 
 /* ---------- 2. Jülyen ve Gregoryen ---------- */
-const ADOPT=[['İspanya, Portekiz, İtalya, Polonya–Litvanya',[1582,10,4],[1582,10,15],'Papalık bulgusunun öngördüğü gün'],['Fransa',[1582,12,9],[1582,12,20],''],['Büyük Britanya ve kolonileri',[1752,9,2],[1752,9,14],'Takvim Yasası 1750; yılbaşı da 25 Mart\'tan 1 Ocak\'a alındı'],['İsveç',[1753,2,17],[1753,3,1],'1700–1712 arasındaki aşamalı deneme başarısız oldu; 1712\'de bir kez 30 Şubat yaşandı'],['Rusya',[1918,1,31],[1918,2,14],'24 Ocak 1918 kararnamesi'],['Osmanlı (Rumî takvim)',null,null,'1917 kanunu (Türkçe kaynaklarda 125 sayılı); yıl sayısı 1926\'ya dek Rumî kaldı'],['Yunanistan',[1923,2,15],[1923,3,1],'Yalnız dünyevi işlerde']];
+const ADOPT=[['İspanya, Portekiz, İtalya, Polonya–Litvanya',[1582,10,4],[1582,10,15],'Papalık fermanında belirtilen gün'],['Fransa',[1582,12,9],[1582,12,20],''],['Büyük Britanya ve kolonileri',[1752,9,2],[1752,9,14],'Takvim Yasası 1750; yılbaşı da 25 Mart\'tan 1 Ocak\'a alındı'],['İsveç',[1753,2,17],[1753,3,1],'1700–1712 arasındaki aşamalı deneme başarısız oldu; 1712\'de bir kez 30 Şubat yaşandı'],['Rusya',[1918,1,31],[1918,2,14],'24 Ocak 1918 kararnamesi'],['Osmanlı (Rumî takvim)',null,null,'1917 kanunu (Türkçe kaynaklarda 125 sayılı); yıl sayısı 1926\'ya dek Rumî kaldı'],['Yunanistan',[1923,2,15],[1923,3,1],'Yalnız dünyevi işlerde']];
+
+function compareNights() {
+  const [, oldDate, newDate] = ADOPT[Number($("gece-yer").value)];
+  const start = T.julToJdn(...oldDate);
+  const nights = Number($("gece-adim").value);
+  const common = $("gece-esle").checked;
+  const skipped = T.gregToJdn(...newDate) - T.gregToJdn(...oldDate) - 1;
+  const label = (j, greg) => {
+    const date = greg ? T.jdnToGreg(j) : T.jdnToJul(j);
+    return date.d + " " + T.MONTHS[date.m-1];
+  };
+  const dates = [label(start, common), label(start+nights, common || nights > 0)];
+  const days = [start, start+nights].map(j => T.WEEKDAYS[T.dow(j)]);
+  const sheets = dates.map((date,i) => {
+    const x = 89 + i*182, color = i ? "#ffcf87" : "#75ebd3";
+    return '<g transform="translate(' + x + ' 0)">' +
+      '<rect x="-75" y="16" width="150" height="116" rx="9" fill="#203951"/>' +
+      '<rect x="-75" y="16" width="150" height="30" rx="8" fill="' + color + '"/>' +
+      '<text y="37" fill="#102032">' + (i ? "Bugün" : "Giriş") + '</text>' +
+      '<text y="76" font-size="21">' + date + '</text><text y="99">' + days[i] + '</text>' +
+      '<text y="121" fill="' + color + '">' + (common || (i && nights) ? "Gregoryen" : "Jülyen") + '</text></g>';
+  });
+  const track = [0,1,2,3].map(i => {
+    const x = 45 + 90*i, active = i <= nights;
+    return '<circle cx="' + x + '" cy="161" r="' + (i === nights ? 10 : 6) +
+      '" fill="' + (active ? "#ffcf87" : "#6a8296") + '"/><text x="' + x +
+      '" y="194" fill="' + (active ? "#ffffff" : "#afc0d6") + '">' + (start+i) + '</text>';
+  });
+  $("gece-yaprak").innerHTML = sheets.join("") + '<path d="M45 161H315" stroke="#7695b0" stroke-width="3"/>' +
+    '<path d="M45 161h' + nights*90 + '" stroke="#ffcf87" stroke-width="4"/>' + track.join("");
+  $("gece-sayi").textContent = nights;
+  $("gece-sonuc").textContent = (nights ?
+    dates[0] + " " + days[0] + " ile " + dates[1] + " " + days[1] + " arasında " + nights + " gece var. " +
+    (common ? "İki tarih artık aynı takvimde. Sayaçtaki aralık değişmedi." : "Yerel takvimde " + skipped + " tarih atlandı.") :
+    dates[0] + " " + days[0] + ". Henüz ilk gecedesin. İki yaprakta da gün numarası " + start + ".");
+}
+$("gece-yer").addEventListener("change", compareNights);
+$("gece-esle").addEventListener("change", compareNights);
+$("gece-adim").addEventListener("input", compareNights);
+compareNights();
+
 function buildAdopt(){$('adRows').innerHTML=ADOPT.map(([name,o,n,note])=>{let a,b,last,first;
   if(o){last=T.julToJdn(o[0],o[1],o[2]);first=T.gregToJdn(n[0],n[1],n[2]);a=`${dstr({y:o[0],m:o[1],d:o[2]})} ${T.WEEKDAYS[T.dow(last)]}`;b=`${dstr({y:n[0],m:n[1],d:n[2]})} ${T.WEEKDAYS[T.dow(first)]}`;}
   else{last=T.rumiToJdn(1332,2,15).j;first=T.rumiToJdn(1333,3,1).j;a=`15 Şubat 1332 ${T.WEEKDAYS[T.dow(last)]}`;b=`1 Mart 1333 ${T.WEEKDAYS[T.dow(first)]}`;}

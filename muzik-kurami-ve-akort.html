@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Müzik Kuramı ve Akort: Harmonikler, Komalar ve Makam Perdeleri</title>
-<meta name="description" content="Do’dan başlayıp on iki beşli yüksel. Yedi oktavı geri aldığında başlangıç sesine ne kadar yaklaştığını ölç ve iki sesi yan yana dinle.">
+<meta name="description" content="Do’dan on iki beşli çık. İlk sesle son ses arasındaki küçük farkı gör ve tek bir beşliyi daraltmakla düzeltmeyi on iki beşliye bölmek arasındaki farkı dene.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -70,13 +70,33 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .mk-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-musiki.js"></script>
 </head>
 <body class="app-page" data-page="muzik-kurami-ve-akort">
 <main class="app-content">
 <h1>Müzik Kuramı ve Akort</h1>
-<p class="hint">Her beşliyi aynı oranda kur. On iki adımın sonunda başlangıçtaki do ile son sesi birlikte çalarsan sesin şiddeti dalgalanacak mı?</p>
+
+<section class="field-study" id="koma-payi" data-after-concepts aria-labelledby="pay-baslik">
+  <h3 id="pay-baslik">Fazlalığı kaç beşliye bölelim?</h3>
+  <p>Her sütun bir beşli. Kesikli çizgi saf beşlinin yerini, aşağı sarkan çubuklar kaç sent kestiğini gösteriyor. Önce tek aralığı daralt, sonra aynı düzeltmeyi daha çok aralığa yay.</p>
+  <svg id="pay-cizim" viewBox="0 0 360 220" role="img" aria-label="On iki beşlinin her birinden çıkarılan sent miktarı" aria-describedby="pay-sonuc">
+    <path d="M28 51H350M28 101H350M28 151H350" stroke="#456079"/>
+    <path d="M28 51H350" stroke="#f8e8c3" stroke-width="2" stroke-dasharray="4 3"/>
+    <g font-size="13"><text x="14" y="55">0</text><text x="14" y="105">10</text><text x="14" y="155">20</text></g>
+    <text x="180" y="26">Saf beşliden kesilen pay (sent)</text>
+    <g id="pay-sutun"></g>
+    <text x="180" y="210" fill="#b9d2eb">Beşlinin sırası</text>
+  </svg>
+  <div class="field-row">
+    <label for="pay-adet">Daralan beşli sayısı <b id="pay-sayi"></b></label>
+    <input id="pay-adet" type="range" min="0" max="12" step="1" value="1">
+  </div>
+  <output id="pay-sonuc" for="pay-adet" aria-live="polite"></output>
+  <p>Önce 0’ı, sonra 1’i, 6’yı ve 12’yi seç. Hangi seçimde hem başladığın sese dönüyor hem de bütün beşlileri aynı genişlikte tutuyorsun?</p>
+</section>
+
 
 <div class="mk-sound" aria-label="Ses denetimi">
 <div class="mk-field"><label for="vol">Ses düzeyi <output id="volOut">40 %</output></label><input type="range" id="vol" min="0" max="100" step="5" value="40"></div>
@@ -237,7 +257,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <article><h2>İcra: ölçümler ve tartışma</h2><p>Bozkurt, Yarman, Karaosmanoğlu ve Akkoç (2009), ustaların 128 kaydında perde yüksekliklerini otomatik olarak ölçüp çeşitli kuramlarla karşılaştırdı. Rast'ta segah için 16 ve 17 koma dolayında iki ayrı tepe buldular; AEU bunlardan yalnızca ikincisine karşılık gelir. Uşşak, Saba, Hüzzam ve Karcığar gibi makamlarda bazı perdelerin AEU'nun 24 perdesine uymadığı, çalgıcıların 1980'lerin sonundan beri bu perdeleri koma adımlarıyla ayrıca işaretlediği de aynı çalışmada aktarılır. Yarman ve Beşiroğlu (2008) bu uyumsuzluğun kuramın kuruluşundaki "çeyrek ses" kaygısından kaynaklandığını savunur ve 79 sesli bir sistem önerir. Ozan Yarman hem 2009 ölçüm çalışmasının yazarlarından biri hem de alternatif perde sistemleri öneren bir kuramcıdır; bu, okurken akılda tutulmalıdır. AEU'yu bugün de savunan kuramcılar vardır. Aynı çalışmanın aktardığı bir gözleme göre (Zannos, 1990) segahın yeri konusunda bazı okullar daha tiz, bazıları daha pes bir perdeyi yeğler. Bu sayfa bir sistemi ötekine üstün tutmaz; kuramsal değerleri ve ölçülen bölgeyi yan yana gösterir.</p></article></div>
 </section>
 
-<p class="mk-note">İlgili sayfalar: <a href="duran-dalgalar.html">Duran dalgalar</a> · <a href="fourier-ses.html">Fourier ve ses</a> · <a href="ses-sentezleyici.html">Ses sentezleyici</a> · <a href="dalga-superpozisyonu.html">Dalga süperpozisyonu ve vuru</a> · <a href="pisagor.html">Pisagor teoremi</a> (adı aynı okula bağlanan bir başka buluş).</p>
+<p data-reading-next class="mk-note">İlgili sayfalar <a href="duran-dalgalar.html">Duran dalgalar</a> · <a href="fourier-ses.html">Fourier ve ses</a> · <a href="ses-sentezleyici.html">Ses sentezleyici</a> · <a href="dalga-superpozisyonu.html">Dalga süperpozisyonu ve vuru</a> · <a href="pisagor.html">Pisagor teoremi</a> (adı aynı okula bağlanan bir başka buluş).</p>
 
 <section id="besliyi-tasima-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="besliyi-tasima-baslik">
   <h2 id="besliyi-tasima-baslik">Beşliyi Do’dan Re’ye taşırsan ne değişir?</h2>
@@ -264,7 +284,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </div>
 </section>
 
-<details class="mk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="mk-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük sayılarda binler dar boşlukla ayrılır. Aralıklar sent olarak verilir (1200 · log₂ oran). Mutlak frekanslar La4 = 440 Hz eşit akortuna göredir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; Esc tuşu sesi keser. Hesap çekirdeği <code>window.TuningLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Sınırlar: harmonikler idealdir (tam katlar, sıfır faz). Pürüzlülük modeli saf sinüs çiftlerinin ortalama yargılarına uydurulmuş tek bir eğridir; kişiden kişiye fark, ses düzeyi, süre, bağlam ve kültür modelde yoktur. Akort tabloları kuramsal değerlerdir: gerçek çalgılarda akort payı, telin harmonik dışılığı ve icracının perde oynatması bunlara eklenir. Makam bölümündeki ölçüm bilgisi yayımlanmış bir çalışmanın özetidir; sayfa yeni bir ölçüm yapmaz. Ses Web Audio ile tarayıcıda üretilir, hiçbir yere gönderilmez ve kaydedilmez.</p>
 <ul>
@@ -958,6 +978,32 @@ document.querySelectorAll('canvas.mk-canvas').forEach((c) => ro.observe(c));
 new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 updateHS(); updateDS(); updateTN(); updateED(); updateMK();
 select('hs');
+})();
+</script>
+<script>
+(() => {
+  const { JUST_FIFTH, PYTH_COMMA } = window.TuningLab;
+  const count = document.getElementById("pay-adet");
+  const fmt = n => n.toFixed(2).replace(".", ",");
+  function retune() {
+    const n = Number(count.value), cut = n ? PYTH_COMMA/n : 0;
+    document.getElementById("pay-sayi").textContent = n;
+    document.getElementById("pay-sutun").innerHTML = Array.from({length: 12}, (_, i) => {
+      const x = 41 + 27*i, h = i < n ? cut*5 : 0;
+      return '<g transform="translate(' + x + ' 0)">' +
+        '<path d="M0 51v' + h + '" stroke="#f2bf77" stroke-width="12"/>' +
+        '<circle cy="' + (51+h) + '" r="5" fill="' + (h ? "#ffe3a8" : "#72ead6") + '"/>' +
+        '<text y="188" font-size="13">' + (i+1) + '</text></g>';
+    }).join("");
+    const width = fmt(JUST_FIFTH-cut);
+    document.getElementById("pay-sonuc").textContent = n === 0 ?
+      "Tüm beşliler saf. Yedi oktavı " + fmt(PYTH_COMMA) + " sent aştın." :
+      fmt(PYTH_COMMA) + " senti " + n + " aralığa böldün. Her birinden yaklaşık " +
+      fmt(cut) + " sent kesince her biri " + width + " sent oldu. " +
+      (n === 12 ? "Hepsi eşit." : "Kalan " + (12-n) + " beşli saf.") + " On iki beşlinin toplamı tam yedi oktav.";
+  }
+  count.addEventListener("input", retune);
+  retune();
 })();
 </script>
 </body>

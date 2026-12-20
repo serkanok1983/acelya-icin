@@ -1,4 +1,6 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Akademik Yazma ve Kaynak Kullanımı: İddia, Kanıt, Alıntı ve Atıf</title><meta name="description" content="Diyet öyküsünden dört sözcük seç. Bir alıntıyı kısaltırken yorumunun hangi dayanağını kaybettiğini bul. Sonra bir haberin iddiasını kaza kayıtlarıyla sına."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Akademik Yazma ve Kaynak Kullanımı: İddia, Kanıt, Alıntı ve Atıf</title><meta name="description" content="Diyet öyküsünden dört sözcük seç. Bir alıntıyı kısaltırken yorumunun hangi dayanağını kaybettiğini bul. Sonra bir haberin iddiasını kaza kayıtlarıyla sına."><link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .ay-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.ay-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.ay-intro h2{font-size:.95rem;margin:0 0 6px}.ay-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .ay-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.ay-tabs button{flex:1 1 140px;padding:13px 8px;font:inherit;font-size:.84rem;min-height:44px}.ay-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .ay-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:18px;align-items:start}.ay-grid>div,.ay-grid>aside{min-width:0}.ay-grid.eq{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -55,9 +57,77 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @media(max-width:760px){.ay-grid.eq,.ay-cmp,.ay-intro,.ay-grid,.ay-cards,.ay-cards.c3{grid-template-columns:1fr}.ay-panel{padding:14px}.ay-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:30%}.ay-three{grid-template-columns:1fr 1fr}#eFields{grid-template-columns:1fr}body.app-page table.ay-table.stack thead{display:none}body.app-page table.ay-table.stack tr{display:block;border-bottom:1px solid var(--border)}body.app-page table.ay-table.stack th,body.app-page table.ay-table.stack td{display:block;border:0!important;padding:5px 11px}body.app-page table.ay-table.stack tbody th{padding-top:10px}body.app-page table.ay-table.stack td::before{content:attr(data-label)': ';color:var(--text-muted);font-size:.78rem}}
 </style><script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
-</head><body class="app-page" data-page="akademik-yazma-ve-kaynak-kullanimi"><main class="app-content"><h1>Akademik Yazma ve Kaynak Kullanımı</h1><p class="hint">“Gece gündüz” çalışan bir ustanın yanında kimse olmadığını söyleyebilir misin? Ömer Seyfettin’in <em>Diyet</em> öyküsünde alıntıyı iki sözcük geriden başlat. Bu kez hangi yorumu metne dayandırabilirsin?</p>
+</head><body class="app-page" data-page="akademik-yazma-ve-kaynak-kullanimi"><main class="app-content"><h1>Akademik Yazma ve Kaynak Kullanımı</h1>
+<section id="uc-haber" class="field-study" data-after-concepts aria-labelledby="haber-soru">
+  <h3 id="haber-soru">Üç haber, kaç ayrı sayım?</h3>
+  <p>Bir okul şenliğini anlatan üç kurmaca haberde de “60 giriş” yazıyor. A gazetesi kapıdaki turnikenin dökümünü aldı. Diğer iki haberi hazırlayanların bilgiyi nereden aldığını değiştir. Oklar bilginin kaynaktan habere nasıl ulaştığını gösteriyor.</p>
+  <svg viewBox="0 0 318 243" role="img" aria-labelledby="haber-soru" aria-describedby="haber-yorum">
+    <defs>
+      <marker id="haber-ok" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0 0L8 4L0 8Z" fill="#ffcd77"/>
+      </marker>
+    </defs>
+    <text x="72" y="26" fill="#91e4d5">İlk kayıt</text>
+    <text x="228" y="26">Haber</text>
+    <g id="haber-yol" stroke="#ffcd77" stroke-width="2.5" fill="none" marker-end="url(#haber-ok)"></g>
+    <g id="haber-kayit"></g>
+    <g fill="#e6eef4" stroke="#e6eef4">
+      <path d="M175 39H267L281 53V91H175Z"/>
+      <path d="M175 108H267L281 122V160H175Z"/>
+      <path d="M175 177H267L281 191V229H175Z"/>
+    </g>
+    <g fill="#132a3e">
+      <text x="228" y="60">A gazetesi</text><text x="228" y="81">60 giriş</text>
+      <text x="228" y="129">B gazetesi</text><text x="228" y="150">60 giriş</text>
+      <text x="228" y="198">C gazetesi</text><text x="228" y="219">60 giriş</text>
+    </g>
+  </svg>
+  <div class="field-row">
+    <label for="haber-b">B’nin dayanağı</label>
+    <select id="haber-b"><option value="turnike">Turnike dökümü</option><option value="b">B muhabirinin sayımı</option></select>
+  </div>
+  <div class="field-row">
+    <label for="haber-c">C’nin dayanağı</label>
+    <select id="haber-c"><option value="aktar">B’nin haberi</option><option value="turnike">Turnike dökümü</option><option value="c">C muhabirinin sayımı</option></select>
+  </div>
+  <output id="haber-yorum" for="haber-b haber-c" aria-live="polite"></output>
+  <p>C gazetesi B’nin haberini aktarırken B’nin dayanağını değiştir. C’nin cümlesi aynı kaldığı hâlde okur hangi kayda kadar geri gitmeli? Üç ayrı sayım olsa “60 farklı kişi geldi” yazabilir miydin?</p>
+</section>
+<script>
+(() => {
+  const el = id => document.getElementById("haber-" + id);
+  const sources = {
+    turnike: {label: "Turnike", y: 65},
+    b: {label: "B muhabiri", y: 134},
+    c: {label: "C muhabiri", y: 203},
+  };
+  function update() {
+    const b = el("b").value, c = el("c").value;
+    const first = ["turnike", b, c === "aktar" ? b : c], used = [...new Set(first)];
+    el("kayit").innerHTML = used.map(key => {
+      const {label,y} = sources[key];
+      return '<g data-sayim="'+key+'"><rect x="14" y="'+(y-26)+'" width="116" height="52" rx="8" fill="#183e48" stroke="#91e4d5"/>'+
+        '<text x="72" y="'+(y-5)+'">'+label+'</text><text x="72" y="'+(y+16)+'" fill="#91e4d5">60 giriş</text></g>';
+    }).join("");
+    el("yol").innerHTML = ["turnike",b,c].map((key,i) => {
+      const target = 65 + i*69;
+      const d = key === "aktar" ? "M282 134H301V203H285" :
+        "M131 "+sources[key].y+"C156 "+sources[key].y+" 147 "+target+" 171 "+target;
+      return '<path data-kaynak="'+key+'" d="'+d+'"/>';
+    }).join("");
+    const base = used.length === 1 ? "Üç haber de aynı turnike dökümüne dayanıyor." :
+      used.length === 2 ? "Turnikenin yanı sıra "+(b === "b" ? "B" : "C")+" muhabiri de kapıdaki girişleri saymış." :
+      "Turnike ve iki muhabir girişleri birbirinden bağımsız saymış.";
+    const chain = c === "aktar" ? " C, B’yi aktarıyor. C’deki sayının kaynağı "+(b === "b" ? "B muhabirinin sayımı." : "turnike dökümü.") : "";
+    el("yorum").textContent = "3 haber, "+used.length+" ayrı sayım. "+base+chain+" Sayılan her geçişte kapıdan farklı birinin girdiğini biliyor musun?";
+  }
+  document.getElementById("uc-haber").addEventListener("input", update);
+  update();
+})();
+</script>
 
-<section class="ay-intro" aria-label="Bu sayfanın temel fikirleri"><article><h2>İddianı daralt</h2><p>“Yol açılınca kaza sayısı düştü” cümlesinde bir tarih ve iki sayıyla başlayabilirsin. “Yol kazaları azalttı” yazdığında senden değişimin nedenini de açıklaman beklenir.</p></article><article><h2>Kaynağın izini sür</h2><p>Aynı haberi üç gazetede okudun. Üçü de tek bir açıklamayı aktarıyorsa elinde kaç bağımsız kanıt var? Başlıktan asıl kayda git ve sayının nasıl elde edildiğini araştır.</p></article><article><h2>Önce mantık</h2><p>Bir argümanın geçerli olup olmadığını <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfası anlatır; bilgi ve gerekçe kavramlarını <a href="epistemoloji.html">Epistemoloji</a> tartışır. Bu sayfa o araçları yazıya döker: argümanı paragraflara, kanıtı kaynaklara bağlar.</p></article></section>
+
+<details class="reading-further"><summary>Yazarken sorabileceğin üç soru</summary><section class="ay-intro" aria-label="Bu sayfanın temel fikirleri"><article><h2>İddianı daralt</h2><p>“Yol açılınca kaza sayısı düştü” cümlesinde bir tarih ve iki sayıyla başlayabilirsin. “Yol kazaları azalttı” yazdığında senden değişimin nedenini de açıklaman beklenir.</p></article><article><h2>Kaynağın izini sür</h2><p>Aynı haberi üç gazetede okudun. Üçü de tek bir açıklamayı aktarıyorsa elinde kaç bağımsız kanıt var? Başlıktan asıl kayda git ve sayının nasıl elde edildiğini araştır.</p></article><article><h2>Önce mantık</h2><p>Bir argümanın geçerli olup olmadığını <a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a> sayfası anlatır; bilgi ve gerekçe kavramlarını <a href="epistemoloji.html">Epistemoloji</a> tartışır. Bu sayfa o araçları yazıya döker: argümanı paragraflara, kanıtı kaynaklara bağlar.</p></article></section></details>
 
 <section id="mansetten-bulguya-atolyesi" class="workshop-response" data-lesson-workshop aria-labelledby="bulgu-baslik">
   <h2 id="bulgu-baslik">Bu manşet araştırma özetine girer mi?</h2>
@@ -223,12 +293,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <p class="ay-note">Sorular tohumlu rastgele üretilir: aynı düzey ve tohum hep aynı soruyu verir. Yazılı yanıtlarda büyük–küçük harf (İ/i ve I/ı Türkçe kurala göre), şapkalı harfler, fazladan boşluk ve noktalama önemsenmez. Metin içi atıf sorularında tırnak türü, “&amp;/ve/and”, “p./s.”, “pp./ss.” ve “et al./vd.” farkı kabul edilir; ad, yıl ve sayfanın sırası, aralarındaki işaretler ve tek sayfada “p.”, aralıkta “pp.” ayrımı denetlenir. Bu sekmedeki alıştırma yanıtları yalnızca oturum boyunca tutulur.</p></aside></div>
 </section>
 
-<section class="ay-next" aria-labelledby="nextH"><h2 id="nextH">Bundan sonra</h2>
+<section class="ay-next" data-reading-next aria-labelledby="nextH"><h2 id="nextH">Bundan sonra</h2>
 <p>Bu sayfa “Dil ve Yazı” önşart dizisinin son durağıdır. Dizinin öbür halkaları ve bu sayfadaki araçları derinleştiren sayfalar:</p>
 <ul><li><a href="mantik-ve-argumantasyon.html">Mantık ve Argümantasyon</a>: geçerli çıkarım, karşı örnek ve safsatalar; bir tezin gerekçeleriyle bağını sınamak.</li><li><a href="epistemoloji.html">Epistemoloji</a>: bilgi, gerekçe ve tanıklık; bir kaynağa güvenmenin felsefi temeli.</li><li><a href="bilim-felsefesi.html">Bilim Felsefesi</a>: bilimsel iddiaların nasıl sınandığı, kuramların nasıl seçildiği.</li><li><a href="anlati-yapisi-ve-edebiyat-cozumlemesi.html">Anlatı Yapısı ve Edebiyat Çözümlemesi</a>: bir metni yakından okumak; alıntıyı çözümlemeye bağlamak.</li><li><a href="turkce-dilbilgisinin-temelleri.html">Türkçe Dil Bilgisinin Temelleri</a>: sözcük türleri ve cümle ögeleri.</li></ul>
 <p>Üniversitede bu konu ilk yılın “Akademik Türkçe”, “Türk Dili” ya da “Akademik Yazma” derslerinde ve “Araştırma Yöntemleri” derslerinde sürer; her bölümün bitirme projesi ve tezi aynı iskeleti ister. Alanına göre APA (psikoloji, eğitim), Chicago (tarih, sanat), İSNAD (ilahiyat, sosyal bilimler) ya da başka bir sistemle (ör. mühendislikte numaralı sistemler) çalışacaksın.</p></section>
 
-<details class="ay-sources"><summary>Kaynaklar, metin notları ve sayı biçimi</summary>
+<details class="ay-sources" data-reading-sources><summary>Kaynaklar, metin notları ve sayı biçimi</summary>
 <p>Açılan kaynaklar: <a href="https://www.isnadsistemi.org/guide/isnad2/isnad-dipnotlu/2-kitap/2-2-kitap-tek-yazarli/" rel="noopener">İSNAD 2, Kitap-Tek Yazarlı (dipnotlu)</a> · <a href="https://www.isnadsistemi.org/guide/isnad2/isnad-dipnotlu/14-makale/14-1-makale-arastirma-tek-yazarli-cok-yazarli/" rel="noopener">İSNAD 2, Makale-Araştırma</a> · <a href="https://www.isnadsistemi.org/guide/isnad2/isnad-dipnotlu/25-internet-sitesi/" rel="noopener">İSNAD 2, İnternet Sitesi</a> · <a href="https://www.isnadsistemi.org/guide/isnad2/isnad-dipnotlu/1-genel-ilkeler/" rel="noopener">İSNAD 2, Genel İlkeler</a> · <a href="https://www.isnadsistemi.org/guide/isnad2/isnad-metinici/2-kitap-2/2-2-kitap-tek-yazarli-2/" rel="noopener">İSNAD 2 metin içi, Kitap</a> · <a href="https://www.isnadsistemi.org/guide/isnad2/akademik-yazim/20-atif-ve-alinti-yapmak/" rel="noopener">İSNAD 2, Atıf ve Alıntı Yapmak</a> (40 sözcükten uzun alıntı ayrı paragraf; tırnaksız aktarım intihal sayılabilir) · <a href="https://www.isnadsistemi.org/guide/isnad2/akademik-yazim/21-aktarim-yapmak/" rel="noopener">İSNAD 2, Aktarım Yapmak</a> (“akt.”) · <a href="https://www.isnadsistemi.org/guide/isnad2/akademik-yazim/1-yayin-etigi/1-1-yayin-etigi-ihlalleri/" rel="noopener">İSNAD 2, Yayın Etiği İhlalleri</a> · <a href="https://www.chicagomanualofstyle.org/tools_citationguide.html" rel="noopener">Chicago-Style Citation Quick Guide</a> (giriş sayfası) · <a href="https://tr.wikisource.org/wiki/Diyet" rel="noopener">Vikikaynak, Ömer Seyfettin, “Diyet”</a> (ilk yayım: Yeni Mecmua, 10 Ocak 1918, sayı 27) · <a href="https://tr.wikisource.org/wiki/Yeni_Sanatk%C3%A2r" rel="noopener">Vikikaynak, Ahmet Haşim, “Yeni Sanatkâr”</a>.</p>
 <p>APA ve Chicago kuralları için açılan ikincil rehberler: <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/in_text_citations_author_authors.html" rel="noopener">Purdue OWL, APA 7 metin içi atıf</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_author_authors.html" rel="noopener">Purdue OWL, APA 7 kaynakçada yazarlar</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_articles_in_periodicals.html" rel="noopener">Purdue OWL, APA 7 makaleler</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_electronic_sources.html" rel="noopener">Purdue OWL, APA 7 elektronik kaynaklar</a> · <a href="https://owl.purdue.edu/owl/research_and_citation/chicago_manual_18th_edition/cmos_formatting_and_style_guide/periodicals.html" rel="noopener">Purdue OWL, Chicago 18 süreli yayınlar</a> · <a href="https://libguides.up.edu/chicago/whats_new" rel="noopener">University of Portland, Chicago 18’de yenilikler</a> · <a href="https://academictutorials.massey.ac.nz/referencing/chicago-17th-vs-18th-edition.php" rel="noopener">Massey University, Chicago 17 ve 18 farkları</a>. Açılamayan: <a href="https://apastyle.apa.org/style-grammar-guidelines/references/examples" rel="noopener">APA Style, reference examples</a> (bot koruması).</p>
 <p>Metin notları: Ömer Seyfettin (1884–1920) ve Ahmet Haşim (1884–1933) 1956’dan önce öldüğü için eserleri Türkiye’de kamu malıdır; parçalar Vikikaynak’taki metinden alınmıştır, yazım Vikikaynak sürümünü izler. Model deneme, paragraflar, kaynak değerlendirme örnekleri, bütün kişi ve dergi adları ile sınıf içi “çalışmalar” bu sayfa için uydurulmuştur; gerçek kişi, kurum ya da yayın organı hakkında bir yargı taşımaz. Örnek DOI’lerdeki 10.5555 öneki gösterim amaçlıdır. www.example.org örnek kullanım için ayrılmış bir alan adıdır.</p>

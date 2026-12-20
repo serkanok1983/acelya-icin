@@ -1,9 +1,9 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
-  "predict": "Altı taşı dağıttığında en yüksek yığın kaç taşlı olacak? Tepede kaç sözcük göreceksin?",
+  "predict": "İlk dört kartı 2, 1, 1 diye grupladın. Seçtiğin metinde beşinci kartı ekleyince hangi sayılar değişecek?",
   "transfer": {
-    "prompt": "“Deniz dalgalı. Deniz mavi. Deniz derin.” metninde ikinci “deniz” yerine “göl” yaz. Kaç kullanım ve tür sayarsın? Yalnız bir kez görünen sözcüklerin sayısı nasıl değişir?",
-    "answer": "İki metinde de altı kullanım var. İlkinde deniz üç kez geçer, üç sıfat birer kez görünür. Değişiklikten sonra deniz iki kez geçer. Göl ve üç sıfat birer kez kullanılır. Tür sayısı dörtten beşe, tek kullanımlı tür sayısı üçten dörde yükselir."
+    "prompt": "Bir sayımda “deniz” 20, “kıyı” 10, “yelken” 5, “rüzgâr” 5 kez geçmiş. Son iki sözcüğün sırasını değiştirirsen bütün sıra ve sıklık çarpımlarını 20 yapabilir misin? Hangi sırayı kanıt gösterirsin?",
+    "answer": "Üçüncü sırada hangi sözcüğü seçersen seç 3 × 5 = 15 bulursun. Öteki üç çarpım 20’dir. Eşit sıklıktaki iki sözcüğün adını değiştirmek sayıları değiştirmez. Klasik kural üçüncü sıra için 20/3, yani yaklaşık 6,67 verirdi."
   },
   "slug": "zipf-yasasi-ve-dil-istatistigi",
   "title": "Zipf Yasası: Sözcüklerin Sıklığı, Sırası ve Maymunun Metni",
@@ -12,7 +12,7 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
   "minutes": 35,
   "tagline": "Altı sözcüğü sıklıklarına göre yığ. Eşitlikleri nasıl okuyacağını öğren, ardından binlerce sözcüklük metinlerde Zipf ilişkisinin hangi aralıkta geçerli olduğunu araştır.",
   "hook": "Bir metnin altı sözcükten oluştuğunu ve dört farklı sözcük kullandığını biliyorsun. En sık sözcüğü kaç kez göreceksin? Altı taşı bölüştür. İlk sırayı paylaşan iki yığın da kurabilir misin?",
-  "bigIdea": "<strong>Zipf yasası</strong> birçok uzun metinde sözcük sıklığının sıra büyüdükçe yaklaşık nasıl azaldığını anlatır. Önce neyi aynı sözcük sayacağını belirle. Sonra sıklıkları sırala ve ilişkinin hangi aralıkta iyi çalıştığını sına.",
+  "bigIdea": "Bir sözcüğün <strong>sıklığı</strong>, metinde kaç kez geçtiğidir. Sözcükleri sıklıklarına göre dizince en sık kullanılanı ilk sıraya gelir. <strong>Zipf yasası</strong> birçok uzun metinde sıra numarası iki katına çıktığında sıklığın kabaca yarıya indiğini söyler.",
   "story": [
     "Bir şiirden bütün sözcükleri kesip masaya bıraktığını düşün. Hangi sözcüklerle kaç kez karşılaştığını artık kolayca sayabilirsin. Şiirin ilk dizesini bulmak ise zorlaştı. Sözcükleri sıklıklarına göre dizmek tekrarları görünür kılıyor, ama hangi sözcüğün hangisinden sonra geldiği bilgisini ortadan kaldırıyor.",
     "Düzeni ilk fark eden Zipf değildi. Fransız stenograf Jean-Baptiste Estoup 1916'da, E. Condon 1928'de sözcük sıklığıyla sıra arasındaki bu ilişkiyi kaydetmişti; Alman fizikçi Felix Auerbach ise 1913'te şehir nüfuslarında benzer bir ters orantı görmüştü. Ama düzeni bir yasa gibi savunan, adını ona veren Amerikalı dilbilimci George Kingsley Zipf oldu: <em>The Psycho-Biology of Language</em> (1935) ve <em>Human Behavior and the Principle of Least Effort</em> (1949). Zipf'e göre konuşan da dinleyen de anlaşmak için gerekenden fazla çaba harcamak istemez; az sayıda kısa ve çok kullanılan sözcükle geniş, seyrek bir dağarcık arasındaki denge bu eğriyi doğurur. Zipf, sık sözcüklerin kısa olduğunu da ileri sürdü; bugün buna <strong>kısalma yasası</strong> denir.",
@@ -21,66 +21,101 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
   ],
   "core": [
     {
-      "heading": "Altı kullanım, dört tür",
-      "body": "“Kuş öter. Kuş uçar. Kuş konar.” Burada altı sözcük <strong>kullanımı</strong> (belirteç) ve dört ayrı <strong>tür</strong> var. Üç kuşu bir yığına, fiilleri ayrı yığınlara koy. Yüksekten alçağa 3, 1, 1, 1 okursun. Eşit yığınlara art arda sıra numaraları verebilirsin. Sıra numarasındaki farkın sıklık farkı anlamına gelmediğini unutma. Yalnız bir kez geçen türlere <strong>hapaks</strong> denir. Burada üç hapaks, altı kullanımın yarısını oluşturuyor. Dersteki 9.473 sözcüklük Türkçe derlemde ise 4.770 ayrı biçimin 3.575’i yalnız bir kez geçiyor.",
-      "formula": "f(r) ≈ C · r<sup>−α</sup> &nbsp; ⇒ &nbsp; ln f(r) ≈ ln C − α ln r",
-      "formulaNote": "r sıra numarasını, f o sıradaki sıklığı gösterir. α yaklaşık 1 ise sırayla sıklığın çarpımı seçtiğin aralıkta kabaca sabit kalır. Altı sözcük bu düzeni sınamak için çok azdır."
-    },
-    {
-      "heading": "Üssü kestirmek: en küçük kareler ile en çok olabilirlik",
-      "body": "En kolay yol, log–log noktalara düz bir doğru çekmektir. Ama noktalar eşit değerde değildir: sağdaki uzun yatay \"basamak\", her biri bir kez geçen yüzlerce sözcüktür ve en küçük kareler bunların her birini ayrı bir gözlem sayar. <strong>En çok olabilirlik</strong> ise soruyu tersinden sorar: her belirtecin r sırasında çıkma olasılığı P(r) = r<sup>−α</sup>/Z(α) ise hangi α bu metni en olası kılar? Log-olabilirliğin türevi sıfırlanınca koşul çok sade çıkar: modelin ln r ortalaması, metnin ln r ortalamasına eşit olmalı. Sayfa bunu Newton yöntemiyle çözer; belirsizlik de olabilirliğin eğriliğinden gelir. Clauset–Shalizi–Newman (CSN) yöntemi sıra yerine sıklıkların kuyruğuna kesikli kuvvet yasası uydurur, kuyruğun başladığı f<sub>min</sub>'i Kolmogorov–Smirnov uzaklığıyla seçer.",
-      "formula": "ℓ(α) = −α Σ ln r<sub>i</sub> − M ln Z(α)  ⇒  E<sub>α</sub>[ln r] = (1/M) Σ ln r<sub>i</sub>,  SE = 1/√(M · Var<sub>α</sub>[ln r])",
-      "formulaNote": "M: aralıktaki belirteç sayısı, Z(α) = Σ s<sup>−α</sup>. CSN'de sıra üssü α ≈ 1/(β − 1) dönüşümüyle bulunur; bu dönüşüm büyük örneklem sınırında geçerlidir."
-    },
-    {
-      "heading": "Sırayı aynı sayımdan kestirmenin yanlılığı",
-      "body": "Gerçek metinde hiçbir sözcüğün \"gerçek\" sırasını bilmeyiz; sırayı da sıklığı da aynı sayımlardan çıkarırız. Bu iki hata kaynağı doğurur. Birincisi: sayımlar azalan sıraya dizildiği için rastlantısal dalgalanmalar bile hep azalan bir eğri gibi görünür; Piantadosi bütün sözcükler eşit olasılıklı olsa bile böyle bir grafiğin belirgin biçimde azalacağını hatırlatır. İkincisi: hiç görülmemiş sözcükler grafikte yoktur, kuyruk kesilir. Sayfanın ikinci sekmesi bunu ancak yapay veride yapılabilecek bir karşılaştırmayla ayırır: <strong>Kâhin</strong>, sözcüklerin gerçek sırasını bilerek aynı en çok olabilirlik kestirimini yapar ve yanlılığı sıfıra indirir. Gerçek metin için Piantadosi'nin çaresi metni ikiye bölmektir: sıra bir yarıdan, sıklık öbür yarıdan sayılır, böylece hatalar birbirinden bağımsızlaşır.",
-      "formula": "sapma = ortalama kestirim − gerçek α",
-      "formulaNote": "Kestirimin yanlılığı ancak cevabı bilinen veride ölçülebilir; gerçek metinde \"doğru α\" diye bir karşılaştırma ölçütü yoktur."
-    },
-    {
-      "heading": "Heaps yasası: dağarcık nasıl büyür?",
-      "body": "Metni okurken saydığın farklı sözcük sayısı V(N), metin uzadıkça büyür ama giderek yavaşlar: <strong>Heaps (Herdan) yasası</strong> bunu V ≈ K·N<sup>β</sup>, 0 &lt; β &lt; 1 diye yazar. İngilizce derlemlerde β genellikle 0,4–0,6 arasında bildirilir. Zipf ile bağı basit bir akıl yürütmeden çıkar: N belirteçte r. sözcüğü görmeyi bekleyebilmek için N·P(r) ≳ 1 olmalı. P(r) ∝ r<sup>−α</sup> ise görülen en büyük sıra r ∝ N<sup>1/α</sup> olur; dağarcık da bu kadardır. Bu türetme α &gt; 1 ister (yoksa olasılıklar sonsuz dağarcıkta toplanamaz); α &lt; 1 iken β'nın 1'e yakın olması beklenir. Sayfanın küçük derlemlerinde f ≥ 5 aralığında α &lt; 1 çıktığı için tablodaki 1/α değerleri β'ya oturmaz; sayfa bunu saklamaz.",
-      "formula": "V(N) ≈ K · N<sup>β</sup>,  α &gt; 1 ve büyük N için β → 1/α",
-      "formulaNote": "Karıştırılmış bir metinde beklenen dağarcık E[V(n)] = Σ<sub>w</sub> [1 − C(N − f<sub>w</sub>, n)/C(N, n)]; gerçek metin bundan daha yavaş büyür, çünkü sözcükler yerel olarak kümelenir."
-    },
-    {
-      "heading": "Bitişken Türkçe: biçim mi, gövde mi?",
-      "body": "Türkçe ekler bir gövdeyi onlarca <strong>sözcük biçimine</strong> dağıtır: göz, gözü, gözlerini, gözleriyle… Biçimleri saydığında Türkçe derlem İngilizceden çok daha zengin görünür: aynı uzunlukta, ilk 9473 sözcükte Türkçede 4770, İngilizcede 1573 farklı biçim vardır (3,0 kat). Biçimleri gövdeye indirince Türkçe V 2933'e düşer ama İngilizcenin düzeyine inmez. Sayfanın ek kesicisi bilerek kabadır: sözlük kullanmaz, ünlü uyumunu denetlemez; \"dedi\"yi \"ded\"e indirir, \"kitabı\"nı \"kitab\" yapar. Bu yüzden sonucu ikinci bir kaba yöntemle (ilk 5 harf) karşılaştırmak gerekir: ikisi aynı yönü gösteriyorsa sonuç kesicinin hatalarına dayanmıyordur. Bir uyarı daha: iki derlem farklı yazar, dönem ve türdendir; farkın bir kısmı dilden değil metinden gelir.",
+      "heading": "Neyi aynı sayacaksın?",
+      "body": "“Kuş, kuş, kuşlar” üç <strong>kullanım</strong>. Büyük harf farkını ve virgülleri kaldırınca “kuş” ve “kuşlar” diye iki ayrı biçim, yani iki <strong>tür</strong> sayarsın. İkisini de “kuş” altında toplarsan tek tür kalır.",
       "formula": "biçim: 4770 tür · gövde: 2933 · ilk 5 harf: 3133 (Türkçe, N = 9473)",
-      "formulaNote": "İlk birkaç harfi almak, sözcüğün sözlükteki biçimini güvenilir biçimde vermez. Sonuçları birkaç sözcüğü elle inceleyerek denetle."
+      "formulaNote": "İlk birkaç harfi almak, sözcüğün sözlükteki biçimini güvenilir biçimde vermez. Sonuçları birkaç sözcüğü elle inceleyerek denetle.",
+      "more": "Türkçe metinlerde ekleri çıkarırsan",
+      "further": [
+        "Ziya Paşa ve Ömer Seyfettin’in yazılarından oluşan metin toplamına <strong>derlem</strong> diyoruz. İlk 9.473 kullanımda Türkçe derlemde 4.770, Oscar Wilde’ın İngilizce öykülerinde 1.573 farklı biçim var.",
+        "Yaklaşık gövdeleri sayınca Türkçe derlemde sayı 2.933’e düşer. Ek kesici “gözlerinden” biçimini “göz”e indirir ama “dedi”yi de “ded” yapar. Birkaç sözcüğü elle denetle. Yazar, dönem ve tür farkı iki derlem arasındaki uzaklığı da etkileyebilir."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Hangi sözcük yeni bir tür ekler?",
+      "body": "“Kuş öter” ile iki tür saydın. “Kuş uçar” derken yalnız “uçar” yeni bir tür ekledi. Metnin tamamında bir kez geçen her türe <strong>hapaks</strong> denir. Bunların hepsi grafikte aynı yükseklikte durur.",
+      "formula": "V(N) ≈ K · N<sup>β</sup>, 0 &lt; β &lt; 1",
+      "formulaNote": "K ve β seçtiğin derlem ve ölçüm aralığına bağlıdır. Sözcükleri karıştırmak bütün metindeki tür sayısını korur. İlk bin sözcükteki tür sayısı ise değişebilir.",
+      "more": "Heaps yasası ve dağarcığın büyümesi",
+      "further": [
+        "Her yeni kullanımda farklı türlerin sayısı ya bir artar ya da aynı kalır. Heaps yasası, uzun metinlerde bu toplamın nasıl büyüdüğünü yaklaşık olarak verir. N kullanım sayısı, V tür sayısıdır.",
+        "Bu derlemde ölçülen β = 0,892 değeri geçerli kalırsa iki kat uzunlukta bir metinde yaklaşık 2<sup>0,892</sup> = 1,86 kat tür beklersin. Aynı metni kopyalayıp sonuna eklediğinde ise tek bir yeni tür bile gelmez.",
+        "Sözcüklerin bağımsız çekildiği, sonsuz dağarcıklı bir modelde sıra olasılığı sıranın −α kuvvetiyle orantılı ve α birden büyükse büyüme üssü yaklaşık 1/α olur. Kısa bir sıra aralığından ölçülen üssü bu formüle doğrudan koyamazsın."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Sıra numarası nereden geliyor?",
+      "body": "“Kuş” ilk metinde 1, 3 ve 5 numaralı kartlarda. Sıklık tablosundaysa tek bir satırı var. Üç kez geçtiği için ilk sırada. Eşit sıklıktaki iki sözcüğü art arda yazabilirsin. Hangisini önce yazdığın sayıları değiştirmez.",
+      "formula": "f(r) ≈ C · r<sup>−α</sup> &nbsp; ⇒ &nbsp; ln f(r) ≈ ln C − α ln r",
+      "formulaNote": "r sıra numarasını, f o sıradaki sıklığı gösterir. α yaklaşık 1 ise sırayla sıklığın çarpımı seçtiğin aralıkta kabaca sabit kalır. Altı sözcük bu düzeni sınamak için çok azdır.",
+      "more": "Grafikteki eğim nasıl okunur?",
+      "further": [
+        "Sıra numarasını r, o sıradaki sıklığı f ile gösterelim. Klasik modelde f yaklaşık olarak ilk sıklığın r’ye bölümüdür. O zaman sıra ile sıklığın çarpımı yaklaşık sabit kalır.",
+        "Daha genel modelde azalmanın hızını α üssü belirler. İki ekseni de logaritmik çizince model bir doğru verir. Eğim −α olur. Sayımların çizgiye yakın olması, azalmayı hangi sürecin doğurduğunu açıklamaz."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Sayılar kurala ne kadar yakın?",
+      "body": "Türkçe derlemde “bir” 338 kez geçiyor. İkinci sırada 338’in yarısı olan 169’u beklersin. “Ve” 159 kez geçmiş. Bu farkı not et. Uzun metinlerde de her sıra tam tutmaz.",
+      "formula": "ℓ(α) = −α Σ ln r<sub>i</sub> − M ln Z(α)  ⇒  E<sub>α</sub>[ln r] = (1/M) Σ ln r<sub>i</sub>,  SE = 1/√(M · Var<sub>α</sub>[ln r])",
+      "formulaNote": "M: aralıktaki belirteç sayısı, Z(α) = Σ s<sup>−α</sup>. CSN'de sıra üssü α ≈ 1/(β − 1) dönüşümüyle bulunur; bu dönüşüm büyük örneklem sınırında geçerlidir.",
+      "more": "İki yöntemle üs hesabı",
+      "further": [
+        "En küçük kareler yöntemi iki ekseni de logaritmik olan grafiğe bir doğru uydurur. Her sıraya eşit ağırlık verir. Birer kez görülen binlerce sözcüğün oluşturduğu yatay basamak eğimi değiştirebilir.",
+        "En çok olabilirlik yönteminde her sözcük kullanımı bir gözlem. Model seçili aralıkta r sırasına r<sup>−α</sup>/Z(α) olasılığını verir. Kullanımlarda gözlediğin sıra numaralarını en olası kılan α değerini ararsın. Bunun için ln r’nin modeldeki ortalamasını verideki ortalamasına eşitlersin.",
+        "CSN yöntemi ise sıraları bir yana bırakıp yüksek sıklıkların dağılımını inceler. Hangi eşikten itibaren modelin verilere daha yakın olduğunu Kolmogorov–Smirnov uzaklığıyla araştırır."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Aynı eğri, başka sözcükler",
+      "body": "Şiirdeki her “kuş” yerine “ay”, her “ay” yerine “kuş” yaz. Hangi sözcüğün başı çektiği değişebilir. Yalnız sıra ile sıklığı gösteren grafikte bu takası görebilir misin?",
+      "formula": "sapma = ortalama kestirim − gerçek α",
+      "formulaNote": "Yapay metinde gerçek α biliniyor. Birden çok denemenin ortalamasını bu sayı ile karşılaştırabilirsin.",
+      "more": "Sıralamanın etkisi ve rastgele bir klavye",
+      "further": [
+        "Aynı metinde sayıp sıralayınca rastlantıyla sık görünenleri de başa alırsın. Görülmeyenler listede hiç yer almaz. İkiye bölme deneyi, bir bölümdeki sırayı sabit tutup diğerindeki sıklığa bakar. Yapay metinde <strong>Kâhin</strong> baştan bildiği sıra ve dağarcığı kullanır.",
+        "<strong>Rastgele tuşlardan nasıl bir merdiven çıkar?</strong>",
+        "Bir klavyede boşluk olasılığı %20. Kalan olasılık 26 harfe eşit dağılıyor. Art arda gelen boşlukları atla. İlk harfin “a” olma olasılığı 1/26. Hemen ardından boşluk gelirse tek başına “a” bir sözcük olur. 15.000 sözcükte ortalama 15.000 × 0,20 ÷ 26 ≈ 115 kez “a” beklersin.",
+        "Her ek harf, seçtiğin dizinin olasılığını 0,80/26 ile çarpar. “ab” dizisini ortalama 3,55 kez beklersin. Uzunlukları aynı olan dizilerin olasılıkları eşit olduğu için kuramsal eğri basamaklıdır.",
+        "L harfli 26<sup>L</sup> farklı dizi var. Uzunluk bir arttığında sıranın büyüklüğü yaklaşık 26 katına çıkar. Basamakları çevreleyen eğrinin üssü 1 − ln(0,80)/ln(26) ≈ 1,068 olur. Her rastgele örneklemde tam bu değeri bulmayı bekleme."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Sıklık ve sıra bölümünde önce bir sözcüğün satırını bul. Sıklık eşiğini düşürünce grafiğin sağ ucunu izle. Yapay veride gerçek üssü bildiğin için kestirimini denetleyebilirsin. Ardından aynı metni farklı biçimlerde say ve rastgele metinle karşılaştır. Türkçe örnek Ziya Paşa ve Ömer Seyfettin’in on bir metninden oluşuyor. Bu küçük örnekten bütün Türkçeye tek bir üs biçme.",
+    "intro": "Şiir taslağında tek tek saydığın satırları şimdi 9.473 sözcüklük Türkçe derlemde bul. Sıklık ve sıra bölümünde ilk iki satırın çarpımlarını karşılaştır. Diğer deneylerde bir ayarı değiştirip neyin aynı kaldığına bak.",
     "experiments": [
       {
         "title": "Daha çok nokta, daha iyi kestirim mi?",
-        "predict": "Sıklık eşiğini beşten bire indirirsen birer kez geçen binlerce sözcük grafik üzerinde nasıl dizilir? Bu dizinin eğime etkisi ne olur?",
-        "do": "01 · Sıklık ve sıra sekmesinde Türkçe metin ve \"Sözcük biçimi\" seçiliyken \"Uydurma aralığı: sıklığı en az\" menüsünü 5'ten 1'e çevir. Sonra 5'e geri dönüp \"Sırayı bir yarıdan, sıklığı öbür yarıdan say\" kutusunu işaretle.",
-        "observe": "Eşik 5'te en çok olabilirlik 0,781 ± 0,010, en küçük kareler 0,749 (R² = 0,993). Eşik 1'de en çok olabilirlik 0,706, en küçük kareler 0,570'e düşer; 3575 hapaks sıra 1196–4770'te tek bir yatay basamak çizer. İngilizcede aynı adım en küçük kareleri tersine 1,005'ten 1,111'e çıkarır. İkiye bölmede en çok olabilirlik 0,843 ± 0,019 verir; aralık da sıra 1–100'e daralır.",
+        "predict": "Sıklığı en az beş olan sözcüklerden bütün listeye geçtiğinde grafiğin sağında nasıl bir iz beklersin?",
+        "do": "Sıklık ve sıra bölümünde Türkçe metni ve sözcük biçimini seç. En düşük sıklığı 5’ten 1’e indir. En küçük kareler satırını oku. Sonra aynı karşılaştırmayı İngilizce metinde yap.",
+        "observe": "Türkçe örnekte 3.575 tür birer kez geçiyor. 1.196 ile 4.770. sıralar arasında yatay bir basamak oluşuyor. Hesaplanan üs 0,749’dan 0,570’e düşüyor. İngilizce örnekte ise 1,005’ten 1,111’e çıkıyor.",
         "explain": "Bir kez geçen bütün sözcükler aynı yükseklikte durur. En küçük kareler yöntemi bu yatay basamaktaki her noktayı hesaba katar. Basamağın uzunluğu ve konumu eğimi etkiler. Türkçe ve İngilizce örneklerde eğimin ters yönlerde değişmesi bu yüzden önemli. Her metinde aynı yönde bir sapma bekleyemezsin."
       },
       {
         "title": "Cevabı bilinen veri ve Kâhin",
-        "predict": "Gerçek üs 1,00 olan yapay bir metinde hangi yöntem 1,00'e en yakın çıkar? En çok olabilirlik bütün sıralarda kusursuz olur mu?",
-        "do": "02 · Üssü dürüstçe ölçmek sekmesini varsayılan ayarlarla aç (α = 1,00, N = 10 000, 20 tohum) ve \"Ortalama ± ss\" sütununu oku. Sonra \"Belirteç sayısı N\" menüsünden 100 000'i seç.",
-        "observe": "N = 10 000'de: en küçük kareler bütün sıralar 0,609 ± 0,006, f ≥ 5 ile 0,958; en çok olabilirlik bütün sıralar 0,875 ± 0,003, f ≥ 5 ile 0,985; CSN 0,877 ± 0,084; Kâhin 1,000 ± 0,003. Evrendeki 50 000 sözcüğün yalnız 3879'u görülmüştür. N = 100 000'de en küçük kareler bütün sıralar 0,837'ye, en çok olabilirlik bütün sıralar 0,963'e yükselir.",
-        "explain": "Kâhin ile \"en çok olabilirlik, bütün sıralar\" aynı yöntemdir; tek farkı Kâhin'in gerçek sıraları bilmesidir. Aradaki −0,125'lik sapma yöntemin değil, sıraları örneklemden kestirmenin ve görülmeyen sözcüklerin bedelidir. Veri büyüdükçe bu bedel küçülür ama kaybolmaz; f ≥ 5 aralığı ise iyi sayılmış sıralarla yetinerek onu en aza indirir."
+        "predict": "Üssünü 1 seçtiğin yapay bir metinde, sıraları sayımdan çıkaran yöntemle bunları baştan bilen Kâhin aynı sonucu verir mi?",
+        "do": "Üssü dürüstçe ölçmek bölümünde 10.000 kullanım ve 20 denemeyle başla. “En çok olabilirlik, bütün sıralar” ile “Kâhin” satırlarının ortalamalarını karşılaştır. Kullanım sayısını 100.000’e çıkar.",
+        "observe": "İlk denemede 50.000 türün yalnız 3.879’unu görüyorsun. 20 denemenin ortalaması, gözlenen sıralarla 0,875 ve Kâhin ile 1,000. Kullanım sayısı 100.000 olunca gözlenen sıralarla 0,963 elde ediyorsun.",
+        "explain": "Kâhin görülmeyen türleri ve asıl sırayı biliyor. Sayımdan elde ettiğin listede ise rastlantıyla sık çıkanlar başa geçiyor, hiç görmediklerin dışarıda kalıyor. Daha uzun örnekte bu fark küçüldü."
       },
       {
         "title": "Dağarcık ve ekler",
-        "predict": "Türkçe metin her yeni sayfada İngilizceden daha çok mu yeni sözcük biçimi getirir? Gövdeye geçince fark kapanır mı?",
-        "do": "03 · Heaps ve kısalma sekmesinde varsayılan tabloyu oku; sonra \"Sayılan birim\" menüsünden \"Yaklaşık gövde\"yi seç. Kısalma tablosundaki ρ değerlerini ve ortalama uzunlukları da karşılaştır.",
-        "observe": "Biçimde Heaps üssü Türkçe 0,892, İngilizce 0,650; N = 1000'de Türkçede 662 farklı biçim sayılır, karıştırılmış metinde beklenen 756,5. Gövdede Türkçe β 0,801'e iner, İngilizce 0,616. Kısalma: ρ Türkçe −0,339, İngilizce −0,349; metinde okunan Türkçe birimler İngilizceden 1,86 harf uzunken gövdede fark 0,20 harfe iner.",
-        "explain": "Ekler hem dağarcığı hızla büyütür hem de sözcükleri uzatır; gövdeye inince ikisinin büyük kısmı kaybolur, ama dağarcık farkı tümüyle kapanmaz. Gerçek metin karıştırılmış hâlinden yavaş büyür, çünkü kişi ve yer adları bir hikâyede kümelenir. İki derlem farklı dönem ve türden olduğu için farkın tamamını dile bağlayamayız."
+        "predict": "“Göz”, “gözü” ve “gözleri” gibi biçimleri aynı gövdede toplayınca dağarcığın büyüme hızı nasıl değişir?",
+        "do": "Heaps ve kısalma bölümünde Türkçe satırındaki β değerini oku. Sayılan birimi “Yaklaşık gövde” yap. Ardından Sıklık ve sıra bölümündeki ek kesicide “gözlerinden” ve “dedi” sözcüklerini dene.",
+        "observe": "Türkçe satırında β, 0,892’den 0,801’e düşüyor. Ek kesici “gözlerinden” için “göz”, “dedi” için “ded” veriyor.",
+        "explain": "Aynı gövdenin yeni bir çekimi artık tür eklemeyebilir. Ancak “ded” örneği, kestirme kuralın yanlış kesim de yapabildiğini gösteriyor. Gördüğün değişimin tümünü eklere bağlamadan önce başka örnekleri elle denetle."
       },
       {
         "title": "Maymun aynı üssü tutturabilir mi?",
-        "predict": "Harf sayısı ve boşluk olasılığı Türkçe metne eşlenen bir maymunun f ≥ 5 üssü gerçek metninkine ne kadar yakın çıkar? Peki öteki ölçüler?",
-        "do": "04 · Maymun metni tartışması sekmesinde \"Karşılaştırılan gerçek metin\" menüsünden Türkçeyi seç ve \"Karşılaştırılan metne eşle\" düğmesine bas (k = 29, q = 0,17). Sonra \"Sekmeyi sıfırla\"ya bas (İngilizce, k = 26, q = 0,20) ve \"Harfler\" menüsünden \"İngilizce derlemin harf sıklıklarıyla\"yı seç.",
-        "observe": "Türkçede üsler neredeyse aynıdır: gerçek metin 0,781, maymun 0,774; ortalama uzunluk ikisinde de 5,86 harf. Ama hapaks oranı maymunda 93,7 %, gerçekte 74,9 %; maymunun en sık \"sözcükleri\" tek harflerdir. Sıfırlayıp İngilizce harf sıklıklarına geçince üs 0,888 olur (gerçek 0,882), hapaks oranı 92,7 % (gerçek 49,3 %). Kısalma yasası maymunda da çıkar: ρ eksidir.",
-        "explain": "Tek bir üs iki süreci ayırmaya yetmez: Miller ve Li'nin noktası budur. Ama eğrinin geri kalanı (dağarcık, hapaks, en sık sözcükler) apayrıdır; Ferrer-i-Cancho ve Elvevåg'ın testleri bu ayrıntıya bakar. Kısalma da maymunda bedavaya gelir, çünkü her ek harf olasılığı küçültür. Benzer eğri aynı süreç demek değildir."
+        "predict": "Rastgele tuşlara basarak Türkçe örnekteki üsse yaklaşsan bir kez geçen türlerin payını da yakalayabilir misin?",
+        "do": "Maymun metni tartışması bölümünde Türkçe metni seç. “Karşılaştırılan metne eşle” düğmesine bas. Beş ve üzeri sıklıklarla bulunan üsleri ve hapaks oranlarını karşılaştır.",
+        "observe": "Türkçe metinde üs 0,781, rastgele metinde 0,774. Birer kez geçen türlerin payı ise sırasıyla %74,9 ve %93,7.",
+        "explain": "Eğrilerin bir bölümünde benzer bir azalma gördün. Seyrek sözcüklere dönünce iki metni ayırt edebildin. Yalnızca eğimden sözcüklerin nasıl üretildiğini çıkaramazsın."
       }
     ]
   },
@@ -99,16 +134,14 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
     }
   ],
   "worked": {
-    "title": "Rastgele tuşlardan nasıl bir merdiven çıkar?",
-    "prompt": "Bir klavye her vuruşta %20 olasılıkla boşluk üretiyor. Kalan olasılık 26 harfe eşit bölünüyor. Art arda gelen boşlukları sayma. 15.000 sözcük içinde yalnız “a” harfinden oluşan kaç sözcük beklersin? Aynı uzunluktaki sözcüklerin neden aynı basamakta yer aldığını bul.",
+    "title": "Dört sözcük aynı kurala uyuyor mu?",
+    "prompt": "Bir listede “kapı” 8, “yol” 24, “ev” 6, “taş” 12 kez geçiyor. Sözcükleri sıralayıp her sırada aynı çarpımı bulup bulmadığına bak.",
     "steps": [
-      "Sözcük başlarken ilk harfin “a” olma olasılığı 1/26. Sonraki vuruşta boşluk gelirse bu tek harf bir sözcük olur. Olasılık 0,20/26 ≈ 0,00769. Genel olarak belirli bir L harfli dizi için olasılık q/(1 − q) × ((1 − q)/k)<sup>L</sup>. Burada q boşluk olasılığı, k harf sayısı.",
-      "Aynı uzunluktaki bütün sözcükler eşit olasılıklıdır; bu yüzden eğri bir merdivendir. L harfli k<sup>L</sup> sözcük vardır: 26 tek harfli sözcük sıra 1–26'yı, 676 iki harfli sözcük sıra 27–702'yi kaplar. Her basamakta olasılık (1 − q)/k = 1/32,5 kat düşerken sıra yaklaşık 26 kat büyür.",
-      "Merdivenin zarfı bir kuvvet yasasıdır: sıra r ≈ k<sup>L</sup> ise L = ln r / ln k, dolayısıyla p ∝ ((1 − q)/k)<sup>ln r/ln k</sup> = r<sup>−α</sup>, α = −ln((1 − q)/k)/ln k = 1 − ln(1 − q)/ln k. Sayılarla: 1 − ln 0,80/ln 26 = 1 + 0,2231/3,2581 = 1,068. Sayfa \"Kuramsal α\" satırında 1,068 gösterir.",
-      "15.000 sözcükte “a” için ortalama 15.000 × 0,20 ÷ 26 ≈ 115,38 kullanım beklersin. “ab” için bunu bir kez daha 0,80/26 ile çarp ve yaklaşık 3,55 bul. Tek bir üretimde elbette yalnız tam sayılar sayabilirsin.",
-      "Maymun metni bölümünde varsayılan denemeyi aç. Beş ve daha sık kullanılan sözcüklerle hesaplanan 0,823 üssünü, kuramsal 1,068 ile karşılaştır. Kısa örnek yalnızca birkaç basamağı kapsıyor. Tek bir basamağın yataylığı ile merdivenin genel eğimi ayrı şeyler."
+      "Önce en çok tekrarlananı başa al. Sırayla “yol” 24, “taş” 12, “kapı” 8 ve “ev” 6 kez geçmiş.",
+      "İlk iki sırada 1 × 24 = 24 ve 2 × 12 = 24. İkinci sözcük ilkinin yarısı kadar sık.",
+      "Üçüncü sırada 3 × 8 = 24, dördüncüde 4 × 6 = 24. Sıra ikiden dörde çıkınca sıklık da 12’den 6’ya indi."
     ],
-    "result": "26 harf ve %20 boşluk olasılığıyla kuramsal üs yaklaşık 1,068’dir. 15.000 sözcükte belirli bir tek harfli sözcükten ortalama 115 tane beklenir. Aynı uzunluktakilerin aynı olasılığı taşıması eğride basamaklar oluşturur. Gerçek bir metne yakın bir eğim bulmak, sözcüklerin aynı yolla üretildiğini göstermez."
+    "result": "Dört çarpım da 24. Bu listeyi klasik Zipf kuralına tam uyacak biçimde kurduk. Gerçek bir metinde hangi sıraların kurala yaklaştığını tek tek ölçmen gerekir."
   },
   "misconceptions": [
     {
@@ -117,7 +150,7 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
     },
     {
       "myth": "Aynı uzunlukta ve aynı sayıda sözcük türü içeren metinlerin sıklık eğrileri aynıdır.",
-      "truth": "Altı taş dört yığına hem 3, 1, 1, 1 hem 2, 2, 1, 1 biçiminde dağılabilir. İki metnin dağarcığı eşit büyüklükteyken en sık sözcüklerinin payı farklı olabilir."
+      "truth": "Altı kartı dört gruba hem 3, 1, 1, 1 hem de 2, 2, 1, 1 biçiminde dağıtabilirsin. İki metinde tür sayısı eşitken en sık sözcüğün payı farklı olabilir."
     },
     {
       "myth": "Rastgele tuşlayan bir maymun da Zipf eğrisi çizdiğine göre yasa dil hakkında hiçbir şey söylemez.",
@@ -125,7 +158,7 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
     },
     {
       "myth": "Yeterince uzun bir metin okursan dildeki bütün sözcükleri görmüş olursun.",
-      "truth": "Heaps yasasına göre dağarcık metinle hep büyür, yalnız yavaşlayarak: Türkçe derlemde β = 0,892, yani metni iki katına çıkarmak dağarcığı yaklaşık 2<sup>0,892</sup> ≈ 1,86 katına çıkarır. Uzun kuyruk yüzünden her yeni metin yeni ve seyrek sözcükler getirir; dil modelleri de bu görülmemiş sözcüklerle uğraşmak zorundadır."
+      "truth": "Bu derlemde Heaps modeli iki kat uzunluk için yaklaşık 1,86 kat tür öngörüyor. Yeterince uzun bir metinde dildeki her sözcüğün yer alması gerekmez. Örneğin aynı metni tekrar tekrar eklemek yeni bir tür getirmez."
     }
   ],
   "glossary": [
@@ -151,7 +184,7 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
     },
     {
       "term": "En çok olabilirlik",
-      "definition": "Gözlenen veriyi en olası kılan parametre değerini seçen kestirim yöntemi; Zipf üssü için log–log en küçük karelerden daha az yanlıdır."
+      "definition": "Gözlenen verilere en yüksek olasılığı veren parametre değerini arayan yöntem. Sıra modelinde hangi sıraları hesaba kattığın da önem taşır."
     },
     {
       "term": "Heaps (Herdan) yasası",
@@ -187,29 +220,28 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
         "5, 3, 1"
       ],
       "answer": 1,
-      "explanation": "Altı sözcük yerinde kaldı. Çocuk, kuş ve çizer ikişer kez geçiyor. Tek başına kalan bir yığın yok."
+      "explanation": "“Çocuk”, “kuş” ve “çizer” ikişer kez geçiyor. Altı kullanım ve üç tür var. Yalnız bir kez geçen sözcük kalmadı."
     },
     {
-      "question": "Türkçe derlemde Heaps üssü β = 0,892 ölçülüyor. Aynı türden metni iki katına çıkarırsan farklı sözcük biçimi sayısı yaklaşık kaç katına çıkar?",
+      "question": "“Ağaç” ile “ağaçlar”ı tek bir grupta birleştirdin. İki biçim de metinde geçiyordu. Hangi sayı kesinlikle değişti?",
       "options": [
-        "2 kat",
-        "Yaklaşık 1,86 kat",
-        "Yaklaşık 1,41 kat",
-        "Değişmez"
+        "Toplam kullanım sayısı",
+        "Metindeki cümle sayısı",
+        "Farklı tür sayısı"
       ],
-      "answer": 1,
-      "explanation": "V ∝ N<sup>β</sup> ise oran 2<sup>0,892</sup> ≈ 1,86'dır. Dağarcık metinden biraz yavaş ama yine de hızla büyür; İngilizce derlemin β = 0,650'si ile aynı artış yalnız 2<sup>0,65</sup> ≈ 1,57 kat olurdu. Fark büyük ölçüde eklerden gelir: gövdeye geçince Türkçe β 0,801'e iner."
+      "answer": 2,
+      "explanation": "İki ayrı satırın sıklıklarını toplayıp bir satıra yazdın. Tür sayısı bir azaldı. Bütün sözcükler hâlâ metinde."
     },
     {
-      "question": "Yapay metinde en çok olabilirlik bütün gözlenen sıralarda 0,875, Kâhin (aynı yöntem, gerçek sıralarla) 1,000 veriyor; gerçek α = 1,00. Aradaki farkın nedeni nedir?",
+      "question": "Bir metinde 5. sıradaki sözcük 36 kez geçiyor. Klasik Zipf ilişkisi bu aralıkta iyi işliyorsa 10. sırada yaklaşık kaç kullanım beklersin?",
       "options": [
-        "En çok olabilirlik yönteminin kendisi yanlıdır",
-        "Sıraların aynı sayımlardan kestirilmesi ve hiç görülmeyen sözcükler",
-        "Tohum sayısının az olması",
-        "Rastgele sayı üretecindeki bir hata"
+        "18",
+        "31",
+        "36",
+        "72"
       ],
-      "answer": 1,
-      "explanation": "İki satır aynı formülü kullanır; tek fark sıraların kaynağıdır. Gözlenen sayımlardan dizilen sıralar rastlantısal dalgalanmayı da azalan eğriye katar ve görülmeyen sözcüklerle kuyruk kesilir. Tohum sayısı yalnız ± ss'yi etkiler; 20 tohumda sapma −0,125'tir ve N büyüdükçe küçülür (100 000'de −0,037)."
+      "answer": 0,
+      "explanation": "Sıra iki katına çıktı. 5 × 36 = 180 çarpımını 10’a böldüğünde yaklaşık 18 kullanım beklersin. Gerçek sayım farklı çıkabilir."
     }
   ],
   "next": [
@@ -259,14 +291,21 @@ window.ACELYA_DIGEST["zipf-yasasi-ve-dil-istatistigi"] = {
   "revision": "Aralık 2026",
   "moments": {
     "Kuş üç kez": {
-      "at": 600,
-      "question": "Dördüncü taş yerini buldu. İlk dört kullanım neden yalnız üç yığın oluşturdu?",
-      "description": "İki kuş taşı aynı yığında. Öter ve uçar için birer taş var. Son iki taş henüz solda."
+      "at": 760,
+      "question": "1, 3 ve 5 aynı satırda. Yalnız bir kez geçen kaç sözcük kaldı?",
+      "description": "Beşinci kart “kuş” satırını üçe çıkardı. “Öter” ve “uçar” birer kez geçti. Altıncı kartı henüz saymadık."
     },
     "Kuş ve çocuk ikişer kez": {
-      "at": 600,
-      "question": "Dördüncü taş hangi sözcüğün sıklığını ikiye çıkardı?",
-      "description": "Çocuk yığını iki taşa ulaştı. Kuş ve çizer birer taşta. Bekler için henüz taş yok."
+      "at": 760,
+      "question": "İki satırda da ikişer kart var. İkinci satırı birinciyle eşitleyen hangi karttı?",
+      "description": "“Çocuk” satırında 1 ve 4, “kuş” satırında 2 ve 5 var. Yalnız “çizer” tek kaldı. Altıncı kartı henüz saymadık."
     }
+  },
+  "reading": {
+    "question": "Altı kartta dört farklı sözcük varsa en sık sözcük kaç kez geçer?",
+    "intro": "“Kuş öter. Kuş uçar. Kuş konar.” Sözcükleri altı ayrı karta yaz. Üç kartta “kuş” var. Başka bir metinde de altı kartı dört gruba ayırsan yine üçü aynı mı olur?",
+    "lens": "İlk dört kartı iki örnekte de say. Sonra beşinci kartın numarasını sağda bul. Hangi satır uzadı?",
+    "practice": "Şiirin bir sözcüğünü değiştir",
+    "takeaway": "Altı kartı dört gruba ayırdığında en sık sözcük iki ya da üç kez geçebilir. Tekrarları sayıp büyükten küçüğe sıraladın. Zipf yasası bu sayılar arasında yaklaşık bir ilişki kurar. Bir sıradaki sözcüğün hangisi olduğunu eğriden çıkaramazsın."
   }
 };

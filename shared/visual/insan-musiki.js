@@ -876,7 +876,7 @@
     steps: [
       { title: "Bir adım", text: "Halkanın tepesinde do var. Beşli kadar yükselince sol notasına varıyorsun. Sağdaki ölçekte ilk adımda kaç sent fark doğdu?" },
       { title: "Farkı biriktir", text: "Her oktavda aynı halkaya dön. Beşlilerin her biri eşit düzenden biraz daha genişse altıncı adımda bu fazlalık kaç katına çıkar?" },
-      { title: "Sonu dinle", text: "On ikinci adımda yedi oktavı çıkar. İlk ve son ses birlikte çalarken alttaki çizgiyi izle. Sesin güçlenip zayıfladığını duyuyor musun?" },
+      { title: "İki sesi karşılaştır", text: "On ikinci adımda yedi oktavı çıkar. Bir saniyelik çizgiyi izle. Tepeler arasında sesin şiddeti nasıl değişiyor? Dilersen sesleri birlikte dinle." },
     ],
     choices: {
       label: "Beşli",
@@ -906,6 +906,10 @@
       g.circle(...to(0), 10, null, light, 2);
       g.circle(...to(Math.floor(step)), 6, gold);
       center(g, 197, 382, Math.floor(step) + " / 12 beşli", 23, teal);
+      // Yıldızdaki son durağın adını ve hedef notaya uzaklığını eşleştir.
+      const current = Math.floor(step);
+      g.circle(197, 183, 35, ink, current === 12 ? gold : teal, 2);
+      center(g, 197, 191, name[current * 7 % 12], 23, light);
       center(g, 578, 44, "Bir beşli   " + format(cents) + " sent", 23);
       center(g, 578, 108, "Birikmiş fark   " + format(diff) + " sent", 22, gold);
       g.line(416, 147, 741, 147, dim, 3);
@@ -918,15 +922,24 @@
       g.circle(416 + diff * 13, 147, 8, gold);
       const hz = 264 * (2 ** (diff / 1200) - 1);
       if (step < 12) {
-        center(g, 578, 261, "İlk ses   264 Hz", 23, teal);
-        center(g, 578, 313, "Hedef   7 oktav", 23);
+        for (let j=0; j<12; j++) {
+          const x = 420 + j*29;
+          g.line(x, 238, x, 274, dim, 6);
+          if (j < step) g.line(x, 274, x, 274 - 36*Math.min(1,step-j), teal, 6);
+          if (j < current) g.circle(x, 238, 5, gold);
+        }
+        center(g, 578, 319, "Her adımda +" + format(cents-700) + " sent", 22, gold);
+        center(g, 578, 366, "Başlangıç   264 Hz", 22, teal);
       } else {
-        center(g, 578, 242, "İki sesin toplam genliği", 20);
+        center(g, 578, 242, "Bir saniyede " + format(hz) + " vuru", 21);
         const u = 16 * t - 12;
-        const h = x => Math.abs(Math.cos(Math.PI * hz * (u + x / 320)));
+        const h = x => Math.abs(Math.cos(Math.PI * hz * (u - 1 + x / 320)));
         g.line(418, 331, 738, 331, dim);
-        g.path(Array.from({length:161}, (_,i) => [418 + i * 2, 331 - 65 * h(i * 2)]), teal, 3);
-        g.circle(418, 331 - 65 * h(0), 6, gold);
+        const trace = Array.from({length:161}, (_,i) => [418 + i * 2, 331 - 65 * h(i * 2)]);
+        const start = Math.max(0, Math.ceil((1-u)*160));
+        for (let i=start; i<=160; i+=2) g.line(trace[i][0], 331, ...trace[i], "#28535a", 3);
+        if (start<160) g.path(trace.slice(start), teal, 3);
+        g.circle(738, 331 - 65 * h(320), 7, gold);
         center(g, 578, 382, "264 Hz   +   " + format(264 + hz) + " Hz", 22, teal);
       }
     },
@@ -966,14 +979,20 @@
         if (j % 3 === 0) center(g, x(j), 190, j, 19, light);
       }
       g.line(193, 196, ...polar(153, beat), light, 3);
-      for (const j of rows[0].filter(j => rows[1].includes(j))) {
+      const shared = rows[0].filter(j => rows[1].includes(j));
+      for (const j of shared) {
         g.line(...polar(75, j), ...polar(125, j), light, 6);
         if (beat >= j || t >= 1 / 3) g.rect(x(j) - 13, 88, 26, 200, null, light, 2);
+        if (beat >= j && beat < j + 1) {
+          const h = 41 * (beat-j);
+          g.line(x(j), 119, x(j), 119 + h, teal, 5);
+          g.line(x(j), 258, x(j), 258 - h, gold, 5);
+        }
       }
       rows.forEach((row, k) => {
         const r = k ? 125 : 75, c = k ? gold : teal, y = k ? 119 : 258;
         g.circle(193, 196, r, null, c, 3);
-        center(g, 578, k ? 54 : 339, (k ? "İnce ses" : "Tok ses") + "   ·   " + row.join("   "), 22, c);
+        center(g, 578, k ? 54 : 339, (k ? "Sağ el" : "Sol el") + "   ·   " + row.join("   "), 22, c);
         for (const j of row) {
           const lit = beat >= j && beat < j + 0.6;
           pulse(g, ...polar(r, j), beat - j, c, 16);
@@ -981,10 +1000,12 @@
           g.circle(x(j), y, lit ? 12 : 9, lit ? light : c);
         }
       });
-      g.line(x(beat), 76, x(beat), 302, light, 2);
+      g.line(x(beat), 76, x(beat), 162, light, 2);
+      g.line(x(beat), 205, x(beat), 302, light, 2);
       g.circle(193, 196, 37, ink, dim, 2);
       center(g, 193, 205, Math.floor(beat), 28);
-      center(g, 578, 379, Math.min(3, Math.floor(t * 3) + 1) + ". tur", 20);
+      const met = shared.filter(j => j <= beat).length;
+      center(g, 578, 379, Math.min(3, Math.floor(t * 3) + 1) + ". tur   ·   " + met + " ortak vuruş", 21, light);
     },
   };
   window.AcelyaScenes.register(scenes);

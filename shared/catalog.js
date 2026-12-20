@@ -317,7 +317,7 @@ window.ACELYA_CATALOG = {
   },
   "anlambilim-ve-edimbilim": {
     "title": "Anlambilim ve Edimbilim: Söylenen, Kastedilen, Varsayılan",
-    "tagline": "“Bazı öğrenciler geçti” hepsinin geçmediğini söyler mi, yoksa yalnız ima mı eder? Anlamın katmanlarını sezgiyle değil, iptal ve olumsuzlama sınamalarıyla, küçük dünyalarda durum sayarak ayırmayı öğren.",
+    "tagline": "Dört hastanın ziyaret çizelgesini oku. Ardından film jürisinin kayıtlarını değiştirerek aynı cümlenin iki okumasını birbirinden ayır.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2966,8 +2966,8 @@ window.ACELYA_CATALOG = {
     }
   },
   "etimoloji-ve-dil-aileleri": {
-    "title": "Etimoloji ve Dil Aileleri: Benzerlik Değil Düzen",
-    "tagline": "İngilizce ten ile Latince decem akraba, day ile diēs değil. Dilbilimciler bunu benzerlikten değil, sözcükten sözcüğe yinelenen ses denkliklerinden bilir; rastlantının payını da hesaplayabilir.",
+    "title": "Etimoloji ve Dil Aileleri: Bir Sesin İzinde",
+    "tagline": "Sözcüğün kapalı ilk sesini iki başka sözcükten tahmin et. Ticaret kayıtlarını okuyup ortak geçmişi araştırırken hangi çiftleri eleyeceğine karar ver.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6715,7 +6715,7 @@ window.ACELYA_CATALOG = {
   },
   "muzik-kurami-ve-akort": {
     "title": "Müzik Kuramı ve Akort: Oranlar, Komalar, Perdeler",
-    "tagline": "Do’dan başlayıp on iki beşli yüksel. Yedi oktavı geri aldığında başlangıç sesine ne kadar yaklaştığını ölç ve iki sesi yan yana dinle.",
+    "tagline": "Do’dan on iki beşli çık. İlk sesle son ses arasındaki küçük farkı gör ve tek bir beşliyi daraltmakla düzeltmeyi on iki beşliye bölmek arasındaki farkı dene.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7926,7 +7926,7 @@ window.ACELYA_CATALOG = {
   },
   "ritim-olcu-ve-poliritmi": {
     "title": "Ritim, Ölçü ve Poliritmi: Vuruş ve Döngü",
-    "tagline": "İki elin aynı anda başlasın. Biri iki, öteki üç kez vursun. Dört vuruşa geçtiğinde ritmin ortasında neyin değiştiğini duy ve say.",
+    "tagline": "Bir elin iki, öteki üç kez vuruyor. Birlikte başladığın ritmi tek adım kaydır. Buluşma yerinin nasıl değiştiğini, bazen neden hiç buluşamadığını gör.",
     "field": "Sanat ve Müzik",
     "level": "Lise–Lisans",
     "minutes": 32,
@@ -8768,7 +8768,7 @@ window.ACELYA_CATALOG = {
   },
   "sozdizimi-ve-dilbilgisi": {
     "title": "Söz Dizimi ve Dil Bilgisi: Sözcüğün ve Cümlenin Mimarisi",
-    "tagline": "Tek bir Türkçe sözcük on bir parçadan oluşabilir, bir cümle iki ayrı ağaca oturabilir. Biçimbirimleri böl, öbekleri sına, dünya dillerinin sözcük dizimini 1376 dillik veriyle karşılaştır.",
+    "tagline": "Üç kitaptan birini seçerken eklerin görevini bul. “Yaşlı adamın kedisi” sözlerini iki türlü gruplandır, farklı anlamların nasıl kurulduğunu gör.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8930,7 +8930,7 @@ window.ACELYA_CATALOG = {
   },
   "takvimler-ve-zaman-olcumu": {
     "title": "Takvimler: Gün, Ay ve Yılın Pazarlığı",
-    "tagline": "Bir belgedeki 26 Kânunuevvel 1341 tarihini üç takvimde izle. Günleri aynı çizgiye getir, sonra on üç günlük farkın hangi yıllarda değiştiğini bul.",
+    "tagline": "4 Ekim’de uyuyup 15 Ekim’de uyanabilir misin? Bir takvim değişikliğini gece gece izle. Farklı tarihler yazan iki belgenin aynı güne ait olup olmadığını sınamayı öğren.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8998,7 +8998,7 @@ window.ACELYA_CATALOG = {
   },
   "tarihsel-veri-ve-haritalar": {
     "title": "Tarihsel Veri ve Haritalar: Sayılarla Tarih Okumak",
-    "tagline": "Bir ordunun eriyişi, bir kuyunun çevresindeki ölümler, iki bin yıllık nüfus tahminleri. Tarihçi sayıları da okur; ama her sayıya önce “bunu kim, neyi, neden saydı?” diye sorar.",
+    "tagline": "Dükkânları yerinden oynatmadan mahalle sınırını değiştir. Sayı ve yoğunluğun ne zaman ayrıştığını gör, sonra Snow’un ve Minard’ın haritalarını başka kayıtlarla sına.",
     "field": "Tarih ve Toplum",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9337,7 +9337,7 @@ window.ACELYA_CATALOG = {
   },
   "turkce-dilbilgisinin-temelleri": {
     "title": "Türkçe Dil Bilgisinin Temelleri: Kök, Ek, Tür ve Öge",
-    "tagline": "Bir atlası rafta bul, sonra başka bir rafa taşı. Değişen eki izle, sözcüklerin görevini sınayıp tek bir fiilin içine sığan cümleyi çöz.",
+    "tagline": "Atlası rafta bul, rafa koy, raftan al. Yer adına gelen ekin, atlasın cümledeki görevinin ve işi yapan kişinin nasıl değiştiğini izle.",
     "field": "Dil ve Edebiyat",
     "level": "Lise",
     "minutes": 35,
@@ -9354,7 +9354,7 @@ window.ACELYA_CATALOG = {
   },
   "turkcenin-ses-yapisi": {
     "title": "Türkçenin Ses Yapısı: Kural, Ek ve İstisna",
-    "tagline": "“Ağaçlıktan” derken duyduğun t, “köyün ağaçlığından” derken neden d oluyor? İki sözcüğü yan yana kur, eklerin birbirini nasıl etkilediğini izle.",
+    "tagline": "“Ağaçlıktan” ile “ağaçlığından” arasındaki farkı izle. Bir ekin ünsüzünü ve ünlüsünü hangi seslere bakarak seçeceğini dört yer adıyla dene.",
     "field": "Dil ve Edebiyat",
     "level": "Lise–Lisans",
     "minutes": 30,

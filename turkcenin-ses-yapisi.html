@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Türkçenin Ses Yapısı: Ünlü Uyumu, Ünsüz Değişimi ve Hece</title><meta name="description" content="“Ağaçlıktan” derken duyduğun t, “köyün ağaçlığından” derken neden d oluyor? İki sözcüğü yan yana kur, eklerin birbirini nasıl etkilediğini izle."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Türkçenin Ses Yapısı: Ünlü Uyumu, Ünsüz Değişimi ve Hece</title><meta name="description" content="“Ağaçlıktan” ile “ağaçlığından” arasındaki farkı izle. Bir ekin ünsüzünü ve ünlüsünü hangi seslere bakarak seçeceğini dört yer adıyla dene."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/lesson-lab.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .ts-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.ts-tabs button{flex:1;min-width:130px;padding:14px 8px;font:inherit;font-size:.86rem}.ts-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .ts-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;align-items:start}.ts-grid>div{min-width:0}
 .ts-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}.ts-panel h2,.ts-plate h2{font-size:1.05rem;margin:0}
@@ -25,7 +25,65 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:760px){.ts-grid,.ts-bottom{grid-template-columns:1fr}.ts-panel{padding:15px}.ts-tabs button{font-size:.78rem;padding:12px 6px;min-width:40%}.ts-stat strong{font-size:1rem}.ts-table{font-size:.76rem}.ts-opts{grid-template-columns:1fr}.ts-vbtn{grid-template-columns:repeat(4,minmax(42px,1fr))}}
 </style><script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
-</head><body class="app-page" data-page="turkcenin-ses-yapisi"><main class="app-content"><h1>Türkçenin Ses Yapısı</h1><p class="hint">Küpte iki ünlüyü karşılaştır. Ek motorundaki “ağaçlığından” ile “ağaçlıktan” örneklerini açıp iki ayrı yola hangi adımda saptığını bul.</p>
+</head><body class="app-page" data-page="turkcenin-ses-yapisi"><main class="app-content"><h1>Türkçenin Ses Yapısı</h1>
+<section class="field-study" id="ekin-iki-sesi" data-after-concepts aria-labelledby="ses-iz-baslik">
+  <h3 id="ses-iz-baslik">İki sesin izini ayrı ayrı sür</h3>
+  <p>“Parktan” derken ekin ilk sesi t. “Parklar” sözcüğünde de t mi bekliyorsun? Çokluk ekini ekle, sonra “köşk” ile dene.</p>
+  <svg viewBox="0 0 324 198" role="img" aria-label="Son ünsüzden ve son ünlüden ayrılma ekine uzanan iki yol" aria-describedby="ses-iz-yorum">
+    <text x="162" y="34" id="ses-iz-govde" font-size="23"></text>
+    <path d="M137 46Q91 47 79 74 M187 46Q233 47 245 74" stroke="#849cb5" fill="none" stroke-width="2"/>
+    <g fill="#243d51" stroke-width="2">
+      <rect x="13" y="69" width="132" height="46" rx="12" stroke="#73eed4"/>
+      <rect x="179" y="69" width="132" height="46" rx="12" stroke="#ffbe76"/>
+    </g>
+    <path d="M79 115Q79 146 121 148L140 157M138 147L140 157L129 158" fill="none" stroke="#73eed4" stroke-width="2.5"/>
+    <path d="M245 115Q245 135 170 138L161 149M160 139L161 149L172 146" fill="none" stroke="#ffbe76" stroke-width="2.5"/>
+    <text x="79" y="89">Son ünsüz</text><text x="245" y="89">Son ünlü</text>
+    <text x="79" y="109" id="ses-iz-son" fill="#73eed4" font-size="20"></text>
+    <text x="245" y="109" id="ses-iz-unlu" fill="#ffbe76" font-size="20"></text>
+    <g font-size="27">
+      <text x="141" y="183" fill="#73eed4" id="ses-iz-ilk"></text>
+      <text x="162" y="183" fill="#ffbe76" id="ses-iz-orta"></text>
+      <text x="183" y="183">n</text>
+    </g>
+  </svg>
+  <div class="field-row"><label for="ses-iz-yer">Yer adı</label>
+    <select id="ses-iz-yer"><option>park</option><option>köşk</option><option>orman</option><option>ev</option></select>
+  </div>
+  <label for="ses-iz-cok"><input type="checkbox" id="ses-iz-cok">Önce çokluk eki getir</label>
+  <output id="ses-iz-yorum" for="ses-iz-yer ses-iz-cok" aria-live="polite"></output>
+  <p>“Park” ile “köşk”ün son harfi aynı. Bu iki sözcükte ekin hangi kısmı değişti? Yalnız o kısmı açıklayan yolu parmağınla izle.</p>
+</section>
+<script>
+(() => {
+  const el = part => document.getElementById("ses-iz-" + part);
+  function draw() {
+    const root = el("yer").value;
+    const lastVowel = form => form.match(/[aıoueiöü]/g).pop();
+    const back = /[aıou]/.test(lastVowel(root));
+    const plural = el("cok").checked ? (back ? "lar" : "ler") : "";
+    const word = root + plural;
+    const last = word.slice(-1);
+    const vowel = lastVowel(word);
+    const isHard = form => /[çfhkpsşt]$/.test(form);
+    const hard = isHard(word);
+    const first = hard ? "t" : "d";
+    const middle = /[aıou]/.test(vowel) ? "a" : "e";
+    const suffix = first + middle + "n";
+    el("govde").textContent = root + (plural ? " + " + plural : "");
+    el("son").textContent = last;
+    el("unlu").textContent = vowel;
+    el("ilk").textContent = first;
+    el("orta").textContent = middle;
+    el("yorum").textContent = word + suffix + " = " + word + " + " + suffix + ". " +
+      (hard ? "Sert " : "Ötümlü ") + last + " sesinden sonra ek " + first + " ile başlar. " +
+      (back ? "Kalın " : "İnce ") + vowel + " sesinden sonra ekin ünlüsü " + middle + " olur." +
+      (plural ? " Tekil biçimi “" + root + (isHard(root) ? "t" : "d") + middle + "n” olur." : "");
+  }
+  document.getElementById("ekin-iki-sesi").addEventListener("input", draw);
+  draw();
+})();
+</script>
 <div class="ts-tabs" role="tablist" aria-label="Türkçenin ses yapısı bölümleri"><button type="button" class="app-btn-ghost" id="tab-vowel" role="tab" aria-controls="panel-vowel" aria-selected="true" tabindex="0">01 · Ünlüler ve hece</button><button type="button" class="app-btn-ghost" id="tab-engine" role="tab" aria-controls="panel-engine" aria-selected="false" tabindex="-1">02 · Ek motoru</button><button type="button" class="app-btn-ghost" id="tab-data" role="tab" aria-controls="panel-data" aria-selected="false" tabindex="-1">03 · Kural ve istisna</button><button type="button" class="app-btn-ghost" id="tab-quiz" role="tab" aria-controls="panel-quiz" aria-selected="false" tabindex="-1">04 · Sına</button></div>
 
 <section id="panel-vowel" role="tabpanel" aria-labelledby="tab-vowel"><div class="ts-grid"><div>
@@ -88,7 +146,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="ts-sources"><summary>Model sınırları ve kaynaklar</summary><p>Bu sayfa standart yazı dilinin biçimlerini üretir; ağız farkları, konuşmadaki kısalmalar (geliyom), vurgu ve tonlama, özel adların yazımı (kesme işareti) ve birleşik fiiller kapsam dışıdır. Ek motoru, sözlüğünde bulunmayan bir sözcük için yalnız kuralın tahminini verir; bu tahmin yanlış olabilir (örneğin -t ile biten alıntılarda). Ünlü uyumu denetimi yazıya bakar; ince l ya da k gibi söyleyiş incelikleri yazıda görünmez. Sayılar ondalık virgül ve yüzde işaretiyle yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar.</p><ul>
+<details data-reading-sources class="ts-sources"><summary>Model sınırları ve kaynaklar</summary><p>Bu sayfa standart yazı dilinin biçimlerini üretir; ağız farkları, konuşmadaki kısalmalar (geliyom), vurgu ve tonlama, özel adların yazımı (kesme işareti) ve birleşik fiiller kapsam dışıdır. Ek motoru, sözlüğünde bulunmayan bir sözcük için yalnız kuralın tahminini verir; bu tahmin yanlış olabilir (örneğin -t ile biten alıntılarda). Ünlü uyumu denetimi yazıya bakar; ince l ya da k gibi söyleyiş incelikleri yazıda görünmez. Sayılar ondalık virgül ve yüzde işaretiyle yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar.</p><ul>
 <li><a href="https://tdk.gov.tr/icerik/yazim-kurallari/buyuk-unlu-uyumu/">TDK · Büyük Ünlü Uyumu</a> — kural, yerli ve alıntı istisnalar, uyuma girmeyen ekler, ince ek alan alıntılar (saate, alkolü, hakikati).</li>
 <li><a href="https://tdk.gov.tr/icerik/yazim-kurallari/kucuk-unlu-uyumu/">TDK · Küçük Ünlü Uyumu</a> — düz/yuvarlak kuralı, kavun ve yağmur gibi istisnalar, -ki’nin bugünkü, dünkü, öbürkü biçimleri.</li>
 <li><a href="https://tdk.gov.tr/icerik/yazim-kurallari/hece-yapisi-ve-satir-sonunda-kelimelerin-bolunmesi/">TDK · Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi</a> — bir, iki ve üç ünsüz kuralı; kont-rol, prog-ram.</li>
