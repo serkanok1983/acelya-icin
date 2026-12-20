@@ -1,211 +1,305 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["termokimya-ve-hess-yasasi"] = {
-  moments: {
+  "moments": {
     "Başlangıcın 30 kJ/mol üstü": {
-      at: 500,
-      question: "İlk okun ucundan sıfıra, oradan ürüne kaç bölme inersin?",
-      description: "Yukarıdaki altı bölmeyle sıfırın altındaki on bölme birleşir. On altı bölme aşağı inmek −80 kJ/mol demektir.",
+      "at": 500,
+      "question": "Sağdaki kutulardan kaçı sıfırın üstünde, kaçı altında? İkinci ok kaç bölmeyi kapsayacak?",
+      "description": "Önce altı bölme inip sıfıra dönersin. Sonra on bölme daha inersin. On altı bölme aşağı, −80 kJ/mol demektir."
     },
     "Başlangıcın 15 kJ/mol altı": {
-      at: 500,
-      question: "Mavi nokta ilk üç bölmeyi indi. Sarı noktaya ulaşmak için kaç bölme kaldı?",
-      description: "On bölmenin üçü geride kaldı. Kalan yedi bölmenin her birinde entalpi 5 kJ/mol azalır. İkinci basamak −35 kJ/mol olur.",
-    },
+      "at": 500,
+      "question": "İlk mavi ok sarı okun kaç bölmesini zaten indi? Sağda kaç kutu sayıyorsun?",
+      "description": "On bölmenin üçünü indin. Kalan yedi kutuyu aşağı yönde sayarsan ikinci adım için −35 kJ/mol bulursun."
+    }
   },
-  "predict": "Başlangıca göre ürünün entalpisi −50 kJ/mol. Seçtiğin ara duraktan ürüne inerken entalpi kaç kJ/mol değişir?",
+  "predict": "Doğrudan değişim −50 kJ/mol. Seçtiğin ara düzeyden ürüne giderken kaç bölme ilerlersin? İkinci değişimin işareti ve değeri ne olur?",
   "transfer": {
-    "prompt": "A’dan B’ye geçişin entalpi değişimi −70 kJ, A’dan C’ye geçişinki −20 kJ olarak verilmiş. Aynı koşullarda C’den B’ye giden basamağı hangi iki işlemi birleştirerek bulursun?",
-    "answer": "Önce A’dan C’ye giden basamağı ters çevirirsin. Böylece C’den A’ya geçiş için +20 kJ elde edersin. Buna A’dan B’ye geçişin −70 kJ değerini eklediğinde ara hâl A elenir ve sonuç −50 kJ olur."
+    "prompt": "Bir kristali A hâlinden B’ye dönüştürmek için bir mol başına 12 kJ gerekiyor. Aynı koşullarda A’dan C’ye geçişte bir mol başına 5 kJ açığa çıkıyor. İki molü B’den C’ye geçirirken kaç kJ alır veya verirsin? Hangi kaydı ters çevirdin?",
+    "answer": "B’den A’ya giderken ilk kaydı ters çevirdim ve mol başına −12 kJ buldum. A’dan C’ye geçişte −5 kJ daha ekledim. Toplam −17 kJ/mol. İki mol için değişim −34 kJ, yani sistem 34 kJ verir."
   },
-  slug: "termokimya-ve-hess-yasasi",
-  title: "Termokimya ve Hess Yasası: Isıyı Ölçmek, Döngüyü Kapatmak",
-  field: "Kimya",
-  level: "Lise–Lisans",
-  minutes: 35,
-  tagline:
-    "Bir tepkimenin ısısını doğrudan ölçemiyorsan dolambaçlı bir yol seç. Eksik basamağı hesapla ve tek bir ölçüm hatasının sonucu nasıl değiştirdiğini izle.",
-  hook:
-    "Laboratuvar defterine göre bir mol ürün oluşurken entalpi 50 kJ azalmış. Aynı ürüne iki adımda da ulaşabiliyorsun. İlk adımda entalpi 30 kJ artmış, ikinci satırın üzerine su dökülmüş. Silinen sayının hem büyüklüğünü hem işaretini nasıl bulursun?",
-  bigIdea:
-    "Bir yolun sonunda ulaştığın yükseklik farkını her çıkışı ekleyip her inişi çıkararak bulursun. Entalpi de bir hâl fonksiyonudur. Başlangıç ve son hâller aynı kaldığında ara basamakların entalpi değişimleri aynı toplamı verir.",
-  story: [
-    "Isıyı sıcaklıktan ayırmak bir buluştu. 1761'de Joseph Black <strong>gizli ısı</strong> fikrini ortaya attı: buz erirken ısı alır ama termometre kıpırdamaz. Bu fikir ilk buz kalorimetrelerine yol açtı. 1782–83 kışında Antoine Lavoisier ile Pierre-Simon Laplace, bir yanmanın ya da bir canlının verdiği ısıyı, eriyen buzun kütlesinden ölçen bir düzenek kurdular. İçine canlı bir kobay koydular; hayvanın soluk verirken çıkardığı karbondioksiti ve erittiği buzu, kömür yakarak aynı miktarda karbondioksit üreten bir yanmayla karşılaştırdılar. Vardıkları sonucu 1783 tarihli ortak anılarına yazdılar: solunum yavaş ama gerçek bir yanmadır, «la respiration est donc une combustion».",
+  "slug": "termokimya-ve-hess-yasasi",
+  "title": "Termokimya ve Hess Yasası: Isıyı Ölçmek, Döngüyü Kapatmak",
+  "field": "Kimya",
+  "level": "Lise–Lisans",
+  "minutes": 35,
+  "tagline": "Eksik bir entalpi kaydını iki okun yönünden çıkar. Ardından suyun hâlini değiştir ve iki raporun hangi koşulda uyuştuğunu bul.",
+  "hook": "Bir adımda 30 kJ aldın. Toplamda 50 kJ vermek için ikinci adımda ne olmalı? Bir mol ürünün oluşumunu iki ekip incelemiş. Biri başlangıçtan sona tek ölçüm yapmış. Öteki ekip bir ara durum kullanmış ama defterindeki ikinci değer silinmiş. Değerin hem işaretini hem büyüklüğünü bul.",
+  "bigIdea": "Bir sistemin <strong>entalpisi</strong> bulunduğu hâle bağlıdır. Son değerden ilk değeri çıkarınca değişimi, yani ΔH’yi bulursun. Hess yasasına göre aynı iki hâli bağlayan yolların toplam ΔH değerleri eşittir. Ara basamakları teker teker eklesen de yalnız başlangıçla son arasındaki fark kalır.",
+  "story": [
+    "Bir buz parçası erirken ısı alır. Erime boyunca buzla sıvı denge hâlindeyken termometrede bir artış görmeyebilirsin. Joseph Black’in gizli ısı fikri, sıcaklık değişmeden de enerji aktarılabildiğini açıklıyordu. Lavoisier ile Laplace 1782–83 kışında bu özelliği ölçüme çevirdi. Bir sürecin verdiği ısıyı eriyen buzun kütlesinden çıkardılar.",
     "1840’ta Germain Hess, aynı maddelerden aynı ürünleri elde ederken tepkimeyi basamaklara ayırmanın toplam ısıyı değiştirmediğini gösterdi. Sabit basınçta bu sonucu entalpiyle anlatabiliriz. Mavi yoldan gidip sarı yoldan geri döndüğünü düşün. Başladığın hâle döndüğün için entalpi değişimleri birbirini götürmeli. Peki deney masasında iki yol farklı sonuç verirse? Önce ürünlerden birinde suyu sıvı, öbüründe buhar olarak yazıp yazmadığına bak. Sonra sıcaklıkları denetle. Gustav Kirchhoff 1858’de tepkime entalpisinin sıcaklığa göre değişim hızını, ürünlerle girenlerin ısı sığaları arasındaki farka bağladı. Aynı formülleri görmek, çevrimi kapattığını göstermeye yetmez.",
-    "Yirminci yüzyılda termokimya, doğrudan ölçülemeyen bir sayının peşine düştü: bir iyonik kristali gaz iyonlarına ayırmanın bedeli olan <strong>örgü entalpisi</strong>. 1918'de Max Born ve Alfred Landé bunu Coulomb çekimi ile kısa erimli bir itmeden kuramsal olarak hesapladı. 1919'da Born ve Fritz Haber, aynı sayıyı ölçülebilen basamaklardan (süblimleşme, bağ ayrışması, iyonlaşma, elektron ilgisi, oluşum entalpisi) kuran döngüyü yayımladı; Kazimierz Fajans da aynı ilişkiyi bağımsız olarak buldu. 1956'da Anatoli Kapustinskii kristal yapısını bilmeyi gerektirmeyen, yalnız iyon yükleri ve yarıçaplarıyla çalışan bir formül yayımladı. Bu sayfada bu üç yol yan yana durur.",
+    "Bir kristali gaz iyonlarına ayırmanın entalpisini bulmak istediğini düşün. Bu geçişi doğrudan ölçmek çok güç. Born–Haber döngüsünde önce kristali elementlerine geri götürdüğünü düşünür, sonra atomlaşma ve iyonlaşma adımlarıyla aynı gaz iyonlarına ulaşırsın. Bu yol gerçek bir üretim tarifi gerektirmez. Yeter ki denklemlerin toplamında doğru maddeler, doğru hâllerde kalsın.",
+    "Atölyede NaCl için bu toplamı iki farklı hesapla karşılaştırabilirsin. Born–Landé modeli elektriksel çekimle kısa mesafeli itmeyi kullanır. Kapustinskii yaklaşımı iyon yükleri ve yarıçaplarından yola çıkar. Üç değerin tam örtüşmemesi, hesabın hangi kabullere duyarlı olduğunu araştırman için bir fırsat."
   ],
-  core: [
+  "core": [
     {
-      heading: "Sıfırı başka yere taşırsak ne değişir?",
-      body:
-        "Animasyondaki bütün düzeyleri 100 kJ/mol yukarı taşı. Başlangıç 100, ilk denemedeki ara durak 130, ürün 50 olur. İkinci basamakta 50 − 130 = −80 kJ/mol bulursun. Sıfırı değiştirdin ama iki düzey arasındaki farkı korudun. Kimyada da bir referans seçeriz. Elementlerin kendi referans hâllerinde <strong>standart oluşum entalpilerini</strong> sıfır alırız. Ürünlerin oluşum entalpilerini katsayılarıyla çarpıp toplar, girenlerin toplamını çıkarırız. Sabit basınçta, yalnızca basınç ve hacim değişiminden kaynaklanan iş varsa sistemin aldığı ısı ΔH’ye eşittir.",
-      formula: "ΔH = ΔU + PΔV = q<sub>p</sub><br>ΔH°<sub>tep</sub> = Σ ν·ΔH°<sub>f</sub>(ürün) − Σ ν·ΔH°<sub>f</sub>(giren)",
-      formulaNote: "ν stokiyometri katsayısıdır. CH₄ + 2O₂ → CO₂ + 2H₂O(s): −393,51 + 2(−285,83) − (−74,6) = −890,57 kJ/mol.",
+      "heading": "Okun yönünü işarete çevir",
+      "body": "Yukarı çıkmak pozitif, aşağı inmek negatif değişimdir. Basınç sabitse ve tek iş hacim değişiminden geliyorsa ΔH sistemin aldığı ısıya eşittir. Kap ısınırken ona ısı veren tepkimenin ΔH değeri negatiftir.",
+      "more": "Sıfır düzeyi ve oluşum entalpileri",
+      "further": [
+        "Bütün düzeyleri 100 kJ/mol yukarı taşı. Başlangıç 100, ara durum 130 ve ürün 50 olur. İkinci basamak yine 50 − 130 = −80 kJ/mol.",
+        "Standart oluşum entalpilerinde her elementin referans hâline sıfır verilir. Bir tepkimenin standart entalpisini bulmak için ürünlerin oluşum entalpilerini katsayılarıyla çarpıp topla. Girenler için bulduğun toplamı çıkar."
+      ],
+      "formula": "ΔH = H<sub>son</sub> − H<sub>ilk</sub>",
+      "formulaNote": "Aynı basınçta ΔH = ΔU + PΔV olur. U iç enerji, P basınç, V hacimdir.",
+      "advancedFormula": false
     },
     {
-      heading: "Kalorimetre: ısı kaybını geri uzatarak düzeltmek",
-      body:
-        "Kalorimetre tek bir ısıl kütle gibi davranır: ısı sığası C, içine verilen gücü sıcaklık artışına çevirir. Ama kap gerçek bir yalıtkan değildir; Newton soğuma yasasına göre her an θ = T − T<sub>oda</sub> ile orantılı bir ısı kaçar. Termometre en yüksek değeri gösterdiğinde ısının bir kısmı çoktan gitmiştir. Çare, soğuma kuyruğundaki okumalara üstel bir eğri uydurup karıştırma anına (t = 0) <strong>geri uzatmaktır</strong>. Isı τ süresince yayılarak salındığı için bu yöntem de küçük bir fazlalık bırakır. Üstel salımda denklemin çözümü θ(t) = Q/(C(1 − kτ))·(e<sup>−kt</sup> − e<sup>−t/τ</sup>) olur; salım bitince ikinci terim söner ve t = 0'a uzatılan genlik Q/C değil, Q/(C(1 − kτ))'dir. Geç salınan ısı odaya kaçmak için daha az zaman bulmuştur, geri uzatma onu da baştan kaçmış sayar. Bu yüzden C kitaptan alınmaz, bilinen bir ısıyla (sayfada 2000 J'lik ısıtıcı ya da 1,000 g benzoik asit) <strong>kalibre edilir</strong>; deney ile kalibrasyon aynı sapmayı taşıdıkça sapma sadeleşir.",
-      formula: "dθ/dt = P(t)/C − kθ<br>ΔH = −C<sub>ölçülen</sub>·ΔT<sub>düzeltilmiş</sub>/n",
-      formulaNote: "k ısı kaybı katsayısı, τ ısı salım süresi. Varsayılanda kτ = 0,015: geri uzatma % 1,52 fazla ölçer. t<sub>d</sub> = 20 s'lik ısıtıcının payı (e<sup>k·t<sub>d</sub></sup> − 1)/(k·t<sub>d</sub>) − 1 ≈ k·t<sub>d</sub>/2 da % 1,52'dir, çünkü t<sub>d</sub> = 2τ. İki pay sadeleşir, sonuç kaynaktan yalnız +0,03 % ayrılır.",
+      "heading": "Ara durumu iki kez sayma",
+      "body": "A’dan B’ye, ardından B’den C’ye git. B ilk adımın sonunda eklenir ve ikinci adımın başında çıkarılır. Bir oku ters çevirirsen ΔH işaret değiştirir. Denklemi ikiyle çarparsan ona ait toplam enerji değişimi de iki katına çıkar.",
+      "more": "Katsayılar ve ölçüm hatası",
+      "further": [
+        "Her türü bir satır, her tepkimeyi bir sütun olarak yazınca bir stokiyometri matrisi A elde edersin. Hedef tepkime b ise A·c = b eşitliğinin çözümü kullanılacak c katsayılarını verir. Atölye en küçük kareler yöntemiyle çözümü arar. Sıfırdan anlamlı ölçüde farklı bir artık kalırsa verilen basamaklar hedefi kurmaya yetmez.",
+        "Bir basamakta δ kadar hata varsa hedefe cᵢδ kadarı geçer. Metan oluşumunu hesaplarken metan yanmasını ters çevirdiğinden +10 kJ hata sonuca −10 kJ olarak yansır."
+      ],
+      "formula": "ΔH<sub>AC</sub> = ΔH<sub>AB</sub> + ΔH<sub>BC</sub>",
+      "formulaNote": "Geri dönüşü de eklersen kapalı bir çevrim elde edersin. Toplam değişim sıfırdır.",
+      "advancedFormula": false
     },
     {
-      heading: "Sabit hacimde ve sabit basınçta hangi büyüklüğü ölçeriz?",
-      body:
-        "Kahve fincanı açık havadadır: basınç sabittir, ölçülen ısı q<sub>p</sub> = ΔH olur. Bomba kalorimetresi katı ve kapalıdır: hacim sabittir, gaz genleşip iş yapamaz, ölçülen ısı q<sub>V</sub> = ΔU olur. İkisini ideal gaz yaklaşımıyla PΔV = Δn<sub>gaz</sub>RT bağlar; sıvı ve katıların hacim değişimi bunun yanında ihmal edilir. Yanmada su sıvı kaldığı için Δn<sub>gaz</sub> çoğunlukla negatiftir. Düzeltme yalnızca birkaç kJ/mol tutar, binlerce kJ/mol'ün yanında küçüktür; ama sayfadaki ölçüm farkından büyüktür, yani ihmal edilemez.",
-      formula: "ΔH = ΔU + Δn<sub>gaz</sub>·RT",
-      formulaNote: "Δn<sub>gaz</sub> = gaz ürün molleri − gaz giren molleri. Metanol: 1 − 1,5 = −0,5, Δn·RT = −0,5 × 8,314 × 298,15 J/mol = −1,239 kJ/mol.",
+      "heading": "Sıvı mı, buhar mı?",
+      "body": "Aynı formül aynı son hâli garanti etmez. 25 °C’de bir mol su buharı için standart oluşum entalpisi yaklaşık −241,82 kJ/mol. Sıvı su için −285,83 kJ/mol. Sıvıya kadar giden hesapta yoğuşmayı da sayarsın.",
+      "more": "Sıcaklık değiştiğinde Kirchhoff hesabı",
+      "further": [
+        "Girenleri yeni sıcaklıktan 298,15 K’ye getir. Tepkimeyi bu sıcaklıkta hesapla ve ürünleri yeni sıcaklığa taşı. Isıtma ve soğutmanın net etkisi ürünlerle girenlerin ısı sığaları farkına bağlıdır.",
+        "Atölye NIST’in Shomate polinomlarını hem doğrudan hem Simpson kuralıyla tümleştiriyor. Metanın gaz fazında yanmasında ısı sığası farkı 298 K’de pozitif, 1000 K’de negatif. Başlangıç değerini sabit almak yaklaşık 5 kJ/mol hata verir."
+      ],
+      "formula": "ΔH(T) = ΔH(298 K) + ∫<sub>298</sub><sup>T</sup> ΔC<sub>p</sub>(T′) dT′",
+      "formulaNote": "Her terimin aynı miktarda maddeye ait olduğunu denetle.",
+      "advancedFormula": true
     },
     {
-      heading: "Hess yasası doğrusal cebirdir",
-      body:
-        "Tepkimeleri toplamak bir vektör toplamıdır. Her türü bir satır, her verilen tepkimeyi bir sütun yaparsan bir <strong>stokiyometri matrisi</strong> A elde edersin; hedef tepkime b vektörüdür. Ac = b denklemini sağlayan c katsayıları bulunursa ΔH<sub>hedef</sub> = Σ cᵢ·ΔHᵢ olur. Sayfa bunu en küçük kareler ve Gauss eleme ile çözer; artık ‖Ac − b‖ sıfır değilse hedef bu tepkimelerden kurulamaz. Eksi katsayı tepkimenin ters çevrildiği, sıfır katsayı gereksiz olduğu anlamına gelir. Aynı doğrusallık hatayı da taşır: i. veride δ kadar hata varsa sonuç tam cᵢ·δ kayar. Dürüst bir not: sayfadaki iki yol (Hess ve oluşum) aynı Ek G tablosundan beslendiği için farkları yalnız yuvarlamadır. Bu yasanın deneysel sınaması değil, bir tutarlılık sınamasıdır.",
-      formula: "A·c = b ⇒ ΔH<sub>hedef</sub> = Σ cᵢ·ΔHᵢ<br>δ(ΔH<sub>hedef</sub>) = cᵢ·δᵢ",
-      formulaNote: "CH₄ hedefinde c = (+1; +2; −1): CO₂ oluşumu + 2 × su oluşumu − metan yanması = −74,60 kJ/mol.",
-    },
-    {
-      heading: "Kirchhoff: ΔH sıcaklıkla neden değişir?",
-      body:
-        "Ek G'deki değerler 298,15 K içindir. Tepkimeyi başka bir sıcaklıkta yürütmek, girenleri o sıcaklıktan 298 K'e soğutup tepkimeyi orada yapmak ve ürünleri geri ısıtmakla aynı hâl değişimidir; Hess'in döngüsü burada da işler. Sonuç Kirchhoff yasasıdır: ΔH'nin sıcaklık türevi, ürünlerin ve girenlerin ısı sığaları farkı ΔC<sub>p</sub>'dir. C<sub>p</sub> sıcaklıkla değiştiği için sayfa NIST'in <strong>Shomate</strong> polinomlarını kullanır ve integrali hem kapalı biçimde hem Simpson kuralıyla alır. Aynı denge, adyabatik alev sıcaklığını da verir: yanmanın ısısı ürünlerin entalpisini girenlerinkine eşitleyene kadar onları ısıtır. C<sub>p</sub> sıcaklıkla arttığı için sabit C<sub>p</sub> varsayımı alevi olduğundan sıcak gösterir.",
-      formula: "ΔH(T) = ΔH(298 K) + ∫<sub>298</sub><sup>T</sup> ΔC<sub>p</sub>(T′) dT′",
-      formulaNote: "CH₄ yanmasında (bütün türler gaz) ΔC<sub>p</sub> 298 K'de +9,90, 1000 K'de −4,69 J/(mol·K): işaret değiştirdiği için sabit ΔC<sub>p</sub> 5 kJ/mol yanılır.",
-    },
+      "heading": "Termometre kimin sıcaklığını gösteriyor?",
+      "body": "Kalorimetre, tepkimeyle çevresi arasındaki ısı alışverişini ölçmeye yarar. Kap ve içindekiler ne kadar ısı alırsa tepkime o kadar verir. Bir kısmı odaya kaçarsa yalnız en yüksek sıcaklığa bakarak verilen ısıyı küçük bulabilirsin.",
+      "more": "Isı kaybı, kalibrasyon ve metanol hesabı",
+      "further": [
+        "Modelde sıcaklığın oda sıcaklığından farkı θ, ısı sığası C, ısı kaybı katsayısı k olsun. dθ/dt = P(t)/C − kθ denkleminde P(t) ısı aktarım gücüdür. Geç ölçümleri karışma anına geri uzatmak ısı kaybını yaklaşık olarak düzeltir. Isı salımı τ zaman sabitiyle üstel olarak azalıyorsa ve kτ küçükse geri uzatma, sıcaklık artışını 1/(1 − kτ) çarpanı kadar büyük gösterir. Kalibrasyon ve deney benzer sapmalar taşıyorsa bu etkiler büyük ölçüde birbirini götürür.",
+        "Sabit hacimli bomba kalorimetresinde yalnız hacim işi olasılığını ele alırsan ölçülen tepkime ısısı ΔU’dur. Sıvı ve katı hacimlerinin etkisini küçük, gazları ideal kabul ederek ΔH’ye geçebilirsin.",
+        "Bomba kalorimetresi 1,000 g benzoik asitle kalibre ediliyor (ΔcH° = −3226,86 kJ/mol, M = 122,123 g/mol, Δn<sub>gaz</sub> = −0,5). Kalibrasyonda geri uzatılmış ΔT = 2,552 K. Ardından 1,000 g sıvı metanol (M = 32,042 g/mol) yakılıyor, geri uzatılmış ΔT = 2,187 K. Metanolün ΔcU'sunu ve ΔcH°'sini 298,15 K'de bul.",
+        "Önce benzoik asit için mol başına iç enerji değişimini hesapla. ΔU = ΔH − Δn·RT ≈ −3226,86 + 1,239 = −3225,62 kJ/mol. Bir gramda 1,000 ÷ 122,123 ≈ 0,0081885 mol var. Açığa çıkan ısı yaklaşık 26,413 kJ.",
+        "Kalorimetre sabiti C = Q/ΔT ≈ 26 413 J / 2,552 K ≈ 10 350 J/K olur. Model yuvarlanmamış ΔT ile 10 348,1 J/K verir. Bu değer, 2000 g su ve 2000 J/K ısı sığasına sahip kap için beklediğin 10 368 J/K değerine çok yakın.",
+        "Metanol için n = 1,000 ÷ 32,042 ≈ 0,03121 mol. Kalorimetrenin aldığı ısı yaklaşık 10 348,1 J/K × 2,187 K ≈ 22,63 kJ. Tepkimenin mol başına iç enerji değişimi ΔU ≈ −22,63 ÷ 0,03121 ≈ −725 kJ/mol. Model ara değerleri yuvarlamadan −725,20 kJ/mol bulur.",
+        "Bir mol sıvı metanol için denklemi yaz. CH₃OH(s) + 3/2 O₂(g) → CO₂(g) + 2H₂O(s). Yalnız gazları sayınca solda 1,5 mol, sağda 1 mol var. Fark −0,5 mol. Bu yüzden ΔH = ΔU + Δn<sub>gaz</sub>RT hesabındaki düzeltme eksi işaretli. Mol başına −725,20 − 1,239 ≈ −726,44 kJ elde edersin.",
+        "Şimdi doğrudan tablodan hesapla. Ek G’de sıvı metanolün oluşum entalpisi −239,2 kJ/mol. Buradan Δ<sub>c</sub>H° = −393,51 + 2(−285,83) − (−239,2) = −725,97 kJ/mol çıkar. Hesabın bu değerin 0,47 kJ/mol altında. Gaz düzeltmesini atlarsan −725,20 bulur, bu kez 0,77 kJ/mol üstünde kalırsın.",
+        "Sabit hacimli kalorimetrede ölçülen iç enerji değişimi mol başına yaklaşık −725,2 kJ’dür. Gaz miktarındaki değişimi dikkate alınca entalpi değişimi yaklaşık −726,4 kJ/mol olur. İşaretler, tepkimenin enerji verdiğini gösterir. Kalorimetrenin sıcaklığı yükselirken tepkime için enerji değişiminin negatif olması bu enerji alışverişiyle uyumludur."
+      ],
+      "formula": "ΔH = ΔU + Δn<sub>gaz</sub>·RT",
+      "formulaNote": "Gaz mol sayısındaki değişimi bulurken ürünlerden girenleri çıkar. Katı ve sıvıları bu sayıya katma.",
+      "advancedFormula": true
+    }
   ],
-  lab: {
-    intro:
-      "Eksik satırı bu kez <strong>02 · Hess döngüleri</strong> bölümünde ara. Bir tepkimeyi ters çevirdiğinde hem maddelerin tarafı hem ΔH’nin işareti değişiyor. Bir katsayıyı ikiyle çarparsan ölçüm hatasına ne olur? <strong>01 · Kalorimetre</strong> bölümünde hatanın kaynağını araştır. Önce termometrenin gösterdiği en yüksek sıcaklığı, ardından soğuma eğrisini geriye doğru uzatınca bulduğun sıcaklığı kullan. <strong>03 · Bağ enerjileri</strong> bölümünde bağlardan elde ettiğin tahmini, <strong>04 · Sıcaklık ve yanma</strong> bölümünde sıcaklığın etkisini incele. R tuşu açık deneyi sıfırlar.",
-    experiments: [
+  "lab": {
+    "intro": "<a href='#ders-atolye'>Dört termokimya deneyine dön</a>. Her seferinde başlangıcı, son hâli ve birimi yaz. Ardından ölçümün, kullandığın verinin veya sıcaklığın değişmesiyle sonucu karşılaştır.",
+    "experiments": [
       {
-        title: "Termometre neden yanılır?",
-        predict: "Varsayılan nötrleşmede (1,00 mol/L, 100 mL) yalnız suyun ısı sığasını ve en yüksek okumayı kullanırsan ΔH kaynak değer −55,83 kJ/mol'den ne kadar sapar? Isı salımı yavaşlarsa kalibrasyon hatayı yine götürür mü?",
-        do: "01 · Kalorimetre sekmesinde kartları oku. Sonra Kusursuz yalıtım düğmesine bas. Ardından Sekmeyi sıfırla ve Yavaş tepkime düğmesine bas (τ = 60 s); durum satırını oku.",
-        observe: "İlk hesap −48,82 kJ/mol verir. Büyüklük beklenenden %12,56 eksik. Eğriyi geriye uzatıp kabı da hesaba katınca −55,85 kJ/mol bulursun. Kusursuz yalıtımda ilk hesap −52,31 kJ/mol verir. Yavaş tepkimede düzeltilmiş sonuç −60,29 kJ/mol olur. Deneydeki %9,89 ve kalibrasyondaki %1,52 fazlalık birbirini tam götürmez.",
-        explain: "Saf hesap iki hata yapar: kabın 30 J/K'lik ısı sığasını atlar (C % 6,69 küçük) ve odaya kaçan ısıyı yok sayar (en uç okuma % 7,73 küçük). Geri uzatma 1/(1 − kτ) kadar fazla ölçer: kτ = 0,015'te % 1,52, kτ = 0,09'da % 9,89. Isıtıcının 20 s'lik dikdörtgen atımı τ'ya bağlı değildir, payı % 1,52'de kalır; yavaş tepkimede sapmalar sadeleşmez. Beklenen kalıntı 1,0989/1,0152 − 1 ≈ +8,2 %'tir: durum satırındaki gürültüsüz ikiz ölçüm +8,22 % verir, tohum 1'in gürültüsü bunu +7,99 %'e çeker.",
+        "title": "Kaybolan ısı",
+        "predict": "Kap odaya hiç ısı vermese yalnız sıvıyı hesaba katmak doğru değeri verir mi?",
+        "do": "Kalorimetrede nötrleşme için ilk hesapla düzeltilmiş hesabı karşılaştır. Kusursuz yalıtımı seç. Sıfırla ve yavaş tepkimeyi dene.",
+        "observe": "İlk hesap −48,82 kJ/mol, düzeltilmiş değer −55,85 kJ/mol. Yalıtımda ilk hesap −52,31 kJ/mol. Yavaş tepkimede düzeltilmiş değer −60,29 kJ/mol oluyor.",
+        "explain": "Yalıtımda bile kabın 30 J/K ısı sığası var. Isı salımı yavaşlayınca geri uzatmadaki fazlalık %9,89 olurken kalibrasyonda %1,52 kalır. İki etki tam örtüşmez.",
+        "id": "deney-termometre-neden-yanilir"
       },
       {
-        title: "Hatalı bir veri sonuca nasıl taşınır?",
-        predict: "Metanın oluşum entalpisini üç yanma tepkimesinden kurarken metan yanmasının ΔH'sine +10 kJ hata karışırsa sonuç ne kadar ve hangi yöne kayar?",
-        do: "02 · Hess döngüleri sekmesinde Hedef tepkime olarak “C(grafit) + 2H₂ → CH₄” seç, katsayıları oku. Hatalı veri menüsünden 3. tepkimeyi seç (Eklenen hata δ = +10 kJ). Sonra hedefi Born–Haber yap ve Born üssü n'yi 7 ve 9'a getir.",
-        observe: "Katsayılar +1,000; +2,000; −1,000; 0,000 (4. tepkime gereksiz), iki yol −74,60 kJ/mol. Bozmayla Hess yolu −84,60 olur, kayma −10,000 kJ = c₃·δ. Born–Haber döngüsü 787,2 kJ/mol verir; Born–Landé n = 8'de 753,3, n = 7'de 738,0, n = 9'da 765,3; Kapustinskii 745,9 kJ/mol.",
-        explain: "Metan yanması ters çevrilerek (c₃ = −1) kullanıldığı için +10 kJ'lik hata sonuca −10 kJ olarak geçer; katsayısı +2 olan bir verinin hatası iki katına çıkardı. Born üssü sonuca yalnız (1 − 1/n) çarpanıyla girer, yine de 7'den 9'a geçiş 27,3 kJ/mol fark yaratır.",
+        "title": "Ters giden ölçüm hatası",
+        "predict": "Metan oluşumunu hesaplarken metan yanmasına +10 kJ hata eklersen hedef hangi yönde değişir?",
+        "do": "Hess döngülerinde metan oluşumunu seç. Üçüncü tepkimeye +10 kJ hata ekle. Sonra Born–Haber hesabında Born üssünü 7’den 9’a taşı.",
+        "observe": "Metan oluşumu −74,60’tan −84,60 kJ/mol değerine kayar. Örgü entalpisi döngüden 787,2 kJ/mol çıkar. Born–Landé tahmini 738,0’dan 765,3 kJ/mol değerine yükselir.",
+        "explain": "Yanmanın katsayısı −1 olduğundan hata işaret değiştirir. Born üssü ise 1 − 1/n çarpanını değiştirir. Döngüdeki tablolara müdahale etmez.",
+        "id": "deney-hatali-bir-veri-sonuca-nasil-tasinir"
       },
       {
-        title: "Bağ enerjileri nerede yanılır?",
-        predict: "Ortalama bağ entalpileriyle metanın yanma entalpisini tahmin edersen gerçek gaz fazı değerinden daha mı ekzotermik, daha mı az ekzotermik bulursun?",
-        do: "03 · Bağ enerjileri sekmesinde Hazır tepkime “CH₄ yanması” iken kartları oku. Sonra Oluşum yolunda suyun hâli menüsünde Sıvı'yı seç. Son olarak Hazır tepkimeyi “CO + 2H₂ → CH₃OH” yap.",
-        observe: "Kırılan 2656 kJ, oluşan 3338 kJ, tahmin −682 kJ/mol; gaz fazında ΔH° −802,55 kJ/mol, fark +120,55 kJ. Durum satırına göre en büyük pay CO₂'den (+126,5 kJ). Su sıvı seçilince ΔH° −890,57 kJ/mol, hâl payı −88,02 kJ. Metanol sentezinde tahmin −107, oluşum yolu −90,48 kJ/mol.",
-        explain: "Tahmin az ekzotermik çıkar, çünkü CO₂'deki iki C=O bağı ortalama değerden güçlüdür: molekül tablosunda Σ D = 1482 kJ, atomlaşma 1608,53 kJ (−7,9 %). Bağ entalpileri yalnız gazlar için tanımlıdır; 88,02 kJ, iki mol suyun yoğuşma ısısıdır (2 × 44,01). Metanol örneği OpenStax'ın Örnek 7.9'udur.",
+        "title": "Bağları sayınca eksik kalan pay",
+        "predict": "Su buharını sıvı suyla değiştirince ortalama gaz bağı tahmini de değişir mi?",
+        "do": "Bağ enerjilerinde metan yanmasını seç. Suyun hâlini önce gaz, sonra sıvı yap. Son olarak metanol sentezini seç.",
+        "observe": "Bağ tahmini −682 kJ/mol kalır. Oluşum hesabı −802,55’ten −890,57 kJ/mol değerine iner. Metanolde tahmin −107, oluşum hesabı −90,48 kJ/mol.",
+        "explain": "Gaz bağlarına dayanan hesapta yoğuşma yer almaz. Ayrıca CO₂’nin iki C=O bağı tablodaki ortalamadan güçlüdür. Gaz değerleri arasındaki farkın büyük kısmı buradan gelir.",
+        "id": "deney-bag-enerjileri-nerede-yanilir"
       },
       {
-        title: "Sıcaklık ΔH'yi ve alevi nasıl değiştirir?",
-        predict: "Metanın gaz fazı yanma entalpisi 1000 K'de 298 K'dekinden daha mı negatif olur? Sabit ısı sığasıyla hesaplanan alev sıcaklığı gerçeğinden yüksek mi, düşük mü çıkar?",
-        do: "04 · Sıcaklık ve yanma sekmesinde Kirchhoff bölümünü varsayılanla oku (T = 1000 K, N = 2), sonra Simpson aralık sayısı N'yi 4 yap. Adyabatik alev bölümünde Metan CH₄ ve hava ile oku, sonra Yakıcı'yı Saf O₂ yap.",
-        observe: "ΔH(298) −802,30, 1000 K'de kapalı biçim −800,484 kJ/mol; Simpson N = 2 hatası 219 J/mol, N = 4'te 20,4 J/mol (oran 10,8). Sabit ΔCp −795,357 verir (+5,13 kJ/mol yanlış). Alev 2323,6 K (2050,5 °C), sabit Cp(298) ile 2775 K; Wikipedia tablosu 1963 °C, fark +87 K. Saf O₂'de 5206,9 K.",
-        explain: "ΔCp 298 K'de pozitif, 1000 K'de negatiftir; ΔH önce az değişir, sonra geri döner. Simpson hatası N⁻⁴ gibi küçülür (ideal oran 16), ama O₂'nin 700 K'deki Shomate sınırında Cp'nin eğimi sıçradığından oran sapar. Cp sıcaklıkla arttığından sabit Cp alevi fazla ısıtır. Model ayrışmayı hesaplamaz, sonuç bir üst sınırdır; saf O₂'de bu sınır gerçekçi olmaktan çıkar.",
-      },
-    ],
+        "title": "Sıcaklığı değiştir",
+        "predict": "Isı sığasını 298 K’deki değerinde tutmak metanın alev sıcaklığını büyük mü, küçük mü gösterir?",
+        "do": "Sıcaklık ve yanma bölümünde 1000 K için Simpson aralıklarını 2’den 4’e çıkar. Metan ve hava ile iki alev hesabını karşılaştır.",
+        "observe": "Simpson hatası 219’dan 20,4 J/mol değerine iner. Isı sığası değişirken alev 2323,6 K, sabitken yaklaşık 2775 K çıkar.",
+        "explain": "Ürünleri ısıtırken ısı sığaları artar. Sabit değerle aynı enerji daha büyük bir sıcaklık artışı verir. Model yüksek sıcaklıktaki ayrışmayı hesaba katmadığı için iki sonuç da yaklaşık değerlerdir.",
+        "id": "deney-sicaklik-h-yi-ve-alevi-nasil-degistirir"
+      }
+    ]
   },
-  wow: [
+  "wow": [
     {
-      title: "Soğuyan bir fincanda hangi yönde ısı akar?",
-      body:
-        "Kalorimetredeki ikinci fincanı seç. Modelde 8,0 g amonyum nitrat 100 mL suda çözününce sıcaklık yaklaşık 5,9 K düşüyor. Çözünme çevresinden ısı alıyor. Ölçülen pozitif entalpi değişimi de bunu gösteriyor. Thomsen ve Berthelot, kendiliğinden gerçekleşen her kimyasal değişimin ısı vereceğini düşünmüştü. Bu fincan o düşünceyi sınamana imkân veriyor. Sabit sıcaklık ve basınçta sürecin yönünü bulmak için entropiyi de içeren Gibbs serbest enerjisine bakmak gerekir.",
+      "title": "Soğuyan bir fincanda hangi yönde ısı akar?",
+      "body": "Kalorimetredeki ikinci fincanı seç. Modelde 8,0 g amonyum nitrat 100 mL suda çözününce sıcaklık yaklaşık 5,9 K düşüyor. Çözünme çevresinden ısı alıyor. Ölçülen pozitif entalpi değişimi de bunu gösteriyor. Thomsen ve Berthelot, kendiliğinden gerçekleşen her kimyasal değişimin ısı vereceğini düşünmüştü. Bu fincan o düşünceyi sınamana imkân veriyor. Sabit sıcaklık ve basınçta sürecin yönünü bulmak için entropiyi de içeren Gibbs serbest enerjisine bakmak gerekir."
     },
     {
-      title: "Hiç ölçülmemiş bir sayı, iki ders kitabı değeri",
-      body:
-        "NaCl'nin örgü entalpisi hiçbir kalorimetrede doğrudan ölçülemez. OpenStax Chemistry 2e'nin 7.5 bölümü, kaynak belirtmeden 769 kJ der. Oysa aynı kitabın Ek G'sindeki üç oluşum entalpisi (Na(g), Cl(g), NaCl), Wikipedia'daki sodyum iyonlaşma enerjisi (495,8 kJ/mol) ve klor elektron ilgisiyle (348,575 kJ/mol) kurulan Born–Haber döngüsü 787,2 kJ/mol verir; Wikipedia'nın deneysel değeri de 787'dir. 0 K ile 298 K verilerini karıştırmanın getirdiği düzeltme yalnız birkaç kJ/mol'dür, 18 kJ'lik farkı açıklamaz. 769'un nereden geldiğini kitap söylemez; sayfa da bir neden uydurmaz, kartta “metin kaynağını belirtmez” yazar.",
+      "title": "Hiç ölçülmemiş bir sayı, iki ders kitabı değeri",
+      "body": "NaCl'nin örgü entalpisi hiçbir kalorimetrede doğrudan ölçülemez. OpenStax Chemistry 2e'nin 7.5 bölümü, kaynak belirtmeden 769 kJ der. Oysa aynı kitabın Ek G'sindeki üç oluşum entalpisi (Na(g), Cl(g), NaCl), Wikipedia'daki sodyum iyonlaşma enerjisi (495,8 kJ/mol) ve klor elektron ilgisiyle (348,575 kJ/mol) kurulan Born–Haber döngüsü 787,2 kJ/mol verir; Wikipedia'nın deneysel değeri de 787'dir. 0 K ile 298 K verilerini karıştırmanın getirdiği düzeltme yalnız birkaç kJ/mol'dür, 18 kJ'lik farkı açıklamaz. 769'un nereden geldiğini kitap söylemez; sayfa da bir neden uydurmaz, kartta “metin kaynağını belirtmez” yazar."
     },
     {
-      title: "Hidrojenin kilogramı ağır, litresi hafif",
-      body:
-        "Hidrojen kilogram başına 141,8 MJ ile metandan 2,55 kat, etanolden 4,78 kat fazla enerji taşır. Ama −253 °C'ye (20 K) soğutulup sıvılaştırıldığında bile yoğunluğu yalnız 70,85 kg/m³'tür: litresi 10,05 MJ, etanolün 23,42 MJ'sinin 0,429 katıdır. Bir otomobil deposu ya da bir roket tankı için hangi ölçünün önemli olduğu, hidrojenin neden hem en umut verici hem en zor yakıt olduğunu açıklar.",
-    },
+      "title": "Hidrojenin kilogramı ağır, litresi hafif",
+      "body": "Hidrojen kilogram başına 141,8 MJ ile metandan 2,55 kat, etanolden 4,78 kat fazla enerji taşır. Ama −253 °C'ye (20 K) soğutulup sıvılaştırıldığında bile yoğunluğu yalnız 70,85 kg/m³'tür: litresi 10,05 MJ, etanolün 23,42 MJ'sinin 0,429 katıdır. Bir otomobil deposu ya da bir roket tankı için hangi ölçünün önemli olduğu, hidrojenin neden hem en umut verici hem en zor yakıt olduğunu açıklar."
+    }
   ],
-  worked: {
-    title: "Bomba kalorimetresinde metanol: ΔU'dan ΔH'ye",
-    prompt:
-      "Bomba kalorimetresi 1,000 g benzoik asitle kalibre ediliyor (ΔcH° = −3226,86 kJ/mol, M = 122,123 g/mol, Δn<sub>gaz</sub> = −0,5). Kalibrasyonda geri uzatılmış ΔT = 2,552 K. Ardından 1,000 g sıvı metanol (M = 32,042 g/mol) yakılıyor, geri uzatılmış ΔT = 2,187 K. Metanolün ΔcU'sunu ve ΔcH°'sini 298,15 K'de bul.",
-    steps: [
-      "Kalibrasyon maddesinin bombadaki ısısı ΔU ile verilir: ΔU = ΔH − Δn·RT = −3226,86 kJ/mol − (−0,5)(8,314 J/(mol·K))(298,15 K) = −3226,86 + 1,239 = −3225,62 kJ/mol. n = 1,000 g / 122,123 g/mol = 8,1885 mmol, salınan ısı Q = 8,1885 × 10⁻³ mol × 3225,62 kJ/mol = 26,413 kJ.",
-      "Kalorimetre sabiti: C = Q/ΔT = 26 413 J / 2,552 K ≈ 10 350 J/K. Sayfa yuvarlanmamış ΔT ile 10 348,1 J/K gösterir; kuramsal değer (2000 g su × 4,184 J/(g·K) + 2000 J/K) 10 368,0 J/K'dir, fark −0,19 %.",
-      "Metanol: n = 1,000 / 32,042 = 31,209 mmol. Kalorimetrenin aldığı ısı q = 10 348,1 J/K × 2,187 K ≈ 22 631 J. Sistem bu ısıyı vermiştir: ΔU = −22,631 kJ / 0,031209 mol ≈ −725,2 kJ/mol (sayfa: −725,20 kJ/mol).",
-      "Bir mol sıvı metanol için denklemi yaz. CH₃OH(s) + 3/2 O₂(g) → CO₂(g) + 2H₂O(s). Yalnız gazları sayınca solda 1,5 mol, sağda 1 mol var. Fark −0,5 mol. Bu yüzden ΔH = ΔU + Δn<sub>gaz</sub>RT hesabındaki düzeltme eksi işaretli. Mol başına −725,20 − 1,239 ≈ −726,44 kJ elde edersin.",
-      "Bağımsız bir denetim yap. Ek G’de sıvı metanolün oluşum entalpisi −239,2 kJ/mol. Buradan Δ<sub>c</sub>H° = −393,51 + 2(−285,83) − (−239,2) = −725,97 kJ/mol çıkar. Hesabın bu değerin 0,47 kJ/mol altında. Gaz düzeltmesini atlarsan −725,20 bulur, bu kez 0,77 kJ/mol üstünde kalırsın.",
+  "worked": {
+    "title": "Metan yanarken su buhar olarak kalırsa",
+    "prompt": "Bir mol metanın yanmasında iki mol sıvı su oluşursa ΔH = −890,57 kJ. Sıvı yerine iki mol su buharı oluştuğunda değer ne olur? Aynı sıcaklıkta bir mol suyun yoğuşması için ΔH = −44,01 kJ.",
+    "steps": [
+      "Elindeki kaydı yaz. Bir mol CH₄ ile iki mol O₂’den bir mol CO₂ ve iki mol sıvı su oluşuyor. Değişim −890,57 kJ.",
+      "İstenen son hâl buhar. Sıvı sudan buhara geçmek için yoğuşmayı ters çevir. İşaret değişir ve bir mol için +44,01 kJ elde edersin.",
+      "İki mol sıvı suyu buhara çevirmek için iki katını al. 2 × 44,01 = 88,02 kJ.",
+      "İki kaydı topla. İlk kayıtta oluşan iki mol sıvı su, ikincisinde tüketilir. Net ürünler CO₂ ve iki mol su buharı olur. ΔH = −890,57 + 88,02 = −802,55 kJ."
     ],
-    result:
-      "Sabit hacimli kalorimetrede ölçülen iç enerji değişimi mol başına yaklaşık −725,2 kJ’dür. Gaz miktarındaki değişimi dikkate alınca entalpi değişimi yaklaşık −726,4 kJ/mol olur. İşaretler, tepkimenin enerji verdiğini gösterir. Kalorimetrenin sıcaklığı yükselirken tepkime için enerji değişiminin negatif olması bu enerji alışverişiyle uyumludur.",
+    "result": "Bir mol metan için su buharıyla biten yol 88,02 kJ daha az ısı verir. Ters yönde iki mol suyu yoğuşturursan −802,55 − 88,02 = −890,57 kJ bulursun."
   },
-  misconceptions: [
+  "misconceptions": [
     {
-      myth: "Bağ kırmak enerji açığa çıkarır.",
-      truth:
-        "Bağ kırmak her zaman enerji ister; enerji, yeni bağlar kurulurken açığa çıkar. Metan yanmasında 2656 kJ harcanarak bağlar kırılır, 3338 kJ geri alınarak yenileri kurulur; tepkimenin ekzotermik olmasının nedeni oluşan bağların daha güçlü olmasıdır. 03 · Bağ enerjileri sekmesindeki basamak çizelgesi bunu bir tepe ve daha derin bir vadi olarak gösterir.",
+      "myth": "Bağ kırmak enerji açığa çıkarır.",
+      "truth": "Bağ kırmak her zaman enerji ister; enerji, yeni bağlar kurulurken açığa çıkar. Metan yanmasında 2656 kJ harcanarak bağlar kırılır, 3338 kJ geri alınarak yenileri kurulur; tepkimenin ekzotermik olmasının nedeni oluşan bağların daha güçlü olmasıdır. 03 · Bağ enerjileri sekmesindeki basamak çizelgesi bunu bir tepe ve daha derin bir vadi olarak gösterir."
     },
     {
-      myth: "Termometrenin gösterdiği en yüksek değer gerçek sıcaklık değişimidir.",
-      truth:
-        "En yüksek okuma geldiğinde ısının bir kısmı odaya kaçmıştır; ısı salımı da anlık değildir. Varsayılan nötrleşmede en uç okuma +5,834 K, geri uzatılmış değer +6,323 K'dir. Doğru yöntem soğuma kuyruğunu t = 0'a geri uzatmak ve kalorimetreyi bilinen bir ısıyla kalibre etmektir.",
+      "myth": "Termometrenin gösterdiği en yüksek değer gerçek sıcaklık değişimidir.",
+      "truth": "En yüksek okuma geldiğinde ısının bir kısmı odaya kaçmıştır; ısı salımı da anlık değildir. Varsayılan nötrleşmede en uç okuma +5,834 K, geri uzatılmış değer +6,323 K'dir. Doğru yöntem soğuma kuyruğunu t = 0'a geri uzatmak ve kalorimetreyi bilinen bir ısıyla kalibre etmektir."
     },
     {
-      myth: "Kendiliğinden olan her tepkime ısı verir.",
-      truth:
-        "Thomsen–Berthelot ilkesi tam bunu söylüyordu ve yanlış çıktı. Amonyum nitratın suda çözünmesi ısı alır (+28,04 kJ/mol) ama kendiliğinden yürür. Yönü ΔH değil, ΔG = ΔH − TΔS belirler; düzensizliği artan süreçler ısı alarak da ilerleyebilir.",
+      "myth": "Kendiliğinden olan her tepkime ısı verir.",
+      "truth": "Thomsen–Berthelot ilkesi tam bunu söylüyordu ve yanlış çıktı. Amonyum nitratın suda çözünmesi ısı alır (+28,04 kJ/mol) ama kendiliğinden yürür. Yönü ΔH değil, ΔG = ΔH − TΔS belirler; düzensizliği artan süreçler ısı alarak da ilerleyebilir."
     },
     {
-      myth: "Sayfadaki Hess yolu ile oluşum yolunun aynı çıkması Hess yasasını kanıtlar.",
-      truth:
-        "İki yol aynı Ek G tablosundan hesaplandığı için aynı çıkmak zorundadır; farkları yalnız 0,01 kJ'e yuvarlamadan gelir. Bu bir tutarlılık sınamasıdır. Yasanın deneysel sınaması, basamakların ayrı ayrı ölçülüp toplamın doğrudan ölçümle karşılaştırılmasıdır. Sayfanın kalorimetresi de okumalarını aynı tablodan ürettiği için bunu yapamaz; Hess'in kendisi 1840'ta bunu gerçek ölçümlerle yaptı.",
-    },
+      "myth": "Sayfadaki Hess yolu ile oluşum yolunun aynı çıkması Hess yasasını kanıtlar.",
+      "truth": "İki yol aynı Ek G tablosundan hesaplandığı için aynı çıkmak zorundadır; farkları yalnız 0,01 kJ'e yuvarlamadan gelir. Bu bir tutarlılık sınamasıdır. Yasanın deneysel sınaması, basamakların ayrı ayrı ölçülüp toplamın doğrudan ölçümle karşılaştırılmasıdır. Sayfanın kalorimetresi de okumalarını aynı tablodan ürettiği için bunu yapamaz; Hess'in kendisi 1840'ta bunu gerçek ölçümlerle yaptı."
+    }
   ],
-  glossary: [
-    { term: "Entalpi (H)", definition: "H = U + PV; sabit basınçta bir sistemin aldığı ısı, entalpisindeki değişime eşittir (q<sub>p</sub> = ΔH)." },
-    { term: "Hâl fonksiyonu", definition: "Değeri yalnız sistemin o anki hâline bağlı olan, oraya hangi yoldan gelindiğine bağlı olmayan nicelik; iç enerji, entalpi, entropi." },
-    { term: "Standart oluşum entalpisi", definition: "Bir mol maddenin standart koşullarda, en kararlı hâlindeki elementlerinden oluşurken entalpisindeki değişim; elementler için sıfırdır." },
-    { term: "Kalorimetre sabiti", definition: "Kalorimetrenin (su, kap, termometre, bomba) toplam ısı sığası C, J/K; bilinen bir ısıyla kalibre edilerek ölçülür." },
-    { term: "Geri uzatma", definition: "Karıştırmadan sonraki soğuma okumalarına üstel bir eğri uydurup karıştırma anına uzatarak ısı kaybını düzelten yöntem." },
-    { term: "Örgü entalpisi", definition: "Bir mol iyonik katıyı birbirinden sonsuz uzaklıkta gaz iyonlarına ayırmak için gereken entalpi; doğrudan ölçülemez, Born–Haber döngüsüyle kurulur." },
-    { term: "Ortalama bağ entalpisi", definition: "Gaz hâlindeki moleküllerde belirli bir bağı koparmanın birçok molekül üzerinden ortalaması alınmış bedeli; C–H için 415 kJ/mol." },
-    { term: "Adyabatik alev sıcaklığı", definition: "Yanmanın ısısı dışarı kaçmadan yalnız ürünleri ısıttığında ulaşılan sıcaklık; ayrışma hesaba katılmazsa bir üst sınırdır." },
+  "glossary": [
+    {
+      "term": "Entalpi (H)",
+      "definition": "H = U + PV. Sabit basınç ve yalnız hacim işi koşullarında sisteme aktarılan ısı ΔH’ye eşittir."
+    },
+    {
+      "term": "Hâl fonksiyonu",
+      "definition": "Değeri yalnız sistemin o anki hâline bağlı olan, oraya hangi yoldan gelindiğine bağlı olmayan nicelik; iç enerji, entalpi, entropi."
+    },
+    {
+      "term": "Standart oluşum entalpisi",
+      "definition": "Bir mol maddenin elementlerinin referans hâllerinden standart hâlinde oluşmasına ait entalpi değişimi. Referans hâlindeki elementler için sıfır alınır."
+    },
+    {
+      "term": "Kalorimetre sabiti",
+      "definition": "Kalorimetrenin (su, kap, termometre, bomba) toplam ısı sığası C, J/K; bilinen bir ısıyla kalibre edilerek ölçülür."
+    },
+    {
+      "term": "Geri uzatma",
+      "definition": "Karıştırmadan sonraki soğuma okumalarına üstel bir eğri uydurup karıştırma anına uzatarak ısı kaybını düzelten yöntem."
+    },
+    {
+      "term": "Örgü entalpisi",
+      "definition": "Bir mol iyonik katıyı birbirinden sonsuz uzaklıkta gaz iyonlarına ayırmak için gereken entalpi; doğrudan ölçülemez, Born–Haber döngüsüyle kurulur."
+    },
+    {
+      "term": "Ortalama bağ entalpisi",
+      "definition": "Gaz hâlindeki moleküllerde belirli bir bağı koparmanın birçok molekül üzerinden ortalaması alınmış bedeli; C–H için 415 kJ/mol."
+    },
+    {
+      "term": "Adyabatik alev sıcaklığı",
+      "definition": "Yanmanın ısısı dışarı kaçmadan yalnız ürünleri ısıttığında ulaşılan sıcaklık; ayrışma hesaba katılmazsa bir üst sınırdır."
+    }
   ],
-  bridge: {
-    heading: "Üniversiteye köprü",
-    body: [
+  "bridge": {
+    "heading": "Üniversiteye köprü",
+    "body": [
       "Lisede termokimya bir tablo ve bir toplamadır; üniversitede, <strong>Genel Kimya</strong>'dan sonra <strong>Fizikokimya</strong> (kimyasal termodinamik) dersinde, hâl fonksiyonlarının tam diferansiyel olduğunu görürsün: dH = T dS + V dP. Hess yasası bu tam diferansiyelin bir döngü üzerindeki integralinin sıfır olmasıdır; Kirchhoff yasası ise (∂H/∂T)<sub>P</sub> = C<sub>p</sub> tanımının tepkimeye uygulanmasıdır. Aynı derste ΔH'nin yanına ΔS ve ΔG gelir; kendiliğindenliği ΔG belirler, sıcaklığa bağlılığı van 't Hoff denklemiyle denge sabitine taşınır. Oluşum entalpilerini bir matrisle birleştirmek, kimya mühendisliğinin <strong>enerji denkliği</strong> hesaplarının da temelidir.",
-      "Sayfanın sınırları bir sonraki adımı gösterir. Gerçek bir kalorimetre birden fazla ısıl kütledir ve karışma anlık değildir; hassas ölçümler daha ayrıntılı modellerle düzeltilir. Gerçek bir alevde CO₂ ve H₂O kısmen ayrışır; alev sıcaklığı bu yüzden kimyasal dengeyle birlikte hesaplanır ve sayfadaki değerden düşüktür. Bağ entalpileri ve örgü enerjileri ise kuantum kimyası hesaplarıyla, ortalama değerlere başvurmadan tek tek bulunabilir. İstatistik termodinamik, Shomate polinomlarının taklit ettiği C<sub>p</sub>(T) eğrilerini moleküllerin titreşim ve dönme düzeylerinden türetir.",
+      "Sayfanın sınırları bir sonraki adımı gösterir. Gerçek bir kalorimetre birden fazla ısıl kütledir ve karışma anlık değildir; hassas ölçümler daha ayrıntılı modellerle düzeltilir. Gerçek bir alevde CO₂ ve H₂O kısmen ayrışır; alev sıcaklığı bu yüzden kimyasal dengeyle birlikte hesaplanır ve sayfadaki değerden düşüktür. Bağ entalpileri ve örgü enerjileri ise kuantum kimyası hesaplarıyla, ortalama değerlere başvurmadan tek tek bulunabilir. İstatistik termodinamik, Shomate polinomlarının taklit ettiği C<sub>p</sub>(T) eğrilerini moleküllerin titreşim ve dönme düzeylerinden türetir."
     ],
-    topics: ["Kimyasal termodinamik", "Tam diferansiyeller ve hâl fonksiyonları", "Gibbs enerjisi ve denge", "Kirchhoff ve van 't Hoff denklemleri", "Yanma ve kimyasal denge", "Enerji denkliği", "İstatistik termodinamik"],
+    "topics": [
+      "Kimyasal termodinamik",
+      "Tam diferansiyeller ve hâl fonksiyonları",
+      "Gibbs enerjisi ve denge",
+      "Kirchhoff ve van 't Hoff denklemleri",
+      "Yanma ve kimyasal denge",
+      "Enerji denkliği",
+      "İstatistik termodinamik"
+    ]
   },
-  quiz: [
+  "quiz": [
     {
-      question: "Metanolün sentezini (CO + 2H₂ → CH₃OH(g)) dört tepkimeden kurarken H₂ yanmasının katsayısı +2 çıkıyor. Bu tepkimenin ΔH'sinde +10 kJ hata varsa sonuç ne kadar kayar?",
-      options: ["+10 kJ", "+20 kJ", "−20 kJ", "Kaymaz; Hess yasası hatayı sadeleştirir"],
-      answer: 1,
-      explanation: "ΔH<sub>hedef</sub> = Σ cᵢ·ΔHᵢ doğrusal olduğu için bir verideki δ hatası cᵢ·δ olarak geçer: 2 × (+10) = +20 kJ. Ters çevrilerek kullanılan (cᵢ = −1) bir tepkimenin hatası ise işaret değiştirir. Sayfada Hatalı veri menüsüyle bunu doğrudan görebilirsin.",
+      "question": "Başlangıçtan ürüne değişim −40 kJ. İlk adım +15 kJ ise ikinci adım kaç kJ?",
+      "options": [
+        "−25",
+        "−55",
+        "+55"
+      ],
+      "answer": 1,
+      "explanation": "İlk adımda çıktığın 15 birimi geri inip 40 daha inersin. +15 − 55 = −40."
     },
     {
-      question: "Etanol bomba kalorimetresinde yakılıyor: C₂H₅OH(s) + 3O₂(g) → 2CO₂(g) + 3H₂O(s). 298 K'de ΔH ile ΔU arasındaki ilişki nedir?",
-      options: ["ΔH = ΔU, çünkü ikisi de yanma ısısıdır", "ΔH, ΔU'dan yaklaşık 2,48 kJ/mol daha negatiftir", "ΔH, ΔU'dan yaklaşık 2,48 kJ/mol daha pozitiftir", "ΔH, ΔU'dan yaklaşık 7,4 kJ/mol daha negatiftir"],
-      answer: 1,
-      explanation: "Gaz molleri 3'ten 2'ye iner: Δn<sub>gaz</sub> = −1. ΔH − ΔU = Δn·RT = −1 × 8,314 × 298,15 J/mol ≈ −2,48 kJ/mol. Sıvı su sayılmaz; yalnız gazlar hacim işi yapar. Sabit basınçta atmosfer küçülen gaz hacmini sıkıştırırken sisteme iş yapar, bu da ΔH'yi daha negatif kılar.",
+      "question": "İki mol suyun yoğuşması −88,02 kJ. Bir mol suyun aynı sıcaklıkta buharlaşması için ne yazarsın?",
+      "options": [
+        "+44,01 kJ",
+        "−44,01 kJ",
+        "+176,04 kJ"
+      ],
+      "answer": 0,
+      "explanation": "Yönü çevirince işaret değişir. İki molü bire indirince değer yarıya düşer."
     },
     {
-      question: "Gaz fazında CH₄ yanmasında ΔC<sub>p</sub>(298 K) = +9,90 J/(mol·K). ΔC<sub>p</sub>'yi sabit sayarak 298,15 K'den 1000 K'e geçersen ΔH = −802,30 kJ/mol ne olur?",
-      options: ["Yaklaşık −809,2 kJ/mol", "Yaklaşık −795,4 kJ/mol", "Değişmez: ΔH sıcaklıktan bağımsızdır", "Yaklaşık −792,4 kJ/mol"],
-      answer: 1,
-      explanation: "ΔH(T) = ΔH(298) + ΔC<sub>p</sub>(T − 298,15) = −802,30 + 9,90 × 701,85 / 1000 ≈ −802,30 + 6,95 = −795,35 kJ/mol; sayfa −795,357 gösterir. Ama gerçek ΔC<sub>p</sub> 1000 K'de −4,69 J/(mol·K)'e iner, Shomate integrali −800,484 verir: sabit ΔC<sub>p</sub> varsayımı 5,13 kJ/mol yanılır.",
+      "question": "Aynı maddelerden yola çıkan iki ekip farklı ΔH buldu. Önce hangi kaydı karşılaştırırsın?",
+      "options": [
+        "Basamak sayısını",
+        "Ölçümlerin sırasını",
+        "Miktarları, sıcaklığı, basıncı ve fiziksel hâlleri"
+      ],
+      "answer": 2,
+      "explanation": "Yalnız aynı başlangıç ve son hâllerde eşit toplam beklersin. Su birinde buhar, ötekinde sıvıysa yoğuşma adımı eksik olabilir."
+    }
+  ],
+  "next": [
+    {
+      "href": "termodinamik.html",
+      "title": "Termodinamik: PV Diyagramı, İş, Isı ve Çevrimler",
+      "why": "Birinci yasanın ve PΔV işinin kökü: bir gazı PV diyagramında yönet, ısı ile işi çevrim boyunca say."
     },
+    {
+      "href": "kimyasal-denge-ve-gibbs-enerjisi.html",
+      "title": "Kimyasal Denge ve Gibbs Enerjisi: Q, K, ΔG ve Çözünürlük",
+      "why": "ΔH'nin tek başına yetmediği yer: ΔG° ile K arasındaki bağ ve ΔH'nin van 't Hoff denklemiyle dengeyi sıcaklıkla nasıl kaydırdığı."
+    },
+    {
+      "href": "denklem-denklestirme.html",
+      "title": "Kimyasal Denklem Denkleştirme: Atom Sayımı, Matris Yöntemi ve Stokiyometri",
+      "why": "Hess sekmesindeki stokiyometri matrisinin ilk kullanımı: atomları denkleştiren katsayılar A·v = 0 sisteminin çözümüdür."
+    },
+    {
+      "href": "kimya-muhendisligi.html",
+      "title": "Kimya Mühendisliği: Reaktör, Damıtma ve Isı Değiştirici",
+      "why": "Tepkime ısısının sanayideki karşılığı: reaktörleri karşılaştır ve bir ısı değiştiricide ısının akımlar arasında nasıl taşındığını izle."
+    }
   ],
-  next: [
-    { href: "termodinamik.html", title: "Termodinamik: PV Diyagramı, İş, Isı ve Çevrimler", why: "Birinci yasanın ve PΔV işinin kökü: bir gazı PV diyagramında yönet, ısı ile işi çevrim boyunca say." },
-    { href: "kimyasal-denge-ve-gibbs-enerjisi.html", title: "Kimyasal Denge ve Gibbs Enerjisi: Q, K, ΔG ve Çözünürlük", why: "ΔH'nin tek başına yetmediği yer: ΔG° ile K arasındaki bağ ve ΔH'nin van 't Hoff denklemiyle dengeyi sıcaklıkla nasıl kaydırdığı." },
-    { href: "denklem-denklestirme.html", title: "Kimyasal Denklem Denkleştirme: Atom Sayımı, Matris Yöntemi ve Stokiyometri", why: "Hess sekmesindeki stokiyometri matrisinin ilk kullanımı: atomları denkleştiren katsayılar A·v = 0 sisteminin çözümüdür." },
-    { href: "kimya-muhendisligi.html", title: "Kimya Mühendisliği: Reaktör, Damıtma ve Isı Değiştirici", why: "Tepkime ısısının sanayideki karşılığı: reaktörleri karşılaştır ve bir ısı değiştiricide ısının akımlar arasında nasıl taşındığını izle." },
+  "sources": [
+    {
+      "title": "OpenStax · Chemistry 2e, 5.3 Enthalpy",
+      "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+      "note": "Entalpinin hâl fonksiyonu olması, ΔH = ΔU + PΔV = q<sub>p</sub>, Hess yasası ve standart oluşum entalpileri (İngilizce, açık ders kitabı; Ek G tablosu aynı kitapta)."
+    },
+    {
+      "title": "OpenStax · Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds",
+      "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds",
+      "note": "Ortalama bağ entalpileri tablosu, Örnek 7.9 (−107 ve −90,5 kJ), örgü entalpisi ve CsF için Born–Haber döngüsü (İngilizce)."
+    },
+    {
+      "title": "Wikipedia · Calorimeter",
+      "url": "https://en.wikipedia.org/wiki/Calorimeter",
+      "note": "Black'in 1761'deki gizli ısı fikri, Lavoisier ve Laplace'ın 1782–83 buz kalorimetresi, kahve fincanı ve benzoik asitle kalibre edilen bomba kalorimetresi (İngilizce)."
+    },
+    {
+      "title": "NIST Chemistry WebBook",
+      "url": "https://webbook.nist.gov/chemistry/",
+      "note": "Sayfanın Kirchhoff ve alev hesaplarında kullandığı Shomate ısı sığası katsayıları ve oluşum entalpileri (İngilizce)."
+    }
   ],
-  sources: [
-    { title: "OpenStax · Chemistry 2e, 5.3 Enthalpy", url: "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy", note: "Entalpinin hâl fonksiyonu olması, ΔH = ΔU + PΔV = q<sub>p</sub>, Hess yasası ve standart oluşum entalpileri (İngilizce, açık ders kitabı; Ek G tablosu aynı kitapta)." },
-    { title: "OpenStax · Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds", url: "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds", note: "Ortalama bağ entalpileri tablosu, Örnek 7.9 (−107 ve −90,5 kJ), örgü entalpisi ve CsF için Born–Haber döngüsü (İngilizce)." },
-    { title: "Wikipedia · Calorimeter", url: "https://en.wikipedia.org/wiki/Calorimeter", note: "Black'in 1761'deki gizli ısı fikri, Lavoisier ve Laplace'ın 1782–83 buz kalorimetresi, kahve fincanı ve benzoik asitle kalibre edilen bomba kalorimetresi (İngilizce)." },
-    { title: "NIST Chemistry WebBook", url: "https://webbook.nist.gov/chemistry/", note: "Sayfanın Kirchhoff ve alev hesaplarında kullandığı Shomate ısı sığası katsayıları ve oluşum entalpileri (İngilizce)." },
-  ],
-  revision: "Aralık 2026",
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir adımda 30 kJ aldın. Toplamda 50 kJ vermek için ikinci adımda ne olmalı?",
+    "intro": "Bir mol ürünün oluşumunu iki ekip incelemiş. Biri başlangıçtan sona tek ölçüm yapmış. Öteki ekip bir ara durum kullanmış ama defterindeki ikinci değer silinmiş. Değerin hem işaretini hem büyüklüğünü bul.",
+    "lens": "Entalpi düzeylerini yükseklik gibi oku. Sarı okun bittiği çizgiyi bul. İlk mavi okun ucuyla bu çizgi arasındaki kutuları say. Her biri 5 kJ/mol.",
+    "practice": "Suyun hâlini değiştirerek iki raporu karşılaştır",
+    "takeaway": "İlk adımda alınan 30 kJ’ü geri verdikten sonra 50 kJ daha vermen gerekti. Silinen değer bir mol için −80 kJ. Bu hesabı yapabilmek için iki yolun başlangıcı ve sonu aynı olmalı. Su bir raporda buhar, diğerinde sıvıysa önce hâl değişimini hesaba kat."
+  }
 };

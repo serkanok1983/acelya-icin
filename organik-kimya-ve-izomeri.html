@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Organik Kimya ve İzomeri: Fonksiyonel Gruplar, İzomerler ve Kiralite</title>
-<meta name="description" content="C₁₀H₂₂ formülü tek bir madde değil, 75 ayrı molekül demektir. Karbon iskeletini bir ağaç gibi okuyunca izomerleri saymak, aynalardaki farkı görmek ve dönen bağların nüfusunu hesaplamak mümkün olur.">
+<meta name="description" content="Aynı dört karbonu bir zincirde ve bir yol ayrımında izle. Sonra beşinci karbonu ekleyip sekiz çizimin kaç farklı iskelet verdiğini bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -70,6 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 [hidden]{display:none!important}
 @media(max-width:760px){.ok-grid,.ok-bottom{grid-template-columns:1fr}.ok-panel{padding:16px}.ok-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.ok-stat strong{font-size:.98rem}body.app-page canvas.ok-canvas{aspect-ratio:1.2}body.app-page canvas.ok-canvas.ok-wide{aspect-ratio:1.4}body.app-page canvas.ok-canvas.ok-gal{aspect-ratio:.72}body.app-page canvas.ok-canvas.ok-sq{aspect-ratio:1}body.app-page canvas#ezCanvas{aspect-ratio:.9}body.app-page canvas#chCanvas{aspect-ratio:.85}.ok-table{font-size:.76rem}.ok-table td,.ok-table th{padding:7px 7px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -77,7 +78,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="organik-kimya-ve-izomeri">
 <main class="app-content">
 <h1>Organik Kimya ve İzomeri</h1>
-<p class="hint">Karbon dört bağ kurar ve kendisiyle zincir, dal, halka yapar; bu yüzden aynı formül birçok farklı molekül demektir. Bu laboratuvar molekülü bir çizge olarak ele alır: grupları örüntü eşlemeyle tanır, izomerleri bilgisayara tek tek kurdurup sayar, öncelik kurallarıyla R/S ve E/Z belirler, sonra her sayıyı kuramın ya da yayımlanmış tablonun verdiğiyle yan yana koyar.</p>
+<section class="field-study" id="karbon-iskeleti" data-after-concepts aria-labelledby="iskelet-baslik">
+  <h3 id="iskelet-baslik">Beşinci karbonu nereye bağlarsın?</h3>
+  <p>Önce C5’i zincirin bir ucundan öbürüne taşı. Sonra içteki bir karbona bağla. Her çizimde en uzun zinciri say. Beş karbonla zinciri üç karbona kadar kısaltabilir misin?</p>
+  <svg viewBox="0 0 352 225" role="img" aria-label="Numaralı karbonlar ve her karbona bağlı hidrojenlerin sayısı" aria-describedby="iskelet-sonuc">
+    <g id="iskelet-baglar"></g>
+    <g id="iskelet-atomlar"></g>
+    <text x="176" y="214" fill="#ffe195" id="iskelet-ad"></text>
+  </svg>
+  <div class="field-row"><label for="iskelet-dort">C4’ün bağlandığı yer</label>
+    <select id="iskelet-dort"><option value="3">C3 · zinciri uzat</option><option value="2">C2 · dal aç</option></select>
+  </div>
+  <div class="field-row"><label for="iskelet-bes">C5’in bağlandığı yer</label>
+    <select id="iskelet-bes"><option value="1">C1</option><option value="2">C2</option><option value="3">C3</option><option value="4" selected>C4</option></select>
+  </div>
+  <output for="iskelet-dort iskelet-bes" id="iskelet-sonuc"></output>
+  <p>Numaralar çizimdeki karbonları izlemen için. Her halkadaki H sayısı karbonun dört bağını tamamlıyor. Sekiz çizimi üç gruba ayır. Hangi ikisini kâğıdı çevirerek eşleştirebilirsin?</p>
+</section>
+<p>Şimdi aynı fikri oksijen içeren iki molekülde sına. Etanol ile dimetil eterde oksijenin iki yanında hangi atomlar var?</p>
 <div class="ok-tabs" role="tablist" aria-label="Organik kimya deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-fg" role="tab" aria-controls="panel-fg" aria-selected="true" tabindex="0">01 · Fonksiyonel gruplar</button>
 <button type="button" class="app-btn-ghost" id="tab-iso" role="tab" aria-controls="panel-iso" aria-selected="false" tabindex="-1">02 · Yapı izomerleri</button>
@@ -279,7 +297,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <article><h2>tert-Bütil bir "çapa"dır</h2><p class="ok-note">tert-Bütilin A-değeri 22,8 kJ/mol'dür; 298 K'de aksiyel koltuğun payı on binde birin altına iner. Kimyacılar bu grubu halkayı tek bir koltukta "kilitlemek" için kullanır: cis-1-tert-bütil-4-metilsiklohekzanda tert-bütil ekvatoryal kalır ve metili aksiyele zorlar.</p></article></div>
 </section>
 
-<details class="ok-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ok-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<p><a href="https://openstax.org/books/organic-chemistry/pages/3-4-naming-alkanes">OpenStax · Alkanlarda ana zinciri seçme ve dalları adlandırma</a></p>
 <p>Moleküller yüksüz, kapalı kabuklu ve her atomu olağan değerliğinde kabul edilir (C 4, N 3, O 2, H ve halojenler 1). Grup tanıma bir örüntü listesidir, kimyasal tepkime ya da rezonans hesabı değildir. İzomer sayımları kaba kuvvetle yapılır: alkan iskeletleri n = 14'e, stereo sayımı n = 10'a, oksijenli izomerler n = 7'ye kadar. CIP kuralları basitleştirilmiştir: atom numarası ve küre küre ilk fark noktası (çoklu bağlarda kopya atomlarla); izotop ve yapılandırmaya dayalı ileri kurallar uygulanmaz. Konformasyon enerjileri öğretim tablolarından alınmış sabit değerlerdir; çözücü, titreşim ve entropi katkıları yoktur. Bütün rastgele deneyler tohumlu bir sözde rastgele üreteçle yapılır; aynı tohum aynı sonucu verir. Sayı biçimi: ondalık virgül, binlik ayırıcı bölünmez boşluk, eksi işareti “−”; tam sayılar bütün basamaklarıyla, oranlar yüzde olarak verilir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <ul>
 <li><a href="https://oeis.org/A000602">OEIS A000602</a>: CₙH₂ₙ₊₂ alkanlarının yapı izomeri sayısı (1, 1, 1, 2, 3, 5, 9, 18, 35, 75 …).</li>
@@ -944,9 +963,53 @@ $('ezCis').onclick=()=>values('conf',{ezA1:'CH3',ezA2:'H',ezB1:'CH3',ezB2:'H',ez
 $('buCold').onclick=()=>values('conf',{buT:150});$('buHot').onclick=()=>values('conf',{buT:1000});
 $('chMe').onclick=()=>values('conf',{chS1:'CH3',chS2:''});$('chTbu').onclick=()=>values('conf',{chS1:'C(CH3)3',chS2:''});$('chCis').onclick=()=>values('conf',{chS1:'C(CH3)3',chS2:'CH3',chRel:'cis'});
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;if(e.key.toLowerCase()==='r')values(active,defaults[active]);});
-let lastWidth=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastWidth)<.5)return;lastWidth=w;renders[active]();}).observe(document.querySelector('.app-content'));
+let lastWidth = 0, resizeFrame;
+new ResizeObserver(([entry]) => {
+  const { width } = entry.contentRect;
+  if (Math.abs(width - lastWidth) < 0.5) return;
+  lastWidth = width;
+  // Çizim yüksekliği değişebildiği için ölçüm sırasında yerleşime yazma.
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => renders[active]());
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>renders[active]()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 Object.values(defaults).forEach(setVals);loadFgPreset(0);outputs();renderFg();
+})();
+</script>
+<script>
+(() => {
+  const field = id => document.getElementById("iskelet-" + id);
+  function draw() {
+    const fourth = +field("dort").value, fifth = +field("bes").value;
+    const points = fourth === 3
+      ? [[67, 98], [140, 98], [213, 98], [286, 98], [67 + (fifth - 1) * 73, fifth === 4 ? 165 : 31]]
+      : [[97, 99], [176, 99], [255, 99], [176, 32], [[32, 99], [176, 166], [320, 99], [249, 32]][fifth - 1]];
+    const neighbors = [0, 0, 0, 0, 0];
+    field("baglar").innerHTML = [1, 2, fourth, fifth].map((parent, i) => {
+      neighbors[parent - 1]++;
+      neighbors[i + 1]++;
+      const [x, y] = points[parent - 1], [u, v] = points[i + 1];
+      return '<line x1="' + x + '" y1="' + y + '" x2="' + u + '" y2="' + v +
+        '" stroke="' + (i === 3 ? "#ffda82" : "#8bcadf") + '" stroke-width="6"/>';
+    }).join("");
+    field("atomlar").innerHTML = points.map(([x, y], i) =>
+      '<g transform="translate(' + x + ' ' + y + ')"><circle r="27" fill="#18354b" stroke="' +
+      (i === 4 ? "#ffda82" : "#83e5ce") + '" stroke-width="2"/><text y="-2">C' + (i + 1) +
+      '</text><text fill="#9ce0ff" y="16" font-size="13">' + (4 - neighbors[i]) + ' H</text></g>'
+    ).join("");
+    // Bu üç sınıf yalnızca beş karbonlu açık zincirli alkanlar için yeterli.
+    const degree = Math.max(...neighbors);
+    const name = ["pentan", "2-metilbütan", "2,2-dimetilpropan"][degree - 2];
+    field("ad").textContent = name + " · C₅H₁₂";
+    field("sonuc").textContent = "En uzun zincirde " + (7 - degree) + " karbon var. " +
+      (degree === 2 ? "C5’i karşı uca taşırsan yine pentan elde edersin. Zinciri hangi uçtan saydığın yapıyı değiştirmez."
+      : "C" + (neighbors.indexOf(degree) + 1) + " tam " + degree + " karbona bağlı. " +
+        (degree === 3 ? "Burada bir metil dalı var. Ana zinciri dala en yakın uçtan sayınca adı 2-metilbütan olur."
+        : "Ortadaki karbonun hidrojeni kalmadı. Dört uçtaki üçer hidrojen yine toplam 12 ediyor."));
+  }
+  field("dort").addEventListener("change", draw);
+  field("bes").addEventListener("change", draw);
+  draw();
 })();
 </script>
 </body>

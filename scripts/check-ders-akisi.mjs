@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 14).flat()];
+const lessons = [...pilots, ...groups.slice(0, 15).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -28,6 +28,11 @@ const browser = await engine.launch();
 const clicks = async (page, slug) => {
   const el = selector => page.locator(selector);
   const text = selector => el(selector).textContent();
+  // Önceki başlıktan türetilen kimlikler, kişisel defterdeki eski kayıtlara da ulaşmalı.
+  async function checkExperimentIds(ids) {
+    const current = await el("#defter-laboratuvar .digest-exp").evaluateAll(cards => cards.map(card => card.id));
+    assert.deepEqual(current, ids);
+  }
   async function range(sel, value) {
     await el(sel).evaluate((element, x) => {
       element.value = x;
@@ -2379,6 +2384,283 @@ const clicks = async (page, slug) => {
       assert.match(await status(),/1320.*en geç 1250/);
       break;
     }
+    case "mol-ve-stokiyometri": {
+      await checkExperimentIds([
+        "deney-pirinc-tanesi-ve-0-01-g-lik-terazi",
+        "deney-c-vitamininin-dortte-ucu",
+        "deney-az-olan-mi-biter",
+        "deney-hangi-stp"
+      ]);
+      await el("#su-h").press("ArrowRight");
+      assert.match(await text("#su-sonuc"), /4 mol su elde.*tam yetti/);
+      for (const h of [0, 2, 6, 8, 12]) {
+        await range("#su-h", h);
+        for (const o of [0, 16, 48, 64, 96]) {
+          await range("#su-o", o);
+          const moles = Math.min(h / 2, o / 16);
+          const diff = h - o / 8;
+          const note = await text("#su-sonuc");
+          assert.ok(note.includes(moles + " mol su elde"));
+          assert.ok((await text("#su-iz")).includes(moles + " mol su · " + moles * 18 + " g"));
+          assert.equal(await el('#su-iz path[fill="url(#su-isik)"]').count(), moles);
+          if (diff > 0) assert.ok(note.includes(diff + " g H₂ arttı"));
+          else if (diff < 0) assert.ok(note.includes(-8 * diff + " g O₂ arttı"));
+          else assert.ok(note.includes(h ? "tam yetti" : "İki gaz da eksik"));
+        }
+      }
+      await range("#su-o", 64);
+      await range("#su-h", 6);
+      break;
+    }
+    case "denklem-denklestirme": {
+      await checkExperimentIds([
+        "deney-propani-elle-denklestir",
+        "deney-atomlar-tamam-yuk-degil",
+        "deney-bir-denklem-iki-tepkime",
+        "deney-hafif-olan-mi-once-biter"
+      ]);
+      await el("#amonyak-urun").press("ArrowRight");
+      assert.match(await text("#amonyak-sonuc"), /N eşit.*H için sağda 4 atom/);
+      for (const [n, h, a] of [[1, 1, 1], [1, 3, 2], [2, 3, 2], [2, 6, 4], [3, 6, 1], [1, 1, 4]]) {
+        await range("#amonyak-n", n);
+        await range("#amonyak-h", h);
+        await range("#amonyak-urun", a);
+        const note = await text("#amonyak-sonuc");
+        assert.equal(await el("#amonyak-iz circle").count(), 2*n + 2*h + 4*a);
+        for (const [symbol, delta] of [["N", a - 2*n], ["H", 3*a - 2*h]]) {
+          assert.ok(note.includes(delta ? symbol + " için " + (delta > 0 ? "sağda " : "solda ") +
+            Math.abs(delta) + " atom fazla" : symbol + " eşit"));
+        }
+        assert.equal(note.includes("En küçük"), n === 1 && h === 3 && a === 2);
+        assert.equal(note.includes("ikiye bölüp"), n === 2 && h === 6 && a === 4);
+      }
+      await range("#amonyak-urun", 2);
+      await range("#amonyak-h", 3);
+      break;
+    }
+    case "termokimya-ve-hess-yasasi": {
+      await checkExperimentIds([
+        "deney-termometre-neden-yanilir",
+        "deney-hatali-bir-veri-sonuca-nasil-tasinir",
+        "deney-bag-enerjileri-nerede-yanilir",
+        "deney-sicaklik-h-yi-ve-alevi-nasil-degistirir"
+      ]);
+      await el("#hal-mol").press("ArrowRight");
+      assert.match(await text("#hal-sonuc"), /−88,02 kJ.*farkı buldun/);
+      for (const reverse of [true, false]) {
+        await el("#hal-ters").setChecked(reverse);
+        for (const n of [1, 3, 4, 2]) {
+          await range("#hal-mol", n);
+          const note = await text("#hal-sonuc");
+          const delta = (reverse ? "+" : "−") + (44.01*n).toFixed(2).replace(".", ",");
+          assert.ok(note.includes(delta + " kJ"));
+          assert.ok(note.includes(reverse ? "buharlaşma" : "yoğuşma"));
+          assert.equal(note.includes("farkı buldun"), n === 2);
+          assert.equal(await el("#hal-iz use").count(), 2*n);
+          const end = (n * (reverse ? 241.82 : 285.83)).toFixed(2).replace(".", ",");
+          assert.ok((await text("#hal-iz")).includes("= −" + end + " kJ"));
+        }
+      }
+      break;
+    }
+    case "kimyasal-kinetik": {
+      await el("#saat-an").press("ArrowRight");
+      assert.equal(await text("#saat-dakika"), "5 dk");
+      for (const factor of [1, 2, 4]) {
+        await el("#saat-hiz").selectOption(String(factor));
+        for (const minute of [0, 1, 2, 4, 8, 12]) {
+          await range("#saat-an", minute);
+          const pct = f => "%" + (80 * (1 - Math.pow(.5, minute * f / 4))).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+          const note = await text("#saat-sonuc");
+          assert.ok(note.includes("solda " + pct(1) + ", sağda " + pct(factor)));
+          assert.equal((await el("#saat-kadran text").allTextContents())[4], pct(factor));
+          if (minute && factor > 1) assert.ok(note.includes("sağda " + 4 / factor + " dakikada"));
+        }
+      }
+      await el("#saat-hiz").selectOption("2");
+      await range("#saat-an", 4);
+      assert.match(await text("#saat-sonuc"), /solda %40, sağda %60/);
+      break;
+    }
+    case "kimyasal-denge-ve-gibbs-enerjisi": {
+      await el("#karisim-b").press("ArrowLeft");
+      assert.equal(await text("#karisim-miktar"), "5 mmol");
+      for (const [k, target] of [[.5, 4], [1, 6], [2, 8]]) {
+        await el("#karisim-k").selectOption(String(k));
+        for (const b of [1, target - 1, target, target + 1, 11]) {
+          await range("#karisim-b", b);
+          const groups = el("#karisim-dizileri g");
+          assert.equal(await groups.first().locator("rect").count(), b);
+          assert.equal(await groups.last().locator("circle").count(), 12 - target);
+          const note = await text("#karisim-sonuc");
+          const dg = (2.479 * Math.log(b / (12 - b) / k)).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+          assert.ok(note.includes("ΔG ≈ " + dg + " kJ/mol"));
+          assert.ok(note.includes(b === target ? "hızları eşit" : b < target ? "İleri" : "Geri"));
+          assert.ok((await text("#karisim-dizileri")).includes(b === target ? "Net değişim yok" : Math.abs(b - target) + " mmol net"));
+        }
+      }
+      await range("#karisim-b", 6);
+      assert.match(await text("#karisim-sonuc"), /-1,72.*İleri.*8 mmol/);
+      break;
+    }
+    case "cozeltiler-ve-koligatif-ozellikler": {
+      await el("#donma-su").press("ArrowRight");
+      assert.equal(await text("#donma-kutle"), "1 kg");
+      for (const type of [1, 2, 3]) {
+        await el("#donma-tur").selectOption(String(type));
+        for (const kg of [.5, .75, 1, 1.25, 1.5, 1.75, 2]) {
+          await range("#donma-su", kg);
+          const point = "−" + (1.86 * (type / 20 / kg)).toLocaleString("tr-TR", { maximumFractionDigits: 3 }) + " °C";
+          const note = await text("#donma-sonuc");
+          assert.ok(note.includes("solda −0,186 °C, sağda " + point));
+          assert.equal(await el("#donma-kaplar text").last().textContent(), point);
+          assert.ok(note.includes(kg === type / 2 ? "Eşitledin" : kg < type / 2 ? "Sağdaki daha" : "Soldaki daha"));
+        }
+      }
+      await range("#donma-su", 1.5);
+      assert.match(await text("#donma-sonuc"), /0,15 mol.*1,5 kg.*Eşitledin/);
+      break;
+    }
+    case "asit-baz-titrasyonu": {
+      await checkExperimentIds([
+        "deney-sicrama-derisimle-kisalir",
+        "deney-yari-yolda-ph-pka-ve-ne-zaman-degil",
+        "deney-esdegerlik-7-de-degil-hcn-de-sicrama-da-yok",
+        "deney-fosforik-asit-uc-proton-iki-basamak"
+      ]);
+      await el("#damla-sayi").press("ArrowRight");
+      assert.equal(await text("#damla-hacim"), "24,95 mL");
+      for (const [c, expected] of [["0.1", ["3,70", "4,00", "7,00", "10,00", "10,30"]],
+                                   ["0.001", ["5,70", "6,00", "7,00", "8,00", "8,30"]]]) {
+        await el("#damla-derisim").selectOption(c);
+        for (const [n, ph] of expected.entries()) {
+          await range("#damla-sayi", n);
+          assert.equal(await text("#damla-ph"), ph);
+          assert.equal(await el("#damla-okumalar circle").count(), n + 1);
+          assert.equal(await el("#damla-imlec").getAttribute("cx"), String(34 + 44*n));
+          assert.match(await text("#damla-sonuc"), n < 2 ? /HCl hâlâ fazla/ : n === 2 ? /Eşdeğerlikte/ : /NaOH fazla/);
+        }
+        assert.ok((await text("#damla-sonuc")).includes(c === "0.1" ? "6,60" : "2,60"));
+      }
+      assert.equal(await el('#defter-laboratuvar a[href="#esdegerlik-atolyesi"]').count(), 1);
+      break;
+    }
+    case "ph-indikator": {
+      await checkExperimentIds([
+        "deney-ph-7-00-ne-zaman-notrdur",
+        "deney-kisa-yol-nerede-yanilir",
+        "deney-bromtimol-mavisi-renk-tayf-ve-es-sogurma-noktasi",
+        "deney-pk-sub-in-sub-i-olcmek-dokuz-tampon-bir-sigmoit"
+      ]);
+      await el("#isik-deger").press("ArrowRight");
+      assert.equal(await text("#isik-ayar"), "6,1");
+      for (const nm of ["616", "498"]) {
+        await el("#isik-sec").selectOption(nm);
+        for (const [ph, share, absorbance] of [[6, "7,4", "0,059"], [7.1, "50,0", "0,400"], [8, "88,8", "0,711"]]) {
+          await range("#isik-deger", ph);
+          assert.ok((await text("#isik-baz")).includes("%" + share));
+          assert.equal(await text("#isik-sogurma"), "A = " + (nm === "498" ? "0,089" : absorbance));
+          const light = Number((await text("#isik-yuzde")).slice(1).replace(",", "."));
+          const a = nm === "498" ? .089 : Number(absorbance.replace(",", "."));
+          assert.ok(Math.abs(light - 100 * 10 ** -a) < .2);
+        }
+      }
+      assert.match(await text("#isik-sonuc"), /eşit ölçüde/);
+      break;
+    }
+    case "elektrokimya": {
+      await checkExperimentIds([
+        "deney-isaret-bir-yondur-cevir-dengele-ters-dondur",
+        "deney-on-bin-kat-seyrelt-sonra-egimi-kendin-olc",
+        "deney-ayni-yuk-farkli-kutleler-formulun-sessiz-kosulu",
+        "deney-pili-ne-bitirir-gerilim-mi-madde-mi"
+      ]);
+      await el("#ibre-direnc").press("ArrowRight");
+      assert.equal(await text("#ibre-ohm"), "110 Ω");
+      const dec = (value, digits) => value.toFixed(digits).replace(".", ",");
+      for (const mode of ["acik", "kapali"]) {
+        await el("#ibre-anahtar").selectOption(mode);
+        for (const r of [50, 100, 200, 250]) {
+          await range("#ibre-direnc", r);
+          const current = mode === "acik" ? 0 : 1.0988 / r;
+          assert.equal(await text("#ibre-v"), "1,099 V");
+          assert.equal(await text("#ibre-i"), dec(current * 1000, 1) + " mA");
+          assert.ok((await text("#ibre-sonuc")).includes(current ? dec(current * 60, 3) + " C" : "yük 0 C"));
+        }
+      }
+      assert.match(await text("#gE0"), /1.099 V/);
+      break;
+    }
+    case "spektroskopi-beer-lambert": {
+      await el("#isik-boya").press("ArrowRight");
+      assert.match(await text("#isik-sonuc"),/İki küvet de.*iki katına/);
+      for (const c of [1,2,3]) {
+        await range("#isik-boya",c);
+        for (const l of [1,2,3]) {
+          await range("#isik-mesafe",l);
+          const value = async id => Number((await text(id)).replace(/^[^0-9]+/,"").replace(",","."));
+          assert.ok(Math.abs(await value("#isik-pay") - 100 / 2 ** (c*l)) < 0.00051);
+          assert.ok(Math.abs(await value("#isik-abs") - Math.LOG10E*Math.LN2*c*l) < 0.00051);
+          assert.equal(await el("#isik-kuvet").getAttribute("width"),String(50*l));
+          assert.equal((await text("#isik-sonuc")).includes("İki küvet de"),c*l===2);
+        }
+      }
+      await range("#isik-boya",1);
+      await range("#isik-mesafe",2);
+      assert.match(await text("#isik-sonuc"),/koşulu da eşitledin/);
+      break;
+    }
+    case "organik-kimya-ve-izomeri": {
+      const structures = new Map();
+      for (const fourth of [2,3]) {
+        await el("#iskelet-dort").selectOption(String(fourth));
+        for (const fifth of [1,2,3,4]) {
+          await el("#iskelet-bes").selectOption(String(fifth));
+          const name = (await text("#iskelet-ad")).split(" · ")[0];
+          structures.set(name,(structures.get(name)||0)+1);
+          const degrees = [0,0,0,0,0];
+          for (const [i,parent] of [1,2,fourth,fifth].entries()) {
+            degrees[i+1]++;
+            degrees[parent-1]++;
+          }
+          const hydrogens = (await el("#iskelet-atomlar text").allTextContents()).filter(t=>t.endsWith(" H")).map(parseFloat);
+          assert.deepEqual(hydrogens,degrees.map(n=>4-n));
+          assert.equal(hydrogens.reduce((a,b)=>a+b),12);
+          assert.equal(await el("#iskelet-baglar line").count(),4);
+          const length = name === "pentan" ? 5 : name === "2-metilbütan" ? 4 : 3;
+          assert.ok((await text("#iskelet-sonuc")).includes("zincirde "+length));
+        }
+      }
+      assert.deepEqual(Object.fromEntries(structures),{"pentan":2,"2-metilbütan":5,"2,2-dimetilpropan":1});
+      break;
+    }
+    case "kimya-muhendisligi": {
+      await el("#seri-sayi").press("ArrowRight");
+      assert.equal(await text("#seri-secim"),"%75");
+      for (const q of [5,10,15,20]) {
+        await range("#seri-debi",q);
+        for (const n of [1,2,3,4]) {
+          await range("#seri-sayi",n);
+          const value = str => Number(str.slice(1).replace(",","."));
+          let a = 100;
+          const m = 0.2*100/n;
+          const outputs = await el("#seri-kaplar text").allTextContents();
+          assert.equal(outputs.length,n);
+          for (const reading of outputs) {
+            a = a*q/(q+m);
+            assert.ok(Math.abs(value(reading)-a)<0.05001);
+          }
+          assert.ok(Math.abs(value(await text("#seri-secim"))+a-100)<0.05001);
+          assert.ok(Math.abs(value(await text("#seri-boru"))-100*(1-Math.exp(-20/q)))<0.05001);
+          assert.equal((await text("#seri-sonuc")).includes("Hedefe ulaştın"),a<20 && n>1);
+        }
+      }
+      await range("#seri-debi",10);
+      assert.equal(await text("#seri-secim"),"%80,2");
+      await range("#seri-sayi",3);
+      assert.equal(await text("#seri-secim"),"%78,4");
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -2485,7 +2767,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(11, 14).some(group => group.includes(slug)) && width === 390) {
+        if (groups.slice(11, 15).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -2507,7 +2789,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 14).some(group => group.includes(slug))) {
+        if (groups.slice(1, 15).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

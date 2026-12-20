@@ -69,6 +69,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .tk-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -76,9 +77,28 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="termokimya-ve-hess-yasasi">
 <main class="app-content">
 <h1>Termokimya ve Hess Yasası</h1>
-<p class="hint">Hess döngülerinde aynı ürüne giden yolları karşılaştır. Ardından kalorimetreye dön. Tepkime başlarken açığa çıkan ısının ne kadarını termometreden okuyabilirsin?</p>
+<section class="field-study" id="suyun-hali" data-after-concepts aria-labelledby="hal-baslik">
+  <h3 id="hal-baslik">İki rapor arasında 88,02 kJ var</h3>
+  <p>İki ekip de 25 °C’de hidrojen ve oksijenden su oluşumunu hesaplıyor. Biri son ürünü buhar, diğeri sıvı almış. Bir mol su için yoğuşma adımı −44,01 kJ. İki rapor kaç mol su için yazılmış olabilir?</p>
+  <svg viewBox="0 0 344 212" role="img" aria-label="Suyun gaz ve sıvı hâlleri arasındaki dönüşümün iki oluşum hesabına etkisi" aria-describedby="hal-sonuc">
+    <defs>
+      <linearGradient id="hal-renk" x2="0" y2="1"><stop stop-color="#4599c7"/><stop offset="1" stop-color="#184468"/></linearGradient>
+      <g id="hal-molekul">
+        <circle r="5.5" fill="#ff9989"/><circle cx="-6" cy="5" r="3.5" fill="#fff6e3"/><circle cx="6" cy="5" r="3.5" fill="#fff6e3"/>
+      </g>
+    </defs>
+    <g id="hal-iz"></g>
+  </svg>
+  <div class="field-row"><label for="hal-mol">Su miktarı <b id="hal-miktar"></b></label>
+    <input id="hal-mol" type="range" min="1" max="4" step="1" value="1">
+  </div>
+  <label for="hal-ters"><input type="checkbox" id="hal-ters">Yönü çevir ve sıvıdan buhara geç</label>
+  <output id="hal-sonuc" for="hal-mol hal-ters"></output>
+  <p>Simgelerin her biri bir molü temsil ediyor. Gaz ve sıvı için ayrı standart oluşum entalpilerini kullandık. İki yönü art arda izlersen yalnız hâl değişimlerinin toplamı kaç kJ olur?</p>
+</section>
+<p class="lab-note">Bağ enerjileri bölümünde metan yanarken oluşan suyun hâlini değiştir. İki mol su için bulduğun farkı orada da görüyor musun?</p>
 
-<div class="tk-tabs" role="tablist" aria-label="Termokimya deneyleri">
+<div class="tk-tabs" id="ders-atolye" role="tablist" aria-label="Termokimya deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-kal" role="tab" aria-controls="panel-kal" aria-selected="true" tabindex="0">01 · Kalorimetre</button>
 <button type="button" class="app-btn-ghost" id="tab-hess" role="tab" aria-controls="panel-hess" aria-selected="false" tabindex="-1">02 · Hess döngüleri</button>
 <button type="button" class="app-btn-ghost" id="tab-bond" role="tab" aria-controls="panel-bond" aria-selected="false" tabindex="-1">03 · Bağ enerjileri</button>
@@ -272,7 +292,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
-<details class="tk-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="tk-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir. On binden büyük sayılarda binler dar boşlukla ayrılır. R = 8,314462618 J/(mol·K), standart sıcaklık 298,15 K ve standart basınç 1 bar'dır. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Boşluk tuşu 01. sekmede oynatmayı başlatır ya da durdurur. Hesap çekirdeği <code>window.ThermoLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Kalorimetre bir öğretim modelidir. Kalorimetre ve içi tek bir ısıl kütle sayılır, karıştırma anlıktır. Isı kaybı Newton soğuma yasasına uyar: dθ/dt = P(t)/C − kθ. Isı salımı τ zaman sabitiyle üstel olarak azalır. Okumalar 5 saniyede bir alınır ve tohumlu bir üreteçle Gauss gürültüsü eklenir. Çözeltinin yoğunluğu 1,00 g/mL, öz ısısı suyunki gibi 4,184 J/(g·K) alınır (OpenStax Tablo 5.1 ve Örnek 5.5'in varsayımı). Kap ısı sığası, k, τ, ısıtıcı gücü (100 W, 20 s) ve bomba ısı sığası öğretim değerleridir. Born–Haber döngüsünde iyonlaşma enerjisi ile elektron ilgisi 0 K değerleri, oluşum entalpileri 298 K değerleridir. Bu karışımın getirdiği birkaç kJ/mol'lük ısıl düzeltme yapılmaz. Alev sıcaklığı tam yanma ve ayrışmasız ürünler varsayar.</p>
 <ul>
@@ -1163,6 +1183,45 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 kalReset(false); hsCompute(); bdReset(); krCompute(); flCompute(); fdCompute();
 setTab('kal');
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const amount = byId("hal-mol"), reverse = byId("hal-ters");
+  // Hesabı kJ’nin yüzde biri cinsinden yap. Deneyde de aynı Ek G değerleri kullanılır.
+  const energy = n => (n > 0 ? "+" : "−") + (Math.abs(n) / 100).toFixed(2).replace(".", ",");
+  function draw() {
+    const n = Number(amount.value), back = reverse.checked;
+    const gas = -24182 * n, liquid = -28583 * n;
+    const start = back ? liquid : gas, end = back ? gas : liquid;
+    const delta = end - start;
+    const label = back ? "Buharlaşma" : "Yoğuşma";
+    byId("hal-miktar").textContent = n + " mol";
+    amount.setAttribute("aria-valuetext", n + " mol");
+    let plot = "";
+    for (const [x, condensed] of [[65, back], [279, !back]]) {
+      plot += `<text x="${x}" y="23">${condensed ? "Sıvı" : "Buhar"}</text>
+        <rect x="${x-48}" y="36" width="96" height="92" rx="15" fill="#1a344f" stroke="#9fcae4" stroke-width="2"/>
+        <path d="M${x-33} 48h36" stroke="#9fcae4" stroke-width="3" stroke-linecap="round"/>
+        <text x="${x}" y="152">${energy(condensed ? liquid : gas)} kJ</text>`;
+      if (condensed) plot += `<path d="M${x-47} ${111-9*n} q23 -6 47 0t47 0 V113q0 14 -14 14h-66q-14 0 -14 -14Z" fill="url(#hal-renk)"/>`;
+      const points = condensed ? [[-10,115],[11,115],[0,100],[22,98]] : [[-26,64],[25,102],[14,57],[-16,106]];
+      for (const [dx, y] of points.slice(0, n)) {
+        plot += `<use href="#hal-molekul" transform="translate(${x+dx} ${y}) rotate(${dx*3})"/>`;
+      }
+    }
+    byId("hal-iz").innerHTML = plot + `
+      <g fill="#ffd77a"><text x="172" y="66">${label}</text>
+      <path d="M125 83h94l-11 -8m11 8 -11 8" fill="none" stroke="#ffd77a" stroke-width="3"/>
+      <text x="172" y="111">${energy(delta)} kJ</text></g>
+      <text x="172" y="191" fill="#7ce5dc" font-size="16">${energy(start)} + (${energy(delta)}) = ${energy(end)} kJ</text>`;
+    const target = n === 2 ? "İki rapor arasındaki farkı buldun." : "88,02 kJ için miktarı " + (n < 2 ? "artır." : "azalt.");
+    byId("hal-sonuc").textContent = `${n} mol su için ${label.toLocaleLowerCase("tr")} entalpisi ${energy(delta)} kJ. ${energy(start)} kJ değerinden ${energy(end)} kJ değerine geçtin. ${target}`;
+  }
+  amount.addEventListener("input", draw);
+  reverse.addEventListener("change", draw);
+  draw();
 })();
 </script>
 </body>

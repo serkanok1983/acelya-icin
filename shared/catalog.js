@@ -618,7 +618,7 @@ window.ACELYA_CATALOG = {
   },
   "asit-baz-titrasyonu": {
     "title": "Asit-Baz Titrasyonu: Damla Damla Mol Saymak",
-    "tagline": "Büretten damla damla baz ekle, eğriyi kendin kaydet, eşdeğerliği türevin tepesinden ölç. Her noktadaki pH tek bir denklemin tam çözümü; ders kitabı formülleri yanında durur ve nerede yanıldıkları görünür.",
+    "tagline": "Asit fazlasının bittiği damlayı bul. Çözeltileri birlikte seyreltince eşdeğerlik hacmiyle pH sıçramasını karşılaştır.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -1800,7 +1800,7 @@ window.ACELYA_CATALOG = {
   },
   "cozeltiler-ve-koligatif-ozellikler": {
     "title": "Çözeltiler: Tanecik Saymanın Gücü",
-    "tagline": "Seyreltik bir çözeltinin donma noktasındaki düşüş neye bağlıdır? Aynı miktar çözücüdeki tanecik sayısını buhar basıncı, kaynama noktası ve osmotik basınç ölçümleriyle ilişkilendir.",
+    "tagline": "Dört şeker molekülüyle dört tuz grubunu suya bırak. İyonları say, su miktarını değiştir ve iki kabın hangi koşulda aynı sıcaklıkta donmaya başladığını bul.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1948,7 +1948,7 @@ window.ACELYA_CATALOG = {
   },
   "denklem-denklestirme": {
     "title": "Denklem Denkleştirme: Atom Sayımından Sıfır Uzayına",
-    "tagline": "Lavoisier'nin terazisinden lineer cebire: her atomu ve yükü iki tarafta eşitleyen katsayılar, A·v = 0 sisteminin çözümüdür. Elektronları say, sınırlayıcı gireni bul, verimi hesapla.",
+    "tagline": "Oksijen çiftini iki su molekülünde yeniden bul. Katsayıları değiştirerek atomları ve elektrik yükünü iki tarafta eşitle.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2556,7 +2556,7 @@ window.ACELYA_CATALOG = {
   },
   "elektrokimya": {
     "title": "Elektrokimya: Pilin İçindeki Merdiven",
-    "tagline": "İki yarı hücreden pil kur, derişimle gerilimi kaydır, elektrolizde yükü grama çevir ve bir Daniell pilini bitene kadar boşalt: gerilim bir basamak farkıdır, akan yük ise atomları sayar.",
+    "tagline": "Anahtarı açıp iki ibreyi izle. Teldeki elektronlar ve köprüdeki iyonların bir pildeki görevlerini karşılaştır.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5075,7 +5075,7 @@ window.ACELYA_CATALOG = {
   },
   "kimya-muhendisligi": {
     "title": "Kimya Mühendisliği: Hacim, Kademe, Yüzey",
-    "tagline": "Bir tepkime için kaç litre, bir ayırma için kaç kademe, bir ısıtma için kaç metrekare? Üç sorunun cevabı da aynı yerden çıkar: bir korunum dengesi ve yol boyunca harcanan itici güç.",
+    "tagline": "Yüz litrelik tanktan yüz litre temiz su geçir. Kalan boyayı izle, sonra aynı hacmi seri bağlı reaktörlere bölerek istediğin dönüşüme ulaş.",
     "field": "Mühendislik",
     "level": "Lisans",
     "minutes": 40,
@@ -5092,7 +5092,7 @@ window.ACELYA_CATALOG = {
   },
   "kimyasal-denge-ve-gibbs-enerjisi": {
     "title": "Kimyasal Denge: Q, K ve Gibbs Enerjisi",
-    "tagline": "Bir tepkime nerede durur, bozulunca nereye kayar? Q ile K'yi karşılaştır, Gibbs eğrisinin dibini bul ve Le Chatelier kuralının yanıldığı gerçek bir durumu kendi gözünle gör.",
+    "tagline": "Beyaz halkalı taneciklerin geçişlerini say. Sonra başlangıç karışımını değiştirip dengeye hangi yönden yaklaşıldığını Gibbs enerjisinin işaretiyle karşılaştır.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -5109,7 +5109,7 @@ window.ACELYA_CATALOG = {
   },
   "kimyasal-kinetik": {
     "title": "Kimyasal Kinetik: Tepkimelerin Saati",
-    "tagline": "İki enerji eğrisini bu kez sağdan sola oku. Katalizör tepeyi alçaltınca ileri ve geri yöndeki engelleri, ardından iki uç arasındaki farkı karşılaştır.",
+    "tagline": "Enerji engelini iki yönde ölç. Sonra aynı tepkimeyi iki kapta başlatıp erken alınan bir örneğin denge hakkında ne söyleyebildiğini sınayabilirsin.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6560,7 +6560,7 @@ window.ACELYA_CATALOG = {
   },
   "mol-ve-stokiyometri": {
     "title": "Mol ve Stokiyometri: Atomları Tartarak Saymak",
-    "tagline": "Bir kavanoz vidayı saymadan saymaktan Avogadro sabitine, formülden molar kütleye, yakma analizinden formüle, sınırlayıcı bileşenden çözelti ve gaz hacmine: kimyanın sayma birimini adım adım kurun.",
+    "tagline": "Sekiz A ile kaç ürün çıkar? Bir B’yi ayırıp yeniden say. Ardından aynı hesabı gramla verilen iki gaza uygula.",
     "field": "Kimya",
     "level": "Lise",
     "minutes": 40,
@@ -6970,7 +6970,7 @@ window.ACELYA_CATALOG = {
   },
   "organik-kimya-ve-izomeri": {
     "title": "Organik Kimya ve İzomeri: Aynı Formül, Başka Molekül",
-    "tagline": "C₁₀H₂₂ formülü tek bir madde değil, 75 ayrı molekül demektir. Karbon iskeletini bir ağaç gibi okuyunca izomerleri saymak, aynalardaki farkı görmek ve dönen bağların nüfusunu hesaplamak mümkün olur.",
+    "tagline": "Aynı dört karbonu bir zincirde ve bir yol ayrımında izle. Sonra beşinci karbonu ekleyip sekiz çizimin kaç farklı iskelet verdiğini bul.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7397,7 +7397,7 @@ window.ACELYA_CATALOG = {
   },
   "ph-indikator": {
     "title": "pH ve İndikatörler: Su Dengesi, Logaritma ve Renk",
-    "tagline": "Saf su 100 °C'de pH 6.13'tedir ama asidik değildir; asit eklenen su asla bazik olmaz; bir indikatörün rengi de tek bir dalga boyundan değil, bütün soğurma tayfından doğar.",
+    "tagline": "İki göstergenin renk geçişlerini karşılaştır. Aynı çözeltinin değişimini bir ışık demetinin neden kaçırdığını ölç.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8799,7 +8799,7 @@ window.ACELYA_CATALOG = {
   },
   "spektroskopi-beer-lambert": {
     "title": "Spektroskopi ve Beer–Lambert: Işığın Soğurulmasıyla Ölçmek",
-    "tagline": "Bir boya çözeltisine giren ve ondan çıkan ışığı karşılaştır. Aynı dalga boyunda ve aynı yol uzunluğunda derişim artınca geçen ışığın payı ile absorbans nasıl değişir?",
+    "tagline": "Boya iki kat derişik, küvet yarı genişlikte. Işığın her tabakada nasıl azaldığını izle ve birbirinden farklı iki örneği aynı ölçümde buluştur.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -9183,7 +9183,7 @@ window.ACELYA_CATALOG = {
   },
   "termokimya-ve-hess-yasasi": {
     "title": "Termokimya ve Hess Yasası: Isıyı Ölçmek, Döngüyü Kapatmak",
-    "tagline": "Bir tepkimenin ısısını doğrudan ölçemiyorsan dolambaçlı bir yol seç. Eksik basamağı hesapla ve tek bir ölçüm hatasının sonucu nasıl değiştirdiğini izle.",
+    "tagline": "Eksik bir entalpi kaydını iki okun yönünden çıkar. Ardından suyun hâlini değiştir ve iki raporun hangi koşulda uyuştuğunu bul.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,

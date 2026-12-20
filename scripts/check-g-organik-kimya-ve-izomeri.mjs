@@ -152,7 +152,7 @@ if(process.argv.includes('--browser')){
       page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
       page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errors.push(m.text());});
       await page.goto(`http://127.0.0.1:${server.address().port}/organik-kimya-ve-izomeri.html`);await page.locator('#fgFormula').waitFor();
-      await page.locator('section.digest').waitFor({timeout:15000});ok(/Aynı Formül, Başka Molekül/.test(await page.locator('section.digest').textContent()),'defter görünür');
+      await page.locator('#kesif-defteri').waitFor({timeout:15000});ok(/Aynı Formül, Başka Molekül/.test(await page.locator('#kesif-defteri').textContent()),'defter görünür');
       const click=id=>page.locator('#'+id).click(),read=async id=>(await page.locator('#'+id).textContent()).replace(/ /g,' '),set=(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}));},v),is=async(id,t)=>{eq(await read(id),t,id);},has=async(id,t)=>{const s=await read(id);ok(s.includes(t),`${id}: “${s}” içinde “${t}” yok`);},fits=async()=>eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'yatay taşma');
       eq(await page.evaluate(()=>[...document.querySelectorAll('.app-content input,.app-content select')].filter(e=>!document.querySelector('label[for="'+e.id+'"]')).map(e=>e.id).join()),'');
       eq(await page.evaluate(()=>{const cs=[...document.querySelectorAll('.app-content canvas')];return cs.length===9&&cs.every(c=>c.getAttribute('role')==='img'&&!!c.getAttribute('aria-label'));}),true);

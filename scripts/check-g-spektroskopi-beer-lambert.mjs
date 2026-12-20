@@ -197,7 +197,7 @@ if (process.argv.includes("--browser")) {
       const range = (id, v) => page.locator("#" + id).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event(e.tagName === "SELECT" || e.type === "checkbox" ? "change" : "input", { bubbles: true })); }, v);
       const settle = () => page.waitForTimeout(120);
       // Defter görünür
-      await page.locator("section.digest").waitFor({ timeout: 15000 }); ok(/Beer–Lambert: Işığın Soğurulmasıyla Ölçmek/.test(await page.locator("section.digest").textContent()), "defter görünür");
+      await page.locator("#kesif-defteri").waitFor({ timeout: 15000 }); ok(/Beer–Lambert: Işığın Soğurulmasıyla Ölçmek/.test(await page.locator("#kesif-defteri").textContent()), "defter görünür");
       // Her denetimin etiketi
       const unlabeled = await page.evaluate(() => [...document.querySelectorAll("main input, main select")].filter((e) => !document.querySelector(`label[for="${e.id}"]`) && !e.closest("label")).map((e) => e.id));
       assert.deepEqual(unlabeled, []); checks++;

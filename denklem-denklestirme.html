@@ -208,6 +208,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -216,9 +217,27 @@
 
 <div class="app-content">
   <h1>Kimyasal Denklem Denkleştirme</h1>
-  <p class="hint">Bir tepkime seç ya da kendin yaz. Katsayıları + ve − düğmeleriyle, kutuya yazarak ya da kutuyu yukarı-aşağı sürükleyerek değiştir: her element iki tarafta aynı sayıda ve toplam yük iki tarafta eşitse denklem denktir.</p>
+  <section class="field-study" id="amonyak-sayimi" data-after-concepts aria-labelledby="amonyak-baslik">
+  <h3 id="amonyak-baslik">İki kutuyu da sıfırla</h3>
+  <p>Bir N₂ ile bir H₂’den bir NH₃ yazdık. Oksijen örneğindeki gibi çiftle başlıyoruz. Yalnız NH₃ sayısını ikiye çıkarınca hangi atomun sayısı eşitlenir? Diğer fark nasıl değişir?</p>
+  <svg viewBox="0 0 344 203" role="img" aria-label="Azot ve hidrojen atomlarının iki taraftaki sayısı ve farkı" aria-describedby="amonyak-sonuc">
+    <g id="amonyak-iz"></g>
+  </svg>
+  <div class="field-row"><label for="amonyak-n">N₂ katsayısı <b id="amonyak-n-deger"></b></label>
+    <input id="amonyak-n" type="range" min="1" max="3" step="1" value="1">
+  </div>
+  <div class="field-row"><label for="amonyak-h">H₂ katsayısı <b id="amonyak-h-deger"></b></label>
+    <input id="amonyak-h" type="range" min="1" max="6" step="1" value="1">
+  </div>
+  <div class="field-row"><label for="amonyak-urun">NH₃ katsayısı <b id="amonyak-urun-deger"></b></label>
+    <input id="amonyak-urun" type="range" min="1" max="4" step="1" value="1">
+  </div>
+  <output id="amonyak-sonuc" for="amonyak-n amonyak-h amonyak-urun"></output>
+  <p>Her çerçeve bir molekülün o satırdaki atomlarını tutuyor. Farkı bulmak için sağdaki sayıdan soldakini çıkar. İlk çözümden sonra bütün katsayıları ikiyle çarp. Kaç molekül değişti, hangi oran korundu?</p>
+</section>
+<p class="lab-note">Şimdi başka bir tepkime seç veya kendi denklemini yaz. Katsayıları kutudan ya da + ve − düğmeleriyle değiştir. Atomları say bölümünde Fark sütununu, iyonlar varsa Yük satırını da izle.</p>
 
-  <div class="tabs" role="tablist" aria-label="Laboratuvar bölümleri">
+  <div class="tabs" id="ders-atolye" role="tablist" aria-label="Laboratuvar bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-atom-sayimi" data-tab="atom-sayimi" aria-selected="true" aria-controls="labPanel">Atomları say</button>
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-matris" data-tab="matris" aria-selected="false" aria-controls="labPanel" tabindex="-1">Matris yöntemi</button>
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-stokiyometri" data-tab="stokiyometri" aria-selected="false" aria-controls="labPanel" tabindex="-1">Stokiyometri</button>
@@ -2137,13 +2156,65 @@
   loadPreset(DEFAULT_KEY);
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "atom-sayimi", false, false);
-  window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  let resizeFrame;
+  function queueResize() {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(resize);
+  }
+  window.addEventListener("resize", queueResize);
+  const ro = new ResizeObserver(queueResize);
   ro.observe(atomCv);
   ro.observe(stoCv);
   resize();
   requestAnimationFrame(frame);
   window.__denklem = { S, CORE, loadPreset, setEquation, selectTab, setAllCoefs, setCoef, setMass, applyInput };
+})();
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const controls = ["amonyak-n", "amonyak-h", "amonyak-urun"].map(byId);
+  function draw() {
+    const [n, h, a] = controls.map(el => {
+      byId(el.id + "-deger").textContent = el.value;
+      return Number(el.value);
+    });
+    const term = (count, symbol) => (count === 1 ? "" : count + " ") + symbol;
+    const equation = `${term(n, "N₂")} + ${term(h, "H₂")} → ${term(a, "NH₃")}`;
+    let plot = `<text x="172" y="25" font-size="19">${equation}</text>
+      <text x="82" y="54">Girenler</text><text x="172" y="54">Fark</text><text x="262" y="54">Ürünler</text>`;
+    function groups(x, y, count, size, color) {
+      const w = 10 * size + 3;
+      for (let i = 0; i < count; i++) {
+        const start = x + (i - count/2) * w;
+        plot += `<rect x="${start}" y="${y}" width="${w - 2}" height="17" rx="5" fill="none" stroke="#64849a"/>`;
+        for (let j = 0; j < size; j++) {
+          plot += `<circle cx="${start + 5.5 + j*10}" cy="${y+8.5}" r="4.3" fill="${color}"/>`;
+        }
+      }
+    }
+    const rows = [["N", n, 1, "#88caff"], ["H", h, 3, "#ffdb87"]];
+    rows.forEach(([symbol, count, size, color], i) => {
+      const y = 84 + i * 67, delta = a * size - count * 2;
+      plot += `<text x="82" y="${y}" fill="${color}">${2 * count} ${symbol}</text>
+        <text x="262" y="${y}" fill="${color}">${a * size} ${symbol}</text>
+        <rect x="153" y="${y-10}" width="38" height="34" rx="8" fill="${delta ? '#ffb8a7' : '#72edc7'}"/>
+        <text x="172" y="${y+13}" fill="#102032">${delta > 0 ? "+" + delta : String(delta).replace("-", "−")}</text>`;
+      groups(82, y + 10, count, 2, color);
+      groups(262, y + 10, a, size, color);
+    });
+    byId("amonyak-iz").innerHTML = plot;
+    const status = rows.map(([symbol, count, size]) => {
+      const d = a * size - count * 2;
+      return d ? `${symbol} için ${d < 0 ? "solda" : "sağda"} ${Math.abs(d)} atom fazla.` : `${symbol} eşit.`;
+    });
+    const balanced = n * 2 === a && h * 2 === 3 * a;
+    const hint = balanced ? (n === 1 ? "En küçük tam sayıları buldun." : "Denklem denk. Hepsini ikiye bölüp yeniden say.") :
+      (a % 2 ? "Solda N atomları çift geliyor. Sağdaki N sayısına bak." : "H₂ katsayısını her artırışında sola iki H eklenir.");
+    byId("amonyak-sonuc").textContent = `${equation}. ${status.join(" ")} ${hint}`;
+  }
+  for (const el of controls) el.addEventListener("input", draw);
+  draw();
 })();
 </script>
 </body>

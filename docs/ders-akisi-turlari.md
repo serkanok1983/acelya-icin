@@ -252,6 +252,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 15. tur · Kimyasal tepkimeler ve çözümleme
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#kimyasal-tepkimeler-ve-çözümleme-turu) ile birlikte 188 ders hazır. Kalan 26 turda 312 ders var.
+
 1. [Mol ve Stokiyometri: Atomları Tartarak Saymak](https://serkanok1983.github.io/acelya-icin/mol-ve-stokiyometri.html)
 2. [Denklem Denkleştirme: Atom Sayımından Sıfır Uzayına](https://serkanok1983.github.io/acelya-icin/denklem-denklestirme.html)
 3. [Termokimya ve Hess Yasası: Isıyı Ölçmek, Döngüyü Kapatmak](https://serkanok1983.github.io/acelya-icin/termokimya-ve-hess-yasasi.html)

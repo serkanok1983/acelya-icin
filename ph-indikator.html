@@ -152,6 +152,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -160,7 +161,38 @@
 
 <div class="app-content">
   <h1>pH ve İndikatörler: Logaritmik Ölçek, Su Dengesi ve Renk</h1>
-  <p class="hint">Bir sekme seç. pH ölçeği ve su'da pH'ı sür, [H₃O⁺] ile [OH⁻]'yi mol/L olarak oku ve nötr noktanın sıcaklıkla kaydığını gör; Asit ve baz çözeltileri'nde yük denkliğinden ölçülen pH'ı ders kitabı yaklaşımlarıyla karşılaştır; İndikatörler ve renk'te rengi soğurma tayfından hesapla, pK<sub>In</sub>'i spektrofotometreyle ölç.</p>
+  <section class="field-study" id="iki-isik" data-after-concepts aria-labelledby="isik-baslik">
+  <h3 id="isik-baslik">Değişimi kaçıran ışık</h3>
+  <p>Bromtimol mavisi içeren çözeltinin pH’ını 6’dan 8’e çıkar. Ortada çözeltinin beyaz ışık altındaki rengini görüyorsun. İki farklı dalga boyunda ölçüm yaparsan hangisi pH değişimini yakalar?</p>
+  <svg viewBox="0 0 336 188" role="img" aria-label="Işık kaynağı, bromtimol mavisi çözeltisi ve geçen ışığın yüzdesi" aria-describedby="isik-sonuc">
+    <text x="55" y="25" id="isik-dalga"></text><text x="167" y="25" id="isik-ph"></text><text x="278" y="25">Geçen</text>
+    <g id="isik-demet">
+      <rect x="45" y="73" width="93" height="20"/>
+      <rect x="194" y="73" width="76" height="20" id="isik-cikis"/>
+    </g>
+    <path d="M22 59H42L58 69V97L42 107H22Z" fill="#536c85" stroke="#a3bfce" stroke-width="2"/>
+    <path d="M30 65V101M38 65V101" stroke="#102032" stroke-width="3"/>
+    <path d="M134 40V126Q134 132 140 132H194Q200 132 200 126V40" fill="#25405a" stroke="#c5e2fa" stroke-width="2"/>
+    <path id="isik-sivi" d="M136 56Q167 62 198 56V125Q198 130 192 130H142Q136 130 136 125Z"/>
+    <path d="M144 54V119" stroke="#fff" opacity=".53" stroke-width="5"/>
+    <g transform="translate(279 83)">
+      <circle r="40" fill="#193245" stroke="#35566e" stroke-width="9"/>
+      <circle r="40" fill="none" transform="rotate(-90)" id="isik-halka" stroke-width="9" pathLength="100"/>
+      <text y="7" id="isik-yuzde" font-size="18"></text>
+    </g>
+    <text x="80" y="161" id="isik-baz" fill="#94d9ff"></text>
+    <text x="242" y="161" id="isik-sogurma"></text>
+  </svg>
+  <div class="field-row"><label for="isik-deger">Çözeltinin pH’ı <b id="isik-ayar"></b></label>
+    <input id="isik-deger" type="range" min="6" max="8" step="0.1" value="6">
+  </div>
+  <div class="field-row"><label for="isik-sec">Ölçüm ışığı</label>
+    <select id="isik-sec"><option value="616">616 nm</option><option value="498">498 nm</option></select>
+  </div>
+  <output id="isik-sonuc" for="isik-deger isik-sec"></output>
+  <p>Modelde ışık 1 cm yol alıyor ve toplam gösterge derişimi 20 µmol/L. Aynı ışığın ne kadarını çözeltinin tuttuğunu soğurbanlık (A) ile izleyebilirsin.</p>
+</section>
+<p class="hint">Aşağıdaki deneylerde suyun nötr noktasını bul, sonra sıcaklığı değiştir. Son sekmede aynı ışık ölçümünü başka indikatörlerle yineleyebilirsin.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-olcek" data-tab="olcek" aria-selected="true" aria-controls="labPanel">pH ölçeği ve su</button>
@@ -2062,12 +2094,52 @@
   resetC();
   const initialTab = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initialTab) ? initialTab : "olcek", false, false);
-  window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  let resizeFrame;
+  function queueResize() {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(resize);
+  }
+  window.addEventListener("resize", queueResize);
+  const ro = new ResizeObserver(queueResize);
   CANVASES.forEach((cv) => ro.observe(cv));
   resize();
   requestAnimationFrame(frame);
   window.__ph = { A, B, C, IND, SYSTEMS, solve, approx, dissociation, pKwAt, indColour, absAt, fitSigmoid, simulateRun, transPH, isoList, selectTab, setA, setB, setC };
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const value = get("isik-deger"), filter = get("isik-sec");
+  const print = (v, digits) => v.toFixed(digits).replace(".", ",");
+  function readLight() {
+    const ph = Number(value.value), nm = Number(filter.value);
+    const { IND, absAt, indColour } = window.__ph;
+    const fraction = 1 / (1 + 10 ** (IND.btb.pK[0] - ph));
+    const absorbance = absAt("btb", ph, 20e-6, 1, nm, false);
+    const light = 10 ** -absorbance;
+    const tone = nm === 616 ? "#ff8753" : "#57ebcb";
+    get("isik-demet").setAttribute("fill", tone);
+    get("isik-sivi").setAttribute("fill", indColour("btb", ph, 20e-6, 1, false).hex);
+    get("isik-halka").setAttribute("stroke", tone);
+    get("isik-halka").setAttribute("stroke-dasharray", light * 100 + " 100");
+    get("isik-cikis").setAttribute("opacity", light);
+    get("isik-dalga").textContent = nm + " nm";
+    get("isik-ph").textContent = "pH " + print(ph, 1);
+    get("isik-ayar").textContent = print(ph, 1);
+    value.setAttribute("aria-valuetext", print(ph, 1));
+    get("isik-yuzde").textContent = "%" + print(light * 100, 1);
+    get("isik-baz").textContent = "Baz biçimi  %" + print(fraction * 100, 1);
+    get("isik-sogurma").textContent = "A = " + print(absorbance, 3);
+    get("isik-sonuc").textContent = "Baz biçiminin payı %" + print(fraction * 100, 1) + ". " + nm +
+      " nm’de ışığın %" + print(light * 100, 1) + " kadarı geçiyor (A = " + print(absorbance, 3) + "). " +
+      (nm === 498 ? "İki biçim bu ışığı eşit ölçüde soğuruyor. pH değişse bile okuma sabit kalır." :
+        "Baz biçimi bu ışığı daha çok soğuruyor. Payı arttıkça algılayıcıya daha az ışık ulaşır.");
+  }
+  value.addEventListener("input", readLight);
+  filter.addEventListener("change", readLight);
+  readLight();
 })();
 </script>
 </body>

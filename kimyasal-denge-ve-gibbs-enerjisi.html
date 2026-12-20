@@ -61,6 +61,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -69,7 +70,25 @@
 
 <div class="app-content">
   <h1>Kimyasal Denge ve Gibbs Enerjisi</h1>
-  <p class="hint">Bir tepkime nerede durur, neden tam bitmez? Denge bileşimini Q = K denkleminden tam çöz ve Le Chatelier'nin tahminini yeniden çözülmüş dengeyle sına. Gibbs enerjisi eğrisinin en alçak noktasını bul, K'nin sıcaklıkla nasıl değiştiğini tablo verisiyle hesapla, çözünürlük çarpımından bir çökeltinin oluşup oluşmayacağını öngör.</p>
+<section class="field-study" id="denge-karisimi" data-after-concepts aria-labelledby="karisim-baslik">
+  <h3 id="karisim-baslik">On iki birimi paylaştır</h3>
+  <p>A ⇌ B tepkimesi için kapalı bir kapta toplam 12 mmol madde var. Her işaret 1 mmol. Başlangıçta A ile B eşit. Karışım bu hâliyle dengede mi? Üst sıradaki B miktarını değiştirip iki sırayı eşleştir.</p>
+  <svg viewBox="0 0 340 190" role="img" aria-label="Başlangıç ve denge karışımlarında daireler A, kareler B" aria-describedby="karisim-sonuc">
+    <g id="karisim-dizileri"></g>
+  </svg>
+  <div class="field-row">
+    <label for="karisim-b">Başlangıçta B <b id="karisim-miktar"></b></label>
+    <input type="range" id="karisim-b" min="1" max="11" value="6">
+  </div>
+  <label for="karisim-k">Aynı sıcaklıkta başka bir tepkime seç</label>
+  <select id="karisim-k">
+    <option value="2">K = 2</option>
+    <option value="1">K = 1</option>
+    <option value="0.5">K = 0,5</option>
+  </select>
+  <output id="karisim-sonuc" for="karisim-b karisim-k"></output>
+  <p>Başlangıçta 6 mmol B varken üç tepkimeyi karşılaştır. İdeal karışımda Q = B miktarı ÷ A miktarı. Hangi tepkimede Q ile K eşit?</p>
+</section>
 
   <div class="kd-tabs" role="tablist" aria-label="Kimyasal denge deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-qk" role="tab" aria-controls="panel-qk" aria-selected="true" tabindex="0">01 · Q, K ve Le Chatelier</button>
@@ -302,10 +321,11 @@
     </div>
   </section>
 
-  <details class="kd-sources">
+  <details data-reading-sources class="kd-sources">
     <summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
     <p>Sayılar ondalık noktayla yazılır. Çok büyük ve çok küçük değerler 1.23×10⁻⁵ biçimindedir. Gaz dengeleri ideal gaz ve ideal karışım varsayar, standart basınç p° = 1 bar ve R = 8.314462618 J/(mol·K) alınır. Kp boyutsuzdur (pᵢ/p°), Kc ise c° = 1 mol/L ile Kc = Kp (p°/(c°RT))^Δn bağıntısından gelir. Ek G verileri 298.15 K'dedir. Bu verilerle yazılan ΔG° ≈ ΔH° − TΔS°, ΔH° ve ΔS°'nin sıcaklıktan bağımsız olduğunu varsayar. Tam hesap NIST-JANAF Shomate katsayılarını kullanır. İki tablo kaynağı aynı türe birkaç kJ/mol farklı değer verebilir (örneğin N₂O₄'ün ΔH°f değeri Ek G'de 11.1, NIST-JANAF'ta 9.08 kJ/mol; fark 2.02 kJ/mol). Bunun sonucu olarak 25 °C'de N₂O₄ ⇌ 2NO₂ için ΔG° Ek G'den (ΔH° − TΔS°) 2.885, NIST-JANAF'tan 4.729 kJ/mol çıkar. K, ΔG°'ye üstel bağlı olduğu için bu 1.84 kJ/mol fark K'yi 2.10 katına çıkarır: 0.1484 yerine 0.3123. 25 °C'de K'yi iki katına çıkarmaya RT ln 2 = 1.72 kJ/mol yeter.</p>
     <ul>
+      <li><a href="https://chem.libretexts.org/Bookshelves/General_Chemistry/Chemistry_1e_%28OpenSTAX%29/16%3A_Thermodynamics/16.04%3A_Gibbs_Energy">OpenStax · Gibbs enerjisi</a> bölümünde Q, K ve ΔG arasındaki bağıntı türetiliyor.</li>
       <li><a href="https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances">OpenStax Chemistry 2e · Ek G: Standart termodinamik özellikler</a>: ΔH°f, ΔG°f ve S° değerleri.</li>
       <li><a href="https://openstax.org/books/chemistry-2e/pages/j-solubility-products">OpenStax Chemistry 2e · Ek J: Çözünürlük çarpımları</a>: Ksp değerleri (25 °C).</li>
       <li><a href="https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants">OpenStax Chemistry 2e · 13.2 Denge sabitleri</a>: 400 °C'de amonyak ve HI için Kc ile 25 °C'de NO₂/N₂O₄ değeri.</li>
@@ -1039,6 +1059,43 @@
   setVals({ qRx: "haber", ...qDefaults.haber }); setVals(gDefaults); setVals(vDefaults); setVals(sDefaults);
   qUpdate();
   requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function compare() {
+    const b = +get("karisim-b").value, k = +get("karisim-k").value;
+    const q = b / (12 - b), target = 12 * k / (1 + k), diff = target - b;
+    get("karisim-miktar").textContent = b + " mmol";
+    get("karisim-dizileri").innerHTML = [b, target].map((count, row) => {
+      const slots = Array.from({length:12}, (_, i) => {
+        const x = 27 + i * 26;
+        return i < 12 - count
+          ? `<circle cx="${x}" cy="53" r="9" fill="#6de1d4"/>`
+          : `<rect x="${x-9}" y="44" width="18" height="18" rx="3" fill="#ff9989"/>`;
+      });
+      const boundary = 14 + 26 * (12 - count);
+      return `<g transform="translate(0 ${row ? 109 : 0})">
+        <text x="18" y="26" text-anchor="start">${row ? "Denge" : "Başlangıç"}</text>
+        <text x="206" y="26" fill="#6de1d4">${12-count} A</text>
+        <text x="283" y="26" fill="#ff9989">${count} B</text>
+        ${slots.join("")}
+        <path d="M${boundary} 39v28" stroke="#ffd77a" stroke-width="2"/>
+      </g>`;
+    }).join("") + `<rect x="23" y="76" width="294" height="36" rx="18" fill="#1c3d50"/>
+      <text x="170" y="100" fill="#ffd77a">${diff === 0 ? "Net değişim yok" : Math.abs(diff) + " mmol net " + (diff > 0 ? "A → B" : "B → A")}</text>`;
+    // RT ≈ 2,479 kJ/mol, 25 °C. Bu oran için mol miktarları doğrudan kullanılabilir.
+    const dg = 2.479 * Math.log(q / k);
+    const note = !diff ? "İki yönün hızları eşit. Dönüşümler sürer."
+      : (diff > 0 ? "İleri" : "Geri") + " yönde net dönüşümle B miktarı " + target + " mmol olur.";
+    get("karisim-sonuc").textContent = "Q = " + b + "/" + (12 - b) + " ≈ " + fmt(q) +
+      (diff > 0 ? " < " : diff < 0 ? " > " : " = ") + "K = " + fmt(k) +
+      ". Başlangıçta 25 °C’de ΔG ≈ " + fmt(dg) + " kJ/mol. " + note;
+  }
+  get("denge-karisimi").addEventListener("input", compare);
+  compare();
 })();
 </script>
 </body>

@@ -65,6 +65,7 @@ body.app-page canvas.ek-chart{aspect-ratio:1.35}
 .ek-table{font-size:.76rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -72,7 +73,40 @@ body.app-page canvas.ek-chart{aspect-ratio:1.35}
 <body class="app-page" data-page="elektrokimya">
 <main class="app-content">
 <h1>Elektrokimya Laboratuvarı</h1>
-<p class="hint">İki yarı hücre seç, derişimi ve sıcaklığı değiştir; gerilimin nereden geldiğini, yükün kütleye nasıl çevrildiğini ve bir pilin neden bittiğini ölç. Her sekmede simülasyonun ölçtüğü değer, kuramın verdiği değerin yanında durur.</p>
+<section class="field-study" id="iki-ibre" data-after-concepts aria-labelledby="ibre-baslik">
+  <h3 id="ibre-baslik">Anahtarı açınca hangi ibre düşer?</h3>
+  <p>İdeal çinko–bakır pilinde iki çözeltinin derişimi 1 M, sıcaklık 25 °C. Pilin uçlarındaki gerilim ile dirençten geçen akımı ayrı ayrı ölçüyorsun. Anahtarı açmadan önce iki ibrenin yerini tahmin et.</p>
+  <svg viewBox="0 0 336 182" role="img" aria-label="Gerilim ve akım göstergeleri ile pilin dirençli dış devresi" aria-describedby="ibre-sonuc">
+    <g fill="none" stroke="#598198" stroke-width="6">
+      <path d="M22 83A62 62 0 0 1 146 83"/>
+      <path d="M190 83A62 62 0 0 1 314 83"/>
+    </g>
+    <g fill="none" stroke="#aac3d5" stroke-width="2">
+      <path d="M14 83H30M35 34L46 45M84 14V29M133 34L122 45M138 83H154"/>
+      <path d="M182 83H198M203 34L214 45M252 14V29M301 34L290 45M306 83H322"/>
+    </g>
+    <path id="ibre-gerilim" d="M84 83H29" stroke="#ffd475" stroke-width="4" stroke-linecap="round"/>
+    <path id="ibre-akim" d="M252 83H197" stroke="#66ddd2" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="84" cy="83" r="6" fill="#ffd475"/><circle cx="252" cy="83" r="6" fill="#66ddd2"/>
+    <text x="84" y="109" id="ibre-v" fill="#ffd475" font-size="19"></text>
+    <text x="252" y="109" id="ibre-i" fill="#66ddd2" font-size="19"></text>
+    <g fill="none" stroke="#d5e6ec" stroke-width="3">
+      <path d="M35 151H103M162 151H194L200 141L212 161L224 141L236 161L248 141L254 151H302"/>
+      <path id="ibre-kol" d="M103 151H162" stroke="#ffd475" stroke-width="4"/>
+    </g>
+    <circle cx="103" cy="151" r="5" fill="#ffd475"/><circle cx="162" cy="151" r="5" fill="#ffd475"/>
+    <text x="22" y="157">Zn</text><text x="314" y="157" fill="#ffab87">Cu</text>
+  </svg>
+  <div class="field-row"><label for="ibre-anahtar">Anahtar</label>
+    <select id="ibre-anahtar"><option value="kapali">Kapalı</option><option value="acik">Açık</option></select>
+  </div>
+  <div class="field-row"><label for="ibre-direnc">Direnç <b id="ibre-ohm"></b></label>
+    <input id="ibre-direnc" type="range" min="50" max="250" step="10" value="100">
+  </div>
+  <output id="ibre-sonuc" for="ibre-anahtar ibre-direnc"></output>
+  <p>Anahtarı kapatıp direnci 100 Ω’dan 200 Ω’a çıkar. Bir dakikada taşınan yükü karşılaştır. Pilin iç direncini ve derişim değişimini bu ölçümde ihmal ediyoruz.</p>
+</section>
+<p class="hint">Şimdi çinko ile bakırın yerini değiştir. Laboratuvarda okların yönüyle gerilimin işaretini birlikte izle. Son sekmede bu kez derişimlerin zamanla değişmesine izin vereceksin.</p>
 
 <div class="ek-tabs" role="tablist" aria-label="Elektrokimya deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-cell" role="tab" aria-controls="panel-cell" aria-selected="true" tabindex="0">01 · Galvanik hücre</button>
@@ -282,7 +316,7 @@ body.app-page canvas.ek-chart{aspect-ratio:1.35}
 </div>
 </section>
 
-<details class="ek-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="ek-sources" data-reading-sources><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bu laboratuvar denge termodinamiği ve yük sayımıdır: aktiflikler derişime eşit alınır, elektrot kinetiği (aşırı gerilim), iç direnç, sıvı bağlantı potansiyeli ve E° değerlerinin sıcaklıkla değişimi modellenmez. Sayılar ondalık noktayla, eksi işareti − ile, çok büyük ve çok küçük değerler a×10ᵇ biçiminde yazılır. Sabitler: F = 96485.33212 C/mol ve R = 8.314462618 J/(mol·K) (2019 SI tanımından tam değerler), 1 atm = 101325 Pa. Mol kütleleri yuvarlanmış standart atom kütleleridir (öğretim değeri): Cu 63.546, Zn 65.38, Ag 107.868, Al 26.982, H₂ 2.016, O₂ 31.998 g/mol.</p>
 <ul>
 <li><a href="https://openstax.org/books/chemistry-2e/pages/l-standard-electrode-half-cell-potentials">OpenStax · Chemistry 2e, Ek L</a>: tablodaki bütün E° değerleri ve O₂/H₂O çifti için 1.229 V.</li>
@@ -410,7 +444,7 @@ for(const mk of o.marks||[]){const px=X(mk.x),py=Y(mk.y,mk.y2?o.y2:o.y);if(px<m.
 // ── Ortak ──
 const tabs=['cell','nernst','faraday','discharge'];let active='cell';
 const defaults={cell:{gAnode:'Zn',gCathode:'Cu',gCa:0,gCc:0,gT:25,gR:'100'},nernst:{nMetal:'Cu',nC1:-2,nC2:0,nT:25},faraday:{fSub:'Cu',fI:2,fDur:30,fV:2,fTemp:25,fProfile:'const',fSpeed:'300'},discharge:{dVol:100,dCu:1,dZn:1,dMass:10,dR:10,dSpeed:'15'}};
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{const v=+e.value,st=e.step,d=st.includes('.')?st.split('.')[1].length:0;put(e.id+'Out',e.dataset.fmt==='logc'?sg(10**v,3)+' M':fx(v,d)+(e.dataset.unit||''));});}
+function outputs(){document.querySelectorAll('.ek-panel input[type=range]').forEach(e=>{const v=+e.value,st=e.step,d=st.includes('.')?st.split('.')[1].length:0;put(e.id+'Out',e.dataset.fmt==='logc'?sg(10**v,3)+' M':fx(v,d)+(e.dataset.unit||''));});}
 function setValues(v){Object.entries(v).forEach(([id,x])=>{$(id).value=x;});}
 
 // ── 01 · Galvanik hücre ──
@@ -527,5 +561,30 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,select,button
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 setValues(defaults.cell);setValues(defaults.nernst);setValues(defaults.faraday);setValues(defaults.discharge);tab('cell');requestAnimationFrame(frame);
 })();</script>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const switchBox = get("ibre-anahtar"), resistor = get("ibre-direnc");
+  const { E } = window.ElektrokimyaLab.cell({ anode: "Zn", cathode: "Cu", cA: 1, cC: 1, T: 298.15 });
+  const print = (v, digits) => v.toFixed(digits).replace(".", ",");
+  function readMeters() {
+    const closed = switchBox.value === "kapali", R = Number(resistor.value), I = closed ? E / R : 0;
+    get("ibre-gerilim").setAttribute("transform", "rotate(" + 180 * E / 1.5 + " 84 83)");
+    get("ibre-akim").setAttribute("transform", "rotate(" + 180 * I / .025 + " 252 83)");
+    get("ibre-kol").setAttribute("d", closed ? "M103 151H162" : "M103 151L155 123");
+    get("ibre-v").textContent = print(E, 3) + " V";
+    get("ibre-i").textContent = print(1000 * I, 1) + " mA";
+    get("ibre-ohm").textContent = R + " Ω";
+    resistor.setAttribute("aria-valuetext", R + " ohm");
+    get("ibre-sonuc").textContent = "Gerilim " + print(E, 3) + " V, akım " + print(1000 * I, 1) + " mA. " +
+      (closed ? "Elektronlar dirençten geçiyor. Bir dakikada aktarılan yük " + print(I * 60, 3) + " C." :
+        "Aradaki boşluk yük akışını kesiyor. Direnci değiştirsen de bir dakikada aktarılan yük 0 C.");
+  }
+  switchBox.addEventListener("change", readMeters);
+  resistor.addEventListener("input", readMeters);
+  readMeters();
+})();
+</script>
 </body>
 </html>

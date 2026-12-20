@@ -29,51 +29,73 @@
   }
   add(
     "asit-baz-titrasyonu",
-    "Son damlanın hesabı",
-    "Bir güçlü asidin karşısına eşdeğer baz birimleri koy. Renkli simgeler, karışımın içindeki fazlayı gösterir.",
+    "Hangi damlada durmalı?",
+    "Her damla bir birim asidi nötrleyebiliyor. Damla düşerken alttaki sırada artı, su ve eksi işaretlerini izle.",
     [
       [
-        "Başlangıçtaki fazlayı say",
-        "Kapta sekiz asit eşdeğeri var. Çözeltinin tamamını temsil eden her mercan halka, nötrleşebilecek bir eşdeğeri gösterir.",
+        "Bir damlayı izle",
+        "Sekiz artının her biri, bir damlanın nötrleyebildiği kadar asidi gösterir. Baz damlası yerine ulaşınca artının yerini bir su simgesi alır.",
       ],
       [
-        "Eşleri izle",
-        "Baz eklendikçe eşleşen simgeler su damlasına dönüşür. Yedinci eşten sonra hâlâ bir asit eşdeğeri vardır.",
+        "Kalanı say",
+        "Beşinci damlada beş su simgesi var. Henüz üç artı duruyor. Kaç damla daha eklersen son artı da kaybolur?",
       ],
       [
-        "Eşdeğerliği geç",
-        "Sekizinci eşte iki reaktif de tükenir. Dokuzuncu eşdeğerden itibaren kapta baz fazlası görülür.",
+        "Sınırı geç",
+        "Sekizinci damlada son artı silinir. Dokuzuncu ve onuncu damlalardan gelen baz için eş kalmaz. İki eksi işareti bu fazlayı gösterir.",
       ],
     ],
     (p, t) => {
-      const acid = p.choice ? 5 : 8;
-      const dose = 10 * t;
-      p.tank(85, 90, 610, 212, 0.8);
+      // Bir göz, bir damlanın nötrleştirebildiği miktarı temsil eder.
+      const acid = p.choice ? 5 : 8, dose = 10 * t;
+      const count = Math.floor(dose), part = dose - count;
+      const x = i => 80 + 71 * i;
+      const tip = x(Math.max(0, Math.min(9, count - 1 + smooth(phase(part, 0, .25)))));
+      const drop = phase(part, .32, 1);
+      const tone = count < acid ? red : count > acid ? sky : sea;
+      p.text(28, 37, count + " / 10 damla", 34, white, "left");
+      p.text(770, 37, count === acid ? "Eşdeğerlik" : count < acid ? (acid - count) + " asit kaldı" :
+        (count - acid) + " baz arttı", 34, tone, "right");
+      p.line(37, 93, 763, 93, dim, 6);
+      p.box(tip - 26, 69, 52, 51, deep, sky, 10);
+      p.box(tip - 21, 114 - 4 * (10 - count), 42, 4 * (10 - count), sky, null, 4);
+      p.path([[tip - 15, 120], [tip, 141], [tip + 15, 120]], sky, 3, water);
+      p.tank(37, 186, 726, 112, .87);
       for (const i of seq(10)) {
-        const x = 135 + i * 56,
-          a = phase(dose, i, i + 1);
-        if (i < acid) {
-          if (a < 1) bead(p, x, 232, 17, red, "+");
-          else p.molecule(x, 233, -Math.PI / 2, 0.78);
-        }
-        if ((a > 0 && a < 1) || (i >= acid && a >= 1)) bead(p, x, mix(75, 226, a), 15, sky, "−");
+        const X = x(i);
+        if (i < Math.min(acid, count)) {
+          p.molecule(X, 258, -Math.PI / 2, 1.05);
+          if (i === count - 1 && part < .5) p.ellipse(X, 211, 10 + 40 * part, 5, null, sea, 3);
+        } else if (i < acid || i < count) {
+          const isAcid = i < acid;
+          p.dot(X, 249, 26, isAcid ? red : sky);
+          p.text(X, 248, isAcid ? "+" : "−", 39, deep);
+        } else p.dot(X, 249, 23, water, dim, 3);
       }
-      p.text(391, 48, "Asit havuzu + damlatılan baz", 24);
-      p.text(390, 342, "Eklenen baz   " + fmt(dose) + " eşdeğer", 22, sun);
+      if (drop > 0) {
+        const y = 161 + 88 * drop * drop;
+        p.path([[tip, y - 23], [tip - 14, y - 5], [tip + 14, y - 5]], sky, 2, sky);
+        p.dot(tip, y, 16, sky);
+        p.text(tip, y, "−", 28, deep);
+      }
+      p.text(136, 350, "+  Asit", 32, red);
+      p.molecule(346, 358, -Math.PI / 2, 1.08);
+      p.text(416, 350, "Su", 32, sea);
+      p.text(649, 350, "−  Baz", 32, sky);
     },
     {
       label: "Başlangıçtaki asit miktarı",
       options: ["8 eşdeğer", "5 eşdeğer"],
       results: [
-        "Sekiz damla asidin tamamını nötrler. Onuncu damladan sonra iki baz eşdeğeri kalır.",
-        "Beşinci damlada eşdeğerliğe ulaşılır. Son beş baz eşdeğeri kapta mavi simgelerle kalır.",
+        "On damlanın sekizi asidi nötrledi. Kapta iki damlalık baz fazlası var.",
+        "İlk beş damla asidi nötrledi. Sonraki beş damlanın tamamı fazla kaldı.",
       ],
       captions: [
         null,
         [
-          "Beş asit eşdeğerinin her birini bir mercan halka gösterir.",
-          "Damlayan baz ilk beş halkayı sırayla nötrler.",
-          "Beşinci damlada eşdeğerliğe ulaşılır. Son beş baz eşdeğeri kapta mavi simgelerle kalır.",
+          "Bu kez beş artı var. Damla hacmi ve baz derişimi aynı kaldı. Her damla yine bir artıyı siliyor.",
+          "Beşinci damlada son artı da siliniyor. Bu anda kapta henüz bir eksi işareti yok.",
+          "On damlanın beşi su simgesiyle eşleşti. Diğer beşindeki eksi işareti baz fazlasını gösteriyor.",
         ],
       ],
     },
@@ -138,227 +160,199 @@
   );
   add(
     "cozeltiler-ve-koligatif-ozellikler",
-    "Bir çözünen kaç tanecik eder?",
-    "Solda dört molekül, sağda dört tuz formül birimi var. Eşit tuttuğumuz büyüklük çözünen birimlerin ilk sayısı. Kütleleri farklı olabilir.",
+    "Sudaki dört grup",
+    "İki kapta da 1 kg suya 0,05 mol madde katıyoruz. Her grup bu miktarın dörtte birini temsil ediyor. Tuzun iyonlarını üzerlerindeki yüklerden tanıyabilirsin.",
     [
-      [
-        "Eşit miktarla başla",
-        "İki kapta su miktarı aynı. Solda birbirine bağlı her sarı ve mercan çifti tek molekülü simgeliyor. Sağdaki her grup bir tuz formül birimi.",
-      ],
-      [
-        "Tanecikleri ayır",
-        "Moleküler çözünen bir arada kalır. İdeal 1:1 tuz modelinde her formül birimi birbirinden ayrılan iki iyon verir.",
-      ],
-      [
-        "Donma farkını oku",
-        "Seyreltik ideal modelde donma noktasındaki düşüş tanecik molalitesiyle orantılıdır. Sağ kabın düşüşü bu nedenle iki kattır.",
-      ],
+      ["Başlangıçları eşleştir", "Solda dört şeker molekülü, sağda dört NaCl formül birimi çizdik. Simgeler eşit mol miktarlarını temsil ediyor. Çizimde su moleküllerini göstermiyoruz."],
+      ["İyonların izini sür", "Şeker molekülleri bütün kalıyor. NaCl’nin her formül biriminden bir artı ve bir eksi yüklü iyon ayrılıyor. Sağdaki işaretleri tek tek say."],
+      ["Donma noktasını oku", "Aynı miktar suda sağda iki kat tanecik var. Seyreltik ideal modelde donma noktasındaki düşüş de iki katına çıktı."],
     ],
     (p, t) => {
-      const spread = 40 * smooth(t);
-      [0, 1].forEach((j) => {
-        const X = 55 + j * 385;
-        p.tank(X, 78, 305, 211, 0.79);
-        p.text(X + 152, 42, j ? "4 formül birimi" : "4 molekül", 21, j ? red : sun);
-        for (const m of [0, 1, 2, 3]) {
-          const count = j && t > 0.66 ? (p.choice ? 3 : 2) : 1;
-          for (let k = 0; k < count; k++)
-            p.dot(X + 59 + 63 * m + 13 * (k - (count - 1) / 2), 98, 5, k ? red : sun);
-        }
-        for (const i of seq(4)) {
-          const x = X + 69 + (i % 2) * 133,
-            y = 159 + Math.floor(i / 2) * 72;
-          if (!j) {
-            p.line(x, y, x + 18, y, sun, 6);
-            p.dot(x, y, 13, sun);
-            p.dot(x + 18, y, 10, red);
+      const i = p.choice ? 3 : 2;
+      const spread = smooth(phase(t, .28, .64));
+      const cool = smooth(phase(t, .67, .93));
+      for (const side of [0, 1]) {
+        const x = 24 + side * 388, mid = x + 182, factor = side ? i : 1;
+        const ink = side ? sun : sea;
+        p.text(mid, 34, side ? "4 × " + (i === 2 ? "NaCl" : "MgCl₂") : "4 × şeker", 31, ink);
+        p.tank(x + 1, 60, 362, 218, .95);
+        for (const k of seq(4)) {
+          const sign = k % 2 ? -1 : 1;
+          const a = x + 96 + (k % 2) * 172 + 5 * wave(t + k * .25);
+          const b = 123 + 98 * Math.floor(k / 2) + sign * 4 * wave(t);
+          if (side) {
+            const ion = (X, Y, label, color) => {
+              p.dot(X, Y, 19, deep, color, 3);
+              p.text(X, Y, label, label.length === 2 ? 21 : 27, color);
+            };
+            const distance = 21 + spread * 30;
+            ion(a - sign * distance, b - 12 * spread, i === 2 ? "+" : "2+", sun);
+            ion(a + sign * distance, b + 12 * spread - (i === 3 ? 22 : 0), "−", red);
+            if (i === 3) ion(a + sign * distance * (1 - spread), b + 22 + 7 * spread, "−", red);
           } else {
-            p.dot(x + 12 - spread * 0.6, y + spread * 0.25, 12, sun);
-            p.dot(x + 25 + spread * 0.55, y - spread * 0.4, 12, red);
-            if (p.choice) p.dot(x + 22 + spread * 0.39, y + 15 + spread * 0.28, 10, red);
+            const ring = seq(7).map(j => [a + 24 * Math.cos(j * tau / 6 + .3 * wave(t)), b + 24 * Math.sin(j * tau / 6 + .3 * wave(t))]);
+            p.path(ring, sea, 4, deep);
+            p.dot(a, b, 8, sea);
           }
         }
-        p.text(
-          X + 152,
-          335,
-          j ? (t <= 0.66 ? "İyonları izle" : p.choice ? "4 × 3 = 12 iyon" : "4 × 2 = 8 iyon") : "4 × 1 = 4 tanecik",
-          20,
-          j ? red : sun,
-        );
-      });
+        p.text(mid, 306, !side ? "4 molekül" : spread < 1 ? "İyonları say" : "4 × " + i + " = " + 4 * i + " iyon", 29, ink);
+        const start = x + 15, end = start + 50 * factor * cool;
+        p.line(start, 359, start + 150, 359, dim, 13);
+        p.line(start, 359, end, 359, ink, 12);
+        for (const tick of seq(4)) p.line(start + 50 * tick, 346, start + 50 * tick, 372, white, 2);
+        p.dot(end, 359, 10, ink, white);
+        p.text(x + 266, 359, t < .67 ? "Saf su 0 °C" : "−" + fmt(.093 * factor * cool, 3) + " °C", 27, white);
+      }
     },
     {
       label: "Tuzun iyon oranı",
       options: ["1:1 tuz", "1:2 tuz"],
       results: [
-        "İdeal ve tam ayrışmada dört formül birimi sekiz iyon verir. Moleküler çözeltide dört tanecik kalır.",
-        "Dört formül birimi sekiz anyon ve dört katyon verir. Aynı çözücü miktarında on iki iyonun koligatif etkisi daha büyüktür.",
+        "Dört şeker molekülüne karşı sekiz iyon saydın. Bu modelde şekerli su −0,093 °C’de, NaCl çözeltisi −0,186 °C’de donmaya başlar.",
+        "Dört Mg²⁺ ve sekiz Cl⁻ toplam on iki iyon eder. İdeal modelde donma noktası −0,279 °C’ye iner. Şekerli suda düşüş bunun üçte biridir.",
       ],
-      captions: [
-        null,
-        [
-          "Her kapta dört çözünmüş molekül veya dört tuz formül birimiyle başla.",
-          "Sağdaki her birimden bir sarı ve iki mercan iyon ayrılır.",
-          "Dört formül birimi sekiz anyon ve dört katyon verir. Aynı çözücü miktarında on iki iyonun koligatif etkisi daha büyüktür.",
-        ],
-      ],
+      captions: [null, [
+        "Sol kapta aynı miktarda şeker var. Sağda aynı mol sayısında MgCl₂ kullanıyoruz. Her birimdeki iki eksi yükü hangi iyon dengeliyor?",
+        "Bir Mg²⁺ ile iki Cl⁻ birbirinden uzaklaşıyor. Mg²⁺ üzerinde iki artı yük taşısa da tek iyondur. Dört grubun hepsini say.",
+        "Sağda on iki iyon, solda dört molekül saydın. Alttaki cetvellerde her bölme donma noktasında 0,093 °C düşüş gösteriyor.",
+      ]],
     },
   );
   add(
     "denklem-denklestirme",
-    "Bir oksijen çiftinin peşinde",
-    "O₂ molekülündeki iki oksijeni izle. Her birinin yanına kaç hidrojen yerleşiyor?",
+    "İki oksijen atomu, iki ayrı iz",
+    "O₂’deki iki atomu izlerken her birinin yanına kaç H gittiğini say. Çizgiler bir sayım şemasıdır. Gerçek tepkimenin basamaklarını göstermiyor.",
     [
-      ["Çiftleri ayır", "Beyaz çiftlerin her biri bir H₂, mercan renkli çift ise bir O₂ molekülü. Önce bütün H ve O harflerini ayrı ayrı say."],
-      [
-        "Yeni bağları izle",
-        "İki oksijen birbirinden uzaklaşıyor. Bir hidrojen çifti üstteki, diğeri alttaki oksijene doğru ilerliyor. Bu çizim atomları saymak için hazırlanmış bir şema. Tepkimenin gerçek basamaklarını göstermiyor.",
-      ],
-      [
-        "İki kez say",
-        "İki su molekülünün her birinde iki H ile bir O var. En baştaki dört hidrojen ve iki oksijeni yeniden buldun. Denklemin sağında bu iki molekülü 2 H₂O diye yazabilirsin.",
-      ],
+      ["Soldan başla", "İki beyaz çiftin her biri bir H₂ molekülü. Ortadaki tek O₂ molekülünde ise iki O atomu var."],
+      ["Bir suyu tamamla", "Üstteki O, bir H₂’nin iki H atomuyla eşleşiyor. Alt sıradaki O için geriye hangi atomlar kalıyor?"],
+      ["Yeniden say", "Sağdaki iki su molekülünün her birinde iki H ve bir O bul. Dört H ile iki O, üç molekülden iki moleküle dağıldı."],
     ],
     (p, t) => {
-      const k = smooth(phase(t, 0.14, 0.86)),
-        spread = smooth(phase(t, 0.02, 0.46)),
-        settle = smooth(phase(t, 0.42, 0.92));
-      p.text(400, 23, p.choice ? "3 H₂ + O₂" : "2 H₂ + O₂", 29, white);
-      const cx = mix(347, 566, k),
-        gap = mix(27, 67, spread);
-      if (t < 0.23) p.line(cx, 193 - gap, cx, 193 + gap, faint, 7);
-      for (const sign of [-1, 1]) {
-        const cy = 193 + sign * gap,
-          hy = 193 + sign * (87 + 31 * Math.sin(Math.PI * k) + 12 * k),
-          hx = mix(146, 566, k),
-          dx = mix(25, 42, settle);
-        if (t < 0.27) p.line(hx - dx, hy, hx + dx, hy, faint, 7);
-        if (t > 0.72) {
-          for (const side of [-1, 1]) p.line(hx + side * dx, hy, cx, cy, sea, 6);
+      const u = smooth(phase(t, .06, .44)), v = smooth(phase(t, .56, .94));
+      const ball = (x, y, label) => {
+        const o = label === "O", r = o ? 32 : 25;
+        const g = p.c.createRadialGradient(x - 8, y - 12, 1, x, y, r);
+        g.addColorStop(0, o ? "#ffdaba" : "#ffffff");
+        g.addColorStop(.7, o ? red : white);
+        g.addColorStop(1, o ? "#c35a5d" : "#a7c6db");
+        p.dot(x, y, r, g);
+        p.text(x, y, label, o ? 34 : 29, deep);
+      };
+      p.text(215, 33, p.choice ? "3 H₂ + O₂" : "2 H₂ + O₂", 34);
+      p.arrow(360, 33, 445, 33, sky, 4, 16);
+      p.text(608, 33, t < .44 ? "?" : t < .94 ? "H₂O + …" : p.choice ? "2 H₂O + H₂" : "2 H₂O", 34, sea);
+      p.box(25, 66, 750, 268, "#142f42", dim, 18);
+      p.dash(400, 80, 400, 320, faint);
+      if (t < .08) {
+        for (const dx of [-6, 6]) p.line(290 + dx, 162, 290 + dx, 238, red, 4);
+      }
+      for (const side of [-1, 1]) {
+        const k = side === -1 ? u : v, y = 200 + 85 * side;
+        const ox = mix(290, 604, k), oy = mix(200 + 38 * side, 200 + 48 * side, k);
+        const hx = mix(116, 604, k), hy = y + side * (6 * k + 12 * Math.sin(Math.PI * k));
+        const gap = mix(31, 50, k);
+        p.dash(290, 200 + 38 * side, 604, 200 + 48 * side, "#aa786e");
+        p.dash(116, y, 604, y + 6 * side, "#7292a8");
+        if (k < .1) p.line(hx - gap, hy, hx + gap, hy, white, 6);
+        if (k > .93) {
+          for (const sign of [-1, 1]) p.line(ox, oy, hx + sign * gap, hy, sea, 7);
         }
-        bead(p, cx, cy, 24, red, "O");
-        for (const side of [-1, 1]) bead(p, hx + side * dx, hy, 19, white, "H");
+        ball(ox, oy, "O");
+        for (const sign of [-1, 1]) ball(hx + sign * gap, hy, "H");
       }
       if (p.choice) {
-        p.line(121, 193, 171, 193, faint, 7);
-        bead(p, 121, 193, 19, white, "H");
-        bead(p, 171, 193, 19, white, "H");
-        if (t > 0.72) p.ellipse(146, 193, 62, 34, null, sun, 3);
+        if (t > .44) p.box(45, 164, 142, 72, "#514634", sun, 28);
+        p.line(85, 200, 147, 200, white, 6);
+        ball(85, 200, "H");
+        ball(147, 200, "H");
       }
-      p.text(400, 370, t < 0.87 ? (p.choice ? "6 H ve 2 O" : "4 H ve 2 O") :
-        (p.choice ? "2 H₂O   ·   Artan H₂" : "2 H₂O"), 26, sun);
+      const h = p.choice ? 6 : 4;
+      p.text(400, 369, v === 1 && p.choice ? "Suda 4 H, 2 O   ·   Artan 2 H" :
+        "Toplam  " + h + " H  ve  2 O", 31, sun);
     },
     {
       label: "Başlangıçtaki hidrojen",
       options: ["2 H₂", "3 H₂"],
       results: [
-        "İki hidrojen molekülü ile bir oksijen molekülünden iki su molekülü oluşur.",
-        "Üçüncü hidrojen molekülü için oksijen kalmaz. İki suyun yanında bir H₂ molekülü artar.",
+        "İki H₂ ile bir O₂ tüketildi. İki H₂O oluştu. İki tarafta da dört H ve iki O var.",
+        "İki H₂O oluştu ve ortadaki H₂ arttı. Kapta altı H var. Dördü suda, ikisi hâlâ H₂ molekülünde.",
       ],
-      captions: [
-        null,
-        [
-          "Altı hidrojen atomunu üç çift, iki oksijen atomunu bir çift olarak say.",
-          "Her oksijen atomu bir su molekülüne katılırken bir hidrojen çifti eşleşmeden kalır.",
-          "Üçüncü hidrojen molekülü için oksijen kalmaz. İki suyun yanında bir H₂ molekülü artar.",
-        ],
-      ],
+      captions: [null, [
+        "Beyaz çiftlerden biri ortada, diğerleri üstte ve altta. Altı H atomunun hepsi suya katılabilir mi?",
+        "İlk suyu saydıktan sonra iki H₂ kaldı. Bir O daha var. Bu O ile eşleşen çifti bul ve diğer çifti gözden kaçırma.",
+        "Çerçevedeki H₂ hiç yer değiştirmedi. Başlangıç ve son listesinden aynı H₂’yi çıkarınca hangi katsayılar kalır?",
+      ]],
     },
   );
   add(
     "elektrokimya",
-    "Pil devresinin iki ayrı yolu",
-    "Telin üstündeki sarı noktalar elektronları, köprüdeki eksi ve artı işaretleri iyonları gösteriyor. Anahtarın konumu hangi hareketleri etkiler?",
+    "Bir pilde iki yol",
+    "Çinko ve bakır levhalar arasındaki anahtarı dene. Üstteki telde işaretli iki elektronu, alttaki köprüde iki tür iyonu izle.",
     [
       [
-        "İki yarı hücreyi kur",
-        "Solda çinko, sağda bakır levha var. Sarı tel levhaları, ters U biçimindeki tuz köprüsü iki çözeltiyi birleştiriyor.",
+        "Anahtara bak",
+        "Anahtar telin iki ucunu birleştiriyor. Soldaki çinko levhadan bir atom iki elektron vererek çözeltiye Zn²⁺ olarak geçiyor.",
       ],
       [
-        "Elektronu izle",
-        "Tel boyunca sağa giden sarı noktaları izle. Çinko atomlarının verdiği elektronları sağdaki bakır iyonları alır. Bakır levhaya yeni atomlar katılır.",
+        "Yolları ayır",
+        "Sarı elektronlar dış devrede bakıra doğru ilerliyor. Tuz köprüsündeki eksi yüklü iyonlar sola, artı yüklüler sağa yöneliyor.",
       ],
       [
-        "İç yolu tamamla",
-        "Çinko iyonları solda çoğalırken köprüden bu kaba eksi yüklü iyonlar gelir. Sağda bakır iyonları azaldıkça artı yüklü iyonlar o yöne ilerler. Böylece çözeltilerde yük birikmesi sınırlanır.",
+        "Levhaları karşılaştır",
+        "Bakır iyonu iki elektron alıp levhaya katılıyor. Bir çinko atomu çözünürken bir bakır atomu birikiyor. Köprüdeki iyonlar iki kaptaki yükü dengeliyor.",
       ],
     ],
     (p, t) => {
-      p.tank(60, 159, 260, 144, 0.8);
-      p.tank(478, 159, 260, 144, 0.8);
-      p.box(145, 104, 24, 171, stone, faint);
-      p.box(632, 104, 24, 171, red);
-      p.path(
-        [
-          [157, 102],
-          [157, 66],
-          [644, 66],
-          [644, 104],
-        ],
-        sun,
-        4,
-      );
-      p.path(
-        [
-          [259, 235],
-          [259, 140],
-          [532, 140],
-          [532, 235],
-        ],
-        sky,
-        13,
-      );
-      p.path(
-        [
-          [259, 235],
-          [259, 140],
-          [532, 140],
-          [532, 235],
-        ],
-        deep,
-        8,
-      );
-      for (const i of seq(8)) {
-        const side = i % 2,
-          x = 93 + side * 416 + Math.floor(i / 2) * 49,
-          y = 255 + 12 * Math.sin(i * 2 + tau * t);
-        p.dot(x + 4 * Math.cos(i * 3 + tau * t), y, 4, side ? red : sky);
+      const open = !!p.choice, u = open ? 0 : smooth(phase(t, .09, .93));
+      const travel = smooth(phase(u, .05, .95));
+      p.tank(39, 158, 289, 157, .82);
+      p.tank(472, 158, 289, 157, .82);
+      p.path([[93, 138], [93, 63], [343, 63]], sun, 5);
+      p.path([[457, 63], [707, 63], [707, 138]], sun, 5);
+      p.line(343, 63, 457, open ? 19 : 63, sun, 7);
+      for (const x of [343, 457]) p.dot(x, 63, 9, sun, deep, 2);
+      p.text(400, 108, open ? "Açık devre" : "2 e⁻  →", 32, sun);
+      for (const [x, metal, color] of [[93, "Zn", faint], [707, "Cu", red]]) {
+        p.box(x - 22, 128, 44, 165, color, white, 6);
+        p.line(x - 15, 139, x - 15, 278, "#ffffff70", 4);
+        p.text(x, 164, metal, 26, deep);
       }
-      if (p.choice) {
-        p.box(367, 48, 67, 27, deep);
-        p.line(368, 66, 416, 44, sun, 4);
-        p.dot(368, 66, 5, sun);
-        p.dot(432, 66, 5, sun);
-      } else
-        for (const i of seq(5)) {
-          p.dot(158 + 485 * ((t + i / 5) % 1), 66, 6, sun);
-        }
-      for (const dir of [-1, 1]) {
-        const color = dir < 0 ? red : sea,
-          progress = p.choice ? 0 : phase(t, 0.2, 0.96),
-          X = mix(dir < 0 ? 364 : 427, dir < 0 ? 259 : 532, phase(progress, 0, 0.55)),
-          Y = mix(140, 223, phase(progress, 0.55, 1));
-        p.dot(X, Y, 19, deep, color, 3);
-        p.text(X, Y, dir < 0 ? "−" : "+", 26, color);
-        if (!p.choice) p.arrow(396 + dir * 27, 100, 396 + dir * 106, 100, color, 3);
+      const bridge = [[278, 239], [278, 153], [522, 153], [522, 239]];
+      p.path(bridge, faint, 48);
+      p.path(bridge, deep, 40);
+      for (const sign of [-1, 1]) {
+        const X = 400 + sign * mix(36, 122, phase(travel, 0, .5));
+        const Y = mix(153, 246, phase(travel, .5, 1));
+        const color = sign < 0 ? pink : sea;
+        p.dot(X, Y, 17, color);
+        p.text(X, Y, sign < 0 ? "−" : "+", 30, deep);
       }
-      p.text(400, 21, p.choice ? "Açık anahtar" : "Elektron akışı →", 22, sun);
-      p.labelPair(190, 335, "Çinko", p.choice ? "açık devre" : "yükseltgenme", sky);
-      p.labelPair(609, 335, "Bakır", p.choice ? "açık devre" : "indirgenme", red);
+      const loss = smooth(phase(u, 0, .35)), gain = smooth(phase(u, .65, 1));
+      for (const [x, ion, color] of [[137 + loss * 49, loss > .25, faint], [614 + gain * 49, gain < .75, red]]) {
+        p.dot(x, 249 + (open ? wave(t * 2) * 4 : 0), 22, ion ? deep : color, color, 4);
+        if (ion) p.text(x, 249 + (open ? wave(t * 2) * 4 : 0), "2+", 26, white);
+      }
+      for (const i of seq(2)) {
+        const x = mix(131 + 45 * i, 624 + 45 * i, u);
+        p.glow(x, 63, 18, sun);
+        p.text(x, 62, "−", 23, deep);
+      }
+      p.text(184, 354, open ? "Çinko sabit" : "Çinko çözünür", 30, white);
+      p.text(616, 354, open ? "Bakır sabit" : "Bakır birikir", 30, red);
     },
     {
       label: "Dış devredeki anahtar",
       options: ["Kapalı", "Açık"],
       results: [
-        "Kapalı tel elektronlara yol sağlar. Tuz köprüsünde iyon taşınması hücredeki yük dengesini korur.",
-        "Açık anahtar elektronların geçişini keser. Kararlı devre akımı ve buna eşlik eden net iyon akışı durur.",
+        "Telde elektronlar, tuz köprüsünde iyonlar yük taşıdı. Çinko levha kütle kaybetti, bakır levha kütle kazandı.",
+        "Pil uçlarında gerilim kaldığı hâlde sürekli akım yok. İki levhada da net kütle değişimi görülmedi.",
       ],
       captions: [
         null,
         [
-          "Anahtarın iki ucu birbirine değmiyor. Tuz köprüsü iki çözeltiyi hâlâ birbirine bağlıyor.",
-          "Tuz köprüsü yerinde dursa bile dış devrede elektron geçişi sürdürülemez.",
-          "Açık anahtar elektronların geçişini keser. Kararlı devre akımı ve buna eşlik eden net iyon akışı durur.",
+          "İki kap arasında tuz köprüsü hâlâ var. Yukarıdaki anahtar telin uçlarını ayırmış durumda.",
+          "Sarı işaretler karşıya geçmiyor. Çözeltideki iyonların ısıl hareketi sürse de köprüde akımı sürdürecek net iyon akışı yok.",
+          "Bakır iyonu çözeltide kaldı. İki levhanın da kütlesi sabit. Pilin uçlarında yine de bir gerilim ölçebilirsin.",
         ],
       ],
     },
@@ -447,118 +441,121 @@
   );
   add(
     "kimyasal-denge-ve-gibbs-enerjisi",
-    "Dengedeki iki yön",
-    "İki kutu aynı karışımdaki A ve B biçimlerini temsil ediyor. Renk biçimi, beyaz halka ise izlediğin taneciği gösteriyor.",
+    "Bir karışımın iki sayımı",
+    "Aynı kaptaki tanecikleri biçimlerine göre ayırarak gösteriyoruz. Beyaz halkalar kimliğini izlediğin tanecikleri belirtiyor.",
     [
-      [
-        "Başlangıç karışımını gör",
-        "Modelde sekiz A ve sekiz B vardır. Sol ve sağ odalar iki kimyasal durumu temsil eder.",
-      ],
-      [
-        "Karşılıklı geçişleri takip et",
-        "Üst yoldaki tanecik A’dan B’ye, alt yoldaki ise B’den A’ya dönüşür. Renkler değişse de beyaz halkaları izleyerek aynı tanecikleri bulabilirsin.",
-      ],
-      [
-        "Dengeyi yeniden say",
-        "Başlangıçta sol kutunun üst yarısında gördüğün halkayı şimdi sağda bul. Sayım aynı kaldı. Gerçek dengede ileri ve geri hızlar ortalamada eşittir, her olayın eşzamanlı bir karşılığı olması gerekmez.",
-      ],
+      ["İlk sayımı yap", "Solda dört A, sağda sekiz B var. Halkalı A üst yolu, halkalı B alt yolu izleyecek. Başlangıçta B sayısı A’nın kaç katı?"],
+      ["Yolun ortasını izle", "Ortadaki çizgiyi geçen tanecik biçim değiştirir. Önce üstteki A, biraz sonra alttaki B değişecek. İki sayım arasındaki kısa süreye bak."],
+      ["Geçişleri topla", "Bir A, B’ye dönüşürken bir B de A’ya dönüştü. Kimlerin yer değiştirdiğini halkalardan bul. Son sayım ilk sayımla neden aynı?"],
     ],
     (p, t) => {
-      const count = p.choice ? 2 : 1;
-      for (const side of [0, 1]) {
-        const center = side ? 594 : 206, color = side ? red : sea;
-        p.box(center - 116, 76, 232, 238, deep, color, 26);
-        p.text(center, 45, side ? "B biçimi" : "A biçimi", 24, color);
-        for (let j = 0; j < 4; j++) {
-          p.dot(side ? 652 : 148, 112 + j * 55, 13, color);
-          if (j >= count) p.dot(side ? 538 : 262, 112 + j * 55, 13, color);
+      const n = p.choice + 1;
+      const forward = smooth(phase(t, .22, .62));
+      const reverse = smooth(phase(t, .38, .78));
+      const ab = forward >= .5 ? n : 0, ba = reverse >= .5 ? n : 0;
+      const mark = (x, y, isB, tracked = false) => {
+        const col = isB ? red : sea;
+        if (tracked) p.dot(x, y, 26, deep, white, 3);
+        if (isB) p.box(x - 16, y - 16, 32, 32, col, null, 7);
+        else p.dot(x, y, 18, col);
+      };
+      for (const [x, color, title] of [[32, sea, (4 - ab + ba) + " A"], [536, red, (8 + ab - ba) + " B"]]) {
+        p.box(x, 72, 232, 236, deep, color, 25);
+        p.text(x + 116, 36, title, 36, color);
+      }
+      p.text(400, 37, "A ⇌ B", 34);
+      p.dash(400, 77, 400, 305, faint);
+      for (const j of seq(4)) {
+        mark(690, 103 + j * 58, true);
+        if (j >= n) {
+          mark(110, 103 + j * 58, false);
+          if (j < 4 - n) mark(590, 103 + j * 58, true);
         }
       }
-      for (const i of seq(count)) {
-        const k = smooth(phase(t, 0.03 + 0.16 * i, count === 2 ? 0.8 + 0.16 * i : 0.97));
-        const x = mix(262, 538, k), y = 112 + 55 * i;
-        const lift = 22 * Math.sin(k * Math.PI);
-        p.trace(u => [262 + 276 * u, y - 22 * Math.sin(u * Math.PI)], 0, k, sea, 2);
-        p.trace(u => [538 - 276 * u, y + 22 * Math.sin(u * Math.PI)], 0, k, red, 2);
-        p.dot(x, y - lift, 14, x < 400 ? sea : red, white, 3);
-        p.dot(800 - x, y + lift, 14, x < 400 ? red : sea, white, 3);
+      // İki farklı anda biçim değiştir. Toplam sayı her karede on iki.
+      for (const i of seq(n)) {
+        const upper = s => [mix(210, 590, s), 103 + 58 * i - 16 * Math.sin(s * Math.PI)];
+        const lower = s => [mix(590, 210, s), 277 - 58 * i + 16 * Math.sin(s * Math.PI)];
+        p.trace(upper, 0, 1, dim, 3);
+        p.trace(lower, 0, 1, dim, 3);
+        p.trace(upper, 0, forward, sea, 4);
+        p.trace(lower, 0, reverse, red, 4);
+        mark(...upper(forward), !!ab, true);
+        mark(...lower(reverse), !ba, true);
       }
-      p.text(400, 234, "A ⇌ B", 24);
-      p.text(400, 275, "Net 0", 19, faint);
-      p.text(400, 357, "A → B ve B → A · her yönde " + count + " geçiş", 20, sun);
+      p.text(400, 190, "⇌", 46, white);
+      p.text(147, 355, "A → B   " + ab, 31, sea);
+      p.text(653, 355, "B → A   " + ba, 31, red);
+      p.text(400, 355, "B farkı  " + (ab > ba ? "+" : "") + (ab - ba), 29, sun);
     },
     {
       label: "Bir zaman aralığındaki karşılıklı geçişler",
       options: ["Birer geçiş", "İkişer geçiş"],
       results: [
-        "Her yönde bir tanecik geçer. A ve B kaplarındaki toplam sayılar başlangıç değerine döner.",
-        "Her yönde ikişer tanecik biçim değiştirdi. Son sayımda yine sekiz A ve sekiz B var.",
+        "B bir tanecik kazandı, bir tanecik kaybetti. Başta da sonda da dört A ve sekiz B var.",
+        "Dört tanecik biçim değiştirdi. İki ileri ve iki geri dönüşüm sonunda B’nin net kazancı sıfır. B sayısı yine A’nın iki katı.",
       ],
-      captions: [
-        null,
-        [
-          "İki kutuda da sekiz tanecik var. Bu kez her kutuda iki beyaz halka görüyorsun. Duran altı taneciği de sayıma kat.",
-          "Her çiftte üst yoldaki tanecik sağa, alt yoldaki sola gider. Renk değişince taneciğin biçim değiştirdiğini anlayabilirsin.",
-          "Aynı aralıkta her yönde iki tanecik geçer. İki akı birlikte arttığı için son sayılar yine başlangıçtaki gibidir.",
-        ],
-      ],
+      captions: [null, [
+        "Dört A ve sekiz B arasından bu kez her iki tarafta ikişer taneciği işaretledik. Dördü de biçim değiştirirse son sayım ne olur?",
+        "Üstteki iki daire kareye dönüşürken alttaki iki kare hâlâ B biçiminde. Alttakiler çizgiyi geçince B sayısını yeniden oku.",
+        "İki A ve iki B biçim değiştirdi. Sonuç yine dört A ve sekiz B. Dengede uzun sürede ortalama hızlar eşitlenir. Tekil olayların aynı anda gerçekleşmesi gerekmez.",
+      ]],
     },
   );
   add(
     "kimyasal-kinetik",
-    "Aynı tepeye nereden tırmanıyorsun?",
-    "A ile B arasındaki iki yolu aynı yönde izle. Düşey eksen enerjiyi gösteriyor. Yatayda ise tepkimenin hangi aşamasına baktığını görüyorsun. Noktaların ekrandaki hızı tepkime hızını ölçmez.",
+    "İki yolun enerji engeli",
+    "Yatay eksen tepkimenin aşamalarını gösteriyor. Mavi yol katalizsiz, yeşil yol katalizli. Düşey uzaklıkları aynı ölçekten oku.",
     [
-      ["Sıfırı seç", "İki işaret A’dan birlikte yola çıktı. A’nın enerjisi bu ölçekte 20 kJ/mol. Her tepenin başlangıçtan ne kadar yukarıda olduğunu ölç."],
-      ["Engeli ölç", "Kesikli çizgiden başlayıp iki tepeye ayrı ayrı çık. Sağdaki cetvelde hangi büyüklüğü okuyoruz? Tepe düzeyini mi, ona ulaşmak için aşılacak farkı mı?"],
-      ["Uçları kontrol et", "İki yol da B’de birleşiyor. A ile B arasındaki enerji farkını hesaplarken tepe yüksekliklerine ihtiyaç duydun mu?"],
+      ["Başlangıcı işaretle", "A, sıfır çizgisinin 20 kJ/mol üzerinde. Sarı çizgi cetvelin başlangıcını gösteriyor. İki yolun da buradan çıktığına dikkat et."],
+      ["Tepeleri ölç", "Yolun ortasında işaretler kısa bir süre bekler. Sarı çizgiden tepelere çıkan okları sağdaki iki cetvelle karşılaştır. Tepelerin düzeyleri 100 ve 60 kJ/mol."],
+      ["Uçları karşılaştır", "İşaretler B’ye inerken cetvellerde en büyük çıkış kayıtlı kalıyor. Son düzey 0 kJ/mol. Katalizör hangi mesafeyi değiştirdi?"],
     ],
     (p, t) => {
-      // Sıfır eğimli iki yarım eğri birleşir. Tepe konumları tam ortada.
-      const back = p.choice, start = back ? 0 : 20;
-      const u = back ? 1 - t : t;
-      const x = s => 88 + 394 * s, y = h => 311 - h * 2.35;
-      const energy = (s, h) => s < .5 ? mix(20, h, smooth(2 * s)) : mix(h, 0, smooth(2 * s - 1));
-      p.text(81, 35, "kJ/mol", 20, faint);
-      p.text(327, 35, back ? "Geri   ·   B → A" : "İleri   ·   A → B", 23);
-      p.line(67, 65, 67, 316, dim);
+      const back = p.choice, base = back ? 0 : 20;
+      const travel = (smooth(phase(t, .08, .43)) + smooth(phase(t, .57, .92))) / 2;
+      const u = back ? 1 - travel : travel;
+      const x = v => 91 + 392 * v, y = h => 310 - 2.3 * h;
+      const level = (v, peak) => v < .5 ? mix(20, peak, smooth(2 * v)) : mix(peak, 0, smooth(2 * v - 1));
+      p.text(78, 32, "kJ/mol", 26, faint);
+      p.text(303, 32, back ? "B → A" : "A → B", 32, sun);
+      p.line(75, 68, 75, 316, faint);
       for (const h of [0, 20, 60, 100]) {
-        p.text(47, y(h), h, 20, faint, "right");
-        p.dash(68, y(h), 515, y(h), start === h ? sun : dim);
+        p.text(59, y(h), h, 28, h === base ? sun : white, "right");
+        p.dash(76, y(h), 505, y(h), h === base ? sun : dim);
       }
-      p.dash(x(u), 70, x(u), 318, faint);
-      p.text(90, 342, "A", 24);
-      p.text(480, 342, "B", 24);
-      p.arrow(x(back ? .83 : .17), 345, x(back ? .17 : .83), 345, sun, 3);
-      p.text(285, 377, "Tepkime boyunca", 20, faint);
-      p.line(529, 32, 529, 362, dim);
-      p.text(662, 36, "Engel  ·  kJ/mol", 22);
-      for (const [h, col, title, row] of [[100, sky, "Katalizsiz", 94], [60, sea, "Katalizli", 205]]) {
-        const point = s => [x(s), y(energy(s, h))];
-        p.trace(point, 0, 1, col + "55", 4);
-        p.trace(point, back ? 1 : 0, u, col, 5);
-        p.dot(...point(u), 9, col, white, 2);
-        const pos = h === 100 ? 262 : 308;
-        p.arrow(pos, y(start), pos, y(h), col, 2.7);
-        p.text(663, row, title, 22, col);
-        p.text(663, row + 41, h + " − " + start + " = " + (h - start), 24, white);
+      p.text(92, 349, "A", 30);
+      p.text(484, 349, "B", 30);
+      p.arrow(x(back ? .88 : .12), 344, x(back ? .12 : .88), 344, sun, 4);
+      p.text(285, 377, travel === 1 ? (back ? "Fark +20 kJ/mol" : "Fark −20 kJ/mol") : "Tepkime yönü", 26, sun);
+      p.box(523, 16, 260, 367, deep, dim, 20);
+      p.text(653, 48, "Engel (kJ/mol)", 28);
+      for (const [h, col, title, center] of [[100, sky, "Katalizsiz", 142], [60, sea, "Katalizli", 293]]) {
+        const point = v => [x(v), y(level(v, h))];
+        const gain = Math.round((h - base) * smooth(Math.min(1, 2 * travel)));
+        p.trace(point, 0, 1, col + "66", 6);
+        p.trace(point, back ? 1 : 0, u, col, 6);
+        const pos = h === 100 ? 258 : 316;
+        p.arrow(pos, y(base), pos, y(base + gain), col, 4, 14);
+        p.glow(...point(u), 17, col);
+        p.dot(...point(u), 10, col, white, 3);
+        p.text(653, center - 43, title, 28, col);
+        p.box(552, center - 8, 202, 17, dim, null, 9);
+        if (gain) p.box(552, center - 8, gain * 2.02, 17, col, null, 9);
+        p.text(653, center + 47, travel < .5 ? "+" + gain : h + " − " + base + " = " + gain, 29);
       }
-      const delta = back ? "+20" : "−20";
-      p.box(551, 292, 224, 82, deep, dim, 14);
-      p.text(663, 316, "Bitiş − başlangıç", 19, faint);
-      p.text(663, 351, delta + " kJ/mol", 23, sun);
     },
     {
       label: "Tepkimenin yönü",
       options: ["İleri", "Geri"],
       results: [
-        "A’dan çıkınca engeller 80 ve 40 kJ/mol. Her iki yolda da B’nin enerjisi A’nınkinden 20 kJ/mol düşük.",
-        "B’den çıkınca engeller 100 ve 60 kJ/mol. Bu kez iki yolun sonunda da enerji 20 kJ/mol yükseldi.",
+        "A’dan B’ye engeller 80 ve 40 kJ/mol. İki yol da başladığı düzeyin 20 kJ/mol altında biter.",
+        "B’den A’ya engeller 100 ve 60 kJ/mol. Her iki yol da başladığı düzeyin 20 kJ/mol üstünde biter.",
       ],
       captions: [null, [
-        "Sağdan sola okuyorsun. B’nin enerji düzeyi sıfır. Kesikli sarı çizgi hangi seviyeye denk geliyor?",
-        "İleri yöndeki tepeler yerinde kaldı. B’den başlayınca her iki engele de neden 20 kJ/mol eklendiğini açıkla.",
-        "Bu kez son durak A. Başlangıç ve bitiş düzeylerini iki yol için de oku. Katalizli yolun daha düşük engeli, bu farkı nasıl etkiledi?",
+        "B’den çıkarken sarı çizgi sıfırdan geçiyor. Tepeler yerinde kaldı. İleri yöndeki ölçüme göre her okun boyu nasıl değişecek?",
+        "İki işaret tepeye vardığında çıkışın tamamını sağdaki cetvellerden oku. Sıfırdan ölçünce neden tepe düzeyiyle engel aynı sayıyı veriyor?",
+        "İki yol da A’ya geliyor. B’ye göre 20 kJ/mol yukarıdasın. Tepeleri alçaltmak bu farkı değiştirir mi?",
       ]],
     },
   );
@@ -698,63 +695,57 @@
   );
   add(
     "mol-ve-stokiyometri",
-    "Kaç ürün paketi çıkar?",
-    "İki turkuaz vida ve bir sarı plakayla bir takım kur. Tanecik modelinde her vida bir A, her plaka bir B, her tamamlanmış takım bir A₂B ürünü temsil ediyor.",
+    "Beşinci B için yer var mı?",
+    "Bir sütunda iki A ile bir B birleşince bir A₂B oluşuyor. Alttaki iki kalan sayısı henüz birleşmemiş tanecikleri gösteriyor.",
     [
-      ["Stoku say", "Başlangıçta sekiz A ve beş B var. Her ürün iki A ve bir B gerektirir."],
-      [
-        "Ürünleri oluştur",
-        "Her sütunda iki turkuaz vidayı bir sarı plakaya tak. Bir takım tamamlanınca onun iki A ve bir B içeren ürününe bak.",
-      ],
-      [
-        "Sınırı bul",
-        "Dört paket sonunda A tükenir ve bir B artar. Mol ölçeğinde de katsayı oranıyla aynı hesap yapılır.",
-      ],
+      ["Çiftleri say", "Her turkuaz A çiftinin altında bir sarı B var. Beşinci sütunun üstünde ne eksik?"],
+      ["İki sütunu karşılaştır", "Çerçeve kapanınca o sütundaki iki A ve bir B artık ürünün içinde. İki ürün tamamlandığında geriye kaç A çifti kalıyor?"],
+      ["Son B’yi izle", "Son çerçeve de kapandığında sağdaki B’ye bak. Onu da ürüne katmak için kaç A eklemen gerekirdi?"],
     ],
     (p, t) => {
-      const ready = Math.floor(4 * t);
-      p.text(400, 41, "2 A + B → A₂B", 26);
-      for (const i of seq(4)) {
-        const u = phase(4 * t, i, i + 1);
-        const cx = 108 + i * 149;
-        const plate = mix(156, 209, smooth(phase(u, 0.14, 0.8)));
-        p.box(cx - 52, plate, 104, 21, sun);
-        for (const j of [-1, 1]) {
-          const sx = cx + j * 25;
-          const y = mix(86, plate - 6, smooth(phase(u, 0, 0.8)));
-          p.dot(sx, plate + 10, 6, deep);
-          p.box(sx - 5, y, 10, 37, sea);
-          p.box(sx - 15, y - 7, 30, 12, sea);
-          p.line(sx - 8, y - 1, sx + 8, y - 1, deep);
+      const count = p.choice ? 4 : 5;
+      const stages = seq(4).map(i => smooth(phase(t, .09 + .22 * i, .27 + .22 * i)));
+      const done = stages.filter(v => v === 1).length;
+      p.text(400, 34, "2 A  +  B  →  A₂B", 36);
+      p.box(28, 68, 744, 246, "#132f41", dim, 20);
+      for (const i of seq(5)) {
+        const x = 110 + 145 * i;
+        const v = stages[i] || 0;
+        if (i) p.dash(x - 72, 86, x - 72, 295, "#496277");
+        if (v === 1) p.box(x - 64, 133, 128, 128, "#14474f", sea, 22);
+        for (const side of [-1, 1]) {
+          const X = x + 32 * side;
+          p.dot(X, 116, 26, null, "#547083", 2);
+          if (i === 4) continue;
+          const Y = mix(116, 177, v);
+          if (v > .65) p.line(X, Y, x, mix(260, 221, v), white, 5);
+          p.dot(X, Y, 25, sea);
+          p.text(X, Y, "A", 30, deep);
         }
-        const k = phase(u, 0.8, 1);
-        if (k > 0) {
-          p.dot(cx, 287, 15 * k, sun);
-          for (const j of [-1, 1]) p.dot(cx + 21 * j, 270, 10 * k, sea);
+        p.dot(x, 260, 29, null, "#547083", 2);
+        if (i < count) {
+          const y = mix(260, 221, v);
+          if (i === 4 && done === 4) p.ellipse(x, y, 44, 44, null, sun, 4);
+          p.dot(x, y, 28, sun);
+          p.text(x, y, "B", 32, deep);
         }
       }
-      if (!p.choice) {
-        p.box(652, 156, 104, 21, sun);
-        for (const sx of [679, 729]) p.dot(sx, 166, 6, deep);
-        if (ready === 4) p.text(704, 205, "Artan B", 19, sun);
-      }
-      p.text(400, 352, "Tamamlanan takım " + ready + " · Kullanılan A " + 2 * ready + " · Kullanılan B " + ready, 21);
+      p.text(194, 356, "Kalan A  " + (8 - 2 * done), 30, sea);
+      p.text(404, 356, "Kalan B  " + (count - done), 30, sun);
+      p.text(618, 356, "Ürün  " + done, 32);
     },
     {
       label: "Başlangıçtaki B miktarı",
       options: ["5 B", "4 B"],
       results: [
-        "Sekiz A taneciği dört B taneciğini bağlar. Dört ürün oluşurken bir B artar.",
-        "Dört B ile sekiz A tam oranında birleşir. Yine dört ürün oluşur ve iki reaktiften de artan olmaz.",
+        "Dört A₂B oluştu. Sekiz A’nın tamamı ürünlerde. Beşinci B için iki A daha gerekirdi.",
+        "Dört A₂B oluştu. Sekiz A ile dört B tam gereken oranda birleşti. Boşta tanecik kalmadı.",
       ],
-      captions: [
-        null,
-        [
-          "Sekiz turkuaz vida A taneciklerini, dört sarı plaka da B taneciklerini temsil ediyor.",
-          "Her plakanın iki yuvası var. Bir takım tamamlandığında altta A₂B tanecik modelini görürsün.",
-          "Dört B ile sekiz A tam oranında birleşir. Yine dört ürün oluşur ve iki reaktiften de artan olmaz.",
-        ],
-      ],
+      captions: [null, [
+        "Dört sütunda da birer A çiftiyle birer B var. En sağdaki sütun boş. Beşinci B’yi çıkarmak kaç çifti etkiledi?",
+        "İki ürünün çerçevesi kapanınca geride dört A ve iki B kalır. İki yeni çerçeve daha kapanabilir mi?",
+        "Son çerçeveyi izle. İki sayaç da sıfıra indiğinde ürün sayısını beş B ile elde ettiğin sayıyla karşılaştır.",
+      ]],
     },
   );
   add(
@@ -917,7 +908,7 @@
       ],
       [
         "Son bağı takip et",
-        "Uçtaki karbon başka bir karbona bağlanınca dallanmış bir iskelet elde edilir. Geçiş iki çizimi karşılaştırır.",
+        "Uçtaki karbon başka bir karbona bağlanınca dallanmış bir iskelet elde edilir. Geçiş iki yapı çizimini karşılaştırıyor. Tepkime mekanizması göstermiyor.",
       ],
       [
         "Komşuları say",
@@ -925,30 +916,29 @@
       ],
     ],
     (p, t) => {
-      const k = smooth(t),
-        a = [
-          [165, 228],
-          [316, 151],
-          [469, 230],
-          [624, 152],
-        ],
-        b = [
-          [237, 255],
-          [401, 182],
-          [564, 254],
-          [p.choice ? 625 : 401, p.choice ? 125 : 67],
-        ],
-        v = a.map((q, i) => q.map((n, j) => mix(n, b[i][j], k)));
-      const neighbor = !p.choice && k > 0.5 ? 1 : 2;
-      p.line(...v[0], ...v[1], faint, 7);
-      p.line(...v[1], ...v[2], faint, 7);
-      p.line(...v[neighbor], ...v[3], sun, 7);
-      v.forEach(([x, y], i) => {
-        p.dot(x, y, 24, i === 3 ? sun : sea, i === neighbor ? sun : deep, 3);
-        p.text(x, y, "C" + (i + 1), 19, deep);
+      const k = smooth(phase(t, 0.1, 0.88)), branch = !p.choice && t >= 0.55;
+      const start = [[120, 227], [292, 132], [467, 229], [632, 132]];
+      const end = p.choice
+        ? [[127, 125], [245, 255], [428, 246], [530, 101]]
+        : [[181, 258], [365, 186], [554, 258], [365, 57]];
+      const atoms = start.map(([x,y], i) => [mix(x, end[i][0], k), mix(y, end[i][1], k)]);
+      const target = branch ? 1 : 2;
+      const bonds = [[0,1],[1,2],[target,3]], neighbors = [0,0,0,0];
+      for (const [a,b] of bonds) {
+        neighbors[a]++;
+        neighbors[b]++;
+        p.line(...atoms[a], ...atoms[b], b === 3 ? sun : sky, 9);
+      }
+      atoms.forEach(([x,y], i) => {
+        const col = i === 3 || i === target ? sun : sea;
+        p.dot(x, y, 42, deep, col, 3);
+        p.text(x, y - 10, "C" + (i+1), 23, col);
+        p.text(x, y + 15, (4-neighbors[i]) + " H", 19);
       });
-      p.text(400, 306, "C4’ün komşusu · C" + (neighbor + 1), 20, sun);
-      p.text(400, 343, !p.choice && k > 0.5 ? "Dallanmış iskelet • C₄H₁₀" : "Düz zincir • C₄H₁₀", 24);
+      p.text(678, 228, "C4’e bağlı", 20, faint);
+      p.text(678, 263, "C" + (target+1), 30, sun);
+      p.text(400, 337, "Hidrojenler   " + neighbors.map(n => 4-n).join(" + ") + " = 10", 22, sky);
+      p.text(400, 374, (branch ? "2-metilpropan" : "Bütan") + "     ·     C₄H₁₀", 24);
     },
     {
       label: "Son çizimdeki komşuluk",
@@ -1046,63 +1036,68 @@
   );
   add(
     "ph-indikator",
-    "Bir rengin içinde iki tür",
-    "Mercan rengi göstergenin protonlu, mavi ise protonunu vermiş biçimini temsil ediyor. Renkli şeridin ortasındaki çizgiyi iki biçimin payları eşitlendiğinde yakalarsın.",
+    "İki biçimin buluştuğu pH",
+    "Solda aynı göstergenin iki biçimini, sağda her biçimin toplam içindeki payını izle. Renkler ve şekiller birer simge.",
     [
       [
-        "Asit biçimini gör",
-        "Göstergenin protonlu biçimi bu şemada mercan rengindedir. Noktalar eşit sayıda gösterge molekülünü temsil eder.",
+        "Protonu bul",
+        "pH 5’ten başlıyor. Sarı halkaların üzerindeki küçük beyaz noktalar, göstergenin verebileceği protonları temsil eder.",
       ],
       [
-        "Orta noktayı yakala",
-        "pH, pKa değerine eşitken iki formun derişimleri aynıdır. Gösterge rengi ikisinin katkısını içerir.",
+        "Payları karşılaştır",
+        "pH 7’ye geldiğinde sarı halkalarla mavi karelerin sayısı eşitlenir. Çemberin iki yayı da yarım dairedir.",
       ],
       [
-        "Oranı değiştir",
-        "pH bir birim daha artınca baz biçiminin asit biçimine oranı on olur. Renk geçişi bir aralığa yayılır.",
+        "Bir birim daha ilerle",
+        "pH 8’de baz biçimi asit biçiminin on katına, pH 9’da yüz katına ulaşır. Yüzdeyi sağdaki çemberden oku.",
       ],
     ],
     (p, t) => {
-      const acidity = 5 + 4 * t,
-        delta = acidity - (p.choice ? 8 : 7),
-        ratio = 10 ** delta,
-        f = ratio / (1 + ratio),
-        n = Math.round(60 * f);
-      p.tank(151, 70, 493, 223, 0.84);
-      p.text(276, 36, "Asit biçimi · " + (60 - n), 19, red);
-      p.text(535, 36, "Baz biçimi · " + n, 19, sky);
-      p.box(156, 68, 484 * (1 - f), 15, red, null, 0);
-      p.box(640 - 484 * f, 68, 484 * f, 15, sky, null, 0);
-      p.line(398, 60, 398, 91, white, 3);
-      seq(60).forEach((i) => {
-        const order = (i * 17) % 60;
-        p.dot(
-          180 + (i % 12) * 39 + 3 * wave(t + i * 0.13),
-          144 + Math.floor(i / 12) * 28,
-          8,
-          order < n ? sky : red,
-        );
-      });
-      p.text(
-        400,
-        340,
-        "pH " + fmt(acidity) + " · pH − pKa = " + fmt(delta) + "     ·     Baz biçimi ≈ %" + fmt(100 * f, 0),
-        22,
-      );
+      const ph = 5 + 4 * t, pk = p.choice ? 8 : 7;
+      const fraction = 1 / (1 + 10 ** (pk - ph));
+      const base = Math.round(100 * fraction);
+      p.text(201, 40, "pH " + fmt(ph, 2), 38, white);
+      p.text(588, 40, "pKa = " + pk, 34, white);
+      p.tank(35, 77, 336, 202, .94);
+      for (const i of seq(32)) {
+        const X = 62 + 40 * (i % 8) + 2.5 * wave(i / 9 + t);
+        const Y = 115 + 45 * Math.floor(i / 8) + 3 * wave(i / 5 + t * 2);
+        const delta = fraction * 32 - (i * 13 % 32) - .5;
+        if (delta >= 0) {
+          p.box(X - 12, Y - 12, 24, 24, sky, null, 3);
+          if (delta < 1) p.dot(X + 9, Y - 14 - 20 * delta, 5 * (1 - delta), white);
+        } else {
+          p.dot(X, Y, 12, sun);
+          p.dot(X + 10, Y - 10, 6, white, water, 2);
+        }
+      }
+      const start = -tau / 4;
+      p.arc(588, 180, 87, start, start + tau, sun, 24);
+      p.c.save();
+      p.c.lineCap = "butt";
+      p.arc(588, 180, 87, start, start + tau * fraction, sky, 24);
+      p.c.restore();
+      p.text(588, 161, "Baz", 29, sky);
+      p.text(588, 203, "%" + base, 36, white);
+      p.dot(75, 338, 14, sun);
+      p.dot(85, 327, 7, white);
+      p.text(111, 340, "Asit  %" + (100 - base), 32, sun, "left");
+      p.box(456, 325, 27, 27, sky);
+      p.text(507, 340, "Baz  %" + base, 32, sky, "left");
     },
     {
       label: "Göstergenin pKa değeri",
       options: ["pKa = 7", "pKa = 8"],
       results: [
-        "pH 7’de iki biçimin oranı birdir. pH 9’da baz biçimi yaklaşık %99’a çıkar.",
-        "Aynı pH taramasında eşit karışım pH 8’de görülür. pH 9’da baz biçiminin payı yaklaşık %91’dir.",
+        "İki biçim pH 7’de eşitlendi. pH 9’da baz biçiminin payı yaklaşık %99.",
+        "İki biçim pH 8’de eşitlendi. pH 9’da baz biçiminin payı yaklaşık %91.",
       ],
       captions: [
         null,
         [
-          "pH 5’te başla. İkinci göstergenin pKa değeri 8 olduğu için asit biçimi baskındır.",
-          "pH yükseldikçe baz biçimi çoğalır. Zaman çizgisinin dörtte üçünde, pH 8’e geldiğinde iki biçim eşitlenir.",
-          "Aynı pH taramasında eşit karışım pH 8’de görülür. pH 9’da baz biçiminin payı yaklaşık %91’dir.",
+          "Yine pH 5’ten başlıyorsun. Bu göstergenin pKa değeri 8 olduğu için başlangıçta neredeyse tüm halkalar protonlu.",
+          "pH 7’de çemberin yalnızca %9’u mavi. Aynı çözeltiye koyduğun öteki göstergede bu pay ne kadardı?",
+          "Çember ancak pH 8’de iki eşit parçaya ayrılır. pH 9’da her on bir taneciğin yaklaşık onu baz biçimindedir.",
         ],
       ],
     },
@@ -1113,8 +1108,8 @@
     "Eş kalınlıktaki her tabaka, kendisine ulaşan ışığın aynı kesrini geçirirse çıkışta kaç demet kalır?",
     [
       [
-        "Sekiz demet gönder",
-        "Sekiz iz aynı şiddetteki ışık dilimlerini canlandırır. İlk tabakaya sekizi birlikte ulaşır.",
+        "Işığı sekiz paya böl",
+        "Çizgiler ışık şiddetinin eşit paylarını gösteriyor. Çok sayıda fotonun ortalama davranışını izliyorsun.",
       ],
       [
         "Her tabakada yarıla",
@@ -1126,22 +1121,41 @@
       ],
     ],
     (p, t) => {
-      (p.choice ? [254, 408] : [254, 408, 562]).forEach((x) => p.box(x, 69, 43, 236, "#275767", sky));
-      for (const i of seq(8)) {
-        const end = i % 2 ? 275 : i % 4 ? 429 : !p.choice && i % 8 ? 583 : 736;
-        const x = Math.min(end, 70 + 666 * t),
-          y = 94 + i * 27;
-        p.line(66, y, x, y, i === 0 ? sun : sea, 3);
-        p.dot(x, y, 5, i === 0 ? sun : sea);
+      const filters = p.choice ? [248, 404] : [248, 404, 560];
+      const front = mix(68, 745, phase(t, 0.05, 0.91));
+      const stages = filters.filter(x => front >= x).length;
+      const count = 8 >> stages;
+      p.text(400, 34, "Giriş   8 pay      ·      " + filters.length + " özdeş tabaka", 24);
+      for (const [j, x] of filters.entries()) {
+        p.path([[x-22, 78], [x-8, 65], [x+35, 65], [x+22, 78]], sky, 1, water);
+        p.path([[x+22, 78], [x+35, 65], [x+35, 271], [x+22, 284]], sky, 1, deep);
+        p.box(x-22, 78, 44, 206, "#215469", stages > j ? sea : sky, 2);
+        p.text(x, 310, stages > j ? (8 >> j) + " → " + (4 >> j) : "½", 21, sea);
       }
-      p.text(399, 347, p.choice ? "8 → 4 → 2" : "8 → 4 → 2 → 1", 26, sun);
+      for (const i of seq(8)) {
+        const layer = filters.findIndex((_, j) => (i >> j) % 2);
+        const end = layer < 0 ? 728 : filters[layer];
+        const x = Math.min(front, end), y = 93 + i * 25;
+        p.line(65, y, x, y, "#ab823d", 5);
+        p.line(65, y, x, y, sun, 2);
+        if (x < end || layer < 0) {
+          p.dot(x, y, 10, "#ffdb7d42");
+          p.dot(x, y, 5, white);
+        } else {
+          const pulse = 1 - phase(front - x, 0, 102);
+          p.dot(x, y, 4 + 6 * pulse, red);
+        }
+      }
+      p.box(738, 78, 15, 206, deep, faint);
+      if (front >= 728) p.box(738, 284 - 206 * count / 8, 15, 206 * count / 8, sun);
+      p.text(400, 360, (front < 728 ? "İlerleyen ışık" : "Dedektöre ulaşan") + "    " + count + "/8     ·     %" + fmt(100 * count / 8), 26, sun);
     },
     {
       label: "Işık yolundaki özdeş tabaka sayısı",
       options: ["Üç tabaka", "İki tabaka"],
       results: [
-        "Her tabaka ışığın yarısını geçirir. Sekiz eşdeğer ışından üçüncü tabakayı geçen bir ışın kalır.",
-        "Aynı maddeden iki tabaka sekiz ışını ikiye düşürür. Çıkan ışık bu modelde üç tabakalı örneğin iki katıdır.",
+        "Her tabaka ışığın yarısını geçirir. Üçüncü tabakadan sonra girişteki ışığın sekizde biri, yani %12,5’i kalır.",
+        "İki tabakadan sonra ışığın dörtte biri kalır. Çıkan ışık bu modelde üç tabakalı örneğin iki katıdır.",
       ],
       captions: [
         null,
@@ -1155,65 +1169,68 @@
   );
   add(
     "termokimya-ve-hess-yasasi",
-    "Saklı basamağın yüksekliği",
-    "Bir mol için başlangıç düzeyini sıfır aldık. Sarı ok doğrudan ürüne gidiyor. Mavi ok önce bir ara durakta bekliyor. İkinci okun boyunu ve yönünü çizilmeden önce bulabilir misin?",
+    "Silinen entalpi kaydı",
+    "Sarı ok tek adımın kaydı. Mavi yolun ikinci ölçümü silinmiş. İki yol da aynı düzeyde bitiyorsa silinen sayı kaç olabilir?",
     [
-      ["Sıfırı seç", "Düşey cetvelde iki küçük çizginin arası 5 kJ/mol. Yukarı gittiğinde entalpi artıyor. Okların çizilme hızı, tepkime hızı hakkında bilgi vermiyor."],
-      ["Farkı ölç", "Mavi nokta başlangıcın üstünde. Önce sıfıra dönmek için kaç bölme inmen gerekir? Bir de sıfırdan sarı noktaya kadar olan bölmeleri say."],
-      ["Yolu kapat", "İlk mavi okla ikinciyi işaretlerine dikkat ederek topla. Şimdi sarı oku ters yönde izle. Başladığın düzeye döndüğünde toplam kaç olmalı?"],
+      ["İlk kayıtları oku", "Her kısa çizgi 5 kJ/mol. Sarı ok ürüne doğru inerken ilk mavi ok yukarı çıkıyor. İkisi de sıfırdan başladı."],
+      ["Eksik aralığı ölç", "Mavi okun ucundan ürün çizgisine kadar in. Kaç bölme başlangıç çizgisinin üstünde, kaç bölme altında kaldı?"],
+      ["Toplamı denetle", "İkinci mavi ok ürün çizgisine ulaşınca iki mavi okun işaretli toplamını sarı okla karşılaştır. Çizim süresi bir tepkime hızı vermiyor."],
     ],
     (p, t) => {
-      const mid = p.choice ? -15 : 30, delta = -50 - mid;
-      const a = smooth(phase(t, 0, 0.46)), b = smooth(phase(t, 0.54, 1));
-      const Y = h => 154 - h * 3.5;
+      const mid = p.choice ? -15 : 30, change = -50 - mid;
+      const first = smooth(phase(t, .03, .35)), last = smooth(phase(t, .59, .92));
+      const Y = h => 148 - h * 3.3;
       const signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
-      p.text(194, 21, "Doğrudan", 21, sun);
-      p.text(509, 21, "Ara durum üzerinden", 21, sky);
+      p.text(99, 22, "kJ/mol", 27, faint);
+      p.text(282, 22, "Tek adım", 27, sun);
+      p.text(575, 22, "İki adım", 27, sky);
+      p.box(115, 48, 653, 265, "#132e41", null, 6);
       for (let h = -50; h <= 30; h += 5) {
-        const key = [0, mid, -50].includes(h);
+        const major = [0, mid, -50].includes(h);
+        const color = h === mid ? sky : h === -50 ? sun : white;
         const y = Y(h);
-        p.line(key ? 78 : 92, y, 734, y, key ? (h === mid ? "#5683a7" : faint) : dim, key ? 2 : 1);
-        if (key) p.text(66, y, signed(h), 21, white, "right");
+        p.line(major ? 99 : 115, y, 142, y, major ? color : faint, 3);
+        if (major) {
+          p.text(87, y, signed(h), 30, color, "right");
+          p.dash(146, y, 763, y, color);
+        } else if (h % 10 === 0) p.line(148, y, 760, y, dim, 1);
       }
-      // Yalnız sabit durumlar sayısallaştırılır. Okun uzaması bir ölçme işlemi.
-      const step = (x, start, end, u, color) => {
-        const y = Y(start), dest = Y(mix(start, end, u));
-        p.dot(x, y, 5, white);
-        p.arrow(x, y, x, dest, color, 5, 13);
-        p.glow(x, dest, 9, color);
-        if (u === 1) {
-          p.box(x + 11, (y + dest) / 2 - 15, 61, 30, deep);
-          p.text(x + 41, (y + dest) / 2, signed(end - start), 22, color);
-        }
-      };
-      step(145, 0, -50, a, sun);
-      step(338, 0, mid, a, sky);
-      if (a === 1) {
-        p.dash(352, Y(mid), 540, Y(mid), sky);
-        step(547, mid, -50, b, sky);
-        if (b < 1) {
-          p.box(569, Y(mid + delta / 2) - 15, 40, 30, deep);
-          p.text(589, Y(mid + delta / 2), "?", 24, sky);
+      function drawArrow(x, start, stop, u, color) {
+        const from = Y(start), to = Y(mix(start, stop, u));
+        p.dot(x, from, 6, white);
+        p.arrow(x, from, x, to, color, 7, 16);
+        if (u < 1) p.glow(x, to, 11, color);
+        else {
+          const labelY = (from + to) / 2;
+          p.box(x + 15, labelY - 18, 84, 36, deep, null, 9);
+          p.text(x + 57, labelY, signed(stop - start), 30, color);
         }
       }
-      for (const [h, name] of [[0, "Başlangıç"], [mid, "Ara durak"], [-50, "Ürün"]]) {
-        p.box(632, Y(h) - 16, 133, 32, deep, null, 6);
-        p.text(698, Y(h), name, 21, h === mid ? sky : white);
+      drawArrow(228, 0, -50, first, sun);
+      drawArrow(423, 0, mid, first, sky);
+      if (first === 1) {
+        p.line(423, Y(mid), 604, Y(mid), sky, 5);
+        for (let h = mid; h > -50; h -= 5) {
+          const passed = h > mid + 5 * Math.round(change * last / 5);
+          p.box(731, Y(h) + 2, 21, 12, passed ? sea : "#516e84", null, 2);
+        }
+        drawArrow(604, mid, -50, last, sky);
+        if (last < 1) p.text(662, Y((mid - 50) / 2), "?", 38, sky);
       }
-      p.text(106, 373, "ΔH (kJ/mol)", 21, faint);
-      p.text(464, 373, a < 1 ? "1 bölme = 5 kJ/mol" : signed(mid) + "  +  " + (b === 1 ? "(" + signed(delta) + ")" : "?") + "  =  −50", 25);
+      p.text(400, 364, first < 1 ? "Bir bölme  ·  5 kJ/mol" :
+        signed(mid) + "  +  " + (last === 1 ? "(" + signed(change) + ")" : "?") + "  =  −50 kJ/mol", 31);
     },
     {
       label: "Ara durumun entalpisi",
       options: ["Başlangıcın 30 kJ/mol üstü", "Başlangıcın 15 kJ/mol altı"],
       results: [
-        "İlk adımda entalpi 30 kJ/mol arttı. İkinci adımda önce başlangıç düzeyine, sonra 50 kJ/mol daha aşağıya indin. İkinci değişim −80 kJ/mol, iki adımın toplamı −50 kJ/mol.",
-        "İlk adımda entalpi 15 kJ/mol azaldı. Ürüne kadar yedi bölme daha indin. İkinci değişim −35 kJ/mol. İki adımda toplam 50 kJ/mol azalma var.",
+        "Ara durumdan ürüne on altı bölme indin. İkinci adım −80 kJ/mol. İlk adımın +30 kJ/mol değerini ekleyince toplam −50 kJ/mol.",
+        "Ara durumdan ürüne yedi bölme indin. İkinci adım −35 kJ/mol. İlk adımla birlikte değişim yine −50 kJ/mol.",
       ],
       captions: [null, [
-        "Aynı başlangıç ve ürün düzeylerini kullan. Ara durak bu kez başlangıcın üç küçük bölme altında. Her bölme 5 kJ/mol.",
-        "İlk adımda sarı okun bir bölümünü zaten indin. Mavi noktanın hizasından ürün düzeyine kaç bölme kaldı?",
-        "Bu kez iki okun yönü aynı. Mavi okların değerlerini toplarken iki işaretin de eksi olduğunu hesaba kat. Ara durağı değiştirmen hangi iki düzey arasındaki farkı korudu?",
+        "İki ok da sıfırdan başlıyor ve aşağı iniyor. Her kısa çizgi 5 kJ/mol. Mavi ok kaç çizgi sonra durdu?",
+        "Üç bölmeyi zaten indin. Sağdaki küçük kutuları say. Ürün çizgisine ulaşmak için kaç bölme daha inmelisin?",
+        "İki mavi ok da aşağı yöneliyor. İki azalmanın toplamını doğrudan ölçtüğün değişimle karşılaştır.",
       ]],
     },
   );

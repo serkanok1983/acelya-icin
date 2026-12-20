@@ -10,6 +10,8 @@ import assert from "node:assert/strict";
 
 const SLUG = "kimyasal-denge-ve-gibbs-enerjisi";
 const html = fs.readFileSync(new URL(`../${SLUG}.html`, import.meta.url), "utf8");
+const app = fs.readFileSync(new URL("../shared/app.js", import.meta.url), "utf8");
+assert(!html.includes("fonts.googleapis"), "Ders kendi yazı tipi bağlantısını yüklememeli");
 const source = html.split("/* KERNEL-BEGIN */")[1]?.split("/* KERNEL-END */")[0];
 assert(source, "KERNEL sınırları gerekli");
 const win = {};
@@ -241,7 +243,9 @@ if (process.argv.includes("--browser")) {
       eq(await page.evaluate(() => [...document.querySelectorAll(".app-content canvas")].filter((c) => c.getAttribute("role") !== "img" || !c.getAttribute("aria-label")).length), 0, "rolsüz tuval");
       eq(await page.evaluate(() => Object.isFrozen(EquilibriumLab) && !Object.getOwnPropertyDescriptor(window, "EquilibriumLab").writable), true, "çekirdek salt okunur");
       eq(await page.evaluate(() => /[̀-ͯ]/.test(document.querySelector(".app-content").textContent)), false, "birleşik işaret yok");
-      eq(await page.evaluate(() => [...document.scripts].filter((s) => s.src && !s.src.includes("/shared/")).length + document.querySelectorAll('link[href*="fonts.googleapis"], script[src*="atlas"], script[src*="stem-"]').length), 0, "dış betik ya da eski STEM dosyası yok");
+      const fonts = await page.locator('link[href*="fonts.googleapis"]').evaluateAll(links => links.map(link => link.href));
+      ok(fonts.length <= 1 && fonts.every(url => app.includes(url)), "yalnız ortak temanın yazı tipi bağlantısı");
+      eq(await page.evaluate(() => [...document.scripts].filter(s => s.src && !s.src.startsWith(location.origin + "/shared/")).length + document.querySelectorAll('script[src*="atlas"], script[src*="stem-"]').length), 0, "dış betik ya da eski STEM dosyası yok");
 
       /* 01 */
       await has("qK", "1.797×10⁻⁴"); await has("qKc", "Kc = 0.5628"); await has("qQ0", "0"); await has("qDir", "ileri"); await has("qXi", "0.495703 mol"); await has("qRes", "ln Q − ln K = 0");

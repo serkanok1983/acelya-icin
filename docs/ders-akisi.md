@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 176/500 ders tamamlandı.** İlk sekiz dersin ardından on dört turda 168 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada kimyasal tepkimeler ve çözümleme var. Kalan 324 ders 27 tura ayrıldı.
+**20 Aralık 2026 · 188/500 ders tamamlandı.** İlk sekiz dersin ardından on beş turda 180 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada bilgisayar sistemleri ve hesaplama var. Kalan 312 ders 26 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -332,6 +332,29 @@ Ocakta kasabada aynı yaşta on bir kişi yaşıyordu. Aralıkta da on bir kişi
 390 × 844 piksel Chromium görünümünde `1d405b3` sürümüyle karşılaştırdık. 12 derste ana fikir başlığının sayfa başına ortalama uzaklığı 8,00 ekrandan 1,61 ekrana, çözümlü örneğin uzaklığı 17,98 ekrandan 3,36 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için uzaklığı 8,06 ekrandan 15,20 ekrana çıktı. Bu ölçümler yerleşimi gösteriyor. Öğrenmeyi değerlendirirken öğrencinin başka bir örnekte hangi kanıtı istediğine ve bu seçimi nasıl gerekçelendirdiğine bakacağız.
 
 Önceki 45 deneyin kayıt kimliğini koruduk. Bu deneylere ve 12 yorum sorusuna önceki sürümün sorularıyla deneme yanıtları girdik. Yenilenen sorulara yanıt verdikten sonra 57 kaydın tamamında eski soru ve gözlemlerle birlikte her iki yanıtı defterde açtık.
+
+## Kimyasal tepkimeler ve çözümleme turu
+
+Üç molekülden iki molekül oluştuğunda ne kayboldu? Öğrenci önce çizimdeki atomları sayıyor. Ardından kendi seçtiği katsayılarla bir başka tepkimeyi denkleştiriyor. Bu turdaki on iki derste ilk tahminden yeni bir örneğe geçerken öğrencinin hangi niceliği izlediğini ve neyi sabit tuttuğunu açıklamasını istiyoruz.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Mol ve stokiyometri](https://serkanok1983.github.io/acelya-icin/mol-ve-stokiyometri.html#su-verimi) | Hidrojen ve oksijen kütlelerini ayrı ayrı değiştirip her birinin kaç mol suya yettiğini karşılaştırıyor. | 6 g hidrojen ve 64 g oksijenle başladığında dördüncü mol su için hangi gazdan kaç gram daha gerekir? |
+| [Denklem denkleştirme](https://serkanok1983.github.io/acelya-icin/denklem-denklestirme.html#amonyak-sayimi) | Amonyak oluşumunda her katsayıyı değiştirip iki taraftaki azot ve hidrojen atomlarını sayıyor. | NH₃ katsayısını ikiye çıkarınca azot farkı kapandı. Hidrojen farkı neden birden dörde çıktı? |
+| [Termokimya ve Hess yasası](https://serkanok1983.github.io/acelya-icin/termokimya-ve-hess-yasasi.html#suyun-hali) | Suyun miktarını ayarlayıp yoğuşma adımını ters çeviriyor. | İki rapor arasındaki 88,02 kJ fark kaç mol sudan geliyor? Sıvıdan buhara geçerken neden işaret değişiyor? |
+| [Kimyasal kinetik](https://serkanok1983.github.io/acelya-icin/kimyasal-kinetik.html#iki-tepkime-saati) | Bir kapta ileri ve geri hız sabitlerini birlikte artırıp iki kaptaki B payını aynı anda okuyor. | Dördüncü dakikada %40 ve %60 ölçtüğün iki kap nasıl aynı %80’e yaklaşıyor? |
+| [Kimyasal denge ve Gibbs enerjisi](https://serkanok1983.github.io/acelya-icin/kimyasal-denge-ve-gibbs-enerjisi.html#denge-karisimi) | Toplam 12 mmol maddeyi A ve B arasında paylaştırıyor. Aynı başlangıcı üç farklı denge sabitiyle deniyor. | Başlangıçta A ve B miktarları eşitken K = 2 için neden net 2 mmol B oluşuyor? ΔG’nin işareti bu yönle uyuşuyor mu? |
+| [Çözeltiler ve koligatif özellikler](https://serkanok1983.github.io/acelya-icin/cozeltiler-ve-koligatif-ozellikler.html#iki-donma-noktasi) | Şekerli ve tuzlu suyun donma noktalarını eşitlemek için sağ kaptaki su miktarını ayarlıyor. | Aynı mol tuzla NaCl için 1 kg, MgCl₂ için 1,5 kg su gerekmesini hangi iyon sayıları açıklıyor? |
+| [Asit-baz titrasyonu](https://serkanok1983.github.io/acelya-icin/asit-baz-titrasyonu.html#dort-damla) | Dört damlanın pH eğrisini çiziyor ve iki çözeltinin derişimini birlikte değiştiriyor. | Sıçrama küçülürken eşdeğerlik neden yine ikinci damlada? |
+| [pH ve indikatörler](https://serkanok1983.github.io/acelya-icin/ph-indikator.html#iki-isik) | Bromtimol mavisinin içinden geçen ışığın payını iki dalga boyunda ölçüyor. | Renk değiştiği hâlde 498 nm’de ölçüm neden sabit kalıyor? |
+| [Elektrokimya](https://serkanok1983.github.io/acelya-icin/elektrokimya.html#iki-ibre) | Çinko–bakır pilinin anahtarını açıp kapatıyor, direnci değiştiriyor. | Gerilim aynı kalırken bir dakikada aktarılan yük nasıl sıfıra iner? |
+| [Spektroskopi ve Beer–Lambert](https://serkanok1983.github.io/acelya-icin/spektroskopi-beer-lambert.html#isik-yolu) | Boya derişimini ve küvetin genişliğini değiştirip iki düzeneğin aynı okumayı vermesini sağlıyor. | Neden %25 geçirgenlik iki farklı derişime karşılık gelebilir? |
+| [Organik kimya ve izomeri](https://serkanok1983.github.io/acelya-icin/organik-kimya-ve-izomeri.html#karbon-iskeleti) | Son iki karbonun bağlandığı yerleri değiştiriyor. Sekiz çizimi bağlantılarına göre grupluyor. | Bir zinciri tersinden numaralandırdığında hangi komşuluklar korunuyor? |
+| [Kimya mühendisliği](https://serkanok1983.github.io/acelya-icin/kimya-muhendisligi.html#seri-tanklar) | 100 litreyi seri bağlı tanklara paylaştırıp debiyi değiştiriyor. | 10 L/dk debide neden üç tankla %80 dönüşüme ulaşılamıyor da dört tankla ulaşılabiliyor? |
+
+390 × 844 piksel Chromium görünümünde `050da75` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 7,14 ekrandan 1,64 ekrana, çözümlü örneğinki 19,92 ekrandan 3,71 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için uzaklığı 7,20 ekrandan 16,40 ekrana çıktı. Bu ölçümler sayfa yerleşimini gösteriyor. Öğrenmeyi değerlendirmek için öğrencinin yeni bir örnekte sonucu hangi gözlemle açıkladığına bakmak gerekiyor.
+
+48 deneyin kayıt kimliğini koruduk. Bu deneylere ve 12 yorum sorusuna eski sürümdeki sorularla deneme yanıtları girdik. Sorular yenilendikten sonra her birine farklı bir yanıt yazdık. 60 kaydın tamamını eski soruyla, dayandığı gözlemle ve her iki yanıtla birlikte defterde açtık.
 
 ## Her ders için çalışma biçimi
 
