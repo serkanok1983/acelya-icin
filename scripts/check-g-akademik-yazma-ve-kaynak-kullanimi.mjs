@@ -150,7 +150,7 @@ if(process.argv.includes('--browser')){
   const {chromium}=await import('playwright');const {createServer}=await import('node:http');const {join,extname}=await import('node:path');const {fileURLToPath}=await import('node:url');const root=fileURLToPath(new URL('../',import.meta.url));
   const server=createServer((req,res)=>{const file=join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!fs.existsSync(file)||fs.statSync(file).isDirectory()){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'})[extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const before=checks;
   const digestExists=fs.existsSync(new URL(`../shared/digest/${SLUG}.js`,import.meta.url));
-  try{browser=await chromium.launch();
+  try{browser=await chromium.launch({args:['--mute-audio']});
     for(const[theme,width]of[['light',390],['dark',1280]]){
       const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:width===390?2:1});await page.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);page.setDefaultTimeout(8000);
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -162,7 +162,7 @@ if(process.argv.includes('--browser')){
       eq(await page.evaluate(()=>Object.isFrozen(YazmaLab)&&!Object.getOwnPropertyDescriptor(window,'YazmaLab').writable),true);
       eq(await page.evaluate(()=>/[̀-ͯ]/.test(document.body.innerHTML)),false,'birleşik aksan işareti yok');
       eq(await page.evaluate(()=>document.querySelectorAll('input[type=number]').length),0);eq(await page.evaluate(()=>document.title.length<=80),true);
-      eq(await page.evaluate(()=>['mantik-ve-argumantasyon','epistemoloji','bilim-felsefesi','anlati-yapisi-ve-edebiyat-cozumlemesi'].every(s=>document.querySelector('.ay-next a[href="'+s+'.html"]'))),true,'sonraki sayfa bağlantıları');
+      eq(await page.evaluate(()=>['mantik-ve-argumantasyon','epistemoloji','bilim-felsefesi','anlati-yapisi-ve-edebiyat-cozumlemesi'].every(s=>document.querySelector('#defter-sonraki a[href="'+s+'.html"]'))),true,'sonraki sayfa bağlantıları');
       eq(await page.evaluate(()=>!!document.querySelector('a[href="turkce-dilbilgisinin-temelleri.html"]')&&!document.querySelector('.ay-next').textContent.includes('(hazırlanıyor)')),true);
       // 01
       await is('oOrders','3');eq(await page.locator('#oList li').count(),7);await click('oCheck');ok(!(await read('oBroken')).startsWith('0 /'),'karışık sıra geçerli olmamalı');eq(await page.locator('#oList .role').count(),7);

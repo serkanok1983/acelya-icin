@@ -184,6 +184,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 11. tur · Dil, metin, zaman ve ritim
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar ve telefon ölçümleri](ders-akisi.md#dil-metin-zaman-ve-ritim-turu) ile birlikte ilk 140 ders hazır. Kalan 30 turda 360 ders var.
+
 1. [Türkçenin Ses Yapısı: Kural, Ek ve İstisna](https://serkanok1983.github.io/acelya-icin/turkcenin-ses-yapisi.html)
 2. [Türkçe Dil Bilgisinin Temelleri: Kök, Ek, Tür ve Öge](https://serkanok1983.github.io/acelya-icin/turkce-dilbilgisinin-temelleri.html)
 3. [Söz Dizimi ve Dil Bilgisi: Sözcüğün ve Cümlenin Mimarisi](https://serkanok1983.github.io/acelya-icin/sozdizimi-ve-dilbilgisi.html)

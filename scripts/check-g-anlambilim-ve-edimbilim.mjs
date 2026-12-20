@@ -128,7 +128,7 @@ if(process.argv.includes('--browser')){
   const {chromium}=await import('playwright');const {createServer}=await import('node:http');const {join,extname}=await import('node:path');const {fileURLToPath}=await import('node:url');const root=fileURLToPath(new URL('../',import.meta.url));
   const server=createServer((req,res)=>{const file=join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!fs.existsSync(file)||fs.statSync(file).isDirectory()){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'})[extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
   ok(fs.existsSync(new URL(`../shared/digest/${SLUG}.js`,import.meta.url)),'defter dosyası var');
-  try{browser=await chromium.launch();const before=checks;
+  try{browser=await chromium.launch({args:['--mute-audio']});const before=checks;
   for(const[width,theme]of[[390,'light'],[1280,'dark']]){
     const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:width===390?2:1,hasTouch:width===390});await page.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);page.setDefaultTimeout(8000);
     const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
@@ -193,7 +193,7 @@ if(process.argv.includes('--browser')){
     eq(await page.evaluate(()=>/[̀-ͯ⃗]/.test(document.body.textContent.normalize('NFC'))),false,'birleşik işaret');
     eq(await page.evaluate(()=>/\d\.\d/.test([...document.querySelectorAll('.ab-stat strong,.ab-status,output,.ab-note')].map(e=>e.textContent).join(' '))),false,'ondalık nokta');
     for(const t of['sozcuk','gonderge','kapsam','edim','soz']){await click('tab-'+t);await noflow('sekme '+t);}
-    await page.waitForSelector('.digest',{timeout:8000});eq(await page.locator('.digest').first().isVisible(),true,'defter görünür');ok((await page.locator('.digest').first().textContent()).includes('Bir ricayı iki türlü bozmak'),'defter içeriği');
+    await page.waitForSelector('#defter-laboratuvar',{timeout:8000});eq(await page.locator('#defter-laboratuvar').first().isVisible(),true,'defter görünür');ok((await page.locator('#defter-laboratuvar').first().textContent()).includes('Bir ricayı iki türlü bozmak'),'defter içeriği');
     assert.deepEqual(errors,[]);checks++;await page.close();
   }
   console.log(`G anlambilim-ve-edimbilim: ${checks-before} tarayıcı kontrolü (390 açık / 1280 koyu; beş sekme, hazırlar, sınırlar, klavye) PASS`);

@@ -6,13 +6,13 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
   "level": "Lise",
   "minutes": 35,
   "tagline": "Diyet öyküsünden dört sözcük seç. Bir alıntıyı kısaltırken yorumunun hangi dayanağını kaybettiğini bul. Sonra bir haberin iddiasını kaza kayıtlarıyla sına.",
-  "hook": "“Gece gündüz” çalışan bir ustanın yanında kimse olmadığını söyleyebilir misin? Ömer Seyfettin’in <em>Diyet</em> öyküsünde alıntıyı iki sözcük geriden başlat. Bu kez hangi yorumu metne dayandırabilirsin?",
+  "hook": "“Gece gündüz” çalışan bir ustanın yanında kimse olmadığını söyleyebilir misin? Ömer Seyfettin’in Diyet öyküsünden iki sözcük aldın. Şimdi alıntıyı iki sözcük daha geriden başlat. Koca Ali’nin çalışma koşulları hakkında hangi yeni cümleyi yazabilirsin?",
   "predict": "Seçtiğin alıntı Koca Ali’nin çok çalıştığını ve yanında kimse olmadığını söylemene yeter mi? Hangi sözler hangi yorumu destekleyecek?",
   "transfer": {
     "prompt": "Bir müze defterinde “Pazar günü turnikeden 420 geçiş oldu” yazıyor. “Yeni sergi 420 farklı ziyaretçi çekti” cümlesindeki hangi iki iddiayı geri alırsın?",
     "answer": "Turnike aynı kişiyi ikinci kez saymış olabilir. Ziyaretçilerin müzeye yeni sergi için geldiğini de bilmiyorsun. “Pazar günü müze turnikesi 420 geçiş kaydetti” yazabilir, ziyaret nedeni için bir anket ve kişi sayısı için tekil giriş kaydı arayabilirsin."
   },
-  "bigIdea": "Yazındaki her önemli iddia için okura iki şeyi göster. <strong>Kanıtı nerede buldun?</strong> O kanıttan bu sonuca <strong>nasıl ulaştın?</strong> Alıntının sınırı, hangi sözleri kaynaktan aldığını gösterir. Sözcüklere yüklediğin anlamı gerekçelendirmek sana düşer.",
+  "bigIdea": "“Tek başına” sözü ustanın yanında kimse bulunmadığını, “gece gündüz” ise çok çalıştığını düşündürüyor. <strong>Her iddianı ayrı bir dayanakla eşleştir.</strong> “Koca Ali kendini yalnız hissediyor” diyeceksen duyguya ilişkin bir iz daha bulmalısın.",
   "story": [
     "Bir öykü üzerine yazarken önce kısa bir not aldın. “Usta yalnız.” Bir hafta sonra bu notun dükkânda çalışan kişi sayısını mı, ustanın ruh hâlini mi anlattığını hatırlayamadın. Kaynaktaki dört sözcüğü bulunca sorun aydınlandı. Aynı sayfaya alıntıyı, yerini ve kendi yorumunu ayrı ayrı kaydetmek seni böyle bir yanılgıdan korur.",
     "Bugün kullandığımız atıf biçimlerinin bazıları yayınevlerinin kendi çalışanları için hazırladığı kılavuzlardan gelişti. Chicago Üniversitesi Yayınevi 1906'da kendi dizgicileri için bir kurallar derlemesi yayımladı: <em>Manual of Style</em>. Bu kitap büyüdü, yüzyıl boyunca baskıdan baskıya geçti ve 2024'te 18. baskısına ulaştı. Amerikan Psikoloji Derneği'nin (APA) bir kurulu 1929'da <em>Psychological Bulletin</em>'de yedi sayfalık bir yazar kılavuzu yayımladı; ilk <em>Publication Manual</em> 1952'de aynı derginin eki olarak çıktı. Bugün kullanılan 7. baskı Ekim 2019'da yayımlandı.",
@@ -21,28 +21,58 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
   ],
   "core": [
     {
-      "heading": "İddianı hangi bulgu zayıflatır?",
-      "body": "“Mahallede kütüphane var” bir saptama. “Akşam saatlerinin uzaması çalışanların kütüphaneye erişimini kolaylaştırdı” ise itiraza açık bir <strong>tez</strong>. Giriş sayısını gösterdin diyelim. Çalışanların mı, sınava hazırlanan öğrencilerin mi daha sık geldiğini nereden biliyorsun? Bu itiraz sana hangi veriyi arayacağını söyler. Elinde yalnızca kapı sayacı varsa savını değiştirip geç saatlerdeki girişleri konu edinebilirsin. İyi bir paragraf, bulgudan sonuca geçerken hangi varsayımı kullandığını da okura gösterir."
+      "heading": "Öykünün sesi nerede bitiyor?",
+      "body": "Koca Ali’nin “tek başına” çalıştığını yazarsan tırnak içindeki sözler anlatıcıya ait. Buna <strong>doğrudan alıntı</strong> denir. Aynı bilgiyi kendi cümlenle aktarırsan <strong>açımlama</strong> yaparsın. İki durumda da kaynağı göster.",
+      "more": "Alıntı, açımlama ve özeti karşılaştır",
+      "further": [
+        "Ömer Seyfettin’in <em>Diyet</em> öyküsünde geçen “tek başına, gece gündüz” sözlerini aynen aldığında kısa bir <strong>doğrudan alıntı</strong> yaparsın. Koca Ali’nin yanına yardımcı almadan uzun saatler boyunca çalıştığını kendi cümlenle aktardığında bir <strong>açımlama</strong> yapmış olursun. Öykünün bu bölümünü birkaç ana çizgiye indirirsen ortaya bir <strong>özet</strong> çıkar. Üçünde de kaynağı göster. Alıntıda kullandığın baskının sayfasını ya da dijital metinde bölümü bulduracak bir konum bilgisi ver. “Koca Ali insanlardan uzak durmayı seviyor” cümlesi ise bir yorum. Onu destekleyecek başka bir ayrıntı aramalısın."
+      ]
     },
     {
-      "heading": "Kaynağın rolünü soru belirler",
-      "body": "Gazetede “Bisiklet yolu kazaları yarıya indirdi” başlığını gördün. Gazetelerin ulaşım projelerini nasıl anlattığını inceliyorsan haberin kendisi <strong>birincil kaynak</strong>. Kaza sayısını araştırıyorsan haber, asıl kayda ulaşmak için kullanacağın bir <strong>ikincil kaynak</strong> olabilir. Ansiklopedi gibi başvuru eserleri farklı çalışmaları derleyerek genellikle üçüncül kaynak işlevi görür. Her durumda yazarı, tarihi, yayın sürecini, dayanakları ve olası çıkar ilişkilerini araştır. Aynı açıklamayı yineleyen üç haberde kaç bağımsız kayıt bulduğunu ayrıca sor."
+      "heading": "Cümleyi kanıta göre daralt",
+      "body": "“Usta kimseyle çalışmak istemiyor” bir <strong>iddia</strong>. Oysa dükkânda o sırada başka kimsenin bulunmaması bunun nedenini açıklamıyor. Daha temkinli bir cümle dene. “Anlatıcı Koca Ali’yi dükkânda tek başına çalışırken gösterir.”",
+      "more": "Bir tezin hangi koşulda değişeceğini düşün",
+      "further": [
+        "“Mahallede kütüphane var” bir saptama. “Akşam saatlerinin uzaması çalışanların kütüphaneye erişimini kolaylaştırdı” ise itiraza açık bir <strong>tez</strong>. Giriş sayısını gösterdin diyelim. Çalışanların mı, sınava hazırlanan öğrencilerin mi daha sık geldiğini nereden biliyorsun? Bu itiraz sana hangi veriyi arayacağını söyler. Elinde yalnızca kapı sayacı varsa savını değiştirip geç saatlerdeki girişleri konu edinebilirsin. İyi bir paragraf, bulgudan sonuca geçerken hangi varsayımı kullandığını da okura gösterir."
+      ]
     },
     {
-      "heading": "Söz kimin, yorum kimin?",
-      "body": "Ömer Seyfettin’in <em>Diyet</em> öyküsünde geçen “tek başına, gece gündüz” sözlerini aynen aldığında kısa bir <strong>doğrudan alıntı</strong> yaparsın. Koca Ali’nin yanına yardımcı almadan uzun saatler boyunca çalıştığını kendi cümlenle aktardığında bir <strong>açımlama</strong> yapmış olursun. Öykünün bu bölümünü birkaç ana çizgiye indirirsen ortaya bir <strong>özet</strong> çıkar. Üçünde de kaynağı göster. Alıntıda kullandığın baskının sayfasını ya da dijital metinde bölümü bulduracak bir konum bilgisi ver. “Koca Ali insanlardan uzak durmayı seviyor” cümlesi ise bir yorum. Onu destekleyecek başka bir ayrıntı aramalısın."
-    },
-    {
-      "heading": "Ortak sözcük dizileri neyi ölçer?",
-      "body": "“Tek başına gece gündüz” sözlerini üçer sözcüklük pencereden oku. İlkinde “tek başına gece”, ikincisinde “başına gece gündüz” var. Bu pencerelerden kaynakta da bulunanları sayarsan ortak üçlülerin oranını hesaplayabilirsin. Bir sözcüğü değiştirmek en çok üç pencereyi etkiler. Bu yüzden birkaç eş anlamlı sözcük eklemek, cümle yapısını koruyan <strong>yamalı yazımı</strong> gizlemeyebilir. Araç, uzun ortak dizileri ve ikili kalıpları da arar. Sonucu yorumlarken ortak teknik terimleri, Türkçedeki ek farklarını ve tırnak içindeki alıntıları denetle. Hiç ortak üçlü bulmasan bile birinin özgün fikrini kaynak göstermeden aktarmış olabilirsin.",
-      "formula": "üçlü oranı = ortak üçlü sayısı ÷ (n − 2)",
-      "formulaNote": "n, alıntı dışındaki sözcük sayısıdır. Bu oranı hesaplamak için en az üç sözcük gerekir."
-    },
-    {
-      "heading": "Aynı kayda farklı yollarla ulaşmak",
-      "body": "<strong>Yazar–tarih</strong> biçiminde bir soyadı ve yıl seni kaynakçadaki kayda, sayfa numarası ise ilgili satıra götürür. <strong>Dipnot</strong> biçiminde küçük bir numarayı izleyerek sayfanın altında kaynak bilgisini bulursun. Şimdi aynı makalenin aşağıdaki üç gösterimini karşılaştır. Yazarların arasındaki işaret ve sayfanın önündeki kısaltma değişiyor. Yazarlar, tarih ve atıf yapılan sayfa sabit kalıyor. Bir kaydı APA, Chicago ya da İSNAD biçimine dönüştürürken hem metin içindeki kısaltmayı hem kaynakçayı asıl yayınla karşılaştır. Son kararı yazını göndereceğin kurumun kılavuzuna göre ver.",
+      "heading": "Okuru asıl kayda götür",
+      "body": "Bir <strong>atıf</strong>, kullandığın bilgiyi kaynağına bağlar. Örneğin <em>Diyet</em> için yazarın adını, eseri ve okuduğun baskıyı yaz. İnternette sayfasız bir metin kullanıyorsan bağlantıyla birlikte “ilk paragraf” gibi bir yer de belirt.",
       "formula": "(Aksoy &amp; Yalın, 2019, p. 220) · (Aksoy and Yalın 2019, 220) · (Aksoy – Yalın, 2019, 220)",
-      "formulaNote": "Soldan sağa doğru APA, Chicago yazar–tarih ve İSNAD metin içi örneklerini görüyorsun. Makale bu alıştırma için oluşturuldu."
+      "formulaNote": "Soldan sağa doğru APA, Chicago yazar–tarih ve İSNAD metin içi örneklerini görüyorsun. Makale bu alıştırma için oluşturuldu.",
+      "more": "Bir makaleyi üç biçimde göster",
+      "further": [
+        "<strong>Yazar–tarih</strong> biçiminde bir soyadı ve yıl seni kaynakçadaki kayda, sayfa numarası ise ilgili satıra götürür. <strong>Dipnot</strong> biçiminde küçük bir numarayı izleyerek sayfanın altında kaynak bilgisini bulursun. Şimdi aynı makalenin aşağıdaki üç gösterimini karşılaştır. Yazarların arasındaki işaret ve sayfanın önündeki kısaltma değişiyor. Yazarlar, tarih ve atıf yapılan sayfa sabit kalıyor. Bir kaydı APA, Chicago ya da İSNAD biçimine dönüştürürken hem metin içindeki kısaltmayı hem kaynakçayı asıl yayınla karşılaştır. Son kararı yazını göndereceğin kurumun kılavuzuna göre ver."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Cümleyi yeniden kur",
+      "body": "Birkaç sözcüğü eş anlamlılarıyla değiştirdiğinde kaynak cümlenin yapısı olduğu gibi kalabilir. Bu <strong>yamalı yazım</strong> riskini azaltmak için metni kapat. Ne anladığını yaz. Sonra metni açıp anlamı koruduğunu ve atfını kontrol et.",
+      "formula": "üçlü oranı = ortak üçlü sayısı ÷ (n − 2)",
+      "formulaNote": "n, alıntı dışındaki sözcük sayısıdır. Bu oranı hesaplamak için en az üç sözcük gerekir.",
+      "more": "Bir açımlamada ortak dizileri say",
+      "further": [
+        "“Tek başına gece gündüz” sözlerini üçer sözcüklük pencereden oku. İlkinde “tek başına gece”, ikincisinde “başına gece gündüz” var. Bu pencerelerden kaynakta da bulunanları sayarsan ortak üçlülerin oranını hesaplayabilirsin. Bir sözcüğü değiştirmek en çok üç pencereyi etkiler. Bu yüzden birkaç eş anlamlı sözcük eklemek, cümle yapısını koruyan <strong>yamalı yazımı</strong> gizlemeyebilir. Araç, uzun ortak dizileri ve ikili kalıpları da arar. Sonucu yorumlarken ortak teknik terimleri, Türkçedeki ek farklarını ve tırnak içindeki alıntıları denetle. Hiç ortak üçlü bulmasan bile birinin özgün fikrini kaynak göstermeden aktarmış olabilirsin.",
+        "Sıfır ortak üçlü, üç ortak ikili",
+        "Bir öğrenci <em>Diyet</em> için “Koca Ali dar kapılı dükkânında gece gündüz tek başına çalışırdı” yazdı. Alıntı ve açımlama bölümünde bu cümleyi tırnakları kaldırarak dene. Hiç ortak üçlü çıkmazsa kaynağa gerek kalır mı?",
+        "On sözcüğü sıraya koy. Koca ile başlayan ve çalışırdı ile biten dizide dokuz ikili, sekiz üçlü bulursun.",
+        "“Koca Ali”, “gece gündüz” ve “tek başına” öyküde de yan yana geçiyor. Dokuz ikilinin üçü, yaklaşık %33’ü ortak.",
+        "Kaynakta önce “tek başına”, sonra “gece gündüz” geliyor. Cümlede bu iki öbek yer değiştirmiş. Sekiz üçlüden hiçbiri kaynaktaki sırayı tutturmuyor.",
+        "İçerik sözcüklerinin sekizi yine öyküde yer alıyor. Araç %80 içerik sözcüğü ve %33 ikili örtüşmesini birlikte değerlendirince yakından incelemen gereken bir benzerlik buluyor.",
+        "Öyküyü kapat. Koca Ali’nin çalışma koşullarının yorumun için neden önemli olduğunu yaz. Öyküye geri dönerek anlamı denetle ve kullandığın baskıya atıf yap.",
+        "Ortak üçlü oranı %0. Yine de Koca Ali hakkında aktardığın bilgiyi öyküden aldın. Okur bu bilginin izini sürebilmeli. Aracın uyarısı, metinle kaynağı yan yana okuman için bir gerekçe."
+      ],
+      "advancedFormula": true
+    },
+    {
+      "heading": "Kaç ayrı kanıtın var?",
+      "body": "Bir haberi dil yönünden inceliyorsan haberin kendisi <strong>birincil kaynak</strong>. Haberdeki sayıyı inceleyeceksen ilk sayıma kadar geri git. Üç gazete aynı açıklamayı aktarıyorsa üç haber de tek bir sayıma dayanabilir.",
+      "more": "Kaynağın rolü hangi soruyla değişir?",
+      "further": [
+        "Gazetede “Bisiklet yolu kazaları yarıya indirdi” başlığını gördün. Gazetelerin ulaşım projelerini nasıl anlattığını inceliyorsan haberin kendisi <strong>birincil kaynak</strong>. Kaza sayısını araştırıyorsan haber, asıl kayda ulaşmak için kullanacağın bir <strong>ikincil kaynak</strong> olabilir. Ansiklopedi gibi başvuru eserleri farklı çalışmaları derleyerek genellikle üçüncül kaynak işlevi görür. Her durumda yazarı, tarihi, yayın sürecini, dayanakları ve olası çıkar ilişkilerini araştır. Aynı açıklamayı yineleyen üç haberde kaç bağımsız kayıt bulduğunu ayrıca sor."
+      ]
     }
   ],
   "lab": {
@@ -93,16 +123,14 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
     }
   ],
   "worked": {
-    "title": "Sıfır ortak üçlü, üç ortak ikili",
-    "prompt": "Bir öğrenci <em>Diyet</em> için “Koca Ali dar kapılı dükkânında gece gündüz tek başına çalışırdı” yazdı. Alıntı ve açımlama bölümünde bu cümleyi tırnakları kaldırarak dene. Hiç ortak üçlü çıkmazsa kaynağa gerek kalır mı?",
+    "title": "Kütüphane iki kat fazla okura mı ulaştı?",
+    "prompt": "Okul bülteninde “Yeni saatler okur sayısını ikiye katladı” yazıyor. Bültenin dayandığı kurmaca kayıt şöyle. “Ekimde 40, kasımda 80 kitap ödünç verildi.” Bu haberi bir araştırma ödevine nasıl aktarırsın?",
     "steps": [
-      "On sözcüğü sıraya koy. Koca ile başlayan ve çalışırdı ile biten dizide dokuz ikili, sekiz üçlü bulursun.",
-      "“Koca Ali”, “gece gündüz” ve “tek başına” öyküde de yan yana geçiyor. Dokuz ikilinin üçü, yaklaşık %33’ü ortak.",
-      "Kaynakta önce “tek başına”, sonra “gece gündüz” geliyor. Cümlede bu iki öbek yer değiştirmiş. Sekiz üçlüden hiçbiri kaynaktaki sırayı tutturmuyor.",
-      "İçerik sözcüklerinin sekizi yine öyküde yer alıyor. Araç %80 içerik sözcüğü ve %33 ikili örtüşmesini birlikte değerlendirince yakından incelemen gereken bir benzerlik buluyor.",
-      "Öyküyü kapat. Koca Ali’nin çalışma koşullarının yorumun için neden önemli olduğunu yaz. Öyküye geri dönerek anlamı denetle ve kullandığın baskıya atıf yap."
+      "Önce sayılan şeyi bul. Kayıt kitapları sayıyor. Bir okur birden çok kitap alabilir. Okur sayısı iki ayda da aynı kalmış olabilir.",
+      "Sonra karşılaştırmayı yap. 80, 40’ın iki katı. Artan şey ödünç verilen kitap sayısı. Döküm artışı yeni çalışma saatlerine bağlamaya yetmiyor.",
+      "Şimdi dayanağı ve yeri yaz. “Okul kütüphanesinin ödünç verme çizelgesine göre ekimde 40, kasımda 80 kitap ödünç verildi.” Ödevde çizelgenin hangi yıla ait olduğunu da bulup eklemelisin."
     ],
-    "result": "Ortak üçlü oranı %0. Yine de Koca Ali hakkında aktardığın bilgiyi öyküden aldın. Okur bu bilginin izini sürebilmeli. Aracın uyarısı, metinle kaynağı yan yana okuman için bir gerekçe."
+    "result": "Bültenden asıl kayda gidince hem neyin arttığını hem de sebep hakkında neleri söyleyemeyeceğini gördün. Peki bu bülteni üç gazete haberleştirirse elinde kaç ayrı sayım olur?"
   },
   "misconceptions": [
     {
@@ -184,15 +212,15 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
       "explanation": "İkinci cümle hem belirli bir haftayı hem olasılık bildiren ifadeyi koruyor. Diğerleri artışı kesinleştiriyor ya da kaynağın belirtmediği bir neden ekliyor."
     },
     {
-      "question": "01 sekmesindeki denemede “Yanıt, itirazın hemen ardından gelmeli” kuralını kaldırsaydık geçerli sıra sayısı (şu an 3) ne olurdu?",
+      "question": "İki gazete aynı spor kulübünün duyurusunu aktarıyor. Bir muhabir de maç günü kapıda kendi sayımını yapıyor. Kulüp duyurusu kulübün tek sayımına dayanıyorsa kaç ayrı sayım var?",
       "options": [
-        "Azalabilirdi",
-        "En az 3 olurdu; artabilir ama azalamaz",
-        "Kesinlikle 1 olurdu",
-        "Önceden kestirilemez"
+        "Bir",
+        "İki",
+        "Üç",
+        "Dört"
       ],
       "answer": 1,
-      "explanation": "Bir kuralı kaldırmak hiçbir sırayı geçersiz kılamaz: eski üç sıranın hepsi kalan kuralları da sağlar. Önceden yalnız bu kural yüzünden reddedilen sıralar ise artık kabul edilebilir. Kısıt eklemek çözüm kümesini daraltır, kısıt kaldırmak genişletir."
+      "explanation": "İki gazetenin aktardığı sayı aynı kaynaktan geldi. Kulübün bir sayımı ve muhabirin kendi sayımı var. Sayılar eşit çıksa bile kayıtların nasıl tutulduğunu karşılaştırmalısın."
     },
     {
       "question": "Bir öğrenci “1940'larda Türkiye'de ansiklopediler bilimi nasıl anlatıyordu?” sorusunu araştırıyor ve 1940'larda basılmış bir ansiklopedi cildini inceliyor. Bu soru için cilt hangi tür kaynaktır?",
@@ -258,14 +286,21 @@ window.ACELYA_DIGEST["akademik-yazma-ve-kaynak-kullanimi"] = {
   "revision": "Aralık 2026",
   "moments": {
     "İfadenin tamamı": {
-      "at": 500,
-      "question": "İki satırı da okuduğunda ustanın yanında biri olup olmadığını hangi sözlerden anlıyorsun?",
-      "description": "Sağ sayfadaki tırnaklar “tek başına, gece gündüz” sözlerinin tümünü içine alıyor."
+      "at": 570,
+      "question": "Defterindeki dört sözcüğün hangileri ustanın yanında biri olup olmadığını anlatıyor?",
+      "description": "Notunda “tek başına, gece gündüz” sözleri var. Tırnak işaretleri iki öbeği de çevreliyor. Çalışmanın koşulu ve yoğunluğu için birer dayanak bulabilirsin."
     },
     "Yalnız zaman ifadesi": {
-      "at": 500,
-      "question": "Koca Ali’nin tek başına çalıştığını söylemek için sağ sayfada hangi sözler eksik?",
-      "description": "Tırnaklar yalnız “gece gündüz” sözlerini çevreliyor. “Tek başına” solda kaldı."
+      "at": 585,
+      "question": "Notundaki iki sözcüğe bakarak “Koca Ali tek başına çalışır” yazabilir misin?",
+      "description": "Öyküde “tek başına” duruyor. Notunda yalnız “gece gündüz” var. Çalışma düzenine ilişkin ipucunu aktardın, ilk sorunun yanıtı solda kaldı."
     }
+  },
+  "reading": {
+    "question": "“Gece gündüz” çalışan bir ustanın yanında kimse olmadığını söyleyebilir misin?",
+    "intro": "Ömer Seyfettin’in Diyet öyküsünden iki sözcük aldın. Şimdi alıntıyı iki sözcük daha geriden başlat. Koca Ali’nin çalışma koşulları hakkında hangi yeni cümleyi yazabilirsin?",
+    "lens": "Soldaki öyküden sağdaki notuna geçen sözleri izle. “Yanında biri var mı?” sorusunu yalnızca notuna bakarak yanıtlamayı dene.",
+    "practice": "Bir haberin dayandığı kaydı bul",
+    "takeaway": "Notunda yalnızca “gece gündüz” varsa ustanın ne kadar çalıştığını yorumlayabilirsin. Kiminle çalıştığı için “tek başına” sözlerine dönmen gerekir. Şimdi kendi cümleni oku. Okur her iddiayı gösterdiğin kayıtta bulabilir mi, yoksa bir ayrıntı için ek kanıt mı gerekiyor?"
   }
 };

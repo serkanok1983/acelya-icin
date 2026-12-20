@@ -10,9 +10,9 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Do’dan başlayıp on iki beşli yüksel. Yedi oktavı geri aldığında başlangıç sesine ne kadar yaklaştığını ölç ve iki sesi yan yana dinle.",
-  "hook": "Bir piyano akort ediyorsun. Do sesinden sol sesine, oradan re’ye geçerek her beşliyi tam 3/2 oranında kurdun. On ikinci adımda yeniden do’ya varmayı bekliyorsun. Oysa ilk ve son sesi aynı oktava getirip birlikte çalınca ses kabarıp sönüyor. Bu küçük fark nereden geldi?",
-  "bigIdea": "Saf beşlide frekansı 3/2 ile çarparsın. On iki kez çarptığında yedi oktavın biraz üstüne çıkarsın. Oktavı on iki eşit parçaya bölersen her beşli yaklaşık 1,96 sent daralır ve zincirin iki ucu birleşir.",
+  "tagline": "Do’dan on iki beşli çık. İlk sesle son ses arasındaki küçük farkı gör ve tek bir beşliyi daraltmakla düzeltmeyi on iki beşliye bölmek arasındaki farkı dene.",
+  "hook": "Do’dan yola çıkıp yine do’ya vardığında iki ses neden dalgalanıyor? Piyanoda do notasından sol notasına çık. Aynı aralıkla bir kez daha yükseldiğinde re notasına varırsın. On iki adım sonra yine do tuşundasın. Her adımı tam 3/2 oranında kursaydın bu dönüş nasıl duyulurdu?",
+  "bigIdea": "Bir telin saniyede kaç kez titreştiğine frekans diyoruz. Frekansı iki katına çıkarınca bir oktav, bir buçuk katına çıkarınca saf bir beşli yükselirsin. Hangi yoldan dönersen dön aynı do’ya ulaşmak istiyorsan iki hesabın da aynı frekansı vermesi gerekir.",
   "story": [
     "İki tel düşün. Biri saniyede 264, öteki 396 kez titreşiyor. İlki iki titreşim yaptığında ikincisi üçüncüyü tamamlıyor. Bu kısa buluşmayı 396/264 = 3/2 diye yazıyoruz. Aynı malzemeden, aynı gerginlikte iki ideal telde bu oranı elde etmek için ikinci telin uzunluğunu ilkinin üçte ikisine indirmen yeterli. Pisagorcu gelenekte aralıkları küçük tam sayılarla anlatmanın güzel bir örneği bu.",
     "Gioseffo Zarlino 1558'de <em>Le istitutioni harmoniche</em>'de saf akortu 1'den 6'ya kadar sayıların oranlarıyla (<em>senario</em>) anlattı, üç sesliyi armoninin temeli saydı; 1571'de de çeyrek koma ortalama sese karşılık gelen bir “yeni akort” matematiksel olarak tarif etti. Marin Mersenne'in 1636 tarihli <em>Harmonie universelle</em>'i gergin telin frekansını uzunluğa, gerilime ve kütleye bağlayan yasaları açıkça yazdı; frekansın gerilimle değil, onun kareköküyle arttığını da orada açıkladı. Eşit akortun kesin sayısal tarifini ise Çin'de Zhu Zaiyu 1584'te yayımladı; Simon Stevin'in bağımsız ve biraz daha az kesin hesabı 1600'lerin başında yazıldı ama ancak 1884'te basıldı. Eşit akort Batı müziğinde ancak 20. yüzyılda baskın hâle geldi.",
@@ -21,34 +21,65 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
   ],
   "core": [
     {
-      "heading": "Bir notanın içindeki merdiven",
-      "body": "İki ucu bağlı bir tel ya da bir hava sütunu yalnızca boyuna sığan dalgalarla titreşir; ideal durumda frekansları temelin tam katlarıdır. Kulak bu <strong>harmonikleri</strong> tek bir perde olarak duyar; perdeyi temel belirler, harmoniklerin göreli genlikleri ise <strong>tınıyı</strong>. Merdivenin ilk basamakları müziğin temel aralıklarıdır: 2. harmonik bir oktav, 3. harmonik onun üstünde bir beşli (3:2), 4. ile 5. arası büyük üçlü (5:4). Bir harmoniği oktav içine indirmek için 2'nin uygun kuvvetine bölersin: 7. harmonik 7/4 olur.",
-      "formula": "f<sub>n</sub> = n · f<sub>1</sub> ; oktav içi oran = n / 2<sup>k</sup> (1 ≤ n/2<sup>k</sup> < 2)",
-      "formulaNote": "Gerçek çalgılar idealden sapar: piyano telinin sertliği üst bileşenleri tam katların biraz üstüne iter; çanlar ve davullar büyük ölçüde harmonik olmayan bileşenler üretir."
-    },
-    {
-      "heading": "Kulağın izlediği oranı cetvele taşı",
-      "body": "Frekansı 100’den 200 Hz’e çıkarmakla 400’den 800 Hz’e çıkarmak birer oktavlık yolculuk. İlkinde 100, ikincisinde 400 Hz ekledin ama ikisinde de frekansı ikiye katladın. Bir oktavı 1.200 sent sayarsak yarım ses, on iki eşit aralıklı düzende 100 sent eder. Logaritma sayesinde art arda gelen oranları çarpmak yerine sent değerlerini toplayabiliriz.",
+      "heading": "Aynı aralığı başka bir sesten başlat",
+      "body": "200 Hz’den 300 Hz’e çık. Şimdi 400 Hz’den başla. Aynı beşliyi elde etmek için bu kez 600 Hz’e çıkman gerekir. Her iki durumda da üst sesi alt sese böldüğünde 1,5 bulursun.",
       "formula": "c = 1200 · log<sub>2</sub>(f<sub>2</sub> / f<sub>1</sub>)",
-      "formulaNote": "3/2 oranı yaklaşık 701,955 sent eder. Hesapta tam değeri koru. Önce 702’ye yuvarlar ve sonra 12 ile çarparsan son farkı 24 sent bulursun."
+      "formulaNote": "3/2 oranı yaklaşık 701,955 sent eder. Hesapta tam değeri koru. Önce 702’ye yuvarlar ve sonra 12 ile çarparsan son farkı 24 sent bulursun.",
+      "further": [
+        "Frekansı 100’den 200 Hz’e çıkarmakla 400’den 800 Hz’e çıkarmak birer oktavlık yolculuk. İlkinde 100, ikincisinde 400 Hz ekledin ama ikisinde de frekansı ikiye katladın. Bir oktavı 1.200 sent sayarsak yarım ses, on iki eşit aralıklı düzende 100 sent eder. Logaritma sayesinde art arda gelen oranları çarpmak yerine sent değerlerini toplayabiliriz."
+      ],
+      "more": "Frekans oranını sent cinsinden yaz",
+      "advancedFormula": true
     },
     {
-      "heading": "Uyuşum: birbirine rakip açıklamalar",
-      "body": "Neden bazı oranlar uyumlu duyulur? <strong>Basit oranlar</strong> görüşü bir gözlemdir ama nedeni söylemez. <strong>Vuru ve pürüz</strong> görüşü (Helmholtz; Plomp–Levelt; Sethares) iki sesin birbirine yakın harmoniklerinin kritik bant içinde sürtünüp pürüz ürettiğini, basit oranlarda ise harmoniklerin çakışıp sustuğunu söyler. <strong>Kaynaşma ve alışkanlık</strong> görüşleri (Stumpf'un tonal kaynaşması, kültürel öğrenme) dinleyiciyi öne çıkarır. Sayfadaki model yalnız pürüz açıklamasını hesaplar: bir kuramın modelidir, doğa yasası değil; bağlam, ses düzeyi ve kültür içinde yoktur.",
-      "formula": "d = min(a<sub>1</sub>, a<sub>2</sub>) · 5 · (e<sup>−3,51·s·Δf</sup> − e<sup>−5,75·s·Δf</sup>) ; s = 0,24 / (0,0207 · f<sub>alt</sub> + 18,96)",
-      "formulaNote": "Her harmonik çifti için pürüz; D bütün çiftlerin toplamıdır. s ölçeği kritik bandın frekansla değişmesini taklit eder: pes seslerde aynı aralık daha pürüzlüdür."
+      "heading": "İki ayrı telde tek bir titreşim bul",
+      "body": "Bir tel aynı anda birkaç hızda titreşebilir. Temel frekansın tam katlarına harmonik denir. 200 Hz’in üçüncü harmoniğiyle 300 Hz’in ikinci harmoniği tam 600 Hz’de buluşur.",
+      "formula": "f<sub>n</sub> = n · f<sub>1</sub> ; oktav içi oran = n / 2<sup>k</sup> (1 ≤ n/2<sup>k</sup> < 2)",
+      "formulaNote": "Gerçek çalgılar idealden sapar: piyano telinin sertliği üst bileşenleri tam katların biraz üstüne iter; çanlar ve davullar büyük ölçüde harmonik olmayan bileşenler üretir.",
+      "further": [
+        "İki ucu bağlı bir tel ya da bir hava sütunu yalnızca boyuna sığan dalgalarla titreşir; ideal durumda frekansları temelin tam katlarıdır. Kulak bu <strong>harmonikleri</strong> tek bir perde olarak duyar; perdeyi temel belirler, harmoniklerin göreli genlikleri ise <strong>tınıyı</strong>. Merdivenin ilk basamakları müziğin temel aralıklarıdır: 2. harmonik bir oktav, 3. harmonik onun üstünde bir beşli (3:2), 4. ile 5. arası büyük üçlü (5:4). Bir harmoniği oktav içine indirmek için 2'nin uygun kuvvetine bölersin: 7. harmonik 7/4 olur."
+      ],
+      "more": "Telden çıkan harmonikler tınıyı nasıl biçimlendirir?",
+      "advancedFormula": true
     },
     {
-      "heading": "On ikinci adımda duyduğun dalga",
-      "body": "On iki saf beşlinin toplamı yaklaşık 8.423,46 sent. Yedi oktav ise 8.400 sent. Arada kalan 23,46 sente Pisagor koması denir. Çizimde ilk frekans 264 Hz. Yedi oktavı geri aldığında son frekans yaklaşık 267,60 Hz oluyor. İki sinüs dalgası sırayla birbirini güçlendirip zayıflatıyor. Bu dalgalanmaya vuru denir.",
+      "heading": "On iki adımda biriken farkı gör",
+      "body": "Bir oktavı 1.200 sentlik bir cetvele yerleştir. Eşit düzende bir beşli 700 sent, saf bir beşli yaklaşık 701,96 sent. Küçücük fark on iki kez eklenince yaklaşık 23,46 sente ulaşır. Buna Pisagor koması denir.",
       "formula": "Σ (beşli<sub>i</sub> − 701,955) = 7 · 1200 − 12 · 701,955 = −23,46 sent",
-      "formulaNote": "İki frekansın farkı yaklaşık 3,6 Hz. Normal oynatma hızında bir saniyeye yaklaşık 3,6 kabarma sığar. Eşit düzende her beşliye aynı düzeltmeyi yapınca iki frekans birleşir."
+      "formulaNote": "İki frekansın farkı yaklaşık 3,6 Hz. Normal oynatma hızında bir saniyeye yaklaşık 3,6 kabarma sığar. Eşit düzende her beşliye aynı düzeltmeyi yapınca iki frekans birleşir.",
+      "further": [
+        "On iki saf beşlinin toplamı yaklaşık 8.423,46 sent. Yedi oktav ise 8.400 sent. Arada kalan 23,46 sente Pisagor koması denir. Çizimde ilk frekans 264 Hz. Yedi oktavı geri aldığında son frekans yaklaşık 267,60 Hz oluyor. İki sinüs dalgası sırayla birbirini güçlendirip zayıflatıyor. Bu dalgalanmaya vuru denir."
+      ],
+      "more": "Yakın frekanslar nasıl bir vuru oluşturur?",
+      "advancedFormula": true
     },
     {
-      "heading": "Bir beşli için kaç tuş gerekir?",
-      "body": "Oktavı N eşit parçaya bölüp bunların k tanesini al. Saf beşliye yaklaşmak için k/N oranının log₂(3/2) değerine yaklaşmasını istiyoruz. Tam eşitlik mümkün olsaydı 2<sup>k + N</sup> ile 3<sup>N</sup> eşit olurdu. Pozitif tam sayılarda ilki çift, ikincisi tek. İyi yaklaşımları sürekli kesirlerle arayabilirsin. Örneğin 7/12 ile 31/53 arasında bir başka yaklaşım daha var. Aşağıdaki dizide onu bul.",
+      "heading": "Dalgaları üst üste getir",
+      "body": "264 ve 267,6 Hz’lik iki dalga bazen birbirini güçlendirir, bazen söndürür. Bir saniyedeki kabarmaları say. Sayı, iki frekans arasındaki 3,6 Hz’lik farka karşılık gelir. Bu dalgalanmaya vuru denir.",
+      "formula": "d = min(a<sub>1</sub>, a<sub>2</sub>) · 5 · (e<sup>−3,51·s·Δf</sup> − e<sup>−5,75·s·Δf</sup>) ; s = 0,24 / (0,0207 · f<sub>alt</sub> + 18,96)",
+      "formulaNote": "Her harmonik çifti için pürüz; D bütün çiftlerin toplamıdır. s ölçeği kritik bandın frekansla değişmesini taklit eder: pes seslerde aynı aralık daha pürüzlüdür.",
+      "further": [
+        "Neden bazı oranlar uyumlu duyulur? <strong>Basit oranlar</strong> görüşü bir gözlemdir ama nedeni söylemez. <strong>Vuru ve pürüz</strong> görüşü (Helmholtz; Plomp–Levelt; Sethares) iki sesin birbirine yakın harmoniklerinin kritik bant içinde sürtünüp pürüz ürettiğini, basit oranlarda ise harmoniklerin çakışıp sustuğunu söyler. <strong>Kaynaşma ve alışkanlık</strong> görüşleri (Stumpf'un tonal kaynaşması, kültürel öğrenme) dinleyiciyi öne çıkarır. Sayfadaki model yalnız pürüz açıklamasını hesaplar: bir kuramın modelidir, doğa yasası değil; bağlam, ses düzeyi ve kültür içinde yoktur."
+      ],
+      "more": "Harmonikler, pürüzlülük ve alışkanlık",
+      "advancedFormula": true
+    },
+    {
+      "heading": "Bir oktava kaç basamak koymalı?",
+      "body": "On iki eşit basamaklı bir klavyede yedi adım atarsan 700 sente varırsın. Daha çok basamak seçersen saf beşliye daha yakın bir tuş bulabilir misin? Aynı seçimin başka aralıklara ne yaptığını da kontrol et.",
       "formula": "log<sub>2</sub>(3/2) = [0; 1, 1, 2, 2, 3, 1, 5, 2, 23, …] → 7/12, 24/41, 31/53, 179/306",
-      "formulaNote": "53 eşit basamakta bir adım yaklaşık 22,64 senttir. Bu birime Holder koması denir. Pisagor koması ise iki farklı aralığın farkını ölçer. İkisi yakın ama aralarında yaklaşık 0,82 sent var."
+      "formulaNote": "53 eşit basamakta bir adım yaklaşık 22,64 senttir. Bu birime Holder koması denir. Pisagor koması ise iki farklı aralığın farkını ölçer. İkisi yakın ama aralarında yaklaşık 0,82 sent var.",
+      "further": [
+        "Oktavı N eşit parçaya bölüp bunların k tanesini al. Saf beşliye yaklaşmak için k/N oranının log₂(3/2) değerine yaklaşmasını istiyoruz. Tam eşitlik mümkün olsaydı 2<sup>k + N</sup> ile 3<sup>N</sup> eşit olurdu. Pozitif tam sayılarda ilki çift, ikincisi tek. İyi yaklaşımları sürekli kesirlerle arayabilirsin. Örneğin 7/12 ile 31/53 arasında bir başka yaklaşım daha var. Aşağıdaki dizide onu bul.",
+        "<strong>Rast’tan Segâh’a iki adım</strong> Arel–Ezgi–Uzdilek kuramında Rast’tan önce bir tanini (9/8), sonra bir büyük mücennep (65536/59049) yüksel. Segâh perdesi nerede kalır? Rast 196 Hz ise sonucu hem hertz hem de sent cinsinden bul.",
+        "İki oranı çarpıp sadeleştir. (9/8) × (65536/59049) = 8192/6561. Bu sayıyı sonraki adımda yuvarlamadan kullan.",
+        "1200 × log₂(8192/6561) yaklaşık 384,36 sent eder. 17 Holder koması 17 × 1200/53 ≈ 384,91 sent. İki tarif arasında yaklaşık 0,55 sent var.",
+        "Saf büyük üçlü 5/4 oranıyla 386,31 sent eder. Segâh bu değerden yaklaşık 1,95 sent, on iki eşit düzende 400 sent olan büyük üçlüden 15,64 sent daha pes.",
+        "196’yı önce 8192/6561 ile, ardından 2<sup>4/12</sup> ile çarp. Sonuçları Makam perdeleri sekmesindeki iki konumla karşılaştır.",
+        "İki aralığın frekans oranlarını çarpmak 8192/6561 verir. Aynı birikim sent cinsinden 384,36’dır. Rast 196 Hz alındığında Segâh yaklaşık 244,72 Hz, eşit aralıklı sistemdeki Si yaklaşık 246,94 Hz olur. Yaklaşık 2,2 Hz fark bu başlangıç frekansına aittir, 15,64 sentlik aralık farkı ise aktarımda korunur."
+      ],
+      "more": "Eşit bölmeleri ve Rast dizisindeki Segâh perdesini karşılaştır",
+      "advancedFormula": true
     }
   ],
   "lab": {
@@ -56,22 +87,22 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
     "experiments": [
       {
         "title": "7. harmonik ne kadar falsolu?",
-        "predict": "La2 (110 Hz) notasının 7. harmoniği, eşit akorttaki en yakın notadan kaç sent uzaktadır? <strong>Tahminin</strong> menüsünden 2, 14, 31 ya da 49 sentten birini seç.",
-        "do": "Harmonik dizi sekmesinde varsayılan ayarlarla (<strong>Temel nota</strong> La2, <strong>Dinletilecek ve vurgulanacak harmonik</strong> 7) <strong>Seçili harmonik</strong> kartını oku. Sonra <strong>Gösterilen harmonik sayısı</strong>nı 16 yap; en son <strong>Temel nota</strong>yı Do4 seç.",
+        "predict": "La notasını bir oktav yukarı taşırsan yedinci harmoniğin en yakın tuşla arasındaki sent farkı değişir mi?",
+        "do": "Harmonik dizi bölümünde temel notayı La2, vurgulanan harmoniği 7 seç. La3’te farkı yeniden oku. Harmonik sayısını 16’ya çıkar. Sonra Do4’ü deneyip frekansla sent değerini ayrı ayrı karşılaştır.",
         "observe": "Kart \"7. harmonik: 770,00 Hz\" ve \"oktav içi 7:4 = 968,83 sent · en yakın Sol5, −31,17 sent\" gösterir. 16 harmonikte <strong>Eşit akorttan en çok sapan</strong> \"11. harmonik: −48,68 sent\" olur. Do4'te 7. harmonik 1831,38 Hz'dir, en yakın nota Si♭6, ama sapma yine −31,17 senttir.",
         "explain": "Sapma yalnız 7/4 oranına bağlıdır: 1200 · log₂(7/4) = 968,83 sent, eşit akortun küçük yedilisi 1000 sent. Temeli değiştirmek bütün oranları korur. 11:8 ise iki eşit akort notasının neredeyse tam ortasına düşer: eşit akort harmonik dizinin bazı yerlerde iyi, bazı yerlerde kaba bir yaklaşımıdır."
       },
       {
         "title": "Beşliyi özel yapan harmonikler mi?",
-        "predict": "İki saf sinüs için pürüzlülük eğrisinde 3:2'de bir çukur olur mu? Her notaya 6 harmonik verince kaç çukur beklersin?",
-        "do": "Aralık ve uyuşum sekmesinde <strong>Her notadaki harmonik sayısı</strong>nı 1'e indir ve <strong>Eğrinin yerel en küçükleri</strong> kartına bak. Sonra 6'ya geri çıkar. Son olarak <strong>Alt nota</strong>yı Do3 yapıp 1 ve 6 harmonikle yinele.",
+        "predict": "İki sinüs dalgasını karşılaştırırken 3/2 oranında bir çukur görmeyi bekler misin? Harmonik eklemek sonucu nasıl etkiler?",
+        "do": "Aralık ve uyuşum bölümünde harmonik sayısını önce bire indir, ardından altıya çıkar. En küçük değerlerin yerini izle. Alt notayı Do3 yapıp deneyi tekrarla.",
         "observe": "1 harmonikte kart \"iç en küçük yok\" der; durum satırı eğrinin 142 sent dolayında en pürüzlü olduğunu söyler. 6 harmonikte \"7 iç en küçük\": 315,6 (6:5) · 386,3 (5:4) · 498,0 (4:3) · 702,0 (3:2) · 884,4 (5:3) · 967,4 (7:4) · 1200,0 (2:1). Do3'te sinüs tepesi 246 sente kayar; 700 sentte D, 0,694'ten 2,018'e çıkar ve 7:4 çukuru kaybolur.",
         "explain": "Modelde basit oranlar ancak harmonikler çakıştığında ayrıcalıklıdır: 3:2'de alt notanın 3. harmoniği üstün 2.'siyle örtüşür, pürüz kaynağı ortadan kalkar. Kritik bant pes seslerde göreli olarak daha geniştir; aynı aralık daha pürüzlüdür. Bu, kuramlardan birinin sonucudur; kültür ve bağlam modelde yoktur."
       },
       {
         "title": "Koma nereye gider?",
-        "predict": "Pisagor, 12 eşit ve çeyrek koma akortlarında on iki beşlinin saf beşliden sapmalarının toplamı aynı mı olur, farklı mı?",
-        "do": "Akort sistemleri sekmesinde <strong>İncelenen aralık</strong> Tam beşli iken <strong>Akort sistemi</strong>ni sırayla Pisagor, 12 eşit akort ve Çeyrek koma ortalama ses yap. <strong>En kötü kök</strong> ve <strong>On iki sapmanın toplamı</strong> kartlarını karşılaştır. Sonra aralığı Büyük üçlü yap.",
+        "predict": "Tek bir beşliyi daraltırsan o aralıkta kaç sent kaybedersin? Eşit düzene geçtiğinde toplam kayıp ne olur?",
+        "do": "Akort sistemlerinde tam beşliyi seç. Pisagor akordundan 12 eşit akorda, ardından çeyrek koma düzenine geç. En kötü kökle toplam sapmayı ayrı ayrı izle.",
         "observe": "Pisagor: <strong>En iyi kök</strong> \"11 kök: 0,00 sent\", en kötü Sol♯ −23,46 sent (aralık 678,49 sent, Sol♯–Mi♭). 12 eşit: \"bütün kökler eşit\", her kökte −1,96 sent. Çeyrek koma: en kötü Sol♯ +35,68 sent (737,64 sent). Toplam üçünde de −23,46 sent. Büyük üçlüde toplam her sistemde +164,24 sent; 12 eşitte Do üstündeki üçlü 10,38 vuru/s, beşli ise 0,89 vuru/s verir.",
         "explain": "On iki beşli kapalı bir akortta hep tam yedi oktav eder, bu yüzden toplam sapma 8400 − 12 · 701,955 = −23,46 senttir. Akort sistemleri bu sabit açığı dağıtır: Pisagor tek beşliye, eşit akort on ikisine eşit olarak. Çeyrek koma üçlüleri kurtarmak için beşlileri daraltır, bedelini kurt beşli öder."
       },
@@ -100,15 +131,15 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
     }
   ],
   "worked": {
-    "title": "Rast’tan Segâh’a iki adım",
-    "prompt": "Arel–Ezgi–Uzdilek kuramında Rast’tan önce bir tanini (9/8), sonra bir büyük mücennep (65536/59049) yüksel. Segâh perdesi nerede kalır? Rast 196 Hz ise sonucu hem hertz hem de sent cinsinden bul.",
+    "title": "Yedi oktavın ucunda",
+    "prompt": "264 Hz’den başla. On iki saf beşli çıktıktan sonra yedi oktav aşağı in. İlk sesle tekrar buluşabilecek misin?",
     "steps": [
-      "İki oranı çarpıp sadeleştir. (9/8) × (65536/59049) = 8192/6561. Bu sayıyı sonraki adımda yuvarlamadan kullan.",
-      "1200 × log₂(8192/6561) yaklaşık 384,36 sent eder. 17 Holder koması 17 × 1200/53 ≈ 384,91 sent. İki tarif arasında yaklaşık 0,55 sent var.",
-      "Saf büyük üçlü 5/4 oranıyla 386,31 sent eder. Segâh bu değerden yaklaşık 1,95 sent, on iki eşit düzende 400 sent olan büyük üçlüden 15,64 sent daha pes.",
-      "196’yı önce 8192/6561 ile, ardından 2<sup>4/12</sup> ile çarp. Sonuçları Makam perdeleri sekmesindeki iki konumla karşılaştır."
+      "Bir saf beşli için 264’ü 1,5 ile çarp. İlk durak 396 Hz. On iki adım için aynı çarpanı on iki defa kullan.",
+      "Bir oktav aşağı inmek frekansı yarılar. Yedi oktav inmek için 2’nin yedinci kuvvetine, yani 128’e böl.",
+      "Bütün hesabı tek satırda yap. 264 × (3/2)¹² / 128 ≈ 267,60 Hz. Başlangıçtan 3,60 Hz yukarıdasın.",
+      "Şimdi eşit düzene geç. On iki kez 700 sent tam 8.400 sent, yani yedi oktav eder. Yedi oktav aşağı inince yeniden 264 Hz’i bulursun."
     ],
-    "result": "İki aralığın frekans oranlarını çarpmak 8192/6561 verir. Aynı birikim sent cinsinden 384,36’dır. Rast 196 Hz alındığında Segâh yaklaşık 244,72 Hz, eşit aralıklı sistemdeki Si yaklaşık 246,94 Hz olur. Yaklaşık 2,2 Hz fark bu başlangıç frekansına aittir, 15,64 sentlik aralık farkı ise aktarımda korunur."
+    "result": "Saf beşlilerle kurduğun son ses biraz daha tiz kalır. İki sesi birlikte çalarsan saniyede yaklaşık 3,6 kabarma duyarsın. Eşit düzende iki ses aynı frekansta buluşur."
   },
   "misconceptions": [
     {
@@ -273,5 +304,12 @@ window.ACELYA_DIGEST["muzik-kurami-ve-akort"] = {
       "question": "Sekiz adımda yıldız büyürken farkın işareti nerede kaldı?",
       "description": "Sekiz çizgi halkadaki notaları bağlıyor. Sağdaki işaret sıfır sentte duruyor."
     }
+  },
+  "reading": {
+    "question": "Do’dan yola çıkıp yine do’ya vardığında iki ses neden dalgalanıyor?",
+    "intro": "Piyanoda do notasından sol notasına çık. Aynı aralıkla bir kez daha yükseldiğinde re notasına varırsın. On iki adım sonra yine do tuşundasın. Her adımı tam 3/2 oranında kursaydın bu dönüş nasıl duyulurdu?",
+    "lens": "Her çizgi bir beşli. Sağdaki işaretin nerede durduğuna bak. Son dört saniyede çizginin kabarıp sönmesini ses açmadan da izleyebilirsin.",
+    "practice": "On iki beşliyi sen akort et",
+    "takeaway": "İki sesin frekanslarını birbirine bölerek aralığı bulursun. On iki saf beşli yedi oktavı yaklaşık 23,46 sent aşar. Düzeltmeyi tek bir aralıkta toplamakla bütün aralıklara bölmek aynı toplamı verir. Çaldığın beşlilerin genişliği ise seçimine bağlıdır."
   }
 };

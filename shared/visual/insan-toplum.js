@@ -1685,20 +1685,24 @@
       const { gold, teal, ink, muted } = g.colors;
       const days = [26, 26, 13], names = ["Rumî", "Gregoryen", "Jülyen"];
       const dx = g.choice ? 1 : 0;
-      word(g, 400, 36, dx ? "Kabul tarihinden bir gün sonra" : "698 sayılı Kanun’un kabul tarihi", 23);
+      // İlk üç cetvel aynı güne kilitlenir. Ertesi gün için üçü birlikte kayar.
+      const next = dx * g.phase(t, 0.69, 0.83);
+      const moved = next * next * (3 - 2 * next);
+      word(g, 400, 36, moved > .5 ? "27 Aralık 1925 · Pazar" : "Kabul günü · 26 Aralık 1925 · Cumartesi", 23);
       for (let j = 0; j < 3; j++) {
         const y = 88 + j * 93, col = j === 2 ? gold : teal;
         g.text(39, y - 5, names[j], 22, col);
         g.text(39, y + 24, j ? "Aralık 1925" : "Kânunuevvel 1341", 19, paper);
-        const u = g.phase(t, j * 0.23, j * 0.23 + 0.4);
-        const target = days[j] + dx;
-        const pos = target - (4 + dx) * (1 - u * u * (3 - 2 * u));
+        const u = g.phase(t, j * 0.16, j * 0.16 + 0.30);
+        const target = days[j] + Math.round(moved);
+        const pos = days[j] - 4 * (1 - u * u * (3 - 2 * u)) + moved;
         g.rect(267, y - 26, 497, 65, deep);
         for (let d = Math.max(1, Math.ceil(pos - 3.7)); d <= Math.min(31, pos + 3.7); d++) {
           const x = 515 + (d - pos) * 59, current = d === target;
           g.rect(x - 26, y - 23, 52, 59, current ? col : "#2d4956");
           g.line(x - 17, y - 12, x + 17, y - 12, current ? ink : muted, 2);
           g.text(x, y + 20, String(d), 23, current ? ink : paper, "center");
+          if (j === 1 && u === 1 && d === 26) g.circle(x, y - 11, 5, current ? ink : gold);
         }
       }
       g.rect(484, 53, 62, 268, null, paper, 2);
@@ -1708,8 +1712,10 @@
         const part = g.phase(13 * (t - 0.64) / 0.36, i - 1, i);
         if (i && part > 0) g.line(x - 30, 336, x - 30 + 26 * part, 336, gold, 4);
       }
-      if (t < 0.86) cap(g, "Çerçeveye gelen gün numaralarını oku");
-      else cap(g, "Bu ayda gün numaraları arasındaki fark    " + (26 + dx) + " − " + (13 + dx) + " = 13");
+      if (t < 0.46) cap(g, "Önce iki cetvelde de 26’yı çerçeveye getir");
+      else if (t < 0.62) cap(g, "Ortadaki nokta kabul gününü gösterir");
+      else if (t < 0.86) cap(g, dx ? "Üç cetvel birden bir gün ilerliyor" : "Üç tarih de aynı güne ait");
+      else cap(g, "Geçen gün  " + dx + "     ·     Tarihlerdeki fark   " + (26 + dx) + " − " + (13 + dx) + " = 13");
     },
   );
   scenes["takvimler-ve-zaman-olcumu"].choices = {
@@ -1720,8 +1726,8 @@
       "Ertesi gün Rumî 27 Kânunuevvel 1341, Gregoryen 27 Aralık 1925, Jülyen 14 Aralık 1925. Günler birer arttı, on üç günlük fark korundu.",
     ],
     captions: [null, [
-      "Kabul tarihinden bir gün ileri git. Üst sırada 27 Kânunuevvel 1341’i bul. Diğer iki cetvelde hangi tarihler aynı çizgiye gelecek?",
-      "Ortadaki cetvelde 27 Aralık 1925’e geldin. Alt cetvelin de bir gün ilerlediğini gör.",
+      "Önce kabul gününü bul. Ertesi gün hangi tarihler aynı çizgiye gelecek?",
+      "Kabul günü çerçevede. Orta cetveldeki nokta 26 Aralık’ta kalacak. Cetveller kayınca ona ne kadar uzak olacaksın?",
       "27 ile 14 arasındaki aralık yine on üç gün. Üç takvime de aynı süreyi eklediğinde farkın neden korunduğunu açıkla.",
     ]],
   };
@@ -1744,13 +1750,17 @@
       ],
     ],
     (g, t) => {
-      const registry = [0,1,1,0,1,0,0,1,0], lines = [sea,clay];
+      const registry = [0,1,1,0,1,0,0,1,0], lines = ["#79daca","#ef9979"];
       const counts = [0,0];
       let mistakes = 0;
       lines.forEach((color,j) => {
         const y = 91 + j*172;
         g.line(53,y,746,y,"#243e4b",14);
         g.line(53,y,746,y,color,8);
+        for (let i=0; i<12; i++) {
+          const x = 54 + (i*58 + t*232) % 693;
+          g.circle(x,y,2.5,deep);
+        }
       });
       g.ctx.save();
       g.ctx.setLineDash([6,8]);
@@ -1762,11 +1772,14 @@
         const k = g.phase(t,0.085*i,0.26+0.085*i);
         g.path([[x-21,y],[x-21,y-30],[x,y-48],[x+21,y-30],[x+21,y]],paper,2,deep,true);
         g.rect(x-5,y-17,10,17, p);
+        word(g,x,y-21,i+1,17);
         if (k>0) {
-          const Y = y + (91 + assigned*172 - y) * k;
-          g.line(x,y,x,Y,lines[assigned],5);
+          const start = assigned ? y : y-48;
+          const Y = start + (91 + assigned*172 - start) * k;
+          g.line(x,start,x,Y,lines[assigned],5);
           g.circle(x,Y,7,paper,lines[assigned],2);
-          g.circle(x-25,y-48,8,lines[record],paper,1.5);
+          if (record) g.rect(x-33,y-56,16,16,lines[1],paper,1.5);
+          else g.circle(x-25,y-48,8,lines[0],paper,1.5);
         }
         if (k === 1) {
           counts[assigned]++;
@@ -1777,9 +1790,11 @@
           }
         }
       });
+      g.circle(278,48,9,lines[0],paper,1.5);
+      g.rect(269,294,18,18,lines[1],paper,1.5);
       word(g,400,56,"Üst hatta atanan  "+counts[0],23);
       word(g,400,311,"Alt hatta atanan  "+counts[1],23);
-      cap(g,g.choice ? "Çarpı  ·  kayıtla çelişen atama  "+mistakes : "Çatıdaki nokta abonelik kaydını gösterir");
+      cap(g,g.choice ? "Kayıtla çelişen bağlantı  ×  "+mistakes : "Çatıdaki daire veya kare aboneliği gösterir");
     },
   );
   scenes["tarihsel-veri-ve-haritalar"].choices = {

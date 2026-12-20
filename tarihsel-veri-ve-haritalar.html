@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tarihsel Veri ve Haritalar: Minard, Snow, Nüfus Tahminleri ve Kaynak Eleştirisi</title>
-<meta name="description" content="Tarih sayılarla ve haritalarla nasıl yapılır: Minard'ın 1812 haritasını kendi verisinden yeniden kur, Snow'un kolera haritasında uzaklık çözümlemesini çalıştır, dünya nüfusu tahminlerinin neden ayrıştığını gör ve kaynakları tart.">
+<meta name="description" content="Dükkânları yerinden oynatmadan mahalle sınırını değiştir. Sayı ve yoğunluğun ne zaman ayrıştığını gör, sonra Snow’un ve Minard’ın haritalarını başka kayıtlarla sına.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -94,13 +94,37 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 }
 </style>
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-toplum.js"></script>
 </head>
 <body class="app-page" data-page="tarihsel-veri-ve-haritalar">
 <main class="app-content">
 <h1>Tarihsel Veri ve Haritalar</h1>
-<p class="hint">Tarihçi yalnız anlatı okumaz; sayıları da okur: ordu mevcutları, ölüm kayıtları, vergi defterleri. Bu sayfada iki ünlü tarihî haritayı kendi verilerinden yeniden kuruyor, yayımlanmış sayıları birbirine karşı denetliyor, dünya nüfusu tahminlerinin neden tek bir çizgi olmadığını görüyor ve kaynakları tartıyorsun. Bütün sayılar açılmış kaynaklardan gelir ve tarihleriyle verilir; öğretim amaçlı örnekler açıkça işaretlidir.</p>
+
+<section class="field-study" id="mahalle-siniri" data-after-concepts aria-labelledby="sinir-baslik">
+  <h3 id="sinir-baslik">On dört dükkân, iki mahalle</h3>
+  <p>Bu hayalî planda her şerit bir hektar. Her tenteli dükkânı bir kez say. Sınırı dördüncü şeridin sağına çekersen toplam sayıda hangi mahalle öne geçer?</p>
+  <svg id="sinir-plan" viewBox="0 0 360 226" role="img" aria-label="Altı şeritte soldan sağa 3, 1, 3, 1, 3 ve 3 dükkân" aria-describedby="sinir-sonuc">
+    <defs>
+      <g id="tenteli-dukkan">
+        <rect x="-15" y="-7" width="30" height="23" rx="2" fill="#f1e4c8"/>
+        <path d="M-18 -5 L-13 -16 H13 L18 -5Z" fill="#ff957b"/>
+        <path d="M-9 -5 L-7 -16 M0 -5 V-16 M9 -5 L7 -16" stroke="#fff5d8" stroke-width="4"/>
+        <path d="M-11 16V2h8v14 M1 2h10v8H1Z" fill="#16334a"/>
+      </g>
+    </defs>
+    <g id="sinir-yerlesim"></g>
+  </svg>
+  <div class="field-row">
+    <label for="sinir-konum">Batıdaki alan <b id="sinir-alan"></b></label>
+    <input id="sinir-konum" type="range" min="1" max="5" value="3" step="1">
+  </div>
+  <label for="sinir-birim"><input type="checkbox" id="sinir-birim">Hektar başına karşılaştır</label>
+  <output id="sinir-sonuc" for="sinir-konum sinir-birim" aria-live="polite"></output>
+  <p>Sınırı geri al. Hangi konumda iki mahallede hem toplam hem de yoğunluk eşit? Bunu dükkânların yerini değiştirmeden nasıl başardın?</p>
+</section>
+
 
 <div class="tv-tabs" role="tablist" aria-label="Tarihsel veri konuları">
 <button type="button" class="app-btn-ghost" id="tab-min" role="tab" aria-controls="panel-min" aria-selected="true" tabindex="0">01 · Minard: 1812 seferi</button>
@@ -365,7 +389,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
     <button type="button" class="app-btn-ghost" id="iki-halka-haritada">İki bölgeyi Broad Street haritasında gör</button>
   </div>
 </section>
-<details class="tv-sources"><summary>Veri, yöntem, sayı biçimi ve komşu sayfalar</summary>
+<details class="tv-sources" data-reading-sources><summary>Veri, yöntem, sayı biçimi ve komşu sayfalar</summary>
 <p>Minard ve Snow verileri R dilindeki HistData paketinden (Rdatasets kopyası) 13 Kasım 2026'da indirildi ve sayfaya gömüldü; Snow koordinatları üç ondalığa yuvarlandı. Snow'un sayıları Project Gutenberg'deki 1855 baskısından, nüfus tahminleri Wikipedia tablosundan aynı gün okundu. Özgün haritaların görüntüleri kullanılmadı; bütün çizimler bu verilerden yapıldı.</p>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir, on bin ve üstündeki sayılarda binler dar boşlukla ayrılır. R tuşu (bir form denetiminde değilken) etkin sekmeyi sıfırlar. Snow haritasındaki işaret fareyle ya da parmakla sürüklenebilir, kaydırıcılarla da taşınabilir.</p>
 <p>Komşu sayfalar: <a href="salgin-modelleri-sir.html">Salgın Modelleri (SIR)</a>, <a href="nufus-ekolojisi.html">Nüfus Ekolojisi</a>, <a href="regresyon-ve-korelasyon.html">Regresyon ve Korelasyon</a> (ilişki ve nedensellik), <a href="bilim-tarihinden-deneyler.html">Bilim Tarihinden Deneyler</a>, <a href="roma-hukuku.html">Roma Hukuku</a>.</p>
@@ -1074,6 +1098,44 @@ new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; reques
 new MutationObserver(() => { snow.cells = null; drawActive(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 minChecksRender(); minUpdate(); snowGrandRender(); snowEpi(); snowUpdate(); popFlagTable(); $('popYear2').value = POP_DEF.popYear2; popUpdate(); mulUpdate(); srcRender();
 setTab('min');
+})();
+</script>
+<script>
+(() => {
+  const lots = [3, 1, 3, 1, 3, 3];
+  const split = document.getElementById("sinir-konum");
+  const perArea = document.getElementById("sinir-birim");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function survey() {
+    const k = Number(split.value);
+    const west = lots.slice(0, k).reduce((a,b) => a+b), east = 14-west;
+    const left = perArea.checked ? west/k : west, right = perArea.checked ? east/(6-k) : east;
+    const x = 18 + 54*k;
+    document.getElementById("sinir-alan").textContent = k + " ha";
+    split.setAttribute("aria-valuetext", "Batı " + k + " hektar, doğu " + (6-k) + " hektar");
+    const blocks = lots.map((count, i) => {
+      const middle = 45 + 54*i;
+      const shops = (count === 1 ? [101] : [58,101,144]).map(y =>
+        '<use href="#tenteli-dukkan" x="' + middle + '" y="' + y + '"/>').join("");
+      return '<rect x="' + (middle-25) + '" y="34" width="50" height="134" rx="4" fill="' +
+        (i < k ? "#185963" : "#504574") + '"/>' + shops;
+    });
+    document.getElementById("sinir-yerlesim").innerHTML =
+      '<text x="' + (18+k*27) + '" y="24" fill="#75ebd3">Batı</text>' +
+      '<text x="' + (342-(6-k)*27) + '" y="24" fill="#d7c5ff">Doğu</text>' + blocks.join("") +
+      '<path d="M' + x + ' 29v145" stroke="#ffe391" stroke-width="4" stroke-dasharray="7 4"/>' +
+      '<text x="90" y="195" fill="#75ebd3">Batı · ' + fmt(left) + '</text>' +
+      '<text x="270" y="195" fill="#d7c5ff">Doğu · ' + fmt(right) + '</text>' +
+      '<text x="180" y="216">' + (perArea.checked ? "Dükkân / hektar" : "Toplam dükkân") + '</text>';
+    const comparison = left === right ? "İki taraf eşit." : (left > right ? "Batı" : "Doğu") +
+      (perArea.checked ? " daha yoğun." : " daha çok dükkâna sahip.");
+    document.getElementById("sinir-sonuc").textContent = (perArea.checked ?
+      "Batıda " + west + " / " + k + " = " + fmt(left) + ", doğuda " + east + " / " + (6-k) + " = " + fmt(right) + " dükkân/ha. " :
+      "Batıda " + k + " hektarda " + west + ", doğuda " + (6-k) + " hektarda " + east + " dükkân var. ") + comparison;
+  }
+  split.addEventListener("input", survey);
+  perArea.addEventListener("change", survey);
+  survey();
 })();
 </script>
 </body>

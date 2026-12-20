@@ -1,4 +1,6 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Anlambilim ve Edimbilim: Anlam İlişkileri, Frege, Kapsam, Grice, Söz Edimleri</title><meta name="description" content="Dil nasıl anlam taşır? Sözcük çiftlerini sınıflandır, gerektirmeyi sınayan durumları gör, niceleyici kapsamını küçük dünyalarda dene, bir çıkarımın iptal edilip edilemediğini sına, söz edimlerinin koşullarını boz."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Anlambilim ve Edimbilim: Anlam İlişkileri, Frege, Kapsam, Grice, Söz Edimleri</title><meta name="description" content="Dil nasıl anlam taşır? Sözcük çiftlerini sınıflandır, gerektirmeyi sınayan durumları gör, niceleyici kapsamını küçük dünyalarda dene, bir çıkarımın iptal edilip edilemediğini sına, söz edimlerinin koşullarını boz."><link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<script src="shared/app.js"></script><style>
 .ab-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.ab-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.ab-intro h2{font-size:.95rem;margin:0 0 6px}.ab-intro p{font-size:.84rem;line-height:1.7;margin:0}
 .ab-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.ab-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.ab-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .ab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}.ab-grid>div,.ab-grid>aside{min-width:0}
@@ -39,9 +41,85 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </style><link rel="stylesheet" href="shared/workshop-response.css"><script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
 </head>
-<body class="app-page" data-page="anlambilim-ve-edimbilim"><main class="app-content"><h1>Anlambilim ve Edimbilim: Dil Nasıl Anlam Taşır?</h1><p class="hint">“Bazı öğrenciler geldi” cümlesi hepsinin gelmediğini söyler mi, yoksa yalnız sezdirir mi? Sözcükler arasındaki ilişkileri sınıflandır, cümlelerin birbirini gerektirip gerektirmediğini durumları tek tek sayarak gör, bir cümlenin iki okunuşunu küçük dünyalarda sına, bir çıkarımı iptal etmeyi dene ve bir sözün “olmadığı” koşulları kendin kur.</p>
+<body class="app-page" data-page="anlambilim-ve-edimbilim"><main class="app-content"><h1>Anlambilim ve Edimbilim</h1>
+<section id="uc-film" class="field-study" data-after-concepts aria-labelledby="film-soru">
+  <h3 id="film-soru">Bir eleştirmen her filmi izledi mi?</h3>
+  <p>Jüride Ece ve Mert var. Çizelgeye göre ilk iki filmi Ece, sonuncuyu Mert izledi. Önce son filme Ece’yi de ekle. Sonra bir filmi seyircisiz bırak. Hangi adımda iki sorunun da yanıtı değişir?</p>
+  <svg viewBox="0 0 322 210" role="img" aria-labelledby="film-soru" aria-describedby="film-yorum">
+    <defs>
+      <pattern id="film-delik" width="14" height="12" patternUnits="userSpaceOnUse">
+        <rect x="2" y="3" width="8" height="6" rx="1" fill="#8399af"/>
+      </pattern>
+    </defs>
+    <rect x="75" y="12" width="210" height="12" fill="url(#film-delik)"/>
+    <rect x="75" y="72" width="210" height="12" fill="url(#film-delik)"/>
+    <g fill="#233e57">
+      <rect x="78" y="26" width="64" height="44" rx="4"/>
+      <rect x="148" y="26" width="64" height="44" rx="4"/>
+      <rect x="218" y="26" width="64" height="44" rx="4"/>
+    </g>
+    <path d="M90 46 L101 31 L112 45 L121 35 L130 46 Z" fill="#f5e1b4"/>
+    <path d="M160 36 q5 -6 10 0t10 0t10 0t10 0 M160 44 q5 -6 10 0t10 0t10 0t10 0" fill="none" stroke="#6cdccd" stroke-width="2"/>
+    <path d="M253 30 A9 9 0 1 0 261 42 A10 10 0 0 1 253 30" fill="#ffcf77"/>
+    <text x="110" y="64">Dağ</text><text x="180" y="64">Deniz</text><text x="250" y="64">Ay</text>
+    <text x="39" y="116">Ece</text><text x="39" y="156">Mert</text><text x="39" y="192">İzleyen</text>
+    <g id="film-bilet"></g>
+  </svg>
+  <div class="field-row">
+    <label for="film-dag">Dağ</label>
+    <select id="film-dag"><option>Ece</option><option>Mert</option><option>İkisi de</option><option>Hiçbiri</option></select>
+  </div>
+  <div class="field-row">
+    <label for="film-deniz">Deniz</label>
+    <select id="film-deniz"><option>Ece</option><option>Mert</option><option>İkisi de</option><option>Hiçbiri</option></select>
+  </div>
+  <div class="field-row">
+    <label for="film-ay">Ay</label>
+    <select id="film-ay"><option>Ece</option><option selected>Mert</option><option>İkisi de</option><option>Hiçbiri</option></select>
+  </div>
+  <output id="film-yorum" aria-live="polite" for="film-dag film-deniz film-ay"></output>
+  <p>Ece üç filmi de izlerken en az bir filmin hiç izlenmediği bir çizelge kurabilir misin? Denediklerini sıralamak yerine Ece’nin satırını göstererek açıkla.</p>
+</section>
+<script>
+(() => {
+  const el = id => document.getElementById("film-" + id);
+  const films = ["Dağ", "Deniz", "Ay"], critics = ["Ece", "Mert"];
+  function update() {
+    const choices = ["dag", "deniz", "ay"].map(id => el(id).value);
+    const counts = [0, 0, 0];
+    let tickets = "";
+    const complete = critics.filter((name, row) => {
+      const y = 111 + row * 40;
+      const viewed = choices.map((choice, column) => {
+        const seen = choice === name || choice === "İkisi de";
+        const x = 110 + 70 * column;
+        if (seen) counts[column]++;
+        tickets += '<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(seen ? "#6cdccd" : "#243a51")+'" stroke="#95abbf"/>';
+        if (seen) tickets += '<path d="M'+(x-7)+' '+y+'l5 5 9-10" fill="none" stroke="#102032" stroke-width="3"/>';
+        return seen;
+      });
+      if (viewed.every(Boolean)) {
+        tickets += '<rect data-izledi="'+name+'" x="77" y="'+(y-18)+'" width="206" height="36" rx="16" stroke="#ffcf77" stroke-width="2" fill="none"/>';
+        return true;
+      }
+      return false;
+    });
+    counts.forEach((n,i) => {
+      tickets += '<text data-kisi="'+n+'" x="'+(110+70*i)+'" y="192" fill="'+(n ? "#f3f8ff" : "#ffaca4")+'">'+n+'</text>';
+    });
+    el("bilet").innerHTML = tickets;
+    const missed = films.filter((_,i) => !counts[i]);
+    const every = missed.length ? "Hayır. İzlenmeyen filmler arasında "+missed.join(" ve ")+" var." : "Evet. Her sütunda en az bir işaret var.";
+    const same = complete.length ? "Evet. "+complete.join(" ve ")+" için satır boyunca üç işaret var." : "Hayır. İki satırda da boşluk var.";
+    el("yorum").textContent = "Her film izlendi mi? "+every+" Üçünü de izleyen biri var mı? "+same;
+  }
+  document.getElementById("uc-film").addEventListener("input", update);
+  update();
+})();
+</script>
 
-<section class="ab-intro" aria-label="Alanın temel soruları"><article><h2>İki komşu alan</h2><p><b>Anlambilim</b> sözcüklerin ve cümlelerin kendi anlamını inceler: bir cümle hangi durumlarda doğrudur, hangi cümle hangisini gerektirir? <b>Edimbilim</b> konuşucunun bir bağlamda söyleyerek ne kastettiğini inceler. Grice'ın, sözcüklerin kalıcı anlamı ile konuşucunun bir sözle kastettiği arasında yaptığı ayrım alanın temel taşlarındandır.</p></article><article><h2>Alan nasıl bilir?</h2><p>Başlıca veri, dili konuşanların yargılarıdır: “Bu iki cümle birlikte doğru olabilir mi?”, “Bu söz tuhaf mı?” Kuramlar bu yargıları öngörebilmelidir. Biçimsel anlambilimde gerektirme ilişkileri kuramları sınamanın temel verisidir; edimbilim iptal ve olumsuzlama gibi sınamalar, deneyler ve gerçek konuşma kayıtları kullanır. Yargıların ne kadar kararlı olduğu da ayrı bir sorudur.</p></article><article><h2>Komşu sayfalar</h2><p>Önermelerin biçimi ve doğruluk tabloları için <a href="mantik-ve-argumantasyon.html">mantık ve argümantasyon</a>; söz dizimin anlam için yetip yetmediği tartışması (Çin odası) için <a href="felsefi-dusunce-deneyleri.html">felsefi düşünce deneyleri</a>; sözcüklerin kökeni ve anlam değişmesi için <a href="etimoloji-ve-dil-aileleri.html">etimoloji ve dil aileleri</a>. Öbek yapısı, biçimbirimler ve cümle ağaçları <a href="sozdizimi-ve-dilbilgisi.html">söz dizimi ve dil bilgisi</a> sayfasının konusudur.</p></article></section>
+
+<details class="reading-further"><summary>Anlamı incelerken hangi verileri kullanırız?</summary><section class="ab-intro" aria-label="Alanın temel soruları"><article><h2>İki komşu alan</h2><p><b>Anlambilim</b> sözcüklerin ve cümlelerin kendi anlamını inceler: bir cümle hangi durumlarda doğrudur, hangi cümle hangisini gerektirir? <b>Edimbilim</b> konuşucunun bir bağlamda söyleyerek ne kastettiğini inceler. Grice'ın, sözcüklerin kalıcı anlamı ile konuşucunun bir sözle kastettiği arasında yaptığı ayrım alanın temel taşlarındandır.</p></article><article><h2>Alan nasıl bilir?</h2><p>Başlıca veri, dili konuşanların yargılarıdır: “Bu iki cümle birlikte doğru olabilir mi?”, “Bu söz tuhaf mı?” Kuramlar bu yargıları öngörebilmelidir. Biçimsel anlambilimde gerektirme ilişkileri kuramları sınamanın temel verisidir; edimbilim iptal ve olumsuzlama gibi sınamalar, deneyler ve gerçek konuşma kayıtları kullanır. Yargıların ne kadar kararlı olduğu da ayrı bir sorudur.</p></article><article><h2>Komşu sayfalar</h2><p>Önermelerin biçimi ve doğruluk tabloları için <a href="mantik-ve-argumantasyon.html">mantık ve argümantasyon</a>; söz dizimin anlam için yetip yetmediği tartışması (Çin odası) için <a href="felsefi-dusunce-deneyleri.html">felsefi düşünce deneyleri</a>; sözcüklerin kökeni ve anlam değişmesi için <a href="etimoloji-ve-dil-aileleri.html">etimoloji ve dil aileleri</a>. Öbek yapısı, biçimbirimler ve cümle ağaçları <a href="sozdizimi-ve-dilbilgisi.html">söz dizimi ve dil bilgisi</a> sayfasının konusudur.</p></article></section></details>
 
 <div class="ab-tabs" role="tablist" aria-label="Anlambilim ve edimbilim bölümleri"><button type="button" class="app-btn-ghost" id="tab-sozcuk" role="tab" aria-controls="panel-sozcuk" aria-selected="true" tabindex="0">01 · Sözcük anlamı</button><button type="button" class="app-btn-ghost" id="tab-gonderge" role="tab" aria-controls="panel-gonderge" aria-selected="false" tabindex="-1">02 · Anlam, gönderge, gerektirme</button><button type="button" class="app-btn-ghost" id="tab-kapsam" role="tab" aria-controls="panel-kapsam" aria-selected="false" tabindex="-1">03 · Niceleyiciler ve kapsam</button><button type="button" class="app-btn-ghost" id="tab-edim" role="tab" aria-controls="panel-edim" aria-selected="false" tabindex="-1">04 · Grice, sezdirim, önvarsayım</button><button type="button" class="app-btn-ghost" id="tab-soz" role="tab" aria-controls="panel-soz" aria-selected="false" tabindex="-1">05 · Söz edimleri ve gösterim</button></div>
 
@@ -297,7 +375,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="ab-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
+<details class="ab-sources" data-reading-sources><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/frege/" rel="noopener">Gottlob Frege</a>, <a href="https://plato.stanford.edu/entries/implicature/" rel="noopener">Implicature</a>, <a href="https://plato.stanford.edu/entries/presupposition/" rel="noopener">Presupposition</a>, <a href="https://plato.stanford.edu/entries/speech-acts/" rel="noopener">Speech Acts</a>.</li>
 <li>Wikipedia (İngilizce): <a href="https://en.wikipedia.org/wiki/Opposite_(semantics)" rel="noopener">Opposite (semantics)</a>, <a href="https://en.wikipedia.org/wiki/Hyponymy_and_hypernymy" rel="noopener">Hyponymy and hypernymy</a>, <a href="https://en.wikipedia.org/wiki/Polysemy" rel="noopener">Polysemy</a>, <a href="https://en.wikipedia.org/wiki/Componential_analysis" rel="noopener">Componential analysis</a>, <a href="https://en.wikipedia.org/wiki/Prototype_theory" rel="noopener">Prototype theory</a>, <a href="https://en.wikipedia.org/wiki/Cognitive_semantics" rel="noopener">Cognitive semantics</a>, <a href="https://en.wikipedia.org/wiki/Formal_semantics_(natural_language)" rel="noopener">Formal semantics (natural language)</a>, <a href="https://en.wikipedia.org/wiki/Scope_(formal_semantics)" rel="noopener">Scope (formal semantics)</a>, <a href="https://en.wikipedia.org/wiki/Cooperative_principle" rel="noopener">Cooperative principle</a>, <a href="https://en.wikipedia.org/wiki/Paul_Grice" rel="noopener">Paul Grice</a>, <a href="https://en.wikipedia.org/wiki/Scalar_implicature" rel="noopener">Scalar implicature</a>, <a href="https://en.wikipedia.org/wiki/Relevance_theory" rel="noopener">Relevance theory</a>, <a href="https://en.wikipedia.org/wiki/J._L._Austin" rel="noopener">J. L. Austin</a>, <a href="https://en.wikipedia.org/wiki/Speech_act" rel="noopener">Speech act</a>, <a href="https://en.wikipedia.org/wiki/Illocutionary_act" rel="noopener">Illocutionary act</a>, <a href="https://en.wikipedia.org/wiki/Felicity_conditions" rel="noopener">Felicity conditions</a>, <a href="https://en.wikipedia.org/wiki/Deixis" rel="noopener">Deixis</a>.</li>
 <li>Wiktionary: <a href="https://en.wiktionary.org/wiki/%C3%A7ay" rel="noopener">çay</a> (iki ayrı köken).</li>

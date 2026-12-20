@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
   "field": "Sanat ve Müzik",
   "level": "Lise–Lisans",
   "minutes": 32,
-  "tagline": "İki elin aynı anda başlasın. Biri iki, öteki üç kez vursun. Dört vuruşa geçtiğinde ritmin ortasında neyin değiştiğini duy ve say.",
-  "hook": "Masaya iki elinle birden vur. Sol elin turun tam ortasında yine masaya değsin. Sağ elin bu sırada üç eşit vuruş tutuyorsa soldaki sese denk gelecek mi? Bir de sağ elinle dört vuruş tutmayı dene.",
+  "tagline": "Bir elin iki, öteki üç kez vuruyor. Birlikte başladığın ritmi tek adım kaydır. Buluşma yerinin nasıl değiştiğini, bazen neden hiç buluşamadığını gör.",
+  "hook": "Ellerinin hızını değiştirmeden ortak vuruşları yok edebilir misin? Sol elinle masaya iki kez vur. Sağ elinle aynı süreye eşit aralıklı üç vuruş sığdır. Önce birlikte başla, sonra sağ elinin ilk vuruşunu biraz geciktir.",
   "predict": "İlk vuruşu sıfır sayarsan altıncı adımda hangi eli ya da elleri duyacaksın? Bir sonraki tur başlayana kadar kaç kez buluşacaklar?",
   "transfer": {
     "prompt": "Bir davulcu 12 eşit zaman diliminde üç, diğeri dört eşit aralıklı vuruş yapıyor. İlk vuruşları birlikteyse aynı döngü içinde bir daha buluşurlar mı?",
     "answer": "Başlangıca sıfır dersen ilk davulcu 0, 4 ve 8’de, ikincisi 0, 3, 6 ve 9’da vurur. Üçle dördün en küçük ortak katı 12’dir. Yeniden buluştukları an bir sonraki döngünün başlangıcıdır."
   },
-  "bigIdea": "Bir turu on iki eşit adıma böl. İki vuruş için altışar, üç vuruş için dörder, dört vuruş için üçer adım ilerlersin. Altıya üçer adımla ulaşabilirsin. Dörder adımla ilerlerken altıyı atlar, dörtten sekize geçersin.",
+  "bigIdea": "On iki eşit adımı bir tur say. Sol el iki kez vuruyorsa her vuruştan sonra altı adım bekler. Sağ el üç kez vuruyorsa dört adım bekler. İkisini aynı çizgiye yazarsan adım numaraları kesiştiğinde ellerinin birlikte vurduğunu görürsün.",
   "story": [
     "Bir kâğıda saat kadranı çiz. Tepeye 12 yerine sıfır yaz. Sol elin yalnız tepede ve altıda masaya vursun. Sağ elin sıfır, dört ve sekizde vursun. Şimdi bütün vuruşları sıraya diz. İki elin birden vurduğu ilk anı, sağ elin tek vuruşu, solun cevabı ve sağın bir vuruşu daha izler. İki ses bir daha ne zaman birleşir?",
     "Aynı kadranda bu kez sağ elinle çeyrekleri işaretle. Sıfırdan üçe, oradan altıya vardığında sol elin de masaya değer. Sol el başından beri aynı işi yaptı. Birlikte duyduğun seslerin sayısını değiştiren, öteki elin aynı süreyi nasıl böldüğü oldu.",
@@ -21,28 +21,54 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
   ],
   "core": [
     {
-      "heading": "Yazılan alt birim ile duyulan ana vuruş",
-      "body": "Payda nota değerini, pay da ölçünün bu değerden kaç tane içerdiğini verir. Dörtlük = 120 temposunda bir dörtlük yarım saniye, bir sekizlik çeyrek saniyedir. 6/8 altı sekizlikten oluşur. Yaygın 3 + 3 gruplamasında her ana vuruş üç sekizlik, yani 0,75 saniye sürer. Ölçü aynı kaldığı hâlde alt bölümle ana vuruş farklı süreler taşır.",
-      "formula": "t<sub>birim</sub> = (60 / BPM) · (4 / payda), t<sub>ölçü</sub> = pay · t<sub>birim</sub>",
-      "formulaNote": "BPM burada bir dakikadaki dörtlük nota sayısıdır. t saniye cinsinden süreyi gösterir."
-    },
-    {
-      "heading": "9/8'de grup, vurguyu tanımlar",
-      "body": "Dokuz sekizlik toplamı sabit kalır; değişen şey kalın aksan çizgilerinin yere düşmesidir. 3+3+3 üç eşit grubu vurgular ve bu sayfada düz 9/8 sayılır. 3+2+2+2 gibi dizilimlerde üçlü grup var ama düzen 3+3+3 olmadığı için aksak etiketi gelir. 2+2+2+3'te de üçlü son gruptadır; yine aksaktır. Grupların toplamı dokuz değilse sınıflandırma geçersiz döner.",
-      "formula": "gruplar → toplam 9 ; 3+3+3 → düz ; en az bir 3 ve düzen ≠ 3+3+3 → aksak",
-      "formulaNote": "Gerçek icrada hafif rubato ve süsleme vurguyu kaydırır; model sekizlikleri eşit uzunlukta çizer."
-    },
-    {
-      "heading": "İki farklı sayacın buluştuğu yer",
-      "body": "Animasyonda bir tura sığan vuruşları saydın. Atölyedeki a ve b ise vuruşlar arasındaki adım sayısını gösteriyor. Bir el her üç, öteki her iki adımda bir vurursa ilk ortak pozitif adım altıdır. İkisini de tam bölen bir sayı aramıyoruz. Hem üçün hem ikinin katı olan en küçük pozitif sayıyı, yani EKOK’u arıyoruz.",
+      "heading": "Bir turu ortak birimlere böl",
+      "body": "İki vuruşla üç vuruşu aynı süreye nasıl sığdırırsın? Turu altı eşit parçaya böl. Bir el her üç adımda, öteki her iki adımda bir vursun. Bu iki ayrı düzeni üst üste duyduğunda bir poliritim kurmuş olursun.",
       "formula": "İlk yeniden buluşma = EKOK(a, b)",
-      "formulaNote": "Sıfırda başlayan tur altıncı adımda biter. Cetvel iki sınırı da gösteriyor. Sağ sınır yeni turun ilk vuruşu olduğu için ilk turun sayımına yalnız sol sınırı al."
+      "formulaNote": "Sıfırda başlayan tur altıncı adımda biter. Cetvel iki sınırı da gösteriyor. Sağ sınır yeni turun ilk vuruşu olduğu için ilk turun sayımına yalnız sol sınırı al.",
+      "further": [
+        "Animasyonda bir tura sığan vuruşları saydın. Atölyedeki a ve b ise vuruşlar arasındaki adım sayısını gösteriyor. Bir el her üç, öteki her iki adımda bir vurursa ilk ortak pozitif adım altıdır. İkisini de tam bölen bir sayı aramıyoruz. Hem üçün hem ikinin katı olan en küçük pozitif sayıyı, yani EKOK’u arıyoruz."
+      ],
+      "more": "Vuruş sayısından adım aralığına geç",
+      "advancedFormula": true
     },
     {
-      "heading": "Ortak bir bölen turu kısaltır",
-      "body": "Her dört ve her altı adımda bir vuran iki eli düşün. Dördün katları 4, 8, 12 diye, altının katları 6, 12 diye gider. İlk ortak değer 12. İki aralığı çarptığında 24 bulman, paylaştıkları 2 çarpanını iki kez hesaba katmandan kaynaklanıyor.",
+      "heading": "Başlangıç çizgisini bir kez say",
+      "body": "İlk vuruş sıfırda. Bir el 0 ve 6’da, öteki 0, 4 ve 8’de vuruyor. İkisi 12’de yeniden buluşsa da bu nokta artık ikinci turun başı. Her buluşmayı yalnızca girdiği turda say.",
       "formula": "EKOK(a, b) = a × b / EBOB(a, b)",
-      "formulaNote": "En büyük ortak bölen EBOB ile gösterilir. Bu örnekte EBOB(4, 6) = 2 olduğu için 24’ü ikiye bölüyoruz."
+      "formulaNote": "En büyük ortak bölen EBOB ile gösterilir. Bu örnekte EBOB(4, 6) = 2 olduğu için 24’ü ikiye bölüyoruz.",
+      "further": [
+        "Her dört ve her altı adımda bir vuran iki eli düşün. Dördün katları 4, 8, 12 diye, altının katları 6, 12 diye gider. İlk ortak değer 12. İki aralığı çarptığında 24 bulman, paylaştıkları 2 çarpanını iki kez hesaba katmandan kaynaklanıyor."
+      ],
+      "more": "Ortak katları kullanarak tekrar süresini bul",
+      "advancedFormula": true
+    },
+    {
+      "heading": "Bir adım kaç saniye?",
+      "body": "Temponun hangi notayı saydığını öğren. Dakikada 120 dörtlük varsa bir dörtlük yarım saniye sürer. 4/4’lük bir ölçüde dört dörtlük vardır. Aynı tempoda bu ölçüyü iki saniyede tamamlarsın.",
+      "formula": "t<sub>birim</sub> = (60 / BPM) · (4 / payda), t<sub>ölçü</sub> = pay · t<sub>birim</sub>",
+      "formulaNote": "BPM burada bir dakikadaki dörtlük nota sayısıdır. t saniye cinsinden süreyi gösterir.",
+      "further": [
+        "Payda nota değerini, pay da ölçünün bu değerden kaç tane içerdiğini verir. Dörtlük = 120 temposunda bir dörtlük yarım saniye, bir sekizlik çeyrek saniyedir. 6/8 altı sekizlikten oluşur. Yaygın 3 + 3 gruplamasında her ana vuruş üç sekizlik, yani 0,75 saniye sürer. Ölçü aynı kaldığı hâlde alt bölümle ana vuruş farklı süreler taşır.",
+        "<strong>Metronomdaki 120 hangi notayı sayıyor?</strong> Metronomun dörtlük notaya dakikada 120 vuruş verdiğini düşün. 4/4’lük ve 6/8’lik birer ölçü kaç saniye sürer? 6/8’i sayarken sekizlik alt bölümlerin süresiyle üç sekizlikten oluşan ana vuruşun süresini ayır.",
+        "Dörtlük 60/120 = 0,5 saniye sürer. 4/4’lük ölçüde dört tane var. Bir ölçü iki saniye eder.",
+        "Bir sekizlik dörtlüğün yarısı kadar, yani 0,25 saniye sürer. 6/8’lik ölçüde altı sekizlik toplam 1,5 saniyedir.",
+        "Metronomun referansı dörtlük olarak kalır. 6/8’i yaygın 3 + 3 gruplamasıyla sayarsan her ana vuruş üç sekizlik, yani 0,75 s sürer. İki ana vuruş da altı sekizlik de aynı ölçü süresini verir.",
+        "Metronomdaki her tık noktalı dörtlük olsaydı üç sekizliği tek tıkta çalardın. Aynı 120 sayısıyla iki tık bir saniye ederdi.",
+        "Dörtlük nota dakikada 120 kez vuruluyorsa dörtlük 0,50 s, sekizlik 0,25 s sürer. 4/4 ölçüsünde dört dörtlük 2 s, 6/8 ölçüsünde altı sekizlik 1,50 s eder. Ancak bir müzisyen “120” ile noktalı dörtlüğü kastediyorsa 6/8’in iki ana vuruşu toplam 1 s sürer. Bu yüzden tempo sayısının yanında nota birimini de okumak gerekir."
+      ],
+      "more": "Metronomda saydığın notayı değiştir",
+      "advancedFormula": true
+    },
+    {
+      "heading": "Vurgunun yerini değiştir",
+      "body": "Dokuz eşit sekizlik say. Önce her üçüncü adımda başa dönüyormuş gibi 3 + 3 + 3 say. Sonra 3 + 2 + 2 + 2’yi dene. Toplam süreyi koruduğun hâlde vurguların arasındaki süreler değişiyor.",
+      "formula": "gruplar → toplam 9 ; 3+3+3 → düz ; en az bir 3 ve düzen ≠ 3+3+3 → aksak",
+      "formulaNote": "Gerçek icrada hafif rubato ve süsleme vurguyu kaydırır; model sekizlikleri eşit uzunlukta çizer.",
+      "further": [
+        "Dokuz sekizlik toplamı sabit kalır; değişen şey kalın aksan çizgilerinin yere düşmesidir. 3+3+3 üç eşit grubu vurgular ve bu sayfada düz 9/8 sayılır. 3+2+2+2 gibi dizilimlerde üçlü grup var ama düzen 3+3+3 olmadığı için aksak etiketi gelir. 2+2+2+3'te de üçlü son gruptadır; yine aksaktır. Grupların toplamı dokuz değilse sınıflandırma geçersiz döner."
+      ],
+      "more": "Aksak ölçüde uzun ve kısa grupları oku",
+      "advancedFormula": true
     }
   ],
   "lab": {
@@ -51,23 +77,23 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
       {
         "title": "Varsayılan 4/4'te süreler",
         "predict": "Dakikada 96 dörtlük sayıyorsan 4/4’lük bir ölçüyü kaç saniyede tamamlarsın? Her kutuya düşen süreyi de tahmin et.",
-        "do": "Ölçü sekmesinde denetimleri sıfırlamadan bırak veya <strong>Sıfırla</strong>ya bas. <strong>Ölçü süresi</strong>, <strong>Birim nota süresi</strong> ve <strong>Ölçü işareti</strong> kartlarını oku.",
-        "observe": "Zaman imzası 4/4 görünür. Ölçü süresi yaklaşık 2,50 s, vuruş süresi yaklaşık 0,63 s yazılır; tuvalde dört eşit kutu çizilir, birinci vuruş vurgulu renkte.",
-        "explain": "t<sub>vuruş</sub> = (60/96)·(4/4) = 0,625 s → ekranda 0,63 s; t<sub>ölçü</sub> = 4·0,625 = 2,50 s. BPM dörtlük başına olduğu için payda 4 iken ölçek çarpanı 1'dir."
+        "do": "Ölçü bölümünde Sıfırla’ya bas. Önce dört dörtlüğün toplam süresini kendin hesapla. Sonra birim nota süresiyle ölçü süresini karşılaştır.",
+        "observe": "Dört eşit kutudan ilki vurgulu. Her dörtlük yaklaşık 0,63 saniye, bütün ölçü 2,50 saniye sürüyor.",
+        "explain": "Bir dörtlük tam olarak 60 / 96 = 0,625 saniye. Gösterge bunu iki basamağa yuvarlıyor. Dörtle çarpmadan önce yuvarlarsan toplamı 2,52 saniye bulursun. Aradaki 0,02 saniyelik fark bundan doğar."
       },
       {
         "title": "Payda 8 olunca kutunun süresi nasıl değişir?",
         "predict": "Dörtlük = 96 ve pay 4 olarak kalsın. Paydayı 4’ten 8’e getirirsen tek kutunun süresi ve ölçünün toplam süresi nasıl değişir?",
-        "do": "Ölçü sekmesinde <strong>Nota değeri (payda)</strong> menüsünden 8'i seç. Payı 4 bırak; kartları yeniden oku.",
+        "do": "Ölçü bölümünde payı dörtte tut, nota değerini sekizliğe getir. Kutu sayısının ve her kutuya düşen sürenin nasıl değiştiğini izle.",
         "observe": "Vuruş süresi yaklaşık 0,31 s olur; ölçü süresi yaklaşık 1,25 s. Zaman imzası 4/8 görünür; kutu sayısı değişmez, kutular aynı genişlikte kalır çünkü tuvale pay kadar vuruş çizilir.",
         "explain": "Payda iki katına çıkınca (4→8) çarpan 4/payda yarıya iner: vuruş 0,625 s'den 0,3125 s'ye düşer. Ölçü hâlâ dört vuruş taşır ama her vuruş sekizlik değerinde sayıldığı için toplam ölçü süresi yarılanır."
       },
       {
         "title": "Düz ile aksak 9/8",
-        "predict": "Hazır dizilimde 3+3+3 ile 3+2+2+2 seçildiğinde <strong>Öğretim sınıfı</strong> kartı hangi etiketleri gösterir?",
-        "do": "Aksak sekmesinde <strong>Hazır 9/8 dizilimi</strong> menüsünden önce 3 + 3 + 3 (düz), sonra 3 + 2 + 2 + 2'yi seç. Grup dizisi ve sınıf kartlarını karşılaştır.",
+        "predict": "Aynı dokuz sekizliği 3 + 3 + 3 ve 3 + 2 + 2 + 2 diye gruplarsan ikinci vurgu ve son vurgu nerelere gelir?",
+        "do": "Aksak bölümünde 3 + 3 + 3 ile 3 + 2 + 2 + 2’yi sırayla seç. İlk sekizliği bir say. Her grup başının kaçıncı sekizliğe denk geldiğini yaz.",
         "observe": "3+3+3'te sınıf düz 9/8 yazar; durum satırı üç eşit grup olduğunu ve aksak sayılmadığını söyler. 3+2+2+2'de sınıf aksak 9/8 olur; aksan çizgileri ilk sekizlikte kalın, sonraki gruplarda grup başlarında tekrar kalınlaşır.",
-        "explain": "Sınıflandırma yalnızca grup sayılarına bakar: toplam 9, 3+3+3 ise düz; en az bir 3'lü grup var ve düzen 3+3+3 değilse aksak. İkisi de aynı toplam sekizlik uzunluğundadır, vurgu döngüsü farklıdır."
+        "explain": "Grubun başına vurgu koyarsan 3 + 3 + 3 düzeninde vurguların arası hep üç sekizlik sürer. 3 + 2 + 2 + 2 düzeninde ilk aralık daha uzundur. İki ölçünün de bitiş anı aynı kalır."
       },
       {
         "title": "Aynı ritmi daha ince böl",
@@ -94,15 +120,14 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
     }
   ],
   "worked": {
-    "title": "Metronomdaki 120 hangi notayı sayıyor?",
-    "prompt": "Metronomun dörtlük notaya dakikada 120 vuruş verdiğini düşün. 4/4’lük ve 6/8’lik birer ölçü kaç saniye sürer? 6/8’i sayarken sekizlik alt bölümlerin süresiyle üç sekizlikten oluşan ana vuruşun süresini ayır.",
+    "title": "Üç vuruşu iki adım geciktir",
+    "prompt": "Sol el 0 ve 6’da, sağ el 0, 4 ve 8’de vuruyor. Sağ elin bütün vuruşlarını iki adım ileri al. İki el bu turda nerede buluşur?",
     "steps": [
-      "Dörtlük 60/120 = 0,5 saniye sürer. 4/4’lük ölçüde dört tane var. Bir ölçü iki saniye eder.",
-      "Bir sekizlik dörtlüğün yarısı kadar, yani 0,25 saniye sürer. 6/8’lik ölçüde altı sekizlik toplam 1,5 saniyedir.",
-      "Metronomun referansı dörtlük olarak kalır. 6/8’i yaygın 3 + 3 gruplamasıyla sayarsan her ana vuruş üç sekizlik, yani 0,75 s sürer. İki ana vuruş da altı sekizlik de aynı ölçü süresini verir.",
-      "Metronomdaki her tık noktalı dörtlük olsaydı üç sekizliği tek tıkta çalardın. Aynı 120 sayısıyla iki tık bir saniye ederdi."
+      "Sol elin işaretlerine dokunma. Sağ elin ilk vuruşunu 0’dan 2’ye getir.",
+      "Sıradaki iki vuruşu da ikişer adım ileri taşı. 4’ten 6’ya, 8’den 10’a geç. Sağ el yine her dört adımda bir vuruyor.",
+      "Sol elin 0 ve 6’sı ile sağ elin 2, 6 ve 10’unu karşılaştır. Ortak adım 6."
     ],
-    "result": "Dörtlük nota dakikada 120 kez vuruluyorsa dörtlük 0,50 s, sekizlik 0,25 s sürer. 4/4 ölçüsünde dört dörtlük 2 s, 6/8 ölçüsünde altı sekizlik 1,50 s eder. Ancak bir müzisyen “120” ile noktalı dörtlüğü kastediyorsa 6/8’in iki ana vuruşu toplam 1 s sürer. Bu yüzden tempo sayısının yanında nota birimini de okumak gerekir."
+    "result": "İki el bu kez turun tam ortasında buluşuyor. Turdaki ortak vuruş sayısı aynı kaldı. Buluşma anı değişti."
   },
   "misconceptions": [
     {
@@ -258,5 +283,12 @@ window.ACELYA_DIGEST["ritim-olcu-ve-poliritmi"] = {
       "question": "Dış halkadaki kaçıncı vuruş sol eline denk geldi?",
       "description": "Dıştaki ilk üç işaret 0, 3 ve 6’da. Üçüncüsü iç halkanın ikinci vuruşuyla çakışıyor."
     }
+  },
+  "reading": {
+    "question": "Ellerinin hızını değiştirmeden ortak vuruşları yok edebilir misin?",
+    "intro": "Sol elinle masaya iki kez vur. Sağ elinle aynı süreye eşit aralıklı üç vuruş sığdır. Önce birlikte başla, sonra sağ elinin ilk vuruşunu biraz geciktir.",
+    "lens": "Halkanın tepesini sıfır say. İbre altıya vardığında hangi elin vurduğunu izle. Sağdaki çizelgede iki noktanın üst üste geldiği sütunları bul.",
+    "practice": "Bir elin ritmini kaydır",
+    "takeaway": "Birlikte vurmak için iki elin aynı anda aynı adıma gelmesi gerekir. Her el için vuruş aralığını ve ilk vuruşun yerini ayrı ayrı söyle. Birini değiştirip ötekini sabit tutarak ritmin nasıl değiştiğini gösterebilirsin."
   }
 };

@@ -1,4 +1,6 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Etimoloji ve Dil Aileleri: Ses Denklikleri, Soy Ağaçları, Alıntılar</title><meta name="description" content="İngilizce ten ile Latince decem akraba, day ile diēs değil. Dilbilimciler bunu nasıl bilir? Ses denkliklerini say, rastlantının olasılığını hesapla, dil ailelerinde gez, Türkçenin alıntı katmanlarını ve halk etimolojilerini sına."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Etimoloji ve Dil Aileleri: Ses Denklikleri, Soy Ağaçları, Alıntılar</title><meta name="description" content="İngilizce ten ile Latince decem akraba, day ile diēs değil. Dilbilimciler bunu nasıl bilir? Ses denkliklerini say, rastlantının olasılığını hesapla, dil ailelerinde gez, Türkçenin alıntı katmanlarını ve halk etimolojilerini sına."><link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
+<link rel="stylesheet" href="shared/workshop-response.css"><script src="shared/app.js"></script><style>
 .et-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}.et-tabs button{flex:1;min-width:120px;padding:14px 8px;font:inherit;font-size:.84rem}.et-tabs [aria-selected=true]{border-color:var(--accent)!important;box-shadow:inset 0 -3px var(--accent)}
 .et-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;align-items:start}.et-grid>div,.et-grid>aside{min-width:0}
 .et-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:20px;display:grid;gap:14px;min-width:0}.et-panel h2,.et-plate h2{font-size:1.05rem;margin:0}
@@ -29,7 +31,69 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:760px){.et-grid,.et-bottom{grid-template-columns:1fr}.et-words{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.et-word{padding:9px}.et-panel{padding:15px}.et-tabs button{font-size:.78rem;padding:12px 6px;min-width:40%}.et-stat strong{font-size:1rem}.et-table{font-size:.78rem}.et-opts{grid-template-columns:1fr}.et-bar{grid-template-columns:5.4em minmax(0,1fr) 7.6em;font-size:.78rem}.et-long thead{display:none}.et-long .et-table,.et-long tbody,.et-long tr,.et-long td{display:block;width:auto}.et-long tr{border-bottom:2px solid var(--border);padding:8px 0}.et-long .et-table td{border:0;padding:4px 12px;text-align:left}.et-long td[data-label]::before{content:attr(data-label);display:block;font-size:.74rem;color:var(--text-muted);margin-bottom:2px}.et-long caption{display:block}}
 </style><script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
-</head><body class="app-page" data-page="etimoloji-ve-dil-aileleri"><main class="app-content"><h1>Etimoloji ve Dil Aileleri</h1><p class="hint">İki sözcüğün birbirine benzemesi akrabalık kanıtı değildir. Dilbilimciler akrabalığı, ses denkliklerinin sözcükten sözcüğe <em>düzenli</em> yinelenmesinden çıkarır. Burada denklikleri say, rastlantının olasılığını hesapla, dil ailelerinde gez, Türkçenin katmanlarını ve halk etimolojilerini sına.</p>
+</head><body class="app-page" data-page="etimoloji-ve-dil-aileleri"><main class="app-content"><h1>Etimoloji ve Dil Aileleri</h1>
+<section id="ada-sozlukleri" class="field-study" data-after-concepts aria-labelledby="ada-soru">
+  <h3 id="ada-soru">Kapalı sözcük hangi sesle başlıyor?</h3>
+  <p>Bu alıştırma için iki ada dili uydurduk. Batıda dört sözcük de p ile başlıyor. Doğudaki karşılıklarında f ve p kaç kez görülüyor? Yeni satıra bir sözcük seç. Önce kendi tahminini yap, sonra ticaret defterini aç.</p>
+  <svg viewBox="0 0 316 256" role="img" aria-labelledby="ada-soru" aria-describedby="ada-yorum">
+    <text x="54" y="26">Batı</text><text x="158" y="26">Anlam</text><text x="262" y="26">Doğu</text>
+    <g id="ada-kayit"></g>
+    <path d="M14 207 H302" stroke="#8aa3bd" stroke-dasharray="4 4"/>
+  </svg>
+  <div class="field-row">
+    <label for="ada-sec">Yeni satır</label>
+    <select id="ada-sec"><option value="dis">Diş</option><option value="yelken">Yelken</option></select>
+  </div>
+  <label for="ada-defter"><input id="ada-defter" type="checkbox"> Ticaret defterindeki alıntıları işaretle</label>
+  <label for="ada-goster"><input id="ada-goster" type="checkbox"> Son satırın ilk sesini aç</label>
+  <output id="ada-yorum" aria-live="polite" for="ada-sec ada-defter ada-goster"></output>
+  <p>“Diş” için kurduğun tahmini “yelken” için de kullanır mıydın? İki dilin akraba olup olmadığını araştırırken yeni sözcüklerini nasıl seçersin?</p>
+</section>
+<script>
+(() => {
+  const get = id => document.getElementById("ada-" + id);
+  const pairs = [
+    ["palu", "taş", "falu", false],
+    ["pima", "ağ", "pima", true],
+    ["poni", "el", "foni", false],
+    ["puko", "halat", "puko", true],
+  ];
+  const extra = { dis: ["pesa", "diş", "fesa", false], yelken: ["panu", "yelken", "pani", true] };
+  function update() {
+    const record = get("defter").checked, show = get("goster").checked;
+    const target = extra[get("sec").value];
+    const rows = [...pairs, target];
+    const word = (x,y,s,color) => '<rect x="'+(x-38)+'" y="'+(y-21)+'" rx="5" width="76" height="30" fill="#233e57"/>'+
+      '<text x="'+x+'" y="'+y+'" font-size="18"><tspan fill="'+color+'" font-weight="800">'+s[0]+'</tspan>'+s.slice(1)+'</text>';
+    get("kayit").innerHTML = rows.map(([west,meaning,east,loan],i) => {
+      const y = i === 4 ? 236 : 60 + 41 * i;
+      const marked = record && loan, hide = i === 4 && !show;
+      const color = marked ? "#ffcf77" : "#91e4d5";
+      return '<g data-iz="'+(marked ? "alıntı" : "çift")+'">'+
+        '<path d="M91 '+(y-5)+'h22 M203 '+(y-5)+'h22" stroke="'+color+'" stroke-width="2" '+(marked ? 'stroke-dasharray="4 3"' : '')+'/>'+
+        word(54,y,west,color)+word(262,y,hide ? "?"+east.slice(1) : east,color)+
+        '<text x="158" y="'+(marked ? y-8 : y)+'">'+meaning+'</text>'+
+        (marked ? '<text x="158" y="'+(y+8)+'" font-size="13" fill="#ffcf77">alıntı</text>' : '')+'</g>';
+    }).join("");
+    const eligible = pairs.filter(pair => !record || !pair[3]);
+    const count = sound => eligible.filter(pair => pair[2][0] === sound).length;
+    let message = "İlk dört satırda "+count("f")+" kez p ile f, "+count("p")+" kez p ile p eşleşiyor. ";
+    if (record) message += "Ağ ve halat adları ticaretle gelmiş. Onları sayımdan çıkardık. ";
+    const [west,meaning,east,loan] = target;
+    message += "Yeni satırda “"+meaning+"” karşılığı Batıda "+west+". ";
+    if (record) message += loan ? "Bu söz de ticaretle taşınmış. " : "Ticaret defterinde bu söz yok. ";
+    if (show) {
+      message += "Doğuda "+east+". ";
+      if (!record) message += "Bu eşleşmenin öyküsünü öğrenmek için defteri aç.";
+      else message += loan ? "Sözcük iki adada da p ile başlıyor. Bu benzerliği alıntı açıklıyor." : "Baştaki f, taş ve el örneklerindeki karşılığı doğruluyor. Ortak kökeni sınamak için başka seslerde de düzen ara.";
+    } else message += record ? "İlk sesi tahmin ederken hangi iki satırı kullanırsın?" : "İki ses de eşit sayıda. Defter bu eşitliği nasıl değiştirir?";
+    get("yorum").textContent = message;
+  }
+  document.getElementById("ada-sozlukleri").addEventListener("input", update);
+  update();
+})();
+</script>
+
 <div class="et-tabs" role="tablist" aria-label="Etimoloji ve dil aileleri bölümleri"><button type="button" class="app-btn-ghost" id="tab-comp" role="tab" aria-controls="panel-comp" aria-selected="true" tabindex="0">01 · Soydaş mı, rastlantı mı?</button><button type="button" class="app-btn-ghost" id="tab-tree" role="tab" aria-controls="panel-tree" aria-selected="false" tabindex="-1">02 · Dil aileleri</button><button type="button" class="app-btn-ghost" id="tab-layers" role="tab" aria-controls="panel-layers" aria-selected="false" tabindex="-1">03 · Türkçenin katmanları</button><button type="button" class="app-btn-ghost" id="tab-reform" role="tab" aria-controls="panel-reform" aria-selected="false" tabindex="-1">04 · Dil Devrimi</button><button type="button" class="app-btn-ghost" id="tab-folk" role="tab" aria-controls="panel-folk" aria-selected="false" tabindex="-1">05 · Halk etimolojisi</button></div>
 
 <section id="panel-comp" role="tabpanel" aria-labelledby="tab-comp">
@@ -104,7 +168,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   </div>
 </section>
 
-<details class="et-sources"><summary>Model sınırları ve kaynaklar</summary><p>Sözcük biçimleri ve kökenler yalnız aşağıdaki kaynaklardan alındı; doğrulanamayan hiçbir köken eklenmedi. Nişanyan Sözlük’e bu sayfa hazırlanırken erişilemedi (site otomatik istekleri engelledi); bu yüzden ilk tanıklık tarihleri sözcük gezgininde verilmedi, yalnız kaynakların açıkça tarih verdiği yerlerde anıldı. Denklik sayacı ilk ünsüzü yazıdan okur; gerçek karşılaştırma yazıya değil sese ve bütün sözcüğe bakar. Rastlantı hesabı bir öğretim modelidir. Dil sayıları, kaynağın dil ile lehçe ayrımına bağlıdır. Sayılar ondalık virgülle, yüzdeler “%” işaretiyle, 10 000 ve üstü ince boşlukla yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar. Komşu sayfalar: <a href="turkcenin-ses-yapisi.html">Türkçenin Ses Yapısı</a> (ünlü uyumu ve ünsüz değişimi), <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf Yasası ve Dil İstatistiği</a> (sözcük sıklıkları), <a href="dogal-secilim.html">Doğal Seçilim</a> (soy ağacı düşüncesi), <a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel Diller ve Otomata</a> (kural sistemleri).</p><ul>
+<details class="et-sources" data-reading-sources><summary>Model sınırları ve kaynaklar</summary><p>Sözcük biçimleri ve kökenler yalnız aşağıdaki kaynaklardan alındı; doğrulanamayan hiçbir köken eklenmedi. Nişanyan Sözlük’e bu sayfa hazırlanırken erişilemedi (site otomatik istekleri engelledi); bu yüzden ilk tanıklık tarihleri sözcük gezgininde verilmedi, yalnız kaynakların açıkça tarih verdiği yerlerde anıldı. Denklik sayacı ilk ünsüzü yazıdan okur; gerçek karşılaştırma yazıya değil sese ve bütün sözcüğe bakar. Rastlantı hesabı bir öğretim modelidir. Dil sayıları, kaynağın dil ile lehçe ayrımına bağlıdır. Sayılar ondalık virgülle, yüzdeler “%” işaretiyle, 10 000 ve üstü ince boşlukla yazılır. R tuşu, form denetiminde değilken etkin bölümü sıfırlar. Komşu sayfalar: <a href="turkcenin-ses-yapisi.html">Türkçenin Ses Yapısı</a> (ünlü uyumu ve ünsüz değişimi), <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf Yasası ve Dil İstatistiği</a> (sözcük sıklıkları), <a href="dogal-secilim.html">Doğal Seçilim</a> (soy ağacı düşüncesi), <a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel Diller ve Otomata</a> (kural sistemleri).</p><ul>
 <li><a href="https://en.wikipedia.org/wiki/Comparative_method">Wikipedia · Comparative method</a> — düzenli denklik ilkesi; ten/two/tow/tongue/tooth – decem/duo/dūco/dingua/dent-; day – diēs (rastlantı), devil – diabolus (alıntı); taboo, äiti, kuningas alıntıları; Neogrammarian ilkesi (1878).</li>
 <li><a href="https://en.wikipedia.org/wiki/Grimm%27s_law">Wikipedia · Grimm’s law</a> — üç evreli kayma; foot, three, hound, what, ten, cold, brother, mead, goose örnekleri ve Yunanca, Latince, Sanskritçe soydaşları; Schlegel 1806, Rask 1818, Grimm 1822.</li>
 <li><a href="https://en.wikipedia.org/wiki/Verner%27s_law">Wikipedia · Verner’s law</a> — 1877’de yayımlanan açıklama.</li>

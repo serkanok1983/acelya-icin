@@ -112,7 +112,7 @@ if (process.argv.includes("--browser")) {
   const digestExists = fs.existsSync(new URL(`../shared/digest/${SLUG}.js`, import.meta.url));
   const digest404 = (u) => !digestExists && u.includes(`shared/digest/${SLUG}.js`);
   try {
-    browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+    browser = await chromium.launch({ args: ["--mute-audio", "--autoplay-policy=no-user-gesture-required"] });
     for (const [theme, width] of [["light", 390], ["dark", 1280]]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await ctx.newPage();

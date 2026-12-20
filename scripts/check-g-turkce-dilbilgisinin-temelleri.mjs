@@ -123,7 +123,7 @@ if(process.argv.includes('--browser')){
  try{browser=await chromium.launch();
   for(const[width,theme]of[[390,'light'],[1280,'dark']]){const page=await browser.newPage({viewport:{width,height:900}});await page.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!(!digestExists&&/404|Failed to load resource/.test(m.text())))errors.push(m.text());});
    await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
-   if(digestExists){await page.waitForSelector('section.digest',{state:'visible',timeout:15000});ok(true);}
+   if(digestExists){await page.waitForSelector('.reading-lesson .reading-theory',{state:'visible',timeout:15000});eq(await page.locator('.opening-lead').textContent(),await page.evaluate(key=>window.ACELYA_DIGEST[key].reading.question,SLUG));}
    const text=id=>page.locator('#'+id).textContent(),has=async(id,t)=>{const x=await text(id);assert(x.includes(t),id+': '+x+' / '+t);checks++;},click=id=>page.locator('#'+id).click(),sfx=k=>page.locator(`#kbButtons button[data-k="${k}"]`).click();
    // 01 dizici
    await has('kbForm','kitaplıklarımızda');await has('kbCount','1 / 3 / 0');await has('kbTable','isimden isim yapım eki');await has('kbSteps','kitaplıklarımızda');

@@ -223,9 +223,9 @@ if (process.argv.includes("--browser")) {
       ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px yatay taşma yok`);
       ok(await page.evaluate(() => Object.isFrozen(TarihVeri) && !Object.getOwnPropertyDescriptor(window, "TarihVeri").writable), "çekirdek salt okunur");
       // Keşif Defteri yüklenir ve görünür (404 hoşgörüsü yok)
-      await page.waitForSelector(".digest", { state: "attached", timeout: 15000 }); await page.locator(".digest").scrollIntoViewIfNeeded();
-      ok(await page.locator(".digest").isVisible(), "Keşif Defteri görünür");
-      ok((await page.locator(".digest").textContent()).includes("54 m"), "defter birimi 54 m");
+      await page.waitForSelector("#defter-laboratuvar", { state: "attached", timeout: 15000 }); await page.locator("#defter-laboratuvar").scrollIntoViewIfNeeded();
+      ok(await page.locator("#defter-laboratuvar").isVisible(), "Keşif Defteri görünür");
+      ok((await page.locator("#defter-laboratuvar").textContent()).includes("54 m"), "defter birimi 54 m");
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));
       await ctx.close();
     }

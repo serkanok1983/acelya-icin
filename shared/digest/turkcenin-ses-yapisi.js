@@ -1,6 +1,6 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
-  "predict": "Seçtiğin yolda ekin hemen solunda hangi harf kalacak? Ayrılma eki d ile mi, t ile mi başlayacak?",
+  "predict": "Seçtiğin yolda ayrılma ekinin hemen önünde k mi, n mi kalacak? Bu komşuyla ek nasıl başlayacak?",
   "transfer": {
     "prompt": "“Parkta” ve “gölde” sözcüklerinde aynı bulunma eki var. “Köşk” sözcüğüne de bu eki getirirsen ilk örnekten hangi sesi, ikinci örnekten hangi sesi alırsın?",
     "answer": "Köşk sözcüğünün sonundaki sert k ünsüzü, ekin başında t kullanılmasını gerektirir. Son ünlü ö ince olduğu için ekin ünlüsü e olur. Böylece “köşkte” biçimini elde edersin."
@@ -10,9 +10,9 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
   "field": "Dil ve Edebiyat",
   "level": "Lise–Lisans",
   "minutes": 30,
-  "tagline": "“Ağaçlıktan” derken duyduğun t, “köyün ağaçlığından” derken neden d oluyor? İki sözcüğü yan yana kur, eklerin birbirini nasıl etkilediğini izle.",
-  "hook": "Bir arkadaşın “Ağaçlıktan geçtim” diyor. “Hangi ağaçlıktan?” diye sorunca “Köyün ağaçlığından” yanıtını alıyorsun. Köyü söylemek, sözcüğün öteki ucunda neyi değiştirdi?",
-  "bigIdea": "Bir ekin biçimini seçerken o anda oluşmuş gövdeye bak. Son ünlü, ekin ünlüsünü etkiler. Ek d veya t ile başlayabiliyorsa bu seçimi hemen önceki ses belirler.",
+  "tagline": "“Ağaçlıktan” ile “ağaçlığından” arasındaki farkı izle. Bir ekin ünsüzünü ve ünlüsünü hangi seslere bakarak seçeceğini dört yer adıyla dene.",
+  "hook": "“Ağaçlıktan” derken duyduğun t, “köyün ağaçlığından” derken neden d oluyor? İki cümlede de aynı yoldan geçtin. Birinde ağaçlığın hangi köye ait olduğunu da söyledin. Son üç harfin hemen soluna bak. Ek hangi sesle yan yana geldi?",
+  "bigIdea": "Bir ek gelince sözcüğün sonu değişebilir. Sıradaki eki seçerken sözcüğün o anki biçimini oku. “Parktan” derken k, “parklardan” derken r ayrılma ekine komşu olur.",
   "story": [
     "Sözcüğü geriye doğru oku. “Ağaçlıktan” ile “ağaçlığından” son iki harfte buluşuyor. Bir adım daha geri gidince birinde t, ötekinde d görüyorsun. İkisi de çıkış yerini bildiriyor. Farkın kaynağını bulmak için biraz daha sola gitmek gerek.",
     "Köyün ağaçlığı derken -lık ekiyle kurduğun adı köyle ilişkilendirdin. İyelik eki burada tek bir ünlüden oluşuyor. Bu ünlü gelince k yerini yazıda ğ harfine bırakıyor. Ayrılma ekini getirirken de araya n giriyor. Böylece ekin en yakın komşusu değişiyor.",
@@ -20,28 +20,53 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
   ],
   "core": [
     {
-      "heading": "Sekiz ünlüyle üç seçim",
-      "body": "Ö ve ü seslerini art arda söyle. İkisi de ince ve yuvarlak. Aralarındaki farkı açıklıkta duyarsın. Ö geniş, ü dar bir ünlüdür. Küpte bir kenar boyunca ilerlediğinde kalınlık, yuvarlaklık ve darlık özelliklerinden yalnız biri değişir."
+      "heading": "Dudağın mı değişti, dilin mi?",
+      "body": "“İ” sesini uzatırken dudaklarını yuvarla. “Ü” sesine yaklaşacaksın. Şimdi çeneni biraz açarak “ö” de. Bu kez yuvarlaklık sürerken dar ünlüden geniş ünlüye geçtin. Kalınlık, yuvarlaklık ve açıklıkla sekiz ünlüyü ayırt edebilirsin.",
+      "more": "Sekiz ünlüyü küpte nasıl bulurum?",
+      "advancedFormula": true,
+      "further": [
+        "Kalın ünlüler a, ı, o, u, ince ünlüler e, i, ö, ü. Yuvarlak ünlüler o, ö, u, ü, düz ünlüler a, e, ı, i. Geniş ünlüler a, e, o, ö, dar ünlüler ı, i, u, ü. Küpün bir kenarı boyunca ilerleyince bu üç özellikten yalnız biri değişir."
+      ]
     },
     {
-      "heading": "Ek hangi ünlüyü izler?",
-      "body": "“Göl” sözcüğüne önce çoğul, sonra birinci tekil kişi iyelik eki getir. “Göllerim” derken ilk ekin e sesini gölün ö sesine göre seçtin. İkinci ek artık e sesini izlediği için i ile başlıyor. “Gölüm” derken uyması gereken son ünlü hâlâ ö.",
+      "heading": "Her ekte son ünlüyü yeniden bul",
       "formula": "göl + üm     göl + ler + im",
-      "formulaNote": "-lAr içindeki A, a veya e olur. İyelik ekindeki I ise ı, i, u veya ü olabilir."
+      "formulaNote": "-lAr içindeki A, a veya e olur. İyelik ekindeki I ise ı, i, u veya ü olabilir.",
+      "body": "“Gölüm” derken iyelik eki, ince ve yuvarlak ö sesine uyup -üm olur. Önce çoğul eki getir. “Göller” sözcüğünün son ünlüsü artık düz bir e. İyelik eki de ona uyar. Bu yüzden “göllerim” dersin.",
+      "more": "Kalıplardaki büyük A ve I neyi gösterir?",
+      "advancedFormula": true,
+      "further": [
+        "Çokluk ekinde kalın bir ünlüden sonra -lar, ince bir ünlüden sonra -ler gelir. Dört seçenekli eklerde yuvarlaklık da önem taşır. Karşılaştırmak için “dalım, evim, yolum, gölüm” sözlerindeki son ünlüyü değiştirerek oku."
+      ]
     },
     {
-      "heading": "İki karar tek ekte",
-      "body": "“Parktan” ve “evden” örneklerinde hem ünlü hem ünsüz değişiyor. Bu iki seçimi birbirinden ayırmak için “köşkten” de. Sert k, t seçimini açıklıyor. İnce ö ise e seçimini açıklıyor. Aynı ayrılma ekinin olası biçimlerini -DAn kalıbıyla gösterebilirsin."
+      "heading": "Bir ek için iki ayrı karar ver",
+      "body": "“Parktan” ile “köşkten” sözlerinde sert k sesini t izler. Ek, ince ö sesinden sonra e, kalın a sesinden sonra a alır. Şimdi “köşkten” yerine “evden” de. Bu kez son ünlü yine ince ama v sesinin ardından d geliyor.",
+      "more": "Ayrılma eki hangi biçimleri alır?",
+      "advancedFormula": true,
+      "further": [
+        "Ayrılma ekinin dört biçimini -DAn diye kısaltırız. Sert ünsüzlerden (ç, f, h, k, p, s, ş, t) sonra -tan ya da -ten, diğer ünsüzlerden ve ünlülerden sonra -dan ya da -den gelir. Son ünlü kalınsa a, inceyse e seçilir."
+      ]
     },
     {
-      "heading": "Gövde yerinde durmaz",
-      "body": "“Ağaçlık” sözcüğünün sonunda k var. Ünlüyle başlayan iyelik ekini getirince yazıda “ağaçlığı” biçimini görürsün. Bu değişime yumuşama denir. “Burun” sözcüğünde ise “burnu” derken bir ünlü düşer. “Başlıyor” örneğinde başla- fiilinin son ünlüsü daralır. Her sözcüğün aynı değişime gireceğini varsaymadan benzer bir örnekle sına."
+      "heading": "Eki getirince gövdeyi de dinle",
+      "body": "“Ağaçlık” sözcüğüne iyelik ekleyince yazıda “ağaçlığı” olur. Yumuşayan k harfini bul. Her örnekte aynı değişim olmaz. “Kanat” sözcüğünde “kanadı” deriz, “millet” sözcüğünde ise “milleti”. Bir kuralı sınarken istisnaların nasıl seçildiğini de sor.",
+      "more": "“Başlıyor” ile “oynuyor” arasındaki fark",
+      "advancedFormula": true,
+      "further": [
+        "Şimdiki zaman eki gelirken başla- ve oyna- fiillerinin sonundaki a daralır. Önceki ünlüye bak. Başla- içindeki ilk a düz olduğu için ı, oyna- içindeki o yuvarlak olduğu için u duyarsın. “Burnu” örneğinde ise “burun” sözcüğünün ikinci ünlüsü bütünüyle düşer."
+      ]
     },
     {
-      "heading": "Hece sınırı ek sınırını aşabilir",
-      "body": "“Köyün ağaçlığı” sözündeki ikinci sözcüğü hecele. Yazıda a-ğaç-lı-ğı biçiminde dört hece var. -lık ekinin sonundaki k, ğ olarak yazılınca hecelemede sonraki ünlüyle aynı bölüme geçti. İlk hece tek bir ünlüden de oluşabilir.",
+      "heading": "Heceyi bul, eki ayrıca ayır",
       "formula": "a-ğaç-lık-tan     a-ğaç-lı-ğın-dan",
-      "formulaNote": "Heceleri sayarken ünlülere bak. Ekleri ayırırken her parçanın görevini bul."
+      "formulaNote": "Heceleri sayarken ünlülere bak. Ekleri ayırırken her parçanın görevini bul.",
+      "body": "“Evden” sözünde hece sınırıyla ek sınırı çakışır. “Evim” sözcüğünde ise heceler “e-vim”, anlamlı parçalar “ev-im” olur. Heceyi sayarken ünlüleri, ekleri ayırırken her parçanın sözcüğe kattığı anlamı izle.",
+      "more": "“Ağaçlığı” nasıl hecelenir?",
+      "advancedFormula": true,
+      "further": [
+        "“Köyün ağaçlığı” sözündeki ikinci sözcüğü hecele. Yazıda a-ğaç-lı-ğı biçiminde dört hece var. -lık ekinin sonundaki k, ğ olarak yazılınca hecelemede sonraki ünlüyle aynı bölüme geçti. İlk hece tek bir ünlüden de oluşabilir."
+      ]
     }
   ],
   "lab": {
@@ -92,15 +117,14 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
     }
   ],
   "worked": {
-    "title": "Son ünsüzü bulana kadar sola bak",
-    "prompt": "“Köyün ağaçlığından geçtik” cümlesindeki ayrılma eki neden -tan biçiminde yazılmadı?",
+    "title": "“Parktan” derken t, “parklardan” derken d",
+    "prompt": "“Parktan geçtik” derken tek parktan, “parklardan geçtik” derken birkaç parktan söz ediyorsun. Çokluk eki ayrılma ekini nasıl etkiledi?",
     "steps": [
-      "Ağaç kökünün son ünlüsü kalın ve düz. Bu yüzden -lIk ekindeki I, ı olur. Şimdi elinde “ağaçlık” var.",
-      "İyelik için ı ekle. Değişen harf kökteki ç ile epey uzakta. -lık ekinin sonundaki k, ğ olur. “Köyün ağaçlığı” biçimini elde ettin.",
-      "Üçüncü kişi iyelik ekinden sonra hâl ekini getirirken n belirir. Bu n ötümlü olduğu için ardından gelen ek d ile başlar.",
-      "Şimdi iyeliği çıkar. n de kaybolur. Sert k ile yan yana gelen ayrılma eki -tan biçimini alır."
+      "“Park” sözcüğünün son sesi sert k, son ünlüsü kalın a. Bu ikisini bir arada düşününce ayrılma eki -tan olur.",
+      "Önce çokluk ekini getir. “Parklar” sözcüğünün sonunda r var. Ötümlü r sesinden sonra ayrılma eki d ile başlar.",
+      "Son ünlüyü denetle. Artık -lar ekinin a sesine bakıyorsun. O da kalın olduğu için ayrılma ekinin ünlüsü yine a."
     ],
-    "result": "Ağaçlığı-n-dan ve ağaçlık-tan biçimlerini karşılaştır. Ayrılma ekinin ünlüsü her ikisinde de a kaldı. Farkı yaratan, ekin hemen solundaki n ve k sesleri."
+    "result": "Park-tan ve park-lar-dan. İkinci biçimde ayrılma ekiyle k arasına -lar girdi. Değişen komşuyu r sesinde, bunun etkisini d sesinde duyarsın."
   },
   "misconceptions": [
     {
@@ -171,7 +195,7 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
   },
   "quiz": [
     {
-      "question": "Uydurma bir ad düşün: <em>börkül</em>. Çokluk ve bulunma eki eklenince ne olur?",
+      "question": "Yeni uydurduğun “börkül” adına önce çokluk, sonra bulunma eki getirirsen ünlü uyumuna göre hangi biçimi beklersin?",
       "options": [
         "börküllerde",
         "börküllarda",
@@ -179,29 +203,29 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
         "börküllürde"
       ],
       "answer": 0,
-      "explanation": "Sözcük uydurma olsa da kurallar çalışır: son ünlü ü ince olduğu için A → e (iki ek de: -ler, -de); A yuvarlaklığı kopyalamaz, bu yüzden “-lür” olmaz. l tonlu olduğu için D → d. Sayfanın ek motoruna börkül yazarsan aynı biçimi verir ve kökün sözlükte olmadığını, biçimin kural tahmini olduğunu söyler."
+      "explanation": "Son ünlü ü ince olduğu için -ler gelir. Sırada -ler ekinin ince e ünlüsü ile ötümlü r sesi var. Buradan -de biçimini seçip “börküllerde” sonucuna ulaşırsın."
     },
     {
-      "question": "oyna- + -(I)yor neden “oynuyor” olur da “oynıyor” olmaz?",
+      "question": "“Oyna” fiili şimdiki zamanda neden “oynuyor” biçimini alır?",
       "options": [
         "-yor'un o'su önceki ünlüyü yuvarlaklaştırır",
-        "Gövdenin a'sı düşünce son ünlü o kalır; I, kalın ve yuvarlak o'ya uyup u olur",
+        "Sondaki a daralırken önceki kalın ve yuvarlak o sesine uyup u olur.",
         "-(I)yor önünde a her zaman u olur",
         "oynamak bir istisnadır ve sözlükten gelir"
       ],
       "answer": 1,
-      "explanation": "Daralma kuralı gövdenin sonundaki geniş a'yı atar ve yerine ekin dar ünlüsü gelir; bu dar ünlü artık oyn- gövdesindeki son ünlüye, o'ya bakar: kalın ve yuvarlak, öyleyse u. başla- → başlıyor'da kalan son ünlü a olduğu için ı gelir. Motor iki örnekte de aynı iki adımı yazar."
+      "explanation": "“Başlıyor” derken ilk a kalın ve düz olduğu için ı duyarsın. “Oynuyor” derken ilk ünlü kalın ve yuvarlak o olduğundan dar ünlü u olur."
     },
     {
-      "question": "03'te çok heceli -t'liler için “9 / 31 · %29” yazıyor. Bundan hangi sonuç çıkar?",
+      "question": "İstisnaları göstermek için seçilen ve t ile biten çok heceli 31 adın 9’unda kural sözlükteki biçimi veriyor. Bu oranı nasıl yorumlarsın?",
       "options": [
         "Türkçede çok heceli -t'li adların yaklaşık %29'u yumuşar",
-        "Bu listede okul kuralı -t'li çok hecelilerin 9'unda TDK biçimini verdi; liste istisnaları göstermek için seçildiğinden oran Türkçenin geneli için tahmin değildir",
+        "Kural bu listedeki adların yaklaşık %29’unda sözlükle uyuştu.",
         "Kural yanlıştır, okullarda öğretilmemelidir",
         "t harfi hiçbir zaman yumuşamaz"
       ],
       "answer": 1,
-      "explanation": "Bir oranı yorumlamadan önce örneklemin nasıl seçildiğine bakmak gerekir. Bu liste rastgele değildir; sayfa da bunu açıkça söyler. Doğru okuma şudur: kural bu sözcüklerde t'de p, ç, k'ye göre çok daha sık şaşıyor (kanat → kanadı ama millet → milleti). Tabloyu kökene göre okuyunca bir desen de çıkar: listedeki 18 Arapça kökenli -t'li addan yalnız ikisi (murat, kayıt) değişir, Farsça kökenli altı addan beşi (kâğıt, kilit, ümit…) yumuşar. Bu bir kanıt değil, sözlükle sınanacak bir varsayımdır."
+      "explanation": "Liste özellikle istisnaları içeriyor. “Kanadı” gibi yumuşayan ve “milleti” gibi t sesini koruyan biçimlerin bütün dildeki oranını öğrenmek için farklı bir örneklem gerekir."
     }
   ],
   "next": [
@@ -260,5 +284,12 @@ window.ACELYA_DIGEST["turkcenin-ses-yapisi"] = {
       "question": "Alt yoldaki uzun çizginin solunda hangi sert ünsüz kaldı? Sağında ne bekliyorsun?",
       "description": "Alt sırada k aydınlanmış, sonraki durak henüz boş."
     }
+  },
+  "reading": {
+    "question": "“Ağaçlıktan” derken duyduğun t, “köyün ağaçlığından” derken neden d oluyor?",
+    "intro": "İki cümlede de aynı yoldan geçtin. Birinde ağaçlığın hangi köye ait olduğunu da söyledin. Son üç harfin hemen soluna bak. Ek hangi sesle yan yana geldi?",
+    "lens": "Önce “ağaçlık” sözcüğünün sonundaki k harfini izle. Sonra ayrılma ekinin ilk harfi belirmeden dur. Hangi sesin yanına gelecek?",
+    "practice": "Son ünlüyü ve son ünsüzü bul",
+    "takeaway": "“Ağaçlıktan” sözünde sert k sesini t izler. “Ağaçlığından” sözünde ise iyelik ekinden sonra n gelir. Bu yüzden ayrılma eki d ile başlar. İki örnekte de son ünlü kalın olduğu için ekin ünlüsü a kalır."
   }
 };

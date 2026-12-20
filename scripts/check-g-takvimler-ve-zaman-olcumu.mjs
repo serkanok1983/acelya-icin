@@ -192,7 +192,7 @@ if(process.argv.includes('--browser')){
     for(const t of['gok','jg','ay','cevir','tarihci']){await click('tab-'+t);await noflow('sekme '+t);
       eq(await page.evaluate(()=>/\d\.\d/.test([...document.querySelectorAll('.tk-stat strong,.tk-status,output,.tk-table td')].filter(e=>e.offsetParent).map(e=>e.textContent).join(' '))),false,'ondalık nokta '+t);
       if(t!=='cevir'&&t!=='tarihci')eq(await page.evaluate(k=>{const c=document.querySelector('#panel-'+k+' canvas');return !!c&&c.width>0&&c.height>0;},t),true);}
-    await page.waitForSelector('.digest',{state:'attached',timeout:15000});await page.locator('.digest').scrollIntoViewIfNeeded();ok(await page.locator('.digest').isVisible(),'Keşif Defteri görünür');ok(((await page.locator('.digest').textContent())||'').includes('Metonik'),'defter içeriği yüklendi');
+    await page.waitForSelector('#defter-laboratuvar',{state:'attached',timeout:15000});await page.locator('#defter-laboratuvar').scrollIntoViewIfNeeded();ok(await page.locator('#defter-laboratuvar').isVisible(),'Keşif Defteri görünür');ok(((await page.locator('#defter-laboratuvar').textContent())||'').includes('Metonik'),'defter içeriği yüklendi');
     assert.deepEqual(errors,[]);checks++;await page.close();
   }
   console.log(`G takvimler: ${checks-before} tarayıcı kontrolü (390 açık / 1280 koyu; beş sekme, hazırlar, sınırlar, klavye) PASS`);

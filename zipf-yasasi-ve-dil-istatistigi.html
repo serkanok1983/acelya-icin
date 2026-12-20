@@ -6,6 +6,7 @@
 <title>Zipf Yasası ve Dil İstatistiği: Sıklık, Sıra, Heaps ve Maymun Metni</title>
 <meta name="description" content="Altı sözcüğü sıklıklarına göre yığ. Eşitlikleri nasıl okuyacağını öğren, ardından binlerce sözcüklük metinlerde Zipf ilişkisinin hangi aralıkta geçerli olduğunu araştır.">
 <link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script src="shared/app.js"></script>
 <style>
 .zp-tabs{display:flex;gap:8px;margin:26px 0 20px;flex-wrap:wrap}
@@ -76,7 +77,63 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <body class="app-page" data-page="zipf-yasasi-ve-dil-istatistigi">
 <main class="app-content">
 <h1>Zipf Yasası ve Dil İstatistiği</h1>
-<p class="hint">Bir metnin altı sözcükten oluştuğunu ve dört farklı sözcük kullandığını biliyorsun. En sık sözcüğü kaç kez göreceksin? Altı taşı bölüştür. İlk sırayı paylaşan iki yığın da kurabilir misin?</p>
+<section class="field-study" id="dort-sozcuk" data-after-concepts aria-labelledby="dize-soru">
+  <h3 id="dize-soru">“Ay” ilk sıraya çıkınca eğri nasıl görünür?</h3>
+  <p>Bir şiir taslağında yalnızca dört sözcük kullanıyorsun. Her kare bir kullanım. Her adımda bir “kuş” silip yerine “ay” yaz. Dördüncü ve beşinci adımlarda en uzun iki sıraya dikkat et.</p>
+  <svg viewBox="0 0 320 202" role="img" aria-labelledby="dize-soru" aria-describedby="dize-yorum">
+    <text x="39" y="26">Sıra</text>
+    <text x="171" y="26">Kullanım</text>
+    <text x="284" y="26">Çarpım</text>
+    <g id="dize-iz"></g>
+  </svg>
+  <label for="dize-adim">Değiştirilen sözcük sayısı <b id="dize-sayi"></b></label>
+  <input type="range" id="dize-adim" min="0" max="9" step="1" value="0">
+  <label for="dize-hedef"><input type="checkbox" id="dize-hedef"> İlk taslaktaki son kareleri işaretle</label>
+  <output id="dize-yorum" for="dize-adim dize-hedef" aria-live="polite"></output>
+  <p>Şimdi dokuzuncu adımı ilk taslakla karşılaştır. Sadece sıra numaralarıyla kullanım sayılarını gören biri hangi taslağı okuduğunu anlayabilir mi?</p>
+</section>
+<script>
+(() => {
+  const get = name => document.getElementById("dize-" + name);
+  const initial = [12, 6, 4, 3];
+  function draw() {
+    const n = Number(get("adim").value), show = get("hedef").checked;
+    const rows = [
+      ["kuş", initial[0] - n, "#6cdccd"], ["dal", initial[1], "#a6cbff"],
+      ["göl", initial[2], "#c4b6ff"], ["ay", initial[3] + n, "#ffcf77"]
+    ].sort((a, b) => b[1] - a[1]);
+    get("sayi").textContent = n + " / 9";
+    const labels = [];
+    get("iz").innerHTML = rows.map(([word, count, color], i) => {
+      const rank = i + 1, product = rank * count, y = 55 + 39 * i;
+      labels.push(rank + ". " + word + " " + count + " kez");
+      let squares = "";
+      for (let j = 0; j < 12; j++) {
+        squares += `<rect x="${75 + j * 13}" y="${y - 9}" width="11" height="18" rx="2" fill="${j < count ? color : "#284056"}"/>`;
+      }
+      if (show) squares += `<rect x="${74 + (initial[i] - 1) * 13}" y="${y - 13}" width="13" height="26" rx="3" fill="none" stroke="#fff" stroke-width="2"/>`;
+      return `<g data-word="${word}" data-count="${count}">
+        <text x="13" y="${y + 5}">${rank}</text><text x="46" y="${y + 5}" fill="${color}">${word}</text>
+        ${squares}<text x="246" y="${y + 5}">${count}</text><text x="292" y="${y + 5}">${product}</text>
+      </g>`;
+    }).join("");
+    const products = rows.map((row, i) => (i + 1) * row[1]);
+    let note = "25 kullanım. " + labels.join(", ") + ". Çarpımlar " + products.join(", ") + ". ";
+    if (show) note += "Çerçeveler ilk taslakta her satırın nerede bittiğini gösteriyor. ";
+    if (n === 0) note += "İlk değişiklikte hangi iki sözcük eşitlenir?";
+    else if (n === 9) note += "Dört çarpım da yeniden 12. İlk sırada artık “ay”, son sırada “kuş” var.";
+    else if (n === 4 || n === 5) note += "Dördüncü adımdan beşinciye geçip geri dön. Sekiz ve yedi karelik sıraların başında hangi sözcükler var?";
+    else {
+      const i = rows.findIndex((row, j) => j > 0 && row[1] === rows[j - 1][1]);
+      note += i > 0 ? "“" + rows[i - 1][0] + "” ile “" + rows[i][0] + "” eşit sıklıkta. Bu ikisini kendi aralarında yer değiştirebilirsin."
+        : "Aynı dört sözcüğü kullanıyorsun. Hangi satırlarda çarpım 12’den ayrıldı?";
+    }
+    get("yorum").textContent = note;
+  }
+  document.getElementById("dort-sozcuk").addEventListener("input", draw);
+  draw();
+})();
+</script>
 
 <div class="zp-tabs" role="tablist" aria-label="Dil istatistiği bölümleri">
 <button type="button" class="app-btn-ghost" id="tab-z" role="tab" aria-controls="panel-z" aria-selected="true" tabindex="0">01 · Sıklık ve sıra</button>
@@ -199,7 +256,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div class="zp-bottom"><article><h2>Bu yasalar neyi kanıtlar?</h2><p class="zp-note">Gerçek metinlerde sıklığın sıraya karşı çok geniş bir aralıkta yaklaşık kuvvet yasasıyla düştüğünü, dağarcığın metinle alt-doğrusal büyüdüğünü ve sık sözcüklerin kısa olduğunu; bunların diller ve türler arasında şaşırtıcı ölçüde tekrar ettiğini. Ayrıca pratik sonuçları gerçektir: seyrek sözcükler hiç bitmez, her yeni metin yeni sözcük getirir; sıkıştırma ve dil modelleri bu uzun kuyrukla uğraşmak zorundadır (bkz. <a href="bilgi-kurami-ve-sikistirma.html">Bilgi Kuramı ve Sıkıştırma</a>).</p></article><article><h2>Neyi kanıtlamaz?</h2><p class="zp-note">Tek başına bir mekanizmayı: aynı eğriyi birbirinden çok farklı süreçler üretebilir, rastgele tuşlama da dahil. Tek bir "α" sayısını da kanıtlamaz: kestirim aralığa, yönteme, birimin tanımına (biçim mi gövde mi) ve metnin uzunluğuna bağlıdır. Log–log grafikte doğru çizmek bir uyum testi değildir; yatkın bir yöntem güzel bir doğru verip yanlış üs söyleyebilir (bkz. <a href="regresyon-ve-korelasyon.html">Regresyon ve Korelasyon</a>). Açıklamalar arasındaki tartışma bugün de açıktır.</p></article></div>
 </section>
 
-<details class="zp-sources"><summary>Metinler, yöntem sınırları, sayı biçimi ve kaynaklar</summary>
+<details class="zp-sources" data-reading-sources><summary>Metinler, yöntem sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler dar boşlukla ayrılır. Yüzdeler "12,3 %" biçimindedir. Rastgele süreçler (ikiye bölme, yapay Zipf örneklemi, maymun) tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür. Hesap çekirdeği <code>window.ZipfLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p><b>Sözcüklere ayırma.</b> Harf dizileri sözcüktür; rakamlar ve noktalama atılır, tire sözcükleri ayırır. Türkçede küçük harfe Türkçe kuralla geçilir (I → ı, İ → i), şapkalı â, î, û düz harfe indirilir; Osmanlı metinlerinde tireyle yazılan Farsça tamlama eki (heyecan-ı arzu) tire nedeniyle ayrı bir "sözcük" (ı, i) sayılır; Türkçe en sık birimler arasında bu yüzden "i" ve "ı" görünür; kesme işaretli biçimler tek sözcük sayılır (hasan'la), gövdede kesme işaretinden sonrası atılır. İngilizcede iç kesme işaretleri korunur (can't). İngilizce "yaklaşık gövde" yalnız iyelik, çoğul, -ed, -ing ve -ly eklerini kesen daha da kaba bir kuraldır.</p>
 <p><b>Sınırlar.</b> İki derlem farklı yazar, dönem ve türdendir; Türkçe yaklaşık 9 500, İngilizce 16 000 sözcükle küçüktür. Bulunan α değerleri bu metinleri anlatır, "Türkçenin üssü" ya da "İngilizcenin üssü" değildir. Sıra üzerinden en çok olabilirlik, sıraları sabit sayar; oysa sıralar aynı sayımlardan kestirilir. Bu sayfa bunun etkisini ikinci sekmede ölçer ve ilk sekmede ikiye bölme seçeneğiyle giderir. CSN kestirimi uyum p değeri hesaplamaz.</p>

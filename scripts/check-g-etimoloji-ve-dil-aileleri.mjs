@@ -120,7 +120,7 @@ if(process.argv.includes('--browser')){
  const server=createServer((req,res)=>{const file=join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!fs.existsSync(file)||fs.statSync(file).isDirectory()){res.writeHead(404).end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8'})[extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const before=checks;
  assert(fs.existsSync(new URL(`../shared/digest/${SLUG}.js`,import.meta.url)),'defter dosyası gerekli');
- try{browser=await chromium.launch();
+ try{browser=await chromium.launch({args:['--mute-audio']});
   for(const[width,theme]of[[390,'light'],[1280,'dark']]){const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:2});await page.addInitScript(t=>{localStorage.setItem('acelya-theme',t);localStorage.setItem('acelya-sound-muted','1');},theme);page.setDefaultTimeout(5000);const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text()+' '+(m.location().url||''));});
    await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);await page.waitForTimeout(400);
    const read=id=>page.locator('#'+id).textContent(),has=async(id,t)=>{const x=await read(id);assert(x.includes(t),id+': '+x+' / '+t);checks++;},click=id=>page.locator('#'+id).click(),setRange=async(id,v)=>{await page.locator('#'+id).evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},v);};
@@ -148,12 +148,12 @@ if(process.argv.includes('--browser')){
    await click('tab-folk');await has('fkCounter','İddia 1 / 12');await page.locator('#fkOptions [data-v="0"]').click();await has('fkScore','1');await has('fkFeedback','Tanıklık');eq(await page.locator('#fkRows tr').count(),1);await click('fkNext');await page.locator('#fkOptions [data-v="0"]').click();await has('fkScore','1');await has('fkDone','2 / 12');await page.evaluate(()=>document.activeElement?.blur());await page.keyboard.press('r');await has('fkDone','0 / 12');await has('fkRows','Henüz');
    // klavye, erişilebilirlik, taşma
    await page.locator('#tab-folk').focus();await page.keyboard.press('Home');eq(await page.locator('#tab-comp').getAttribute('aria-selected'),'true');await page.keyboard.press('ArrowLeft');eq(await page.locator('#tab-folk').getAttribute('aria-selected'),'true');await page.keyboard.press('End');await page.keyboard.press('ArrowRight');eq(await page.locator('#tab-comp').getAttribute('aria-selected'),'true');
-   eq(await page.evaluate(()=>[...document.querySelectorAll('main input,main select')].filter(e=>!e.closest('.digest')).every(e=>e.getAttribute('aria-label')||document.querySelector('label[for="'+e.id+'"]'))),true,'etiketsiz denetim');
+   eq(await page.evaluate(()=>[...document.querySelectorAll('main input,main select')].filter(e=>!e.closest('.reading-theory')).every(e=>e.getAttribute('aria-label')||document.querySelector('label[for="'+e.id+'"]'))),true,'etiketsiz denetim');
    for(const t of['comp','tree','layers','reform','folk']){await click('tab-'+t);eq(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'taşma '+t+' '+width);}
    eq(await page.evaluate(()=>Object.isFrozen(Etymology)&&!Object.getOwnPropertyDescriptor(window,'Etymology').writable),true);
    // Keşif Defteri yüklenmeli ve görünmeli; hiçbir konsol hatası (404 dahil) hoş görülmez.
-   await page.waitForSelector('.digest',{state:'attached',timeout:15000});await page.locator('.digest').scrollIntoViewIfNeeded();eq(await page.locator('.digest').isVisible(),true,'Keşif Defteri görünür');
-   assert(((await page.locator('.digest').textContent())||'').includes('Benzerlik Değil Düzen'),'defter içeriği yüklendi');checks++;
+   await page.waitForSelector('.reading-theory',{state:'attached',timeout:15000});await page.locator('.reading-theory').scrollIntoViewIfNeeded();eq(await page.locator('.reading-theory').isVisible(),true,'Keşif Defteri görünür');
+   assert(((await page.locator('.reading-theory').textContent())||'').includes('Etimoloji ve Dil Aileleri'),'defter içeriği yüklendi');checks++;
    assert.deepEqual(errors,[]);checks++;await page.close();}
   console.log(`Etimoloji ve dil aileleri: ${checks-before} tarayıcı kontrolü (390 açık, 1280 koyu) PASS`);
  }finally{await browser?.close();await new Promise(r=>server.close(r));}

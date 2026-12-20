@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
-  "predict": "Atlası izle. “Kitaplıklarımız” sözcüğüne getireceğin son ek hangi soruya yanıt verecek?",
+  "predict": "Atlasın yerini mi, hareketin hedefini mi söyleyeceksin? “Kitaplıklarımız” sözcüğünün sonuna hangi ek gelecek?",
   "transfer": {
-    "prompt": "“Yalnız yolcu bekledi” ile “Yolcu yalnız bekledi” cümlelerinde “yalnız” sözcüğünün görevini hangi sorularla ayırt edebilirsin?",
-    "answer": "İlkinde “Nasıl bir yolcu?” sorusunu sorarak yalnız sözcüğünü yolcuyu niteleyen bir sıfat olarak okuyabilirsin. İkincide “Nasıl bekledi?” sorusuna “tek başına” yanıtını verirsen sözcük zarf görevi üstlenir. Vurgu başka okumalar da doğurabilir."
+    "prompt": "“Kalın bir defter masada duruyor” cümlesini defteri masadan senin aldığını anlatacak biçimde yeniden kur. Özne ve nesneyi hangi sorularla bulursun?",
+    "answer": "“Kalın bir defteri masadan aldım.” Önce “Ne duruyor?” sorusuna “kalın bir defter” diye yanıt veriyordun. Şimdi “Kim aldı?” sorusunu yüklemin sonundaki -m ile, “Neyi aldım?” sorusunu “kalın bir defteri” öbeğiyle yanıtlıyorsun. Masadan ise çıkış noktasını gösteriyor."
   },
   "slug": "turkce-dilbilgisinin-temelleri",
   "title": "Türkçe Dil Bilgisinin Temelleri: Kök, Ek, Tür ve Öge",
   "field": "Dil ve Edebiyat",
   "level": "Lise",
   "minutes": 35,
-  "tagline": "Bir atlası rafta bul, sonra başka bir rafa taşı. Değişen eki izle, sözcüklerin görevini sınayıp tek bir fiilin içine sığan cümleyi çöz.",
-  "hook": "“Atlas kitaplıklarımızda duruyor.” Onu başka bir odadan getirdiğini anlatmak istiyorsun. “Atlası kitaplıklarımızda taşıyoruz” dersen hareketin varacağı yer anlaşılır mı?",
-  "bigIdea": "Bir sözcüğü çözmek için iki kez bak. Önce kökün ve eklerin nasıl bir anlam kurduğunu izle. Sonra sözcüğün cümlede hangi sözcükle ilişki kurduğunu bul.",
+  "tagline": "Atlası rafta bul, rafa koy, raftan al. Yer adına gelen ekin, atlasın cümledeki görevinin ve işi yapan kişinin nasıl değiştiğini izle.",
+  "hook": "Atlası arayan biriyle onu yerine koyan biri neden farklı ekler kullanır? “Atlas rafta.” Bu yanıt bir yer tarif ediyor. “Atlası rafa koydum.” Bu kez aynı raf bir hareketin hedefi. Raf sözcüğünün sonuna ne geldiğini iki soruyla ayırt edebilirsin.",
+  "bigIdea": "Önce yüklemi bul. Ardından “Kim, neyi, nereye?” gibi sorulardan o cümleye uyanları seç. Ekin görevini, verdiğin yanıtla birlikte açıklayabilirsin.",
   "story": [
     "Bir okul kütüphanesinde sayım yaptığını düşün. Bir arkadaşın “Kaç kitap var?” diye soruyor. Sen kitaplıkları saymışsın. İkiniz de sayıları doğru yazsanız bile listeleriniz uyuşmaz. Küçücük bir ek, saydığınız nesneyi değiştirdi.",
     "Şimdi iki kitaplığın üstüne aynı okulun etiketini yapıştır. “Kitaplıklar” diyerek sayıca birden çok olduklarını, “kitaplıklarımız” diyerek bizimle ilişkilerini anlatıyorsun. Sonuna -da eklediğinde ise başka bir eşyayı bulmak için kullanabileceğin bir adresin var.",
@@ -20,30 +20,59 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
   ],
   "core": [
     {
-      "heading": "Kökten gövdeye",
-      "body": "Kitap adından -lık ile kitaplık adını türettin. İkisi de ad olduğu hâlde artık iki ayrı sözlük maddesi var. Yapım eki her zaman türü değiştirmez. Türemiş biçime gövde deriz. Çoğul, iyelik ve hâl ekleri bu örnekte gövdeye sırasıyla eklenir.",
+      "heading": "Saydığın şey kitap mı, kitaplık mı?",
       "formula": "kitap + lık + lar + ımız + da",
-      "formulaNote": "Kitaplık yeni addır. Son üç parça çekim ekidir."
+      "formulaNote": "Kitaplık yeni addır. Son üç parça çekim ekidir.",
+      "body": "Rafta on kitap, odada iki kitaplık olabilir. “Kitap” köküne -lık getirdiğinde yeni bir eşyanın adını türettin. Bu bir yapım eki. “Kitaplıklar” derken aynı eşyadan birden fazla olduğunu söyledin. Çokluk bildiren -lar ise çekim eki.",
+      "more": "Çokluk, iyelik ve hâl hangi sırayla gelir?",
+      "advancedFormula": true,
+      "further": [
+        "Kitap adından -lık ile kitaplık adını türettin. İkisi de ad olduğu hâlde artık iki ayrı sözlük maddesi var. Yapım eki her zaman türü değiştirmez. Türemiş biçime gövde deriz. Çoğul, iyelik ve hâl ekleri bu örnekte gövdeye sırasıyla eklenir."
+      ]
     },
     {
-      "heading": "Değişen ses, değişmeyen görev",
-      "body": "“Dolapta” ve “çekmecede” aynı yer sorusunu yanıtlar. Bulunma ekini -DA diye yazdığımızda D harfi d veya t, A harfi a veya e seçeneklerini temsil eder. Dolabın sonundaki sert p, t biçimini gerektirir. Son ünlü a olduğu için ekin ünlüsü de a olur."
+      "heading": "Yeri yüklemle birlikte oku",
+      "body": "“Kitaplıklarımızda duruyor” sözüne “Nerede?” sorusu uyar. Bulunma eki -da yeri gösterir. “Kitaplıklarımıza taşıdık” dediğinde ise “Nereye?” diye sorarsın. Yönelme eki -a bu kez hedefi bildirir. Çıkış noktasını “Nereden aldın?” sorusuyla bulursun.",
+      "more": "“Dolapta” ile “çekmecede” aynı eki mi taşır?",
+      "advancedFormula": true,
+      "further": [
+        "“Dolapta” ve “çekmecede” aynı yer sorusunu yanıtlar. Bulunma ekini -DA diye yazdığımızda D harfi d veya t, A harfi a veya e seçeneklerini temsil eder. Dolabın sonundaki sert p, t biçimini gerektirir. Son ünlü a olduğu için ekin ünlüsü de a olur."
+      ]
     },
     {
-      "heading": "Hangi sözcüğe bağlanıyor?",
-      "body": "“Güzel kız bahçede güzel konuştu.” İlk “güzel” sözcüğünden sonra gelen adı, ikinciden sonra gelen fiili bul. Birincisi kızı niteleyen sıfat, ikincisi konuşma biçimini anlatan zarftır. İkisini sırayla silersen hangi bilgiyi yitirdiğini duyarsın."
+      "heading": "Aynı biçimin görevini sına",
+      "body": "“İşletme bugün kapalı.” Burada -me bir kuruluş adı yapar. “Ödeme işlenmedi.” Aynı sesler bu kez fiili olumsuz kılar. Sözcüğün türünü anlamak için de bağlama bak. “Hızlı tren” derken treni, “hızlı gitti” derken gidişi anlatırsın.",
+      "more": "“Güzel” ne zaman sıfat, ne zaman zarf olur?",
+      "advancedFormula": true,
+      "further": [
+        "“Güzel kız bahçede güzel konuştu.” İlk “güzel” sözcüğünden sonra gelen adı, ikinciden sonra gelen fiili bul. Birincisi kızı niteleyen sıfat, ikincisi konuşma biçimini anlatan zarftır. İkisini sırayla silersen hangi bilgiyi yitirdiğini duyarsın."
+      ]
     },
     {
-      "heading": "Zamanı ve kişiyi bul",
-      "body": "“Okuyan çocuk geldi.” Okuma işini anlatan “okuyan” burada çocuğu niteleyen bir sıfat-fiildir. “Okumak” bir isim-fiil, “okuyunca” ise zarf-fiildir. Cümlenin yargısını “geldi” taşır. “Geldik” diye değiştirdiğinde hem yüklemin kişi bilgisi hem de ona uyan özne değişir."
+      "heading": "Kişiyi fiilin sonunda ara",
+      "body": "“Atlası aldım” dediğinde işi yapanı -m ile bildirirsin. “Aldık” dersen işe başkaları da katılır. Olumsuz geniş zamanda “o almaz”, “ben almam”, “biz almayız” deriz. Birinci kişide z düşer. “Almayız” derken iki ünlü arasına y girer.",
+      "more": "Her fiil biçimi yargı bildirir mi?",
+      "advancedFormula": true,
+      "further": [
+        "“Okuyan çocuk geldi.” Okuma işini anlatan “okuyan” burada çocuğu niteleyen bir sıfat-fiildir. “Okumak” bir isim-fiil, “okuyunca” ise zarf-fiildir. Cümlenin yargısını “geldi” taşır. “Geldik” diye değiştirdiğinde hem yüklemin kişi bilgisi hem de ona uyan özne değişir.",
+        "Önce “gör” ile “görüş”ü yan yana getir. Buradaki -üş, iki kişinin bir araya gelmesi anlamını kuruyor.",
+        "Görüş-me bölümündeki olumsuzluğu ve ardından gelecek zamanı bul. İki ünlü arasındaki y ile “görüşmeyecek” biçimi oluşuyor.",
+        "“Görüşmeyeceğiz” ile “görüşmeyecekmişiz” sözlerini karşılaştır. İkinci biçimde -miş, planı yeni öğrenmiş olma yorumuna kapı açıyor.",
+        "“Biz” bilgisini kişi ekinden okuyabilirsin. Haberin nereden geldiğini ise yalnız -miş ekine bakarak belirleyemezsin. Bir arkadaşın bildirmiş de olabilir, takvime bakınca yeni fark etmiş de olabilirsin."
+      ]
     },
     {
-      "heading": "Sözcükten öbeğe",
-      "body": "“Eski atlas üst rafta duruyor.” Ne duruyor? Yanıt “eski atlas” öbeğinin tümüdür. “Eski” sözcüğünün türü sıfat, öbeğin görevi öznedir. “Eski atlası üst rafa taşıdık” dediğinde aynı öbek belirtme ekiyle nesne olur. Taşıyanı ise yüklemin sonundaki -k bildirir."
+      "heading": "Cümlenin ögesini bütün olarak bul",
+      "body": "“Eski atlas rafta duruyor.” Ne duruyor? Yanıt “eski atlas” öbeğinin tamamı. “Eski” bu öbeğin içinde sıfat, bütün öbek cümlenin öznesi. “Eski atlası aldım” deyince aynı öbek artık “Neyi aldım?” sorusunu yanıtlayan nesne oldu.",
+      "more": "Hitabı özneden nasıl ayırırım?",
+      "advancedFormula": true,
+      "further": [
+        "“Deniz, eski atlas rafta duruyor.” Burada Deniz, seslendiğin kişi. Adını çıkarınca “Ne duruyor?” sorusunun yanıtı değişmez. “Deniz eski atlası aldı” cümlesinde ise “Kim aldı?” sorusunu Deniz adı yanıtlar."
+      ]
     }
   ],
   "lab": {
-    "intro": "Kök ve ekler bölümünde <em>kitaplıklarımızda</em> ile <em>kitaplıklarımıza</em> düğmelerini sırayla seç. Son satırı kapatarak iki sözcükte hangi parçaların ortak kaldığını tahmin et. Sonra en sağdaki ekin görevini tabloda denetle.",
+    "intro": "Kök ve ekler bölümünde <em>kitaplıklarımızda</em> ile <em>kitaplıklarımıza</em> düğmelerini sırayla seç. İkinci örneği açmadan önce hangi parçaların yerinde kalacağını tahmin et. Tablonun son satırında değişen ekin görevini bul.",
     "experiments": [
       {
         "title": "Sıra kuralı: “kitaplar”a -lık eklenir mi?",
@@ -90,15 +119,14 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
     }
   ],
   "worked": {
-    "title": "Tek sözcüklük haber",
-    "prompt": "“Görüşmeyecekmişiz.” Bu haberi alan kişi programı önceden biliyor mu? Fiildeki hangi parça sana bir ipucu veriyor?",
+    "title": "Rafı yerinden oynatmadan cümleyi değiştir",
+    "prompt": "“Atlas rafta duruyor” ile “Atlası rafa koydum” cümlelerinde yer aynı. Neden hem “raf” hem “atlas” değişti?",
     "steps": [
-      "Önce “gör” ile “görüş”ü yan yana getir. Buradaki -üş, iki kişinin bir araya gelmesi anlamını kuruyor.",
-      "Görüş-me bölümündeki olumsuzluğu ve ardından gelecek zamanı bul. İki ünlü arasındaki y ile “görüşmeyecek” biçimi oluşuyor.",
-      "“Görüşmeyeceğiz” ile “görüşmeyecekmişiz” sözlerini karşılaştır. İkinci biçimde -miş, planı yeni öğrenmiş olma yorumuna kapı açıyor.",
-      "Hazır örneklerden “görüşmeyecekmişiz”i seç. Son parça -iz ile kimin görüşmeyeceğini belirle."
+      "İlk cümlenin yüklemi “duruyor”. “Ne duruyor?” sorusunu atlas, “Nerede duruyor?” sorusunu rafta yanıtlar. Sert f sesinden sonra bulunma eki -ta olur.",
+      "İkinci cümlenin yüklemi “koydum”. Sondaki -m, koyan kişinin ben olduğumu bildirir. “Neyi koydum?” diye sorunca “atlası” yanıtını alırsın. Belirtme eki -ı, nesnenin sonunda.",
+      "Son olarak hedefi sor. “Nereye koydum?” sorusuna “rafa” diye yanıt verirsin. Yönelme ekini çıkardığında yine aynı rafı bulursun."
     ],
-    "result": "“Biz” bilgisini kişi ekinden okuyabilirsin. Haberin nereden geldiğini ise yalnız -miş ekine bakarak belirleyemezsin. Bir arkadaşın bildirmiş de olabilir, takvime bakınca yeni fark etmiş de olabilirsin."
+    "result": "Atlas ilk cümlede özne, ikinci cümlede belirtili nesne oldu. “Rafta” bir yeri, “rafa” ise bir hedefi gösteriyor. Bu iki değişimi yükleme sorduğun ayrı sorularla açıklayabilirsin."
   },
   "misconceptions": [
     {
@@ -170,15 +198,15 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
   },
   "quiz": [
     {
-      "question": "“İşletme” sözcüğündeki -me ile “işlenmedi” sözcüğündeki -me aynı türden ek midir?",
+      "question": "“İşletme açıldı” ve “Ödeme işlenmedi” cümlelerindeki -me ekleri aynı işi mi yapıyor?",
       "options": [
         "Evet, ikisi de olumsuzluk ekidir.",
-        "Hayır: “işletme”deki -me yeni bir ad kuran yapım eki, “işlenmedi”deki -me fiili olumsuz yapan çekim ekidir.",
-        "Hayır: “işletme”deki -me çekim eki, “işlenmedi”deki -me yapım ekidir.",
+        "İlki bir kuruluş adı kuruyor, ikincisi fiili olumsuz kılıyor.",
+        "İlki fiili olumsuz kılıyor, ikincisi bir kuruluş adı kuruyor.",
         "Evet, ikisi de isim-fiil ekidir."
       ],
       "answer": 1,
-      "explanation": "Ekin sesine değil işine bak. “İşletme” sözlükte ayrı bir maddedir (bir kuruluş): -me yeni sözcük kurmuştur, yapım ekidir. “İşlenmedi”de -me olumsuzluk ekidir ve okul dil bilgisi onu çekim eki sayar. Sayfanın dizicisi “işletmecilerin” örneğinde dört yapım eki sayar, alıştırma üreteci de seviye 1'in ilk sorusunda “işlenmedi”deki -me için “Çekim eki” yanıtını bekler."
+      "explanation": "“İşletme” bir kuruluşun adıdır. “İşlenmedi” sözünden -me ekini çıkarınca “işlendi” olur ve yargı olumluya döner. Aynı sesi iki ayrı işlevde duydun."
     },
     {
       "question": "“Pencereden soğuk bir rüzgâr esiyordu.” cümlesinde “soğuk bir rüzgâr” hangi ögedir?",
@@ -200,7 +228,7 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
         "okumıyız"
       ],
       "answer": 1,
-      "explanation": "Olumsuz geniş zaman eki -mAz'ın z'si 1. tekil ve 1. çoğul kişide düşer, ünlüler arasına kaynaştırma ünsüzü y girer: oku-ma-y-ız. Tablonun geri kalanı z'yi korur: okumazsın, okumaz, okumazsınız. 03 sekmesinde oku- fiilini geniş zamanda olumsuz çekerek doğrulayabilirsin."
+      "explanation": "“O okumaz” biçimini “biz” ile kurduğunda z düşer. İki ünlü arasına y girer. Oku-ma-y-ız biçiminde -ız işi yapanların arasında konuşanın da bulunduğunu bildirir."
     }
   ],
   "next": [
@@ -264,5 +292,12 @@ window.ACELYA_DIGEST["turkce-dilbilgisinin-temelleri"] = {
       "question": "Atlas henüz yoldayken hedefini söylemek için -ımız parçasından sonra hangi sesi ekledin?",
       "description": "Atlas kesik çizgi boyunca sol rafa yaklaşıyor. Sözcüğün sonunda a var."
     }
+  },
+  "reading": {
+    "question": "Atlası arayan biriyle onu yerine koyan biri neden farklı ekler kullanır?",
+    "intro": "“Atlas rafta.” Bu yanıt bir yer tarif ediyor. “Atlası rafa koydum.” Bu kez aynı raf bir hareketin hedefi. Raf sözcüğünün sonuna ne geldiğini iki soruyla ayırt edebilirsin.",
+    "lens": "Altın renkli atlası izle. Yerinde durduğunda ve rafa doğru ilerlediğinde “kitaplıklarımız” sözcüğünün sonuna gelen eki karşılaştır.",
+    "practice": "Aynı yeri üç ayrı cümlede kullan",
+    "takeaway": "“Rafta” nerede, “rafa” nereye, “raftan” nereden sorusunu yanıtlar. Atlasın görevi de yükleme bağlıdır. “Atlas duruyor” derken özneyi, “Atlası aldım” derken nesneyi adlandırırsın."
   }
 };

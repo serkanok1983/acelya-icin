@@ -1,5 +1,4 @@
-<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Söz Dizimi ve Dil Bilgisi: Biçimbirim, Öbek, Ağaç ve Sözcük Dizimi</title><meta name="description" content="Türkçe sözcükleri biçimbirimlerine ayır ve Leipzig kurallarıyla açıkla, öbek testlerini cümlelere uygula, öbek yapısı ile bağımlılık ağaçlarını karşılaştır, bir dizinin birden çok ağacını bul ve sözcük dizimi evrensellerini WALS verisiyle sına."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>
-.sz-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}.sz-intro article{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:14px 15px;min-width:0}.sz-intro h2{font-size:.95rem;margin:0 0 6px}.sz-intro p{font-size:.84rem;line-height:1.7;margin:0}
+<!doctype html><html lang="tr" class="app-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Söz Dizimi ve Dil Bilgisi: Biçimbirim, Öbek, Ağaç ve Sözcük Dizimi</title><meta name="description" content="Üç kitaptan birini seçerken eklerin görevini bul. “Yaşlı adamın kedisi” sözlerini iki türlü gruplandır, farklı anlamların nasıl kurulduğunu gör."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/lesson-lab.css"><script src="shared/app.js"></script><style>
 .sz-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}.sz-tabs button{flex:1 1 150px;padding:13px 8px;font:inherit;font-size:.84rem}.sz-tabs [aria-selected=true]{border-color:var(--accent)!important;color:var(--text);box-shadow:inset 0 -3px var(--accent)}
 .sz-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}.sz-grid>div,.sz-grid>aside{min-width:0}
 .sz-panel{border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}.sz-panel h2,.sz-panel h3{font-size:1rem;margin:0}
@@ -51,14 +50,78 @@
 /* yargı */
 .sz-rate{display:grid;gap:10px}.sz-rate article{border:1px solid var(--border);border-radius:10px;padding:11px 12px;background:var(--bg-card);display:grid;gap:8px}.sz-rate p{margin:0;font-size:.95rem;line-height:1.55}.sz-rate .sc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.sz-rate .sc button{min-height:44px;padding:0;font:inherit;font-size:.9rem}.sz-rate .res{font-size:.8rem;line-height:1.6;color:var(--text-muted)}
 .sz-sources{margin-top:28px;font-size:.85rem;line-height:1.9}.sz-sources summary{cursor:pointer;color:var(--accent);min-height:36px}.sz-sources a{color:var(--accent)}
-@media (max-width:860px){.sz-intro{grid-template-columns:1fr}.sz-grid{grid-template-columns:1fr}.sz-cards{grid-template-columns:1fr}.sz-trees{grid-template-columns:1fr}}
+@media (max-width:860px){.sz-grid{grid-template-columns:1fr}.sz-cards{grid-template-columns:1fr}.sz-trees{grid-template-columns:1fr}}
 @media (max-width:560px){.sz-typo{grid-template-columns:1fr}.sz-stats{grid-template-columns:1fr 1fr}.sz-word{font-size:1.15rem}}
 </style><script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/insan-dil.js"></script>
 </head>
-<body class="app-page" data-page="sozdizimi-ve-dilbilgisi"><main class="app-content"><h1>Söz Dizimi ve Dil Bilgisi: Yapının Bilimi</h1><p class="hint">Bir sözcüğün içinde de bir cümlenin içinde de parçalar belirli bir düzenle birleşir. Türkçe sözcükleri biçimbirimlerine ayır, öbek testlerini kendin uygula, aynı diziye birden çok ağaç çiz ve dünya dillerinin sözcük dizimi verisiyle evrensel denilen eğilimleri sına.</p>
+<body class="app-page" data-page="sozdizimi-ve-dilbilgisi"><main class="app-content"><h1>Söz Dizimi ve Dil Bilgisi: Yapının Bilimi</h1>
+<section class="field-study" id="yasli-kim" data-after-concepts aria-labelledby="yasli-baslik">
+  <h3 id="yasli-baslik">Fotoğrafın altındaki üç sözcük</h3>
+  <p>“Yaşlı adamın kedisi” yazısını iki türlü oku. Önce hangi iki sözcüğü bir araya getireceğini seç. Ardından bir tanığın sözünü ekle.</p>
+  <svg viewBox="0 0 328 225" role="img" aria-label="Adam ve kedinin üzerinde sıfatın bağlandığı öbeği gösteren dallar" aria-describedby="yasli-yorum">
+    <path id="yasli-dis" stroke="#8ca7c2" stroke-width="2.5" fill="none"/>
+    <path id="yasli-ic" stroke="#7de8cf" stroke-width="3" fill="none"/>
+    <g font-size="20">
+      <text x="48" y="90" fill="#ffcf86">yaşlı</text>
+      <text x="159" y="90">adamın</text>
+      <text x="273" y="90">kedisi</text>
+    </g>
+    <g stroke="#ffcb82" stroke-width="3" fill="#254157">
+      <circle id="yasli-halka" cx="92" cy="153" r="49"/>
+    </g>
+    <g transform="translate(92 151)">
+      <path d="M-29 -6Q-29 -37 1 -35Q31 -34 29 0V8H-29Z" fill="#996647"/>
+      <path d="M-23 -12L-8 -23L23 -11V7Q20 30 0 32Q-22 30 -23 7Z" fill="#ecb78f"/>
+      <path d="M-10 13Q0 22 10 13" fill="none" stroke="#7d5943" stroke-width="3"/>
+      <g fill="#102032"><circle cx="-10" r="3"/><circle cx="10" r="3"/></g>
+    </g>
+    <g transform="translate(237 153)">
+      <path d="M-28 -4L-29 -29L-11 -17Q1 -20 11 -17L29 -29L28 -4Q39 28 0 30Q-39 28 -28 -4" fill="#f4be81"/>
+      <g fill="#102032"><circle cx="-12" r="3"/><circle cx="12" r="3"/><path d="M-5 6H5L0 11Z"/></g>
+      <path d="M-9 9L-39 5M-9 13L-38 19M9 9L39 5M9 13L38 19" fill="none" stroke="#f6ede0" stroke-width="2"/>
+    </g>
+    <text x="164" y="219" fill="#ffcf86" id="yasli-okuma"></text>
+  </svg>
+  <div class="field-row"><label for="yasli-obek">Önce birleştir</label>
+    <select id="yasli-obek"><option value="adam">yaşlı adamın</option><option value="kedi">adamın kedisi</option></select>
+  </div>
+  <div class="field-row"><label for="yasli-tanik">Tanığın sözü</label>
+    <select id="yasli-tanik"><option value="yok">Tanık yok</option><option value="adam">“Kedi henüz yavru.”</option><option value="kedi">“Adam çok genç.”</option></select>
+  </div>
+  <output id="yasli-yorum" for="yasli-obek yasli-tanik" aria-live="polite"></output>
+  <p>Tanığın sözünü kaldır. Bu kez seçtiğin anlamı tek başına taşıyacak bir cümle kur. Öteki okumayı hangi sözcüklerle dışarıda bıraktın?</p>
+</section>
+<script>
+(() => {
+  const el = part => document.getElementById("yasli-" + part);
+  function draw() {
+    const focus = el("obek").value;
+    const clue = el("tanik").value;
+    const person = focus === "adam";
+    el("ic").setAttribute("d", person ? "M48 66V43H159V66" : "M159 66V43H273V66");
+    el("dis").setAttribute("d", person ? "M104 42V14H273V66" : "M48 66V14H216V42");
+    el("halka").setAttribute("cx", person ? 92 : 237);
+    el("okuma").textContent = person ? "Yaşlı olan adam." : "Yaşlı olan kedi.";
+    const structure = person
+      ? "[yaşlı adamın] kedisi. “Yaşlı” doğrudan adamı niteliyor."
+      : "yaşlı [adamın kedisi]. “Yaşlı” bütün öbeğe bağlanıyor. Öbeğin başı “kedisi” olduğu için kedinin yaşını öğreniyoruz.";
+    const evidence = clue === "adam" ? "Yavru bir kediyi yaşlı sayamayız." : "Genç bir adamı yaşlı sayamayız.";
+    const decision = focus === clue ? "Tanığın sözü bu okumayı destekliyor." : "Bu okuma tanığın sözüyle çelişiyor. Öteki gruplamayı dene.";
+    el("yorum").textContent = structure + " " + (clue === "yok" ? "Bağlam olmadan iki okuma da mümkün." : evidence + " " + decision);
+  }
+  document.getElementById("yasli-kim").addEventListener("input", draw);
+  draw();
+})();
+</script>
 
-<section class="sz-intro" aria-label="Alanın temel soruları"><article><h2>Yapının iki katı</h2><p><b>Biçimbilim</b> sözcüğün içini, yani anlam taşıyan en küçük parçaların (biçimbirimlerin) nasıl dizildiğini inceler. <b>Söz dizimi</b> sözcüklerin ve biçimbirimlerin öbek ve cümle gibi daha büyük, düzgün kurulmuş birimlere nasıl birleştiğini inceler. Dil bilgisi burada “doğru yazım kuralları” değil, konuşurların bildiği örtük düzenin betimlenmesidir.</p></article><article><h2>Alan nasıl bilir?</h2><p>Konuşurun “bu cümle olur, bu olmaz” yargısı, büyük metin derlemleri, okuma ve tepki süresi deneyleri ve yüzlerce dili karşılaştıran tipoloji veritabanları. Hangi verinin esas olduğu, okullar arasında süren bir tartışmadır (5. sekme).</p></article><article><h2>Komşu sayfalar</h2><p>Eklerin ses ortamına göre değişen biçimleri (-ler/-lar, -de/-te) için <a href="turkcenin-ses-yapisi.html">Türkçenin ses yapısı</a>; biçimsel dilbilgileri, Chomsky hiyerarşisi ve CYK ayrıştırması için <a href="bicimsel-diller-ve-otomata-teorisi.html">biçimsel diller</a>; dillerin soyu için <a href="etimoloji-ve-dil-aileleri.html">etimoloji ve dil aileleri</a>; sözcük sıklıkları için <a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf yasası</a>. Anlam bu sayfanın konusu değil: onun için <a href="anlambilim-ve-edimbilim.html">anlambilim ve edimbilim</a>.</p></article></section>
+<section data-reading-next aria-label="Bağlantılı dersler"><h2>Komşu dersler</h2><ul>
+<li><a href="turkcenin-ses-yapisi.html">Türkçenin ses yapısı</a> ile eklerin farklı biçimlerini dene.</li>
+<li><a href="bicimsel-diller-ve-otomata-teorisi.html">Biçimsel diller</a> dersinde bir diziyi ağaçlara ayır.</li>
+<li><a href="etimoloji-ve-dil-aileleri.html">Etimoloji ve dil aileleri</a> ile akrabalık ilişkilerini incele.</li>
+<li><a href="zipf-yasasi-ve-dil-istatistigi.html">Zipf yasası</a> ile sözcüklerin sıklığını karşılaştır.</li>
+<li><a href="anlambilim-ve-edimbilim.html">Anlambilim ve edimbilim</a> dersinde bağlamın yorumunu nasıl değiştirdiğini sına.</li>
+</ul></section>
 
 <div class="sz-tabs" role="tablist" aria-label="Söz dizimi bölümleri"><button type="button" class="app-btn-ghost" id="tab-bicim" role="tab" aria-controls="panel-bicim" aria-selected="true" tabindex="0">01 · Biçimbirimler</button><button type="button" class="app-btn-ghost" id="tab-obek" role="tab" aria-controls="panel-obek" aria-selected="false" tabindex="-1">02 · Öbekler ve ağaçlar</button><button type="button" class="app-btn-ghost" id="tab-belirsiz" role="tab" aria-controls="panel-belirsiz" aria-selected="false" tabindex="-1">03 · Yapısal belirsizlik</button><button type="button" class="app-btn-ghost" id="tab-dizim" role="tab" aria-controls="panel-dizim" aria-selected="false" tabindex="-1">04 · Sözcük dizimi</button><button type="button" class="app-btn-ghost" id="tab-yargi" role="tab" aria-controls="panel-yargi" aria-selected="false" tabindex="-1">05 · Alan nasıl bilir?</button></div>
 
@@ -203,7 +266,7 @@
 </div></section>
 </section>
 
-<details class="sz-sources"><summary>Kaynaklar (açılıp okunanlar)</summary><ul>
+<details data-reading-sources class="sz-sources"><summary>Deneylerin veri kaynakları</summary><ul>
 <li>WALS Online (ed. M. S. Dryer, M. Haspelmath): <a href="https://wals.info/chapter/81" rel="noopener">81A Order of Subject, Object and Verb</a> (M. S. Dryer), <a href="https://wals.info/feature/83A" rel="noopener">83A</a>, <a href="https://wals.info/feature/85A" rel="noopener">85A</a>, <a href="https://wals.info/feature/95A" rel="noopener">95A</a>, <a href="https://wals.info/feature/26A" rel="noopener">26A</a> ve Türkçenin 20A, 26A, 81A, 83A, 85A, 86A, 87A, 88A, 90A değerleri (<a href="https://wals.info/valuesets/81A-tur" rel="noopener">örnek</a>); 13 Kasım 2026'da okundu.</li>
 <li><a href="https://www.eva.mpg.de/lingua/resources/glossing-rules.php" rel="noopener">The Leipzig Glossing Rules</a> (B. Comrie, M. Haspelmath, B. Bickel; Max Planck Evrimsel Antropoloji Enstitüsü).</li>
 <li>Stanford Encyclopedia of Philosophy: <a href="https://plato.stanford.edu/entries/linguistics/" rel="noopener">Philosophy of Linguistics</a>.</li>

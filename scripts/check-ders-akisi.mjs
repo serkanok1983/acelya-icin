@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 10).flat()];
+const lessons = [...pilots, ...groups.slice(0, 11).flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -1324,6 +1324,257 @@ const clicks = async (page, slug) => {
       await range("#dumen-pay",-3);
       assert.match(await text("#dumen-yorum"),/25 s.*iskeleye.*5 s daha/);
       break;
+    case "turkcenin-ses-yapisi": {
+      for (const [root, single, plural] of [
+        ["park", "tan", "lardan"], ["köşk", "ten", "lerden"],
+        ["orman", "dan", "lardan"], ["ev", "den", "lerden"]
+      ]) {
+        await el("#ses-iz-yer").selectOption(root);
+        for (const many of [false, true]) {
+          await el("#ses-iz-cok").setChecked(many);
+          const result = root + (many ? plural : single);
+          const stem = result.slice(0, -3);
+          assert.ok((await text("#ses-iz-yorum")).startsWith(result + " = " + stem + " + " + result.slice(-3)));
+          assert.equal(await text("#ses-iz-son"), stem.at(-1));
+          assert.equal(await text("#ses-iz-unlu"), stem.match(/[aeıioöuü]/g).at(-1));
+          assert.equal(await text("#ses-iz-ilk"), result.at(-3));
+          assert.equal(await text("#ses-iz-orta"), result.at(-2));
+        }
+      }
+      break;
+    }
+    case "turkce-dilbilgisinin-temelleri": {
+      for (const [place, ...forms] of [
+        ["raf", "rafta", "rafa", "raftan"], ["dolap", "dolapta", "dolaba", "dolaptan"],
+        ["masa", "masada", "masaya", "masadan"]
+      ]) {
+        await el("#atlas-yer").selectOption(place);
+        for (const [i, action] of ["dur", "koy", "al"].entries()) {
+          await el("#atlas-eylem").selectOption(action);
+          const note = await text("#atlas-yorum");
+          assert.ok(note.startsWith((i ? "Atlası " : "Atlas ") + forms[i] + [" duruyor.", " koydum.", " aldım."][i]));
+          assert.ok(note.includes(i ? "belirtili nesne" : "öznesi"));
+          assert.equal(await text("#atlas-soru"), ["Nerede?", "Nereye?", "Nereden?"][i]);
+          assert.equal((await text("#atlas-govde")) + (await text("#atlas-ek")), forms[i]);
+          assert.equal(await el("#atlas-" + place).getAttribute("visibility"), "visible");
+          assert.equal(!!(await el("#atlas-yol").getAttribute("d")), !!i);
+        }
+      }
+      break;
+    }
+    case "sozdizimi-ve-dilbilgisi": {
+      for (const focus of ["adam", "kedi"]) {
+        await el("#yasli-obek").selectOption(focus);
+        for (const clue of ["yok", "adam", "kedi"]) {
+          await el("#yasli-tanik").selectOption(clue);
+          const note = await text("#yasli-yorum");
+          assert.ok(note.startsWith(focus === "adam" ? "[yaşlı adamın] kedisi" : "yaşlı [adamın kedisi]"));
+          assert.ok(note.includes(clue === "yok" ? "iki okuma" : focus === clue ? "destekliyor" : "çelişiyor"));
+          assert.equal(await el("#yasli-halka").getAttribute("cx"), focus === "adam" ? "92" : "237");
+          assert.equal(await text("#yasli-okuma"), "Yaşlı olan " + focus + ".");
+          assert.equal(await el("#yasli-ic").getAttribute("d"), focus === "adam" ? "M48 66V43H159V66" : "M159 66V43H273V66");
+        }
+      }
+      break;
+    }
+    case "anlambilim-ve-edimbilim": {
+      await el("#film-ay").selectOption("İkisi de");
+      assert.match(await text("#film-yorum"), /Evet.*Evet.*Ece/);
+      const grids = await page.evaluate(() => {
+        const controls = ["dag", "deniz", "ay"].map(s => document.getElementById("film-" + s));
+        return Array.from({length:64}, (_, mask) => {
+          controls.forEach((control, i) => {
+            control.value = ["Hiçbiri", "Ece", "Mert", "İkisi de"][(mask >> (i*2)) & 3];
+          });
+          controls[2].dispatchEvent(new Event("input", {bubbles:true}));
+          return {
+            counts: Array.from(document.querySelectorAll("#film-bilet [data-kisi]"), n => +n.textContent),
+            full: Array.from(document.querySelectorAll("#film-bilet [data-izledi]"), r => r.dataset.izledi),
+            result: document.getElementById("film-yorum").textContent
+          };
+        });
+      });
+      grids.forEach(({counts,full,result},mask) => {
+        const expected = [1,4,16].map(n => Number(!!(mask & n)) + Number(!!(mask & (2*n))));
+        assert.deepEqual(counts, expected);
+        assert.deepEqual(full, ["Ece", "Mert"].filter((_,i) => (mask & (21 << i)) === (21 << i)));
+        assert.ok(result.startsWith("Her film izlendi mi? " + (expected.every(Boolean) ? "Evet" : "Hayır")));
+        assert.ok(result.includes("Üçünü de izleyen biri var mı? " + (full.length ? "Evet" : "Hayır")));
+      });
+      await el("#film-ay").selectOption("Hiçbiri");
+      assert.match(await text("#film-yorum"), /Hayır.*Ay.*Hayır/);
+      await el("#film-dag").selectOption("Ece");
+      await el("#film-deniz").selectOption("Ece");
+      await el("#film-ay").selectOption("Mert");
+      assert.match(await text("#film-yorum"), /Evet.*Hayır/);
+      break;
+    }
+    case "etimoloji-ve-dil-aileleri": {
+      for (const [item,word,count] of [["dis","fesa",2],["yelken","pani",3]]) {
+        await el("#ada-sec").selectOption(item);
+        await el("#ada-goster").uncheck();
+        await el("#ada-defter").uncheck();
+        assert.match(await text("#ada-yorum"), /2 kez p ile f, 2 kez p ile p/);
+        assert.equal(await el("#ada-kayit [data-iz=alıntı]").count(), 0);
+        assert.ok((await text("#ada-kayit")).includes("?" + word.slice(1)));
+        await el("#ada-defter").check();
+        assert.equal(await el("#ada-kayit [data-iz=alıntı]").count(), count);
+        assert.match(await text("#ada-yorum"), /2 kez p ile f, 0 kez p ile p/);
+        assert.ok(!(await text("#ada-yorum")).includes(word));
+        await el("#ada-goster").check();
+        assert.ok((await text("#ada-yorum")).includes("Doğuda " + word));
+        assert.match(await text("#ada-yorum"), count === 2 ? /taş ve el/ : /alıntı açıklıyor/);
+        assert.ok((await text("#ada-kayit")).includes(word));
+        await el("#ada-defter").uncheck();
+        assert.match(await text("#ada-yorum"), /defteri aç/);
+      }
+      await el("#ada-defter").check();
+      break;
+    }
+    case "akademik-yazma-ve-kaynak-kullanimi": {
+      for (const b of ["turnike", "b"]) for (const c of ["turnike", "c", "aktar"]) {
+        await el("#haber-b").selectOption(b);
+        await el("#haber-c").selectOption(c);
+        const claims = 1 + Number(b === "b") + Number(c === "c");
+        assert.equal(await el("#haber-kayit [data-sayim]").count(),claims);
+        assert.deepEqual(await el("#haber-yol path").evaluateAll(paths => paths.map(p=>p.dataset.kaynak)),["turnike",b,c]);
+        assert.equal(await el("#uc-haber svg text").evaluateAll(nodes => nodes.filter(n=>n.textContent==="60 giriş").length),3+claims);
+        const note = await text("#haber-yorum");
+        assert.ok(note.startsWith("3 haber, " + claims + " ayrı sayım."));
+        if (c === "aktar") assert.match(note, b === "b" ? /kaynağı B muhabirinin sayımı/ : /kaynağı turnike dökümü/);
+        else assert.ok(!note.includes("C, B’yi aktarıyor"));
+      }
+      break;
+    }
+    case "zipf-yasasi-ve-dil-istatistigi": {
+      assert.equal(await el("#dize-iz rect[stroke]").count(), 0);
+      await el("#dize-hedef").check();
+      for (let i = 0; i <= 9; i++) {
+        await range("#dize-adim", i);
+        const expected = { kuş:12-i, dal:6, göl:4, ay:3+i };
+        const rows = await el("#dize-iz g[data-word]").evaluateAll(groups => groups.map(g => ({
+          cells: g.querySelectorAll('rect:not([stroke]):not([fill="#284056"])').length,
+          marker: Number(g.querySelector("rect[stroke]").getAttribute("x")),
+          labels: [...g.querySelectorAll("text")].map(t => t.textContent)
+        })));
+        assert.equal(rows.length, 4);
+        assert.deepEqual(rows.map(r => r.cells), Object.values(expected).sort((a,b) => b-a));
+        assert.equal(new Set(rows.map(r => r.labels[1])).size, 4);
+        for (const [index, row] of rows.entries()) {
+          const word = row.labels[1], rank = index+1;
+          assert.equal(row.cells, expected[word]);
+          assert.deepEqual(row.labels, [String(rank), word, String(row.cells), String(rank*row.cells)]);
+          assert.equal(row.marker, 74 + 13*(12/rank-1));
+        }
+        assert.ok((await text("#dize-yorum")).includes("25 kullanım"));
+      }
+      assert.match(await text("#dize-yorum"), /İlk sırada artık “ay”/);
+      await el("#dize-adim").press("Home");
+      assert.equal(await text("#dize-sayi"), "0 / 9");
+      assert.equal(await el("#dize-iz g").first().getAttribute("data-word"), "kuş");
+      break;
+    }
+    case "uslup-istatistigi-ve-yazar-tanima": {
+      const reveal = el("#dort-sayfa details");
+      assert.equal(await reveal.getAttribute("open"), null);
+      for (const extra of [false, true]) {
+        await el("#mektup-ekle").setChecked(extra);
+        for (const n of [1,2,3,4]) {
+          await range("#mektup-sayfa", n);
+          const counts = await el("#mektup-iz [data-page-index]").evaluateAll(items =>
+            items.map(g => g.querySelectorAll("circle").length));
+          assert.deepEqual(counts, [1,3,4,2].map((x,i) => i < n ? x : 0));
+          const rate = counts.reduce((s,x) => s+x,0) * 4/n;
+          const bars = await el("#mektup-iz [data-line]").evaluateAll(items =>
+            items.map(g => [g.dataset.line, g.querySelector("text:last-child").textContent, +g.querySelector("circle").getAttribute("cx")]));
+          const expected = [["Mektup",rate],["Ayla",4],["Bora",12]];
+          if (extra) expected.push(["Cem",10]);
+          assert.deepEqual(bars, expected.map(([label,value]) =>
+            [label, value.toLocaleString("tr-TR",{maximumFractionDigits:2}), 81+14*value]));
+          const result = (extra ? ["Ayla","Cem","Cem","Cem"] : ["Ayla","eşit uzaklıkta","Bora","Bora"])[n-1];
+          assert.ok((await text("#mektup-yorum")).endsWith(result + "."));
+        }
+      }
+      await reveal.locator("summary").press("Enter");
+      assert.match(await text("#dort-sayfa details p"), /Mektubu Cem yazdı/);
+      await reveal.locator("summary").press("Enter");
+      await el("#mektup-sayfa").press("Home");
+      assert.equal(await text("#mektup-sayi"), "1 / 4");
+      break;
+    }
+    case "tarihsel-veri-ve-haritalar": {
+      assert.equal(await el("#sinir-plan use").count(), 14);
+      assert.match(await text("#sinir-sonuc"), /7.*7.*eşit/);
+      await el("#sinir-konum").press("ArrowRight");
+      assert.match(await text("#sinir-sonuc"), /4 hektarda 8.*2 hektarda 6.*Batı daha çok/);
+      await el("#sinir-birim").check();
+      assert.match(await text("#sinir-sonuc"), /8 \/ 4 = 2.*6 \/ 2 = 3.*Doğu daha yoğun/);
+      const shops = () => el("#sinir-plan use").evaluateAll(nodes => nodes.map(n => [n.getAttribute("x"), n.getAttribute("y")]));
+      const original = await shops();
+      for (const [i, result] of ["Batı daha yoğun", "Doğu daha yoğun", "İki taraf eşit", "Doğu daha yoğun", "Doğu daha yoğun"].entries()) {
+        await range("#sinir-konum", i+1);
+        assert.ok((await text("#sinir-sonuc")).includes(result));
+        assert.deepEqual(await shops(), original);
+      }
+      await range("#sinir-konum", 4);
+      break;
+    }
+    case "takvimler-ve-zaman-olcumu": {
+      await el("#gece-adim").press("ArrowRight");
+      for (const [country, dates, expected] of [
+        ["0", /4 Ekim Perşembe.*15 Ekim Cuma.*1 gece.*10 tarih/, /14 Ekim Perşembe/],
+        ["2", /2 Eylül Çarşamba.*14 Eylül Perşembe.*1 gece.*11 tarih/, /13 Eylül Çarşamba/],
+        ["4", /31 Ocak Çarşamba.*14 Şubat Perşembe.*1 gece.*13 tarih/, /13 Şubat Çarşamba/]
+      ]) {
+        await el("#gece-yer").selectOption(country);
+        assert.match(await text("#gece-sonuc"), dates);
+        const nums = await el("#gece-yaprak > text").allTextContents();
+        assert.equal(nums.length, 4);
+        assert.ok(nums.every((v,i) => Number(v) === Number(nums[0]) + i));
+        await el("#gece-esle").check();
+        assert.match(await text("#gece-sonuc"), expected);
+        assert.deepEqual(await el("#gece-yaprak > text").allTextContents(), nums);
+        await el("#gece-esle").uncheck();
+      }
+      await range("#gece-adim", 3);
+      assert.match(await text("#gece-sonuc"), /16 Şubat Cumartesi.*3 gece/);
+      await range("#gece-adim", 1);
+      break;
+    }
+    case "muzik-kurami-ve-akort": {
+      const comma = 1200*Math.log2(Math.pow(3/2,12)/128);
+      for (let i=0; i<=12; i++) {
+        await range("#pay-adet", i);
+        const offsets = await el("#pay-sutun circle").evaluateAll(nodes => nodes.map(n => (Number(n.getAttribute("cy"))-51)/5));
+        assert.equal(offsets.length, 12);
+        assert.equal(offsets.filter(x => x > 0).length, i);
+        assert.ok(Math.abs(offsets.reduce((a,b) => a+b) - (i ? comma : 0)) < 1e-8);
+        if (!i) assert.match(await text("#pay-sonuc"), /23,46 sent aştın/);
+        if (i === 1) assert.match(await text("#pay-sonuc"), /678,49 sent.*11 beşli saf/);
+      }
+      assert.match(await text("#pay-sonuc"), /1,96 sent.*700,00 sent.*Hepsi eşit/);
+      await range("#pay-adet", 6);
+      assert.match(await text("#pay-sonuc"), /3,91 sent.*698,04 sent.*6 beşli saf/);
+      break;
+    }
+    case "ritim-olcu-ve-poliritmi": {
+      for (const beats of [[0,4,8],[0,3,6,9]]) {
+        await el("#vur-adet").selectOption(String(beats.length));
+        for (let offset=0; offset<12; offset++) {
+          await range("#vur-kay", offset);
+          const shifted = beats.map(x => (x+offset)%12).sort((a,b) => a-b);
+          const hits = shifted.filter(x => x===0 || x===6);
+          assert.deepEqual(await el("#vur-iz [data-pair]").evaluateAll(nodes => nodes.map(n => Number(n.dataset.pair))), hits);
+          const result = await text("#vur-sonuc");
+          assert.ok(result.includes("Sağ el " + shifted.join(", ")));
+          assert.ok(result.includes(hits.length ? hits.join(" ve ") + "." : "Ortak vuruş yok."));
+        }
+      }
+      await el("#vur-adet").selectOption("3");
+      await range("#vur-kay", 2);
+      assert.match(await text("#vur-sonuc"), /2, 6, 10.*Ortak adım 6/);
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -1430,7 +1681,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(1, 10).some(group => group.includes(slug))) {
+        if (groups.slice(1, 11).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];

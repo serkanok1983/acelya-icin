@@ -171,7 +171,7 @@ if (process.argv.includes("--browser")) {
   const before = checks;
   assert(fs.existsSync(new URL(`../shared/digest/${SLUG}.js`, import.meta.url)), "defter dosyası var olmalı"); // defter yazıldı: 404 artık hata
   try {
-    browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+    browser = await chromium.launch({ args: ["--mute-audio", "--autoplay-policy=no-user-gesture-required"] });
     for (const [theme, width] of [["light", 390], ["dark", 1280]]) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await ctx.newPage();

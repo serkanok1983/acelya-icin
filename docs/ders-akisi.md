@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 128/500 ders tamamlandı.** İlk sekiz dersin ardından on turda 120 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada dil, metin, zaman ve ritim var. Kalan 372 ders 31 tura ayrıldı.
+**20 Aralık 2026 · 140/500 ders tamamlandı.** İlk sekiz dersin ardından on bir turda 132 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada programlama, veri ve algoritmalar var. Kalan 360 ders 30 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -238,6 +238,29 @@ Bir tahtadan iki kare çıkarınca geriye 34 kare kalıyor. İki farklı kesim i
 390 × 844 piksel Chromium görünümünde `b214e5c` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,85 ekrandan 1,66 ekrana, çözümlü örnek başlığının uzaklığı 20,06 ekrandan 3,65 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için 8,91 ekrandan 17,21 ekrana taşındı. Bu sayılar yerleşimi ölçüyor. Öğrencinin sonucu açıklayıp açıklayamadığını anlamak için tablodaki sorulardan yararlanabiliriz.
 
 48 deneyin kayıt kimliklerini koruduk. Önceki sürümün 48 deney sorusuna ve 12 yeni örnek sorusuna deneme yanıtları yazdık. Aynı yerlere yeniden yanıt verdiğimizde defterde 60 kaydın hem eski hem yeni yanıtlarını doğruladık. Metni değişen 37 soruda önceki sorunun da saklandığını kontrol ettik.
+
+## Dil, metin, zaman ve ritim turu
+
+“Yaşlı adamın kedisi” sözünde yaşlı olan kim? Önce iki sözcüğü bir araya getirip bir okuma öner. Sonra “Kedi henüz yavru” diyen bir tanığı dinle. Yorumun değişti mi? Bu turda öğrencinin her yeni bilgiyi ilk tahminine geri dönerek tartmasını istiyoruz. Haberlerde ortak kaynağı, haritada karşılaştırılan alanı, ritimde ilk vuruşun yerini ararken de aynı soruyu sorabiliriz. Hangi gözlem fikrini değiştirdi?
+
+| Ders | Öğrenci ne yapıyor? | Öğrenciye hangi soruyu sorabiliriz? |
+|---|---|---|
+| [Türkçenin ses yapısı](https://serkanok1983.github.io/acelya-icin/turkcenin-ses-yapisi.html#ekin-iki-sesi) | Dört yer adına çokluk ve ayrılma ekleri getirip ekin iki sesini ayrı ayrı izliyor. | “Parktan” ile “köşkten” arasında değişen ses, “parklardan” ile “parktan” arasında da değişiyor mu? |
+| [Türkçe dil bilgisinin temelleri](https://serkanok1983.github.io/acelya-icin/turkce-dilbilgisinin-temelleri.html#atlasin-yeri) | Atlasın yerini, hedefini ve çıkış noktasını değiştirip cümleyi yeniden kuruyor. | “Atlas rafta duruyor” ile “Atlası raftan aldım” arasında neden iki sözcüğün de sonu değişti? |
+| [Söz dizimi ve dil bilgisi](https://serkanok1983.github.io/acelya-icin/sozdizimi-ve-dilbilgisi.html#yasli-kim) | Bir fotoğrafın altındaki üç sözcüğü iki türlü grupluyor, tanığın sözüyle okumasını sınıyor. | “Yaşlı adamın kedisi” sözünde kedinin henüz yavru olduğunu bilmek hangi gruplamayı destekler? |
+| [Anlambilim ve edimbilim](https://serkanok1983.github.io/acelya-icin/anlambilim-ve-edimbilim.html#uc-film) | Üç filmi izleyen jüri üyelerini değiştirip çizelgeyi satır ve sütun boyunca okuyor. | Her film izlenmişken üç filmi de izleyen birinin bulunmaması nasıl mümkün? |
+| [Etimoloji ve dil aileleri](https://serkanok1983.github.io/acelya-icin/etimoloji-ve-dil-aileleri.html#ada-sozlukleri) | İki kurmaca ada dilindeki alıntıları ayırıp yeni bir sözcüğün ilk sesini tahmin ediyor. | “Diş” ve “yelken” sözcükleri için farklı tahminler yapmana hangi kayıt yardım etti? |
+| [Zipf yasası ve dil istatistiği](https://serkanok1983.github.io/acelya-icin/zipf-yasasi-ve-dil-istatistigi.html#dort-sozcuk) | Bir şiir taslağında her adımda bir “kuş” yerine “ay” yazıp sözcükleri yeniden sıralıyor. | Dokuz sözcüğü değiştirdiğinde dört sırada da ilk sayıları nasıl yeniden elde ettin? |
+| [Üslup istatistiği ve yazar tanıma](https://serkanok1983.github.io/acelya-icin/uslup-istatistigi-ve-yazar-tanima.html#dort-sayfa) | İmzasız mektubu sayfa sayfa açıp “ve” sıklığını önce iki, sonra üç adayın yazısıyla karşılaştırıyor. | Dört sayfayı da okuduğunda Cem’in adını listeye eklemek hangi sayımı değiştirdi? Tahminin neden değişti? |
+| [Akademik yazma ve kaynak kullanımı](https://serkanok1983.github.io/acelya-icin/akademik-yazma-ve-kaynak-kullanimi.html#uc-haber) | Üç gazetenin aktardığı sayıyı ilk kaydına kadar izliyor. | Üç haberde de “60 giriş” yazarken tek bir sayım yapılmış olabileceğini nasıl gösterirsin? |
+| [Tarihsel veri ve haritalar](https://serkanok1983.github.io/acelya-icin/tarihsel-veri-ve-haritalar.html#mahalle-siniri) | Dükkânların yerini koruyup iki mahalle arasındaki sınırı kaydırıyor. | Sekiz dükkânlı mahallede dükkân yoğunluğu nasıl altı dükkânlı mahallenin gerisinde kaldı? |
+| [Takvimler ve zaman ölçümü](https://serkanok1983.github.io/acelya-icin/takvimler-ve-zaman-olcumu.html#gece-sayaci) | Takvim değişikliği sırasında bir otelde kalıyor. Tarihleri ve geçen geceleri üç ülkede karşılaştırıyor. | 4 Ekim’den 15 Ekim’e bir gecede geçtiğini hangi iki göstergeyle doğruladın? |
+| [Müzik kuramı ve akort](https://serkanok1983.github.io/acelya-icin/muzik-kurami-ve-akort.html#koma-payi) | On iki saf beşlide biriken fazlalığı seçtiği sayıda beşliye paylaştırıyor. | Hangi seçimde hem yedi oktavı tamamladın hem de bütün beşlileri eşit tuttun? |
+| [Ritim, ölçü ve poliritmi](https://serkanok1983.github.io/acelya-icin/ritim-olcu-ve-poliritmi.html#kaymis-vurus) | Sağ elin ritmini kaydırıyor ve sol elle yeniden buluşacağı anları arıyor. | Bir adımlık gecikmeyle kaybolan ortak vuruş iki adımlık gecikmede neden geri geldi? |
+
+390 × 844 piksel Chromium görünümünde `82317c4` sürümüyle karşılaştırdık. 12 dersin ortalamasında ana fikir başlığının sayfa başına uzaklığı 8,61 ekrandan 1,61 ekrana, çözümlü örnek başlığının uzaklığı 18,76 ekrandan 3,64 ekrana indi. Tamamlama düğmesi sınamanın ardından geldiği için 8,67 ekrandan 17,36 ekrana taşındı. Bu değerler sayfadaki konumları gösteriyor. Öğrencinin ne öğrendiğini anlamak için yeni bir örnekte gerekçesini dinlemek gerekiyor.
+
+48 deneyin kayıt kimlikleri korundu. Önceki sürümün deneyleriyle 12 yeni örnek sorusuna birer deneme yanıtı girdik. Yanıtları güncelledikten sonra 60 kaydın her iki yanıtını defterde açtık. Metni değişen 22 soruda önceki sorunun ve ona ait gözlemin korunduğunu da denetledik.
 
 ## Her ders için çalışma biçimi
 

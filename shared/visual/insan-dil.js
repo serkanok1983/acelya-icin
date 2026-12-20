@@ -128,148 +128,127 @@
     );
     c.restore();
   }
-  function plates(g, t, parts, explanation) {
-    let c = g.ctx;
-    c.font = "bold 28px Georgia,serif";
-    let widths = parts.map((s) => Math.max(44, c.measureText(s).width + 13));
-    let total = widths.reduce((a, b) => a + b, 0);
-    let start = 400 - total / 2;
-    parts.forEach((s, i) => {
-      let p = g.phase(t, 0.05 + (i * 0.36) / parts.length, 0.52 + (i * 0.4) / parts.length);
-      let x = start + (i - (parts.length - 1) / 2) * (1 - p) * 13,
-        y = 174 + (1 - p) * (i % 2 ? -46 : 46);
-      g.rect(x, y - 35, widths[i] - 2, 52, i ? "#e7cb9b" : "#bed5bf", "#a49878", 1);
-      serif(g, x + widths[i] / 2, y + 1, s, 27);
-      start += widths[i];
-    });
-    serif(g, 400, 277, explanation, 26, sea);
-  }
-  const lex = [
+  reading(
+    "sozdizimi-ve-dilbilgisi",
+    "Liste mi, listeden biri mi?",
+    "Üç kitabı da bu ay okuyabiliriz. Kartlardan birini ayırmak için listenin adına hangi eki getirelim?",
+    "Son ek",
+    ["Ayrılma ekiyle", "Ayrılma eki olmadan"],
     [
-      "sozdizimi-ve-dilbilgisi",
-      "Bir sözcüğün içindeki basamaklar",
-      "Okuma listesi hazırlıyorsun. “Bu ay okuyabileceklerimiz” ile “bu ay okuyabileceklerimizden biri” arasında hangi ek fark yaratıyor?",
-      ["oku", "yabil", "ecek", "ler", "imiz", "den"],
-      "okuyabileceklerimizden",
-      "Eylem kökü",
-      "“Oku” tek başına eylemi adlandırır.",
-      "Yeterlik ve zaman",
-      "“Okuyabilmek” bir işi yapabilecek durumda olmayı anlatır. “Okuyabilecek” dediğinde bunu geleceğe taşırsın. Aradaki y, iki ünlüyü birbirine bağlar.",
-      "Bir grubun içinden",
-      "Çoğul, iyelik ve ayrılma parçaları “okuyabileceklerimiz arasından” anlamını kurar.",
+      ["Okuma", "Oku- kökünü üç kitabın üstünde görüyorsun. Henüz bir kitap seçmedik."],
+      ["Olasılık", "“Okuyabilecek” sözü okumaya gücümüzün ya da vaktimizin yettiğini anlatıyor. -ler ve -imiz ile bize ait bir liste oluşuyor."],
+      [
+        "Listeyi izle",
+        "“Okuyabileceklerimizden biri” derken -den listenin adını “biri” sözüne bağlıyor. Seçilen kitap çerçeveden ayrılıyor.",
+        "Listemiz “okuyabileceklerimiz” sözüyle tamamlanıyor. Üç kitap aynı çerçevede kalıyor.",
+      ],
     ],
-  ];
-  const inflections = {
-    "sozdizimi-ve-dilbilgisi": {
-      parts: ["oku", "yabil", "ecek", "ler", "imiz"],
-      result: "okuyabileceklerimiz",
-      choices: {
-        label: "Son ek",
-        options: ["Ayrılma ekiyle", "Ayrılma eki olmadan"],
-        results: [
-          "“Okuyabileceklerimizden biri” derken -den eki listedeki kitaplar arasından birini seçtiğimizi gösteriyor.",
-          "Son ek çıkınca “okuyabileceklerimiz” kalır. Artık grup içinden ayrılma anlamı yoktur.",
-        ],
-        captions: [
-          null,
-          [
-            "Oku kökü eylemi gösterir.",
-            "Yeterlik ve gelecek anlamı korunur. Çoğul ve iyelik ekleri bu eylemi adlaştıran yapıya katılır.",
-            "Son ek çıkınca “okuyabileceklerimiz” kalır. Artık grup içinden ayrılma anlamı yoktur.",
-          ],
-        ],
-      },
-    },
-  };
-  lex.forEach(([slug, title, lead, parts, result, ...s]) => {
-    const alternative = inflections[slug];
-    add(
-      slug,
-      title,
-      lead,
-      [
-        [s[0], s[1]],
-        [s[2], s[3]],
-        [s[4], s[5]],
-      ],
-      (g, t) => {
-        plates(g, t, g.choice ? alternative.parts : parts, g.choice ? alternative.result : result);
-        caption(g, "Okuma yönü  →");
-      },
-    );
-    scenes[slug].choices = alternative.choices;
-  });
-  add(
-    "anlambilim-ve-edimbilim",
-    "Aynı ziyaretler, iki kapsam",
-    "Her sütunun dolmasıyla tek satırın dolmasını ayrı ayrı denetle. Aynı cümlenin iki okuması hangi çizelgede birbirinden ayrılıyor?",
     [
-      ["Satırı oku", "Her satır bir hemşire, her sütun bir hastadır. Bir mühür bir ziyareti gösterir."],
-      [
-        "Bir hemşire",
-        "Aynı hemşirenin dört hastayı da ziyaret ettiği okumasını sına. Bunun için tek bir satırda dört mühür aramalısın.",
-      ],
-      [
-        "Her hasta",
-        "“Her hastayı bir hemşire ziyaret etti” diyebilmek için her sütunda en az bir mühür yeter. Aynı kişinin tüm sütunlarda bulunması gerekmez.",
-      ],
+      "“Okuyabileceklerimizden biri” bir kitabı gösteriyor. -den grubu, “biri” ise gruptan kaç kitap seçtiğimizi bildiriyor.",
+      "“Okuyabileceklerimiz” bu ay okumaya vaktimizin yeteceği kitapları topluca gösteriyor.",
     ],
     (g, t) => {
-      let cells = g.choice
-        ? [
-            [0, 0],
-            [1, 1],
-            [2, 2],
-            [1, 3],
-          ]
-        : [
-            [1, 0],
-            [1, 1],
-            [1, 2],
-            [1, 3],
-          ];
-      for (let x = 0; x < 4; x++) g.text(283 + x * 82, 99, "H" + (x + 1), 20, ink, "center");
-      for (let y = 0; y < 3; y++) {
-        g.text(186, 145 + y * 58, "Hemşire " + (y + 1), 18, ink, "right");
-        for (let x = 0; x < 4; x++) g.rect(251 + x * 82, 115 + y * 58, 64, 44, null, "#b8a98e", 1.4);
+      light(g, "#16283e", "#32555b");
+      const c = g.ctx, move = g.choice ? 0 : smooth(g, t, 0.71, 0.95);
+      const group = smooth(g, t, 0.39, 0.67);
+      const shift = 85 * move;
+      g.rect(141 - shift, 27, 518, 159, "#132236", group ? mint : "#527488", 2 + group * 2);
+      for (let i = 0; i < 3; i++) {
+        const x = 248 + i * 152 - shift;
+        g.rect(x - 46, 51, 92, 113, "#23374a", "#637886", 2);
+        const p = i === 2 ? move : 0;
+        c.save();
+        c.translate(x + p * 217, 107 - 19 * Math.sin(p * Math.PI));
+        c.rotate(-0.14 * Math.sin(p * Math.PI));
+        g.rect(-46, -56, 92, 113, ["#437b96", "#30867c", "#a6533c"][i], cream, 2);
+        g.rect(-42, 49, 83, 7, cream);
+        g.line(-35, -54, -35, 47, "#f8ffcb80", 2);
+        g.line(-18, -39, 27, -39, cream, 3);
+        g.line(-11, -29, 19, -29, cream, 3);
+        centered(g, 5, 22, ["I", "II", "III"][i], 36);
+        c.restore();
       }
-      const count = [0, 0, 0];
-      g.text(648, 99, "Ziyaret", 18, ink, "center");
-      cells.forEach(([r, c], i) => {
-        const p = g.phase(t, i * 0.16, 0.3 + i * 0.16);
-        const x = 283 + c * 82;
-        if (p) {
-          const y = 137 + r * 58;
-          g.circle(x, y, 13 * p, sea);
-          const trace = g.phase(t, 0.25 + i * 0.16, 0.48 + i * 0.16);
-          if (trace > 0) {
-            const end = y + (282 - y) * trace;
-            g.line(x, y, x, end, "#26716b66", 3);
-            if (trace < 1) g.circle(x, end, 6, sea);
+      const parts = ["oku", "yabil", "ecek", "ler", "imiz", "den", "biri"];
+      const coords = [161, 257, 363, 451, 535, 628, 725];
+      for (const [i, word] of parts.entries()) {
+        if (g.choice && i > 4) continue;
+        const p = i ? smooth(g, t, i * 0.135, i * 0.135 + 0.12) : 1;
+        if (!p) continue;
+        c.save();
+        c.globalAlpha = p;
+        const x = coords[i] + (g.choice ? 52 : 0) - 43 * move;
+        centered(g, x, 269 + 18 * (1 - p), word, 35, i < 3 ? cream : i < 5 ? mint : sunset);
+        c.restore();
+      }
+      if (group) g.line(95 - shift / 2 + (g.choice ? 52 : 0), 284, 95 - shift / 2 + (g.choice ? 52 : 0) + group * 487, 284, mint, 4);
+      if (move) g.path([[585, 223], [585, 203], [684, 203], [684, 174]], sunset, 4);
+      const joined = t < 0.20 ? "oku" : t < 0.33 ? "okuyabil" : t < 0.47 ? "okuyabilecek"
+        : t < 0.60 ? "okuyabilecekler" : "okuyabileceklerimiz";
+      strip(g, move === 1 ? joined + "den biri" : joined);
+    },
+  );
+  add(
+    "anlambilim-ve-edimbilim",
+    "Dört hasta, dört ziyaret",
+    "Her hastaya bir ziyaret düşüyor mu? Bir de aynı hemşirenin dört hastaya birden gidip gitmediğini araştır.",
+    [
+      ["İlk ziyaret", "Her sütun bir hasta, her satır bir hemşire. Mühür, ikisinin buluştuğu kutuya düşüyor."],
+      ["Son kutu", "İlk üç hastayı ikinci hemşire gördü. Son ziyaretin de onun satırına gelmesi hangi iddiayı doğrular?"],
+      ["İki soru", "Alttaki işaretler hangi hastaların ziyaret edildiğini gösteriyor. Sağda her hemşirenin kaç hastaya gittiğini oku."],
+    ],
+    (g, t) => {
+      const rows = g.choice ? [0, 1, 2, 1] : [1, 1, 1, 1];
+      const start = [.02, .18, .34, .55];
+      const counts = [0, 0, 0];
+      g.text(185, 85, "Hemşire", 25, ink, "right");
+      g.text(661, 85, "Toplam", 25, ink, "center");
+      for (let r = 0; r < 3; r++) {
+        const y = 125 + r * 57;
+        g.text(185, y + 9, ["Ada", "Bora", "Can"][r], 28, ink, "right");
+        for (let c = 0; c < 4; c++) g.rect(219 + c * 95, y - 24, 78, 48, "#fdf4de", "#c3a989", 1.5);
+      }
+      rows.forEach((r, c) => {
+        const x = 258 + c * 95, y = 125 + r * 57;
+        g.text(x, 85, "H" + (c + 1), 26, ink, "center");
+        const stamp = g.phase(t, start[c], start[c] + .11);
+        const arrived = stamp === 1;
+        if (stamp) {
+          const h = y - (1 - stamp) * (y - 85);
+          g.circle(x, h, 18, arrived ? sea : red);
+          g.circle(x, h, 14, null, "#fff3da", 2);
+          if (arrived) {
+            counts[r]++;
+            g.path([[x - 7, y], [x - 2, y + 5], [x + 8, y - 6]], "#fff3da", 3);
           }
         }
-        if (p === 1) count[r]++;
-        if (t >= 0.48 + i * 0.16) {
-          g.line(x - 9, 297, x - 1, 304, sea, 4);
-          g.line(x - 1, 304, x + 12, 289, sea, 4);
-        }
+        if (arrived) g.path([[x - 12, 298], [x - 3, 306], [x + 13, 288]], sea, 5);
+        else g.line(x - 9, 298, x + 9, 298, honey, 3);
       });
-      for (const [r, n] of count.entries()) {
-        g.text(648, 145 + r * 58, n + " / 4", 20, n === 4 ? sea : ink, "center");
-        if (n === 4) g.rect(245, 110 + r * 58, 322 * g.phase(t, 0.78, 0.98), 54, null, sea, 3);
-      }
-      g.text(186, 304, "Ziyaret edildi", 17, ink, "right");
-      caption(
-        g,
-        t < 0.78 ? "Dört ziyaret aynı satırda mı?" : g.choice ? "Ziyaretler üç hemşireye dağıldı." : "Bir kişi dört hastayı da ziyaret etti.",
-      );
+      g.text(185, 306, "Görüldü", 25, sea, "right");
+      const scan = g.phase(t, .67, .96);
+      counts.forEach((n, r) => {
+        const y = 125 + r * 57;
+        g.text(661, y + 9, n + " / 4", 27, n === 4 ? sea : ink, "center");
+        if (scan && n) g.line(625, y + 19, 625 + 18 * n * scan, y + 19, n === 4 ? sea : red, 5);
+        if (scan && n === 4) g.rect(215, y - 26, 372 * scan, 52, null, sea, 4);
+      });
+      if (scan) g.text(661, 306, "4 / 4", 26, sea, "center");
+      caption(g, t < .66 ? "Son mühür kimin satırına düşecek?" : g.choice ? "Dört hasta  ·  En uzun satırda iki mühür" : "Dört hasta  ·  Bora’nın satırında dört mühür");
     },
     ["Dolu satır", "Dağılmış ziyaretler"],
     [
-      "İkinci hemşirenin satırında dört mühür var. Aynı kişi dört hastanın hepsini ziyaret etmiş.",
-      "Her hastanın sütununda bir mühür var. Ziyaretler üç hemşireye dağıldığı için hiçbir satır baştan sona dolmuyor.",
+      "Bora’nın satırında dört mühür, altta dört işaret var. Hem her hasta ziyaret edilmiş hem de hepsini gören biri var.",
+      "Altta yine dört işaret var. Ada bir, Bora iki, Can bir hasta görmüş. Dört hastayı da ziyaret eden bir hemşire yok.",
     ],
   );
+  scenes["anlambilim-ve-edimbilim"].choices.captions = [
+    null,
+    [
+      "İlk mühür Ada’nın satırına düşüyor. Alttaki işaret, birinci hastanın ziyaret edildiğini gösteriyor.",
+      "İlk üç mühür farklı satırlarda. Son mühür nereye düşerse düşsün bir satırda dört mühür birikebilir mi?",
+      "Altta dört işaret var. Sağdaki sayılar bir, iki ve bir. Hangi iddianın doğru kaldığını gösteren işaretleri bul.",
+    ],
+  ];
   add(
     "anlati-yapisi-ve-edebiyat-cozumlemesi",
     "Öykünün neresindeyiz?",
@@ -554,26 +533,26 @@
         g.rect(-9, 21, 295, 10, "#e8b17c");
         c.restore();
       }
-      const x = g.choice ? -70 + 190 * travel : 120,
-        y = g.choice ? 216 - 99 * travel - 35 * Math.sin(travel * Math.PI) : 117;
+      // Her iki koşulda da aynı kitap aynı yuvaya sığar.
+      const point = p => [46 + 190 * p, 180 - 100 * p - 43 * Math.sin(p * Math.PI)];
+      const [x, y] = point(g.choice ? travel : 1);
       if (g.choice && travel > 0) {
         c.save();
         c.setLineDash([6, 10]);
-        c.beginPath();
-        c.moveTo(50, 216);
-        c.quadraticCurveTo(145, 97, 240, 117);
-        c.strokeStyle = cream;
-        c.lineWidth = 4;
-        c.stroke();
+        const route = Array.from({ length: 52 }, (_, i) => point(i / 51));
+        g.path(route, "#bd9a82", 3);
+        c.setLineDash([]);
+        g.path(route.slice(0, 2 + Math.floor(50 * travel)), cream, 4);
         c.restore();
       }
       if (!g.choice) {
         const radius = 27 + 9 * (Math.sin(t * 19) + 1);
-        g.circle(240, 80, radius + 7, null, "#ffe99fbb", 4);
-        g.circle(240, 80, radius, null, "#ffe99f88", 3);
+        g.circle(236, 80, radius + 7, null, "#ffe99fbb", 4);
+        g.circle(236, 80, radius, null, "#ffe99f88", 3);
       }
       c.save();
-      c.translate(x + 120, y);
+      c.translate(x, y);
+      c.translate(-14, 37);
       c.rotate(g.choice ? (travel - 1) * 0.23 : 0);
       c.shadowBlur = 11 + 6 * Math.cos(20 * t);
       c.shadowColor = "#ffc257";
@@ -595,6 +574,17 @@
           4,
         );
       const parts = ["kitap", "lık", "lar", "ımız", g.choice ? "a" : "da"];
+      // Son ekin altını çiz, sonra eki atlasın konumuna bağla.
+      const emphasis = smooth(g, t, 0.66, 0.86);
+      if (emphasis) {
+        const edge = 649 + (g.choice ? 25 : 42);
+        g.path([[649 - (edge - 649) * emphasis, 318], [649 + (edge - 649) * emphasis, 318]], sunset, 5);
+        c.save();
+        c.globalAlpha = emphasis;
+        g.path([[edge + 3, 289], [745, 289], [745, 8], [236, 8], [236, 20]], sunset, 3);
+        g.circle(236, 20, 6, sunset);
+        c.restore();
+      }
       parts.forEach((v, i) => {
         const p = i ? smooth(g, t, [0, 0.1, 0.28, 0.44, 0.62][i], [0, 0.3, 0.47, 0.65, 0.82][i]) : 1;
         if (!p) return;
@@ -651,7 +641,12 @@
     ],
     (g, t) => {
       light(g, "#122538", "#234953");
-      centered(g, 400, 55, "ağaç   +   lık", 38);
+      const change = smooth(g, t, 0.36, 0.48);
+      const vowel = smooth(g, t, 0.49, 0.59);
+      const boundary = smooth(g, t, 0.68, 0.79);
+      const word = !g.choice && change > 0.5 ? "ağaçlığ" : "ağaçlık";
+      centered(g, 400, 54, word + (g.choice || !vowel ? "" : t < 0.61 ? "ı" : "ı + n")
+        + (boundary < 0.5 ? "" : g.choice ? " + tan" : " + dan"), 39);
       const selected = g.choice ? 1 : 0;
       for (let j = 0; j < 2; j++) {
         const y = 134 + 132 * j,
@@ -675,12 +670,19 @@
           const on = active && t >= 0.36 + ((x - 315) / 370) * 0.62;
           const emphasis = on && (v === "t" || v === "d" || (v === "n" && i === 2));
           g.circle(x, h, on ? 31 : 28, on ? (emphasis ? cream : col) : midnight, col, 3);
-          if (on || t > 0.92) centered(g, x, h + 11, v, 34, on ? midnight : col);
+          if (on || t > 0.92) centered(g, x, h + 11, !j && !i && change < 0.5 ? "k" : v, 34, on ? midnight : col);
           else g.circle(x, h, 4, col);
         });
         if (active && t >= 0.36) {
           const to = 315 + 370 * g.phase(t, 0.36, 1);
           const flip = j ? 1 : -1;
+          if (boundary) {
+            const left = j ? 315 : 463;
+            const right = 537;
+            const h = y - 44 * flip;
+            g.path([[left, h + 10 * flip], [left, h], [left + (right - left) * boundary, h],
+              [left + (right - left) * boundary, h + 10 * flip]], cream, 4);
+          }
           g.path(
             [
               [to - 10, y + 59 * flip],
@@ -697,14 +699,14 @@
       g.rect(16, 164, 176, 72, midnight, cream, 3);
       centered(g, 104, 211, "ağaçlık", 37);
       const suffix =
-        t < 0.34
+        t < 0.36
           ? "Son harf  k"
-          : t < 0.68
+          : t < 0.735
             ? selected
               ? "k korunur"
-              : t < 0.48
+              : t < 0.49
                 ? "k → ğ"
-                : t < 0.6
+                : t < 0.61
                   ? "ğ + ı"
                   : "ğ + ı + n"
             : selected
@@ -1395,72 +1397,64 @@
   };
   add(
     "etimoloji-ve-dil-aileleri",
-    "Bir ses denkliğinin izinde",
-    "İngilizce ve Latince sözcükleri anlamlarına göre eşleştir. Karşılıklı sayfalarda hep aynı iki ses mi buluşuyor?",
+    "Kapalı harfi bul",
+    "İngilizce ve Latince sözcükleri anlamlarına göre eşleştir. Birinci satırda gördüğün denkliği başka bir satırda sınayabilir misin?",
     [
-      ["İlk ipucu", "İngilizcede father, Latincede pater “baba” demek. Sözcüklerin ilk seslerini karşılaştır. Tek bir eşleşme rastlantı da olabilir."],
-      ["İki yeni örnek", "“Balık” anlamındaki fish ve piscis çiftine bak. Sonra “ayak” anlamındaki foot ile Latince sözcüğün çekimlerinde görülen ped- gövdesini karşılaştır."],
-      ["Yeni bir tahmin", "Üç satırda da baştaki f sesine p denk geliyor. Yeni bir sözcük çiftinde bu örüntüyü arayabilir, sözcüklerin bir dilden ötekine geçmiş olma ihtimalini de araştırabilirsin."],
+      ["Baba", "İngilizce father ile Latince pater aynı anlama geliyor. Baştaki f ve p seslerini bir kenara yaz."],
+      ["Balık", "İkinci satırda fish ile piscis var. Şimdi İngilizcede foot ile başlayan son satıra bak. Karşıdaki sözcüğün ilk sesi ne olabilir?"],
+      ["Ayak", "Latince sözcüğün çekimlerinde ped- gövdesi görülür. Üç çiftte de sözcük başında f ile p eşleşti. Bir sonraki örneği nasıl seçersin?"],
     ],
     (g, t) => {
       const pairs = [["father", "pater", "baba"], ["fish", "piscis", "balık"], ["foot", "ped-", "ayak"]];
       const single = g.choice === 1;
-      g.text(205, 83, "İngilizce", 22, sea, "center");
-      g.text(595, 83, "Latince", 22, red, "center");
-      pairs.forEach(([a, b, meaning], i) => {
-        const y = 129 + 76 * i;
-        if (single && i) {
-          const wait = g.phase(t, 0.39 + i * 0.14, 0.68 + i * 0.14);
-          g.ctx.save();
-          g.ctx.globalAlpha = wait;
-          for (const x of [205, 595]) {
-            g.line(x - 80 * wait, y + 12, x + 80 * wait, y + 12, "#bca887", 2);
-            serif(g, x, y, "?", 28, honey);
-          }
-          g.ctx.restore();
-          return;
-        }
-        const progress = g.phase(t, i * 0.29, i * 0.29 + (single ? 0.79 : 0.32));
-        const settle = g.phase(progress, 0, 0.54);
-        const trace = g.phase(progress, 0.31, 0.87);
-        const mark = g.phase(progress, 0.6, 1);
+      g.text(202, 83, "İngilizce", 25, sea, "center");
+      g.text(598, 83, "Latince", 25, red, "center");
+      pairs.forEach(([en, la, meaning], i) => {
+        const y = 129 + 72 * i;
+        const stage = g.phase(t, i * .25, i * .25 + .12);
+        if (!stage && i) return;
+        const strip = single && i;
         g.ctx.save();
-        g.ctx.globalAlpha = i ? settle : 1;
-        const left = 155 - 58 * (1 - settle), right = 542 + 66 * (1 - settle);
-        for (const [x, word, color] of [[left, a, sea], [right, b, red]]) {
-          g.rect(x - 25, y - 33, 157, 49, "#fff3d6", "#dbbf90", 1);
-          g.rect(x - 25, y - 33, 43 * mark, 49, color);
-          serif(g, x - 5, y + 2, word[0], 36, mark > 0.7 ? "#fff3d6" : color);
-          serif(g, x + 17, y + 2, word.slice(1), 34, ink, "left");
-        }
-        for (const [x, dir, color] of [[left + 132, 1, sea], [right - 25, -1, red]]) {
-          const tip = x + (400 - x) * trace;
-          g.line(x, y - 8, tip, y - 8, color, 3);
-          g.circle(tip - dir * 3, y - 8, 6, color);
-        }
-        if (mark > 0) {
-          g.ctx.globalAlpha = mark;
-          g.rect(344, y - 26, 112, 37, "#f4e6c8");
-          g.text(400, y, meaning, 23, ink, "center");
+        g.ctx.globalAlpha = i ? stage : 1;
+        g.line(285, y - 10, 515, y - 10, "#ba996e", 2);
+        g.rect(341, y - 30, 118, 41, "#f4e6c8");
+        g.text(400, y - 1, meaning, 25, ink, "center");
+        const reveal = i === 2 ? g.phase(t, .70, .84) : g.phase(t, .09 + i * .25, .22 + i * .25);
+        for (const [x, word, color] of [[118, en, sea], [514, la, red]]) {
+          g.rect(x, y - 36, 168, 52, "#fff6e3", "#d7be93", 1.5);
+          if (strip) {
+            const p = g.phase(t, i * .26, .56 + i * .19);
+            g.line(x + 25, y + 5, x + 25 + p * 118, y + 5, "#bca887", 3);
+            serif(g, x + 84, y, "?", 34, ink);
+          } else {
+            const hidden = i === 2 && word === la && reveal < .5;
+            const mark = i === 2 && word === en ? stage : reveal;
+            if (mark) g.rect(x, y - 36, 46, 52 * mark, color);
+            serif(g, x + 23, y + 2, hidden ? "?" : word[0], 37, mark > .5 ? "#fff6e3" : ink);
+            serif(g, x + 50, y + 2, word.slice(1), 34, ink, "left");
+          }
         }
         g.ctx.restore();
       });
-      caption(g, single ? "Bir eşleşme  •  Başka örnek arayalım mı?" : "Aynı anlam  •  Sözcüğün ilk sesi");
+      const n = single ? Number(t >= .22) : [.22, .47, .84].filter(end => t >= end).length;
+      g.text(202, 320, "f  ↔  p", 26, ink, "center");
+      g.text(598, 320, n + " eşleşme", 24, sea, "center");
+      caption(g, single ? "Yeni kayıtlar gelmeden ne söyleyebilirsin?" : t < .77 ? "Son satırda hangi sesi bekliyorsun?" : "Üç ayrı anlamda aynı sesler eşleşti.");
     },
   );
   scenes["etimoloji-ve-dil-aileleri"].choices = {
     label: "Karşılaştırılan sözcük çiftleri",
     options: ["Üç çift", "Yalnız father ve pater"],
     results: [
-      "Üç ayrı çiftte kelime başındaki f ile p denk düşer. Bu tekrar düzenli ses denkliği için dayanak sağlar.",
-      "Bu çiftte baştaki f sesine p denk geliyor. Eşleşmenin düzenli olup olmadığını anlamak için başka sözcük çiftlerine de bakmak gerekir.",
+      "Baba, balık ve ayak için üç ayrı çift gördün. İlk ikisinden çıkardığın f ile p denkliğini üçüncü çiftte sınayabildin.",
+      "Yalnızca baba için bir çift var. Balık ve ayak satırları boş kaldığından denkliğin tekrarlanıp tekrarlanmadığını bilmiyorsun.",
     ],
     captions: [
       null,
       [
-        "İngilizce father ile Latince pater “baba” anlamına geliyor. İki sözcüğün hangi sesle başladığına bak.",
-        "Öteki satırları boş bıraktık. Elindeki tek çift, f ile p seslerinin başka sözcüklerde de karşılaşıp karşılaşmadığını söyleyebilir mi?",
-        "Bir olasılık bulduk. Bunu sınamak için iki dilde aynı anlamı taşıyan başka sözcükler seçip yine ilk seslerini karşılaştırabiliriz.",
+        "İngilizce father ve Latince pater “baba” anlamına geliyor. İlk sesleri birbiriyle karşılaştır.",
+        "Balık ve ayak için sözcük kaydı yok. Boş satırlar ilk eşleşmeye aykırı birer örnek sayılır mı?",
+        "Elinde bir eşleşme var. İlk seslere ilişkin tahminini sınamak için bu iki dilde başka sözcüklere ihtiyacın var.",
       ],
     ],
   };
@@ -1589,167 +1583,180 @@
   add(
     "akademik-yazma-ve-kaynak-kullanimi",
     "Tırnağın dışında ne kaldı?",
-    "Ömer Seyfettin’in Diyet öyküsünde Koca Ali’nin nasıl çalıştığını anlatan dört sözcüğü oku. Alıntıyı kısaltınca hangi yorumu hâlâ savunabilirsin?",
+    "Ömer Seyfettin’in Diyet öyküsünden defterine geçirdiğin sözlere bak. Koca Ali’nin kiminle ve ne kadar çalıştığını hangi sözler anlatıyor?",
     [
-      ["İki ipucu bul", "“Tek başına” ustanın yanında biri olup olmadığını, “gece gündüz” ise çalışma düzenini anlatıyor."],
-      ["Sözleri aktar", "İki söz öbeğini de tırnak içine al. Yanında biri var mıydı? Ne kadar çok çalışıyordu? Her sorunun altına hangi sözleri yazardın?"],
-      ["Yorumu sınırla", "Anlatıcı Koca Ali’nin tek başına ve çok çalıştığını söylüyor. Ustanın kendini yalnız hissettiği ya da kaç saat çalıştığı ayrıca tartışılmalı."],
+      ["İki ayrıntı", "Solda öykünün bir parçası, sağda notun var. “Tek başına” ile “gece gündüz” aynı soruyu mu yanıtlıyor?"],
+      ["Alıntıyı izle", "Tırnağı “tek” sözcüğünden başlattın. Öyküde işaretlediğin iki söz öbeğinin de notuna geçtiğini kontrol et."],
+      ["Kanıtı göster", "“Tek başına” çalışma koşulunu, “gece gündüz” ise çalışmanın yoğunluğunu anlatıyor. Ustanın yalnızlık hissettiğini hangi sözden çıkarabilirsin?"],
     ],
     (g, t) => {
       const short = g.choice === 1;
-      g.text(216, 87, "Diyet  ·  Ömer Seyfettin", 21, ink, "center");
-      g.text(580, 87, "Not defterin", 21, ink, "center");
-      for (const [j, s] of ["tek başına,", "gece gündüz"].entries()) {
-        const y = 149 + j * 91, take = j || !short;
-        const pick = g.phase(t, .04 + j * .11, .22 + j * .11);
-        const copy = g.phase(t, .23 + j * .05, .43 + j * .05);
-        const proof = g.phase(t, .61 + j * .12, .84 + j * .12);
-        const x = 216 + 364 * copy, h = y - 22 * Math.sin(copy * Math.PI);
-        g.line(73, y + 14, 361, y + 14, "#c8aa82", 1);
-        g.line(444, y + 14, 716, y + 14, "#c8aa82", 1);
-        if (take) g.rect(103, y - 31, pick * 226, 41, "#f1cf83");
-        if (!take || copy === 0 || x > 423) serif(g, 216, y, s, 32, ink);
-        if (take && copy > 0) {
-          g.rect(x - 112, h - 31, 224, 40, "#fff5dc");
-          serif(g, x, h, s, 32, sea);
-          if (j === +short) serif(g, x - 108, h + 1, "“", 38, red);
-          if (j) serif(g, x + 103, h + 1, "”", 38, red);
+      g.text(210, 86, "Diyet", 28, ink, "center");
+      g.text(583, 86, "Notun", 28, ink, "center");
+      for (const [i, words] of ["tek başına,", "gece gündüz"].entries()) {
+        const y = 139 + i * 93, take = i || !short;
+        const mark = g.phase(t, .03 + i * .1, .19 + i * .1);
+        const copy = g.phase(t, .2 + i * .16, .38 + i * .16);
+        const proof = g.phase(t, .60 + i * .16, .78 + i * .16);
+        g.line(76, y + 14, 348, y + 14, "#be9e75", 2);
+        g.line(445, y + 14, 721, y + 14, "#be9e75", 2);
+        if (take) g.rect(96, y - 32, 229 * mark, 43, "#f5d58f");
+        serif(g, 210, y, words, 34, ink);
+        if (take && copy) {
+          const x = 210 + 373 * copy, h = y - 17 * Math.sin(copy * Math.PI);
+          g.rect(x - 118, h - 32, 236, 43, "#fff6e3");
+          serif(g, x, h, words, 34, sea);
+          if (i === +short) serif(g, x - 110, h, "“", 35, red);
+          if (i) serif(g, x + 108, h, "”", 35, red);
         }
-        if (!take && t > .32) serif(g, 580, y, "dışarıda kaldı", 24, red);
-        if (proof > 0) {
-          const c = take ? sea : red;
-          g.line(455, y + 14, 455 + proof * 250, y + 14, c, 3);
-          if (proof > .45) g.text(580, y + 42, j ? "Çok çalışır." : take ? "Tek başına çalışır." : "Yanında biri var mı?", 21, c, "center");
+        if (!take && t >= .38) serif(g, 583, y, "alıntıda yok", 29, red);
+        g.text(210, y + 46, i ? "Ne kadar çalışır?" : "Yanında biri var mı?", 23, ink, "center");
+        if (proof) {
+          const color = take ? sea : red;
+          g.line(448, y + 14, 448 + proof * 270, y + 14, color, 4);
+          if (proof > .6) g.text(583, y + 46, i ? "Çok çalışır." : take ? "Tek başına çalışır." : "Bilemiyoruz.", 24, color, "center");
         }
       }
-      g.text(216, 308, "Koca Ali nasıl çalışır?", 20, ink, "center");
-      caption(g, t < .49 ? "Alıntıya hangi sözler giriyor?" : t < .77 ? "Her yorumun altına bir dayanak bul." : "“Gece gündüz” tam bir saat sayısı verir mi?");
+      g.text(210, 318, "Ömer Seyfettin", 22, ink, "center");
+      if (t >= .54) g.text(583, 318, short ? "2 sözcük" : "4 sözcük", 22, sea, "center");
+      caption(g, t < .54 ? "Hangi sözler defterine geçti?" : t < .8 ? "İlk soruya notundan bir dayanak bul." : "“Gece gündüz” kaç saat eder?");
     },
   );
   scenes["akademik-yazma-ve-kaynak-kullanimi"].choices = {
     label: "Aktarılan bölüm",
     options: ["İfadenin tamamı", "Yalnız zaman ifadesi"],
     results: [
-      "“Tek başına, gece gündüz” iki yoruma dayanak veriyor. Anlatıcı ustanın yanında kimse olmadığını ve çok çalıştığını vurguluyor.",
-      "“Gece gündüz” ustanın çok çalıştığını düşündürüyor. Yanında biri olup olmadığını bu alıntıdan çıkaramazsın.",
+      "“Tek başına, gece gündüz” sözlerinden Koca Ali’nin yanında biri olmadan çok çalıştığını çıkarabilirsin. Yalnızlık hissi için başka bir ipucu gerekir.",
+      "“Gece gündüz” sözü çok çalıştığını düşündürüyor. Çalışırken yanında birinin olup olmadığını öğrenmek için alıntının öncesine dönmen gerekiyor.",
     ],
     captions: [
       null,
       [
-        "Öyküde iki ipucu var. Tırnağı “gece” sözcüğünden başlatırsan hangisini dışarıda bırakırsın?",
-        "Aktardığın iki sözcük çalışma düzeni hakkında. “Tek başına” solda, kaynakta kaldı.",
-        "Koca Ali’nin tek başına çalıştığını da söylemek istiyorsan okura alıntının öncesini göstermelisin.",
+        "İki ipucundan yalnız çalışma süresiyle ilgili olanı işaretle. Hangi sorunun yanıtı kaynakta kalacak?",
+        "Alıntı “gece” sözcüğüyle başlıyor. Soldaki iki söz öbeğinden yalnız ikincisi sağdaki notuna geçiyor.",
+        "İlk sorunun yanıtı notunda yok. Ustanın yanında biri olduğunu ya da olmadığını yazabilmek için daha geniş bir alıntıya ihtiyacın var.",
       ],
     ],
   };
   add(
     "uslup-istatistigi-ve-yazar-tanima",
-    "On altı mı daha sık, altı mı?",
-    "Federalist’in 49. yazısındaki “on” sözcüğüyle 500 sözcüklük kurmaca bir örnekteki “on” sözcüğünü karşılaştır. Hangi metinde daha sık karşına çıkar?",
+    "İki metinde “on” sözcüğünü izle",
+    "A, Federalist’in 49. yazısı. B daha kısa, kurmaca bir metin. İngilizcedeki “on” sözcüğünü buldukça bir noktayı doldur.",
     [
-      ["Her izi say", "A metninde 1.646 sözcük, B metninde 500 sözcük var. Her renkli nokta İngilizcedeki “on” sözcüğünün bir kullanımını gösteriyor."],
-      ["İki sayımı oku", "A’da sekizerli iki sıra doluyor. B’de ilk sırada altı iz var. Aynı metni iki kez art arda yazsaydın kullanım sayısı nasıl değişirdi?"],
-      ["Birimini belirt", "A’da 16, B’de 6 kullanım saydın. Ham sayılar hangi metinde daha çok örnek bulacağını söyler. Okurken ne sıklıkla rastlayacağını karşılaştırmak için metin uzunluğunu hesaba kat."],
+      ["Kullanımları say", "Her nokta bir “on” sözcüğünü gösteriyor. A’da iki sıra doluyor. B’de ilk sırada altı nokta var."],
+      ["Uzunlukları oku", "Üst şerit sözcük sayısını, alt şerit “on” sayısını gösteriyor. Üstteki çizgi bin sözcüğü işaretliyor. Hangi metin bu çizgiyi aşıyor?"],
+      ["İki şeridi karşılaştır", "A’da 1.646 sözcükte 16, B’de 500 sözcükte 6 kullanım var. Üst şeritleri aynı uzunluğa getirirsen alt şeritlerden hangisi uzar?"],
     ],
     (g, t) => {
-      const rate = g.choice === 1, stretch = g.phase(t, .52, .85);
-      for (let j = 0; j < 2; j++) {
-        const x = 216 + 364 * j, n = j ? 6 : 16, size = j ? 500 : 1646;
-        const score = rate ? n * 1000 / size : n;
-        const c = j ? red : sea, fill = g.phase(t, 0, .4);
-        g.text(x, 88, j ? "B  ·  Kurmaca" : "A  ·  Federalist 49", 22, ink, "center");
-        g.text(x, 120, j ? "500 sözcük" : "1.646 sözcük", 20, ink, "center");
-        for (let k = 0; k < n; k++) {
-          const px = x - 126 + 36 * (k % 8), py = 151 + 30 * Math.floor(k / 8);
+      const rate = g.choice === 1;
+      const fill = g.phase(t, 0, .32);
+      for (const j of [0, 1]) {
+        const x = j ? 582 : 216, n = j ? 6 : 16, size = j ? 500 : 1646;
+        const c = j ? red : sea;
+        const scale = rate ? (j ? g.phase(t, .39, .61) : g.phase(t, .68, .90)) : 0;
+        const length = size + (1000 - size) * scale;
+        const score = n * length / size;
+        g.text(x, 80, j ? "B  ·  Kurmaca" : "A  ·  Federalist 49", 24, ink, "center");
+        g.text(x, 112, (j ? "500" : "1.646") + " sözcük", 23, ink, "center");
+        for (let i = 0; i < n; i++) {
+          const px = x - 126 + 36 * (i % 8), py = 136 + 27 * Math.floor(i / 8);
           g.circle(px, py, 10, null, "#b79873", 1);
-          g.circle(px, py, 10 * g.phase(fill * n, k, k + 1), c);
+          g.circle(px, py, 10 * g.phase(fill * n, i, i + 1), c);
         }
-        g.text(x, 222, rate && t > .47 ? (j ? "6 ÷ 500 × 1.000" : "16 ÷ 1.646 × 1.000") : Math.floor(n * fill) + " kez “on”", 22, ink, "center");
-        const w = 18 * (n * fill + (score - n) * stretch);
-        g.rect(x - 144, 240, 288, 20, "#d6bc96");
-        g.rect(x - 144, 240, w, 20, c);
-        for (let k = 1; k < 16; k++) g.line(x - 144 + k * 18, 240, x - 144 + k * 18, 260, "#f4e6c8", 2);
-        if (stretch === 1) {
-          g.text(x, 301, rate ? (j ? "Binde 12" : "Yaklaşık binde 9,72") : n + " kullanım", 23, c, "center");
-          g.line(x - 144, 311, x - 144 + w * g.phase(t, .85, .99), 311, c, 3);
+        const left = x - 144;
+        g.rect(left, 188, 288, 15, "#d6bc96");
+        g.rect(left, 188, .17 * length, 15, ink);
+        g.line(left + 170, 181, left + 170, 208, red, 4);
+        g.text(left + 170, 228, "1.000", 19, ink, "center");
+        g.rect(left, 240, 288, 21, "#d6bc96");
+        g.rect(left, 240, score * fill * 18, 21, c);
+        for (let i = 1; i < 16; i++) g.line(left + i * 18, 240, left + i * 18, 261, "#f4e6c8", 2);
+        const label = scale === 1 ? (j ? "Binde 12" : "Binde 9,72") :
+          scale > 0 ? (j ? "6 × 1.000 ÷ 500" : "16 × 1.000 ÷ 1.646") : Math.floor(fill * n) + " kez “on”";
+        g.text(x, 298, label, 26, c, "center");
+        if (t > .9 && j === Number(rate)) {
+          const half = 90 * g.phase(t, .9, 1);
+          g.line(x - half, 309, x + half, 309, c, 4);
         }
       }
-      caption(g, t < .47 ? "Her nokta bir “on” sözcüğü." : rate ? "Her bölme bin sözcük başına bir kullanım." : "Her bölme metindeki bir kullanım.");
+      caption(g, t < .38 ? "Noktalar özgün metindeki kullanımları gösteriyor." :
+        rate ? t < .68 ? "B’nin iki şeridini de iki katına çıkar." : "A’nın iki şeridini de aynı oranda kısalt."
+          : "Üstte metnin uzunluğu, altta “on” sayısı.");
     },
   );
   scenes["uslup-istatistigi-ve-yazar-tanima"].choices = {
     label: "Sayımın birimi",
     options: ["Metindeki kullanım", "Bin sözcük başına"],
     results: [
-      "A’da 16, B’de 6 kullanım var. A daha uzun olduğu için daha çok “on” örneği içermesi şaşırtıcı olmayabilir.",
+      "A’da 16 kez, B’de 6 kez “on” geçiyor. A’da daha çok örnek bulursun. A’nın metni B’ninkinin üç katından uzun.",
       "Bin sözcük başına A’da yaklaşık 9,72, B’de 12 kullanım düşüyor. Daha az örnek bulduğun B’de “on” daha sık geçiyor.",
     ],
     captions: [
       null,
       [
-        "İki metni değiştirmeden say. A’da 16, B’de 6 kez “on” geçiyor.",
-        "Her sayımı kendi metninin uzunluğuna böl. Sonucu 1.000 ile çarptığında A’da yaklaşık 9,72, B’de 12 bulursun.",
-        "Ortak ölçekte B öne geçti. Bu oranlar iki metni betimliyor. Yazarların kimliğini belirlemek için daha fazla kanıt gerekir.",
+        "A’da 16, B’de 6 nokta sayacaksın. Noktalar özgün sayımları saklıyor. Altlarındaki iki şeridi birlikte izle.",
+        "B’nin 500 sözcüğünü bine tamamlarken altı kullanımı da ikiye katla. B’de artık bin sözcük başına 12 kullanım var. A’da hâlâ 1.646 sözcük sayıyorsun.",
+        "Şimdi A’nın iki şeridini aynı oranda kısalt. 16’yı 1.646’ya bölüp binle çarptığında yaklaşık 9,72 bulursun. İki üst şerit eşitlendiğinde alttakileri karşılaştır.",
       ],
     ],
   };
   add(
     "zipf-yasasi-ve-dil-istatistigi",
-    "Altı taşla iki ayrı sıralama",
-    "Her sözcüğe bir taş ver. Aynı sözcükler bir araya geldiğinde en yüksek yığın tek başına mı kalacak?",
+    "Beşinci sözcük nereye gidecek?",
+    "Solda sözcükleri okuduğun sırayla görüyorsun. Sağda aynı sözcüğe ait numaralar yan yana geliyor.",
     [
-      ["Metni böl", "“Kuş öter. Kuş uçar. Kuş konar.” Noktaları kaldır ve büyük harfleri küçült. Altı kullanım sayarsın."],
-      ["Taşları eşleştir", "Her taş kendi sözcüğünün üstüne yerleşiyor. Beşinci taşın, daha önce kurulmuş bir yığına nasıl katıldığını izle."],
-      ["Yükseklikleri oku", "Kuş üç kez, üç ayrı fiil birer kez geçiyor. Aynı yükseklikteki yığınları birbirleriyle değiştirsen sıklık dizisi değişmez."],
+      ["Numara ver", "“Kuş öter. Kuş uçar. Kuş konar.” İlk satırı soldan sağa oku, sonra alta geç. Noktaları kaldırıp büyük harfleri küçülttük."],
+      ["Tekrarı bul", "Birinci ve üçüncü kartta “kuş” yazıyor. İki numara da “kuş” satırına gidiyor. İlk dört karttan sonra sıklıklar 2, 1, 1."],
+      ["Beşinci kartı izle", "Beşinci kart “kuş” satırına katılıyor. Altıncı kart yeni bir satır açıyor. Birer kez geçen üç sözcük buldun."],
     ],
     (g, t) => {
       const words = g.choice ? ["çocuk", "kuş", "çizer", "bekler"] : ["kuş", "öter", "uçar", "konar"];
       const order = g.choice ? [0, 1, 2, 0, 1, 3] : [0, 1, 0, 2, 0, 3];
-      const palette = [sea, red, "#585080", "#80541e"], counts = [0, 0, 0, 0];
-      g.text(216, 86, "Metin sırası", 24, ink, "center");
-      g.text(580, 86, "Sıklık sırası", 24, ink, "center");
+      const palette = [sea, red, "#585080", "#80541e"];
+      const counts = words.map(() => 0);
+      g.text(216, 82, "Metindeki yeri", 25, ink, "center");
+      g.text(582, 82, "Sözcük ve sıklığı", 25, ink, "center");
       order.forEach((k, i) => {
-        const x = 105 + 110 * (i % 3), y = 162 + 80 * Math.floor(i / 3);
-        const p = g.phase(t, i * .15, i * .15 + .145);
-        const tx = 455 + 82 * k, ty = 241 - 46 * counts[k];
-        const c = palette[k];
-        g.rect(x - 49, y - 24, 98, 43, p === 1 ? "#ebd8b5" : "#fff7dc", c, 2);
-        serif(g, x, y + 7, words[k], 24, ink);
+        const x = 105 + 110 * (i % 3), y = 147 + 80 * Math.floor(i / 3);
+        const p = g.phase(t, i * .157, i * .157 + .117);
+        const c = palette[k], current = p > 0 && p < 1;
+        g.rect(x - 49, y - 33, 98, 64, p === 1 ? "#ead7b6" : "#fff7dc", c, current ? 4 : 1.5);
+        g.text(x, y - 9, i + 1, 21, c, "center");
+        serif(g, x, y + 19, words[k], 26);
         if (p > 0) {
-          const u = g.phase(p, 0, .55), v = g.phase(p, .55, 1);
-          const rail = y - 42, px = x + (407 - x) * u + (tx - 407) * v;
-          g.circle(px, rail + (ty - rail) * v - 67 * Math.sin(Math.PI * v), 13 + 7 * v, c, "#fff5dc", 2);
+          const tx = 550 + counts[k] * 49, ty = 131 + 53 * k;
+          const u = g.phase(p, 0, .4), v = g.phase(p, .4, 1);
+          g.line(x - 39, y + 24, x - 39 + 78 * u, y + 24, c, 3);
+          g.rect(tx - 20, ty - 19 * v, 40, 38 * v, c);
+          if (v > .7) g.text(tx, ty + 8, i + 1, 23, "#fff7dc", "center");
+          if (p === 1) counts[k]++;
         }
-        if (p === 1) counts[k]++;
       });
       words.forEach((word, i) => {
-        const x = 455 + 82 * i;
-        g.line(x - 32, 266, x + 32, 266, palette[i], 3);
-        serif(g, x, 291, word, 21, ink);
-        if (counts[i]) g.text(x, 248, counts[i], 21, "#fff7dc", "center");
+        const y = 131 + 53 * i;
+        g.line(428, y + 24, 735, y + 24, "#c5a77e", 1.5);
+        serif(g, 474, y + 8, word, 25, counts[i] ? ink : "#836f54");
+        g.text(717, y + 8, counts[i] || "–", 27, palette[i], "center");
       });
-      const sum = counts.reduce((a, b) => a + b, 0);
-      g.text(216, 299, sum + " taş  ·  " + counts.filter(Boolean).length + " tür", 21, ink, "center");
-      if (sum === 6) {
-        const y = 215 - 46 * (counts[0] - 1);
-        g.line(431, y, 431 + (g.choice ? 130 : 48) * g.phase(t, .895, .99), y, ink, 3);
-      }
-      caption(g, sum < 6 ? "Sıradaki sözcük için yeni bir yığın gerekecek mi?" : "Yığınların toplamı hep altı. Peki en sık sözcük hangisi?");
+      const sum = counts.reduce((a, b) => a + b, 0), single = counts.filter(n => n === 1).length;
+      g.text(216, 299, sum + " kullanım  ·  " + counts.filter(Boolean).length + " tür", 23, ink, "center");
+      caption(g, sum < 4 ? "Karttaki numarayı sağdaki satırda bul." :
+        sum === 4 ? "İlk dört kart iki örnekte de 2, 1, 1 veriyor." : "Yalnız bir kez geçen sözcük sayısı " + single + ".");
     },
   );
   scenes["zipf-yasasi-ve-dil-istatistigi"].choices = {
     label: "Altı sözcüklük örnek",
     options: ["Kuş üç kez", "Kuş ve çocuk ikişer kez"],
     results: [
-      "Kuş üç kez, öter, uçar ve konar birer kez geçiyor. Altı kullanım dört sözcük türüne dağılıyor.",
-      "Çocuk ve kuş ikişer kez, çizer ve bekler birer kez geçiyor. Dört tür yine altı kullanım veriyor.",
+      "Kuş üç kez, öter, uçar ve konar birer kez geçiyor. Altı kullanım ve dört tür var. En uzun satırda 1, 3 ve 5 yazıyor.",
+      "Çocuk ve kuş ikişer kez, çizer ve bekler birer kez geçiyor. Altı kullanım ve dört tür var. Bu kez en uzun iki satır eşit.",
     ],
     captions: [
       null,
       [
-        "“Çocuk kuş çizer. Çocuk kuş bekler.” İki cümlede toplam kaç ayrı sözcük var?",
-        "İkinci cümle “çocuk” ve “kuş” yığınlarını birer taş yükseltiyor. “Bekler” yeni bir yığın başlatıyor.",
-        "Çocuk ve kuş ikişer kez geçiyor. Eşit sayıda kullanım ve eşit sayıda tür, aynı sıklık dizisini gerektirmiyor.",
+        "“Çocuk kuş çizer. Çocuk kuş bekler.” İlk üç kartın her biri ayrı bir sözcük. İlk satırda gördüğün hangi sözcüklerin altta tekrarlandığını bul.",
+        "Birinci ve dördüncü kartta “çocuk” yazıyor. İlk dört kartı sayınca yine 2, 1, 1 buldun. Beşinci kart bu kez hangi satıra gidecek?",
+        "Beşinci kart “kuş” satırına katılıyor. Üstteki iki satır eşitlendi. Altıncı kartla birlikte birer kez geçen iki sözcük var.",
       ],
     ],
   };
