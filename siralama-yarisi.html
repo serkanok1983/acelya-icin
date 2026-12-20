@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="app-root" lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Sıralama Yarışı: Aynı Girdi, Farklı İş</title><meta name="description" content="Kabarcık, hızlı ve birleştirmeli sıralamayı aynı deterministik girdide karşılaştır. Karşılaştırmaları ve dizi yazmalarını say; animasyon hızını çalışma süresinden ayır."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><style>.lab-lead{display:flex;gap:24px;justify-content:space-between;align-items:center;border-block:1px solid var(--border);padding:20px 0;margin:22px 0}.lab-lead p{max-width:640px;margin:0;line-height:1.8}.lab-mark{font:500 clamp(1.5rem,4vw,2.6rem) var(--font-display);color:var(--accent);white-space:nowrap}.lab-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:22px;align-items:start}.lab-panel,.lab-plate{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);min-width:0}.lab-panel{padding:19px;display:grid;gap:17px}.lab-panel h2,.lab-plate h2{font-size:1.04rem;margin:0}.lab-plate h2{padding:14px 17px;border-bottom:1px solid var(--border)}.lab-plate p{padding:12px 17px;margin:0;color:var(--text-muted);font-size:.8rem;line-height:1.7}body.app-page canvas.lab-canvas{display:block;width:100%;height:auto;aspect-ratio:1.8;border:0;border-radius:0;box-shadow:none}.lab-field{display:grid;gap:7px}.lab-field label{display:flex;justify-content:space-between;gap:12px;font-size:.86rem}.lab-field select,.lab-field input{width:100%;min-width:0;font:inherit}.lab-field select{min-height:44px;padding:8px}.lab-field output{color:var(--accent);font-variant-numeric:tabular-nums}.lab-actions{display:flex;flex-wrap:wrap;gap:8px}.lab-actions button{font:inherit;font-size:.82rem;padding:10px 13px}.lab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.lab-stat{padding:13px;border:1px solid var(--border);border-radius:9px;min-width:0}.lab-stat small{display:block;font-size:.73rem;line-height:1.5;color:var(--text-muted);margin-bottom:6px}.lab-stat strong{font-size:1.1rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.lab-status{border-left:3px solid var(--accent);padding:13px 16px;background:var(--bg-card);font-size:.86rem;line-height:1.8;overflow-wrap:anywhere}.lab-note{font-size:.85rem;line-height:1.8;margin:0}.lab-table-wrap{overflow:auto;max-height:330px;border:1px solid var(--border);border-radius:9px;margin:16px 0}.lab-table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}.lab-table th,.lab-table td{padding:10px 9px;border-bottom:1px solid var(--border);text-align:right}.lab-table th:first-child,.lab-table td:first-child{text-align:left}.lab-table caption{padding:12px;text-align:left;color:var(--text-muted);line-height:1.6}.lab-bottom{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}.lab-bottom article{border-top:1px solid var(--border);padding-top:18px}.lab-bottom h2{font-size:1.04rem}.lab-sources{font-size:.82rem;line-height:1.8;margin:24px 0}.lab-sources summary{cursor:pointer;color:var(--accent)}.lab-sources a{overflow-wrap:anywhere}.lab-fieldset{border:0;padding:0;margin:0}.lab-legend{font-size:.8rem;color:var(--text-muted);line-height:1.8}.lab-code{font-family:ui-monospace,monospace;font-size:.83rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-input);padding:14px;border-radius:8px}button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:760px){.lab-grid,.lab-bottom{grid-template-columns:1fr}.lab-lead{display:block}.lab-mark{display:block;margin-top:12px}.lab-panel{padding:16px}.lab-stat strong{font-size:.96rem}.lab-table{font-size:.73rem}.lab-table th,.lab-table td{padding:9px 6px}}
+<!DOCTYPE html><html class="app-root" lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Sıralama Yarışı: Aynı Girdi, Farklı İş</title><meta name="description" content="Aynı kartları iki yoldan sırala. Her takasta kaç yuvaya yazıldığını say. Sonra yazmanın bedelini değiştirip daha az karşılaştırma yapan yöntemin ne zaman geride kaldığını bul."><link rel="stylesheet" href="shared/theme.css"><link rel="stylesheet" href="shared/workshop-response.css"><style>.lab-lead{display:flex;gap:24px;justify-content:space-between;align-items:center;border-block:1px solid var(--border);padding:20px 0;margin:22px 0}.lab-lead p{max-width:640px;margin:0;line-height:1.8}.lab-mark{font:500 clamp(1.5rem,4vw,2.6rem) var(--font-display);color:var(--accent);white-space:nowrap}.lab-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:22px;align-items:start}.lab-panel,.lab-plate{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);min-width:0}.lab-panel{padding:19px;display:grid;gap:17px}.lab-panel h2,.lab-plate h2{font-size:1.04rem;margin:0}.lab-plate h2{padding:14px 17px;border-bottom:1px solid var(--border)}.lab-plate p{padding:12px 17px;margin:0;color:var(--text-muted);font-size:.8rem;line-height:1.7}body.app-page canvas.lab-canvas{display:block;width:100%;height:auto;aspect-ratio:1.8;border:0;border-radius:0;box-shadow:none}.lab-field{display:grid;gap:7px}.lab-field label{display:flex;justify-content:space-between;gap:12px;font-size:.86rem}.lab-field select,.lab-field input{width:100%;min-width:0;font:inherit}.lab-field select{min-height:44px;padding:8px}.lab-field output{color:var(--accent);font-variant-numeric:tabular-nums}.lab-actions{display:flex;flex-wrap:wrap;gap:8px}.lab-actions button{font:inherit;font-size:.82rem;padding:10px 13px}.lab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.lab-stat{padding:13px;border:1px solid var(--border);border-radius:9px;min-width:0}.lab-stat small{display:block;font-size:.73rem;line-height:1.5;color:var(--text-muted);margin-bottom:6px}.lab-stat strong{font-size:1.1rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.lab-status{border-left:3px solid var(--accent);padding:13px 16px;background:var(--bg-card);font-size:.86rem;line-height:1.8;overflow-wrap:anywhere}.lab-note{font-size:.85rem;line-height:1.8;margin:0}.lab-table-wrap{overflow:auto;max-height:330px;border:1px solid var(--border);border-radius:9px;margin:16px 0}.lab-table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}.lab-table th,.lab-table td{padding:10px 9px;border-bottom:1px solid var(--border);text-align:right}.lab-table th:first-child,.lab-table td:first-child{text-align:left}.lab-table caption{padding:12px;text-align:left;color:var(--text-muted);line-height:1.6}.lab-bottom{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}.lab-bottom article{border-top:1px solid var(--border);padding-top:18px}.lab-bottom h2{font-size:1.04rem}.lab-sources{font-size:.82rem;line-height:1.8;margin:24px 0}.lab-sources summary{cursor:pointer;color:var(--accent)}.lab-sources a{overflow-wrap:anywhere}.lab-fieldset{border:0;padding:0;margin:0}.lab-legend{font-size:.8rem;color:var(--text-muted);line-height:1.8}.lab-code{font-family:ui-monospace,monospace;font-size:.83rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg-input);padding:14px;border-radius:8px}button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:760px){.lab-grid,.lab-bottom{grid-template-columns:1fr}.lab-lead{display:block}.lab-mark{display:block;margin-top:12px}.lab-panel{padding:16px}.lab-stat strong{font-size:.96rem}.lab-table{font-size:.73rem}.lab-table th,.lab-table td{padding:9px 6px}}
 
 .race-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.race-lane{min-width:0}.race-lane .lab-stats{grid-template-columns:1fr 1fr;gap:5px;margin:10px}.race-lane .lab-stat{padding:9px}.race-lane .lab-stat strong{font-size:.95rem}.race-lane .lab-status{margin:10px;font-size:.78rem;min-height:90px}.race-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}.race-input{font: .83rem/1.8 ui-monospace,monospace;overflow-wrap:anywhere;padding:15px;background:var(--bg-input);border-radius:8px}body.app-page canvas.race-bar{aspect-ratio:1.25}@media(max-width:760px){.race-lanes{grid-template-columns:1fr}.race-controls{grid-template-columns:1fr 1fr}body.app-page canvas.race-bar{aspect-ratio:1.8}}
 
@@ -6,10 +6,34 @@
 .race-samples div{padding:10px 14px;border-inline-start:3px solid var(--accent);background:var(--bg-input)}
 .race-samples dt{font-size:.82rem;font-weight:600;color:var(--text-muted)}
 .race-samples dd{margin:4px 0 0;font:500 .97rem/1.7 ui-monospace,monospace}
-</style><script src="shared/workshop-response.js"></script><script src="shared/app.js"></script><script defer src="shared/visual/player.js"></script>
+</style><script src="shared/workshop-response.js"></script><script src="shared/app.js"></script><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
-</head><body class="app-page" data-page="siralama-yarisi"><div class="app-content"><h1>Sıralama Yarışı: Aynı Girdi, Farklı İş</h1><p class="hint">Artan bir dizi bütün algoritmalar için iyi haber mi? Aynı girdiyi üç yola ver; sonucu, yapılan işi ve n büyüyünce değişen ölçeği karşılaştır.</p><div class="lab-lead"><p>Bu yarışta kronometre yok. Ortak iş bütçesi ilerlerken her algoritmanın gerçekten ürettiği durum gösterilir. Seçilen basit model: <strong>1 anahtar karşılaştırması + 1 dizi yazması = 2 iş birimi</strong>. Bu ağırlıklar CPU süresi veya evrensel hız sıralaması değildir.</p><span class="lab-mark">C + W + B</span></div>
+</head><body class="app-page" data-page="siralama-yarisi"><div class="app-content"><h1>Sıralama Yarışı: Aynı Girdi, Farklı İş</h1>
+<section class="field-study" id="yazma-bedeli" data-after-concepts aria-labelledby="bedel-baslik">
+  <h3 id="bedel-baslik">İş aynı, fiyat değişiyor</h3>
+  <p>İki yöntem de artan sıradaki kartları alıyor. Karşılaştırma bir birim. Yazmayı önce bedava yap, sonra pahalılaştır. 32 kartta iki yöntem hangi bedelde berabere kalır?</p>
+  <div class="field-row"><label for="bedel-kart">Kart sayısı</label>
+    <select id="bedel-kart"><option>8</option><option>16</option><option selected>32</option><option>64</option></select>
+  </div>
+  <svg viewBox="0 0 348 214" role="img" aria-label="İki yöntemin karşılaştırma ve yazma giderleri aynı ölçekte" aria-describedby="bedel-sonuc">
+    <defs>
+      <pattern id="bedel-tarama" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="8" height="8" fill="#ffcd79"/><path d="M0 0V8" stroke="#905122" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <rect x="18" y="15" width="20" height="14" rx="2" fill="#73ead0"/><text x="110" y="28">Karşılaştırma</text>
+    <rect x="214" y="15" width="20" height="14" rx="2" fill="url(#bedel-tarama)"/><text x="277" y="28">Yazma</text>
+    <g id="bedel-cubuk"></g>
+  </svg>
+  <label for="bedel-yaz">Bir yazmanın bedeli <b id="bedel-deger"></b></label>
+  <input id="bedel-yaz" type="range" min="0" max="3" step="0.1" value="1">
+  <output id="bedel-sonuc" for="bedel-kart bedel-yaz" aria-live="polite"></output>
+  <p>Yazma bedelini yeniden 1’e getir. 16 karttan 32’ye geçerken hangi yöntemin karşılaştırma sayısı daha hızlı büyüdü?</p>
+</section>
+<p class="lab-note"><strong>Şimdi başlangıç sırasını değiştir.</strong> Aşağıdaki yarışta karşılaştırma, ana diziye yazma ve tampona yazma birer birim tutuyor. Oynatma hızını değiştirsen de bu bedeller sabit kalır.</p>
+
 <section id="kabarcik-tahmini" class="workshop-response" data-lesson-workshop aria-labelledby="kabarcik-baslik">
   <h2 id="kabarcik-baslik">Hangi dizi daha çok karşılaştırma gerektirir?</h2>
   <p>Kabarcık sıralaması her turda soldan sağa ilerler. Yan yana iki sayı ters sıradaysa yerlerini değiştirir. Bir tur boyunca hiç takas yapmazsa durur.</p>
@@ -37,7 +61,7 @@
 <div class="lab-table-wrap" tabindex="0" role="region" aria-label="Algoritmaların kesin işlem sayıları"><table class="lab-table"><caption>Bu girdinin son hesabı. Sonuçları göster düğmesiyle açılır; animasyon sırasında gelecek sonuçlar gösterilmez.</caption><thead><tr><th>Algoritma</th><th>C</th><th>W</th><th>B</th><th>C + W + B</th><th>Sıralı sonuç</th></tr></thead><tbody id="resultRows"></tbody></table></div>
 <h2 style="font-size:1.15rem">n iki katına çıkınca</h2><p class="lab-note">Aynı girdi ailesi ve tohum için anahtar karşılaştırmaları. Her satır yeni boyutta ayrı bir deneydir; karışık girdiler aynı tohumun ürettiği dizinin önekleridir. Tablodaki C/n² ve C/(n log₂n) oranları sonlu ölçümlerdir; tek başına asimptotik kanıt değildir.</p><div class="lab-actions" style="margin-top:12px"><button class="app-btn-ghost" id="scaleBtn">8, 16, 32, 64 için hesapla</button></div><div class="lab-table-wrap" tabindex="0" role="region" aria-label="Boyuta göre karşılaştırma sayısı"><table class="lab-table"><caption id="scaleCaption">Büyüme tablosu henüz hesaplanmadı.</caption><thead><tr><th>n</th><th>Algoritma</th><th>C</th><th>C/n²</th><th>C/(n log₂n)</th></tr></thead><tbody id="scaleRows"></tbody></table></div>
 <div class="lab-bottom"><article><h2>Hangi sürümler yarışıyor?</h2><p class="lab-note">Kabarcık turda takas yoksa durur: artan girdide n − 1 karşılaştırma; azalan girdide n(n − 1)/2. Hızlı sıralama, her alt dizinin <strong>son elemanını pivot</strong> seçen iki parçalı Lomuto sürümüdür; eşitler sağda kalır. Artan, azalan ve hepsi eşit girdilerde karşılaştırma sayısı n(n − 1)/2'dir. Rastgele pivot seçildiği varsayılmıyor.</p></article><article><h2>Böl ve birleştir</h2><p class="lab-note">Birleştirmeli sıralama iki yarıyı sıralar, onları geçici tamponlara kopyalayıp geri yazar. C anahtar karşılaştırması, W ana dizi yazması, B tampon yazmasıdır. Eşitlikte soldaki kayıt alınır. Ara yazımlarda ana dizide yinelenen değerler görünebilir: henüz okunmamış özgün değerler tamponlardadır. Bunlar kayıp kayıt veya tamamlanmış sonuç değildir.</p></article></div><p class="lab-note">n = 2ᵏ için birleştirmenin her düzeyinde W = n ve B = n; toplam W = B = n log₂n. Karşılaştırmalar girdiye bağlıdır ve en çok n log₂n − n + 1'dir. Genel zaman mertebesi Θ(n log n); sayfadaki izleri saklamak algoritmanın normal bellek kullanımına ek bir görselleştirme maliyetidir. <a href="siralama-algoritmalari.html">Kararlılık ve adım değişmezlerini ayrı laboratuvarda incele.</a></p>
-<details class="lab-sources"><summary>Kaynaklar ve sayım sözleşmesi</summary><ul><li><a href="https://xlinux.nist.gov/dads/HTML/bubblesort.html" target="_blank" rel="noopener">NIST · Bubble sort</a> — tur ve erken durma.</li><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/mit6_006f11_lec03/" target="_blank" rel="noopener">MIT OCW · Insertion sort, merge sort</a> — birleştirme ve Θ(n log n).</li><li><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf" target="_blank" rel="noopener">MIT OCW 6.046J · Lecture 6</a> — ilk/son pivotun sıralı girdide karesel durumu; rastgele pivot ayrı bir sürümdür.</li></ul><p>Kendiyle takas yapılmaz ve yazma sayılmaz. Gerçek takas W'ye 2 ekler; geçici skaler değişkenler ve döngü/indis testleri sayılmaz. Tampona kopyalama tek görüntüde B'ye kopyalanan uzunluğu ekler; bütçe bu işlemi tamamlamadan görüntü değişmez. Her görüntü adımı eşit maliyetli değildir. Form dışında Boşluk başlatır/duraklatır, R aynı girdiyi başa alır.</p></details></div><script>(()=>{'use strict';
+<details class="lab-sources" data-reading-sources><summary>Kaynaklar ve sayım sözleşmesi</summary><ul><li><a href="https://xlinux.nist.gov/dads/HTML/bubblesort.html" target="_blank" rel="noopener">NIST · Bubble sort</a> — tur ve erken durma.</li><li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/mit6_006f11_lec03/" target="_blank" rel="noopener">MIT OCW · Insertion sort, merge sort</a> — birleştirme ve Θ(n log n).</li><li><a href="https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf" target="_blank" rel="noopener">MIT OCW 6.046J · Lecture 6</a> — ilk/son pivotun sıralı girdide karesel durumu; rastgele pivot ayrı bir sürümdür.</li></ul><p>Kendiyle takas yapılmaz ve yazma sayılmaz. Gerçek takas W'ye 2 ekler; geçici skaler değişkenler ve döngü/indis testleri sayılmaz. Tampona kopyalama tek görüntüde B'ye kopyalanan uzunluğu ekler; bütçe bu işlemi tamamlamadan görüntü değişmez. Her görüntü adımı eşit maliyetli değildir. Form dışında Boşluk başlatır/duraklatır, R aynı girdiyi başa alır.</p></details></div><script>(()=>{'use strict';
 /* KERNEL-BEGIN */
 function input(preset, n = 8, seed = 1) {
   const presets = ['mixed', 'sorted', 'reverse', 'ties', 'almost', 'largestFirst', 'smallestLast'];
@@ -117,4 +141,48 @@ const laneObserver=new ResizeObserver(()=>{
   });
 });
 document.querySelectorAll('canvas.race-bar').forEach(canvas=>laneObserver.observe(canvas));
-new MutationObserver(()=>data.bubble&&render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});build();})();</script></body></html>
+new MutationObserver(()=>data.bubble&&render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});build();})();</script><script>
+(() => {
+  const size = document.getElementById("bedel-kart");
+  const price = document.getElementById("bedel-yaz");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits:1});
+  let runs;
+  function measure() {
+    const lab = window.SortingRaceLab;
+    const keys = lab.input("sorted", Number(size.value));
+    runs = ["quick","merge"].map(method => lab.trace(keys, method));
+    quote();
+  }
+  function quote() {
+    // Eşitliği onda bir birim üzerinden karşılaştır. Fiyatla oynarken ölçek sabit.
+    const rate = Math.round(10 * Number(price.value));
+    const cost = (r,w) => 10*r.comparisons + w*(r.writes+r.bufferWrites);
+    const unit = 310/Math.max(...runs.map(r => cost(r,30)));
+    const diff = cost(runs[0],rate) - cost(runs[1],rate);
+    document.getElementById("bedel-deger").textContent = fmt(rate/10);
+    price.setAttribute("aria-valuetext", fmt(rate/10) + " birim");
+    document.getElementById("bedel-cubuk").innerHTML = runs.map((r,i) => {
+      const comparisons = 10*r.comparisons*unit;
+      const writes = rate*(r.writes+r.bufferWrites)*unit;
+      return '<g transform="translate(18 ' + (60+82*i) + ')">' +
+        '<text style="text-anchor:start">' + (i ? "Birleştirmeli" : "Hızlı") + '</text>' +
+        '<text x="310" style="text-anchor:end">' + fmt(cost(r,rate)/10) + ' birim</text>' +
+        '<rect y="9" width="310" height="22" rx="3" fill="#284357"/>' +
+        '<rect y="9" width="' + comparisons + '" height="22" fill="#73ead0"/>' +
+        '<rect y="9" x="' + comparisons + '" width="' + writes + '" height="22" fill="url(#bedel-tarama)"/>' +
+        '<text x="155" y="53" fill="#c3d7ea">' + r.comparisons + ' karşılaştırma · ' +
+        (r.writes+r.bufferWrites) + ' yazma</text></g>';
+    }).join("");
+    const [quick, merge] = runs;
+    const verdict = diff === 0 ? "İki yöntem berabere." :
+      (diff > 0 ? "Birleştirmeli yöntem " : "Hızlı sıralama ") + fmt(Math.abs(diff)/10) + " birim daha ucuz.";
+    document.getElementById("bedel-sonuc").textContent = "Hızlı sıralama " + quick.comparisons +
+      " birim. Birleştirmeli yöntemde " + merge.comparisons + " + " + (merge.writes+merge.bufferWrites) +
+      " × " + fmt(rate/10) + " = " + fmt(cost(merge,rate)/10) + " birim. " + verdict;
+  }
+  size.addEventListener("change", measure);
+  price.addEventListener("input", quote);
+  measure();
+})();
+</script>
+</body></html>

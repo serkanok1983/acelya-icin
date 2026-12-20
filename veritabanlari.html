@@ -28,10 +28,29 @@ body.app-page canvas.db-graph{display:block;width:100%;height:auto;aspect-ratio:
 .db-ok{color:#2e9e5b;font-weight:600}.db-no{color:#d9534f;font-weight:600}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
 @media(max-width:760px){.db-grid,.db-bottom,.db-tables{grid-template-columns:1fr}.db-panel{padding:15px}.db-tabs button{font-size:.76rem;padding:12px 6px}.db-stat strong{font-size:1rem}.db-table{font-size:.76rem}.db-table td,.db-table th{padding:7px 8px}}
-</style><script defer src="shared/visual/player.js"></script>
+</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
-</head><body class="app-page" data-page="veritabanlari"><main class="app-content"><h1>Veritabanları: İlişkisel Model, Sorgular ve İndeksler</h1><p class="hint">Bir sorgu yaz ve motorun kaç satıra dokunduğunu say; sonra aynı sorguyu indeksle çalıştır. Ağaç kaç düzeyse arama o kadar düğüm okur: bunu ikinci sekmede kendin kur.</p>
+</head><body class="app-page" data-page="veritabanlari"><main class="app-content"><h1>Veritabanları: İlişkisel Model, Sorgular ve İndeksler</h1>
+<section class="field-study" id="uc-kitap" data-after-concepts aria-labelledby="esle-baslik">
+  <h3 id="esle-baslik">İki farklı kitabın da adı Ada</h3>
+  <p>Kataloğa K3 koduyla ikinci bir Ada ekledin. Duru K2’yi, Can K1’i ödünç almış. Ekin de K2’yi almış. Sonuçta hangi kitap eksik kaldı?</p>
+  <label for="esle-ekin">Ekin’in ödünç kaydı</label>
+  <select id="esle-ekin">
+    <option value="1">K1 · Göl</option>
+    <option value="2" selected>K2 · Ada</option>
+    <option value="3">K3 · Ada</option>
+  </select>
+  <svg viewBox="0 0 340 244" role="img" aria-label="Soldaki katalogdan sağdaki sorgu sonucuna kitap koduyla kurulan bağlantılar" aria-describedby="esle-sonuc">
+    <text x="64" y="26">Katalog</text>
+    <text id="esle-join" x="250" y="26"></text>
+    <g id="esle-iz"></g>
+  </svg>
+  <label for="esle-sol"><input id="esle-sol" type="checkbox">Ödünç verilmeyenleri de göster (LEFT JOIN)</label>
+  <output id="esle-sonuc" for="esle-ekin esle-sol" aria-live="polite"></output>
+  <p>Kutu işaretliyken Ekin’in kitabını K2’den K3’e geçir. Üç ödünç kaydı da duruyor. Hangi sonuç satırı kayboldu?</p>
+</section>
 <div class="db-tabs" role="tablist" aria-label="Veritabanı deneyleri"><button type="button" class="app-btn-ghost" id="tab-sql" role="tab" aria-controls="panel-sql" aria-selected="true" tabindex="0">01 · SQL çalışma alanı</button><button type="button" class="app-btn-ghost" id="tab-btree" role="tab" aria-controls="panel-btree" aria-selected="false" tabindex="-1">02 · B+ağacı indeksi</button><button type="button" class="app-btn-ghost" id="tab-norm" role="tab" aria-controls="panel-norm" aria-selected="false" tabindex="-1">03 · Normalizasyon ve işlemler</button></div>
 
 <section id="panel-sql" role="tabpanel" aria-labelledby="tab-sql">
@@ -140,11 +159,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   </div>
 </section>
 
-<details class="db-sources"><summary>Başvuru notu, model sınırları ve kaynaklar</summary>
+<details class="db-sources" data-reading-sources><summary>Veri modelleri, sınırlar ve ek kaynaklar</summary>
+<h2>Veri modelleri ve sınırlar</h2>
 <h2>İlişkisel olan ve olmayan depolar</h2><p>İlişkisel model veriyi tablolarda (ilişkilerde) tutar, satırları anahtarlarla tanımlar ve sorguyu bildirimsel bir dille sorar; şema önceden belirlenir, birleştirme (JOIN) modelin parçasıdır. Belge depoları iç içe belgeler (çoğunlukla JSON benzeri) saklar; birlikte okunan veri tek belgede durur, belgeler arası birleştirme ve çok belgeli tutarlılık sisteme göre değişir. Anahtar-değer depoları yalnız “anahtarı ver, değeri al” işlemini sunar; değer sistem için opaktır, sorgu yeteneği dardır, yatay bölme kolaydır. Çizge depoları düğümleri ve kenarları doğrudan saklar; komşudan komşuya yürüyen sorgular, ilişkisel modelde art arda birleştirme gerektirirken burada kenar izlemeye dönüşür. Bunlar veri modelleridir, üstünlük sıralaması değildir; aynı sistem birden çok modeli sunabilir ve hangi modelin uygun olduğu veriye ve sorgulara bağlıdır.</p>
 <h2>CAP teoremi, tam ifadesiyle</h2><p>Gilbert ve Lynch'in 2002'de kanıtladığı sonuç şunu söyler: iletilerin kaybolabildiği eşzamansız bir ağda, bir okuma/yazma nesnesi için hem <em>erişilebilirliği</em> (çökmemiş bir düğüme gelen her istek bir yanıt alır) hem de <em>atomik tutarlılığı</em> (her okuma en son yazılanı görür; işlemler tek kopya varmış gibi sıralanabilir) her çalışmada birlikte sağlayan bir algoritma yoktur. Ağ bölünmesi seçilen bir özellik değil, katlanılan bir arızadır: bölünme sürerken sistem ya bazı istekleri yanıtsız bırakır ya da eski veri döndürebilir. Bölünme yokken teorem ikisinin birlikte sağlanmasını yasaklamaz. Buradaki “tutarlılık”, ACID'deki C (bütünlük kısıtlarının korunması) ile aynı kavram değildir.</p>
 <h2>Bu sayfanın sınırları</h2><p>SQL motoru bir öğretim motorudur: alt sorgu, pencere işlevi, veri değiştirme, sorgu iyileştirme ve tip dönüşümü yoktur; sayaçlar disk sayfalarını değil satır ve düğüm erişimlerini sayar. B+ağacı bellekte yaşar; gerçek indekslerde düğüm bir sayfadır, yaprak doluluğu ve bölünme kuralları sistemden sisteme değişir (yaprakların çift yönlü zincirlenmesi, ertelenmiş birleştirme gibi). Normal form sınamaları yalnız yazdığın fonksiyonel bağımlılıkları bilir; çok değerli bağımlılıklar ve 4NF kapsam dışıdır. İşlem bölümü çakışma-serileştirilebilirliği sınar; görünüm-serileştirilebilirlik, kilitlenme ve anlık görüntü yalıtımı (snapshot isolation) ele alınmaz. Sayılar Türkçe biçimde yazılır: ondalık ayırıcı virgül, binlik ayırıcı nokta; SQL sonuç tablosundaki tam sayılar (yıl, kimlik) ayırıcısız gösterilir. R tuşu, bir form denetiminde değilken etkin sekmeyi sıfırlar.</p>
-<h2>Kaynaklar</h2><ul><li><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL 18 belgeleri · 13.2 Transaction Isolation</a> — Tablo 13.1: SQL standardının dört yalıtım düzeyi ve izin verilen olgular; kirli okuma, yinelenemeyen okuma, hayalet okuma ve serileştirme aykırılığı tanımları (11 Kasım 2026'da açıldı).</li><li><a href="https://en.wikipedia.org/wiki/CAP_theorem">Wikipedia · CAP theorem</a> — tutarlılık, erişilebilirlik ve bölünme dayanıklılığı tanımları; Gilbert ve Lynch'in 2002 kanıtı (11 Kasım 2026'da açıldı).</li><li><a href="https://en.wikipedia.org/wiki/Isolation_(database_systems)">Wikipedia · Isolation (database systems)</a> — okuma olguları ve yalıtım düzeyleri çizelgesi (11 Kasım 2026'da açıldı).</li><li><a href="https://www.postgresql.org/docs/current/queries-order.html">PostgreSQL 18 belgeleri · 7.5 Sorting Rows (ORDER BY)</a> ve <a href="https://www.sqlite.org/datatype3.html">SQLite · Datatypes In SQLite</a> (bölüm 4.1, 6 ve 7) — NULL'ın sıralamadaki yeri: PostgreSQL'de varsayılan olarak her değerden büyük, SQLite'ta her değerden küçük; SQLite'ın varsayılan BINARY karşılaştırması (11 Kasım 2026'da açıldı).</li></ul><p>B+ağacı kuralları, kapanış, aday anahtar, BCNF ayrışımı, 3NF sentezi, tablo (chase) sınaması ve öncelik grafiği ders kitaplarındaki standart tanımlarla yazılmış; doğrulukları <code>scripts/check-g-veritabanlari.mjs</code> içindeki bağımsız kaba kuvvet başvurularıyla sınanır.</p></details>
+<h3>Ek okumalar</h3><ul><li><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL 18 belgeleri · 13.2 Transaction Isolation</a> — Tablo 13.1: SQL standardının dört yalıtım düzeyi ve izin verilen olgular; kirli okuma, yinelenemeyen okuma, hayalet okuma ve serileştirme aykırılığı tanımları (11 Kasım 2026'da açıldı).</li><li><a href="https://en.wikipedia.org/wiki/CAP_theorem">Wikipedia · CAP theorem</a> — tutarlılık, erişilebilirlik ve bölünme dayanıklılığı tanımları; Gilbert ve Lynch'in 2002 kanıtı (11 Kasım 2026'da açıldı).</li><li><a href="https://en.wikipedia.org/wiki/Isolation_(database_systems)">Wikipedia · Isolation (database systems)</a> — okuma olguları ve yalıtım düzeyleri çizelgesi (11 Kasım 2026'da açıldı).</li><li><a href="https://www.postgresql.org/docs/current/queries-order.html">PostgreSQL 18 belgeleri · 7.5 Sorting Rows (ORDER BY)</a> ve <a href="https://www.sqlite.org/datatype3.html">SQLite · Datatypes In SQLite</a> (bölüm 4.1, 6 ve 7) — NULL'ın sıralamadaki yeri: PostgreSQL'de varsayılan olarak her değerden büyük, SQLite'ta her değerden küçük; SQLite'ın varsayılan BINARY karşılaştırması (11 Kasım 2026'da açıldı).</li></ul><p>B+ağacı kuralları, kapanış, aday anahtar, BCNF ayrışımı, 3NF sentezi, tablo (chase) sınaması ve öncelik grafiği ders kitaplarındaki standart tanımlarla yazılmış; doğrulukları <code>scripts/check-g-veritabanlari.mjs</code> içindeki bağımsız kaba kuvvet başvurularıyla sınanır.</p></details>
 </main><script src="shared/workshop-response.js"></script><script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -367,7 +387,7 @@ function seedTables(){
     ogrenciler:{cols:[C('id','num',{pk:true}),C('ad','str'),C('bolum_kod','str',{fk:'bolumler.kod'}),C('sinif','num')],rows:ogrenciler},
     kitaplar:{cols:[C('id','num',{pk:true}),C('baslik','str'),C('yazar','str'),C('yil','num'),C('tur','str')],rows:kitaplar},
     odunc:{cols:[C('id','num',{pk:true}),C('ogrenci_id','num',{fk:'ogrenciler.id'}),C('kitap_id','num',{fk:'kitaplar.id'}),C('verilis','str'),C('iade','str')],rows:odunc}};}
-function createDb(indexOrder){const m=indexOrder||4,tables=seedTables(),indexes={};
+function createDb(indexOrder,tables=seedTables()){const m=indexOrder||4,indexes={};
   for(const[name,t]of Object.entries(tables)){indexes[name]={};t.cols.forEach((c,ci)=>{if(!c.pk&&!c.fk)return;const tree=bplus(m);t.rows.forEach((r,ri)=>{if(r[ci]!==null)tree.insert(r[ci],ri);});indexes[name][c.n]=tree;});}
   function run(sql,opt){const useIndex=!!(opt&&opt.useIndex),q=parse(sql),src=[];let width=0;
     const addSrc=r=>{const t=tables[r.table];if(!t)throw sqlErr('"'+r.table+'" adında bir tablo yok; tablolar: '+Object.keys(tables).join(', '),r.pos);
@@ -580,6 +600,46 @@ function palette(){const light=document.documentElement.dataset.theme==='light';
 
 /* ---------------- 01 · SQL ---------------- */
 const db=K.createDb(4);
+// Bu küçük katalog SQL çalışma alanından bağımsız. İki çizim de aynı sorgu motorunu kullanır.
+function compareJoins() {
+  const ekin = Number($('esle-ekin').value), left = $('esle-sol').checked;
+  const books = [[1,'Göl'], [2,'Ada'], [3,'Ada']];
+  const mini = K.createDb(4, {
+    kitaplar: {cols:[{n:'id',type:'num',pk:true},{n:'baslik',type:'str'}],rows:books},
+    odunc: {cols:[{n:'id',type:'num',pk:true},{n:'kitap_id',type:'num',fk:'kitaplar.id'},{n:'ad',type:'str'}],
+      rows:[[1,2,'Duru'], [2,ekin,'Ekin'], [3,1,'Can']]}
+  });
+  const join = left ? 'LEFT JOIN' : 'JOIN';
+  const source = ' FROM kitaplar k ' + join + ' odunc o ON k.id = o.kitap_id';
+  const rows = mini.run('SELECT k.id, o.id, o.ad' + source + ' ORDER BY k.id, o.id').rows;
+  const [[total,matched]] = mini.run('SELECT COUNT(*), COUNT(o.id)' + source).rows;
+  const shade = ['','#ffcd80','#82e7d2','#b9b7ff'];
+  const bookY = id => 64 + (id-1)*68;
+  const labels = [];
+  const shelf = books.map(([id,title]) => {
+    const y = bookY(id);
+    const names = rows.filter(([code,,name]) => code === id && name).map(([,,name]) => name);
+    labels.push(`K${id} · ${title} → ${names.join(' ve ') || (left ? 'NULL' : 'sonuçta yok')}`);
+    return `<rect x="10" y="${y-20}" width="108" height="40" rx="7" stroke="${shade[id]}" fill="#1d374d"/>
+      <text x="64" y="${y+6}" fill="${shade[id]}">K${id} · ${title}</text>`;
+  });
+  const result = rows.map(([id,loan,name],i) => {
+    const y = 132 + (i - (rows.length-1)/2)*52;
+    const col = loan === null ? '#c1d0de' : shade[id];
+    return `<path d="M118 ${bookY(id)} C145 ${bookY(id)} 144 ${y} 172 ${y}" fill="none" stroke-width="2.5" stroke="${col}" ${loan===null?'stroke-dasharray="5 4"':''}/>
+      <rect x="172" y="${y-19}" width="156" height="38" rx="7" fill="#1d374d" stroke="${col}"/>
+      <text x="250" y="${y+5}" fill="${col}">K${id} · ${name ?? 'NULL'}</text>`;
+  });
+  put('esle-join',join);
+  $('esle-iz').innerHTML = shelf.join('') + result.join('');
+  const reason = ekin === 3 ? 'Her kitap bir ödünç kaydıyla eşleşti. İki sorgu da aynı satırları veriyor.' :
+    left ? 'K3’ü kimse almamış. Kesik çizgiyle bağlı satırda ödünç numarası ve okur adı NULL. Yalnız satır sayısı bir arttı.' :
+    'K3 ile eşleşen ödünç kaydı yok. İç birleştirme bu kitabı sonuçta göstermiyor.';
+  put('esle-sonuc',labels.join('. ') + `. COUNT(*) ile ${total} satır, COUNT(o.id) ile ${matched} ödünç kaydı saydın. ${reason}`);
+}
+$('esle-ekin').addEventListener('change',compareJoins);
+$('esle-sol').addEventListener('change',compareJoins);
+compareJoins();
 const loanCounts = [
   { id: 'satir', label: 'A sorgusu · COUNT(*)', expression: 'COUNT(*)' },
   { id: 'kayit', label: 'B sorgusu · COUNT(o.id)', expression: 'COUNT(o.id)' },
@@ -869,5 +929,15 @@ for (const button of loanTrial.querySelectorAll('[data-odunc-sorgusu]')) {
     $('sqlText').focus();
   });
 }
-new ResizeObserver(redraw).observe(document.querySelector('.app-content'));new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// Açıklama satırları uzadığında aynı genişlikteki çizimi yeniden kurma.
+let layoutWidth = 0, layoutFrame;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (Math.abs(width - layoutWidth) < 0.5) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(redraw);
+}).observe(document.querySelector('.app-content'));
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();</script></body></html>

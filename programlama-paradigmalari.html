@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Programlama Paradigmaları: Aynı Problem, Farklı Düşünme Biçimleri</title>
-<meta name="description" content="Aynı problemi buyurgan, fonksiyonel, özyineli ve mantıksal tarzda adım adım çalıştır; atamaları, fonksiyon uygulamalarını, çağrı yığını derinliğini, birleştirmeleri ve geri izlemeleri sayıp kuramsal sayılarla karşılaştır.">
+<meta name="description" content="Aynı sayıları bir döngüyle ve özyinelemeyle topla. Ara sonuçları karşılaştır, sonra toplamayı çıkarmaya çevirip parantezin yerini değiştir.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -78,15 +78,29 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @media(max-width:900px){.pp-two{grid-template-columns:1fr}}
 @media(max-width:760px){.pp-grid{grid-template-columns:1fr}.pp-panel{padding:15px}.pp-tabs button{font-size:.76rem;padding:12px 6px}body.app-page canvas.pp-canvas{aspect-ratio:1.5}body.app-page canvas.pp-tall{aspect-ratio:1.05}.pp-table{font-size:.78rem}.pp-table td,.pp-table th{padding:8px}.pp-table tbody th{white-space:normal}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
 </head>
 <body class="app-page" data-page="programlama-paradigmalari">
 <main class="app-content">
-<h1>Programlama Paradigmaları: Aynı Problem, Farklı Düşünme Biçimleri</h1>
-<p class="hint">Aynı problemi üç ayrı düşünme biçimiyle adım adım çalıştır ve her birinin yaptığı işi say: atamalar, fonksiyon uygulamaları, yığın derinliği, birleştirmeler. Sonuç aynı çıkarken sayılar neden farklı?</p>
+<h1>Programlama Paradigmaları</h1>
+<section class="field-study" id="iki-parantez" data-after-concepts aria-labelledby="parantez-baslik">
+  <h3 id="parantez-baslik">Üç kart, iki işlem sırası</h3>
+  <p>İki tarafta da kartlar aynı sırada. Önce çizgilerin birleştirdiği ikiliyi hesapla. Toplama yerine çıkarmayı seçersen hangi sonuç daha büyük olur?</p>
+  <label for="parantez-islem">Kartları nasıl birleştirelim?</label>
+  <select id="parantez-islem"><option value="+">Topla</option><option value="-">Çıkar</option></select>
+  <svg viewBox="0 0 328 223" role="img" aria-label="Solda ilk iki, sağda son iki kartla başlayan hesapların adımları" aria-describedby="parantez-sonuc">
+    <g id="parantez-agac"></g>
+  </svg>
+  <div class="field-row"><label for="parantez-son">Son kart <b id="parantez-deger"></b></label>
+    <input type="range" id="parantez-son" min="0" max="8" step="1" value="2"></div>
+  <output id="parantez-sonuc" for="parantez-islem parantez-son" aria-live="polite"></output>
+  <p>Çıkarmada da sonuçları eşitleyen bir kart bul. İlk adımda elde ettiğin sayılar da eşit mi?</p>
+</section>
 
+<p>İlk deneyde iki program da çift sayıların karelerini topluyor. <strong>Adım</strong> düğmesiyle ilerle. Biri bir değişkene yeni bir değer yazarken öteki nasıl bir liste oluşturuyor?</p>
 <div class="pp-tabs" role="tablist" aria-label="Paradigma deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-durum" role="tab" aria-controls="panel-durum" aria-selected="true" tabindex="0">01 · Durum mu, dönüşüm mü</button>
 <button type="button" class="app-btn-ghost" id="tab-yigin" role="tab" aria-controls="panel-yigin" aria-selected="false" tabindex="-1">02 · Özyineleme ve yığın</button>
@@ -260,7 +274,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </tbody></table></div>
 <p class="pp-note"><strong>Çok paradigmalı diller.</strong> Yaygın genel amaçlı dillerin çoğu bu tablonun tek bir satırına sığmaz: aynı dilde döngüyle de, map/filter zinciriyle de, sınıflarla da yazılabilir. Bu yüzden burada onay işaretli bir «dil – paradigma» çizelgesi yok. «Şu dil şu paradigmayı destekler» demek, özelliğin dilin çekirdeğinde mi yoksa bir kütüphanede mi durduğuna ve çizginin nereye çekildiğine bağlı bir yargıdır; iki dikkatli kişi aynı hücreyi farklı doldurabilir. Daha sağlam soru şudur: bu dilde bu tarzda yazmak ne kadar doğal, ve derleyici ya da çalışma zamanı o tarzın sözünü (örneğin değişmezliği ya da kuyruk çağrısını) tutuyor mu? Bu sayfadaki üç sekme de bunun küçük bir örneği: üç yorumlayıcı da aynı JavaScript dosyasında yazıldı.</p>
 
-<details class="pp-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details class="pp-sources" data-reading-sources><summary>Model sınırları ve kaynaklar</summary>
 <p>Bu sayfadaki yorumlayıcılar öğretim amaçlı küçük makinelerdir. Sayılan «işlemler» açıkça tanımlanmış uzlaşımlardır (atama, uygulama, çağrı, birleştirme denemesi); gerçek bir işlemcideki süreyi, bellek ayırmayı ya da derleyici eniyilemelerini ölçmez. Fonksiyonel izleme, yüksek mertebeli işlevleri öğe öğe ilerleyen ilkel adımlar olarak gösterir. Mini Prolog'da kesme, aritmetik, olumsuzlama, listeler ve dizinleme yoktur; birleştirme oluşum denetimi yapar (pek çok Prolog uygulaması bunu varsayılan olarak yapmaz). Adım sınırına takılan bir arama, programın sonsuz döngüde olduğunu kanıtlamaz; yalnızca sınırın yetmediğini söyler. Aile ağacındaki adlar uydurmadır. Kısayollar (bir form denetiminde değilken): <kbd>Boşluk</kbd> oynat/duraklat, <kbd>R</kbd> etkin sekmeyi sıfırla.</p>
 <ul>
 <li><a href="https://docs.scheme.org/schintro/schintro_127.html">An Introduction to Scheme and its Implementation · Tail Recursion</a> — standart Scheme uygulamalarının kuyruk çağrısı eniyilemesini desteklemek zorunda olduğu.</li>
@@ -268,6 +282,48 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <li><a href="https://www.swi-prolog.org/pldoc/man?section=tabling-non-termination">SWI-Prolog kılavuzu · Avoiding non-termination</a> — SLD çözümlemenin sol özyinelemede kolayca sonsuz döngüye girdiği ve tablolamanın bunu nasıl önlediği.</li>
 </ul></details>
 </main>
+<script>
+(() => {
+  const operation = document.getElementById("parantez-islem");
+  const last = document.getElementById("parantez-son");
+  const display = n => String(n).replace("-", "−");
+  function calculate() {
+    const n = last.valueAsNumber;
+    const add = operation.value === "+";
+    const sign = add ? "+" : "−";
+    const apply = (a,b) => add ? a+b : a-b;
+    const left = apply(8,3), right = apply(3,n);
+    const a = apply(left,n), b = apply(8,right);
+    document.getElementById("parantez-deger").textContent = n;
+    function tree(start,fromLeft,mid,value) {
+      const x = fromLeft ? 49 : 111;
+      const other = fromLeft ? 142 : 18;
+      const color = fromLeft ? "#8af0d6" : "#ffd182";
+      return `<g transform="translate(${start},0)">
+        <text x="80" y="24" fill="${color}">${fromLeft ? "Önce ilk iki" : "Önce son iki"}</text>
+        <path d="M${x-31} 68 L${x} 105 L${x+31} 68 M${x} 120 L80 162 L${other} 120 V68" fill="none" stroke="${color}" stroke-width="2"/>
+        <g font-size="21">
+          <text x="${x-43}" y="58" fill="${color}">(</text><text x="${x+43}" y="58" fill="${color}">)</text>
+          <text x="18" y="58">8</text><text x="49" y="58">${sign}</text>
+          <text x="80" y="58">3</text><text x="111" y="58">${sign}</text><text x="142" y="58">${n}</text>
+          <rect x="${x-25}" y="91" width="50" height="32" rx="6" fill="#24475c"/>
+          <text x="${x}" y="114" data-ara="${mid}">${display(mid)}</text>
+          <rect x="49" y="158" width="62" height="42" rx="8" fill="${color}"/>
+          <text x="80" y="186" fill="#102032" data-son="${value}">${display(value)}</text>
+        </g></g>`;
+    }
+    document.getElementById("parantez-agac").innerHTML =
+      '<path d="M164 12 V211" stroke="#547083"/>' + tree(2,true,left,a) + tree(166,false,right,b);
+    document.getElementById("parantez-sonuc").textContent =
+      "Solda (8 " + sign + " 3) " + sign + " " + n + " = " + display(left) + " " + sign + " " + n + " = " + display(a) +
+      ". Sağda 8 " + sign + " (3 " + sign + " " + n + ") = 8 " + sign + " (" + display(right) + ") = " + display(b) +
+      ". " + (a === b ? "Sonuçlar eşit." : "Sağdaki sonuç " + (b-a) + " daha büyük.");
+  }
+  operation.addEventListener("change",calculate);
+  last.addEventListener("input",calculate);
+  calculate();
+})();
+</script>
 <script>
 (()=>{'use strict';
 /* KERNEL-BEGIN */
@@ -962,7 +1018,17 @@ document.addEventListener('keydown',e=>{
   else if(e.key.toLowerCase()==='r')reset(active);
 });
 buildDurum(false);buildYigin();$('bilgi').value=KB.aile.text;startQuery();
-new ResizeObserver(render).observe(document.querySelector('.app-content'));
+
+// Açıklama satırları uzadığında aynı genişlikteki çizimi yeniden kurma.
+let layoutWidth = 0, layoutFrame;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (Math.abs(width - layoutWidth) < 0.5) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
+
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
 })();

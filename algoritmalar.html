@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Algoritmalar: Adımları Say</title>
-<meta name="description" content="Aynı 32 sayıyı bir yöntem 496, bir başkası 123 karşılaştırmayla sıralar. Bu laboratuvar saniye ölçmez, işlem sayar ve her sayacın yanına kuramın o girdi için söylediği değeri koyar.">
+<meta name="description" content="Sıralı kartlarda ikili aramayı adım adım izle. İki kartın yerini değiştirince aramanın neden yanlış sonuç verebildiğini bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -58,6 +58,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 [hidden]{display:none!important}
 @media(max-width:760px){.al-grid,.al-bottom{grid-template-columns:1fr}.al-panel{padding:16px}.al-tabs button{font-size:.78rem;padding:12px 6px;flex-basis:40%}.al-stat strong{font-size:.98rem}body.app-page canvas.al-canvas{aspect-ratio:1.25}body.app-page canvas.al-canvas.al-low{aspect-ratio:2}body.app-page canvas.al-canvas.al-tall{aspect-ratio:1}.al-table{font-size:.76rem}.al-table td,.al-table th{padding:8px 7px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
@@ -65,7 +66,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="algoritmalar">
 <main class="app-content">
 <h1>Algoritmalar: Adımları Say</h1>
-<p class="hint">Aynı işi yapan iki yöntem aynı sayıda adım atmaz. Bu sayfada saniye ölçülmez; karşılaştırma, yazma, yoklama ve çağrı sayılır. Her sayacın yanında kuramın o girdi için söylediği değer durur.</p>
+
+<section class="field-study" id="kayip-kart" data-after-concepts aria-labelledby="kart-baslik">
+  <h3 id="kart-baslik">17’yi hangi adımda kaybettin?</h3>
+  <p>İkili arama her adımda yalnızca sarı çerçevedeki karta bakıyor. Sen bütün kartları görebiliyorsun. 17’yi bulana kadar ilerle. Sonra ilk adıma dönüp iki kartın yerini değiştir.</p>
+  <label for="kart-hedef">Aranan sayı</label>
+  <select id="kart-hedef"><option>17</option><option>5</option><option>16</option><option>20</option></select>
+  <label for="kart-degis"><input type="checkbox" id="kart-degis">5 ile 17’nin yerini değiştir</label>
+  <svg viewBox="0 0 360 255" role="img" aria-label="Her satırda ikili aramanın baktığı kart ve kalan adaylar" aria-describedby="kart-sonuc">
+    <g id="kart-iz"></g>
+    <path d="M15 214H345" stroke="#627b95"/>
+    <rect x="23" y="228" width="17" height="17" rx="3" stroke="#ffd081" stroke-width="3" fill="none"/>
+    <text x="84" y="242">Bakılan</text>
+    <path d="M149 245l15 -17" stroke="#fba893" stroke-width="3"/>
+    <text x="202" y="242">Elenen</text>
+    <path d="M264 237h17" stroke="#67e1c7" stroke-width="4"/>
+    <text x="308" y="242">Aday</text>
+  </svg>
+  <div class="field-row">
+    <label for="kart-adim">Yoklama sayısı <b id="kart-sayi"></b></label>
+    <input id="kart-adim" type="range" min="0" max="3" value="0" step="1">
+  </div>
+  <output id="kart-sonuc" for="kart-hedef kart-degis kart-adim" aria-live="polite"></output>
+  <p>Şimdi 16’yı ara. Hangi dizilişte “bulunamadı” sonucuna güvenirsin? Kartlar karışmışken 20’yi bulabilmen bu gerekçeni değiştirir mi?</p>
+</section>
 <div class="al-tabs" role="tablist" aria-label="Algoritma deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-sort" role="tab" aria-controls="panel-sort" aria-selected="true" tabindex="0">01 · Sıralama</button>
 <button type="button" class="app-btn-ghost" id="tab-search" role="tab" aria-controls="panel-search" aria-selected="false" tabindex="-1">02 · Arama</button>
@@ -488,6 +512,55 @@ function wirePlayer(p,ids){
   players.push(p);
 }
 
+function showCards(){
+  const target = num('kart-hedef'), swapped = $('kart-degis').checked;
+  const cards = [2,5,8,11,14,17,20];
+  if (swapped) [cards[1],cards[5]] = [cards[5],cards[1]];
+  const run = AlgoLab.binarySearch(cards,target);
+  $('kart-adim').max = run.steps;
+  const step = Math.min(num('kart-adim'),run.steps);
+  const rows = [], position = cards.indexOf(target);
+  let lo = 0, hi = cards.length-1, mistaken = 0;
+  for (let i=0;i<=step;i++){
+    const mid = run.probes[i-1], y = 29+i*51;
+    if (i && cards[mid] < target) lo = mid+1;
+    if (i && cards[mid] > target) hi = mid-1;
+    const hit = cards[mid] === target;
+    if (!mistaken && position >= 0 && (position < lo || position > hi)) mistaken = i;
+    rows.push(`<text x="20" y="${y+6}" fill="#bdcde0">${i ? i+'.' : 'İlk'}</text>`);
+    for (const [j,v] of cards.entries()){
+      const x = 61+j*45, seen = j===mid, lost = j<lo || j>hi;
+      const stroke = seen ? '#ffd081' : '#476379';
+      const fill = hit && seen ? '#276452' : lost ? '#152537' : '#253e58';
+      rows.push(`<g${seen ? ' data-probe="'+v+'"' : ''}>
+        <rect x="${x-19}" y="${y-18}" width="38" height="36" rx="5" stroke="${stroke}" stroke-width="${seen ? 3 : 1}" fill="${fill}"/>
+        <text x="${x}" y="${y+6}" font-size="18" fill="${lost ? '#bbcbdb' : '#ffffff'}">${v}</text>
+        ${lost ? `<path d="M${x-14} ${y+13}l28 -26" stroke="#fba893" stroke-width="2"/>` :
+          !hit ? `<path d="M${x-12} ${y+13}h24" stroke="#67e1c7" stroke-width="3"/>` : ''}
+        </g>`);
+    }
+  }
+  const probes = run.probes.slice(0,step).map(i=>cards[i]);
+  const prefix = step ? 'Bakılan kartlar '+probes.join(' → ')+'. ' : 'Başlangıç sırası '+cards.join(', ')+'. ';
+  let state = lo<=hi ? 'Adaylar '+cards.slice(lo,hi+1).join(', ')+'.' : 'Aday kalmadı.';
+  if (step===run.steps){
+    if (run.found) state = target+' bulundu.'+(swapped ? ' Bu arama başarılı olsa da kartlar sıralı değil.' : '');
+    else if (mistaken) state = 'Arama “bulunamadı” dedi.';
+    else state = swapped ? 'Aday kalmadı. Sıra bozuk olduğu için bu sonuç tek başına kanıt sayılmaz.' : 'Kartlar sıralı ve aday kalmadı. '+target+' dizide yok.';
+  }
+  if (mistaken) {
+    const side = position < lo ? 'solundaki' : 'sağındaki';
+    state += ` Oysa ${target} vardı. ${mistaken}. adımda 11’in ${side} kartlarla birlikte elendi.`;
+  }
+  $('kart-iz').innerHTML = rows.join('');
+  put('kart-sayi',step);
+  put('kart-sonuc',prefix+state);
+}
+$('kart-hedef').addEventListener('change',()=>{ $('kart-adim').value=0; showCards(); });
+$('kart-degis').addEventListener('change',showCards);
+$('kart-adim').addEventListener('input',showCards);
+showCards();
+
 /* 01 · Sıralama */
 const SPEEDS=[2,5,10,20,50,100,200,500,1000],ALG_NAMES={bubble:'Kabarcık sıralaması',insertion:'Eklemeli sıralama',selection:'Seçmeli sıralama',merge:'Birleştirmeli sıralama',quick:'Hızlı sıralama',heap:'Yığın sıralaması'},STABLE={bubble:true,insertion:true,merge:true};
 const sort={pos:0,len:0,playing:false,acc:0,speed:()=>SPEEDS[num('sortSpeed')],K:[],I:[],c:0,w:0};
@@ -669,7 +742,16 @@ $('sortWorst').onclick=()=>values('sort',{...defaults.sort,sortKind:'sorted'});$
 $('seaFirst').onclick=()=>{$('seaK').value=$('seaMode').value==='hit'?1:0;outputs();renderSearch();};$('seaMid').onclick=()=>{$('seaK').value=Math.ceil(num('seaN')/2);outputs();renderSearch();};$('seaLast').onclick=()=>{$('seaK').value=num('seaN');outputs();renderSearch();};$('seaBig').onclick=()=>values('search',{...defaults.search,seaN:255,seaDist:'skew',seaK:128});
 $('lcsNone').onclick=()=>{$('lcsA').value='ABCDEFGHIJ';$('lcsB').value='KLMNOPRSTU';renderLcs();};$('lcsSame').onclick=()=>{$('lcsA').value='ALGORITMA';$('lcsB').value='ALGORITMA';renderLcs();};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,button,a,textarea,summary'))return;const k=e.key.toLowerCase();if(k==='r')values(active,defaults[active]);else if(e.key===' '&&(active==='sort'||active==='graph')){e.preventDefault();(active==='sort'?sort:gr).toggle();}});
-let lastWidth=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastWidth)<.5)return;lastWidth=w;if(fresh[active])redraw();}).observe(document.querySelector('.app-content'));
+// Çizim tabloyu veya tuval boyutunu değiştirebilir. Aynı ölçüm turunda
+// yerleşime yazma, yalnız genişlik değiştiğinde sonraki karede çiz.
+let layoutWidth = 0, layoutFrame = 0;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (Math.abs(width - layoutWidth) < 0.5) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(redraw);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>{if(fresh[active])redraw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render('sort');
 })();

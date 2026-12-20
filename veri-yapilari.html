@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Veri Yapıları Laboratuvarı</title>
-<meta name="description" content="Aynı veriyi beş farklı rafa diz ve her işlemin bedelini say: kopyalanan eleman, izlenen işaretçi, yoklanan yuva, yapılan karşılaştırma. Sayacın yanında kuramın söylediği sayı durur.">
+<meta name="description" content="Çalma listene bir şarkı ekle. Dizide kaç kaydı kaydırdığını, bağlı listede kaç bağlantıyı izleyip değiştirdiğini karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -76,6 +76,7 @@ kbd{font:inherit;font-size:.8em;border:1px solid var(--border);border-radius:5px
   body.app-page .vy-table.vy-big tr{border-bottom:3px solid var(--border)}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-islem.js"></script>
@@ -83,8 +84,27 @@ kbd{font:inherit;font-size:.8em;border:1px solid var(--border);border-radius:5px
 <body class="app-page" data-page="veri-yapilari">
 <main class="app-content">
 <h1>Veri Yapıları Laboratuvarı</h1>
-<p class="hint">Aynı veriyi beş farklı rafa diz ve her işlemin bedelini say: kopyalanan eleman, izlenen işaretçi, yoklanan yuva, yapılan karşılaştırma. Sayaçların gösterdiği sayı, kuramın söylediği sayıyla yan yana durur.</p>
 
+<section class="field-study" id="ekleme-yeri" data-after-concepts aria-labelledby="ekleme-baslik">
+  <h3 id="ekleme-baslik">B şarkısını nereye eklersin?</h3>
+  <p>Beş şarkının arasına B’yi ekleyeceksin. Dizinin sonunda bir boş yuva var. Tek yönlü listenin başını biliyorsun. Önce D’nin arkasına yer aç.</p>
+  <div class="field-row">
+    <label for="ekleme-konum">B’den önceki şarkı <b id="ekleme-once"></b></label>
+    <input type="range" id="ekleme-konum" min="1" max="4" value="3" step="1">
+  </div>
+  <label for="ekleme-adres"><input id="ekleme-adres" type="checkbox">Önceki düğümün adresini biliyorum</label>
+  <svg viewBox="0 0 360 286" role="img" aria-label="Dizi yuvaları ve tek yönlü listenin bağlantıları" aria-describedby="ekleme-sonuc">
+    <text x="180" y="25">Dizide önce ve sonra</text>
+    <g id="ekleme-dizi"></g>
+    <path d="M18 140H342" stroke="#61758b"/>
+    <text x="180" y="166">Listede arama ve ekleme</text>
+    <g id="ekleme-liste"></g>
+  </svg>
+  <output id="ekleme-sonuc" for="ekleme-konum ekleme-adres" aria-live="polite"></output>
+  <p>Şimdi B’yi E’nin arkasına al. Kutuyu işaretlemeden önce hangi sayıların değişeceğini tahmin et. Hangi iki bağlantıyı yine de yazman gerekir?</p>
+</section>
+
+<p class="vy-note">Açık deney sekmesini <kbd>R</kbd> tuşuyla sıfırlayabilirsin.</p>
 <div class="vy-tabs" role="tablist" aria-label="Veri yapısı deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-dizi" role="tab" aria-controls="panel-dizi" aria-selected="true" tabindex="0">01 · Dizi ve bağlı liste</button>
 <button type="button" class="app-btn-ghost" id="tab-yigin" role="tab" aria-controls="panel-yigin" aria-selected="false" tabindex="-1">02 · Yığın, kuyruk, deque</button>
@@ -431,7 +451,7 @@ kbd{font:inherit;font-size:.8em;border:1px solid var(--border);border-radius:5px
 <td data-label="Silme"><b>En küçüğü: O(log n)</b><small>Kök çıkarılır, son eleman köke konup indirilir: düzey başına en çok 2 karşılaştırma (5. sekme). Rastgele bir anahtarı silmek için önce O(n) arama gerekir.</small></td>
 <td data-label="En küçüğü bulma"><b>O(1)</b><small>En küçük eleman her zaman dizinin 0. hücresindedir.</small></td></tr>
 </tbody></table></div>
-<p class="vy-note">Diskteki veritabanı indeksleri ikili ağaç değil, düğüm başına çok anahtar tutan B+ağacı kullanır; onu <a href="veritabanlari.html">Veritabanları</a> sayfasında kurabilirsin. Yığın ve kuyruğun graf gezmedeki işi <a href="algoritmalar.html">Algoritmalar</a> sayfasındadır. Kısayol: <kbd>R</kbd> açık sekmeyi sıfırlar.</p>
+<p class="vy-note" data-reading-next>Bir düğümde birden çok anahtar tutan B+ ağacını <a href="veritabanlari.html">Veritabanları</a> sayfasında kurabilirsin. Yığın ve kuyruğun çizge gezisindeki rolü <a href="algoritmalar.html">Algoritmalar</a> sayfasındadır.</p>
 </section>
 </main>
 
@@ -661,6 +681,47 @@ function surface(id,cssH){
 }
 function txt(s,t,x,y,col,align='left',size=11,bold=false){s.g.font=(bold?'600 ':'')+size+'px Outfit, system-ui, sans-serif';s.g.textAlign=align;s.g.fillStyle=col||s.p.ink;s.g.fillText(t,x,y);}
 function seg(s,x,y,X,Y,col,w=1,dash=[]){const g=s.g;g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.setLineDash([]);}
+
+function showInsertion(){
+  const index = num('ekleme-konum'), known = $('ekleme-adres').checked;
+  const songs = ['A','C','D','E','F'], array = songs.slice();
+  const moves = K.arrayInsert(array,index,'B');
+  const list = K.listFrom(songs,false);
+  const before = songs[index-1], after = songs[index];
+  const {hops,visited} = known ? {hops:0,visited:[index-1]} : listWalk(list,index-1);
+  const cx = i => 35 + i*58, nodeX = i => 36+i*72;
+  const gold = '#ffd081', mint = '#67e1c7', white = '#f3f8ff', gray = '#90a8bf';
+  const tile = (s,x,y,color) => `<rect x="${x-20}" y="${y-16}" width="40" height="32" rx="5" stroke="${color}" fill="#1e354b" stroke-width="2"/>
+    <text x="${x}" y="${y+6}" font-size="18" fill="${color}">${s}</text>`;
+  function link(x,y,x2,y2,color,kind){
+    const angle = Math.atan2(y2-y,x2-x)*180/Math.PI, len = Math.hypot(y2-y,x2-x);
+    return `<g data-link="${kind}" transform="translate(${x} ${y}) rotate(${angle})" fill="${color}">
+      <path d="M0 0H${len-6}" stroke="${color}" stroke-width="${kind==='same' ? 1.5 : 3}"/>
+      <path d="M${len} 0l-8 -5v10z"/></g>`;
+  }
+  let cells = tile('',cx(5),57,gray), nodes = '';
+  for (let i=0;i<songs.length;i++){
+    cells += tile(songs[i],cx(i),57,i>=index ? mint : white);
+    if (i>=index) cells += link(cx(i)+5,75,cx(i+1)-5,98,mint,'shift');
+    nodes += tile(songs[i],nodeX(i),199,i===index-1 ? gold : white);
+    if (i===index-1 || i===songs.length-1) continue;
+    const walked = !known && i<index-1;
+    nodes += link(nodeX(i)+21,199,nodeX(i+1)-22,199,walked ? mint : gray,walked ? 'walk' : 'same');
+  }
+  cells += array.map((s,i)=>tile(s,cx(i),115,i===index ? gold : i>index ? mint : white)).join('');
+  const x = nodeX(index-1);
+  nodes += tile('B',x+36,255,gold);
+  nodes += link(x+9,217,x+26,237,gold,'write') + link(x+46,237,x+63,217,gold,'write');
+  const path = visited.map(i=>songs[i]).join(' → ');
+  $('ekleme-dizi').innerHTML = cells;
+  $('ekleme-liste').innerHTML = nodes;
+  put('ekleme-once',before);
+  $('ekleme-konum').setAttribute('aria-valuetext',before+' ile '+after+' arası');
+  put('ekleme-sonuc',`Yeni sıra ${array.join(' → ')}. Dizide ${moves} kaydı sağa kaydırdın. Listede ${hops} bağlantı izledin (${path}). İki bağlantı yazdın. Önce B → ${after}, sonra ${before} → B.`);
+}
+$('ekleme-konum').addEventListener('input', showInsertion);
+$('ekleme-adres').addEventListener('change', showInsertion);
+showInsertion();
 
 /* ================= 01 ================= */
 const POLICY_NAME={double:'× 2',x15:'× 1,5',addk:'+ k'};
@@ -996,7 +1057,16 @@ on(['buildN','buildSeed'],'input',updateBuild);on(['buildOrder'],'change',update
 for(const[id,btn]of[['ringValue','ringPushBack'],['treeKey','treeInsert'],['heapValue','heapInsert'],['hashKey','hashFind']])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(btn).click();}});
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.target.closest('input,select,button,a,textarea,summary')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)resets[active]();});
 seqInit();ringInit();brInit();pfInit();hs.r=null;tr.bst=K.treeNew(false);tr.avl=K.treeNew(true);treeBuild();heapInit();
-let lastW=0;new ResizeObserver(()=>{const w=document.querySelector('.app-content').getBoundingClientRect().width;if(Math.abs(w-lastW)>.5){lastW=w;render();}}).observe(document.querySelector('.app-content'));
+// Çizim tabloyu veya tuval boyutunu değiştirebilir. Aynı ölçüm turunda
+// yerleşime yazma, yalnız genişlik değiştiğinde sonraki karede çiz.
+let layoutWidth = 0, layoutFrame = 0;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (Math.abs(width - layoutWidth) < 0.5) return;
+  layoutWidth = width;
+  cancelAnimationFrame(layoutFrame);
+  layoutFrame = requestAnimationFrame(render);
+}).observe(document.querySelector('.app-content'));
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
 })();
