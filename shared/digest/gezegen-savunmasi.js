@@ -3,14 +3,14 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
   "slug": "gezegen-savunmasi",
   "predict": "Uydu bir tam tur atıp çemberin tepesine döndüğünde hız oku hangi yöne, ivme oku hangi yöne bakacak?",
   "transfer": {
-    "prompt": "Bir uydu sola doğru, diğeri sağa doğru ilerlerken ikisi de çemberin en alt noktasından geçiyor. İvmeleri aynı yönde olabilir mi?",
-    "answer": "Evet. O anda iki uydunun da merkezi yukarıdadır. Dairesel harekette ivme merkeze yöneldiğinden iki ivme de yukarı bakar. Hızlar ise aynı teğet boyunca zıt yönleri gösterir."
+    "prompt": "Bir tur sonunda ilk hızına dönen uydu bütün tur boyunca ivmesiz miydi?",
+    "answer": "Hayır. Tam turdaki toplam hız değişimi sıfırdır. Her kısa aralıkta hızın yönü değiştiği için o anlarda ivmesi vardır."
   },
   "title": "Gezegen Savunması: Newton'un Topuyla Yörünge",
   "field": "Oyun",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir uydunun hız oklarını aynı başlangıca taşı. Yörüngeyi ters yönde dolaştığında ivme okunun ne zaman aynı kaldığını bul.",
+  "tagline": "Sürati değişmeyen bir uydu nasıl ivmelenir? Dönüşü 90° seçip yönü değiştir. Sonra deneyi 180° konumunda tekrarla.",
   "moments": {
     "Saat yönünde": {
       "at": 250,
@@ -23,8 +23,8 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
       "description": "Uydu çemberin solunda. Hız aşağıya, ivme sağa bakıyor."
     }
   },
-  "hook": "Bir uydunun iki fotoğrafı var. İkisinde de uydu gezegenin tam üstünde ve ikisinde de ivme oku aşağı bakıyor. Uydu hangi fotoğrafta sağa gidiyor? Karar verebilmek için eksik olan tek oku çiz.",
-  "bigIdea": "<strong>Sürat</strong> hız okunun boyudur. <strong>Hız</strong> yönü de içerir. Dairesel yörüngede hızın yönü her an değişir. Ardışık iki hız okunu aynı başlangıca taşıyıp uçlarını birleştirirsen değişimin neden içeriye baktığını görebilirsin.",
+  "hook": "Sürati değişmeyen bir uydu nasıl ivmelenir? Çemberin en tepesindeki iki uydu aynı anda yola çıkıyor. Birini sağa, ötekini sola gönder. Çeyrek tur sonra ikisinin burnu da aşağı bakar. Şimdi yörüngelerinin nereye kıvrıldığına bak.",
+  "bigIdea": "Hızın yönü de değişebilir. Düzgün çembersel harekette hız çembere teğettir. İvme her an merkeze yönelir ve hızın doğrultusuna diktir.",
   "story": [
     "Gece gökyüzünde bir ışık noktasını izlediğini düşün. Eşit aralıklarla çekilmiş görüntülerde noktanın geçtiği yerlere birer işaret koy. İşaretler çember üzerinde eşit aralıklara düşebilir. Bu sana süratin sabit olduğunu söyler. Yönü görmek içinse bir işaretten bir sonrakine doğru bir ok çizmelisin.",
     "Şimdi her oku yönünü ve boyunu koruyarak boş bir kâğıtta aynı başlangıç noktasına taşı. Soldaki şekil uydunun nerede olduğunu, sağdaki şekil o anda nasıl hareket ettiğini anlatır. İkinci çemberi uzaydaki başka bir yörünge sanmamak için eksenlerin birimlerini sor. İlki uzunluk, ikincisi hız birimleriyle ölçülür.",
@@ -32,10 +32,14 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
   ],
   "core": [
     {
-      "heading": "Bir çember, iki ayrı soru",
-      "body": "Merkezden uyduya uzanan çizgi konumu, turkuaz ok anlık hızı gösterir. Kısacık bir süre boyunca konumun nasıl değişeceğini hız okundan tahmin edersin. Tam dairesel harekette yarıçap sabit kaldığı için hız her an o yarıçapa diktir.",
-      "formula": "v = 2πr / T",
-      "formulaNote": "Bir turda alınan yolu tur süresine böldün. Dairesel harekette sürat sabit olduğunda bu oran her an geçerlidir."
+      "heading": "Bir anlık düz yol",
+      "body": "Uyduyu bulunduğu yerde çemberden serbest bıraktığını düşün. Üzerine başka kuvvet etki etmezse o andaki hızını koruyarak teğet boyunca ilerler. Yörüngede kalan uydu ise bu düz yoldan sürekli merkeze doğru sapar.",
+      "more": "Bağıntıyı ayrıntılı incele",
+      "further": [
+        "<strong>Bir çember, iki ayrı soru</strong>",
+        "Merkezden uyduya uzanan çizgi konumu, turkuaz ok anlık hızı gösterir. Kısacık bir süre boyunca konumun nasıl değişeceğini hız okundan tahmin edersin. Tam dairesel harekette yarıçap sabit kaldığı için hız her an o yarıçapa diktir.",
+        "v = 2πr / T"
+      ]
     },
     {
       "heading": "İki hız okunu çıkar",
@@ -56,19 +60,33 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
     {
       "heading": "Daha geniş bir yörünge",
       "body": "Sürat formülünü bir turun uzunluğuyla birleştir. Yarıçap dört katına çıktığında gidilecek yol dört katına çıkar, sürat yarıya iner. Bu yüzden tur süresi sekiz katına çıkar. Kepler’in üçüncü yasası aynı ilişkiyi elipsin yarı büyük ekseni için verir.",
-      "formula": "T² = 4π²a³/(GM)"
+      "formula": "T² = 4π²a³/(GM)",
+      "more": "Ek çözüm ve oyun alıştırması",
+      "further": [
+        "<strong>Tur süresinin ölçeği</strong>",
+        "Aynı gezegen çevresinde dairesel yörüngede dolanan iki uydudan biri merkezden ötekinin dokuz katı uzakta. İçteki uydunun turu iki saatse dıştaki kaç saatte döner?",
+        "Çemberin uzunluğu yarıçapla doğru orantılı. Dıştaki uydu dokuz kat yol alır.",
+        "Sürat yarıçapın kareköküyle ters orantılı. Dıştaki uydunun sürati içtekinin üçte biridir.",
+        "Süre oranı 9 / (1/3) = 27. Kepler yasasıyla da 9 üzeri 3/2 aynı değeri verir.",
+        "Dıştaki uydu 2 × 27 = 54 saatte bir tur atar.",
+        "<strong>Çeyrek tur</strong>",
+        "Saat yönünde ilerleyen uydu sağ uçta hangi yöne gider?",
+        "Zaman çubuğunu %25’e taşı. Önce yarıçapı, sonra ona dik oku bul.",
+        "Turkuaz ok aşağı, mercan rengi ok sola bakar.",
+        "Sağ uçta çemberin merkezi soldadır. Hız bu noktadaki düşey teğet boyunca ilerler."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#gorsel-anlatim\">Dairesel hareketi aç</a>. Aynı anı iki yönde incele. Görüntülerdeki açılar karşılaştırılabilir, sağ ve sol çemberin birimleri farklıdır.",
+    "intro": "İlk soruda <a href=\"#teget-ve-merkez\">Dönüşte hız okunu izle</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
       {
+        "title": "Dönüşte hız okunu izle",
         "id": "deney-newton-un-topu-dusmek-nerede-biter",
-        "title": "Çeyrek tur",
-        "predict": "Saat yönünde ilerleyen uydu sağ uçta hangi yöne gider?",
-        "do": "Zaman çubuğunu %25’e taşı. Önce yarıçapı, sonra ona dik oku bul.",
-        "observe": "Turkuaz ok aşağı, mercan rengi ok sola bakar.",
-        "explain": "Sağ uçta çemberin merkezi soldadır. Hız bu noktadaki düşey teğet boyunca ilerler."
+        "predict": "Çeyrek tur sonra iki uydu neden aynı yöne gidip farklı yönlere ivmeleniyor?",
+        "do": "Dönüşü 90° seçip yönü değiştir. Sonra deneyi 180° konumunda tekrarla.",
+        "observe": "Çeyrek turda hız okları aynı yöne bakar. Yarım turda ise uydu aynı noktaya gelirken hız okları ters yönlere bakar.",
+        "explain": "Üstteki küçük işaret başlangıcı gösterir. Turkuaz ok hız, sarı ok ivmedir. 90° iki ok arasındaki açıdır."
       },
       {
         "id": "deney-kepler-in-ucuncu-yasasini-kendi-olcumunle-sina",
@@ -111,14 +129,14 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
     }
   ],
   "worked": {
-    "title": "Tur süresinin ölçeği",
-    "prompt": "Aynı gezegen çevresinde dairesel yörüngede dolanan iki uydudan biri merkezden ötekinin dokuz katı uzakta. İçteki uydunun turu iki saatse dıştaki kaç saatte döner?",
+    "title": "Sağ ve sol uç",
+    "prompt": "Üst noktadan ters yönlerde yola çıkan eşit süratli iki uydu çeyrek tur sonra ne yapar?",
     "steps": [
-      "Çemberin uzunluğu yarıçapla doğru orantılı. Dıştaki uydu dokuz kat yol alır.",
-      "Sürat yarıçapın kareköküyle ters orantılı. Dıştaki uydunun sürati içtekinin üçte biridir.",
-      "Süre oranı 9 / (1/3) = 27. Kepler yasasıyla da 9 üzeri 3/2 aynı değeri verir."
+      "Saat yönünde giden sağ uca varır. Merkez onun solundadır.",
+      "Öteki sol uca varır. Merkez onun sağındadır.",
+      "İki uydu da çemberin alt yarısına geçmek üzeredir. Hızları aşağı yönlüdür."
     ],
-    "result": "Dıştaki uydu 2 × 27 = 54 saatte bir tur atar."
+    "result": "Hızları aynı, merkezcil ivmeleri zıt yönlüdür. Hız oku tek başına merkezin nerede olduğunu söylemez."
   },
   "misconceptions": [
     {
@@ -181,14 +199,14 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
   },
   "quiz": [
     {
-      "question": "Uydunun hız ve ivme okları arasındaki açı düzgün dairesel harekette kaç derecedir?",
+      "question": "Uydu çemberin en altındayken merkezcil ivme nereye bakar?",
       "options": [
-        "0°",
-        "90°",
-        "180°"
+        "Hızla aynı yöne",
+        "Yukarı",
+        "Aşağı"
       ],
       "answer": 1,
-      "explanation": "Hız teğet boyunca, ivme yarıçap boyunca merkeze doğrudur."
+      "explanation": "Çemberin merkezi uydunun tam üstündedir. Dönüş yönü bu konumu değiştirmez."
     },
     {
       "question": "Çemberin en solunda merkeze doğru olan ivme nereye bakar?",
@@ -255,5 +273,12 @@ window.ACELYA_DIGEST["gezegen-savunmasi"] = {
       "note": "Düşünce deneyinin 1728 tarihli kaynağı, özgün çizim ve Voyager Altın Plağı'ndaki yeri (İngilizce)."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Sürati değişmeyen bir uydu nasıl ivmelenir?",
+    "intro": "Çemberin en tepesindeki iki uydu aynı anda yola çıkıyor. Birini sağa, ötekini sola gönder. Çeyrek tur sonra ikisinin burnu da aşağı bakar. Şimdi yörüngelerinin nereye kıvrıldığına bak.",
+    "lens": "Çeyrek tur anında görüntüyü tut. Uydudan merkeze bir doğru çizdiğini düşün. Hangi ok bu doğru üzerinde kalıyor?",
+    "practice": "Teğeti ve merkezi ayırt et",
+    "takeaway": "Hızın yönü de değişebilir. Düzgün çembersel harekette hız çembere teğettir. İvme her an merkeze yönelir ve hızın doğrultusuna diktir."
+  }
 };

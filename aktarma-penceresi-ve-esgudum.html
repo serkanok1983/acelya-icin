@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aktarma Durağında İki Tarife · Açelya’nın Yeri</title>
-  <meta name="description" content="Aynı sıklıkta çalışan iki otobüsten birini bir dakika, ötekini yedi dakika bekleyebilirsin. İnişten kalkışa kadar geçen süreyi saat üzerinde izle.">
+  <meta name="description" content="Aktarmada bir dakika kaybetmenin bedeli ne kadar? Gecikmeyi bir dakikada tut. Yürüyüşü beş dakikadan altıya çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="aktarma-penceresi-ve-esgudum">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Aktarma Durağında İki Tarife</h1><p>Saat 08.03’te indin. İkinci perona iki dakikada yürüyorsun. Hangi tarifede önce yola çıkarsın?</p></header>
+    <section class="field-study" data-after-concepts id="son-adim" aria-labelledby="son-adim-baslik">
+  <h3 id="son-adim-baslik">Bir dakika daha yürü</h3>
+  <p>Gecikmeyi bir dakikada tut. Yürüyüşü beş dakikadan altıya çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Saat sekizden sonra ilk araçtan iniş, perona varış ve yetişilebilecek ilk kalkış" aria-describedby="son-adim-sonuc">
+    <defs><linearGradient id="son-adim-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#son-adim-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="son-adim-a">Yürüme süresi <b></b></label><input id="son-adim-a" type="range" min="1" max="12" step="1" value="3" data-unit=" dk"></div>
+  <div class="field-row"><label for="son-adim-b">İlk aracın gecikmesi <b></b></label><input id="son-adim-b" type="range" min="0" max="6" step="1" value="1" data-unit=" dk"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yürüyüşü uzat">Yürüyüşü uzat</button>
+    <label for="son-adim-hiz">Hız</label>
+    <select id="son-adim-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="son-adim-sonuc" for="son-adim-a son-adim-b"></output>
+  <p>Yeşil şerit peronlar arasındaki yürüyüşü gösteriyor. Beyaz nokta varış anın. Sarı şerit bir sonraki kalkışa kadar sürüyor.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="dk" data-unit="dk" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">İki peron arasındaki zaman</h2>
       <p>Sıfırıncı dakika 08.00. Otobüsten inince iki dakika yürüyorsun. İkinci hat ilk tarifede 08.00, diğerinde 08.06’dan başlayarak on iki dakikada bir kalkıyor. İndiğin dakikayı seç.</p>
@@ -47,5 +67,25 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Geliş saatine iki dakika ekle. İkinci hattın çizelgesinde bu saate eşit ya da daha geç olan ilk kalkışı bul.</p><p>Bekleme = yetişilen ilk kalkış saati − ikinci perona varış saati</p><p>Tam kalkış anında perona varan yolcunun binebildiğini varsayıyoruz. Kapıların erken kapanması ve araç gecikmesi süreyi değiştirebilir. Grafikte yalnız işaretli geliş dakikaları hesaplandı.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("son-adim", ({line,label,dot,box,mint,gold,blue},u,d)=>{
+ const t=u+d,v=t<=6?6:t<=12?12:18;
+ const x=n=>32+16*n;
+ label(176,27,"08.00’dan sonra geçen dakika",blue);
+ for(const k of [0,6,12,18]){
+   line(x(k),69,x(k),191,undefined,1,"4 4");label(x(k),55,k);
+ }
+ for(const k of [6,12,18]){box(x(k)-13,73,26,17,k===v?mint:"#647898");dot(x(k)-7,92,3,blue);dot(x(k)+7,92,3,blue)}
+ line(x(0),148,x(18),148);
+ line(x(d),148,x(t),148,mint,8);
+ if(v>t)line(x(t),148,x(v),148,gold,8);
+ dot(x(t),148,6,"white");
+ label(176,123,"Varış  08."+String(t).padStart(2,"0"));
+ label(176,186,"Kalkış  08."+String(v).padStart(2,"0"),mint,17);
+ label(176,223,(v-t)+" dk bekleme",gold,17);
+ return "İlk araçtan inişin 08.0"+d+". "+u+" dakika yürüdün. "+(v===t?"Tam zamanında yetiştin.":(v-t)+" dakika bekledin.");
+});
+</script>
 </body>
 </html>

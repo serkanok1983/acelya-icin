@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Geç kalan en kötü işi korumak için süreleri mi, teslim tarihlerini mi sıralamalısın?">
+  <meta name="description" content="Son sipariş aynı saatte biterken müşteri neden daha çok bekler? B’nin vadesini 4 yap. Sıralama kuralını değiştirip kırmızı aralığın hangi işe geçtiğini bul.">
   <title>Tek Makinede En Erken Teslim Tarihi</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="en-erken-teslim-tarihi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Tek Makinede En Erken Teslim Tarihi</h1><p>Geç kalan en kötü işi korumak için süreleri mi, teslim tarihlerini mi sıralamalısın?</p></header>
+    <section class="field-study" data-after-concepts id="vade-seridi" aria-labelledby="vade-seridi-baslik">
+  <h3 id="vade-seridi-baslik">İki sırayı aynı takvimde dene</h3>
+  <p>B’nin vadesini 4 yap. Sıralama kuralını değiştirip kırmızı aralığın hangi işe geçtiğini bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üç işin başlangıcı, bitişi ve her biri için teslim işareti" aria-describedby="vade-seridi-sonuc">
+    <defs><linearGradient id="vade-seridi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#vade-seridi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="vade-seridi-a">B’nin teslim günü <b></b></label><input id="vade-seridi-a" type="range" min="2" max="12" step="1" value="4" data-unit=". gün"></div>
+  <label for="vade-seridi-b"><input type="checkbox" id="vade-seridi-b">Teslim tarihi yerine kısa işi öne al</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="B’ye daha çok süre ver">B’ye daha çok süre ver</button>
+    <label for="vade-seridi-hiz">Hız</label>
+    <select id="vade-seridi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="vade-seridi-sonuc" for="vade-seridi-a vade-seridi-b"></output>
+  <p>Aynı vadede harf sırasını koruyoruz. Toplam işlem süresi her iki kuralda da dokuz gün.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">B işinin teslim günü</h2>
       <p>Tek bir makine başta hazır üç işi ara vermeden yapıyor. A dört gün sürüyor ve yedinci gün, C üç gün sürüyor ve sekizinci gün teslim edilmeli. B iki gün sürüyor. B’nin teslim tarihini değiştirerek işlerin bitişini kronolojik sırayla izle.</p>
@@ -52,5 +73,22 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("vade-seridi", ({label,line,box,mint,gold,blue,red},d,short)=>{
+ const tasks=[["A",4,7,mint],["B",2,d,gold],["C",3,8,blue]];
+ tasks.sort((a,b)=>a[short?1:2]-b[short?1:2]);let n=0,worst=0;
+ tasks.forEach(([id,t,due,c],i)=>{
+  const y=36+i*58,x=v=>60+21*v;
+  label(31,y+6,id,c);line(x(0),y,x(12),y);box(x(n),y-10,t*21,20,c);n+=t;
+  line(x(due),y-17,x(due),y+15,"white",3);
+  if(n>due)line(x(due),y+16,x(n),y+16,red,4);
+  worst=Math.max(worst,n-due);
+ });
+ for(let i=0;i<=12;i+=3)label(60+21*i,195,i);
+ label(176,228,"En uzun gecikme  "+worst+" gün",mint,17);
+ return "Sıra "+tasks.map(t=>t[0]).join(" → ")+". Son iş 9. günde bitti. Kırmızı çizgiler teslimden sonra geçen günleri gösterir.";
+});
+</script>
 </body>
 </html>

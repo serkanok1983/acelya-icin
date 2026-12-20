@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
       <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Aynı hareketi iki genişlikte izle. Sağdan çıkan bir noktanın solda görünmesi, hızının değiştiğini gösterir mi?">
+  <meta name="description" content="Sağa giden cisim nasıl bir anda solda görünebilir? Başlangıcı 80’de tut. İlerlemeyi 35’ten 135’e çıkarırken üstteki satırları say.">
     <title>Asteroids</title>
     <style>
         * { box-sizing: border-box; }
@@ -29,7 +29,7 @@
             padding: max(8px, env(safe-area-inset-top)) 12px 8px;
             text-align: center;
         }
-        .hud h1 {
+        .hud h2 {
             margin: 0 0 4px;
             font-size: clamp(1rem, 4vw, 1.5rem);
             font-weight: 600;
@@ -58,23 +58,51 @@
         }
     </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
 
-<body class="app-page" data-page="asteroids">
+<body class="app-page game-lesson" data-page="asteroids">
 
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="sarilan-iz" aria-labelledby="sarilan-iz-baslik">
+  <h3 id="sarilan-iz-baslik">Kenarın ötesindeki hareketi oku</h3>
+  <p>Başlangıcı 80’de tut. İlerlemeyi 35’ten 135’e çıkarırken üstteki satırları say.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Yüz birimlik şeritte sarılan işaret ile aynı hareketin açılmış üç tam şeridi ve son parçası" aria-describedby="sarilan-iz-sonuc">
+    <defs><linearGradient id="sarilan-iz-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sarilan-iz-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sarilan-iz-a">İlerleme <b></b></label><input id="sarilan-iz-a" type="range" min="0" max="240" step="1" value="35" data-unit=" birim"></div>
+  <div class="field-row"><label for="sarilan-iz-b">Başlangıç konumu <b></b></label><input id="sarilan-iz-b" type="range" min="0" max="99" step="1" value="80" data-unit=" birim"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İzi uzat">İzi uzat</button>
+    <label for="sarilan-iz-hiz">Hız</label>
+    <select id="sarilan-iz-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sarilan-iz-sonuc" for="sarilan-iz-a sarilan-iz-b"></output>
+  <p>Burada yalnız sağa hareket var. Gerçek bir izde sola gidiş ihtimalini ayrıca düşünmelisin.</p>
+</section>
+
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-    <h1>Asteroids</h1>
+    <h2>Asteroids</h2>
     <div class="controls"><button type="button" id="btnNew">Yeni Oyun</button></div>
     <p class="hint">← → dön · ↑ itiş · Space ateş · Kenarlar birbirine bağlı</p>
 </header>
 
+
 <div class="game-stage">
     <canvas id="gameCanvas" width="760" height="570" role="img" aria-label="Asteroids oyun alanı"></canvas>
 </div>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
         const GAME_W = 760;
         const GAME_H = 570;
@@ -118,10 +146,10 @@
 
         function resizeGame() {
             const hud = document.querySelector(".hud");
-            const hudBottom = hud.getBoundingClientRect().bottom;
+            const hudBottom = hud.offsetHeight + 104;
             const padX = 20;
             const padY = 16;
-            const availW = window.innerWidth - padX;
+            const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
             const availH = Math.min(window.innerHeight - hudBottom - padY, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
             const scale = Math.min(availW / GAME_W, availH / GAME_H) * 0.98;
             const w = Math.max(280, GAME_W * scale);
@@ -151,7 +179,7 @@
         var fxHit = new Sound("hit.m4a", 5);
         var fxLaser = new Sound("laser.m4a", 5, 0.5);
         var fxThrust = new Sound("thrust.m4a");
-        
+
         // set up the music
         var music = new Music("music-low.m4a", "music-high.m4a");
         var roidsLeft, roidsTotal;
@@ -161,7 +189,7 @@
         newGame();
 
         // set up event handlers
-        document.addEventListener("keydown", keyDown);
+        document.addEventListener("keydown", e => { if (AcelyaPlay.accepts(e)) keyDown(e); });
         document.addEventListener("keyup", keyUp);
         document.getElementById("btnNew").addEventListener("click", function () {
             audioUnlocked = true;
@@ -180,7 +208,7 @@
         });
 
         // set up the game loop
-        setInterval(update, 1000 / FPS);
+        setInterval(() => { if (AcelyaPlay.active()) update(); }, 1000 / FPS);
 
         function createAsteroidBelt() {
             roids = [];
@@ -478,7 +506,7 @@
                 y = roids[i].y;
                 offs = roids[i].offs;
                 vert = roids[i].vert;
-                
+
                 // draw the path
                 ctx.beginPath();
                 ctx.moveTo(
@@ -504,7 +532,7 @@
                     ctx.stroke();
                 }
             }
-            
+
             // thrust the ship
             if (ship.thrusting && !ship.dead) {
                 ship.thrust.x += SHIP_THRUST * Math.cos(ship.a) / FPS;
@@ -539,7 +567,7 @@
                 ship.thrust.y -= FRICTION * ship.thrust.y / FPS;
                 fxThrust.stop();
             }
-            
+
             // draw the triangular ship
             if (!exploding) {
                 if (blinkOn && !ship.dead) {
@@ -589,7 +617,7 @@
                 ctx.arc(ship.x, ship.y, ship.r, 0, Math.PI * 2, false);
                 ctx.stroke();
             }
-            
+
             // show ship's centre dot
             if (SHOW_CENTRE_DOT) {
                 ctx.fillStyle = "red";
@@ -730,7 +758,7 @@
 
             // move the lasers
             for (var i = ship.lasers.length - 1; i >= 0; i--) {
-                
+
                 // check distance travelled
                 if (ship.lasers[i].dist > LASER_DIST * canv.width) {
                     ship.lasers.splice(i, 1);
@@ -786,6 +814,23 @@
                 }
             }
         }
-    </script></body>
+    </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sarilan-iz", ({line,label,dot,box,mint,gold,blue},d,x)=>{
+ const end=x+d,r=end%100,k=Math.floor(end/100);
+ for(let j=0;j<4;j++){
+  const y=32+31*j;
+  line(67,y,317,y);label(31,y+4,j*100);
+  const a=j?0:x,b=j<k?100:r;
+  if(j<=k)line(67+a*2.5,y,67+b*2.5,y,mint,5);
+ }
+ dot(67+2.5*r,32+31*k,6,gold);
+ box(67,162,250,16,blue);dot(67+r*2.5,170,8,gold);
+ label(176,214,"Ekran  "+r+"   ·   Geçiş  "+k,mint,18);
+ return "Açılmış konum "+end+". Her geçişte sayaç yüz birimlik bir şeridi tamamladı. Yol "+d+" birim.";
+});
+</script>
+</body>
 
 </html>

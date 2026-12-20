@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gölde Suyun Kalış Süresi · Açelya’nın Yeri</title>
-  <meta name="description" content="Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu? İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder.">
+  <meta name="description" content="Bir göl ortalama on günde yenileniyorsa beş günde eski suyun yarısı çıkar mı? Süreyi 5 güne ayarla. Kalış süresini 5 günden 10 güne çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="golde-suyun-kalis-suresi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Gölde Suyun Kalış Süresi</h1><p>Bir gölün hacmi kadar yeni su girince başlangıç suyunun tamamı gölü terk etmiş olur mu?</p></header>
+    <section class="field-study" data-after-concepts id="golun-yarisi" aria-labelledby="golun-yarisi-baslik">
+  <h3 id="golun-yarisi-baslik">İlk suyun yarısını ara</h3>
+  <p>Süreyi 5 güne ayarla. Kalış süresini 5 günden 10 güne çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İyi karışan gölde ilk suyun kalan payı ve yarı düzeyi gösteren iki kılavuz" aria-describedby="golun-yarisi-sonuc">
+    <defs><linearGradient id="golun-yarisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#golun-yarisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="golun-yarisi-a">Geçen süre <b></b></label><input id="golun-yarisi-a" type="range" min="0" max="20" step="0.1" value="5" data-unit=" gün"></div>
+  <div class="field-row"><label for="golun-yarisi-b">Ortalama kalış süresi <b></b></label><input id="golun-yarisi-b" type="range" min="2" max="10" step="1" value="5" data-unit=" gün"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Günleri ilerlet">Günleri ilerlet</button>
+    <label for="golun-yarisi-hiz">Hız</label>
+    <select id="golun-yarisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="golun-yarisi-sonuc" for="golun-yarisi-a golun-yarisi-b"></output>
+  <p>Sarı kesikli çizgi yarı düzeydir. Eğri tam karışım varsayımına dayanır. Katmanlı bir gölün derin ve sığ bölümleri farklı hızlarda yenilenebilir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="gün" data-unit="%" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Bir ve iki zaman ölçeği</h2>
       <p>Hacmi sabit tutulan iki göle her gün aynı miktarda su giriyor ve çıkıyor. Birinin hidrolik kalış süresi 5, diğerinin 10 gün. Başlangıç suyunu görünmez bir etiket taşıyormuş gibi izle ve verilen günün sonunda hangi payın kaldığını hesapla.</p>
@@ -51,5 +71,20 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>İyi karışan bir gölde çıkış suyu her an içerideki karışımı temsil eder. Başlangıç suyunun kalan oranı doğrusal değil, zamanla üstel biçimde azalır.</p><p>τ = V / Q. t gün sonra başlangıç suyunun kalan yüzdesi = 100 exp(−t/τ).</p><p>Rüzgârın yol açtığı tabakalaşma ve girişten çıkışa kısa yollar tek bir karışım hacmi varsayımını bozabilir. Hacim bölü debi bir zaman ölçeği verir, her damlanın çıkış gününü vermez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("golun-yarisi", ({line,label,path,dot,mint,gold,blue,fmt},t,r)=>{
+ const f=x=>Math.exp(-x/r),X=x=>34+14*x,Y=x=>183-140*f(x),half=r*Math.log(2);
+ const curve=Array.from({length:101},(_,i)=>[X(i/5),Y(i/5)]);
+ path(curve,blue,3);line(34,183,314,183);line(34,43,34,183);
+ line(34,113,314,113,gold,2,"5 5");line(X(half),113,X(half),183,gold);
+ line(X(t),Y(t),X(t),183,mint);
+ dot(X(half),113,5,gold);dot(X(t),Y(t),6,mint);
+ for(let x=0;x<=20;x+=5)label(X(x),201,x,blue,13);
+ label(176,26,"Kalan  %"+fmt(100*f(t)),mint,18);
+ label(176,233,"Yarısı  "+fmt(half)+" gün",gold);
+ return "Ortalama kalış süresi "+r+" gün. "+(t<half?"İlk suyun yarısından çoğu içeride.":"İlk suyun en az yarısı ayrıldı.")+" Yatay eksen günleri gösterir.";
+});
+</script>
 </body>
 </html>

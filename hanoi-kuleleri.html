@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Büyük diskin geçişini iki küçük kule arasına yerleştir. En kısa yolun ortasını bul ve disk eklediğinde sürenin nasıl büyüdüğünü hesapla.">
+  <meta name="description" content="En büyük diski taşımak için önce hangi küçük problemi çözersin? Dört diski seç. En büyüğünü sağa geçir. Küçük disklere dokunmadan değişen tek yeri bul.">
   <title>Hanoi Kuleleri</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -28,7 +28,7 @@
       position: relative;
       z-index: 3;
     }
-    .hud h1 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 600; }
+    .hud h2 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 600; }
     .hud .info { font-size: clamp(0.8rem, 3.5vw, 1rem); opacity: 0.9; }
     .hud .info span { color: #5eead4; font-weight: 600; }
     .hud .best { font-size: 0.75rem; opacity: 0.55; margin-top: 2px; }
@@ -91,14 +91,43 @@
   </style>
   <script src="shared/icons.js"></script>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="hanoi-kuleleri">
+<body class="app-page game-lesson" data-page="hanoi-kuleleri">
 
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="disk-sirasi" aria-labelledby="disk-sirasi-baslik">
+  <h3 id="disk-sirasi-baslik">En büyük diskin hamlesini bul</h3>
+  <p>Dört diski seç. En büyüğünü sağa geçir. Küçük disklere dokunmadan değişen tek yeri bul.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üç çubuk ve en büyük disk taşınırken önce ve sonra yapılması gereken eşit iki hamle grubu" aria-describedby="disk-sirasi-sonuc">
+    <defs><linearGradient id="disk-sirasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#disk-sirasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="disk-sirasi-a">Disk sayısı <b></b></label><input id="disk-sirasi-a" type="range" min="2" max="8" step="1" value="4" data-unit=" disk"></div>
+  <label for="disk-sirasi-b"><input type="checkbox" id="disk-sirasi-b">En büyük diski sağa geçir</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Bir disk daha ekle">Bir disk daha ekle</button>
+    <label for="disk-sirasi-hiz">Hız</label>
+    <select id="disk-sirasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="disk-sirasi-sonuc" for="disk-sirasi-a disk-sirasi-b"></output>
+  <p>Bu çizimde çözümün orta anını inceliyorsun. Aşağıdaki oyunda ara hamleleri sırayla deneyebilirsin.</p>
+</section>
+<section class="lesson-measure" aria-labelledby="measureLabel">
+  <label id="measureLabel" for="measureSetting">En büyük disk ne zaman hareket edebilir?</label>
+  <input type="range" id="measureSetting" min="2" max="7" value="3">
+  <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+</section>
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-  <h1>Hanoi Kuleleri</h1>
+  <h2>Hanoi Kuleleri</h2>
   <div class="info">Hamle: <span id="moveCount">0</span> &nbsp;·&nbsp; Minimum: <span id="minMoves">0</span></div>
   <div class="best" id="bestScore"></div>
   <div class="controls-row">
@@ -120,16 +149,13 @@
   <p class="hint">Tıkla: seç/koy · Tüm diskleri sağ kuleye taşı · Büyük disk küçüğün üstüne gelemez</p>
 </header>
 
+
 <div class="game-stage">
   <canvas id="hanoiCanvas" width="900" height="500" role="img" aria-label="Hanoi Kuleleri oyun alanı"></canvas>
 </div>
-
-<section class="lesson-measure" aria-labelledby="measureLabel">
-  <label id="measureLabel" for="measureSetting">En büyük disk ne zaman hareket edebilir?</label>
-  <input type="range" id="measureSetting" min="2" max="7" value="3">
-  <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
-</section>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
   const GAME_W = 900;
   const GAME_H = 500;
@@ -147,10 +173,10 @@
   function resizeGame() {
     const hud = document.querySelector(".hud");
     if (!hud) return;
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const padX = 20;
     const padY = 16;
-    const availW = window.innerWidth - padX;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
     const availH = window.innerHeight - hudBottom - padY;
     const scale = Math.min(availW / GAME_W, availH / GAME_H) * 0.95;
     const w = Math.max(300, GAME_W * scale);
@@ -177,7 +203,7 @@
   let moves = 0;
   let selectedPeg = -1;
   let gameWon = false;
-  let history = [];
+  let moveHistory = [];
   let autoSolving = false;
   let autoTimer = null;
 
@@ -187,7 +213,7 @@
     gameWon = false;
     moves = 0;
     selectedPeg = -1;
-    history = [];
+    moveHistory = [];
     pegs = [[], [], []];
     for (let i = diskCount; i >= 1; i--) {
       pegs[0].push(i);
@@ -252,15 +278,15 @@
     if (pegs[from].length === 0) return false;
     const disk = pegs[from][pegs[from].length - 1];
     if (!canPlace(to, disk)) return false;
-    history.push({ from, to, disk });
+    moveHistory.push({ from, to, disk });
     pegs[to].push(pegs[from].pop());
     moves++;
     return true;
   }
 
   function undo() {
-    if (autoSolving || history.length === 0) return;
-    const last = history.pop();
+    if (autoSolving || moveHistory.length === 0) return;
+    const last = moveHistory.pop();
     pegs[last.from].push(pegs[last.to].pop());
     moves--;
     if (gameWon) gameWon = false;
@@ -328,7 +354,9 @@
     updateUI();
     draw();
     checkWin();
-    await new Promise(r => { autoTimer = setTimeout(r, 400); });
+    await new Promise(resolve => {
+      autoTimer = setTimeout(() => AcelyaPlay.frame(resolve), 400);
+    });
     if (!autoSolving || gameWon) return;
     await autoSolve(n - 1, aux, to, from);
   }
@@ -496,12 +524,25 @@
 
   function gameLoop() {
     draw();
-    requestAnimationFrame(gameLoop);
+    AcelyaPlay.frame(gameLoop);
   }
 
   initGame();
   resizeGame();
-  requestAnimationFrame(gameLoop);
+  AcelyaPlay.frame(gameLoop);
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("disk-sirasi", ({box,label,mint,gold,blue},n,after)=>{
+ const m=2**(n-1),x=after?285:67;
+ for(let k=0;k<3;k++){box(63+k*109,30,8,111,"#496481");box(16+k*109,137,102,5,blue)}
+ box(x-47,123,94,13,gold);
+ for(let k=n-1;k>0;k--){const w=15+k*9;box(176-w/2,123-(n-1-k)*13,w,11,mint)}
+ label(176,174,(after?"Sonra":"Önce")+"   ·   "+(m-1)+" küçük disk hamlesi");
+ label(176,199,"Büyük disk  "+m+". hamlede",gold);
+ label(176,226,"En az "+(2*m-1)+" hamle",mint,17);
+ return "En büyük disk "+(after?"sağda":"solda")+". Ortada "+(n-1)+" küçük disk var. "+(m-1)+" + 1 + "+(m-1)+" hamle.";
+});
 </script>
 </body>
 </html>

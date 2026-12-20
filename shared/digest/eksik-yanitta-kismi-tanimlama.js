@@ -5,17 +5,18 @@ window.ACELYA_DIGEST["eksik-yanitta-kismi-tanimlama"] = {
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
-  "hook": "Yüz kişiye davet gönderdin. Şimdilik 36 kişi geleceğini bildirdi. Birkaç zarf hâlâ kapalı. İçlerini açmadan en az ve en çok kaç sandalye ayırman gerekebileceğini söyleyebilir misin?",
+  "tagline": "Bütün zarfları açmadan sonucu öğrenebilir misin? Yeni yanıtları önce hayır say. On beş zarf aç. Ardından ek yanıtları evet sayıp altı zarfı dene.",
+  "hook": "Bütün zarfları açmadan sonucu öğrenebilir misin? Kırk kişilik kulüpte yeni bir gezi önerisi oylanıyor. Açılan yirmi zarfta on beş evet, beş hayır var. Karar için üyelerin yarısından fazlası evet demeli. Geriye kalan zarflarda ne ararsın?",
   "predict": "Kapalı zarfların hepsinde evet yazıyorsa toplam evet oranı en fazla kaça çıkar?",
   "transfer": {
-    "prompt": "Bir koroda 40 kişiden 18’i cumartesi provasına “evet”, 15’i “hayır” dedi. Kalanlar yanıt vermedi. Karar için tüm koronun yarısından fazlası gerekiyorsa kaç ek “evet” sonucu kesinleştirir?",
-    "answer": "Kabul için en az 21 oy gerekir. Şu anda “evet” sayısı 18 ile 25 arasında olabilir. Üç kişi daha kabul ederse kalan dört kişinin yanıtı ne olursa olsun çoğunluk sağlanır."
+    "prompt": "Yirmi zarfı daha açmadan en olası evet sayısını bulabilir misin?",
+    "answer": "Sınırlar olasılık dağılımı vermez. Kapalı zarflardaki tercihlerin nasıl oluştuğu hakkında ek bilgi olmadan en olası değeri seçemem."
   },
-  "bigIdea": "Kesinleşen evet sayısı alt sınırı verir. Bu sayıya yanıtsız kalanların tamamını eklersen üst sınırı bulursun. Her davetlinin tek oy hakkı olduğunda ve yanıtlar evet ya da hayırla sınırlı kaldığında, bu aralıktaki her tam sayı mümkündür.",
+  "bigIdea": "Bilinen evetler alt sınırı, bunlara bilinmeyenlerin tamamı eklenince çıkan sayı üst sınırı verir. Olası sonuçların hepsi aynı karara götürüyorsa o karar kesindir.",
   "story": [
     "Yüz davetlinin 36’sının evet dediği doğrulanmış. Geriye kalanların bir bölümü hayır demiş, bir bölümünün cevabı eksik. Eksik kayıtları değiştirdiğinde bilinen hayır sayısı buna göre ayarlanıyor. Sorunun iki cevabı var ve her kişi tek cevap verebiliyor.",
-    "Buradaki aralık, bütün hedef grubun sayıldığı bir kayıt tablosundaki bilinmeyen yanıtların mantıksal sınırıdır. Örnekleme güven aralığı değildir. Yanıtlayanlarla yanıtlamayanların oranlarının eşit olduğunu kabul edersen sonuç daralır ama yeni bir varsayım eklenmiş olur."
+    "Buradaki aralık, bütün hedef grubun sayıldığı bir kayıt tablosundaki bilinmeyen yanıtların mantıksal sınırıdır. Örnekleme güven aralığı değildir. Yanıtlayanlarla yanıtlamayanların oranlarının eşit olduğunu kabul edersen sonuç daralır ama yeni bir varsayım eklenmiş olur.",
+    "Yaz okulunda iki otobüs ayırıp ayırmamak için son başvuruları bekliyorduk. Açılmayan zarfların hepsi katılım bildirirse bir otobüsün koltukları yine yetiyordu. Yolcu sayısını kesin bilmiyorduk ama kaç otobüs ayıracağımızı artık biliyorduk."
   ],
   "core": [
     {
@@ -29,31 +30,56 @@ window.ACELYA_DIGEST["eksik-yanitta-kismi-tanimlama"] = {
     {
       "heading": "Üst sınır",
       "body": "Bilinmeyen yanıt kalmayınca iki uç senaryo aynı sonuca iner. Tek bir eksik kayıt öğrenilince olasılık aralığının genişliği bir yüzde puanı daralır. Buradaki aralık, bütün hedef grubun sayıldığı bir kayıt tablosundaki bilinmeyen yanıtların mantıksal sınırıdır."
+    },
+    {
+      "heading": "Yanıtlayanların payı",
+      "body": "Açtığın ilk yirmi zarfın on beşi evet. Buradan %75 bulursun. Kulübün kırk üyesi içindeki kesin evet payı ise 15/40 = %37,5. Kalanların tercihleriyle ilgili ek bilgi gelmeden ilk oranı bütün üyelere taşıyamazsın.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Eksik Yanıtta Kısmi Tanımlama · hesabı kur</strong>",
+        "İki uç senaryo. Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
+        "Eksik yanıt 20 iken doğrulanmış hayır sayısı 44'tür.",
+        "En düşük evet oranı %36 ve en yükseği %56.",
+        "Genişlik 20 yüzde puanı eder.",
+        "Yalnız 80 yanıtlayanın oranı ise %45'tir.",
+        "Eksiklerin bütün olası ikili cevapları, hiçbir yanıt davranışı varsaymadan toplam orana bir alt ve üst sınır koyar."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
+    "intro": "İlk soruda <a href=\"#kapali-pusula\">Çoğunluğun sınırını ara</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Çoğunluğun sınırını ara",
+        "id": "deney-kapali-pusula",
+        "predict": "Kırk kişinin on beşi evet demişse kaç ek evet oyuyla çoğunluk kesinleşir?",
+        "do": "Yeni yanıtları önce hayır say. On beş zarf aç. Ardından ek yanıtları evet sayıp altı zarfı dene.",
+        "observe": "İlkinde üst sınır 20’ye düşer. İkincide alt sınır 21’e ulaşır.",
+        "explain": "Sarı karelerin içeriğini bilmiyoruz. Yatay çizgi bu belirsizlikle bağdaşan en küçük ve en büyük evet sayılarını birleştirir."
+      },
       {
         "title": "Eksiksiz yanıt",
         "predict": "“Yanıtı eksik kişi” için 0 kişi seçildiğinde olası oranların genişliği için hangi değeri beklersin?",
         "do": "“Yanıtı eksik kişi” sürgüsünü ilk konuma (0 kişi) al. Tablodaki girdileri incele ve sonucu hesapla.",
         "observe": "Olası sonuç sırasıyla okunduğunda evet oranı (%) için tabloda şu değerler görülür: Alt sınır → 36 %, Üst sınır → 36 %. Hesabın sonucu 0 yüzde puanı.",
-        "explain": "Eksikler evet sayısını hiç artırmazsa payda yine yüz, pay 36 olur. Eksik yanıt 20 iken doğrulanmış hayır sayısı 44'tür. En düşük evet oranı %36 ve en yükseği %56. Genişlik 20 yüzde puanı eder. Yalnız 80 yanıtlayanın oranı ise %45'tir."
+        "explain": "Eksikler evet sayısını hiç artırmazsa payda yine yüz, pay 36 olur. Eksik yanıt 20 iken doğrulanmış hayır sayısı 44'tür. En düşük evet oranı %36 ve en yükseği %56. Genişlik 20 yüzde puanı eder. Yalnız 80 yanıtlayanın oranı ise %45'tir.",
+        "id": "deney-eksiksiz-yanit"
       },
       {
         "title": "İki uç senaryo",
         "predict": "Yanıtı eksik kişi 0 kişi yerine 15 kişi olduğunda olası oranların genişliği nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
         "do": "İlk ayarı (0 kişi) oku. Ardından 15 kişi seçerek aynı göstergeyi karşılaştır.",
         "observe": "Olası oranların genişliği ilk ayarda 0 yüzde puanı, 15 kişi seçildiğinde 15 yüzde puanı. İki durumda da hesap kuralı aynı.",
-        "explain": "Bütün eksiklerin hayır dediği uç senaryoda pay 36/100 olur. Hepsinin evet dediği senaryoda eksik sayısını 36’ya ekle ve aynı yüz kişiye böl. Bu sınırlar arasında hangi oranın gerçekleştiğini ek varsayım olmadan ayıramazsın."
+        "explain": "Bütün eksiklerin hayır dediği uç senaryoda pay 36/100 olur. Hepsinin evet dediği senaryoda eksik sayısını 36’ya ekle ve aynı yüz kişiye böl. Bu sınırlar arasında hangi oranın gerçekleştiğini ek varsayım olmadan ayıramazsın.",
+        "id": "deney-iki-uc-senaryo"
       },
       {
         "title": "En geniş bilinmeyen pay",
         "predict": "“Yanıtı eksik kişi” için 40 kişi seçildiğinde elde edeceğin olası oranların genişliği hangi varsayıma bağlı kalır?",
         "do": "“Yanıtı eksik kişi” sürgüsünde 40 kişi seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
         "observe": "40 kişi ayarında olası oranların genişliği 40 yüzde puanı olarak okunur. Başlangıç ayarındaki gösterge 15 yüzde puanı idi.",
-        "explain": "Buradaki aralık, bütün hedef grubun sayıldığı bir kayıt tablosundaki bilinmeyen yanıtların mantıksal sınırıdır. Örnekleme güven aralığı değildir. Yanıtlayanlarla yanıtlamayanların oranlarının eşit olduğunu kabul edersen sonuç daralır ama yeni bir varsayım eklenmiş olur."
+        "explain": "Buradaki aralık, bütün hedef grubun sayıldığı bir kayıt tablosundaki bilinmeyen yanıtların mantıksal sınırıdır. Örnekleme güven aralığı değildir. Yanıtlayanlarla yanıtlamayanların oranlarının eşit olduğunu kabul edersen sonuç daralır ama yeni bir varsayım eklenmiş olur.",
+        "id": "deney-en-genis-bilinmeyen-pay"
       }
     ]
   },
@@ -72,15 +98,14 @@ window.ACELYA_DIGEST["eksik-yanitta-kismi-tanimlama"] = {
     }
   ],
   "worked": {
-    "title": "Eksik Yanıtta Kısmi Tanımlama · hesabı kur",
-    "prompt": "İki uç senaryo. Yüz anket formunun 36’sında evet cevabı görüyorsun. Eksiklerin neden cevap vermediğini bilmeden toplam evet oranını hangi aralığa sıkıştırabilirsin?",
+    "title": "Tek oyla değişen karar",
+    "prompt": "Yirmi kapalı zarftan art arda hayır çıkarsa çoğunluk kaçıncı hayırla imkânsız olur?",
     "steps": [
-      "Eksik yanıt 20 iken doğrulanmış hayır sayısı 44'tür.",
-      "En düşük evet oranı %36 ve en yükseği %56.",
-      "Genişlik 20 yüzde puanı eder.",
-      "Yalnız 80 yanıtlayanın oranı ise %45'tir."
+      "Başlangıçta en çok 15 + 20 = 35 evet olabilir.",
+      "Her yeni hayır bu üst sınırı bir düşürür.",
+      "On dört hayırdan sonra üst sınır 21’dir."
     ],
-    "result": "Eksiklerin bütün olası ikili cevapları, hiçbir yanıt davranışı varsaymadan toplam orana bir alt ve üst sınır koyar."
+    "result": "On beşinci hayırla üst sınır 20 olur. Yarıyı aşmak artık imkânsızdır."
   },
   "misconceptions": [
     {
@@ -127,14 +152,14 @@ window.ACELYA_DIGEST["eksik-yanitta-kismi-tanimlama"] = {
   },
   "quiz": [
     {
-      "question": "Eksiklerin tamamı hayır derse oran nedir?",
+      "question": "Bir kapalı zarf açılıp hayır çıktığında ne değişir?",
       "options": [
-        "Yüzde 36",
-        "Yüzde sıfır",
-        "Yüzde 100"
+        "Yalnız üst sınır bir azalır",
+        "Yalnız alt sınır bir artar",
+        "İki sınır da bir azalır"
       ],
       "answer": 0,
-      "explanation": "Eksikler evet sayısını hiç artırmazsa payda yine yüz, pay 36 olur."
+      "explanation": "Kesin evet sayısı aynı kalır. Bir bilinmeyen daha elendiği için olası en yüksek sayı azalır."
     },
     {
       "question": "Eksik sayısı sıfıra inince sınırlar nasıl değişir?",
@@ -181,5 +206,24 @@ window.ACELYA_DIGEST["eksik-yanitta-kismi-tanimlama"] = {
       "note": "Sonlu bir evrenden seçim ve ortalamanın örnekleme varyansını ele alır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bütün zarfları açmadan sonucu öğrenebilir misin?",
+    "intro": "Kırk kişilik kulüpte yeni bir gezi önerisi oylanıyor. Açılan yirmi zarfta on beş evet, beş hayır var. Karar için üyelerin yarısından fazlası evet demeli. Geriye kalan zarflarda ne ararsın?",
+    "lens": "İki durumda da kesin evet sayısını bul. On kapalı zarfın yerini on hayır aldığında aralığın hangi ucu değişiyor?",
+    "practice": "Eksik oyların iki ucunu bul",
+    "takeaway": "Bilinen evetler alt sınırı, bunlara bilinmeyenlerin tamamı eklenince çıkan sayı üst sınırı verir. Olası sonuçların hepsi aynı karara götürüyorsa o karar kesindir."
+  },
+  "moments": {
+    "20 zarf": {
+      "at": 980,
+      "question": "En yüksek sayı 56 ise kesinleşmiş evet sayısı kaçtır?",
+      "description": "İlk 36 evet kesin. Diğer 20’sini üst sınırı bulmak için evet saydın."
+    },
+    "10 zarf": {
+      "at": 980,
+      "question": "Kapalı zarf sayısı on olduğunda elli evet mümkün mü?",
+      "description": "36 kesin evete on oy daha eklesen bile 46’da kalırsın. Elli bu aralığın dışında."
+    }
+  }
 };

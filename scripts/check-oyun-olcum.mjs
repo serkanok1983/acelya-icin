@@ -27,7 +27,7 @@ try {
     let checks = 0;
     async function check(slug, values, verify) {
       await page.goto("https://ders.test/" + slug + ".html");
-      const field = page.locator(".lesson-opening .lesson-measure #measureSetting");
+      const field = page.locator(".reading-lesson .lesson-measure #measureSetting");
       await field.waitFor();
       const rows = await field.evaluate((el, values) => values.map(value => {
         el.value = String(value);
@@ -72,6 +72,7 @@ try {
       assert(label.includes((2**(n-1))+". hamlede"));
       assert(reason.includes((2**n-1)+" hamle."));
     });
+    await page.locator('.reading-map a[href="#oyun"]').click();
     await page.selectOption("#diskCount","2");
     assert.equal(await page.locator("#minMoves").textContent(),"3");
     await page.locator("#btnSolve").click();

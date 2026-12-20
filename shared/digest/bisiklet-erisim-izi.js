@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki bisikletin sayacı da 2 km gösteriyor. Biri evden yalnız 1.250 metre uzaklaşmış. Sokakları izleyip farkın nereden geldiğini bul.",
-  "hook": "Eve dönmek için iki kilometre pedal çevirdin. Haritada başlangıçla bitiş arasına düz bir çizgi çekince 1.250 metre ölçüyorsun. Kalan 750 metre nerede?",
+  "tagline": "Karşı kıyıyı görüyorsun. Peki yedi dakikada oraya varabilir misin? Yedi dakikayı seç. Köprüyü 400 metreden 500 metreye kaydırıp yeşil noktayı izle.",
+  "hook": "Karşı kıyıyı görüyorsun. Peki yedi dakikada oraya varabilir misin? Evle kütüphane karşı karşıya, nehir 600 metre genişliğinde. Haritada iki noktayı birleştiren düz çizginin üstünde köprü yok. Kendine ayırdığın yedi dakikayı üç yol parçasına nasıl dağıtırsın?",
   "predict": "Altın renkli rotanın sonunda sayaç kaç metre gösterecek? Başlangıca düz bir çizgi çeksen kaç metre ölçersin?",
   "transfer": {
-    "prompt": "Park evinden kuş uçuşu 900 metre uzakta. Sayacın parkta 1,35 km gösteriyor. Yeni geçit sürüşü 270 metre kısaltırsa katsayı nasıl değişir?",
-    "answer": "İlk katsayı 1.350 / 900 = 1,5. Geçitle yol 1.080 metre olur. Park aynı yerde olduğundan payda 900 kalır. Yeni katsayı 1.080 / 900 = 1,2 çıkar."
+    "prompt": "Aynı rotada köprü 300 metre ötede. Köprü girişinde iki dakika beklersen yedi dakika yeter mi?",
+    "answer": "İki kıyıda 600 metre, köprüde 600 metre giderim. Altı dakikalık sürüşe iki dakika eklenince toplam sekiz dakika olur. Bir dakika eksik kalır."
   },
-  "bigIdea": "Yolu virajlarıyla ölçtüğünde sayacın gösterdiği mesafeyi bulursun. Başlangıçla varışı düz bir çizgiyle birleştirdiğinde ise kuş uçuşu uzaklığı ölçersin. İlkini ikinciye bölersen dolambaç katsayısını elde edersin.",
+  "bigIdea": "Erişim hesabında zamanın ve hızın yol boyunca ne kadar gidebildiğini belirler. Kuş uçuşu mesafeyi bu bütçeyle karşılaştırmadan önce geçilebilir rotayı bulman gerekir.",
   "story": [
     "Kütüphanenin kapısını nehrin öbür kıyısından görebiliyorsun. Haritada aranız birkaç yüz metre. Bisikletle önce köprüye kadar gitmen, karşıya geçip kıyı boyunca geri dönmen gerekiyor. Tekerleğin saydığı her metre seni kütüphaneye yaklaştırıyor mu?",
     "İki rotanın da uzunluğunu birer iple göster. Her ipin bir ucunu haritadaki başlangıca tutturup öbür ucunu sokakları izleyerek varışa getir. İpleri gerdiğinde boyları aynı. Haritadaki uçlarıysa farklı yerlerde. Dolambaçları ölçmek için hem gerilmiş ipin boyunu hem de uçların haritadaki uzaklığını bilmen gerekir."
@@ -31,31 +31,55 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
     {
       "heading": "Çemberin sınırı",
       "body": "Erişim yarıçapı aynı katsayının her yönde geçerli olduğunu varsayar. Bir kıyı yolunda doğuya kesintisiz sürerken kuzeye geçmek için tek köprüye bağımlı olabilirsin. Gerçek bir erişim haritası için sokakları ayrı ayrı izlemek gerekir."
+    },
+    {
+      "heading": "Köprünün iki ucu",
+      "body": "Köprüyü evin hizasından uzaklaştırdığında önce bu kıyıda aynı miktar yol eklersin. Köprüden inince kütüphaneye dönmek için karşı kıyıda da o kadar sürersin. Yalnız geçişin 600 metrelik kısmı sabit kalır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Kütüphaneye yetişebilir misin?</strong>",
+        "Kütüphane kuş uçuşu 2 km uzakta. Kapanmasına 15 dakika var. Dakikada 200 metre gidiyorsun. Hangi ağda zamanında varırsın?",
+        "Hedef sabit olduğu için bu kez çarp. 1,2 katsayılı yolda 2 × 1,2 = 2,4 km, diğerinde 2 × 1,6 = 3,2 km sürmen gerekir.",
+        "2.400 / 200 = 12 dakika. Öteki rota 3.200 / 200 = 16 dakika sürer.",
+        "Sürgüde 15 dakikayı seç. İlk ağdaki 2,5 km hedefi aşar. İkinci ağdaki 1,875 km hedefin gerisinde kalır.",
+        "İlk rotadan gidersen üç dakika erken, ikinci rotadan gidersen bir dakika geç varırsın."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Sürüş süresini değiştir</a>. Girintili çizgileri takip et. Sonra uçları birleştiren düz çizgileri karşılaştır. Görseldeki iki rota birer örnek.",
+    "intro": "İlk soruda <a href=\"#kopruya-kadar\">Köprüye kadar pedalla</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Köprüye kadar pedalla",
+        "id": "deney-kopruya-kadar",
+        "predict": "Yedi dakikan varsa iki kıyı boyunca toplam kaç metre fazladan sürebilirsin?",
+        "do": "Yedi dakikayı seç. Köprüyü 400 metreden 500 metreye kaydırıp yeşil noktayı izle.",
+        "observe": "Yeşil nokta hedefe ulaşamaz. İki kıyıdaki yollara yüzer metre eklendi.",
+        "explain": "Şema güzergâhın parçalarını gösterir. Yatay ve düşey ölçekler farklı. Beklemeyi ve hız değişimini hesaba katmıyoruz."
+      },
       {
         "title": "Beş dakikalık erişim",
         "predict": "Beş dakikada sayacın gösterdiği bir kilometrenin ne kadarı düz uzaklığa karşılık gelir?",
         "do": "Beş dakikayı seç. Her rotada iki uç arasındaki uzaklığı oku.",
         "observe": "İlk rotada yaklaşık 833, ikinci rotada 625 metre ölçülüyor.",
-        "explain": "Aynı 1.000 metreyi önce 1,2’ye, sonra 1,6’ya böl. Uzun sapmalar düz uzaklıktan daha çok götürüyor."
+        "explain": "Aynı 1.000 metreyi önce 1,2’ye, sonra 1,6’ya böl. Uzun sapmalar düz uzaklıktan daha çok götürüyor.",
+        "id": "deney-bes-dakikalik-erisim"
       },
       {
         "title": "Üç kilometrenin haritadaki karşılığı",
         "predict": "15 dakikalık sürüşte iki varışın başlangıca uzaklıkları kaç metre farklı olur?",
         "do": "15 dakikayı seçip kilometre değerlerini metreye çevir.",
         "observe": "İki sayaç da 3 km. Uzaklıklar 2.500 ve 1.875 metre, aradaki fark 625 metre.",
-        "explain": "İkinci uzaklık ilkinin 1,2 / 1,6 = 0,75 katıdır. İlk uzaklığın dörtte biri kadar fark oluşur."
+        "explain": "İkinci uzaklık ilkinin 1,2 / 1,6 = 0,75 katıdır. İlk uzaklığın dörtte biri kadar fark oluşur.",
+        "id": "deney-uc-kilometrenin-haritadaki-karsiligi"
       },
       {
         "title": "Ağlar arasındaki açıklık",
         "predict": "Süreyi beş katına çıkarınca uzaklıklar arasındaki fark da beş katına çıkar mı?",
         "do": "5 ve 25 dakikadaki farkları karşılaştır. Yuvarlamayı en sona bırak.",
         "observe": "Fark yaklaşık 208,3 metreden 1.041,7 metreye çıkıyor.",
-        "explain": "Hızı ve iki katsayıyı sabit tuttuğun için her uzaklık ve dolayısıyla aralarındaki fark süreyle aynı oranda artar."
+        "explain": "Hızı ve iki katsayıyı sabit tuttuğun için her uzaklık ve dolayısıyla aralarındaki fark süreyle aynı oranda artar.",
+        "id": "deney-aglar-arasindaki-aciklik"
       }
     ]
   },
@@ -74,14 +98,14 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
     }
   ],
   "worked": {
-    "title": "Kütüphaneye yetişebilir misin?",
-    "prompt": "Kütüphane kuş uçuşu 2 km uzakta. Kapanmasına 15 dakika var. Dakikada 200 metre gidiyorsun. Hangi ağda zamanında varırsın?",
+    "title": "Yedi dakikanın sınırı",
+    "prompt": "Dakikada 200 metre hızla yedi dakikada kütüphaneye varmak için köprü en çok ne kadar yanda olabilir?",
     "steps": [
-      "Hedef sabit olduğu için bu kez çarp. 1,2 katsayılı yolda 2 × 1,2 = 2,4 km, diğerinde 2 × 1,6 = 3,2 km sürmen gerekir.",
-      "2.400 / 200 = 12 dakika. Öteki rota 3.200 / 200 = 16 dakika sürer.",
-      "Sürgüde 15 dakikayı seç. İlk ağdaki 2,5 km hedefi aşar. İkinci ağdaki 1,875 km hedefin gerisinde kalır."
+      "Toplam yol bütçen 7 × 200 = 1.400 metre.",
+      "Köprü geçişine 600 metre ayır. Geriye 800 metre kaldı.",
+      "İki kıyıdaki yollar eşit olduğundan 800’ü ikiye böl."
     ],
-    "result": "İlk rotadan gidersen üç dakika erken, ikinci rotadan gidersen bir dakika geç varırsın."
+    "result": "Köprü en çok 400 metre uzakta olabilir. Bir metre daha ötede olsa toplam iki metre eksiğin kalır."
   },
   "misconceptions": [
     {
@@ -128,14 +152,14 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
   },
   "quiz": [
     {
-      "question": "Sayacın 1,8 km, düz uzaklık 1,5 km gösteriyor. Katsayı kaç?",
+      "question": "Köprünün yerini değiştirince hangisi sabit kalır?",
       "options": [
-        "1,2",
-        "0,83",
-        "1,5"
+        "Evle kütüphane arasındaki düz uzaklık",
+        "İki kıyıdaki sürüş süresi",
+        "Güzergâhın toplam uzunluğu"
       ],
       "answer": 0,
-      "explanation": "1,8 / 1,5 = 1,2. Bu oranın birimi yoktur."
+      "explanation": "Köprüyü taşısan da ev ile kütüphane aynı iki noktadadır."
     },
     {
       "question": "Aynı iki noktayı birleştiren yeni geçit neyi kısaltabilir?",
@@ -194,5 +218,12 @@ window.ACELYA_DIGEST["bisiklet-erisim-izi"] = {
       "question": "500 metrelik iki yolu ip gibi düzleştirsen uçları nerede buluşur? Şimdi iki düz uzaklık arasındaki farkı hangi dönüşler açıklıyor?",
       "description": "İki buçuk dakika geçti. Yolların ikisi de 500 metre. Düz uzaklıklar yaklaşık 417 metre ve 313 metre."
     }
+  },
+  "reading": {
+    "question": "Karşı kıyıyı görüyorsun. Peki yedi dakikada oraya varabilir misin?",
+    "intro": "Evle kütüphane karşı karşıya, nehir 600 metre genişliğinde. Haritada iki noktayı birleştiren düz çizginin üstünde köprü yok. Kendine ayırdığın yedi dakikayı üç yol parçasına nasıl dağıtırsın?",
+    "lens": "Aynı süre sonunda iki bisikletin sayaçlarını oku. Dönüşlerin başlangıçtan düz uzaklığa etkisini çizgiler üzerinde izle.",
+    "practice": "Köprünün yerini değiştir",
+    "takeaway": "Erişim hesabında zamanın ve hızın yol boyunca ne kadar gidebildiğini belirler. Kuş uçuşu mesafeyi bu bütçeyle karşılaştırmadan önce geçilebilir rotayı bulman gerekir."
   }
 };

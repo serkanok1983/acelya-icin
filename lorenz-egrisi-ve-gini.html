@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Yüz pul, dört kişi ve iki ayrı paylaşım. Bir pulu elden ele taşı, alt yarının payını Lorenz eğrisinde bul ve aradaki alanı Gini katsayısıyla ölç.">
+  <meta name="description" content="Gelirin yüzde otuzu alt yarıya gidiyor. Bu bilgi eşitsizliği anlatmaya yeter mi? Aktarımı sıfırda tutup iki çifti kendi içinde eşitle. Sarı noktaya ve eğrinin uçlarına bak.">
   <title>Lorenz Eğrisi ve Gini Katsayısı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-bolusum.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="lorenz-egrisi-ve-gini">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Lorenz Eğrisi ve Gini Katsayısı</h1><p>Dört kişiye yüz pul dağıttın. Birinden beş pul alıp ötekine verdin. Ortalama yerinden oynamadı. Bu değişimin izini hangi çizgide bulabilirsin?</p></header>
+    <section class="field-study" data-after-concepts id="gelir-noktasi" aria-labelledby="gelir-noktasi-baslik">
+  <h3 id="gelir-noktasi-baslik">Eğrinin orta noktasını sabit tut</h3>
+  <p>Aktarımı sıfırda tutup iki çifti kendi içinde eşitle. Sarı noktaya ve eğrinin uçlarına bak.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört kişilik iki dağılımın birikimli gelirleri ile eşitlik doğrusu arasındaki alan" aria-describedby="gelir-noktasi-sonuc">
+    <defs><linearGradient id="gelir-noktasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#gelir-noktasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="gelir-noktasi-a">Sondan başa aktarılan <b></b></label><input id="gelir-noktasi-a" type="range" min="0" max="10" step="1" value="0" data-unit=" pul"></div>
+  <label for="gelir-noktasi-b"><input type="checkbox" id="gelir-noktasi-b">İlk ve son iki kişiyi kendi içinde eşitle</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Pulları aktar">Pulları aktar</button>
+    <label for="gelir-noktasi-hiz">Hız</label>
+    <select id="gelir-noktasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="gelir-noktasi-sonuc" for="gelir-noktasi-a gelir-noktasi-b"></output>
+  <p>Kesikli doğru kişi başına eşit geliri gösteriyor. Her noktanın yatay konumu nüfus payı, yüksekliği o grubun gelir payıdır.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">En yüksek gelirden en düşüğe aktarım</h2>
       <p>Dört üyenin 10, 25, 25 ve 40 pulu var. En yüksek gelirden en düşüğe aktarım yap. Her iki örnekte de toplam yüz pul kalırken alt yarının ne kadar aldığını ölç.</p>
@@ -45,5 +66,24 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("gelir-noktasi", ({path,label,dot,line,mint,gold,blue,fmt},x,flat)=>{
+ const a=flat?[15,15,35,35]:[10,20,30,40];
+ a[0]+=x;a[3]-=x;a.sort((p,q)=>p-q);
+ const p=[[30,185]];let sum=0,g=0;
+ for(let i=0;i<4;i++){
+   sum+=a[i];p.push([30+44*(i+1),185-1.65*sum]);g+=(2*i-3)*a[i];
+   label(269,42+36*i,(i+1)+".   "+a[i]+" pul",blue);
+ }
+ path([...p,p[0]],"none",0,"#214b62");path(p,mint,3);
+ line(30,185,206,20,gold,2,"5 4");
+ line(118,185,118,p[2][1],blue,2,"3 3");
+ for(const [i,[u,v]] of p.entries())dot(u,v,i===2?6:4,i===2?gold:mint);
+ label(118,208,"Alt yarı  %"+(a[0]+a[1]),gold);
+ label(270,207,"Gini  "+fmt(g/400),mint,17);
+ return "Kişi başına 25 pul. İlk sırada "+a[0]+" pul, son sırada "+a[3]+" pul var. Sarı nokta ilk iki kişinin toplam payını gösterir.";
+});
+</script>
 </body>
 </html>

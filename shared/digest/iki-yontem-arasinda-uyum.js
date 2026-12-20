@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
   "slug": "iki-yontem-arasinda-uyum",
   "predict": "İki cetvelin ortalama farkı sıfır çıkarsa her bir parçada en çok 1 mm fark olacağından emin olabilir misin?",
   "transfer": {
-    "prompt": "İki kronometrenin aynı dört yarışta verdiği sürelerin farkları sırayla +3, −3, +3 ve −3 saniye. Bir saniyelik hassasiyet arıyorsan ortalama farka güvenir misin?",
-    "answer": "Artı ve eksi farklar birbirini götürür, ortalama sıfır çıkar. Oysa tek bir yarışta bile iki ölçüm arasındaki fark bir saniyenin altına düşmez. Burada her farkın büyüklüğünü de incelemelisin."
+    "prompt": "İki cetvelde de aynı sıfır hatası varsa farkları inceleyerek bunu yakalayabilir misin?",
+    "answer": "Hayır. Her okumaya aynı miktar eklenirse çıkarma bu payı yok eder. Bilinen bir uzunlukla ayrıca karşılaştırmam gerekir."
   },
   "title": "İki Ölçüm Yönteminde Uyum",
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "İki cetvel beş parçanın boyunu ortalamada aynı buluyor. Peki ölçüm farkı en çok 1 mm olsun istiyorsan ikisini de kullanabilir misin?",
-  "hook": "Bir atölyede çalışıyorsun. Eski cetvelin yerine yeni bir cetvel geldi. Aynı beş parçayı herkes iki cetvelle de ölçtü. Eski cetvelin ortalamasıyla yenisininki aynı. Ustan cetvellerin birini seçmeni istiyor. Seçmeden önce hangi iki parçanın ölçülerini görmek isterdin?",
-  "bigIdea": "Her parçanın iki ölçümünü eşleştir. İşaretli farkların ortalaması bir yöntemin diğerinden genellikle ne kadar yüksek ya da düşük okuduğunu gösterir. Tek parçada ne olabileceğini anlamak için farkların ne kadar yayıldığına da bak.",
+  "tagline": "Ortalama fark sıfırken kapak niçin kutuya oturmaz? Sınırı 1 mm’de tut. B’ye önce sıfır, sonra 1 mm ekle. Kırmızı noktaları izle.",
+  "hook": "Ortalama fark sıfırken kapak niçin kutuya oturmaz? Atölye aynı beş parçayı iki cetvelle ölçüyor. Bir cetvel ilk parçada iki milimetre eksik, sonuncuda iki milimetre fazla gösterdi. Hesapta birbirini götüren hatalar, parçaları birleştirirken de birbirini giderir mi?",
+  "bigIdea": "Uyumu değerlendirirken aynı parça için iki okumayı çıkar. Farkların ortalamasını ve kullanım amacına göre belirlenen sınırı aşan parçaları ayrı ayrı incele.",
   "story": [
     "İlk parçayı eline al. A cetveline göre 18 mm, B cetveline göre 16 mm. İkinci okuma ilkinden 2 mm daha küçük. Son parçadaysa A ile 16 mm, B ile 18 mm buluyorsun. İki cetveli toplu olarak değerlendirirsen birinin eksiğini ötekinin fazlası kapatıyor. Ama ilk parçanın sığacağı yuvayı açarken son parça işine yaramaz.",
     "Önce işin hangi farkı kaldıracağını belirle. Burada iki cetvelin aynı parça için verdiği değerler en fazla 1 mm ayrılsın istiyoruz. Animasyondaki yeşil bant bu kararı gösteriyor. Bir noktanın çizginin üzerinde olması yeterli. Beş noktayı tek tek sayınca ortalamanın sakladığı ayrıntı ortaya çıkacak."
@@ -33,11 +33,32 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
     {
       "heading": "Hep aynı miktar mı ekleniyor?",
       "body": "B’ye sabit 1 mm ekle. Bütün farklar birer milimetre büyür. Ama ortalama da aynı miktarda arttığı için her farkın ortalamaya göre konumu korunur. Ortalama kaymayı düzeltmek bu örnekte kolay. Farkların genişliğini küçültmek içinse ölçümlerin neden parça parça değiştiğini incelemek gerekir."
+    },
+    {
+      "heading": "Sınırı ölçmeden önce koy",
+      "body": "B cetvelinden A’yı çıkarınca eksi işaret B’nin daha küçük okuduğunu gösterir. Uyum için iki yönü de denetlersin. Sınır 1 mm ise −1 ve +1 kabul edilir. Buradaki sınırı atölye belirliyor. Beş farkın dağılımından hesaplamıyoruz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>İki ayrı ortalama aynı şeyi söyler mi?</strong>",
+        "B’nin her okumasına 1 mm ekle. Ortalama farkı ve kabul edilen parça sayısını bul. Sonra mutlak farkların ortalamasını hesapla.",
+        "Eski farkların her birine 1 ekle. −1, 0, +1, +2 ve +3 mm elde edersin.",
+        "Toplam +5 mm. Beşe bölünce ortalama +1 mm çıkar. İlk üç farkın büyüklüğü en çok 1 mm.",
+        "İşaretleri kaldırırsan toplam 1 + 0 + 1 + 2 + 3 = 7 mm olur. Beşe bölerek 1,4 mm bulursun.",
+        "Ortalama fark +1 mm, ortalama mutlak fark 1,4 mm. Üç parça sınırı karşılıyor."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">İkinci cetvelin kaymasını ayarla.</a> Sıfırdan başla. Sarı çizgi ortalamayı gösteriyor. Sağa veya sola kaydırdığında önce iki uçtaki noktaların arasına, sonra sıfırın iki yanına bak.",
+    "intro": "İlk soruda <a href=\"#uyum-bandi\">Kaç parça sınırı aştı?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Kaç parça sınırı aştı?",
+        "id": "deney-uyum-bandi",
+        "predict": "Ortalama fark sıfırsa beş parçanın hepsi 1 mm’lik sınıra uyar mı?",
+        "do": "Sınırı 1 mm’de tut. B’ye önce sıfır, sonra 1 mm ekle. Kırmızı noktaları izle.",
+        "observe": "Her iki ayarda üç parça uyuyor. Dışarıda kalan parçalar değişiyor.",
+        "explain": "Yukarıdan aşağıya ilk parçadan sonuncuya gidiyorsun. Kesikli çizgi ortalama farkı, yeşil alan izin verilen aralığı gösteriyor."
+      },
       {
         "id": "deney-negatif-kayma",
         "title": "Kısa okuyan cetvel",
@@ -79,14 +100,14 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
     }
   ],
   "worked": {
-    "title": "İki ayrı ortalama aynı şeyi söyler mi?",
-    "prompt": "B’nin her okumasına 1 mm ekle. Ortalama farkı ve kabul edilen parça sayısını bul. Sonra mutlak farkların ortalamasını hesapla.",
+    "title": "İki uçta iki sorun",
+    "prompt": "Farklar −2, −1, 0, +1 ve +2 mm. En çok 1 mm farka izin verirsen kaç parça uyar?",
     "steps": [
-      "Eski farkların her birine 1 ekle. −1, 0, +1, +2 ve +3 mm elde edersin.",
-      "Toplam +5 mm. Beşe bölünce ortalama +1 mm çıkar. İlk üç farkın büyüklüğü en çok 1 mm.",
-      "İşaretleri kaldırırsan toplam 1 + 0 + 1 + 2 + 3 = 7 mm olur. Beşe bölerek 1,4 mm bulursun."
+      "Beş farkın toplamı sıfır, ortalaması da sıfır.",
+      "−2 ve +2 değerlerinde mutlak fark 2 mm.",
+      "Geri kalan üç farkın büyüklüğü 1 mm’yi aşmıyor."
     ],
-    "result": "Ortalama fark +1 mm, ortalama mutlak fark 1,4 mm. Üç parça sınırı karşılıyor."
+    "result": "Beş parçadan üçü sınır içinde. Ortalama tek başına sorunlu iki parçayı göstermedi."
   },
   "misconceptions": [
     {
@@ -133,14 +154,14 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
   },
   "quiz": [
     {
-      "question": "A cetveli 18 mm, B cetveli 16 mm gösterirse B − A kaçtır?",
+      "question": "B cetveline 1 mm eklemek farkların açıklığını nasıl değiştirir?",
       "options": [
-        "+2 mm",
-        "−2 mm",
-        "0 mm"
+        "Bir milimetre azaltır",
+        "Açıklığı değiştirmez",
+        "İki milimetre artırır"
       ],
       "answer": 1,
-      "explanation": "Farkı ikinci ölçümden birinciyi çıkararak buluyorsun. 16 − 18 = −2 mm."
+      "explanation": "En büyük ve en küçük fark birlikte 1 mm artar. Aralarındaki uzaklık korunur."
     },
     {
       "question": "Her B okumasına 1 mm eklemek hangi niceliği aynı bırakır?",
@@ -199,5 +220,12 @@ window.ACELYA_DIGEST["iki-yontem-arasinda-uyum"] = {
       "question": "Üçüncü parçayı ölçünce ortalama fark neden tam sıfıra geldi?",
       "description": "İlk üç fark −1, 0 ve +1 mm. Üçü de aralıkta ama yalnız ikinci parçada iki cetvelin ölçüleri aynı."
     }
+  },
+  "reading": {
+    "question": "Ortalama fark sıfırken kapak niçin kutuya oturmaz?",
+    "intro": "Atölye aynı beş parçayı iki cetvelle ölçüyor. Bir cetvel ilk parçada iki milimetre eksik, sonuncuda iki milimetre fazla gösterdi. Hesapta birbirini götüren hatalar, parçaları birleştirirken de birbirini giderir mi?",
+    "lens": "İlk ve son noktaların işaretini karşılaştır. Ortalama çizgisi izin verilen alandayken hangi noktalar dışarıda kalıyor?",
+    "practice": "Ortalama ile tekil farkı ayır",
+    "takeaway": "Uyumu değerlendirirken aynı parça için iki okumayı çıkar. Farkların ortalamasını ve kullanım amacına göre belirlenen sınırı aşan parçaları ayrı ayrı incele."
   }
 };

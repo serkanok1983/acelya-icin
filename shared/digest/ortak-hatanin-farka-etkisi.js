@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["ortak-hatanin-farka-etkisi"] = {
   "predict": "İkinci cetveli sola kaydırırken ilkini sabit bırakırsan hesapladığın uzunluk artar mı? İki cetveli birlikte kaydırdığında ne olur?",
   "transfer": {
-    "prompt": "Bir termometre sabah ve akşam sıcaklığını gerçekte olduğundan 2 derece yüksek gösteriyor. İki ölçümün farkında ve aritmetik ortalamasında bu hata nasıl görünür?",
-    "answer": "Akşam değerinden sabah değerini çıkarırken iki eşit hata birbirini götürür. Ortalamayı hesaplarken iki ölçüme eklenen toplam 4 dereceyi ikiye bölersin. Bu nedenle hesaplanan ortalama gerçek ortalamadan 2 derece yüksek kalır."
+    "prompt": "İlk okumada +1, son okumada +3 hata varsa farkta ne kadar hata kalır?",
+    "answer": "Son okumadan ilkini çıkarınca hataların farkı +3 − 1 = +2 birim kalır. Sadece ortak olan birim gider."
   },
   "slug": "ortak-hatanin-farka-etkisi",
   "title": "Ortak Hata Fark Ölçümünü Nasıl Etkiler?",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Cetvellerin sıfırını kaydır. İki işaret yerinde dururken ölçtüğün aralık hangi koşulda değişir? Ardından belirsizliği iki okun arasında ölç.",
-  "hook": "Tahtada iki çivi var. Soldakinin hizasında 4, sağdakinin hizasında 7 okuyorsun. Birisi cetveli iki bölme sola çekti. Aynı iki çivinin hizasında artık 6 ve 9 yazıyor. İki okuman da değiştiği hâlde aradaki mesafeyi yine doğru bulman nasıl mümkün?",
-  "bigIdea": "İki okumaya aynı miktar eklenirse farkı alırken bu pay silinir, toplamı alırken iki kez sayılır. Tekrarlanan ölçümlerde hataların birlikte nasıl değiştiği de farkın ve toplamın belirsizliğini belirler.",
+  "tagline": "Yanlış bir cetvel doğru uzunluğu verebilir mi? İki uca da 2 ekle. Ardından ölçeği büyütüp eklenen değeri −2’ye getir.",
+  "hook": "Yanlış bir cetvel doğru uzunluğu verebilir mi? Baş tarafı kırık bir cetvelle masadaki parçayı ölçüyorsun. Uçların biri 4, öteki 7 çizgisinde. Cetvelin sıfırı kayıpsa yine de uzunluğu bulabilirsin. Peki cetvelin aralıkları da hatalıysa?",
+  "bigIdea": "Her iki okumaya aynı sabit hata eklenirse çıkarma bu hatayı giderir. Ölçek çarpanı ise iki uç arasındaki farkı da çarpar.",
   "story": [
     "Çivilerin yerini değiştirmeden bir deney yap. İki cetvelin de sıfırını birer birim sola kaydır. Yeni okumalar 5 ve 8. Aralığı hesaplamak için sağdakinden soldakini çıkar. Her iki sayıya eklediğin birer birim çıkarma sırasında karşılıklı silindi. Şimdi sayıları topla. Eklediğin iki birimi nerede buluyorsun?",
     "İkinci denemede yalnızca sağ çivinin cetvelini kaydır. Solda yine 4, sağda 8 görüyorsun. Aralık 4 birim çıktı. İki denemede de sağdaki cetvel aynı miktarda hareket etti. Sonucu değiştiren, soldaki cetvelin ona eşlik edip etmemesi.",
@@ -34,11 +34,32 @@ window.ACELYA_DIGEST["ortak-hatanin-farka-etkisi"] = {
     {
       "heading": "Açının anlattığı ilişki",
       "body": "Atölyedeki birim oklar iki belirsizliği temsil ediyor. Aralarındaki açının kosinüsü ρ. Uçları birleştiren sarı çizgi farkı, ortak başlangıçtan karşı köşeye uzanan turkuaz çizgi toplamı gösteriyor. Oklar dik olunca iki köşegen de aynı uzunlukta. Okları yaklaştırınca sarı çizgi kısalıyor."
+    },
+    {
+      "heading": "Aynı hata sözü yetmiyor",
+      "body": "İlk uç a, ikinci uç b olsun. Her ikisine de d eklenirse (b + d) − (a + d) = b − a bulursun. Oysa ikisinin de iki katı okunduğunda 2b − 2a = 2(b − a) çıkar. Hatanın iki ölçüme nasıl girdiğini bilmek gerekir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Aynı hatalarla farklı belirsizlikler</strong>",
+        "Her bir okumanın standart belirsizliği 1 mm, korelasyon +0,5. Fark ve toplam için hangi değerleri bulursun?",
+        "İki ayrı varyansın toplamı 1 + 1 = 2 mm².",
+        "Kovaryans 0,5 × 1 × 1 = 0,5 mm². Fark için bunun iki katını çıkar. 2 − 1 = 1 mm².",
+        "Toplam için tersine ekle. 2 + 1 = 3 mm². İki varyansın da karekökünü al.",
+        "Farkta 1 mm, toplamda yaklaşık 1,732 mm bulursun. 60° ayarında iki köşegeni kontrol et."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">İki okun arasındaki açıyı değiştir.</a> Sürgü korelasyon katsayısını ayarlıyor. Önce −1, sonra 0 ve +1 değerlerini seç. Çivileri ölçerken sabit kalan aralıkla bu kez küçülen belirsizlik arasındaki bağı kur.",
+    "intro": "İlk soruda <a href=\"#cift-cetvel\">Ortak kayma mı, ortak çarpan mı?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Ortak kayma mı, ortak çarpan mı?",
+        "id": "deney-cift-cetvel",
+        "predict": "İki okumaya aynı sayıyı eklemek ve ikisini aynı sayıyla çarpmak farkı aynı biçimde mi etkiler?",
+        "do": "İki uca da 2 ekle. Ardından ölçeği büyütüp eklenen değeri −2’ye getir.",
+        "observe": "Büyütülmüş ölçekte şeridin yeri değişse de uzunluğu altı birim kalır.",
+        "explain": "Yukarıdaki ilk okumalar sabittir. Alt cetvelde okumalara önce ölçek çarpanını, ardından ortak kaymayı uyguluyoruz."
+      },
       {
         "id": "deney-karsit-hareket",
         "title": "Hatalar ters yöne giderse",
@@ -80,14 +101,14 @@ window.ACELYA_DIGEST["ortak-hatanin-farka-etkisi"] = {
     }
   ],
   "worked": {
-    "title": "Aynı hatalarla farklı belirsizlikler",
-    "prompt": "Her bir okumanın standart belirsizliği 1 mm, korelasyon +0,5. Fark ve toplam için hangi değerleri bulursun?",
+    "title": "Kırık sıfır ve yanlış ölçek",
+    "prompt": "4 ile 7 okumalarına iki eklemek ve önce ikisini de ikiyle çarpıp sonra iki eklemek hangi farkları verir?",
     "steps": [
-      "İki ayrı varyansın toplamı 1 + 1 = 2 mm².",
-      "Kovaryans 0,5 × 1 × 1 = 0,5 mm². Fark için bunun iki katını çıkar. 2 − 1 = 1 mm².",
-      "Toplam için tersine ekle. 2 + 1 = 3 mm². İki varyansın da karekökünü al."
+      "Yalnız eklemeyle uçlar 6 ve 9 olur. Fark 3’tür.",
+      "Çarpmayla önce 8 ve 14 elde edersin.",
+      "İki ekleyince 10 ve 16 okursun."
     ],
-    "result": "Farkta 1 mm, toplamda yaklaşık 1,732 mm bulursun. 60° ayarında iki köşegeni kontrol et."
+    "result": "İkinci durumda fark 6’dır. Ortak toplamsal hata kayboldu ama ölçek hatası kaldı."
   },
   "misconceptions": [
     {
@@ -134,14 +155,14 @@ window.ACELYA_DIGEST["ortak-hatanin-farka-etkisi"] = {
   },
   "quiz": [
     {
-      "question": "İki cetvelin de okuması 3 birim artarsa hesaplanan fark ne olur?",
+      "question": "İki okumaya da 3 birim eklenirse toplam ne kadar değişir?",
       "options": [
-        "3 artar",
         "Aynı kalır",
-        "6 artar"
+        "6 birim artar",
+        "3 birim artar"
       ],
       "answer": 1,
-      "explanation": "İki sayıya eklenen aynı değer çıkarma sırasında silinir."
+      "explanation": "Toplamda iki artış da aynı işaretle yer alır. Farkta ise birbirini götürür."
     },
     {
       "question": "Birer milimetrelik eş belirsizlikte ρ = 0 iken farkın standart belirsizliği kaçtır?",
@@ -200,5 +221,12 @@ window.ACELYA_DIGEST["ortak-hatanin-farka-etkisi"] = {
       "question": "Sarı işaret 8’i gösteriyor. Mavi işaretin altında ne okuyorsun?",
       "description": "Mavi işaret 4’te kaldı. Aralık artık 8 − 4 = 4 birim. İlk cetvel kaymadığı için ikinci okumadaki artış farka da yansıdı."
     }
+  },
+  "reading": {
+    "question": "Yanlış bir cetvel doğru uzunluğu verebilir mi?",
+    "intro": "Baş tarafı kırık bir cetvelle masadaki parçayı ölçüyorsun. Uçların biri 4, öteki 7 çizgisinde. Cetvelin sıfırı kayıpsa yine de uzunluğu bulabilirsin. Peki cetvelin aralıkları da hatalıysa?",
+    "lens": "İlk işaretin altındaki mavi değeri oku. İkinci değerin artışını ilk değerinkiyle karşılaştır. Hangi durumda aralık genişliyor?",
+    "practice": "İki hatayı birbirinden ayır",
+    "takeaway": "Her iki okumaya aynı sabit hata eklenirse çıkarma bu hatayı giderir. Ölçek çarpanı ise iki uç arasındaki farkı da çarpar."
   }
 };

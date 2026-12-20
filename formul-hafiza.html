@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
     <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Hiçbir şey hatırlamayan biri bu oyunu ortalama 64 hamlede, kusursuz hafızalı biri 12.4 hamlede bitirir. Aradaki farkı bellek kapatır; belleğin en iyi yardımcısı da fiziktir: bir denklemi görünce adını bilmek.">
+  <meta name="description" content="Bir ipin uzunluğuyla bir kumaşın alanı aynı sayıyla yazılabilir mi? Yarıçapı 2 cm seçip kartı değiştir. Sonra 3 cm için iki kartı yeniden oku.">
   <title>Formül Hafıza</title>
   <style>
     * { box-sizing: border-box; }
@@ -23,7 +23,7 @@
       padding: max(8px, env(safe-area-inset-top)) 12px 8px;
       text-align: center;
     }
-    .hud h1 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); }
+    .hud h2 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); }
     #status { font-size: clamp(0.85rem, 3.5vw, 1.05rem); }
     #formulaNote {
       min-height: 1.25em;
@@ -60,14 +60,39 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="formul-hafiza">
+<body class="app-page game-lesson" data-page="formul-hafiza">
 
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="daire-kartlari" aria-labelledby="daire-kartlari-baslik">
+  <h3 id="daire-kartlari-baslik">Yarıçapı büyüt, kartın birimini bul</h3>
+  <p>Yarıçapı 2 cm seçip kartı değiştir. Sonra 3 cm için iki kartı yeniden oku.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir santimetrelik örnekle seçilen dairenin çevre veya alanının ölçek karşılaştırması" aria-describedby="daire-kartlari-sonuc">
+    <defs><linearGradient id="daire-kartlari-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#daire-kartlari-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="daire-kartlari-a">Yarıçap <b></b></label><input id="daire-kartlari-a" type="range" min="1" max="6" step="1" value="2" data-unit=" cm"></div>
+  <label for="daire-kartlari-b"><input type="checkbox" id="daire-kartlari-b">Alan kartını seç</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yarıçapı büyüt">Yarıçapı büyüt</button>
+    <label for="daire-kartlari-hiz">Hız</label>
+    <select id="daire-kartlari-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="daire-kartlari-sonuc" for="daire-kartlari-a daire-kartlari-b"></output>
+  <p>Sarı çizgi sınırı, yeşil dolgu yüzeyi gösterir. Solda yarıçapı 1 cm olan örnek sabit kalır.</p>
+</section>
+
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-  <h1>Formül Hafıza</h1>
+  <h2>Formül Hafıza</h2>
   <div id="status">Hamle: <span id="moves">0</span> · Eşleşen: <span id="matched">0</span> / 8</div>
   <p id="formulaNote" aria-live="polite">Her turda formül bankasından sekiz farklı kavram seçilir.</p>
   <div class="controls">
@@ -76,10 +101,13 @@
   <p class="hint">Kartlara tıkla · Aynı fizik formülünü eşleştir (ad + denklem)</p>
 </header>
 
+
 <div class="game-stage">
   <canvas id="gameCanvas" width="720" height="640" role="img" aria-label="Formül hafıza kartları"></canvas>
 </div>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
   const GAME_W = 720;
   const GAME_H = 640;
@@ -120,10 +148,10 @@
 
   function resizeGame() {
     const hud = document.querySelector(".hud");
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const padX = 20;
     const padY = 16;
-    const availW = window.innerWidth - padX;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
     const availH = Math.min(window.innerHeight - hudBottom - padY, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
     const scale = Math.min(availW / GAME_W, availH / GAME_H) * 0.98;
     const w = Math.max(280, GAME_W * scale);
@@ -325,5 +353,21 @@
 
   document.getElementById("btnNew").addEventListener("click", newGame);
   newGame();
-</script></body>
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("daire-kartlari", ({label,line,dot,mint,gold,blue,pi,fmt},a,b)=>{
+ const unit=b?"cm²":"cm",n=b?a*a:2*a,k=b?n:a;
+ for(const [x,r] of [[71,1],[235,a]]){
+   label(x,26,r+" cm",blue);
+   dot(x,118,13*r,b?"#28786f":"none",b?mint:gold,3);
+   line(x,118,x+13*r,118,blue,2);
+   dot(x,118,3,blue);
+ }
+ label(71,226,b?"π cm²":"2π cm",b?mint:gold,17);
+ label(235,226,(n===1?"":n)+"π "+unit,b?mint:gold,17);
+ return (b?"Alan":"Çevre")+" yaklaşık "+fmt(n*pi)+" "+unit+". Soldaki örneğin "+k+" katı.";
+});
+</script>
+</body>
 </html>

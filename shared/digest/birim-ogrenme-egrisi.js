@@ -5,7 +5,7 @@ window.ACELYA_DIGEST["birim-ogrenme-egrisi"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Üretim miktarı her iki katına çıktığında bir ürünün yapım süresi kısalıyor. Sekizinci ürünün süresini kaç adımda bulursun?",
+  "tagline": "Her defasında aynı oranda hızlanmak neden giderek daha az saat kazandırır? Oranı %80 seç. İkinci ve dördüncü üründeki kazançları oku. Sonra %90’ı dene.",
   "moments": {
     "%80": {
       "at": 657,
@@ -18,13 +18,13 @@ window.ACELYA_DIGEST["birim-ogrenme-egrisi"] = {
       "description": "İkinci ürün 90, dördüncü 81 saat sürüyor."
     }
   },
-  "hook": "Atölyede ilk sandalyeyi yapmak 100 saat, ikinciyi yapmak 80 saat sürdü. Usta, “Dördüncüde de 20 saat kazanırız” diyor. Çırak ise 16 saat kazanacaklarını düşünüyor. Aynı iki ölçümden nasıl iki farklı tahmin çıktı?",
+  "hook": "Her defasında aynı oranda hızlanmak neden giderek daha az saat kazandırır? Bir mobilya ustası ilk dolabı yüz saatte yaptı. İkinciye seksen saat yetti. Dördüncü dolaba süre biçerken yirmi saat mi çıkarsın, yoksa seksenin beşte birini mi?",
   "predict": "Ürün sırası 2’den 4’e ve 4’ten 8’e çıktığında kaçar saat kazanacaksın? Sekizinci sandalyenin yapımı kaç saat sürecek?",
   "transfer": {
-    "prompt": "Bir seramikçinin üçüncü kâseyi yapması 50 dakika sürdü. Her ikiye katlamada sürenin %80’i kalıyorsa on ikinci kâseyi kaç dakikada yapar? Neden önce altıncı kâseye bakarsın?",
-    "answer": "Başlangıç sırası 3. Bir kez ikiye katladığında 6’ya, ikinci kez katladığında 12’ye gelirsin. Altıncı kâse 50 × 0,8 = 40 dakika, on ikinci kâse 40 × 0,8 = 32 dakika sürer. Katlama sayısını bulmak için son sırayı başlangıç sırasına bölebilirsin. 12/3 = 4 = 2²."
+    "prompt": "Dördüncü ürün 64 saat sürüyorsa ilk dört ürünü toplam 256 saatte bitirir misin?",
+    "answer": "Hayır. 64 saat yalnız dördüncü ürünün süresi. İlk üçü daha uzun sürdüğü için toplamı bulmak üzere dört ayrı süreyi toplamalıyım."
   },
-  "bigIdea": "Öğrenme eğrisinde üretim sırası iki katına çıktığında önceki sürenin belirli bir yüzdesi kalır. %80 eğrisinde ikinci ürünün 80 saatini 0,8 ile çarp. Dördüncü ürün 64 saat sürer. Aradaki 16 saat, 80’in beşte biridir. Bir sonraki kazancı bulmak için bu kez 64’ün beşte birini hesapla.",
+  "bigIdea": "Tekil ürün modelinde sıra ikiye katlanınca yeni ürünün süresi öncekinin sabit bir oranına iner. Bu oranı her ardışık ürüne uygulamak öğrenmeyi olduğundan hızlı gösterir.",
   "story": [
     "Ustanın defterinde her sandalye için ayrı bir başlangıç ve bitiş zamanı var. Çırak, aynı işlemi benzer koşullarda tekrarladıkça ne kadar hızlandıklarını merak ediyor. Önce ilk iki satırı okuyor. İkinci sandalyenin süresi birincinin %80’i. Usta ise 100 saatten 80 saate geçerken kazanılan 20 saate bakıyor.",
     "Dördüncü satır iki tahmini sınamak için iyi bir fırsat. Usta 60 saat, çırak 64 saat bekliyor. Çırak kendi gerekçesini şöyle açıklıyor. “İlk iki sandalye arasında her beş saatin birini kazandık. Aynı oranı korursak bu defa 80 saatin 16’sını kazanırız.” Defterde 64 yazması bu tahmini destekler. Sekizinci sandalyede aynı oranın süreceği ise hâlâ bir varsayım."
@@ -47,11 +47,31 @@ window.ACELYA_DIGEST["birim-ogrenme-egrisi"] = {
     {
       "heading": "Bir üründen tüm siparişe geçebilir misin?",
       "body": "Sekizinci satırın 51,2 saat olması ilk sekiz ürünün her birinin bu sürede bittiği anlamına gelmez. Toplam için sekiz süreyi ayrı ayrı toplarsın. Birikimli ortalama için toplamı sekize bölersin. Burada verdiğimiz öğrenme oranı tek bir ürünün süresini anlatıyor. Bu yüzden ortalamaya aynı kuralı doğrudan uygulayamazsın."
+    },
+    {
+      "heading": "Cetvelde açılan aralıklar",
+      "body": "İkinci üründen dördüncüye iki, dördüncüden sekizinciye dört sıra ilerlersin. Yeşil işaretler bu yüzden giderek seyrekleşiyor. Aradaki ürünler için eğri, süreyi 100 × r üzeri log₂(n) biçiminde hesaplar. Burada r kalan süre oranı, n sıra numarasıdır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "Bir başka atölyede ikinci ürün 90, sekizinci ürün 72,9 saat sürdü. İki katlamada da aynı oran geçerliyse dördüncü satırdaki eksik süreyi nasıl tamamlarsın?",
+        "İkinci üründen dördüncüye bir, dördüncüden sekizinciye bir katlama var. Bilinmeyen orana r dersen 90 × r² = 72,9 olur.",
+        "İki süreyi böl. 72,9/90 = 0,81 bulursun. Bu sayı iki katlamanın ortak etkisidir. Tek katlamanın oranı için pozitif karekökü al. r = 0,9.",
+        "Dördüncü ürünün süresi 90 × 0,9 = 81 saattir. Aynı oranı bir kez daha uygula. 81 × 0,9 = 72,9 olduğundan eksik satır iki ölçüme de uyar.",
+        "Dördüncü ürün 81 saat sürer. Aynı çarpanla birbirine bağlanan iki ölçümün ortasındaki süre, bu ölçümlerin geometrik ortalamasıdır."
+      ]
     }
   ],
   "lab": {
-    "intro": "Her ayarda yalnızca 1, 2, 4 ve 8 numaralı ürünlerin süreleri var. Her geçişte sağdaki süreyi soldakine böl. Seçtiğin oranı hangi satırlarda geri buluyorsun?",
+    "intro": "İlk soruda <a href=\"#katlanma-suresi\">Üretim ikiye katlandıkça süreyi izle</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Üretim ikiye katlandıkça süreyi izle",
+        "id": "deney-katlanma-suresi",
+        "predict": "İkinci üründe yirmi saat kazanırsan dördüncü üründe de yirmi saat kazanır mısın?",
+        "do": "Oranı %80 seç. İkinci ve dördüncü üründeki kazançları oku. Sonra %90’ı dene.",
+        "observe": "%90 seçildiğinde dördüncü ürün 81 saat sürer. %80’de aynı ürün 64 saatte tamamlanır.",
+        "explain": "Gerçek bir işte malzeme veya ekip değişebilir. Eğri, öğrenme eğiliminin sürdüğü aralık için bir tahmindir."
+      },
       {
         "title": "İki katlamada ne kalır?",
         "predict": "%70 eğrisinde dördüncü ürüne gelince başlangıç süresinin yarısından fazlası mı kalır?",
@@ -93,13 +113,14 @@ window.ACELYA_DIGEST["birim-ogrenme-egrisi"] = {
     }
   ],
   "worked": {
-    "prompt": "Bir başka atölyede ikinci ürün 90, sekizinci ürün 72,9 saat sürdü. İki katlamada da aynı oran geçerliyse dördüncü satırdaki eksik süreyi nasıl tamamlarsın?",
+    "title": "Aynı yüzdeyle iki ayrı kazanç",
+    "prompt": "İlk dolap 100 saat, kalan süre oranı %80. İkinciden dördüncüye, sonra sekizinciye geçerken kaç saat kazanılır?",
     "steps": [
-      "İkinci üründen dördüncüye bir, dördüncüden sekizinciye bir katlama var. Bilinmeyen orana r dersen 90 × r² = 72,9 olur.",
-      "İki süreyi böl. 72,9/90 = 0,81 bulursun. Bu sayı iki katlamanın ortak etkisidir. Tek katlamanın oranı için pozitif karekökü al. r = 0,9.",
-      "Dördüncü ürünün süresi 90 × 0,9 = 81 saattir. Aynı oranı bir kez daha uygula. 81 × 0,9 = 72,9 olduğundan eksik satır iki ölçüme de uyar."
+      "İkinci dolap 100 × 0,8 = 80 saat sürer.",
+      "Dördüncü dolap 80 × 0,8 = 64 saat sürer. Kazanç 16 saattir.",
+      "Sekizinci dolap 64 × 0,8 = 51,2 saat sürer."
     ],
-    "result": "Dördüncü ürün 81 saat sürer. Aynı çarpanla birbirine bağlanan iki ölçümün ortasındaki süre, bu ölçümlerin geometrik ortalamasıdır."
+    "result": "Son kazanç 12,8 saattir. Her iki adımda da önceki sürenin beşte biri kadar zaman kazanılır."
   },
   "misconceptions": [
     {
@@ -143,14 +164,14 @@ window.ACELYA_DIGEST["birim-ogrenme-egrisi"] = {
   },
   "quiz": [
     {
-      "question": "Beşinci üründen başlayınca iki katlama sonra hangi sıraya gelirsin?",
+      "question": "Kalan süre oranı %90 iken onuncu üründen yirminciye ne değişir?",
       "options": [
-        "20. ürün",
-        "10. ürün",
-        "15. ürün"
+        "Süre %10 kısalır.",
+        "Süre 10 saat kısalır.",
+        "Süre %90 kısalır."
       ],
       "answer": 0,
-      "explanation": "Sıra numarası önce 5’ten 10’a, sonra 10’dan 20’ye çıkar."
+      "explanation": "Sıra ikiye katlanınca önceki sürenin onda dokuzu kalır."
     },
     {
       "question": "%90 eğrisinde dördüncü ürün 60 saat sürerse sekizincide ne kadar zaman kazanılır?",
@@ -197,5 +218,12 @@ window.ACELYA_DIGEST["birim-ogrenme-egrisi"] = {
       "note": "Üretim iki katına çıktığında maliyet veya sürenin hangi varsayımlarla kestirildiğini inceler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Her defasında aynı oranda hızlanmak neden giderek daha az saat kazandırır?",
+    "intro": "Bir mobilya ustası ilk dolabı yüz saatte yaptı. İkinciye seksen saat yetti. Dördüncü dolaba süre biçerken yirmi saat mi çıkarsın, yoksa seksenin beşte birini mi?",
+    "lens": "Ürün numarasının ikiye katlandığı noktaları izle. Çubukların yüzde olarak ne kadar kısaldığını saat cinsinden farkla karşılaştır.",
+    "practice": "Ürün sırasını ikiye katla",
+    "takeaway": "Tekil ürün modelinde sıra ikiye katlanınca yeni ürünün süresi öncekinin sabit bir oranına iner. Bu oranı her ardışık ürüne uygulamak öğrenmeyi olduğundan hızlı gösterir."
+  }
 };

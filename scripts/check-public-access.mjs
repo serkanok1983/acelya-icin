@@ -83,6 +83,8 @@ try {
   for (const game of ['snake', 'tetris', 'pong']) {
     const gp = await phone.newPage(); track(gp);
     await gp.goto(`${base}/${game}.html`);
+    await gp.locator('.reading-map a[href="#oyun"]').tap();
+    await gp.waitForSelector('.game-in-view #appPauseBtn');
     await gp.waitForTimeout(400);
     const y0 = await gp.evaluate(() => scrollY);
     const pb = await gp.locator('#appPauseBtn').boundingBox();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir haritada izlediğin düz hat boyunca yolun nerede dikleştiğini kesitte nasıl görürsün?">
+  <meta name="description" content="Bir tepenin hangi yamacı daha dik? Eğri aralığını 20 m seç. Zirveyi batıdan 100 m ve 300 m uzağa yerleştir.">
   <title>Eş Yükselti Çizgilerinden Arazi Kesiti</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="es-yukselti-cizgilerinden-arazi-kesiti">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Eş Yükselti Çizgilerinden Arazi Kesiti</h1><p>Bir haritada izlediğin düz hat boyunca yolun nerede dikleştiğini kesitte nasıl görürsün?</p></header>
+    <section class="field-study" data-after-concepts id="tepe-yeri" aria-labelledby="tepe-yeri-baslik">
+  <h3 id="tepe-yeri-baslik">Zirveyi yürüyüş hattında taşı</h3>
+  <p>Eğri aralığını 20 m seç. Zirveyi batıdan 100 m ve 300 m uzağa yerleştir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üstten bakılan haritada iç eğriyi kesen yol ve altındaki yaklaşık yükselti profili" aria-describedby="tepe-yeri-sonuc">
+    <defs><linearGradient id="tepe-yeri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#tepe-yeri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="tepe-yeri-a">Zirvenin batıdan uzaklığı <b></b></label><input id="tepe-yeri-a" type="range" min="100" max="300" step="10" value="200" data-unit=" m"></div>
+  <div class="field-row"><label for="tepe-yeri-b">Eğriler arası yükselti <b></b></label><input id="tepe-yeri-b" type="range" min="10" max="30" step="5" value="20" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Zirveyi doğuya taşı">Zirveyi doğuya taşı</button>
+    <label for="tepe-yeri-hiz">Hız</label>
+    <select id="tepe-yeri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="tepe-yeri-sonuc" for="tepe-yeri-a tepe-yeri-b"></output>
+  <p>Düşey kesikler haritadaki noktaları profile taşır. Aradaki araziyi düz parçalara yaklaştırıyoruz. Yüzdeler eğimlerin büyüklükleridir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="profile">
       <h2 id="inceleme-baslik">Eş yükselti çizgisi nasıl okunur?</h2>
       <p>Bir sırtın üzerinden batıdan doğuya geçen A–B hattını izliyorsun. Hat sırasıyla 100, 120, 140, 120 ve 100 metrelik eş yükseltilere değiyor. Çarpan 1 iken ardışık kesişimler arasında 100 metre bulunuyor. Yatay uzaklık çarpanıyla sırtın genişliğini değiştir.</p>
@@ -39,5 +59,24 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Hattın her kesişimine A&#x27;dan uzaklığını ve çizginin kotunu yaz. Kesitte yatay eksene uzaklığı, düşey eksene kotu yerleştir. A&#x27;dan en yüksek kesişime çıkış 40 metredir; bu yükselmeyi yatay gidişe bölüp yüzle çarp.</p><p>Kesişimler arasında çizilen doğrular bir ara değer tercihidir. İki çizgi arasında saklı küçük tümsekleri göstermez. Kesit yalnızca A–B doğrultusunu anlatır. Aynı sırtı başka doğrultuda kesmek farklı bir profil verir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("tepe-yeri", ({path,dot,label,line,mint,gold,blue,fmt,pi},u,h)=>{
+ const x=v=>36+v*.7,z=[0,u/2,u,200+u/2,400],t=[0,1,2,1,0],y=k=>198-1.3*k*h;
+ for(const [j,a,b] of [[0,140,42],[1,70,23]]){
+  const c=(z[j]+z[4-j])/2;
+  path(Array.from({length:73},(_,i)=>[x(c)+a*Math.cos(i*pi/36),57+b*Math.sin(i*pi/36)]),j?mint:blue,2,"#204458");
+ }
+ line(22,57,330,57,gold);
+ path(z.map((v,i)=>[x(v),y(t[i])]),mint,3);
+ for(let i=0;i<5;i++){
+  const a=x(z[i]),b=y(t[i]);
+  line(a,57,a,b,blue,1,"3 4");
+  dot(a,57,4,gold);dot(a,b,4,mint);label(a,b+20,100+t[i]*h,undefined,13);
+ }
+ label(176,237,"Batı  %"+fmt(200*h/u)+"     Doğu  %"+fmt(200*h/(400-u)),gold);
+ return "Zirve "+(100+2*h)+" m. "+(u===200?"İki yamaç eşit eğimde.":u<200?"Batı yamacı daha dik.":"Doğu yamacı daha dik.");
+});
+</script>
 </body>
 </html>

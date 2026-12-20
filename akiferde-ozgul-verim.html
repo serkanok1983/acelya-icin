@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Akiferde Özgül Verim · Açelya’nın Yeri</title>
-  <meta name="description" content="İki akiferde de su seviyesi bir metre indi. Aynı hacimdeki zeminden farklı miktarda suyun süzülmesini yirmi eş pay üzerinden incele.">
+  <meta name="description" content="Gözeneklerdeki suyun neden hepsi aşağı akmıyor? Düşüşü yarım metreye getir. Özgül verimi %10’dan %25’e çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="akiferde-ozgul-verim">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Akiferde Özgül Verim</h1><p>Yeraltında suyun çekildiği bölümü gözünde canlandır. Bu hacmin ne kadarını katı taneler ve gözeneklerde kalan su kaplıyor?</p></header>
+    <section class="field-study" data-after-concepts id="su-paylari" aria-labelledby="su-paylari-baslik">
+  <h3 id="su-paylari-baslik">Gözeneklerde kalan suyu ayır</h3>
+  <p>Düşüşü yarım metreye getir. Özgül verimi %10’dan %25’e çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Gözenek oranı sabit zeminde süzülen su, geride tutulan su ve katı tanelerin eşit hacim birimleri" aria-describedby="su-paylari-sonuc">
+    <defs><linearGradient id="su-paylari-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#su-paylari-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="su-paylari-a">Özgül verim <b></b></label><input id="su-paylari-a" type="range" min="5" max="35" step="1" value="10" data-unit="%"></div>
+  <div class="field-row"><label for="su-paylari-b">Su tablasının düşüşü <b></b></label><input id="su-paylari-b" type="range" min="0.1" max="1" step="0.1" value="0.5" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Süzülen payı artır">Süzülen payı artır</button>
+    <label for="su-paylari-hiz">Hız</label>
+    <select id="su-paylari-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="su-paylari-sonuc" for="su-paylari-a su-paylari-b"></output>
+  <p>Kutular bir hacim hesabıdır. Gözeneklerin gerçek biçimini ya da zeminde hangi noktada su kaldığını göstermez.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m³" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Bir metrelik düşüm</h2>
       <p>İki serbest akiferde de yatay alan 1.000 m². Birinde özgül verim 0,10, ötekinde 0,25. Su tablasının her noktada aynı miktarda düştüğünü varsayarak ayrılan su miktarlarını karşılaştır.</p>
@@ -49,5 +69,20 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Seviyenin indiği katmanın hacmini hesapla. Bu hacmi özgül verimle çarptığında yerçekimiyle ayrılabilen suyu bulursun.</p><p>Etkilenen zemin hacmi = yatay alan × seviye düşüşü</p><p>Özgül verimi her örnekte sabit alıyoruz. Bu basit hesap, tek kuyuda ölçülen bir düşüşten bütün arazide çekilen su miktarını belirlemeye yetmez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("su-paylari", ({box,label,line,mint,blue,gold,fmt},p,h)=>{
+ const V=h*1000;
+ for(let j=0;j<100;j++){
+  const x=25+15*(j%20),y=43+19*Math.floor(j/20);
+  box(x,y,13,17,j<p?mint:j<40?blue:"#826953",2);
+ }
+ label(176,26,"Etkilenen zemin  "+fmt(V)+" m³",gold);
+ label(176,166,"Süzülen  "+fmt(V*p/100)+" m³",mint,17);
+ label(176,194,"Tutulan  "+fmt(V*(40-p)/100)+" m³",blue,17);
+ label(176,226,"Bir kutu  "+fmt(V/100)+" m³");
+ return "Başlangıçta gözeneklerde "+fmt(V*.4)+" m³ su vardı. Zeminin %"+p+"’i kadar su ayrıldı, %"+(40-p)+"’i kadar su kaldı.";
+});
+</script>
 </body>
 </html>

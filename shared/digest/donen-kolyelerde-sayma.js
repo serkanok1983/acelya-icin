@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Dört boncuğu iki renkle boya. Çeyrek turla yarım turda değişmeden kalan desenleri önce gözünle, sonra döngüleri sayarak bul.",
-  "hook": "Kolyenin tokasını çıkar. Şimdi hangi boncuğun ilk sırada olduğunu söyleyebilir misin? Dört boncuğu iki renkle boyamanın 16 yolu var. Kaçı gerçekten ayrı bir kolye?",
+  "tagline": "Bir kolye kaç adım sonra ilk hâline döner? Tekrarlı motifi seç. Birer adım dönüp kırmızı bağların kaybolduğu ilk iki konumu bul.",
+  "hook": "Bir kolye kaç adım sonra ilk hâline döner? Boncuklar sırayla sarı ve yeşil. Bir adım çevirince bütün renkler yer değiştiriyor. İkinci adımda aynı görüntüyü elde ettin. Peki en üstteki sarı boncuk ilk tuttuğun boncuk mu?",
   "predict": "Beyaz noktalı boncuk hangi yuvaya gelecek? İki rengin sırayla dizildiği kolye bu dönüşte ilk görünüşünü koruyacak mı?",
   "transfer": {
-    "prompt": "Altı boncuklu bir bileziğin iki boncuğu mavi, dördü beyaz. Bileziği döndürebiliyor ama ters çeviremiyorsun. Kaç farklı desen yapabilirsin?",
-    "answer": "Mavi boncuklardan birini başlangıç kabul et ve ötekine en kısa yoldan kaç adımda ulaştığını say. Maviler bitişik, aralarında bir beyaz olacak biçimde ya da tam karşılıklı durabilir. Dönüşler bu üç aralığı birbirine dönüştüremez."
+    "prompt": "Sekiz boncuktan yalnız biri sarıysa kaç farklı başlangıç dizisi oluşur?",
+    "answer": "Sarı boncuk sekiz ayrı yuvada görünebilir. Tam turdan önce aynı yuvaya dönmediği için sekiz dizinin hepsi farklıdır."
   },
-  "bigIdea": "Bir dönüşün birbirine bağladığı yuvaları aynı renge boyarsan desen değişmez. Her bağımsız döngü için iki seçim yapabilirsin. Sonra bütün dönüşlerde sabit kalan boyama sayılarını toplayıp dönüş sayısına bölersin.",
+  "bigIdea": "Döndürmeyle çakışan dizileri tek kolye sayarken her desenin kaç ayrı görünüş verdiğini hesaba katmalısın. Kısa bir motif daha az görünüş üretebilir.",
   "story": [
     "Bir kâğıda çember çiz, saat kadranındaki on iki, üç, altı ve dokuz konumlarına birer yuva aç. Üstteki yuvaya sarı, ötekilere turkuaz boncuk koy. Masanın öbür yanındaki arkadaşın sarıyı altta görüyor. İkiniz gördüğünüzü kâğıda geçirseniz iki ayrı çizim çıkar. Masada ise bir kolye var.",
     "Şimdi sarıların karşılıklı durduğu bir desen kur. Kolyeyi çeyrek tur çevir. Sarılar turkuazların yerine geldi. Bir çeyrek tur daha çevir. Sarılar yine üstte ve altta. Bu kez kâğıttaki işaretleri saklasan başlangıçtan farklı olduğunu anlayamazsın. Beyaz nokta, hangi boncuğu taşıdığını izleyebilmen için çizildi. Renk sayımına katılmıyor.",
@@ -35,31 +35,56 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
       "heading": "Bir döngüye bir renk",
       "body": "n yuvalı kolyeyi her defasında r adım döndürerek aynı boncuğun uğradığı yerleri izle. Başladığın yere dönünce bir döngüyü tamamladın. Hiç uğramadığın bir yuva varsa oradan devam et. Döngü sayısı n ile r’nin en büyük ortak bölenidir.",
       "formula": "Sabit diziliş sayısı = 2<sup>EBOB(n, r)</sup>"
+    },
+    {
+      "heading": "Çemberde başlangıç seçmek",
+      "body": "Dış halkayı saat yönünde bir adım kaydırınca her boncuk bir sonraki yuvaya gider. Uyuşmayı konum konum say. Bir dönüşün deseni koruması için bütün renkler aynı anda eşleşmeli. Aynadaki görüntüyü bu sınamaya katmıyoruz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Dört yuvada altı kolye</strong>",
+        "Yalnızca dönüşleri kullanarak çakışan boyamaları aynı kolye say. İki renkle dört yuvadan kaç kolye çıkar?",
+        "Hiç çevirmediğinde her boncuğun rengi yerinde kalır. Dört yuvayı bağımsız boyadığın için 16 olasılık var.",
+        "Bir adım bütün yuvaları bağlar. Üç adım da aynı döngüyü ters yönde izler. Her iki dönüşte yalnız iki tek renkli boyama sabittir.",
+        "İki adımda karşılıklı yuvalar eşleşir. İki çifti birbirinden bağımsız boyarsın. 2 × 2 = 4 boyama yerini korur.",
+        "Bir deseni dört ayrı yönden görebiliyorsan her görünüş yalnız sıfır adımda sabittir. İki yönden görebildiğin desense ikişer dönüşte sabittir. Tek renkli deseni dört dönüş de korur. Her kolyeyi toplamda dört kez saydın.",
+        "(16 + 2 + 4 + 2) ÷ 4 = 6 farklı kolye bulursun. Bir adımlık dönüşteki iki sabit diziliş, toplam kolye sayısının yalnızca bir parçasıdır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Dönüşü seç</a>. Üstteki çizim seçtiğin boncuk sayısı ve dönüş için döngüleri verir. Alttaki panellerden her adımda kaç boyamanın değişmeden kaldığını oku.",
+    "intro": "İlk soruda <a href=\"#kolye-izi\">Dönünce hangi boncuklar yer değiştirir?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Dönünce hangi boncuklar yer değiştirir?",
+        "id": "deney-kolye-izi",
+        "predict": "Altı yuvayı iki renkle boyarsan her kolyenin altı farklı görünüşü olur mu?",
+        "do": "Tekrarlı motifi seç. Birer adım dönüp kırmızı bağların kaybolduğu ilk iki konumu bul.",
+        "observe": "İkinci ve dördüncü adımlarda bütün renkler eşleşir. Altıncı adım başlangıcın tekrarıdır.",
+        "explain": "Her kırmızı bağ aynı yuvadaki iki rengin farklı olduğunu gösterir. Boncuklara ayrı kimlik vermiyoruz."
+      },
       {
         "title": "Kolye üzerindeki boncuk sayısı · 2",
         "predict": "İki boncuğun rengi farklıysa yer değiştirince görüntü korunur mu?",
         "do": "Boncuk sayısını 2 yap. Bir adım seç ve bu örneği sabitle.",
         "observe": "İki yuvada da A yazıyor. Renkleri eşitleyince iki sabit boyama kalır.",
-        "explain": "Sıfır adımda dört, bir adımda iki boyama sabit. Dönüş başına ortalama üç olduğundan üç ayrı kolye yapabilirsin."
+        "explain": "Sıfır adımda dört, bir adımda iki boyama sabit. Dönüş başına ortalama üç olduğundan üç ayrı kolye yapabilirsin.",
+        "id": "deney-kolye-uzerindeki-boncuk-sayisi-2"
       },
       {
         "title": "Kolye üzerindeki boncuk sayısı · 4",
         "predict": "Dört boncukta iki adım attığında hangi yuvalar aynı harfi taşıyacak?",
         "do": "Boncuk sayısını 4 yap. Bir adımı ikiye çıkar. A ve B yuvalarının yerlerini takip et.",
         "observe": "1 ile 3 aynı, 2 ile 4 aynı harfi alır. Alttaki iki adımlık dönüşün değeri 4 olur.",
-        "explain": "İki harf aynı renge de boyanabilir. Dört boyamadan ikisi tek renkli, ikisi dönüşümlüdür."
+        "explain": "İki harf aynı renge de boyanabilir. Dört boyamadan ikisi tek renkli, ikisi dönüşümlüdür.",
+        "id": "deney-kolye-uzerindeki-boncuk-sayisi-4"
       },
       {
         "title": "Kolye üzerindeki boncuk sayısı · 8",
         "predict": "Sekiz boncukta iki adımı dörde çıkarınca kaç bağımsız renk seçebilirsin?",
         "do": "Boncuk sayısını 8 yap. Önce iki, sonra dört adımlık dönüşü seç.",
         "observe": "İki adımda iki harf, dört adımda dört harf var. Sabit boyama sayısı 4’ten 16’ya yükselir.",
-        "explain": "İki adımlık dönüş birer yuva atlayarak dolaşır. Dört adımlık dönüşte ise birbirinin karşısındaki yuvalar çift olur."
+        "explain": "İki adımlık dönüş birer yuva atlayarak dolaşır. Dört adımlık dönüşte ise birbirinin karşısındaki yuvalar çift olur.",
+        "id": "deney-kolye-uzerindeki-boncuk-sayisi-8"
       }
     ]
   },
@@ -78,15 +103,14 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
     }
   ],
   "worked": {
-    "title": "Dört yuvada altı kolye",
-    "prompt": "Yalnızca dönüşleri kullanarak çakışan boyamaları aynı kolye say. İki renkle dört yuvadan kaç kolye çıkar?",
+    "title": "Üç kez tekrarlanan çift",
+    "prompt": "Altı boncuk sırayla sarı ve yeşilse 0 ile 5 adım arasındaki kaç dönüş başlangıcı korur?",
     "steps": [
-      "Hiç çevirmediğinde her boncuğun rengi yerinde kalır. Dört yuvayı bağımsız boyadığın için 16 olasılık var.",
-      "Bir adım bütün yuvaları bağlar. Üç adım da aynı döngüyü ters yönde izler. Her iki dönüşte yalnız iki tek renkli boyama sabittir.",
-      "İki adımda karşılıklı yuvalar eşleşir. İki çifti birbirinden bağımsız boyarsın. 2 × 2 = 4 boyama yerini korur.",
-      "Bir deseni dört ayrı yönden görebiliyorsan her görünüş yalnız sıfır adımda sabittir. İki yönden görebildiğin desense ikişer dönüşte sabittir. Tek renkli deseni dört dönüş de korur. Her kolyeyi toplamda dört kez saydın."
+      "Sıfır adım bütün renkleri korur.",
+      "Bir adım renkleri değiştirir, iki adım başlangıcı geri getirir.",
+      "İki adımın katlarını say. 0, 2 ve 4."
     ],
-    "result": "(16 + 2 + 4 + 2) ÷ 4 = 6 farklı kolye bulursun. Bir adımlık dönüşteki iki sabit diziliş, toplam kolye sayısının yalnızca bir parçasıdır."
+    "result": "Üç dönüş deseni korur. Altı başlangıçtan yalnız iki farklı görünüş elde edersin."
   },
   "misconceptions": [
     {
@@ -130,14 +154,14 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
   },
   "quiz": [
     {
-      "question": "Dört yuvada iki renk sırayla dizilmiş. Hangi dönüş boyamayı aynı bırakır?",
+      "question": "Altı boncuğun hepsi sarıysa kaç farklı görünüş vardır?",
       "options": [
-        "İki adım",
-        "Bir adım",
-        "Üç adım"
+        "Bir görünüş",
+        "İki görünüş",
+        "Altı görünüş"
       ],
       "answer": 0,
-      "explanation": "İki adımda her boncuk kendisiyle aynı renkteki karşı boncuğun yerine geçer."
+      "explanation": "Her dönüş bütün renkleri yerinde bırakır. Altı konumu ayrı diziler saymak aynı görünüşü tekrarlar."
     },
     {
       "question": "Dört boncuklu bir kolyenin 16 olası boyamasını neden doğrudan dörde bölemeyiz?",
@@ -196,5 +220,12 @@ window.ACELYA_DIGEST["donen-kolyelerde-sayma"] = {
       "question": "Beyaz nokta üçüncü yuvaya gelince karşılıklı iki çifti nasıl ayrı ayrı boyayabilirsin?",
       "description": "İki karşılıklı çiftin izleri ayrı. Beyaz nokta altta ama bütün boncukların rengi dış çemberiyle uyuşuyor."
     }
+  },
+  "reading": {
+    "question": "Bir kolye kaç adım sonra ilk hâline döner?",
+    "intro": "Boncuklar sırayla sarı ve yeşil. Bir adım çevirince bütün renkler yer değiştiriyor. İkinci adımda aynı görüntüyü elde ettin. Peki en üstteki sarı boncuk ilk tuttuğun boncuk mu?",
+    "lens": "Beyaz işaretli boncuğu ve renk dizisini ayrı izle. İlk konumuna dönen renk mi, yoksa boncuğun kendisi mi?",
+    "practice": "Renk düzeninin dönüşünü bul",
+    "takeaway": "Döndürmeyle çakışan dizileri tek kolye sayarken her desenin kaç ayrı görünüş verdiğini hesaba katmalısın. Kısa bir motif daha az görünüş üretebilir."
   }
 };

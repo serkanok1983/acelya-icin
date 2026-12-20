@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?">
+  <meta name="description" content="Bir doğum günü hane gelirini değiştirmeden karşılaştırmayı değiştirebilir mi? Geliri 4.800’de tut. Mavi simgeleri sırayla yeşile çevirip iki bölme sonucunu karşılaştır.">
   <title>Hane Büyüklüğü ve Eşdeğer Gelir</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-bolusum.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="esdeger-hane-geliri">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Hane Büyüklüğü ve Eşdeğer Gelir</h1><p>Aynı hanede bir odanın ve bir mutfağın paylaşılması gelir karşılaştırmasını nasıl etkiler?</p></header>
+    <section class="field-study" data-after-concepts id="sofra-olcegi" aria-labelledby="sofra-olcegi-baslik">
+  <h3 id="sofra-olcegi-baslik">Sofradaki yaşları değiştir</h3>
+  <p>Geliri 4.800’de tut. Mavi simgeleri sırayla yeşile çevirip iki bölme sonucunu karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki yetişkin ve üç çocuğun birer kişi ve farklı tüketim ağırlıkları olarak sayılması" aria-describedby="sofra-olcegi-sonuc">
+    <defs><linearGradient id="sofra-olcegi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sofra-olcegi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sofra-olcegi-a">14 yaşını dolduran çocuk sayısı <b></b></label><input id="sofra-olcegi-a" type="range" min="0" max="3" step="1" value="1" data-unit=""></div>
+  <div class="field-row"><label for="sofra-olcegi-b">Hane geliri <b></b></label><input id="sofra-olcegi-b" type="range" min="2400" max="6000" step="300" value="4800" data-unit=" birim"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yaşları ilerlet">Yaşları ilerlet</button>
+    <label for="sofra-olcegi-hiz">Hız</label>
+    <select id="sofra-olcegi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sofra-olcegi-sonuc" for="sofra-olcegi-a sofra-olcegi-b"></output>
+  <p>Çubuk yüksekliği hesap ağırlığını gösterir. Gelirin çocuklara bu oranla dağıtıldığını varsaymıyoruz.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">14 yaşından küçük çocuk sayısı</h2>
       <p>İki yetişkinin toplam kullanılabilir geliri 4.200 birim. Haneye çocuklar katıldıkça geliri önce kişi sayısına, sonra değiştirilmiş OECD ölçeğinin tüketim birimlerine böl. Bu işlemler aynı geliri iki farklı varsayımla paylaştırır.</p>
@@ -41,5 +62,19 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sofra-olcegi", ({label,box,dot,line,mint,gold,blue,fmt},n,p)=>{
+ const u=2.4+.2*n;
+ for(let i=0;i<5;i++){
+   const x=48+56*i,v=i===0 ? 1 : i===1 || i-2<n ? .5 : .3,c=i<2?gold:i-2<n?mint:blue;
+   dot(x,37,10,c);box(x-13,51,26,25,c,9);
+   box(x-17,134-v*50,34,v*50,c,3);label(x,156,fmt(v),c);
+ }
+ label(176,188,"Kişi başına  "+fmt(p/5));
+ label(176,221,"Eşdeğer  "+fmt(p/u),mint,18);
+ return "Tüketim birimi "+fmt(u)+". Hanede beş kişi var. Mavi simgeler 14 yaşından küçük çocukları gösteriyor.";
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir öğrencinin puanı 13 düşmüş görünüyor. Sütunları kayıt harflerine göre eşleştir. Hata grup ortalamasında neden görünmüyor?">
+  <meta name="description" content="Sınıfın ortalaması doğruyken herkesin karnesi yanlış olabilir mi? İkinci listeyi bir satır kaydır. Harfleri eşleştirip D’nin farkına bak.">
   <title>Eşleştirilmiş Farklarda Kayıt Kimliği</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="eslestirilmis-farklar-ve-kimlik">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Eşleştirilmiş Farklarda Kayıt Kimliği</h1><p>Bir çizgiyle aynı öğrencinin iki puanını bağla. Şimdi çizgiyi izle, sonra aynı satırı oku. Bu iki yol ne zaman farklı sonuçlar veriyor?</p></header>
+    <section class="field-study" data-after-concepts id="es-kartlari" aria-labelledby="es-kartlari-baslik">
+  <h3 id="es-kartlari-baslik">Kartları yeniden sırala</h3>
+  <p>İkinci listeyi bir satır kaydır. Harfleri eşleştirip D’nin farkına bak.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki puan sütununda aynı öğrenciye ait renkli kartları bağlayan çizgiler ve farklar" aria-describedby="es-kartlari-sonuc">
+    <defs><linearGradient id="es-kartlari-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#es-kartlari-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="es-kartlari-a">İkinci listeyi kaydır <b></b></label><input id="es-kartlari-a" type="range" min="0" max="3" step="1" value="1" data-unit=" satır"></div>
+  <label for="es-kartlari-b"><input type="checkbox" id="es-kartlari-b">Harfleri eşleştir</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kartları kaydır">Kartları kaydır</button>
+    <label for="es-kartlari-hiz">Hız</label>
+    <select id="es-kartlari-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="es-kartlari-sonuc" for="es-kartlari-a es-kartlari-b"></output>
+  <p>Fark sütunundaki her satır soldaki öğrenciye aittir. Harf eşleştirmesi açıkken sağdaki doğru karta çizgiyi izleyerek ulaş.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="pairing">
       <h2 id="inceleme-baslik">Kim kiminle aynı satırda?</h2>
       <p>İlk puanları sabit tut. Sürgüyü sağa doğru her ilerlettiğinde ikinci listedeki ilk kart en alta geçer. Çizgiler aynı harfleri bağlıyor. Çıkarma işlemi ise aynı satırdaki iki sayı arasında yapılıyor.</p>
@@ -39,5 +59,23 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Kaydırma sayısını 1’den 2’ye çıkar. Açıklık 20 puanda kaldıysa dört farkı ayrı ayrı oku. İki farklı hata aynı açıklığı verebilir. Doğru eşleri denetlemek için satır başındaki ve sonundaki harflere ihtiyacın var.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("es-kartlari", ({box,line,label,mint,gold,blue,red},k,match)=>{
+ const pal=[mint,gold,blue,red],v=[8,12,16,20],f=[10,14,18,22],row=i=>61+i*37;
+ label(53,25,"İlk");label(196,25,"Son");label(294,25,"Fark");
+ for(let i=0;i<4;i++){
+  const j=(i+k)%4,r=match?(i+4-k)%4:i,d=f[match?i:j]-v[i];
+  line(92,row(i),155,row(r),pal[i],2);
+  for(const [x,u,t] of [[53,i,v],[196,j,f]]){
+   box(x-39,row(i)-15,78,30,pal[u]);
+   label(x,row(i)+5,"ABCD"[u]+"   "+t[u],"#132641");
+  }
+  label(294,row(i)+5,(d>0?"+":"")+d,match||!k?mint:red);
+ }
+ label(176,221,"Ortalama  +2",mint,18);
+ return "İlk liste "+(match||!k?"doğru eşleşti. D’nin farkı +2.":"satır satır okundu. D’nin satırındaki fark "+(f[(3+k)%4]-20)+".")+" Dört farkın toplamı 8.";
+});
+</script>
 </body>
 </html>

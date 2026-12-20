@@ -1181,6 +1181,35 @@ body.reading-mode .reading-steps [role="tablist"] > [role="tab"][aria-selected=t
   border-block: 1px solid var(--border);
 }
 .reading-mode .reading-finish p { font: 550 1.28rem/1.55 var(--digest-serif); max-width: 60ch; margin: 0 0 1rem; }
+body.app-page.game-lesson.reading-mode {
+  display: block;
+  text-align: left;
+  touch-action: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.game-lesson:not(.game-in-view) #appPauseBtn { display: none; }
+.game-lesson .reading-map { flex-wrap: wrap; }
+.game-lesson .lesson-game {
+  margin-block: 1.4rem;
+  scroll-margin-top: calc(var(--topbar-h) + 8px);
+  text-align: center;
+  user-select: none;
+}
+.game-lesson .lesson-game > summary {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem;
+  cursor: pointer;
+  font: 600 1rem/1.5 var(--font);
+}
+.game-lesson .lesson-game > summary:focus-visible,
+.game-lesson .lesson-game canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lesson-game[open] .play-label, .lesson-game:not([open]) .close-label { display: none; }
+.lesson-game .game-stage { max-width: 100%; }
+.lesson-game .game-stage canvas { max-width: 100%; }
 .reading-mode .digest [data-speaking] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .25em; }
 @media (max-width: 600px) {
   .reading-mode .reading-map { gap: 0; justify-content: space-between; }

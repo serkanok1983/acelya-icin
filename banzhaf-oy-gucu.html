@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Üç kişilik bir kurulda kabul eşiğini değiştir. Her üyenin gelişiyle oylama sonucunun kaç kez döndüğünü say, sayıları Banzhaf güç payına çevir.">
+  <meta name="description" content="Bir kurulda oy kullanıp hiçbir oylamada belirleyici olamamak mümkün mü? Eşiği 6’ya getir. C’nin ağırlığını ikiden bire düşürürken alt sıradaki yeşil kutuları izle.">
   <title>Ağırlıklı Oylamada Banzhaf Gücü</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="banzhaf-oy-gucu">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Ağırlıklı Oylamada Banzhaf Gücü</h1><p>A’nın dört oyu, C’nin yalnız iki oyu var. Hangi kararda ikisinin de sözü aynı ağırlıkta olabilir? Önce B ve C’nin beş oyunun tek başına yetip yetmediğine bak.</p></header>
+    <section class="field-study" data-after-concepts id="karar-kutulari" aria-labelledby="karar-kutulari-baslik">
+  <h3 id="karar-kutulari-baslik">Hangi oy kararı çevirir?</h3>
+  <p>Eşiği 6’ya getir. C’nin ağırlığını ikiden bire düşürürken alt sıradaki yeşil kutuları izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Her üyenin diğer iki üyeden kurulabilecek dört ayrı gruba katıldığında kararı değiştirdiği durumlar" aria-describedby="karar-kutulari-sonuc">
+    <defs><linearGradient id="karar-kutulari-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#karar-kutulari-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="karar-kutulari-a">Kabul için gereken oy <b></b></label><input id="karar-kutulari-a" type="range" min="1" max="8" step="1" value="5" data-unit=" oy"></div>
+  <div class="field-row"><label for="karar-kutulari-b">C’nin ağırlığı <b></b></label><input id="karar-kutulari-b" type="range" min="1" max="4" step="1" value="2" data-unit=" oy"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Eşiği yükselt">Eşiği yükselt</button>
+    <label for="karar-kutulari-hiz">Hız</label>
+    <select id="karar-kutulari-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="karar-kutulari-sonuc" for="karar-kutulari-a karar-kutulari-b"></output>
+  <p>Bu hesap tüm olası grupları tarar. Kurul üyelerinin hangi sıklıkla birlikte hareket ettiğini ölçmez.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Kabul için gereken oy</h2>
       <p>Bir kurulda A dört, B üç, C iki oy taşıyor. Her üye için ayrı ayrı say. O üye gelmeden önce yetersiz kalan gruplardan kaçı, katılınca kabul eşiğine ulaşıyor?</p>
@@ -50,5 +71,27 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("karar-kutulari", ({label,box,mint,gold,grid,fmt},q,k)=>{
+ const weights=[4,3,k],scores=[];
+ for(const [i,v] of weights.entries()){
+   const [a,b]=weights.filter((_,j)=>j!==i),y=37+55*i;
+   let n=0;
+   label(25,y,"ABC"[i],gold,17);
+   for(const [j,r] of [0,a,b,a+b].entries()){
+     const flip=r<q&&r+v>=q,x=43+j*65;
+     if(flip)n++;
+     box(x,y-18,60,35,flip?mint:grid,4);
+     label(x+30,y,r+"→"+(r+v),flip?"#112734":"white",14);
+   }
+   scores.push(n);label(322,y,n,mint,18);
+ }
+ const total=scores.reduce((a,b)=>a+b);
+ label(176,195,"Kritik katılım  "+scores.join(" · "));
+ label(176,223,"C’nin payı  %"+fmt(100*scores[2]/total),mint,17);
+ return "A 4, B 3, C "+k+" oy taşıyor. "+total+" kritik katılımın "+scores[2]+" tanesi C’ye ait.";
+});
+</script>
 </body>
 </html>

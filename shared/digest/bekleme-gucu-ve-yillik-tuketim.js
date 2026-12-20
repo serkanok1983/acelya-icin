@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["bekleme-gucu-ve-yillik-tuketim"] = {
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki bekleme ışığı da aynı parlaklıkta. Sayaçlardan biri ötekinden sekiz kat hızlı dönüyor. Bir turu tamamlamak için hangisi yüz gün bekler?",
-  "hook": "Gece salona giriyorsun. İki ekran da karanlık, ikisinde de küçücük bir ışık yanıyor. Yüz gün sonra ekranlardan biri beklemede 1 kWh, öteki 8 kWh harcamış olabilir mi?",
+  "tagline": "Bir wattlık ışık yıl boyunca sayaca ne kadar ekler? Dört prizde yirmi saati dene. Sekiz priz seçip aynı yıllık değeri bul.",
+  "hook": "Bir wattlık ışık yıl boyunca sayaca ne kadar ekler? Bir aygıt günün büyük bölümünü bekleyerek geçiriyor. Evin içinde onun gibi birçok küçük ışık yanıyor. Hepsinin bir yılda harcadığını bulmak için prizleri saydıktan sonra hangi bilgiye ihtiyacın var?",
   "predict": "Seçtiğin sürede sayaçların her biri kaç tam tur atar? Son turların kesirlerini de eklersen iki okuma arasında kaç kilovatsaat fark beklersin?",
   "transfer": {
-    "prompt": "Bir ekran günde bir saat 40 W güçle çalışıyor, kalan 23 saatte 2 W çekiyor. Günlük tüketimin çoğu hangi sırada gerçekleşiyor?",
-    "answer": "Çalışma sırasında 40 Wh, beklerken 2 × 23 = 46 Wh enerji harcanır. Beklemedeki güç yirmide bir düzeyinde olsa da bekleme süresi yeterince uzun olduğu için günlük toplamda bu pay daha büyüktür."
+    "prompt": "Bir aygıtın 2 W bekleme gücü günde 12 saat sürerse yıllık karşılığı nedir?",
+    "answer": "2 × 12 × 365 = 8.760 Wh. Bine bölerek 8,76 kWh bulurum. Bu, bir wattla gün boyu bekleyen bir aygıtla aynı sonuçtur."
   },
-  "bigIdea": "Bekleme gücü, aygıtın her saat ne kadar enerji harcadığını belirler. Her gün aynı süre bekleyen iki aygıtta gün sayısı arttıkça tüketim farkı büyür. Güçlerin oranı sabit kaldığından tüketimlerin oranı korunur.",
+  "bigIdea": "Sabit bekleme gücü ile bekleme süresini çarptığında enerjiyi bulursun. Aynı güçte birden çok aygıt varsa hepsinin bekleme saatlerini toplayabilirsin.",
   "story": [
     "Saatin akrebi her on iki saatte bir aynı yere döner. Gözünü kısa bir süre kapatıp ibreyi bıraktığın yerde bulursan ne kadar zaman geçtiğini yalnız o konumdan söyleyemezsin. Bu derste kullanacağın enerji sayacının da böyle bir özelliği var. Tamamladığı her turu altında ayrı bir kutuya kaydediyor.",
     "İki ekranı her gün dört saat kullanıp kalan yirmi saatte beklemeye bıraktığını düşün. Gündüz çalışırken tükettikleri enerji şimdilik hesabın dışında. Yalnızca bekleme saatlerini topladığında yüz günde her biri için iki bin saat elde edersin. Peki bu eşit sürelerde sayaçlar neden aynı sayıda tur atmaz?",
@@ -32,11 +32,32 @@ window.ACELYA_DIGEST["bekleme-gucu-ve-yillik-tuketim"] = {
     {
       "heading": "Bir aygıtın bütün günü",
       "body": "Dört saati çalışma, yirmi saati bekleme olarak ayırdık. Tam günlük tüketim istenirse iki bölümün enerjilerini ayrı hesaplayıp toplarsın. Çalışırken farklı güç çeken iki ekranın toplam tüketim sırasını yalnız bu çizimle belirleyemezsin."
+    },
+    {
+      "heading": "Aygıt başına bir watt",
+      "body": "Her aygıt bir saat beklerse bir watt-saat harcar. Günde sekiz aygıtı onar saat açık tutmakla dört aygıtı yirmişer saat açık tutmak bu örnekte aynı sonucu verir. Bekleme güçleri farklıysa her birinin hesabını ayrı yapmalısın.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Sayaç fotoğrafından takvimi bul</strong>",
+        "Bir fotoğrafta 4 W’lık aygıtın altında dokuz dolu kutu ve onda altısı dolu bir kutu var. Günde 20 saat beklediğine göre fotoğraf kaç gün sonra çekildi?",
+        "9,6 kWh, 9.600 Wh eder. Tüketimi watt-saat cinsine çevir.",
+        "9.600 Wh’yi 4 W’a böl. Toplam 2.400 bekleme saati geçmiş.",
+        "Her gün 20 saat sayıldığına göre 2.400 / 20 = 120 gün.",
+        "120 gün sonra öteki sayaçta da 1.200 Wh görmeyi beklersin. Bu, bir tam kutu ve sonraki kutunun beşte biridir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Günlük bekleme süresini ayarla</a>. Sayaçlarda gün sayısını değiştirdin. Atölyede takvim hep 365 gün. Şimdi çemberdeki her çizgi bir bekleme saatini gösteriyor. Günde kaç saat bekleyeceğini seçip alttaki yıllık tüketimleri karşılaştır.",
+    "intro": "İlk denemede <a href=\"#bekleme-dizisi\">Her prizden gelen payı topla</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Her prizden gelen payı topla",
+        "id": "deney-bekleme-dizisi",
+        "predict": "Dört aygıtın yirmi saatte harcadığı bekleme enerjisini sekiz aygıt kaç saatte harcar?",
+        "do": "Dört prizde yirmi saati dene. Sekiz priz seçip aynı yıllık değeri bul.",
+        "observe": "Sekiz priz için sarı saatleri yarıya indirince yıllık değer ilk ölçümle çakışır.",
+        "explain": "Sönük saatlerdeki etkin kullanım bu toplamda yoktur. Bu bölüm yalnız bekleme tüketimini gösterir."
+      },
       {
         "id": "deney-beklemesiz-gun",
         "title": "Hiç beklemeyen aygıt",
@@ -78,14 +99,14 @@ window.ACELYA_DIGEST["bekleme-gucu-ve-yillik-tuketim"] = {
     }
   ],
   "worked": {
-    "title": "Sayaç fotoğrafından takvimi bul",
-    "prompt": "Bir fotoğrafta 4 W’lık aygıtın altında dokuz dolu kutu ve onda altısı dolu bir kutu var. Günde 20 saat beklediğine göre fotoğraf kaç gün sonra çekildi?",
+    "title": "Dört küçük ışık",
+    "prompt": "Dört aygıt günde yirmi saat birer watt çekiyorsa yıllık bekleme enerjisi kaçtır?",
     "steps": [
-      "9,6 kWh, 9.600 Wh eder. Tüketimi watt-saat cinsine çevir.",
-      "9.600 Wh’yi 4 W’a böl. Toplam 2.400 bekleme saati geçmiş.",
-      "Her gün 20 saat sayıldığına göre 2.400 / 20 = 120 gün."
+      "Bir günde dört aygıtın her biri 20 Wh harcar.",
+      "Birlikte günde 80 Wh tüketirler.",
+      "365 × 80 = 29.200 Wh bulursun."
     ],
-    "result": "120 gün sonra öteki sayaçta da 1.200 Wh görmeyi beklersin. Bu, bir tam kutu ve sonraki kutunun beşte biridir."
+    "result": "Yılda 29,2 kWh eder. Sayaçta kilovatsaat okumak için watt-saati bine böldük."
   },
   "misconceptions": [
     {
@@ -132,14 +153,14 @@ window.ACELYA_DIGEST["bekleme-gucu-ve-yillik-tuketim"] = {
   },
   "quiz": [
     {
-      "question": "20 saat boyunca 0,5 W çeken ekranın bekleme enerjisi nedir?",
+      "question": "Bekleme süresi iki katına çıkar, güç yarıya inerse enerji nasıl değişir?",
       "options": [
-        "10 Wh",
-        "10 kWh",
-        "40 Wh"
+        "Aynı kalır",
+        "İki katına çıkar",
+        "Yarıya iner"
       ],
       "answer": 0,
-      "explanation": "0,5 W ile 20 saati çarptığında 10 Wh bulursun. Bu 0,01 kWh eder."
+      "explanation": "Güç ile süre çarpımında iki değişim birbirini dengeler."
     },
     {
       "question": "Gün sayısı sabitken bekleme süresini iki katına çıkarmak hangisini sabit bırakır?",
@@ -152,7 +173,7 @@ window.ACELYA_DIGEST["bekleme-gucu-ve-yillik-tuketim"] = {
       "explanation": "Her iki aygıtın da bekleme süresi ikiye katlanırsa oranı oluşturan ortak çarpan sadeleşir."
     },
     {
-      "question": "1,8 kWh’lik okumada kaç kutu bütünüyle dolmuştur?",
+      "question": "Her kutu 1 kWh alıyorsa 1,8 kWh’lik okumada kaç kutu bütünüyle dolmuştur?",
       "options": [
         "İki",
         "Bir",
@@ -198,5 +219,12 @@ window.ACELYA_DIGEST["bekleme-gucu-ve-yillik-tuketim"] = {
       "question": "Doksanıncı günde sağdaki ibre soldakinden daha ileride. Hangi aygıt daha çok enerji harcadı?",
       "description": "Soldaki sayaç 7 tam tur ve turun beşte birini tamamladı. Sağdaki henüz ilk turunda ve 0,9 kWh gösteriyor."
     }
+  },
+  "reading": {
+    "question": "Bir wattlık ışık yıl boyunca sayaca ne kadar ekler?",
+    "intro": "Bir aygıt günün büyük bölümünü bekleyerek geçiriyor. Evin içinde onun gibi birçok küçük ışık yanıyor. Hepsinin bir yılda harcadığını bulmak için prizleri saydıktan sonra hangi bilgiye ihtiyacın var?",
+    "lens": "İbreyi ve tamamlanan tur kutularını birlikte oku. Bir ibre diğerini geçtiğinde hangi sayacın daha çok enerji yazdığını nasıl anlarsın?",
+    "practice": "Prizleri ve saatleri say",
+    "takeaway": "Sabit bekleme gücü ile bekleme süresini çarptığında enerjiyi bulursun. Aynı güçte birden çok aygıt varsa hepsinin bekleme saatlerini toplayabilirsin."
   }
 };

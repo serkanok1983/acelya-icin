@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
   "slug": "geri-kazanimda-iki-verim",
   "predict": "Yirmi balyadan kaçı sağdaki bölmeye ulaşır? Aynı sayıyı hem mahalledeki hem de tesise gelen balya sayısına göre yüzdeyle gösterebilir misin?",
   "transfer": {
-    "prompt": "Bir tesiste ambalajların yüzde 80’i toplanıyor, toplananların yüzde 75’i geri kazanılıyor. İkinci aşama kusursuz olsa bile tüm ambalajların yüzde 90’ına ulaşabilir misin?",
-    "answer": "Yüz ambalajın 80’i tesise girer ve bunların 60’ı geri kazanılır. İkinci aşamadaki bütün kayıplar giderilirse en çok 80 ambalaja ulaşılır. Yüzde 90 hedefi için ilk aşamanın da değişmesi gerekir."
+    "prompt": "Toplama %70’te kalırsa yalnız ayırmayı iyileştirerek 800 kg geri kazanabilir misin?",
+    "answer": "En iyi durumda gelenin tamamını ayırabilirim. Gelen malzeme 700 kg ile sınırlı olduğundan bu hedef için toplama da artmalı."
   },
   "title": "Geri Kazanımda Toplama ve Ayırma",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Yirmi balyanın onunu tesise taşı. Ayırma verimi %90 ise mahalledeki ambalajların neden yalnız %45’i çıkışa ulaşıyor? Bantta her balyayı izle.",
-  "hook": "Ayırma tesisi gelen ambalajların %90’ını geri kazandığını söylüyor. Mahalle ise bir tonun yalnız 450 kilogramının çıkışa ulaştığını bildiriyor. İki ölçüm nasıl aynı anda doğru olabilir?",
-  "bigIdea": "Toplama oranı mahallede oluşan kütleyi, ayırma verimi toplanan kütleyi temel alır. Birinci aşamadan çıkan, ikinciye girer. İki oranı çarptığında başlangıcın ne kadarının hedef çıkışa ulaştığını bulursun.",
+  "tagline": "Aynı miktarı geri kazanan iki mahalle neden farklı çözümler arar? Önce %60 topla, %80 ayır. Sonra oranların yerini değiştir.",
+  "hook": "Aynı miktarı geri kazanan iki mahalle neden farklı çözümler arar? Her mahallede bin kilogram ambalaj çıktı. Birinde kutulara az malzeme geliyor. Ötekinde tesise gelenin büyük bölümü ayrılamıyor. Son ağırlığı bilmek sorunun hangi aşamada olduğunu söyler mi?",
+  "bigIdea": "Toplama oranı oluşan kütleye, ayırma verimi toplanan kütleye uygulanır. Bu iki oranın çarpımı başlangıçtaki kütlenin geri kazanılan payıdır.",
   "story": [
     "Bir mahallenin bir haftada biriktirdiği aynı tür ambalajları tarttığını düşün. Toplam 1.000 kg geliyor. Hesabı kolay izlemek için bu kütleyi ellişer kilogramlık yirmi eş balyayla gösterelim. Toplama aracına yalnız on tanesi yükleniyor. Geriye kalanlar bu hafta tesise hiç ulaşmıyor.",
     "Tesis görevlisinin defterinde ilk satır 500 kg. Mahallenin defterinde ise ilk satır 1.000 kg. İki kişi de aynı çıkışı görebilir ama başlangıç olarak gördükleri kütleler farklı. Görevliye ayırdığı malzemenin payını sorarsan kapıdan giren 500 kg ile karşılaştıracaktır.",
@@ -33,11 +33,32 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
       "heading": "Kalanların yerini sor",
       "body": "Çizimde bir balya banttayken üç bölmenin toplamı 1.000 kg’dan az olabilir. O sırada taşınanları da topla. İş bittiğinde mahallede kalan, tesiste kalan ve hedefe ulaşan kütleler başlangıç miktarını tamamlar.",
       "formula": "Başlangıç = mahalle + bant + tesis + hedef çıkış"
+    },
+    {
+      "heading": "İki farkın toplamı",
+      "body": "İlk iki çubuğun farkı tesise ulaşmayan malzemeyi gösterir. İkinci ve üçüncü arasındaki fark ise tesiste ayrılmadan kalan miktardır. İkisini topladığında başlangıç ile çıkış arasındaki tek farkı elde edersin.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Hedeften başlangıca geri yürü</strong>",
+        "Mahalle 1.000 kg ambalajdan en az 540 kg geri kazanmak istiyor. %90 ve %60 verimli hatların her birine en az ne kadar malzeme göndermelisin?",
+        "İlk hatta gerekli girişi 540 / 0,90 = 600 kg olarak bulursun.",
+        "İkinci hatta 540 / 0,60 = 900 kg gerekir.",
+        "Girişleri başlangıçtaki 1.000 kg ile karşılaştır. Gerekli toplama oranları sırasıyla %60 ve %90.",
+        "İki hatta da hedef mümkün. Düşük verimli hatta aynı çıkış için 300 kg daha fazla ambalaj toplaman gerekir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Toplanan payı seç</a>. Animasyonda toplama oranı %50 idi. Burada bu oranı değiştir. İki ayırma hattının aynı miktarda girdiyle ne üreteceğini karşılaştır.",
+    "intro": "İlk denemede <a href=\"#iki-elek\">Bin kilonun nereye gittiğini bul</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Bin kilonun nereye gittiğini bul",
+        "id": "deney-iki-elek",
+        "predict": "İki yüzdeyi yer değiştirince geri kazanılan miktar aynı kalıyorsa kayıplar da aynı yerde mi olur?",
+        "do": "Önce %60 topla, %80 ayır. Sonra oranların yerini değiştir.",
+        "observe": "Ortadaki çubuk 200 kg uzar. Son çubuğun sağ ucu sabit kalır.",
+        "explain": "İnce pembe izler sonraki aşamaya geçmeyen miktarı gösterir. İşlem sırasında dışarıdan malzeme eklenmediğini varsayıyoruz."
+      },
       {
         "id": "deney-tesise-hic-giris-yok",
         "title": "Bant boşken",
@@ -79,14 +100,14 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
     }
   ],
   "worked": {
-    "title": "Hedeften başlangıca geri yürü",
-    "prompt": "Mahalle 1.000 kg ambalajdan en az 540 kg geri kazanmak istiyor. %90 ve %60 verimli hatların her birine en az ne kadar malzeme göndermelisin?",
+    "title": "İki olası dağılım",
+    "prompt": "Toplama %60, ayırma %80 iken sonuç ne olur? Oranları değiş tokuş edersek ne değişir?",
     "steps": [
-      "İlk hatta gerekli girişi 540 / 0,90 = 600 kg olarak bulursun.",
-      "İkinci hatta 540 / 0,60 = 900 kg gerekir.",
-      "Girişleri başlangıçtaki 1.000 kg ile karşılaştır. Gerekli toplama oranları sırasıyla %60 ve %90."
+      "600 kg toplanır. Bunun %80’i 480 kg eder.",
+      "Mahallede 400, tesiste 120 kg kalır.",
+      "800 kg toplanıp %60’ı ayrılırsa yine 480 kg kazanılır."
     ],
-    "result": "İki hatta da hedef mümkün. Düşük verimli hatta aynı çıkış için 300 kg daha fazla ambalaj toplaman gerekir."
+    "result": "İkinci dağılımda mahallede 200, tesiste 320 kg kalır. Toplam kayıp yine 520 kg’dır."
   },
   "misconceptions": [
     {
@@ -133,14 +154,14 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
   },
   "quiz": [
     {
-      "question": "500 kg toplanıp 300 kg ayrılıyorsa ayırma verimi kaçtır?",
+      "question": "Ayırma veriminin paydasında hangi kütle var?",
       "options": [
-        "%30",
-        "%50",
-        "%60"
+        "Mahallede oluşan",
+        "Mahallede kalan",
+        "Tesise gelen"
       ],
       "answer": 2,
-      "explanation": "Ayırma hattının girişi 500 kg. 300/500 oranı %60 eder."
+      "explanation": "Ayırma adımı yalnızca önüne gelen malzemeyi işler. İlk kaybı ikinci kez saymayız."
     },
     {
       "question": "1.000 kg’ın 250 kg’ı toplanmış, 225 kg’ı çıkışa ulaşmış. Tesiste ne kadar kaldı?",
@@ -153,7 +174,7 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
       "explanation": "Tesise 250 kg girdi. 225 kg çıktıktan sonra geriye 25 kg kaldı."
     },
     {
-      "question": "Bantta hâlâ 100 kg var. Diğer üç bölmenin toplamı kaç olmalı?",
+      "question": "Başlangıçtaki bir ton malzemenin 100 kg’ı hâlâ bantta. Diğer üç bölmenin toplamı kaç kilogram olmalı?",
       "options": [
         "1.000 kg",
         "900 kg",
@@ -199,5 +220,12 @@ window.ACELYA_DIGEST["geri-kazanimda-iki-verim"] = {
       "question": "Ortadaki on balyanın %60’ı çıkışa giderse tesiste kaç kilogram kalacak?",
       "description": "Mahallede ve tesiste 500’er kg var. Ortadaki on balyanın altısı çıkarsa 50’şer kg’lık dört balya tesiste kalacak."
     }
+  },
+  "reading": {
+    "question": "Aynı miktarı geri kazanan iki mahalle neden farklı çözümler arar?",
+    "intro": "Her mahallede bin kilogram ambalaj çıktı. Birinde kutulara az malzeme geliyor. Ötekinde tesise gelenin büyük bölümü ayrılamıyor. Son ağırlığı bilmek sorunun hangi aşamada olduğunu söyler mi?",
+    "lens": "Mahallede kalan on balyayı bir kenara ayır. Sağ bölmeye geçiş oranını hesaplarken hangi on balyayı sayıyorsun?",
+    "practice": "İki elekteki kayıpları ayır",
+    "takeaway": "Toplama oranı oluşan kütleye, ayırma verimi toplanan kütleye uygulanır. Bu iki oranın çarpımı başlangıçtaki kütlenin geri kazanılan payıdır."
   }
 };

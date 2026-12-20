@@ -5,17 +5,18 @@ window.ACELYA_DIGEST["birini-disarida-birakma-jackknife"] = {
   "field": "Matematik",
   "level": "Lisans",
   "minutes": 25,
-  "tagline": "Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
-  "hook": "Terazide art arda dört tartım yaptın. Birini yanlış yazmış olabileceğini düşünüyorsun. Hangi kayıt ortalamayı en çok etkiliyor? Her seferinde yalnızca bir tartımı dışarıda bırakıp sonucu aynı cetvele işle.",
+  "tagline": "Ortalamanın en çok hangi tartıma bağlı olduğunu nasıl anlarsın? Dördüncü kaydı dışarıda bırak. Değerini 15’ten 21 grama yükselt.",
+  "hook": "Ortalamanın en çok hangi tartıma bağlı olduğunu nasıl anlarsın? Dört paketi tarttın. Birinin etiketi silinmiş. Eksik olanın hangi paket olduğu sonucu ne kadar değiştirir? Her paketi bir kez kenara alıp kalanları yeniden tartmak yerine sayıları kullan.",
   "predict": "Hangi kaydı dışarıda bıraktığında kalan üçünün ortalaması en düşük olacak?",
   "transfer": {
-    "prompt": "Üç sahnenin süreleri 2, 2 ve 8 dakika. Her seferinde birini çıkarıp kalanların ortalamasına bakarsan hangi sahnenin etkisi en belirgin olur?",
-    "answer": "Üç sahnenin ortalaması dört dakikadır. Kısa sahnelerden birini çıkarınca ortalama beşe yükselir, uzun sahneyi çıkarınca ikiye düşer. Sekiz dakikalık kaydın etkisinin büyük olması, o kaydın hatalı olduğunu göstermez."
+    "prompt": "Bir tartım tam ortalamaya eşitse o tartımı kaldırmak ortalamayı değiştirir mi?",
+    "answer": "Hayır. Dört tartımın toplamı 4m iken m çıkınca 3m kalır. Üç tartıma bölünce yine m elde ederim."
   },
-  "bigIdea": "Her tartımı sırayla dışarıda bırakınca dört yeni ortalama elde edersin. Bu ortalamaların ne kadar yayıldığı jackknife standart hatasının hesabına girer. Dört ortalama ortak kayıtlar içerdiği için onları bağımsız deneylerin sonuçları gibi kullanamazsın.",
+  "bigIdea": "Jackknife yönteminde her seferinde tek bir gözlemi dışarıda bırakıp tahmini yeniden hesaplarsın. Sonuçları karşılaştırırken başlangıçtaki veri grubunu her turda geri kur.",
   "story": [
     "Terazide 4, 6, 8 gram ve değiştirilebilir bir son tartım kaydedildi. Dört alt örneğin her birinde farklı bir tartımı dışarıda bırakıyorsun. Bu değerler birbirinden bağımsız dört yeni deney olamaz çünkü her iki alt örneğin iki kaydı ortaktır.",
-    "Bir gözlemi çıkarma kuralı her istatistik için eşit derecede iyi çalışmaz. Ortanca gibi sıçrayabilen istatistiklerde küçük bir örneğin davranışı farklıdır. Büyük bir kayıt çıkarılınca tahminin değişmesi kaydı silmek için kendi başına gerekçe oluşturmaz."
+    "Bir gözlemi çıkarma kuralı her istatistik için eşit derecede iyi çalışmaz. Ortanca gibi sıçrayabilen istatistiklerde küçük bir örneğin davranışı farklıdır. Büyük bir kayıt çıkarılınca tahminin değişmesi kaydı silmek için kendi başına gerekçe oluşturmaz.",
+    "Bir fotoğrafçı rüzgârın şiddetini dört çekimde sallanan bir dalın ucundan ölçmüştü. Son karede dal ötekilerden çok daha uzaktaydı. O kareyi atınca sonuç değişiyordu. Peki o anda kuvvetli bir rüzgâr esmiş olamaz mıydı? Sayının etkisiyle karenin güvenilirliğini ayrı ayrı araştırdık."
   ],
   "core": [
     {
@@ -29,31 +30,54 @@ window.ACELYA_DIGEST["birini-disarida-birakma-jackknife"] = {
     {
       "heading": "Etki",
       "body": "En büyük değerin yokluğunda geriye kalan sayıların ortalaması daha düşüktür. Birini çıkarma ölçeklemesi n için (n − 1) / n oranını kullanır. Bir gözlemi çıkarma kuralı her istatistik için eşit derecede iyi çalışmaz."
+    },
+    {
+      "heading": "Kaydın etkisi ve yönü",
+      "body": "Dört tartımın ortalaması m olsun. Bir tartımın değeri x ise o tartım çıkarıldığında geriye 4m − x toplamı kalır. Üçe bölüp ilk ortalamayı çıkarırsan değişim (m − x)/3 olur. Büyük bir değer çıkarıldığında ortalama aşağı kayar.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Birini Dışarıda Bırakarak Jackknife · hesabı kur</strong>",
+        "Bir gözlemi çıkar. Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
+        "Son tartım 10 gram olduğunda alt ortalamalar 8, 22/3, 20/3 ve 6 gramdır. Merkez 7 gramdır.",
+        "Üç bölü dört düzeltmesiyle standart hata √(5/3) ≈ 1,291 gram bulunur.",
+        "Her kayıt sırayla çıkarıldığında tahminin nasıl oynadığı, kayıt etkisini ve jackknife standart hatasını görünür kılar."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Hesap ve çizime dön</a>. Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
+    "intro": "İlk soruda <a href=\"#bos-tarti\">Bir ağırlığı kaldır</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Bir ağırlığı kaldır",
+        "id": "deney-bos-tarti",
+        "predict": "Dördüncü tartım büyürken onu dışarıda bıraktığın ortalama da büyür mü?",
+        "do": "Dördüncü kaydı dışarıda bırak. Değerini 15’ten 21 grama yükselt.",
+        "observe": "Seçili nokta 6 gramda durur. Sarı çizgi 8,25’ten 9,75 grama gider.",
+        "explain": "Sarı çizgi dört tartımın ortalaması. Noktalar üstten alta birinci, ikinci, üçüncü ve dördüncü kayıt yokken bulduğun değerlerdir."
+      },
       {
         "title": "İki eşit tartım",
         "predict": "“Son tartım” için 8 g seçildiğinde jackknife standart hatası için hangi değeri beklersin?",
         "do": "“Son tartım” sürgüsünü ilk konuma (8 g) al. Tablodaki girdileri incele ve sonucu hesapla.",
         "observe": "Dışarıda kalan kart sırasıyla okunduğunda kalanların ortalaması (g) için tabloda şu değerler görülür: 1 → 7,3333 g, 2 → 6,6667 g, 3 → 6 g, 4 → 6 g. Hesabın sonucu 0,9574 g.",
-        "explain": "Her kayıt yalnız bir kez çıkarılır. Böylece dört alt liste oluşur. Son tartım 10 gram olduğunda alt ortalamalar 8, 22/3, 20/3 ve 6 gramdır. Merkez 7 gramdır. Üç bölü dört düzeltmesiyle standart hata √(5/3) ≈ 1,291 gram bulunur."
+        "explain": "Her kayıt yalnız bir kez çıkarılır. Böylece dört alt liste oluşur. Son tartım 10 gram olduğunda alt ortalamalar 8, 22/3, 20/3 ve 6 gramdır. Merkez 7 gramdır. Üç bölü dört düzeltmesiyle standart hata √(5/3) ≈ 1,291 gram bulunur.",
+        "id": "deney-iki-esit-tartim"
       },
       {
         "title": "Bir gözlemi çıkar",
         "predict": "Son tartım 8 g yerine 14 g olduğunda jackknife standart hatası nasıl değişir? Değişimin yönünü ya da sabit kalma nedenini önce yaz.",
         "do": "İlk ayarı (8 g) oku. Ardından 14 g seçerek aynı göstergeyi karşılaştır.",
         "observe": "Jackknife standart hatası ilk ayarda 0,9574 g, 14 g seçildiğinde 2,1602 g. İki durumda da hesap kuralı aynı.",
-        "explain": "Dört alt ortalamanın kendi ortalamasından kareli farklarını topla. Jackknife varyansı için bu toplamı (n − 1) / n ile çarp. Sonucun karekökü standart hatadır. Ortalama istatistiği için bu ifade sıradan örneklem standart sapmasının √n’ye bölünmesiyle aynı sonucu verir."
+        "explain": "Dört alt ortalamanın kendi ortalamasından kareli farklarını topla. Jackknife varyansı için bu toplamı (n − 1) / n ile çarp. Sonucun karekökü standart hatadır. Ortalama istatistiği için bu ifade sıradan örneklem standart sapmasının √n’ye bölünmesiyle aynı sonucu verir.",
+        "id": "deney-bir-gozlemi-cikar"
       },
       {
         "title": "Son kaydın etkisi",
         "predict": "“Son tartım” için 24 g seçildiğinde elde edeceğin jackknife standart hatası hangi varsayıma bağlı kalır?",
         "do": "“Son tartım” sürgüsünde 24 g seç. Göstergeyi başlangıç değeriyle ve çizimdeki son durumla karşılaştır.",
         "observe": "24 g ayarında jackknife standart hatası 4,5735 g olarak okunur. Başlangıç ayarındaki gösterge 2,1602 g idi.",
-        "explain": "Bir gözlemi çıkarma kuralı her istatistik için eşit derecede iyi çalışmaz. Ortanca gibi sıçrayabilen istatistiklerde küçük bir örneğin davranışı farklıdır. Büyük bir kayıt çıkarılınca tahminin değişmesi kaydı silmek için kendi başına gerekçe oluşturmaz."
+        "explain": "Bir gözlemi çıkarma kuralı her istatistik için eşit derecede iyi çalışmaz. Ortanca gibi sıçrayabilen istatistiklerde küçük bir örneğin davranışı farklıdır. Büyük bir kayıt çıkarılınca tahminin değişmesi kaydı silmek için kendi başına gerekçe oluşturmaz.",
+        "id": "deney-son-kaydin-etkisi"
       }
     ]
   },
@@ -72,13 +96,14 @@ window.ACELYA_DIGEST["birini-disarida-birakma-jackknife"] = {
     }
   ],
   "worked": {
-    "title": "Birini Dışarıda Bırakarak Jackknife · hesabı kur",
-    "prompt": "Bir gözlemi çıkar. Dört tartımın her birini sırayla çıkar. Hangi tartımı çıkardığında ortalama en fazla yer değiştiriyor, bu değişimleri nasıl ölçeklersin?",
+    "title": "Son paketi kaldırınca",
+    "prompt": "3, 6, 9 ve 15 gramlık dört pakette sonuncuyu kaldırınca ortalama kaç gram düşer?",
     "steps": [
-      "Son tartım 10 gram olduğunda alt ortalamalar 8, 22/3, 20/3 ve 6 gramdır. Merkez 7 gramdır.",
-      "Üç bölü dört düzeltmesiyle standart hata √(5/3) ≈ 1,291 gram bulunur."
+      "Toplam 33 gram, ortalama 33/4 = 8,25 gram.",
+      "15 gramı çıkar. Kalan toplam 18 gram.",
+      "Üç paketin ortalaması 18/3 = 6 gram."
     ],
-    "result": "Her kayıt sırayla çıkarıldığında tahminin nasıl oynadığı, kayıt etkisini ve jackknife standart hatasını görünür kılar."
+    "result": "Değişim 6 − 8,25 = −2,25 gramdır. Diğer üç paketi tek tek kaldırdığında daha küçük bir kayma görürsün."
   },
   "misconceptions": [
     {
@@ -125,14 +150,14 @@ window.ACELYA_DIGEST["birini-disarida-birakma-jackknife"] = {
   },
   "quiz": [
     {
-      "question": "Dört kayıttan tek tek çıkarınca hangi sayıda alt ortalama elde edilir?",
+      "question": "En etkili tartım mutlaka yanlış mı ölçülmüştür?",
       "options": [
-        "On iki",
-        "Dört",
-        "Üç"
+        "Evet, en büyük değişim hatayı kanıtlar",
+        "Yalnız etkisine bakarak bilemeyiz",
+        "Evet, kaydı silmek yeterlidir"
       ],
       "answer": 1,
-      "explanation": "Her kayıt yalnız bir kez çıkarılır. Böylece dört alt liste oluşur."
+      "explanation": "Gerçekten ağır bir paket de ortalamayı fazla etkileyebilir. Ölçüm kaydını ayrıca denetlemek gerekir."
     },
     {
       "question": "En yüksek tartım çıkarılırsa kalan ortalama hangi yöne gider?",
@@ -179,5 +204,24 @@ window.ACELYA_DIGEST["birini-disarida-birakma-jackknife"] = {
       "note": "Yeniden örnekleme ile istatistik dağılımı üretme işlemini tanımlar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Ortalamanın en çok hangi tartıma bağlı olduğunu nasıl anlarsın?",
+    "intro": "Dört paketi tarttın. Birinin etiketi silinmiş. Eksik olanın hangi paket olduğu sonucu ne kadar değiştirir? Her paketi bir kez kenara alıp kalanları yeniden tartmak yerine sayıları kullan.",
+    "lens": "Boş iskemledeki değeri oku. Dört işaretin hangisi sarı çizgiden en uzağa gidiyor?",
+    "practice": "Bir tartımın etkisini ölç",
+    "takeaway": "Jackknife yönteminde her seferinde tek bir gözlemi dışarıda bırakıp tahmini yeniden hesaplarsın. Sonuçları karşılaştırırken başlangıçtaki veri grubunu her turda geri kur."
+  },
+  "moments": {
+    "12 birim": {
+      "at": 970,
+      "question": "Son tartım çıkınca sarı çizginin ne kadar soluna geldin?",
+      "description": "Dört tartımın ortalaması 7,5 gram. 12 gramı çıkarınca 6 grama, yani 1,5 gram sola geldin."
+    },
+    "18 birim": {
+      "at": 970,
+      "question": "18 gramı çıkarmak neden kalanların ortalamasını yine 6 yapıyor?",
+      "description": "Kalan tartımlar 4, 6 ve 8 gram. Dört tartımın birlikte verdiği ortalama ise bu kez 9 gram."
+    }
+  }
 };

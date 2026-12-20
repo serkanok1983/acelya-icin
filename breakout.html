@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Topun giriş ve çıkış izlerinden çarptığı yüzü bul. Yatay adımı değiştir, sonra raketin merkezinden uzakta bir vuruş dene.">
+  <meta name="description" content="Bir tuğlanın köşesine yaklaşan top hangi yana seker? Sağa doğru hızı dörtte tut. Duvarı dikey konuma getirip iki okun uçlarını karşılaştır.">
   <title>Breakout</title>
   <style>
     * { box-sizing: border-box; }
@@ -30,7 +30,7 @@
       position: relative;
       z-index: 3;
     }
-    .hud h1 {
+    .hud h2 {
       margin: 0 0 4px;
       font-size: clamp(1rem, 4vw, 1.5rem);
       font-weight: 600;
@@ -68,29 +68,55 @@
     @media (pointer: coarse) { .touch-note { display: inline; } }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="breakout">
+<body class="app-page game-lesson" data-page="breakout">
 
-<header class="hud">
-  <h1>Breakout</h1>
-  <div id="score">Skor: <span id="scoreValue">0</span></div>
-  <div class="controls"><button type="button" id="btnNew">Yeni Oyun</button></div>
-  <p class="hint">← → veya yatay kaydır · Tüm tuğlaları kır<span class="touch-note"> · Dikey kaydırma sayfayı kaydırır</span></p>
-</header>
-
-<div class="game-stage">
-  <canvas id="breakoutCanvas" width="800" height="500" role="img" aria-label="Breakout oyun alanı"></canvas>
-</div>
-
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="sekme-bilesenleri" aria-labelledby="sekme-bilesenleri-baslik">
+  <h3 id="sekme-bilesenleri-baslik">Hangi ok tersine dönüyor?</h3>
+  <p>Sağa doğru hızı dörtte tut. Duvarı dikey konuma getirip iki okun uçlarını karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Giriş ve çıkış izleri ile çarpışmadan önce ve sonra bir saniyede alınan yatay ve düşey yollar" aria-describedby="sekme-bilesenleri-sonuc">
+    <defs><linearGradient id="sekme-bilesenleri-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sekme-bilesenleri-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sekme-bilesenleri-a">Sağa doğru hız <b></b></label><input id="sekme-bilesenleri-a" type="range" min="1" max="7" step="1" value="4" data-unit=" birim/sn"></div>
+  <label for="sekme-bilesenleri-b"><input type="checkbox" id="sekme-bilesenleri-b">Dikey duvara çarptır</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Geliş açısını değiştir">Geliş açısını değiştir</button>
+    <label for="sekme-bilesenleri-hiz">Hız</label>
+    <select id="sekme-bilesenleri-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sekme-bilesenleri-sonuc" for="sekme-bilesenleri-a sekme-bilesenleri-b"></output>
+  <p>Sağ ve aşağı yönleri pozitif sayıyoruz. Çizim tek bir düz yüzle teması gösteriyor.</p>
+</section>
 <section class="lesson-measure" aria-labelledby="measureLabel">
   <label id="measureLabel" for="measureSetting">Üç birim inerken kaç birim sağa gitsin?</label>
   <input type="range" id="measureSetting" min="1" max="9" value="4">
   <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
 </section>
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
+<header class="hud">
+  <h2>Breakout</h2>
+  <div id="score">Skor: <span id="scoreValue">0</span></div>
+  <div class="controls"><button type="button" id="btnNew">Yeni Oyun</button></div>
+  <p class="hint">← → veya yatay kaydır · Tüm tuğlaları kır<span class="touch-note"> · Dikey kaydırma sayfayı kaydırır</span></p>
+</header>
 
+
+<div class="game-stage">
+  <canvas id="breakoutCanvas" width="800" height="500" role="img" aria-label="Breakout oyun alanı"></canvas>
+</div>
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
 (function () {
   "use strict";
@@ -125,10 +151,10 @@
   function resizeGame() {
     const hud = document.querySelector(".hud");
     if (!hud) return;
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const padX = 20;
     const padY = 16;
-    const availW = window.innerWidth - padX;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
     const availH = Math.min(window.innerHeight - hudBottom - padY, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
     const scale = Math.min(availW / GAME_W, availH / GAME_H, 1.5) * 0.98;
     const w = Math.max(260, GAME_W * scale);
@@ -175,6 +201,7 @@
   }
 
   document.addEventListener("keydown", function (e) {
+    if (!AcelyaPlay.accepts(e)) return;
     if (gameOver && (e.code === "Space" || e.key === "Enter")) {
       e.preventDefault();
       newGame();
@@ -397,7 +424,7 @@
       frameAccumulator -= fixedStep;
     }
     draw();
-    requestAnimationFrame(gameLoop);
+    AcelyaPlay.frame(gameLoop);
   }
 
   function newGame() {
@@ -419,8 +446,21 @@
 
   document.getElementById("btnNew").addEventListener("click", newGame);
   newGame();
-  requestAnimationFrame(gameLoop);
+  AcelyaPlay.frame(gameLoop);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sekme-bilesenleri", ({line,label,arrow,dot,mint,gold,grid,fmt},a,b)=>{
+ const x=176,y=99,u=b?-a:a,v=b?3:-3;
+ if(b)line(x,12,x,187,gold,5);else line(30,y,322,y,gold,5);
+ line(x-a*20,y-60,x,y-60,grid,2,"4 5");line(x,y-60,x,y,grid,2,"4 5");
+ line(x,y,x,y+20*v,grid,2,"4 5");line(x,y+20*v,x+20*u,y+20*v,grid,2,"4 5");
+ arrow(x-a*20,y-60,x-3*a,y-9);arrow(x,y,x+20*u,y+20*v,mint);dot(x,y,5,mint);
+ label(176,208,"Sağa   "+a+" → "+fmt(u),mint);
+ label(176,231,"Aşağı   3 → "+fmt(v));
+ return (b?"Yatay":"Düşey")+" bileşen yön değiştirdi. Top her iki yolda da bir saniyede "+fmt(Math.hypot(a,3))+" birim ilerliyor.";
+});
 </script>
 </body>
 </html>

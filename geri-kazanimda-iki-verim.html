@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Geri Kazanımda Toplama ve Ayırma · Açelya’nın Yeri</title>
-  <meta name="description" content="Yirmi balyanın onunu tesise taşı. Ayırma verimi %90 ise mahalledeki ambalajların neden yalnız %45’i çıkışa ulaşıyor? Bantta her balyayı izle.">
+  <meta name="description" content="Aynı miktarı geri kazanan iki mahalle neden farklı çözümler arar? Önce %60 topla, %80 ayır. Sonra oranların yerini değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="geri-kazanimda-iki-verim">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Geri Kazanımda Toplama ve Ayırma</h1><p>Bir ton ambalajı yirmi balyaya ayır. Tesis kapısında ve çıkışta iki farklı yüzde hesaplarken hangi kütleyi temel aldığını yaz.</p></header>
+    <section class="field-study" data-after-concepts id="iki-elek" aria-labelledby="iki-elek-baslik">
+  <h3 id="iki-elek-baslik">Bin kilonun nereye gittiğini bul</h3>
+  <p>Önce %60 topla, %80 ayır. Sonra oranların yerini değiştir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Başlangıç kütlesinden toplanmayan, ayrılmayan ve geri kazanılan kısımlara ayrılan akış" aria-describedby="iki-elek-sonuc">
+    <defs><linearGradient id="iki-elek-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-elek-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-elek-a">Toplanan pay <b></b></label><input id="iki-elek-a" type="range" min="0" max="100" step="5" value="60" data-unit="%"></div>
+  <div class="field-row"><label for="iki-elek-b">Ayırma verimi <b></b></label><input id="iki-elek-b" type="range" min="0" max="100" step="5" value="80" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Toplamayı artır">Toplamayı artır</button>
+    <label for="iki-elek-hiz">Hız</label>
+    <select id="iki-elek-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-elek-sonuc" for="iki-elek-a iki-elek-b"></output>
+  <p>İnce pembe izler sonraki aşamaya geçmeyen miktarı gösterir. İşlem sırasında dışarıdan malzeme eklenmediğini varsayıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="%" data-unit="kg" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Tesisin kapısına kaç kilogram geliyor?</h2>
       <p>Başlangıçta 1.000 kg ambalaj var. Bu kez ne kadarının toplanacağını sen belirle. Toplanan kütleyi bir denemede %90, diğerinde %60 verimle ayırırsan hedef çıkışa kaç kilogram ulaşır?</p>
@@ -45,5 +65,23 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Her denemede yalnızca toplanan ambalaj ayırma hattına giriyor.</p><p>Hedef çıkış (kg) = 1.000 × toplama oranı × ayırma verimi. Yüzdeleri önce 100’e böl.</p><p>Tek tür ambalajı ve tek dönemi izliyoruz. Ayırmadan sonraki işlemleri veya çıkıştan ne kadar yeni ürün yapılacağını bu hesap göstermiyor.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-elek", ({box,label,path,mint,gold,blue,fmt},r,k)=>{
+ const l=r*10,s=l*k/100;
+ for(const [i,x,n,c] of [[0,1000,"Oluşan",blue],[1,l,"Toplanan",gold],[2,s,"Kazanılan",mint]]){
+   const y=44+69*i;
+   label(176,y-11,n+"  "+fmt(x)+" kg",c);
+   box(26,y,300,19,"#304761",2);box(26,y,.3*x,19,c,2);
+   if(i<2){
+     const w=.3*(i?s:l);
+     if(w)box(26,y+19,w,6,c,0);
+     if(.3*x>w)box(26+w,y+19,.3*x-w,6,"#fa9c95",0);
+   }
+ }
+ label(176,230,"Toplam verim  %"+fmt(s/10),mint);
+ return "Mahallede kalan "+fmt(1000-l)+" kg. Tesiste ayrılamayan "+fmt(l-s)+" kg. Geri kazanılan "+fmt(s)+" kg.";
+});
+</script>
 </body>
 </html>

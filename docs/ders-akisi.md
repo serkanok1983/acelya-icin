@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 404/500 ders tamamlandı.** İlk sekiz dersin ardından 33 turda 396 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada istatistiksel çıkarım ve ölçüm hataları var. Kalan 96 ders 8 tura ayrıldı.
+**20 Aralık 2026 · 500/500 ders tamamlandı.** İlk sekiz dersin ardından [41 turda](ders-akisi-turlari.md) 492 dersi yeniledik. Aşağıdaki ders bağlantıları doğrudan alıştırmaları açar.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -738,6 +738,166 @@ Bir saçak duvara gölge düşürdüğünde camın hangi kısmı hâlâ ışık 
 
 Önceki sürümdeki 406 deney ve 120 yeni örnek sorusuna deneme yanıtları ile gözlemler kaydettik. Güncel soruları yanıtladığımızda 526 kaydın tamamında eski ve yeni yanıtlar defterde birlikte açıldı.
 
+## İstatistiksel çıkarım ve ölçüm hataları turu
+
+İki sınav listesinin satırlarını kaydırınca aynı öğrencinin yanıtları birbirinden kopuyor. Ortalama fark değişmese bile hangi öğrencinin ilerlediği hakkındaki yargı değişebiliyor. Öğrenci bu kez kayıtları kimlikleriyle eşliyor ve iki hesabın nerede ayrıldığını gösteriyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Rafların seçilme olasılığı](https://serkanok1983.github.io/acelya-icin/dahil-olma-olasiligi-ve-toplam.html#raf-agirligi) | Aynı kitap sayısını iki seçim kuralıyla tartıp eşit katkı veren farklı raflar buluyor. | Altı kitaplık bir raf toplam tahminine hangi koşulda sekiz kitaplık raf kadar katkı yapabilir? |
+| [Eşleştirilmiş farklar](https://serkanok1983.github.io/acelya-icin/eslestirilmis-farklar-ve-kimlik.html#es-kartlari) | Sınav listesini kaydırıp satır hesabıyla kimlik hesabının hangi sonucu değiştirdiğini inceliyor. | Sınıfın ortalama kazancı doğru çıkıyorsa her öğrencinin iki puanı doğru eşleşmiş midir? |
+| [Bootstrap ortalamaları](https://serkanok1983.github.io/acelya-icin/bootstrap-ortalamalarinin-tam-dagilimi.html#cekilis-izleri) | Bir ortalamaya ulaşan tüm sıraları belirleyip üç taşın değerlerini birlikte kaydırıyor. | Üç taşın her birine üç eklenirse en kalabalık kart grubunun sayısı değişir mi? |
+| [Permütasyon sınaması](https://serkanok1983.github.io/acelya-icin/permutasyonla-tam-etiket-sinamasi.html#etiket-cifti) | Altı dağıtım içinden gözleneni seçip tek ve iki yönlü sınamalarla karşılaştırıyor. | Gözlenen fark +2 ise sağdaki uçla iki ucu birlikte saymak aynı sonucu verir mi? |
+| [Jackknife](https://serkanok1983.github.io/acelya-icin/birini-disarida-birakma-jackknife.html#bos-tarti) | Ağırlıkları sırayla ayırarak tahmini en çok oynatan kaydı arıyor. | Dördüncü tartım büyürken onu dışarıda bıraktığın ortalama da büyür mü? |
+| [Kısmi tanımlama](https://serkanok1983.github.io/acelya-icin/eksik-yanitta-kismi-tanimlama.html#kapali-pusula) | Ek zarfları açarak çoğunluk sonucunu kesinleştiren ilk sayıyı belirliyor. | Kırk kişinin on beşi evet demişse kaç ek evet oyuyla çoğunluk kesinleşir? |
+| [İki yöntemin uyumu](https://serkanok1983.github.io/acelya-icin/iki-yontem-arasinda-uyum.html#uyum-bandi) | İzin verilen farkı belirleyip iki cetvelin tek tek hangi parçalarda uyuştuğunu izliyor. | Ortalama fark sıfırsa beş parçanın hepsi 1 mm’lik sınıra uyar mı? |
+| [Gösterge adımı](https://serkanok1983.github.io/acelya-icin/sayisal-gostergenin-kuantalama-araligi.html#ekran-esigi) | Gösterge adımını değiştirerek aynı gerçek uzunluğun hangi sayıya yuvarlandığını buluyor. | Gerçek uzunluk 10,50 mm olduğunda 0,2 mm ve 1 mm adımlı göstergeler ne yazar? |
+| [Kalibrasyon](https://serkanok1983.github.io/acelya-icin/kalibrasyon-dogrusundan-geri-okuma.html#kalibrasyon-kesi) | Göstergeyi sabit tutup duyarlılığı değiştiriyor ve yatay eksenden sıcaklığı okuyor. | Aynı 54 okumasında duyarlılığı artırırsan hesaplanan sıcaklık hangi yönde değişir? |
+| [Sürüklenme](https://serkanok1983.github.io/acelya-icin/iki-referans-arasinda-suruklenme.html#ara-denetim) | Uçlarda aynı sonucu veren iki hata eğrisinin ara düzeltmelerini karşılaştırıyor. | Başta ve sonda aynı hataları ölçmek aradaki düzeltmeyi tek başına belirler mi? |
+| [Paralaks](https://serkanok1983.github.io/acelya-icin/ibre-ve-cetvelde-paralaks.html#goz-hizasi) | Bakış yönünü ve ibre yüksekliğini değiştirip görünür kaymanın yönünü buluyor. | İbre cetvele değse sağdan veya soldan okumak hâlâ fark yaratır mı? |
+| [Ortak hata](https://serkanok1983.github.io/acelya-icin/ortak-hatanin-farka-etkisi.html#cift-cetvel) | İki uçtaki ortak kaymayı ve ölçek çarpanını değiştirip toplamla farkı karşılaştırıyor. | İki okumaya aynı sayıyı eklemek ve ikisini aynı sayıyla çarpmak farkı aynı biçimde mi etkiler? |
+
+## Ölçüm, geometri ve arazi kesitleri turu
+
+Bir ibreye iki yandan baktığımızda neden iki ayrı değer okuruz? Öğrenci önce göz hizasını, sonra ibrenin cetvelden uzaklığını değiştiriyor. Arazi kesitinde de aynı yamacı iki ayrı düşey ölçekte çizip görünüşe aldanmadan eğimi hesaplıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Histerezis](https://serkanok1983.github.io/acelya-icin/yuku-artirip-azaltirken-histerezis.html#iki-kol) | Yükleme ve boşaltma okumalarını birlikte kaydırıp aralarındaki açıklığı ölçüyor. | İki okumaya aynı düzeltmeyi eklemek yükleme ile boşaltma arasındaki farkı giderebilir mi? |
+| [Çevrim süresi](https://serkanok1983.github.io/acelya-icin/cok-cevrimde-sure-olcumu.html#tepe-sayisi) | Tek bir zamanlama hatası sınırını artan çevrim sayısına bölüp karşılaştırıyor. | Aynı zamanlama sınırında on bir tepeyi saydığında hatayı ona mı on bire mi bölersin? |
+| [Terazinin kolları](https://serkanok1983.github.io/acelya-icin/terazi-kollarini-degistirme.html#destegin-yeri) | Aynı taşın kefesini ve kol uzunluğunu değiştirip iki tartımın çarpımını kontrol ediyor. | Sol kol sağdan uzunsa taşı sola koyduğunda karşı kefeye daha çok mu daha az mı ağırlık gerekir? |
+| [Euler bağıntısı](https://serkanok1983.github.io/acelya-icin/cokyuzlu-euler-bagintisi.html#prizma-kosegen) | Prizmanın yan yüzlerini üçgenlere bölüp her yeni ayrıtın hesaptaki karşılığını buluyor. | Dörtgen bir yan yüzü köşegenle ikiye bölersen köşe eksi ayrıt artı yüz değişir mi? |
+| [Yuvarlama sırası](https://serkanok1983.github.io/acelya-icin/toplama-oncesi-yuvarlama.html#onda-bir) | Aynı boydaki levhaların sayısını artırıp erken yuvarlamanın toplamı hangi yönde değiştirdiğini görüyor. | Her levhayı onda bire yuvarlamak toplamı yalnızca küçültür mü? |
+| [Arazi kesiti](https://serkanok1983.github.io/acelya-icin/es-yukselti-cizgilerinden-arazi-kesiti.html#tepe-yeri) | Zirveyi doğuya taşıyıp aynı yükseklik farkının iki eğime nasıl dağıldığını görüyor. | Zirve doğu ucuna yaklaşırken eğrilerin hangi yanda sıklaşmasını beklersin? |
+| [Eğim ve açı](https://serkanok1983.github.io/acelya-icin/yuzde-egim-ve-egim-acisi.html#aci-izdusu) | Eğik yolun uzunluğunu ve açısını ayrı ayrı değiştirerek yüzde eğimin paydasını buluyor. | Yüz metrelik yolda elli metre yükselmek eğimin yüzde elli olduğunu gösterir mi? |
+| [Çizgi ölçek](https://serkanok1983.github.io/acelya-icin/baski-boyutunda-cizgi-olcek.html#olcek-kopyasi) | Aynı yolu büyütülmüş ve küçültülmüş iki baskıda ölçek çubuğuyla ölçüyor. | Baskıyı yarıya indirip ölçek çubuğunu değiştirmezsen hangi uzunluğu okursun? |
+| [Semt açısı](https://serkanok1983.github.io/acelya-icin/koordinat-farkindan-semt-acisi.html#kuzey-yayi) | Doğu ve kuzey farklarının işaretini değiştirerek hedefin bölgesini ve açısını belirliyor. | Doğu ve kuzey farkları birlikte sıfıra gelince pusulada hangi yönü gösterebilirsin? |
+| [İki kot arasında konum](https://serkanok1983.github.io/acelya-icin/iki-kot-arasinda-es-yukselti-yeri.html#yamac-kirigi) | Yamacın orta noktasına farklı kotlar verip su çizgisinin konumunu karşılaştırıyor. | İki uç aynı yüksekliklerde kalsa bile ortadaki ölçüm kıyı tahminini değiştirebilir mi? |
+| [Düşey abartı](https://serkanok1983.github.io/acelya-icin/arazi-profilinde-dusey-abarti.html#gercek-yamac) | Düşey büyütme oranını değiştirip gerçek eğim ile çizimdeki açıyı karşılaştırıyor. | Çizimde 45° görünen bir yamaç arazide yalnızca %20 eğimli olabilir mi? |
+| [Kapanmazlık](https://serkanok1983.github.io/acelya-icin/kapali-guzergahta-kapanmazlik.html#donus-vektoru) | Aynı büyüklükte iki kapanmazlık için gereken dönüş oklarının yönünü karşılaştırıyor. | Son nokta üç metre doğu yerine üç metre batıda kalsaydı dönüş yolunun uzunluğu değişir miydi? |
+
+## Haritada konum ve kent içi ulaşım turu
+
+Geçidi birkaç metre kaydırınca yol her zaman uzar mı? Öğrenci iki kapı arasında yürünecek mesafeyi ölçüyor. Toplu ulaşım örneğinde ise iki aracın kalkış zamanlarını değiştirerek birkaç dakikalık kaymanın bütün bir sefer aralığına mal olabildiği durumu buluyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Kıyı sınırı](https://serkanok1983.github.io/acelya-icin/raster-hucrelerinde-kiyi-siniri.html#kiyi-kareleri) | Kıyıyı sabit tutup hücre boyunu küçültüyor, alan hatasının büyüklüğünü ve yönünü karşılaştırıyor. | Aynı kıyıyı daha küçük karelerle gösterince hatanın yönü değişebilir mi? |
+| [Raster konumu](https://serkanok1983.github.io/acelya-icin/raster-satir-sutundan-harita-konumu.html#piksel-merkezi) | Seçili hücrenin köşesinden merkezine iki vektörün yarısını kullanarak geçiyor. | Izgara eğikken hücre merkezi köşenin tam çaprazında haritada hangi yöne düşer? |
+| [Mercator](https://serkanok1983.github.io/acelya-icin/mercator-izdusumunde-yerel-alan.html#iki-park) | Küçük parkın enlemini değiştirerek iki farklı alanı haritada eşit gösteriyor. | Gerçekte yarı büyüklükteki bir park haritada öteki parkı hangi enlemde yakalar? |
+| [Sefer aralığı](https://serkanok1983.github.io/acelya-icin/sefer-araligi-ve-bekleme.html#bekleme-payi) | Sefer aralığını ve yolcunun bekleme sınırını değiştirip sınırı aşanların payını buluyor. | Ortalama bekleme süresi farklı iki hatta beş dakikadan uzun bekleyenlerin payı aynı kalabilir mi? |
+| [Aktarma](https://serkanok1983.github.io/acelya-icin/aktarma-penceresi-ve-esgudum.html#son-adim) | Gecikmeyi sabit tutup yürüyüşü birer dakika uzatarak kaçırdığı ilk bağlantıyı buluyor. | Bir dakika daha yürümek hangi durumda kalkışını altı dakika geciktirir? |
+| [Durak aralığı](https://serkanok1983.github.io/acelya-icin/durak-araligi-ve-erisim-suresi.html#iki-komsu) | İki durağı kaldırıp önce bir evin yolunu, sonra tüm cadde için ortalamayı okuyor. | Durak aralığı iki katına çıkınca herkes iki kat mı yürür? |
+| [İki kapıda biniş](https://serkanok1983.github.io/acelya-icin/kapida-binis-ve-durus.html#kapi-suresi) | İki kapıya aynı sayıda yolcu veriyor, sonra geçiş sürelerine göre sırayı yeniden düzenliyor. | Arka kapıdan bir yolcunun geçişi iki kat uzun sürüyorsa 24 kişiyi nasıl paylaştırırsın? |
+| [Bisikletle erişim](https://serkanok1983.github.io/acelya-icin/bisiklet-erisim-izi.html#kopruya-kadar) | Yol uzunluğunu süre bütçesiyle karşılaştırıp hedefe ulaşabildiği son köprü konumunu buluyor. | Yedi dakikan varsa iki kıyı boyunca toplam kaç metre fazladan sürebilirsin? |
+| [Kaldırım genişliği](https://serkanok1983.github.io/acelya-icin/kaldirimda-kesintisiz-genislik.html#ortak-kesit) | Panoyu ileri kaydırıp daralan bölümün uzunluğu ile o bölümdeki açıklığı ayrı ayrı ölçüyor. | Dar bölümün boyu kısaldığında en dar geçişin eni de hemen artar mı? |
+| [Taban oturumu](https://serkanok1983.github.io/acelya-icin/emsal-ve-taban-oturumu.html#bahce-payi) | Aynı parselde kat sayısını ve emsali değiştirip açık alanı sabit tutan çiftleri buluyor. | Dört katlı bir binanın emsali 1,2’den 1,8’e çıkarsa bahçenin büyüklüğünü kaç katla korursun? |
+| [Yaya geçidi](https://serkanok1983.github.io/acelya-icin/yaya-gecidinde-dolambac.html#iki-kapi-gecit) | Geçidi hareket ettirerek yürüyüşü uzatmayan konumların iki ucunu belirliyor. | Geçidi başka bir noktaya alıp toplam yürüyüşü sabit tutabilir misin? |
+| [Yolcu-kilometre](https://serkanok1983.github.io/acelya-icin/yolcu-kilometre-ve-yolculuk.html#yolcu-alani) | Ara durağı taşıyıp araçtan inen kişilerin fazladan gittiği mesafeyi toplamda arıyor. | Ara durağı bir kilometre ileri alırsan neden her yolcu toplamı artırmaz? |
+
+## Su, havza ve doğal kaynaklar turu
+
+İki dere aynı suyu taşısa bile en yüksek debileri farklı anlarda görülebilir. Öğrenci bir koldan gelen suyu geciktirip birleşme yerindeki en yüksek debiyi ve geçen toplam suyu ayrı ayrı okuyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Hidrograflar](https://serkanok1983.github.io/acelya-icin/havza-hidrograflari.html#kollar-bulusunca) | İki dere kolundan birini geciktirip toplam hacimle en yüksek debinin nasıl değiştiğini ölçüyor. | İki dere kolundan aynı hacimler akarken birleşim yerindeki en yüksek debi yarıya inebilir mi? |
+| [Kök bölgesi](https://serkanok1983.github.io/acelya-icin/kok-bolgesi-su-deposu.html#kok-yagis) | Bitkinin su tüketiminden önce ve sonra yağan eşit miktardaki yağmuru karşılaştırıyor. | Yağmur sabah yerine akşam yağarsa kökler için gün sonunda kaç milimetre fazla su kalır? |
+| [Geçirimsiz yüzey](https://serkanok1983.github.io/acelya-icin/gecirimsiz-yuzey-ve-akis.html#meydan-suyu) | Aynı büyüklükteki iki farklı zeminin yüzey akışını ne kadar azalttığını hesaplıyor. | Meydanın beşte birini açmak kolektöre giden suyu hangi durumda daha çok azaltır? |
+| [Sarnıçta taşma](https://serkanok1983.github.io/acelya-icin/cati-sarnici-ve-tasma.html#iki-saganak) | İki yağış arasında sarnıçtan su çekip ikinci yağıştan tutulan payı ölçüyor. | İlk yağmur sarnıcı doldurduysa ikinciden gelen suyun tamamı hangi durumda içeride kalır? |
+| [Gölde kalış](https://serkanok1983.github.io/acelya-icin/golde-suyun-kalis-suresi.html#golun-yarisi) | Kalış süresini değiştirip ilk suyun yarısının kaldığı günü eğriden okuyor. | İlk suyun yarısının ayrılması için ortalama kalış süresinin yarısı yeterli mi? |
+| [Karın su eşdeğeri](https://serkanok1983.github.io/acelya-icin/karin-su-esdegeri.html#kar-sikismasi) | Otuz santimetrelik örtüyü sıkıştırıp yoğunlukla eriyen suyun yüksekliğini karşılaştırıyor. | Kütle kaybı olmadan karın kalınlığını yarıya indirirsen su eşdeğeri ne olur? |
+| [Su bütçesi](https://serkanok1983.github.io/acelya-icin/havza-su-butcesi.html#aydan-aya) | İki ayın yağışlarını yer değiştirip ilk ay sonundaki depoyu ve dönem toplamını karşılaştırıyor. | Dönem sonunda aynı suyu bırakan iki yağış takvimi ilk ayın sonunda da aynı sonucu verir mi? |
+| [Darcy akışı](https://serkanok1983.github.io/acelya-icin/darcy-yuku-ve-egim.html#iki-yuk) | İletkenliği ve su düzeyini ayrı değiştirerek akışın hızlanmasıyla yön değiştirmesini ayırıyor. | İletkenliği artırarak akışı tersine çevirebilir misin? |
+| [Bitki katsayısı](https://serkanok1983.github.io/acelya-icin/bitki-katsayisi-ve-su-talebi.html#iki-evre) | Örtünün sıklaştığı günü kaydırıp her evrenin su kaybını dönem toplamında izliyor. | Hava koşulları aynıyken sık örtü dönemi bir gün geç başlarsa on günlük kayıp ne kadar değişir? |
+| [Özgül verim](https://serkanok1983.github.io/acelya-icin/akiferde-ozgul-verim.html#su-paylari) | Sabit gözenek oranında özgül verimi değiştirip suyun ne kadarının zeminde kaldığını buluyor. | Gözeneklerin toplam hacmini bilirsen su tablası düştüğünde çıkacak suyu doğrudan hesaplayabilir misin? |
+| [Pompajlı depolama](https://serkanok1983.github.io/acelya-icin/pompajli-depolamada-enerji.html#enerji-donusu) | Pompa ve üretim verimlerini değiştirerek her aşamada ne kadar enerjinin geri alınamadığını ölçüyor. | Pompa ile üretim düzeneği ayrı ayrı %80 verimliyse verdiğin elektriğin yüzde kaçı geri döner? |
+| [Rüzgârın gücü](https://serkanok1983.github.io/acelya-icin/ruzgar-hizinin-dagilimi.html#ruzgar-saati) | Ortalama hızı koruyup rüzgârlı saatlerin günün enerjisindeki payını hesaplıyor. | Günün yalnız dörtte birinde daha hızlı esen rüzgâr günlük enerjinin yarısından çoğunu taşıyabilir mi? |
+
+## Enerji ve malzeme kullanımı turu
+
+Günün en yoğun saatlerini yan yana getirince atölyenin güç sınırını kaç saat aştığı anlaşılıyor. Öğrenci sınır çizgisini değiştirip çizginin üstünde kalan alanı hesaplıyor. Sonra bu grafikten hangi saatte işe başlanacağını neden çıkaramadığını açıklıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Yük ve süre](https://serkanok1983.github.io/acelya-icin/yuk-sure-egrisi.html#tepe-saat) | Saatlik güçleri yeniden sıralayıp seçilen eşiğin üzerinde kalan alanı ölçüyor. | Atölye 5 kW sınırını kaç saat aşıyor ve bu saatlerde sınırın üstünde kaç kWh tüketiyor? |
+| [Kapasite faktörü](https://serkanok1983.github.io/acelya-icin/kapasite-faktoru-ve-tam-yuk-saati.html#uretim-seridi) | Gücü azaltırken aynı üretimi koruyacak çalışma süresini buluyor. | Yarım güçte sekiz saatlik üretimi tam güçte kaç saatte elde edersin? |
+| [Yerinde tüketim](https://serkanok1983.github.io/acelya-icin/yerinde-elektrik-kullanimi.html#gunduz-payi) | Evdeki işlerin saatini değiştirip şebekeden alınan ve şebekeye verilen enerjiyi ayırıyor. | Bir işi gündüze taşımak hangi noktadan sonra alış sayacını artık yavaşlatmaz? |
+| [Panel sıcaklığı](https://serkanok1983.github.io/acelya-icin/fotovoltaikte-sicaklik-katsayisi.html#panel-esigi) | Başlangıç gücünü değiştirip sıcaklık arttığında iki panelin sıralamasının nerede değiştiğini arıyor. | 25 °C’de 10 W önde olan panelin üstünlüğü 45 °C’de de sürer mi? |
+| [Isı hattı](https://serkanok1983.github.io/acelya-icin/bolgesel-isida-hat-kaybi.html#boru-suresi) | Uzunluğu değiştirip yalıtımın metre başına sağladığı kazancın hangi dolambaçta tükendiğini ölçüyor. | Metre başına daha az ısı kaçıran boru hangi uzunlukta kısa hatla aynı kayba ulaşır? |
+| [Isı pompası](https://serkanok1983.github.io/acelya-icin/isi-pompasinda-mevsimsel-performans.html#kis-paylari) | Soğuk dönem ısısını ve pompanın o dönemdeki performansını değiştirerek elektrik payını izliyor. | Isının yarısı soğuk günlerde verilirken elektriğin üçte ikisi neden o günlerde harcanır? |
+| [Işığın geliş açısı](https://serkanok1983.github.io/acelya-icin/panel-duzleminde-isik-acisi.html#isik-demeti) | Paneli döndürüp alanı artırarak aynı ışık gücünü yakalayan iki düzen kuruyor. | Eğik duran iki metrekarelik panel hangi açıda ışığı dik alan bir metrekarelik panelle eşitlenir? |
+| [Bekleme gücü](https://serkanok1983.github.io/acelya-icin/bekleme-gucu-ve-yillik-tuketim.html#bekleme-dizisi) | Aygıt sayısı arttıkça bekleme süresini azaltıp toplam tüketimi sabit tutuyor. | Dört aygıtın yirmi saatte harcadığı bekleme enerjisini sekiz aygıt kaç saatte harcar? |
+| [Çizgisel ısı köprüsü](https://serkanok1983.github.io/acelya-icin/birlesimlerde-isil-kopru.html#cerceve-payi) | Cam alanını koruyarak bölme yönünün birleşim uzunluğuna etkisini hesaplıyor. | 6 × 3 metrelik açıklığı yatay veya düşey olarak iki eşit pencereye bölersen ek kayıp aynı olur mu? |
+| [İadeli kaplar](https://serkanok1983.github.io/acelya-icin/iadeli-kaplarda-donus-orani.html#raf-omru) | İade ihtimalini seçip tur başında kullanılan kapları sayıyor ve son iade sayısıyla karşılaştırıyor. | Yüz kapla başlarsak ve her turda kapların %80’i dönerse ilk üç turda toplam 300 kullanıma ulaşır mıyız? |
+| [Geri kazanım](https://serkanok1983.github.io/acelya-icin/geri-kazanimda-iki-verim.html#iki-elek) | Toplama ve ayırma oranlarının yerini değiştirip aynı çıktıda kaybın nasıl dağıldığını inceliyor. | İki yüzdeyi yer değiştirince geri kazanılan miktar aynı kalıyorsa kayıplar da aynı yerde mi olur? |
+| [Karbon geri ödeme süresi](https://serkanok1983.github.io/acelya-icin/karbon-geri-odeme-suresi.html#salim-terazisi) | İlk yılları sabit tutup sonraki yıllarda azalan tasarrufun eşitlik anını nasıl değiştirdiğini ölçüyor. | İlk üç yılda toplam 90 kg CO₂e, ardından yılda 10 kg CO₂e önlenirse ilk 120 kg ne zaman karşılanır? |
+
+## Gelir, üretim, bölüşüm ve temsil turu
+
+Alt yarının gelir payı aynı kaldığında eşitsizlik de aynı mı kalır? Öğrenci dağılımın diğer noktalarını oynatıp Lorenz eğrisinin altında kalan alanı inceliyor. Oylama örneğinde bir üyenin ağırlığıyla sonucu değiştirebildiği durumların sayısını karşılaştırıyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Lorenz ve Gini](https://serkanok1983.github.io/acelya-icin/lorenz-egrisi-ve-gini.html#gelir-noktasi) | Alt yarının gelir payını sabit tutup dağılımın diğer noktalarına ve Gini katsayısına bakıyor. | İlk iki kişi aynı toplam geliri alırken Gini katsayısı değişebilir mi? |
+| [Yoksulluk açığı](https://serkanok1983.github.io/acelya-icin/yoksulluk-acigi.html#acik-hedefi) | Eşiği sabit tutup desteği iki hane arasında bölerek açıkların toplamıyla hane sayısını karşılaştırıyor. | Toplam açık aynı kalırken eşik altında kalan hane sayısı değişebilir mi? |
+| [Eşdeğer gelir](https://serkanok1983.github.io/acelya-icin/esdeger-hane-geliri.html#sofra-olcegi) | Çocukların yaş grubunu değiştirerek kişi başına gelirle eşdeğer gelirin nasıl ayrıldığını izliyor. | Haneye yeni biri katılmadan eşdeğer gelir neden azalabilir? |
+| [Fiyat endeksleri](https://serkanok1983.github.io/acelya-icin/laspeyres-ve-paasche.html#sepet-miktari) | Yirmi meyvelik iki sepette miktarı ve elma fiyatını değiştirip endeksleri karşılaştırıyor. | Pahalılaşan üründen daha çok alınırsa hangi sepet daha büyük fiyat artışı gösterir? |
+| [Büyümeye katkı](https://serkanok1983.github.io/acelya-icin/buyumeye-katki.html#atolye-tartisi) | Başlangıçtaki üretimi yeniden dağıtıp karşıt yöndeki iki değişimin birbirini ne zaman dengelediğini buluyor. | A %10 büyürken B %15 küçülüyorsa toplam üretim hangi başlangıç dağılımında değişmez? |
+| [Dış ticaret haddi](https://serkanok1983.github.io/acelya-icin/dis-ticaret-hadleri.html#sandik-degisi) | İhracat miktarını sabit tutarak göreli fiyatların alınabilen sandık sayısına etkisini ölçüyor. | Satış fiyatın yükselse bile aynı miktar ürünle daha az sandık alabilir misin? |
+| [İşgücüne katılım](https://serkanok1983.github.io/acelya-icin/isgucune-katilim.html#isgucu-gecisi) | İşe girenlerle yeni iş arayanları ayrı değiştirip işsizliğin ve istihdamın yönünü karşılaştırıyor. | Aynı ay içinde hem istihdam oranı hem işsizlik oranı yükselebilir mi? |
+| [Girdi ve çıktı](https://serkanok1983.github.io/acelya-icin/girdi-cikti-gereksinimi.html#ic-girdi) | Siparişi sabit tutup ara kullanım payını artırıyor ve brüt üretimi dilimlerine ayırıyor. | 80 rulo teslim edeceksen üretimin yarısını içeride kullanmak toplamı neden 120’nin üzerine çıkarır? |
+| [Shapley değeri](https://serkanok1983.github.io/acelya-icin/shapley-ile-maliyet-paylasimi.html#ortak-depo) | Ortak maliyeti ve ikinci kütüphanenin giderini değiştirip ortalama katkıların toplamını denetliyor. | Ortak deponun fiyatı aynıyken B’nin tek başına ödeyeceği tutar artarsa A’nın payı nasıl değişir? |
+| [Pazar yoğunlaşması](https://serkanok1983.github.io/acelya-icin/piyasa-yogunlasmasi.html#pay-kareleri) | İki yayınevi arasında satışları kaydırıp diğer ikisini birlikte saymanın etkisini ayırıyor. | Bir yayınevinden ötekine satış geçtikçe yoğunlaşma endeksi önce düşüp sonra yükselebilir mi? |
+| [Banzhaf gücü](https://serkanok1983.github.io/acelya-icin/banzhaf-oy-gucu.html#karar-kutulari) | Bir üyenin ağırlığını ve karar eşiğini değiştirerek hangi grupların onun oyuna gereksinim duyduğunu buluyor. | Bir üyenin oy hakkı olduğu hâlde ölçülen güç payı sıfır olabilir mi? |
+| [En büyük kalan](https://serkanok1983.github.io/acelya-icin/en-buyuk-kalan-yontemi.html#kesir-yarisi) | Bir puanlık oy hareketiyle son koltuğun hangi gruba geçtiğini kesirli kotalardan çıkarıyor. | Sekiz sandalyede A bir yüzde puan kaybettiğinde tam kotası değişmeden sandalye kaybedebilir mi? |
+
+## Karar, çizelgeleme ve ayrık yapılar turu
+
+Bir işin teslimini öne aldığımızda diğer müşterilerin sırası nasıl değişir? Öğrenci aynı işleri iki farklı sırayla takvime yerleştiriyor. Son iş yine aynı gün bitse de en çok bekleyen müşterinin gecikmesini ayrı ölçüyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Minimaks pişmanlık](https://serkanok1983.github.io/acelya-icin/minimaks-pismanlik.html#iki-olasilik) | İki düzenin en iyi getiriye uzaklığını ölçüp kararın değiştiği eşiği arıyor. | Kalabalık günde A 40, B 70 getiriyor. Sakin günde B 30 getirirse A kaçta B ile aynı en büyük kaybı verir? |
+| [Pareto sınırı](https://serkanok1983.github.io/acelya-icin/pareto-siniri.html#siparis-secimi) | Süre ve maliyeti ayrı ayrı değiştirerek M teklifini eleyen rakipleri buluyor. | M teklifinin tek bir ölçütte iyileşmesi hangi durumda elenmesini önler? |
+| [Kritik yol](https://serkanok1983.github.io/acelya-icin/kritik-yol-ve-bolluk.html#acilis-gunu) | Panoların boyanmasını uzatırken açılışı geciktirmeyen son günü buluyor. | Her iki ekip aynı gün hazır olduğunda yalnız birini hızlandırmak açılışı erkene alır mı? |
+| [İstasyon dengeleme](https://serkanok1983.github.io/acelya-icin/montaj-hatti-dengeleme.html#tezgah-sirasi) | Aynı dört işlemi iki farklı sırada dizip çevrim süresinin etkisini ölçüyor. | Toplam on dakikalık işi dört dakikalık üç istasyona her sırada sığdırabilir misin? |
+| [Sipariş miktarı](https://serkanok1983.github.io/acelya-icin/ekonomik-siparis-miktari.html#raf-gideri) | Parti büyüklüğünü değiştirip en ucuz seçimin teslimat maliyetiyle nasıl kaydığını buluyor. | Teslimat başına gider dört katına çıkarsa en iyi parti büyüklüğü de dört katına çıkar mı? |
+| [Öğrenme eğrisi](https://serkanok1983.github.io/acelya-icin/birim-ogrenme-egrisi.html#katlanma-suresi) | Aynı oransal iyileşmenin kaç saat kazandırdığını farklı üretim aşamalarında karşılaştırıyor. | İkinci üründe yirmi saat kazanırsan dördüncü üründe de yirmi saat kazanır mısın? |
+| [Stok devir hızı](https://serkanok1983.github.io/acelya-icin/stok-devir-hizi.html#orta-stok) | İki uçtan bulunan stok tahminini yıl içindeki değişimi içeren ortalamayla karşılaştırıyor. | İki mağaza yılı aynı stokla açıp kapattığı hâlde mallarının ortalama bekleme süreleri ayrılabilir mi? |
+| [Teslim tarihi](https://serkanok1983.github.io/acelya-icin/en-erken-teslim-tarihi.html#vade-seridi) | En kısa işe ve en yakın vadeye öncelik veren sıraları aynı teslim takviminde sınayıp gecikmeyi ölçüyor. | Bütün işler aynı gün bitiyorsa iki sıranın en uzun gecikmesi de aynı mıdır? |
+| [Dönen kolyeler](https://serkanok1983.github.io/acelya-icin/donen-kolyelerde-sayma.html#kolye-izi) | İki ayrı dizide altı konumu deneyip başlangıçla çakışan dönüşleri sayıyor. | Altı yuvayı iki renkle boyarsan her kolyenin altı farklı görünüşü olur mu? |
+| [Uzaklık ölçüleri](https://serkanok1983.github.io/acelya-icin/sehir-uzaklik-metrikleri.html#sokak-kosesi) | Sokak aralarını, kuş uçuşu uzaklığı ve çapraz gidilebilen bir oyundaki hamleleri karşılaştırıyor. | Çapraz hamleye izin verildiğinde dört sokak doğuya ve üç sokak kuzeye kaç hamlede varırsın? |
+| [Ramsey üçgenleri](https://serkanok1983.github.io/acelya-icin/ramsey-ucgenleri.html#altinci-sandalye) | Beşgeni sabit tutarak altıncı kişiye çizilen beş bağın 32 boyamasını tarıyor. | Beş kişide tek renkli üçgenden kaçınabiliyorsan altıncı kişiyi de aynı biçimde ekleyebilir misin? |
+| [Hanoi Kuleleri](https://serkanok1983.github.io/acelya-icin/hanoi-kuleleri.html#disk-sirasi) | Çubuklardaki düzeni büyük diskin hamlesinden hemen önce ve sonra karşılaştırıyor. | Dört diskle en kısa çözümde en büyük disk kaçıncı hamlede yer değiştirir? |
+
+## Oyunlar ve strateji turu
+
+Dört tane 2 ile iki tane 2 ve bir tane 4 aynı son taşa ulaşabiliyor. Öğrenci her hamlede hangi taşların birleştiğini izleyerek iki oyuncunun puan farkını açıklıyor. Oyunu açıp hamleyi deneyebiliyor ve kapattığında örneği kaldığı adımdan sürdürebiliyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Pong](https://serkanok1983.github.io/acelya-icin/pong.html#raket-hatti) | Yatay hızı koruyup farklı sekme sayılarıyla aynı varış noktasına ulaşıyor. | Aynı anda aynı noktaya ulaşan iki topun yolda kaç kez sektiğini yalnız varıştan anlayabilir misin? |
+| [Asteroids](https://serkanok1983.github.io/acelya-icin/asteroids.html#sarilan-iz) | Başlangıç konumuna ilerlemeyi ekleyip tam tur bilgisinin ekranda kaybolduğunu görüyor. | Başlangıcı ve bitişi aynı olan iki hareketin aldığı yollar arasında yüz birim fark olabilir mi? |
+| [Yılan](https://serkanok1983.github.io/acelya-icin/snake.html#kuyruk-izi) | Aynı hızdaki iki başı izleyip büyüme anını kuyrukların konumundan çıkarıyor. | Yemin alındığı adımda başın ilerlemesiyle birlikte hangi hücre boşalmıyor? |
+| [Breakout](https://serkanok1983.github.io/acelya-icin/breakout.html#sekme-bilesenleri) | Çarpma yüzünü değiştirip aynı süratte iki farklı çıkış yönü elde ediyor. | Aynı top hangi yüzeye çarparsa sola gider? |
+| [2048](https://serkanok1983.github.io/acelya-icin/oyun-2048.html#iki-hamle) | Aynı son taşa ulaşan iki başlangıcın puan farkını birleşmelerden çıkarıyor. | Sonda tek bir 8 görmen kaç puan kazanıldığını söyler mi? |
+| [Yaşam Oyunu](https://serkanok1983.github.io/acelya-icin/yasam-oyunu.html#komsu-sayimi) | Komşu sayısını sabit tutup bir hücrenin doğmasıyla canlı kalmasını karşılaştırıyor. | İki komşu bir hücreyi yaşatıyorsa boş bir hücreyi de canlandırır mı? |
+| [Tetris](https://serkanok1983.github.io/acelya-icin/tetris.html#satir-hesabi) | Dört karelik iki farklı parçanın aynı boşluğa inişini ve silinen satırı inceliyor. | Dört kare eklediğinde tahtadaki dolu kare sayısı nasıl altı azalabilir? |
+| [Gezegen savunması](https://serkanok1983.github.io/acelya-icin/gezegen-savunmasi.html#teget-ve-merkez) | Aynı çemberde iki dönüş yönü için hızla ivmenin birbirine göre yönlerini izliyor. | Çeyrek tur sonra iki uydu neden aynı yöne gidip farklı yönlere ivmeleniyor? |
+| [Formül hafıza](https://serkanok1983.github.io/acelya-icin/formul-hafiza.html#daire-kartlari) | Aynı sayı görünen iki kartta çevre ve alanın nasıl ayrıldığını açıklıyor. | İki kartta da 4π yazıyorsa hangisi dairenin alanını verir? |
+| [Mayın tarlası](https://serkanok1983.github.io/acelya-icin/mayin-tarlasi.html#ortak-kareler) | İki komşulukta aynı kalan olasılıkları çizip bir ipucu çiftinin tutarlı olup olmadığını sınıyor. | İki ipucunun farkı iki çıkarsa tek bir ek kare bunu açıklayabilir mi? |
+| [Uzay koşucusu](https://serkanok1983.github.io/acelya-icin/uzay-kosucusu.html#sicrama-ani) | İki sıçramada adım sayısıyla yatay yolu birbirinden ayırıyor. | Aynı yüksekliğe ikinci kez gelen koşucu ne kadar yol almış olur? |
+| [Işık söndürme](https://serkanok1983.github.io/acelya-icin/isik-sondurme.html#iki-dokunus) | Kenar ve köşedeki düğmeleri deneyerek ortak lambaların sayısını hesaplıyor. | Bir köşeye bastığında daha az lamba etkileniyorsa sonunda da daha azı mı yanar? |
+
+## 34–41. turların ortak ölçümleri
+
+Son 96 dersi `d36d9bf` sürümüyle karşılaştırdık. 390 × 844 piksellik Chromium görünümünde sayfa başından ana fikir başlığına uzaklık ortalama 3,51 ekrandan 1,62 ekrana, çözümlü örneğe uzaklık 9,05 ekrandan 3,57 ekrana indi. Tamamlama düğmesi sınamadan sonra yer aldığı için uzaklığı 3,56 ekrandan 10,72 ekrana çıktı. Bu ölçümler öğrencinin sayfada ne kadar ilerlediğinde hangi bölüme ulaşabildiğini gösterir.
+
+Önceki sürümün 301 deneyi ve 96 yeni örnek sorusu için deneme yanıtları kaydettik. 397 kaydın her birinde eski ve yeni yanıtları defterde birlikte açtık. Sorusu değişen 109 kayıtta önceki soruyu ve o soruya ait gözlemi de doğruladık.
+
+**Oyunlu 13 ders** aynı akışta başlıyor. Öğrenci sayfanın başındaki Oyna bağlantısıyla ya da örnekten sonraki Oyunu aç düğmesiyle oyun alanına geçiyor. Oyun kapalıyken alıştırmadaki tuşlar oyunu yönetmiyor. Chromium ve mobil WebKit denemelerinde 13 oyunun her birinde ilk çözüm adımını açtık, oyunda bir hamle yaptık ve dönüp ikinci adıma geçtik.
+
 ## Her ders için çalışma biçimi
 
 1. **Son sorudan geriye doğru oku.** Öğrencinin yeni bir durumda ne yapmasını beklediğini bir cümleyle yaz. Her sınama için gereken açıklamayı, gösterimi ve alıştırmayı işaretle. Öğretilmemiş bir ayrıntı soruluyorsa örnek ekle veya soruyu düzelt.
@@ -780,7 +940,7 @@ Her görev için yardımsız yaptı, yardımla yaptı veya tamamlayamadı seçen
 
 - Dersin `shared/digest/<ders>.js` dosyasındaki `reading` alanı yeni okuma düzenini etkinleştirir. `question`, `intro`, `lens`, `takeaway` ve isteğe bağlı `practice` her konu için yeniden yazılır. Kavramdaki `further` ve `more` ileri açıklamayı taşır. `advancedFormula` sadece ileri hesabın içinde gereken formülü o açıklamaya alır.
 - `data-first-look` ilk gözlemi, `data-after-concepts` çözümlü örneğin ardından gelecek ilk alıştırmayı işaretler. `data-reading-check`, `data-reading-next` ve `data-reading-sources` mevcut dersin ilgili bölümlerini tek kapanışta birleştirir. Öğrencinin kayıt anahtarları ve mevcut bağlantılar korunur.
-- Her turda 12 dersi tek tek ele al. Özel deneylerin sayısal sonuçlarını ya da metin kanıtlarını ayrıca denetle. Oyunlarda başlangıç ve klavye odağını kendi bağlamında sınamadan genel düzeni uygulama.
+- Özel deneylerin sayısal sonuçlarını ya da metin kanıtlarını ayrıca denetle. Oyunlu derslerde `node scripts/check-oyun-olcum.mjs` ile ölçümleri, `node scripts/check-oyun-akisi.mjs` ile gerçek hamleleri ve yarım kalan çözüme dönüşü sına. Mobil WebKit için iki komutu da `--webkit` seçeneğiyle tekrarla.
 - `npm run build`, `npm run check:strict`, `node scripts/check-digest-catalog.mjs --browser` ve `node scripts/check-ders-akisi.mjs` çalıştır. Son komutu `--webkit` ile de tekrarla. `--shots` yerel inceleme için telefon ve masaüstü görüntülerini `.shots/ilk-akis` altında üretir.
 - `node scripts/check-visual-scenes.mjs --slug sarkac` komutuna her ders için bir `--slug` daha ekle. Tahmin, gözlem ve deftere dönüşü iki tarayıcı motorunda denetle. `npm run test:atolyeler`, `npm run test:arama`, `npm run test:yollar` ve `node scripts/check-pwa.mjs` ile ortak işlevleri kontrol et.
 - Tarayıcıda sesli okuma sırasını denetleyen test, sesi taklit eder. Türkçe telaffuzu ayrıca dinle. WebKit denemesi ile fiziksel iPhone’da ana ekran simgesinden açılışı ayrı kaydet.

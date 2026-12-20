@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?">
+  <meta name="description" content="İş bulanların sayısı artarken işsizlik oranı nasıl yükselebilir? Önce iki sayıyı da sıfırla. Sonra beş kişiyi işe yerleştir ve on yeni iş arayan ekle.">
   <title>İşgücüne Katılım, İstihdam ve İşsizlik</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-bolusum.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="isgucune-katilim">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>İşgücüne Katılım, İstihdam ve İşsizlik</h1><p>Bir kasabada kimse işini kaybetmeden ölçülen işsizlik oranı nasıl artabilir?</p></header>
+    <section class="field-study" data-after-concepts id="isgucu-gecisi" aria-labelledby="isgucu-gecisi-baslik">
+  <h3 id="isgucu-gecisi-baslik">İki geçişi aynı anda izle</h3>
+  <p>Önce iki sayıyı da sıfırla. Sonra beş kişiyi işe yerleştir ve on yeni iş arayan ekle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Çalışma çağındaki yüz kişinin işgücü dışında, işsiz ve çalışan olarak ayrıldığı yüz nokta" aria-describedby="isgucu-gecisi-sonuc">
+    <defs><linearGradient id="isgucu-gecisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#isgucu-gecisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="isgucu-gecisi-a">Yeni iş arayanlar <b></b></label><input id="isgucu-gecisi-a" type="range" min="0" max="20" step="1" value="5" data-unit=" kişi"></div>
+  <div class="field-row"><label for="isgucu-gecisi-b">Önceki işsizlerden işe girenler <b></b></label><input id="isgucu-gecisi-b" type="range" min="0" max="10" step="1" value="0" data-unit=" kişi"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Arayanları ekle">Arayanları ekle</button>
+    <label for="isgucu-gecisi-hiz">Hız</label>
+    <select id="isgucu-gecisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="isgucu-gecisi-sonuc" for="isgucu-gecisi-a isgucu-gecisi-b"></output>
+  <p>Örnekte yeni arayanların işi yok ve hepsi çalışmaya hazır. Mavi noktalar işgücünün dışında kalanları temsil ediyor.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">İş aramaya başlayan kişi</h2>
       <p>Yüz çalışma çağındaki yetişkinin 60’ı çalışıyor, 10’u işsiz ve iş arıyor. Kalan 30 kişi başlangıçta işgücüne dahil değil. Bu son gruptan bazı kişiler çalışmaya hazır biçimde iş aramaya başladığında çalışan sayısı aynı kalır.</p>
@@ -47,5 +68,19 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("isgucu-gecisi", ({box,dot,label,fmt,mint,gold,blue},x,h)=>{
+ const workers=60+h,f=70+x,u=f-workers;
+ for(let i=0;i<100;i++){
+   const c=i<workers?mint:i<f?gold:blue;
+   dot(33+15*(i%20),29+21*Math.floor(i/20),6,c);
+ }
+ label(80,148,workers+" çalışan",mint);label(176,148,u+" işsiz",gold);label(272,148,100-f+" dışarıda",blue);
+ label(176,184,"Katılım  %"+f);
+ label(176,217,"İşsizlik  %"+fmt(100*u/f),gold,18);
+ return "İşgücü "+f+" kişiden oluşuyor. İşsiz sayısı "+u+". İstihdam oranı %"+workers+".";
+});
+</script>
 </body>
 </html>

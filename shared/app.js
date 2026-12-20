@@ -531,7 +531,7 @@ window.AcelyaTouch = (function () {
   }
   window.AcelyaSounds = {
     play(name) {
-      if (!unlocked || muted) return;
+      if (!unlocked || muted || (window.AcelyaPlay && !AcelyaPlay.active())) return;
       const s = getSound(name);
       if (!s) return;
       try {
@@ -579,8 +579,9 @@ window.AcelyaTouch = (function () {
     },
   };
 
-  function unlockAudio() {
+  function unlockAudio(event) {
     if (unlocked || muted || !GAME_IDS.has(pageId)) return;
+    if (window.AcelyaPlay && !event.target.closest?.(".lesson-game[open], #appSoundBtn")) return;
     unlocked = true;
     // Bazı mobil tarayıcılar için ilk oyun etkileşiminde sesleri hazırla.
     Object.keys(SOUND_FILES).forEach((key) => {
@@ -602,6 +603,7 @@ window.AcelyaTouch = (function () {
     window.removeEventListener("pointerdown", unlockAudio);
     window.removeEventListener("keydown", unlockAudio);
     window.removeEventListener("touchstart", unlockAudio);
+    window.removeEventListener("click", unlockAudio);
   }
 
   let pageId = "";
@@ -978,7 +980,7 @@ window.AcelyaTouch = (function () {
         document.activeElement?.tagName === "TEXTAREA"
       )
         return;
-      if (!GAME_IDS.has(pageId)) return;
+      if (!GAME_IDS.has(pageId) || (window.AcelyaPlay && !AcelyaPlay.active())) return;
       const blockingDialog = Array.from(
         document.querySelectorAll('[role="dialog"]'),
       ).some(
@@ -995,7 +997,7 @@ window.AcelyaTouch = (function () {
   // Gerçek zamanlı oyunlar arka planda akıp kullanıcıyı cezalandırmasın.
   document.addEventListener("visibilitychange", () => {
     if (!GAME_IDS.has(pageId) || document.visibilityState !== "hidden") return;
-    if (window.AcelyaPause?.isPaused()) return;
+    if (window.AcelyaPause?.isPaused() || (window.AcelyaPlay && !AcelyaPlay.active())) return;
     window.AcelyaPause?.setPaused(true);
     updatePauseUI(true);
   });
@@ -1133,7 +1135,7 @@ window.AcelyaTouch = (function () {
       const lessons = route.stages.flatMap((stage) => stage.items);
       const position = lessons.indexOf(pageId);
       if (position < 0) return useDigestSuggestion();
-      loadScriptOnce("shared/catalog.js?v=4b1b5bf26f2eadd6", () => {
+      loadScriptOnce("shared/catalog.js?v=fa71178458763070", () => {
         const catalog = window.ACELYA_CATALOG;
         const nav = document.createElement("nav");
         nav.className = "app-route";
@@ -1234,16 +1236,21 @@ window.AcelyaTouch = (function () {
       makeLink("Animasyon").href = "#gorsel-anlatim";
     }
     const readerWorkshop = holder.querySelector("[data-lesson-workshop]");
-    const workshop = readerWorkshop ||
+    const game = holder.querySelector(".lesson-game");
+    const workshop = game || readerWorkshop ||
       holder.querySelector("[role='tablist'], .lesson-lab, #atolye") ||
       holder.querySelector("form, .controls, .control-panel, .panel, canvas:not(#starCanvas)");
     if (workshop) {
       if (!workshop.id) workshop.id = "ders-atolye";
       workshop.classList.add("app-workshop-target");
-      const jump = makeLink(GAME_IDS.has(pageId) ? "Oyuna dön" : "Uygulama");
+      const jump = makeLink(game ? "Oyunu aç" : GAME_IDS.has(pageId) ? "Oyuna dön" : "Uygulama");
       jump.href = "#" + workshop.id;
       if (GAME_IDS.has(pageId)) nav.prepend(jump);
       function focusWorkshop() {
+        if (game) {
+          window.AcelyaPlay.open();
+          return;
+        }
         const target = workshop.querySelector("[role='tab'][aria-selected='true'], h2, h3") || workshop;
         if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
         target.focus({ preventScroll: true });
@@ -1385,6 +1392,7 @@ window.AcelyaTouch = (function () {
       window.addEventListener("pointerdown", unlockAudio);
       window.addEventListener("keydown", unlockAudio);
       window.addEventListener("touchstart", unlockAudio, { passive: true });
+      window.addEventListener("click", unlockAudio);
       loadGameKit();
     }
   }

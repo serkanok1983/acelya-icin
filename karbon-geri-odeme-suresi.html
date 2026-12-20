@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bir İyileştirmenin Karbon Geri Ödeme Süresi · Açelya’nın Yeri</title>
-  <meta name="description" content="Evi yalıtmak ilk gün ek salıma yol açıyor. Sonraki yıllarda daha az enerji gerekiyor. İki hesabın eşitlendiği yılı bul, ardından bir yıl daha izle.">
+  <meta name="description" content="Bir iyileştirmenin salımını karşılamak neden beklenenden uzun sürebilir? Yıllık tasarrufu 10’a ayarla. Altıncı yıla gelince ayarı sıfıra çek.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="karbon-geri-odeme-suresi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Bir İyileştirmenin Karbon Geri Ödeme Süresi</h1><p>Aynı evin yalıtımlı ve yalıtımsız iki geleceğini karşılaştır. Bugünkü ek salımı daha düşük yıllık salımla kaç yılda dengeleyebilirsin?</p></header>
+    <section class="field-study" data-after-concepts id="salim-terazisi" aria-labelledby="salim-terazisi-baslik">
+  <h3 id="salim-terazisi-baslik">Kazanım azalırsa kesişmeyi ara</h3>
+  <p>Yıllık tasarrufu 10’a ayarla. Altıncı yıla gelince ayarı sıfıra çek.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Başlangıçtaki ek salımın karşısında ilk üç yıl ve sonrasında biriken önlenmiş salım" aria-describedby="salim-terazisi-sonuc">
+    <defs><linearGradient id="salim-terazisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#salim-terazisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="salim-terazisi-a">Geçen süre <b></b></label><input id="salim-terazisi-a" type="range" min="0" max="8" step="0.1" value="3" data-unit=" yıl"></div>
+  <div class="field-row"><label for="salim-terazisi-b">Üçüncü yıldan sonra yıllık tasarruf <b></b></label><input id="salim-terazisi-b" type="range" min="0" max="40" step="5" value="10" data-unit=" kg CO₂e"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yılları ilerlet">Yılları ilerlet</button>
+    <label for="salim-terazisi-hiz">Hız</label>
+    <select id="salim-terazisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="salim-terazisi-sonuc" for="salim-terazisi-a salim-terazisi-b"></output>
+  <p>Yatay eksen yıl, düşey eksen birikimli önlenen salımdır. Her dönem içinde kazancı zamana eşit dağıtıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="yıl" data-unit="kg CO₂e" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Bina kaç yıl kullanılıyor?</h2>
       <p>Atölye 120 kg CO₂e başlangıç salımıyla açılıyor. Bina aynı hizmeti verirken yıllık işletme salımı mevcut düzende 100, yalıtımdan sonra 70 kg CO₂e. Kullanım süresini seçip iki toplamı karşılaştır.</p>
@@ -45,5 +65,21 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>İlk gün yalnız yalıtım seçeneğine 120 kg CO₂e ekliyoruz. Her yıl mevcut seçeneğe 100, yalıtımlı seçeneğe 70 kg CO₂e yazıyoruz.</p><p>Yalıtımlı evin toplamından mevcut evinkini çıkarırsan 120 − 30 × yıl sayısı elde edersin.</p><p>Yıllık salımların sabit, hizmetin ve bakımın iki seçenekte aynı olduğunu varsayıyoruz. Kullanım değişirse her yılı kendi verisiyle yeniden hesaplamak gerekir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("salim-terazisi", ({label,line,path,dot,mint,gold,fmt},t,r)=>{
+ const f=x=>30*Math.min(x,3)+Math.max(0,x-3)*r;
+ const x=v=>28+37*v,y=v=>183-.51*v;
+ label(176,21,"Başlangıç  120 kg CO₂e",gold);
+ line(28,y(120),324,y(120),gold,2,"5 4");
+ line(28,183,324,183);
+ for(let i=0;i<=8;i++)label(x(i),202,i,undefined,13);
+ path([[28,183],[x(Math.min(t,3)),y(f(Math.min(t,3)))],[x(t),y(f(t))]],mint,3);
+ dot(x(t),y(f(t)),6,mint);
+ label(176,230,"Önlenen  "+fmt(f(t))+" kg CO₂e",mint,16);
+ const d=f(t)-120;
+ return Math.abs(d)<1e-7?"İki toplam bu anda eşit.":d>0?"Başlangıcı "+fmt(d)+" kg CO₂e aştın.":"Kapatılacak fark "+fmt(-d)+" kg CO₂e.";
+});
+</script>
 </body>
 </html>

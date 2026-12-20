@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Emsal, Kat Sayısı ve Taban Oturumu · Açelya’nın Yeri</title>
-  <meta name="description" content="Parselin emsali sabitken kat sayısı zeminde kaplanan alanı nasıl değiştirir? Emsal, sayılan toplam kat alanının parsel alanına oranıdır.">
+  <meta name="description" content="Daha çok kat alanı, daha küçük bir bahçe mi demektir? Önce dört kat ve 1,2 emsal seç. Sonra altı kat ve 1,8 emsali dene.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="emsal-ve-taban-oturumu">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Emsal, Kat Sayısı ve Taban Oturumu</h1><p>Parselin emsali sabitken kat sayısı zeminde kaplanan alanı nasıl değiştirir?</p></header>
+    <section class="field-study" data-after-concepts id="bahce-payi" aria-labelledby="bahce-payi-baslik">
+  <h3 id="bahce-payi-baslik">Bahçeye yer aç</h3>
+  <p>Önce dört kat ve 1,2 emsal seç. Sonra altı kat ve 1,8 emsali dene.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bin metrekarelik parselde binanın kare tabanı ve alanları eşit katların yandan görünüşü" aria-describedby="bahce-payi-sonuc">
+    <defs><linearGradient id="bahce-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#bahce-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="bahce-payi-a">Eş alanlı kat sayısı <b></b></label><input id="bahce-payi-a" type="range" min="2" max="8" step="1" value="3" data-unit=" kat"></div>
+  <div class="field-row"><label for="bahce-payi-b">Emsal <b></b></label><input id="bahce-payi-b" type="range" min="0.6" max="2" step="0.1" value="1.2" data-unit=""></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Katları artır">Katları artır</button>
+    <label for="bahce-payi-hiz">Hız</label>
+    <select id="bahce-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="bahce-payi-sonuc" for="bahce-payi-a bahce-payi-b"></output>
+  <p>Parselin kenarları sabit kalıyor. Yandan görünüşte her katın yüksekliği çizimi kolaylaştırmak için aynı tutuldu.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="kat" data-unit="m²" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Kat alanını zemine bölüştür</h2>
       <p>Bin metrekarelik iki parsel düşün. Birinde sayılan toplam kat alanı 1.200 m², öbüründe 1.800 m². Her binada katların alanı birbirine eşit. Kat sayısını değiştirerek aynı toplam alanın zemine nasıl dağıldığını incele.</p>
@@ -45,5 +65,18 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Emsal, sayılan toplam kat alanının parsel alanına oranıdır. Kat alanları eşitse binanın zemindeki oturumu toplam kat alanının kat sayısına bölünmesiyle bulunur.</p><p>Toplam kat alanı = emsal × parsel alanı. Eş katlı modelde taban alanı = toplam kat alanı / kat sayısı.</p><p>Sayılan alan tanımı yere ve düzenlemeye göre değişir. Buradaki sayılar tasarım alıştırmasıdır. Çekme mesafesi, avlu, otopark ve kat yükseklikleri modele dahil edilmez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("bahce-payi", ({box,line,label,fmt,gold,mint},n,e)=>{
+ const a=1000*e/n,w=140*Math.sqrt(e/n);
+ label(93,28,"Üstten",mint);label(260,28,"Yandan",gold);
+ box(23,44,140,140,"#226659",0);
+ box(93-w/2,114-w/2,w,w,gold,0);
+ for(let j=0;j<n;j++)box(260-w/2,168-j*16,w,14,gold,1);
+ line(182,184,338,184,mint,3);
+ label(176,219,"Açık alan  "+fmt(1000-a)+" m²",mint,17);
+ return "Toplam "+fmt(e*1000)+" m², taban "+fmt(a)+" m². Parselin %"+fmt(100*e/n)+"’i zeminde binaya ayrıldı.";
+});
+</script>
 </body>
 </html>

@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["gecirimsiz-yuzey-ve-akis"] = {
   "slug": "gecirimsiz-yuzey-ve-akis",
   "predict": "Açık zeminden ve kaplamadan gelen su kolektörde toplam kaç metreküp olur?",
   "transfer": {
-    "prompt": "Bir okul 100 m² asfaltı çimle değiştiriyor. 10 mm yağışta akış katsayısı 0,9’dan 0,3’e inerse çıkışa ulaşan su ne kadar azalır?",
-    "answer": "Bu alana yağan su 100 × 0,01 = 1 m³ eder. Önce 0,9 m³, sonra 0,3 m³ su çıkışa ulaşır. Basit alan modeline göre fark 0,6 m³, yani 600 litredir."
+    "prompt": "Akış payı %90’dan %40’a iniyorsa 5 m³ daha az su toplamak için kaç metrekare açmalısın?",
+    "answer": "Her metrekarede 0,02 × 0,50 = 0,01 m³ azalma beklenir. Beşi 0,01’e bölünce 500 m² çıkar."
   },
   "title": "Geçirimsiz Yüzeyin Akış Payı",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir meydanın yalnız yarısı kaplanırsa yağıştan doğan akış neden tam yarıya karşılık gelmez? Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar.",
-  "hook": "Yağmur bir meydanın üstüne toplam 20 m³ su bırakıyor. Yarısı taş döşeli bir meydanda kolektöre ulaşan suyu hesaplarken yalnız taşların üzerine düşen yağmuru saymak yeterli mi?",
-  "bigIdea": "Yağışın ne kadarının aktığını bulmak için meydanı ikiye ayır. Her kesime düşen yağış hacmini o yüzeyin <strong>akış katsayısıyla</strong> çarp. Toplam akışa kaplama kadar sıkışmış toprak veya bitkili alan da katkıda bulunabilir.",
+  "tagline": "İki yüz metrekare taşı kaldırınca kaç metreküp suyun yolu değişir? Açılan alanı 200 m²’ye getir. Açık zeminin akış payını %40’tan %20’ye indir.",
+  "hook": "İki yüz metrekare taşı kaldırınca kaç metreküp suyun yolu değişir? Meydandaki her taşın altından aynı toprak çıkmıyor. Bir bölümde zemin sıkışmış, diğerinde bitkiler var. Çıkıştaki azalmayı yalnız kaldırdığın taşların sayısından çıkarabilir misin?",
+  "bigIdea": "Kaplamanın yerine geçen yüzey de akış üretir. Değişimin miktarı o alana düşen yağışla eski ve yeni akış payları arasındaki farkın çarpımıdır.",
   "story": [
     "Bin metrekarelik bir meydanda 20 mm yağış, toplam 20 m³ su demektir. Kaplı kesimde yağışın 0,9’u çıkışa ulaşıyor. Açık kesimin sıkışmış olduğu ilk durumda katsayı 0,4, bitkili olduğu ikinci durumda 0,2 alınsın. Kaplı yüzey yokken sıkışmış toprakta su akışı olur mu?",
     "Bir mahallede iki aynı büyüklükte otoparkın çıkışını karşılaştırırken, geçirimsiz alanın nereye boşaldığını haritaya işle. Yeşil şeride akan suyla doğrudan oluğa giden su farklı bir çıkış eğrisi üretebilir. Katsayılar örnek olay için seçilmiştir. Eğim, toprak nemi ve kaplı kesimlerin su yoluna bağlanma biçimi başka bir olayda değişir. Hesap yalnız hacmi verir, doruk debisini vermez. Tüm meydan kaplandığında iki eğri neden buluşur?"
@@ -30,31 +30,53 @@ window.ACELYA_DIGEST["gecirimsiz-yuzey-ve-akis"] = {
     {
       "heading": "Modelin geçerli olduğu koşullar",
       "body": "Katsayılar örnek olay için seçilmiştir. Eğim, toprak nemi ve kaplı kesimlerin su yoluna bağlanma biçimi başka bir olayda değişir. Hesap yalnız hacmi verir, doruk debisini vermez. Tek bir yağış döneminde çıkıştan geçen toplam su miktarı."
+    },
+    {
+      "heading": "Yalnız değişen alanı incele",
+      "body": "Meydanın taş kalan bölümünde iki planın akış miktarları aynıdır. İki toplamı çıkarınca bu bölümün katkıları birbirini götürür. Bu yüzden doğrudan açılan alana bakabilirsin. Burada her yere eşit 20 mm yağış düştüğünü kabul ediyoruz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Yarım meydan</strong>",
+        "Meydana 20 m³ yağmur düşüyor. Yarısı kaplı. Öbür yarıyı bitkilendirmek akışa ne yapar?",
+        "Kaplamaya düşen 10 m³ suyun 9 m³’ü akar. Geri kalan alandan sıkışmış toprakta 4 m³, bitkili toprakta 2 m³ gelir.",
+        "Toplam akış 13 m³’ten 11 m³’e iner. İki durumdaki fark yalnızca açık kesimden kaynaklanır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Geçirimsiz Yüzeyin Akış Payı grafiğine dön</a>. Yatay eksen kaplı alan oranı (%), düşey eksen m³. Kesikli çizgi Açık kesim bitkili durumunu gösterir.",
+    "intro": "İlk soruda <a href=\"#meydan-suyu\">Meydandaki taşları kaldır</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Meydandaki taşları kaldır",
+        "id": "deney-meydan-suyu",
+        "predict": "Meydanın beşte birini açmak kolektöre giden suyu hangi durumda daha çok azaltır?",
+        "do": "Açılan alanı 200 m²’ye getir. Açık zeminin akış payını %40’tan %20’ye indir.",
+        "observe": "Aynı sayıda kare açıkken su miktarındaki azalma 2 m³’ten 2,8 m³’e çıkar.",
+        "explain": "Sarı kesik çizgi başlangıçta tümü taş olan meydanın 18 m³’lük akışını gösterir. Bu hesap bir yağışın toplamını verir."
+      },
       {
         "title": "Tam açık yüzey",
         "predict": "Kaplı yüzey yokken sıkışmış toprakta su akışı olur mu?",
         "do": "“Kaplı alan oranı” sürgüsünde 0 % değerini seç. Açık kesim sıkışmış ile Açık kesim bitkili satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Kaplı alan oranı 0 % değerinde Açık kesim sıkışmış için 8 m³, Açık kesim bitkili için 4 m³ okunur.",
-        "explain": "Gelen 20 m³ suyun tamamının sızması gerekmez. Toprakta kullanılan katsayı çıkıştaki payı belirler."
+        "explain": "Gelen 20 m³ suyun tamamının sızması gerekmez. Toprakta kullanılan katsayı çıkıştaki payı belirler.",
+        "id": "deney-tam-acik-yuzey"
       },
       {
         "title": "İki yarım alan",
         "predict": "Yarı kaplı bir meydanda açık yüzeyin niteliği akışı kaç metreküp değiştirir?",
         "do": "“Kaplı alan oranı” sürgüsünde 50 % değerini seç. Açık kesim sıkışmış ile Açık kesim bitkili satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Kaplı alan oranı 50 % değerinde Açık kesim sıkışmış için 13 m³, Açık kesim bitkili için 11 m³ okunur.",
-        "explain": "Aynı kaplı alan her iki durumda da 9 m³ üretir. 2 m³ fark açık kesimin davranışından gelir."
+        "explain": "Aynı kaplı alan her iki durumda da 9 m³ üretir. 2 m³ fark açık kesimin davranışından gelir.",
+        "id": "deney-iki-yarim-alan"
       },
       {
         "title": "Tam kaplı yüzey",
         "predict": "Tüm meydan kaplandığında iki eğri neden buluşur?",
         "do": "“Kaplı alan oranı” sürgüsünde 100 % değerini seç. Açık kesim sıkışmış ile Açık kesim bitkili satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Kaplı alan oranı 100 % değerinde Açık kesim sıkışmış için 18 m³, Açık kesim bitkili için 18 m³ okunur.",
-        "explain": "Kaplı kesim bütün meydanı kaplayınca açık zeminin katsayısı sıfır alanla çarpılır."
+        "explain": "Kaplı kesim bütün meydanı kaplayınca açık zeminin katsayısı sıfır alanla çarpılır.",
+        "id": "deney-tam-kapli-yuzey"
       }
     ]
   },
@@ -73,14 +95,14 @@ window.ACELYA_DIGEST["gecirimsiz-yuzey-ve-akis"] = {
     }
   ],
   "worked": {
-    "title": "İki yarım alan",
-    "prompt": "Bin metrekarelik bir meydanda 20 mm yağış, toplam 20 m³ su demektir. Kaplı kesimde yağışın 0,9’u çıkışa ulaşıyor. Açık kesimin sıkışmış olduğu ilk durumda katsayı 0,4, bitkili olduğu ikinci durumda 0,2 alınsın. Kaplı alan oranı 50 % için Açık kesim sıkışmış ve Açık kesim bitkili değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Dört metreküplük yağmur",
+    "prompt": "200 m² taşın yerine yağışın %40’ını çıkışa gönderen bir zemin gelirse %90 akış veren kaplamaya göre azalma kaçtır?",
     "steps": [
-      "Kaplı alan oranı 50 % için iki durumu aynı birimle yaz. V = 20 m³ × [0,9 f + Cₐ(1−f)]. f kaplı alanın toplam alandaki kesridir.",
-      "Meydanın yarısı kaplıyken sıkışmış zeminde 20 × (0,45 + 0,20) = 13 m³, bitkili zeminde 20 × (0,45 + 0,10) = 11 m³ su çıkışa ulaşır.",
-      "Çizelgenin 50 % satırında hesabı denetle. Açık kesim sıkışmış için 13 m³, Açık kesim bitkili için 11 m³ okunur."
+      "Yağış 20 mm, yani 0,02 metredir. 200 m² üzerine 4 m³ düşer.",
+      "Taşlar bu suyun 4 × 0,9 = 3,6 m³ kadarını iletirdi.",
+      "Yeni zemin 4 × 0,4 = 1,6 m³ su iletir."
     ],
-    "result": "Açık kesim sıkışmış için 13 m³, Açık kesim bitkili için 11 m³ okunur. Aynı kaplı alan her iki durumda da 9 m³ üretir. 2 m³ fark açık kesimin davranışından gelir."
+    "result": "Çıkıştaki azalma 2 m³ olur. Diğer 800 m² aynı kaldığı için farkı etkilemedi."
   },
   "misconceptions": [
     {
@@ -127,34 +149,34 @@ window.ACELYA_DIGEST["gecirimsiz-yuzey-ve-akis"] = {
   },
   "quiz": [
     {
-      "question": "Açık zemin iyileştirildiğinde fark hangi durumda kaybolur?",
+      "question": "Toplanan su aynı oranda azalırsa tepe debisi de aynı oranda düşer mi?",
       "options": [
-        "Açık alanın payı sıfıra indiğinde",
-        "Yağış yüksekliği santimetreyle yazıldığında",
-        "Kaplı alanın katsayısı aynı kaldığı her durumda"
+        "Varış saatlerini bilmeden söyleyemeyiz",
+        "Her zaman aynı oranda düşer",
+        "Her zaman yükselir"
       ],
       "answer": 0,
-      "explanation": "Alan ağırlıklı akış katsayısı her yüzeyin yağıştan akışa geçen payını alan oranıyla çarpar. Açık toprağın da akışa katkısı olabilir. Aynı kaplı alan her iki durumda da 9 m³ üretir. 2 m³ fark açık kesimin davranışından gelir."
+      "explanation": "Toplam hacim suyun hangi hızla geldiğini göstermez. Bir saatte gelen su ile beş saate yayılan su farklı tepeler oluşturabilir."
     },
     {
-      "question": "Geçirimsiz Yüzeyin Akış Payı örneğinde Kaplı alan oranı 0 % iken “Açık kesim bitkili” için hangi değer elde edilir?",
+      "question": "Tamamı bitkili alanda suyun beşte biri akıyor. Düşen 20 m³ yağmurun ne kadarı çıkışa ulaşır?",
       "options": [
         "4 m³",
         "6 m³",
         "10 m³"
       ],
       "answer": 0,
-      "explanation": "V = 20 m³ × [0,9 f + Cₐ(1−f)]. f kaplı alanın toplam alandaki kesridir. Açık kesim sıkışmış için 8 m³, Açık kesim bitkili için 4 m³ okunur."
+      "explanation": "20 / 5 = 4 m³ su çıkışa ulaşır."
     },
     {
-      "question": "Geçirimsiz Yüzeyin Akış Payı örneğinde Kaplı alan oranı 100 % iken “Açık kesim sıkışmış” için hangi değer elde edilir?",
+      "question": "Meydanın tamamı suyun %90’ını akıtan kaplamayla örtülse 20 m³ yağmurdan ne kadarı akar?",
       "options": [
         "18 m³",
         "27 m³",
         "45 m³"
       ],
       "answer": 0,
-      "explanation": "V = 20 m³ × [0,9 f + Cₐ(1−f)]. f kaplı alanın toplam alandaki kesridir. Açık kesim sıkışmış için 18 m³, Açık kesim bitkili için 18 m³ okunur."
+      "explanation": "20 × 0,9 = 18 m³ akar. Açık toprak kalmadığından toprak türü sonucu değiştirmez."
     }
   ],
   "next": [
@@ -181,5 +203,24 @@ window.ACELYA_DIGEST["gecirimsiz-yuzey-ve-akis"] = {
       "note": "Yüzeyde ilerleyen suyu sızma ve depolamadan ayırır."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "İki yüz metrekare taşı kaldırınca kaç metreküp suyun yolu değişir?",
+    "intro": "Meydandaki her taşın altından aynı toprak çıkmıyor. Bir bölümde zemin sıkışmış, diğerinde bitkiler var. Çıkıştaki azalmayı yalnız kaldırdığın taşların sayısından çıkarabilir misin?",
+    "lens": "Kaplanan alan dörtte bire vardığında iki renkli su düzeyini oku. Açık zemini değiştirdiğinde hangi bölüm sabit kaldı?",
+    "practice": "Taşları kaldırıp çıkışı ölç",
+    "takeaway": "Kaplamanın yerine geçen yüzey de akış üretir. Değişimin miktarı o alana düşen yağışla eski ve yeni akış payları arasındaki farkın çarpımıdır."
+  },
+  "moments": {
+    "Sıkışmış toprak": {
+      "at": 500,
+      "question": "Taşların payı %25’e geldiğinde açık zemine düşen 15 m³ suyun ne kadarı çıkışa varıyor?",
+      "description": "Sıkışmış toprak %40’ını, yani 6 m³ suyu iletir. Taşların 4,5 m³ katkısıyla toplam 10,5 m³ olur."
+    },
+    "Bitkili zemin": {
+      "at": 500,
+      "question": "Kaplama dörtte birdeyken bitkili bölümün katkısı neden daha küçük?",
+      "description": "Bitkili 750 m²’ye düşen 15 m³ suyun %20’si akışa geçer. Bu 3 m³, taşların 4,5 m³ katkısından azdır."
+    }
+  }
 };

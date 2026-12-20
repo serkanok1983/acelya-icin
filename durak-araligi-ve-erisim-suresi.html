@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Durak Aralığı ve Yürüme Payı · Açelya’nın Yeri</title>
-  <meta name="description" content="Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir.">
+  <meta name="description" content="Kaldırılan durak komşunun yolunu uzatırken seninkini neden etkilemeyebilir? Evi 300 metreye getir. Aradaki iki durağı kaldırıp evi 600 metreye taşı.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="durak-araligi-ve-erisim-suresi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Durak Aralığı ve Yürüme Payı</h1><p>Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır?</p></header>
+    <section class="field-study" data-after-concepts id="iki-komsu" aria-labelledby="iki-komsu-baslik">
+  <h3 id="iki-komsu-baslik">Bir ev için en yakın durağı bul</h3>
+  <p>Evi 300 metreye getir. Aradaki iki durağı kaldırıp evi 600 metreye taşı.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı caddede sık ve seyrek durak düzeni için evden en yakın durağa yürüyüş" aria-describedby="iki-komsu-sonuc">
+    <defs><linearGradient id="iki-komsu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-komsu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-komsu-a">Evin konumu <b></b></label><input id="iki-komsu-a" type="range" min="0" max="1200" step="10" value="300" data-unit=" m"></div>
+  <label for="iki-komsu-b"><input type="checkbox" id="iki-komsu-b">Aradaki iki durağı kaldır</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Cadde boyunca ilerle">Cadde boyunca ilerle</button>
+    <label for="iki-komsu-hiz">Hız</label>
+    <select id="iki-komsu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-komsu-sonuc" for="iki-komsu-a iki-komsu-b"></output>
+  <p>İki durak eşit uzaklıktaysa çizim sağdakini seçiyor. Yolun uzunluğu bu seçime bağlı olarak değişmez.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="dk" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Yürüyüş ile duruşları ayır</h2>
       <p>Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun. Yaya en yakın durağa dakikada 75 metre yürür. Altı kilometrelik araç yolculuğunda her duruş, hızlanma ve yavaşlama dahil 24 saniye ekler.</p>
@@ -45,5 +65,22 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir. Araçtaki duruş kaybı ise sabit hat uzunluğu için durak aralığına ters orantılıdır.</p><p>Erişim süresi = s / (4 × 75). Altı kilometrede duruş kaybı = (6000 / s) × 0,4 dakika.</p><p>Bu iki süre seyahatin farklı parçalarıdır. Trafik, yolcunun varış yönü, eğim ve yürüme güçlüğü değişirse sonuçlar da değişir. Hat başındaki duruş kaybı sayılmaz.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-komsu", ({line,label,box,path,dot,mint,gold,blue,fmt},x,wide)=>{
+ const X=v=>26+v/4,s=wide?600:300,i=Math.round(x/s)*s,d=Math.abs(x-i);
+ label(176,26,"Ev  "+x+" m",gold,16);
+ const u=X(x);
+ box(u-11,57,22,23,gold,1);path([[u-14,57],[u,43],[u+14,57]],gold,2,gold);
+ line(u,80,u,118,gold);
+ line(26,118,326,118,blue,4);line(u,118,X(i),118,gold,7);
+ for(let v=0;v<=1200;v+=s){
+  dot(X(v),118,6,v===i?mint:blue);label(X(v),146,fmt(v),v===i?mint:blue,13);
+ }
+ label(176,185,"Evden  "+d+" m",gold,18);
+ label(176,221,"Cadde ortalaması  "+s/4+" m",mint);
+ return "En yakın durak "+fmt(i)+" m işaretinde. Dakikada 75 metre yürürsen "+fmt(d/75)+" dakikada varırsın.";
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?">
+  <meta name="description" content="Kronometreyi on kez başlatmadan on salınımı nasıl ölçersin? Sınırı 0,2 saniyeye getir. Önce beş, sonra on çevrim ölç.">
   <title>Bir Çevrimi Çok Çevrim Üzerinden Ölçmek</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="cok-cevrimde-sure-olcumu">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Bir Çevrimi Çok Çevrim Üzerinden Ölçmek</h1><p>Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?</p></header>
+    <section class="field-study" data-after-concepts id="tepe-sayisi" aria-labelledby="tepe-sayisi-baslik">
+  <h3 id="tepe-sayisi-baslik">Kaç aralık ölçtün?</h3>
+  <p>Sınırı 0,2 saniyeye getir. Önce beş, sonra on çevrim ölç.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Başlangıç ve bitiş arası tepeler, tamamlanan çevrim sayısı ve çevrim başına hata sınırı" aria-describedby="tepe-sayisi-sonuc">
+    <defs><linearGradient id="tepe-sayisi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#tepe-sayisi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="tepe-sayisi-a">Tam çevrim <b></b></label><input id="tepe-sayisi-a" type="range" min="1" max="12" step="1" value="4" data-unit=" çevrim"></div>
+  <div class="field-row"><label for="tepe-sayisi-b">Zamanlama hatası sınırı <b></b></label><input id="tepe-sayisi-b" type="range" min="0.1" max="0.5" step="0.1" value="0.2" data-unit=" s"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yeni çevrimler ekle">Yeni çevrimler ekle</button>
+    <label for="tepe-sayisi-hiz">Hız</label>
+    <select id="tepe-sayisi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="tepe-sayisi-sonuc" for="tepe-sayisi-a tepe-sayisi-b"></output>
+  <p>Her yeşil kısa şerit iki tepe arasındaki tam çevrimdir. 1 saniye 1.000 milisaniyedir. Çizimde her çevrimin süresi eşit alınmıştır.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="timing">
       <h2 id="inceleme-baslik">Sekiz tur için kaç geçiş sayarsın?</h2>
       <p>Diskteki işaret çizgiyi geçerken kronometreyi başlat ve bu geçişe sıfır de. Her tam dönüşte sayacı bir artır. Kronometreyi yalnızca son geçişte durdur. Bu iki dokunuşun toplam süreye getirdiği hata sınırını birlikte 0,2 saniye kabul ediyoruz.</p>
@@ -39,5 +59,19 @@
     </section>
     <section class="lesson-explanation"><h2>Neden her turda yeniden başlatmıyoruz?</h2><p>On turu kesintisiz ölçersen kronometreyi bir kez başlatıp bir kez durdurursun. Toplam süreyi 10’a böldüğün gibi bu sürenin hata sınırını da 10’a bölersin. Ortalama tur süresine en çok 0,02 saniyelik hata düşer.</p><p>Her turda düğmelere yeniden bassaydın her ölçümde yeni bir zamanlama hatası oluşabilirdi. Tek bir aralık için verilen 0,2 saniyelik sınırı bu durumda doğrudan 10’a bölemezdin. Yanlış tur saymak da ayrı bir hata kaynağıdır.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("tepe-sayisi", ({path,dot,line,label,mint,gold,fmt,pi},n,e)=>{
+ const x=i=>26+25*i;
+ label(176,27,(n+1)+" tepe   ·   "+n+" çevrim",gold);
+ line(26,92,326,92);
+ path(Array.from({length:n*24+1},(_,i)=>[x(i/24),92-33*Math.cos(i*pi/12)]),mint,2);
+ for(let i=0;i<=n;i++)dot(x(i),59,4,gold);
+ for(let j=0;j<n;j++)line(x(j)+2,146,x(j+1)-2,146,mint,5);
+ label(176,185,"Bir çevrime düşen hata sınırı");
+ label(176,221,fmt(e*1000/n)+" ms",mint,22);
+ return fmt(e*1000)+" milisaniyeyi "+n+" aralığa paylaştırdın. Kronometreyi yalnız başlangıçta ve sonda kullandın.";
+});
+</script>
 </body>
 </html>

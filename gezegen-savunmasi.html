@@ -5,10 +5,10 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Gezegen Savunması</title>
-  <meta name="description" content="Bir uydunun hız oklarını aynı başlangıca taşı. Yörüngeyi ters yönde dolaştığında ivme okunun ne zaman aynı kaldığını bul.">
+  <meta name="description" content="Sürati değişmeyen bir uydu nasıl ivmelenir? Dönüşü 90° seçip yönü değiştir. Sonra deneyi 180° konumunda tekrarla.">
   <style>
     .hud { display: grid; gap: 6px; margin-bottom: 12px; }
-    .hud h1 { margin: 0; }
+    .hud h2 { margin: 0; }
     .hud .hint { margin: 0; }
     .hud .acelya-leaderboard { margin: 0; justify-self: start; }
     #status { font-size: 0.95rem; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 4px 14px; }
@@ -101,15 +101,40 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="gezegen-savunmasi">
+<body class="app-page game-lesson" data-page="gezegen-savunmasi">
 
-<div class="app-content">
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="teget-ve-merkez" aria-labelledby="teget-ve-merkez-baslik">
+  <h3 id="teget-ve-merkez-baslik">Dönüşte hız okunu izle</h3>
+  <p>Dönüşü 90° seçip yönü değiştir. Sonra deneyi 180° konumunda tekrarla.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Çembersel harekette uydunun hızını gösteren teğet ok ve merkeze yönelen ivme oku" aria-describedby="teget-ve-merkez-sonuc">
+    <defs><linearGradient id="teget-ve-merkez-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#teget-ve-merkez-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="teget-ve-merkez-a">Başlangıçtan dönüş <b></b></label><input id="teget-ve-merkez-a" type="range" min="0" max="360" step="15" value="90" data-unit="°"></div>
+  <label for="teget-ve-merkez-b"><input type="checkbox" id="teget-ve-merkez-b">Saat yönünün tersine dön</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Bir tur izle">Bir tur izle</button>
+    <label for="teget-ve-merkez-hiz">Hız</label>
+    <select id="teget-ve-merkez-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="teget-ve-merkez-sonuc" for="teget-ve-merkez-a teget-ve-merkez-b"></output>
+  <p>Üstteki küçük işaret başlangıcı gösterir. Turkuaz ok hız, sarı ok ivmedir. 90° iki ok arasındaki açıdır.</p>
+</section>
+
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
+<div class="game-panel">
   <header class="hud">
-    <h1>Gezegen Savunması</h1>
+    <h2>Gezegen Savunması</h2>
     <p class="hint">Gezegenin tepesindeki topu çevir, atış hızını dairesel hız v<sub>c</sub> cinsinden seç ve asteroitleri yere ulaşmadan vur. Mermiler de asteroitler de aynı GM/r² çekiminde uçar; merminin sonunu hız ile açı birlikte belirler. Yatay atışta 0.976 v<sub>c</sub>'den yavaş mermi yere düşer (namlu yerden 0.1 R yüksekte olduğu için eşik v<sub>c</sub> değildir), bu eşik ile v<sub>e</sub> = √2·v<sub>c</sub> arasındaki mermi elips çizip gezegenin arkasına dolanır, v<sub>e</sub>'den hızlısı geri dönmez. Namlu yukarı döndükçe yerberi alçalır ve aynı hızdaki mermi yere çarpabilir.</p>
     <div id="status">
       <div>Skor: <strong id="score">0</strong></div>
@@ -118,6 +143,7 @@
       <div>Rekor: <strong id="best">0</strong></div>
     </div>
   </header>
+
 
   <div class="lab">
     <div class="lab-stage">
@@ -216,7 +242,9 @@
     </ul>
   </div>
 </div>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
 /* KERNEL-BEGIN */
 window.OrbitGame = (function () {
@@ -773,6 +801,7 @@ window.OrbitGame = (function () {
   const AIM_KEYS = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 };
   const SPEED_KEYS = { ArrowUp: 1, KeyW: 1, ArrowDown: -1, KeyS: -1 };
   document.addEventListener("keydown", (e) => {
+    if (!AcelyaPlay.accepts(e)) return;
     const el = e.target instanceof Element ? e.target : null;
     // Metin kutusu ve menüde tuşlar denetimin kendisine aittir; kaydırıcı, düğme ve onay kutusunda oyun kısayolları çalışır.
     if (el && el.matches("select, textarea, input:not([type=range]):not([type=checkbox])")) return;
@@ -1243,7 +1272,7 @@ window.OrbitGame = (function () {
     }
     ensurePreview();
     render();
-    requestAnimationFrame(frame);
+    AcelyaPlay.frame(frame);
   }
 
   /* Sınama ve defter için salt okunur anlık görüntü. */
@@ -1266,8 +1295,22 @@ window.OrbitGame = (function () {
   bootHooks();
   resize();
   newWorld(false);
-  requestAnimationFrame((ts) => { state.last = ts; frame(ts); });
+  AcelyaPlay.frame((ts) => { state.last = ts; frame(ts); });
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("teget-ve-merkez", ({dot,line,label,arrow,mint,gold,blue,grid,pi,fmt},a,b)=>{
+ const s=b?-1:1,t=a*pi/180,dx=s*Math.sin(t),dy=-Math.cos(t),x=176+79*dx,y=111+79*dy;
+ dot(176,111,79,"none",grid,2);
+ dot(176,111,14,blue);dot(170,106,6,mint);
+ line(176,111,x,y,grid,2,"3 4");arrow(x,y,x-53*dx,y-53*dy,gold);
+ arrow(x,y,x-55*s*dy,y+55*s*dx,mint);
+ dot(x,y,6,mint);dot(176,32,3,blue);
+ label(90,229,"Hız",mint,17);label(259,229,"İvme",gold,17);
+ label(176,229,"90°");
+ return "Yatay hız "+fmt(-s*dy)+", düşey hız "+fmt(-s*dx)+". Sürat 1 birim/sn. Sağa ve yukarıya gidişi pozitif alıyoruz.";
+});
 </script>
 </body>
 </html>

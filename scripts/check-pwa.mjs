@@ -212,6 +212,8 @@ async function checkGameAudio(browser) {
     await page.evaluate(() => localStorage.setItem("acelya-sound-muted", "1"));
     await page.goto(url("pong.html"));
     await page.keyboard.press("Tab");
+    await page.locator('.reading-map a[href="#oyun"]').click();
+    await page.locator(".game-in-view #appPauseBtn").waitFor();
     await page.evaluate(() => window.AcelyaSounds.hit());
     assert.deepEqual(await page.evaluate(() => window.effects), []);
     await page.locator("#appSoundBtn").click();

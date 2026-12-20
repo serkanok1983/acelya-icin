@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["iki-referans-arasinda-suruklenme"] = {
   "slug": "iki-referans-arasinda-suruklenme",
   "predict": "Son denetimde alet 1 mm eksik ölçerse 50 mm’lik okumayı nasıl düzeltirsin? Hata hangi anda sıfıra iner?",
   "transfer": {
-    "prompt": "Saatin öğlen 2 dakika geri, akşam altıda 4 dakika ileri. Sapma düzenli değişiyorsa saat üçte çektiğin fotoğrafın zaman damgası ne gösterir?",
-    "answer": "Altı saatte toplam 6 dakika kazanan saat üç saatte 3 dakika kazanır. Başlangıçta 2 dakika gerideydi, dolayısıyla gerçek saat 15.00 iken fotoğrafta 15.01 yazar."
+    "prompt": "Başlangıç hatası +2 mm, bitiş hatası −2 mm ise doğrusal varsayımda tam ortada kaç milimetre düzeltirsin?",
+    "answer": "İşaretli hataların ortalaması sıfır. Tam ortada okumayı olduğu gibi alırım. Bu, başka zamanlarda da hata olmadığı anlamına gelmez."
   },
   "title": "İki Referans Arasında Sürüklenme",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Alet sabah da öğleden sonra da 50 mm gösteriyor. Referans çubuğunun boyu sabitken okuması değişiyorsa ölçümün hangi dakikada yapıldığı neden önemli?",
-  "hook": "Defterdeki bir satırın üzerine su döküldü. Uzunluk hâlâ okunuyor, 50 mm. Fakat ölçüm saati silinmiş. Aletin aynı referans çubuğunu başlangıçta 1 mm, yüz dakika sonra 3 mm uzun ölçtüğünü biliyorsun. Kayıp saati bulmadan bu satıra tek bir düzeltilmiş uzunluk yazabilir misin?",
-  "bigIdea": "Önce aletin ne kadar fazla ya da eksik gösterdiğini bul. Ham okumadan bu işaretli hatayı çıkar. İki denetimin arasındaki hatayı hesaplarken zaman içinde nasıl değiştiğine ilişkin bir varsayım yapıyorsun.",
+  "tagline": "İki denetim arasındaki dakikalarda alet ne yaptı? Saati 50’ye getir. Ek sapmayı açıp iki noktayı karşılaştır. Sonra saati sona götür.",
+  "hook": "İki denetim arasındaki dakikalarda alet ne yaptı? Bir parçayı sabah ve öğle arasında ölçtün. Bilinen bir referansla yaptığın ilk denetimde alet bir, son denetimde üç milimetre fazla okudu. Ortalarda iki milimetre fazla gösterdiğinden ne kadar eminsin?",
+  "bigIdea": "İki denetim arasında hatayı zamana göre paylaştırmak doğrusal sürüklenme varsayımına dayanır. Düzeltilmiş değer, okumadan tahmin edilen işaretli hata çıkarılarak bulunur.",
   "story": [
     "Ölçüme başlamadan önce boyunun 40 mm olduğunu bildiğin bir çubuğu alete yerleştirdin. Gösterge 41 mm yazıyor. Aynı çubuk yüz dakika sonra 43 mm görünüyor. Çubuk değişmediyse aletin gösterdiği fazlalık iki denetim arasında 2 mm artmış. Bu değişime <strong>sürüklenme</strong> diyoruz.",
     "Arada bir parçayı ölçtün ve 50 mm okudun. Parçanın ölçüm saatini yeniden buldun. İlk denetimden 25 dakika geçmiş. Bu sürede hatanın da toplam değişimin dörtte biri kadar arttığını varsayarsan 1 mm’ye yarım milimetre eklemen gerekir. Aletin ne kadar fazla gösterdiğini artık biliyorsun. Ham okumaya hangi işlemi uygulayacaksın?"
@@ -33,11 +33,33 @@ window.ACELYA_DIGEST["iki-referans-arasinda-suruklenme"] = {
     {
       "heading": "Aradaki doğruyu nasıl sınarsın?",
       "body": "Aletin göstergesi ilk seksen dakika değişmeyip son yirmi dakikada hızla kaymış olabilir. Uç noktalar yine aynı olur. Yarı sürede referans çubuğunu yeniden ölçersen iki açıklamayı ayırt etmeye başlayabilirsin. Tek bir ek ölçüm bile aradaki doğrudan sapmayı gösterebilir."
+    },
+    {
+      "heading": "Bir ara ölçümün gücü",
+      "body": "Uçlardan geçen doğruyu bir tahmin olarak çiz. Arada aldığın bir referans ölçümü bu doğruyla uyuşmayabilir. O zaman aynı iki ucun farklı bir değişim öyküsüyle de bağdaşabildiğini görürsün. Bir ara denetim bile bütün dakikaları doğrudan ölçmüş sayılmaz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Negatif hatayla karşılaşınca</strong>",
+        "İlk hata +1 mm, son hata −1 mm. Düzgün değişim varsayımı altında 75. dakikadaki 50 mm okumasını düzelt.",
+        "Toplam değişim −1 − 1 = −2 mm.",
+        "Yüz dakikanın dörtte üçü geçince değişim −1,5 mm olur.",
+        "Başlangıç hatası +1 mm idi. Şimdiki hata 1 − 1,5 = −0,5 mm.",
+        "50 − (−0,5) = 50,5 mm bulursun.",
+        "Düzeltilmiş uzunluk 50,5 mm. Hata negatif olduğu için başlangıçtaki çıkarma işlemi bu kez sayıyı artırdı."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Ölçüm zamanını ayarla.</a> Burada son hata +3 mm. Aynı ham okumayı önce başlangıçta, sonra ortada ve bitişte düzelt. Animasyonda son hatayı −1 mm seçip tahmininin hangi noktada değiştiğini incele.",
+    "intro": "İlk soruda <a href=\"#ara-denetim\">İki denetim arasına bir nokta koy</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "İki denetim arasına bir nokta koy",
+        "id": "deney-ara-denetim",
+        "predict": "Başta ve sonda aynı hataları ölçmek aradaki düzeltmeyi tek başına belirler mi?",
+        "do": "Saati 50’ye getir. Ek sapmayı açıp iki noktayı karşılaştır. Sonra saati sona götür.",
+        "observe": "Ortadaki fark 2 mm olur. Son denetimde iki nokta yeniden buluşur.",
+        "explain": "Kesikli çizgi doğrusal tahmin. Mavi çizgi seçtiğin olası zaman akışını, düşey eksen milimetre cinsinden hatayı gösterir."
+      },
       {
         "id": "deney-oturum-basi",
         "title": "İlk denetim",
@@ -79,15 +101,14 @@ window.ACELYA_DIGEST["iki-referans-arasinda-suruklenme"] = {
     }
   ],
   "worked": {
-    "title": "Negatif hatayla karşılaşınca",
-    "prompt": "İlk hata +1 mm, son hata −1 mm. Düzgün değişim varsayımı altında 75. dakikadaki 50 mm okumasını düzelt.",
+    "title": "İki farklı öğle arası",
+    "prompt": "Yüz dakikada hata +1 mm’den +3 mm’ye çıkıyor. Ortada hata +4 mm ölçüldüyse 50 mm okuması için iki düzeltme ne verir?",
     "steps": [
-      "Toplam değişim −1 − 1 = −2 mm.",
-      "Yüz dakikanın dörtte üçü geçince değişim −1,5 mm olur.",
-      "Başlangıç hatası +1 mm idi. Şimdiki hata 1 − 1,5 = −0,5 mm.",
-      "50 − (−0,5) = 50,5 mm bulursun."
+      "İlk modele göre yarı yolda hata (1 + 3)/2 = 2 mm.",
+      "50’den iki çıkarınca 48 mm bulursun.",
+      "Ara denetimdeki hatayı çıkarırsan 50 − 4 = 46 mm."
     ],
-    "result": "Düzeltilmiş uzunluk 50,5 mm. Hata negatif olduğu için başlangıçtaki çıkarma işlemi bu kez sayıyı artırdı."
+    "result": "Uçlar değişmese de ara denetim düzeltmeyi iki milimetre değiştirir."
   },
   "misconceptions": [
     {
@@ -134,14 +155,14 @@ window.ACELYA_DIGEST["iki-referans-arasinda-suruklenme"] = {
   },
   "quiz": [
     {
-      "question": "40 mm’lik referans 39 mm okunursa hata kaçtır?",
+      "question": "İki denetim arasındaki doğrunun uygunluğunu hangi veri doğrudan sınar?",
       "options": [
-        "−1 mm",
-        "+1 mm",
-        "0 mm"
+        "Arada yapılan bir referans ölçümü",
+        "Başlangıç saatinin yazı tipi",
+        "Denetim çizgisinin rengi"
       ],
       "answer": 0,
-      "explanation": "Okunan değerden referansı çıkar. 39 − 40 = −1 mm."
+      "explanation": "İç noktadaki hatayı bağımsız olarak ölçüp doğru üzerindeki tahminle karşılaştırabilirsin."
     },
     {
       "question": "Hata +1 mm’den +3 mm’ye doğrusal artarken 50. dakikada okunan 50 mm nasıl düzeltilir?",
@@ -200,5 +221,12 @@ window.ACELYA_DIGEST["iki-referans-arasinda-suruklenme"] = {
       "question": "50. dakikada cetvelin altındaki işaretler neden çakıştı?",
       "description": "Başlangıçtaki +1 mm ile sondaki −1 mm’nin ortalaması sıfır. Düzeltme gerekmediği için iki değer de 50 mm."
     }
+  },
+  "reading": {
+    "question": "İki denetim arasındaki dakikalarda alet ne yaptı?",
+    "intro": "Bir parçayı sabah ve öğle arasında ölçtün. Bilinen bir referansla yaptığın ilk denetimde alet bir, son denetimde üç milimetre fazla okudu. Ortalarda iki milimetre fazla gösterdiğinden ne kadar eminsin?",
+    "lens": "50. dakikada dur. Sonda alet eksik gösterdiğinde hatanın sıfırdan geçtiği noktayı bul.",
+    "practice": "Araya bir denetim ekle",
+    "takeaway": "İki denetim arasında hatayı zamana göre paylaştırmak doğrusal sürüklenme varsayımına dayanır. Düzeltilmiş değer, okumadan tahmin edilen işaretli hata çıkarılarak bulunur."
   }
 };

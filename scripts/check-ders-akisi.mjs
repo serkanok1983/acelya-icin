@@ -17,7 +17,7 @@ const groups = schedule.split(/^## \d+\. tur ·/m).slice(1).map(text =>
 assert.equal(groups.length, 41);
 assert.ok(groups.every(list => list.length === 12));
 assert.deepEqual([...pilots, ...groups.flat()].sort(), files.map(name => name.slice(0, -3)).sort());
-const lessons = [...pilots, ...groups.slice(0, 33).flat()];
+const lessons = [...pilots, ...groups.flat()];
 
 const engine = process.argv.includes("--webkit") ? webkit : chromium;
 const out = process.argv.includes("--shots") && resolve(root, ".shots/ilk-akis");
@@ -5141,6 +5141,582 @@ const clicks = async (page, slug) => {
       await checkMeasure("eksik-zarflar", [[10,20,"30 akşam","Gelen zarflar   12 dk"],[10,28,"3 dakika","Tüm grup   18 dk"],[40,28,"0 akşam","Gelen zarflar   15 dk"]]);
       break;
     }
+    case "dahil-olma-olasiligi-ve-toplam": {
+      await checkExperimentIds(["deney-raf-agirligi","deney-nadir-secilen-raf","deney-ters-agirligin-azalmasi","deney-kesin-secilen-raf"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#raf-agirligi"]').count(),1);
+      await checkMeasure("raf-agirligi", [[2,6,"ağırlık 2","Katkı  12 kitap"],[4,6,"ağırlık 4","Katkı  24 kitap"],[3,8,"Gözlenen 8","Katkı  24 kitap"]]);
+      break;
+    }
+    case "eslestirilmis-farklar-ve-kimlik": {
+      await checkExperimentIds(["deney-es-kartlari","deney-dogru-esler","deney-kaymis-sutunun-farklari","deney-ortalamada-sakli-hata"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#es-kartlari"]').count(),1);
+      await checkMeasure("es-kartlari", [[1,false,"fark -10","-10"],[1,true,"doğru","+2"],[2,false,"fark -6","-6"]]);
+      break;
+    }
+    case "bootstrap-ortalamalarinin-tam-dagilimi": {
+      await checkExperimentIds(["deney-cekilis-izleri","deney-cakisan-kayitlar","deney-dagilimin-merkezine-uzaklik","deney-uzak-ucuncu-gozlem"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#cekilis-izleri"]').count(),1);
+      await checkMeasure("cekilis-izleri", [[0,false,"ortalama 0","1 / 27 kart"],[3,false,"ortalama 3","7 / 27 kart"],[3,true,"ortalama 6","7 / 27 kart"]]);
+      break;
+    }
+    case "permutasyonla-tam-etiket-sinamasi": {
+      await checkExperimentIds(["deney-etiket-cifti","deney-alti-etiketleme","deney-karsit-iki-atama","deney-ucluk-sirasi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#etiket-cifti"]').count(),1);
+      await checkMeasure("etiket-cifti", [[2,false,"fark -1","p = 4 / 6"],[2,true,"fark -1","p = 5 / 6"],[6,true,"fark 2","p = 1 / 6"]]);
+      break;
+    }
+    case "birini-disarida-birakma-jackknife": {
+      await checkExperimentIds(["deney-bos-tarti","deney-iki-esit-tartim","deney-bir-gozlemi-cikar","deney-son-kaydin-etkisi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#bos-tarti"]').count(),1);
+      await checkMeasure("bos-tarti", [[1,15,"8,25 g","Kalanların ortalaması  10 g"],[4,15,"−2,25 g","Kalanların ortalaması  6 g"],[4,21,"−3,75 g","Kalanların ortalaması  6 g"]]);
+      break;
+    }
+    case "eksik-yanitta-kismi-tanimlama": {
+      await checkExperimentIds(["deney-kapali-pusula","deney-eksiksiz-yanit","deney-iki-uc-senaryo","deney-en-genis-bilinmeyen-pay"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kapali-pusula"]').count(),1);
+      await checkMeasure("kapali-pusula", [[0,false,"en çok 35","İki sonuç da mümkün"],[6,true,"en az 21","Çoğunluk kesin"],[15,false,"en çok 20","Çoğunluk yok"]]);
+      break;
+    }
+    case "iki-yontem-arasinda-uyum": {
+      await checkExperimentIds(["deney-uyum-bandi","deney-negatif-kayma","deney-merkezde-dengelenme","deney-sabit-yontem-yanliligi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#uyum-bandi"]').count(),1);
+      await checkMeasure("uyum-bandi", [[0,1,"2 parçada","3 parça sınır içinde"],[1,1,"fark 1 mm","3 parça sınır içinde"],[1,2,"1 parçada","4 parça sınır içinde"]]);
+      break;
+    }
+    case "sayisal-gostergenin-kuantalama-araligi": {
+      await checkExperimentIds(["deney-ekran-esigi","deney-ince-adim","deney-ayni-gostergeye-dusen-mastarlar","deney-kaba-adim-ve-bilgi-kaybi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ekran-esigi"]').count(),1);
+      await checkMeasure("ekran-esigi", [[10.49,3,"Ekran 10 mm","Okuma farkı  −0,49 mm"],[10.5,3,"Ekran 11 mm","Okuma farkı  0,5 mm"],[10.5,1,"Ekran 10,6 mm","Okuma farkı  0,1 mm"]]);
+      break;
+    }
+    case "kalibrasyon-dogrusundan-geri-okuma": {
+      await checkExperimentIds(["deney-kalibrasyon-kesi","deney-sifir-banyosunun-gostergesi","deney-ortadaki-banyoya-donus","deney-ust-referansa-ulas"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kalibrasyon-kesi"]').count(),1);
+      await checkMeasure("kalibrasyon-kesi", [[54,1.3,"54 − 2","Sıcaklık  40 °C"],[54,2,"52 ÷ 2","Sıcaklık  26 °C"],[62,1.5,"60 ÷","Sıcaklık  40 °C"]]);
+      break;
+    }
+    case "iki-referans-arasinda-suruklenme": {
+      await checkExperimentIds(["deney-ara-denetim","deney-oturum-basi","deney-iki-denetimin-ortasi","deney-oturum-sonu"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ara-denetim"]').count(),1);
+      await checkMeasure("ara-denetim", [[50,false,"48 mm kalır","Hata farkı  0 mm"],[50,true,"46 mm kalır","Hata farkı  2 mm"],[75,true,"46,5 mm kalır","Hata farkı  1 mm"]]);
+      break;
+    }
+    case "ibre-ve-cetvelde-paralaks": {
+      await checkExperimentIds(["deney-goz-hizasi","deney-soldan-okuma","deney-dik-bakis","deney-sagdan-okuma"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#goz-hizasi"]').count(),1);
+      await checkMeasure("goz-hizasi", [[-45,5,"Soldan","Okuma  5 mm"],[45,5,"Sağdan","Okuma  −5 mm"],[45,0,"cetvel üzerinde","Okuma  0 mm"]]);
+      break;
+    }
+    case "ortak-hatanin-farka-etkisi": {
+      await checkExperimentIds(["deney-cift-cetvel","deney-karsit-hareket","deney-ortaklik-yokken","deney-tam-ortak-hareket"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#cift-cetvel"]').count(),1);
+      await checkMeasure("cift-cetvel", [[2,false,"İlk uç 6","Fark  3     Toplam  15"],[2,true,"ikinci uç 16","Fark  6     Toplam  26"],[-2,true,"ikinci uç 12","Fark  6     Toplam  18"]]);
+      break;
+    }
+    case "yuku-artirip-azaltirken-histerezis": {
+      await checkExperimentIds(["deney-iki-kol","deney-alt-ucta-bulusma","deney-ortadaki-en-buyuk-ayrim","deney-ust-ucta-kapanma"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-kol"]').count(),1);
+      await checkMeasure("iki-kol", [[50,0,"Artarken 47,5","İki kolun farkı  5"],[50,2,"Artarken 49,5","İki kolun farkı  5"],[100,2,"azalırken 102","İki kolun farkı  0"]]);
+      break;
+    }
+    case "cok-cevrimde-sure-olcumu": {
+      await checkExperimentIds(["deney-tepe-sayisi","deney-tek-gecis","deney-cevrimleri-birlestir","deney-uzun-dizide-zamanlama"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#tepe-sayisi"]').count(),1);
+      await checkMeasure("tepe-sayisi", [[1,0.2,"1 aralığa","200 ms"],[5,0.2,"5 aralığa","40 ms"],[10,0.3,"300 milisaniye","30 ms"]]);
+      break;
+    }
+    case "terazi-kollarini-degistirme": {
+      await checkExperimentIds(["deney-destegin-yeri","deney-kisa-kol","deney-esit-kollar","deney-uzun-kol"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#destegin-yeri"]').count(),1);
+      await checkMeasure("destegin-yeri", [[12,false,"120 g","Diğer konumda  83,33 g"],[12,true,"83,33 g","Diğer konumda  120 g"],[10,false,"100 g","Diğer konumda  100 g"]]);
+      break;
+    }
+    case "cokyuzlu-euler-bagintisi": {
+      await checkExperimentIds(["deney-prizma-kosegen","deney-tabanin-kenar-sayisi-3","deney-tabanin-kenar-sayisi-5","deney-tabanin-kenar-sayisi-10"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#prizma-kosegen"]').count(),1);
+      await checkMeasure("prizma-kosegen", [[4,false,"4 yan yüz","8 − 12 + 6 = 2"],[4,true,"4 köşegenle","8 − 16 + 10 = 2"],[7,true,"14 yan yüz","14 − 28 + 16 = 2"]]);
+      break;
+    }
+    case "toplama-oncesi-yuvarlama": {
+      await checkExperimentIds(["deney-onda-bir","deney-asagi-yuvarlanan-citalar","deney-basamagin-oteki-yani","deney-toplamin-son-basamagi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#onda-bir"]').count(),1);
+      await checkMeasure("onda-bir", [[5,1.24,"6,2 bulursun","Fark  −0,2"],[5,1.26,"6,3 bulursun","Fark  0,2"],[2,1.22,"2,4 bulursun","Fark  0"]]);
+      break;
+    }
+    case "es-yukselti-cizgilerinden-arazi-kesiti": {
+      await checkExperimentIds(["deney-tepe-yeri","deney-dar-sirt","deney-olcegi-izlenen-hat","deney-genis-sirt"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#tepe-yeri"]').count(),1);
+      await checkMeasure("tepe-yeri", [[100,20,"Batı yamacı","Batı  %40     Doğu  %13,33"],[200,20,"eşit","Batı  %20     Doğu  %20"],[300,15,"Doğu yamacı","Batı  %10     Doğu  %30"]]);
+      break;
+    }
+    case "yuzde-egim-ve-egim-acisi": {
+      await checkExperimentIds(["deney-aci-izdusu","deney-inis-yonu","deney-yataydan-cikisa","deney-yuzde-yuz-egim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#aci-izdusu"]').count(),1);
+      await checkMeasure("aci-izdusu", [[45,100,"70,71 m yükselip","Eğim  %100"],[45,50,"35,36 m yükselip","Eğim  %100"],[30,100,"50 m yükselip","Eğim  %57,74"]]);
+      break;
+    }
+    case "baski-boyutunda-cizgi-olcek": {
+      await checkExperimentIds(["deney-olcek-kopyasi","deney-kucuk-baski","deney-iki-kagit-uzunlugu","deney-buyuk-baski"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#olcek-kopyasi"]').count(),1);
+      await checkMeasure("olcek-kopyasi", [[150,false,"3 kez","Okunan yol  3 km"],[150,true,"4,5 kez","Okunan yol  4,5 km"],[75,true,"2,25 kez","Okunan yol  2,25 km"]]);
+      break;
+    }
+    case "koordinat-farkindan-semt-acisi": {
+      await checkExperimentIds(["deney-kuzey-yayi","deney-kuzeybati-yonu","deney-izgaranin-kuzeyi","deney-kuzeydogu-yonu"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kuzey-yayi"]').count(),1);
+      await checkMeasure("kuzey-yayi", [[-50,50,"batıda","Semt açısı  315°"],[50,-50,"güneyde","Semt açısı  135°"],[0,0,"çakıştı","Yön tanımsız"]]);
+      break;
+    }
+    case "iki-kot-arasinda-es-yukselti-yeri": {
+      await checkExperimentIds(["deney-yamac-kirigi","deney-batidaki-seviye","deney-yolun-ortasi","deney-dogudaki-seviye"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#yamac-kirigi"]').count(),1);
+      await checkMeasure("yamac-kirigi", [[100,90,"33,33 m doğusunda","Kıyı  133,33 m"],[100,110,"33,33 m batısında","Kıyı  66,67 m"],[110,100,"tam üzerinde","Kıyı  150 m"]]);
+      break;
+    }
+    case "arazi-profilinde-dusey-abarti": {
+      await checkExperimentIds(["deney-gercek-yamac","deney-olcekler-esit","deney-kabartiyi-buyut","deney-gorunen-45-derece"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#gercek-yamac"]').count(),1);
+      await checkMeasure("gercek-yamac", [[2,10,"eğim %20","Görünen açı  11,31°"],[4,10,"eğim %40","Görünen açı  21,8°"],[5,20,"eğim %100","Görünen açı  45°"]]);
+      break;
+    }
+    case "kapali-guzergahta-kapanmazlik": {
+      await checkExperimentIds(["deney-donus-vektoru","deney-guneydoguda-kapanmazlik","deney-tek-bilesen-kaldiginda","deney-artigin-yonunu-cevir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#donus-vektoru"]').count(),1);
+      await checkMeasure("donus-vektoru", [[3,4,"bileşeni −3 m","Kapanmazlık  5 m"],[-3,4,"bileşeni 3 m","Kapanmazlık  5 m"],[0,0,"çakışıyor","Kapanmazlık  0 m"]]);
+      break;
+    }
+    case "raster-hucrelerinde-kiyi-siniri": {
+      await checkExperimentIds(["deney-kiyi-kareleri","deney-kuru-hucreler","deney-yarim-hucre-karari","deney-seridin-sonu"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kiyi-kareleri"]').count(),1);
+      await checkMeasure("kiyi-kareleri", [[14,false,"40 m² eksik","Harita   100 m²"],[14,true,"10 m² fazla","Harita   150 m²"],[20,true,"eşit","Su   200 m²"]]);
+      break;
+    }
+    case "raster-satir-sutundan-harita-konumu": {
+      await checkExperimentIds(["deney-piksel-merkezi","deney-ilk-sutunda-satir-katkisi","deney-iki-vektoru-topla","deney-son-sutunun-dogusu"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#piksel-merkezi"]').count(),1);
+      await checkMeasure("piksel-merkezi", [[0,0,"100 m","Merkez  105, 197"],[2,2,"120 m","Merkez  125, 185"],[2,3,"122 m","Merkez  127, 177"]]);
+      break;
+    }
+    case "mercator-izdusumunde-yerel-alan": {
+      await checkExperimentIds(["deney-iki-park","deney-ekvator-olcegi","deney-yonler-birlikte-buyur","deney-yuksek-enlem"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-park"]').count(),1);
+      await checkMeasure("iki-park", [[0,2,"daha küçük","2 ha"],[45,2,"eşit","4 ha"],[60,2,"daha büyük","8 ha"]]);
+      break;
+    }
+    case "sefer-araligi-ve-bekleme": {
+      await checkExperimentIds(["deney-bekleme-payi","deney-sik-seferli-iki-hat","deney-uzun-araligin-agirligi","deney-seyreklesen-hizmet"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#bekleme-payi"]').count(),1);
+      await checkMeasure("bekleme-payi", [[5,5,"10 dakikalık","Sınırı aşan  %50"],[10,5,"5 dakikalık","Sınırı aşan  %25"],[10,8,"2 dakikalık","Sınırı aşan  %10"]]);
+      break;
+    }
+    case "aktarma-penceresi-ve-esgudum": {
+      await checkExperimentIds(["deney-son-adim","deney-ilk-otobusten-inmek","deney-iki-peron-arasindaki-zaman","deney-cevrimin-yeniden-baslamasi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#son-adim"]').count(),1);
+      await checkMeasure("son-adim", [[5,1,"Tam zamanında","Kalkış  08.06"],[6,1,"5 dakika bekledin","Kalkış  08.12"],[6,6,"Tam zamanında","Kalkış  08.12"]]);
+      break;
+    }
+    case "durak-araligi-ve-erisim-suresi": {
+      await checkExperimentIds(["deney-iki-komsu","deney-yakin-duragin-bedeli","deney-yuruyus-ile-duruslari-ayir","deney-seyrek-duraklarin-erisimi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-komsu"]').count(),1);
+      await checkMeasure("iki-komsu", [[300,false,"0 dakikada","Evden  0 m"],[300,true,"4 dakikada","Evden  300 m"],[600,true,"0 dakikada","Cadde ortalaması  150 m"]]);
+      break;
+    }
+    case "kapida-binis-ve-durus": {
+      await checkExperimentIds(["deney-kapi-suresi","deney-bos-duran-kapi","deney-iki-kuyrugun-bitisi","deney-tek-tarafa-yigilma"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kapi-suresi"]').count(),1);
+      await checkMeasure("kapi-suresi", [[12,false,"24 saniye","Kalkış  28 sn"],[12,true,"48 saniye","Ön kapı 24 sn boşta"],[16,true,"32 saniye","Kalkış  36 sn"]]);
+      break;
+    }
+    case "bisiklet-erisim-izi": {
+      await checkExperimentIds(["deney-kopruya-kadar","deney-bes-dakikalik-erisim","deney-uc-kilometrenin-haritadaki-karsiligi","deney-aglar-arasindaki-aciklik"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kopruya-kadar"]').count(),1);
+      await checkMeasure("kopruya-kadar", [[300,7,"1 dakika arttı","Rota  1.200 m"],[500,7,"200 metre kaldı","Rota  1.600 m"],[500,8,"Hedefe vardın","Rota  1.600 m"]]);
+      break;
+    }
+    case "kaldirimda-kesintisiz-genislik": {
+      await checkExperimentIds(["deney-ortak-kesit","deney-tek-saksili-kaldirim","deney-panonun-belirledigi-kesit","deney-iki-buyuk-engel-karsi-karsiya"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ortak-kesit"]').count(),1);
+      await checkMeasure("ortak-kesit", [[0,1.2,"ikisi de","En dar açıklık  2 m"],[1,1.2,"ikisi de","Ortak bölüm  0,5 m"],[2,1.2,"ayrı","En dar açıklık  2,8 m"]]);
+      break;
+    }
+    case "emsal-ve-taban-oturumu": {
+      await checkExperimentIds(["deney-bahce-payi","deney-iki-katta-genis-taban","deney-kat-alanini-zemine-bolustur","deney-alti-katta-daralan-oturum"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#bahce-payi"]').count(),1);
+      await checkMeasure("bahce-payi", [[2,1.2,"600 m²","Açık alan  400 m²"],[4,1.2,"300 m²","Açık alan  700 m²"],[4,1.6,"400 m²","Açık alan  600 m²"]]);
+      break;
+    }
+    case "yaya-gecidinde-dolambac": {
+      await checkExperimentIds(["deney-iki-kapi-gecit","deney-kapilarin-hizasindan-gecis","deney-gecide-gidip-hizaya-donmek","deney-uzak-baglantinin-mesafesi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-kapi-gecit"]').count(),1);
+      await checkMeasure("iki-kapi-gecit", [[30,70,"dönmüyorsun","Toplam  70 m"],[75,70,"10 m ekliyor","Toplam  80 m"],[75,50,"50 m ekliyor","Üst kaldırım  25 m"]]);
+      break;
+    }
+    case "yolcu-kilometre-ve-yolculuk": {
+      await checkExperimentIds(["deney-yolcu-alani","deney-ilk-durakta-herkes-iner","deney-ikinci-kesitte-yari-doluluk","deney-butun-yolcular-son-durakta"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#yolcu-alani"]').count(),1);
+      await checkMeasure("yolcu-alani", [[2,15,"4 km.","60 + 60 = 120 yolcu·km"],[3,15,"4,5 km.","90 + 45 = 135 yolcu·km"],[3,0,"3 km.","90 + 0 = 90 yolcu·km"]]);
+      break;
+    }
+    case "havza-hidrograflari": {
+      await checkExperimentIds(["deney-kollar-bulusunca","deney-baslangic-debisi","deney-dorduncu-saatte-iki-cikis","deney-egrinin-sonu"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kollar-bulusunca"]').count(),1);
+      await checkMeasure("kollar-bulusunca", [[0,2,"birlikte","Ortak tepe  4 m³/s"],[1,2,"ayrı","Ortak tepe  3 m³/s"],[4,3,"ayrı","Ortak tepe  3 m³/s"]]);
+      break;
+    }
+    case "kok-bolgesi-su-deposu": {
+      await checkExperimentIds(["deney-kok-yagis","deney-yagistan-once","deney-depoda-kalan-ve-tasan","deney-iki-dolu-depo"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kok-yagis"]').count(),1);
+      await checkMeasure("kok-yagis", [[10,10,"fark yok","45 mm"],[20,10,"5 mm daha","Sızan  5 mm"],[30,15,"15 mm daha","Sızan  15 mm"]]);
+      break;
+    }
+    case "gecirimsiz-yuzey-ve-akis": {
+      await checkExperimentIds(["deney-meydan-suyu","deney-tam-acik-yuzey","deney-iki-yarim-alan","deney-tam-kapli-yuzey"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#meydan-suyu"]').count(),1);
+      await checkMeasure("meydan-suyu", [[0,40,"18 m³","Azalma  0 m³"],[200,40,"14,4 m³","Azalma  2 m³"],[200,20,"0,8 m³","Azalma  2,8 m³"]]);
+      break;
+    }
+    case "cati-sarnici-ve-tasma": {
+      await checkExperimentIds(["deney-iki-saganak","deney-yeni-suyun-baslangici","deney-sarnica-sigan-pay","deney-tasma-esiginin-otesi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-saganak"]').count(),1);
+      await checkMeasure("iki-saganak", [[0,10,"0 L yeni","Taşan  800 L"],[500,10,"500 L yeni","Taşan  300 L"],[500,5,"400 L yeni","Taşan  0 L"]]);
+      break;
+    }
+    case "golde-suyun-kalis-suresi": {
+      await checkExperimentIds(["deney-golun-yarisi","deney-baslangictaki-pay","deney-bir-ve-iki-zaman-olcegi","deney-uzun-kuyruk"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#golun-yarisi"]').count(),1);
+      await checkMeasure("golun-yarisi", [[5,5,"ayrıldı","Kalan  %36,79"],[5,10,"içeride","Kalan  %60,65"],[10,10,"ayrıldı","Yarısı  6,93 gün"]]);
+      break;
+    }
+    case "karin-su-esdegeri": {
+      await checkExperimentIds(["deney-kar-sikismasi","deney-ortusuz-zemin","deney-es-kalinlikta-iki-ortu","deney-yogunlugun-izi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kar-sikismasi"]').count(),1);
+      await checkMeasure("kar-sikismasi", [[30,150,"45 litre","Son yoğunluk  150 kg/m³"],[15,150,"45 litre","Son yoğunluk  300 kg/m³"],[15,200,"60 litre","60 mm"]]);
+      break;
+    }
+    case "havza-su-butcesi": {
+      await checkExperimentIds(["deney-aydan-aya","deney-yagissiz-butce","deney-sifir-degisim-kosulu","deney-paralel-butceler"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#aydan-aya"]').count(),1);
+      await checkMeasure("aydan-aya", [[50,70,"başlangıca","70 mm"],[70,50,"başlangıca","90 mm"],[70,40,"−10 mm","70 mm"]]);
+      break;
+    }
+    case "darcy-yuku-ve-egim": {
+      await checkExperimentIds(["deney-iki-yuk","deney-durgun-sinir","deney-ayni-egimde-iki-tabaka","deney-egim-arttiginda"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-yuk"]').count(),1);
+      await checkMeasure("iki-yuk", [[95,2,"sola","Debi  −1 m³/gün"],[100,5,"yok","Debi  0 m³/gün"],[105,4,"sağa","Debi  2 m³/gün"]]);
+      break;
+    }
+    case "bitki-katsayisi-ve-su-talebi": {
+      await checkExperimentIds(["deney-iki-evre","deney-serin-bir-gun","deney-dort-milimetrenin-karsiligi","deney-oranin-surekliligi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-evre"]').count(),1);
+      await checkMeasure("iki-evre", [[4,5,"33 mm","On günde  43 mm"],[5,5,"12,5 mm","On günde  40 mm"],[5,3,"1,8 mm","On günde  24 mm"]]);
+      break;
+    }
+    case "akiferde-ozgul-verim": {
+      await checkExperimentIds(["deney-su-paylari","deney-degismeyen-su-tablasi","deney-bir-metrelik-dusum","deney-iki-farkli-depolama-egimi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#su-paylari"]').count(),1);
+      await checkMeasure("su-paylari", [[10,0.5,"200 m³","Süzülen  50 m³"],[25,0.5,"%15","Tutulan  75 m³"],[25,1,"400 m³","Bir kutu  10 m³"]]);
+      break;
+    }
+    case "pompajli-depolamada-enerji": {
+      await checkExperimentIds(["deney-enerji-donusu","deney-ayni-kota-gelmek","deney-ust-haznenin-enerji-karsiligi","deney-dusu-buyurken-geri-kazanim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#enerji-donusu"]').count(),1);
+      await checkMeasure("enerji-donusu", [[80,80,"16 kWh","Toplam kayıp  36 kWh"],[90,80,"18 kWh","72 kWh"],[100,100,"%100","Toplam kayıp  0 kWh"]]);
+      break;
+    }
+    case "ruzgar-hizinin-dagilimi": {
+      await checkExperimentIds(["deney-ruzgar-saati","deney-tek-hizli-iki-gun","deney-kuplerin-agirligi","deney-buyuyen-hiz-salinimi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ruzgar-saati"]').count(),1);
+      await checkMeasure("ruzgar-saati", [[12,4,"460,8 Wh","Ortalama  172,8 W/m²"],[6,4,"691,2 Wh","Ortalama  288 W/m²"],[6,6,"6 m/s","Ortalama  129,6 W/m²"]]);
+      break;
+    }
+    case "yuk-sure-egrisi": {
+      await checkExperimentIds(["deney-tepe-saat","deney-suresiz-guc","deney-en-agir-on-iki-saat","deney-tam-gunluk-toplam"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#tepe-saat"]').count(),1);
+      await checkMeasure("tepe-saat", [[5,false,"8 kWh","4 saat sınırın üstünde"],[5,true,"8 kWh","4 saat sınırın üstünde"],[6,true,"4 kWh","2 saat sınırın üstünde"]]);
+      break;
+    }
+    case "kapasite-faktoru-ve-tam-yuk-saati": {
+      await checkExperimentIds(["deney-uretim-seridi","deney-baslangicta-sifir-uretim","deney-yarim-gunluk-iki-isletme","deney-tum-gun-yarim-guc"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#uretim-seridi"]').count(),1);
+      await checkMeasure("uretim-seridi", [[8,50,"16 MWh","4 tam yük saati"],[4,100,"16 MWh","4 tam yük saati"],[24,75,"%75","18 tam yük saati"]]);
+      break;
+    }
+    case "yerinde-elektrik-kullanimi": {
+      await checkExperimentIds(["deney-gunduz-payi","deney-uretim-varken-bos-bina","deney-gunduz-ile-gece-arasinda-paylasim","deney-talep-uretimle-bulustugunda"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#gunduz-payi"]').count(),1);
+      await checkMeasure("gunduz-payi", [[4,8,"gece 8","Satış  4"],[9,8,"Gündüz 1","Alış  4"],[12,16,"gece 0","Alış  0"]]);
+      break;
+    }
+    case "fotovoltaikte-sicaklik-katsayisi": {
+      await checkExperimentIds(["deney-panel-esigi","deney-referanstan-serin-hucre","deney-on-derecelik-isinma","deney-sicak-ogleden-sonra"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#panel-esigi"]').count(),1);
+      await checkMeasure("panel-esigi", [[25,410,"A paneli 10","A  410 W"],[45,410,"B paneli 11","B  380 W"],[25,400,"eşit","A  400 W"]]);
+      break;
+    }
+    case "bolgesel-isida-hat-kaybi": {
+      await checkExperimentIds(["deney-boru-suresi","deney-hat-baslangicindaki-deger","deney-iki-yuz-metre-boyunca-isi","deney-uzayan-dagitim-hatti"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#boru-suresi"]').count(),1);
+      await checkMeasure("boru-suresi", [[12,100,"9,6 kWh","12 kWh"],[24,180,"0 kWh","43,2 kWh"],[24,250,"16,8 kWh","60 kWh"]]);
+      break;
+    }
+    case "isi-pompasinda-mevsimsel-performans": {
+      await checkExperimentIds(["deney-kis-paylari","deney-yalniz-ilik-isletme","deney-iki-donemin-enerji-hesabi","deney-yalniz-soguk-isletme"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kis-paylari"]').count(),1);
+      await checkMeasure("kis-paylari", [[50,2,"450 kWh","Mevsimlik oran  2,67"],[25,2,"375 kWh","Mevsimlik oran  3,2"],[50,4,"300 kWh","Mevsimlik oran  4"]]);
+      break;
+    }
+    case "panel-duzleminde-isik-acisi": {
+      await checkExperimentIds(["deney-isik-demeti","deney-tam-karsidan-gelen-isik","deney-yuzeyin-izdusumu","deney-siyiran-isin-ve-gokyuzu"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#isik-demeti"]').count(),1);
+      await checkMeasure("isik-demeti", [[0,1,"800 W","İzdüşüm  1 m²"],[60,2,"800 W","İzdüşüm  1 m²"],[90,2,"0 W","İzdüşüm  0 m²"]]);
+      break;
+    }
+    case "bekleme-gucu-ve-yillik-tuketim": {
+      await checkExperimentIds(["deney-bekleme-dizisi","deney-beklemesiz-gun","deney-on-iki-saatlik-dusuk-yuk","deney-kesintisiz-bekleme"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#bekleme-dizisi"]').count(),1);
+      await checkMeasure("bekleme-dizisi", [[4,20,"80 Wh","Yılda 29,2 kWh"],[8,10,"80 Wh","Yılda 29,2 kWh"],[12,0,"0 Wh","Yılda 0 kWh"]]);
+      break;
+    }
+    case "birlesimlerde-isil-kopru": {
+      await checkExperimentIds(["deney-cerceve-payi","deney-birlesimsiz-referans-yuzey","deney-yirmi-metrelik-kenar-detayi","deney-uzun-birlesimde-ayrisma"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#cerceve-payi"]').count(),1);
+      await checkMeasure("cerceve-payi", [[1,1,"18 m","Ek kayıp  36 W"],[2,1,"24 m","Ek kayıp  48 W"],[1,2,"30 m","Ek kayıp  60 W"]]);
+      break;
+    }
+    case "iadeli-kaplarda-donus-orani": {
+      await checkExperimentIds(["deney-raf-omru","deney-iki-esit-baslangic-partisi","deney-iadenin-ikinci-turu","deney-besinci-kullanima-ulasmak"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#raf-omru"]').count(),1);
+      await checkMeasure("raf-omru", [[1,80,"80 kap","100 kullanım"],[3,80,"51,2 kap","244 kullanım"],[3,100,"100 kap","300 kullanım"]]);
+      break;
+    }
+    case "geri-kazanimda-iki-verim": {
+      await checkExperimentIds(["deney-iki-elek","deney-tesise-hic-giris-yok","deney-iki-asamada-kutleyi-izlemek","deney-tam-toplamadaki-kayip"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-elek"]').count(),1);
+      await checkMeasure("iki-elek", [[60,80,"120 kg","Toplam verim  %48"],[80,60,"320 kg","Toplam verim  %48"],[0,100,"1.000 kg","Toplam verim  %0"]]);
+      break;
+    }
+    case "karbon-geri-odeme-suresi": {
+      await checkExperimentIds(["deney-salim-terazisi","deney-ilk-gunun-ek-yuku","deney-kesismedeki-iki-hesap","deney-uzun-donemde-birikim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#salim-terazisi"]').count(),1);
+      await checkMeasure("salim-terazisi", [[3,10,"fark 30","Önlenen  90 kg CO₂e"],[6,10,"eşit","Önlenen  120 kg CO₂e"],[6,0,"fark 30","Önlenen  90 kg CO₂e"]]);
+      break;
+    }
+    case "lorenz-egrisi-ve-gini": {
+      await checkExperimentIds(["deney-gelir-noktasi","deney-en-yuksek-gelirden-en-dusuge-aktarim-0-birim","deney-en-yuksek-gelirden-en-dusuge-aktarim-5-birim","deney-en-yuksek-gelirden-en-dusuge-aktarim-15-birim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#gelir-noktasi"]').count(),1);
+      await checkMeasure("gelir-noktasi", [[0,false,"10 pul","Gini  0,25"],[0,true,"15 pul","Gini  0,2"],[10,false,"20 pul","Gini  0,1"]]);
+      break;
+    }
+    case "yoksulluk-acigi": {
+      await checkExperimentIds(["deney-acik-hedefi","deney-a-hanesinin-geliri-40-birim","deney-a-hanesinin-geliri-80-birim","deney-a-hanesinin-geliri-100-birim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#acik-hedefi"]').count(),1);
+      await checkMeasure("acik-hedefi", [[0,100,"50 birim","1 hane  ·  Açık endeksi %12,5"],[15,100,"35 birim","1 hane  ·  Açık endeksi %8,75"],[40,100,"35 birim","2 hane  ·  Açık endeksi %8,75"]]);
+      break;
+    }
+    case "esdeger-hane-geliri": {
+      await checkExperimentIds(["deney-sofra-olcegi","deney-14-yasindan-kucuk-cocuk-sayisi-0-cocuk","deney-14-yasindan-kucuk-cocuk-sayisi-1-cocuk","deney-14-yasindan-kucuk-cocuk-sayisi-3-cocuk"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sofra-olcegi"]').count(),1);
+      await checkMeasure("sofra-olcegi", [[0,4800,"2,4","Eşdeğer  2.000"],[3,4800,"birimi 3","Eşdeğer  1.600"],[1,3900,"2,6","Eşdeğer  1.500"]]);
+      break;
+    }
+    case "laspeyres-ve-paasche": {
+      await checkExperimentIds(["deney-sepet-miktari","deney-birinci-urunun-guncel-fiyati-2-birim","deney-birinci-urunun-guncel-fiyati-4-birim","deney-birinci-urunun-guncel-fiyati-8-birim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sepet-miktari"]').count(),1);
+      await checkMeasure("sepet-miktari", [[5,4,"5 elma","114,29"],[10,4,"10 elma","133,33"],[15,4,"15 elma","160"]]);
+      break;
+    }
+    case "buyumeye-katki": {
+      await checkExperimentIds(["deney-atolye-tartisi","deney-birinci-atolyenin-uretim-degisimi-0","deney-birinci-atolyenin-uretim-degisimi-10","deney-birinci-atolyenin-uretim-degisimi-20"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#atolye-tartisi"]').count(),1);
+      await checkMeasure("atolye-tartisi", [[60,15,"6 puan","Büyüme  %0"],[50,15,"5 puan","Yeni toplam  97,5"],[80,20,"8 puan","Büyüme  %4"]]);
+      break;
+    }
+    case "dis-ticaret-hadleri": {
+      await checkExperimentIds(["deney-sandik-degisi","deney-ihracat-fiyat-endeksi-90-endeks","deney-ihracat-fiyat-endeksi-120-endeks","deney-ihracat-fiyat-endeksi-150-endeks"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sandik-degisi"]').count(),1);
+      await checkMeasure("sandik-degisi", [[120,120,"3 sandık","Ticaret haddi  100"],[120,150,"2,4 sandık","Ticaret haddi  80"],[150,100,"4,5 sandık","Ticaret haddi  150"]]);
+      break;
+    }
+    case "isgucune-katilim": {
+      await checkExperimentIds(["deney-isgucu-gecisi","deney-is-aramaya-baslayan-kisi-0-kisi","deney-is-aramaya-baslayan-kisi-10-kisi","deney-is-aramaya-baslayan-kisi-20-kisi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#isgucu-gecisi"]').count(),1);
+      await checkMeasure("isgucu-gecisi", [[0,0,"70 kişi","İşsizlik  %14,29"],[10,5,"80 kişi","İşsizlik  %18,75"],[0,10,"İşsiz sayısı 0.","İşsizlik  %0"]]);
+      break;
+    }
+    case "girdi-cikti-gereksinimi": {
+      await checkExperimentIds(["deney-ic-girdi","deney-uretimin-ara-girdiye-giden-payi-0","deney-uretimin-ara-girdiye-giden-payi-20","deney-uretimin-ara-girdiye-giden-payi-50"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ic-girdi"]').count(),1);
+      await checkMeasure("ic-girdi", [[20,80,"üretime 20","Gerekli üretim  100"],[50,80,"üretime 80","Gerekli üretim  160"],[75,100,"üretime 300","Gerekli üretim  400"]]);
+      break;
+    }
+    case "shapley-ile-maliyet-paylasimi": {
+      await checkExperimentIds(["deney-ortak-depo","deney-birlikte-kurulum-maliyeti-60-birim","deney-birlikte-kurulum-maliyeti-80-birim","deney-birlikte-kurulum-maliyeti-100-birim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ortak-depo"]').count(),1);
+      await checkMeasure("ortak-depo", [[80,40,"payı 30","A’nın payı  50"],[80,60,"payı 40","A’nın payı  40"],[100,40,"payı 40","A’nın payı  60"]]);
+      break;
+    }
+    case "piyasa-yogunlasmasi": {
+      await checkExperimentIds(["deney-pay-kareleri","deney-b-den-a-ya-gecen-yuzde-puan-0-puan","deney-b-den-a-ya-gecen-yuzde-puan-10-puan","deney-b-den-a-ya-gecen-yuzde-puan-25-puan"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#pay-kareleri"]').count(),1);
+      await checkMeasure("pay-kareleri", [[0,false,"400 puan","HHI  2.800"],[10,false,"400 puan","HHI  2.600"],[10,true,"1.600 puan","HHI  3.400"]]);
+      break;
+    }
+    case "banzhaf-oy-gucu": {
+      await checkExperimentIds(["deney-karar-kutulari","deney-kabul-icin-gereken-oy-4-oy","deney-kabul-icin-gereken-oy-5-oy","deney-kabul-icin-gereken-oy-8-oy"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#karar-kutulari"]').count(),1);
+      await checkMeasure("karar-kutulari", [[5,2,"6 kritik","C’nin payı  %33,33"],[6,2,"5 kritik","C’nin payı  %20"],[6,1,"4 kritik","C’nin payı  %0"]]);
+      break;
+    }
+    case "en-buyuk-kalan-yontemi": {
+      await checkExperimentIds(["deney-kesir-yarisi","deney-dagitilacak-sandalye-sayisi-5-sandalye","deney-dagitilacak-sandalye-sayisi-10-sandalye","deney-dagitilacak-sandalye-sayisi-15-sandalye"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kesir-yarisi"]').count(),1);
+      await checkMeasure("kesir-yarisi", [[46,8,"2 ek","4 · 2 · 2"],[45,8,"B, C","3 · 3 · 2"],[46,5,"1 ek","2 · 2 · 1"]]);
+      break;
+    }
+    case "minimaks-pismanlik": {
+      await checkExperimentIds(["deney-iki-olasilik","deney-a-nin-sakin-gunde-getirisi-20-birim","deney-a-nin-sakin-gunde-getirisi-50-birim","deney-a-nin-sakin-gunde-getirisi-80-birim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-olasilik"]').count(),1);
+      await checkMeasure("iki-olasilik", [[80,70,"B için 50","A seçilir"],[60,70,"A için 30","Eşit kayıp"],[60,90,"A için 50","B seçilir"]]);
+      break;
+    }
+    case "pareto-siniri": {
+      await checkExperimentIds(["deney-siparis-secimi","deney-m-tasariminin-suresi-4-gun","deney-m-tasariminin-suresi-6-gun","deney-m-tasariminin-suresi-8-gun"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#siparis-secimi"]').count(),1);
+      await checkMeasure("siparis-secimi", [[5,6,"5 gün","M sınırda"],[6,6,"6 gün","L üstün"],[7,9,"9 birim","K ve L üstün"]]);
+      break;
+    }
+    case "kritik-yol-ve-bolluk": {
+      await checkExperimentIds(["deney-acilis-gunu","deney-b-isinin-suresi-3-gun","deney-b-isinin-suresi-5-gun","deney-b-isinin-suresi-8-gun"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#acilis-gunu"]').count(),1);
+      await checkMeasure("acilis-gunu", [[3,8,"2 gün pay","Açılış  10. günün sonu"],[5,8,"İki yol","Açılış  10. günün sonu"],[6,7,"Panolar","Açılış  11. günün sonu"]]);
+      break;
+    }
+    case "montaj-hatti-dengeleme": {
+      await checkExperimentIds(["deney-tezgah-sirasi","deney-izin-verilen-cevrim-suresi-4-dakika","deney-izin-verilen-cevrim-suresi-5-dakika","deney-izin-verilen-cevrim-suresi-10-dakika"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#tezgah-sirasi"]').count(),1);
+      await checkMeasure("tezgah-sirasi", [[4,false,"sığmadı","4 tezgâh   ·   6 dk boş"],[4,true,"ulaştın","3 tezgâh   ·   2 dk boş"],[5,true,"sığmadı","3 tezgâh   ·   5 dk boş"]]);
+      break;
+    }
+    case "ekonomik-siparis-miktari": {
+      await checkExperimentIds(["deney-raf-gideri","deney-siparis-basina-miktar-60-birim","deney-siparis-basina-miktar-120-birim","deney-siparis-basina-miktar-240-birim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#raf-gideri"]').count(),1);
+      await checkMeasure("raf-gideri", [[120,12,"eşit","Toplam  240"],[240,12,"5 teslimat","Toplam  300"],[240,48,"eşit","Toplam  480"]]);
+      break;
+    }
+    case "birim-ogrenme-egrisi": {
+      await checkExperimentIds(["deney-katlanma-suresi","deney-her-iki-katina-cikista-kalan-sure-70","deney-her-iki-katina-cikista-kalan-sure-80","deney-her-iki-katina-cikista-kalan-sure-100"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#katlanma-suresi"]').count(),1);
+      await checkMeasure("katlanma-suresi", [[2,80,"16 saat","2. ürün   80 saat"],[4,80,"12,8 saat","4. ürün   64 saat"],[4,90,"8,1 saat","4. ürün   81 saat"]]);
+      break;
+    }
+    case "stok-devir-hizi": {
+      await checkExperimentIds(["deney-orta-stok","deney-donem-sonu-stok-maliyeti-40-birim","deney-donem-sonu-stok-maliyeti-60-birim","deney-donem-sonu-stok-maliyeti-100-birim"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#orta-stok"]').count(),1);
+      await checkMeasure("orta-stok", [[60,60,"60 birim","Yılda 10 devir"],[100,60,"60 birim","Yılda 7,5 devir"],[80,20,"40 birim","Zaman ortalaması  60"]]);
+      break;
+    }
+    case "en-erken-teslim-tarihi": {
+      await checkExperimentIds(["deney-vade-seridi","deney-b-isinin-teslim-gunu-3-gun","deney-b-isinin-teslim-gunu-7-gun","deney-b-isinin-teslim-gunu-10-gun"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#vade-seridi"]').count(),1);
+      await checkMeasure("vade-seridi", [[4,false,"B → A → C","En uzun gecikme  1 gün"],[4,true,"B → C → A","En uzun gecikme  2 gün"],[9,false,"A → C → B","En uzun gecikme  0 gün"]]);
+      break;
+    }
+    case "donen-kolyelerde-sayma": {
+      await checkExperimentIds(["deney-kolye-izi","deney-kolye-uzerindeki-boncuk-sayisi-2","deney-kolye-uzerindeki-boncuk-sayisi-4","deney-kolye-uzerindeki-boncuk-sayisi-8"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kolye-izi"]').count(),1);
+      await checkMeasure("kolye-izi", [[1,true,"0 renk","6 yuva farklı"],[2,true,"6 renk","Tam çakışma"],[2,false,"2 renk","4 yuva farklı"]]);
+      break;
+    }
+    case "sehir-uzaklik-metrikleri": {
+      await checkExperimentIds(["deney-sokak-kosesi","deney-hedefin-dogu-koordinati-0","deney-hedefin-dogu-koordinati-3","deney-hedefin-dogu-koordinati-8"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sokak-kosesi"]').count(),1);
+      await checkMeasure("sokak-kosesi", [[4,3,"1 düz","Sokak 7   ·   Düz 5   ·   Adım 4"],[3,3,"0 düz","Sokak 6   ·   Düz 4,24   ·   Adım 3"],[8,6,"2 düz","Sokak 14   ·   Düz 10   ·   Adım 8"]]);
+      break;
+    }
+    case "ramsey-ucgenleri": {
+      await checkExperimentIds(["deney-altinci-sandalye","deney-kirmiziya-cevrilen-kiris-sayisi-0","deney-kirmiziya-cevrilen-kiris-sayisi-2","deney-kirmiziya-cevrilen-kiris-sayisi-4"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#altinci-sandalye"]').count(),1);
+      await checkMeasure("altinci-sandalye", [[0,false,"mavi","5 tek renkli üçgen"],[1,true,"1 altın","3 tek renkli üçgen"],[31,true,"5 altın","5 tek renkli üçgen"]]);
+      break;
+    }
+    case "hanoi-kuleleri": {
+      await checkExperimentIds(["deney-coz-u-izle-cetvelin-centikleri","deney-ilk-hamle-kaderdir","deney-bir-disk-daha-iki-kat-sure","deney-en-uzun-yol-yalniz-komsu-cubuklar"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#disk-sirasi"]').count(),1);
+      await checkMeasure("disk-sirasi", [[3,false,"solda","En az 7 hamle"],[4,true,"sağda","Büyük disk  8. hamlede"],[5,false,"15 + 1","En az 31 hamle"]]);
+      break;
+    }
+    case "pong": {
+      await checkExperimentIds(["deney-ortadan-mi-uctan-mi","deney-space-ve-ustel-buyume","deney-bilgisayarin-vurus-acisi","deney-bilgisayari-yenmenin-esigi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#raket-hatti"]').count(),1);
+      await checkMeasure("raket-hatti", [[4,2,"sayısı 1","Yerden   3 birim"],[4,1,"sayısı 0","Varış   2 sn"],[2,3,"sayısı 3","Yerden   3 birim"]]);
+      break;
+    }
+    case "asteroids": {
+      await checkExperimentIds(["deney-burun-nereye-gemi-nereye","deney-kayma-mesafesi-olcum-ile-v0-k","deney-hiz-siniri-yok-turlar-kisalir-lazer-geride-kalir","deney-puan-muhasebesi-ve-kalp-atisi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sarilan-iz"]').count(),1);
+      await checkMeasure("sarilan-iz", [[35,80,"konum 115","Ekran  15   ·   Geçiş  1"],[135,80,"konum 215","Ekran  15   ·   Geçiş  2"],[20,80,"konum 100","Ekran  0   ·   Geçiş  1"]]);
+      break;
+    }
+    case "snake": {
+      await checkExperimentIds(["deney-olumsuz-yilan-ilk-dort-kare","deney-bir-tur-kac-saniye-kod-ile-ekran","deney-kaybolan-tus-tek-kisilik-bekleme-odasi","deney-hic-dusunmeden-39-sag-1-asagi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#kuyruk-izi"]').count(),1);
+      await checkMeasure("kuyruk-izi", [[2,3,"3. karede","Yem ileride"],[3,3,"3. karede","Kuyruk bekliyor"],[4,3,"4. karede","Bir kare daha uzun"]]);
+      break;
+    }
+    case "breakout": {
+      await checkExperimentIds(["deney-alttan-mi-yandan-mi","deney-ilk-top-1-6-saniyen-var","deney-raketin-ortasi-raketin-ucu","deney-duvarin-arkasina-gec"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sekme-bilesenleri"]').count(),1);
+      await checkMeasure("sekme-bilesenleri", [[4,false,"Düşey","Aşağı   3 → −3"],[4,true,"Yatay","Sağa   4 → −4"],[3,false,"4,24 birim","Sağa   3 → 3"]]);
+      break;
+    }
+    case "oyun-2048": {
+      await checkExperimentIds(["deney-dort-tane-2-sekiz-eder-mi","deney-on-hamlede-toplam-ne-kadar-buyur","deney-skordan-kac-tane-4-dogdugunu-bul","deney-rastgele-parmak-mi-kose-inadi-mi"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-hamle"]').count(),1);
+      await checkMeasure("iki-hamle", [[1,false,"16 puan","Taşların toplamı   8"],[1,true,"12 puan","+4"],[4,true,"96 puan","Taşların toplamı   64"]]);
+      break;
+    }
+    case "yasam-oyunu": {
+      await checkExperimentIds(["deney-bes-hucre-iki-ayri-kader","deney-planor-dunyayi-dolasir","deney-tabanca-kendini-vurur","deney-rastgele-corba-ve-kuller"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#komsu-sayimi"]').count(),1);
+      await checkMeasure("komsu-sayimi", [[2,false,"boş kalır","Boş"],[2,true,"Yaşam sürer","Canlı"],[3,false,"doğar","3 komşu"]]);
+      break;
+    }
+    case "tetris": {
+      await checkExperimentIds(["deney-dortlu-mu-dort-tekli-mi","deney-hic-dokunmazsan-en-kotu-oyuncu","deney-zarin-hafizasi-var-mi","deney-donmenin-kosesi-i-cubugu-duvarda"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#satir-hesabi"]').count(),1);
+      await checkMeasure("satir-hesabi", [[8,false,"6 azaldı","Kalan   2 kare"],[8,true,"4 arttı","Parça üstte kaldı"],[6,true,"6 azaldı","Kalan   0 kare"]]);
+      break;
+    }
+    case "gezegen-savunmasi": {
+      await checkExperimentIds(["deney-newton-un-topu-dusmek-nerede-biter","deney-kepler-in-ucuncu-yasasini-kendi-olcumunle-sina","deney-kacis-esigi-ve-yonun-onemsizligi","deney-oyunda-asteroide-sirtini-donerek-ates-et"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#teget-ve-merkez"]').count(),1);
+      await checkMeasure("teget-ve-merkez", [[90,false,"düşey hız −1","90°"],[90,true,"düşey hız −1","Hız"],[180,true,"Yatay hız 1","İvme"]]);
+      break;
+    }
+    case "formul-hafiza": {
+      await checkExperimentIds(["deney-once-bilinmeyeni-ac","deney-sen-hangi-oyuncusun","deney-cevirmeden-once-soyle","deney-banka-kac-oyunda-tukenir"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#daire-kartlari"]').count(),1);
+      await checkMeasure("daire-kartlari", [[2,true,"4 katı","4π cm²"],[2,false,"2 katı","4π cm"],[3,true,"9 katı","9π cm²"]]);
+      break;
+    }
+    case "mayin-tarlasi": {
+      await checkExperimentIds(["deney-ipucunun-kor-noktasi-1-2-1","deney-ilk-tik-kose-mi-orta-mi","deney-ipucunu-sen-hesapla","deney-mecbur-kalinca-nereye-tiklamali"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#ortak-kareler"]').count(),1);
+      await checkMeasure("ortak-kareler", [[1,false,"C boş","C = 1 − 1 = 0"],[2,false,"C işaretli","C = 2 − 1 = 1"],[3,false,"Fark 2","Geçerli yerleşim yok"]]);
+      break;
+    }
+    case "uzay-kosucusu": {
+      await checkExperimentIds(["deney-uc-ziplama-bir-tavan-ve-kristal-kapi","deney-mesafe-sayaci-aslinda-bir-kronometre","deney-yerde-kalmak-ne-zaman-en-iyi-savunmadir","deney-kombo-miknatis-ve-hiz"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#sicrama-ani"]').count(),1);
+      await checkMeasure("sicrama-ani", [[2,false,"96 piksel","Yol   24 px      Yükseklik   48 px"],[6,true,"alçalıyor","Yol   36 px      Yükseklik   48 px"],[4,true,"tepede","Tepe noktası"]]);
+      break;
+    }
+    case "isik-sondurme": {
+      await checkExperimentIds(["deney-sira-onemli-mi","deney-on-iki-hamlelik-hiclik","deney-kovalamaca-ve-yedi-alt-satir","deney-ipucu-seni-cozume-goturur-mu"]);
+      assert.equal(await el('#defter-laboratuvar a[href="#iki-dokunus"]').count(),1);
+      await checkMeasure("iki-dokunus", [[3,false,"2 × 2 = 6","Yanan   6"],[2,false,"2 × 5 = 0","Yanan   0"],[1,true,"2 × 2 = 4","Yanan   4"]]);
+      break;
+    }
     default:
       assert.fail(slug + " için etkileşim doğrulaması eksik");
   }
@@ -5247,7 +5823,7 @@ try {
         assert.equal(spoken[2][1], (await page.locator(".digest-steps li").first().textContent()).trim());
         assert.equal(await page.locator("#defter-ornek .digest-section-head button").textContent(), "Soruyu ve açık adımları dinle");
         await clicks(page, slug);
-        if (groups.slice(11, 33).some(group => group.includes(slug)) && width === 390) {
+        if (groups.slice(11).some(group => group.includes(slug)) && width === 390) {
           // Yön değişiminde seçimi koru. Yeniden çizilen etiketler de şeklin içinde kalmalı.
           const lab = page.locator("[data-after-concepts]");
           const values = () => lab.locator("input, select").evaluateAll(nodes =>
@@ -5269,7 +5845,7 @@ try {
             assert.deepEqual(await values(), before);
           }
         }
-        if (groups.slice(1, 33).some(group => group.includes(slug))) {
+        if (groups.slice(1).some(group => group.includes(slug))) {
           assert.equal(await page.locator("[data-after-concepts]:visible").count(), 1);
           const targets = await page.evaluate(() => {
             const d = window.ACELYA_DIGEST[document.body.dataset.page];
@@ -5322,6 +5898,26 @@ try {
         assert.ok(await form.locator("details[open] blockquote").isVisible());
         await page.locator("#digestDoneBtn").click();
         assert.deepEqual(await page.evaluate(() => window.gameSounds), [], "Derste oyun sesi başlatıldı");
+        if (await page.locator(".lesson-game").count()) {
+          const board = page.locator("#oyun canvas").first();
+          assert.equal(await board.isVisible(), false);
+          await page.locator('.reading-map a[href="#oyun"]').press("Enter");
+          await page.locator(".game-in-view #oyun[open] canvas").first().waitFor();
+          await page.waitForFunction(() => document.activeElement === document.querySelector("#oyun canvas"));
+          if (slug === "pong") {
+            await page.reload();
+            await page.waitForFunction(() => location.hash === "#oyun" &&
+              window.AcelyaPlay?.active() && document.querySelector("#oyun canvas").getBoundingClientRect().top < innerHeight);
+            assert.deepEqual(await page.evaluate(() => window.gameSounds), []);
+          }
+          const bounds = await board.boundingBox();
+          assert.ok(bounds.width > 0 && bounds.height > 0 && bounds.x >= -1 &&
+            bounds.x + bounds.width <= width + 1, "Oyun alanı ekrana sığıyor");
+          await page.locator("#oyun > summary").press("Enter");
+          await page.waitForFunction(() => !window.AcelyaPlay.active() && location.hash !== "#oyun");
+          assert.equal(await board.isVisible(), false);
+          assert.equal(await form.locator("textarea").inputValue(), "Gözlemim · " + slug);
+        }
         await page.goto(origin + "/" + slug + ".html#defter-hikaye");
         await page.locator(".reading-more[open] .digest-story").waitFor();
         assert.equal(await page.locator("#digestDoneBtn").getAttribute("aria-pressed"), "true");

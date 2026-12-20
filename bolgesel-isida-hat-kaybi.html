@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isı Hattında Uzaklık ve Kayıp · Açelya’nın Yeri</title>
-  <meta name="description" content="İki ısı hattı aynı binaları besliyorsa neden farklı miktarda ısıyı yolda bırakabilir? Birim uzunluk başına güç kaybı, hat uzunluğu ve çalışma süresiyle çarpıldığında kaybedilen ısı enerjisine dönüşür.">
+  <meta name="description" content="Yalıtımı daha iyi olan borudan daha çok ısı kaçabilir mi? Süreyi 24 saate çıkar. İkinci hattı 150 metreden 200 metreye uzat.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="bolgesel-isida-hat-kaybi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Isı Hattında Uzaklık ve Kayıp</h1><p>İki ısı hattı aynı binaları besliyorsa neden farklı miktarda ısıyı yolda bırakabilir?</p></header>
+    <section class="field-study" data-after-concepts id="boru-suresi" aria-labelledby="boru-suresi-baslik">
+  <h3 id="boru-suresi-baslik">İki hattı aynı sürede çalıştır</h3>
+  <p>Süreyi 24 saate çıkar. İkinci hattı 150 metreden 200 metreye uzat.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Birbirinden farklı uzunluktaki iki borudan çevreye geçen ısının karşılaştırması" aria-describedby="boru-suresi-sonuc">
+    <defs><linearGradient id="boru-suresi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#boru-suresi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="boru-suresi-a">Çalışma süresi <b></b></label><input id="boru-suresi-a" type="range" min="1" max="24" step="1" value="12" data-unit=" sa"></div>
+  <div class="field-row"><label for="boru-suresi-b">Yalıtılmış hattın uzunluğu <b></b></label><input id="boru-suresi-b" type="range" min="50" max="250" step="5" value="150" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Saati ilerlet">Saati ilerlet</button>
+    <label for="boru-suresi-hiz">Hız</label>
+    <select id="boru-suresi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="boru-suresi-sonuc" for="boru-suresi-a boru-suresi-b"></output>
+  <p>Gidiş ve dönüşün kaybı birlikte verilmiştir. Toplamı ikinci kez ikiyle çarpmıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="kWh" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">İki yüz metre boyunca ısı</h2>
       <p>Bir yerleşkede aynı güzergâh için iki dağıtım hattı düşün. Gidiş ve dönüş birlikte, metre başına sürekli 18 W ya da 10 W ısı kaybediyor. İzlenen süre bir gün. Hat uzunluğunu değiştir.</p>
@@ -45,5 +65,22 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Birim uzunluk başına güç kaybı, hat uzunluğu ve çalışma süresiyle çarpıldığında kaybedilen ısı enerjisine dönüşür. Enerji hesabının birimleri bunu kontrol etmeyi sağlar.</p><p>Günlük ısı kaybı (kWh) = uzunluk (m) × doğrusal kayıp (W/m) × 24 (saat) / 1000.</p><p>Birim kayıp sabittir ve gidiş-dönüş çiftini zaten kapsar. Zemin sıcaklığı, yıl içi değişim ve binalarda yararlı ısı ayrı tutulmuştur.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("boru-suresi", ({line,label,box,path,mint,gold,fmt},t,l)=>{
+ for(const [j,m,r,c] of [[0,100,18,gold],[1,l,10,mint]]){
+   const y=67+j*114;
+   label(176,y-42,m+" m  ·  "+r+" W/m",c,16);
+   line(26,y,26+1.2*m,y,c,7);
+   for(let k=0;k<m;k+=20){
+     const x=34+k*1.2;
+     path([[x,y-5],[x+3,y-10],[x-2,y-16],[x,y-6-r]],c,1.6);
+   }
+   box(26,y+13,5*m*r*t/1000,9,c,2);
+   label(176,y+47,fmt(m*r*t/1000)+" kWh",c,16);
+ }
+ return "İki hattın kayıpları arasındaki fark "+fmt(Math.abs(1800-10*l)*t/1000)+" kWh. İnce şeritler geçen süredeki enerji kaybını gösteriyor.";
+});
+</script>
 </body>
 </html>

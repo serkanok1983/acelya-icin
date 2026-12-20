@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Çatı Sarnıcında Taşma · Açelya’nın Yeri</title>
-  <meta name="description" content="Oluktan 1.600 litre su geldiği hâlde sarnıca neden yalnız 800 litre girdi? Çatıdan geleni, sarnıçta kalanı ve taşanı ayrı ayrı izle.">
+  <meta name="description" content="Yağış miktarı değişmeden sarnıcın taşmasını nasıl azaltırsın? İkinci yağışı 10 mm’de tut. Kullanımı sıfırdan 500 litreye, sonra 800 litreye çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="cati-sarnici-ve-tasma">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Çatı Sarnıcında Taşma</h1><p>Sarnıçta dünün suyu da var. Bu yağmurdan ne kadar su tuttuğunu anlamak için hangi iki ölçümü karşılaştırırsın?</p></header>
+    <section class="field-study" data-after-concepts id="iki-saganak" aria-labelledby="iki-saganak-baslik">
+  <h3 id="iki-saganak-baslik">İki yağmur arasında su kullan</h3>
+  <p>İkinci yağışı 10 mm’de tut. Kullanımı sıfırdan 500 litreye, sonra 800 litreye çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İlk yağış sonrası dolu sarnıç, çekilen su ve ikinci yağışta tutulan ya da taşan hacim" aria-describedby="iki-saganak-sonuc">
+    <defs><linearGradient id="iki-saganak-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-saganak-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-saganak-a">İlk yağıştan sonra çekilen <b></b></label><input id="iki-saganak-a" type="range" min="0" max="800" step="10" value="0" data-unit=" L"></div>
+  <div class="field-row"><label for="iki-saganak-b">İkinci yağış <b></b></label><input id="iki-saganak-b" type="range" min="0" max="20" step="1" value="10" data-unit=" mm"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Bahçeye su çek">Bahçeye su çek</button>
+    <label for="iki-saganak-hiz">Hız</label>
+    <select id="iki-saganak-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-saganak-sonuc" for="iki-saganak-a iki-saganak-b"></output>
+  <p>Mavi bölüm ilk yağıştan sonra kalan su, yeşil bölüm ikinci yağıştan tutulan sudur. Renkler iki hacmi ayırmaya yarar.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="mm" data-unit="L" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Sarnıca sığan pay</h2>
       <p>İki ayrı 100 m² çatının her biri yağmurun %80’ini kendi sarnıcına gönderiyor. İki sarnıç da 2.000 litre alıyor. Biri boş başlıyor, diğerinde 1.200 litre var. Bugün tutulan yeni suyu karşılaştır.</p>
@@ -47,5 +67,21 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Oluktan gelen suyun sarnıçtaki boşluğa sığan bölümünü say. Son doluluğu bulmak için bu miktara başlangıç suyunu ekle.</p><p>Gelen su (L) = yağış (mm) × 100 × 0,8</p><p>Toplama verimini sabit aldık. Yağmur sırasında depodan su çekilmediğini ve başka bir yerden su gelmediğini varsayıyoruz.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-saganak", ({line,box,label,gold,blue,mint,fmt},u,r)=>{
+ const rain=r*80,n=Math.min(u,rain),out=rain-n;
+ for(const [i,name] of ["İlk yağış","Kullanım","Son yağış"].entries()){
+  const x=23+107*i,v=i?2000-u:2000;
+  label(x+45,25,name);
+  box(x,46,90,125,"#375474",1);
+  box(x,171-v/16,90,v/16,blue,1);
+  if(i===2)box(x,171-(v+n)/16,90,n/16,mint,1);
+  label(x+45,193,fmt(v+(i===2?n:0))+" L",i===2?mint:blue);
+ }
+ label(176,228,"Taşan  "+fmt(out)+" L",gold,17);
+ return "İkinci yağmurdan "+fmt(rain)+" L geldi. Sarnıç "+fmt(n)+" L yeni su tuttu.";
+});
+</script>
 </body>
 </html>

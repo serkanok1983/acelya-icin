@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
     <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="İki 4’ün geçmişini renkli izlerden oku. Aynı satıra farklı puanlarla ulaşmayı dene ve toplamı koruyan işlemle puan getiren işlemi ayır.">
+  <meta name="description" content="Aynı taşı elde eden iki oyuncu neden farklı puanlar alır? Başlangıç taşını 2 seç. Son iki taşı önceden birleştirip ilk hamlenin puanını karşılaştır.">
   <title>2048</title>
   <style>
     * { box-sizing: border-box; }
@@ -28,7 +28,7 @@
       padding: max(8px, env(safe-area-inset-top)) 12px 8px;
       text-align: center;
     }
-    .hud h1 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 600; }
+    .hud h2 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 600; }
     #status { font-size: clamp(0.85rem, 3.5vw, 1.15rem); opacity: 0.95; }
     .hint { margin: 6px 0 0; font-size: clamp(0.7rem, 2.8vw, 0.8rem); opacity: 0.65; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
@@ -64,14 +64,43 @@
     canvas.touch-armed { outline: 2px solid #5eead4; outline-offset: 3px; }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="oyun-2048">
+<body class="app-page game-lesson" data-page="oyun-2048">
 
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="iki-hamle" aria-labelledby="iki-hamle-baslik">
+  <h3 id="iki-hamle-baslik">İki hamlede puanın izini sür</h3>
+  <p>Başlangıç taşını 2 seç. Son iki taşı önceden birleştirip ilk hamlenin puanını karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Başlangıç satırı ve sola doğru iki kaydırmada oluşan taşlar, her hamlede kazanılan puan" aria-describedby="iki-hamle-sonuc">
+    <defs><linearGradient id="iki-hamle-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-hamle-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-hamle-a">Başlangıç taşı <b></b></label><input id="iki-hamle-a" type="range" min="1" max="5" step="1" value="1" data-unit="" data-values="2|4|8|16|32"></div>
+  <label for="iki-hamle-b"><input type="checkbox" id="iki-hamle-b">Son iki taşı birleştirerek başla</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Taşları büyüt">Taşları büyüt</button>
+    <label for="iki-hamle-hiz">Hız</label>
+    <select id="iki-hamle-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-hamle-sonuc" for="iki-hamle-a iki-hamle-b"></output>
+  <p>Burada iki hamle arasına yeni taş koymuyoruz. Oyunda gelen yeni taş, tahtadaki toplamı artırır.</p>
+</section>
+<section class="lesson-measure" aria-labelledby="measureLabel">
+  <label id="measureLabel" for="measureSetting">Aynı sola kaydırmayı hangi satırda deneyelim?</label>
+  <select id="measureSetting"><option value="2,2,2,2">2 · 2 · 2 · 2</option><option value="2,2,4,8">2 · 2 · 4 · 8</option><option value="2,0,2,4">2 · Boş · 2 · 4</option><option value="4,4,0,0">4 · 4 · Boş · Boş</option><option value="4,4,4,4">4 · 4 · 4 · 4</option></select>
+  <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+</section>
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-  <h1>2048</h1>
+  <h2>2048</h2>
   <div id="status">Skor: <span id="score">0</span> · En iyi: <span id="best">0</span></div>
   <div class="controls">
     <button type="button" id="btnNew">Yeni Oyun</button>
@@ -79,16 +108,13 @@
   <p class="hint">Ok tuşları veya kaydır · Aynı sayıları birleştir, 2048’e ulaş!<span class="touch-note"> · Telefonda tahtaya bir kez dokun, sonra dört yöne kaydır; tahta dışında parmak sayfayı kaydırır</span></p>
 </header>
 
+
 <div class="game-stage">
   <canvas id="gameCanvas" width="520" height="520" role="img" aria-label="2048 oyun tahtası"></canvas>
 </div>
-
-<section class="lesson-measure" aria-labelledby="measureLabel">
-  <label id="measureLabel" for="measureSetting">Aynı sola kaydırmayı hangi satırda deneyelim?</label>
-  <select id="measureSetting"><option value="2,2,2,2">2 · 2 · 2 · 2</option><option value="2,2,4,8">2 · 2 · 4 · 8</option><option value="2,0,2,4">2 · Boş · 2 · 4</option><option value="4,4,0,0">4 · 4 · Boş · Boş</option><option value="4,4,4,4">4 · 4 · 4 · 4</option></select>
-  <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
-</section>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
   const GAME_W = 520;
   const GAME_H = 520;
@@ -122,10 +148,10 @@
 
   function resizeGame() {
     const hud = document.querySelector(".hud");
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const padX = 20;
     const padY = 16;
-    const availW = window.innerWidth - padX;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
     const availH = Math.min(window.innerHeight - hudBottom - padY, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
     const scale = Math.min(availW / GAME_W, availH / GAME_H) * 0.98;
     const w = Math.max(260, GAME_W * scale);
@@ -349,6 +375,7 @@
   }
 
   document.addEventListener("keydown", (e) => {
+    if (!AcelyaPlay.accepts(e)) return;
     const map = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
     if (map[e.key]) {
       e.preventDefault();
@@ -390,5 +417,24 @@
 
   document.getElementById("btnNew").addEventListener("click", newGame);
   newGame();
-</script></body>
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-hamle", ({label,box,mint,blue,gold,grid},a,b)=>{
+ const n=2**a,rows=[b?[n,0,n,2*n]:[n,n,n,n],[2*n,2*n],[4*n]],points=[0,b?2*n:4*n,4*n];
+ rows.forEach((row,j)=>{
+   const y=12+65*j;
+   label(47,y+29,["İlk sıra","1. sola","2. sola"][j],blue,14);
+   for(let i=0;i<4;i++){
+    const v=row[i],x=90+48*i;
+    box(x,y,42,46,v===n?blue:v===2*n?gold:v?mint:grid);
+    if(v)label(x+21,y+30,v,"#0d1c34",17);
+   }
+   label(307,y+29,"+"+points[j],gold,16);
+ });
+ label(176,228,"Taşların toplamı   "+4*n,mint,17);
+ return "İki hamlede "+(points[1]+points[2])+" puan. İlk hamlede "+(b?"bir çift birleşti, öteki taş yalnızca kaydı.":"iki çift birleşti.");
+});
+</script>
+</body>
 </html>

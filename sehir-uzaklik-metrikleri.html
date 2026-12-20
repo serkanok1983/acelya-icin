@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Üç sokak doğuda, üç sokak kuzeyde bir buluşma. Kurye, kuş ve oyun taşı aynı hedefe giderken neden üç ayrı uzaklık bulur?">
+  <meta name="description" content="Aynı iki adres arasında üç ayrı uzaklık nasıl doğru olabilir? İki uzaklığı da 3 yap. Ardından yalnız doğu uzaklığını 4’e çıkar.">
   <title>Bir Şehirde Üç Ayrı Uzaklık</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-ayrik.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="sehir-uzaklik-metrikleri">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Bir Şehirde Üç Ayrı Uzaklık</h1><p>Kuş ile oyun taşı aynı çizgiyi izliyor. Biri 4,24 birim yol alıyor, öteki üç hamlede varıyor. Aynı çizgiden iki farklı sayı nasıl çıkıyor?</p></header>
+    <section class="field-study" data-after-concepts id="sokak-kosesi" aria-labelledby="sokak-kosesi-baslik">
+  <h3 id="sokak-kosesi-baslik">Üç kuralla aynı hedefe ulaş</h3>
+  <p>İki uzaklığı da 3 yap. Ardından yalnız doğu uzaklığını 4’e çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kareli planda köşeden dönen yol, doğrudan çizgi ve çapraz adımlar" aria-describedby="sokak-kosesi-sonuc">
+    <defs><linearGradient id="sokak-kosesi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sokak-kosesi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sokak-kosesi-a">Doğuya uzaklık <b></b></label><input id="sokak-kosesi-a" type="range" min="1" max="9" step="1" value="4" data-unit=" sokak"></div>
+  <div class="field-row"><label for="sokak-kosesi-b">Kuzeye uzaklık <b></b></label><input id="sokak-kosesi-b" type="range" min="1" max="6" step="1" value="3" data-unit=" sokak"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Hedefi doğuya taşı">Hedefi doğuya taşı</button>
+    <label for="sokak-kosesi-hiz">Hız</label>
+    <select id="sokak-kosesi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sokak-kosesi-sonuc" for="sokak-kosesi-a sokak-kosesi-b"></output>
+  <p>Tüm sokak aralıklarını eşit sayıyoruz. Çapraz hamlenin uzunluğu bir sokak aralığının √2 katıdır.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Hangi yol daha kısa?</h2>
       <p>Hedef hep üç sokak kuzeyde. Ne kadar doğuya gideceğini sen belirle. Bir noktayı sabitle, sonra hedefi kaydır. Haritada düz çizgi kuşun uçuşu, köşeli çizgi kuryenin yolu. İşaretli halkalar oyun taşının indiği kavşakları gösterir.</p>
@@ -71,5 +92,19 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sokak-kosesi", ({line,label,path,dot,mint,gold,blue,fmt},x,y)=>{
+ const u=i=>44+28*i,v=j=>196-28*j,m=Math.min(x,y);
+ for(let a=0;a<=9;a++)line(u(a),v(0),u(a),v(6));
+ for(let a=0;a<=6;a++)line(u(0),v(a),u(9),v(a));
+ path([[44,196],[u(x),196],[u(x),v(y)]],gold,4);
+ path([[44,196],[u(m),v(m)],[u(x),v(y)]],mint,4);
+ line(44,196,u(x),v(y),blue,2,"5 5");
+ for(let i=0;i<=Math.max(x,y);i++)dot(u(Math.min(x,i)),v(Math.min(y,i)),4,mint);
+ label(176,228,"Sokak "+(x+y)+"   ·   Düz "+fmt(Math.hypot(x,y))+"   ·   Adım "+Math.max(x,y));
+ return m+" çapraz hamle ve "+Math.abs(x-y)+" düz hamle. Altın yol yalnız sokakları, mavi çizgi kuş uçuşunu gösteriyor.";
+});
+</script>
 </body>
 </html>

@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["kok-bolgesi-su-deposu"] = {
   "predict": "Hangi parselde kaç milimetre su köklerin erişiminde kalacak? Yağmurun ne kadarı alt katmana geçecek?",
   "transfer": {
-    "prompt": "En çok 40 mm su tutan kök bölgesinde 30 mm su var. Bitkiler gün içinde 8 mm kullanıyor. 15 mm yağış sabah düşerse mi, akşam düşerse mi gün sonunda daha çok su kalır?",
-    "answer": "Sabah yağarsa 5 mm aşağı sızar ve kullanımın ardından 32 mm kalır. Akşam yağarsa önce 22 mm’ye düşen depoda yağmurun tamamına yer vardır. Son miktar 37 mm olur."
+    "prompt": "Yağış 40 mm, bitkinin kullanımı 10 mm. Akşam yağan yağmurun tamamı köklerde kalır mı?",
+    "answer": "Akşam depoda 35 mm su olur. Sadece 25 mm boş yer kaldığından yağmurun 15 mm’si derine sızar."
   },
   "slug": "kok-bolgesi-su-deposu",
   "title": "Kök Bölgesinin Su Deposu",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "İki tarlaya aynı yağmur yağıyor. Köklerin kullanabileceği suyu hesapla ve hangi tarlada ne kadar suyun derine sızdığını bul.",
-  "hook": "Sağanak bitince iki komşu tarlaya bakıyorsun. Yağmur ölçerler aynı değeri gösteriyor. Oysa köklerin altına koyduğun kaplardan yalnız birine su damlamış. Bunun için toprağın farklı olması şart mı?",
-  "bigIdea": "Yağmurdan önce kök bölgesinde ne kadar su olduğunu bilirsen yeni suya ne kadar yer kaldığını bulabilirsin. Bu modelde yağmur boşluğu doldurur. Artanı köklerin altına geçer.",
+  "tagline": "Aynı tarlaya aynı yağmur akşam yağınca köklerde daha çok su kalabilir mi? Kullanımı 10 mm’de tut. Yağışı 10, 20 ve 30 mm yapıp iki parseli karşılaştır.",
+  "hook": "Aynı tarlaya aynı yağmur akşam yağınca köklerde daha çok su kalabilir mi? Bir tarlada gün başında 45 milimetre su var. Köklerin erişebildiği bölüm en çok 60 milimetre tutuyor. Yağmur sabah yağarsa toprağın boş yeriyle akşam yağarsa bulacağı boşluk aynı mı?",
+  "bigIdea": "Kök bölgesi dolunca fazlalık derine sızar. Bitkilerin önceden kullandığı su depoda yer açar. Aynı yağışın ne kadarının kalacağı bu yüzden olayların sırasına bağlıdır.",
   "story": [
     "Bir bahçıvan aynı bitkiyi iki eş parsele ekiyor. Birine dün su vermiş, ötekini sulamamış. Bugün yağmur başlıyor. Bahçıvanın merak ettiği, iki tarlaya ne kadar su düştüğünden çok, bitkilerin bu yağmurun ne kadarından yararlanabileceği.",
     "Köklerin erişebildiği toprak katmanını bir depo gibi düşün. İki parselde de kullanılabilir suyun üst sınırı 60 mm. Başlangıçta kuru dediğimiz parselde bile 15 mm su var. Dünkü sulamanın ardından nemli parselde 45 mm kalmış. Her iki depoya da 15 mm ekleyince hangisinde yer kalıyor?",
@@ -32,11 +32,32 @@ window.ACELYA_DIGEST["kok-bolgesi-su-deposu"] = {
     {
       "heading": "Cetvel toprakta neyi ölçer?",
       "body": "Bir metrekarede bir litre suyu düz bir tabaka hâlinde yaydığında kalınlığı 1 mm olur. Çizimdeki cetvel de dağınık gözeneklerde bulunan suyu böyle bir tabakaya çeviriyor. Kökün uzunluğunu ya da ıslanan toprağın gerçek derinliğini bu cetvelden okuyamazsın."
+    },
+    {
+      "heading": "Milimetreyi biriktir",
+      "body": "Su derinlikleri aynı yüzey alanına göre veriliyor. Bir milimetre su bir metrekarede bir litredir. Başlangıçtaki suyla yağışı topla. Bitkinin kullandığını ve alttan sızanı çıkar. Sızan su bu hesapta köklerin erişebildiği bölümden çıkmış sayılıyor.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Yağmur ölçeri tersinden oku</strong>",
+        "Yağmurdan önce 35 mm su bulunan bir parselin kapasitesi 60 mm. Olay sonunda alt katmana 12 mm geçtiğini ölçtün. Başka kayıp yoksa kaç milimetre yağmur yağmıştır?",
+        "Alt katmana su geçtiği için önce deponun dolduğunu biliyorsun.",
+        "İlk 60 − 35 = 25 mm, başlangıçtaki boşluğu doldurdu.",
+        "Aşağıda bulduğun 12 mm’yi ekle. Toplam yağış 25 + 12 = 37 mm.",
+        "Denetlemek için başlangıç suyuyla yağışı topla. 35 + 37 = 72 mm, son ölçümdeki 60 mm ile alttaki 12 mm’nin toplamına eşit."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#karsilastirma'>İki parseli karşılaştır</a>. Önce hangi parselin daha erken dolacağını kestir. Sürgüyle yağışı değiştirirken başlangıç miktarlarını bir kenara yaz. Grafiği açtığında yataya yaklaşan kısma dikkat et.",
+    "intro": "İlk soruda <a href=\"#kok-yagis\">Yağmuru gün içinde kaydır</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Yağmuru gün içinde kaydır",
+        "id": "deney-kok-yagis",
+        "predict": "Yağmur sabah yerine akşam yağarsa kökler için gün sonunda kaç milimetre fazla su kalır?",
+        "do": "Kullanımı 10 mm’de tut. Yağışı 10, 20 ve 30 mm yapıp iki parseli karşılaştır.",
+        "observe": "İlkinde fark yok. Sonra akşam yağışıyla beş ve on milimetre daha çok su kalır.",
+        "explain": "Her iki durumda da yağış tek seferde düşüyor. Yüzey akışını ve diğer kayıpları dışarıda bıraktık."
+      },
       {
         "title": "Yağmurdan önce ne kadar yer var?",
         "predict": "Kuru başlayan parsel ötekinden ne kadar fazla yağmur tutabilir?",
@@ -78,14 +99,14 @@ window.ACELYA_DIGEST["kok-bolgesi-su-deposu"] = {
     }
   ],
   "worked": {
-    "title": "Yağmur ölçeri tersinden oku",
-    "prompt": "Yağmurdan önce 35 mm su bulunan bir parselin kapasitesi 60 mm. Olay sonunda alt katmana 12 mm geçtiğini ölçtün. Başka kayıp yoksa kaç milimetre yağmur yağmıştır?",
+    "title": "Gün sonunda beş milimetre",
+    "prompt": "Bitki 10 mm kullanıyor, yağmur 20 mm getiriyor. Gün başındaki 45 mm suya iki sırada ne olur?",
     "steps": [
-      "Alt katmana su geçtiği için önce deponun dolduğunu biliyorsun.",
-      "İlk 60 − 35 = 25 mm, başlangıçtaki boşluğu doldurdu.",
-      "Aşağıda bulduğun 12 mm’yi ekle. Toplam yağış 25 + 12 = 37 mm."
+      "Sabah yağarsa 45 + 20 = 65 mm eder. Bunun 5 mm’si derine geçer.",
+      "Kalan 60 mm’den 10 mm kullanılır. Gün 50 mm ile biter.",
+      "Akşam yağarsa önce 10 mm kullanılır. Kalan 35 mm’ye 20 mm eklenir."
     ],
-    "result": "Denetlemek için başlangıç suyuyla yağışı topla. 35 + 37 = 72 mm, son ölçümdeki 60 mm ile alttaki 12 mm’nin toplamına eşit."
+    "result": "Akşam yağışında 55 mm su kaldı. Aradaki 5 mm fark sabahın sızıntısına eşit."
   },
   "misconceptions": [
     {
@@ -132,14 +153,14 @@ window.ACELYA_DIGEST["kok-bolgesi-su-deposu"] = {
   },
   "quiz": [
     {
-      "question": "Başlangıçta 15 mm su bulunan parsel 20 mm yağış alırsa ne kadar su tutmuş olur?",
+      "question": "Yağmur her iki sırada da boşluğa sığıyorsa gün sonu farkı kaçtır?",
       "options": [
-        "20 mm yeni su",
-        "35 mm yeni su",
-        "45 mm yeni su"
+        "Sıfır",
+        "Yağış miktarı kadar",
+        "Günlük kullanım kadar"
       ],
       "answer": 0,
-      "explanation": "Kapasiteye kadar 45 mm yer var. Yağışın 20 mm’si de tutulur ve toplam 35 mm olur."
+      "explanation": "Derine kaçan su yoksa iki sırada da aynı başlangıca aynı suyu ekleyip aynı kullanımı çıkarırsın."
     },
     {
       "question": "45 mm ile başlayan parselde yağış 15 mm. Alt katmana ne kadar su geçer?",
@@ -198,5 +219,12 @@ window.ACELYA_DIGEST["kok-bolgesi-su-deposu"] = {
       "question": "Sağdaki deponun son çentiğine ulaşmak için kaç milimetre daha lazım?",
       "description": "Yağış 7,5 mm’ye ulaştı. Solda 22,5 mm, sağda 52,5 mm su var."
     }
+  },
+  "reading": {
+    "question": "Aynı tarlaya aynı yağmur akşam yağınca köklerde daha çok su kalabilir mi?",
+    "intro": "Bir tarlada gün başında 45 milimetre su var. Köklerin erişebildiği bölüm en çok 60 milimetre tutuyor. Yağmur sabah yağarsa toprağın boş yeriyle akşam yağarsa bulacağı boşluk aynı mı?",
+    "lens": "Yağışın sağdaki kök bölgesini doldurduğu anı ara. O andan sonra gelen suyun hangi katmana geçtiğini izle.",
+    "practice": "Yağışın sırasını değiştir",
+    "takeaway": "Kök bölgesi dolunca fazlalık derine sızar. Bitkilerin önceden kullandığı su depoda yer açar. Aynı yağışın ne kadarının kalacağı bu yüzden olayların sırasına bağlıdır."
   }
 };

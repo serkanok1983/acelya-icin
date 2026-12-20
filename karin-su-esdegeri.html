@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kar Örtüsünün Su Eşdeğeri · Açelya’nın Yeri</title>
-  <meta name="description" content="Kar cetveli iki yerde de 20 cm gösteriyor. İki örneği erit ve eşit kalınlıktaki karların nasıl üç kat farklı miktarda su verebildiğini gör.">
+  <meta name="description" content="Kar örtüsü inceldi. Su kaybettiğini nereden biliyoruz? Yoğunluğu 150 kg/m³ yap. Son kalınlığı 30 cm’den 15 cm’ye indir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="karin-su-esdegeri">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kar Örtüsünün Su Eşdeğeri</h1><p>Aynı yükseklikteki iki kar örneğini erit. Çıkan suyu karşılaştırmak için hangi ölçümü cetvele eklemelisin?</p></header>
+    <section class="field-study" data-after-concepts id="kar-sikismasi" aria-labelledby="kar-sikismasi-baslik">
+  <h3 id="kar-sikismasi-baslik">Aynı karı sıkıştır</h3>
+  <p>Yoğunluğu 150 kg/m³ yap. Son kalınlığı 30 cm’den 15 cm’ye indir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Eşit kütleli kar tabakalarının kalınlıkları ve ikisinden çıkan ortak su yüksekliği" aria-describedby="kar-sikismasi-sonuc">
+    <defs><linearGradient id="kar-sikismasi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kar-sikismasi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kar-sikismasi-a">Karın son kalınlığı <b></b></label><input id="kar-sikismasi-a" type="range" min="10" max="30" step="0.5" value="30" data-unit=" cm"></div>
+  <div class="field-row"><label for="kar-sikismasi-b">Başlangıç yoğunluğu <b></b></label><input id="kar-sikismasi-b" type="range" min="100" max="250" step="10" value="150" data-unit=" kg/m³"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Kar tabakasını genişlet">Kar tabakasını genişlet</button>
+    <label for="kar-sikismasi-hiz">Hız</label>
+    <select id="kar-sikismasi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kar-sikismasi-sonuc" for="kar-sikismasi-a kar-sikismasi-b"></output>
+  <p>Noktalar eşit kütle paylarını gösteriyor. Burada sıkışma boyunca erime, su kaybı ve yeni kar yağışı yok.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="cm" data-unit="mm" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Eş kalınlıkta iki örtü</h2>
       <p>İki alandaki kar örtüsü aynı kalınlıkta. Solda karın ortalama yoğunluğu 100, sağda 300 kg/m³. Sürgüyle kalınlığı ayarla ve örtüler tamamen eriyince oluşacak su yüksekliklerini karşılaştır.</p>
@@ -49,5 +69,21 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Önce karın santimetre cinsinden kalınlığını onla çarparak milimetreye çevir. Yoğunlukları aynı birimle yaz.</p><p>Su eşdeğeri (mm) = kar kalınlığı (mm) × kar yoğunluğu / su yoğunluğu</p><p>Suyun yoğunluğunu 1.000 kg/m³ alıyoruz. Suyun tamamı karın ilk kapladığı alanda toplanıyor. Erime süresini ve yamaçtan akan su miktarını bu hesapla bulamayız.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kar-sikismasi", ({box,line,label,dot,blue,mint,gold,fmt},h,r)=>{
+ const H=.3*r,after=r*30/h;
+ for(const [i,n,name] of [[0,30,"İlk"],[1,h,"Son"]]){
+  const x=63+i*111;
+  label(x,26,name,blue);box(x-42,186-5*n,84,5*n,"#c6e1ff",0);
+  for(let k=0;k<30;k++)dot(x-32+(k%5)*16,186-(Math.floor(k/5)+.5)*5*n/6,2.5,"#406595");
+  label(x,205,fmt(n)+" cm");
+ }
+ label(288,26,"Su",mint);
+ box(246,186-.5*H,84,.5*H,mint,0);line(236,186,335,186);
+ label(288,205,fmt(H)+" mm",mint);label(176,233,"Son yoğunluk  "+fmt(after)+" kg/m³",gold);
+ return "Bir metrekarede kar kütlesi "+fmt(H)+" kg. İki örnekten de "+fmt(H)+" litre su çıkar.";
+});
+</script>
 </body>
 </html>

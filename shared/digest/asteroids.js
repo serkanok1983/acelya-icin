@@ -5,7 +5,7 @@ window.ACELYA_DIGEST["asteroids"] = {
   "field": "Oyun",
   "level": "Lise–Lisans",
   "minutes": 30,
-  "tagline": "Aynı hareketi iki genişlikte izle. Sağdan çıkan bir noktanın solda görünmesi, hızının değiştiğini gösterir mi?",
+  "tagline": "Sağa giden cisim nasıl bir anda solda görünebilir? Başlangıcı 80’de tut. İlerlemeyi 35’ten 135’e çıkarırken üstteki satırları say.",
   "moments": {
     "520 birim": {
       "at": 500,
@@ -18,13 +18,13 @@ window.ACELYA_DIGEST["asteroids"] = {
       "description": "Üstte 401, altta sol kenarın bir birim içinde bir nokta var."
     }
   },
-  "hook": "Sağa doğru giden bir noktanın konumunu art arda iki karede ölçtün. İlkinde 518, ikincisinde 3 yazıyor. Nokta bir anda 515 birim sola mı gitti? Alanın genişliği 520 birimse aynı kaydı açıklayan çok daha kısa bir yol var.",
+  "hook": "Sağa giden cisim nasıl bir anda solda görünebilir? Ekranın sağ ucundan çıkan nokta soldan devam ediyor. Bir karede 98, sonrakinde 3 konumunu okudun. Nokta geri mi döndü, yoksa beş birim ileri mi gitti?",
   "predict": "Sağa doğru 650 birim ilerleyen nokta, 76’dan başladığına göre son karede sol kenardan kaç birim uzakta görünür?",
   "transfer": {
-    "prompt": "Bir ekranın genişliği 300 birim. Noktanın konumu önce 292, sonra 8. İki ölçüm arasında en fazla 30 birim gidebildiğini biliyorsun. Nokta hangi yönde ne kadar yer değiştirmiştir?",
-    "answer": "Sağa giderse 8 birimde kenara gelir, sonra 8 birim daha gider. Yatay yer değiştirmesi +16 birimdir. Sola 284 birim gitmesi ya da tam tur eklemesi 30 birimlik sınırı aşar. Hareketin ayrıntısını bilmiyorsan bu hesap toplam yolu tek başına vermez."
+    "prompt": "Sağa giden bir işaret 98’den 3’e gelirken 100 birimden az ilerlediyse kaç birim yol aldı?",
+    "answer": "Kenara iki, yeni şeritte üç birim gider. Beşten sonraki olası uzaklık 105 olduğu için ek bilgi belirsizliği kaldırır."
   },
-  "bigIdea": "Kenarları birleşen bir alanda <strong>gidilen yol</strong> ile <strong>ekranda okuduğun konum</strong> farklı soruları yanıtlar. Nokta sağ sınırı geçerken hızı değişmez. Yalnızca yatay konumu sıfırdan saymaya başlarsın. Bu yüzden iki kare arasındaki büyük sayı farkı, tek başına bir yön değişiminin kanıtı olamaz.",
+  "bigIdea": "Sarılan bir alanda görünen koordinat, açılmış konumun genişliğe bölümünden kalandır. Yönü ve tur sayısını bilmeden iki konumdan tek bir yol çıkaramayız.",
   "story": [
     "Sabah saat 11.58’de yola çıktığını ve 12 saatlik bir saatte 12.03’te vardığını düşün. Akrep yeni bir turu gösterdiğinde geçen dakikalar silinmez. Ekran da aynı fikri uzaya taşır. Karşı kenarları birbiriyle eşleştirdiğinde koordinat geri sarılır, geçen zaman ve alınan yol ise artmayı sürdürür.",
     "Bu ayrımı görmek için aynı hareketi iki ayrı kâğıda çiz. İlkinde sayfayı sağa doğru istediğin kadar uzatabilirsin. İkincisinde çizgi sağdan çıktığı yükseklikte soldan geri girsin. İlk kâğıttaki kesintisiz doğru, ikincisinde iki parçaya ayrılır. Bir parçanın sonundaki eğimi ötekinin başındaki eğimle karşılaştır.",
@@ -32,9 +32,14 @@ window.ACELYA_DIGEST["asteroids"] = {
   ],
   "core": [
     {
-      "heading": "İki sayacın başlangıcı",
-      "body": "Yol sayacı başlangıçta sıfırdır. Konum sayacı ise sol kenara göre 76 gösterir. Yatayda 650 birim ilerlersen uzun cetvelde 726’ya gelirsin. Alan genişliği 520 ise ilk 444 birim sağ sınıra kadar gider. Arta kalan 206 birim soldan başlayan yeni parçadır.",
-      "formula": "76 + 650 = 726<br>726 = 1 × 520 + 206"
+      "heading": "Sıfırın iki adı",
+      "body": "Yüz birimlik şeritte 100 noktası bir sonraki şeridin sıfırıdır. Bunları iki ayrı durak sanarsan bir adım fazladan sayarsın. Alt cetvelde konumu, üstteki satırlarda ise hangi turda olduğunu okuyabilirsin.",
+      "more": "Bağıntıyı ayrıntılı incele",
+      "further": [
+        "<strong>İki sayacın başlangıcı</strong>",
+        "Yol sayacı başlangıçta sıfırdır. Konum sayacı ise sol kenara göre 76 gösterir. Yatayda 650 birim ilerlersen uzun cetvelde 726’ya gelirsin. Alan genişliği 520 ise ilk 444 birim sağ sınıra kadar gider. Arta kalan 206 birim soldan başlayan yeni parçadır.",
+        "76 + 650 = 726<br>726 = 1 × 520 + 206"
+      ]
     },
     {
       "heading": "Sınırda hız neden değişmedi?",
@@ -56,19 +61,33 @@ window.ACELYA_DIGEST["asteroids"] = {
     {
       "heading": "İdeal hareket ile sönümü ayır",
       "body": "Animasyonda eşit sürelerde eşit yol alıyorsun. Etkileşimli örnekteyse itiş kesilince hızın her adımda küçük bir kısmı kaybolur. Bu ek kuralı sınırdan geçişle karıştırmamak için kenarlardan uzakta da ardışık konumları ölç. Aralıklar orada da küçülüyorsa yavaşlamayı kenar açıklayamaz.",
-      "formula": "dv/dt = −k·v  ⇒  v = v₀·e<sup>−kt</sup><br>Kodda v<sub>n</sub> = v₀·q<sup>n</sup>,  q = 1 − 0.7/30 ≈ 0.9767"
+      "formula": "dv/dt = −k·v  ⇒  v = v₀·e<sup>−kt</sup><br>Kodda v<sub>n</sub> = v₀·q<sup>n</sup>,  q = 1 − 0.7/30 ≈ 0.9767",
+      "more": "Ek çözüm ve oyun alıştırması",
+      "further": [
+        "<strong>İki kayıttan hıza</strong>",
+        "Genişliği 400 birim olan bir alanda bir nokta 0,2 saniyede 394’ten 9’a geçiyor. Sağa doğru bir kez sınırı geçtiğini biliyorsun. Ortalama yatay hızı nedir?",
+        "Sınıra kadar yatay yol 400 − 394 = 6 birim.",
+        "Sol kenardan itibaren 9 birim daha ekle. Toplam yatay yer değiştirme 15 birimdir.",
+        "15’i 0,2 saniyeye böl. Sonucun işareti sağa hareketle uyumlu olmalı.",
+        "Ortalama yatay hız +75 birim/s. Yalnızca son konumdan ilkini çıkarsaydın yönü bile ters bulurdun.",
+        "<strong>Yarı yolda iki iz</strong>",
+        "520 birim genişlikte animasyonun yarısında iki işaret aynı düşey çizgi üzerinde olur mu?",
+        "İlerleme çubuğunu %50’ye getir. Üstteki başlangıç ile eklenen mesafeyi ayrı ayrı oku.",
+        "Üstte 76 + 325 = 401 görürsün. Alttaki nokta da aynı yatay konumdadır.",
+        "401 henüz 520’ye ulaşmadı. Çıkarman gereken tam genişlik sayısı sıfır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#gorsel-anlatim\">İki izi aç</a>. Önce uzun cetveldeki konumu yaz. Ardından aynı ana alt alanda bak.",
+    "intro": "İlk soruda <a href=\"#sarilan-iz\">Kenarın ötesindeki hareketi oku</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
       {
+        "title": "Kenarın ötesindeki hareketi oku",
         "id": "deney-burun-nereye-gemi-nereye",
-        "title": "Yarı yolda iki iz",
-        "predict": "520 birim genişlikte animasyonun yarısında iki işaret aynı düşey çizgi üzerinde olur mu?",
-        "do": "İlerleme çubuğunu %50’ye getir. Üstteki başlangıç ile eklenen mesafeyi ayrı ayrı oku.",
-        "observe": "Üstte 76 + 325 = 401 görürsün. Alttaki nokta da aynı yatay konumdadır.",
-        "explain": "401 henüz 520’ye ulaşmadı. Çıkarman gereken tam genişlik sayısı sıfır."
+        "predict": "Başlangıcı ve bitişi aynı olan iki hareketin aldığı yollar arasında yüz birim fark olabilir mi?",
+        "do": "Başlangıcı 80’de tut. İlerlemeyi 35’ten 135’e çıkarırken üstteki satırları say.",
+        "observe": "Alt cetveldeki nokta geri gelir. Üstteki iz bir tam satır daha uzar.",
+        "explain": "Burada yalnız sağa hareket var. Gerçek bir izde sola gidiş ihtimalini ayrıca düşünmelisin."
       },
       {
         "id": "deney-kayma-mesafesi-olcum-ile-v0-k",
@@ -111,14 +130,14 @@ window.ACELYA_DIGEST["asteroids"] = {
     }
   ],
   "worked": {
-    "title": "İki kayıttan hıza",
-    "prompt": "Genişliği 400 birim olan bir alanda bir nokta 0,2 saniyede 394’ten 9’a geçiyor. Sağa doğru bir kez sınırı geçtiğini biliyorsun. Ortalama yatay hızı nedir?",
+    "title": "İki kayıtta aynı son",
+    "prompt": "Başlangıç 80, son 15 ise sağa giden nokta 35 ve 135 birim yol almış olabilir mi?",
     "steps": [
-      "Sınıra kadar yatay yol 400 − 394 = 6 birim.",
-      "Sol kenardan itibaren 9 birim daha ekle. Toplam yatay yer değiştirme 15 birimdir.",
-      "15’i 0,2 saniyeye böl. Sonucun işareti sağa hareketle uyumlu olmalı."
+      "İlkinde 80 + 35 = 115 olur.",
+      "İkincide 80 + 135 = 215 olur.",
+      "Her sayıdan tamamlanmış yüzlükleri ayır."
     ],
-    "result": "Ortalama yatay hız +75 birim/s. Yalnızca son konumdan ilkini çıkarsaydın yönü bile ters bulurdun."
+    "result": "Kalanlar 15. İkinci iz kenardan bir kez daha geçmiştir."
   },
   "misconceptions": [
     {
@@ -183,14 +202,14 @@ window.ACELYA_DIGEST["asteroids"] = {
   },
   "quiz": [
     {
-      "question": "Genişlik 100 iken uzun cetvel 309 gösteriyor. İçerideki yatay konum kaç?",
+      "question": "Yüz birimlik şerit üzerinde hangi iki konum aynı görünür?",
       "options": [
-        "9 birim",
-        "109 birim",
-        "309 birim"
+        "17 ve 217",
+        "17 ve 107",
+        "17 ve 71"
       ],
       "answer": 0,
-      "explanation": "Üç tam genişliği çıkarınca geriye 9 birim kalır."
+      "explanation": "Aradaki fark şeridin tam iki katıdır. Her iki konumun kalanı da 17 olur."
     },
     {
       "question": "Sola doğru 2 birim giden nokta 1’den başlıyor. Genişlik 50 ise nerede görünür?",
@@ -262,5 +281,12 @@ window.ACELYA_DIGEST["asteroids"] = {
       "note": "Gerçek asteroitler: ana kuşak, boyutlar ve toplam kütlenin Ay'ınkinden az oluşu (İngilizce)."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Sağa giden cisim nasıl bir anda solda görünebilir?",
+    "intro": "Ekranın sağ ucundan çıkan nokta soldan devam ediyor. Bir karede 98, sonrakinde 3 konumunu okudun. Nokta geri mi döndü, yoksa beş birim ileri mi gitti?",
+    "lens": "Sarı noktayı kenardan geçerken izle. Aynı uzunluktaki yol iki farklı ekran genişliğinde kaç kez başa dönüyor?",
+    "practice": "Şeridi açıp geçişleri say",
+    "takeaway": "Sarılan bir alanda görünen koordinat, açılmış konumun genişliğe bölümünden kalandır. Yönü ve tur sayısını bilmeden iki konumdan tek bir yol çıkaramayız."
+  }
 };

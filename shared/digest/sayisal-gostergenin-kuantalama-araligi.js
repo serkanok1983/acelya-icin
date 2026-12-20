@@ -5,7 +5,7 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.",
+  "tagline": "Bir ölçü aleti neden bir anda bir milimetre sıçrar? Adımı 1 mm seç. Uzunluğu 10,49’dan 10,50’ye getir. Sonra adımı 0,2 mm yap.",
   "moments": {
     "0,5 birim": {
       "at": 500,
@@ -18,13 +18,13 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
       "description": "Gerçek kalınlık 10,5 mm. İmleç şeridin dolu sol ucunda ve ekran 10,6 mm gösteriyor."
     }
   },
-  "hook": "İki mastarın kalınlığı 10,37 ve 10,48 mm. Bir kumpas ikisi için de 10,4 mm gösteriyor. Ekranın iki parçayı ayırt edemediğini mi söylersin, yoksa kalınlık farkını hesaplayabilir misin? Göstergenin bir sonraki sayıya hangi noktada geçtiğini bul.",
+  "hook": "Bir ölçü aleti neden bir anda bir milimetre sıçrar? İnce bir kâğıt şeridini kat kat ekliyorsun. Uzun süre aynı değeri okudun. Son kâğıdı koyunca ekran değişti. Yığının birden kalınlaşması dışında hangi açıklama var?",
   "predict": "İmleç kalınlık arttıkça ilerliyor. İşaretli şeridin iki ucunda gösterge ne yapacak ve aynı sayıyı ne kadar geniş bir aralıkta okuyacaksın?",
   "transfer": {
-    "prompt": "Bir terazi en yakın 2 grama yuvarlıyor, eşit uzaklıkta üst değeri seçiyor. 124 g yazan iki tartım arasındaki gerçek fark tam 2 g olabilir mi?",
-    "answer": "124 g okuması 123 g dâhil, 125 g hariç aralığını kapsar. İki gerçek kütle arasındaki fark 2 grama yaklaşabilir. Tam 2 gram olamaz çünkü 125 g sınırında ekran 126 g’a geçer."
+    "prompt": "Adım 0,2 mm iken ekranda 10 mm yazıyorsa gerçek uzunluk 10,1 mm olabilir mi?",
+    "answer": "Bu yuvarlama kuralıyla olamaz. 9,9 mm’den başlayan aralığın sağ ucu 10,1 mm’dir. Tam orada gösterge 10,2 mm’ye geçer."
   },
-  "bigIdea": "Ekran, tek bir sayıyla bir <strong>değer aralığını</strong> temsil eder. En yakın adıma yuvarlandığında aralığın genişliği bir adım, merkezden sınıra uzaklık yarım adımdır. Standart belirsizliği hesaplayabilmek için aralık içindeki değerlerin nasıl dağıldığını da varsayman gerekir.",
+  "bigIdea": "Kuantalama, sürekli değerlerin bir aralığını tek bir sayıyla gösterir. En yakın adıma yuvarlayan ideal göstergede yalnız yuvarlamadan doğan hata en fazla yarım adımdır.",
   "story": [
     "Cetvele eşit aralıklarla işaret koyduğunu düşün. Her işaretin iki komşusuna olan uzaklığı aynı. Araya düşen her kalınlığı en yakın çizgiye yazdığında iki çizginin tam ortası bir karar noktasına dönüşür. İnce bir değişiklik bazen sayıyı hiç değiştirmez, bazen de ekranda tam bir adımlık sıçrama yaratır.",
     "Şimdi aynı dört mastarı önce hassas, sonra daha kaba bir ayarla oku. Bu modelde mastarlar aynı kalır. Yeni ayarda iki parçanın aynı sayıya düşmesi, parçaların birden eşit kalınlığa gelmesinden kaynaklanamaz. Değişen, göstergeye hangi değerleri birlikte yazdırdığındır."
@@ -45,11 +45,32 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
       "body": "Yalnız yuvarlamadan gelen hatanın −Δ/2 ile +Δ/2 arasında düzgün dağıldığını varsayalım. Bu dağılımın varyansı Δ²/12, standart sapması Δ/√12 olur. Standart belirsizlik için ikinci değeri kullanırız. Bir ölçümde oluşabilecek en büyük hata daha büyüktür.",
       "formula": "Δ = 0,2 mm için u ≈ 0,0577 mm",
       "formulaNote": "Çözünürlük, sıfır kayması veya kalibrasyon hatası gibi öteki belirsizlik kaynaklarını tek başına açıklamaz."
+    },
+    {
+      "heading": "Eşit uzaklıktaki iki sayı",
+      "body": "Gösterge 10 ve 11 yazabiliyor. Tam 10,5’te hangisini seçmeli? Burada eşit uzaklıkta üst değeri seçiyoruz. Bu yüzden aynı okumanın aralığına sol sınır giriyor, sağ sınır bir sonraki okumaya kalıyor. Aletin kendi kuralını bilmek bu noktada önemlidir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Bir sayıyı aralığa aç</strong>",
+        "0,5 mm adımlı göstergede 10,5 mm okuyorsun. Kalınlık hangi aralıkta olabilir ve düzgün dağılım varsayımıyla standart belirsizlik ne çıkar?",
+        "Komşular 10 ve 11 mm. Orta noktaları bul. Alt eşik 10,25, üst eşik 10,75 mm.",
+        "Üst değere yuvarlama kuralı gereği alt eşiği dâhil et, üst eşiği sonraki okumaya bırak.",
+        "Yarım adım 0,25 mm. Standart belirsizlik için 0,5’i √12’ye böl.",
+        "10,25 ≤ x &lt; 10,75 mm. Yalnızca yuvarlamadan gelen standart belirsizlik yaklaşık 0,1443 mm."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Dört mastarı karşılaştır</a>. Her ayarda önce kaç farklı sayı okuyacağını tahmin et, sonra aynı değere düşen satırları bul.",
+    "intro": "İlk soruda <a href=\"#ekran-esigi\">Ekranın sıçradığı yeri bul</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Ekranın sıçradığı yeri bul",
+        "id": "deney-ekran-esigi",
+        "predict": "Gerçek uzunluk 10,50 mm olduğunda 0,2 mm ve 1 mm adımlı göstergeler ne yazar?",
+        "do": "Adımı 1 mm seç. Uzunluğu 10,49’dan 10,50’ye getir. Sonra adımı 0,2 mm yap.",
+        "observe": "Aynı 10,50 mm değeri ilkinde 11, daha küçük adımda 10,6 görünür.",
+        "explain": "Alt uç dolu, üst uç boş daireyle işaretli. Sarı çizgi gerçek uzunluğu, alttaki fark ekran eksi gerçek uzunluğu gösterir."
+      },
       {
         "id": "deney-ince-adim",
         "title": "Yüzde bir milimetre",
@@ -91,14 +112,14 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
     }
   ],
   "worked": {
-    "title": "Bir sayıyı aralığa aç",
-    "prompt": "0,5 mm adımlı göstergede 10,5 mm okuyorsun. Kalınlık hangi aralıkta olabilir ve düzgün dağılım varsayımıyla standart belirsizlik ne çıkar?",
+    "title": "Yüzde bir milimetrelik geçiş",
+    "prompt": "Bir milimetrelik adımlarda 10,49 ile 10,50 mm nasıl görünür?",
     "steps": [
-      "Komşular 10 ve 11 mm. Orta noktaları bul. Alt eşik 10,25, üst eşik 10,75 mm.",
-      "Üst değere yuvarlama kuralı gereği alt eşiği dâhil et, üst eşiği sonraki okumaya bırak.",
-      "Yarım adım 0,25 mm. Standart belirsizlik için 0,5’i √12’ye böl."
+      "10,49’un 10’a uzaklığı 0,49 mm.",
+      "11’e uzaklığı 0,51 mm. En yakın değer 10’dur.",
+      "10,50 iki komşuya da yarım milimetre uzaktır."
     ],
-    "result": "10,25 ≤ x &lt; 10,75 mm. Yalnızca yuvarlamadan gelen standart belirsizlik yaklaşık 0,1443 mm."
+    "result": "İkinci değer 11’e yuvarlanır. Uzunluk yalnızca 0,01 mm değişirken ekran bir adım sıçrar."
   },
   "misconceptions": [
     {
@@ -145,14 +166,14 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
   },
   "quiz": [
     {
-      "question": "Adım 0,2 mm ise ideal yuvarlamanın en büyük mutlak hatası ne kadardır?",
+      "question": "İdeal göstergede adım 0,5 mm ise yuvarlama hatasının en büyük mutlak değeri nedir?",
       "options": [
-        "0,4 mm",
-        "0,1 mm",
-        "0,2 mm"
+        "0,5 mm",
+        "0,25 mm",
+        "1 mm"
       ],
       "answer": 1,
-      "explanation": "En yakın kat seçildiğinde iki komşu gösterim arasındaki orta nokta 0,1 mm uzaktadır."
+      "explanation": "En uzak nokta iki komşunun tam ortasında, bir değerden yarım adım uzaktadır."
     },
     {
       "question": "Kuantalama bileşenini yarıya indirmek için ne yapılabilir?",
@@ -204,5 +225,12 @@ window.ACELYA_DIGEST["sayisal-gostergenin-kuantalama-araligi"] = {
       "note": "GUM ve Uluslararası Metroloji Sözlüğünün yayımlanan metinlerine erişim sağlar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir ölçü aleti neden bir anda bir milimetre sıçrar?",
+    "intro": "İnce bir kâğıt şeridini kat kat ekliyorsun. Uzun süre aynı değeri okudun. Son kâğıdı koyunca ekran değişti. Yığının birden kalınlaşması dışında hangi açıklama var?",
+    "lens": "Sarı işaretin şeride girdiği ve çıktığı iki değeri oku. Tam eşikte hangi sayı ekrana geliyor?",
+    "practice": "Bir okumanın iki ucunu belirle",
+    "takeaway": "Kuantalama, sürekli değerlerin bir aralığını tek bir sayıyla gösterir. En yakın adıma yuvarlayan ideal göstergede yalnız yuvarlamadan doğan hata en fazla yarım adımdır."
+  }
 };

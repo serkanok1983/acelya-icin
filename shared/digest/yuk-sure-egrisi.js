@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yuk-sure-egrisi"] = {
   "predict": "Sarı sütunlar alta taşındığında toplam kaç kilovatsaat getirecek? Yalnız alttaki sırayı görsen öğle vakti çekilen gücü bulabilir misin?",
   "transfer": {
-    "prompt": "İki fırın da günde dört saat 9 kW, kalan sürede 1 kW güç çekiyor. Yük-süre eğrileri aynı. İki fırın birlikte en çok kaç kilovat çeker?",
-    "answer": "Yüksek güçte çalıştıkları saatler çakışırsa 18 kW, hiç çakışmazsa 10 kW. Eğriler her fırının kaç saat yüksek güç çektiğini gösterir. Ortak tepeyi bulmak için saatleri de bilmek gerekir."
+    "prompt": "Birer saatlik iki tepeyi ayrı ayrı görüyorsun. Bunların arasında mola olduğunu nasıl sınarsın?",
+    "answer": "Kayıtların saat etiketlerini bulup iki tepenin arasındaki ölçümlere bakarım. Sıralanmış yükler tek başına molayı göstermez."
   },
   "slug": "yuk-sure-egrisi",
   "title": "Yük-Süre Eğrisini Okumak",
   "field": "Mühendislik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir atölyenin en yoğun altı saatini yan yana getir. Günlük tüketimi hâlâ bulabiliyorsun. Peki motorların öğle arasında çalıştığını anlayabilir misin?",
-  "hook": "Atölyenin ustası “Öğle arasında motorları durdurduk” diyor. Elinde o güne ait bir yük-süre eğrisi var. 12 kW’lık altı saat açıkça görünüyor. Peki bu saatlerin arasında öğle vakti de var mı?",
-  "bigIdea": "Saatlik ortalama gücü bir saatle çarptığında o saatin enerjisini bulursun. Sütunları süreleriyle birlikte taşırsan alanları korunur. Enerji toplamını yeniden bulabilirsin ama saat etiketlerini de saklamadıysan geceyle gündüzü ayıramazsın.",
+  "tagline": "Elektrik sayacından motorların kaçta çalıştığını öğrenebilir misin? Eşiği 5 kW’a getir. Sütunları sırala, sonra sınırı bir birim yükselt.",
+  "hook": "Elektrik sayacından motorların kaçta çalıştığını öğrenebilir misin? Bir atölyenin sekiz saatlik çizelgesini kestin. Her kartta o saatin ortalama gücü var. Kartları en yüksekten başlayarak dizdin ama saat numaralarını yazmayı unuttun. Hangi soruları hâlâ yanıtlayabilirsin?",
+  "bigIdea": "Yük-süre eğrisinin altında kalan alan enerjiyi verir. Bir düzeyin kaç saat aşıldığını bulabilirsin. Bu saatlerin peş peşe gelip gelmediğini anlamak için zaman sırasını saklamalısın.",
   "story": [
     "Bir deftere her saatin başlama zamanını ve o saatte motorların çektiği ortalama gücü yaz. Her satırı ayrı bir kâğıt şerit olarak düşün. 12 kW yazan şeritleri bir araya topla. Bazıları sabah, bazıları akşam vardiyasından geliyor. Şeritleri sıralamak vardiyaları değiştirmedi. Yalnızca kaydı başka bir soruya göre düzenledin.",
     "Şimdi her şeridin saatini elinle ört. Bir günde kaç saat 6 kW veya daha fazla güç çekildiğini bulmak kolaylaştı. Başta duran altı yüksek sütuna sekiz orta boy sütunu ekle. On dört saat buldun. Fakat bunun art arda on dört saat sürdüğünü söylemek için etiketleri yeniden açman gerekir.",
@@ -31,11 +31,32 @@ window.ACELYA_DIGEST["yuk-sure-egrisi"] = {
     {
       "heading": "İkinci grafikte neden basamak yok?",
       "body": "Alttaki atölyede birikimli enerjiyi izliyorsun. Her yeni saat toplamı artırıyor. En yüksek yük saatleri bitince her adımda eklenen enerji azalıyor. Bu yüzden 12 kW’tan 6 kW’a indiğinde birikimli eğri hâlâ yükselir, yalnız eğimi yarıya iner."
+    },
+    {
+      "heading": "Çizginin üstünde iki ölçü",
+      "body": "Yatay sınırı geçen sütunların genişliklerini toplarsan aşım süresini bulursun. Yalnız sınırın üstündeki parçaların alanını toplarsan güç o sınırda tutulsaydı ne kadar daha az enerji kullanılacağını görürsün.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Saatler eşit uzunlukta olmasaydı</strong>",
+        "Bir makine 15 dakika 20 kW, sonra 45 dakika 4 kW çekiyor. Bu iki ölçümün aritmetik ortalaması bir saatin ortalama gücünü verir mi?",
+        "Çeyrek saatte kullanılan enerji 20 × 0,25 = 5 kWh.",
+        "Kalan üç çeyrek saatte 4 × 0,75 = 3 kWh eklenir.",
+        "Toplam 8 kWh’yi bir saate böl. Ortalama güç 8 kW çıkar.",
+        "İki sayının basit ortalaması 12 kW olurdu. Yüksek güçte geçirilen süre daha kısa olduğu için iki sütuna eşit genişlik vermek sonucu büyütür."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">İki atölyeyi karşılaştır</a>. Animasyondaki 12 kW seçeneği üst sırada. Alt sırada gün boyu 7 kW çeken ikinci bir atölye var. En yüksek güçten başlayarak kaç saati hesabına katacağını seç. Toplamların nasıl değiştiğini görmek için alttaki grafiği aç.",
+    "intro": "İlk denemede <a href=\"#tepe-saat\">Yoğun saatleri sıraya diz</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Yoğun saatleri sıraya diz",
+        "id": "deney-tepe-saat",
+        "predict": "Atölye 5 kW sınırını kaç saat aşıyor ve bu saatlerde sınırın üstünde kaç kWh tüketiyor?",
+        "do": "Eşiği 5 kW’a getir. Sütunları sırala, sonra sınırı bir birim yükselt.",
+        "observe": "Sıralama yeşil alanı değiştirmez. Eşiği yükselttiğinde dört yeşil parçadan ikisi kaybolur.",
+        "explain": "Gücü sınıra eşit olan saatleri aşım saymıyoruz. İşin başka bir saate aktarılmadığını varsayıyoruz."
+      },
       {
         "id": "deney-suresiz-guc",
         "title": "İlk sütunu ekle",
@@ -77,14 +98,14 @@ window.ACELYA_DIGEST["yuk-sure-egrisi"] = {
     }
   ],
   "worked": {
-    "title": "Saatler eşit uzunlukta olmasaydı",
-    "prompt": "Bir makine 15 dakika 20 kW, sonra 45 dakika 4 kW çekiyor. Bu iki ölçümün aritmetik ortalaması bir saatin ortalama gücünü verir mi?",
+    "title": "Motoru yavaşlatmak",
+    "prompt": "İki saat 8 kW, iki saat 6 kW çeken motoru bu dört saat boyunca 5 kW ile sınırlarsan ne kadar enerji eksilir?",
     "steps": [
-      "Çeyrek saatte kullanılan enerji 20 × 0,25 = 5 kWh.",
-      "Kalan üç çeyrek saatte 4 × 0,75 = 3 kWh eklenir.",
-      "Toplam 8 kWh’yi bir saate böl. Ortalama güç 8 kW çıkar."
+      "Sekizden beşe inince her saatte 3 kWh eksilir.",
+      "Altıdan beşe iniş her saatte 1 kWh azaltır.",
+      "İkişer saat için 2 × 3 + 2 × 1 = 8 kWh bulursun."
     ],
-    "result": "İki sayının basit ortalaması 12 kW olurdu. Yüksek güçte geçirilen süre daha kısa olduğu için iki sütuna eşit genişlik vermek sonucu büyütür."
+    "result": "Geri kalan saatler zaten sınırın altındaysa toplam kullanım 40’tan 32 kWh’a iner."
   },
   "misconceptions": [
     {
@@ -131,14 +152,14 @@ window.ACELYA_DIGEST["yuk-sure-egrisi"] = {
   },
   "quiz": [
     {
-      "question": "Güç sırasına dizilmiş sütunlardan hangi bilgiyi okuyabilirsin?",
+      "question": "Sıralama sonunda ilk iki sütun 8 kW. Bu bilgi neyi kesinleştirir?",
       "options": [
-        "Motorların ilk çalıştığı anı",
-        "En az 6 kW çekilen toplam süreyi",
-        "Vardiya değişiminin saatini"
+        "Vardiya 8 kW ile başlamış",
+        "En az iki saatte ortalama güç 8 kW olmuş",
+        "İki tepe peş peşe gelmiş"
       ],
       "answer": 1,
-      "explanation": "Eşiğin üstündeki ve eşikteki bütün sütunların genişlikleri bu süreyi verir."
+      "explanation": "Her sütun bir saati temsil eder. Yük sırası saatler arasındaki zaman uzaklığını korumaz."
     },
     {
       "question": "Altı saat boyunca güç 12 kW’tan 10 kW’a indiyse günlük enerji kaç kWh azalır?",
@@ -197,5 +218,12 @@ window.ACELYA_DIGEST["yuk-sure-egrisi"] = {
       "question": "Sarı sütunların boyu birer tuğla azalınca alttaki ilk altı saatin toplamı kaç kilovatsaat düştü?",
       "description": "Alt sırada beşer tuğlalı altı sarı sütun 60 kWh gösteriyor. Her sütundan 2 kWh eksilince toplam 12 kWh azaldı."
     }
+  },
+  "reading": {
+    "question": "Elektrik sayacından motorların kaçta çalıştığını öğrenebilir misin?",
+    "intro": "Bir atölyenin sekiz saatlik çizelgesini kestin. Her kartta o saatin ortalama gücü var. Kartları en yüksekten başlayarak dizdin ama saat numaralarını yazmayı unuttun. Hangi soruları hâlâ yanıtlayabilirsin?",
+    "lens": "Sarı sütunların yerini izle. Her birini aynı genişlikte tutarak taşıdığında kaç enerji tuğlası yer değiştirdi?",
+    "practice": "Sınırı aşan bölümleri topla",
+    "takeaway": "Yük-süre eğrisinin altında kalan alan enerjiyi verir. Bir düzeyin kaç saat aşıldığını bulabilirsin. Bu saatlerin peş peşe gelip gelmediğini anlamak için zaman sırasını saklamalısın."
   }
 };

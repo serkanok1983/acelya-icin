@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kapasite Faktörü ve Tam Yük Saati · Açelya’nın Yeri</title>
-  <meta name="description" content="Aynı saatte açılan iki santralin sayaçlarını izle. Yarım dolu kutuları eşleştirip kaç tam yük saati elde ettiğini bul.">
+  <meta name="description" content="Bir gün boyunca hiç durmayan tesisin kapasite faktörü nasıl %50 olur? Önce sekiz saat ve %50 seç. Sonra dört saat ve %100 ile karşılaştır.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="kapasite-faktoru-ve-tam-yuk-saati">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kapasite Faktörü ve Tam Yük Saati</h1><p>İki santral sabah sekizde üretime başlıyor. Akşam sekizde ikisi de duruyor. Raporda biri için 12 saat, öteki için 6 saat yazıyor. Bir yanlışlık mı var?</p></header>
+    <section class="field-study" data-after-concepts id="uretim-seridi" aria-labelledby="uretim-seridi-baslik">
+  <h3 id="uretim-seridi-baslik">Kısmi yükü tam saate dönüştür</h3>
+  <p>Önce sekiz saat ve %50 seç. Sonra dört saat ve %100 ile karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Bir günün 24 diliminde değişen üretim ve aynı enerjiyi veren tam yük saatleri" aria-describedby="uretim-seridi-sonuc">
+    <defs><linearGradient id="uretim-seridi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#uretim-seridi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="uretim-seridi-a">Çalışma süresi <b></b></label><input id="uretim-seridi-a" type="range" min="1" max="24" step="1" value="8" data-unit=" saat"></div>
+  <div class="field-row"><label for="uretim-seridi-b">Çalışırken tam gücün payı <b></b></label><input id="uretim-seridi-b" type="range" min="25" max="100" step="25" value="50" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Çalışmayı uzat">Çalışmayı uzat</button>
+    <label for="uretim-seridi-hiz">Hız</label>
+    <select id="uretim-seridi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="uretim-seridi-sonuc" for="uretim-seridi-a uretim-seridi-b"></output>
+  <p>Bir kutu bir saati, doluluk ise o saatte kullanılan güç payını gösteriyor. Üretimin çalışma boyunca sabit kaldığını varsayıyoruz.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="saat" data-unit="%" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Aynı süre, iki farklı güç</h2>
       <p>Her tesisin anma gücü 2 MW. Birincisi çalışırken 2 MW, ikincisi 1 MW veriyor. Bir gün içinde ikisinin de çalışacağı süreyi seç. İkinci tesisin oranı hangi sürede birincinin yarım günlük oranına ulaşır?</p>
@@ -45,5 +65,22 @@
     </section>
     <section><h2>Saatleri kutulara çevir</h2><p>Bir tam kutu 2 MWh alıyor. Birinci tesis bir saatte bir kutu, ikinci tesis yarım kutu dolduruyor.</p><p>Dolu kutu sayısını günün 24 kutusuna böl. Örneğin 18 saatte ikinci tesis 9 tam kutu doldurur. Oranı 9/24 = %37,5 olur.</p><p>Bu hesap iki tesisin de anma gücünün gün boyunca değişmediğini varsayıyor. Üretimin ne zaman durduğunu anlamak için ayrıca saatlik kayda bak.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("uretim-seridi", ({label,box,mint,gold,fmt},t,p)=>{
+ const h=t*p/100;
+ for(let j=0;j<2;j++){
+   const y=47+84*j,c=j?mint:gold;
+   label(176,y-15,j?"Aynı enerji tam güçle":"Gerçek çalışma",c);
+   for(let i=0;i<24;i++){
+     box(21+i*13,y,10,46,"#3d526d",2);
+     const q=j?Math.min(1,Math.max(0,h-i)):i<t?p/100:0;
+     if(q)box(21+i*13,y+46*(1-q),10,46*q,c,2);
+   }
+ }
+ label(176,216,fmt(h)+" tam yük saati",mint,18);
+ return "4 MW gücündeki tesis "+fmt(4*h)+" MWh üretti. Günlük kapasite faktörü %"+fmt(h/24*100)+".";
+});
+</script>
 </body>
 </html>

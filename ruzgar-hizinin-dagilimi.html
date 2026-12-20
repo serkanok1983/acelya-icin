@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aynı Ortalama Hızda İki Rüzgâr · Açelya’nın Yeri</title>
-  <meta name="description" content="İki gün de ortalama 6 m/s rüzgâr var. Sabahı biraz yavaşlatıp öğleden sonrayı aynı ölçüde hızlandır. Hava ne kadar güç taşıyor?">
+  <meta name="description" content="Altı saatlik rüzgâr on sekiz saatte taşınandan daha çok enerji getirebilir mi? Yavaş hızı 4 m/s’de tut. Hızlı esen süreyi 12 saatten 6 saate indir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="ruzgar-hizinin-dagilimi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Aynı Ortalama Hızda İki Rüzgâr</h1><p>Sabah rüzgâr 2 m/s yavaşlıyor, öğleden sonra 2 m/s hızlanıyor. İlk yarıda eksilen gücü günün ikinci yarısında tam olarak geri alır mısın?</p></header>
+    <section class="field-study" data-after-concepts id="ruzgar-saati" aria-labelledby="ruzgar-saati-baslik">
+  <h3 id="ruzgar-saati-baslik">Rüzgâra kaç saat düştü?</h3>
+  <p>Yavaş hızı 4 m/s’de tut. Hızlı esen süreyi 12 saatten 6 saate indir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Günlük ortalama hızı koruyan iki dönemin hızları ve taşıdıkları enerjinin payı" aria-describedby="ruzgar-saati-sonuc">
+    <defs><linearGradient id="ruzgar-saati-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ruzgar-saati-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ruzgar-saati-a">Hızlı esen süre <b></b></label><input id="ruzgar-saati-a" type="range" min="6" max="18" step="1" value="12" data-unit=" saat"></div>
+  <div class="field-row"><label for="ruzgar-saati-b">Yavaş rüzgâr <b></b></label><input id="ruzgar-saati-b" type="range" min="3" max="6" step="0.5" value="4" data-unit=" m/s"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Hızlı dönemi uzat">Hızlı dönemi uzat</button>
+    <label for="ruzgar-saati-hiz">Hız</label>
+    <select id="ruzgar-saati-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ruzgar-saati-sonuc" for="ruzgar-saati-a ruzgar-saati-b"></output>
+  <p>Üst şerit zamanı, alt şerit enerjiyi paylaştırır. Hesap havanın taşıdığı enerjiyi gösterir. Türbinin ürettiği elektriği bulmak için türbinin güç eğrisi de gerekir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m/s" data-unit="W/m²" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Hızın küpünü gör</h2>
       <p>Solda sabit 6 m/s için bir küp var. Diğer iki küp günün eşit uzunluktaki iki yarısını gösteriyor. Sapmayı büyütüp üç kenarı ve üç hacmi karşılaştır.</p>
@@ -45,5 +65,19 @@
     </section>
     <section><h2>Bir günlük kayıt nasıl okunur?</h2><p>Küplerin hacmi güç yoğunluğuyla orantılı. Hava yoğunluğunu her iki günde 1,2 kg/m³ kabul et.</p><p>Her hızın küpünü 0,6 ile çarp. İki yarının süreleri eşit olduğundan çıkan değerleri toplayıp ikiye böl.</p><p>Hava akımının taşıdığı güç yoğunluğunu ölçüyoruz. Türbinin elektrik çıkışı ayrıca hesaplanır.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ruzgar-saati", ({box,line,label,mint,blue,gold,fmt},t,v)=>{
+ const u=(144-(24-t)*v)/t,a=(24-t)*.6*v**3,b=t*.6*u**3,P=(a+b)/24;
+ const split=300*(24-t)/24;
+ label(176,26,fmt(v)+" m/s ve "+fmt(u)+" m/s",blue,16);
+ box(26,44,split,27,mint,1);box(26+split,44,300-split,27,gold,1);
+ label(176,95,(24-t)+" saat  ·  "+t+" saat");
+ box(26,119,300*a/(a+b),27,mint,1);box(26+300*a/(a+b),119,300*b/(a+b),27,gold,1);
+ label(176,171,"Sarı enerji payı  %"+fmt(100*b/(a+b)),gold);
+ label(176,220,"Ortalama  "+fmt(P)+" W/m²",mint,17);
+ return "Ortalama hız 6 m/s. Yeşil dönem "+fmt(a)+" Wh/m², sarı dönem "+fmt(b)+" Wh/m² enerji taşıyor.";
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Tepenin profilini düşeyde büyüt. Aynı yamacın bir çizimde 5,71°, başka bir çizimde 21,80° görünmesinin nedenini evin altındaki üçgende ara.">
+  <meta name="description" content="Bir dağ kâğıtta neden olduğundan daha dik görünür? Arazideki eğimi %20 yap. Düşey büyütmeyi 1’den 5’e getir ve sarı çizgiyi izle.">
   <title>Arazi Profilinde Düşey Abartı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="arazi-profilinde-dusey-abarti">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Arazi Profilinde Düşey Abartı</h1><p>Bir yürüyüş kitabında tepedeki eve giden yol hafifçe yükseliyor. Başka bir kitapta aynı yol çok dik görünüyor. İkisinde de ev, başlangıcın 100 metre ilerisinde ve 10 metre yukarısında. Çizimlerin ikisi de doğru olabilir mi?</p></header>
+    <section class="field-study" data-after-concepts id="gercek-yamac" aria-labelledby="gercek-yamac-baslik">
+  <h3 id="gercek-yamac-baslik">İki cetveli birlikte oku</h3>
+  <p>Arazideki eğimi %20 yap. Düşey büyütmeyi 1’den 5’e getir ve sarı çizgiyi izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Ayrı düşey ölçeklerle çizilen aynı yamacın ortak yatay eksendeki iki görüntüsü" aria-describedby="gercek-yamac-sonuc">
+    <defs><linearGradient id="gercek-yamac-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#gercek-yamac-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="gercek-yamac-a">Düşey büyütme <b></b></label><input id="gercek-yamac-a" type="range" min="1" max="5" step="0.25" value="2" data-unit=" kat"></div>
+  <div class="field-row"><label for="gercek-yamac-b">Arazideki eğim <b></b></label><input id="gercek-yamac-b" type="range" min="5" max="20" step="1" value="10" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Düşeyi büyüt">Düşeyi büyüt</button>
+    <label for="gercek-yamac-hiz">Hız</label>
+    <select id="gercek-yamac-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="gercek-yamac-sonuc" for="gercek-yamac-a gercek-yamac-b"></output>
+  <p>İki çizimin yatay birimi ortak. Düşeyi büyütmek küçük engebeleri okumayı kolaylaştırır. Açı ölçerken büyütme bilgisini de kullanmalısın.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="exaggeration">
       <h2 id="inceleme-baslik">Yamaç gerçekten mi yükseldi?</h2>
       <p>İlk 100 metrede kazanılan 10 metreyi önce iki eksende aynı ölçekle çiz. Sonra yalnız düşey ölçeği büyüt.</p>
@@ -39,5 +59,21 @@
     </section>
     <section class="lesson-explanation"><h2>Gerçek yamacı nasıl bulursun?</h2><p>Düşey çarpan 4’ken çizim %40 eğimli görünür. Görünen eğimi dörde bölünce gerçek eğimi %10 bulursun.</p><p>Açıyla başlıyorsan önce tanjantı al. Görünen açıyı doğrudan dörde bölmek yaklaşık sonuçlar verse de sapma, dik çizgilerde iyice belirginleşir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("gercek-yamac", ({line,label,path,dot,mint,gold,blue,fmt,pi},k,p)=>{
+ const y=q=>186-1.5*q;
+ line(71,186,221,186,blue);
+ for(const [q,c] of [[k*p,gold],[p,mint]]){
+  line(221,186,221,y(q),c,2,"4 4");
+  line(71,186,221,y(q),c,3);dot(221,y(q),5,c);
+ }
+ label(176,20,"Yatay uzaklık  100 m",blue);
+ label(278,92,"Çizim",gold);label(278,115,"%"+fmt(k*p),gold,19);
+ label(120,78,"Arazi",mint);label(120,101,"%"+fmt(p),mint,19);
+ label(176,224,"Görünen açı  "+fmt(180*Math.atan(k*p/100)/pi)+"°",gold,18);
+ return "Çizimde eğim %"+fmt(k*p)+". Arazide "+p+" m yükseliyorsun. Gerçek açı "+fmt(180*Math.atan(p/100)/pi)+"°.";
+});
+</script>
 </body>
 </html>

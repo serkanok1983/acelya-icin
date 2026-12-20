@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["baski-boyutunda-cizgi-olcek"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Mahalle haritanı büyüt. Yolun kaç santimetre uzadığını ölç. Aynı yolun kaç kilometre olduğunu bulmak için baskıdaki çubuğu sınamayı unutma.",
-  "hook": "Bir arkadaşın küçük haritadan yürüyüş yolunu 3,5 km ölçtü. Sen daha rahat görmek için aynı haritayı büyüttün ve 4 km’den fazla buldun. Aynı iki durak arasındaki bu farkın sebebini cetvelle bulabilir misin?",
+  "tagline": "Haritayı büyütmek iki durağın arasını açar mı? Baskıyı %50’ye indir. Çubuğu eski boyda bırakıp iki sonucu karşılaştır.",
+  "hook": "Haritayı büyütmek iki durağın arasını açar mı? Bir yol haritada altı santimetre. Bir kilometreyi gösteren çubuk iki santimetre. Fotokopide haritayı büyüttün ama çubuğu ayrı bir kâğıttan kesip yapıştırdın. Şimdi kaç kilometre okuyorsun?",
   "predict": "Baskıyı %18 büyütüyorsun. Ölçek çubuğu da uzarsa yolu kaç kilometre okursun? Çubuk eski boyunda kalırsa ne değişir?",
   "transfer": {
-    "prompt": "Bir haritanın fotoğrafını yalnız yatay yönde iki kat esnettin. Alttaki yatay ölçek çubuğuyla kuzeye doğru uzanan dikey bir yolu ölçersen nasıl bir hata yaparsın?",
-    "answer": "Yolun görüntüdeki uzunluğu aynı kaldı, ölçek çubuğuysa iki kat uzadı. Örneğin başlangıçta bir çubuk boyu olan yol artık yarım çubuk boyu görünür. Okuduğun mesafe gerçek değerin yarısı olur."
+    "prompt": "Eski çubukla 4,5 km okuduğun yol %150 boyda basılmış. Gerçek uzunluk ne kadar?",
+    "answer": "Yol kâğıtta 1,5 katına çıktı. Ölçek çubuğu sabit kaldığı için okuduğum 4,5’i 1,5’e bölerim. Gerçek yol 3 km’dir."
   },
-  "bigIdea": "Çizgi ölçek, kâğıttaki iki uzunluğu karşılaştırır. Yol ve ölçek çubuğu aynı oranda büyürse birbirlerine oranları korunur. Kaç kilometre okuduğunu belirleyen bu oran ile çubuğun üzerinde yazan mesafedir.",
+  "bigIdea": "Harita ve çizgi ölçek aynı oranda büyütülürse uzunlukların oranı korunur. Çubuğu eski boyda bırakırsan baskıdaki değişim, ölçtüğün uzaklığa da yansır.",
   "story": [
     "Elindeki haritada yol önce dört santimetre sağa gidiyor, sonra köşeyi dönüp üç santimetre yukarı uzanıyor. Bir ipi bu iki parça boyunca ser. Başlangıcı, köşeyi ve bitişi ip üzerinde işaretle. İpi doğrultup çizgi ölçeğin yanına koyduğunda yolun uzunluğunu tek seferde görebilirsin.",
     "İlk çizimde köşe, iki kilometrelik ölçek çubuğunun tam ucuna geliyor. Bitiş ise bir tam çubuğun üstüne üç çeyrek çubuk daha ekliyor. Şimdi bu haritayı bir sayfaya sığdırırken çubuğu ayrı bir katmanda tuttuğunu düşün. Kilometre cinsinden okumayı denetlemek için önce köşedeki işareti ara."
@@ -31,31 +31,56 @@ window.ACELYA_DIGEST["baski-boyutunda-cizgi-olcek"] = {
     {
       "heading": "Basılı sayı ne zaman eskir?",
       "body": "İlk haritada 1 cm gerçekte 500 m, yani 50.000 cm gösterir. Sayısal ölçek 1/50.000 olur. Haritayı iki kat büyüttüğünde aynı 500 metre artık 2 cm yer tutar. Yeni sayısal ölçek 1/25.000 olmalı. Kâğıtla birlikte büyüyen eski rakamlar bu hesabı kendiliğinden yapamaz."
+    },
+    {
+      "heading": "Çubuk ile yazılı oran",
+      "body": "Başlangıçta 2 cm bir kilometreyi, yani 100.000 cm’yi gösteriyorsa ölçek 1/50.000’dir. Yarı boy baskıda 1 cm aynı kilometreye karşılık gelir. Payda artık 100.000’dir. Eski yazılı oran çizgiyle birlikte küçülse bile üzerindeki rakamlar kendiliğinden güncellenmez.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Yanlış katmanı yakala</strong>",
+        "Haritanın iki boyutu %18 büyüdü. Ölçek çubuğunu sonradan eski boyuyla ekledin. Yolu kaç metre fazla okursun?",
+        "Kâğıttaki yeni yol uzunluğu 7 × 1,18 = 8,26 cm.",
+        "Elindeki çubuk 4 cm. Bu çubukla 8,26/4 × 2 = 4,13 km okursun.",
+        "Birlikte büyütülmüş çubuk 4,72 cm olurdu. Bu kez 8,26/4,72 × 2 = 3,5 km.",
+        "İki okumanın farkı 0,63 km, yani 630 m.",
+        "Çubuğu haritayla birlikte büyüttüğünde 630 metrelik fazlalık kaybolur."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Burada çubukla harita her baskıda birlikte boyutlanıyor. Ölçülen iki uzunluğu tablodan alıp birbirine böl. Sonucu, animasyonda çubuğu eski boyunda bıraktığın denemeyle karşılaştır.",
+    "intro": "İlk soruda <a href=\"#olcek-kopyasi\">Bir yolu iki baskıda ölç</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Bir yolu iki baskıda ölç",
+        "id": "deney-olcek-kopyasi",
+        "predict": "Baskıyı yarıya indirip ölçek çubuğunu değiştirmezsen hangi uzunluğu okursun?",
+        "do": "Baskıyı %50’ye indir. Çubuğu eski boyda bırakıp iki sonucu karşılaştır.",
+        "observe": "Yol iki durumda da 3 cm görünür. Çubuğun boyuna göre 3 veya 1,5 km okursun.",
+        "explain": "Yeşil doğru parçası ölçülen yoldur. Mavi çizgi dereyi gösterir. Bu hesap baskının iki yönde eşit oranda değiştiğini varsayar."
+      },
       {
         "title": "Küçük baskı",
         "predict": "Yarım boy baskıda 7 cm’lik ip ne kadar kısalır? Çubuğun gösterdiği kilometre de yarıya iner mi?",
         "do": "Baskı büyütme çarpanını 0,5 yap. Basılı çubuğun ve güzergâhın uzunluğunu oku.",
         "observe": "Çubuk 2 cm, yol 3,5 cm. Kâğıttaki yol uzunluğu ile yolun kilometre cinsinden değeri tesadüfen aynı sayıya geldi.",
-        "explain": "Küçük baskıda her 1 cm gerçekten 1 km gösteriyor. Başka bir baskıda bu sayısal eşitliği bekleme."
+        "explain": "Küçük baskıda her 1 cm gerçekten 1 km gösteriyor. Başka bir baskıda bu sayısal eşitliği bekleme.",
+        "id": "deney-kucuk-baski"
       },
       {
         "title": "İki kâğıt uzunluğu",
         "predict": "Bir önceki baskıdaki çubuğun 2,5 katı kadar uzun bir çubuk elde edersen yol kaç santimetre olur?",
         "do": "Çarpanı 0,5’ten 1,25’e getir. Ölçülerdeki artışları ve iki uzunluğun birbirine oranını karşılaştır.",
         "observe": "Yeni çubuk 5 cm, güzergâh 8,75 cm. Her ikisi de önceki baskıdakinin 2,5 katı. Oran yine 1,75.",
-        "explain": "Artışlar santimetre cinsinden farklı. Ama 8,75/5 ile 3,5/2 eşit. Her iki baskıda da yolu 3,5 km okuyorsun."
+        "explain": "Artışlar santimetre cinsinden farklı. Ama 8,75/5 ile 3,5/2 eşit. Her iki baskıda da yolu 3,5 km okuyorsun.",
+        "id": "deney-iki-kagit-uzunlugu"
       },
       {
         "title": "Büyük baskı",
         "predict": "Yeni baskıda 1 cm kaç metre gösterecek? İlk haritanın sayısal ölçeği hâlâ kullanılabilir mi?",
         "do": "Çarpanı 2 yap. Çubuğun gösterdiği 2.000 metreyi basılı çubuğun santimetre cinsinden boyuna böl.",
         "observe": "Çubuk 8 cm’ye, yol 14 cm’ye çıktı. 2.000/8 = 250 olduğundan her santimetreye 250 m düşüyor.",
-        "explain": "İlk baskıda bir santimetre 500 metreydi. O ilişkiyi yeni baskıya uygulasaydın yolu 7 km okuyup iki katına çıkarırdın."
+        "explain": "İlk baskıda bir santimetre 500 metreydi. O ilişkiyi yeni baskıya uygulasaydın yolu 7 km okuyup iki katına çıkarırdın.",
+        "id": "deney-buyuk-baski"
       }
     ]
   },
@@ -74,15 +99,14 @@ window.ACELYA_DIGEST["baski-boyutunda-cizgi-olcek"] = {
     }
   ],
   "worked": {
-    "title": "Yanlış katmanı yakala",
-    "prompt": "Haritanın iki boyutu %18 büyüdü. Ölçek çubuğunu sonradan eski boyuyla ekledin. Yolu kaç metre fazla okursun?",
+    "title": "Yarı boyda iki cetvel",
+    "prompt": "Yolu ve çubuğu eski uzunluklarının yarısına indirirsen ne okursun?",
     "steps": [
-      "Kâğıttaki yeni yol uzunluğu 7 × 1,18 = 8,26 cm.",
-      "Elindeki çubuk 4 cm. Bu çubukla 8,26/4 × 2 = 4,13 km okursun.",
-      "Birlikte büyütülmüş çubuk 4,72 cm olurdu. Bu kez 8,26/4,72 × 2 = 3,5 km.",
-      "İki okumanın farkı 0,63 km, yani 630 m."
+      "Haritadaki 6 cm’lik yol 3 cm’ye iner.",
+      "Çubuk 2 cm’den 1 cm’ye iner. Bir çubuk hâlâ 1 km’dir.",
+      "3 ÷ 1 = 3 çubuk sayarsın."
     ],
-    "result": "Çubuğu haritayla birlikte büyüttüğünde 630 metrelik fazlalık kaybolur."
+    "result": "Yol yine üç kilometre. Eski çubuğu yapıştırsaydın 3 ÷ 2 = 1,5 kilometre okuyacaktın."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["baski-boyutunda-cizgi-olcek"] = {
   },
   "quiz": [
     {
-      "question": "Baskı iki katına çıktığında ölçek çubuğu hangi yer uzunluğunu temsil eder?",
+      "question": "Baskı boyutu değişince çizgi ölçek hangi koşulda doğru sonuç verir?",
       "options": [
-        "Yine 2 km",
-        "4 km",
-        "1 km"
+        "Çubuk da haritayla aynı oranda değişirse",
+        "Çubuk her zaman 2 cm kalırsa",
+        "Kâğıttaki ölçek sayısı hiç değişmezse"
       ],
       "answer": 0,
-      "explanation": "Çizgi ve harita birlikte yeniden boyutlandırılır. Çubuğun yazılı arazi karşılığı korunur."
+      "explanation": "Uzunlukların ikisi de aynı çarpanla değiştiğinde oran korunur."
     },
     {
       "question": "Başlangıçta 1 cm harita uzunluğu yerde ne kadardır?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["baski-boyutunda-cizgi-olcek"] = {
       "question": "Beyaz köşe işareti 2 km çizgisini kaç santimetre geçti?",
       "description": "İlk parça 4,36 cm oldu, eski çubuk 4 cm kaldı. Arada 0,36 cm var. Bu baskıda köşeyi yanlışlıkla 2,18 km’de okursun."
     }
+  },
+  "reading": {
+    "question": "Haritayı büyütmek iki durağın arasını açar mı?",
+    "intro": "Bir yol haritada altı santimetre. Bir kilometreyi gösteren çubuk iki santimetre. Fotokopide haritayı büyüttün ama çubuğu ayrı bir kâğıttan kesip yapıştırdın. Şimdi kaç kilometre okuyorsun?",
+    "lens": "Köşe ile ölçek işaretini karşılaştır. İkisi birlikte büyüdüğünde ve çubuk yerinde kaldığında yolun kaç çubuğa eşit olduğunu bul.",
+    "practice": "Haritayı yeniden boyutlandır",
+    "takeaway": "Harita ve çizgi ölçek aynı oranda büyütülürse uzunlukların oranı korunur. Çubuğu eski boyda bırakırsan baskıdaki değişim, ölçtüğün uzaklığa da yansır."
   }
 };

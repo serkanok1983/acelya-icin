@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-  <meta name="description" content="Yüksekliği iki adım üst üste aynı kalan aracı izle. Aynı sıçrayışta yatay hızı yarıya indir ve havada geçen süreyi ölç.">
+  <meta name="description" content="Bir fotoğraftan koşucunun yükseldiğini anlayabilir misin? İkinci adımda dur. Halkaya ulaşana kadar zamanı ilerlet. Yatay hızı yarıya indirip yeniden izle.">
     <title>Uzay Koşucusu</title>
     <link rel="stylesheet" href="shared/theme.css" />
     <style>
@@ -37,7 +37,7 @@
         position: relative;
         z-index: 3;
       }
-      .hud h1 {
+      .hud h2 {
         margin: 0;
         font-size: clamp(0.95rem, 3.5vw, 1.2rem);
         font-weight: 600;
@@ -109,13 +109,43 @@
     </style>
     <script src="shared/icons.js"></script>
     <script src="shared/app.js"></script>
-  <script defer src="shared/visual/player.js"></script>
+  <link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-  <body class="app-page" data-page="uzay-kosucusu">
-    <header class="hud">
-      <h1>Uzay Koşucusu</h1>
+  <body class="app-page game-lesson" data-page="uzay-kosucusu">
+
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="sicrama-ani" aria-labelledby="sicrama-ani-baslik">
+  <h3 id="sicrama-ani-baslik">Aynı yükseklikte iki an bul</h3>
+  <p>İkinci adımda dur. Halkaya ulaşana kadar zamanı ilerlet. Yatay hızı yarıya indirip yeniden izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Sıçrama boyunca eşit zaman aralıklı konumlar ve seçilen yükseklikteki simetrik ikinci konum" aria-describedby="sicrama-ani-sonuc">
+    <defs><linearGradient id="sicrama-ani-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sicrama-ani-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sicrama-ani-a">Sıçramadan sonra <b></b></label><input id="sicrama-ani-a" type="range" min="0" max="8" step="1" value="2" data-unit=" adım"></div>
+  <label for="sicrama-ani-b"><input type="checkbox" id="sicrama-ani-b">Yatay hızı yarıya indir</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sıçramayı izle">Sıçramayı izle</button>
+    <label for="sicrama-ani-hiz">Hız</label>
+    <select id="sicrama-ani-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sicrama-ani-sonuc" for="sicrama-ani-a sicrama-ani-b"></output>
+  <p>Bu kısa modelde sıçrama sekiz adım sürer. Dolu nokta seçtiğin anı, halka aynı yükseklikteki diğer anı gösterir.</p>
+</section>
+<section class="lesson-measure" aria-labelledby="measureLabel">
+      <label id="measureLabel" for="measureSetting">Sıçrayışın hangi adımını ölçelim?</label>
+      <input type="range" id="measureSetting" min="0" max="35" value="17">
+      <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
+    </section>
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
+<header class="hud">
+      <h2>Uzay Koşucusu</h2>
       <div class="stats">
         <span>⭐ <span id="scoreVal">0</span></span>
         <span>🏆 <span id="bestVal">0</span></span>
@@ -130,18 +160,15 @@
       </p>
     </header>
 
+
     <div class="game-stage" id="gameStage">
-      <canvas id="gameCanvas"></canvas>
+      <canvas id="gameCanvas" role="img" aria-label="Uzay koşucusu oyun alanı"></canvas>
       <div class="powerup-indicator hidden" id="powerupIndicator"></div>
     </div>
-
-    <section class="lesson-measure" aria-labelledby="measureLabel">
-      <label id="measureLabel" for="measureSetting">Sıçrayışın hangi adımını ölçelim?</label>
-      <input type="range" id="measureSetting" min="0" max="35" value="17">
-      <output for="measureSetting"><strong id="measureValue"></strong><span id="measureReason"></span></output>
-    </section>
-
-    <script>
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
+<script>
       (function () {
         "use strict";
 
@@ -169,8 +196,8 @@
         // --- Responsive ---
         function resize() {
           const hud = document.querySelector(".hud");
-          const hudH = hud ? hud.getBoundingClientRect().bottom : 0;
-          const availW = window.innerWidth - 12;
+          const hudH = hud ? hud.offsetHeight + 104 : 0;
+          const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - 12;
           const availH = Math.min(window.innerHeight - hudH - 12, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
           const scale = Math.min(availW / W, availH / H);
           canvas.style.width = `${Math.max(280, W * scale)}px`;
@@ -1069,7 +1096,7 @@
             gameAccumulator -= fixedGameStep;
           }
           draw();
-          requestAnimationFrame(gameLoop);
+          AcelyaPlay.frame(gameLoop);
         }
 
         // --- Kontroller ---
@@ -1105,7 +1132,7 @@
           }
         }
 
-        document.addEventListener("keydown", handleInput);
+        document.addEventListener("keydown", e => { if (AcelyaPlay.accepts(e)) handleInput(e); });
         canvas.addEventListener("mousedown", handleInput);
         /* Telefonda oyun akarken tuvale her dokunuş zıplatır (sayfa kaymaz); oyun beklerken ya da bitince
            tuvalde sürüklenen parmak sayfayı kaydırır, dokunma ise eşlenik fare olayıyla oyunu başlatır. */
@@ -1137,7 +1164,7 @@
         // Başlat
         resetGame();
         resize();
-        requestAnimationFrame(gameLoop);
+        AcelyaPlay.frame(gameLoop);
 
         // Skor kaydı için Acelya entegrasyonu
         window.addEventListener("acelya-game-ready", () => {
@@ -1145,5 +1172,21 @@
         });
       })();
     </script>
-  </body>
+  <script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sicrama-ani", ({label,line,path,dot,mint,gold,blue,grid},a,b)=>{
+ const speed=b?6:12,x=i=>32+3*speed*i,h=i=>4*i*(8-i),y=i=>178-2*h(i);
+ const t=8-a;
+ line(24,178,325,178);line(x(a),178,x(a),y(a),blue,2,"4 4");
+ line(x(t),178,x(t),y(t),blue,2,"4 4");
+ path(Array.from({length:65},(_,i)=>[x(i/8),y(i/8)]),grid,3);
+ line(x(a),y(a),x(t),y(t),gold,2,"4 4");
+ for(let i=0;i<=8;i++)dot(x(i),y(i),4,blue);
+ dot(x(t),y(t),10,"none",gold,3);dot(x(a),y(a),7,mint);
+ label(176,25,a===t?"Tepe noktası":"Eş yükseklik   "+Math.min(a,t)+" ve "+Math.max(a,t)+". adım",gold);
+ label(176,216,"Yol   "+speed*a+" px      Yükseklik   "+h(a)+" px",mint,16);
+ return a+". adımda "+(a<4?"yükseliyor":a===4?"tepede":"alçalıyor")+". İniş noktası başlangıçtan "+8*speed+" piksel uzakta.";
+});
+</script>
+</body>
 </html>

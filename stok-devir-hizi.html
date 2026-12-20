@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?">
+  <meta name="description" content="Yılın ilk ve son günündeki aynı iki fotoğraf neyi saklar? Son stoku 60 yap. Orta stoku 60’tan 100’e çıkarırken iki yatay çizgiyi karşılaştır.">
   <title>Stok Devir Hızı ve Stokta Kalma Süresi</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/karsilastirma-lab.css">
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-karar.js"></script>
@@ -15,6 +16,26 @@
 <body class="app-page" data-page="stok-devir-hizi">
   <main class="app-content compare-lab">
     <header class="lesson-intro"><h1>Stok Devir Hızı ve Stokta Kalma Süresi</h1><p>Satış hacmi değişmezken depoda daha az ürün tutmak devir oranını hangi yönde değiştirir?</p></header>
+    <section class="field-study" data-after-concepts id="orta-stok" aria-labelledby="orta-stok-baslik">
+  <h3 id="orta-stok-baslik">İki sayım arasını görünür kıl</h3>
+  <p>Son stoku 60 yap. Orta stoku 60’tan 100’e çıkarırken iki yatay çizgiyi karşılaştır.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dönem başı ve sonu aynı kalırken yıl ortasındaki değişimin alan ortalamasına etkisi" aria-describedby="orta-stok-sonuc">
+    <defs><linearGradient id="orta-stok-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#orta-stok-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="orta-stok-a">Yıl ortası stoku <b></b></label><input id="orta-stok-a" type="range" min="10" max="150" step="5" value="100" data-unit=" birim"></div>
+  <div class="field-row"><label for="orta-stok-b">Yıl sonu stoku <b></b></label><input id="orta-stok-b" type="range" min="20" max="120" step="10" value="60" data-unit=" birim"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Orta noktayı yükselt">Orta noktayı yükselt</button>
+    <label for="orta-stok-hiz">Hız</label>
+    <select id="orta-stok-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="orta-stok-sonuc" for="orta-stok-a orta-stok-b"></output>
+  <p>Yıl 365 gün kabul edildi. Gün karşılığı tek bir kutunun rafta ne kadar durduğunu söylemez.</p>
+</section>
     <section id="karsilastirma" class="lesson-lab" aria-labelledby="deney-basligi">
       <h2 id="deney-basligi">Dönem sonu stok maliyeti</h2>
       <p>Bir dükkânın dönem başı stoku maliyetle 60 birim, yılda satılan malların maliyeti 600 birimdir. Son stoku seçtiğinde iki uç değerin ortalaması üzerinden devir ve yaklaşık stok günü hesaplanır.</p>
@@ -43,5 +64,18 @@
       });
     }
   </script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("orta-stok", ({label,path,line,dot,fmt,mint,gold},m,e)=>{
+ const y=v=>182-v,avg=(60+2*m+e)/4;
+ path([[28,182],[28,y(60)],[176,y(m)],[324,y(e)],[324,182]],mint,2,"#1d565e");
+ line(28,y((60+e)/2),324,y((60+e)/2),gold,2,"4 4");
+ line(28,y(avg),324,y(avg),mint);
+ for(const [x,v] of [[28,60],[176,m],[324,e]]){dot(x,y(v),5,mint);label(x,y(v)-11,v)}
+ label(176,204,"Zaman ortalaması  "+fmt(avg),mint);
+ label(176,232,"Yılda "+fmt(600/avg)+" devir",gold,18);
+ return "Uçlardan tahmin "+fmt((60+e)/2)+" birim. İki yarıyılı hesaba katınca stok süresi yaklaşık "+fmt(365*avg/600)+" gün.";
+});
+</script>
 </body>
 </html>

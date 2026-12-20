@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Darcy Akışında Hidrolik Eğim · Açelya’nın Yeri</title>
-  <meta name="description" content="İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir? Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır.">
+  <meta name="description" content="Yer altındaki akışın yönünü kuyunun derinliği mi belirler? Soldaki yükü 95 metreden 105 metreye yükselt. Tam 100 metrede iletkenliği değiştir.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="darcy-yuku-ve-egim">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Darcy Akışında Hidrolik Eğim</h1><p>İki kuyudaki su yüzeylerinin farkı değişince aradaki zeminden geçen su nasıl değişir?</p></header>
+    <section class="field-study" data-after-concepts id="iki-yuk" aria-labelledby="iki-yuk-baslik">
+  <h3 id="iki-yuk-baslik">Akışın yönünü değiştir</h3>
+  <p>Soldaki yükü 95 metreden 105 metreye yükselt. Tam 100 metrede iletkenliği değiştir.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Aynı referansa göre iki su düzeyi ve işaretli debinin yönü" aria-describedby="iki-yuk-sonuc">
+    <defs><linearGradient id="iki-yuk-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-yuk-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-yuk-a">Soldaki hidrolik yük <b></b></label><input id="iki-yuk-a" type="range" min="90" max="110" step="0.5" value="95" data-unit=" m"></div>
+  <div class="field-row"><label for="iki-yuk-b">İletkenlik <b></b></label><input id="iki-yuk-b" type="range" min="1" max="5" step="0.5" value="2" data-unit=" m/gün"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Sol düzeyi yükselt">Sol düzeyi yükselt</button>
+    <label for="iki-yuk-hiz">Hız</label>
+    <select id="iki-yuk-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-yuk-sonuc" for="iki-yuk-a iki-yuk-b"></output>
+  <p>Düşey uzaklıklar çizimde büyütülmüştür. Hesap, tek doğrultuda akış olan doygun ve homojen bir katman içindir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="m³/gün" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Aynı eğimde iki tabaka</h2>
       <p>Yüz metre aralıklı iki gözlem noktasındaki hidrolik yük farkını değiştir. Akışa dik kesit 10 m², iki zemin için hidrolik iletkenlik sırasıyla 1 ve 4 m/gün. Kesit boyunca tamamen suya doygun bir katman düşün.</p>
@@ -51,5 +71,21 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Darcy hesabında debinin büyüklüğü iletkenlik, kesit alanı ve hidrolik eğimle orantılıdır. Aynı yük farkı daha uzun bir yolda daha küçük eğim oluşturur.</p><p>Q = K × A × Δh/L. Bu grafikte yüksek yükten alçak yüke giden debinin büyüklüğü verilir.</p><p>Homojen ve doygun tek tabakada kararlı akış kabul ediliyor. Kuyu yakınındaki üç boyutlu akım veya çatlaklı kaya için bu tek kesitli örnek arazi debisini doğrudan vermez.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-yuk", ({line,box,arrow,dot,label,mint,blue,gold,fmt},h,K)=>{
+ const q=K*(h-100)/10,left=109-(h-100)*5;
+ box(18,160,316,47,"#765c45");
+ for(let j=0;j<44;j++)dot(26+(j%22)*14,169+27*Math.floor(j/22),3,"#ad937c");
+ for(const [x,y,v] of [[64,left,h],[288,109,100]]){
+  box(x-17,47,34,141,"#476689",3);box(x-14,y,28,186-y,blue,0);label(x,31,fmt(v)+" m");
+ }
+ line(78,left,274,109,gold,2,"5 5");
+ if(q)arrow(176-18*q,183,176+18*q,183,mint);
+ else dot(176,183,6,mint);
+ label(176,231,"Debi  "+fmt(q)+" m³/gün",mint,17);
+ return "Yük farkı "+fmt(h-100)+" m. "+(q===0?"Akış yok.":q>0?"Akış sağa.":"Akış sola.")+" Kesit 10 m², uzaklık 100 m.";
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.">
+  <meta name="description" content="Bir ölçü aleti neden bir anda bir milimetre sıçrar? Adımı 1 mm seç. Uzunluğu 10,49’dan 10,50’ye getir. Sonra adımı 0,2 mm yap.">
   <title>Sayısal Göstergenin Son Basamağı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="sayisal-gostergenin-kuantalama-araligi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Sayısal Göstergenin Son Basamağı</h1><p>Bir kumpas iki farklı kalınlığı aynı sayıyla gösterebilir mi? İmleç ilerlerken okumanın değiştiği sınırı bul.</p></header>
+    <section class="field-study" data-after-concepts id="ekran-esigi" aria-labelledby="ekran-esigi-baslik">
+  <h3 id="ekran-esigi-baslik">Ekranın sıçradığı yeri bul</h3>
+  <p>Adımı 1 mm seç. Uzunluğu 10,49’dan 10,50’ye getir. Sonra adımı 0,2 mm yap.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Sayısal ekranın eşit iki komşu arasında yuvarlama yaptığı aralık ve gerçek uzunluk" aria-describedby="ekran-esigi-sonuc">
+    <defs><linearGradient id="ekran-esigi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#ekran-esigi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="ekran-esigi-a">Gerçek uzunluk <b></b></label><input id="ekran-esigi-a" type="range" min="9.5" max="11.5" step="0.01" value="10.49" data-unit=" mm"></div>
+  <div class="field-row"><label for="ekran-esigi-b">Gösterge adımı <b></b></label><input id="ekran-esigi-b" type="range" min="1" max="3" step="1" value="2" data-unit=" mm" data-values="0,2|0,5|1"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Uzunluğu artır">Uzunluğu artır</button>
+    <label for="ekran-esigi-hiz">Hız</label>
+    <select id="ekran-esigi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="ekran-esigi-sonuc" for="ekran-esigi-a ekran-esigi-b"></output>
+  <p>Alt uç dolu, üst uç boş daireyle işaretli. Sarı çizgi gerçek uzunluğu, alttaki fark ekran eksi gerçek uzunluğu gösterir.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="quantize">
       <h2 id="inceleme-baslik">Hangi parçalar aynı değere yuvarlanıyor?</h2>
       <p>Dört mastarın kalınlığını biliyorsun. Gösterge her birini seçtiğin adımın en yakın katına yuvarlıyor. Önce 0,2 mm’lik adımı dene. Ardından adımı 0,5 mm yap. Birleşen çizgileri izleyerek hangi parçaların artık ayırt edilemediğini bul.</p>
@@ -39,5 +59,25 @@
     </section>
     <section class="lesson-explanation"><h2>Hata sınırıyla standart belirsizlik nasıl ayrılır?</h2><p>Adım 0,2 mm iken 10,12 ve 10,24 mm ölçümleri ekranda 10,2 mm görünür. Birincinin hatası +0,08 mm, ikincininki −0,04 mm’dir. İki hata da adımın yarısı olan 0,1 mm’lik sınırın içindedir.</p><p>Gerçek kalınlığın genişliği q olan yuvarlama aralığına eşit olasılıkla dağıldığını varsayarsan standart belirsizlik q/√12 olur. 0,2 mm’lik adımda yaklaşık 0,0577 mm bulursun. Tek bir ölçümün hatası bu değeri aşabilir. Bu hesapta sıcaklık, ölçüm basıncı ve sıfır ayarının etkileri yoktur.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("ekran-esigi", ({box,line,label,dot,mint,blue,gold,fmt},v,k)=>{
+ const h=[20,50,100][k-1],w=Math.round(100*v),d=h*Math.floor((w+h/2)/h);
+ const x=t=>176+(t-1050)*.72,lo=d-h/2,hi=d+h/2;
+ box(77,17,198,54,"#0f222e");
+ label(176,53,fmt(d/100)+" mm",mint,27);
+ line(24,147,328,147);
+ for(let i=-4;i<=4;i++){
+  const t=d+h*i;
+  if(x(t)>24&&x(t)<328)line(x(t),137,x(t),157,blue);
+ }
+ line(x(lo),119,x(hi),119,mint,5);
+ dot(x(lo),119,5,mint);dot(x(hi),119,5,"#152840",mint,2);
+ line(x(w),88,x(w),168,gold,3);dot(x(w),147,5,gold);
+ label(176,191,"Alt uç  "+fmt(lo/100)+"     Üst uç  "+fmt(hi/100),blue);
+ label(176,223,"Okuma farkı  "+fmt((d-w)/100)+" mm",gold);
+ return "Ekran "+fmt(d/100)+" mm. "+fmt(lo/100)+" mm aralığa giriyor, "+fmt(hi/100)+" mm bir üst okumaya geçiyor.";
+});
+</script>
 </body>
 </html>

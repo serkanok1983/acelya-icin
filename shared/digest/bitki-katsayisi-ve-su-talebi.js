@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["bitki-katsayisi-ve-su-talebi"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı günün hava koşullarında bitki örtüsü değişince tarlanın su kaybı neden değişebilir? Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar.",
-  "hook": "Aynı gün, yan yana iki tarlanın biri seyrek, öteki sık bitki örtüsüyle kaplı. İkisinde de yeterince su var. Hava aynıyken bitkilerin ve toprağın havaya verdiği su miktarı ne kadar değişebilir?",
+  "tagline": "Hava her gün aynı olsa bitkinin su gereksinimi neden değişir? Referansı 5 mm/gün yap. Seyrek örtüyü dört günden beş güne çıkar.",
+  "hook": "Hava her gün aynı olsa bitkinin su gereksinimi neden değişir? Aynı parseli on gün boyunca fotoğrafladın. İlk günlerde yaprakların arasında toprak görünüyordu. Sonra yapraklar zemini örttü. Tek bir günün hesabını onla çarpmak için hangi koşul gerekli?",
   "predict": "Sık bitki örtüsünde günlük su gereksinimi seyrek örtüdekini kaç milimetre aşar?",
   "transfer": {
-    "prompt": "Bir bahçe için günlük referans buharlaşma-terleme 5 mm, bitki katsayısı 0,6. Bahçe 20 m² ise o gün toprak ve bitkilerden toplam kaç litre su kaybı beklersin?",
-    "answer": "Model 5 × 0,6 = 3 mm günlük kayıp verir. Bir metrekarede bir milimetre su bir litre tuttuğu için toplam 60 litre eder. Yağış ve topraktaki suyu bilmeden sulama miktarını bundan çıkaramazsın."
+    "prompt": "Referans her gün 4 mm, iki evre beşer gün sürüyor. İki katsayının ortalamasıyla hesap yapabilir misin?",
+    "answer": "İki evre eşit sürdüğü için ortalama katsayı (0,5 + 1,1) / 2 = 0,8 olur. On günlük kayıp 10 × 4 × 0,8 = 32 mm çıkar."
   },
-  "bigIdea": "Referans yüzeyden bir günde buharlaşma ve terlemeyle kaybedilen suyu her parselin <strong>bitki katsayısıyla</strong> çarparız. Bu örnekte katsayılar 0,5 ve 1,1. İki parsel arasındaki günlük fark, referans değerin 1,1 − 0,5 = 0,6 katıdır.",
+  "bigIdea": "Günlük referans kaybı o günkü bitki katsayısıyla çarparak örtüye özgü kaybı tahmin edersin. Evreler farklı uzunluktaysa her günün katkısını ayrı hesaba kat.",
   "story": [
     "İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık. İlk büyüme evresi için örnek bitki katsayısı 0,5, sık örtü için 1,1 kullanılıyor. Meteorolojik referans değeri değiştirerek günlük talebi oku. Referans talep düşükken hangi parselde kayıp daha fazladır?",
     "Bir hava istasyonundaki referans ile parselde ölçülen toprak nemini aynı sürede izlemek, bitki katsayısıyla açıklanan farkı su stresi yüzünden ortaya çıkan farktan ayırmaya yardım eder. Ürün hastalığı, su stresi ve tuzluluk hesaba katılmıyor. Buradaki katsayılar iki hayalî durumdur. Gerçek sulama ihtiyacı için yağış, toprak suyu ve uygulama kayıpları da gerekir. Referans 7 mm/gün olduğunda iki talebin oranı farklılaşır mı?"
@@ -30,31 +30,53 @@ window.ACELYA_DIGEST["bitki-katsayisi-ve-su-talebi"] = {
     {
       "heading": "Modelin geçerli olduğu koşullar",
       "body": "Ürün hastalığı, su stresi ve tuzluluk hesaba katılmıyor. Buradaki katsayılar iki hayalî durumdur. Gerçek sulama ihtiyacı için yağış, toprak suyu ve uygulama kayıpları da gerekir. Köklerin sağlayabildiği suyun bitkinin potansiyel talebini sınırlaması."
+    },
+    {
+      "heading": "On kare, on gün",
+      "body": "Seyrek örtülü günlerin katsayısı 0,5, sık örtülü günlerinki 1,1 olsun. Referans kaybı sabitken sık örtülü bir günü seyrek örtülü bir günle değiştirmek, günlük referansın 1,1 − 0,5 = 0,6 katı kadar fark yaratır. Gerçekte örtü gelişimi aşamalıdır.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Aynı havada iki örtü</strong>",
+        "Referans yüzey günde 4 mm su kaybediyor. Katsayısı 0,5 olan yeni ekimle 1,1 olan sık örtü arasında ne kadar fark var?",
+        "Günlük su gereksinimi ilkinde 4 × 0,5 = 2 mm, ikincisinde 4 × 1,1 = 4,4 mm.",
+        "Aradaki 2,4 mm fark her metrekare için günde 2,4 litreye karşılık gelir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Bitki Katsayısıyla Su Talebi grafiğine dön</a>. Yatay eksen referans buharlaşma-terleme (mm/gün), düşey eksen mm/gün. Kesikli çizgi Sık örtü durumunu gösterir.",
+    "intro": "İlk soruda <a href=\"#iki-evre\">Örtü değişince toplamı izle</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Örtü değişince toplamı izle",
+        "id": "deney-iki-evre",
+        "predict": "Hava koşulları aynıyken sık örtü dönemi bir gün geç başlarsa on günlük kayıp ne kadar değişir?",
+        "do": "Referansı 5 mm/gün yap. Seyrek örtüyü dört günden beş güne çıkar.",
+        "observe": "Yalnız beşinci sütun kısalır. On günlük kayıp üç milimetre düşer.",
+        "explain": "Bunlar iyi sulanan bir parsel için örnek katsayılardır. Yağış ve topraktaki suyu bilmeden buharlaşma ve terleme toplamından sulama miktarına geçemeyiz."
+      },
       {
         "title": "Serin bir gün",
         "predict": "Referans talep düşükken hangi parselde kayıp daha fazladır?",
         "do": "“Referans buharlaşma-terleme” sürgüsünde 1 mm/gün değerini seç. Başlangıç evresi ile Sık örtü satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Referans buharlaşma-terleme 1 mm/gün değerinde Başlangıç evresi için 0,5 mm/gün, Sık örtü için 1,1 mm/gün okunur.",
-        "explain": "Aynı hava talebi iki katsayıyla çarpıldığı için ilk günde bile sonuçlar ayrılır."
+        "explain": "Aynı hava talebi iki katsayıyla çarpıldığı için ilk günde bile sonuçlar ayrılır.",
+        "id": "deney-serin-bir-gun"
       },
       {
         "title": "Dört milimetrenin karşılığı",
         "predict": "Günde 4 mm referans talep her iki parselde de 4 litre kayıp demek midir?",
         "do": "“Referans buharlaşma-terleme” sürgüsünde 4 mm/gün değerini seç. Başlangıç evresi ile Sık örtü satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Referans buharlaşma-terleme 4 mm/gün değerinde Başlangıç evresi için 2 mm/gün, Sık örtü için 4,4 mm/gün okunur.",
-        "explain": "Referans bir karşılaştırma yüzeyidir. Gerçek parsellerin tahmini kaybı katsayı üzerinden değişir."
+        "explain": "Referans bir karşılaştırma yüzeyidir. Gerçek parsellerin tahmini kaybı katsayı üzerinden değişir.",
+        "id": "deney-dort-milimetrenin-karsiligi"
       },
       {
         "title": "Oranın sürekliliği",
         "predict": "Referans 7 mm/gün olduğunda iki talebin oranı farklılaşır mı?",
         "do": "“Referans buharlaşma-terleme” sürgüsünde 7 mm/gün değerini seç. Başlangıç evresi ile Sık örtü satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Referans buharlaşma-terleme 7 mm/gün değerinde Başlangıç evresi için 3,5 mm/gün, Sık örtü için 7,7 mm/gün okunur.",
-        "explain": "Katsayılar sabitken hava talebi artarsa iki sonuç da aynı oranda büyür."
+        "explain": "Katsayılar sabitken hava talebi artarsa iki sonuç da aynı oranda büyür.",
+        "id": "deney-oranin-surekliligi"
       }
     ]
   },
@@ -73,14 +95,14 @@ window.ACELYA_DIGEST["bitki-katsayisi-ve-su-talebi"] = {
     }
   ],
   "worked": {
-    "title": "Dört milimetrenin karşılığı",
-    "prompt": "İyi sulanan iki parsel aynı referans yüzeyin hava koşullarına açık. İlk büyüme evresi için örnek bitki katsayısı 0,5, sık örtü için 1,1 kullanılıyor. Meteorolojik referans değeri değiştirerek günlük talebi oku. Referans buharlaşma-terleme 4 mm/gün için Başlangıç evresi ve Sık örtü değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Takvimde bir gün kayması",
+    "prompt": "Referans 5 mm/gün. Örtü dört gün seyrek, altı gün sık kalırsa toplam kayıp nedir?",
     "steps": [
-      "Referans buharlaşma-terleme 4 mm/gün için iki durumu aynı birimle yaz. Standart koşullarda ETc = Kc × ETo. 1 mm günlük talep bir metrekarede 1 L/gün suya karşılık gelir.",
-      "ETo 4 mm/gün iken 0,5 × 4 = 2 mm/gün ve 1,1 × 4 = 4,4 mm/gün hesaplanır. Örtüler arasındaki fark metrekare başına günde 2,4 litredir.",
-      "Çizelgenin 4 mm/gün satırında hesabı denetle. Başlangıç evresi için 2 mm/gün, Sık örtü için 4,4 mm/gün okunur."
+      "Seyrek örtüde günlük 5 × 0,5 = 2,5 mm, dört günde 10 mm kayıp var.",
+      "Sık örtüde günlük 5 × 1,1 = 5,5 mm, altı günde 33 mm kayıp var.",
+      "İki dönemin kaybını topla. 10 + 33 = 43 mm."
     ],
-    "result": "Başlangıç evresi için 2 mm/gün, Sık örtü için 4,4 mm/gün okunur. Referans bir karşılaştırma yüzeyidir. Gerçek parsellerin tahmini kaybı katsayı üzerinden değişir."
+    "result": "Seyrek dönem beş gün sürse toplam 40 mm’ye inerdi. Aradaki 3 mm yalnız bir günün katsayı değişiminden geldi."
   },
   "misconceptions": [
     {
@@ -127,34 +149,34 @@ window.ACELYA_DIGEST["bitki-katsayisi-ve-su-talebi"] = {
   },
   "quiz": [
     {
-      "question": "Katsayılardan hangisi referans yüzeyden daha büyük günlük talep oluşturur?",
+      "question": "Takvimdeki tek sütunun boyu neye karşılık gelir?",
       "options": [
-        "Birden büyük bitki katsayısı",
-        "Sıfır bitki katsayısı",
-        "Sadece negatif referans talep"
+        "O günkü tahmini su kaybına",
+        "Bitkinin boyuna",
+        "Yaprakların toplam alanına"
       ],
       "answer": 0,
-      "explanation": "Bitki katsayısı yöntemi referans buharlaşma-terlemeyi boyutsuz bir çarpanla ürüne ve evreye uyarlar. Sonuç alan başına günlük su kalınlığıdır. Referans bir karşılaştırma yüzeyidir. Gerçek parsellerin tahmini kaybı katsayı üzerinden değişir."
+      "explanation": "Yükseklik günlük referans ile o günkü katsayının çarpımıdır. Günleri topladığında dönem kaybını bulursun."
     },
     {
-      "question": "Bitki Katsayısıyla Su Talebi örneğinde Referans buharlaşma-terleme 1 mm/gün iken “Sık örtü” için hangi değer elde edilir?",
+      "question": "Referans değer günde 1 mm. Katsayısı 1,1 olan sık örtünün günlük su gereksinimi nedir?",
       "options": [
         "1,1 mm/gün",
         "2,1 mm/gün",
         "3,1 mm/gün"
       ],
       "answer": 0,
-      "explanation": "Standart koşullarda ETc = Kc × ETo. 1 mm günlük talep bir metrekarede 1 L/gün suya karşılık gelir. Başlangıç evresi için 0,5 mm/gün, Sık örtü için 1,1 mm/gün okunur."
+      "explanation": "Referans değeri 1,1 ile çarpınca günde 1,1 mm bulursun."
     },
     {
-      "question": "Bitki Katsayısıyla Su Talebi örneğinde Referans buharlaşma-terleme 7 mm/gün iken “Başlangıç evresi” için hangi değer elde edilir?",
+      "question": "Referans değer günde 7 mm. Başlangıç evresindeki bitkinin katsayısı 0,5 ise günlük su gereksinimi ne kadar?",
       "options": [
         "3,5 mm/gün",
         "5,25 mm/gün",
         "8,75 mm/gün"
       ],
       "answer": 0,
-      "explanation": "Standart koşullarda ETc = Kc × ETo. 1 mm günlük talep bir metrekarede 1 L/gün suya karşılık gelir. Başlangıç evresi için 3,5 mm/gün, Sık örtü için 7,7 mm/gün okunur."
+      "explanation": "Başlangıçta referansın yarısı alınır. 7 × 0,5 = 3,5 mm/gün."
     }
   ],
   "next": [
@@ -181,5 +203,24 @@ window.ACELYA_DIGEST["bitki-katsayisi-ve-su-talebi"] = {
       "note": "Toprak suyu, kök derinliği ve su stresi varsayımlarını açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Hava her gün aynı olsa bitkinin su gereksinimi neden değişir?",
+    "intro": "Aynı parseli on gün boyunca fotoğrafladın. İlk günlerde yaprakların arasında toprak görünüyordu. Sonra yapraklar zemini örttü. Tek bir günün hesabını onla çarpmak için hangi koşul gerekli?",
+    "lens": "İki parselin oklarını aynı referans değerde karşılaştır. Referans değiştiğinde okların farkıyla birbirine oranı aynı biçimde mi değişiyor?",
+    "practice": "On günü iki evreye ayır",
+    "takeaway": "Günlük referans kaybı o günkü bitki katsayısıyla çarparak örtüye özgü kaybı tahmin edersin. Evreler farklı uzunluktaysa her günün katkısını ayrı hesaba kat."
+  },
+  "moments": {
+    "5 mm/gün": {
+      "at": 500,
+      "question": "Referans 2,5 mm/gün düzeyindeyken iki örtünün farkı kaçtır?",
+      "description": "Katsayı farkı 0,6. Günlük referansla çarpınca fark 1,5 mm/gün eder."
+    },
+    "3 mm/gün": {
+      "at": 500,
+      "question": "Referans 1,5 mm/gün olduğunda fark nasıl değişti?",
+      "description": "Katsayı farkı yine 0,6. Daha küçük referansla çarpınca günlük fark 0,9 milimetreye indi."
+    }
+  }
 };

@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Oluktan 1.600 litre su geldiği hâlde sarnıca neden yalnız 800 litre girdi? Çatıdan geleni, sarnıçta kalanı ve taşanı ayrı ayrı izle.",
-  "hook": "Komşun yağmurdan sonra sarnıcının ağzına kadar dolduğunu söylüyor. Seninkinde hâlâ boş yer var. Aynı çatı alanına aynı yağmur düştüyse hanginiz bugün daha çok su biriktirmiş olabilirsiniz?",
+  "tagline": "Yağış miktarı değişmeden sarnıcın taşmasını nasıl azaltırsın? İkinci yağışı 10 mm’de tut. Kullanımı sıfırdan 500 litreye, sonra 800 litreye çıkar.",
+  "hook": "Yağış miktarı değişmeden sarnıcın taşmasını nasıl azaltırsın? Birinci yağmur 2.000 litrelik sarnıcı ağzına kadar doldurdu. Aynı hafta ikinci yağmur bekleniyor. Bahçede zaten kullanacağın 500 litreyi bu yağmurdan önce çekmek sana kaç litre kazandırır?",
   "predict": "Yağmur kesilince sağdaki sarnıca kaç litre yeni su eklenmiş olacak? Taşma kabında kaç litre bekliyorsun?",
   "transfer": {
-    "prompt": "Bir sarnıçta 70 litre boş yer var. Yağmur 20 m² çatıya eşit biçimde 5 mm düşüyor. Bütün su sarnıca yönlendirilirse ne kadarı taşar?",
-    "answer": "Çatının her metrekaresinden beş litre, toplamda 100 litre su gelir. Sarnıcın boş bölümüne 70 litre sığar. Yağış sırasında su kullanılmadığını varsayarsak 30 litre taşar."
+    "prompt": "Dolu sarnıçta 600 litre yer açtın. Çatıdan sadece 400 litre gelirse kalan boşluk ne olur?",
+    "answer": "Gelen 400 litrenin tamamı sığar. Son durumda 200 litre boşluk var. Taşma yokken bile sarnıç tam dolmayabilir."
   },
-  "bigIdea": "Bugün tutabileceğin suyu iki miktardan küçük olanı belirler. Biri oluktan gelen su, öteki yağmur başlarken sarnıçta kalan boşluk. Dünkü suyu da sayarsan sarnıcın son doluluğunu bulursun.",
+  "bigIdea": "Sarnıç bir yağıştan en fazla o anda boş olan hacim kadar su tutar. İki yağış arasında kullanılan su bu boşluğu büyütür, ancak kazanım ikinci yağıştan gelen suyu aşamaz.",
   "story": [
     "İki evin de çatısı 100 m², sarnıcı 2.000 litre. Bir evde bahçıvan dün bütün suyu kullanmış. Diğerinde sarnıcın dibinde hâlâ 1.200 litre var. İki eve de aynı yağmur yağıyor. Her bir milimetre yağışta her çatıya yüz litre düşüyor. Örneğimizde bunun seksen litresi oluğa ulaşıyor.",
     "Yağmur ölçer 10 mm’yi gösterdiğinde sağdaki sarnıcın kapağını açıp bak. İçerideki su tam üst çizgiye ulaştı. Oysa yanındaki taşma kabı hâlâ kuru. Bu iki gözlemi yan yana koyunca tam dolma anını yakaladığını anlayabilirsin.",
@@ -33,11 +33,32 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
       "heading": "Taşma kabı bir sayaçtır",
       "body": "İçerideki seviyeye bir kez bakarak yeni biriken suyu ölçemezsin. İlk ölçümü son ölçümden çıkar. Oluktan gelen miktarı da biliyorsan aradaki farkı taşma kabında bulabilirsin. Hesap boyunca sarnıçtan su çekmiyoruz.",
       "formula": "Taşan su = gelen su − yeni tutulan su"
+    },
+    {
+      "heading": "Çatıdan depoya",
+      "body": "Çatının alanı 100 metrekare. Bir milimetre yağış her metrekareye bir litre su bırakır. Oluklardan sarnıca ulaşan payı %80 kabul ettiğimizde her milimetre için 80 litre gelir. Çatıdaki kayıpla depodan taşan suyu ayrı hesapla.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Taşma kabından yağmura</strong>",
+        "Sarnıçta önceden 1.200 litre vardı. Yağmur bittiğinde sarnıç dolu, yanındaki kapta 240 litre var. Taşma kabı önceden boşsa çatıya kaç mm yağış düştü?",
+        "Başlangıçta boş yer 2.000 − 1.200 = 800 litreydi. Sarnıç dolduğuna göre 800 litre tutuldu.",
+        "Taşma kabındaki 240 litreyi ekle. Oluk 1.040 litre getirmiş.",
+        "Her milimetrede 80 litre geldiği için 1.040 / 80 = 13 mm yağış düşmüş.",
+        "13 mm sürgüde yok. Yine de 10 mm’de taşma olmadığını ve 15 mm’de 400 litre taştığını kontrol edip 240 litrenin bu iki ayarın arasına düştüğünü görebilirsin."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href='#karsilastirma'>Sarnıçlara farklı yağışlar gönder</a>. Sürgünün altındaki sayılar o yağmurda tutulan yeni suyu veriyor. Son doluluğu bulurken dünden kalan miktarı da ekle.",
+    "intro": "İlk soruda <a href=\"#iki-saganak\">İki yağmur arasında su kullan</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "İki yağmur arasında su kullan",
+        "id": "deney-iki-saganak",
+        "predict": "İlk yağmur sarnıcı doldurduysa ikinciden gelen suyun tamamı hangi durumda içeride kalır?",
+        "do": "İkinci yağışı 10 mm’de tut. Kullanımı sıfırdan 500 litreye, sonra 800 litreye çıkar.",
+        "observe": "Son deponun düzeyi sabit görünse de yeni suyun miktarı artar. Taşan su 800 litreden sıfıra iner.",
+        "explain": "Mavi bölüm ilk yağıştan sonra kalan su, yeşil bölüm ikinci yağıştan tutulan sudur. Renkler iki hacmi ayırmaya yarar."
+      },
       {
         "title": "Yağmur başlamadan",
         "predict": "Dünden su kalmışken sağdaki yeni su göstergesi neden sıfır olabilir?",
@@ -79,14 +100,14 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
     }
   ],
   "worked": {
-    "title": "Taşma kabından yağmura",
-    "prompt": "Sarnıçta önceden 1.200 litre vardı. Yağmur bittiğinde sarnıç dolu, yanındaki kapta 240 litre var. Taşma kabı önceden boşsa çatıya kaç mm yağış düştü?",
+    "title": "İkinci yağışın payı",
+    "prompt": "Dolu depodan 500 litre çektin. Yeni yağış 10 milimetreyse ne kadar su taşar?",
     "steps": [
-      "Başlangıçta boş yer 2.000 − 1.200 = 800 litreydi. Sarnıç dolduğuna göre 800 litre tutuldu.",
-      "Taşma kabındaki 240 litreyi ekle. Oluk 1.040 litre getirmiş.",
-      "Her milimetrede 80 litre geldiği için 1.040 / 80 = 13 mm yağış düşmüş."
+      "İlk yağmurdan sonra 2.000 litre vardı. Şimdi 1.500 litre kaldı.",
+      "Çatıdan 10 × 80 = 800 litre su geliyor.",
+      "Boşluk 500 litre olduğu için 800 − 500 = 300 litre su taşar."
     ],
-    "result": "13 mm sürgüde yok. Yine de 10 mm’de taşma olmadığını ve 15 mm’de 400 litre taştığını kontrol edip 240 litrenin bu iki ayarın arasına düştüğünü görebilirsin."
+    "result": "Bahçede suyu daha sonra kullansaydın ikinci yağışın 800 litresi de taşacaktı. Zamanlama 500 litre fark yarattı."
   },
   "misconceptions": [
     {
@@ -133,14 +154,14 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
   },
   "quiz": [
     {
-      "question": "Her milimetrede oluğa 80 litre geliyor. 5 mm yağmurda ne kadar su gelir?",
+      "question": "Başlangıçta ve sonda sarnıç doluysa arada yeni su tutulmuş olabilir mi?",
       "options": [
-        "100 litre",
-        "400 litre",
-        "500 litre"
+        "Hayır, seviye değişmedi",
+        "Evet, iki ölçüm arasında su çekildiyse",
+        "Yalnız çatı büyüdüyse"
       ],
       "answer": 1,
-      "explanation": "Çatıya 500 litre düşer. Bunun %80’i, yani 400 litre oluğa ulaşır."
+      "explanation": "Yeni su çekilen hacmi doldurabilir. Sadece iki sonuca bakmak aradaki girişi ve çıkışı göstermez."
     },
     {
       "question": "Önceden 1.200 litre varken 10 mm yağmur yağdı. Ne kadar su taştı?",
@@ -199,5 +220,12 @@ window.ACELYA_DIGEST["cati-sarnici-ve-tasma"] = {
       "question": "Dört yüz litre daha gelirse sağ sarnıçta ne kadar boş yer kalır?",
       "description": "5 mm yağıştan 400 litre geldi. Solda 400, sağda 1.600 litre su var. Sağda 400 litrelik yer kaldı."
     }
+  },
+  "reading": {
+    "question": "Yağış miktarı değişmeden sarnıcın taşmasını nasıl azaltırsın?",
+    "intro": "Birinci yağmur 2.000 litrelik sarnıcı ağzına kadar doldurdu. Aynı hafta ikinci yağmur bekleniyor. Bahçede zaten kullanacağın 500 litreyi bu yağmurdan önce çekmek sana kaç litre kazandırır?",
+    "lens": "Sağ sarnıçtaki son boşluk dolana kadar oluktan geleni say. Bundan sonraki damlaların hangi kaba aktığını izle.",
+    "practice": "İki yağış için yer aç",
+    "takeaway": "Sarnıç bir yağıştan en fazla o anda boş olan hacim kadar su tutar. İki yağış arasında kullanılan su bu boşluğu büyütür, ancak kazanım ikinci yağıştan gelen suyu aşamaz."
   }
 };

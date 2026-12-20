@@ -2,15 +2,15 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["yoksulluk-acigi"] = {
   "predict": "Desteğin yarısı A’ya ulaştığında hangi hanenin açığı daha büyük olur? Ödeme tamamlandığında kaç hanenin açığı kalır?",
   "transfer": {
-    "prompt": "Başka bir mahallede gelirler 90, 130 ve 210 birim, eşik 150 birim. İkinci hanenin geliri 150 olursa baş sayım oranı ve açık endeksi nasıl değişir?",
-    "answer": "Başlangıçtaki açıklar 60, 20 ve 0. Üç haneden ikisi sınır altında ve endeks 80/450 ≈ %17,78. İkinci hane tam eşiğe ulaştığında ilk hane tek başına kalır. Baş sayım oranı 2/3’ten 1/3’e inerken endeks 60/450 ≈ %13,33 olur."
+    "prompt": "Desteğin 40 birimini B’ye verirsen neden toplam açık 40 birim azalmaz?",
+    "answer": "B’nin ilk açığı 25 birimdir. Desteğin kalan 15 birimi B’yi eşiğin üstüne taşır. A’nın 50 birimlik açığı aynen kalır."
   },
   "slug": "yoksulluk-acigi",
   "title": "Yoksulluk Sınırı ve Açık Endeksi",
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Aynı haneye iki farklı tutarda destek ver. Sınırın altındaki hane sayısı ile toplam gelir açığı aynı anda mı değişiyor?",
+  "tagline": "Açık değişmediği hâlde yoksulluk oranı nasıl artar? Eşiği 100 seç. A’ya giden tutarı 15’ten 16’ya çıkar. İki kırmızı bölümün boylarına bak.",
   "moments": {
     "40 birim": {
       "at": 500,
@@ -23,8 +23,8 @@ window.ACELYA_DIGEST["yoksulluk-acigi"] = {
       "description": "A’nın geliri 70, açığı 30 birim. B’nin açığı 20 birim."
     }
   },
-  "hook": "Bir mahallede dört hane var. İkisinin geliri 100 birimlik sınırın altında. En düşük gelirli hanenin geliri iki katına çıkıyor. Ertesi gün gazetede “Yoksulluk oranı değişmedi” yazıyor. Bu başlık doğruysa yapılan desteğin etkisini nerede görebilirsin?",
-  "bigIdea": "Yoksulluk oranı eşiğin altında kaç hane olduğunu, açık endeksi ise eksik gelirin büyüklüğünü gösterir. Her hanenin eşiğe ulaşmak için gereken tutarını bul. Bu tutarları topla, sonra bütün haneler için eşik tutarlarının toplamına böl. Bir hane eşiğe yaklaşırken ilk ölçü aynı kalabilir, ikincisi azalır.",
+  "hook": "Açık değişmediği hâlde yoksulluk oranı nasıl artar? Dört hanenin gelirleri 50, 75, 125 ve 150 birim. İlk iki haneye toplam 40 birim verebilirsin. B hanesi tam sınırdayken desteğin bir birimini ondan alıp A’ya aktardığını düşün. Açıklar nasıl değişir?",
+  "bigIdea": "Eşik altındaki haneleri saymakla eşiğe ulaşmaları için gereken tutarları toplamak farklı ölçüler verir. Açık endeksinde toplam eksik tutarı bütün hanelerin eşik tutarları toplamına böleriz.",
   "story": [
     "Mahallenin gelirlerini küçükten büyüğe yaz. A’nın 40, B’nin 80, C’nin 120, D’nin 160 birimi var. Toplam 400 birim eder. Dört haneye böldüğünde ortalama 100 çıkar. Oysa A’nın sınırı yakalaması için 60, B’nin ise 20 birime ihtiyacı var. Bu yüzden önce her evi ayrı incele.",
     "Animasyonda A’ya verilen destek miktarını seçiyorsun. Uygulamada ise sürgü A’nın destek sonrasındaki gelirini gösteriyor. Dolayısıyla 40 birim desteğin sonucunu yeniden kurmak için sürgüyü 80’e getirmelisin. İki göstergede aynı anda nelerin değiştiğini görmek için B’nin gelirini sabit tut."
@@ -47,11 +47,32 @@ window.ACELYA_DIGEST["yoksulluk-acigi"] = {
     {
       "heading": "Birimi ve dönemi sabitle",
       "body": "Burada her haneyi tek kişilik kabul ettik, her birine eşit ağırlık verdik. Gerçek verilerde hane büyüklüğünü, gelirlerin ait olduğu dönemi ve fiyat düzeyini belirtmek gerekir. Hesap boyunca sınırı sabit tutuyoruz. Eşik de değişseydi açığın değişmesini yalnızca desteğe bağlayamazdık."
+    },
+    {
+      "heading": "Eşikteki hanenin yeri",
+      "body": "Bir hane tam eşiğe ulaştığında artık eşik altında sayılmaz. O haneyi biraz daha desteklersen geliri artar ama açığı sıfırda kalır. Eşiğin üzerindeki para başka bir hanenin açığından düşülmez.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Aynı destek iki farklı haneye giderse</strong>",
+        "A hanesi 40, B hanesi 80 birim gelirle başlıyor. Aynı 40 birimlik desteği bir örnekte A’ya, diğerinde B’ye ver. Sonuçları iki göstergeyle sıraladığında ne fark ediyorsun?",
+        "Desteği A alırsa A ile B’nin gelirleri 80’er birime çıkar. İki hane de sınırın altında ve toplam açık 40 birim. Baş sayım oranı %50, açık endeksi %10.",
+        "Desteği B alırsa geliri 120 olur. A’da hâlâ 60 birim açık var. Eşik altındaki tek hane A. Baş sayım oranı %25, açık endeksi %15.",
+        "B’nin açığı ilk 20 birimle kapanır. Geri kalan 20 birim B’nin gelirini artırır ama ölçülen açığı daha fazla küçültmez.",
+        "İlk durumda toplam açık daha küçük, ikinci durumda ise sınır altında kalan hane sayısı daha az. Hangi göstergenin değiştiğini belirtmeden sonuçları sıralamak yanıltıcı olur."
+      ]
     }
   ],
   "lab": {
-    "intro": "Sürgü A’nın gelirini gösteriyor. Önce 40’ı sabitle. Sonra 80 ve 100’e geçerken A’nın açığını, B’nin açığını ve iki hanenin birlikte oluşturduğu açığı kaydet.",
+    "intro": "İlk denemede <a href=\"#acik-hedefi\">Sabit desteği iki haneye böl</a> alıştırmasına dön. Ardından bulduğun ilişkiyi ikinci uygulamada sına.",
     "experiments": [
+      {
+        "title": "Sabit desteği iki haneye böl",
+        "id": "deney-acik-hedefi",
+        "predict": "Toplam açık aynı kalırken eşik altında kalan hane sayısı değişebilir mi?",
+        "do": "Eşiği 100 seç. A’ya giden tutarı 15’ten 16’ya çıkar. İki kırmızı bölümün boylarına bak.",
+        "observe": "A’nın kırmızı bölümü kısaldığı kadar B’de yeni bir kırmızı bölüm belirir.",
+        "explain": "Her haneye aynı ağırlığı verdik. Bu örnekte hanelerde yaşayan kişi sayılarını bilmiyoruz."
+      },
       {
         "title": "Ortalama eşikte, iki hane altında",
         "predict": "Gelirlerin ortalaması 100 ise açıkların toplamı da sıfır mı olur?",
@@ -93,13 +114,14 @@ window.ACELYA_DIGEST["yoksulluk-acigi"] = {
     }
   ],
   "worked": {
-    "prompt": "A hanesi 40, B hanesi 80 birim gelirle başlıyor. Aynı 40 birimlik desteği bir örnekte A’ya, diğerinde B’ye ver. Sonuçları iki göstergeyle sıraladığında ne fark ediyorsun?",
+    "title": "Bir birim yer değiştiriyor",
+    "prompt": "Eşik 100. A’ya 15, B’ye 25 birim verdin. A’nın payını bir birim artırırsan iki gösterge ne olur?",
     "steps": [
-      "Desteği A alırsa A ile B’nin gelirleri 80’er birime çıkar. İki hane de sınırın altında ve toplam açık 40 birim. Baş sayım oranı %50, açık endeksi %10.",
-      "Desteği B alırsa geliri 120 olur. A’da hâlâ 60 birim açık var. Eşik altındaki tek hane A. Baş sayım oranı %25, açık endeksi %15.",
-      "B’nin açığı ilk 20 birimle kapanır. Geri kalan 20 birim B’nin gelirini artırır ama ölçülen açığı daha fazla küçültmez."
+      "Önce A’nın geliri 65, B’ninki 100 olur. Toplam açık 35’tir.",
+      "Sonra gelirler 66 ve 99 olur. Açıklar 34 ve 1’dir.",
+      "Her iki durumda 35/400 = %8,75 bulursun."
     ],
-    "result": "İlk durumda toplam açık daha küçük, ikinci durumda ise sınır altında kalan hane sayısı daha az. Hangi göstergenin değiştiğini belirtmeden sonuçları sıralamak yanıltıcı olur."
+    "result": "Açık endeksi aynı kaldı. Eşik altındaki hane sayısı birden ikiye, oranı %25’ten %50’ye çıktı."
   },
   "misconceptions": [
     {
@@ -143,14 +165,14 @@ window.ACELYA_DIGEST["yoksulluk-acigi"] = {
   },
   "quiz": [
     {
-      "question": "Eşik 100 birimken 140 birim gelirli hanenin hesaba giren açığı nedir?",
+      "question": "Hangi hane ölçülen açığa sıfır katkı yapar?",
       "options": [
-        "−40 birim",
-        "0 birim",
-        "40 birim"
+        "Eşiğin bir birim altında kalan",
+        "Geliri tam eşiğe eşit olan",
+        "Geliri sıfır olan"
       ],
       "answer": 1,
-      "explanation": "Haneye eşiğe ulaşması için ek gelir gerekmediğinden açığı sıfırdır."
+      "explanation": "Eksik tutar eşikten gelir çıkarılarak bulunur. Eşitlik durumunda fark sıfırdır."
     },
     {
       "question": "Eşiğin altında iki hane olan dört haneli örnekte toplam açık 40, eşik 100 ise açık endeksi kaçtır?",
@@ -197,5 +219,12 @@ window.ACELYA_DIGEST["yoksulluk-acigi"] = {
       "note": "Araştırma verisinden yoksulluk oranı ve yoksulluk açığı üretirken kullanılan yöntemleri belgeler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Açık değişmediği hâlde yoksulluk oranı nasıl artar?",
+    "intro": "Dört hanenin gelirleri 50, 75, 125 ve 150 birim. İlk iki haneye toplam 40 birim verebilirsin. B hanesi tam sınırdayken desteğin bir birimini ondan alıp A’ya aktardığını düşün. Açıklar nasıl değişir?",
+    "lens": "A’nın geliri yükseldikçe eşiğe kadar uzanan bölümün ne zaman tükendiğini izle. B’nin açığına da bak.",
+    "practice": "İki ölçüyü birlikte oku",
+    "takeaway": "Eşik altındaki haneleri saymakla eşiğe ulaşmaları için gereken tutarları toplamak farklı ölçüler verir. Açık endeksinde toplam eksik tutarı bütün hanelerin eşik tutarları toplamına böleriz."
+  }
 };

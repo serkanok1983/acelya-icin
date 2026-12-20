@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>İadeli Kapların İkinci Yolculuğu · Açelya’nın Yeri</title>
-  <meta name="description" content="Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır? Aynı dönüş olasılığı her turda kalan kaplara uygulanır.">
+  <meta name="description" content="Yüz kap satın aldın. Üç günde kaç öğün servis edebilirsin? Üç tur seç. Dönüş olasılığını %80’den %100’e çıkarıp ilk sütunu izle.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="iadeli-kaplarda-donus-orani">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İadeli Kapların İkinci Yolculuğu</h1><p>Her kullanımda kapların onda biri dönmezse beşinci kullanıma ilk partinin ne kadarı ulaşır?</p></header>
+    <section class="field-study" data-after-concepts id="raf-omru" aria-labelledby="raf-omru-baslik">
+  <h3 id="raf-omru-baslik">Bir partinin toplam kullanımını say</h3>
+  <p>Üç tur seç. Dönüş olasılığını %80’den %100’e çıkarıp ilk sütunu izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Başlangıçta yüz kapla yapılan her tur için beklenen kullanım sayısı ve biriken toplam" aria-describedby="raf-omru-sonuc">
+    <defs><linearGradient id="raf-omru-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#raf-omru-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="raf-omru-a">Kullanım turu <b></b></label><input id="raf-omru-a" type="range" min="1" max="8" step="1" value="3" data-unit=""></div>
+  <div class="field-row"><label for="raf-omru-b">Her turda dönüş olasılığı <b></b></label><input id="raf-omru-b" type="range" min="0" max="100" step="5" value="80" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Turları izle">Turları izle</button>
+    <label for="raf-omru-hiz">Hız</label>
+    <select id="raf-omru-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="raf-omru-sonuc" for="raf-omru-a raf-omru-b"></output>
+  <p>Eldeki her kabın bir turda bir kez kullanıldığını kabul ediyoruz. Kesirli sayılar çok sayıda benzer partinin ortalamasını ifade eder.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="tur" data-unit="kap" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">İadenin ikinci turu</h2>
       <p>Bir iade sistemine yüz sağlam kapla başla. Her kullanım sonunda kaplar bir sistemde %90, diğerinde %70 olasılıkla geri geliyor. Eksilen kapların yerine yenisi alınmıyor. Seçilen tur sonunda geri dönmüş kapların beklenen sayısını karşılaştır.</p>
@@ -45,5 +65,20 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Aynı dönüş olasılığı her turda kalan kaplara uygulanır. Bir başlangıç partisinden sonraki tura ulaşması beklenen kap sayısı tur sayısıyla üstel azalır.</p><p>n tur sonunda beklenen iade = 100 × pⁿ. İlk kullanımdan önce hiçbir iade çevrimi tamamlanmadığı için n = 0 noktasında 100 kap vardır.</p><p>Her turdaki geri dönüş bağımsız ve aynı olasılıktadır. Hesap beklenen sayıyı verir. Gerçek küçük bir partide gözlenen sayı tamdır ve bu beklentiden ayrılabilir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("raf-omru", ({box,label,mint,gold,fmt,line},n,r)=>{
+ let sum=0;
+ for(let i=0;i<8;i++){
+   const x=29+i*38,u=100*(r/100)**i;
+   box(x,46,28,112,"#2f435e",3);
+   if(i<n){box(x,158-u*1.12,28,u*1.12,i===0?gold:mint,3);sum+=u}
+   label(x+14,179,i+1);
+ }
+ label(176,28,"Tur başındaki kap sayısı");
+ label(176,217,fmt(sum)+" kullanım",mint,19);
+ return "Kap başına beklenen kullanım "+fmt(sum/100)+". Son turun ardından beklenen iade "+fmt(100*(r/100)**n)+" kap.";
+});
+</script>
 </body>
 </html>

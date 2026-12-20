@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Bir düğmeye iki kez basmak hiç basmamaktır. Bu tek kural, 25 ışıklı bulmacayı iki elemanlı bir sayı sisteminde 25 bilinmeyenli bir denklem takımına çevirir; çözümü deneme yanılma değil, lineer cebirdir.">
+  <meta name="description" content="İkinci basış neden bazı lambaların izini siliyor? Önce ikinci sütunu seçip aynı yere iki kez bas. İkinci basışı üst sıraya ve sonra sol köşeye taşı.">
   <title>Işık Söndürme</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -28,7 +28,7 @@
       position: relative;
       z-index: 3;
     }
-    .hud h1 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 600; }
+    .hud h2 { margin: 0 0 4px; font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 600; }
     .hud .info { font-size: clamp(0.8rem, 3.5vw, 1rem); opacity: 0.9; }
     .hud .info span { color: #5eead4; font-weight: 600; }
     .hud .best { font-size: 0.75rem; opacity: 0.55; margin-top: 2px; }
@@ -91,14 +91,39 @@
   </style>
   <script src="shared/icons.js"></script>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="isik-sondurme">
+<body class="app-page game-lesson" data-page="isik-sondurme">
 
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="iki-dokunus" aria-labelledby="iki-dokunus-baslik">
+  <h3 id="iki-dokunus-baslik">İki basışın izlerini üst üste koy</h3>
+  <p>Önce ikinci sütunu seçip aynı yere iki kez bas. İkinci basışı üst sıraya ve sonra sol köşeye taşı.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Dört çarpı dört lamba üzerinde ilk ve ikinci basışın ayrı izleri ile tek sayıda değişen lambalar" aria-describedby="iki-dokunus-sonuc">
+    <defs><linearGradient id="iki-dokunus-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-dokunus-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-dokunus-a">İkinci düğmenin sütunu <b></b></label><input id="iki-dokunus-a" type="range" min="1" max="4" step="1" value="3" data-unit=""></div>
+  <label for="iki-dokunus-b"><input type="checkbox" id="iki-dokunus-b">İkinci düğmeyi üst sıraya al</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="İkinci basışı kaydır">İkinci basışı kaydır</button>
+    <label for="iki-dokunus-hiz">Hız</label>
+    <select id="iki-dokunus-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-dokunus-sonuc" for="iki-dokunus-a iki-dokunus-b"></output>
+  <p>İlk basış ikinci satırın ikinci düğmesinde sabit. Her seçim başta karanlık olan aynı panoyla başlar.</p>
+</section>
+
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-  <h1>Işık Söndürme</h1>
+  <h2>Işık Söndürme</h2>
   <div class="info">Hamle: <span id="moveCount">0</span> &nbsp;·&nbsp; Hedef: <span id="goalInfo">Tüm ışıkları SÖNDÜR</span></div>
   <div class="best" id="bestScore"></div>
   <div class="controls-row">
@@ -119,10 +144,13 @@
   <p class="hint">Bir ışığa tıkla — kendisi ve komşuları (↑↓←→) terslenir. Tümünü söndürmeye çalış.</p>
 </header>
 
+
 <div class="game-stage">
   <canvas id="gameCanvas" width="600" height="600" role="img" aria-label="Işık söndürme oyun alanı"></canvas>
 </div>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
   const BASE_SIZE = 600;
   let gridSize = 5;
@@ -140,9 +168,9 @@
   function resizeGame() {
     const hud = document.querySelector(".hud");
     if (!hud) return;
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const pad = 20;
-    const availW = window.innerWidth - pad;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - pad;
     const availH = window.innerHeight - hudBottom - pad;
     const size = Math.min(availW, availH, 600);
     canvas.style.width = `${size}px`;
@@ -154,7 +182,7 @@
 
   let grid = [];
   let moves = 0;
-  let history = [];
+  let moveHistory = [];
   let gameWon = false;
 
   function initGrid() {
@@ -176,7 +204,7 @@
     }
     if (!grid.some((row) => row.some(Boolean))) return scramble();
     moves = 0;
-    history = [];
+    moveHistory = [];
     gameWon = false;
     document.getElementById("moveCount").textContent = "0";
     document.getElementById("bestScore").textContent = "";
@@ -197,7 +225,7 @@
 
   function handleCell(r, c) {
     if (gameWon) return;
-    history.push({ grid: grid.map(row => [...row]), moves });
+    moveHistory.push({ grid: grid.map(row => [...row]), moves });
     toggleCell(r, c);
     moves++;
     document.getElementById("moveCount").textContent = moves;
@@ -205,8 +233,8 @@
   }
 
   function undo() {
-    if (history.length === 0 || gameWon) return;
-    const prev = history.pop();
+    if (moveHistory.length === 0 || gameWon) return;
+    const prev = moveHistory.pop();
     grid = prev.grid;
     moves = prev.moves;
     document.getElementById("moveCount").textContent = moves;
@@ -382,12 +410,36 @@
 
   function gameLoop() {
     draw();
-    requestAnimationFrame(gameLoop);
+    AcelyaPlay.frame(gameLoop);
   }
 
   scramble();
   resizeGame();
-  requestAnimationFrame(gameLoop);
+  AcelyaPlay.frame(gameLoop);
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-dokunus", ({label,dot,box,mint,gold,blue,grid},a,b)=>{
+ const hit=(i,x,y)=>Math.abs(i%4-x)+Math.abs(Math.floor(i/4)-y)<=1;
+ let same=0,on=0,total=0;
+ for(let i=0;i<16;i++){
+  const f=hit(i,1,1),s=hit(i,a-1,b?0:1);
+  if(s)total++;
+  if(f&&s)same++;
+  if(f!==s)on++;
+  const x=17+25*(i%4),y=66+25*Math.floor(i/4);
+  [f,s,f!==s].forEach((v,k)=>{
+    const c=[blue,gold,mint][k];
+    box(x+111*k,y,22,22,grid,4);
+    if(v)dot(x+11+111*k,y+11,7,c);
+    if(k===2&&f&&s)dot(x+11+111*k,y+11,7,"none",gold,2);
+  });
+ }
+ ["İlk iz","İkinci iz","Son durum"].forEach((v,k)=>label(65+111*k,38,v,[blue,gold,mint][k]));
+ label(176,196,"İki kez değişen   "+same,gold);
+ label(176,225,"Yanan   "+on,mint,17);
+ return "5 + "+total+" − 2 × "+same+" = "+on+" lamba yanıyor. Halkalar iki basışta da değişip sönenleri gösteriyor.";
+});
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kronometreyi bir kez başlatıp sarkacın dönüşlerini say. Daha fazla çevrim beklemek süre ölçümündeki hangi hatayı azaltır?",
+  "tagline": "Kronometreyi on kez başlatmadan on salınımı nasıl ölçersin? Sınırı 0,2 saniyeye getir. Önce beş, sonra on çevrim ölç.",
   "moments": {
     "10 çevrim": {
       "at": 500,
@@ -18,13 +18,13 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
       "description": "Sarkaç sol uçta. İki çevrim tamamlandı, üçüncü çevrimin yarısı geçildi."
     }
   },
-  "hook": "Sarkaç sağ uçtan ayrılıyor. Sağ uca ilk gelişini de sayarsan on çevrimi ölçmek için kaç kez sağ uç görmen gerekir? Kronometrenin düğmesine yalnızca iki kez dokunacaksın.",
+  "hook": "Kronometreyi on kez başlatmadan on salınımı nasıl ölçersin? Sarkaç sağ uçta bir an durduğunda saati başlat. Aynı uca dönüşünü say. İlk gördüğün sağ uç bir çevrimin bitişi mi, ölçümün başlangıcı mı?",
   "predict": "Seçtiğin çevrim sayısında başlangıç dâhil kaç tepe göreceksin? Toplam 0,2 saniyelik hata sınırından bir çevrime ne kadar düşer?",
   "transfer": {
-    "prompt": "Bir işaretli disk başlangıç geçişi de sayıldığında çizgiyi 13 kez geçti. Ölçülen toplam 18 saniye, toplam hata sınırı 0,24 saniye. Bir tur için ne yazarsın?",
-    "answer": "On üç işaret arasında 12 tam aralık bulunur. Ortalama tur süresi 18 / 12 = 1,5 saniye ve tur başına hata sınırı 0,24 / 12 = 0,02 saniyedir. Sonuç 1,50 ± 0,02 saniyedir."
+    "prompt": "Kronometre sürekli %2 hızlı çalışıyorsa on çevrim ölçmek bu hatayı da onda bire indirir mi?",
+    "answer": "Hayır. Saatin kazandığı süre de toplam süreyle birlikte artar. Ölçtüğüm ortalama periyot yine %2 uzun çıkar."
   },
-  "bigIdea": "Bir periyot, hareketin aynı evresine iki ardışık dönüş arasındaki süredir. <strong>Bir kez başlatıp bir kez durdurduğun</strong> kronometreyle n çevrim ölçersen toplam süreyi de o süreye ait hata sınırını da n’ye bölersin. Her çevrimde yeniden başlatırsan aynı gerekçeyi kullanamazsın.",
+  "bigIdea": "İlk tepeden son tepeye kadar geçen süreyi aradaki tam çevrim sayısına böl. Başlatma ve durdurmanın toplam hata sınırı sabitse çevrim başına pay da aynı sayıya bölünür.",
   "story": [
     "Kronometreyi sağ uçta başlattığında ilk işareti koy. Sarkaç sol uca ulaştığında yön değiştirir. Ama ilk duruma geri dönmek için bir de sağa gitmesi gerekir. Birinci işaretle ikinci sağ uç işareti arasında tam bir çevrim vardır. İşaretleri saymak kolaydır. Ölçtüğün şey ise aralarındaki süredir.",
     "Şimdi iki arkadaşın aynı sarkacı ölçsün. Biri her dönüşte saati yeniden başlatsın, öteki on çevrimi kesintisiz izlesin. İkinci arkadaş yalnızca başta ve sonda düğmeye dokunur. Ona tanıdığımız toplam 0,2 saniyelik hata sınırını ilk arkadaşın on ayrı ölçümüne doğrudan taşıyamayız."
@@ -46,11 +46,32 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
     {
       "heading": "Ortalama ile tek turu ayır",
       "body": "Sarkaç yavaşlıyor veya tur süreleri değişiyorsa toplamı çevrim sayısına bölmek yine bir ortalama verir. Fakat tek tek sürelerin eşit olduğunu bu ölçümle sınayamazsın. Bunu öğrenmek için her dönüşü ayrı bir zaman damgasıyla kaydetmen gerekir."
+    },
+    {
+      "heading": "Saatin çözünürlüğü ile elin tepkisi",
+      "body": "Başlatırken ve durdururken geçen gecikmeler aynıysa süre farkında birbirini götürebilir. İki gecikmenin eşit olduğunu bilmiyorsan toplam süre ölçümündeki hataya bir üst sınır koy. Burada bu sınırın çevrim sayısıyla değişmediğini varsayıyoruz.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>On bir tepe, kaç tam çevrim?</strong>",
+        "İlk ve son tepe arasında 16,4 saniye ölçtün. İkisi de dâhil 11 tepe saydın. Toplam süre hatası en fazla 0,2 saniyeyse ortalama periyodun aralığı nedir?",
+        "11 tepe 10 tam aralık oluşturur. Ortalama süre 16,4 / 10 = 1,64 saniye.",
+        "Toplam sürenin alt sınırı 16,2, üst sınırı 16,6 saniye.",
+        "İki ucu da 10’a böl. 1,62 ile 1,66 saniye arasındaki her değer bu gözlemle uyumludur.",
+        "Ortalama periyot 1,64 ± 0,02 saniye. Buradaki ± işareti varsaydığımız hata sınırını gösteriyor."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çevrim sayısını seç</a>. Aynı toplam sınırın kaç eşit parçaya bölündüğünü izle.",
+    "intro": "İlk soruda <a href=\"#tepe-sayisi\">Kaç aralık ölçtün?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Kaç aralık ölçtün?",
+        "id": "deney-tepe-sayisi",
+        "predict": "Aynı zamanlama sınırında on bir tepeyi saydığında hatayı ona mı on bire mi bölersin?",
+        "do": "Sınırı 0,2 saniyeye getir. Önce beş, sonra on çevrim ölç.",
+        "observe": "Tepe sayısı 6’dan 11’e yükselir. Hata sınırı 40’tan 20 milisaniyeye düşer.",
+        "explain": "Her yeşil kısa şerit iki tepe arasındaki tam çevrimdir. 1 saniye 1.000 milisaniyedir. Çizimde her çevrimin süresi eşit alınmıştır."
+      },
       {
         "id": "deney-tek-gecis",
         "title": "Tek tam dönüş",
@@ -92,14 +113,14 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
     }
   ],
   "worked": {
-    "title": "On bir tepe, kaç tam çevrim?",
-    "prompt": "İlk ve son tepe arasında 16,4 saniye ölçtün. İkisi de dâhil 11 tepe saydın. Toplam süre hatası en fazla 0,2 saniyeyse ortalama periyodun aralığı nedir?",
+    "title": "Altı tepe, beş çevrim",
+    "prompt": "Altı tepe arasında 9,5 saniye geçti. Toplam sürede en çok 0,2 saniye hata varsa ortalama periyot ne olur?",
     "steps": [
-      "11 tepe 10 tam aralık oluşturur. Ortalama süre 16,4 / 10 = 1,64 saniye.",
-      "Toplam sürenin alt sınırı 16,2, üst sınırı 16,6 saniye.",
-      "İki ucu da 10’a böl. 1,62 ile 1,66 saniye arasındaki her değer bu gözlemle uyumludur."
+      "Altı tepe aralarında beş tam çevrim bırakır.",
+      "9,5 ÷ 5 = 1,9 saniye bulursun.",
+      "0,2 ÷ 5 = 0,04 saniye, yani 40 milisaniye."
     ],
-    "result": "Ortalama periyot 1,64 ± 0,02 saniye. Buradaki ± işareti varsaydığımız hata sınırını gösteriyor."
+    "result": "Ortalama periyodu 1,90 ± 0,04 saniye diye yazabilirsin. Bu sınır yalnız zamanlama hatasını içerir."
   },
   "misconceptions": [
     {
@@ -146,14 +167,14 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
   },
   "quiz": [
     {
-      "question": "Sabit toplam sınırla dört turda çevrim başına sınır nedir?",
+      "question": "Bir çevrim için hangi iki anı seçmelisin?",
       "options": [
-        "0,8 s",
-        "0,2 s",
-        "0,05 s"
+        "Sağ ve sol uçtaki ardışık dönüşleri",
+        "İki ardışık orta nokta geçişini",
+        "Sağ uçtaki iki ardışık dönüşü"
       ],
       "answer": 2,
-      "explanation": "Dört tura bölünen 0,2 saniyelik sınır tur başına 0,05 saniye verir."
+      "explanation": "Sarkaç iki sağ uç arasında başladığı yere bir kez döner. Sağdan sola geçiş bunun yarısıdır."
     },
     {
       "question": "Düzensiz hızla dönen disk için toplam süreyi doğru tur sayısına bölmek ne verir?",
@@ -200,5 +221,12 @@ window.ACELYA_DIGEST["cok-cevrimde-sure-olcumu"] = {
       "note": "Çözünürlük veya bir sınırdan standart belirsizlik çıkarma koşullarını verir."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Kronometreyi on kez başlatmadan on salınımı nasıl ölçersin?",
+    "intro": "Sarkaç sağ uçta bir an durduğunda saati başlat. Aynı uca dönüşünü say. İlk gördüğün sağ uç bir çevrimin bitişi mi, ölçümün başlangıcı mı?",
+    "lens": "Sarkaç soldan dönerken işaretlenen tepelere bak. Bir sonraki tepeye kadar kalan yolu tam tur hesabına katma.",
+    "practice": "Tepe ve aralıkları say",
+    "takeaway": "İlk tepeden son tepeye kadar geçen süreyi aradaki tam çevrim sayısına böl. Başlatma ve durdurmanın toplam hata sınırı sabitse çevrim başına pay da aynı sayıya bölünür."
+  }
 };

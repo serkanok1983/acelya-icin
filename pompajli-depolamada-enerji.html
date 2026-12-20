@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>İki Hazne Arasında Depolanan Enerji · Açelya’nın Yeri</title>
-  <meta name="description" content="İki hazneyi ayıran yüksekliği değiştir. Su aşağıya inerken açığa çıkan enerjinin ne kadarının elektriğe dönüştüğünü izle.">
+  <meta name="description" content="Yüz kilovatsaatle suyu yukarı kaldırınca ne kadar elektrik geri gelir? İki verimi de %80’e getir. Sonra yalnız pompa verimini %90’a çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="pompajli-depolamada-enerji">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>İki Hazne Arasında Depolanan Enerji</h1><p>Üst hazneden aynı miktarda su bırakıyorsun. Bir gün 109 kWh, ertesi gün 218 kWh elektrik alıyorsun. Türbini değiştirmeden bunu nasıl yaparsın?</p></header>
+    <section class="field-study" data-after-concepts id="enerji-donusu" aria-labelledby="enerji-donusu-baslik">
+  <h3 id="enerji-donusu-baslik">Elektriğin dönüş yolunu izle</h3>
+  <p>İki verimi de %80’e getir. Sonra yalnız pompa verimini %90’a çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Şebekeden alınan yüz kilovatsaatin pompa ve üretim basamaklarında kalan payı" aria-describedby="enerji-donusu-sonuc">
+    <defs><linearGradient id="enerji-donusu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#enerji-donusu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="enerji-donusu-a">Pompa verimi <b></b></label><input id="enerji-donusu-a" type="range" min="50" max="100" step="1" value="80" data-unit="%"></div>
+  <div class="field-row"><label for="enerji-donusu-b">Üretim verimi <b></b></label><input id="enerji-donusu-b" type="range" min="50" max="100" step="1" value="80" data-unit="%"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Pompa kaybını azalt">Pompa kaybını azalt</button>
+    <label for="enerji-donusu-hiz">Hız</label>
+    <select id="enerji-donusu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="enerji-donusu-sonuc" for="enerji-donusu-a enerji-donusu-b"></output>
+  <p>Yüz kilovatsaatlik sabit girişle çalışıyoruz. Pompa verimi artınca yukarı taşınan su miktarı da artabilir. Kayıp enerji çevrede ısı gibi başka biçimlere geçer.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="m" data-unit="kWh" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">İki su yüzeyi arasındaki fark</h2>
       <p>1.000 m³ suyu üst hazneden alt hazneye indir. Sürgü ortalama yükseklik farkını ayarlıyor. Türbin ve üreteç birlikte suyun verdiği enerjinin %80’ini elektriğe çeviriyor.</p>
@@ -45,5 +65,20 @@
     </section>
     <section><h2>Hangi yüksekliği ölçtün?</h2><p>İki su yüzeyinin arasındaki düşey mesafeyi kullan. Hesap boyunca bu mesafeyi seçtiğin ortalama değerde sabit alıyoruz.</p><p>Bir milyon kilogram suyun her metre için verdiği enerji 2,725 kWh. Bunu yükseklik farkıyla çarp. Sonucun %80’i elektrik olarak geri alınır.</p><p>Bu hesap yalnız suyun aşağı indiği aşamayı kapsıyor. Pompanın çektiği elektrik için ayrıca ölçüm gerekir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("enerji-donusu", ({box,line,path,label,gold,mint,blue,fmt},p,g)=>{
+ const v=p*g/100;
+ for(const [j,n,c,title] of [[0,100,blue,"Şebeke"],[1,p,mint,"Depo"],[2,v,gold,"Dönüş"]]){
+  const x=60+116*j;
+  box(x-30,50,60,128,"#354d66",1);
+  box(x-30,178-1.28*n,60,1.28*n,c,1);
+  if(j)line(x-86,178-1.28*(j===1?100:p),x-30,178-1.28*n,c,2,"4 5");
+  label(x,29,title,c,16);label(x,204,fmt(n)+" kWh",c,14);
+ }
+ label(176,233,"Toplam kayıp  "+fmt(100-v)+" kWh",gold);
+ return "Pompada "+fmt(100-p)+" kWh, üretimde "+fmt(p-v)+" kWh kayıp var. Gidiş dönüş verimi %"+fmt(v)+".";
+});
+</script>
 </body>
 </html>

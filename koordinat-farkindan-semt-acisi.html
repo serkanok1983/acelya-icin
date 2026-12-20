@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Hedefi haritanın doğusundan batısına taşı. Kuzeye aynı uzaklıkta görünen iki yönün pusulada nasıl 45° ve 315° okunduğunu keşfet.">
+  <meta name="description" content="Kuzeyin hemen solundaki bir hedefin açısı neden 360°’ye yakındır? Kuzey farkını 50 yap. Doğu farkını −50’den +50’ye taşı. Sonra ikisini de sıfırla.">
   <title>Koordinat Farkından Semt Açısı</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="koordinat-farkindan-semt-acisi">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Koordinat Farkından Semt Açısı</h1><p>Bir arkadaşın ‘Kuzeyden 45° dön’ diye tarif verdi. Sen sağa döndün, o sola. İkiniz de kuzey çizgisiyle aynı dar açıyı yapıyorsunuz ama iki ayrı hedefe bakıyorsunuz. Bu tarifte hangi bilgi eksik?</p></header>
+    <section class="field-study" data-after-concepts id="kuzey-yayi" aria-labelledby="kuzey-yayi-baslik">
+  <h3 id="kuzey-yayi-baslik">Hedefi pusulanın çevresinde taşı</h3>
+  <p>Kuzey farkını 50 yap. Doğu farkını −50’den +50’ye taşı. Sonra ikisini de sıfırla.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Kuzeyden saat yönünde çizilen yay, doğu ve kuzey farkları ve başlangıçtan hedefe uzanan ok" aria-describedby="kuzey-yayi-sonuc">
+    <defs><linearGradient id="kuzey-yayi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kuzey-yayi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kuzey-yayi-a">Doğu bileşeni <b></b></label><input id="kuzey-yayi-a" type="range" min="-100" max="100" step="5" value="-50" data-unit=" m"></div>
+  <div class="field-row"><label for="kuzey-yayi-b">Kuzey bileşeni <b></b></label><input id="kuzey-yayi-b" type="range" min="-100" max="100" step="5" value="50" data-unit=" m"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Hedefi doğuya taşı">Hedefi doğuya taşı</button>
+    <label for="kuzey-yayi-hiz">Hız</label>
+    <select id="kuzey-yayi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kuzey-yayi-sonuc" for="kuzey-yayi-a kuzey-yayi-b"></output>
+  <p>Yeşil okun yatay bileşeninde eksi batıyı, düşey bileşeninde eksi güneyi gösterir. Sarı yay saat yönündeki dönüşü izler.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="bearing">
       <h2 id="inceleme-baslik">İbre hedefe hangi yoldan ulaşıyor?</h2>
       <p>Kuzeye gidişi 100 m’de tutup yatay uzaklığı değiştir. Negatif değer batıya, pozitif değer doğuya götürür.</p>
@@ -39,5 +59,20 @@
     </section>
     <section class="lesson-explanation"><h2>Sıfırı iki yandan incele</h2><p>Kuzeyin hemen batısında okunan açı 360°’ye yaklaşır. Biraz doğusunda küçük, pozitif bir değer görürsün.</p><p>İki sayı arasındaki büyük fark, hedeflerin birbirinden uzak olmasını gerektirmez. Küçük dönüşü anlamak için 0° ile 360°’nin çakıştığı noktaya bak.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kuzey-yayi", ({line,arrow,label,path,dot,fmt,mint,gold,blue,pi},e,n)=>{
+ const u=176+.65*e,v=108-.65*n,t=(Math.atan2(e,n)+2*pi)%(2*pi);
+ const arc=w=>Array.from({length:121},(_,j)=>[176+81*Math.sin(w*j/120),108-81*Math.cos(w*j/120)]);
+ path(arc(2*pi),blue,1);
+ line(176,26,176,190);line(95,108,257,108);
+ for(const [x,y,c] of [[176,18,"K"],[281,113,"D"],[176,207,"G"],[71,113,"B"]])label(x,y,c,blue);
+ line(176,108,u,108,mint,2,"4 4");line(u,108,u,v,mint,2,"4 4");
+ dot(176,108,4,mint);
+ if(e||n){path(arc(t),gold,4);arrow(176,108,u,v,mint);dot(u,v,4,mint)}
+ label(176,235,e||n?"Semt açısı  "+fmt(t*180/pi)+"°":"Yön tanımsız",gold,18);
+ return e||n?"Hedef başlangıç noktasına göre "+[e?Math.abs(e)+" m "+(e>0?"doğuda":"batıda"):"",n?Math.abs(n)+" m "+(n>0?"kuzeyde":"güneyde"):""].filter(Boolean).join(", ")+".":"Başlangıçla hedef çakıştı. Okun doğrultusu yok.";
+});
+</script>
 </body>
 </html>

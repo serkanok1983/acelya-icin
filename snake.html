@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="1976'da bir oyun salonunda doğdu, yirmi yıl sonra yüz milyonlarca cebe girdi. Kuyruğunu kovalayan yılanın altında 1600 köşeli bir çizge, bir kuyruk veri yapısı ve her kareden tam bir kez geçen bir tur var.">
+  <meta name="description" content="Yılan önden mi uzar, arkadan mı? Yemi üç kare uzağa koy. İkinci, üçüncü ve dördüncü adımda alt sıranın sol ucuna bak.">
   <title>Snake</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -33,7 +33,7 @@
       position: relative;
       z-index: 3;
     }
-    .hud h1 {
+    .hud h2 {
       margin: 0 0 4px;
       font-size: clamp(1rem, 4vw, 1.5rem);
       font-weight: 600;
@@ -74,23 +74,51 @@
   </style>
   <script src="shared/icons.js"></script>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/bilisim-cizim.js"></script>
 <script defer src="shared/visual/bilisim-oyun.js"></script>
 </head>
-<body class="app-page" data-page="snake">
+<body class="app-page game-lesson" data-page="snake">
 
+<main class="app-content lesson">
+<section class="field-study" data-after-concepts id="kuyruk-izi" aria-labelledby="kuyruk-izi-baslik">
+  <h3 id="kuyruk-izi-baslik">Yemin yerini bir kare kaydır</h3>
+  <p>Yemi üç kare uzağa koy. İkinci, üçüncü ve dördüncü adımda alt sıranın sol ucuna bak.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki satırda yemsiz ve tek yemli hareketin baş ve kuyruk izleri" aria-describedby="kuyruk-izi-sonuc">
+    <defs><linearGradient id="kuyruk-izi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kuyruk-izi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kuyruk-izi-a">Geçen adım <b></b></label><input id="kuyruk-izi-a" type="range" min="0" max="8" step="1" value="2" data-unit=" adım"></div>
+  <div class="field-row"><label for="kuyruk-izi-b">Yemin başa uzaklığı <b></b></label><input id="kuyruk-izi-b" type="range" min="1" max="8" step="1" value="3" data-unit=" kare"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Başı ilerlet">Başı ilerlet</button>
+    <label for="kuyruk-izi-hiz">Hız</label>
+    <select id="kuyruk-izi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kuyruk-izi-sonuc" for="kuyruk-izi-a kuyruk-izi-b"></output>
+  <p>İki satır aynı yolu paylaşır. Alt sıradaki tek yem dışında yeni yem eklenmez.</p>
+</section>
+
+<details class="lesson-game" id="oyun">
+  <summary><span class="play-label">Oyunu aç</span><span class="close-label">Oyunu kapat ve derse dön</span></summary>
 <header class="hud">
-  <h1>Snake</h1>
+  <h2>Snake</h2>
   <div id="score">Skor: <span id="scoreValue">0</span></div>
   <div class="controls"><button type="button" id="btnNew">Yeni Oyun</button></div>
   <p class="hint">Ok tuşları veya kaydırma · Kenarlardan karşı tarafa geç<span class="touch-note"> · Telefonda tahtaya bir kez dokun, sonra dört yöne kaydır; tahta dışında parmak sayfayı kaydırır</span></p>
 </header>
 
+
 <div class="game-stage">
   <canvas id="snakeCanvas" width="800" height="800" role="img" aria-label="Yılan oyun alanı"></canvas>
 </div>
-
+</details>
+</main>
+<script src="shared/oyun-dersi.js"></script>
 <script>
   const GAME_W = 800;
   const GAME_H = 800;
@@ -118,10 +146,10 @@
   function resizeGame() {
     const hud = document.querySelector(".hud");
     if (!hud) return;
-    const hudBottom = hud.getBoundingClientRect().bottom;
+    const hudBottom = hud.offsetHeight + 104;
     const padX = 20;
     const padY = 16;
-    const availW = window.innerWidth - padX;
+    const availW = Math.min(document.querySelector(".lesson-game").clientWidth || window.innerWidth, window.innerWidth) - padX;
     const availH = Math.min(window.innerHeight - hudBottom - padY, window.AcelyaTouch?.isCoarse() ? window.innerHeight * 0.62 : Infinity); // telefonda altta kaydırma payı kalsın
     const scale = Math.min(availW / GAME_W, availH / GAME_H) * 0.98;
     const w = Math.max(260, GAME_W * scale);
@@ -150,6 +178,7 @@
   }
 
   document.addEventListener("keydown", (e) => {
+    if (!AcelyaPlay.accepts(e)) return;
     if (gameOver && (e.code === "Space" || e.key === "Enter")) {
       e.preventDefault();
       newGame();
@@ -372,13 +401,29 @@
       lastTick = now;
     }
     draw();
-    requestAnimationFrame(gameLoop);
+    AcelyaPlay.frame(gameLoop);
   }
 
   document.getElementById("btnNew").addEventListener("click", newGame);
   newGame();
   resizeGame();
-  requestAnimationFrame(gameLoop);
+  AcelyaPlay.frame(gameLoop);
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kuyruk-izi", ({label,box,dot,blue,mint,gold},t,f)=>{
+ for(let i=0;i<2;i++){
+  const y=51+i*94,n=4+Number(i===1&&t>=f);
+  label(176,y-17,(i?"Tek yem":"Yem yok")+"   ·   "+n+" kare");
+  for(let j=0;j<12;j++){
+   const x=21+j*26;
+   box(x,y,23,29,j===t+3?gold:j<=t+3&&j>t+3-n?(i?mint:blue):"#354965");
+   if(i&&t<f&&j===f+3)dot(x+11,y+14,6,gold);
+  }
+ }
+ label(176,219,t<f?"Yem ileride":t===f?"Kuyruk bekliyor":"Bir kare daha uzun",mint,17);
+ return "Alt sıradaki kuyruk "+(t+1-Number(t>=f))+". karede. Baş iki sırada da "+(t+4)+". karede.";
+});
 </script>
 </body>
 </html>

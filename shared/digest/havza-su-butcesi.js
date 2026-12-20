@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["havza-su-butcesi"] = {
   "slug": "havza-su-butcesi",
   "predict": "Akış ve buharlaşma hesaba katılınca havzada depolanan su kaç milimetre değişir?",
   "transfer": {
-    "prompt": "Bir ayda havzaya 40 mm yağış düşüyor. Buharlaşma ve terlemeyle 30 mm, dereyle 25 mm su çıkıyor. Başka giriş ya da çıkış yoksa fazladan 15 mm nereden gelmiş olabilir?",
-    "answer": "Toplam çıkış 55 mm olduğundan depolama 15 mm azalır. Önceki aylardan kalan toprak nemi veya yer altı suyu bu farkı karşılayabilir. Bütçe, suyun hangi depodan çıktığını tek başına söylemez."
+    "prompt": "İki ayın sonunda depoda 65 mm kalmışsa toplam yağış ne kadardı?",
+    "answer": "Başta 80 mm vardı, son ölçüm 15 mm eksik. İki ayda 120 mm çıkış olduğundan giriş 120 − 15 = 105 mm olmalı."
   },
   "title": "Havzada Su Bütçesi Kapanışı",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bir havzada ölçülen yağış ve çıkış akışı birbirini tutmadığında depolama değişimi nasıl bulunur? Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir.",
-  "hook": "Ayın başında havzada 20 mm su depolanmış olsun. Ay boyunca 70 mm yağış düşüyor. Akarsu 25 mm, buharlaşma ve terleme de 55 mm su götürürse yağıştan fazla su nasıl çıkabilir?",
-  "bigIdea": "Depolamadaki değişimi bulmak için giren sudan çıkan suyu çıkar. Sonuç eksi çıkarsa havza, önceden depoladığı suyun bir bölümünü kullanmıştır. <strong>Son su miktarını</strong> bulurken bu değişimi başlangıçtaki miktara eklemeyi unutma.",
+  "tagline": "Havzanın aralık sonunda yine aynı miktarda suyu varsa kasımda da böyle miydi? Önce yağışları 50 ve 70 mm seç. Sonra iki değerin yerini değiştir.",
+  "hook": "Havzanın aralık sonunda yine aynı miktarda suyu varsa kasımda da böyle miydi? Kasım başında toprakta ve yer altında bir miktar su var. Havzanın tamamına yaysak 80 milimetre derinliğinde olurdu. Ayda toplam 60 milimetre çıkış varsa, kurak bir kasımın izini aralık sonundaki ölçümden okuyabilir misin?",
+  "bigIdea": "Her ayın kapanış miktarı sonraki ayın başlangıcıdır. Aylık değişimleri topladığında aradaki kapanışlar birbirini götürür. Kalan fark son miktarla ilk miktar arasındadır.",
   "story": [
     "Bir aylık kayıtta dere çıkışından geçen hacim havzanın alanına bölündüğünde 25 mm elde ediliyor. Yağış değişirken ilk hesapta buharlaşma-terleme 35 mm, ikinci hesapta 55 mm kabul ediliyor. Havza sınırından yeraltı suyu geçmediği varsayılıyor. Yağışsız bir ayda dere akmaya devam ederse su nereden gelir?",
     "Aynı ayın sonunda toprağın nemiyle göl düzeyindeki değişimi bağımsız ölçersen, bütçenin hangi depolara işaret ettiğini araştırabilirsin. Bu karşılaştırmada ay başı ve ay sonu zamanlarını eşleştir. Hesapta yağışın ve buharlaşmanın alan ortalamaları gerekir. Ölçüm hataları da farkta biriktiğinden bütçeden çıkarılan depolama değişimi, tek başına kesin bir yeraltı suyu ölçümü sayılamaz. Yağış 120 mm olunca iki hesapta depolama değişimleri arasındaki fark değişir mi?"
@@ -30,31 +30,53 @@ window.ACELYA_DIGEST["havza-su-butcesi"] = {
     {
       "heading": "Modelin geçerli olduğu koşullar",
       "body": "Hesapta yağışın ve buharlaşmanın alan ortalamaları gerekir. Ölçüm hataları da farkta biriktiğinden bütçeden çıkarılan depolama değişimi, tek başına kesin bir yeraltı suyu ölçümü sayılamaz. Hangi akıların giriş veya çıkış sayılacağını belirleyen çizgi veya yüzey."
+    },
+    {
+      "heading": "Aynı birime çevir",
+      "body": "Her ay dereden 25 mm, buharlaşma ve bitkilerin terlemesiyle 35 mm ayrılıyor. Bütün miktarları aynı havza alanına bölerek su yüksekliği cinsinden yazıyoruz. İki aydaki toplam çıkış 120 mm. Havza sınırını geçen başka su olmadığını varsay.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Dengeden açığa</strong>",
+        "Ayda 60 mm yağış ve 25 mm akış ölçülüyor. Buharlaşma ve terleme toplamı 35 mm’den 55 mm’ye çıkarsa ne değişir?",
+        "İlk durumda 60 − 25 − 35 = 0 mm. İkincisinde 60 − 25 − 55 = −20 mm.",
+        "Ek kayıp depodan karşılanırsa ay sonunda depoda 20 mm daha az su bulunur."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Havzada Su Bütçesi Kapanışı grafiğine dön</a>. Yatay eksen aylık yağış (mm), düşey eksen mm. Kesikli çizgi ET 55 mm durumunu gösterir.",
+    "intro": "İlk soruda <a href=\"#aydan-aya\">İkinci aya ne devrettin?</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "İkinci aya ne devrettin?",
+        "id": "deney-aydan-aya",
+        "predict": "Dönem sonunda aynı suyu bırakan iki yağış takvimi ilk ayın sonunda da aynı sonucu verir mi?",
+        "do": "Önce yağışları 50 ve 70 mm seç. Sonra iki değerin yerini değiştir.",
+        "observe": "Orta depoda önce 70, sonra 90 mm görürsün. Sağdaki depo iki durumda da başlangıç çizgisinde biter.",
+        "explain": "Kapasite aşımı veya su azlığına bağlı çıkış değişimi hesaba katılmadı. Altın çizgi ilk gündeki su miktarıdır."
+      },
       {
         "title": "Yağışsız bütçe",
         "predict": "Yağışsız bir ayda dere akmaya devam ederse su nereden gelir?",
         "do": "“Aylık yağış” sürgüsünde 0 mm değerini seç. ET 35 mm ile ET 55 mm satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Aylık yağış 0 mm değerinde ET 35 mm için -60 mm, ET 55 mm için -80 mm okunur.",
-        "explain": "Çıkış ve buharlaşma sürüyorsa gerekli su önceden birikmiş depodan karşılanır."
+        "explain": "Çıkış ve buharlaşma sürüyorsa gerekli su önceden birikmiş depodan karşılanır.",
+        "id": "deney-yagissiz-butce"
       },
       {
         "title": "Sıfır değişim koşulu",
         "predict": "60 mm yağışta iki bütçeden yalnız biri neden kapanır?",
         "do": "“Aylık yağış” sürgüsünde 60 mm değerini seç. ET 35 mm ile ET 55 mm satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Aylık yağış 60 mm değerinde ET 35 mm için 0 mm, ET 55 mm için -20 mm okunur.",
-        "explain": "Giriş toplam çıkışa eşit olduğunda depolama değişmez. Daha yüksek ET aynı yağışta açığa yol açar."
+        "explain": "Giriş toplam çıkışa eşit olduğunda depolama değişmez. Daha yüksek ET aynı yağışta açığa yol açar.",
+        "id": "deney-sifir-degisim-kosulu"
       },
       {
         "title": "Paralel bütçeler",
         "predict": "Yağış 120 mm olunca iki hesapta depolama değişimleri arasındaki fark değişir mi?",
         "do": "“Aylık yağış” sürgüsünde 120 mm değerini seç. ET 35 mm ile ET 55 mm satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Aylık yağış 120 mm değerinde ET 35 mm için 60 mm, ET 55 mm için 40 mm okunur.",
-        "explain": "Yağışı değiştirmek iki hesabı aynı miktarda kaydırır, ET belirsizliği ayrı kalır."
+        "explain": "Yağışı değiştirmek iki hesabı aynı miktarda kaydırır, ET belirsizliği ayrı kalır.",
+        "id": "deney-paralel-butceler"
       }
     ]
   },
@@ -73,14 +95,14 @@ window.ACELYA_DIGEST["havza-su-butcesi"] = {
     }
   ],
   "worked": {
-    "title": "Sıfır değişim koşulu",
-    "prompt": "Bir aylık kayıtta dere çıkışından geçen hacim havzanın alanına bölündüğünde 25 mm elde ediliyor. Yağış değişirken ilk hesapta buharlaşma-terleme 35 mm, ikinci hesapta 55 mm kabul ediliyor. Havza sınırından yeraltı suyu geçmediği varsayılıyor. Aylık yağış 60 mm için ET 35 mm ve ET 55 mm değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "Aralık açığı kapatıyor",
+    "prompt": "İlk depoda 80 mm varken kasımda 50 mm, aralıkta 70 mm yağış düşerse ay sonlarında ne olur?",
     "steps": [
-      "Aylık yağış 60 mm için iki durumu aynı birimle yaz. ΔS = P − Q − ET. Bütün terimler aynı havza alanı ve ay için mm olarak yazılır.",
-      "60 mm yağışta birinci hesap 60 − 25 − 35 = 0 mm, ikincisi 60 − 25 − 55 = −20 mm verir. İkinci hesapta ay sonuna doğru depodaki su azalmıştır.",
-      "Çizelgenin 60 mm satırında hesabı denetle. ET 35 mm için 0 mm, ET 55 mm için -20 mm okunur."
+      "Kasımın değişimi 50 − 60 = −10 mm olur.",
+      "Aralık ayına 80 − 10 = 70 mm ile başlarsın.",
+      "Aralık değişimi 70 − 60 = 10 mm. Son depoya bu miktarı ekle."
     ],
-    "result": "ET 35 mm için 0 mm, ET 55 mm için -20 mm okunur. Giriş toplam çıkışa eşit olduğunda depolama değişmez. Daha yüksek ET aynı yağışta açığa yol açar."
+    "result": "İki ay sonunda yine 80 mm su var. Kasımda on milimetrelik rezerv kullanıp aralıkta yerine koydun."
   },
   "misconceptions": [
     {
@@ -127,34 +149,34 @@ window.ACELYA_DIGEST["havza-su-butcesi"] = {
   },
   "quiz": [
     {
-      "question": "İki hesabın arasındaki düşey uzaklığı hangi terim belirler?",
+      "question": "Bir ayın depolama değişimi −10 mm ise ne bilirsin?",
       "options": [
-        "Buharlaşma-terleme varsayımları arasındaki 20 mm fark",
-        "Takvimdeki ayın adı",
-        "Dere çıkışının deniz seviyesinden yüksekliği"
+        "Çıkış girişten 10 mm fazla",
+        "Depoda 10 mm kaldı",
+        "Yağış düşmedi"
       ],
       "answer": 0,
-      "explanation": "Sınırdan geçen girdiler ile çıktılar arasındaki fark, aynı zaman aralığındaki depolama değişimidir. Negatif değer suyun eksik ölçüldüğünü tek başına göstermez. Giriş toplam çıkışa eşit olduğunda depolama değişmez. Daha yüksek ET aynı yağışta açığa yol açar."
+      "explanation": "Değişim giriş eksi çıkıştır. Kalan suyu hesaplamak için başlangıç miktarını da bilmelisin."
     },
     {
-      "question": "Havzada Su Bütçesi Kapanışı örneğinde Aylık yağış 0 mm iken “ET 55 mm” için hangi değer elde edilir?",
+      "question": "Yağışsız bir ayda 25 mm akış ve 55 mm buharlaşma ile terleme kaybı ölçüldü. Depolama değişimi ne kadar?",
       "options": [
         "-80 mm",
         "-40 mm",
         "40 mm"
       ],
       "answer": 0,
-      "explanation": "ΔS = P − Q − ET. Bütün terimler aynı havza alanı ve ay için mm olarak yazılır. ET 35 mm için -60 mm, ET 55 mm için -80 mm okunur."
+      "explanation": "Toplam çıkış 80 mm, giriş sıfır. Değişim −80 mm olur."
     },
     {
-      "question": "Havzada Su Bütçesi Kapanışı örneğinde Aylık yağış 120 mm iken “ET 35 mm” için hangi değer elde edilir?",
+      "question": "120 mm yağış, 25 mm akış ve toplam 35 mm buharlaşma ile terleme kaybı olan ayda depolama değişimi nedir?",
       "options": [
         "60 mm",
         "90 mm",
         "150 mm"
       ],
       "answer": 0,
-      "explanation": "ΔS = P − Q − ET. Bütün terimler aynı havza alanı ve ay için mm olarak yazılır. ET 35 mm için 60 mm, ET 55 mm için 40 mm okunur."
+      "explanation": "Girişten iki çıkışı da çıkar. 120 − 25 − 35 = 60 mm su depoya eklenir."
     }
   ],
   "next": [
@@ -181,5 +203,24 @@ window.ACELYA_DIGEST["havza-su-butcesi"] = {
       "note": "Toprak suyu, kök derinliği ve su stresi varsayımlarını açıklar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Havzanın aralık sonunda yine aynı miktarda suyu varsa kasımda da böyle miydi?",
+    "intro": "Kasım başında toprakta ve yer altında bir miktar su var. Havzanın tamamına yaysak 80 milimetre derinliğinde olurdu. Ayda toplam 60 milimetre çıkış varsa, kurak bir kasımın izini aralık sonundaki ölçümden okuyabilir misin?",
+    "lens": "Başlangıç düzeyini gösteren kesikli çizgiyi izle. Kaydedilen değişim eksiye düştüğünde depodaki su gerçekten bitmiş mi?",
+    "practice": "İki ayı art arda bağla",
+    "takeaway": "Her ayın kapanış miktarı sonraki ayın başlangıcıdır. Aylık değişimleri topladığında aradaki kapanışlar birbirini götürür. Kalan fark son miktarla ilk miktar arasındadır."
+  },
+  "moments": {
+    "35 mm": {
+      "at": 760,
+      "question": "ET göstergesi 17,5 mm’deyken depoda 20 mm’den ne kadar fazla su var?",
+      "description": "70 mm yağıştan 25 mm dere akışını ve 17,5 mm buharlaşma ile terlemeyi çıkar. Fark +27,5 mm. Toplam 47,5 mm su var."
+    },
+    "55 mm": {
+      "at": 760,
+      "question": "Şimdilik başlangıç çizgisinin üstünde kalan su bütün ayı böyle bitirir mi?",
+      "description": "Bu anda 27,5 mm buharlaşma ve terleme oldu. Depo 37,5 mm’de. Kalan 27,5 mm de çıktığında 10 mm su kalacak."
+    }
+  }
 };

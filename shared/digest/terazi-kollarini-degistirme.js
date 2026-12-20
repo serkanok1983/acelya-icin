@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["terazi-kollarini-degistirme"] = {
   "predict": "Turkuaz taşı sağ kefeye alınca onu dengelemek için kaç gram gerekir? İlk tartıma göre artış mı, azalış mı, aynı sonuç mu bekliyorsun?",
   "transfer": {
-    "prompt": "Bir müze parçasını terazinin bir kefesine koyduğunda 80 gramla, diğerine koyduğunda 125 gramla denge sağlanıyor. Boşken dengedeki terazinin kolları sabitse parçanın kütlesi kaç gramdır?",
-    "answer": "Kefeleri değiştirdiğinde bir tartımda kütleyi büyüten kol oranı, ötekinde aynı oranda küçültür. Bu yüzden iki ölçümün çarpımı gerçek kütlenin karesidir. 80 ile 125’in çarpımının karekökünü alırsan 100 gram bulursun."
+    "prompt": "İki konumda 80 g ve 125 g ile denge sağlandı. Taş kaç gramdır?",
+    "answer": "80 × 125 = 10.000 g². Karekökle 100 g bulurum. Aritmetik ortalama olan 102,5 g burada kol oranını gidermez."
   },
   "slug": "terazi-kollarini-degistirme",
   "title": "Terazide Kefeleri Değiştirmek",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Kolları eşit olmayan bir terazide aynı taşı iki kefede sırayla tart. İki farklı ölçümden taşın gerçek kütlesini nasıl bulursun?",
-  "hook": "Bir taş, terazinin sol kefesinde 120 gramla dengeleniyor. Sağa taşıyınca bu kez 84 gram bile fazla geliyor. Taşın kütlesini bulmak için hangi iki sayıyı çarparsın? Terazinin boşken dengede olduğunu biliyorsun.",
-  "bigIdea": "Dengeyi belirleyen, kuvvet ile kuvvet kolunun çarpımıdır. Taşı öteki kefeye alınca ilk tartımda kütleyi çarpan kol oranı ikinci tartımda bölen olur. İki denge kütlesini çarpıp karekökünü aldığında taşın kütlesi kalır.",
+  "tagline": "Bir taş nasıl iki farklı ağırlıkla dengelenebilir? Sol kolu 15 cm yap. Taşı karşıya alıp iki değeri oku. Sonra kolları eşitle.",
+  "hook": "Bir taş nasıl iki farklı ağırlıkla dengelenebilir? Bir taşı terazinin sol kefesine koydun. Sağdaki ağırlıkları değiştire değiştire dengeye geldin. Şimdi taşı sağa, bütün ağırlıkları sola geçir. Kirişin yine yatay kalacağına emin misin?",
+  "bigIdea": "Terazi dengedeyken her kütlenin kendi kol uzunluğuyla çarpımı iki yanda eşittir. Kolların etkisini ayırmak için ters yerleşimlerdeki denge kütlelerinin geometrik ortalamasını al.",
   "story": [
     "Bir terazinin iki kefesini boşken dengeye getir. Destek tam ortada olmak zorunda mı? Kol uzunlukları farklıysa aynı kütle uzun kolun ucunda daha büyük bir döndürme etkisi yaratır. Bunu bir kapıyı açarken de hissedebilirsin. Menteşeye yakın bir noktadan itmekle kolu tutup itmenin etkisi farklıdır.",
     "Sol kolu 12 cm, sağ kolu 10 cm düşün. Taşı sol kefeye koyduğunda sağdaki kısa kolu telafi etmek için daha fazla ağırlık gerekir. Taşı sağa alınca bu kez karşı ağırlık uzun kolda kalır. İlk okumadaki fazlalığı ikinci okumadaki eksiklikle nasıl birleştireceksin?"
@@ -29,11 +29,32 @@ window.ACELYA_DIGEST["terazi-kollarini-degistirme"] = {
     {
       "heading": "Oranı nasıl elersin?",
       "body": "İlk ve ikinci değerleri çarptığında (m × k) × (m / k) = m² elde edersin. Kütle pozitif olduğu için karekök alabilirsin. Ölçümlerin bu şekilde birleştirilmesine geometrik ortalama denir."
+    },
+    {
+      "heading": "Neden çarpıp kök alıyoruz?",
+      "body": "Sol kolun sağ kola oranı r ise m kütleli taş soldayken karşı kefeye m × r gerekir. Taş sağa geçince m/r yeterlidir. İki değeri çarptığında oran sadeleşir ve m² kalır. Pozitif karekökü almak taşın kütlesini verir.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Aynı taş iki kefede</strong>",
+        "Bir taş soldayken 90 g, sağdayken 160 g ile dengeleniyor. Taşın kütlesi ve sol kolun sağ kola oranı nedir?",
+        "İki denge kütlesinin çarpımı 90 × 160 = 14.400 g². Pozitif karekök 120 g verir.",
+        "Sol kefedeki 120 gramı sağda 90 gram dengeliyorsa sol kolun sağa oranı 90 / 120 = 0,75’tir.",
+        "Taşı sağ kefeye alıp hesabı doğrula. Sol kefede 120 / 0,75 = 160 gram gerekiyor.",
+        "Taş 120 gramdır. Sol kol, sağ kolun dörtte üçü uzunluğundadır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Terazinin kol oranını değiştir</a>. Her ayarda üst ve alt çizimde aynı taş var. Destek noktası ile taş arasındaki mesafeyi karşılaştır.",
+    "intro": "İlk soruda <a href=\"#destegin-yeri\">Kefeleri değiştir, iki kez dengele</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Kefeleri değiştir, iki kez dengele",
+        "id": "deney-destegin-yeri",
+        "predict": "Sol kol sağdan uzunsa taşı sola koyduğunda karşı kefeye daha çok mu daha az mı ağırlık gerekir?",
+        "do": "Sol kolu 15 cm yap. Taşı karşıya alıp iki değeri oku. Sonra kolları eşitle.",
+        "observe": "Uzun kolda taş varken daha büyük karşı ağırlık gerekir. Eşit kollarda iki tartım da 100 gramdır.",
+        "explain": "Sarı kütle dengeyi kurar. Hesapta boş kefelerin dengeli, kolların sabit ve sürtünmenin önemsiz olduğunu varsayıyoruz. Ekran değerleri yuvarlanır."
+      },
       {
         "id": "deney-kisa-kol",
         "title": "Sol kol kısa",
@@ -75,14 +96,14 @@ window.ACELYA_DIGEST["terazi-kollarini-degistirme"] = {
     }
   ],
   "worked": {
-    "title": "Aynı taş iki kefede",
-    "prompt": "Bir taş soldayken 90 g, sağdayken 160 g ile dengeleniyor. Taşın kütlesi ve sol kolun sağ kola oranı nedir?",
+    "title": "Uzun kolun avantajı",
+    "prompt": "Sol kol 15, sağ kol 10 cm. Soldaki 100 gramlık taşı kaç gram dengeler?",
     "steps": [
-      "İki denge kütlesinin çarpımı 90 × 160 = 14.400 g². Pozitif karekök 120 g verir.",
-      "Sol kefedeki 120 gramı sağda 90 gram dengeliyorsa sol kolun sağa oranı 90 / 120 = 0,75’tir.",
-      "Taşı sağ kefeye alıp hesabı doğrula. Sol kefede 120 / 0,75 = 160 gram gerekiyor."
+      "Sol tarafta 100 × 15 = 1.500 g·cm bulursun.",
+      "Sağda 1.500 ÷ 10 = 150 g gerekir.",
+      "Taşı sağa koyarsan solda 1.000 ÷ 15 = 66⅔ g yeter."
     ],
-    "result": "Taş 120 gramdır. Sol kol, sağ kolun dörtte üçü uzunluğundadır."
+    "result": "150 × 66⅔ = 10.000 g². Karekökünü alınca taşın 100 gramını geri bulursun."
   },
   "misconceptions": [
     {
@@ -129,14 +150,14 @@ window.ACELYA_DIGEST["terazi-kollarini-degistirme"] = {
   },
   "quiz": [
     {
-      "question": "İki dengeleyen kütle 125 ve 80 g çıkarsa hangi işlem kol oranını giderir?",
+      "question": "Kol boyları farklıyken iki denge kütlesini nasıl birleştirirsin?",
       "options": [
-        "Farkı ikiye bölmek",
-        "Sayıların toplamını kullanmak",
-        "Çarpımın karekökünü almak"
+        "Toplayıp ikiye bölerim",
+        "Farkı alıp mutlak değerini bulurum",
+        "Çarpıp karekök alırım"
       ],
       "answer": 2,
-      "explanation": "Çarpımda k ve 1/k birbirini götürür; karekök kütleyi gram olarak geri verir."
+      "explanation": "Bir tartımda çarpan olan kol oranı ötekinde bölen olur. Çarpımda oran sadeleşir."
     },
     {
       "question": "Kol oranı tam 1 olduğunda iki yönün okumaları nasıldır?",
@@ -183,5 +204,24 @@ window.ACELYA_DIGEST["terazi-kollarini-degistirme"] = {
       "note": "Pozitif çarpanların geometrik ortalamasını tanımlar."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Bir taş nasıl iki farklı ağırlıkla dengelenebilir?",
+    "intro": "Bir taşı terazinin sol kefesine koydun. Sağdaki ağırlıkları değiştire değiştire dengeye geldin. Şimdi taşı sağa, bütün ağırlıkları sola geçir. Kirişin yine yatay kalacağına emin misin?",
+    "lens": "Taşın desteğe uzaklığını izle. Kısa kola geçtiğinde karşı ağırlığın nasıl değiştiğine bak.",
+    "practice": "İki dengeyi bir araya getir",
+    "takeaway": "Terazi dengedeyken her kütlenin kendi kol uzunluğuyla çarpımı iki yanda eşittir. Kolların etkisini ayırmak için ters yerleşimlerdeki denge kütlelerinin geometrik ortalamasını al."
+  },
+  "moments": {
+    "1": {
+      "at": 940,
+      "question": "Taşın tarafı değiştiği hâlde karşı kefede neden yine 100 g var?",
+      "description": "İki kolun da uzunluğu 10 cm. Dönme etkisini eşitlemek için iki tarafta eşit kütle gerekiyor."
+    },
+    "1,2": {
+      "at": 100,
+      "question": "İlk dengede neden 100 gramdan fazla karşı ağırlık var?",
+      "description": "Turkuaz taş desteğe 12 cm, karşı ağırlık 10 cm uzakta. Eşit dönme etkisi için karşı tarafa 120 g gerekiyor."
+    }
+  }
 };

@@ -1,6 +1,6 @@
 # Pilotlardan sonra derslerin çalışma sırası
 
-[Öğretim planı](ders-akisi.md) için sekiz pilot ayrı tutuldu. Aşağıdaki 41 turun her birinde 12 farklı ders var. **492 dersin her biri yalnızca bir kez listelendi.** Bağlantılar derslerin yayındaki adreslerini açar. Bu liste planlanan çalışmayı gösterir.
+[Öğretim planı](ders-akisi.md) için sekiz pilot ayrı tutuldu. Aşağıdaki 41 turun her birinde 12 farklı ders var. **492 dersin her biri yalnızca bir kez listelendi.** Bağlantılar derslerin yayındaki adreslerini açar. Sekiz pilotla birlikte 500 dersin tümü tamamlandı.
 
 ## Öncelik nasıl belirlendi?
 
@@ -575,6 +575,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 34. tur · İstatistiksel çıkarım ve ölçüm hataları
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#istatistiksel-çıkarım-ve-ölçüm-hataları-turu) ile birlikte 416 ders hazır. Kalan 7 turda 84 ders var.
+
 1. [Dahil Olma Olasılığıyla Toplam](https://serkanok1983.github.io/acelya-icin/dahil-olma-olasiligi-ve-toplam.html)
 2. [Eşleştirilmiş Farklarda Kayıt Kimliği](https://serkanok1983.github.io/acelya-icin/eslestirilmis-farklar-ve-kimlik.html)
 3. [Bootstrap Ortalamalarının Tam Dağılımı](https://serkanok1983.github.io/acelya-icin/bootstrap-ortalamalarinin-tam-dagilimi.html)
@@ -589,6 +591,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Ortak Hata Fark Ölçümünü Nasıl Etkiler?](https://serkanok1983.github.io/acelya-icin/ortak-hatanin-farka-etkisi.html)
 
 ## 35. tur · Ölçüm, geometri ve arazi kesitleri
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#ölçüm-geometri-ve-arazi-kesitleri-turu) ile birlikte 428 ders hazır. Kalan 6 turda 72 ders var.
 
 1. [Yükü Artırıp Azaltırken Histerezis](https://serkanok1983.github.io/acelya-icin/yuku-artirip-azaltirken-histerezis.html)
 2. [Bir Çevrimi Çok Çevrim Üzerinden Ölçmek](https://serkanok1983.github.io/acelya-icin/cok-cevrimde-sure-olcumu.html)
@@ -605,6 +609,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 36. tur · Haritada konum ve kent içi ulaşım
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#haritada-konum-ve-kent-içi-ulaşım-turu) ile birlikte 440 ders hazır. Kalan 5 turda 60 ders var.
+
 1. [Raster Hücrelerinde Kıyı Sınırı](https://serkanok1983.github.io/acelya-icin/raster-hucrelerinde-kiyi-siniri.html)
 2. [Raster Satır ve Sütunundan Harita Konumu](https://serkanok1983.github.io/acelya-icin/raster-satir-sutundan-harita-konumu.html)
 3. [Mercator İzdüşümünde Yerel Alan](https://serkanok1983.github.io/acelya-icin/mercator-izdusumunde-yerel-alan.html)
@@ -619,6 +625,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Otuz Yolculuk Kaç Yolcu-Kilometre Eder?](https://serkanok1983.github.io/acelya-icin/yolcu-kilometre-ve-yolculuk.html)
 
 ## 37. tur · Su, havza ve doğal kaynaklar
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#su-havza-ve-doğal-kaynaklar-turu) ile birlikte 452 ders hazır. Kalan 4 turda 48 ders var.
 
 1. [İki Havzanın Hidrografı](https://serkanok1983.github.io/acelya-icin/havza-hidrograflari.html)
 2. [Kök Bölgesinin Su Deposu](https://serkanok1983.github.io/acelya-icin/kok-bolgesi-su-deposu.html)
@@ -635,6 +643,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 38. tur · Enerji ve malzeme kullanımı
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#enerji-ve-malzeme-kullanımı-turu) ile birlikte 464 ders hazır. Kalan 3 turda 36 ders var.
+
 1. [Yük-Süre Eğrisini Okumak](https://serkanok1983.github.io/acelya-icin/yuk-sure-egrisi.html)
 2. [Kapasite Faktörü ve Tam Yük Saati](https://serkanok1983.github.io/acelya-icin/kapasite-faktoru-ve-tam-yuk-saati.html)
 3. [Güneş Elektriğini Yerinde Kullanmak](https://serkanok1983.github.io/acelya-icin/yerinde-elektrik-kullanimi.html)
@@ -649,6 +659,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Bir İyileştirmenin Karbon Geri Ödeme Süresi](https://serkanok1983.github.io/acelya-icin/karbon-geri-odeme-suresi.html)
 
 ## 39. tur · Gelir, üretim, bölüşüm ve temsil
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#gelir-üretim-bölüşüm-ve-temsil-turu) ile birlikte 476 ders hazır. Kalan 2 turda 24 ders var.
 
 1. [Lorenz Eğrisi ve Gini Katsayısı](https://serkanok1983.github.io/acelya-icin/lorenz-egrisi-ve-gini.html)
 2. [Yoksulluk Sınırı ve Açık Endeksi](https://serkanok1983.github.io/acelya-icin/yoksulluk-acigi.html)
@@ -665,6 +677,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 40. tur · Karar, çizelgeleme ve ayrık yapılar
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#karar-çizelgeleme-ve-ayrık-yapılar-turu) ile birlikte 488 ders hazır. Kalan 1 turda 12 ders var.
+
 1. [Belirsizlikte En Küçük Azami Pişmanlık](https://serkanok1983.github.io/acelya-icin/minimaks-pismanlik.html)
 2. [İki Ölçütlü Tasarımda Pareto Sınırı](https://serkanok1983.github.io/acelya-icin/pareto-siniri.html)
 3. [Proje Ağında Kritik Yol ve Bolluk](https://serkanok1983.github.io/acelya-icin/kritik-yol-ve-bolluk.html)
@@ -679,6 +693,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Hanoi Kuleleri: Kendini Çağıran Bulmaca](https://serkanok1983.github.io/acelya-icin/hanoi-kuleleri.html)
 
 ## 41. tur · Oyunlar ve strateji
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#oyunlar-ve-strateji-turu) ile birlikte 500 ders hazır. Sekiz pilot ve 41 tur tamamlandı.
 
 1. [Pong: Bir Topun Geometrisi](https://serkanok1983.github.io/acelya-icin/pong.html)
 2. [Asteroids: Uzayda Eylemsizlik Dersi](https://serkanok1983.github.io/acelya-icin/asteroids.html)

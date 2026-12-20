@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["durak-araligi-ve-erisim-suresi"] = {
   "field": "Toplum ve Ekonomi",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Durakları seyrekleştirmek, yolcunun hangi zamanını azaltıp hangisini artırır? Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir.",
-  "hook": "Otobüs daha az durursa araç içindeki yolculuğun kısalabilir. Peki evden çıkınca ne olur? İki komşu durağın arası 300 metreden 600 metreye çıktığında en uzakta oturan yolcu durağa kaç metre yürür?",
+  "tagline": "Kaldırılan durak komşunun yolunu uzatırken seninkini neden etkilemeyebilir? Evi 300 metreye getir. Aradaki iki durağı kaldırıp evi 600 metreye taşı.",
+  "hook": "Kaldırılan durak komşunun yolunu uzatırken seninkini neden etkilemeyebilir? Cadde üzerindeki beş durağın ikisi taşınacak. Bir arkadaşın 300 metre, diğeri 600 metre işaretinde oturuyor. İkisi de evinin önünden biniyor. Yeni düzen ikisine ne getirir?",
   "predict": "Eve en yakın durağa yürümek ortalama kaç dakika sürer?",
   "transfer": {
-    "prompt": "Bir tramvay hattında durak aralığı 400 metreden 800 metreye çıkıyor. Durakların tam ortasındaki bir okulun kapısı yeni düzenlemede durak önüne gelmiş. Öğrencilerin yürüyüşü uzar mı?",
-    "answer": "Okuldan çıkanların en yakın durağa uzaklığı 200 metreden sıfıra iner. Durak aralığının dörtte biri kuralı, yol boyunca eşit dağılmış yolcuların ortalamasını verir. Tek bir kapıdan çıkan kalabalık için kapının konumu belirleyicidir."
+    "prompt": "600 metrede bir durak bulunan caddede bütün evler iki durağın tam ortasındaysa ortalama kaç metredir?",
+    "answer": "Bütün yolcular 300 metre yürür, ortalama da 300 metredir. Dörtte bir kuralının gerektirdiği eşit dağılım burada yok."
   },
-  "bigIdea": "Yol boyunca eşit dağılan yolcular en yakın durağa yürür. En uzun yürüyüş durak aralığının yarısı, <strong>ortalama yürüyüş</strong> ise bu en uzun yolun yarısıdır. Böylece ortalama erişim uzaklığı iki durak arasındaki mesafenin dörtte biri olur.",
+  "bigIdea": "Eşit aralıklı durakların arasında yolcular eşit dağılıyorsa ortalama yürüyüş durak aralığının dörtte biridir. Tek bir evin yolu duraklara göre konumuyla belirlenir.",
   "story": [
     "Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun. Yaya en yakın durağa dakikada 75 metre yürür. Altı kilometrelik araç yolculuğunda her duruş, hızlanma ve yavaşlama dahil 24 saniye ekler. En sık durak düzeninde yolcunun hangi zaman bileşeni büyük olur?",
     "Bir durağı kaldırmadan önce hangi yolcuların yürüme mesafesinin olağan dışı artacağını gerçek sokak ağı üzerinde nasıl incelersin? Bu iki süre seyahatin farklı parçalarıdır. Trafik, yolcunun varış yönü, eğim ve yürüme güçlüğü değişirse sonuçlar da değişir. Hat başındaki duruş kaybı sayılmaz. Altı yüz metrelik düzende erişim neden artmayı sürdürür?"
@@ -30,31 +30,53 @@ window.ACELYA_DIGEST["durak-araligi-ve-erisim-suresi"] = {
     {
       "heading": "Modelin geçerli olduğu koşullar",
       "body": "Bu iki süre seyahatin farklı parçalarıdır. Trafik, yolcunun varış yönü, eğim ve yürüme güçlüğü değişirse sonuçlar da değişir. Hat başındaki duruş kaybı sayılmaz. Ardışık iki durağın hat boyunca birbirinden uzaklığı."
+    },
+    {
+      "heading": "Yarım aralığı ikiye böl",
+      "body": "İki durak arasında ortada duran kişi aralığın yarısını yürür. Aralığın sol yarısında evler eşit dağılırsa yürüyüş sıfırla bu en uzun uzaklık arasında eşit dağılır. Sağ yarı aynı dağılımı ters yönde tekrarlar.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Araca giden yüz metre</strong>",
+        "Duraklar 400 metre arayla dizili. En yakın durağa yürüyüşün ile aracın altı kilometrede duraklarda geçirdiği süreyi karşılaştır.",
+        "Aralığa eşit dağılan yolcular en yakın durağa ortalama 100 metre yürür. Dakikada 75 metre yürürsen bu bir dakika yirmi saniye sürer.",
+        "Araç 15 kez 24 saniye durursa toplam altı dakika bekler. Hat boyunca yolculuk yapan herkes bu süreyi paylaşır."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#karsilastirma\">Durak Aralığı ve Yürüme Payı grafiğine dön</a>. Yatay eksen duraklar arası uzaklık (m), düşey eksen dk. Kesikli çizgi Altı kilometrede duruş kaybı durumunu gösterir.",
+    "intro": "İlk soruda <a href=\"#iki-komsu\">Bir ev için en yakın durağı bul</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Bir ev için en yakın durağı bul",
+        "id": "deney-iki-komsu",
+        "predict": "Durak aralığı iki katına çıkınca herkes iki kat mı yürür?",
+        "do": "Evi 300 metreye getir. Aradaki iki durağı kaldırıp evi 600 metreye taşı.",
+        "observe": "İlk evin yürüyüşü 300 metreye yükselir. İkincide durak kapının önündedir.",
+        "explain": "İki durak eşit uzaklıktaysa çizim sağdakini seçiyor. Yolun uzunluğu bu seçime bağlı olarak değişmez."
+      },
       {
         "title": "Yakın durağın bedeli",
         "predict": "En sık durak düzeninde yolcunun hangi zaman bileşeni büyük olur?",
         "do": "“Duraklar arası uzaklık” sürgüsünde 200 m değerini seç. Ortalama erişim yürüyüşü ile Altı kilometrede duruş kaybı satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Duraklar arası uzaklık 200 m değerinde Ortalama erişim yürüyüşü için 0,667 dk, Altı kilometrede duruş kaybı için 12 dk okunur.",
-        "explain": "Duruş sayısı otuz olunca küçük kayıplar altı kilometre boyunca birikir."
+        "explain": "Duruş sayısı otuz olunca küçük kayıplar altı kilometre boyunca birikir.",
+        "id": "deney-yakin-duragin-bedeli"
       },
       {
         "title": "Yürüyüş ile duruşları ayır",
         "predict": "Dört yüz metreye çıkınca iki bileşen nasıl farklılaşır?",
         "do": "“Duraklar arası uzaklık” sürgüsünde 400 m değerini seç. Ortalama erişim yürüyüşü ile Altı kilometrede duruş kaybı satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Duraklar arası uzaklık 400 m değerinde Ortalama erişim yürüyüşü için 1,333 dk, Altı kilometrede duruş kaybı için 6 dk okunur.",
-        "explain": "Erişim bir yolcu için, duruş kaybı ise aynı sabit araç yolculuğu için hesaplanır. Birimleri ikisinde de dakikadır."
+        "explain": "Erişim bir yolcu için, duruş kaybı ise aynı sabit araç yolculuğu için hesaplanır. Birimleri ikisinde de dakikadır.",
+        "id": "deney-yuruyus-ile-duruslari-ayir"
       },
       {
         "title": "Seyrek durakların erişimi",
         "predict": "Altı yüz metrelik düzende erişim neden artmayı sürdürür?",
         "do": "“Duraklar arası uzaklık” sürgüsünde 600 m değerini seç. Ortalama erişim yürüyüşü ile Altı kilometrede duruş kaybı satırlarını ya da grafikteki işaretleri karşılaştır.",
         "observe": "Duraklar arası uzaklık 600 m değerinde Ortalama erişim yürüyüşü için 2 dk, Altı kilometrede duruş kaybı için 4 dk okunur.",
-        "explain": "Aralık büyüdükçe evlerin en yakın durağa ortalama uzaklığı doğrusal artar."
+        "explain": "Aralık büyüdükçe evlerin en yakın durağa ortalama uzaklığı doğrusal artar.",
+        "id": "deney-seyrek-duraklarin-erisimi"
       }
     ]
   },
@@ -73,14 +95,14 @@ window.ACELYA_DIGEST["durak-araligi-ve-erisim-suresi"] = {
     }
   ],
   "worked": {
-    "title": "Yürüyüş ile duruşları ayır",
-    "prompt": "Düz bir koridorda iki komşu durak arasındaki evler eşit dağılmış olsun. Yaya en yakın durağa dakikada 75 metre yürür. Altı kilometrelik araç yolculuğunda her duruş, hızlanma ve yavaşlama dahil 24 saniye ekler. Duraklar arası uzaklık 400 m için Ortalama erişim yürüyüşü ve Altı kilometrede duruş kaybı değerlerini hesaplayıp aradaki farkı açıkla.",
+    "title": "İki komşunun sabahı",
+    "prompt": "Duraklar 0, 300, 600, 900 ve 1.200 metrede. 300 ile 900’deki duraklar kalkarsa kim ne kadar yürür?",
     "steps": [
-      "Duraklar arası uzaklık 400 m için iki durumu aynı birimle yaz. Erişim süresi = s / (4 × 75). Altı kilometrede duruş kaybı = (6000 / s) × 0,4 dakika.",
-      "Dört yüz metrede ortalama yürüme yüz metre, süre 1,333 dakikadır. Araç on beş duruşta toplam 6 dakika kaybeder.",
-      "Çizelgenin 400 m satırında hesabı denetle. Ortalama erişim yürüyüşü için 1,333 dk, Altı kilometrede duruş kaybı için 6 dk okunur."
+      "İlk evden iki yöndeki durağa da 300 metre var.",
+      "Dakikada 75 metre hızla yürüyüş dört dakika sürer.",
+      "600’deki evin önünde hâlâ bir durak var."
     ],
-    "result": "Ortalama erişim yürüyüşü için 1,333 dk, Altı kilometrede duruş kaybı için 6 dk okunur. Erişim bir yolcu için, duruş kaybı ise aynı sabit araç yolculuğu için hesaplanır. Birimleri ikisinde de dakikadır."
+    "result": "İkinci kişi hiç yürümez. Caddeye eşit dağılan yolcular için ortalama 150 metre, yani iki dakikadır."
   },
   "misconceptions": [
     {
@@ -127,34 +149,34 @@ window.ACELYA_DIGEST["durak-araligi-ve-erisim-suresi"] = {
   },
   "quiz": [
     {
-      "question": "En yakın durağa ortalama mesafe hangi varsayım altında s/4 olur?",
+      "question": "Hangi bilgi tek bir evin yürüyüşünü hesaplamak için gereklidir?",
       "options": [
-        "Evler iki durak arasında düzgün dağılır",
-        "Bütün evler ortadadır",
-        "Bütün yolcular hattın başından biner"
+        "Evin duraklara göre konumu",
+        "Sadece toplam cadde uzunluğu",
+        "Araçtaki koltuk sayısı"
       ],
       "answer": 0,
-      "explanation": "Eşit aralıklı duraklarda ortalama erişim mesafesi durak aralığının dörtte biridir. Araçtaki duruş kaybı ise sabit hat uzunluğu için durak aralığına ters orantılıdır. Erişim bir yolcu için, duruş kaybı ise aynı sabit araç yolculuğu için hesaplanır. Birimleri ikisinde de dakikadır."
+      "explanation": "Aynı durak aralığında bir kişi durak önünde, diğeri iki durağın ortasında oturabilir."
     },
     {
-      "question": "Durak Aralığı ve Yürüme Payı örneğinde Duraklar arası uzaklık 200 m iken “Altı kilometrede duruş kaybı” için hangi değer elde edilir?",
+      "question": "Altı kilometrede her 200 metrede bir 24 saniye duran bir araç toplam ne kadar bekler?",
       "options": [
         "12 dk",
         "18 dk",
         "30 dk"
       ],
       "answer": 0,
-      "explanation": "Erişim süresi = s / (4 × 75). Altı kilometrede duruş kaybı = (6000 / s) × 0,4 dakika. Ortalama erişim yürüyüşü için 0,667 dk, Altı kilometrede duruş kaybı için 12 dk okunur."
+      "explanation": "30 duruşta 720 saniye, yani 12 dakika geçer."
     },
     {
-      "question": "Durak Aralığı ve Yürüme Payı örneğinde Duraklar arası uzaklık 600 m iken “Ortalama erişim yürüyüşü” için hangi değer elde edilir?",
+      "question": "Duraklar 600 metre arayla dizilmiş. Araya eşit dağılan yolcular dakikada 75 metre yürürse en yakın durağa ortalama kaç dakikada ulaşır?",
       "options": [
         "2 dk",
         "3 dk",
         "5 dk"
       ],
       "answer": 0,
-      "explanation": "Erişim süresi = s / (4 × 75). Altı kilometrede duruş kaybı = (6000 / s) × 0,4 dakika. Ortalama erişim yürüyüşü için 2 dk, Altı kilometrede duruş kaybı için 4 dk okunur."
+      "explanation": "Ortalama yürüyüş 600 / 4 = 150 metre. Dakikada 75 metreyle iki dakika sürer."
     }
   ],
   "next": [
@@ -181,5 +203,24 @@ window.ACELYA_DIGEST["durak-araligi-ve-erisim-suresi"] = {
       "note": "Hizmet sıklığı, erişim, güvenilirlik ve seyahat süresini yolcu açısından inceler."
     }
   ],
-  "revision": "Aralık 2026"
+  "revision": "Aralık 2026",
+  "reading": {
+    "question": "Kaldırılan durak komşunun yolunu uzatırken seninkini neden etkilemeyebilir?",
+    "intro": "Cadde üzerindeki beş durağın ikisi taşınacak. Bir arkadaşın 300 metre, diğeri 600 metre işaretinde oturuyor. İkisi de evinin önünden biniyor. Yeni düzen ikisine ne getirir?",
+    "lens": "Sarı yolun ucundaki kişiyi ve en yakın duraklarını bul. Çizimdeki en uzun yürüyüş ile altta yazan ortalamayı karşılaştır.",
+    "practice": "Bir evle caddeyi karşılaştır",
+    "takeaway": "Eşit aralıklı durakların arasında yolcular eşit dağılıyorsa ortalama yürüyüş durak aralığının dörtte biridir. Tek bir evin yolu duraklara göre konumuyla belirlenir."
+  },
+  "moments": {
+    "600 m": {
+      "at": 500,
+      "question": "Durakların ortasında duran kişi o anda ne kadar yürür?",
+      "description": "Aralık 450 metre. En uzak evin yürüyüşü 225 metre, ortalama ise 112,5 metre."
+    },
+    "450 m": {
+      "at": 500,
+      "question": "En uzun yürüyüşün yarısı bu karede kaç metre?",
+      "description": "Duraklar 375 metre aralıklı. En uzun yürüyüş 187,5 metre, onun yarısı 93,75 metre."
+    }
+  }
 };

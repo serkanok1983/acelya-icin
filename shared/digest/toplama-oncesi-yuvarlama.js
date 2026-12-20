@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
   "predict": "Beş levhanın her birini 1,2 diye yazdığında toplam 6,0 oluyor. Ölçtüğün sayıları yalnız en sonda yuvarlarsan aradaki fark kaç onda bir olur?",
   "transfer": {
-    "prompt": "Bir koşucunun üç turu da 12,46 saniye sürdü. Her turu saniyenin onda birine yuvarlayarak toplarsan resmî toplamı önce hesaplayıp sonra yuvarlayan hakemle aynı sonucu bulur musun?",
-    "answer": "Tur başına 12,5 saniye yazarsan toplam 37,5 saniye olur. Tam sürelerin toplamı 37,38 saniyedir ve tek seferde yuvarlandığında 37,4 çıkar. Aynı yöndeki üç küçük fark son basamağı değiştirdi."
+    "prompt": "1,21 ve 1,29 birimlik iki levhayı tek tek onda bire yuvarlamakla sonda yuvarlamak aynı sonucu verir mi?",
+    "answer": "İlkinde 1,2 + 1,3 = 2,5 bulurum. Tam toplam da 2,50’dir. Yuvarlamayla birinden eksilen yüzde bir diğerine eklendi."
   },
   "slug": "toplama-oncesi-yuvarlama",
   "title": "Toplamadan Önce mi Sonra mı Yuvarlamalı?",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Beş levhanın her birinde görünmez olan birkaç yüzde birlik payı büyüt, yan yana diz. Toplamı yazarken son basamakta neden fark oluştuğunu gör.",
-  "hook": "Beş levhayı uç uca dizerek maketine bir duvar yapıyorsun. Arkadaşın her levhanın boyunu onda bire yuvarlayıp 1,2 yazmış. Toplam 6,0 diye hesaplayıp buna göre bir boşluk bıraktın. Son levha yerine sığmıyor. Parçaları yeniden ölçmeden önce defterde hangi basamağı ararsın?",
-  "bigIdea": "Her ölçümü ayrı ayrı yuvarladığında küçük farklar toplanır. Tam değerleri son adıma kadar korursan toplamı yalnız bir kez yuvarlarsın. İki yöntem aynı sayıda basamakla yazılsa da başka sonuçlar verebilir.",
+  "tagline": "Bir levhada görünmeyen fark on levhada ne kadar büyür? Beş levhayla başla. Uzunluğu 1,24’ten 1,26’ya çıkarıp farkın işaretini izle.",
+  "hook": "Bir levhada görünmeyen fark on levhada ne kadar büyür? Defterine uzunlukları yalnız bir ondalık basamakla yazıyorsun. Her levha aynı kalıptan çıktığı için her satırda aynı rakamı siliyorsun. Bu küçük farklar kendiliğinden birbirini götürür mü?",
+  "bigIdea": "Yuvarlama her işlemde küçük bir fark yaratabilir. Bu farklar aynı yöndeyse birikir. Hesap boyunca eldeki basamakları koruyup gereken yuvarlamayı sonda yapmak birikimi önler.",
   "story": [
     "Cetvelin yüzdelik bölmelerini de okuyabildiğini düşün. İlk levha 1,24 birim. Defterdeki sütun yalnız onda birlere yer ayırdığı için 1,2 yazıyorsun. Ölçünün sonunda kalan dört küçük çizgiyi şimdilik sarıya boya. Bir levhada göze çarpmayan bu bölümden beş tane var.",
     "Sarı uçları büyütüp yan yana diz. İlk iki levhadan sekiz küçük kutu aldın. Üçüncüyü de eklediğinde on iki kutun oldu. Daha son iki levhaya gelmeden bir onda birlik çizgiyi aştın. Tek tek görünmeyen payların toplamda nasıl yeniden karşına çıktığını şimdi sayabilirsin."
@@ -31,11 +31,32 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
     {
       "heading": "Birbirini götüren hatalar",
       "body": "Her parçanın uzunluğu aynı olmak zorunda değil. Yan yana 1,24 ve 1,26 birimlik iki parça koy. Birini 1,2, öbürünü 1,3 yazınca birindeki 0,04 kayıp öbüründeki 0,04 fazlayla dengeleniyor. Böyle bir dengeyi ölçüleri görmeden varsayamazsın."
+    },
+    {
+      "heading": "İşaret değiştiren fark",
+      "body": "1,24 sayısını 1,2’ye yuvarlamak dört yüzde bir eksiltir. 1,26’yı 1,3’e yuvarlamak dört yüzde bir ekler. Birer tane kullanırsan bu iki fark birbirini götürür. Tek boy levhalarda aynı işaret art arda geldiğinden böyle bir dengeleme yoktur.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Bir karışık sıranın toplamı</strong>",
+        "Üç çıta 1,24 cm, iki çıta 1,26 cm. Önce her birini, sonra yalnız toplamı onda bir santimetreye yuvarla.",
+        "Üç kısa çıtayı 1,2 cm, iki uzun çıtayı 1,3 cm yaz. 3 × 1,2 + 2 × 1,3 = 6,2 cm.",
+        "Tam değerlerde 3 × 1,24 + 2 × 1,26 = 3,72 + 2,52 = 6,24 cm.",
+        "6,24 değerini en yakın onda birliğe yuvarla. 6,2 cm bulursun.",
+        "Her iki hesapta 6,2 cm elde ettin. İlk yöntemde üç kaybın ikisi karşı yöndeki iki artışla dengelendi."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çıta uzunluğunu değiştir.</a> Bu kez parçalar santimetreyle ölçülüyor. Kesikli çizgi beş tam ölçünün toplamı. Önce hangi işaretin bu çizginin solunda, hangisinin sağında kaldığını oku.",
+    "intro": "İlk soruda <a href=\"#onda-bir\">Küçük payları bir araya getir</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Küçük payları bir araya getir",
+        "id": "deney-onda-bir",
+        "predict": "Her levhayı onda bire yuvarlamak toplamı yalnızca küçültür mü?",
+        "do": "Beş levhayla başla. Uzunluğu 1,24’ten 1,26’ya çıkarıp farkın işaretini izle.",
+        "observe": "Soldaki eksilen paylar yerini sağdaki eklenen paylara bırakır. −0,2 farkı +0,2 olur.",
+        "explain": "Her kutu bir yüzde birliktir. Fark, önce yuvarlanan toplamdan sonda yuvarlanan toplam çıkarılarak bulunur. Tam ortada üst komşuyu seçiyoruz."
+      },
       {
         "id": "deney-asagi-yuvarlanan-citalar",
         "title": "Aynı yöne beş küçük kayıp",
@@ -77,14 +98,14 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
     }
   ],
   "worked": {
-    "title": "Bir karışık sıranın toplamı",
-    "prompt": "Üç çıta 1,24 cm, iki çıta 1,26 cm. Önce her birini, sonra yalnız toplamı onda bir santimetreye yuvarla.",
+    "title": "Aynı kalıptan beş levha",
+    "prompt": "1,26 birimlik beş levha için önce ve sonra yuvarlamayla ne bulursun?",
     "steps": [
-      "Üç kısa çıtayı 1,2 cm, iki uzun çıtayı 1,3 cm yaz. 3 × 1,2 + 2 × 1,3 = 6,2 cm.",
-      "Tam değerlerde 3 × 1,24 + 2 × 1,26 = 3,72 + 2,52 = 6,24 cm.",
-      "6,24 değerini en yakın onda birliğe yuvarla. 6,2 cm bulursun."
+      "Onda bire yuvarlanan tek levha 1,3 birim olur.",
+      "Önce yuvarladığında 5 × 1,3 = 6,5 çıkar.",
+      "Tam uzunluklarla 5 × 1,26 = 6,30 bulursun."
     ],
-    "result": "Her iki hesapta 6,2 cm elde ettin. İlk yöntemde üç kaybın ikisi karşı yöndeki iki artışla dengelendi."
+    "result": "Sonda yuvarlayınca 6,3 yazarsın. Önce yuvarlamak toplamı 0,2 birim büyüttü."
   },
   "misconceptions": [
     {
@@ -131,14 +152,14 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
   },
   "quiz": [
     {
-      "question": "Beş çıtanın her biri 1,08 cm ise önce tek tek onda bire yuvarlananların toplamı kaçtır?",
+      "question": "Aynı yönde yapılan küçük yuvarlama hataları için ne beklenir?",
       "options": [
-        "5,0 cm",
-        "5,4 cm",
-        "5,5 cm"
+        "Her zaman sıfırlanırlar",
+        "Toplamı hiç etkilemezler",
+        "Toplamda birikebilirler"
       ],
       "answer": 2,
-      "explanation": "1,08 değeri 1,1 olur. Beş kez 1,1 cm toplam 5,5 cm eder."
+      "explanation": "Aynı işaretli farklar toplanır. Ölçü sayısı artınca toplam fark büyüyebilir."
     },
     {
       "question": "Beş tane 1,08 cm ölçüsünü toplayıp yalnız sonda onda bire yuvarlarsan kaç bulursun?",
@@ -197,5 +218,12 @@ window.ACELYA_DIGEST["toplama-oncesi-yuvarlama"] = {
       "question": "Üç sarı pay 0,1’e ulaşmadı. Buna rağmen onda bire yuvarlanmış toplam neden değişti?",
       "description": "Altı kutu 0,06 birim eder. 3,66 sayısı 3,7’ye daha yakın. Bütün bir onda bir birikmeden de sonuç yukarı yuvarlanabilir."
     }
+  },
+  "reading": {
+    "question": "Bir levhada görünmeyen fark on levhada ne kadar büyür?",
+    "intro": "Defterine uzunlukları yalnız bir ondalık basamakla yazıyorsun. Her levha aynı kalıptan çıktığı için her satırda aynı rakamı siliyorsun. Bu küçük farklar kendiliğinden birbirini götürür mü?",
+    "lens": "Levhaların ucundaki sarı payları izle. Hangi adımda toplamı onda bire yuvarladığında farklı bir sonuç çıkıyor?",
+    "practice": "Yüzde birlikleri izle",
+    "takeaway": "Yuvarlama her işlemde küçük bir fark yaratabilir. Bu farklar aynı yöndeyse birikir. Hesap boyunca eldeki basamakları koruyup gereken yuvarlamayı sonda yapmak birikimi önler."
   }
 };

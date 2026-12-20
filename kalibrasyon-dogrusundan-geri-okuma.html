@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?">
+  <meta name="description" content="Ekranda 54 yazıyorsa sıcaklık neden 40 derece olabilir? Göstergeyi 54 yap. Duyarlılığı 1,3’ten 2’ye çıkarıp kesikli çizgiyi izle.">
   <title>Kalibrasyon Doğrusunu Tersten Okumak</title>
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
@@ -17,6 +17,26 @@
 <body class="app-page" data-page="kalibrasyon-dogrusundan-geri-okuma">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Kalibrasyon Doğrusunu Tersten Okumak</h1><p>Sıfır noktasında iki derece fazla okuyan termometrede her değerden iki çıkarmak yeter mi?</p></header>
+    <section class="field-study" data-after-concepts id="kalibrasyon-kesi" aria-labelledby="kalibrasyon-kesi-baslik">
+  <h3 id="kalibrasyon-kesi-baslik">Doğruyu tersten izle</h3>
+  <p>Göstergeyi 54 yap. Duyarlılığı 1,3’ten 2’ye çıkarıp kesikli çizgiyi izle.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Gösterge değerinden kalibrasyon doğrusuna, oradan sıcaklık eksenine uzanan yol" aria-describedby="kalibrasyon-kesi-sonuc">
+    <defs><linearGradient id="kalibrasyon-kesi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#kalibrasyon-kesi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="kalibrasyon-kesi-a">Gösterge <b></b></label><input id="kalibrasyon-kesi-a" type="range" min="10" max="90" step="1" value="54" data-unit=" birim"></div>
+  <div class="field-row"><label for="kalibrasyon-kesi-b">Duyarlılık <b></b></label><input id="kalibrasyon-kesi-b" type="range" min="1" max="2" step="0.1" value="1.3" data-unit=" birim/°C"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Göstergeyi yükselt">Göstergeyi yükselt</button>
+    <label for="kalibrasyon-kesi-hiz">Hız</label>
+    <select id="kalibrasyon-kesi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="kalibrasyon-kesi-sonuc" for="kalibrasyon-kesi-a kalibrasyon-kesi-b"></output>
+  <p>Alt eksen sıcaklık, sol eksen okuma. Hesap doğrunun geçerli olduğu bölgeyi ve kaymanın sabit kaldığını varsayıyor.</p>
+</section>
     <section id="inceleme" class="lesson-lab olcum-bench" aria-labelledby="inceleme-baslik" data-olcum-model="calibration">
       <h2 id="inceleme-baslik">Kalibrasyon doğrusu nasıl okunur?</h2>
       <p>Sınıftaki sensör 0 °C banyoda 2, 25 °C banyoda 28, 50 °C banyoda 54 gösteriyor. Geri kalan iki referans da aynı doğru üzerinde. Bir su örneği için yalnızca ham göstergeyi biliyorsun. Referanslarla kurduğun ilişkiyi kullanarak örneğin sıcaklığını bul.</p>
@@ -39,5 +59,19 @@
     </section>
     <section class="lesson-explanation"><h2>Sonucu nasıl yorumlamalı?</h2><p>Bilinen sıcaklığa T, göstergeye G diyelim. İki referans arasındaki gösterge artışı 26, gerçek artış 25 derecedir. Böylece G = 2 + 1,04T yazılır. Bilinmeyen sıcaklığı bulmak için önce ofseti çıkar, sonra eğime böl.</p><p>Model referanslardaki dağılımı sıfır sayar. Gerçek kalibrasyonda referansların belirsizliği, tekrarlanabilirlik ve doğrudan sapma incelenir. Referans aralığının dışında aynı doğruyu uzatmak ayrıca gerekçelendirilmelidir.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("kalibrasyon-kesi", ({line,label,dot,fmt,mint,gold,blue},r,b)=>{
+ const x=v=>48+3*v,y=t=>188-1.7*t,u=(r-2)/b;
+ line(48,26,48,188);line(48,188,318,188);
+ line(48,y(2),x(90/b),y(92),mint,3);
+ line(48,y(r),x(u),y(r),gold,3);line(x(u),y(r),x(u),188,gold,2,"4 4");
+ dot(x(u),y(r),6,gold);dot(48,y(2),5,blue);
+ label(23,y(r)+5,r,gold);label(26,191,"2",blue);
+ label(x(u),209,fmt(u),gold);
+ label(176,235,"Sıcaklık  "+fmt(u)+" °C",mint,17);
+ return "Önce "+r+" − 2 = "+(r-2)+". Ardından "+(r-2)+" ÷ "+fmt(b)+" ≈ "+fmt(u)+" °C.";
+});
+</script>
 </body>
 </html>

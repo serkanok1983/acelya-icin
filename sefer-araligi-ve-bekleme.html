@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sefer Aralığı ve Durakta Bekleme · Açelya’nın Yeri</title>
-  <meta name="description" content="Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler? Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar.">
+  <meta name="description" content="Bir otobüs hattında ortalama bekleme artarken beş dakikayı aşanların payı aynı kalabilir mi? Alttaki ilk aralığı 5 yap. Bekleme sınırını 5’ten 10’a çıkar.">
   <link rel="stylesheet" href="shared/theme.css">
   <link rel="stylesheet" href="shared/lesson-lab.css">
   <link rel="stylesheet" href="shared/cevre-karsilastirma.css">
@@ -16,6 +16,26 @@
 <body class="app-page" data-page="sefer-araligi-ve-bekleme">
   <main class="app-content lesson">
     <header class="lesson-intro"><h1>Sefer Aralığı ve Durakta Bekleme</h1><p>Aynı sayıda otobüs geçen iki durakta rastgele gelen bir yolcu neden farklı süre bekler?</p></header>
+    <section class="field-study" data-after-concepts id="bekleme-payi" aria-labelledby="bekleme-payi-baslik">
+  <h3 id="bekleme-payi-baslik">Kimin bekleyişi uzuyor?</h3>
+  <p>Alttaki ilk aralığı 5 yap. Bekleme sınırını 5’ten 10’a çıkar.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki tarifede sınırdan daha uzun beklemeye yol açan geliş anları" aria-describedby="bekleme-payi-sonuc">
+    <defs><linearGradient id="bekleme-payi-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#bekleme-payi-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="bekleme-payi-a">Bekleme sınırı <b></b></label><input id="bekleme-payi-a" type="range" min="0" max="20" step="0.5" value="5" data-unit=" dk"></div>
+  <div class="field-row"><label for="bekleme-payi-b">Alttaki ilk aralık <b></b></label><input id="bekleme-payi-b" type="range" min="2" max="10" step="1" value="5" data-unit=" dk"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Bekleme sınırını artır">Bekleme sınırını artır</button>
+    <label for="bekleme-payi-hiz">Hız</label>
+    <select id="bekleme-payi-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="bekleme-payi-sonuc" for="bekleme-payi-a bekleme-payi-b"></output>
+  <p>İşaretler araçların uğradığı dakikalardır. Sarı parçalar yolcuların durağa geldiği anları gösterir.</p>
+</section>
     <section class="lesson-lab cevre-lab" id="karsilastirma" data-input-unit="dk" data-unit="dk" aria-labelledby="karsilastirma-baslik">
       <h2 id="karsilastirma-baslik">Uzun aralığın ağırlığı</h2>
       <p>İki hatta uzun bir gün boyunca saatte aynı sayıda sefer yapılıyor. Birinde otobüsler eşit aralıklarla, öbüründe ise kısa ve uzun aralıklarla geliyor. Yolcu tarifeye bakmadan durağa geliyor ve ilk otobüse binebiliyor.</p>
@@ -45,5 +65,24 @@
     </section>
     <section><h2>Hesabın dayanağı</h2><p>Uzun aralığa denk gelme olasılığı aralığın uzunluğuyla artar. Yolcunun ortalama beklemesi, sefer aralıklarının basit ortalamasının yarısını aşabilir.</p><p>Bekleme = aralık karelerinin toplamı / (2 × aralıkların toplamı). Eşit aralıklı hatta h/2, değişken aralıklı hatta 5h/8 elde edilir.</p><p>İniş biniş süreleri, kapasite ve yolcunun tarifeye göre evden çıkması hesaba katılmadı. Kısa aralık h/2, uzun aralık 3h/2 alınmıştır.</p></section>
   </main>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("bekleme-payi", ({line,label,box,dot,gold,mint,fmt},t,m)=>{
+ const x=v=>26+15*v;
+ let ans;
+ for(const [j,b] of [[0,10],[1,m]]){
+  const y=50+j*103;
+  let sum=0;
+  for(const [u,v] of [[0,b],[b,20]]){
+   const w=Math.max(0,v-u-t);sum+=w;
+   box(x(u),y,(v-u)*15,19,"#35516a",0);
+   if(w)box(x(u),y,15*w,19,gold,0);
+  }
+  for(const v of [0,b,20]){label(x(v),y-14,v,mint);line(x(v),y-3,x(v),y+22,mint,2)}
+  label(176,y+48,"Sınırı aşan  %"+fmt(sum*5),gold,17);ans=sum;
+ }
+ return "Alt hatta "+fmt(ans)+" dakikalık geliş aralığı sınırı aşan beklemeye yol açıyor. Toplam süre içindeki payı %"+fmt(ans*5)+".";
+});
+</script>
 </body>
 </html>

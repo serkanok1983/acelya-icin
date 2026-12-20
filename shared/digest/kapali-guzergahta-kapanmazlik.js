@@ -3,16 +3,16 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
   "slug": "kapali-guzergahta-kapanmazlik",
   "predict": "İlk üç kenarı doğuya 103, kuzeye 100 ve batıya 100 metre ölçtün. Seçtiğin kuzey farkıyla son noktadan başlangıca en kısa bağlantı kaç metre olacak?",
   "transfer": {
-    "prompt": "Haritada dolaşıp aynı noktaya dönen iki ekipten birinin hesabı 3 metre doğuda ve 4 metre kuzeyde, ötekininki 5 metre batıda bitiyor. Hangisinin kapanmazlığı daha büyük?",
-    "answer": "İlk ekibin iki bileşeni dik üçgenin kenarlarıdır. Pisagor bağıntısıyla bileşkenin uzunluğunu 5 metre bulursun. İki ekipte kapanmazlığın büyüklüğü aynı olsa da yönleri farklıdır."
+    "prompt": "Dörtgen bir parkta doğuya ve batıya giden kenarları eşit miktarda uzun ölçtüysen yol yine kapanabilir mi?",
+    "answer": "Karşı yönlerdeki eşit hatalar birbirini silebilir. Kapanmazlığın sıfır olması kenarların hepsinin doğru ölçüldüğünü kanıtlamaz."
   },
   "title": "Kapalı Güzergâhta Kapanmazlık",
   "field": "Yer ve Çevre Bilimleri",
   "level": "Lise–Lisans",
   "minutes": 25,
-  "tagline": "Bahçenin dört kenarını ölçerek ilk kazığa dön. Hesabın neden birkaç metre ötede bittiğini bulmak için açıklığı iki yöne ayır.",
-  "hook": "Bahçeyi dolaşıp çıktığın yerdeki sarı kazığa elini koydun. Ölçülerini kâğıda geçirince son çizgin kazığın birkaç metre ötesinde bitti. Nerede durduğunu biliyorsun. Peki çizimin ne kadar saptığını nasıl ölçersin?",
-  "bigIdea": "Kapalı bir yürüyüşün sonunda doğu ile batı, kuzey ile güney doğrultusundaki adımlar birbirini dengelemeli. Hesapta kalan iki fark bir ok oluşturur. Bu okun boyu doğrusal kapanmazlığı, ucu ise hesaplanan son konumu gösterir.",
+  "tagline": "Başladığın kazığa vardın ama çizdiğin yol niçin kapanmadı? Kuzey farkını 4’te tut. Doğu farkını 3’ten −3’e taşı. Sonra ikisini de sıfırla.",
+  "hook": "Başladığın kazığa vardın ama çizdiğin yol niçin kapanmadı? Bir alanın çevresini dolaşıp başlangıç kazığına dokundun. Notlarını kullanarak rotayı çizdiğinde son nokta kazığın biraz sağında ve yukarısında kalıyor. Bu açıklığı neyle ölçeceksin?",
+  "bigIdea": "Kapanmazlık, hesaplanan son noktanın olması gereken konumdan sapmasıdır. Dik bileşenler için uzunluğu Pisagor bağıntısıyla bulursun. Tek başına bu uzunluk hatanın kaynağını göstermez.",
   "story": [
     "Bahçeyi dolaşırken bir kişi her kenarı ölçüyor, öteki kareli kâğıda çiziyor. Doğuya giden adımlar sağa, batıya gidenler sola çiziliyor. Bu örnekte her köşede dik açıyla dönülüyor. Kâğıttaki bir çizginin bitişi bir sonraki çizginin başlangıcı oluyor.",
     "Sarı kazığa dönünce kâğıdı incele. İlk ölçüm 103 m doğu, üçüncü ölçüm 100 m batı yönünde. Yatayda hâlâ 3 m açık kalmış. Güneye giden son kenarın boyu bu farkı kapatabilir mi? Karar vermeden önce kapanmayan son iki noktayı büyüteçte birleştir."
@@ -31,31 +31,56 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
     {
       "heading": "Ok neyi söylemez?",
       "body": "Hesabın kazığın 3 m doğusunda bitmesi, doğuya yaptığın ölçümün tam 3 m fazla olduğunu göstermez. Doğuyu doğru ölçüp batıyı 3 m eksik yazmış olabilirsin. Birden çok ölçüye dağılmış küçük sapmalar da aynı açıklığı doğurur. Nedeni ayırt etmek için ayrı bir ölçüm gerekir."
+    },
+    {
+      "heading": "Hangi yöne dönmeli?",
+      "body": "Doğu ve kuzey farklarını hesaplarken artı işaretleri doğu ve kuzey için kullan. Son noktadan başlangıca dönen vektörün bileşenleri bu farkların ters işaretlisidir. Bu ok toplam uyuşmazlığı gösterir. Ölçüm hatasını tek bir kenara yüklemen gerektiği anlamına gelmez.",
+      "more": "Bir örnek daha çöz",
+      "further": [
+        "<strong>Son kenarı yeniden ölç</strong>",
+        "Yatay fark 3 m doğu yönünde. Kuzeye 100 m gittin, güneye 96 m döndün. Son kenarı yeniden ölçüp 100 m bulursan açıklık kaç metre azalır?",
+        "İlk durumda kuzey farkı 100 − 96 = 4 m.",
+        "Eski açıklık √(3² + 4²) = 5 m.",
+        "Yeni kuzey farkı 100 − 100 = 0 m. Yeni açıklık √(3² + 0²) = 3 m.",
+        "Açıklığın ne kadar azaldığını bul. 5 − 3 = 2 m.",
+        "Son kenar 4 m uzadı. Bileşkenin boyu yalnız 2 m kısaldı."
+      ]
     }
   ],
   "lab": {
-    "intro": "<a href=\"#inceleme\">Çizimi aç</a>. Doğu farkı 3 m’de sabit. Sürgüden hesaplanan son noktanın başlangıcın ne kadar kuzeyinde ya da güneyinde kalacağını seç. Önce yönü, sonra uzaklığı tahmin et.",
+    "intro": "İlk soruda <a href=\"#donus-vektoru\">Başlangıca döndüren oku bul</a> alıştırmasına dön. Ardından ikinci uygulamadaki gözlemlerinle karşılaştır.",
     "experiments": [
+      {
+        "title": "Başlangıca döndüren oku bul",
+        "id": "deney-donus-vektoru",
+        "predict": "Son nokta üç metre doğu yerine üç metre batıda kalsaydı dönüş yolunun uzunluğu değişir miydi?",
+        "do": "Kuzey farkını 4’te tut. Doğu farkını 3’ten −3’e taşı. Sonra ikisini de sıfırla.",
+        "observe": "İki uçta ok beş metre uzunluğunda. İki fark birden sıfır olunca oka gerek kalmaz.",
+        "explain": "Yeşil nokta başlangıç, sarı nokta hesaplanan bitiş. Geziyi büyüteçten görür gibi yalnız kazığın yakın çevresine bakıyorsun."
+      },
       {
         "title": "Güneydoğuda kapanmazlık",
         "predict": "Kuzey farkını −8 m seçersen son nokta kazığın hangi tarafında kalır? Açıklık 8 metreden uzun olur mu?",
         "do": "Sürgüyü −8 m’ye indir. İki bileşenin işaretini not et. Başlangıçtan son noktaya giden çizgiyi izle.",
         "observe": "Son nokta 3 m doğuda ve 8 m güneyde. Doğrusal kapanmazlık yaklaşık 8,544 m.",
-        "explain": "Kuzey farkının eksi olması güneye gittiğini gösteriyor. √(3² + 8²) = √73, iki dik kenardan da büyük."
+        "explain": "Kuzey farkının eksi olması güneye gittiğini gösteriyor. √(3² + 8²) = √73, iki dik kenardan da büyük.",
+        "id": "deney-guneydoguda-kapanmazlik"
       },
       {
         "title": "Tek bileşen kaldığında",
         "predict": "Yalnızca kuzey farkını değiştirerek çizgiyi başlangıcına tam döndürebilir misin?",
         "do": "−8 m’den 0 m’ye doğru ilerle. Uzaklığın aldığı en küçük değeri bul.",
         "observe": "Kuzey farkı sıfıra gelince geriye 3 m doğu farkı kaldı. Açıklık da 3 m oldu.",
-        "explain": "Toplamın ilk terimi her zaman 3². İkinci terim en az sıfır olabilir. Bu yüzden açıklık 3 metrenin altına inmez."
+        "explain": "Toplamın ilk terimi her zaman 3². İkinci terim en az sıfır olabilir. Bu yüzden açıklık 3 metrenin altına inmez.",
+        "id": "deney-tek-bilesen-kaldiginda"
       },
       {
         "title": "Artığın yönünü çevir",
         "predict": "Kuzey farkının işaretini değiştirdiğinde son noktanın hangi özelliği aynı kalır?",
         "do": "−8 ve +8 m’yi sırayla seç. Son noktanın dikey yerini ve sonuçtaki sayıyı karşılaştır.",
         "observe": "Nokta güneydoğudan kuzeydoğuya geçti. İki konumda da açıklık yaklaşık 8,544 m.",
-        "explain": "−8 ile +8’in kareleri eşit. Son noktalar birbirinden 16 m uzakta olmasına rağmen ikisi de kazığa aynı uzaklıkta."
+        "explain": "−8 ile +8’in kareleri eşit. Son noktalar birbirinden 16 m uzakta olmasına rağmen ikisi de kazığa aynı uzaklıkta.",
+        "id": "deney-artigin-yonunu-cevir"
       }
     ]
   },
@@ -74,15 +99,14 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
     }
   ],
   "worked": {
-    "title": "Son kenarı yeniden ölç",
-    "prompt": "Yatay fark 3 m doğu yönünde. Kuzeye 100 m gittin, güneye 96 m döndün. Son kenarı yeniden ölçüp 100 m bulursan açıklık kaç metre azalır?",
+    "title": "Aynı boyda iki ok",
+    "prompt": "İki güzergâhtan biri üç metre doğuda, diğeri üç metre batıda bitti. İkisi de dört metre kuzeyde. Dönüşler aynı mı?",
     "steps": [
-      "İlk durumda kuzey farkı 100 − 96 = 4 m.",
-      "Eski açıklık √(3² + 4²) = 5 m.",
-      "Yeni kuzey farkı 100 − 100 = 0 m. Yeni açıklık √(3² + 0²) = 3 m.",
-      "Açıklığın ne kadar azaldığını bul. 5 − 3 = 2 m."
+      "Doğu farkları +3 ve −3. Kuzey farkları +4.",
+      "Her iki durumda da kareler toplamı 9 + 16 = 25.",
+      "İki okun boyu da √25 = 5 metredir."
     ],
-    "result": "Son kenar 4 m uzadı. Bileşkenin boyu yalnız 2 m kısaldı."
+    "result": "İlk ok güneybatıya, ikincisi güneydoğuya döner. Aynı uzunluk, aynı yönü garanti etmez."
   },
   "misconceptions": [
     {
@@ -129,14 +153,14 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
   },
   "quiz": [
     {
-      "question": "Kuzey bileşeni 0 ve doğu +3 m ise doğrusal kapanmazlık nedir?",
+      "question": "İki dik bileşenden biri sıfırsa kapanmazlığın uzunluğu nedir?",
       "options": [
-        "0 m",
-        "9 m",
-        "3 m"
+        "Her koşulda sıfır",
+        "Öteki bileşenin iki katı",
+        "Öteki bileşenin mutlak değeri"
       ],
       "answer": 2,
-      "explanation": "Artık yalnızca doğu eksenindeyse vektör uzunluğu o bileşenin mutlak değeridir."
+      "explanation": "Sıfır bileşenin karesi toplama katkı yapmaz. Karekök negatif olmayan uzaklığı verir."
     },
     {
       "question": "Kuzey bileşeninin yalnızca işaretini çevirmek hangi özelliği korur?",
@@ -195,5 +219,12 @@ window.ACELYA_DIGEST["kapali-guzergahta-kapanmazlik"] = {
       "question": "Batı yönündeki 100 metrelik kenar bitti. Güneye 100 metre dönersen kazığa ulaşır mısın?",
       "description": "Kuzey farkı kapanacak. Doğuya 103 metre gidip batıya 100 metre döndüğün için hesap yine 3 metre doğuda bitecek."
     }
+  },
+  "reading": {
+    "question": "Başladığın kazığa vardın ama çizdiğin yol niçin kapanmadı?",
+    "intro": "Bir alanın çevresini dolaşıp başlangıç kazığına dokundun. Notlarını kullanarak rotayı çizdiğinde son nokta kazığın biraz sağında ve yukarısında kalıyor. Bu açıklığı neyle ölçeceksin?",
+    "lens": "Son kenardan sonra başlangıçla bitişi büyüteçte bul. Önce doğu, sonra kuzey farkını oku. İki noktayı birleştiren en kısa çizgiyi izle.",
+    "practice": "Başlangıca döndüren yönü belirle",
+    "takeaway": "Kapanmazlık, hesaplanan son noktanın olması gereken konumdan sapmasıdır. Dik bileşenler için uzunluğu Pisagor bağıntısıyla bulursun. Tek başına bu uzunluk hatanın kaynağını göstermez."
   }
 };
