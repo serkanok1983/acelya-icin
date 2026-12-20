@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Elektromanyetik Dalgalar ve Polarizasyon: Malus, Brewster, Dalga Plakaları</title>
-<meta name="description" content="Işık enine bir dalgadır ve elektrik alanının hangi yönde titreştiği ölçülebilir. Alan ucunun elipsinden Malus yasasına, Brewster açısından dalga plakalarına polarizasyonun fiziği.">
+<meta name="description" content="Çapraz süzgeçlerin arasına bir süzgeç daha koy. Açısını değiştirerek karanlık ekranın en çok ne zaman aydınlandığını bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -60,6 +60,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page canvas.pz-canvas.is-wide{aspect-ratio:1.6}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -67,7 +68,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="elektromanyetik-dalgalar-ve-polarizasyon">
 <main class="app-content">
 <h1>Elektromanyetik Dalgalar ve Polarizasyon</h1>
-<p class="hint">Işık enine bir dalgadır: elektrik alanı yayılma yönüne dik bir düzlemde salınır. Bu salınımın çizdiği biçim, yani doğru, çember ya da elips, ışığın polarizasyonudur. Burada alanın ucunu izleyip elipsini ölçecek, polarizörlerden fotonları tek tek geçirip Malus yasasını sayacak, yansımanın p bileşeninin sustuğu Brewster açısını sınır koşullarından bulacak ve bir kristal levhanın doğrusal ışığı nasıl dairesele çevirdiğini hem Jones matrisleriyle hem de ayrı bir alan benzetimiyle göreceksin. Her kartta ölçülen değer kuramın yanında durur.</p>
+<section class="field-study" data-after-concepts id="uc-suzgec" aria-labelledby="uc-suzgec-baslik">
+  <h3 id="uc-suzgec-baslik">Işığı geri getir</h3>
+  <p>Yatay kutuplanmış ışığın şiddeti 100 birim. Son süzgecin ekseni dikey. Araya üçüncü bir süzgeç koyarsan karanlık ekranı en çok hangi açıda aydınlatırsın?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Üç iletim ekseni, ara çıkış ve en sondaki ışık şiddeti" aria-describedby="uc-suzgec-sonuc">
+    <defs><linearGradient id="uc-suzgec-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#uc-suzgec-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="uc-suzgec-a">Ara eksenin açısı <b></b></label><input id="uc-suzgec-a" type="range" min="0" max="90" step="1" value="30" data-unit="°"></div>
+  <label for="uc-suzgec-b"><input type="checkbox" id="uc-suzgec-b">Ara süzgeci çıkar</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Ekseni döndür">Ekseni döndür</button>
+    <label for="uc-suzgec-hiz">Hız</label>
+    <select id="uc-suzgec-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="uc-suzgec-sonuc" for="uc-suzgec-a uc-suzgec-b"></output>
+  <p>Her disk, ışığın ilerlediği yönden görülüyor. Okun eksene düşen payı alanı verir. Işık şiddetini bulurken bu payın karesini al.</p>
+</section>
 
 <div class="pz-tabs" role="tablist" aria-label="Polarizasyon deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-pd" role="tab" aria-controls="panel-pd" aria-selected="true" tabindex="0">01 · Düzlem dalga ve polarizasyon durumu</button>
@@ -213,7 +233,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="pz-bottom"><article><h2>Çeyrek dalga plakası nasıl dairesel yapar?</h2><p class="pz-note">Çift kırıcı bir kristalde iki dik eksen boyunca ışık farklı hızla ilerler. Hızlı eksene 45°'de gelen doğrusal ışık iki eşit bileşene ayrılır. Levha, yavaş bileşeni dörtte bir periyot geciktirecek kalınlıktaysa çıkışta eşit genlikli ve 90° faz farklı iki bileşen kalır: tam 01. sekmedeki dairesel durum. Aynı levha 0°'de ışığı hiç değiştirmez; arada eliptik ışık verir. Kuvars için Δn yalnız 0,009 olduğundan 590 nm'de çeyrek dalga levhası 16 µm kalınlığındadır; kalsitte Δn = 0,172 olduğundan yalnız 0,86 µm gerekir ve bu kadar ince bir kalsit levhayı işlemek çok zordur.</p></article><article><h2>Şekerin döndürdüğü ışık</h2><p class="pz-note">Sakaroz molekülü kirallidir: ayna görüntüsüyle çakışmaz. Böyle maddelerin çözeltileri doğrusal polarizasyonu, derişim ve yol uzunluğuyla orantılı bir açıyla döndürür (optik etkinlik). Sakarozun özgül dönmesi sodyum D çizgisinde ve 20 °C'de +66,37° mL g⁻¹ dm⁻¹'dir; artı işareti, kaynağa bakan gözlemciye göre saat yönünde dönme demektir. Şeker endüstrisinde polarimetreyle derişim ölçümü bu ilkeye dayanır. Doğrusal ışık iki zıt dairesel bileşenin toplamıdır; kiral ortam bu iki bileşene farklı kırılma indisi gösterir ve aradaki faz farkı polarizasyon düzlemini döndürür.</p></article></div>
 </section>
 
-<details class="pz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="pz-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; on binden büyük tam sayılarda binler boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Açılar derecedir. Foton sayımı tohumlu bir üreteçle (mulberry32) yapılır: aynı tohum aynı sayımı verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; boşluk tuşu 01. sekmenin canlandırmasını durdurur. Hesap çekirdeği <code>window.PolarizationLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Bütün dalgalar tek frekanslı ve tam polarizedir (Malus sekmesindeki polarize olmamış kaynak dışında). Ortamlar doğrusal, kayıpsız ve manyetik değildir. Polarizörler ideal, levhalar yansımasızdır. Şekerin özgül dönmesinin dalga boyuyla değişimi tek terimli Drude yaklaşımıyla, [α](λ) = [α]D·(589 nm/λ)² diye alınmıştır; bu bir öğretim yaklaşımıdır. Levhanın Δn değeri dalga boyuyla sabit tutulmuştur.</p>
 <ul>
@@ -948,6 +968,27 @@ pdCompute(); mlCompute(); frCompute(); wpCompute();
 setTab('pd');
 requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("uc-suzgec", ({dot,line,box,label,arrow,mint,gold,grid,blue,pi,fmt},a,removed)=>{
+  const t=a*pi/180, mid=removed?1:Math.cos(t)**2, end=removed?0:mid*Math.sin(t)**2;
+  [[58,0,1,"Giriş"],[176,t,mid,removed?"Arada hava":"Ara çıkış"],[294,pi/2,end,"Ekran"]].forEach(([x,r,v,s],i)=>{
+    label(x,25,s);
+    dot(x,88,43,"#081427",grid);
+    dot(x,88,39,"rgba(255,211,113,"+v+")");
+    const u=Math.cos(r), w=Math.sin(r);
+    if(i!==1||!removed) line(x-42*u,88+42*w,x+42*u,88-42*w,blue,3);
+    if(v) arrow(x,88,x+38*Math.sqrt(v)*(i===1&&removed?1:u),88-38*Math.sqrt(v)*(i===1&&removed?0:w),"#fff");
+    label(x,155,fmt(100*v),gold,17);
+  });
+  box(26,179,300,15,grid);box(26,179,300*end,15,mint);
+  line(101,174,101,200,gold,2);
+  label(176,226,"Son ekrana ulaşan pay  %"+fmt(end*100),mint);
+  return removed?"Yatay alanın dikey eksene düşen payı sıfır. Ekran karanlık.":
+    "Ara süzgeçten "+fmt(mid*100)+" birim geçti. Bunun %"+fmt(100*Math.sin(t)**2)+" kadarı son eksene aktarılınca "+fmt(end*100)+" birim kaldı. "+
+    (a===45?"İki aşamada da şiddet yarıya indi. Bu, ulaşabileceğin en yüksek çıkış.":a<45?"Ara ekseni biraz daha dikleştir.":"İlk geçişte çok fazla ışık elendi. Açıyı küçült.");
+});
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Maxwell Denklemleri ve Alanlar: Akı, Dolaşım ve Işık</title>
-  <meta name="description" content="Dört denklem, iki soru: kapalı bir yüzeyden ne kadar alan çıkıyor, kapalı bir yol boyunca alan ne kadar dönüyor? İkisini birlikte sorunca ışığın hızı kendiliğinden ortaya çıkıyor.">
+  <meta name="description" content="Kondansatörün telinden ve levhaların arasından geçen iki yüzeyi karşılaştır. İletim ve yer değiştirme akımlarını ayrı ayrı izle.">
   <style>
     .mx-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .mx-tabs button { flex: 1 1 150px; padding: 13px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -70,6 +70,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-alanlar.js"></script>
@@ -78,7 +79,17 @@
 
 <div class="app-content">
   <h1>Maxwell Denklemleri ve Alanlar: Akı, Dolaşım ve Işık</h1>
-  <p class="hint">Dört denklem, alanın iki işini anlatır: kapalı bir yüzeyden ne kadar akı çıktığını (Gauss yasaları) ve kapalı bir yol boyunca alanın ne kadar döndüğünü (Faraday ve Ampère–Maxwell). Burada her yasayı sayısal bir integralle ölçüp kuramın verdiği değerle karşılaştırıyorsun. Son adımda iki dolaşım yasası birleşiyor: değişen E, B'yi; değişen B de E'yi doğuruyor ve ortaya hızı 1/√(μ₀ε₀) olan bir dalga çıkıyor.</p>
+  <section id="iki-yuzey" class="field-study" data-after-concepts aria-labelledby="iki-yuzey-baslik">
+  <h3 id="iki-yuzey-baslik">Eksik akımı bul</h3>
+  <p>İlk yüzey teli kesiyor. İkinci yüzeyin levhalar arasındaki alanın ne kadarını kapsadığını seç. Sarı pay küçülünce mavi pay ne oluyor?</p>
+  <svg viewBox="0 0 352 240" role="img" aria-label="İkinci yüzeyde kapsanan levha alanı ve toplamı koruyan iki akım katkısı" aria-describedby="iki-yuzey-sonuc"></svg>
+  <label for="iki-yuzey-a">Teldeki akım</label>
+  <select id="iki-yuzey-a"><option value="1">1 A</option><option value="2">2 A</option></select>
+  <label for="iki-yuzey-b">Kapsanan alan</label>
+  <select id="iki-yuzey-b"><option value="25">%25</option><option value="0">%0</option><option value="50">%50</option><option value="100">%100</option></select>
+  <output id="iki-yuzey-sonuc" for="iki-yuzey-a iki-yuzey-b"></output>
+  <p>İdeal dairesel levhalar arasında alan düzgün kabul ediliyor. Kesikli çember levhanın çevresi. Mavi diskin alanı seçtiğin oranda büyür.</p>
+</section>
 
   <div class="mx-tabs" role="tablist" aria-label="Maxwell denklemleri deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-g" role="tab" aria-controls="panel-g" aria-selected="true" tabindex="0">01 · Gauss yasaları (akı)</button>
@@ -353,7 +364,7 @@
     </article>
   </section>
 
-  <details class="mx-sources">
+  <details data-reading-sources class="mx-sources">
     <summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
     <p>Sayılar ondalık noktayla yazılır, binlik ayırıcı kullanılmaz; çok küçük ve çok büyük sayılar ×10ⁿ biçimindedir, eksi işareti “−”dir. “Fark”, (ölçülen − kuram)/kuram oranıdır. Kuram sıfırken yüzde tanımsızdır; o zaman ölçülen değer, ölçek akısına oranla verilir.</p>
     <p>Bütün hesaplar klasik ve boşluktadır. 01: noktasal yükler ve düzgün kutuplanmış/mıknatıslanmış küreler; madde içi ortam etkisi yok. 02: Faraday deneyinde solenoid sonsuz uzun ve öz-indüktans, yük birikimi, devre direnci yok; Ampère–Maxwell deneyinde akım yavaş değişir (yarı durağan), plakalar ideal iletken, aralıkta kenar alanı yok, tel ±200 m'de kesilir. 03: bir boyutlu, kayıpsız, normal geliş; ızgaranın sayısal dağılımı S &lt; 1 iken gerçektir ve ölçümde görünür. Dielektrik sınır düğümünde ε iki ortamın ortalamasıdır.</p>
@@ -1384,6 +1395,33 @@
   wInit();
   tab("g");
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("iki-yuzey");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const current = +first.value, percent = +second.value;
+    const ratio=percent/100, shifted=ratio*current, wire=current-shifted;
+    svg.innerHTML=`<text x="176" y="25">İlk yüzey · ${current} A</text>
+    <circle cx="84" cy="111" r="58" fill="#2a4058" stroke="#e0f2ff" stroke-dasharray="4 3"/>
+    <circle cx="84" cy="111" r="${58*Math.sqrt(ratio)}" fill="#54bef2"/>
+    <text x="245" y="69" fill="#ffce7c">İletim · ${fmt(wire)} A</text>
+    <text x="245" y="111" fill="#78d2ff">Alan · ${fmt(shifted)} A</text>
+    <text x="245" y="153">Toplam · ${current} A</text>
+    <rect x="26" y="194" width="300" height="18" fill="#ffce7c"/>
+    <rect x="26" y="194" width="${300*ratio}" height="18" fill="#54bef2"/>`;
+    if(!reduce.matches) svg.querySelector("circle:last-of-type").animate([{transform:"translate(84px,111px) scale(0) translate(-84px,-111px)"},{transform:"translate(84px,111px) scale(1) translate(-84px,-111px)"}],560);
+    result.textContent="İkinci yüzeyde "+fmt(wire)+" + "+fmt(shifted)+" = "+current+" A. Toplamı değiştirmeden iki katkıyı eşitleyebilir misin?";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

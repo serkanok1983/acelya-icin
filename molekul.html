@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="stylesheet" href="shared/theme.css">
   <title>Moleküller ve Kimyasal Bağlar Laboratuvarı</title>
-  <meta name="description" content="Bağ kuvveti sıfırken çekirdekler neden hâlâ hareket ediyor? Denge noktasını enerji eğrisinde bul, iki titreşimin sürelerini karşılaştır.">
+  <meta name="description" content="Bir bağın denge noktasını ve iki dönüş noktasını bul. Ardından atomların kütlesini değiştirip aynı sürede kaç titreşim sayabildiğini ölç.">
   <style>
     .mol-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 18px; }
     .mol-tabs button { background:var(--bg-card); color:var(--text); flex:1 1 180px; padding:12px 16px; font:inherit; text-align:left; cursor:pointer; border:1px solid var(--border); border-radius:10px; }
@@ -52,6 +52,7 @@
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -59,7 +60,26 @@
 <body class="app-page" data-page="molekul">
 <div class="app-content">
   <h1>Moleküller ve Kimyasal Bağlar</h1>
-  <p class="hint">İki atom birbirine yaklaşınca enerji her zaman azalır mı? Bağı bir enerji kuyusu olarak incele; sonra tek tek kutuplu bağlardan nasıl kutupsuz bir molekül çıkabildiğini keşfet.</p>
+  <section class="field-study" data-after-concepts id="bagin-temposu" aria-labelledby="bagin-temposu-baslik">
+  <h3 id="bagin-temposu-baslik">Aynı bağ, farklı kütle</h3>
+  <p>İki eş atomu çok az çekip serbest bırak. İkisinin de kütlesini dört katına çıkar. Aynı sürede kaç kez birbirlerine en yakın konuma gelirler?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Hafif ve ağır iki atom çiftinin titreşimleri ile aralarındaki uzaklıkların zaman içindeki izi" aria-describedby="bagin-temposu-sonuc">
+    <defs><linearGradient id="bagin-temposu-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#bagin-temposu-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="bagin-temposu-a">Zaman <b></b></label><input id="bagin-temposu-a" type="range" min="0" max="4" step="0.01" value="1" data-unit=" T₀"></div>
+  <div class="field-row"><label for="bagin-temposu-b">İkinci çiftte kütle çarpanı <b></b></label><input id="bagin-temposu-b" type="range" min="1" max="4" step="0.25" value="4" data-unit=" ×"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Titreşimleri izle">Titreşimleri izle</button>
+    <label for="bagin-temposu-hiz">Hız</label>
+    <select id="bagin-temposu-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="bagin-temposu-sonuc" for="bagin-temposu-a bagin-temposu-b"></output>
+  <p>T₀ ilk çiftin bir tam salınım süresi. İki bağ aynı sertlikte. Salınımlar küçük olduğundan bağı bir yay gibi ele aldık. İzler atomlar arası uzaklığı gösteriyor.</p>
+</section>
   <div class="mol-tabs" role="tablist" aria-label="Molekül deneyleri">
     <button class="app-btn-ghost" type="button" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="true" tabindex="0"><small>01 · Yapı</small>Molekül galerisi</button>
     <button class="app-btn-ghost" type="button" role="tab" id="tab-morse" aria-controls="panel-morse" aria-selected="false" tabindex="-1"><small>02 · Enerji</small>Bağ kuyusu ve titreşim</button>
@@ -146,7 +166,7 @@
     </div>
   </section>
 
-  <details class="mol-sources">
+  <details data-reading-sources class="mol-sources">
     <summary>Model, veri ve kaynak notları</summary>
     <p>Galerideki uzunluklar gaz fazı için yuvarlatılmış tipik değerlerdir; titreşim, ölçüm tanımı ve izotopla küçük farklar oluşur. H₂O için 104,5°, CH₄ için ideal dörtyüzlü açı kullanılır. Bağ mertebesi Lewis gösterimidir; O₂'nin eşleşmemiş elektronlarını anlatmak için moleküler orbital kuramı gerekir.</p>
     <ul>
@@ -372,10 +392,27 @@
     requestAnimationFrame(frame);
   }
   updateGallery();resetMorse();updateDipole();
-  const ro=new ResizeObserver(resize);canvases.forEach(cv=>ro.observe(cv));
+  const ro=new ResizeObserver(() => requestAnimationFrame(resize));canvases.forEach(cv=>ro.observe(cv));
   new MutationObserver(()=>drawActive()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   resize();requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("bagin-temposu", ({dot,line,label,path,blue,mint,grid,fmt,pi},t,m)=>{
+  [1,Math.sqrt(m)].forEach((period,i)=>{
+    const y=60+i*101,c=i?mint:blue,osc=u=>Math.cos(2*pi*u/period),r=42+13*osc(t);
+    label(80,y-28,i?"Değişen kütle":"İlk çift",c);
+    label(253,y-28,"Süre "+fmt(period)+" T₀",c);
+    line(80-r,y+9,80+r,y+9,grid,7);dot(80-r,y+9,11,c);dot(80+r,y+9,11,c);
+    line(169,y+9,337,y+9);
+    path(Array.from({length:161},(_,k)=>[169+1.05*k,y+9-23*osc(k/40)]),c,2);
+    line(169+t*42,y-16,169+t*42,y+34,grid);
+    dot(169+42*t,y+9-23*osc(t),5,c);
+  });
+  label(176,224,"Geçen süre  "+fmt(t)+" T₀");
+  return "İkinci çiftte bir tur "+fmt(Math.sqrt(m))+" T₀ sürüyor. İlk çift "+fmt(t)+" tur ilerlerken ikincisi "+fmt(t/Math.sqrt(m))+" tur ilerledi. İki kütleyi de aynı oranda artırınca süre bu oranın kareköküyle çarpılıyor.";
+});
 </script>
 </body>
 </html>

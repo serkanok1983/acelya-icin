@@ -216,7 +216,7 @@ if (process.argv.includes("--browser")) {
       page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
       page.on("response", (r) => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
       await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
-      await page.waitForSelector("section.digest", { state: "visible", timeout: 15000 }); ok(await page.locator("section.digest").isVisible(), "defter görünür");
+      await page.waitForSelector("section.reading-lesson .digest-idea", { state: "visible", timeout: 15000 }); ok(await page.locator("section.reading-lesson .digest-idea").isVisible(), "defter görünür");
       const read = (id) => page.locator("#" + id).textContent();
       const has = async (id, t) => { const v = await read(id); assert(v.includes(t), `${id}: "${v}" içinde "${t}" yok`); checks++; };
       const range = (id, v) => page.locator("#" + id).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, String(v));

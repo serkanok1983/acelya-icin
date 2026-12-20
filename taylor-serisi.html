@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Taylor Serisi: Fonksiyonları Polinomlarla Yakalamak</title>
-  <meta name="description" content="Sinüs eğrisini sıfırdaki bilgilerden yeniden kur. Aynı Taylor polinomu merkeze yakın ve uzak iki noktada nasıl davranıyor?">
+  <meta name="description" content="Sinüsü bir doğruyla taklit et. Açıyı büyütürken hatanın binde biri nerede aştığını ve yeni bir terimin sana ne kazandırdığını gör.">
   <style>
     body.app-page .app-content { max-width: 1100px; }
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
@@ -150,6 +150,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-analiz.js"></script>
@@ -158,7 +159,30 @@
 
 <div class="app-content">
   <h1>Taylor Serisi: Fonksiyonları Polinomlarla Yakalamak</h1>
-  <p class="hint">Bir fonksiyonun tek noktadaki türevleri, onu o noktanın çevresinde taklit eden bir polinom kurar. Derece arttıkça yaklaşımın nerede iyileştiğini ölç ve Lagrange kalan sınırıyla karşılaştır; serinin nerede durduğunu karmaşık düzlemdeki tekilliklerde bul; e, π ve ln 2'yi serilerle basamak basamak hesapla.</p>
+  <section class="field-study" data-after-concepts id="yaklasim-payi" aria-labelledby="yaklasim-payi-baslik">
+  <h3 id="yaklasim-payi-baslik">Binde birlik sınır</h3>
+  <p>Bir terimle başla. Açıyı artır ve mutlak hatanın 0,001’i ilk aştığı değeri ara. İkinci terimi ekleyince ne değişiyor?</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Sarı sinüs eğrisiyle turkuaz polinom. Düşey çizgide iki değer, alttaki büyütülmüş cetvelde hata sınırı karşılaştırılıyor." aria-describedby="yaklasim-payi-sonuc">
+    <defs>
+      <linearGradient id="yaklasim-payi-zemin" x2=".9" y2="1">
+        <stop stop-color="#1d3d57"/><stop offset="1" stop-color="#091628"/>
+      </linearGradient>
+    </defs>
+    <rect width="352" height="258" fill="url(#yaklasim-payi-zemin)"/>
+    <g id="yaklasim-payi-sahne"></g>
+  </svg>
+  <div class="field-row">
+    <label for="yaklasim-payi-a">Açı <b id="yaklasim-payi-a-deger"></b></label>
+    <input id="yaklasim-payi-a" type="range" min="0" max="2" step="0.01" value="1">
+  </div>
+  <div class="field-row">
+    <label for="yaklasim-payi-b">Terim sayısı <b id="yaklasim-payi-b-deger"></b></label>
+    <input id="yaklasim-payi-b" type="range" min="1" max="4" step="1" value="2">
+  </div>
+  <button id="yaklasim-payi-oynat" type="button" style="min-height:44px;margin:.55rem 0" class="app-btn-ghost">Açıyı büyüt</button>
+  <output id="yaklasim-payi-sonuc" for="yaklasim-payi-a yaklasim-payi-b"></output>
+  <p>Cetvel 0,002’de biter. Daha büyük hataları sayısal göstergeden oku. Eğriler gözle ayırt edilemediğinde bile sınır aşılabilir.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deneyler">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-polinom" data-tab="polinom" aria-selected="true" aria-controls="labPanel">Polinom yaklaşımı</button>
@@ -2639,10 +2663,93 @@
   const initial = location.hash.slice(1);
   selectTab(TAB_KEYS.includes(initial) ? initial : "polinom", false, false);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   for (const cv of ALL_CV) ro.observe(cv);
   resize();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("yaklasim-payi-" + key);
+  const first = get("a"), second = get("b"), play = get("oynat");
+  const label = play.textContent, units = ["rad",""];
+  const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 4 });
+  const f = x => number.format(Math.abs(x) < 0.00005 ? 0 : x);
+  const gold = "#ffdb85", mint = "#74edda", blue = "#94cdff", coral = "#ff9687", grid = "#547492";
+  function render(report = true) {
+    [first,second].forEach((input,i) => {
+      const value = (f(+input.value) + " " + units[i]).trim();
+      get(i ? "b-deger" : "a-deger").textContent = value;
+      input.setAttribute("aria-valuetext",value);
+    });
+    const a = +first.value, b = +second.value;
+    let svg = "";
+    const dot = (x,y,c,r=5) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+    const line = (x,y,u,v,c,w=2,d="") => svg += '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+    const path = (d,c,w=2,fill="none") => svg += '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round"/>';
+    const rect = (x,y,w,h,c,r=0) => svg += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+    const text = (x,y,t,c="#f1f7ff",s=15) => svg += '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+    const trace = (xy,n=100) => Array.from({length:n+1},(_,i)=>(i?"L":"M")+xy(i/n).join(" ")).join("");
+    function poly(x) {
+      let p=x, term=x;
+      for(let j=1;j<b;j++){term*=-x*x/(2*j*(2*j+1));p+=term}
+      return p;
+    }
+    const x = t => 26+150*t, y = t => 179-73*t;
+    for(let j=0;j<=4;j++) line(x(j/2),30,x(j/2),179,grid,1);
+    line(26,179,326,179,grid);
+    path(trace(t=>[x(2*t),y(Math.sin(2*t))]),gold,4);
+    path(trace(t=>[x(2*t),y(poly(2*t))]),mint,2);
+    line(x(a),30,x(a),179,blue,1);
+    dot(x(a),y(Math.sin(a)),gold,6);
+    dot(x(a),y(poly(a)),mint,4);
+    const error=Math.abs(poly(a)-Math.sin(a));
+    text(90,22,"sin  "+f(Math.sin(a)),gold);
+    text(254,22,"P  "+f(poly(a)),mint);
+    rect(26,201,150,7,mint); rect(176,201,150,7,coral);
+    line(176,193,176,214,"white",3);
+    dot(26+300*Math.min(1,error/.002),204,"white",7);
+    const str = error.toLocaleString("tr-TR",{maximumFractionDigits:7});
+    text(176,240,"Mutlak hata  "+str);
+    const result = (error>.001?"Sınır aşıldı. ":"Sınır içinde. ")+"Polinomun derecesi "+(2*b-1)+". "+(error>0&&error<.00000005?"Hata 0,00000005’ten küçük.":"Mutlak hata "+str+".");
+    get("sahne").innerHTML = svg;
+    if (report) get("sonuc").textContent = result;
+  }
+  let frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = label;
+    render();
+  }
+  first.addEventListener("input",stop);
+  second.addEventListener("input",stop);
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      first.value = first.max;
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara adımları elle inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Ara değerleri okumak için hareketi durdurabilirsin.";
+    const start = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, Math.max(0, now-start) / 3600);
+      const value = +first.min + Math.round(progress*(first.max-first.min)/first.step)*first.step;
+      if (+first.value !== value) {
+        first.value = value;
+        render(false);
+      }
+      if (progress === 1) stop();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  render();
 })();
 </script>
 </body>

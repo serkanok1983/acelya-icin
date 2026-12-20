@@ -195,7 +195,7 @@ if (process.argv.includes('--browser')) {
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.app-content input, .app-content select')].filter((e) => !document.querySelector(`label[for="${e.id}"]`)).map((e) => e.id)), []); checks++;
       assert.equal(await page.evaluate(() => [...document.querySelectorAll('.app-content canvas')].every((c) => c.getAttribute('role') === 'img' && c.getAttribute('aria-label'))), true); checks++;
       assert.equal(await page.evaluate(() => /[\u0300-\u036f]/.test(document.querySelector('.app-content').textContent.normalize('NFC'))), false); checks++;
-      assert.equal(await page.evaluate(() => !document.querySelector('script[src^="http"], link[href*="fonts.g"], link[href*="atlas"], script[src*="stem"]')), true); checks++;
+      assert.equal(await page.evaluate(() => !document.querySelector('script[src^="http"], link[href*="fonts.g"]:not([href^="https://fonts.googleapis.com/css2?family=Outfit:"][href*="family=Fraunces:"]), link[href*="atlas"], script[src*="stem"]')), true); checks++;
 
       // 01
       await has('f1Exact', '3.974666'); await has('f1Num', '3.988365'); await has('f1E', '0.0137'); await has('f1E2', '6.64×10⁻³'); await has('f1P', '1.04'); await has('f1SlopeE', '1.016'); await has('f1SlopeH', '2.036'); await has('f1SlopeR', '4.037');
@@ -249,7 +249,7 @@ if (process.argv.includes('--browser')) {
       await page.locator('h1').click(); await range('l2A', 1); await page.keyboard.press('r'); await has('l2AOut', '−0.2');
       await page.keyboard.press('Space'); await has('l2Pause', 'Devam et'); await page.keyboard.press('Space'); await has('l2Pause', 'Duraklat');
       await page.locator('#l2A').focus(); await page.keyboard.press('r'); await has('l2Pause', 'Duraklat');
-      await page.waitForSelector('section.digest', { timeout: 8000 }); checks++;
+      await page.waitForSelector('section.reading-lesson .digest-idea', { timeout: 8000 }); checks++;
       await clean('son'); assert.deepEqual(errors, [], `[${width}] konsol hataları`); checks++;
       await ctx.close();
     }

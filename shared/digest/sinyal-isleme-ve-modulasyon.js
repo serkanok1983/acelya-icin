@@ -1,18 +1,18 @@
 window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
   "slug": "sinyal-isleme-ve-modulasyon",
-  "predict": "İki saniyenin başı ve sonu da kayıtta. Hangi ölçümlerde sarı nokta ile mercan halka ayrı yerlerde görünür? Kaçında çakışırlar?",
+  "predict": "İki saniyede, başlangıç ve son dâhil kaç ölçümde iki iz çakışır? Sıklığı ikiye katlayınca eski eşleşmelerin hangileri korunur?",
   "transfer": {
-    "prompt": "Bir lambanın parlaklığı saniyede dokuz kez artıp azalıyor. Parlaklığı en yüksek değerden başlayan bir kosinüs eğrisiyle çiziyorsun. Saniyede 10 ölçüm yapan bir algılayıcı bu değişimi neden saniyede tek bir salınım gibi gösterebilir?",
-    "answer": "Her ölçümde dalga bir turun onda dokuzu kadar ilerler. Aynı noktaya ters yönde turun onda biri kadar giderek de ulaşırsın. Kosinüs ters işaretli açılarda aynı değeri verdiğinden iki salınımın örnekleri çakışır."
+    "prompt": "Bir tekerlek her saniye üç tur ileri dönüyor. Saniyede dört kare çeken kamera hangi daha yavaş hareketi aynı görüntülerle kaydeder?",
+    "answer": "Her karede üç çeyrek tur ileri gitmek bir çeyrek tur geri gitmekle aynı yönelimi verir. Dört kare aralığında toplam bir tur geri gidiyormuş gibi görünür."
   },
   "title": "Sinyal İşleme ve Modülasyon: Örnekleme, FFT, AM–FM ve Süzgeçler",
   "field": "Mühendislik",
   "level": "Lisans",
   "minutes": 45,
-  "tagline": "İki farklı dalganın bıraktığı noktaları karşılaştır. Ölçüm sıklığını ikiye katla ve bir kameranın tekerleği neden ters yönde dönerken gösterebildiğini bul.",
-  "hook": "Bir kayıtta sayılar sırayla 0, 1, 0, −1 ve yeniden 0. Her çeyrek saniyede bir ölçüm almışsın. Kâğıda bu beş noktadan geçen bir dalga çizdin. Arkadaşın aynı noktaları kullanarak üç kat hızlı salınan başka bir dalga çizdi. İkinizin de ölçümleri tutuyorsa bir sonraki ölçümü ne zaman yaparsın?",
-  "bigIdea": "Sayısal kayıt, dalganın yalnız belirli anlardaki değerlerini saklar. Aralarda kaç salınım sığabileceğini sınırlamazsan farklı dalgalar aynı diziyi bırakabilir. Ölçüm hızını seçerken kaydetmek istediğin en yüksek frekansı da hesaba katmalısın.",
+  "tagline": "İki farklı dalgayı aynı anlarda örnekle. Hangi yeni ölçümün aralarındaki farkı en iyi göstereceğini bul.",
+  "hook": "Aynı beş noktadan iki farklı dalga geçer mi? Kayıt cihazı saniyede dört kez ölçüyor. İlk saniyenin başını ve sonunu da sayarsan 0, 1, 0, −1, 0 dizisini görüyorsun. Bir kalem arada bir, öteki üç tam tur atmış olabilir mi?",
+  "bigIdea": "Örnekleme, sürekli bir değişimin seçili anlardaki değerlerini saklar. Ölçüm aralığı büyükse hızlı bir salınım daha yavaş bir salınımla aynı kayıtları bırakabilir. Bu olaya frekans katlanması denir.",
   "story": [
     "Hikâye ısıyla başlar. Joseph Fourier, katı cisimlerde ısının yayılması üzerine çalışmasını 21 Aralık 1807'de Paris Enstitüsü'ne sundu ve 1822'de <em>Théorie analytique de la chaleur</em> (Isının Analitik Kuramı) adlı kitabını yayımladı. Fikri cesurdu: karmaşık görünen bir eğri, sinüs ve kosinüslerin toplamı olarak yazılabilir. Ondan bile önce, yaklaşık 1805'te, Carl Friedrich Gauss Pallas ve Juno asteroitlerinin yörüngelerini ara değerlemek için bugün FFT dediğimiz hızlı yöntemin bir biçimini kullanmıştı; ama Latince yazdığı bu not ancak ölümünden sonra toplu eserlerinde yayımlandı ve uzun süre bir algoritma olarak fark edilmedi.",
     "Bir fotoğraf makinesi dönen tekerleği aydınlatsın. Tek bir beyaz çizgiyle işaretlediğin tekerlek iki kare arasında turun dörtte üçü kadar ileri giderse yeni fotoğraf, dörtte bir tur geri gitmiş bir tekerleğin fotoğrafıyla aynıdır. Bu iki açıklamayı aynı kareyi büyüterek ayıramazsın. Aradaki bir ana bakman ya da tekerleğin en çok hangi hızla dönebileceğini bilmen gerekir.",
@@ -21,66 +21,103 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
   ],
   "core": [
     {
-      "heading": "Bir noktadan kaç dalga geçer?",
-      "body": "Mavi dalgayı sin(2πt), mercan dalgayı −sin(6πt) ile göster. t = n/4 yazınca ikinci açıyı 2πn − πn/2 biçiminde okuyabilirsin. Tam turlar sinüsü değiştirmez, kalan eksi işareti dışarıdaki eksiyi götürür. İki değer bu yüzden her tam sayı n için çakışır. t = 1/8 yazınca ise biri yaklaşık +0,707, öteki −0,707 çıkar. Daha sık örneklemenin kazancı tam burada görünür. Frekansları fₛ/2’nin kesin olarak altında kalan bir sinyalin eksiksiz, düzenli örnekleri varsa ideal <strong>sinc</strong> toplamı bu sinyali geri kurar.",
+      "heading": "Noktaların arası",
+      "body": "Bir tekerlekteki işareti saniyede dört fotoğrafta görüyorsun. İşaret iki kare arasında üç çeyrek tur ileri gittiyse son konumu çeyrek tur geri gitmiş gibi görünür. Fotoğraflar tek başına yönü belirleyemez.",
       "formula": "x(t) = Σ x[n]·sinc(fₛt − n), görünen frekans = |f − k·fₛ|, k = yuvarla(f/fₛ)",
-      "formulaNote": "sinc(u) = sin(πu)/(πu) ve sinc(0) = 1. Her örneğin kendi anında diğer terimler sıfırdır. Ekrandaki sonlu kayıt ideal toplamın yalnız bir bölümünü içerir."
+      "formulaNote": "sinc(u) = sin(πu)/(πu) ve sinc(0) = 1. Her örneğin kendi anında diğer terimler sıfırdır. Ekrandaki sonlu kayıt ideal toplamın yalnız bir bölümünü içerir.",
+      "advancedFormula": true,
+      "more": "Bir noktadan kaç dalga geçer?",
+      "further": [
+        "Mavi dalgayı sin(2πt), mercan dalgayı −sin(6πt) ile göster. t = n/4 yazınca ikinci açıyı 2πn − πn/2 biçiminde okuyabilirsin. Tam turlar sinüsü değiştirmez, kalan eksi işareti dışarıdaki eksiyi götürür. İki değer bu yüzden her tam sayı n için çakışır. t = 1/8 yazınca ise biri yaklaşık +0,707, öteki −0,707 çıkar. Daha sık örneklemenin kazancı tam burada görünür. Frekansları fₛ/2’nin kesin olarak altında kalan bir sinyalin eksiksiz, düzenli örnekleri varsa ideal <strong>sinc</strong> toplamı bu sinyali geri kurar."
+      ]
     },
     {
-      "heading": "Nicemleme: bit başına 6 dB nereden gelir?",
-      "body": "Örneklerin değeri de sonlu sayıda basamağa yuvarlanır. ±1 aralığını b bitle bölersen basamak Δ = 2/2ᵇ olur. Hata −Δ/2 ile +Δ/2 arasında düzgün dağılıyorsa gücü Δ²/12'dir; tam ölçek sinüsün gücü ise 1/2. Oran 1,5·4ᵇ çıkar; desibele çevirince 20·log₁₀2 ≈ 6,02 dB her bit için, artı 10·log₁₀1,5 ≈ 1,76 dB. Kural yine de bir yaklaşımdır: saf bir sinüsün hatası tam düzgün değildir. Sinüs tepelerde yavaşlar, en üst ve en alt basamakta uzun kalır; orada hata hep basamak kenarına, Δ/2'ye yakındır. Sayfa 8 bitte 49,79 dB ölçer, kural 49,93 dB der (fark −0,14 dB); hata RMS'i Δ'nın 0,2933 katıdır, düzgün dağılımın 1/√12 = 0,2887'si değil. Bit arttıkça bu tepe basamağı toplamda önemsizleşir. Sinyali tam ölçeğin 30 dB altına çekersen SQNR de kabaca 30 dB düşer: kural 19,93 dB der, sayfa 19,05 dB ölçer (−0,87 dB), çünkü sinüs artık yalnız sekiz kadar basamağı tarar ve hata sinyale bağlanır.",
+      "heading": "Zamanı ve yüksekliği ayır",
+      "body": "Kayıt cihazı önce hangi anlarda ölçeceğini seçer. Sonra her değeri sınırlı sayıda basamaktan birine yuvarlar. Daha çok basamak kullanmak yükseklik hatasını azaltabilir. Atlanan ölçüm anlarını geri getirmez.",
       "formula": "SQNR ≈ 6,02·b + 1,76 dB (tam ölçek sinüs)",
-      "formulaNote": "16 bit (CD) için ölçülen 98,08 dB, kural 98,09 dB. 3 bitte fark −0,73 dB'ye çıkar: basamak az olunca hata artık gürültüye benzemez."
+      "formulaNote": "16 bit (CD) için ölçülen 98,08 dB, kural 98,09 dB. 3 bitte fark −0,73 dB'ye çıkar: basamak az olunca hata artık gürültüye benzemez.",
+      "advancedFormula": true,
+      "more": "Nicemleme: bit başına 6 dB nereden gelir?",
+      "further": [
+        "Örneklerin değeri de sonlu sayıda basamağa yuvarlanır. ±1 aralığını b bitle bölersen basamak Δ = 2/2ᵇ olur. Hata −Δ/2 ile +Δ/2 arasında düzgün dağılıyorsa gücü Δ²/12'dir; tam ölçek sinüsün gücü ise 1/2. Oran 1,5·4ᵇ çıkar; desibele çevirince 20·log₁₀2 ≈ 6,02 dB her bit için, artı 10·log₁₀1,5 ≈ 1,76 dB. Kural yine de bir yaklaşımdır: saf bir sinüsün hatası tam düzgün değildir. Sinüs tepelerde yavaşlar, en üst ve en alt basamakta uzun kalır; orada hata hep basamak kenarına, Δ/2'ye yakındır. Sayfa 8 bitte 49,79 dB ölçer, kural 49,93 dB der (fark −0,14 dB); hata RMS'i Δ'nın 0,2933 katıdır, düzgün dağılımın 1/√12 = 0,2887'si değil. Bit arttıkça bu tepe basamağı toplamda önemsizleşir. Sinyali tam ölçeğin 30 dB altına çekersen SQNR de kabaca 30 dB düşer: kural 19,93 dB der, sayfa 19,05 dB ölçer (−0,87 dB), çünkü sinüs artık yalnız sekiz kadar basamağı tarar ve hata sinyale bağlanır."
+      ]
     },
     {
-      "heading": "DFT, FFT, sızıntı ve pencereler",
-      "body": "N örneğin ayrık Fourier dönüşümü tayfı Δf = fₛ/N aralıklı kutularda verir. Doğrudan hesap N² karmaşık çarpma ister; FFT diziyi çift ve tek yarılara bölerek bunu (N/2)·log₂N kelebeğe indirir: N = 256'da 65 536'ya karşı 1024. Ton tam bir kutuya düşmezse enerjisi komşu kutulara sızar: iki kutunun tam ortasındaki tonun tepesi 1 yerine yaklaşık 2/π ≈ 0,64 okunur. Bunun kaynağı dikdörtgen pencerenin çekirdeğidir: kutudan δ kadar uzaktaki tonun okunan genliği |sin(πδ)/(N·sin(πδ/N))|; δ = ½ ve N = 256'da 1/(256·sin(π/512)) = 0,6366, 2/π'ye beş basamak yakın. Dikdörtgen pencerenin yan lobları uzaklıkla ancak 1/k gibi söner ve yakındaki zayıf bir tonu gömer. Hann penceresi kaydın kenarlarını yumuşakça sıfıra indirir; yan lobları 1/k³ gibi söner, bedeli daha geniş bir ana lobdur. Sıfır doldurma tayfı daha sık noktalarda çizer ama ayırma gücünü artırmaz: iki tonu ayırmak için kaydı uzatmak gerekir.",
+      "heading": "Kısa kayıttan frekans çıkar",
+      "body": "Bir kaydın sonunu yeniden başına eklediğini düşün. Arada bir sıçrama oluşursa tek frekansın izi birçok komşu frekansa yayılabilir. Kenarları yumuşatan bir pencere bu yayılmanın biçimini değiştirir.",
       "formula": "X[k] = Σ x[n]·w[n]·e<sup>−2πikn/N</sup>, Δf = fₛ/N",
-      "formulaNote": "Sayfa f₁ = 102 Hz (25,5 kutu) için 0,6413 ölçer; farkı negatif frekanstaki ayna ve zayıf ikinci ton getirir. Hann'da aynı değer 8/(3π) ≈ 0,8488 olur. Ayırma gücü kabaca kayıt süresinin tersidir: N/fₛ = 0,25 s'lik kayıt, 4 Hz'ten çok daha yakın tonları ayıramaz. Kare dalganın harmonikleri 4/(πn) olur; örneklenmiş kare dalgada kesin değer 4/(P·sin(πn/P))'dir."
+      "formulaNote": "Sayfa f₁ = 102 Hz (25,5 kutu) için 0,6413 ölçer; farkı negatif frekanstaki ayna ve zayıf ikinci ton getirir. Hann'da aynı değer 8/(3π) ≈ 0,8488 olur. Ayırma gücü kabaca kayıt süresinin tersidir: N/fₛ = 0,25 s'lik kayıt, 4 Hz'ten çok daha yakın tonları ayıramaz. Kare dalganın harmonikleri 4/(πn) olur; örneklenmiş kare dalgada kesin değer 4/(P·sin(πn/P))'dir.",
+      "advancedFormula": true,
+      "more": "DFT, FFT, sızıntı ve pencereler",
+      "further": [
+        "N örneğin ayrık Fourier dönüşümü tayfı Δf = fₛ/N aralıklı kutularda verir. Doğrudan hesap N² karmaşık çarpma ister; FFT diziyi çift ve tek yarılara bölerek bunu (N/2)·log₂N kelebeğe indirir: N = 256'da 65 536'ya karşı 1024. Ton tam bir kutuya düşmezse enerjisi komşu kutulara sızar: iki kutunun tam ortasındaki tonun tepesi 1 yerine yaklaşık 2/π ≈ 0,64 okunur. Bunun kaynağı dikdörtgen pencerenin çekirdeğidir: kutudan δ kadar uzaktaki tonun okunan genliği |sin(πδ)/(N·sin(πδ/N))|; δ = ½ ve N = 256'da 1/(256·sin(π/512)) = 0,6366, 2/π'ye beş basamak yakın. Dikdörtgen pencerenin yan lobları uzaklıkla ancak 1/k gibi söner ve yakındaki zayıf bir tonu gömer. Hann penceresi kaydın kenarlarını yumuşakça sıfıra indirir; yan lobları 1/k³ gibi söner, bedeli daha geniş bir ana lobdur. Sıfır doldurma tayfı daha sık noktalarda çizer ama ayırma gücünü artırmaz: iki tonu ayırmak için kaydı uzatmak gerekir."
+      ]
     },
     {
-      "heading": "AM ve FM: tayfı taşıyıcının yanına taşımak",
-      "body": "Genlik modülasyonunda mesaj taşıyıcının genliğini oynatır: [1 + m·cos 2πfₘt]·cos 2πfₜt. Çarpımı toplama açınca tayfta üç çizgi belirir: fₜ'de 1, fₜ ± fₘ'de m/2. Gücün yalnız m²/(2 + m²) kadarı bilgi taşıyan yan bantlardadır; m = 1'de bile yüzde 33,3. m > 1 olunca 1 + m·cos 2πfₘt sıfırın altına iner ve basit zarf dedektörü mesajı bozar; taşıyıcının kopyasıyla çarpan eş evreli dedektör ise doğru okur, yeter ki evreyi bilsin (çıkış m·cos φ). Frekans modülasyonunda mesaj evreyi oynatır: cos(2πfₜt + β·sin 2πfₘt). Tayf fₜ ± n·fₘ'de sonsuz sayıda çizgidir ve genlikleri Bessel fonksiyonları Jₙ(β)'dır. β ≈ 2,405'te J₀ = 0 olur: taşıyıcı tümüyle kaybolur, bütün güç yan bantlara geçer.",
+      "heading": "Bilgiyi bir dalgaya taşı",
+      "body": "Sabit aralıklarla ilerleyen dalgaların yüksekliği bir sesin değişimini izleyebilir. Bu genlik modülasyonudur. Aralıkları sıklaştırıp seyrekleştirerek aynı bilgiyi anlık frekansa da taşıyabilirsin.",
       "formula": "AM: P<sub>yan</sub>/P = m²/(2 + m²) · FM: B<sub>Carson</sub> = 2(β + 1)·fₘ",
-      "formulaNote": "Carson kuralı gücün kabaca yüzde 98'ini kapsayan bandı verir. Sayfada β = 5'te iki ölçü de 1200 Hz çıkar, β = 2,405'te Carson 681 Hz, ölçülen yüzde 98 bandı 600 Hz'dir."
+      "formulaNote": "Carson kuralı gücün kabaca yüzde 98'ini kapsayan bandı verir. Sayfada β = 5'te iki ölçü de 1200 Hz çıkar, β = 2,405'te Carson 681 Hz, ölçülen yüzde 98 bandı 600 Hz'dir.",
+      "advancedFormula": true,
+      "more": "AM ve FM: tayfı taşıyıcının yanına taşımak",
+      "further": [
+        "Genlik modülasyonunda mesaj taşıyıcının genliğini oynatır: [1 + m·cos 2πfₘt]·cos 2πfₜt. Çarpımı toplama açınca tayfta üç çizgi belirir: fₜ'de 1, fₜ ± fₘ'de m/2. Gücün yalnız m²/(2 + m²) kadarı bilgi taşıyan yan bantlardadır; m = 1'de bile yüzde 33,3. m > 1 olunca 1 + m·cos 2πfₘt sıfırın altına iner ve basit zarf dedektörü mesajı bozar; taşıyıcının kopyasıyla çarpan eş evreli dedektör ise doğru okur, yeter ki evreyi bilsin (çıkış m·cos φ). Frekans modülasyonunda mesaj evreyi oynatır: cos(2πfₜt + β·sin 2πfₘt). Tayf fₜ ± n·fₘ'de sonsuz sayıda çizgidir ve genlikleri Bessel fonksiyonları Jₙ(β)'dır. β ≈ 2,405'te J₀ = 0 olur: taşıyıcı tümüyle kaybolur, bütün güç yan bantlara geçer.",
+        "<strong>Taşıyıcısı kaybolan FM sinyalinin bant genişliği</strong>",
+        "Bir vericide 100 Hz’lik tek bir ton taşıyıcının frekansını değiştiriyor. Modülasyon indisi β = 2,405. Frekans en fazla ne kadar kayar? Carson kuralıyla bant genişliğini kestir. Ardından Bessel katsayılarını kullanarak gücün en az %98’ini kapsayan en dar simetrik bandı bul. İki ölçüt aynı genişliği veriyor mu?",
+        "Sapma: Δf = β·fₘ = 2,405 × 100 Hz = 240,5 Hz. Carson kuralı: B = 2(Δf + fₘ) = 2(240,5 + 100) Hz = 681 Hz.",
+        "Tayf fₜ ± n·fₘ'deki çizgilerdir, genlikleri Jₙ(β). β = 2,405'te J₀ ≈ 0, J₁ = 0,51911, J₂ = 0,43178, J₃ = 0,19903. Σ Jₙ² = 1 olduğundan, n'inci çizgi çiftinin güç payı 2·Jₙ²'dir (taşıyıcınınki J₀²).",
+        "Payları topla: J₁² = 0,26948, J₂² = 0,18643, J₃² = 0,03961. ±1 çizgiyle 0,539, ±2 ile 0,539 + 0,373 = 0,912 (yetmez), ±3 ile 0,912 + 0,079 = 0,991 ≥ 0,98. Demek ki K = 3 ve bant 2·K·fₘ = 600 Hz.",
+        "Sayfada dene: AM ve FM sekmesinde \"FM, β = 2,405\" düğmesine bas. Ölçülen taşıyıcı payı J₀² 0,000 %, ölçülen 98 % bandı 600 Hz (±3 çizgi), Carson 681 Hz okunur; tablodaki J₁, J₂, J₃ elle kullandığımız değerlerdir.",
+        "Ölçekle: FM radyoda en büyük sapma tipik olarak ±75 kHz'dir. En yüksek ses frekansı 15 kHz alınırsa β = 5 olur ve Carson bandı 2(75 + 15) kHz = 180 kHz çıkar. Sayfada \"FM, β = 5\" ile Carson ve yüzde 98 bandı ikisi de 1200 Hz = 12·fₘ'dir; aynı oran 15 kHz'e taşınınca 180 kHz verir.",
+        "Frekans sapması 240,5 Hz, Carson kestirimi 681 Hz’dir. Bessel katsayılarıyla bulunan güç toplamı, taşıyıcının iki yanında üçüncü yan banda kadar gidildiğinde %98 eşiğini aşar. 100 Hz aralıkla dizilen bu bantların iki uç arası 600 Hz’dir. Aynı eşiğe yakın sonuç vermeleri iki bant tanımını özdeş yapmaz."
+      ]
     },
     {
-      "heading": "Sayısal süzgeçler, kutuplar ve kararlılık",
-      "body": "Sayısal süzgeç bir fark denklemidir: çıkış, girişlerin ve (IIR'de) önceki çıkışların ağırlıklı toplamıdır. FIR süzgecin (hareketli ortalama, pencereli sinc) belleği sonludur, her zaman kararlıdır. IIR süzgeç kendi çıkışını geri besler; z düzlemindeki kutupları birim çemberin içindeyse dürtü yanıtı her adımda |p| katına küçülür, dışındaysa büyür ve süzgeç patlar. Beyaz gürültü süzgeçten geçerken gücü Σh² katına iner, f₀'daki sinyal ise |H(f₀)|² katına; SNR kazancı bu ikisinin oranıdır. M = 8'lik hareketli ortalamada Σh² = 1/8, yani kazanç yaklaşık 10·log 8 ≈ 9 dB'dir; sinyal 10 Hz'de biraz zayıfladığı için kuram +8,94 dB verir.",
+      "heading": "Önce süz, sonra örnekle",
+      "body": "Kayıt öncesinde fazla yüksek frekansları zayıflatan bir süzgeç, hızlı değişimlerin daha yavaş bir dalga gibi kayda geçmesini sınırlayabilir. Aynı hatayı kayıt sonrasında ayıklamak güçtür çünkü farklı kaynaklar aynı sayıları bırakmıştır.",
       "formula": "H(e<sup>iω</sup>) = Σ bₖe<sup>−iωk</sup> / Σ aₖe<sup>−iωk</sup>, ω = 2πf/fₛ; SNR kazancı = 10·log(|H(f₀)|²/Σh²)",
-      "formulaNote": "Varsayılan pencereli sinc (51 katsayı, Hamming, fₖ = 50 Hz) 30 Hz'i |H| = 0,9186 ile geçirir; 10 Hz'lik sinyal için SNR kazancı kuramı +10,76 dB, tohum 1'de ölçülen +10,58 dB. Rezonatörde kutup yarıçapı r: dürtü yanıtı rⁿ gibi söner. r = 0,95'te ölçülen sönüm 0,9500/örnek, r = 1,01'de büyüme 1,0100/örnek."
+      "formulaNote": "Varsayılan pencereli sinc (51 katsayı, Hamming, fₖ = 50 Hz) 30 Hz'i |H| = 0,9186 ile geçirir; 10 Hz'lik sinyal için SNR kazancı kuramı +10,76 dB, tohum 1'de ölçülen +10,58 dB. Rezonatörde kutup yarıçapı r: dürtü yanıtı rⁿ gibi söner. r = 0,95'te ölçülen sönüm 0,9500/örnek, r = 1,01'de büyüme 1,0100/örnek.",
+      "advancedFormula": true,
+      "more": "Sayısal süzgeçler, kutuplar ve kararlılık",
+      "further": [
+        "Sayısal süzgeç bir fark denklemidir: çıkış, girişlerin ve (IIR'de) önceki çıkışların ağırlıklı toplamıdır. FIR süzgecin (hareketli ortalama, pencereli sinc) belleği sonludur, her zaman kararlıdır. IIR süzgeç kendi çıkışını geri besler; z düzlemindeki kutupları birim çemberin içindeyse dürtü yanıtı her adımda |p| katına küçülür, dışındaysa büyür ve süzgeç patlar. Beyaz gürültü süzgeçten geçerken gücü Σh² katına iner, f₀'daki sinyal ise |H(f₀)|² katına; SNR kazancı bu ikisinin oranıdır. M = 8'lik hareketli ortalamada Σh² = 1/8, yani kazanç yaklaşık 10·log 8 ≈ 9 dB'dir; sinyal 10 Hz'de biraz zayıfladığı için kuram +8,94 dB verir."
+      ]
     }
   ],
   "lab": {
-    "intro": "<strong>3 Hz · saniyede 4 kare</strong> ile başla. Görünen frekansı ve tekerleğin yönünü ayrı ayrı oku. <strong>3 Hz · saniyede 8 kare</strong> ile karşılaştır. Atölyede başlangıç evresi 30° olan bir kosinüs kullanıyoruz. Bu yüzden ilk noktalar animasyondaki sinüsten farklı. Burada da aynı ölçüm hızlarında aynı frekans belirsizliğini sınayabilirsin. Sekiz saniyelik kayıt başlangıcı içerir, sonraki kaydın ilk anını dışarıda bırakır.",
+    "intro": "Önce aynı noktaları veren iki hareketi bul. Ardından sınırlı kayıt süresinin ve süzgeç seçiminin frekans ölçümüne etkisini incele.",
     "experiments": [
       {
-        "title": "Geri dönen tekerlek",
-        "predict": "Bir turu dört çeyreğe böl. Saniyede üç tur atan bir tekerleğin peş peşe iki fotoğrafı arasında ne kadar döndüğünü saniyede dört ve sekiz kare için ayrı ayrı tahmin et.",
-        "do": "Örnekleme ve Nyquist bölümünde sırasıyla saniyede 4 ve 8 kare düğmelerini seç. Ölçülen frekansla tekerleğin görünen yönünü oku. Sonra <strong>f = 17 Hz</strong> örneğini aç ve saniyede 20 karede yönü yeniden kontrol et.",
-        "observe": "Dört karede tepe 1 Hz’de ve tekerlek geriye dönüyor gibi görünüyor. Sekiz karede tepe 3 Hz’de, yön ileri. Son örnekte de tepe 3 Hz’de, fakat yön geri.",
-        "explain": "İlk ayarda bir karede 3/4 tur ilerlemek, 1/4 tur geri gitmekle aynı görüntüyü verir. Sekiz karede 3/8 tur ileri, en kısa açısal adımdır. Son örnekte 17/20 tur ileri ile 3/20 tur geri aynı yere çıkar. Tayftaki tepenin uzaklığı tek başına dönme yönünü söylemez."
+        "title": "Tekerleğin yönü",
+        "predict": "İleri dönen işaret aynı kayıtta yavaş ve geri gidiyor görünebilir mi?",
+        "do": "Örnekleme ve Nyquist bölümünde saniyede 4 ve 8 kare seçeneklerini sırayla dene. Ölçülen frekansı ve tekerleğin görünen yönünü yaz.",
+        "observe": "Saniyede dört karede 1 Hz geri, sekiz karede 3 Hz ileri hareket görülür.",
+        "explain": "Daha sık çekim, aradaki yönelimleri de göstererek iki olasılığı ayırır.",
+        "id": "deney-geri-donen-tekerlek"
       },
       {
-        "title": "Pencere ve gizli zayıf ton",
-        "predict": "Güçlü bir tonun 16 Hz ötesinde, ondan 40 dB (yüz kat genlik) zayıf ikinci bir ton var. Tayfta ayrı bir tepe olarak görünür mü?",
-        "do": "DFT ve FFT sekmesini varsayılanında bırak (dikdörtgen pencere, f₁ = 102 Hz, yani 25,5 kutu; a₂ = 0,01). Okumaları not et, sonra \"Hann ile zayıf ton\" düğmesine bas.",
-        "observe": "Dikdörtgende tepe 0,6413 (−3,86 dB; kuram 0,6366), f₂'ye en yakın kutuda −21,8 dB okunur, oysa ikinci ton yokken de orada −22,4 dB vardır; ayrı tepe yok. Hann'da tepe 0,8489 (−1,42 dB), f₂ −44,2 dB (ton yokken −48,7 dB) ve ayrı tepe var.",
-        "explain": "Dikdörtgen pencerenin yan lobları 1/k gibi yavaş söner; güçlü tonun sızıntısı zayıf tonu gömer. Hann'ın yan lobları 1/k³ gibi söner, zayıf ton ortaya çıkar. Ek deney: \"Yarım kutu arayla iki ton\" Z = 16 sıfır doldurmayla bile ayrışmaz; N = 2048 seçince ayrışır."
+        "title": "Komşu frekansta iz",
+        "predict": "Bir frekans kutusundaki her tepe ayrı bir ses midir?",
+        "do": "DFT ve FFT bölümünde dikdörtgen pencere ile başla. Zayıf tonun bulunduğu frekansı işaretle. Hann penceresini açınca bu frekansı komşularından ayırabiliyor musun?",
+        "observe": "İkinci ton yokken de o frekansa yakın kutuda enerji görülür.",
+        "explain": "Kısa kayıt boyunca tam sayıda dönem sığmadığında bir ton komşu kutularda da iz bırakır.",
+        "id": "deney-pencere-ve-gizli-zayif-ton"
       },
       {
-        "title": "Aşırı modülasyon ve iki dedektör",
-        "predict": "AM'de modülasyon indisi 1,5'e çıkarsa mesaj kaybolur mu? Tayf mı bozulur, yoksa yalnız alıcının işi mi zorlaşır?",
-        "do": "AM ve FM sekmesinde \"AM, m = 1,5: aşırı\" düğmesine bas; demodülasyon okumalarına bak. Sonra yerel osilatör evre hatası φ'yi 90°'ye çek.",
-        "observe": "Tayf hâlâ temiz: taşıyıcı 1,0000, yan bantlar 0,7500 / 0,7500; güç payı 52,941 %, kuram m²/(2 + m²) ile aynı. Zarf dedektörü 1,1713 genlik ve 28,119 % THD (2.–5. harmonikler) verir; eş evreli dedektör 1,5000 ve 0,000 % THD. φ = 90°'de eş evreli çıkış 0,0000'a düşer.",
-        "explain": "m > 1'de 1 + m·cos negatif olur; zarf dedektörü yalnız mutlak değeri görür ve dalgayı katlar. Eş evreli dedektör işareti korur ama taşıyıcının evresini bilmek zorundadır; çıkışı m·cos φ'dir. FM ek deneyi: \"FM, β = 2,405\" ile J₀² 0,000 % olur, taşıyıcı tümüyle kaybolur."
+        "title": "Zarfın sınırı",
+        "predict": "Genlik zarfı sıfıra indiğinde basit okuyucu bilgiyi korur mu?",
+        "do": "AM ve FM bölümünde 1,5 katsayılı aşırı modülasyon örneğini seç. Zarfı izleyen alıcının çıkışını öteki alıcının çıkışıyla karşılaştır.",
+        "observe": "1,5 ayarında yan bantlar simetrik kalır ama zarfı izleyen çıkış bozulur.",
+        "explain": "İşaret değiştiren çarpanın mutlak değerini almak kaybolan işareti geri getiremez.",
+        "id": "deney-asiri-modulasyon-ve-iki-dedektor"
       },
       {
-        "title": "Kutup birim çemberi aşınca",
-        "predict": "Bir rezonatörün kutup yarıçapını 0,95'ten 0,8'e indirince ve sonra 1'in üstüne çıkarınca dürtü yanıtına ne olur?",
-        "do": "Sayısal süzgeçler sekmesinde Süzgeç türü olarak \"Rezonatör: kutupları elle yerleştir\" seç (r = 0,95), sonra r = 0,8 yap, en sonda \"Rezonatör, r = 1,01\" düğmesine bas. Ardından \"Hareketli ortalama, M = 8\" ile SNR okumalarına bak.",
-        "observe": "Dürtü yanıtının sönümünden ölçülen değer 0,9500 ve 0,8000 olur: tam r. r = 1,01'de büyüme 1,0100/örnek, durum satırı KARARSIZ der; ölçülen |H| ve SNR tanımsızdır. Hareketli ortalamada SNR kazancı +8,83 dB (tohum 1), kuram +8,94 dB.",
-        "explain": "IIR süzgecin dürtü yanıtı kutbun kuvvetleri gibi davranır: |p| < 1 söner, |p| > 1 patlar. Hareketli ortalama beyaz gürültüyü Σh² = 1/8 katına indirir; tek bir tohumun ölçümü kuramın çevresinde salınır, \"Yeni gürültü\" ile birkaç tohumun ortalaması kurama oturur."
+        "title": "Tek darbeden sonra",
+        "predict": "Dürtüye verilen yanıtın giderek büyüdüğünü nasıl anlarsın?",
+        "do": "Sayısal süzgeçlerde rezonatörü seç. Kutup yarıçapını önce 0,95 sonra 0,8 yap. Son olarak 1,01 ayarındaki dürtü yanıtını izle.",
+        "observe": "0,95 çarpanında zarf küçülür. 1,01 değerinde örnekler boyunca büyür.",
+        "explain": "Kutup büyüklüğünün birin altında ya da üstünde olması zarfın sönmesini veya büyümesini belirler.",
+        "id": "deney-kutup-birim-cemberi-asinca"
       }
     ]
   },
@@ -99,16 +136,14 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
     }
   ],
   "worked": {
-    "title": "Taşıyıcısı kaybolan FM sinyalinin bant genişliği",
-    "prompt": "Bir vericide 100 Hz’lik tek bir ton taşıyıcının frekansını değiştiriyor. Modülasyon indisi β = 2,405. Frekans en fazla ne kadar kayar? Carson kuralıyla bant genişliğini kestir. Ardından Bessel katsayılarını kullanarak gücün en az %98’ini kapsayan en dar simetrik bandı bul. İki ölçüt aynı genişliği veriyor mu?",
+    "title": "Araya bir nokta koy",
+    "prompt": "İlk dalga sin(2πt), ikinci dalga −sin(6πt). Zaman saniye cinsinden. 0,25 saniye ile 0,125 saniyede iki ölçüm aynı mı?",
     "steps": [
-      "Sapma: Δf = β·fₘ = 2,405 × 100 Hz = 240,5 Hz. Carson kuralı: B = 2(Δf + fₘ) = 2(240,5 + 100) Hz = 681 Hz.",
-      "Tayf fₜ ± n·fₘ'deki çizgilerdir, genlikleri Jₙ(β). β = 2,405'te J₀ ≈ 0, J₁ = 0,51911, J₂ = 0,43178, J₃ = 0,19903. Σ Jₙ² = 1 olduğundan, n'inci çizgi çiftinin güç payı 2·Jₙ²'dir (taşıyıcınınki J₀²).",
-      "Payları topla: J₁² = 0,26948, J₂² = 0,18643, J₃² = 0,03961. ±1 çizgiyle 0,539, ±2 ile 0,539 + 0,373 = 0,912 (yetmez), ±3 ile 0,912 + 0,079 = 0,991 ≥ 0,98. Demek ki K = 3 ve bant 2·K·fₘ = 600 Hz.",
-      "Sayfada dene: AM ve FM sekmesinde \"FM, β = 2,405\" düğmesine bas. Ölçülen taşıyıcı payı J₀² 0,000 %, ölçülen 98 % bandı 600 Hz (±3 çizgi), Carson 681 Hz okunur; tablodaki J₁, J₂, J₃ elle kullandığımız değerlerdir.",
-      "Ölçekle: FM radyoda en büyük sapma tipik olarak ±75 kHz'dir. En yüksek ses frekansı 15 kHz alınırsa β = 5 olur ve Carson bandı 2(75 + 15) kHz = 180 kHz çıkar. Sayfada \"FM, β = 5\" ile Carson ve yüzde 98 bandı ikisi de 1200 Hz = 12·fₘ'dir; aynı oran 15 kHz'e taşınınca 180 kHz verir."
+      "0,25 saniyede ilk dalga sin(π/2) = 1. İkincisi −sin(3π/2) = 1.",
+      "0,125 saniyede ilk değer sin(π/4) ≈ 0,71.",
+      "Aynı anda ikincisi −sin(3π/4) ≈ −0,71. Değerlerin işaretleri farklı."
     ],
-    "result": "Frekans sapması 240,5 Hz, Carson kestirimi 681 Hz’dir. Bessel katsayılarıyla bulunan güç toplamı, taşıyıcının iki yanında üçüncü yan banda kadar gidildiğinde %98 eşiğini aşar. 100 Hz aralıkla dizilen bu bantların iki uç arası 600 Hz’dir. Aynı eşiğe yakın sonuç vermeleri iki bant tanımını özdeş yapmaz."
+    "result": "İki eski ölçümün arasındaki tek yeni nokta bu iki adayı ayırır. Başka tüm dalgaları dışladığını göstermez."
   },
   "misconceptions": [
     {
@@ -180,37 +215,37 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
   },
   "quiz": [
     {
-      "question": "Saniyede 1200 örnek alan bir sistem 1000 Hz'lik bir tonu hangi frekansta görür?",
-      "options": [
-        "1000 Hz",
-        "600 Hz",
-        "200 Hz",
-        "2200 Hz"
-      ],
+      "question": "8 Hz’de iki örnek arasında ne kadar süre var?",
       "answer": 2,
-      "explanation": "1000 Hz, Nyquist frekansı 600 Hz'in üstündedir. k = yuvarla(1000/1200) = 1, görünen frekans |1000 − 1200| = 200 Hz. Sayfada aynı oranı f = 17, fₛ = 20 ile dene: 3 Hz görünür."
+      "options": [
+        "0,25 s",
+        "8 s",
+        "0,125 s",
+        "0,5 s"
+      ],
+      "explanation": "Saniyeyi sekiz eşit aralığa bölersin."
     },
     {
-      "question": "fₛ = 1024 Hz ve N = 256 örnekle 2 Hz arayla duran iki eşit tonu ayırmak istiyorsun. Hangisi işe yarar?",
-      "options": [
-        "Z = 16 sıfır doldurmak",
-        "Hann penceresine geçmek",
-        "Kaydı N = 2048 örneğe uzatmak",
-        "Örnek başına bit sayısını artırmak"
-      ],
+      "question": "4 Hz ile bir saniye ölçülüyor. Başlangıç ve son dâhil kaç nokta var?",
       "answer": 2,
-      "explanation": "Çözünürlük Δf = fₛ/N = 4 Hz'tir; 2 Hz arayı ancak kaydı uzatarak (N = 2048'de Δf = 0,5 Hz) ayırabilirsin. Sıfır doldurma yalnız çizimi sıklaştırır, Hann ana lobu daha da genişletir."
+      "options": [
+        "4 nokta",
+        "3 nokta",
+        "5 nokta",
+        "8 nokta"
+      ],
+      "explanation": "Dört aralığın sol ucuna bir de son nokta eklenir."
     },
     {
-      "question": "8 bitlik bir çözücüde tam ölçek sinüs yaklaşık 50 dB SQNR verir. Aynı sinüs 16 bitle nicemlenirse SQNR yaklaşık ne olur?",
-      "options": [
-        "Yaklaşık 100 dB (iki katı, çünkü bit iki katı)",
-        "Yaklaşık 98 dB (her bit 6 dB ekler)",
-        "Yaklaşık 56 dB",
-        "Değişmez, gürültü örneklemeden gelir"
-      ],
+      "question": "İki dalga kayıtlı her anda eşit. Hangisi yeni bilgi verir?",
       "answer": 1,
-      "explanation": "Her ek bit basamağı yarıya, gürültü gücünü dörtte bire indirir: 6,02 dB. 8 ek bit 48,2 dB ekler: 49,9 + 48,2 ≈ 98,1 dB. Sayfada \"16 bit (CD)\" ölçülen 98,08 dB verir."
+      "options": [
+        "Noktaları büyütmek",
+        "Ayrıldıkları anda ölçüm",
+        "Ekseni uzatmak",
+        "Çizgiyi kalınlaştırmak"
+      ],
+      "explanation": "Aynı veriyi yeniden çizmek ara değerleri belirlemez."
     }
   ],
   "next": [
@@ -274,5 +309,12 @@ window.ACELYA_DIGEST["sinyal-isleme-ve-modulasyon"] = {
       "question": "Bir saniyelik kayıtta hangi dört anda kalemler sıfırın karşı taraflarına düştü?",
       "description": "0,125, 0,375, 0,625 ve 0,875 saniyede işaretler ayrıldı. Beş eski kaydın tamamında hâlâ üst üsteler."
     }
+  },
+  "reading": {
+    "question": "Aynı beş noktadan iki farklı dalga geçer mi?",
+    "intro": "Kayıt cihazı saniyede dört kez ölçüyor. İlk saniyenin başını ve sonunu da sayarsan 0, 1, 0, −1, 0 dizisini görüyorsun. Bir kalem arada bir, öteki üç tam tur atmış olabilir mi?",
+    "lens": "Önce sarı noktalar ile mercan halkaların çakıştığı anları say. Sonra iki eski ölçümün tam ortasına yeni bir ölçüm ekle. İki iz hangi anda ayrılıyor?",
+    "takeaway": "Örnekler yalnız ölçüm anlarındaki değerleri verir. İki aday dalga bu anlarda aynıysa aynı kayıt üzerinde daha çok hesap yapmak onları ayıramaz. Yeni bir ölçüm veya bant sınırı gibi ek bilgi gerekir.",
+    "practice": "İki dalgayı tek ölçümle ayır"
   }
 };

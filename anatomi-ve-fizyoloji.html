@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anatomi ve Fizyoloji: Kas Kaldıraçları, Solunum Mekaniği ve Gözün Optiği</title>
-<meta name="description" content="Beden fiziksel bir düzenek olarak: kemik ve kas kaldıraçları, Hill denklemi, Boyle yasası ve akciğer hacimleri, spirometri, gözün kırıcı gücü, uyum ve gözlük hesabı. Fizyolojinin bildiklerini nasıl ölçtüğünü gör.">
+<meta name="description" content="Bir dakikada aynı miktarda hava alındığında akciğerlerin uçlarına aynı miktar ulaşır mı? Altı litreyi soluklara paylaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -79,6 +79,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page .af-table td,body.app-page .af-table th{padding:7px 5px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-beden.js"></script>
@@ -86,7 +87,23 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="anatomi-ve-fizyoloji">
 <main class="app-content">
 <h1>Anatomi ve Fizyoloji</h1>
-<p class="hint">İnsan bedeni fizik yasalarına uyan bir düzenektir: kemikler ve kaslar kaldıraç gibi çalışır, akciğer hacim değiştirerek basınç farkı yaratır, göz ışığı kırarak ağ tabakada görüntü kurar. Bu sayfada bu üç düzeneği hesaplıyorsun ve fizyolojinin bu bilgilere hangi ölçümlerle (dinamometre, spirometre, kırma ölçümü) ulaştığını görüyorsun.</p>
+<section class="field-study" id="soluk-paylari" data-after-concepts aria-labelledby="soluk-paylari-baslik">
+  <h3 id="soluk-paylari-baslik">Taze havanın izlediği yol</h3>
+  <p>Toplam hacim 6 L. Her soluk için sarı bölüm iletim yollarındaki payı, turkuaz bölüm alveollere giden taze havayı gösteriyor.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Alveollere giden ve iletim yollarında kalan taze havanın soluk başına ve dakika başına hacmi" aria-describedby="soluk-paylari-sonuc">
+    <defs><linearGradient id="soluk-paylari-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#soluk-paylari-fon)"/>
+    <g id="soluk-paylari-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="soluk-paylari-x">İletim yollarının payı <b id="soluk-paylari-x-deger"></b></label>
+    <input type="range" id="soluk-paylari-x" min="0" max="150" value="150" step="25" data-unit="mL"></div>
+  <div class="field-row"><label for="soluk-paylari-y">Bir dakikadaki soluk sayısı <b id="soluk-paylari-y-deger"></b></label>
+    <input type="range" id="soluk-paylari-y" min="10" max="30" value="10" step="1" data-unit=""></div>
+  <button type="button" id="soluk-paylari-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Soluk sayısını artır</button>
+  <output id="soluk-paylari-sonuc" for="soluk-paylari-x soluk-paylari-y"></output>
+  <p>Şerit tek bir dakikayı soluklara bölüyor. Bu basitleştirilmiş çizim gaz alışverişi miktarını veya bir kişinin solunum gereksinimini hesaplamaz.</p>
+</section>
+<p>Şimdi soluk deneyinde beş litreyi iki farklı ritme dağıt. Ardından aynı düşünceyi dirsekte kuvvet ve yol, gözde uzaklık ve kırma gücü için kullan.</p>
 <p class="af-warn" id="afWarn"><strong>Tıbbi tavsiye değildir.</strong> Bu sayfa tanı koymaz, kendi kendine değerlendirme için kullanılamaz ve ekranda hiçbir şey ölçmez. Sayılar ders kitaplarındaki tipik değerler ve öğretim modelleridir; bir kişi için neyin olağan sayılacağı yaşa, boya, cinsiyete ve seçilen başvuru denklemlerine bağlıdır ve bunu bir sağlık uzmanı değerlendirir. Normal aralıklar geniştir.</p>
 
 <div class="af-tabs" role="tablist" aria-label="Bedenin üç düzeneği">
@@ -369,7 +386,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </ul>
 </section>
 
-<details class="af-sources"><summary>Sayı biçimi, modellerin sınırları ve komşu sayfalar</summary>
+<details data-reading-sources class="af-sources"><summary>Sayı biçimi, modellerin sınırları ve komşu sayfalar</summary>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1114207/">Oksijen taşınmasının temel ilkeleri</a> · Dakika hacminin iletim yolları ve alveoller arasındaki dağılımı.</p>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir, on bin ve üstündeki sayılarda binler dar boşlukla ayrılır. R tuşu (bir form denetiminde değilken) etkin sekmenin bütün bölümlerini sıfırlar; sekmeler arasında ok tuşlarıyla, Home ve End ile geçilir.</p>
 <p>Bütün hesaplar düzlemsel ve durağan modellerdir. Kaldıraç bölümünde kaslar tek bir çizgi boyunca çeker ve eklemde sürtünme yoktur; Hill ve kuvvet–uzunluk eğrileri boyutsuzdur. Solunum bölümünde gaz ideal ve sıcaklık sabittir; vücut ısısına ve su buharına göre yapılan düzeltmeler yoktur. Göz bölümü tek kırıcı yüzeyli sade bir modeldir; gerçek göz kalın ve kırma indisi içeriden dışarıya değişen bir mercek içerir.</p>
 <p>Bu sayfa eğitim içindir; hiçbir sonuç bir kişinin sağlığı hakkında bilgi vermez. Sayfa hiçbir şey kaydetmez ve hiçbir yere veri göndermez.</p>
@@ -970,6 +988,82 @@ new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; reques
 new MutationObserver(drawActive).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 eyeBook(); cntReset();
 setTab('lev');
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("soluk-paylari");
+  const get=s=>stage.querySelector("#soluk-paylari-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const box=(x,y,width,height,fill,rx=3)=>add("rect",{x,y,width,height,rx,fill});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  function draw(d,n){
+    const vol=6000/n,amount=(6000-d*n)/1000;
+    for(const j of [-1,1]){
+      const X=180+j*57;
+      dot(X,75,39,"#214b63",sky);
+      for(const k of [-1,1])dot(X+16*k,85,16,aqua);
+      line(180,37,X,69,gold,7);
+    }
+    line(180,14,180,39,gold,9);
+    txt(180,139,"Bir solukta "+fmt(vol-d)+" mL taze hava",aqua);
+    for(let i=0;i<n;i++){
+      const x=24+i*312/n,w=312/n;
+      box(x,155,w-1,35,aqua,1);
+      box(x,155,w-1,35*d/vol,gold,1);
+    }
+    txt(89,218,fmt(amount)+" L",aqua,19);txt(271,218,fmt(6-amount)+" L",gold,19);
+    return "Alveollere "+fmt(amount)+" L/dk taze hava ulaşır. İletim yollarının toplam payı "+n+" × "+d+" = "+fmt(n*d)+" mL.";
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Soluk sayısını artır";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

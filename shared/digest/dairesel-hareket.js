@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 40,
-  "tagline": "Pistte bir tur atarken hız okunun ucu da kendi çemberini çiziyor. Sürati yarıya indirip ivmenin neden daha fazla küçüldüğünü iki çemberden oku.",
-  "hook": "Dairesel bir pistte hız göstergesi hep 4 m/s’yi gösteriyor. Biraz önce doğuya gidiyordun, şimdi güneye. Hiç hızlanıp yavaşlamadıysan göstergenin kaydetmediği bu değişimi nasıl ölçersin?",
+  "tagline": "Sürati iki katına çıkarınca aynı ivme için pistin yarıçapı kaç katına çıkmalı? İki pistte aynı ivmeyi bul.",
+  "hook": "Sürati iki katına çıkarınca aynı ivme için pistin yarıçapı kaç katına çıkmalı? İki oyuncak tren, iki ayrı çember üzerinde sabit süratle dönüyor. Biri daha hızlı gidiyor ama virajı daha geniş. Hangisinin hız oku bir saniyede daha çok değişir?",
   "predict": "Hareketi istediğin bir anda durdurduğunda sarı hız oku ile mercan ivme oku arasında nasıl bir açı göreceksin?",
   "transfer": {
-    "prompt": "Bir plak dönerken üzerindeki iki etiketten biri merkeze 4 cm, diğeri 8 cm uzakta. İkisi de altı saniyede bir tur atıyor. Dış etiketin merkezcil ivmesi içtekinin kaç katı?",
-    "answer": "Dış etiket aynı sürede iki kat uzun yol alır. Bu yüzden hız okunun boyu iki katına çıkar. İki ok da altı saniyede bir tur döndüğünden dıştaki okun ucu iki kat hızlı ilerler. Dış etiketin ivmesi de iki kattır."
+    "prompt": "Aynı sürede birer tur atan iki koşucudan dıştakinin pist yarıçapı iki kat büyük. İvmeleri nasıl sıralanır?",
+    "answer": "Dıştaki iki kat yol aldığı için sürati iki kat. İvmenin payı dörtle, paydası ikiyle çarpılır. Dıştaki koşucunun merkezcil ivmesi iki kat olur."
   },
-  "bigIdea": "Hızın hem büyüklüğü hem yönü var. Düzgün dairesel harekette hızın büyüklüğü sabit kalır. Hızın yönünü her an değiştiren ivme merkeze bakar.",
+  "bigIdea": "Sürat, hız okunun uzunluğunu söyler. Tren bir virajdan geçerken ok kısalmadan da değişebilir. Yön değişiminin oluşturduğu ivme, her an pistin merkezine bakar.",
   "story": [
     "Pistin kenarında bir fotoğrafçı olduğunu düşün. Her fotoğrafta bisikletin yönünü ve o anki süratini belirten bir ok çiziyorsun. Sonra bütün fotoğrafları üst üste getirip okların başlangıçlarını çakıştırıyorsun. Uçların bir çember üzerinde dizilmesi için bisikletin sabit süratle gitmesi yeterli. Pistin şekli bile gerekmiyor.",
     "Pist de çemberse güzel bir ilişki ortaya çıkar. Bisikletin tur süresi ile hız okunun bir tam dönüş süresi aynıdır. İki çemberin çevrelerini aynı süreye böl. İlkinden bisikletin süratini, ikincisinden hızın ne kadar çabuk yön değiştirdiğinin bir ölçüsünü, yani ivmenin büyüklüğünü elde edersin.",
@@ -21,68 +21,102 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
   ],
   "core": [
     {
-      "heading": "Hız okunun ucu ne kadar hızlı ilerliyor?",
-      "body": "Pistte v süratiyle 2πr yol alman T = 2πr/v kadar sürer. Aynı sürede sağdaki hız çemberinde 2πv uzunluğunda bir yay tararsın. Bu ikinci uzunluğun birimi m/s. Süreye böldüğünde 2πv/T = v²/r ve birim olarak m/s² elde edersin. Sarı okun ucu sağdaki çembere teğet ilerler. Bu teğet, soldaki pistte cisimden merkeze çizilen okla aynı yöndedir.",
+      "heading": "Okların başlangıçlarını çakıştır",
+      "body": "İlk hızın ucundan son hızın ucuna giden ok hız değişimidir. Bu değişimi geçen süreye bölerek ortalama ivmeyi bulursun. Süreyi kısaltınca anlık değere yaklaşırsın.",
       "formula": "a<sub>c</sub> = 2πv/T = v²/r = ω²r",
-      "formulaNote": "İki ayrı kayıttan hesap yaptığında hız oklarının uçlarını birleştiren kirişi ölçersin. Kısa bir Δt aralığında |Δv| = 2v sin(ωΔt/2). Kiriş yaydan kısa olduğu için |Δv|/Δt anlık ivmenin büyüklüğünden küçük kalır. Aralık daraldıkça fark kapanır."
+      "formulaNote": "İki ayrı kayıttan hesap yaptığında hız oklarının uçlarını birleştiren kirişi ölçersin. Kısa bir Δt aralığında |Δv| = 2v sin(ωΔt/2). Kiriş yaydan kısa olduğu için |Δv|/Δt anlık ivmenin büyüklüğünden küçük kalır. Aralık daraldıkça fark kapanır.",
+      "more": "Hız okunun ucu ne kadar hızlı ilerliyor?",
+      "further": [
+        "Pistte v süratiyle 2πr yol alman T = 2πr/v kadar sürer. Aynı sürede sağdaki hız çemberinde 2πv uzunluğunda bir yay tararsın. Bu ikinci uzunluğun birimi m/s. Süreye böldüğünde 2πv/T = v²/r ve birim olarak m/s² elde edersin. Sarı okun ucu sağdaki çembere teğet ilerler. Bu teğet, soldaki pistte cisimden merkeze çizilen okla aynı yöndedir."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Açısal hız, periyot ve hızlanan dönme",
-      "body": "Bir plakta iki nokta aynı <strong>açısal hızla</strong> döner. Açısal hız, yarıçapın birim zamanda taradığı yönlü açıdır. Düzgün harekette büyüklüğü 2π/T olur. Aynı ω için yarıçap arttıkça sürat ve merkezcil ivme birlikte artar. Aynı süratte ise daha geniş virajda yön daha yavaş değişir. Dönüş sırasında sürat de değişiyorsa ivmenin teğetsel bileşeni ortaya çıkar. Aşağıdaki açısal hareket denklemlerinde açısal ivme α sabittir ve başlangıç açısı sıfırdır.",
+      "heading": "Bir turun süresini ölç",
+      "body": "Sabit süratte çevreyi sürate bölersen tur süresini bulursun. Aynı sürede daha büyük bir çemberi dolanan trenin sürati daha büyüktür. İki trenin tur süreleri eşitse açısal hızları da eşittir.",
       "formula": "ω = ω₀ + αt &nbsp; &nbsp; θ = ω₀t + αt²/2<br>a<sub>t</sub> = αr &nbsp; &nbsp; a<sub>c</sub> = ω²r<br>|a| = √(a<sub>t</sub>² + a<sub>c</sub>²)",
-      "formulaNote": "Dönen cisim yön değiştirmeden hemen önce bir an durabilir. O anda merkezcil ivme sıfıra iner. Açısal ivme varsa teğetsel ivme devam eder."
+      "formulaNote": "Dönen cisim yön değiştirmeden hemen önce bir an durabilir. O anda merkezcil ivme sıfıra iner. Açısal ivme varsa teğetsel ivme devam eder.",
+      "more": "Açısal hız, periyot ve hızlanan dönme",
+      "further": [
+        "Bir plakta iki nokta aynı <strong>açısal hızla</strong> döner. Açısal hız, yarıçapın birim zamanda taradığı yönlü açıdır. Düzgün harekette büyüklüğü 2π/T olur. Aynı ω için yarıçap arttıkça sürat ve merkezcil ivme birlikte artar. Aynı süratte ise daha geniş virajda yön daha yavaş değişir. Dönüş sırasında sürat de değişiyorsa ivmenin teğetsel bileşeni ortaya çıkar. Aşağıdaki açısal hareket denklemlerinde açısal ivme α sabittir ve başlangıç açısı sıfırdır."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Dönüşü hangi kuvvet sağlıyor?",
-      "body": "Cisme etkiyen kuvvetleri çiz ve her birinin merkeze doğru bileşenini bul. Bu bileşenlerin işaretli toplamına <strong>merkezcil kuvvet</strong> diyoruz. Newton’un ikinci yasasına göre bu toplam mv²/r olmalı. Yatay bir masada dönen cismi ip, düz bir virajda kaymadan dönen tekerleği statik sürtünme, Ay’ı ise Dünya’nın kütleçekimi yörüngede tutabilir. Diyagrama bir de merkezcil kuvvet oku eklersen aynı etkiyi iki kez sayarsın.",
+      "heading": "Dönüşü kim sağlıyor?",
+      "body": "Merkezcil kuvvet, net kuvvetin merkeze doğru bileşeninin adıdır. Treni ray, ipe bağlı bir topu ipteki gerilme döndürebilir. İp koparsa top ilk anda çembere teğet yönde ilerler.",
       "formula": "v<sub>max</sub> = √(μgr) &nbsp; &nbsp; v<sub>ideal</sub> = √(rg tan β)",
-      "formulaNote": "İlk bağıntı düz yolda statik sürtünme katsayısı μ ile kaymadan dönüş sınırını verir. İkincisi, β kadar eğimli bir virajda sürtünme gerekmeyen sürattir."
+      "formulaNote": "İlk bağıntı düz yolda statik sürtünme katsayısı μ ile kaymadan dönüş sınırını verir. İkincisi, β kadar eğimli bir virajda sürtünme gerekmeyen sürattir.",
+      "more": "Dönüşü hangi kuvvet sağlıyor?",
+      "further": [
+        "Cisme etkiyen kuvvetleri çiz ve her birinin merkeze doğru bileşenini bul. Bu bileşenlerin işaretli toplamına <strong>merkezcil kuvvet</strong> diyoruz. Newton’un ikinci yasasına göre bu toplam mv²/r olmalı. Yatay bir masada dönen cismi ip, düz bir virajda kaymadan dönen tekerleği statik sürtünme, Ay’ı ise Dünya’nın kütleçekimi yörüngede tutabilir. Diyagrama bir de merkezcil kuvvet oku eklersen aynı etkiyi iki kez sayarsın.",
+        "Yarıçapı r = 50 m olan bir viraj β = 20° eğimle yapılmış; lastik ile yol arasındaki statik sürtünme katsayısı μ = 0,30. Araba virajda kaymadan hangi süratler arasında dönebilir, sürtünmeye hiç ihtiyaç duymadığı ideal sürat nedir? (g = 9,80665 m/s²)",
+        "Serbest cisim çizimi: ağırlık mg aşağı, normal kuvvet N yola dik, sürtünme f yol yüzeyi boyunca (f > 0: eğim boyunca aşağı, yani içe). 'Merkezcil kuvvet' diye ayrı ok yok. Yatay (merkeze): N sin β + f cos β = mv²/r. Düşey: N cos β − f sin β = mg.",
+        "İdeal sürat (f = 0): iki denklemi bölünce tan β = v²/(rg). rg = 50 m × 9,80665 m/s² = 490,33 m²/s², tan 20° = 0,36397, v² = 178,47 m²/s², v<sub>ideal</sub> = 13,36 m/s (48,1 km/sa).",
+        "En yüksek sürat: araba dışa kaymaya çalışır, sürtünme en çok içe doğru μN olur (f = +μN). Denklemleri N’ye bölüp çözünce v² = rg·(tan β + μ)/(1 − μ tan β) = 490,33 × 0,66397/0,89081 = 365,47 m²/s², v<sub>max</sub> = 19,12 m/s (68,8 km/sa).",
+        "En düşük sürat: yavaş arabada eğim içe fazla kuvvet verir, araba eğimden aşağı kaymak ister; sürtünme dışa doğru en çok μN olur (f = −μN). v² = rg·(tan β − μ)/(1 + μ tan β) = 490,33 × 0,06397/1,10919 = 28,28 m²/s², v<sub>min</sub> = 5,32 m/s (19,1 km/sa).",
+        "Atölyede <strong>Sürtünmeli eğimli viraj</strong> ile sürat taramasını başlat. Yaklaşık 12 saniye sonra işaretli f/N oranının −μ, 0 ve +μ değerlerine karşılık gelen üç sürati incele. Sürtünme katsayısını sıfıra indirirsen üçü de 13,36 m/s değerinde birleşir.",
+        "Modelde kaymadan dönüş yaklaşık 5,32 ile 19,12 m/s arasında mümkün. 13,36 m/s süratte yolun tepki kuvveti gereken içe doğru bileşeni tek başına sağlar. Bu süratin altında sürtünme eğim boyunca yukarı, üstünde aşağı yönelir."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Konik sarkaç ne zaman açılır, düşey çemberde ip ne zaman gevşer?",
-      "body": "Dönen bir mile menteşeyle bağlı, kütlesi ihmal edilen L boylu bir çubuk ve ucunda m kütleli küçük bir cisim düşün. Çubuk θ açısıyla açılınca çubuğun cisme uyguladığı T kuvveti iki iş görür: düşey bileşen ağırlığı taşır (T cos θ = mg), yatay bileşen merkezcil kuvveti sağlar (T sin θ = mω²L sin θ). İkisini bölünce cos θ = g/(ω²L) çıkar. Bu denklemin θ ≠ 0 çözümü yalnız ω² > g/L iken vardır: <strong>kritik açısal hız</strong> ω<sub>k</sub> = √(g/L)'nin altında çubuk eksende kalır, üstünde birden açılmaya başlar. Matematikte buna <strong>çatallanma</strong> denir. Bu sonuç noktasal kütle içindir: kütlesi boyuna düzgün dağılmış bir çubukta eylemsizlik momenti hesaba girer ve eşik √(3g/(2L))'ye kayar. Düşey çemberde ise ip yalnız çekebilir. Tepede T = mv²/L − mg ≥ 0 olmalıdır; enerji korunumu v<sub>tepe</sub>² = v<sub>alt</sub>² − 4gL verir. İkisi birlikte tam tur için v<sub>alt</sub> ≥ √(5gL) koşulunu çıkarır. Bu sınırın altında cisim tepeye varmadan geri dönebilir ya da ip gevşeyebilir.",
+      "heading": "Bağlantıyı sorgula",
+      "body": "Bir ip çekebilir, fakat itemez. Düşey çemberin tepesinde hesap negatif gerilme gerektiriyorsa ipin gergin kaldığını varsayamazsın. Modelin bu kısmında top çemberi terk eder.",
       "formula": "cos θ = g/(ω²L) (ω > √(g/L)) · v<sub>alt</sub> ≥ √(5gL) · T<sub>alt</sub> − T<sub>tepe</sub> = 6mg",
-      "formulaNote": "Son eşitlik süratten bağımsızdır: tam tur atan her cisimde alttaki ve tepedeki ip gerilmesinin farkı altı ağırlıktır."
+      "formulaNote": "Son eşitlik süratten bağımsızdır: tam tur atan her cisimde alttaki ve tepedeki ip gerilmesinin farkı altı ağırlıktır.",
+      "more": "Konik sarkaç ne zaman açılır, düşey çemberde ip ne zaman gevşer?",
+      "further": [
+        "Dönen bir mile menteşeyle bağlı, kütlesi ihmal edilen L boylu bir çubuk ve ucunda m kütleli küçük bir cisim düşün. Çubuk θ açısıyla açılınca çubuğun cisme uyguladığı T kuvveti iki iş görür: düşey bileşen ağırlığı taşır (T cos θ = mg), yatay bileşen merkezcil kuvveti sağlar (T sin θ = mω²L sin θ). İkisini bölünce cos θ = g/(ω²L) çıkar. Bu denklemin θ ≠ 0 çözümü yalnız ω² > g/L iken vardır: <strong>kritik açısal hız</strong> ω<sub>k</sub> = √(g/L)'nin altında çubuk eksende kalır, üstünde birden açılmaya başlar. Matematikte buna <strong>çatallanma</strong> denir. Bu sonuç noktasal kütle içindir: kütlesi boyuna düzgün dağılmış bir çubukta eylemsizlik momenti hesaba girer ve eşik √(3g/(2L))'ye kayar. Düşey çemberde ise ip yalnız çekebilir. Tepede T = mv²/L − mg ≥ 0 olmalıdır; enerji korunumu v<sub>tepe</sub>² = v<sub>alt</sub>² − 4gL verir. İkisi birlikte tam tur için v<sub>alt</sub> ≥ √(5gL) koşulunu çıkarır. Bu sınırın altında cisim tepeye varmadan geri dönebilir ya da ip gevşeyebilir."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Aynı hareket dönen diskten nasıl görünür?",
-      "body": "Merkezden dışarı doğru kayan sürtünmesiz bir oyun diskini yukarıdan izle. Yatay kuvvet yoksa düz ilerler. Şimdi gözlem noktanı alttaki döner tablaya taşı. Tablanın işaretleri de seninle birlikte döner. Oyun diski bu işaretlere göre eğri bir yol izler. Sabit açısal hızla dönen bu sistemde merkezden dışa doğru <strong>merkezkaç</strong> ivmesini ve bağıl hıza dik <strong>Coriolis</strong> ivmesini hesaba katarsın. Hesaba eklediğin bu iki terim, gözlem eksenlerinin dönmesinden kaynaklanır.",
+      "heading": "Gözlemcini seç",
+      "body": "Dönen bir disk üzerindeki gözlemci, yerdeki birine göre düz giden cismin yolunu eğri görebilir. Hareketi tarif ederken ölçümün hangi çerçevede yapıldığını söyle.",
       "formula": "a′ = −2Ω×v′ + Ω²r′ (Ω sabit) · d(t) ≈ Ωv′t² (Ωt ≪ 1)",
-      "formulaNote": "Merkezden hareket eden bir cisim için yanal sapmanın büyüklüğü |vt sin(Ωt)| olur. Kısa sürelerde |Ω|vt² iyi bir yaklaşımdır. Dönüş yönü tersine dönerse sapma da taraf değiştirir."
+      "formulaNote": "Merkezden hareket eden bir cisim için yanal sapmanın büyüklüğü |vt sin(Ωt)| olur. Kısa sürelerde |Ω|vt² iyi bir yaklaşımdır. Dönüş yönü tersine dönerse sapma da taraf değiştirir.",
+      "more": "Aynı hareket dönen diskten nasıl görünür?",
+      "further": [
+        "Merkezden dışarı doğru kayan sürtünmesiz bir oyun diskini yukarıdan izle. Yatay kuvvet yoksa düz ilerler. Şimdi gözlem noktanı alttaki döner tablaya taşı. Tablanın işaretleri de seninle birlikte döner. Oyun diski bu işaretlere göre eğri bir yol izler. Sabit açısal hızla dönen bu sistemde merkezden dışa doğru <strong>merkezkaç</strong> ivmesini ve bağıl hıza dik <strong>Coriolis</strong> ivmesini hesaba katarsın. Hesaba eklediğin bu iki terim, gözlem eksenlerinin dönmesinden kaynaklanır."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Önce <strong>Düzgün dairesel hareket</strong> bölümünde hız oklarının uçlarını birleştiren kirişi incele. Ardından açısal ivme ekle. Üçüncü bölümde ip, sürtünme ve yolun tepki kuvvetiyle dönüşün nasıl sağlandığını araştır. Son bölümde aynı hareketi biri sabit, diğeri dönen iki gözlemcinin gözünden izle. <kbd>Boşluk</kbd> ile duraklatabilir, <kbd>R</kbd> ile başa dönebilirsin. Atölyedeki göstergeler ondalık ayıracı olarak nokta kullanıyor.",
+    "intro": "Önce hız okunun ucunu izle. Ardından teğetsel ivmeyi de hesaba kat. Son deneyde aynı hareketi hem sabit bir noktadan hem de diskle dönen bir gözlemcinin yerinden oku.",
     "experiments": [
       {
-        "title": "Kiriş ile yay arasındaki farkı ölç",
-        "predict": "İki hız kaydı arasındaki süreyi uzatırsan kirişten hesapladığın ortalama ivmenin büyüklüğü 6 m/s² değerine yaklaşır mı, bu değerden uzaklaşır mı?",
+        "title": "İki hız ucunu birleştir",
+        "predict": "Ölçümler arasını açarsan ortalama ivme anlık ivmeye yaklaşır mı?",
         "do": "İlk deneyi sıfırla. Yarıçap 1,5 m ve sürat 3 m/s olsun. Ölçüm aralığını 1, 100, 250 ve 500 ms yap. Her seferinde |Δv|/Δt değerini oku. Süreyi 20 ms’ye indirdikten sonra <strong>İpi kes</strong> düğmesine bas.",
-        "observe": "Ölçüm aralığı uzadıkça gösterge sırasıyla 6,0000, 5,9900, 5,9377 ve 5,7531 m/s² değerlerini veriyor. Son ölçümde hız oku yaklaşık 57,3° dönüyor. İpi kesince ivme sıfırlanıyor ve cisim teğet boyunca ilerliyor.",
+        "observe": "Kirişin yaydan ne kadar kısa kaldığını izle. Ölçüm aralığı uzadıkça gösterge sırasıyla 6,0000, 5,9900, 5,9377 ve 5,7531 m/s² değerlerini veriyor. Son ölçümde hız oku yaklaşık 57,3° dönüyor. İpi kesince ivme sıfırlanıyor ve cisim teğet boyunca ilerliyor.",
         "explain": "Kiriş, hız çemberindeki yayın iki ucunu düz bir çizgiyle birleştirir. Aralık uzadıkça bu kısa yolun etkisi belirginleşir. 500 ms’de ölçtüğün ortalama ivmenin büyüklüğü anlık değerin yaklaşık %4,1 altında kalır.",
         "id": "deney-kiris-mi-yay-mi-t-yi-buyut"
       },
       {
-        "title": "Bir an duran cismin ivmesi sıfır mı?",
-        "predict": "Hızla dönen ve frenlenen cisim bir an durup ters yöne dönecek. Durduğu anda ivmesi sıfır mıdır? İvme o anda nereye bakar?",
+        "title": "Yön değiştirirken",
+        "predict": "Bir an duran noktanın hangi ivme bileşeni sıfır kalmayabilir?",
         "do": "02 sekmesinde <strong>İlk açısal hız ω₀</strong>'ı 4,0 rad/s, <strong>Açısal ivme α</strong>'yı −2,00 rad/s² yap (r 1,5 m). Durum satırı 'bir an durdu' yazar yazmaz <strong>Duraklat</strong>'a bas; teğetsel ve merkezcil ivme kartlarına, φ açısına ve ω² − ω₀² kartına bak. Sonra devam ettir ve deneyin nerede durduğunu izle.",
-        "observe": "Durum satırı 't = 2,00 s’de bir an durdu' yazar. Teğetsel ivme deney boyunca −3,0000 m/s² civarındadır (kuram αr = −3,0000). Durmanın hemen ardından merkezcil ivme 1 m/s²'nin altındadır ve φ −90°'ye yakındır: ivme neredeyse tamamen teğettir. ω² − ω₀² kartı her an 2α(θ − θ₀)'ya eşittir. Cisim ileri doğru en çok 4 rad (yaklaşık 229°) gider; ω grafiği sıfırı keserek düz bir çizgi olarak sürer ve deney |ω| = 15 rad/s sınırında, t = 9,50 s’de durur.",
-        "explain": "ω = 0 anında a<sub>c</sub> = ω²r sıfırdır, ama α sıfır değildir: a<sub>t</sub> = αr = −3 m/s² cismi ters yöne hızlandırmaya devam eder. Durmak ivmenin değil hızın sıfır olmasıdır; havaya atılan topun tepe noktası da aynı derstir. En büyük açı ω₀²/(2|α|) = 16/4 = 4 rad, dönme kinematiğinin ω² = ω₀² + 2αθ denkleminden gelir."
+        "observe": "Teğetsel ve radyal ivmeleri durma anında ayrı oku. Durum satırı 't = 2,00 s’de bir an durdu' yazar. Teğetsel ivme deney boyunca −3,0000 m/s² civarındadır (kuram αr = −3,0000). Durmanın hemen ardından merkezcil ivme 1 m/s²'nin altındadır ve φ −90°'ye yakındır: ivme neredeyse tamamen teğettir. ω² − ω₀² kartı her an 2α(θ − θ₀)'ya eşittir. Cisim ileri doğru en çok 4 rad (yaklaşık 229°) gider; ω grafiği sıfırı keserek düz bir çizgi olarak sürer ve deney |ω| = 15 rad/s sınırında, t = 9,50 s’de durur.",
+        "explain": "ω = 0 anında a<sub>c</sub> = ω²r sıfırdır, ama α sıfır değildir: a<sub>t</sub> = αr = −3 m/s² cismi ters yöne hızlandırmaya devam eder. Durmak ivmenin değil hızın sıfır olmasıdır; havaya atılan topun tepe noktası da aynı derstir. En büyük açı ω₀²/(2|α|) = 16/4 = 4 rad, dönme kinematiğinin ω² = ω₀² + 2αθ denkleminden gelir.",
+        "id": "deney-bir-an-duran-cismin-ivmesi-sifir-mi"
       },
       {
-        "title": "Konik sarkacın açısı yarıya iner mi?",
-        "predict": "Mil 4 rad/s ile dönerken çubuk düşeyle yaklaşık 52° açı yapıyor. Milin açısal hızını yarıya indirince açının da yarıya inmesini bekler misin?",
+        "title": "Konik sarkacı yavaşlat",
+        "predict": "Açısal hız yarıya inince ipin açısı da yarıya iner mi?",
         "do": "03 sekmesinde <strong>Konik sarkaç</strong> düğmesine bas (L 1 m, ω 4 rad/s, b 2,5 1/s). <strong>Milin açısal hızı ω</strong>'yı sırayla 2, 3,5, 4 ve 10 rad/s yap. Her değerde 'Denge açısı · ölçülen (yerleşince)' kartı dolana kadar bekle; varsayılan sönümle bu yaklaşık 8 s sürer. Ölçülen noktaların grafikte kuram eğrisinin üstünde biriktiğine bak.",
-        "observe": "2 rad/s’de çubuk eksene iner, açı 0,00° olur; kritik açısal hız kartı 3,132 rad/s yazar ve 'tek denge θ = 0' der. Gerilme kartı bu durumda T = mg = 4,903 N gösterir: dik çubuk yalnız ağırlığı taşır. 3,5 rad/s’de 36,82°, 4 rad/s’de 52,20°, 10 rad/s’de 84,37° ölçülür; her biri kuramla 0,00° farkla. Gerilme 4 rad/s’de 7,999 N’dir (kuram mω²L = 8,000 N), 10 rad/s’de 50,001 N (kuram 50,000 N). Sönüm b’yi 1 1/s’ye indirirsen aynı açıya yerleşme iki katından uzun sürer.",
+        "observe": "Dönerek açık kalabilen konumu ara. 2 rad/s’de çubuk eksene iner, açı 0,00° olur; kritik açısal hız kartı 3,132 rad/s yazar ve 'tek denge θ = 0' der. Gerilme kartı bu durumda T = mg = 4,903 N gösterir: dik çubuk yalnız ağırlığı taşır. 3,5 rad/s’de 36,82°, 4 rad/s’de 52,20°, 10 rad/s’de 84,37° ölçülür; her biri kuramla 0,00° farkla. Gerilme 4 rad/s’de 7,999 N’dir (kuram mω²L = 8,000 N), 10 rad/s’de 50,001 N (kuram 50,000 N). Sönüm b’yi 1 1/s’ye indirirsen aynı açıya yerleşme iki katından uzun sürer.",
         "explain": "Yarı hız yarı açı vermez; açı hiç oluşmaz. cos θ = g/(ω²L) ancak ω > √(g/L) = 3,132 rad/s iken 1’den küçüktür. Eşiğin altında dönme, çubuğu yana açmaya yetmez. Açılan çubukta gerilme T = mω²L’dir ve θ’ya bağlı değildir, çünkü T sin θ = mω²L sin θ eşitliğinde sin θ sadeleşir. Modelin dürüst notu: sayfa, ip yerine düşey mile menteşeli ve mille birlikte döndürülen kütlesiz bir çubuk ile ucundaki noktasal kütleyi benzetir; sönüm menteşe sürtünmesidir ve sarkacın dengeye oturmasını sağlar. Düzlem dışı salınım yoktur.",
         "id": "deney-konik-sarkac-yari-hiz-yari-aci-mi"
       },
       {
-        "title": "Dönen diskte sapma t² ile mi büyür?",
-        "predict": "Dönen diskten baktığında ölçüm süresini iki katına çıkarırsan yanal sapma kaç katına çıkar? Dönüş yönünü değiştirdiğinde hangi işaret değişir?",
+        "title": "Diskten ölç",
+        "predict": "Ölçüm süresini uzatınca kısa süreli yaklaşım hangi yönde sapar?",
         "do": "04 sekmesinde <strong>Sıfırla</strong>'ya bas (Ω 1 rad/s, v 0,8 m/s, r₀ 0 m). <strong>Ölçüm anı t<sub>m</sub></strong>'yi sırayla 0,1, 0,5 ve 1,5 s yap; her seferinde 'Yanal sapma d(t<sub>m</sub>) · ölçülen' ve 'Coriolis tahmini −Ω·v′·t<sub>m</sub>²' kartlarını karşılaştır. Sonra t<sub>m</sub>'yi 0,5 s’ye getirip <strong>Diskin açısal hızı Ω</strong>'yı −1 yap.",
-        "observe": "Ölçülen ve tahmin edilen sapmalar: t<sub>m</sub> 0,1 s’de −0,799 ve −0,800 cm; 0,5 s’de −19,177 ve −20,000 cm (fark −4,11 %); 1,5 s’de −119,699 ve −180,000 cm (−33,50 %). Sapma hareket yönünün sağınadır. Ω = −1’de sapmanın işareti döner: kart 19,177 cm ve 'hareket yönünün soluna' yazar. 'Sözde kuvvetlerle tümleştirilen yol ile fark' kartı 0,0000 mm’de kalır; yerden bakışta net kuvvet 0 N’dir.",
-        "explain": "Kısa sürede Coriolis ivmesi 2Ωv′ neredeyse sabittir ve ½·2Ωv′·t² = Ωv′t² sapma verir: t² ile büyüme buradan gelir. Gerçek sapma −v·t·sin(Ωt)'dir; Ωt büyüdükçe sin(Ωt) < Ωt olur ve tahmin abartır. Sıfır milimetrelik fark asıl derstir: düz yolu döndürerek bulunan yol ile Coriolis ve merkezkaç terimleri tümleştirilerek bulunan yol aynıdır. Sözde kuvvetler yeni bir etki değil, dönen çerçevede düz bir yolu yazmanın hesabıdır. Kuzey yarımkürede Dünya, kuzey kutbunun üstünden bakınca saat yönünün tersine döner; büyük ölçekli hareketler bu yüzden sağa sapar."
+        "observe": "Önce ölçülen sonra hesaplanan yanal uzaklığa bak. Ölçülen ve tahmin edilen sapmalar: t<sub>m</sub> 0,1 s’de −0,799 ve −0,800 cm; 0,5 s’de −19,177 ve −20,000 cm (fark −%4,11); 1,5 s’de −119,699 ve −180,000 cm (−%33,50). Sapma hareket yönünün sağınadır. Ω = −1’de sapmanın işareti döner: kart 19,177 cm ve 'hareket yönünün soluna' yazar. 'Sözde kuvvetlerle tümleştirilen yol ile fark' kartı 0,0000 mm’de kalır; yerden bakışta net kuvvet 0 N’dir.",
+        "explain": "Kısa sürede Coriolis ivmesi 2Ωv′ neredeyse sabittir ve ½·2Ωv′·t² = Ωv′t² sapma verir: t² ile büyüme buradan gelir. Gerçek sapma −v·t·sin(Ωt)'dir; Ωt büyüdükçe sin(Ωt) < Ωt olur ve tahmin abartır. Sıfır milimetrelik fark asıl derstir: düz yolu döndürerek bulunan yol ile Coriolis ve merkezkaç terimleri tümleştirilerek bulunan yol aynıdır. Sözde kuvvetler yeni bir etki değil, dönen çerçevede düz bir yolu yazmanın hesabıdır. Kuzey yarımkürede Dünya, kuzey kutbunun üstünden bakınca saat yönünün tersine döner; büyük ölçekli hareketler bu yüzden sağa sapar.",
+        "id": "deney-donen-diskte-sapma-t2-ile-mi-buyur"
       }
     ]
   },
@@ -101,16 +135,14 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
     }
   ],
   "worked": {
-    "title": "Eğimli virajda sürtünmenin yönü",
-    "prompt": "Yarıçapı r = 50 m olan bir viraj β = 20° eğimle yapılmış; lastik ile yol arasındaki statik sürtünme katsayısı μ = 0,30. Araba virajda kaymadan hangi süratler arasında dönebilir, sürtünmeye hiç ihtiyaç duymadığı ideal sürat nedir? (g = 9,80665 m/s²)",
+    "title": "Aynı ivmeye iki yol",
+    "prompt": "Küçük pistin yarıçapı 2 m, trenin sürati 2 m/s. İkinci tren 4 m/s ile gidiyor. İvme büyüklükleri eşit olsun. İkinci pistin yarıçapını bul.",
     "steps": [
-      "Serbest cisim çizimi: ağırlık mg aşağı, normal kuvvet N yola dik, sürtünme f yol yüzeyi boyunca (f > 0: eğim boyunca aşağı, yani içe). 'Merkezcil kuvvet' diye ayrı ok yok. Yatay (merkeze): N sin β + f cos β = mv²/r. Düşey: N cos β − f sin β = mg.",
-      "İdeal sürat (f = 0): iki denklemi bölünce tan β = v²/(rg). rg = 50 m × 9,80665 m/s² = 490,33 m²/s², tan 20° = 0,36397, v² = 178,47 m²/s², v<sub>ideal</sub> = 13,36 m/s (48,1 km/sa).",
-      "En yüksek sürat: araba dışa kaymaya çalışır, sürtünme en çok içe doğru μN olur (f = +μN). Denklemleri N’ye bölüp çözünce v² = rg·(tan β + μ)/(1 − μ tan β) = 490,33 × 0,66397/0,89081 = 365,47 m²/s², v<sub>max</sub> = 19,12 m/s (68,8 km/sa).",
-      "En düşük sürat: yavaş arabada eğim içe fazla kuvvet verir, araba eğimden aşağı kaymak ister; sürtünme dışa doğru en çok μN olur (f = −μN). v² = rg·(tan β − μ)/(1 + μ tan β) = 490,33 × 0,06397/1,10919 = 28,28 m²/s², v<sub>min</sub> = 5,32 m/s (19,1 km/sa).",
-      "Atölyede <strong>Sürtünmeli eğimli viraj</strong> ile sürat taramasını başlat. Yaklaşık 12 saniye sonra işaretli f/N oranının −μ, 0 ve +μ değerlerine karşılık gelen üç sürati incele. Sürtünme katsayısını sıfıra indirirsen üçü de 13,36 m/s değerinde birleşir."
+      "İlk trende süratin karesini yarıçapa böl. 2² ÷ 2 = 2 m/s².",
+      "Büyük pistin yarıçapını önce 4 m dene. 4² ÷ 4 = 4 m/s². Hâlâ iki kat fazla.",
+      "Aynı süratte yarıçapı bir kez daha ikiye katla. 16 ÷ 8 = 2 m/s²."
     ],
-    "result": "Modelde kaymadan dönüş yaklaşık 5,32 ile 19,12 m/s arasında mümkün. 13,36 m/s süratte yolun tepki kuvveti gereken içe doğru bileşeni tek başına sağlar. Bu süratin altında sürtünme eğim boyunca yukarı, üstünde aşağı yönelir."
+    "result": "Yarıçap 8 m. Bu eşitlik iki trenin aynı sürede döneceği anlamına gelmez. Büyük pistin çevresi dört kat, sürat yalnız iki kat oldu."
   },
   "misconceptions": [
     {
@@ -182,37 +214,37 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
   },
   "quiz": [
     {
-      "question": "Düz bir virajda (r = 50 m, μ = 0,70) araba 15 m/s ile dönerken gereken sürtünme oranı |f|/N = 0,4589 ölçülüyor. Aynı virajı 30 m/s ile almaya kalkarsa ne olur?",
+      "question": "Sabit süratte hız okunun hangi özelliği değişebilir?",
       "options": [
-        "Oran 0,92’ye çıkar; araba yine de tutunur",
-        "Oran yaklaşık 1,84’e çıkar; μ = 0,70 yetmez, araba dışa kayar",
-        "Oran değişmez, çünkü viraj ve araba aynı",
-        "Oran yarıya iner, çünkü hızlı araba daha az süre virajda kalır"
+        "Boyu",
+        "Yönü",
+        "Ölçeği kendiliğinden",
+        "Temsil ettiği sürat"
       ],
       "answer": 1,
-      "explanation": "Düz virajda gereken sürtünme oranı (v²/r)/g’dir ve sürat karesiyle girer: (30²/50)/9,80665 = 1,8355, yani 0,4589’un dört katı. Bu, eldeki μ = 0,70’i çok aşar. Tutunmanın sınırı √(μgr) = 18,53 m/s’dir; sayfadaki Düz viraj düzeneğinde sürat taraması da bu sürati ölçer. Hızı iki katına çıkarmak lastiklerden dört kat fazlasını istemektir."
+      "explanation": "Virajda hız doğrultusu her an değişir."
     },
     {
-      "question": "Sürtünmesiz ortamda 1 m uzunluğunda hafif ve katı bir çubuğun ucundaki cisim düşey çemberde tam tur atacak. En altta hangi sürat sınırını aşması gerekir? g = 9,81 m/s² al.",
+      "question": "Aynı süratte yarıçap üç katına çıkarsa merkezcil ivme ne olur?",
       "options": [
-        "7,00 m/s",
-        "6,26 m/s",
-        "4,43 m/s",
-        "3,13 m/s"
+        "Üç katına çıkar",
+        "Üçte birine iner",
+        "Dokuz katına çıkar",
+        "Değişmez"
       ],
       "answer": 1,
-      "explanation": "Çubuk itebildiği için tepede küçük bir pozitif sürat yeterli. Enerji korunumundan v² = 4gL + v<sub>tepe</sub>² bulunur. Alt sınır √(4gL) ≈ 6,26 m/s. Tam sınırda tepeden geçmeye yetecek sürat kalmaz. İple yapılan deneyde ise gerilmenin de negatif olmaması gerekir."
+      "explanation": "Süratin karesi sabit, bölen üç kat büyük."
     },
     {
-      "question": "Dönen diskte (v′ = 0,8 m/s) Ω = 1 rad/s ve t<sub>m</sub> = 0,5 s iken Coriolis tahmini −20,000 cm. Ω’yu 2 rad/s’ye çıkarıp t<sub>m</sub>'yi 0,25 s’ye indirirsen tahmin ne olur, ölçülen sapma ona daha mı yakın olur?",
+      "question": "Sürat azalırken merkezcil bileşene dik ivme nereye yönelir?",
       "options": [
-        "−20,000 cm; Ωt aynı kaldığı için hiçbir şey değişmez",
-        "−10,000 cm; Ωt aynı kaldığı için tahminin bağıl hatası da aynı kalır",
-        "−40,000 cm; Ω iki katına çıktığı için sapma iki katına çıkar",
-        "−10,000 cm; t<sub>m</sub> küçüldüğü için tahmin tam doğru olur"
+        "Merkeze",
+        "Hıza karşı",
+        "Dışarıya",
+        "Hızla aynı yöne"
       ],
       "answer": 1,
-      "explanation": "Tahmin Ωv′t²'dir: Ω iki kat, t² dörtte bir, sonuç yarı: −10,000 cm. Kesin sapma −v·t·sin(Ωt)'dir: −0,8 × 0,25 × sin(0,5) m = −9,589 cm. Bağıl hata, Ωt = 0,5 rad değişmediği için yine −4,11 %'tür. Tahminin iyiliğini t<sub>m</sub> tek başına değil, diskin o sürede döndüğü açı Ωt belirler."
+      "explanation": "Teğetsel bileşen hız okunu kısaltır."
     }
   ],
   "next": [
@@ -266,5 +298,12 @@ window.ACELYA_DIGEST["dairesel-hareket"] = {
       "question": "Pistte henüz çeyrek tur atıldı. Sağdaki küçük çemberin yarıçapı ile okun dönme hızındaki değişimler ivme okunun boyuna nasıl yansıdı?",
       "description": "Cisim pistin altında. Sarı ok sola, mercan oklar yukarı bakıyor. Yarıçapı 2 m/s olan hız çemberinin dörtte biri çizildi."
     }
+  },
+  "reading": {
+    "question": "Sürati iki katına çıkarınca aynı ivme için pistin yarıçapı kaç katına çıkmalı?",
+    "intro": "İki oyuncak tren, iki ayrı çember üzerinde sabit süratle dönüyor. Biri daha hızlı gidiyor ama virajı daha geniş. Hangisinin hız oku bir saniyede daha çok değişir?",
+    "lens": "Soldaki trenin yerine noktayı koy. Sağdaki sarı okun boyunu ve dönüşünü birlikte izle. Sürati yarıya indirince ikisi nasıl değişiyor?",
+    "practice": "İki pistte aynı ivmeyi bul",
+    "takeaway": "Aynı pistte iki kat sürat hem hız okunu iki kat uzatır hem de okun dönüşünü iki kat hızlandırır. İvme bu yüzden dört katına çıkar. Yarıçapı dört katına çıkararak bu artışı dengeleyebilirsin."
   }
 };

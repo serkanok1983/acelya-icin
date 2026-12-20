@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mitoz ve Mayoz Laboratuvarı</title>
-<meta name="description" content="Bir homolog çiftin kardeşlerini iki kutba kadar izle. Çubuk sayısı aynı kaldığında, işaretler ve bağlantılar hangi bölünmeyi gördüğünü söyleyebilir mi?">
+<meta name="description" content="Bir hücrede DNA miktarı yarıya inerken kromozom sayısı aynı kalabilir mi? Bir hücreyi üç durakta say.">
 <script src="shared/app.js"></script>
 <style>
 .mm-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -59,6 +59,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 [hidden]{display:none!important}
 @media(max-width:760px){.mm-grid,.mm-bottom{grid-template-columns:1fr}.mm-panel{padding:14px}.mm-tabs button{font-size:.8rem;padding:11px 6px;flex-basis:40%}.mm-stat strong{font-size:.98rem}body.app-page canvas.mm-stage{aspect-ratio:4/3}body.app-page canvas.mm-chart{aspect-ratio:1.7}.mm-table{font-size:.76rem}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -66,7 +67,23 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 <body class="app-page" data-page="mitoz-mayoz">
 <main class="app-content">
 <h1>Mitoz ve Mayoz Laboratuvarı</h1>
-<p class="hint">Animasyondaki tek homolog çifti aşağıdaki hücrede bul. Bir düğmeye dokunduğunda ilgili çizim, ilk bölünmeden hemen sonraki iki hücreyi gösterir.</p>
+<section class="field-study" id="kardes-halkalari" data-after-concepts aria-labelledby="kardes-halkalari-baslik">
+  <h3 id="kardes-halkalari-baslik">Halkaları ve çubukları ayrı say</h3>
+  <p>Bir hücreyi izliyoruz. Her altın halka bir kromozomu, her çubuk bir DNA molekülünü temsil ediyor. Aynı sütundaki renkler bir homolog çiftin üyeleri.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Her bölünmeden sonra tek hücrede kalan renkli kardeş çubuklar ve halkalar" aria-describedby="kardes-halkalari-sonuc">
+    <defs><linearGradient id="kardes-halkalari-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#kardes-halkalari-fon)"/>
+    <g id="kardes-halkalari-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="kardes-halkalari-x">Başlangıçtaki çift sayısı <b id="kardes-halkalari-x-deger"></b></label>
+    <input type="range" id="kardes-halkalari-x" min="1" max="5" value="3" step="1" data-unit=""></div>
+  <div class="field-row"><label for="kardes-halkalari-y">Tamamlanan bölünme <b id="kardes-halkalari-y-deger"></b></label>
+    <input type="range" id="kardes-halkalari-y" min="0" max="2" value="0" step="1" data-unit=""></div>
+  <button type="button" id="kardes-halkalari-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">İki bölünmeyi izle</button>
+  <output id="kardes-halkalari-sonuc" for="kardes-halkalari-x kardes-halkalari-y"></output>
+  <p>Sıfırıncı durakta kopyalama tamamlandı. Parça değişimi ve ayrılma hatası yok. Her adımda yalnızca bir yavru hücrenin içine bakıyoruz.</p>
+</section>
+<p>Şimdi ayrılmayı mitozla karşılaştır. Anafazda henüz bölünmemiş hücreyi sayarken hangi sayı değişiyor?</p>
 
 <section class="mm-panel" id="iz-atolyesi" aria-labelledby="iz-baslik">
 <h2 id="iz-baslik">Aynı iki kromozomu izle</h2>
@@ -241,7 +258,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 </tbody></table></div>
 </section>
 
-<details class="mm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="mm-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Bu bir sayım ve olasılık modelidir. Kromozomlar soyut çubuklardır: DNA payları ve sentromer konumları öğretim değerleridir, gerçek bir türün değildir. Evre süreleri yalnız animasyon içindir. Kiazma konumu kromozom boyunca tekdüze dağılır; gerçek hücrelerde sıcak noktalar, interferans ve bivalent başına en az bir zorunlu kiazma vardır. Ayrılmama olasılığı p bir öğretim parametresidir. Bütün rastgele seçimler tohumlu bir üreteçten (mulberry32) gelir; aynı tohum aynı sonucu verir. Sayılar ondalık nokta ile yazılır, binler dar boşlukla ayrılır (8 388 608).</p>
 <ul>
 <li><a href="https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle">OpenStax Biology 2e · 10.2 The Cell Cycle</a> — interfaz, S evresi, mitoz evreleri ve sitokinez.</li>
@@ -1128,7 +1145,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
     if (e.code === "Space" && (active === "mit" || active === "mei")) { e.preventDefault(); togglePlay(active === "mit" ? mit : mei); }
     if (e.key === "r" || e.key === "R") reset(active);
   });
-  new ResizeObserver(() => renderActive()).observe(document.querySelector(".app-content"));
+  let labWidth, labFrame;
+new ResizeObserver(([entry]) => {
+  if (labWidth === entry.contentRect.width) return;
+  labWidth = entry.contentRect.width;
+  cancelAnimationFrame(labFrame);
+  labFrame = requestAnimationFrame(() => renderActive());
+}).observe(document.querySelector(".app-content"));
   new MutationObserver(() => renderActive()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   outputs(); buildMit(); buildMei(); runVar(); runRec(); runHuman(); syncPairs(); runNd(); renderActive();
   requestAnimationFrame(frame);
@@ -1154,6 +1177,80 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
   }
   document.getElementById("panel-mit").addEventListener("input",()=>{result.textContent="";});
   document.getElementById("panel-mei").addEventListener("input",()=>{result.textContent="";});
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("kardes-halkalari");
+  const get=s=>stage.querySelector("#kardes-halkalari-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const box=(x,y,width,height,fill,rx=3)=>add("rect",{x,y,width,height,rx,fill});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  function draw(n,k){
+    txt(180,24,["Kopyalama sonrası","Mayoz I sonrası","Mayoz II sonrası"][k],white,17);
+    box(16,39,328,136,"#234766",53);
+    const N=n*(k===0?2:1),D=N*(k===2?1:2);
+    for(let i=0;i<n;i++){
+      const x=180+(i-(n-1)/2)*54;
+      for(let j=0;j<(k?1:2);j++){
+        const y=k?108:76+62*j,c=(k?i%2:j)?pink:sky;
+        for(const s of k===2?[0]:[-5,5])line(x+s,y-18,x+s,y+18,c,6);
+        dot(x,y,9,"none",gold,3);
+      }
+    }
+    txt(180,199,N+" kromozom · "+D+" DNA",gold,17);
+    txt(180,224,"Toplam hücre sayısı "+2**k);
+    return "Tek hücrede "+N+" kromozom ve "+D+" DNA molekülü var. "+2**k+" hücrede toplam "+4*n+" DNA molekülü.";
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "İki bölünmeyi izle";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

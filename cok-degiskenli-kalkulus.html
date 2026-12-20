@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Çok Değişkenli Kalkülüs: Gradyan, Lagrange ve Çift İntegral</title>
-<meta name="description" content="Bir tepenin doğu yamacından kuzey yamacına geç. Yüksekliğin aynı kaldığı hâlde en dik çıkışın yönü ve eğimi nasıl değişiyor?">
+<meta name="description" content="Yamaçta pusulanı çevir. İlk anda düz görünen yolun birkaç adım sonra nasıl alçaldığını yükseklik çizgilerinden oku.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -56,6 +56,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 @media(max-width:760px){.mc-grid,.mc-bottom,.mc-pair{grid-template-columns:1fr}.mc-panel{padding:15px}.mc-tabs button{font-size:.76rem;padding:11px 6px;flex-basis:140px}.mc-stats{grid-template-columns:1fr 1fr}.mc-stat strong{font-size:.95rem}.mc-table{font-size:.74rem}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-analiz.js"></script>
@@ -63,7 +64,30 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="cok-degiskenli-kalkulus">
 <main class="app-content">
 <h1>Çok Değişkenli Kalkülüs: Gradyan, Lagrange ve Çift İntegral</h1>
-<p class="hint">Bir noktada durup yön okunu çevir. Yüksekliğin en hızlı arttığı yönü bul. Sonra aynı noktadan geçen eş yükselti eğrisine teğet bak.</p>
+<section class="field-study" data-after-concepts id="yol-ve-egim" aria-labelledby="yol-ve-egim-baslik">
+  <h3 id="yol-ve-egim-baslik">Düz giden patika</h3>
+  <p>Doğuya bakan oku kuzeye çevir. 90°’de ilk eğim kaç? Adımı iki katına çıkarıp son yüksekliği yeniden oku.</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Tepeden görülen dairesel yükselti çizgileri. Sarı yol adımı, mavi kesikli çizgi başlangıçtaki teğeti gösteriyor." aria-describedby="yol-ve-egim-sonuc">
+    <defs>
+      <linearGradient id="yol-ve-egim-zemin" x2=".9" y2="1">
+        <stop stop-color="#1d3d57"/><stop offset="1" stop-color="#091628"/>
+      </linearGradient>
+    </defs>
+    <rect width="352" height="258" fill="url(#yol-ve-egim-zemin)"/>
+    <g id="yol-ve-egim-sahne"></g>
+  </svg>
+  <div class="field-row">
+    <label for="yol-ve-egim-a">Yön <b id="yol-ve-egim-a-deger"></b></label>
+    <input id="yol-ve-egim-a" type="range" min="0" max="360" step="5" value="90">
+  </div>
+  <div class="field-row">
+    <label for="yol-ve-egim-b">Adım <b id="yol-ve-egim-b-deger"></b></label>
+    <input id="yol-ve-egim-b" type="range" min="0.25" max="2" step="0.25" value="1">
+  </div>
+  <button id="yol-ve-egim-oynat" type="button" style="min-height:44px;margin:.55rem 0" class="app-btn-ghost">Pusulayı döndür</button>
+  <output id="yol-ve-egim-sonuc" for="yol-ve-egim-a yol-ve-egim-b"></output>
+  <p>Haritada başlangıç (2, 0). Açı doğudan kuzeye doğru artıyor. 180°’deki kazancı 90°’deki kayıpla karşılaştır.</p>
+</section>
 
 <div class="mc-tabs" role="tablist" aria-label="Çok değişkenli kalkülüs deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-g" role="tab" aria-controls="panel-g" aria-selected="true" tabindex="0">01 · Kısmi türev ve gradyan</button>
@@ -220,7 +244,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <article><h2>Modelin sınırları</h2><p class="mc-note">Bütün değerler boyutsuzdur. Türevler ifadeden sembolik olarak türetilir; köşeli (abs) ya da tanımsız noktalarda (ln, sqrt) formül de sayısal fark da anlamsız olabilir. Kritik nokta araması yalnız [−2.5, 2.5]² içindeki 41 × 41 başlangıç ızgarasından başlar; çok sık salınan bir ifadede nokta kaçabilir. D = 0 iken Hessian testi karar veremez; çevre taraması yine bir şey söyler ama ispat değildir.</p></article>
 </div>
 
-<details class="mc-sources"><summary>Yöntemler ve genel kaynaklar</summary>
+<details data-reading-sources class="mc-sources"><summary>Yöntemler ve genel kaynaklar</summary>
 <p>Bu sayfadaki her “ölçülen” sayı sayfanın kendi hesaplarından gelir: merkezî farklar, açı taraması, kaba arama, hücre toplamı, rastgele nokta sayımı. “Kuram” sayıları sembolik türev, Newton yöntemi ve kapalı biçimli integrallerdir. Sayısal biçim: ondalık nokta, “−” eksi işareti, en çok 6–10 anlamlı basamak; 10⁻⁴'ten küçük ya da 10⁷'den büyük değerler 1.2·10⁻⁵ biçiminde. R tuşu (form denetiminde değilken) etkin sekmeyi sıfırlar.</p>
 <ul>
 <li><a href="https://openstax.org/details/books/calculus-volume-3">OpenStax · Calculus Volume 3</a> — kısmi türev, gradyan, Lagrange çarpanları ve çok katlı integraller (genel ders kitabı).</li>
@@ -1138,6 +1162,81 @@ for (const t of tabs) for (const [id, x] of Object.entries(defaults[t])) { const
 for (const t of ['g', 'd', 'q']) { $(t + 'Expr').value = presetSrc(t, $(t + 'Fn').value); setFn(t, $(t + 'Expr').value, t === 'g' ? 'gErr' : t === 'd' ? 'dErrMsg' : 'qErrMsg'); }
 conRange(false);
 render();
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("yol-ve-egim-" + key);
+  const first = get("a"), second = get("b"), play = get("oynat");
+  const label = play.textContent, units = ["°","birim"];
+  const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 4 });
+  const f = x => number.format(Math.abs(x) < 0.00005 ? 0 : x);
+  const gold = "#ffdb85", mint = "#74edda", blue = "#94cdff", coral = "#ff9687", grid = "#547492";
+  function render(report = true) {
+    [first,second].forEach((input,i) => {
+      const value = (f(+input.value) + " " + units[i]).trim();
+      get(i ? "b-deger" : "a-deger").textContent = value;
+      input.setAttribute("aria-valuetext",value);
+    });
+    const a = +first.value, b = +second.value;
+    let svg = "";
+    const dot = (x,y,c,r=5) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+    const ring = (x,y,r,c,w=2) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+    const line = (x,y,u,v,c,w=2,d="") => svg += '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+    const text = (x,y,t,c="#f1f7ff",s=15) => svg += '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+    const t=a*Math.PI/180, dx=Math.cos(t), dy=Math.sin(t);
+    for (let j=8;j>=1;j--){
+      dot(132,127,"#74edda13",j*12);
+      ring(132,127,j*12,j===4?gold:grid,j===4?2:1);
+    }
+    dot(132,127,mint,4);
+    line(180,31,180,223,blue,2,"4 3");
+    line(180,127,180+48*dx,127-48*dy,grid,2,"4 4");
+    line(180,127,180+24*b*dx,127-24*b*dy,gold,4);
+    dot(180,127,gold);
+    dot(180+24*b*dx,127-24*b*dy,"white",6);
+    const slope=-4*dx, delta=slope*b-b*b;
+    text(283,69,"İlk eğim",blue);text(283,94,f(slope),blue,17);
+    text(283,150,"Son değer",gold);text(283,174,f(12+delta),gold,17);
+    text(176,244,"Yükseklik farkı  "+f(delta),mint);
+    const result = "İlk eğim "+f(slope)+". Düzlem "+f(12+slope*b)+" öngörüyor. Gerçek yükseklik "+f(12+delta)+". Fark "+f(b*b)+".";
+    get("sahne").innerHTML = svg;
+    if (report) get("sonuc").textContent = result;
+  }
+  let frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = label;
+    render();
+  }
+  first.addEventListener("input",stop);
+  second.addEventListener("input",stop);
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      first.value = first.max;
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara adımları elle inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Ara değerleri okumak için hareketi durdurabilirsin.";
+    const start = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, Math.max(0, now-start) / 3600);
+      const value = +first.min + Math.round(progress*(first.max-first.min)/first.step)*first.step;
+      if (+first.value !== value) {
+        first.value = value;
+        render(false);
+      }
+      if (progress === 1) stop();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  render();
 })();
 </script>
 </body>

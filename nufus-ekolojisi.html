@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nüfus Ekolojisi: Lojistik Büyüme, Kaos, Leslie Matrisi ve Rekabet</title>
-<meta name="description" content="On bireyle başlayan bir nüfus önce yaklaşık her 1,4 günde ikiye katlanır, sonra frene basar. Aynı basit kural kuşak kuşak işletilince kaos, bir matrisle yazılınca yaş piramidi doğar.">
+<meta name="description" content="Kıyıdaki dolu ve boş halkaları eşleştir. Aynı hızda büyüyen iki farklı nüfus bul, sonra taşıma kapasitesini değiştir.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -71,6 +71,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 }
 </style>
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -78,7 +79,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="nufus-ekolojisi">
 <main class="app-content">
 <h1>Nüfus Ekolojisi</h1>
-<p class="hint">Bir nüfus kaynak bolken üstel büyür, kalabalıklaştıkça yavaşlar ve taşıma kapasitesinde durur. Aynı kural ayrık kuşaklarda düzenli salınımlara, sonra kaosa döner. Yaş yapısı uzun vadeli büyüme hızını bir matrisin özdeğerine bağlar. Rekabet, Allee eşiği ve hasat ise kimin kalacağını belirler. Her kartta benzetimin ölçtüğü değer kuramın yanında durur.</p>
+<section id="kiyi-hizi" class="field-study" data-after-concepts aria-labelledby="kiyi-hizi-baslik">
+  <h3 id="kiyi-hizi-baslik">Dolu ve boş yerleri eşleştir</h3>
+  <p>Her satır bir bireyi, her sütun bir boş yeri temsil ediyor. En çok kareyi hangi dolulukta görürsün?</p>
+  <svg viewBox="0 0 352 256" role="img" aria-label="Dolu ve boş yerlerin çarpımını karelerden oluşan bir dikdörtgen olarak gösteren çizim" aria-describedby="kiyi-hizi-sonuc"></svg>
+  <label for="kiyi-hizi-a">Taşıma kapasitesi</label>
+  <select id="kiyi-hizi-a"><option value="20">20</option><option value="10">10</option></select>
+  <label for="kiyi-hizi-b">Dolu pay</label>
+  <select id="kiyi-hizi-b"><option value="20">%20</option><option value="30">%30</option><option value="50">%50</option><option value="70">%70</option><option value="80">%80</option><option value="100">%100</option></select>
+  <output id="kiyi-hizi-sonuc" for="kiyi-hizi-a kiyi-hizi-b"></output>
+  <p>Modelde anlık artış hızı, boyalı kare sayısının kapasiteye bölünüp 0,4 ile çarpılmasıyla bulunur. Birim birey/gün.</p>
+</section>
 
 <div class="ne-tabs" role="tablist" aria-label="Nüfus ekolojisi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-growth" role="tab" aria-controls="panel-growth" aria-selected="true" tabindex="0">01 · Üstel ve lojistik büyüme</button>
@@ -268,7 +279,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="ne-bottom"><article><h2>Rekabetçi dışlama</h2><p class="ne-note">İki tür ancak her biri kendi büyümesini ötekinden daha çok kısıtlıyorsa birlikte kalır: α₁₂ &lt; K₁/K₂ ve α₂₁ &lt; K₂/K₁. Aynı kaynağı aynı biçimde kullanan iki türde bu olmaz; biri ötekini dışlar. G. F. Gause 1934'te iki terlik hayvanı türüyle (Paramecium aurelia ve P. caudatum) yaptığı deneylerde, ortak besini paylaşan türlerden birinin ötekini yok ettiğini gördü. Çift kararlı durumda ise kimin kazanacağını yalnız başlangıç belirler.</p></article><article><h2>Taşıma kapasitesi bir sabit değil, bir sonuçtur</h2><p class="ne-note">Rekabette tür 1 için etkin taşıma kapasitesi K₁ − α₁₂N₂'dir: komşu kalabalıklaştıkça küçülür. Hasatta denge nüfusu K'nin altına iner; en büyük verim, nüfus K/2'de tutulduğunda alınır. Allee etkisinde ise K'ye ulaşmak için önce A'yı aşmak gerekir. Üç durumda da ölçülen dengeler, sıfır büyüme çizgilerinin kesişimiyle karşılaştırılır. Allel sıklıklarının nüfus içinde nasıl değiştiği için <a href="dogal-secilim.html">Doğal Seçilim</a> sayfasına bak.</p></article></div>
 </section>
 
-<details class="ne-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="ne-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Yüzde farklar (ölçülen − kuram)/kuram'dır. Gürültü tohumlu bir üreteçle (mulberry32) üretilir: aynı tohum aynı veriyi verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür; boşluk tuşu ilk sekmede oynatmayı başlatır ya da duraklatır. Bütün parametreler öğretim değerleridir; hiçbir gerçek türün ölçülmüş verisi değildir.</p>
 <ul>
 <li>Wikipedia, "Logistic function" (12 Kasım 2026'da okundu): Verhulst'ün 1838–1847 arasındaki üç makalesi, "logistique" adının 1844'te verilmesi.</li>
@@ -1356,5 +1367,30 @@ requestAnimationFrame(loop);
 
 <script src="shared/workshop-response.js"></script>
 <script src="shared/workshop-case.js"></script>
+
+<script>
+(() => {
+  const box = document.getElementById("kiyi-hizi");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const capacity = +first.value, percent = +second.value;
+    const n=capacity*percent/100, free=capacity-n, rate=.4*n*free/capacity;
+    const side=160/capacity;
+    let cells="";
+    for(let i=0;i<n;i++) for(let j=0;j<free;j++) cells+=`<rect x="${96+j*side}" y="${195-(i+1)*side}" width="${side-1}" height="${side-1}" rx="1" fill="#68dac6"/>`;
+    svg.innerHTML=`<path d="M92 35V199H256" fill="none" stroke="#9fb5c9" stroke-width="2"/>
+    <text x="176" y="23">${free} boş yer</text><text x="48" y="119">${n} dolu</text>${cells}
+    <text x="176" y="233" fill="#ffd382">${n} × ${free} = ${n*free} kare</text>`;
+    if(!reduce.matches) svg.querySelectorAll("rect").forEach((r,j)=>r.animate([{opacity:0},{opacity:1}],{duration:190,delay:4*j,fill:"backwards"}));
+    result.textContent = "Anlık artış hızı "+fmt(rate)+" birey/gün. "+(n===free?"Bu kapasitedeki en yüksek hız.":"Dolu ve boş sayıları yer değiştirirse çarpımı tekrar bul.");
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
+})();
+</script>
 </body>
 </html>

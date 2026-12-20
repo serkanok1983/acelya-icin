@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Geçici Rejim: RC, RL ve RLC Devreleri</title>
-  <meta name="description" content="Kondansatörü aynı süre boyunca iki farklı dirençle doldur. Gerilimdeki son birkaç volt neden daha uzun sürüyor?">
+  <meta name="description" content="Aynı kaynağa bağlı iki kondansatörün gerilimini karşılaştır. Direnç iki katına çıkınca aynı doluluk için kaç saniye gerektiğini ölç.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -148,6 +148,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-alanlar.js"></script>
@@ -156,7 +157,17 @@
 
 <div class="app-content">
   <h1>Geçici Rejim: RC, RL ve RLC Devreleri</h1>
-  <p class="hint">Anahtar çevrildiği an kondansatörün gerilimi de bobinin akımı da sıçrayamaz; devre yeni dengesine τ ölçeğinde üstel olarak ya da salınarak varır. Osiloskop izinden τ'yu, aşmayı ve sönüm oranını ölç, analitik çözümle karşılaştır.</p>
+  <section id="kalan-gerilim" class="field-study" data-after-concepts aria-labelledby="kalan-gerilim-baslik">
+  <h3 id="kalan-gerilim-baslik">Son bir volt</h3>
+  <p>100 µF kapasiteli kondansatörde 9 V’u aşmak için kaç saniye beklemelisin? Direnci ikiye katla ve yeniden dene.</p>
+  <svg viewBox="0 0 352 229" role="img" aria-label="İlk dört saniyelik şarj eğrisinde seçilen an ve 10 volta kalan düşey fark" aria-describedby="kalan-gerilim-sonuc"></svg>
+  <label for="kalan-gerilim-a">Seri direnç</label>
+  <select id="kalan-gerilim-a"><option value="10">10 kΩ</option><option value="20">20 kΩ</option></select>
+  <label for="kalan-gerilim-b">Geçen süre</label>
+  <select id="kalan-gerilim-b"><option value="1">1 saniye</option><option value="2">2 saniye</option><option value="3">3 saniye</option><option value="4">4 saniye</option><option value="0">Başlangıç</option></select>
+  <output id="kalan-gerilim-sonuc" for="kalan-gerilim-a kalan-gerilim-b"></output>
+  <p>Yatay eksen saniye, düşey eksen volt gösteriyor. Turuncu bölüm 10 V’a kalan fark. Kaynağın iç direnci hesaba katılmadı.</p>
+</section>
 
   <div class="tabs" role="tablist" aria-label="Deneyler">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-rc" data-tab="rc" aria-selected="true" aria-controls="labPanel">RC şarj ve deşarj</button>
@@ -2796,10 +2807,44 @@
   selectTab(TAB_KEYS.includes(initial) ? initial : "rc", false, false);
   setRunning(true);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  let pendingLabSize = 0;
+  const ro = new ResizeObserver(() => {
+    if (pendingLabSize) return;
+    pendingLabSize = requestAnimationFrame(() => {
+      pendingLabSize = 0;
+      resize();
+    });
+  });
   [circuit, scope, chart].forEach((c) => ro.observe(c));
   resize();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("kalan-gerilim");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const r = +first.value, time = +second.value;
+    const v=t=>10*(1-Math.exp(-10*t/r)), x=42+70*time, y=182-14*v(time);
+    const trace=Array.from({length:101},(_,i)=>[42+2.8*i,182-14*v(i*.04)].join(",")).join(" ");
+    svg.innerHTML=`<path d="M42 42V182H322M42 42H322" stroke="#a2bcd2" fill="none"/>
+    <text x="20" y="47">10</text><text x="20" y="185">0</text>
+    <text x="176" y="24">Gerilim · ${fmt(v(time))} V</text>
+    <polyline points="${trace}" stroke="#6bead4" stroke-width="4" fill="none"/>
+    <path d="M${x} 42V${y}" stroke="#ffca76" stroke-width="6"/>
+    <circle cx="${x}" cy="${y}" r="6"/>
+    ${[0,1,2,3,4].map(t=>`<text x="${42+70*t}" y="209">${t} s</text>`).join("")}`;
+    if(!reduce.matches) svg.querySelector("polyline").animate([{strokeDasharray:"500 500",strokeDashoffset:500},{strokeDasharray:"500 500",strokeDashoffset:0}],900);
+    result.textContent="Gerilim "+fmt(v(time))+" V. Kalan fark "+fmt(10-v(time))+" V. Geçen süre "+fmt(time*10/r)+" zaman sabiti.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

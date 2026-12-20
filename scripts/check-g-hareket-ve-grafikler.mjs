@@ -108,7 +108,7 @@ if(process.argv.includes('--browser')){
    ok(await page.evaluate(()=>[...document.querySelectorAll('.app-content canvas')].every(c=>c.getAttribute('role')==='img'&&c.getAttribute('aria-label'))),'tuval rolleri');
    ok(await page.evaluate(()=>Object.isFrozen(MotionGraphLab)&&!Object.getOwnPropertyDescriptor(window,'MotionGraphLab').writable),'çekirdek salt okunur');
    ok(await page.evaluate(()=>[...document.querySelectorAll('.app-content input[type=range]')].every(e=>{const k=(+e.defaultValue-+e.min)/+e.step;return Math.abs(k-Math.round(k))<1e-6;})),'varsayılanlar adım ızgarasında');
-   ok(await page.evaluate(()=>!/fonts\.googleapis|atlas\.(css|js)|cdn/.test(document.documentElement.outerHTML)),'atlas ve dış kaynak yok');
+   ok(await page.evaluate(()=>!/fonts\.googleapis(?!\.com\/css2\?family=Outfit:)|atlas\.(css|js)|cdn/.test(document.documentElement.outerHTML)),'atlas ve dış kaynak yok');
    // Sekme 1
    await has('r1x','1,50 s · 0,375 m');await has('r1v','0,750 m/s · 1,000 m/s²');await has('r1fwd','0,8544 m/s · 0,104 · 0,104');await has('r1cen','0,7544 m/s · 0,00444 · 0,00444');await has('r1order','ileri 1,03 · merkezî 2,00');await has('r1turn','7,500 s');await has('r1disp','0,375 m · 0,375 m');await has('r1Status','j = 0,667 m/s³');await panelOverflow('sekme 1');
    await set('r1t',8);await has('r1disp','14,000 m · 14,500 m');await has('r1cen','−1,0000 m/s');await has('r1order','merkezî yuvarlama düzeyi');await has('r1Status','x(t) bir parabol');await has('r1Status','alınan yol (14,500 m)');

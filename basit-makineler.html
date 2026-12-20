@@ -1,7 +1,24 @@
-<!DOCTYPE html><html lang="tr" class="app-root"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Basit Makineler: Kuvvet, Yol ve İş</title><meta name="description" content="İpi bir metre çekiyorsun, yük yarım metre yükseliyor. İki makaranın çevresindeki boya izlerini takip edip kalan yarım metrenin hesabını çıkar."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>.ml-tabs{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}.ml-tabs button{flex:1;min-width:120px;font:inherit;padding:12px 8px;font-size:.84rem}.ml-tabs [aria-selected=true]{box-shadow:inset 0 -3px var(--accent);border-color:var(--accent)!important}.ml-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr);gap:18px;align-items:start}.ml-grid>div{min-width:0}.ml-panel,.ml-plate{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;min-width:0}.ml-panel{padding:20px;display:grid;gap:16px}.ml-panel h2,.ml-plate h2{font-size:1rem;margin:0}.ml-plate h2{padding:15px;border-bottom:1px solid var(--border)}body.app-page canvas.ml-canvas{display:block;width:100%;height:360px;border:0;border-radius:0;background:transparent}.ml-caption,.ml-note{font-size:.82rem;line-height:1.75;margin:0}.ml-caption{padding:10px 15px;color:var(--text-muted)}.ml-field{display:grid;gap:7px}.ml-field label{display:flex;justify-content:space-between;gap:10px;font-size:.84rem}.ml-field output{color:var(--accent);font-variant-numeric:tabular-nums}.ml-field input,.ml-field select{width:100%;min-width:0;font:inherit}.ml-field select{min-height:44px;padding:8px}.ml-formula,.ml-status{font-size:.85rem;line-height:1.9;padding:13px;background:var(--bg-input);border-radius:8px;overflow-wrap:anywhere}.ml-status{border-left:3px solid var(--accent);margin:12px 0}.ml-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.ml-stat{padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;min-width:0}.ml-stat small{display:block;color:var(--text-muted);font-size:.74rem;margin-bottom:6px;line-height:1.5}.ml-stat strong{font-size:1.05rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ml-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:16px 0}.ml-table caption{text-align:left;color:var(--text-muted);padding:10px 0;line-height:1.6}.ml-table th,.ml-table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}.ml-table td{text-align:right;font-variant-numeric:tabular-nums}.ml-budget{margin:12px 0;padding:16px;border:1px solid var(--border);border-radius:10px;display:grid;gap:10px}.ml-budget h3{font-size:.85rem;margin:0}.ml-bar{height:16px;background:var(--bg-input);display:flex;border-radius:4px;overflow:hidden}.ml-useful{background:var(--accent)}.ml-loss{background:var(--accent-warm)}.ml-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem}.ml-legend b{display:inline-block;width:10px;height:10px;margin-right:4px}.ml-row{display:flex;gap:8px;flex-wrap:wrap}.ml-row button{font:inherit;padding:10px 14px;min-height:44px;font-size:.82rem}.ml-sources{font-size:.84rem;line-height:1.9;margin-top:26px}.ml-sources summary{cursor:pointer;color:var(--accent)}.ml-sources a{overflow-wrap:anywhere}.ml-tabs button:focus-visible,.ml-row button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.ml-grid{grid-template-columns:1fr}.ml-panel{padding:16px}.ml-tabs button{min-width:40%;font-size:.8rem}.ml-table{font-size:.78rem}.ml-stat strong{font-size:.95rem}}</style><script defer src="shared/visual/player.js"></script>
+<!DOCTYPE html><html lang="tr" class="app-root"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>Basit Makineler: Kuvvet, Yol ve İş</title><meta name="description" content="Bir kutuyu daha az kuvvetle yukarı taşırken aynı işi nasıl yaparsın? Aynı rafa iki yol kur."><link rel="stylesheet" href="shared/theme.css"><script src="shared/app.js"></script><style>.ml-tabs{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}.ml-tabs button{flex:1;min-width:120px;font:inherit;padding:12px 8px;font-size:.84rem}.ml-tabs [aria-selected=true]{box-shadow:inset 0 -3px var(--accent);border-color:var(--accent)!important}.ml-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr);gap:18px;align-items:start}.ml-grid>div{min-width:0}.ml-panel,.ml-plate{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;min-width:0}.ml-panel{padding:20px;display:grid;gap:16px}.ml-panel h2,.ml-plate h2{font-size:1rem;margin:0}.ml-plate h2{padding:15px;border-bottom:1px solid var(--border)}body.app-page canvas.ml-canvas{display:block;width:100%;height:360px;border:0;border-radius:0;background:transparent}.ml-caption,.ml-note{font-size:.82rem;line-height:1.75;margin:0}.ml-caption{padding:10px 15px;color:var(--text-muted)}.ml-field{display:grid;gap:7px}.ml-field label{display:flex;justify-content:space-between;gap:10px;font-size:.84rem}.ml-field output{color:var(--accent);font-variant-numeric:tabular-nums}.ml-field input,.ml-field select{width:100%;min-width:0;font:inherit}.ml-field select{min-height:44px;padding:8px}.ml-formula,.ml-status{font-size:.85rem;line-height:1.9;padding:13px;background:var(--bg-input);border-radius:8px;overflow-wrap:anywhere}.ml-status{border-left:3px solid var(--accent);margin:12px 0}.ml-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.ml-stat{padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;min-width:0}.ml-stat small{display:block;color:var(--text-muted);font-size:.74rem;margin-bottom:6px;line-height:1.5}.ml-stat strong{font-size:1.05rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.ml-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:16px 0}.ml-table caption{text-align:left;color:var(--text-muted);padding:10px 0;line-height:1.6}.ml-table th,.ml-table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}.ml-table td{text-align:right;font-variant-numeric:tabular-nums}.ml-budget{margin:12px 0;padding:16px;border:1px solid var(--border);border-radius:10px;display:grid;gap:10px}.ml-budget h3{font-size:.85rem;margin:0}.ml-bar{height:16px;background:var(--bg-input);display:flex;border-radius:4px;overflow:hidden}.ml-useful{background:var(--accent)}.ml-loss{background:var(--accent-warm)}.ml-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem}.ml-legend b{display:inline-block;width:10px;height:10px;margin-right:4px}.ml-row{display:flex;gap:8px;flex-wrap:wrap}.ml-row button{font:inherit;padding:10px 14px;min-height:44px;font-size:.82rem}.ml-sources{font-size:.84rem;line-height:1.9;margin-top:26px}.ml-sources summary{cursor:pointer;color:var(--accent)}.ml-sources a{overflow-wrap:anywhere}.ml-tabs button:focus-visible,.ml-row button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.ml-grid{grid-template-columns:1fr}.ml-panel{padding:16px}.ml-tabs button{min-width:40%;font-size:.8rem}.ml-table{font-size:.78rem}.ml-stat strong{font-size:.95rem}}</style><link rel="stylesheet" href="shared/lesson-lab.css">
+<script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
-</head><body class="app-page" data-page="basit-makineler"><main class="app-content"><h1>Basit Makineler: Kuvvet, Yol ve İş</h1><p class="hint">İpi nereye kadar çekeceğini ve yükün ne kadar yükseleceğini ayrı ayrı hesapla. Palanga, eğik düzlem, çark ve vida için aynı soruyu sor. Elin hangi yolu izliyor?</p><div class="ml-tabs" role="tablist" aria-label="Basit makine deneyleri">
+</head><body class="app-page" data-page="basit-makineler"><main class="app-content"><h1>Basit Makineler: Kuvvet, Yol ve İş</h1><section class="field-study" id="uzayan-rampa" data-after-concepts aria-labelledby="uzayan-rampa-baslik">
+  <h3 id="uzayan-rampa-baslik">İpi sonuna kadar çek</h3>
+  <p>Raf 1 m yüksekte. Kutu 120 N ağırlığında. Kutuya uygulanan çekme kuvvetini gösteren okun uzunluğu rampayı uzatınca nasıl değişiyor?</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Sabit yükseklikli rampada ilerleyen kutu, çekme kuvveti ve tamamlanan iş" aria-describedby="uzayan-rampa-sonuc">
+    <defs><linearGradient id="uzayan-rampa-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#uzayan-rampa-fon)"/>
+    <g id="uzayan-rampa-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="uzayan-rampa-x">Rampa uzunluğu <b id="uzayan-rampa-x-deger"></b></label>
+    <input type="range" id="uzayan-rampa-x" min="2" max="6" value="4" step="0.5" data-unit="m"></div>
+  <div class="field-row"><label for="uzayan-rampa-y">Yolun tamamlanan kısmı <b id="uzayan-rampa-y-deger"></b></label>
+    <input type="range" id="uzayan-rampa-y" min="0" max="100" value="50" step="2" data-unit="%"></div>
+  <button type="button" id="uzayan-rampa-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Kutuyu yukarı taşı</button>
+  <output id="uzayan-rampa-sonuc" for="uzayan-rampa-x uzayan-rampa-y"></output>
+  <p>Rampada sürtünme yok. Yükü sabit süratle çekiyoruz. Şerit, o ana kadar yapılan işin tam yükselişe oranını gösteriyor.</p>
+</section>
+<p>Şimdi eğik düzlemde sürtünmeyi açıp uzun yolun verimi nasıl etkilediğine bak.</p><div class="ml-tabs" role="tablist" aria-label="Basit makine deneyleri">
 <button type="button" class="app-btn-ghost" role="tab" id="tab-pulley" aria-controls="panel-pulley" aria-selected="true" tabindex="0">01 · Palanga</button>
 <button type="button" class="app-btn-ghost" role="tab" id="tab-incline" aria-controls="panel-incline" aria-selected="false" tabindex="-1">02 · Eğik düzlem</button>
 <button type="button" class="app-btn-ghost" role="tab" id="tab-wheel" aria-controls="panel-wheel" aria-selected="false" tabindex="-1">03 · Çark–mil</button>
@@ -33,7 +50,7 @@
 <div class="ml-field"><label for="screwTurns"><span>Dönüş sayısı q</span><output for="screwTurns" id="screwTurnsOut"></output></label><input id="screwTurns" type="range" min="0" max="10" step="0.25" value="2" data-unit="tur"></div>
 <div class="ml-field"><label for="screwEta"><span>Seçilen toplam verim η</span><output for="screwEta" id="screwEtaOut"></output></label><input id="screwEta" type="range" min="0.1" max="1" step="0.05" value="0.3" data-unit=""></div>
 <div class="ml-row"><button type="button" class="app-btn-ghost" id="screwReset">Bu deneyi sıfırla</button></div><div class="ml-formula">İdeal kazanç = 2πR/p<br>s = 2πRq, h = pq<br>F<sub>ideal</sub> = mgp/(2πR)<br>τ<sub>giriş</sub> = mgp/(2πη)<br>W<sub>giriş</sub> = τ<sub>giriş</sub> · 2πq</div><p class="ml-note">p, tek ağızlı vidanın adımı ve bir turdaki ilerlemesidir; çok ağızlı vidada bunlar farklı olabilir. η yalnız seçilen toplam enerji verimidir. Diş açısı, gerçek diş sürtünmesi, yatak kaybı ve kendiliğinden kilitlenme hesaplanmaz. Küçük kuvvetin bedeli uzun el yoludur.</p></aside></div><table class="ml-table"><caption>Hesaplanan büyüklükler — sabit hızlı hareket, g = 9,81 m/s²</caption><thead><tr><th scope="col">Büyüklük / ilişki</th><th scope="col">Sonuç</th></tr></thead><tbody id="screwRows"></tbody></table></section>
-<p class="ml-note">Bu bir kuramsal hesap laboratuvarıdır; bir donanımın ölçümü değildir. İdeal durumda giriş işi yararlı işe eşittir. Kayıplı durumda enerji yok olmaz: bu modelde fark iç enerjiye aktarılır. Kütle veya yol sıfırken hesaplanan iş oranı tanımsız olabilir; “—” böyle bir oranı gösterir. Sekmeleri ok tuşlarıyla değiştir; bir girişte değilken R, etkin deneyi sıfırlar. Torkun önkoşulu: <a href="tork-denge.html">Tork ve denge</a>.</p><details class="ml-sources"><summary>Modelin dayanağı ve kaynaklar</summary><ul><li><a href="https://openstax.org/books/physics/pages/9-3-simple-machines" target="_blank" rel="noopener">OpenStax Physics, 9.3 — Simple Machines</a>: palanga, çark–mil ve vida geometrisi; kuvvet/yol değiş tokuşu ve iş verimi.</li><li><a href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction" target="_blank" rel="noopener">OpenStax University Physics, 6.2 — Friction</a>: kinetik sürtünmenin yönü, fₖ = μₖN bağıntısı ve modelin yaklaşık niteliği.</li><li><a href="https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines" target="_blank" rel="noopener">OpenStax College Physics 2e, 9.5 — Simple Machines</a>: mekanik kazanç, tork dengesi ve enerji korunumu.</li></ul><p>Palanga, çark–mil ve vidada seçilen η sabittir; yük ve hızla değişen gerçek verimi kestiren bir yasa değildir. Eğik düzlemde kayıp doğrudan Coulomb sürtünmesinden hesaplanır. Esneme, ivmelenme, hava direnci ve ısınmanın parametreleri değiştirmesi kapsam dışıdır.</p></details></main><script>
+<p class="ml-note">Bu bir kuramsal hesap laboratuvarıdır; bir donanımın ölçümü değildir. İdeal durumda giriş işi yararlı işe eşittir. Kayıplı durumda enerji yok olmaz: bu modelde fark iç enerjiye aktarılır. Kütle veya yol sıfırken hesaplanan iş oranı tanımsız olabilir; “—” böyle bir oranı gösterir. Sekmeleri ok tuşlarıyla değiştir; bir girişte değilken R, etkin deneyi sıfırlar. Torkun önkoşulu: <a href="tork-denge.html">Tork ve denge</a>.</p><details data-reading-sources class="ml-sources"><summary>Modelin dayanağı ve kaynaklar</summary><ul><li><a href="https://openstax.org/books/physics/pages/9-3-simple-machines" target="_blank" rel="noopener">OpenStax Physics, 9.3 — Simple Machines</a>: palanga, çark–mil ve vida geometrisi; kuvvet/yol değiş tokuşu ve iş verimi.</li><li><a href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction" target="_blank" rel="noopener">OpenStax University Physics, 6.2 — Friction</a>: kinetik sürtünmenin yönü, fₖ = μₖN bağıntısı ve modelin yaklaşık niteliği.</li><li><a href="https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines" target="_blank" rel="noopener">OpenStax College Physics 2e, 9.5 — Simple Machines</a>: mekanik kazanç, tork dengesi ve enerji korunumu.</li></ul><p>Palanga, çark–mil ve vidada seçilen η sabittir; yük ve hızla değişen gerçek verimi kestiren bir yasa değildir. Eğik düzlemde kayıp doğrudan Coulomb sürtünmesinden hesaplanır. Esneme, ivmelenme, hava direnci ve ısınmanın parametreleri değiştirmesi kapsam dışıdır.</p></details></main><script>
 'use strict';
 /* KERNEL-BEGIN */
 const G=9.81;
@@ -88,4 +105,81 @@ const resizePlot = new ResizeObserver(entries => {
 });
 for (const name of names) resizePlot.observe($(name + 'Canvas'));
 new MutationObserver(()=>update(active)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-})();</script></body></html>
+})();</script>
+<script>
+(() => {
+  const stage=document.getElementById("uzayan-rampa");
+  const get=s=>stage.querySelector("#uzayan-rampa-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const box=(x,y,width,height,fill,rx=3)=>add("rect",{x,y,width,height,rx,fill});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  const path=(d,c=dim,w=2,fill="none")=>add("path",{d,fill,stroke:c,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round"});
+  function arrow(x,y,X,Y,c){
+    const a=Math.atan2(Y-y,X-x), r=Math.min(10,Math.hypot(Y-y,X-x)*.7);
+    line(x,y,X,Y,c,3);
+    for (const b of [a-.46,a+.46]) line(X,Y,X-r*Math.cos(b),Y-r*Math.sin(b),c,3);
+  }
+  function draw(l,p){
+    const t=p/100,a=Math.asin(1/l),w=40*Math.sqrt(l*l-1);
+    const x=288-w*(1-t),y=152-40*t;
+    path("M"+(288-w)+" 152H288V112Z",dim,2,"#254666");
+    line(288,112,342,112,aqua,4);line(288,152,342,152);
+    txt(318,138,"1 m");
+    box(x-12,y-24,24,24,gold).setAttribute("transform","rotate("+(-a*180/Math.PI)+" "+x+" "+y+")");
+    arrow(x,y-29,x+(120/l)*Math.cos(a),y-29-120/l/l,aqua);
+    txt(93,28,"Çekiş "+fmt(120/l)+" N",aqua);
+    txt(269,28,"Yol "+fmt(l*t)+" m",gold);
+    box(30,179,300,11,dim);box(30,179,t*300,11,aqua);
+    txt(180,219,"İş "+fmt(120*t)+" J",white,18);
+    return "Çekme kuvveti "+fmt(120/l)+" N. Yapılan iş "+fmt(120*t)+" J. Kutu "+p+" cm yükseldi.";
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Kutuyu yukarı taşı";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
+})();
+</script>
+</body></html>

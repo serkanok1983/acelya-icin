@@ -229,7 +229,7 @@ if (process.argv.includes("--browser")) {
       eq(await page.evaluate(() => Object.isFrozen(MaxwellLab) && !Object.getOwnPropertyDescriptor(window, "MaxwellLab").writable), true, "çekirdek salt okunur");
       eq(await page.evaluate(() => [...document.querySelectorAll("input[type=range]")].every(e => { const st = Number(e.step), k = (Number(e.value) - Number(e.min)) / st; return Math.abs(k - Math.round(k)) < 1e-9; })), true, "varsayılanlar adım ızgarasında");
       eq(await page.evaluate(() => /[̀-ͯ]/.test(document.body.innerText)), false, "birleşik işaret yok");
-      eq(await page.evaluate(() => [...document.querySelectorAll("link[href^=http], script[src^=http]")].length), 0, "dış kaynak yok");
+      eq(await page.evaluate(() => [...document.querySelectorAll("link[href^=http]:not([href^='https://fonts.googleapis.com/css2?family=Outfit:'][href*='family=Fraunces:']), script[src^=http]")].length), 0, "dış kaynak yok");
 
       /* 01 · Gauss */
       await has("gMeas", "225.97 N·m²/C"); await has("gTheory", "225.88 N·m²/C"); await has("gDiff", "+0.039 %"); await has("gEnc", "2.000 nC"); await has("gMeasInfo", "2048 hücre");

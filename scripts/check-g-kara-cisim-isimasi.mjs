@@ -33,7 +33,7 @@ ok(/<body class="app-page" data-page="kara-cisim-isimasi">/.test(html), "data-pa
 const title = html.match(/<title>([^<]+)<\/title>/)[1];
 ok(title.startsWith("Kara Cisim Işıması: ") && [...title].length <= 80, "başlık biçimi ve uzunluğu");
 ok(/name="description"/.test(html) && /viewport-fit=cover/.test(html) && /shared\/theme\.css/.test(html) && /shared\/app\.js/.test(html), "meta, viewport, theme.css, app.js");
-ok(/<div class="app-content">/.test(html) && (html.match(/<p class="hint">/g) || []).length === 1, "app-content ve tek hint");
+ok(/<div class="app-content">/.test(html) && (html.match(/data-after-concepts/g) || []).length === 1 && !html.includes('<p class="hint">'), "app-content ve kavramlardan sonra tek uygulama");
 ok(!/fonts\.googleapis|cdn\.|unpkg|jsdelivr|<script src="http/.test(html), "CDN yok");
 // görünen metin (betik dışı) birleşik işaretsiz; betikteki tek örnekler bir yorum ve tuvalin aria-label'ı (ekranda çizilmez)
 ok(!/[̀-ͯ⃗]/.test(html.replace(/<script>[\s\S]*?<\/script>/g, "")), "birleşik işaret yok (görünen metin)");
@@ -279,7 +279,7 @@ if (process.argv.includes("--browser")) {
       const drawn = async (label) => { await page.waitForTimeout(120); for (const id of ["stageCanvas", "chartCanvas"]) assertCanvasDrawn(await canvasInk(page, "#" + id), { minInk: 1500, minDistinct: 6, minSpan: 0.4, label: `${label} ${id}` }), checks++; };
       const unlabeled = await page.evaluate(() => [...document.querySelectorAll("main input, main select, .app-content input, .app-content select")].filter((e) => !document.querySelector(`label[for="${e.id}"]`)).map((e) => e.id || e.outerHTML));
       ok(unlabeled.length === 0, "etiketsiz denetim: " + unlabeled.join(","));
-      ok(await page.evaluate(() => [...document.querySelectorAll(".app-content input, .app-content select")].length) === 14, "14 denetim");
+      ok(await page.evaluate(() => [...document.querySelectorAll(".app-content input, .app-content select")].filter(e => !e.closest(".field-study")).length) === 14, "14 laboratuvar denetimi");
       ok(await page.evaluate(() => [...document.querySelectorAll(".app-content canvas")].every((c) => c.getAttribute("role") === "img" && c.getAttribute("aria-label"))), "tuvallerde role=img");
       ok(await page.evaluate(() => [...document.querySelectorAll('.app-content input[type="range"]')].every((r) => { const v = +r.value, mn = +r.min, st = +r.step; return Math.abs((v - mn) / st - Math.round((v - mn) / st)) < 1e-6; })), "varsayılanlar adım ızgarasında");
       ok(await page.evaluate(() => [...document.querySelectorAll(".app-content output")].every((o) => o.textContent.trim().length > 0)), "her output dolu");
@@ -391,7 +391,7 @@ if (process.argv.includes("--browser")) {
       await R(); await has("bTOut", "5772 K");
       // her sekmede taşma yok
       for (const t of ["planck", "renk", "gezegen"]) { await click("tab-" + t); await noOverflow("sekme " + t); }
-      { const dg = await page.evaluate(async () => { for (let i = 0; i < 50 && !document.querySelector(".digest"); i++) await new Promise((r) => setTimeout(r, 100)); const el = document.querySelector(".digest"); if (!el) return null; el.scrollIntoView(); const r = el.getBoundingClientRect(); return { h: r.height, vis: getComputedStyle(el).display !== "none", text: el.textContent }; });
+      { const dg = await page.evaluate(async () => { for (let i = 0; i < 50 && !document.querySelector("section.reading-lesson"); i++) await new Promise((r) => setTimeout(r, 100)); const el = document.querySelector("section.reading-lesson"); if (!el) return null; el.scrollIntoView(); const r = el.getBoundingClientRect(); return { h: r.height, vis: getComputedStyle(el).display !== "none", text: el.textContent }; });
         ok(dg && dg.vis && dg.h > 200 && dg.text.includes("Planck") && dg.text.includes("Kirchhoff"), "Keşif Defteri yüklendi ve görünür"); }
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));
       await ctx.close();

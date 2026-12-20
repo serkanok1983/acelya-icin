@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
   "predict": "Dört saniye sonra ağır kızak, hafif kızağın aldığı yolun ne kadarını almış olacak?",
   "transfer": {
-    "prompt": "Başlangıçta duran iki patenci birbirini itiyor. Birinin kütlesi 40 kg, diğerininki 60 kg. Buzun yatay sürtünmesini ihmal et. Hafif patenci sağa 3 m/s hızla kayıyorsa diğeri nasıl hareket eder?",
-    "answer": "İki patenci birbirine aynı süre boyunca eşit büyüklükte, ters yönlü kuvvetler uygular. İlk patenci sağa doğru 40 × 3 = 120 kg·m/s momentum kazandı. Öteki sola doğru aynı büyüklükte momentum kazandığı için 120/60 = 2 m/s hızla sola gider."
+    "prompt": "Kasaların yerini değiştirip yine arkadakini 6 N ile it. Ortak ivme ve ölçer değeri nasıl değişir?",
+    "answer": "Toplam kütle 3 kg kaldığı için ivme yine 2 m/s². Öndeki artık 1 kg olduğundan 2 N yeter. Kasalar arasındaki kuvvet yarıya indi."
   },
   "slug": "newton-hareket-yasalari",
   "title": "Newton Yasaları: Kuvvet, Kütle ve İvme",
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "İki kızağı aynı kuvvetle dört saniye çek. Kütleleri, hızları ve aldıkları yollar farklı. Peki iki kızağın da aynı miktarda kazandığı ne?",
-  "hook": "Aynı boyda iki kızaktan birine bir blok, ötekine iki blok koydun. İkisini de aynı kuvvetle çekiyorsun. Birkaç saniye sonra fotoğraflarını çekip üzerlerine hızlarını yazıyorsun. Hangi iki sayıyı çarparsan iki fotoğrafta da aynı sonucu bulursun?",
-  "bigIdea": "Bir cismin momentumundaki değişimi net kuvvet ve bu kuvvetin ne kadar süre etkidiği belirler. Aynı momentum değişimi, kütlesi küçük olan cismin hızını daha çok değiştirir.",
+  "tagline": "İki kasayı tek elle hızlandır. Aralarındaki kuvvetin ne kadar olduğunu hesapla ve elini çekince hızına ne olduğunu izle.",
+  "hook": "İki kasayı birlikte itersen elindeki kuvvetin ne kadarı öndeki kasaya ulaşır? Yatay ve sürtünmesiz bir zeminde birbirine değen iki kasa var. Arkadakine elinle kuvvet uyguluyorsun. Öndekine hiç dokunmadığın hâlde o da hızlanıyor. İki kasa arasında bir ölçer olsaydı kaç newton gösterirdi?",
+  "bigIdea": "Bir cismin ivmesini bulmak için <strong>o cisme etki eden kuvvetleri</strong> yönleriyle topla ve kütlesine böl. Aynı etkileşimin karşı kuvveti öbür cisme etki eder.",
   "story": [
     "Bir kızağın ne kadar kolay kaydığını anlamak için önce elini çek. Cilalı buzda uzun süre ilerler, pürüzlü bir yüzeydeyse kısa sürede durur. Sürtünmeyi gittikçe azaltabilseydik kızak ne kadar süreyle kayardı?",
     "Galileo’nun eğik düzlemlerle kurduğu düşünce deneyini bir kızakla canlandır. Bir yokuştan inen kızak karşıdaki yokuşta, kayıp yoksa, başladığı yüksekliğe kadar çıkar. Karşı yokuşu her seferinde biraz daha yatık yap. Aynı yüksekliğe varabilmek için daha uzun yol alması gerekir. Yüzey tamamen yatay olursa ne olur?",
@@ -21,66 +21,103 @@ window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
   ],
   "core": [
     {
-      "heading": "İpi çekmeyi bırakırsan ne olur?",
-      "body": "Sürtünmesiz pistte çekmeyi bıraktığın anda hız korunur. O ana kadar hızlanan kızağın sonraki izleri eşit aralıklarla dizilir. <strong>Eylemsizlik</strong>, net kuvvet sıfırsa cismin hızının yönünü ve büyüklüğünü korumasıdır. Bu ifade, kendisi ivmelenmeyen ve dönmeyen bir gözlem çerçevesi için geçerlidir.",
+      "heading": "Önce cismi seç",
+      "body": "Hareket eden kasayı çevresinden ayırıp üzerine etki eden kuvvetleri çiz. İtme sona erdiğinde yatay kuvvet kalmıyorsa yatay hız sabit kalır. Kasanın ilerlemesi için sürekli bir itme gerekmez.",
       "formula": "ΣF = 0 ⇔ v = sabit",
-      "formulaNote": "Net kuvvet sıfırken başlangıç hızı sıfırsa cisim durur. Başlangıç hızı sıfırdan farklıysa düzgün doğrusal hareket eder."
+      "formulaNote": "Net kuvvet sıfırken başlangıç hızı sıfırsa cisim durur. Başlangıç hızı sıfırdan farklıysa düzgün doğrusal hareket eder.",
+      "further": [
+        "Sürtünmesiz pistte çekmeyi bıraktığın anda hız korunur. O ana kadar hızlanan kızağın sonraki izleri eşit aralıklarla dizilir. <strong>Eylemsizlik</strong>, net kuvvet sıfırsa cismin hızının yönünü ve büyüklüğünü korumasıdır. Bu ifade, kendisi ivmelenmeyen ve dönmeyen bir gözlem çerçevesi için geçerlidir."
+      ],
+      "more": "İpi çekmeyi bırakırsan ne olur?",
+      "advancedFormula": true
     },
     {
-      "heading": "Eşit çekiş, farklı ivme",
-      "body": "Üst kızağa 2 N kuvvet uyguladığında 1 kg kütlenin ivmesi 2 m/s² olur. Alttaki 2 kg kütle ise aynı kuvvetle 1 m/s² ivme kazanır. Durgun başlayan kızaklar sabit ivmeyle ilerlediği için her birinin aldığı yol at²/2. Aynı t için ivmeyi yarıya indirirsen yolu da yarıya indirirsin. Şimdi <strong>momentum</strong> hesabını yap. Sabit kütlede Δp = mΔv = maΔt. Bu çarpım sabit net kuvvetin süreyle çarpımına, yani <strong>itmeye</strong> eşittir.",
+      "heading": "İki kasayı bir arada düşün",
+      "body": "Birlikte hareket eden kasaları tek bir sistem olarak seçtiğinde aralarındaki temas kuvvetleri iç kuvvetlerdir. Ortak ivmeyi bulmak için dışarıdan uyguladığın yatay kuvveti iki kütlenin toplamına böl.",
       "formula": "ΣF = dp/dt = ma<br>Δp = F<sub>net</sub> Δt &nbsp; (sabit kuvvet)",
-      "formulaNote": "1 N·s = 1 kg·m/s. Kuvvet değişiyorsa toplam itmeyi bulmak için kuvvetin zamana göre grafiğindeki işaretli alanı kullan."
+      "formulaNote": "1 N·s = 1 kg·m/s. Kuvvet değişiyorsa toplam itmeyi bulmak için kuvvetin zamana göre grafiğindeki işaretli alanı kullan.",
+      "further": [
+        "Üst kızağa 2 N kuvvet uyguladığında 1 kg kütlenin ivmesi 2 m/s² olur. Alttaki 2 kg kütle ise aynı kuvvetle 1 m/s² ivme kazanır. Durgun başlayan kızaklar sabit ivmeyle ilerlediği için her birinin aldığı yol at²/2. Aynı t için ivmeyi yarıya indirirsen yolu da yarıya indirirsin. Şimdi <strong>momentum</strong> hesabını yap. Sabit kütlede Δp = mΔv = maΔt. Bu çarpım sabit net kuvvetin süreyle çarpımına, yani <strong>itmeye</strong> eşittir."
+      ],
+      "more": "Eşit çekiş, farklı ivme",
+      "advancedFormula": true
     },
     {
-      "heading": "İki kuvveti iki ayrı cisimde ara",
-      "body": "Pistteki iki sarı ok birbirine eşit olsa da etki ve tepki çifti oluşturmaz. İkisi de sağa bakıyor. Gerçek çifti bulmak için tek kızağa ve onu çeken ipe odaklan. İp kızağı sağa çekerken kızak da ipi aynı büyüklükte bir kuvvetle sola çeker. İkinci kuvvet ipe etki ettiği için kızağın hareket denklemini yazarken yalnızca birincisini kullanırsın.",
+      "heading": "Temasın iki tarafı",
+      "body": "Arkadaki kasa öndekini sağa iter. Öndeki de arkadakini aynı büyüklükte bir kuvvetle sola iter. İki ok farklı kasalara ait olduğundan tek bir kasanın hareketini hesaplarken bunları birbirinden çıkaramazsın.",
       "formula": "F<sub>A→B</sub> = −F<sub>B→A</sub>",
-      "formulaNote": "Yatay doğrultuda dış kuvvetlerin toplamı sıfırsa iki cismin toplam yatay momentumu sabit kalır. Kütleleri farklıysa aynı büyüklükte kuvvetler farklı ivmeler oluşturabilir."
+      "formulaNote": "Yatay doğrultuda dış kuvvetlerin toplamı sıfırsa iki cismin toplam yatay momentumu sabit kalır. Kütleleri farklıysa aynı büyüklükte kuvvetler farklı ivmeler oluşturabilir.",
+      "further": [
+        "Pistteki iki sarı ok birbirine eşit olsa da etki ve tepki çifti oluşturmaz. İkisi de sağa bakıyor. Gerçek çifti bulmak için tek kızağa ve onu çeken ipe odaklan. İp kızağı sağa çekerken kızak da ipi aynı büyüklükte bir kuvvetle sola çeker. İkinci kuvvet ipe etki ettiği için kızağın hareket denklemini yazarken yalnızca birincisini kullanırsın."
+      ],
+      "more": "İki kuvveti iki ayrı cisimde ara",
+      "advancedFormula": true
     },
     {
-      "heading": "Sürtünmenin üst sınırı",
-      "body": "2 kg’lık tahta bloğu 6 N kuvvetle itiyorsun. Blok hâlâ yerinde. Yatayda itmenle sürtünme dışında kuvvet yoksa bu anda sürtünme 6 N olmalı. <strong>Statik sürtünme</strong> kaymayı önleyecek değeri alır. μ<sub>s</sub>N bu değerin üst sınırı. Sınırı aştığında blok kaymaya başlar. Bu atölyede kayma sırasındaki <strong>kinetik sürtünme</strong> için μ<sub>k</sub>N modelini kullanıyoruz.",
+      "heading": "Sürtünmeyi ekle",
+      "body": "Bir sandığı hafifçe ittiğinde zemin onu yerinde tutabilir. Durgun sürtünme, kaymayı önlemek için gereken değeri üst sınırına kadar alır. Bu sınırdan daha büyük bir itme uygularsan sandık kaymaya başlar.",
       "formula": "f<sub>s</sub> ≤ μ<sub>s</sub>·N   ·   f<sub>k</sub> = μ<sub>k</sub>·N   ·   tan θ<sub>c</sub> = μ<sub>s</sub>",
-      "formulaNote": "N yüzeyin dik tepki kuvveti. Yatay zeminde yalnız yatay çekiş varsa N = mg. Blok tam kaymaya başlarken statik sürtünme üst sınırına ulaşır."
+      "formulaNote": "N yüzeyin dik tepki kuvveti. Yatay zeminde yalnız yatay çekiş varsa N = mg. Blok tam kaymaya başlarken statik sürtünme üst sınırına ulaşır.",
+      "further": [
+        "2 kg’lık tahta bloğu 6 N kuvvetle itiyorsun. Blok hâlâ yerinde. Yatayda itmenle sürtünme dışında kuvvet yoksa bu anda sürtünme 6 N olmalı. <strong>Statik sürtünme</strong> kaymayı önleyecek değeri alır. μ<sub>s</sub>N bu değerin üst sınırı. Sınırı aştığında blok kaymaya başlar. Bu atölyede kayma sırasındaki <strong>kinetik sürtünme</strong> için μ<sub>k</sub>N modelini kullanıyoruz."
+      ],
+      "more": "Sürtünmenin üst sınırı",
+      "advancedFormula": true
     },
     {
-      "heading": "Atwood düzeneğinde iki gerilme",
-      "body": "Birden çok cisim varsa yöntem hep aynıdır: her cismi ayrı çiz, yalnız ona etkiyen kuvvetleri yaz, her biri için ΣF = m·a kur, sonra cisimleri bağlayan koşulu ekle. George Atwood 1784’te sabit ivmeli hareketin yasalarını sınamak için bir makaradan sarkan iki kütle kullandı; kütleler birbirine yakınsa ivme g’nin küçük bir kesri olur. Sayfanın yarı-Atwood düzeneğinde ip esnemediği için arabanın ve asılı kütlenin ivmesi aynıdır. Araba için M·a = T₁ − μ·M·g, asılı kütle için m·a = m·g − T₂ yazılır. Makara dolu bir diskse dönebilmesi için iki yandaki gerilim farklı olmalıdır: (T₂ − T₁)·R = I·a/R ve I = ½·m<sub>p</sub>·R² olduğundan T₂ − T₁ = (m<sub>p</sub>/2)·a. Üç denklemi toplayınca gerilimler götürür ve ivme kalır. Asılı kütle hızlanarak iniyorsa T₂ = m·(g − a), m·g’den küçüktür. Model ipi kütlesiz ve esnemez, makara yatağını sürtünmesiz sayar; m ≤ μ·M ise sistem hiç kıpırdamaz.",
+      "heading": "Dönen makarayı unutma",
+      "body": "İki kasanın arasına bir ip ve makara koy. Makaranın dönmesini hızlandırmak için tork gerekiyorsa ipin iki yanındaki gerilmeler farklı olabilir. Aynı gerilme varsayımının hangi modelde geçerli olduğunu kontrol et.",
       "formula": "a = (m − μ·M)·g / (M + m + m<sub>p</sub>/2)",
-      "formulaNote": "Makaranın yarıçapı sonuca girmez: dolu disk, ipin gözünde m<sub>p</sub>/2 kadar ek kütledir. μ = 0 ve m<sub>p</sub> = 0 için a = m·g/(M + m) kalır."
+      "formulaNote": "Makaranın yarıçapı sonuca girmez: dolu disk, ipin gözünde m<sub>p</sub>/2 kadar ek kütledir. μ = 0 ve m<sub>p</sub> = 0 için a = m·g/(M + m) kalır.",
+      "further": [
+        "Birden çok cisim varsa yöntem hep aynıdır: her cismi ayrı çiz, yalnız ona etkiyen kuvvetleri yaz, her biri için ΣF = m·a kur, sonra cisimleri bağlayan koşulu ekle. George Atwood 1784’te sabit ivmeli hareketin yasalarını sınamak için bir makaradan sarkan iki kütle kullandı; kütleler birbirine yakınsa ivme g’nin küçük bir kesri olur. Sayfanın yarı-Atwood düzeneğinde ip esnemediği için arabanın ve asılı kütlenin ivmesi aynıdır. Araba için M·a = T₁ − μ·M·g, asılı kütle için m·a = m·g − T₂ yazılır. Makara dolu bir diskse dönebilmesi için iki yandaki gerilim farklı olmalıdır: (T₂ − T₁)·R = I·a/R ve I = ½·m<sub>p</sub>·R² olduğundan T₂ − T₁ = (m<sub>p</sub>/2)·a. Üç denklemi toplayınca gerilimler götürür ve ivme kalır. Asılı kütle hızlanarak iniyorsa T₂ = m·(g − a), m·g’den küçüktür. Model ipi kütlesiz ve esnemez, makara yatağını sürtünmesiz sayar; m ≤ μ·M ise sistem hiç kıpırdamaz.",
+        "<strong>Makara dönerken ip gerilmeleri neden farklı?</strong>",
+        "Sürtünmesiz raydaki 0,50 kg kütleli arabayı 0,050 kg asılı kütle çekiyor. Kütlesiz ip, 0,100 kg kütleli dolu disk biçiminde bir makaradan kaymadan geçiyor. Sistemi durgun bırak. Araba 0,80 m ötedeki ışık kapısına ne zaman varır? Makarayı kütlesiz saysaydın hangi değeri yanlış hesaplardın? g = 9,81 m/s² al.",
+        "Her cisme kendi denklemi. Araba (yatay): M·a = T₁. Asılı kütle (aşağı artı): m·a = m·g − T₂. Makara: net tork (T₂ − T₁)·R, açısal ivme a/R ve I = ½·m<sub>p</sub>·R² olduğundan (T₂ − T₁)·R = ½·m<sub>p</sub>·R²·(a/R), yani T₂ − T₁ = (m<sub>p</sub>/2)·a. Yarıçap sadeleşti.",
+        "Üç denklemi topla. Gerilmeler birbirini götürür ve m·g = (M + m + m<sub>p</sub>/2)·a kalır. Asılı kütlenin ağırlığı 0,4905 N. Makaranın dönmesini hesaba katınca etkin kütle 0,50 + 0,050 + 0,050 = 0,600 kg. İvme 0,4905/0,600 = 0,8175 m/s².",
+        "Gerilimler: T₂ = m·(g − a) = 0,050 kg × (9,81 − 0,8175) m/s² = 0,4496 N; T₁ = M·a = 0,50 kg × 0,8175 m/s² = 0,4088 N. Fark 0,0409 N = (m<sub>p</sub>/2)·a: makarayı döndüren tam budur. İkisi de m·g = 0,4905 N’dan küçüktür.",
+        "Kapı süresi: durgun hâlden d = ½·a·t², t = √(2d/a) = √(1,60 m / 0,8175 m/s²) = 1,3990 s; o andaki hız v = a·t = 1,1437 m/s. Enerji denetimi: m·g·d = 0,3924 J ve ½·(0,600 kg)·v² = 0,3924 J; makaranın dönme enerjisi etkin kütlenin içindedir.",
+        "Makarayı yok sayan a = m·g/(M + m) = 0,4905 N / 0,550 kg = 0,8918 m/s² bekler; gerçek ivme bundan %8,33 küçüktür. Tersine, ölçülen a–F doğrusunun eğiminden kütle hesaplayan biri 0,550 kg yerine 0,600 kg bulur: 0,050/0,550 = %9,09 fazla.",
+        "Araba yaklaşık 1,399 saniyede kapıya ulaşır. Makaranın dönmesini hesaba katmazsan ivmeyi 0,8175 yerine 0,8918 m/s² bulur, varışı yaklaşık 0,06 saniye erken tahmin edersin. Yuvarlamadan önceki gerilme farkı 0,040875 N. Bu farkın yarıçapla çarpımı makarayı hızlandıran torku verir."
+      ],
+      "more": "Atwood düzeneğinde iki gerilme",
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Kızaklarda sürtünmeyi hesaba katmadık. Şimdi bir bloğun kaymaya başlaması için gereken kuvveti bul. İkinci deneyde arabayı asılı bir kütleyle çekip ivmeyi ölç. Son deneyde iki arabayı bir yayla ayır ve her birine etkiyen kuvveti ayrı ayrı izle.",
+    "intro": "Kasaların altındaki yüzeyi sürtünmesiz saymıştık. Şimdi tek bir bloğun kayması için gereken kuvveti bul. Ardından arabayı bir iple çekip gerilmeyi ölç. Son olarak iki arabayı ayıran yaya bak.",
     "experiments": [
       {
-        "title": "Sürtünme şu anda kaç newton?",
-        "predict": "Tahta üstündeki 2 kg bloğu 6 N kuvvetle itiyorsun. Sürtünme katsayısı 0,50 ise sürtünme kuvveti 6 N mu, 9,81 N mu?",
+        "title": "Kayma başlamadan önce",
+        "predict": "Duran bir kasada sürtünme her zaman en büyük değerinde mi olur?",
         "do": "Uygulanan kuvveti önce 9,8 N’a, sonra 10 N’a getir. <strong>Bloğu sıfırla</strong> ve <strong>Kuvveti yavaşça artır</strong> düğmesine bas. Bloğun kaydığı ilk değeri bul. Kütleyi 4 kg yapıp yeniden dene.",
-        "observe": "Blok yerindeyken 6 N ve 9,8 N kuvvetlere aynı büyüklükte sürtünme karşılık veriyor. 10 N uygulandığında blok kayıyor ve sürtünme yaklaşık 5,89 N’a iniyor. Küçük adımlarla yaptığın denemede ilk kaymayı 2 kg ile 9,9 N’da, 4 kg ile 19,7 N’da görüyorsun.",
-        "explain": "İlk sınır 0,50 × 2 × 9,81 = 9,81 N. Kuvveti 0,1 N aralıklarla artırdığın için eşik iki denemenin arasında kalıyor. Kütle iki katına çıktığında zeminin tepki kuvveti de sürtünmenin üst sınırı da iki katına çıkar."
+        "observe": "İtme 6 N ve 9,8 N iken sürtünme aynı büyüklükte. 10 N’da kasa kayıyor, sürtünme yaklaşık 5,89 N’a iniyor.",
+        "explain": "İlk sınır 0,50 × 2 × 9,81 = 9,81 N. Kuvveti 0,1 N aralıklarla artırdığın için eşik iki denemenin arasında kalıyor. Kütle iki katına çıktığında zeminin tepki kuvveti de sürtünmenin üst sınırı da iki katına çıkar.",
+        "id": "deney-surtunme-su-anda-kac-newton"
       },
       {
-        "title": "Kuvveti kesince bloğu ne durdurur?",
-        "predict": "Blok 4,00 m/s ile kayarken itmeyi bırakırsan hemen durur mu, durmazsa kaç metre gider? Kütleyi iki katına çıkarırsan bu yol uzar mı, kısalır mı? Aynı deneyi sürtünmesiz hava rayında yaparsan ne olur?",
+        "title": "Elini çektikten sonra",
+        "predict": "Tahta üzerindeki bloğun hızı kuvveti kesince bir anda sıfıra mı iner?",
         "do": "İlk sekmede <em>Bloğu sıfırla</em>; <em>Kuvveti kendiliğinden kes</em> menüsünde <em>Hız 4,00 m/s olunca</em> seç ve F’yi 10,0 N yap. Blok yaklaşık 2 saniyede 4,00 m/s’ye ulaşır, kuvvet o anda kendiliğinden kesilir. Blok durunca <em>Durma yolu</em> ve <em>İş toplamı</em> kartlarını oku. <em>Kütle m</em> değerini 4,0 kg yap, F’yi 20,0 N’a çıkar ve yeniden izle. Son olarak <em>Yüzey çifti</em> menüsünden <em>Hava rayı (ideal)</em> seç ve F’yi 5,0 N yap.",
-        "observe": "Tahtada kuvvet kesilince net kuvvet “−5,89 N”, kuram ivmesi “−2,943 m/s²” olur; hız–zaman çizgisi düzgün eğimle iner. Durma yolu kartı “2,718 m · 2,718 m · fark 0,00 %” yazar, iş toplamı “38,89 J + (−38,89 J) = 0,00 J” olur. 4,0 kg’lık blokta sürtünme iki katına çıkar, ama durma yolu yine “2,718 m”dir. Hava rayında blok “1,250 m/s²” ile hızlanır; kuvvet 4,00 m/s’de kesilince net kuvvet “0,00 N” olur, hız 4,00 m/s’de kalır ve kart “tanımsız · μ_k = 0, blok durmaz” der.",
-        "explain": "Kuvvet kesildikten sonra sürtünme bloğu yavaşlatır. İvmenin büyüklüğünü bulmak için μ<sub>k</sub>mg kuvvetini kütleye böl. Geriye μ<sub>k</sub>g kalır. Durma yolu v₀²/(2μ<sub>k</sub>g) olduğundan başlangıç sürati aynıysa iki bloğun durma yolu da eşit çıkar. İdeal hava rayında hız sabit kalır."
+        "observe": "İtme bitince geriye yaklaşık −5,89 N sürtünme kalıyor. Blok yaklaşık 2,72 m daha gidip duruyor.",
+        "explain": "Kuvvet kesildikten sonra sürtünme bloğu yavaşlatır. İvmenin büyüklüğünü bulmak için μ<sub>k</sub>mg kuvvetini kütleye böl. Geriye μ<sub>k</sub>g kalır. Durma yolu v₀²/(2μ<sub>k</sub>g) olduğundan başlangıç sürati aynıysa iki bloğun durma yolu da eşit çıkar. İdeal hava rayında hız sabit kalır.",
+        "id": "deney-kuvveti-kesince-blogu-ne-durdurur"
       },
       {
-        "title": "İp arabayı m·g ile mi çeker?",
-        "predict": "İkinci sekmede 0,050 kg’lık asılı kütle 0,50 kg’lık arabayı çekiyor. İpteki gerilim m·g = 0,4905 N mudur? a–F doğrusunun eğiminin tersi hangi kütleyi verir; makara 0,100 kg olursa ne değişir?",
+        "title": "İpin gerilmesi",
+        "predict": "Asılı kütle aşağı hızlanıyorsa ipin gerilmesi ağırlığına eşit midir?",
         "do": "<em>Bırak</em> düğmesine bas ve kartları oku; ardından <em>Veri serisi al</em>. Sonra <em>Makara kütlesi m_p (dolu disk)</em> değerini 0,100 kg yapıp ikisini yinele. Makarayı sıfıra döndür, <em>Ray sürtünme katsayısı μ</em> = 0,020 ile seriyi yeniden al. Son olarak μ = 0 iken <em>Zamanlama gürültüsü</em> menüsünde 2 ms seç ve <em>Gürültü tohumu</em> 1, 2, 3 için seriyi karşılaştır.",
-        "observe": "Kapı süresi “1,3394 s”, ölçülen ivme “0,8918 m/s²”, gerilim “ölçülen 0,4459 N · kuram 0,4459 N”; yaygın yanlış kartı “0,4905 N · gerçek T bundan 0,0446 N küçük” der. Seride eğimden kütle “0,5500 kg”, fark “0,00 %”. Makara 0,100 kg iken ivme “0,8175 m/s²” (basit kurama göre “−8,33 %”), gerilimler 0,4496 N ve 0,4088 N, eğimden kütle “0,6000 kg”, fark “+9,09 %”. μ = 0,020 ile “0,5392 kg” ve kesim “−0,1962 m/s²”. Gürültüde tohum 1, 2, 3: 0,5481, 0,5513 ve 0,5517 kg.",
-        "explain": "Gerilim m·g olsaydı asılı kütleye net kuvvet sıfır olur, kütle ivmelenemezdi; T = m·(g − a). Eğimin tersi ivmelenen her şeyi tartar: dolu disk makara m<sub>p</sub>/2 = 0,050 kg ekler ve 0,050/0,550 = %9,09’luk sistematik fark doğar. Ray sürtünmesi doğruyu aşağı kaydırır, eğimi de (1 + μ) katına çıkarır. Gürültü ise rastgeledir: tohumdan tohuma yön değiştirir, tek seri belirsizliği göstermez."
+        "observe": "Ölçülen gerilme 0,4459 N. Ağırlık 0,4905 N olduğundan aşağı doğru yaklaşık 0,0446 N net kuvvet kalıyor.",
+        "explain": "Gerilim m·g olsaydı asılı kütleye net kuvvet sıfır olur, kütle ivmelenemezdi; T = m·(g − a). Eğimin tersi ivmelenen her şeyi tartar: dolu disk makara m<sub>p</sub>/2 = 0,050 kg ekler ve 0,050/0,550 = %9,09’luk sistematik fark doğar. Ray sürtünmesi doğruyu aşağı kaydırır, eğimi de (1 + μ) katına çıkarır. Gürültü ise rastgeledir: tohumdan tohuma yön değiştirir, tek seri belirsizliği göstermez.",
+        "id": "deney-ip-arabayi-m-g-ile-mi-ceker"
       },
       {
-        "title": "Eşit kuvvet, eşit olmayan sonuç",
-        "predict": "Yay iki arabayı birbirinden uzaklaştırırken 0,5 kg’lık araba ile 1 kg’lık arabaya hangi büyüklükte kuvvetler etki eder? Hızlar nasıl değişir?",
+        "title": "Yay iki arabayı ayırıyor",
+        "predict": "Yayın arabalara uyguladığı kuvvetler eşitse hızları da eşit büyüklükte mi olur?",
         "do": "(a) deneyinde <em>Yayı bırak</em>; kuvvet kartlarını ve iki grafiği izle. Sonra <em>Deney</em> menüsünden <em>(b) Birbirine dayalı iki blok</em> seç ve <em>İtmeye başla</em>. <em>Kuvvet nereden uygulanıyor?</em> menüsünü <em>Sağdan</em> yapıp yinele. Yeniden <em>Soldan</em> seç, <em>Sürtünme katsayısı μ</em> değerini 0,20 yap ve bir kez daha it.",
-        "observe": "Yay kuvvetleri her an eşit ve zıttır (başta “−4,000 N” ve “+4,000 N”), ivme oranı “2,0000 · 2,0000”. Ayrılma hızları “−0,6532 · +0,3266 m/s”, süre “128,25 ms”, toplam momentum “0,0000 kg·m/s”; durum satırındaki itmeler −0,3266 ve +0,3266 N·s. (b)'de temas kuvveti “9,000 N”, ivme “3,0000 m/s²”; sağdan itince C “3,000 N”. μ = 0,20 ile ivme “1,0380 m/s²”ye iner, C yine 9,000 N’dur.",
-        "explain": "Yay iki arabayı aynı kuvvetle iter; a = F/m olduğundan hafif araba iki kat ivmelenir, iki kat hızla ayrılır ve 0,1600 J’lük yay enerjisinin üçte ikisini alır. Eşit ve zıt itmeler toplam momentumu sıfırda tutar. Dayalı bloklarda temas kuvveti yalnız öndeki bloğu ivmelendirmeye yeter: C = F·m<sub>ö</sub>/(m₁ + m₂). Öndeki blok 3 kg ise 9 N, 1 kg ise 3 N. Sürtünme her bloğa kütlesiyle orantılı etkidiği için ivmeyi düşürür ama paylaşımı değiştirmez."
+        "observe": "Başlangıç kuvvetleri −4 N ve +4 N. İvme büyüklüklerinin oranı 2. Ayrılma hızları yaklaşık −0,653 ve +0,327 m/s.",
+        "explain": "Yay iki arabayı aynı kuvvetle iter; a = F/m olduğundan hafif araba iki kat ivmelenir, iki kat hızla ayrılır ve 0,1600 J’lük yay enerjisinin üçte ikisini alır. Eşit ve zıt itmeler toplam momentumu sıfırda tutar. Dayalı bloklarda temas kuvveti yalnız öndeki bloğu ivmelendirmeye yeter: C = F·m<sub>ö</sub>/(m₁ + m₂). Öndeki blok 3 kg ise 9 N, 1 kg ise 3 N. Sürtünme her bloğa kütlesiyle orantılı etkidiği için ivmeyi düşürür ama paylaşımı değiştirmez.",
+        "id": "deney-esit-kuvvet-esit-olmayan-sonuc"
       }
     ]
   },
@@ -99,16 +136,13 @@ window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
     }
   ],
   "worked": {
-    "title": "Makara dönerken ip gerilmeleri neden farklı?",
-    "prompt": "Sürtünmesiz raydaki 0,50 kg kütleli arabayı 0,050 kg asılı kütle çekiyor. Kütlesiz ip, 0,100 kg kütleli dolu disk biçiminde bir makaradan kaymadan geçiyor. Sistemi durgun bırak. Araba 0,80 m ötedeki ışık kapısına ne zaman varır? Makarayı kütlesiz saysaydın hangi değeri yanlış hesaplardın? g = 9,81 m/s² al.",
+    "title": "İki kasanın arasındaki ölçer",
+    "prompt": "Arkada 1 kg, önde 2 kg var. Arkadakini 6 N ile sağa itiyorsun. Yatay sürtünme yok. Ölçer ne gösterir?",
+    "result": "Ölçer 4 N gösterir. Arkadaki kasanın net kuvveti de 6 − 4 = 2 N olur.",
     "steps": [
-      "Her cisme kendi denklemi. Araba (yatay): M·a = T₁. Asılı kütle (aşağı artı): m·a = m·g − T₂. Makara: net tork (T₂ − T₁)·R, açısal ivme a/R ve I = ½·m<sub>p</sub>·R² olduğundan (T₂ − T₁)·R = ½·m<sub>p</sub>·R²·(a/R), yani T₂ − T₁ = (m<sub>p</sub>/2)·a. Yarıçap sadeleşti.",
-      "Üç denklemi topla. Gerilmeler birbirini götürür ve m·g = (M + m + m<sub>p</sub>/2)·a kalır. Asılı kütlenin ağırlığı 0,4905 N. Makaranın dönmesini hesaba katınca etkin kütle 0,50 + 0,050 + 0,050 = 0,600 kg. İvme 0,4905/0,600 = 0,8175 m/s².",
-      "Gerilimler: T₂ = m·(g − a) = 0,050 kg × (9,81 − 0,8175) m/s² = 0,4496 N; T₁ = M·a = 0,50 kg × 0,8175 m/s² = 0,4088 N. Fark 0,0409 N = (m<sub>p</sub>/2)·a: makarayı döndüren tam budur. İkisi de m·g = 0,4905 N’dan küçüktür.",
-      "Kapı süresi: durgun hâlden d = ½·a·t², t = √(2d/a) = √(1,60 m / 0,8175 m/s²) = 1,3990 s; o andaki hız v = a·t = 1,1437 m/s. Enerji denetimi: m·g·d = 0,3924 J ve ½·(0,600 kg)·v² = 0,3924 J; makaranın dönme enerjisi etkin kütlenin içindedir.",
-      "Makarayı yok sayan a = m·g/(M + m) = 0,4905 N / 0,550 kg = 0,8918 m/s² bekler; gerçek ivme bundan %8,33 küçüktür. Tersine, ölçülen a–F doğrusunun eğiminden kütle hesaplayan biri 0,550 kg yerine 0,600 kg bulur: 0,050/0,550 = %9,09 fazla."
-    ],
-    "result": "Araba yaklaşık 1,399 saniyede kapıya ulaşır. Makaranın dönmesini hesaba katmazsan ivmeyi 0,8175 yerine 0,8918 m/s² bulur, varışı yaklaşık 0,06 saniye erken tahmin edersin. Yuvarlamadan önceki gerilme farkı 0,040875 N. Bu farkın yarıçapla çarpımı makarayı hızlandıran torku verir."
+      "Toplam kütle 3 kg. Ortak ivme 6/3 = 2 m/s².",
+      "Öndeki kasanın yatay kuvveti yalnızca temas. 2 kg × 2 m/s² = 4 N."
+    ]
   },
   "misconceptions": [
     {
@@ -180,37 +214,37 @@ window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
   },
   "quiz": [
     {
-      "question": "İki kızak da durgun başlıyor. Her birine dört saniye boyunca 2 N yatay net kuvvet uyguluyorsun. Kütleleri 1 ve 2 kg ise hangi büyüklükler aynıdır?",
-      "options": [
-        "Hız ve ivme",
-        "Alınan yol ve yapılan iş",
-        "İtme ve son momentum",
-        "Kinetik enerji ve sürat"
-      ],
+      "question": "Toplam 5 kg kütleye 10 N net kuvvet etki ediyor. İvme kaçtır?",
       "answer": 2,
-      "explanation": "İki kızağa da 2 × 4 = 8 N·s itme verildi. Başlangıçta ikisinin de momentumu sıfırdı. Bu yüzden son momentumları eşit. Hızları ise 8 m/s ve 4 m/s."
+      "options": [
+        "5 m/s²",
+        "10 m/s²",
+        "2 m/s²",
+        "50 m/s²"
+      ],
+      "explanation": "İvme net kuvvetin kütleye oranıdır. 10/5 = 2."
     },
     {
-      "question": "Sürtünmesiz, makarası kütlesiz bir yarı-Atwood’da araba kütlesi M sabit tutulup asılı kütle m sınırsızca büyütülüyor. İpteki gerilim hangi değere yaklaşır?",
-      "options": [
-        "m·g; asılı kütle ne kadar ağırsa ip o kadar gerilir",
-        "M·g",
-        "Sıfır; sistem serbest düşer",
-        "(M + m)·g"
-      ],
+      "question": "Kasa sağa doğru 3 m/s hızla giderken net kuvvet sıfırlanıyor. Sonra ne olur?",
       "answer": 1,
-      "explanation": "a = m·g/(M + m) ve T = M·a = M·m·g/(M + m). m büyüdükçe a → g olur, yani asılı kütle neredeyse serbest düşer; ip ise arabayı g ile ivmelendirmeye yetecek kadar gerilir: T → M·g. Sayfanın uç değerleriyle dene: M = 0,20 kg, m = 0,300 kg için a = 5,8860 m/s² ve T = 1,1772 N; bu, m·g = 2,9430 N’dan çok küçük, M·g = 1,962 N’a doğru yoldadır."
+      "options": [
+        "Hemen durur.",
+        "Hızı 3 m/s kalır.",
+        "Sürekli hızlanır.",
+        "Sola döner."
+      ],
+      "explanation": "Net kuvvet sıfırken hızın büyüklüğü ve yönü değişmez."
     },
     {
-      "question": "Yan yana duran 1 kg ve 3 kg’lık iki blok sürtünmesiz zeminde soldan 12 N ile itiliyor; aralarındaki temas kuvveti 9 N. Zemin iki blok için de μ = 0,20 olacak biçimde sürtünmeli yapılırsa ne değişir?",
-      "options": [
-        "Temas kuvveti de ivme de aynı oranda küçülür",
-        "Temas kuvveti büyür, çünkü öndeki bloğu itmek zorlaşır",
-        "Hiçbir şey değişmez; sürtünme iç kuvvettir",
-        "İvme 3,0000’dan 1,0380 m/s²'ye iner, temas kuvveti 9 N kalır"
-      ],
+      "question": "Arkadaki kasa öndekini 4 N ile sağa itiyor. Karşı kuvvet hangisidir?",
       "answer": 3,
-      "explanation": "Sistem için a = F/(m₁ + m₂) − μ·g = 3 − 0,20 × 9,81 = 1,0380 m/s². Öndeki 3 kg’lık blok için C − μ·m·g = m·a, yani C = 3 kg × (1,0380 + 1,962) m/s² = 9,000 N. Sürtünme her bloğa kütlesiyle orantılı etkidiğinden F’nin paylaşımı bozulmaz: C = F·m_ö/(m₁ + m₂). Üçüncü sekmenin (b) deneyinde dene; 12 N, toplam 7,85 N’luk sürtünme tavanını aştığı için bloklar kayar."
+      "options": [
+        "Elin arkadakine uyguladığı kuvvet",
+        "Öndeki kasanın ağırlığı",
+        "Zeminin yukarı kuvveti",
+        "Öndekinin arkadakine uyguladığı 4 N sola"
+      ],
+      "explanation": "Temasın iki tarafında kuvvetler eşit büyüklükte, zıt yönlerde ve farklı cisimler üzerindedir."
     }
   ],
   "next": [
@@ -274,5 +308,12 @@ window.ACELYA_DIGEST["newton-hareket-yasalari"] = {
       "question": "Birer saniyelik ilk iki izi karşılaştır. Kuvveti yarıya indirince 1 kg’lık kızağın hareketi ilk denemedeki hangi kızağın hareketine benzedi?",
       "description": "İki saniye sonunda hafif kızak 2 m, ağır kızak 1 m ilerledi. Hızları sırasıyla 2 m/s ve 1 m/s. İki itme de 2 N·s."
     }
+  },
+  "reading": {
+    "question": "İki kasayı birlikte itersen elindeki kuvvetin ne kadarı öndeki kasaya ulaşır?",
+    "intro": "Yatay ve sürtünmesiz bir zeminde birbirine değen iki kasa var. Arkadakine elinle kuvvet uyguluyorsun. Öndekine hiç dokunmadığın hâlde o da hızlanıyor. İki kasa arasında bir ölçer olsaydı kaç newton gösterirdi?",
+    "lens": "Kızaklar aynı süre boyunca eşit kuvvet alıyor. İkinci saniyede hızlarını ve aldıkları yolları karşılaştır. Kuvveti yarıya indirdiğinde hangi oran korunuyor?",
+    "practice": "İki kasayı birlikte it",
+    "takeaway": "İki kasayı birlikte düşününce dış kuvvet ortak ivmeyi belirler. Öndeki kasayı tek başına ele alınca ona bu ivmeyi veren temas kuvvetini bulursun. İtme bittiğinde net kuvvet sıfır olsa da hareket sürer."
   }
 };

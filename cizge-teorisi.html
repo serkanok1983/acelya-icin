@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Çizge Teorisi: Yapı, Değişmezler ve Teoremler</title>
-<meta name="description" content="Yedi köprü, beş nokta, dört renk: çizge kuramının teoremleri resme bakarak değil, sayarak kanıtlanır. Dereceleri, ağaçları, renkleri ve yüzleri say; sayfa her sonucu teoremin verdiği değerle yan yana koyar.">
+<meta name="description" content="Adaları bağlayan köprüleri değiştir. Bir rotayı çizmeye başlamadan kaç ayrı yürüyüş gerekeceğini sayarak bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/workshop-response.css">
 <script src="shared/app.js"></script>
@@ -70,6 +70,7 @@ body.app-page canvas.cz-canvas.cz-low{aspect-ratio:1.5}
 .cz-table{font-size:.75rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-olasilik.js"></script>
@@ -77,7 +78,30 @@ body.app-page canvas.cz-canvas.cz-low{aspect-ratio:1.5}
 <body class="app-page" data-page="cizge-teorisi">
 <main class="app-content">
 <h1>Çizge Teorisi: Yapı, Değişmezler ve Teoremler</h1>
-<p class="hint">Düğüm ve kenarları dokunarak çiz ya da hazır bir çizge yükle; telefonda düğümü tutup sürükle, boş yerde parmağı kaydırmak sayfayı kaydırır. Dört sekme aynı çizgeye dört soru sorar: dereceler bir yürüyüş hakkında ne söyler, kaç kapsayan ağaç vardır, en az kaç renk gerekir, kenarlar kesişmeden çizilebilir mi? Her cevap, sayılan değerle teoremin verdiği değeri yan yana koyar.</p>
+<section class="field-study" data-after-concepts id="ada-aglari" aria-labelledby="ada-aglari-baslik">
+  <h3 id="ada-aglari-baslik">Köprülerin uçlarını say</h3>
+  <p>İki ek köprü kur. Ortak uç ayarında 0 karşılıklı adaları, 1 ise hep A’dan çıkan köprüleri seçiyor. Kaç ayrı yürüyüş gerekiyor?</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Halka üzerindeki altı adanın içinde adları, dışta dereceleri yazıyor. Sarı halkalı adalar tek dereceli. Kesişen köprülerde aktarma yok." aria-describedby="ada-aglari-sonuc">
+    <defs>
+      <linearGradient id="ada-aglari-zemin" x2=".9" y2="1">
+        <stop stop-color="#1d3d57"/><stop offset="1" stop-color="#091628"/>
+      </linearGradient>
+    </defs>
+    <rect width="352" height="258" fill="url(#ada-aglari-zemin)"/>
+    <g id="ada-aglari-sahne"></g>
+  </svg>
+  <div class="field-row">
+    <label for="ada-aglari-a">Ek köprü <b id="ada-aglari-a-deger"></b></label>
+    <input id="ada-aglari-a" type="range" min="0" max="3" step="1" value="2">
+  </div>
+  <div class="field-row">
+    <label for="ada-aglari-b">Ortak uç <b id="ada-aglari-b-deger"></b></label>
+    <input id="ada-aglari-b" type="range" min="0" max="1" step="1" value="1">
+  </div>
+  <button id="ada-aglari-oynat" type="button" style="min-height:44px;margin:.55rem 0" class="app-btn-ghost">Köprüleri sırayla ekle</button>
+  <output id="ada-aglari-sonuc" for="ada-aglari-a ada-aglari-b"></output>
+  <p>Tek dereceli noktaları ikişer eşleştirip geçici köprülerle birleştir. Artık tek kapalı yürüyüş bulabilirsin. Geçici köprüleri silince kaç parça kalıyor?</p>
+</section>
 
 <div class="cz-tabs" role="tablist" aria-label="Çizge teorisi deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-euler" role="tab" aria-controls="panel-euler" aria-selected="true" tabindex="0">01 · Derece ve Euler</button>
@@ -329,7 +353,7 @@ body.app-page canvas.cz-canvas.cz-low{aspect-ratio:1.5}
   </div>
 </section>
 
-<details class="cz-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details data-reading-sources class="cz-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Çizgeler sonlu ve yönsüzdür; çoklu kenar ve ilmek kullanılabilir. Ağırlıklar yalnız kapsayan ağaç sekmesinde kullanılır ve pozitif sayılardır. En kısa yollar bu sayfanın konusu değildir: BFS, DFS, Dijkstra ve Bellman–Ford için <a href="algoritmalar.html">Algoritmalar</a>, ızgarada A* için <a href="yol-bulma-algoritmalari.html">Yol Bulma</a> sayfasına bak. Kenarlar düz çizilir; paralel kenarlar ve ilmekler eğri olarak çizilir ve kesişme sayımında 16 parçalı kırık çizgi olarak ele alınır. Ortak ucu olan iki kenarın o uçta buluşması kesişme sayılmaz. Kesin kromatik sayı 12 düğüme, kaba kuvvet ağaç sayımı 1,5 milyon alt kümeye kadar hesaplanır. Rastgele sayılar mulberry32 üretecinden gelir; aynı tohum aynı sonucu verir. Sayı biçimi: ondalık virgül, binlik ayırıcı boşluk, eksi işareti −.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg">Seven Bridges of Königsberg</a> — 26 Ağustos 1735 sunumu, 1741 yayını, 5–3–3–3 köprü sayıları.</li>
@@ -592,7 +616,7 @@ function drawRandom(c,r,ex,ci,thr){const s=surface($('rgCanvas'));if(!s)return;c
 function sweep(){const c=rgCfg(),pmax=Math.min(1,Math.max(c.n>=2?3*Math.log(c.n)/c.n:.5,c.p*1.15,.02)),N=Math.min(400,c.trials);rg.sweep=[];for(let i=1;i<=20;i++){const p=pmax*i/20,res=K.monteCarlo(c.n,p,N,c.seed+i);rg.sweep.push({p,prob:res.prob,ci:K.wilson(res.connected,N)});}rg.sweepKey=[c.n,c.trials,c.seed].join();updateRandom();}
 /* ── Genel ── */
 const tabs=['euler','tree','color','planar'];
-function outputs(){document.querySelectorAll('.app-content input[type=range]').forEach(e=>{const o=$(e.id+'Out');if(!o||e.id==='eulPos')return;o.textContent=fmt(+e.value,3)+(e.dataset.unit||'');});}
+function outputs(){document.querySelectorAll('[role=tabpanel] input[type=range]').forEach(e=>{const o=$(e.id+'Out');if(!o||e.id==='eulPos')return;o.textContent=fmt(+e.value,3)+(e.dataset.unit||'');});}
 function render(){outputs();if(active==='euler')updateEuler();else if(active==='tree')updateTree();else if(active==='color')updateColor();else{updatePlanar();updateRandom();}draw();}
 function tab(name){active=name;eul.playing=false;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});const panel=$('panel-'+name);panel.querySelector('.cz-slot-plate').appendChild($('editorPlate'));panel.querySelector('.cz-slot-editor').appendChild($('editorPanel'));put('plateTitle',{euler:'Dereceler ve Euler yolu',tree:'Ağırlıklı çizge ve kapsayan ağaç',color:'Boyama',planar:'Çizim, yüzler ve kesişmeler'}[name]);render();}
 tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$('tab-'+t).onkeydown=e=>{const j=e.key==='ArrowRight'?(i+1)%4:e.key==='ArrowLeft'?(i+3)%4:e.key==='Home'?0:e.key==='End'?3:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}};});
@@ -637,7 +661,7 @@ $('plReset').onclick=()=>defaults.planar();
 $('rgThreshold').onclick=()=>{const n=+$('rgN').value;$('rgP').value=Math.min(.5,Math.round(Math.log(n)/n*1000)/1000);render();};
 $('rgSweep').onclick=sweep;
 /* Genel giriş olayları */
-for(const e of document.querySelectorAll('.app-content input[type=range],.app-content select'))if(!e.onchange&&!e.oninput&&!e.id.startsWith('ed'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{if(e.id==='colOrder'||e.id==='colSeed')eul.playing=false;render();});
+for(const e of document.querySelectorAll('[role=tabpanel] input[type=range],[role=tabpanel] select'))if(!e.onchange&&!e.oninput&&!e.id.startsWith('ed'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{if(e.id==='colOrder'||e.id==='colSeed')eul.playing=false;render();});
 ['edN','edP','edSeed'].forEach(id=>$(id).addEventListener('input',outputs));
 /* İşaretçi */
 let drag=null;
@@ -655,7 +679,7 @@ const up=e=>{if(!drag)return;const d=drag;drag=null;if(d.moved){selected=d.v;$('
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null;});
 cv.addEventListener('keydown',e=>{const n=G.pos.length;if(!n)return;if(e.key==='n'||e.key==='N'){selected=(selected+1)%n;$('edVertex').value=String(selected);draw();e.preventDefault();return;}if(selected<0)return;const step=e.shiftKey?.01:.03,d={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];if(d){e.preventDefault();const q=G.pos[selected];G.pos[selected]=[Math.max(.02,Math.min(.98,q[0]+d[0])),Math.max(.02,Math.min(.98,q[1]+d[1]))];geo++;render();}if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delVertex(selected);}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,button,a,summary,canvas')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='r'||e.key==='R')defaults[active]();if(e.code==='Space'&&active==='euler'){e.preventDefault();togglePlay();}});
-new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new ResizeObserver(() => requestAnimationFrame(() => render())).observe(document.querySelector('.app-content'));new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 // İç yüzlerin yönelim işareti: köşegenli bir karede iki iç üçgenin alanı dış turdan küçüktür.
 {const t={pos:[[.1,.1],[.9,.1],[.9,.9],[.1,.9]],names:['a','b','c','d'],edges:[[0,1,1],[1,2,1],[2,3,1],[3,0,1],[0,2,1]]},f=K.faces(t),small=f.orbits.reduce((a,o)=>Math.abs(o.area)<Math.abs(a.area)?o:a);INNER=Math.sign(small.area);}
 const clubWorkshop = $('kulup-saatleri-atolyesi');
@@ -688,6 +712,82 @@ for (const button of clubWorkshop.querySelectorAll('[data-kulup-cizgesi]')) {
   });
 }
 refreshSelects();tab('euler');
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("ada-aglari-" + key);
+  const first = get("a"), second = get("b"), play = get("oynat");
+  const label = play.textContent, units = ["",""];
+  const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 4 });
+  const f = x => number.format(Math.abs(x) < 0.00005 ? 0 : x);
+  const gold = "#ffdb85", mint = "#74edda", blue = "#94cdff", coral = "#ff9687", grid = "#547492";
+  function render(report = true) {
+    [first,second].forEach((input,i) => {
+      const value = (f(+input.value) + " " + units[i]).trim();
+      get(i ? "b-deger" : "a-deger").textContent = value;
+      input.setAttribute("aria-valuetext",value);
+    });
+    const a = +first.value, b = +second.value;
+    let svg = "";
+    const dot = (x,y,c,r=5) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+    const ring = (x,y,r,c,w=2) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+    const line = (x,y,u,v,c,w=2,d="") => svg += '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+    const text = (x,y,t,c="#f1f7ff",s=15) => svg += '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+    const pos = (j,r=78) => [176+r*Math.cos(j*Math.PI/3),121+r*Math.sin(j*Math.PI/3)];
+    const degrees = [2,2,2,2,2,2], names="ABCDEF";
+    for(let j=0;j<6;j++) line(...pos(j),...pos(j+1),blue,6);
+    for(let j=0;j<a;j++){
+      const p=b?0:j, q=b?[3,2,4][j]:j+3;
+      degrees[p]++; degrees[q]++;
+      line(...pos(p),...pos(q),"#122034",9);
+      line(...pos(p),...pos(q),mint,4);
+    }
+    for(let j=0;j<6;j++){
+      const [x,y]=pos(j), [u,v]=pos(j,108), c=degrees[j]%2?gold:blue;
+      dot(x,y,"#10263d",17);ring(x,y,17,c,degrees[j]%2?4:2);
+      text(x,y+5,names[j],c);text(u,v+5,degrees[j],c,18);
+    }
+    const odd=degrees.map((d,j)=>d%2?names[j]:"").filter(Boolean), walks=Math.max(1,odd.length/2);
+    text(176,242,"Tek derece  "+odd.length+"    ·    Yürüyüş  "+walks,gold);
+    const result = (odd.length?"Tek dereceli adalar "+odd.join(", ")+".":"Tüm adalar çift dereceli.")+" En az "+walks+" yürüyüş gerekir."+(odd.length===0?" Başladığın yere dönersin.":"");
+    get("sahne").innerHTML = svg;
+    if (report) get("sonuc").textContent = result;
+  }
+  let frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = label;
+    render();
+  }
+  first.addEventListener("input",stop);
+  second.addEventListener("input",stop);
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      first.value = first.max;
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara adımları elle inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Ara değerleri okumak için hareketi durdurabilirsin.";
+    const start = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, Math.max(0, now-start) / 3600);
+      const value = +first.min + Math.round(progress*(first.max-first.min)/first.step)*first.step;
+      if (+first.value !== value) {
+        first.value = value;
+        render(false);
+      }
+      if (progress === 1) stop();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  render();
 })();
 </script>
 </body>

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Molekül Şekli (VSEPR)</title>
-<meta name="description" content="Su ve karbondioksitte ortadaki atomu bul. Bağ açısını ölç, iki çekim okunu uç uca taşı. Hangi molekülde başlangıç noktasına döneceksin?">
+<meta name="description" content="Karbondioksitle suyun bağ açılarını karşılaştır. İki okun yönünü ve uzunluğunu ayrı ayrı değiştirip molekülün kutupluluğunda şeklin payını gör.">
 <script src="shared/app.js"></script>
 <style>
 .ms-tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}
@@ -65,6 +65,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 [hidden]{display:none!important}
 @media(max-width:760px){.ms-grid,.ms-bottom,.ms-pair{grid-template-columns:1fr}.ms-panel{padding:15px}.ms-tabs button{font-size:.78rem;padding:11px 6px;flex-basis:40%}body.app-page canvas.ms-canvas,body.app-page canvas.ms-flat{aspect-ratio:1.1}body.app-page canvas.ms-chart{aspect-ratio:1.8}.ms-table{font-size:.74rem}.ms-table td,.ms-table th{padding:7px 6px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-kimya.js"></script>
@@ -72,7 +73,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="molekul-sekli">
 <main class="app-content">
 <h1>Molekül Şekli (VSEPR) Laboratuvarı</h1>
-<p class="hint">Merkezdeki atomun çevresine iki, sonra dört bölge yerleştir. Modeli döndürüp açıları ölç. Hangi açı yalnızca ideal geometriyi, hangisi ölçülen molekülü anlatıyor?</p>
+<section class="field-study" data-after-concepts id="oklarin-toplami" aria-labelledby="oklarin-toplami-baslik">
+  <h3 id="oklarin-toplami-baslik">Bir oku kısalt</h3>
+  <p>İki bağın yönünü kırmızı ve mavi oklar gösteriyor. Açı değişirken sağdaki toplam oku izle. Okların boyu farklıysa açıyı değiştirerek toplamı sıfıra indirebilir misin?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="İki bağın dipol vektörleri ile uç uca eklenerek hesaplanan toplam" aria-describedby="oklarin-toplami-sonuc">
+    <defs><linearGradient id="oklarin-toplami-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#oklarin-toplami-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="oklarin-toplami-a">Bağ açısı <b></b></label><input id="oklarin-toplami-a" type="range" min="60" max="180" step="0.5" value="104.5" data-unit="°"></div>
+  <label for="oklarin-toplami-b"><input type="checkbox" id="oklarin-toplami-b">Mavi okun boyunu yarıya indir</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Açıyı büyüt">Açıyı büyüt</button>
+    <label for="oklarin-toplami-hiz">Hız</label>
+    <select id="oklarin-toplami-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="oklarin-toplami-sonuc" for="oklarin-toplami-a oklarin-toplami-b"></output>
+  <p>Okları daha çok elektron çeken dış atomlara doğru çizdik. İki bağ katkısının vektör toplamını inceliyorsun. Gerçek bir molekülün bütün elektron dağılımını bu iki ok belirlemez.</p>
+</section>
 
 <div class="ms-tabs" role="tablist" aria-label="VSEPR deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-domains" role="tab" aria-controls="panel-domains" aria-selected="true" tabindex="0">1 · Elektron bölgeleri itişir</button>
@@ -251,7 +271,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div><h2>Modelin sınırları</h2><p class="ms-note">Bölgeler noktadır; bağ uzunluğu, çoklu bağın daha geniş yeri, uç atomların büyüklüğü ve elektronegatifliği yoktur. Geçiş metalleri, H₂S gibi ağır atomlu hidrürler ve bazı AX₆E molekülleri basit VSEPR'den sapar. Lewis yapısı tek merkez atomlu moleküller içindir. Dipol modeli niteliksel bir tahmindir.</p></div>
 </div>
 
-<details class="ms-sources">
+<details data-reading-sources class="ms-sources">
 <summary>Kaynaklar ve sayı biçimi</summary>
 <ul>
 <li>OpenStax, <a href="https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity" rel="noopener">Chemistry 2e, 7.6 Molecular Structure and Polarity</a>: itme sıralaması (çift–çift &gt; çift–bağ &gt; bağ–bağ), üçgen çift piramitte çiftlerin ekvatoral yerleşimi, SF₄ tahterevalli, ClF₃ T biçimli, XeF₄ kare düzlem, H₂O 104,5°.</li>
@@ -1336,13 +1356,33 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
     }
     requestAnimationFrame(loop);
   }
-  const ro = new ResizeObserver(() => redrawAll());
+  const ro = new ResizeObserver(() => requestAnimationFrame(() => redrawAll()));
   document.querySelectorAll("canvas").forEach((c) => ro.observe(c));
   new MutationObserver(() => redrawAll()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   $("l3Mol").value = "H2O";
   updateD1(); updateD2(); updateD3(); setMolD4("H2O"); fillD4All();
   requestAnimationFrame(loop);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("oklarin-toplami", ({dot,line,arrow,label,blue,mint,red,pi,fmt},a,short)=>{
+  const h=a*pi/360,x=65*Math.sin(h),y=65*Math.cos(h),k=short?.5:1;
+  label(88,27,"Bağlar");label(260,27,"Uç uca ekle");
+  line(176,37,176,181);
+  for(let s of [-1,1]){
+    const c=s===1?blue:red,scale=s===1?k:1;
+    dot(90+s*x,141-y,13,c+"55",c);arrow(90,141,90+s*x*scale,141-y*scale,c);
+  }
+  dot(90,141,7,mint);
+  const u=288-x,v=163-y,X=u+x*k,Y=v-y*k;
+  arrow(288,163,u,v,red);arrow(u,v,X,Y,blue);
+  arrow(288,163,X,Y,mint);dot(288,163,4,mint);dot(X,Y,4,mint);
+  const sum=Math.hypot(1-k,(2*Math.sqrt(k)*Math.cos(h)));
+  label(90,193,fmt(a)+"°");label(266,193,"Toplam "+fmt(sum),mint);
+  label(176,227,"Kırmızı 1   ·   Mavi "+fmt(k),blue);
+  return "Toplamın boyu "+fmt(sum)+" birim. "+(short?"En küçük değer iki uzunluğun farkı olan 0,5 birim. Mavi ok kırmızı okun tamamını götüremez.":a===180?"İki eşit ok zıt yönlü. İkincinin ucu başlangıca döndü.":"Eşit uzunluk tek başına yetmedi. Okları zıt yönlere getir.");
+});
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Dairesel Hareket — Merkezcil Kuvvet</title>
-  <meta name="description" content="Pistte bir tur atarken hız okunun ucu da kendi çemberini çiziyor. Sürati yarıya indirip ivmenin neden daha fazla küçüldüğünü iki çemberden oku.">
+  <meta name="description" content="Sürati iki katına çıkarınca aynı ivme için pistin yarıçapı kaç katına çıkmalı? İki pistte aynı ivmeyi bul.">
   <style>
     .ch-tabs { display: flex; gap: 8px; margin: 22px 0 18px; flex-wrap: wrap; }
     .ch-tabs button { flex: 1 1 150px; padding: 13px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -53,6 +53,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -61,7 +62,23 @@
 
 <div class="app-content">
   <h1>Dairesel Hareket: Merkezcil İvme, Kuvvet ve Dönen Çerçeve</h1>
-  <p class="hint">Hız okunun ucunu izle. İki kaydı karşılaştırıp ivmeyi ölç. Sonra açısal ivme ekle ve aynı hareketi dönen bir gözlemcinin gözünden incele.</p>
+  <section class="field-study" id="donus-olcegi" data-after-concepts aria-labelledby="donus-olcegi-baslik">
+  <h3 id="donus-olcegi-baslik">Mercan okları eşitle</h3>
+  <p>İlk pistte yarıçap 2 m ve sürat 2 m/s. İkinci pistin boyunu değiştir. Sarı oklar hızı, mercan oklar ivmeyi gösteriyor.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Aynı ölçekte çizilen iki pistin üstünde teğetsel hız ve merkezcil ivme okları" aria-describedby="donus-olcegi-sonuc">
+    <defs><linearGradient id="donus-olcegi-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#donus-olcegi-fon)"/>
+    <g id="donus-olcegi-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="donus-olcegi-x">İkinci sürat <b id="donus-olcegi-x-deger"></b></label>
+    <input type="range" id="donus-olcegi-x" min="1" max="4" value="4" step="0.5" data-unit="m/s"></div>
+  <div class="field-row"><label for="donus-olcegi-y">İkinci yarıçap <b id="donus-olcegi-y-deger"></b></label>
+    <input type="range" id="donus-olcegi-y" min="1" max="8" value="4" step="0.25" data-unit="m"></div>
+  <button type="button" id="donus-olcegi-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">İkinci pisti genişlet</button>
+  <output id="donus-olcegi-sonuc" for="donus-olcegi-x donus-olcegi-y"></output>
+  <p>Pistlerin çizim ölçeği aynı. İvme okları da kendi aralarında aynı ölçekte. Küçük pistte ok merkezin ötesine uzanabilir.</p>
+</section>
+<p>Aşağıdaki deneyde iki hız kaydı arasındaki süreyi değiştir. İvme tahmininin hangi yönde değiştiğine bak.</p>
 
   <div class="ch-tabs" role="tablist" aria-label="Dairesel hareket deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-uni" role="tab" aria-controls="panel-uni" aria-selected="true" tabindex="0">01 · Düzgün dairesel hareket</button>
@@ -1273,6 +1290,81 @@ function frame(now) {
 uLabels(); uReset(); nReset(); dReset(false); rReset();
 selectTab("uni");
 requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("donus-olcegi");
+  const get=s=>stage.querySelector("#donus-olcegi-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  function arrow(x,y,X,Y,c){
+    const a=Math.atan2(Y-y,X-x), r=Math.min(10,Math.hypot(Y-y,X-x)*.7);
+    line(x,y,X,Y,c,3);
+    for (const b of [a-.46,a+.46]) line(X,Y,X-r*Math.cos(b),Y-r*Math.sin(b),c,3);
+  }
+  function draw(v,r){
+    for(const [x,a,u] of [[91,2,2],[267,r,v]]){
+      const y=122-9*a,g=u*u/a;
+      dot(x,122,9*a,"none",dim,3);dot(x,122,3,white);
+      arrow(x,y,x+u*16,y,gold);
+      arrow(x,y,x,y+g*5.5,pink);
+      dot(x,y,5,aqua);
+      txt(x,24,a+" m · "+fmt(u)+" m/s");
+      txt(x,225,fmt(g)+" m/s²",pink,17);
+    }
+    const g=v*v/r;
+    return "İkinci pistte ivme "+fmt(g)+" m/s². "+(g===2?"İki ivme eşit.":g>2?"İkinci pistte daha büyük.":"İlk pistte daha büyük.");
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "İkinci pisti genişlet";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

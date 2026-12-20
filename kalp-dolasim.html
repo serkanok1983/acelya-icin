@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kalp ve Dolaşım: Basınç–Hacim Döngüsü, Windkessel ve Oksijen Taşıma</title>
-  <meta name="description" content="Kasılırken sertleşen bir odacık, her atımın bir kısmını depolayan esnek bir aort ve oksijeni basınca göre bırakan bir molekül. Basınç–hacim döngüsünü, windkessel'i ve Fick ilkesini ölç.">
+  <meta name="description" content="Kalp kanı ileri itmeyi bıraktığında damardaki akış neden birden durmaz? Giriş kapandıktan sonraki akışı izle.">
   <style>
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
     .app-content .tabs .tab {
@@ -153,6 +153,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -161,7 +162,23 @@
 
 <div class="app-content">
   <h1>Kalp ve Dolaşım: Basınç–Hacim Döngüsü, Windkessel ve Oksijen Taşıma</h1>
-  <p class="hint">Sol karıncık kasılırken sertleşen, gevşerken yumuşayan bir odacıktır; kapaklar basınç farkıyla açılıp kapanır, esnek aort her atımın kanını depolayıp diyastolde çevreye yayar. Döngüyü izle, yükü değiştirip ölç, sonra kanın oksijeni dokuya nasıl bıraktığını gör.</p>
+  <section class="field-study" id="atim-arasi" data-after-concepts aria-labelledby="atim-arasi-baslik">
+  <h3 id="atim-arasi-baslik">Aynı anı iki damarda karşılaştır</h3>
+  <p>İlk basınç farkları 100 birim. Üstteki haznenin zaman sabiti 1 s. Alttakini sen seç. Çıkış direnci sabit. Bir saniye sonra hangi haznede daha büyük basınç farkı kalıyor?</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="İki esnek haznenin aynı başlangıç basınç farkından itibaren küçülmesi ve çıkış akışı" aria-describedby="atim-arasi-sonuc">
+    <defs><linearGradient id="atim-arasi-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#atim-arasi-fon)"/>
+    <g id="atim-arasi-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="atim-arasi-x">Zaman sabiti <b id="atim-arasi-x-deger"></b></label>
+    <input type="range" id="atim-arasi-x" min="0.5" max="2" value="1" step="0.25" data-unit="s"></div>
+  <div class="field-row"><label for="atim-arasi-y">Giriş kapandıktan sonra <b id="atim-arasi-y-deger"></b></label>
+    <input type="range" id="atim-arasi-y" min="0" max="2" value="1" step="0.05" data-unit="s"></div>
+  <button type="button" id="atim-arasi-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Akışın azalmasını izle</button>
+  <output id="atim-arasi-sonuc" for="atim-arasi-x atim-arasi-y"></output>
+  <p>Şemada duvarın kabarıklığı depolanan ek hacmi, çıkış oku o andaki akışı temsil ediyor. Bu tek hazneli modelde yeni atım ve dalga yansımaları yok.</p>
+</section>
+<p>Şimdi kalp döngüsünde iki kapağın da kapalı olduğu aralığı bul. Ardından damar esnekliğiyle çıkış direncinin etkilerini ayrı incele.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney bölümleri">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-dongu" data-tab="dongu" aria-selected="true" aria-controls="panel-dongu">Kalp döngüsü</button>
@@ -316,7 +333,7 @@
           <label for="bR"><span class="lt">Ard yük: çevresel direnç R</span><output id="bROut" for="bR">1.17 mmHg·s/mL</output></label>
           <div class="num-row">
             <input type="range" id="bR" min="0.4" max="4" step="0.01" value="1.17">
-            <input type="text" id="bRNum" autocomplete="off" spellcheck="false" value="1.17" inputmode="decimal" aria-label="R değerini yaz, mmHg·s/mL">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="bRNum">R değerini yaz, mmHg·s/mL</label><input type="text" id="bRNum" autocomplete="off" spellcheck="false" value="1.17" inputmode="decimal" aria-label="R değerini yaz, mmHg·s/mL">
           </div>
         </div>
         <div class="field">
@@ -327,14 +344,14 @@
           <label for="bEes"><span class="lt">Kasılabilirlik E<sub>es</sub></span><output id="bEesOut" for="bEes">2.80 mmHg/mL</output></label>
           <div class="num-row">
             <input type="range" id="bEes" min="0.5" max="6" step="0.05" value="2.8">
-            <input type="text" id="bEesNum" autocomplete="off" spellcheck="false" value="2.8" inputmode="decimal" aria-label="E_es değerini yaz, mmHg/mL">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="bEesNum">E_es değerini yaz, mmHg/mL</label><input type="text" id="bEesNum" autocomplete="off" spellcheck="false" value="2.8" inputmode="decimal" aria-label="E_es değerini yaz, mmHg/mL">
           </div>
         </div>
         <div class="field">
           <label for="bC"><span class="lt">Atardamar kompliyansı C</span><output id="bCOut" for="bC">1.70 mL/mmHg</output></label>
           <div class="num-row">
             <input type="range" id="bC" min="0.3" max="4" step="0.05" value="1.7">
-            <input type="text" id="bCNum" autocomplete="off" spellcheck="false" value="1.7" inputmode="decimal" aria-label="C değerini yaz, mL/mmHg">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="bCNum">C değerini yaz, mL/mmHg</label><input type="text" id="bCNum" autocomplete="off" spellcheck="false" value="1.7" inputmode="decimal" aria-label="C değerini yaz, mL/mmHg">
           </div>
         </div>
         <div class="presets" role="group" aria-label="Hazır deneyler">
@@ -450,7 +467,7 @@
           <label for="cHb"><span class="lt">Hemoglobin Hb</span><output id="cHbOut" for="cHb">15.0 g/dL</output></label>
           <div class="num-row">
             <input type="range" id="cHb" min="4" max="20" step="0.1" value="15">
-            <input type="text" id="cHbNum" autocomplete="off" spellcheck="false" value="15" inputmode="decimal" aria-label="Hb değerini yaz, g/dL">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cHbNum">Hb değerini yaz, g/dL</label><input type="text" id="cHbNum" autocomplete="off" spellcheck="false" value="15" inputmode="decimal" aria-label="Hb değerini yaz, g/dL">
           </div>
         </div>
         <div class="field">
@@ -472,21 +489,21 @@
           <label for="cVO2"><span class="lt">O₂ tüketimi VO₂</span><output id="cVO2Out" for="cVO2">250 mL/dk</output></label>
           <div class="num-row">
             <input type="range" id="cVO2" min="100" max="4000" step="10" value="250">
-            <input type="text" id="cVO2Num" autocomplete="off" spellcheck="false" value="250" inputmode="decimal" aria-label="VO₂ değerini yaz, mL/dk">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cVO2Num">VO₂ değerini yaz, mL/dk</label><input type="text" id="cVO2Num" autocomplete="off" spellcheck="false" value="250" inputmode="decimal" aria-label="VO₂ değerini yaz, mL/dk">
           </div>
         </div>
         <div class="field">
           <label for="cQ"><span class="lt">Kalp debisi Q</span><output id="cQOut" for="cQ">5.0 L/dk</output></label>
           <div class="num-row">
             <input type="range" id="cQ" min="1" max="30" step="0.1" value="5">
-            <input type="text" id="cQNum" autocomplete="off" spellcheck="false" value="5" inputmode="decimal" aria-label="Kalp debisini yaz, L/dk">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cQNum">Kalp debisini yaz, L/dk</label><input type="text" id="cQNum" autocomplete="off" spellcheck="false" value="5" inputmode="decimal" aria-label="Kalp debisini yaz, L/dk">
           </div>
         </div>
         <div class="field">
           <label for="cpH"><span class="lt">Doku (toplardamar) pH'ı</span><output id="cpHOut" for="cpH">7.35</output></label>
           <div class="num-row">
             <input type="range" id="cpH" min="6.9" max="7.7" step="0.01" value="7.35">
-            <input type="text" id="cpHNum" autocomplete="off" spellcheck="false" value="7.35" inputmode="decimal" aria-label="Doku pH değerini yaz">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cpHNum">Doku pH değerini yaz</label><input type="text" id="cpHNum" autocomplete="off" spellcheck="false" value="7.35" inputmode="decimal" aria-label="Doku pH değerini yaz">
           </div>
         </div>
         <div class="field">
@@ -497,7 +514,7 @@
           <label for="cT"><span class="lt">Vücut sıcaklığı T</span><output id="cTOut" for="cT">37.0 °C</output></label>
           <div class="num-row">
             <input type="range" id="cT" min="34" max="42" step="0.1" value="37">
-            <input type="text" id="cTNum" autocomplete="off" spellcheck="false" value="37" inputmode="decimal" aria-label="Sıcaklığı yaz, °C">
+            <label class="sr-only" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden" for="cTNum">Sıcaklığı yaz, °C</label><input type="text" id="cTNum" autocomplete="off" spellcheck="false" value="37" inputmode="decimal" aria-label="Sıcaklığı yaz, °C">
           </div>
         </div>
         <div class="presets" role="group" aria-label="Hazır durumlar">
@@ -2318,10 +2335,88 @@
   selectTab(TAB_KEYS.includes(initial) ? initial : "dongu", false, false);
   setRunning(true);
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ALL.forEach((c) => ro.observe(c));
   resize();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("atim-arasi");
+  const get=s=>stage.querySelector("#atim-arasi-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  const path=(d,c=dim,w=2,fill="none")=>add("path",{d,fill,stroke:c,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round"});
+  function arrow(x,y,X,Y,c){
+    const a=Math.atan2(Y-y,X-x), r=Math.min(10,Math.hypot(Y-y,X-x)*.7);
+    line(x,y,X,Y,c,3);
+    for (const b of [a-.46,a+.46]) line(X,Y,X-r*Math.cos(b),Y-r*Math.sin(b),c,3);
+  }
+  function draw(tau,t){
+    for(const [k,y,c] of [[1,68,sky],[tau,184,aqua]]){
+      const f=Math.exp(-t/k),h=24*k*f;
+      txt(180,y-45,k+" s · kalan %"+fmt(100*f,1),c);
+      for(const j of [-1,1]){
+        const b=y+13*j;
+        line(24,b,246,b,dim,1,"4 4");
+        path("M24 "+b+"Q135 "+(b+j*h)+" 246 "+b,c,4);
+      }
+      line(24,y-12,24,y+12,pink,5);
+      for(let i=0;i<5;i++)dot(50+i*41,y+4*(i%2),5,pink);
+      arrow(251,y,251+89*f,y,gold);
+    }
+    return "Üst haznede %"+fmt(100*Math.exp(-t),1)+", altta %"+fmt(100*Math.exp(-t/tau),1)+" kaldı. "+(!t||tau===1?"Basınç farkları eşit.":tau>1?"Alttaki daha yavaş boşalıyor.":"Alttaki daha hızlı boşalıyor.");
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Akışın azalmasını izle";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

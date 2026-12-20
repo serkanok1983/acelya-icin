@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Matris Dönüşümleri: Düzlemi Dört Sayıyla Yeniden Çizmek</title>
-<meta name="description" content="Bir mozaiğin üst sırasını kaydır. Eğilen şeklin alanını önce parçalarını taşıyarak, sonra dönüşüm matrisinden hesapla.">
+<meta name="description" content="Bir kareyi yana yatır, yassılaştır ve ters çevir. Alanı belirleyen iki uzaklığı, yönü belirleyen işareti bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -77,6 +77,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .mx{font-size:.72rem;gap:1px 6px;padding:2px 5px}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-geometri.js"></script>
@@ -84,7 +85,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <body class="app-page" data-page="matris-donusumleri">
 <main class="app-content">
 <h1>Matris Dönüşümleri: Düzlemi Dört Sayıyla Yeniden Çizmek</h1>
-<p class="hint">Yatay kesmeyi seç. Üst kenarı yana kaydırıp karşı kenardan taşan üçgeni izle. Alanı belirleyen iki uzunluğu bulabilir misin?</p>
+<section class="field-study" data-after-concepts id="yatan-kare" aria-labelledby="yatan-kare-baslik">
+  <h3 id="yatan-kare-baslik">Bir kenarı eğ, sonra ters çevir</h3>
+  <p>Yatay kaymayı baştan sona izle. Ardından yüksekliği sıfırın altına indir. Hangi ayar alanı, hangisi yalnızca biçimi değiştiriyor?</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Kesikli birim kare ile dönüşmüş paralelkenar. Sarı kenar tabana paralel, kırmızı kesik çizgi dik yüksekliği gösterir." aria-describedby="yatan-kare-sonuc">
+    <defs>
+      <linearGradient id="yatan-kare-zemin" x2=".9" y2="1">
+        <stop stop-color="#1d3d57"/><stop offset="1" stop-color="#091628"/>
+      </linearGradient>
+    </defs>
+    <rect width="352" height="258" fill="url(#yatan-kare-zemin)"/>
+    <g id="yatan-kare-sahne"></g>
+  </svg>
+  <div class="field-row">
+    <label for="yatan-kare-a">Kayma <b id="yatan-kare-a-deger"></b></label>
+    <input id="yatan-kare-a" type="range" min="-2" max="2" step="0.1" value="1">
+  </div>
+  <div class="field-row">
+    <label for="yatan-kare-b">İşaretli yükseklik <b id="yatan-kare-b-deger"></b></label>
+    <input id="yatan-kare-b" type="range" min="-1.5" max="1.5" step="0.1" value="1">
+  </div>
+  <button id="yatan-kare-oynat" type="button" style="min-height:44px;margin:.55rem 0" class="app-btn-ghost">İki yana kaydır</button>
+  <output id="yatan-kare-sonuc" for="yatan-kare-a yatan-kare-b"></output>
+  <p>Ortadaki kesikli sıra, üst kenarın yarısı kadar kayıyor. Tüm sıraları üst üste getiren ayarı bul. Eski şekli bu çizgiden geri kurabilir misin?</p>
+</section>
 
 <div class="mt-tabs" role="tablist" aria-label="Matris deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-map" role="tab" aria-controls="panel-map" aria-selected="true" tabindex="0">01 · Dönüşüm olarak matris</button>
@@ -338,7 +362,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 </section>
 
-<details class="mt-sources"><summary>Model sınırları ve gösterim</summary>
+<details data-reading-sources class="mt-sources"><summary>Model sınırları ve gösterim</summary>
 <p>Bütün hesaplar çift duyarlıklı kayan noktayla yapılır. Değerler üç ondalıkla (açılar iki ondalıkla ve derece cinsinden) yazılır; ondalık ayırıcı noktadır, eksi işareti "−". Farklar ve artıklar bilimsel gösterimle (örneğin 2.2 × 10⁻¹⁶) yazılır; tam sıfır "0" olarak görünür. "Ölçülen" değerler hep sayfanın ikinci bir yoldan yaptığı sayısal deneyden gelir: çokgen alanı, açı taraması, yineleme, çember örneklemesi ya da doğru geometrisi. Tekillik ve tekrarlı kök kararları matrisin en büyük girdisine göre göreli eşiklerle verilir (örneğin |det| ≤ 10⁻⁹·max|aᵢⱼ|²); eşiğe çok yakın matrisler sayısal olarak da kötü koşulludur. Markov zincirindeki olasılıklar öğretim değeridir.</p>
 <p>Kavramlar için standart başvuru: G. Strang, <i>Introduction to Linear Algebra</i> (Wellesley-Cambridge Press) ve MIT OpenCourseWare 18.06 ders notları.</p>
 </details>
@@ -757,9 +781,82 @@ let last=0;function frame(now){const dt=last?Math.min(0.05,(now-last)/1000):0;la
  requestAnimationFrame(frame);}
 T3.sw=K.sweep(T3.A,1);powerRecompute(true);
 $('cApre').value=C2D.A;$('cBpre').value=C2D.B;setChain(KPRE.hava);
-new ResizeObserver(()=>render()).observe(document.querySelector('.app-content'));
+new ResizeObserver(() => requestAnimationFrame(() => render())).observe(document.querySelector('.app-content'));
 new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("yatan-kare-" + key);
+  const first = get("a"), second = get("b"), play = get("oynat");
+  const label = play.textContent, units = ["",""];
+  const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 4 });
+  const f = x => number.format(Math.abs(x) < 0.00005 ? 0 : x);
+  const gold = "#ffdb85", mint = "#74edda", blue = "#94cdff", coral = "#ff9687", grid = "#547492";
+  function render(report = true) {
+    [first,second].forEach((input,i) => {
+      const value = (f(+input.value) + " " + units[i]).trim();
+      get(i ? "b-deger" : "a-deger").textContent = value;
+      input.setAttribute("aria-valuetext",value);
+    });
+    const a = +first.value, b = +second.value;
+    let svg = "";
+    const dot = (x,y,c,r=5) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+    const line = (x,y,u,v,c,w=2,d="") => svg += '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+    const path = (d,c,w=2,fill="none") => svg += '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round"/>';
+    const text = (x,y,t,c="#f1f7ff",s=15) => svg += '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+    const X = x => 149 + 55*x, Y = y => 124 - 55*y;
+    for(let j=-2;j<=3;j++) line(X(j),26,X(j),219,grid,1);
+    for(let j=-1;j<=1;j++) line(21,Y(j),331,Y(j),grid,1);
+    path("M149 124V69H204V124",blue,2);
+    const points = t => "M149 124H204L"+X(1+a*t)+" "+Y(b*t)+"H"+X(a*t)+"Z";
+    path(points(1),mint,2,"#74edda22");
+    for(let j=1;j<5;j++) line(X(a*j/5),Y(b*j/5),X(1+a*j/5),Y(b*j/5),mint,1);
+    line(X(a/2),Y(b/2),X(1+a/2),Y(b/2),blue,3,"4 3");
+    line(X(a),124,X(a),Y(b),coral,3,"4 3");
+    line(X(a),Y(b),X(1+a),Y(b),gold,4);
+    dot(X(a),Y(b),gold);
+    text(176,19,"Üst kenarın kayması  "+f(a),gold);
+    text(176,244,"Alan  "+f(Math.abs(b))+"   ·   det  "+f(b),mint,17);
+    const result = "Orta sıra "+f(a/2)+" birim kaydı. Alan "+f(Math.abs(b))+" birimkare. "+(b===0?"Kare bir doğru parçasına indi.":b<0?"Köşelerin sırası tersine döndü.":"Köşelerin sırası korundu.");
+    get("sahne").innerHTML = svg;
+    if (report) get("sonuc").textContent = result;
+  }
+  let frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = label;
+    render();
+  }
+  first.addEventListener("input",stop);
+  second.addEventListener("input",stop);
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      first.value = first.max;
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara adımları elle inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Ara değerleri okumak için hareketi durdurabilirsin.";
+    const start = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, Math.max(0, now-start) / 3600);
+      const value = +first.min + Math.round(progress*(first.max-first.min)/first.step)*first.step;
+      if (+first.value !== value) {
+        first.value = value;
+        render(false);
+      }
+      if (progress === 1) stop();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  render();
 })();
 </script>
 </body>

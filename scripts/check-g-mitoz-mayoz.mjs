@@ -152,7 +152,7 @@ if (process.argv.includes("--browser")) {
       weq(await page.evaluate(() => [...document.querySelectorAll(".app-content canvas")].filter(c => c.getAttribute("role") !== "img" || !c.getAttribute("aria-label")).length), 0, "rolsüz tuval");
       weq(await page.evaluate(() => Object.isFrozen(MeiosisLab) && !Object.getOwnPropertyDescriptor(window, "MeiosisLab").writable), true, "çekirdek salt okunur");
       weq(await page.evaluate(() => /[̀-ͯ⃐-⃿]/.test(document.querySelector(".app-content").innerText)), false, "birleşik işaret yok");
-      weq(await page.locator("p.hint").count(), 1, "tek ipucu");
+      weq(await page.locator(".reading-lesson [data-after-concepts]").count(), 1, "kavramlardan sonra tek uygulama");
 
       /* 01 Mitoz */
       await has("mitStage", "İnterfaz · G1"); await has("mitC", "2.00C"); await has("mitChr", "4"); await has("mitSame", "—");

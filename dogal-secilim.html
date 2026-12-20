@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Doğal Seçilim: Popülasyon Genetiği Laboratuvarı</title>
-<meta name="description" content="İlk kuşakta açık ve koyu renkli güvelerin sayısı eşit. Her ailenin yavrularını sayarak ikinci kuşakta hangi rengin payının arttığını bul.">
+<meta name="description" content="Bir güve ailesinin yeni kuşağa kaç yavru kattığını değiştir. Koyu güvelerin sayısı ile payının farklı yönlerde değişebildiği bir örnek bul.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -52,6 +52,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ov{text-decoration-line:overline}
 @media(max-width:760px){.ds-grid,.ds-bottom{grid-template-columns:1fr}.ds-panel{padding:16px}.ds-tabs button{font-size:.76rem;padding:12px 6px}.ds-stat strong{font-size:.98rem}body.app-page canvas.ds-canvas{aspect-ratio:1.25}.ds-table{font-size:.75rem}.ds-table td,.ds-table th{padding:8px 6px}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-yasam.js"></script>
@@ -59,7 +60,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="dogal-secilim">
 <main class="app-content">
 <h1>Doğal Seçilim: Popülasyon Genetiği Laboratuvarı</h1>
-<p class="hint">Alel sıklığını değiştiren dört kuvveti ayrı ayrı ölç: seçilim, sürüklenme, göç ve mutasyon. Hiçbir canlı uyum sağlamaya çalışmaz; değişen, kuşaktan kuşağa aktarılan alellerin oranıdır. Her kartta ölçülen değer, kuramın verdiği değerin yanında durur.</p>
+<section id="guve-aileleri" class="field-study" data-after-concepts aria-labelledby="guve-aileleri-baslik">
+  <h3 id="guve-aileleri-baslik">Sekiz aileden bir kuşak</h3>
+  <p>Her açık güve bir açık yavru bırakıyor. Koyu aile sayısını değiştirmeden yeni kuşakta iki rengi eşitleyebilir misin?</p>
+  <svg viewBox="0 0 352 230" role="img" aria-label="Sekiz ebeveynin altına çizilen aile bağları ve koyu yavruların toplam içindeki payı" aria-describedby="guve-aileleri-sonuc"></svg>
+  <label for="guve-aileleri-a">Koyu ebeveyn sayısı</label>
+  <select id="guve-aileleri-a"><option value="2">2</option><option value="1">1</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select>
+  <label for="guve-aileleri-b">Koyu aile başına yavru</label>
+  <select id="guve-aileleri-b"><option value="2">2</option><option value="1">1</option><option value="3">3</option></select>
+  <output id="guve-aileleri-sonuc" for="guve-aileleri-a guve-aileleri-b"></output>
+  <p>Yavrular burada ebeveynlerinin rengini alıyor. Bu çizim katkıları karşılaştırmak için basitleştirilmiş bir kalıtım modeli.</p>
+</section>
 
 <div class="ds-tabs" role="tablist" aria-label="Popülasyon genetiği deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-hw" role="tab" aria-controls="panel-hw" aria-selected="true" tabindex="0">01 · Hardy–Weinberg</button>
@@ -268,7 +279,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </aside></div>
 </section>
 
-<details class="ds-sources"><summary>Model sınırları ve kaynaklar</summary>
+<details data-reading-sources class="ds-sources"><summary>Model sınırları ve kaynaklar</summary>
 <p>Bütün modeller tek otozomal lokus, iki alel ve örtüşmeyen kuşaklar varsayar; bağlantı, epistasi, cinsiyete bağlı kalıtım, yaş yapısı ve frekansa bağlı seçilim yoktur. Rastgele sayılar tohumlu bir 32 bit üreteçten (mulberry32) gelir; aynı tohum aynı sonucu verir. Binom örneklemesi tam bir ters dönüşümle yapılır. Sayı biçimi: ondalık ayırıcı nokta değil virgül; yüzdeler %12,3 biçiminde; çok küçük sayılar 1,23·10⁻⁵ biçiminde. R tuşu, form denetiminde değilken etkin sekmeyi sıfırlar.</p>
 <p>Evrim, gözlem ve deneyle defalarca sınanmış bir bilimsel kuramdır. Bu sayfadaki formüller onun nicel çekirdeğidir: popülasyon genetiği. Hiçbir modelde “amaç” ya da “ihtiyaç” yoktur.</p>
 <ul>
@@ -487,7 +498,7 @@ const tabs=['hw','sel','drift','mig'];
 function tab(name){active=name;tabs.forEach(t=>{$('panel-'+t).hidden=t!==name;$('tab-'+t).setAttribute('aria-selected',String(t===name));$('tab-'+t).tabIndex=t===name?0:-1;});if(name!=='drift'){delete jobs.neutral;delete jobs.mut;}render();}
 tabs.forEach((t,i)=>{$('tab-'+t).addEventListener('click',()=>tab(t));$('tab-'+t).addEventListener('keydown',e=>{const n=tabs.length,j=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;if(j!==null){e.preventDefault();tab(tabs[j]);$('tab-'+tabs[j]).focus();}});});
 $('hwReset').onclick=()=>reset('hw');$('selReset').onclick=()=>reset('sel');$('drReset').onclick=()=>reset('drift');$('migReset').onclick=()=>reset('mig');
-for(const e of document.querySelectorAll('main input,main select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{
+for(const e of document.querySelectorAll('[role=tabpanel] input, [role=tabpanel] select'))e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{
  if(e.id==='hwD'&&val('hwD')+val('hwH')>1)$('hwH').value=(1-val('hwD')).toFixed(2);
  if(e.id==='hwH'&&val('hwD')+val('hwH')>1)$('hwD').value=(1-val('hwH')).toFixed(2);
  outputs();
@@ -505,6 +516,39 @@ document.addEventListener('keydown',e=>{if((e.key==='r'||e.key==='R')&&!e.target
 let rz=0;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(redraw);}).observe(document.querySelector('.app-content'));
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 render();
+})();
+</script>
+
+<script>
+(() => {
+  const box = document.getElementById("guve-aileleri");
+  const [first, second] = box.querySelectorAll("select");
+  const svg = box.querySelector("svg"), result = box.querySelector("output");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => n.toLocaleString("tr-TR", {maximumFractionDigits: 2});
+  function draw() {
+    const dark = +first.value, count = +second.value;
+    const total = dark*count+8-dark, share = dark*count/total;
+    let families = "";
+    for(let i=0;i<8;i++){
+      const x = 32+i*41, color = i<dark?"#629cdf":"#ffdfad";
+      families+=`<g fill="${color}"><use href="#guve" x="${x}" y="48"/>`;
+      for(let j=0;j<(i<dark?count:1);j++){
+        const y=90+j*27;
+        families+=`<path d="M${x} 59V${y}" stroke="${color}"/><use href="#guve" class="yavru" transform="translate(${x} ${y}) scale(.65)"/>`;
+      }
+      families+="</g>";
+    }
+    svg.innerHTML=`<defs><g id="guve"><path d="M0 0Q-19-20-16-3Q-17 4-10 3Q-9 16 0 8Q10 16 10 3Q18 4 16-3Q19-20 0 0Z" stroke="#e4ecff"/><path d="M-4-7L0-2L4-7M0-2V9" stroke="#172539" stroke-width="2" fill="none"/></g></defs>
+    <text x="176" y="22">Ebeveynler</text>${families}
+    <rect x="16" y="172" width="320" height="13" fill="#ffdfad"/><rect x="16" y="172" width="${320*share}" height="13" fill="#629cdf"/>
+    <path d="M176 167V191" stroke="white" stroke-width="2"/><text x="176" y="212">Koyu yavrular · ${dark*count} / ${total}</text>`;
+    if(!reduce.matches) svg.querySelectorAll(".yavru").forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:210,delay:i*32,fill:"backwards"}));
+    result.textContent = "Koyu biçimin payı %"+fmt(dark/8*100)+" iken yeni kuşakta %"+fmt(share*100)+" oldu. Toplam "+total+" yavru var.";
+  }
+  first.addEventListener("change",draw);
+  second.addEventListener("change",draw);
+  draw();
 })();
 </script>
 </body>

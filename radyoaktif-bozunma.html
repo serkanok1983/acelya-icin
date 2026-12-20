@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Radyoaktif Bozunma: Rastlantıdan Doğan Yasa</title>
-  <meta name="description" content="112 çekirdeği izle. Tek sayımın basamaklarını beklenen eğriyle karşılaştır. Yarı ömür dolduğunda neden tam 56 çekirdek kalması gerekmediğini araştır.">
+  <meta name="description" content="Bir yarı ömür geçtiğinde 64 çekirdeğin tam 32’si mi kalır? İki ayrı örneği say, rastlantının eğri üzerinde bıraktığı izi gör.">
   <style>
     .lab {
       display: grid;
@@ -82,6 +82,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-modern.js"></script>
@@ -90,7 +91,26 @@
 
 <div class="app-content">
   <h1>Radyoaktif Bozunma: Rastlantıdan Doğan Yasa</h1>
-  <p class="hint">Önce tohum değerini sabit tut ve birer yarı ömür ilerle. Her adımda sayımı beklenen değerle karşılaştır. Ardından tohumu değiştirip aynı süreleri yeniden dene.</p>
+  <section class="field-study" data-after-concepts id="iki-sayim" aria-labelledby="iki-sayim-baslik">
+  <h3 id="iki-sayim-baslik">Aynı saati iki kez kur</h3>
+  <p>64 çekirdekle başla. Bir yarı ömür sonunda sayacı durdur. Aynı koşullarda ikinci bir örneğe geç. İki örnekte de tam 32 çekirdek kalmasını bekler misin?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Sabit bir başlangıç grubunda henüz bozunmamış çekirdekler ve beklenen sayıyla karşılaştırma" aria-describedby="iki-sayim-sonuc">
+    <defs><linearGradient id="iki-sayim-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#iki-sayim-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="iki-sayim-a">Geçen süre <b></b></label><input id="iki-sayim-a" type="range" min="0" max="4" step="0.05" value="1" data-unit=" yarı ömür"></div>
+  <label for="iki-sayim-b"><input type="checkbox" id="iki-sayim-b">İkinci örneği göster</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Saati çalıştır">Saati çalıştır</button>
+    <label for="iki-sayim-hiz">Hız</label>
+    <select id="iki-sayim-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="iki-sayim-sonuc" for="iki-sayim-a iki-sayim-b"></output>
+  <p>Boş halkalar bozunan çekirdekleri gösteriyor. İki deneme için ayrı rastgele sayılar ürettik. Zamanı geri aldığında aynı örneğin geçmişini yeniden okuyabilirsin.</p>
+</section>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1536,7 +1556,7 @@
   }
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   [nucleiCanvas, countCanvas, actCanvas].forEach((c) => ro.observe(c));
   S.seed = readSeed();
   S.log = ui.log.checked;
@@ -1544,6 +1564,26 @@
   resize();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("iki-sayim", ({dot,line,label,box,gold,mint,grid,fmt},t,other)=>{
+  let state=other?20:23, count=0;
+  const fraction=2**(-t);
+  for(let i=0;i<64;i++){
+    state=(1664525*state+1013904223)>>>0;
+    const remains=state/2**32<fraction;
+    count+=Number(remains);
+    dot(22+20*(i%8),47+20*Math.floor(i/8),6,remains?mint:"none",remains?mint:grid);
+  }
+  label(92,23,other?"İkinci örnek":"İlk örnek");
+  label(254,54,"Kalan");label(254,87,count,mint,28);
+  label(254,125,"Beklenen");label(254,157,fmt(64*fraction),gold,24);
+  box(24,212,304,10,grid);box(24,212,304*count/64,10,mint);
+  line(24+304*fraction,202,24+304*fraction,232,gold,3);
+  const diff=count-64*fraction;
+  return "64 çekirdeğin "+count+" tanesi kaldı. Beklenen sayı "+fmt(64*fraction)+". "+(Math.abs(diff)<.005?"Bu anda sayım ve beklenti çakışıyor.":"Sayım beklenenden "+fmt(Math.abs(diff))+(diff>0?" fazla.":" eksik."))+" Örneği değiştirdiğinde sarı işaret aynı yerde kalır.";
+});
 </script>
 </body>
 </html>

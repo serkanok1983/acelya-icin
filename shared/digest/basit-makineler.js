@@ -5,14 +5,14 @@ window.ACELYA_DIGEST["basit-makineler"] = {
   "field": "Fizik",
   "level": "Lise–Lisans",
   "minutes": 30,
-  "tagline": "İpi bir metre çekiyorsun, yük yarım metre yükseliyor. İki makaranın çevresindeki boya izlerini takip edip kalan yarım metrenin hesabını çıkar.",
-  "hook": "Sahne perdesini kaldırmak için iki makarayı tek bir iple birbirine bağlıyorsun. Biri tavanda sabit, öteki perdeyle birlikte yükseliyor. Bir metre ip çektiğinde perde yalnızca yarım metre kalkıyor. İpin geri kalan yarım metresi nerede?",
+  "tagline": "Bir kutuyu daha az kuvvetle yukarı taşırken aynı işi nasıl yaparsın? Aynı rafa iki yol kur.",
+  "hook": "Bir kutuyu daha az kuvvetle yukarı taşırken aynı işi nasıl yaparsın? Sandık bir metre yüksekteki rafa çıkacak. Doğrudan kaldırmak yerine önüne uzun bir rampa koydun. Elin hafifledi. Peki sandığa verdiğin enerji azaldı mı? Önce benzer bir değiş tokuşu makarada izle.",
   "predict": "İpin serbest ucunu seçtiğin kadar aşağı çektiğinde yük kaç birim yükselir?",
   "transfer": {
-    "prompt": "Perdeyi 2 metre kaldırmak için bu kez 6 metre ip çektin. Perde ve hareketli parçalar birlikte 240 N ağırlığında. Kayıpsız düzende sabit hız için elinle kaç newtonluk kuvvet uyguladın?",
-    "answer": "Her metrelik yükseliş için 3 metre ip çektin. Yükü kaldırmak için 240 × 2 = 480 J iş gerekir. Bu işi 6 metrede yaptığına göre çekme kuvveti 480/6 = 80 N. Üç destek koluyla da aynı sonucu bulursun."
+    "prompt": "Dört metrelik rampada artık sabit 10 N sürtünme var. Yine aynı yükü taşırsan elinin verdiği işin yüzde kaçı yükselmeye gider?",
+    "answer": "Sürtünmeye karşı 4 × 10 = 40 J ek iş gerekir. Toplam 160 J işin 120 J kadarı yüksekliğe gider. Verim 120 ÷ 160 = %75."
   },
-  "bigIdea": "Yük yükselirken onu taşıyan ip parçalarının her biri kısalır. İpin ucunda kazanacağın kuvveti de fazladan çekeceğin ipin boyunu da bu parçaları sayarak bulabilirsin.",
+  "bigIdea": "Ağır bir yükü azar azar yükseltmek ile hafif bir yükü uzunca bir yol boyunca çekmek aynı işi gerektirebilir. Sabit süratle çekerken sürtünme yoksa verdiğin işin tamamı yükün potansiyel enerjisine gider.",
   "story": [
     "Perde provasındasın. Yere bir bant yapıştırıp ipin ucunun yerini işaretledin. Arkadaşın da perdenin alt kenarına hizalı bir çizgi çekti. Prova sonunda iki çizgiden itibaren ölçtüğünüz uzaklıklar farklı. Hangi ölçümü tekrarlamalısınız?",
     "İşaretlerden birini ip boyunca yukarı doğru izle. Tavandaki makara çekişinin yönünü değiştirir. Biraz daha ileride, perdeye bağlı makaranın iki yanında ip aşağı ve yukarı uzanır. Perde bir karış yükseldiğinde bu iki kolun her biri bir karış kısalır. Ölçümler arasındaki fark tam da beklediğin şey.",
@@ -20,68 +20,101 @@ window.ACELYA_DIGEST["basit-makineler"] = {
   ],
   "core": [
     {
-      "heading": "Kuvveti yarıya indirince iş de yarıya iner mi?",
-      "body": "200 N ağırlığındaki perdeyi 1 m kaldırmak için doğrudan 200 N uygulayabilirsin. İki kollu ideal palangada 100 N yeter, fakat 2 m ip çekersin. Her iki durumda da yaptığın iş 200 J. Ağırlığı çekme kuvvetine böldüğünde <strong>mekanik kazancı</strong>, perdedeki enerji artışını elinin yaptığı işe böldüğünde <strong>verimi</strong> bulursun.",
+      "heading": "İşin iki çarpanını yaz",
+      "body": "İdeal bir düzenekte çekme kuvveti yarıya indiğinde elinin yolu iki katına çıkar. Elinin verdiği işi hesaplarken yükün yükseldiği mesafeyi kullanırsan sonucu eksik bulursun.",
       "formula": "W<sub>giriş</sub> = Fs = mgh + W<sub>kayıp</sub><br>η = mgh/(Fs), &nbsp; M = mg/F = η(s/h)",
-      "formulaNote": "F çekme kuvvetini, s elinin aldığı yolu, h yükselmeyi gösterir. Kayıplar sürtünme gibi etkilerle iç enerjiye dönüşen paydır. Bu hesapta yük sabit hızla hareket eder."
+      "formulaNote": "F çekme kuvvetini, s elinin aldığı yolu, h yükselmeyi gösterir. Kayıplar sürtünme gibi etkilerle iç enerjiye dönüşen paydır. Bu hesapta yük sabit hızla hareket eder.",
+      "more": "Kuvveti yarıya indirince iş de yarıya iner mi?",
+      "further": [
+        "200 N ağırlığındaki perdeyi 1 m kaldırmak için doğrudan 200 N uygulayabilirsin. İki kollu ideal palangada 100 N yeter, fakat 2 m ip çekersin. Her iki durumda da yaptığın iş 200 J. Ağırlığı çekme kuvvetine böldüğünde <strong>mekanik kazancı</strong>, perdedeki enerji artışını elinin yaptığı işe böldüğünde <strong>verimi</strong> bulursun."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Makaralardan hangileri yükle hareket ediyor?",
-      "body": "Yalnızca perdeyi ve ona bağlı bloğu bir çerçeve içine al. Çerçevenin üstünden geçen n düşey ip kolu varsa her biri bloğu T kuvvetiyle yukarı çeker. Kütlesiz, uzamayan bir ipte ve kayıpsız makaralarda gerilme her yerde aynıdır. Sabit hızda nT = mg olur. Blok h kadar yükseldiğinde n kolun her biri h kadar kısalır. Serbest uçtan çekmen gereken ip uzunluğu böylece nh olur.",
+      "heading": "Yükü tutan kolları say",
+      "body": "İdeal makarada gerilme ipin her yerinde aynıdır. Yükü taşıyan iki dikey kol ağırlığı paylaşır. Tavana sabit bir makara ise yalnızca ipin çekilme yönünü değiştirebilir.",
       "formula": "nT = mg, &nbsp; F<sub>ideal</sub> = mg/n<br>s = nh, &nbsp; F = mg/(nη)",
-      "formulaNote": "m, hareketli blokla yükün toplam kütlesidir. Son bağıntıda bütün kayıpları tek bir verimle temsil ediyoruz. Bu yaklaşık hesap, her koldaki gerilmeyi ayrı ayrı vermez."
+      "formulaNote": "m, hareketli blokla yükün toplam kütlesidir. Son bağıntıda bütün kayıpları tek bir verimle temsil ediyoruz. Bu yaklaşık hesap, her koldaki gerilmeyi ayrı ayrı vermez.",
+      "more": "Makaralardan hangileri yükle hareket ediyor?",
+      "further": [
+        "Yalnızca perdeyi ve ona bağlı bloğu bir çerçeve içine al. Çerçevenin üstünden geçen n düşey ip kolu varsa her biri bloğu T kuvvetiyle yukarı çeker. Kütlesiz, uzamayan bir ipte ve kayıpsız makaralarda gerilme her yerde aynıdır. Sabit hızda nT = mg olur. Blok h kadar yükseldiğinde n kolun her biri h kadar kısalır. Serbest uçtan çekmen gereken ip uzunluğu böylece nh olur.",
+        "Sahne perdesi ve hareketli parçalardan oluşan 80 kg’lık yük 1,5 m yükselecek. Çekme kuvveti en çok 200 N, verim %80. Bir, iki, dört ve altı kol arasından en az ip çekerek işi yapabileceğin düzeni seç. g = 9,81 m/s² al.",
+        "Yükün ağırlığı 784,8 N. Dört kolu denediğinde 784,8/(4 × 0,8) = 245,25 N gerekiyor. Dört kol bile sınırı aştığına göre bir ve iki kolu da eleyebilirsin.",
+        "Altı kolda F = 784,8/(6·0,8) = 163,5 N. İdeal kuvvet 784,8/6 = 130,8 N’dur; modeldeki kayıplar giriş kuvvetini yükseltir. Yol kısıtı s = nh = 6·1,5 m = 9 m verir.",
+        "Yükün kazandığı enerji W_yararlı = mgh = (784,8 N)(1,5 m) = 1.177,2 J. Giriş işi W_giriş = Fs = (163,5 N)(9 m) = 1.471,5 J.",
+        "Kayıp 1.471,5 − 1.177,2 = 294,3 J. Denetim: 1.177,2/1.471,5 = 0,8. Palanga sekmesini sıfırlayıp m = 80 kg, n = 6, h = 1,5 m ve η = 0,8 seçerek bu bütçeyi tabloda doğrula.",
+        "Altı destek koluyla kuvvet 163,5 N’a iner. Perdeyi 1,5 m kaldırmak için 9 m ip çekersin. Girişteki 1.471,5 J enerjinin 294,3 J kadarı kayıplara gider."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Daha uzun rampada neyi sabit tuttun?",
-      "body": "Kutuyu sabit hızla rampa boyunca yukarı çekerken hem ağırlığın rampaya paralel bileşenini hem de sürtünmeyi dengelemen gerekir. Birincisi mg sin θ. İp yüzeye paralelse ikincisi μₖmg cos θ. Rampa boyunca L yol aldığında h = L sin θ kadar yükselirsin. Aynı yüksekliğe daha sığ bir rampayla çıkabilmek için daha uzun yol katetmen gerekir. Sabit h için sürtünmeye karşı yaptığın iş μₖmgh cot θ olur.",
+      "heading": "Rampayı uzat",
+      "body": "Aynı yüksekliğe çıkan uzun bir rampada ağırlığın yüzeye paralel bileşeni küçülür. Sürtünme varsa uzun yolun bir bedeli olabilir. Kayba harcanan işi de ayrıca hesaba kat.",
       "formula": "F = mg(sin θ + μₖ cos θ)<br>η = sin θ/(sin θ + μₖ cos θ)",
-      "formulaNote": "Atölyede L’yi sabit tutup açıyı değiştirirsen bu kez yükün ulaştığı yükseklik de değişir. μₖ, kayan kutuyla yüzey arasındaki kinetik sürtünme katsayısıdır."
+      "formulaNote": "Atölyede L’yi sabit tutup açıyı değiştirirsen bu kez yükün ulaştığı yükseklik de değişir. μₖ, kayan kutuyla yüzey arasındaki kinetik sürtünme katsayısıdır.",
+      "more": "Daha uzun rampada neyi sabit tuttun?",
+      "further": [
+        "Kutuyu sabit hızla rampa boyunca yukarı çekerken hem ağırlığın rampaya paralel bileşenini hem de sürtünmeyi dengelemen gerekir. Birincisi mg sin θ. İp yüzeye paralelse ikincisi μₖmg cos θ. Rampa boyunca L yol aldığında h = L sin θ kadar yükselirsin. Aynı yüksekliğe daha sığ bir rampayla çıkabilmek için daha uzun yol katetmen gerekir. Sabit h için sürtünmeye karşı yaptığın iş μₖmgh cot θ olur."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Çark ve vida: dönmeyi yola çevirmek",
-      "body": "Çark ile mil aynı φ açısı kadar döner. Büyük yarıçap R’de giriş yolu Rφ, küçük yarıçap r’de yük yolu rφ olur; ideal tork dengesi FR = mgr’dir. Tek ağızlı vidada ise bir tam turda el 2πR yol alırken yük p kadar ilerler. İdeal durumda bir tur için F·2πR = mgp yazmak kuvveti verir. q turda φ = 2πq’dur. Sayfadaki p kontrolü milimetre gösterir; formüle metre olarak girer. p burada tek ağızlı vidanın hem adımı hem bir tur ilerlemesidir; çok ağızlı vidada bu iki uzunluk aynı olmak zorunda değildir.",
+      "heading": "Çarktan vidaya geç",
+      "body": "Çarkı bir tur çevirince elin büyük çemberin çevresini dolaşır. Aynı turda bir vida yalnız bir adım kadar ilerleyebilir. İki yol arasındaki büyük fark kuvvet kazancına dönüşür.",
       "formula": "Çark–mil: M<sub>ideal</sub> = R/r<br>Vida: M<sub>ideal</sub> = 2πR/p<br>τ<sub>vida,giriş</sub> = mgp/(2πη)",
-      "formulaNote": "R’yi artırmak vidanın giriş kuvvetini azaltır, sabit p ve η için gerekli torku azaltmaz. Tork N·m ile, dönme işi ∫τ dφ joule ile ifade edilir; aynı boyut farklı nicelikleri özdeş yapmaz."
+      "formulaNote": "R’yi artırmak vidanın giriş kuvvetini azaltır, sabit p ve η için gerekli torku azaltmaz. Tork N·m ile, dönme işi ∫τ dφ joule ile ifade edilir; aynı boyut farklı nicelikleri özdeş yapmaz.",
+      "more": "Çark ve vida: dönmeyi yola çevirmek",
+      "further": [
+        "Çark ile mil aynı φ açısı kadar döner. Büyük yarıçap R’de giriş yolu Rφ, küçük yarıçap r’de yük yolu rφ olur; ideal tork dengesi FR = mgr’dir. Tek ağızlı vidada ise bir tam turda el 2πR yol alırken yük p kadar ilerler. İdeal durumda bir tur için F·2πR = mgp yazmak kuvveti verir. q turda φ = 2πq’dur. Sayfadaki p kontrolü milimetre gösterir; formüle metre olarak girer. p burada tek ağızlı vidanın hem adımı hem bir tur ilerlemesidir; çok ağızlı vidada bu iki uzunluk aynı olmak zorunda değildir."
+      ],
+      "advancedFormula": true
     },
     {
-      "heading": "Sanal iş: dört düzenek için bir denklem",
-      "body": "İdeal, kayıpsız ve tek bağımsız hareketi olan düzeneği çok küçük, geometrik kısıtla uyumlu bir miktar ilerlet. Giriş kuvvetinin işi F ds, yükün enerji artışı mg dh olmalıdır. h = h(s) ise F = mg dh/ds çıkar. Palangada dh/ds = 1/n; rampada sin θ; çark–milde r/R; vidada p/(2πR). Dört ayrı kuvvet formülü tek bir geometrik türevden doğar. Bu, <strong>sanal iş</strong> yaklaşımının bu sistemlerdeki karşılığıdır. Verimle kurulan toplu kayıp modeli ya da kinetik sürtünme ayrıca eklenir; ideal bağıntı tek başına gerçek kayıpları tahmin etmez.",
+      "heading": "Küçük hareketle sına",
+      "body": "Bir makineyi çok az oynattığını düşün. Kuvvetlerin uygulandığı noktalar ne kadar ilerledi? İdeal dengede giriş ve çıkış işlerinin büyüklüklerini bu küçük yollardan karşılaştırabilirsin.",
       "formula": "F ds = mg dh &nbsp; ⇒ &nbsp; F = mg·dh/ds<br>Dönme için: δW = τ δφ",
-      "formulaNote": "Burada kuvvet ve tork hareket boyunca işi sağlayan yönleriyle kullanılır. Sabit hız/kayıpsızlık varsayımı esastır; ivmelenen parçaların kinetik enerjisini eklemeden bu dengeyi dinamiğe taşıyamazsın."
+      "formulaNote": "Burada kuvvet ve tork hareket boyunca işi sağlayan yönleriyle kullanılır. Sabit hız/kayıpsızlık varsayımı esastır; ivmelenen parçaların kinetik enerjisini eklemeden bu dengeyi dinamiğe taşıyamazsın.",
+      "more": "Sanal iş: dört düzenek için bir denklem",
+      "further": [
+        "İdeal, kayıpsız ve tek bağımsız hareketi olan düzeneği çok küçük, geometrik kısıtla uyumlu bir miktar ilerlet. Giriş kuvvetinin işi F ds, yükün enerji artışı mg dh olmalıdır. h = h(s) ise F = mg dh/ds çıkar. Palangada dh/ds = 1/n; rampada sin θ; çark–milde r/R; vidada p/(2πR). Dört ayrı kuvvet formülü tek bir geometrik türevden doğar. Bu, <strong>sanal iş</strong> yaklaşımının bu sistemlerdeki karşılığıdır. Verimle kurulan toplu kayıp modeli ya da kinetik sürtünme ayrıca eklenir; ideal bağıntı tek başına gerçek kayıpları tahmin etmez."
+      ],
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Önce palangada <strong>iki destek kolu</strong> ve %100 verim seçerek çizimdeki düzeni kur. Yükselmeyi değiştirip giriş yolunu izle. Sonra verimi düşür ve aynı yüksekliğe çıkmak için gereken kuvveti karşılaştır. Öteki üç düzenekte de elin ve yükün aldığı yolları tablodan ayrı ayrı okuyabilirsin.",
+    "intro": "Palangada önce iki destek kolu ve %100 verim seçerek çizimdeki düzeni kur. Sonra verimi azalt. Rampada, çarkta ve vidada da elinin yolunu yükün ilerleyişinden ayrı ölç.",
     "experiments": [
       {
-        "title": "Dört kolun kazancı neden 3,2?",
-        "predict": "Dört kol, 40 kg yükü paylaşıyor. Verim %80 ise çekme kuvveti ağırlığın dörtte birinden fazla mı, az mı olur?",
+        "title": "İpi dört koldan taşı",
+        "predict": "Verim azalırsa aynı yüksekliğe ulaşmak için daha uzun ip mi yoksa daha büyük kuvvet mi gerekir?",
         "do": "Palangayı sıfırla. Dört destek koluyla yükü 1 m yükselt. Önce %80, sonra %100 verimde çekme kuvvetini oku. Verimi %100’de bırakıp altı kol seç ve ip uzunluğuna bak.",
-        "observe": "Dört kolda her iki denemede de 4 m ip çektin. Verim %80 iken çekme kuvveti yaklaşık 122,6 N, kayıp 98,1 J. Kayıpları kaldırınca 98,1 N yeterli oldu. Altı kola geçtiğinde bu kuvvet 65,4 N’a indi ve ip yolu 6 metreye çıktı.",
-        "explain": "Ağırlık 392,4 N. İlk denemede kuvvet oranı 392,4/122,625 = 3,2. Aynı sonucu kol sayısıyla verimi çarparak da bulursun. Dört ya da altı kolla kayıpsız kaldırdığında yükün kazandığı enerji 392,4 J."
+        "observe": "Önce çekilen ipi, sonra kuvveti karşılaştır. Dört kolda her iki denemede de 4 m ip çektin. Verim %80 iken çekme kuvveti yaklaşık 122,6 N, kayıp 98,1 J. Kayıpları kaldırınca 98,1 N yeterli oldu. Altı kola geçtiğinde bu kuvvet 65,4 N’a indi ve ip yolu 6 metreye çıktı.",
+        "explain": "Ağırlık 392,4 N. İlk denemede kuvvet oranı 392,4/122,625 = 3,2. Aynı sonucu kol sayısıyla verimi çarparak da bulursun. Dört ya da altı kolla kayıpsız kaldırdığında yükün kazandığı enerji 392,4 J.",
+        "id": "deney-dort-kolun-kazanci-neden-3-2"
       },
       {
-        "title": "Rampa uzarsa sürtünmeye karşı yapılan iş nasıl değişir?",
-        "predict": "Açı ve rampa boyunca alınan yol sabitken sürtünmeyi kaldırırsan hangi enerji terimi sıfıra iner?",
+        "title": "Rampada kaybı ölç",
+        "predict": "Eğim azalınca sürtünmeye yapılan iş de azalır mı?",
         "do": "Eğik düzlemi sıfırla. 40 kg’lık kutuyu 30° eğimli yüzeyde 4 m çek. Sürtünme katsayısını 0,2’den sıfıra indir. Sonra katsayıyı 0,2’ye getirip yolu iki katına çıkar.",
-        "observe": "Başta 2 m yükseldin. Yaklaşık 68 N sürtünme kuvvetine karşı 4 m boyunca 271,9 J harcadın. Sürtünme yokken aynı yükselme için yalnızca 784,8 J yeterli. İlk sürtünme katsayısıyla 8 m gidersen kayıp yaklaşık 543,7 J olur.",
+        "observe": "Sürtünme kuvvetiyle kat edilen yolu birlikte oku. Başta 2 m yükseldin. Yaklaşık 68 N sürtünme kuvvetine karşı 4 m boyunca 271,9 J harcadın. Sürtünme yokken aynı yükselme için yalnızca 784,8 J yeterli. İlk sürtünme katsayısıyla 8 m gidersen kayıp yaklaşık 543,7 J olur.",
         "explain": "Kayıp, sürtünme kuvveti ile rampa boyunca alınan yolun çarpımıdır. Aynı eğimde iki kat yol alınca yararlı iş de iki katına çıktı. Bu yüzden sürtünmeli iki denemede verim aynı kaldı.",
         "id": "deney-rampadaki-271-8627-joule-nereye-gider"
       },
       {
-        "title": "Çarkın yarıçapı iki katına çıkarsa ne olur?",
-        "predict": "Çarkın yarıçapı iki katına çıkarken mil aynı kalırsa bir turdaki yükselme, giriş torku ve iş nasıl değişir?",
+        "title": "Çarkı büyüt",
+        "predict": "Mil aynı kaldığında çarkı büyütmek elinin yolunu nasıl değiştirir?",
         "do": "Çark ve mil deneyini sıfırla. Bir turda elin ve yükün aldığı yolları oku. Milin yarıçapını 0,1 m’de bırakıp yalnızca çarkın yarıçapını 0,4 m’den 0,8 m’ye çıkar.",
-        "observe": "Elin bir turda yaklaşık 2,51 m yerine 5,03 m yol alıyor. Uyguladığın kuvvet 61,31 N’dan 30,66 N’a iniyor. Yük iki durumda da 0,628 m yükseliyor. Giriş torku 24,525 N·m ve giriş işi yaklaşık 154,1 J.",
+        "observe": "Bir turun sonunda iki çevreyi karşılaştır. Elin bir turda yaklaşık 2,51 m yerine 5,03 m yol alıyor. Uyguladığın kuvvet 61,31 N’dan 30,66 N’a iniyor. Yük iki durumda da 0,628 m yükseliyor. Giriş torku 24,525 N·m ve giriş işi yaklaşık 154,1 J.",
         "explain": "Mil de çark da birer tam tur döndü. Milin çevresi değişmediğinden aynı uzunlukta ip sarıldı. Geniş çarkta daha uzun kuvvet koluna daha küçük bir kuvvet uyguladın.",
         "id": "deney-carki-buyut-kuvvet-yariya-yol-ikiye"
       },
       {
-        "title": "Vidanın adımını yarıya indir, turu ikiye çıkar",
-        "predict": "Aynı yükü aynı 10 mm yüksekliğe kaldırırken daha ince adım, toplam giriş işini azaltır mı?",
+        "title": "İnce adımla ilerle",
+        "predict": "Adımı yarıya inen vida aynı mesafeyi kaç turda ilerler?",
         "do": "Vida sekmesinde Bu deneyi sıfırla: m = 100 kg, Kol yarıçapı R = 0,2 m, Bir tur ilerleme p = 5 mm, Dönüş sayısı q = 2 tur, η = 0,3. Sonra p’yi 2,5 mm, q’yu 4 tur yap. Diğerlerini koru.",
-        "observe": "Adım 5 mm iken iki turda elin yaklaşık 2,51 m ilerliyor ve 13,01 N uyguluyorsun. Adım 2,5 mm iken dört tur gerekiyor. Yol yaklaşık 5,03 m, kuvvet 6,51 N oluyor. İki denemede de 32,7 J giriş işinin 9,81 J kadarı yükün potansiyel enerjisine ekleniyor.",
-        "explain": "p yarıya inince kuvvet ve tork yarıya iner; aynı h = pq için tur sayısı iki katına çıkar. İş, tork ile açının çarpımıdır ve aynı kalır. Bu sonuç η’nın sabit tutulduğu modele aittir; gerçek bir vidanın adım değişikliğinin verimi veya kilitlenmesi burada hesaplanmaz."
+        "observe": "Tur sayısıyla toplam el yolunu eşleştir. Adım 5 mm iken iki turda elin yaklaşık 2,51 m ilerliyor ve 13,01 N uyguluyorsun. Adım 2,5 mm iken dört tur gerekiyor. Yol yaklaşık 5,03 m, kuvvet 6,51 N oluyor. İki denemede de 32,7 J giriş işinin 9,81 J kadarı yükün potansiyel enerjisine ekleniyor.",
+        "explain": "p yarıya inince kuvvet ve tork yarıya iner; aynı h = pq için tur sayısı iki katına çıkar. İş, tork ile açının çarpımıdır ve aynı kalır. Bu sonuç η’nın sabit tutulduğu modele aittir; gerçek bir vidanın adım değişikliğinin verimi veya kilitlenmesi burada hesaplanmaz.",
+        "id": "deney-vidanin-adimini-yariya-indir-turu-ikiye-cikar"
       }
     ]
   },
@@ -100,15 +133,14 @@ window.ACELYA_DIGEST["basit-makineler"] = {
     }
   ],
   "worked": {
-    "title": "200 N sınırı için kaç destek kolu?",
-    "prompt": "Sahne perdesi ve hareketli parçalardan oluşan 80 kg’lık yük 1,5 m yükselecek. Çekme kuvveti en çok 200 N, verim %80. Bir, iki, dört ve altı kol arasından en az ip çekerek işi yapabileceğin düzeni seç. g = 9,81 m/s² al.",
+    "title": "Bir metrelik raf",
+    "prompt": "Ağırlığı 120 N olan kutuyu 4 m uzunluğunda sürtünmesiz rampadan 1 m yükseltiyorsun. Sabit süratte hangi kuvvet gerekir?",
     "steps": [
-      "Yükün ağırlığı 784,8 N. Dört kolu denediğinde 784,8/(4 × 0,8) = 245,25 N gerekiyor. Dört kol bile sınırı aştığına göre bir ve iki kolu da eleyebilirsin.",
-      "Altı kolda F = 784,8/(6·0,8) = 163,5 N. İdeal kuvvet 784,8/6 = 130,8 N’dur; modeldeki kayıplar giriş kuvvetini yükseltir. Yol kısıtı s = nh = 6·1,5 m = 9 m verir.",
-      "Yükün kazandığı enerji W_yararlı = mgh = (784,8 N)(1,5 m) = 1.177,2 J. Giriş işi W_giriş = Fs = (163,5 N)(9 m) = 1.471,5 J.",
-      "Kayıp 1.471,5 − 1.177,2 = 294,3 J. Denetim: 1.177,2/1.471,5 = 0,8. Palanga sekmesini sıfırlayıp m = 80 kg, n = 6, h = 1,5 m ve η = 0,8 seçerek bu bütçeyi tabloda doğrula."
+      "Yükseklik artışı 1 m. Kutuya kazandıracağın potansiyel enerji 120 × 1 = 120 J.",
+      "İpin çekildiği yol 4 m. Her metrede 120 ÷ 4 = 30 J aktarmalısın.",
+      "Çekme yönü yol boyunca olduğu için gereken kuvvet 30 N."
     ],
-    "result": "Altı destek koluyla kuvvet 163,5 N’a iner. Perdeyi 1,5 m kaldırmak için 9 m ip çekersin. Girişteki 1.471,5 J enerjinin 294,3 J kadarı kayıplara gider."
+    "result": "Rampayı 2 m’ye kısaltırsan 60 N gerekir. İş yine 120 J, ama aynı işi daha kısa yolda yaparsın."
   },
   "misconceptions": [
     {
@@ -177,37 +209,37 @@ window.ACELYA_DIGEST["basit-makineler"] = {
   },
   "quiz": [
     {
-      "question": "Dört kollu palangayla yükü 1 m yükseltiyorsun. Verim %75’e indiğinde kaç metre ip çekersin ve ağırlığın çekme kuvvetine oranı kaç olur?",
+      "question": "İdeal iki kollu palangada yük 30 cm yükseldi. Çekilen ip ne kadar?",
       "options": [
-        "4 m ve 3",
-        "3 m ve 4",
-        "4 m ve 4",
-        "3 m ve 3"
+        "60 cm",
+        "15 cm",
+        "30 cm",
+        "90 cm"
       ],
       "answer": 0,
-      "explanation": "Dört kol birer metre kısalır. Serbest uç 4 m yol alır. Kuvvet oranını bulmak için bu geometrik kazancı verimle çarp. 4 × 0,75 = 3."
+      "explanation": "İki kol da otuzar santimetre kısalır."
     },
     {
-      "question": "Çark–milde yük, mil yarıçapı, tur sayısı ve η sabit. Çark yarıçapı iki katına çıkarsa hangisi doğrudur?",
+      "question": "Bir metre yükselmek için 6 m sürtünmesiz rampa kullanılıyor. 120 N ağırlığı sabit süratle çekmek için ne gerekir?",
       "options": [
-        "Yükün yükselmesi iki katına çıkar.",
-        "Giriş torku yarıya iner.",
-        "Giriş kuvveti yarıya iner; yol iki katına çıkar, giriş işi aynı kalır.",
-        "Kayıp enerji mutlaka sıfır olur."
+        "60 N",
+        "120 N",
+        "20 N",
+        "720 N"
       ],
       "answer": 2,
-      "explanation": "F = mgr/(Rη), s = Rφ. R iki katına çıkınca F yarıya, s iki katına gider. h = rφ, tork FR ve iş Fs değişmez; burada η’nın da aynı tutulması gerekir."
+      "explanation": "Gereken 120 J işi altı metreye yayarsın."
     },
     {
-      "question": "Kutu yatay düzlemde sabit hızla kayıyor: m > 0, L > 0, μₖ > 0. Yararlı çıktı mgh olarak tanımlanınca iş verimi nedir?",
+      "question": "Giriş işi 200 J, yararlı iş 150 J. Verim kaçtır?",
       "options": [
-        "%100; hız sabit olduğu için kayıp yoktur.",
-        "%0; giriş işi pozitif ama yükselme sıfırdır.",
-        "Tanımsız; her yatay harekette giriş işi sıfırdır.",
-        "mg/F ile aynı sayıdır."
+        "%25",
+        "%75",
+        "%50",
+        "%100"
       ],
       "answer": 1,
-      "explanation": "θ = 0 olduğundan h = 0. Buna karşılık F = μₖmg > 0 ve W_giriş = FL > 0: η = 0/W_giriş = 0 tanımlıdır. μₖ da sıfır olsaydı giriş işi 0 olur, 0/0 verimi tanımsız kalırdı."
+      "explanation": "Yararlı işe dönüşen pay 150 ÷ 200 = 0,75."
     }
   ],
   "next": [
@@ -261,5 +293,12 @@ window.ACELYA_DIGEST["basit-makineler"] = {
       "question": "Uç 37,5 birim yol aldığında soldaki boya noktalarına bak. İpin o bölümü yerinde dururken yükün yükseldiğini hangi iki işaretten anlıyorsun?",
       "description": "Serbest uç 37,5 birim indi. Hareketli makara tavana yaklaştı. Her kol 18,75 birim kısalırken yük de 18,75 birim yükseldi."
     }
+  },
+  "reading": {
+    "question": "Bir kutuyu daha az kuvvetle yukarı taşırken aynı işi nasıl yaparsın?",
+    "intro": "Sandık bir metre yüksekteki rafa çıkacak. Doğrudan kaldırmak yerine önüne uzun bir rampa koydun. Elin hafifledi. Peki sandığa verdiğin enerji azaldı mı? Önce benzer bir değiş tokuşu makarada izle.",
+    "lens": "Beyaz işaretleri izle. İpin serbest ucu inerken yükü taşıyan iki kolun her biri ne kadar kısalıyor? İki kısalmayı topla.",
+    "practice": "Aynı rafa iki yol kur",
+    "takeaway": "Makineden ne kazandığını anlamak için kuvvetle birlikte kuvvetin uygulandığı noktayı da izle. İdeal makinede daha küçük kuvvet uyguladığın noktayı daha uzun bir yol boyunca hareket ettirirsin."
   }
 };

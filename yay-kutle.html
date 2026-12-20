@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Yay-Kütle Sistemi: Salınım, Sönüm ve Rezonans</title>
-  <meta name="description" content="Yaya bağlı bir kütlenin her dönüş noktasını işaretle. Sönüm eklediğinde üçüncü dönüşte geriye ne kadar genlik kalıyor?">
+  <meta name="description" content="Yay ilk uzamasının yarısına kadar açılıyorsa enerjinin ne kadarı kalmıştır? Dönüşlerden enerji oku.">
   <style>
     .yk-tabs { display: flex; gap: 8px; margin: 18px 0 16px; flex-wrap: wrap; }
     .yk-tabs button { flex: 1; padding: 12px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -83,6 +83,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -91,7 +92,23 @@
 
 <div class="app-content">
   <h1>Yay-Kütle Sistemi: Salınım, Sönüm ve Rezonans</h1>
-  <p class="hint">Kütleyi çekip bırak, sönümü aç, sonra sistemi dışarıdan it. Üç sekmede de benzetimden ölçülen değer kuramın verdiği değerin yanında durur; aradaki farkın nereden geldiğini bulmak deneyin kendisidir.</p>
+  <section class="field-study" id="donus-enerjisi" data-after-concepts aria-labelledby="donus-enerjisi-baslik">
+  <h3 id="donus-enerjisi-baslik">Cetveldeki izi enerjiye çevir</h3>
+  <p>İlk uzama 8 cm. Her dönüşte bir önceki uzaklığın aynı yüzdesi kalıyor. İlk dönüşte uzaklığın yarısını bırak. Hangi şerit daha hızlı kısalıyor?</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Yay ucundaki arabanın dönüş konumları ile ilk genliğe ve ilk enerjiye göre kalan yüzdeler" aria-describedby="donus-enerjisi-sonuc">
+    <defs><linearGradient id="donus-enerjisi-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#donus-enerjisi-fon)"/>
+    <g id="donus-enerjisi-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="donus-enerjisi-x">Her dönüşte kalan genlik <b id="donus-enerjisi-x-deger"></b></label>
+    <input type="range" id="donus-enerjisi-x" min="50" max="100" value="80" step="5" data-unit="%"></div>
+  <div class="field-row"><label for="donus-enerjisi-y">Dönüş sayısı <b id="donus-enerjisi-y-deger"></b></label>
+    <input type="range" id="donus-enerjisi-y" min="0" max="6" value="3" step="1" data-unit=""></div>
+  <button type="button" id="donus-enerjisi-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Dönüşleri sırayla göster</button>
+  <output id="donus-enerjisi-sonuc" for="donus-enerjisi-x donus-enerjisi-y"></output>
+  <p>Çizim yalnız durma anlarını gösteriyor. Ortadaki kesikli çizgi denge konumu. Uzaklığı hem sağda hem solda pozitif ölçüyoruz.</p>
+</section>
+<p>Şimdi sönüm katsayısını değiştirerek aynı taraftaki işaretlerin oranını ölç.</p>
 
   <div class="yk-tabs" role="tablist" aria-label="Yay-kütle deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-shm" role="tab" aria-controls="panel-shm" aria-selected="true" tabindex="0">01 · Basit harmonik hareket</button>
@@ -373,7 +390,7 @@
     </div>
   </section>
 
-  <details class="yk-sources">
+  <details data-reading-sources class="yk-sources">
     <summary>Model, sayısal yöntem ve sınırlar</summary>
     <p>Hareket denklemi m·x″ = −k·x − b·v + F₀·cos ωt. Benzetim sabit adımlı bir integratörle (2. ve 3. sekmede RK4, h = 1 ms) ve bir zaman biriktiricisiyle ilerler; kare hızı sonucu değiştirmez. Sıfır geçişleri ve tepe anları adımın içinde, konum ve hızdan kurulan kübik Hermite ara değeriyle bulunur. Sayılar ondalık nokta ile yazılır.</p>
     <p>Kuram değerleri: T₀ = 2π√(m/k); sönümde ω<sub>d</sub> = √(ω₀² − γ²), δ = γ·T<sub>d</sub>, Q = √(km)/b; zorlanmada A(ω) = F₀/√((k − mω²)² + (bω)²), tan φ = bω/(k − mω²), ortalama güç P = ½·b·ω²·A². Genlik tepesi ω₀√(1 − 2ζ²) frekansındadır ve yalnız ζ &lt; 0.707 için vardır; güç tepesi tam ω₀'dadır ve yarı yükseklikteki tam genişliği tam olarak b/m = ω₀/Q'dur.</p>
@@ -1331,9 +1348,90 @@
     requestAnimationFrame(frame);
   }
   shmStart(); drvStart(); setRunning(true);
-  new ResizeObserver(draw).observe(document.querySelector(".app-content"));
+  let labWidth, labFrame;
+new ResizeObserver(([entry]) => {
+  if (labWidth === entry.contentRect.width) return;
+  labWidth = entry.contentRect.width;
+  cancelAnimationFrame(labFrame);
+  labFrame = requestAnimationFrame(() => draw());
+}).observe(document.querySelector(".app-content"));
   new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("donus-enerjisi");
+  const get=s=>stage.querySelector("#donus-enerjisi-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const box=(x,y,width,height,fill,rx=3)=>add("rect",{x,y,width,height,rx,fill});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  const path=(d,c=dim,w=2,fill="none")=>add("path",{d,fill,stroke:c,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round"});
+  function draw(r,n){
+    const q=(r/100)**n,x=180+116*(-r/100)**n;
+    line(180,15,180,112,sky,2,"4 4");line(18,86,342,86);
+    line(16,34,16,86,dim,5);
+    let s="M16 62";
+    for(let i=1;i<=24;i++)s+="L"+(16+(x-31)*i/24)+" "+(i%2?54:70);
+    path(s,sky,2);
+    box(x-15,45,30,30,gold);
+    for(const j of [-9,9])dot(x+j,80,5,white);
+    for(let i=0;i<=n;i++)dot(180+116*(-r/100)**i,100,5,i===n?gold:dim);
+    txt(180,25,fmt(8*q)+" cm",gold);
+    for(const [k,y,name,c] of [[q,151,"Genlik",gold],[q*q,208,"Enerji",aqua]]){
+      txt(180,y-9,name+" %"+fmt(100*k),c);box(38,y,284,10,dim);box(38,y,284*k,10,c);
+    }
+    return (n===0?"Başlangıçta":n+". dönüşte")+" araba "+(n%2?"solda":"sağda")+". Uzaklık "+fmt(8*q)+" cm. Enerjinin %"+fmt(100*q*q)+" kadarı kaldı.";
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Dönüşleri sırayla göster";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

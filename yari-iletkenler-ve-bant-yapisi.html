@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yarı İletkenler ve Bant Yapısı: Bant Aralığı, Katkı ve p–n Eklemi</title>
-<meta name="description" content="Silisyumu metalden de camdan da ayıran tek bir sayı var: bant aralığı. Bantların nasıl açıldığını, bir milyonda bir katkının neden her şeyi değiştirdiğini ve diyotun neden 0,6 V civarında açıldığını ölç.">
+<meta name="description" content="Aynı ışık bir kristalde yük taşıyıcısı oluştururken ötekinden geçebilir. Tek bir fotonun enerjisini iki bant arasındaki aralıkla karşılaştır.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -57,6 +57,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  body.app-page canvas.sc-canvas.is-tall{aspect-ratio:0.95}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-alanlar.js"></script>
@@ -64,7 +65,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body class="app-page" data-page="yari-iletkenler-ve-bant-yapisi">
 <main class="app-content">
 <h1>Yarı İletkenler ve Bant Yapısı</h1>
-<p class="hint">Bir atomda elektronun izinli enerjileri tek tek düzeylerdir; milyarlarca atom yan yana gelince bu düzeyler bantlara, aralarındaki boşluklar da yasak aralığa dönüşür. Silisyumu yalıtkandan da metalden de ayıran bu aralıktır: ne kadar elektronun ısıyla iletim bandına sıçrayacağını, bir avuç katkı atomunun iletkenliği neden milyonlarca kez artırdığını ve bir diyotun neden 0,6 V civarında açıldığını o belirler. Her sekmede sayısal çözümle bulunan değer, kuramın kapalı formülünün yanında durur.</p>
+<section class="field-study" data-after-concepts id="isik-ve-aralik" aria-labelledby="isik-ve-aralik-baslik">
+  <h3 id="isik-ve-aralik-baslik">Hangi renk yük taşıyıcısı üretir?</h3>
+  <p>Tek bir foton, dolu bir banttan boş bir banda elektron çıkarabilir mi? Işığın dalga boyunu seç. Ardından aynı ışığı daha geniş aralıklı bir kristale gönder.</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Fotonun enerjisi ve iki bant arasındaki enerji farkı aynı ölçekte" aria-describedby="isik-ve-aralik-sonuc">
+    <defs><linearGradient id="isik-ve-aralik-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#isik-ve-aralik-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="isik-ve-aralik-a">Dalga boyu <b></b></label><input id="isik-ve-aralik-a" type="range" min="400" max="800" step="5" value="600" data-unit=" nm"></div>
+  <div class="field-row"><label for="isik-ve-aralik-b">Bant aralığı <b></b></label><input id="isik-ve-aralik-b" type="range" min="1" max="3" step="0.1" value="2" data-unit=" eV"></div>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Dalga boyunu artır">Dalga boyunu artır</button>
+    <label for="isik-ve-aralik-hiz">Hız</label>
+    <select id="isik-ve-aralik-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="isik-ve-aralik-sonuc" for="isik-ve-aralik-a isik-ve-aralik-b"></output>
+  <p>Foton enerjisi için yaklaşık 1.240 eV·nm bölü dalga boyunu kullanıyoruz. İzinli bir geçiş ve tam soğurma varsaydık. Renkler temsili. Gerçek bir kristalde başka geçişler de olabilir.</p>
+</section>
 
 <div class="sc-tabs" role="tablist" aria-label="Yarı iletken deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-bd" role="tab" aria-controls="panel-bd" aria-selected="true" tabindex="0">01 · Bantlar nereden gelir?</button>
@@ -207,7 +227,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="sc-bottom"><article><h2>Yerleşik gerilimi voltmetre neden ölçemez?</h2><p class="sc-note">Eklem kurulurken n tarafının elektronları p tarafına, boşluklar n tarafına yayılır; geride iyonlaşmış katkı atomlarından oluşan, taşıyıcısız bir katman kalır. Bu yük çifti bir elektrik alanı ve V_bi kadar bir potansiyel basamağı kurar; alan yayılmayı tam durdurduğunda Fermi düzeyi her yerde aynıdır. Uçlara bir voltmetre bağlasan, metal–yarı iletken değmelerindeki basamaklar bu basamağı tam sıfırlar: denge hâlindeki bir eklemden akım çekilemez. Işık ise yeni elektron–boşluk çiftleri üretir ve alan onları ayırır. Güneş pilinin çalışma ilkesi budur: aynı p–n eklemi, ışıkta bir akım kaynağı olur (<a href="yenilenebilir-enerji.html">yenilenebilir enerji</a> sayfasındaki güneş paneli I–V eğrisi bu eklemin ışıklı hâlidir).</p></article><article><h2>60 mV'luk kural</h2><p class="sc-note">Shockley denkleminde e^(qV/kT) terimi akımı her kT/q·ln 10 ≈ 59,5 mV'ta (300 K) on katına çıkarır. Bu yüzden silisyum diyot 1 µA'de 0,4 V, 1 mA'de 0,6 V civarındadır: "0,7 V eşiği" aslında bir eşik değil, logaritmik bir eğrinin gündelik akımlardaki değeridir. Sıcaklık artınca n_i² hızla büyür ve aynı akım için gereken gerilim yaklaşık 2 mV/K düşer. Diyotlu sıcaklık algılayıcıları bu katsayıyı kullanır.</p></article></div>
 </section>
 
-<details class="sc-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="sc-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır, eksi işareti "−"dir; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. "Fark", (ölçülen − kuram)/|kuram| oranıdır. Enerjilerin sıfırı valans bandının tepesidir (E_v = 0). R tuşu, bir form denetiminde değilken açık sekmeyi sıfırlar. Hesap çekirdeği <code>window.SemiconductorLab</code> olarak dondurulmuş biçimde açıktır.</p>
 <p>Fiziksel sabitler 2019 SI tanım değerleri (k, q, h) ve CODATA 2018 değerleridir (m₀, ε₀). Malzeme verileri NSM Ioffe arşivinin 300 K tablolarıdır (açıldı: 12 Kasım 2026): Si için E_g = 1,12 eV, n_i = 1·10¹⁰ cm⁻³, N_c = 3,2·10¹⁹, N_v = 1,8·10¹⁹ cm⁻³, ε = 11,7; Ge için 0,661 eV, 2,0·10¹³ cm⁻³, ε = 16,2; GaAs için 1,424 eV, 2,1·10⁶ cm⁻³, N_c = 4,7·10¹⁷, N_v = 9,0·10¹⁸ cm⁻³, ε = 12,9. Sayfanın kendi formülleriyle 300 K'de hesaplanan n_i değerleri bu tablolarla karşılaştırılır. Kronig–Penney ve zincir modelleri öğretim modelleridir; deneylerdeki a, P, t ve ΔE değerleri belirli bir kristale ait değildir. Diyot alanı ve taşıyıcı ömrü de öğretim değeridir.</p>
 <ul>
@@ -1035,6 +1055,22 @@ new MutationObserver(drawActive).observe(document.documentElement, { attributes:
 bdCompute(); tcCompute(); dpCompute(); pnCompute();
 setTab('bd');
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("isik-ve-aralik", ({line,dot,box,arrow,label,blue,gold,mint,grid,fmt},wl,gap)=>{
+  const energy=1240/wl, ok=energy+1e-9>=gap, band=191-45*gap, top=191-45*energy;
+  box(122,35,209,band-35,"#214767");box(122,191,209,26,"#254458");
+  label(228,24,"İletim bandı",blue);label(227,237,"Değerlik bandı",mint);
+  for(let i=0;i<6;i++)dot(141+i*34,202,6,ok&&i===2?"none":mint,mint);
+  line(108,191,332,191,mint);line(108,band,332,band,blue);
+  arrow(63,191,63,top,gold);label(63,top-12,fmt(energy)+" eV",gold);
+  line(63,top,209,top,gold,1,"4 5");
+  label(270,(band+191)/2+5,fmt(gap)+" eV",blue);
+  if(ok){arrow(209,188,209,top,mint);dot(209,top,6,mint);}
+  label(64,214,"Foton",gold);
+  return "Foton "+fmt(energy)+" eV taşıyor. "+(ok?"Geçiş mümkün. Bir elektron ve bir delik oluştu. Aralığın üzerinde kalan enerji "+fmt(energy-gap)+" eV.":"Geçişe "+fmt(gap-energy)+" eV eksik. Aynı renkte daha çok foton gönderirsen tek fotonun enerjisi değişmez.");
+});
 </script>
 </body>
 </html>

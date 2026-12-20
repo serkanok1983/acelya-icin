@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Eğik Atış: Hava Direnci ve En İyi Açı</title>
-  <meta name="description" content="Boşlukta top bir parabol çizer ve en uzağa 45° ile gider. Havada yol bozulur, menzil kısalır, en iyi açı düşer. Tartaglia'nın güllelerinden Ay'daki golf vuruşuna atışın matematiği.">
+  <meta name="description" content="Aynı noktaya düşen iki top neden farklı anlarda iner? İki su kemerini üst üste getir.">
   <style>
     .lab {
       display: grid;
@@ -129,6 +129,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -137,7 +138,23 @@
 
 <div class="app-content">
   <h1>Eğik Atış: Hava Direnci ve En İyi Açı</h1>
-  <p class="hint">Topu, hızı, açıyı ve atış yüksekliğini seç; Fırlat'a bas ya da sahnede sürükleyip bırak. Telefonda nişan almak için v₀ okuna dokunup sürükle; boş yerde parmak sayfayı kaydırır. Sayfa uçuştan ölçtüğü menzil, yükseklik, süre ve çarpma hızını boşluk formülleriyle karşılaştırır. Açı taraması her açının menzilini hesaplayıp en iyi açıyı bulur: boşlukta yerden atışta 45°, havada daha az.</p>
+  <section class="field-study" id="iki-yay" data-after-concepts aria-labelledby="iki-yay-baslik">
+  <h3 id="iki-yay-baslik">Hangi damla önce varır?</h3>
+  <p>İki damla da 10 m/s ile çıkıyor. Sarı damlanın açısı seçtiğin açıyı 90°’ye tamamlıyor. Yerçekimi ivmesi 10 m/s². İki damlanın 1. saniyedeki yerlerini bul.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Aynı çıkış sürati ve tümler açılarla çizilen iki parabolde eşzamanlı damlalar ve uçuş süreleri" aria-describedby="iki-yay-sonuc">
+    <defs><linearGradient id="iki-yay-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#iki-yay-fon)"/>
+    <g id="iki-yay-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="iki-yay-x">İlk açı <b id="iki-yay-x-deger"></b></label>
+    <input type="range" id="iki-yay-x" min="15" max="45" value="30" step="1" data-unit="°"></div>
+  <div class="field-row"><label for="iki-yay-y">Geçen süre <b id="iki-yay-y-deger"></b></label>
+    <input type="range" id="iki-yay-y" min="0" max="2" value="1" step="0.05" data-unit="s"></div>
+  <button type="button" id="iki-yay-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">İki damlayı izle</button>
+  <output id="iki-yay-sonuc" for="iki-yay-x iki-yay-y"></output>
+  <p>Kesikli çizgiler havuzun birer metrelik bölmelerini gösteriyor. Damla suya değince izini orada bırakıyoruz.</p>
+</section>
+<p>Alttaki atış deneyinde açıyı hız okunun ucundan değiştir. Önce havayı kapat, sonra hava direnci açıkken tümler açıların menzilini yeniden ölç.</p>
 
   <div class="lab">
     <div class="lab-stage">
@@ -1456,12 +1473,85 @@
   setBall("futbol");
   readControls();
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(stage);
   ro.observe(chart);
   resize();
   fire();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("iki-yay");
+  const get=s=>stage.querySelector("#iki-yay-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  const path=(d,c=dim,w=2,fill="none")=>add("path",{d,fill,stroke:c,"stroke-width":w,"stroke-linejoin":"round","stroke-linecap":"round"});
+  function draw(angle,t){
+    for(let i=0;i<=10;i++)line(25+i*31,45,25+i*31,202,dim,1,"3 5");
+    line(25,202,335,202,sky,3);
+    for(const [a,c,j] of [[90-angle,gold,1],[angle,aqua,0]]){
+      const u=10*Math.cos(a*Math.PI/180),v=10*Math.sin(a*Math.PI/180),T=v/5;
+      const X=s=>25+u*s*31,Y=s=>202-31*s*(v-5*s),s=Math.min(t,T);
+      path("M25 202Q"+X(T/2)+" "+(2*Y(T/2)-202)+" "+X(T)+" 202",c,2).setAttribute("opacity",.45);
+      for(let q=0;q<s;q+=.1)dot(X(q),Y(q),2,c);
+      dot(X(s),Y(s),j?8:5,c,ink,1);
+      txt(87+185*j,27,a+"° · "+fmt(T)+" s",c,16);
+    }
+    const R=10*Math.sin(angle*Math.PI/90);
+    txt(180,227,"Menzil "+fmt(R)+" m");
+    return "İniş noktası "+fmt(R)+" m. "+(angle===45?"Yaylar çakışıyor.":"İlk damla "+fmt(2*Math.sin(angle*Math.PI/180))+" s sonra iner. Sarı damla daha uzun süre havada kalır.");
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "İki damlayı izle";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

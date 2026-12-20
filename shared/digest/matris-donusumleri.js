@@ -2,17 +2,17 @@ window.ACELYA_DIGEST = window.ACELYA_DIGEST || {};
 window.ACELYA_DIGEST["matris-donusumleri"] = {
   "predict": "Üst kenar bir birim sola kaydığında tabanla tepe arasındaki sıranın kayması kaç birim olur? Şeklin alanı artar mı?",
   "transfer": {
-    "prompt": "Bir çizim programı her noktanın yatay koordinatını ikiyle çarpıp düşey koordinatını ikiye bölüyor. Birim karenin biçimi ve alanı nasıl değişir?",
-    "answer": "Kenarları eksenlere paralel birim kare, genişliği 2 ve yüksekliği 0,5 olan bir dikdörtgene dönüşür. Alanı hâlâ 1 birimkaredir. İki ölçek çarpanının çarpımı 1 olduğu için dönüşüm her şeklin alanını korur."
+    "prompt": "Yukarı ok bu kez (2, −1) oluyor. Üstteki köşe nereye gider? Determinantın işareti hangi değişimi yakalar?",
+    "answer": "Sağ üst köşe (3, −1) olur. Taban ve dik uzaklık hâlâ 1 birim. Yeni köşe tabanın karşı tarafına geçtiği için köşelerin dolaşım yönü tersine döner. Determinant −1 olur."
   },
   "slug": "matris-donusumleri",
   "title": "Matris Dönüşümleri: Dört Sayıyla Düzlemi Yeniden Çizmek",
   "field": "Matematik",
   "level": "Lise–Lisans",
   "minutes": 35,
-  "tagline": "Bir mozaiğin üst sırasını kaydır. Eğilen şeklin alanını önce parçalarını taşıyarak, sonra dönüşüm matrisinden hesapla.",
-  "hook": "Bir kareyi eşit kalınlıkta yatay cam şeritlerden kurduğunu düşün. Alttaki şerit sabit. Üsttekilerin her birini altındakinden biraz daha sağa it. Dış kenarlar uzarken mozaik daha çok yer mi kaplar? Taşan parçanın öteki taraftaki boşluğu doldurup doldurmayacağını kestir.",
-  "bigIdea": "Yatay kesme, her noktayı yüksekliğiyle orantılı olarak yana taşır. Yatay bir sıradaki bütün noktalar aynı miktarda kayar. Sıraların uzunlukları ve aralarındaki düşey uzaklık değişmediği için alan korunur.",
+  "tagline": "Bir kareyi yana yatır, yassılaştır ve ters çevir. Alanı belirleyen iki uzaklığı, yönü belirleyen işareti bul.",
+  "hook": "Kenar uzadıysa karenin kapladığı yer de büyümüş müdür? Bir deste iskambil kâğıdını masaya koy. En alttaki kartı sabit tutup üsttekileri yana it. Destenin yandan görünüşünde düz bir kenar eğik hâle geldi. Hangi iki ölçüyü alırsan bu görüntünün alanını bulabilirsin?",
+  "bigIdea": "Bir köşeden çıkan iki birim oku izle. Bir <strong>doğrusal dönüşüm</strong> bu iki oku nereye götürüyorsa kareyi de onların kurduğu paralelkenara götürür. Taban ve dik yükseklik, yeni alanı verir.",
   "story": [
     "İki bin yıl kadar önce Çinli bir hesapçı, tahıl demetleriyle ilgili bir bilmeceyi hesap tahtasına dizdiği çubuklarla çözüyordu. Soru, <em>Dokuz Bölümde Matematik Sanatı</em>'ndandır (Jiuzhang Suanshu); kitap kuşaklar boyunca derlendi ve son biçimini en geç MS 1. yüzyılda aldı. Sekizinci bölümü <em>fangcheng</em> (dikdörtgen dizilim) şöyle açılır: 3 demet iyi, 2 demet orta, 1 demet kötü tahıl sapı 39 ölçek tane verir; 2-3-1 demet 34, 1-2-3 demet 26 ölçek verir. Her demet kaç ölçek verir? Çözüm, sayıları sütun sütun dizip bir sütunun katlarını ötekinden çıkararak bilinmeyenleri tek tek elemektir (cevap: 9¼, 4¼ ve 2¾). Doğrusal denklem çözmek bundan da eskidir; Babil kil tabletlerinde iki bilinmeyenli doğrusal problemler vardır. Ama katsayıları bir tabloya dizip sistemli biçimde eleyen bilinen en eski kayıt budur: bugün <strong>Gauss eliminasyonu</strong> dediğimiz yöntem, Gauss'tan en az 1700 yıl önce oradadır. Çok sonra, birbirinden habersiz iki kişi katsayılardan kurulan tek bir sayıya, bugünkü adıyla <strong>determinanta</strong> ulaştı: 1683'te Japonya'da Seki Takakazu bilinmeyen yok etme hesaplarında, 1693'te Leibniz de l'Hôpital'e yazdığı bir mektupta, üç denklemli bir takımın çözülebilirliğini bu sayının sıfır olmasıyla yokladı.",
     "Sözcüğün kendisi 1850'de geldi. James Joseph Sylvester, Cambridge'in matematik sınavında ikinci olmuştu ama diploma alamadı: mezunların Anglikan Kilisesi'nin inanç maddelerini onaylaması gerekiyordu ve Sylvester Yahudi'ydi. Londra'da sigorta aktüeri olarak çalışırken bir sayı dizilimine Latincede 'rahim' anlamına da gelen <em>matrix</em> adını verdi; 1851'de nedenini yazdı: içinden pek çok determinantın 'ortak bir annenin rahminden doğar gibi' çıkabildiği dikdörtgen bir terim dizisi. Dostu Arthur Cayley o yıllarda avukattı; on dört yıllık hukuk hayatında yaklaşık 250 makale yazdı. İkisi de Londra'da Lincoln's Inn'deki mahkemelerde çalışıyordu ve iş günü arasında derin matematik sorularını konuşurlardı. Cayley'nin 1858 tarihli <em>A Memoir on the Theory of Matrices</em> çalışması bir dönüm noktasıdır: matrisi denklem sisteminden kopardı, toplanıp çarpılabilen tek bir nesne olarak ele aldı ve çarpımda sıranın önemli olduğunu, AB'nin genellikle BA'ya eşit olmadığını açıkça gösterdi.",
@@ -20,66 +20,102 @@ window.ACELYA_DIGEST["matris-donusumleri"] = {
   ],
   "core": [
     {
-      "heading": "Sütunlar her şeyi söyler",
-      "body": "Bir dönüşümün düzlemdeki her noktaya ne yaptığını bilmek için yalnızca iki oku izlemek yeter: î = (1, 0) ve ĵ = (0, 1). Her nokta bu ikisinin karışımıdır: (3, 2) = 3î + 2ĵ. Dönüşüm <strong>doğrusal</strong> ise karışım korunur; görüntü de aynı tarifle, iki görüntünün karışımıdır. Bu yüzden 2×2 matris iki sütundan ibarettir: birinci sütun Aî, ikinci sütun Aĵ. Birinci sekmede turuncu Aî ve turkuaz Aĵ oklarının uçları sürüklenebilir; varsayılan A = [1.25 −0.5; 0.5 1] için canlı satır 'Aî = (1.250, 0.500) · Aĵ = (−0.500, 1.000)' yazar ve bütün ızgara, ev dahil, bu iki oka uyar. Doğrular doğru, paralel doğrular paralel kalır, başlangıç noktası yerinden kıpırdamaz.",
+      "heading": "İki okla düzlemi kur",
+      "body": "Bir adım sağa, iki adım yukarı giderek (1, 2) noktasına ulaşırsın. Dönüşümden sonraki yolu bulmak için yeni sağ oku bir kez, yeni yukarı oku iki kez ekle. Bu iki okun koordinatları matrisin <strong>sütunlarıdır</strong>.",
       "formula": "A = [a b; c d],  A(x, y) = x·Aî + y·Aĵ = (ax + by, cx + dy)",
-      "formulaNote": "Satırları noktalı virgülle ayırıyoruz. (a, c) birinci, (b, d) ikinci sütundur. Öteleme bu kurala uymaz, çünkü orijini taşır."
+      "formulaNote": "Satırları noktalı virgülle ayırıyoruz. (a, c) birinci, (b, d) ikinci sütundur. Öteleme bu kurala uymaz, çünkü orijini taşır.",
+      "further": [
+        "Bir dönüşümün düzlemdeki her noktaya ne yaptığını bilmek için yalnızca iki oku izlemek yeter: î = (1, 0) ve ĵ = (0, 1). Her nokta bu ikisinin karışımıdır: (3, 2) = 3î + 2ĵ. Dönüşüm <strong>doğrusal</strong> ise karışım korunur; görüntü de aynı tarifle, iki görüntünün karışımıdır. Bu yüzden 2×2 matris iki sütundan ibarettir: birinci sütun Aî, ikinci sütun Aĵ. Birinci sekmede turuncu Aî ve turkuaz Aĵ oklarının uçları sürüklenebilir; varsayılan A = [1.25 −0.5; 0.5 1] için canlı satır 'Aî = (1.250, 0.500) · Aĵ = (−0.500, 1.000)' yazar ve bütün ızgara, ev dahil, bu iki oka uyar. Doğrular doğru, paralel doğrular paralel kalır, başlangıç noktası yerinden kıpırdamaz."
+      ],
+      "more": "Sütunlar her şeyi söyler",
+      "advancedFormula": true
     },
     {
-      "heading": "Üst kenar kayarken alan neden korunur?",
-      "body": "Bir noktayı (x + ky, y) konumuna taşı. Tabanda y = 0 olduğu için hiçbir şey kıpırdamaz. Birim karenin tepesinde y = 1, dolayısıyla kayma k olur. Ortadaki sıra k/2 kadar yer değiştirir. Bu dönüşümün sütunları (1, 0) ile (k, 1). Tabanı ve yüksekliği birer birim olan bir paralelkenar kurarlar. k yerine −k yazınca şekil öteki yana yatar. Her iki durumda da <strong>determinant</strong> 1’dir. Genel bir matriste birim karenin dört köşesinin yeni yerlerini bulup işaretli alanı hesaplarsan ad − bc elde edersin. Bu sayının büyüklüğü alanın kaç katına çıktığını, işareti ise köşeleri dolaşma yönünün korunup korunmadığını söyler. Sıfır çıkarsa şekil bir doğruya ya da tek noktaya çökmüştür.",
+      "heading": "Alanla yönü ayrı oku",
+      "body": "Üst kenarın sağa kaydığı bir kesmede alt kenarın boyu ve dik yükseklik aynı kalır. <strong>Determinantın</strong> mutlak değeri alanın kaç katına çıktığını söyler. Eksi işareti köşeleri artık ters yönde dolaştığını gösterir.",
       "formula": "½[a(c + d) − (a + b)c + (a + b)d − b(c + d)] = ad − bc,   det(AB) = det A · det B",
-      "formulaNote": "Birim karenin köşelerini sırayla (0, 0), (a, c), (a + b, c + d) ve (b, d) konumlarına taşı. Soldaki alan hesabında terimleri sadeleştir. Yatay kesme için a = d = 1, b = k ve c = 0 koy."
+      "formulaNote": "Birim karenin köşelerini sırayla (0, 0), (a, c), (a + b, c + d) ve (b, d) konumlarına taşı. Soldaki alan hesabında terimleri sadeleştir. Yatay kesme için a = d = 1, b = k ve c = 0 koy.",
+      "further": [
+        "Bir noktayı (x + ky, y) konumuna taşı. Tabanda y = 0 olduğu için hiçbir şey kıpırdamaz. Birim karenin tepesinde y = 1, dolayısıyla kayma k olur. Ortadaki sıra k/2 kadar yer değiştirir. Bu dönüşümün sütunları (1, 0) ile (k, 1). Tabanı ve yüksekliği birer birim olan bir paralelkenar kurarlar. k yerine −k yazınca şekil öteki yana yatar. Her iki durumda da <strong>determinant</strong> 1’dir. Genel bir matriste birim karenin dört köşesinin yeni yerlerini bulup işaretli alanı hesaplarsan ad − bc elde edersin. Bu sayının büyüklüğü alanın kaç katına çıktığını, işareti ise köşeleri dolaşma yönünün korunup korunmadığını söyler. Sıfır çıkarsa şekil bir doğruya ya da tek noktaya çökmüştür."
+      ],
+      "more": "Üst kenar kayarken alan neden korunur?",
+      "advancedFormula": true
     },
     {
-      "heading": "Sıra önemlidir; öteleme bir boyut ister",
-      "body": "Bir dönüşümün ardından ötekini uygulamak, matrislerini çarpmaktır ve sağdaki ilk uygulanır: ABx = A(Bx). Sayılarda 2·3 = 3·2'dir; matrislerde genellikle AB ≠ BA. İkinci sekmenin varsayılanında A = [1 −1; 1 1] (√2 ölçekli 45° dönme) ve B = [1 1; 0 1] (yatay kesme) için AB = [1 0; 1 2], BA = [2 0; 1 1] çıkar. Sıra değişince değişmeyen tek şey alan çarpanıdır: iki determinant da 2. Öteleme doğrusal olmadığı için 2×2 matrise sığmaz; (x, y) noktasını (x, y, 1) yazınca öteleme de bir matris çarpımına dönüşür. Dördüncü sekmenin grafik hattı ölçek ve dönmeyi bir p noktasına göre kurar: S<sub>p</sub> = T(p)·S·T(−p).",
+      "heading": "Önce döndürsen ne değişir?",
+      "body": "Bir oku iki katına uzatıp sonra döndürmek kolaydır. Yalnız yatay bileşeni uzatıyorsan sıra önem kazanır. Önce döndürmek, okun hangi parçasının yatay kalacağını da değiştirir.",
       "formula": "T(tₓ, tᵧ) = [1 0 tₓ; 0 1 tᵧ; 0 0 1],   önce S, sonra R, sonra T:  M = T·R·S",
-      "formulaNote": "Son satır (0, 0, 1) kaldıkça dönüşüm afindir: doğruları ve paralelliği korur. Perspektif izdüşümü bu satırı değiştirir; sayfa onu modellemez."
+      "formulaNote": "Son satır (0, 0, 1) kaldıkça dönüşüm afindir: doğruları ve paralelliği korur. Perspektif izdüşümü bu satırı değiştirir; sayfa onu modellemez.",
+      "further": [
+        "Bir dönüşümün ardından ötekini uygulamak, matrislerini çarpmaktır ve sağdaki ilk uygulanır: ABx = A(Bx). Sayılarda 2·3 = 3·2'dir; matrislerde genellikle AB ≠ BA. İkinci sekmenin varsayılanında A = [1 −1; 1 1] (√2 ölçekli 45° dönme) ve B = [1 1; 0 1] (yatay kesme) için AB = [1 0; 1 2], BA = [2 0; 1 1] çıkar. Sıra değişince değişmeyen tek şey alan çarpanıdır: iki determinant da 2. Öteleme doğrusal olmadığı için 2×2 matrise sığmaz; (x, y) noktasını (x, y, 1) yazınca öteleme de bir matris çarpımına dönüşür. Dördüncü sekmenin grafik hattı ölçek ve dönmeyi bir p noktasına göre kurar: S<sub>p</sub> = T(p)·S·T(−p)."
+      ],
+      "more": "Sıra önemlidir; öteleme bir boyut ister",
+      "advancedFormula": true
     },
     {
-      "heading": "Yalnızca uzayan oklar: iki yoldan özvektör",
-      "body": "Çoğu ok dönüşümde hem boyunu hem yönünü değiştirir. <strong>Özvektörler</strong> ise kendi doğrultularında kalır, yalnızca λ kadar uzar, kısalır ya da ters döner. Üçüncü sekme bunları iki ayrı yoldan bulur. Tarama, v = (cos θ, sin θ) okunu 1° adımlarla döndürür ve v ile Av arasındaki α açısının 0'dan (λ &gt; 0) ya da ±180°'den (λ &lt; 0) geçtiği yerleri arar; bunun için v × Av'nin işaret değiştirdiği noktayı iki örnek arasında doğrusal ara değerle bulur. Kuram ise Av = λv'yi (A − λI)v = 0 diye yazar: sıfırdan farklı çözüm için A − λI tekil olmalıdır. Δ &gt; 0 iki gerçel doğrultu, Δ &lt; 0 hiç gerçel doğrultu yok (dönme benzeri), Δ = 0 ise tekrarlı kök demektir; tekrarlı kökte tek doğrultu kalabilir ve matris köşegenleşmez.",
+      "heading": "Doğrusu değişmeyen oku bul",
+      "body": "Dönüşümden sonra bir ok kendi doğrusu üzerinde kalabilir. Sıfırdan farklı böyle bir oka <strong>özvektör</strong> denir. Boyunu ve yönünü belirleyen çarpana da özdeğer denir. Eksi çarpan okun yönünü tersine çevirir.",
       "formula": "det(A − λI) = λ² − (a + d)λ + (ad − bc) = 0,   Δ = (a + d)² − 4(ad − bc)",
-      "formulaNote": "a + d iz, ad − bc determinanttır: λ₁ + λ₂ = iz, λ₁λ₂ = det. Tarama bu denklemi hiç kullanmaz; iki yolun aynı doğrultuya varması bir denetimdir."
+      "formulaNote": "a + d iz, ad − bc determinanttır: λ₁ + λ₂ = iz, λ₁λ₂ = det. Tarama bu denklemi hiç kullanmaz; iki yolun aynı doğrultuya varması bir denetimdir.",
+      "further": [
+        "Çoğu ok dönüşümde hem boyunu hem yönünü değiştirir. <strong>Özvektörler</strong> ise kendi doğrultularında kalır, yalnızca λ kadar uzar, kısalır ya da ters döner. Üçüncü sekme bunları iki ayrı yoldan bulur. Tarama, v = (cos θ, sin θ) okunu 1° adımlarla döndürür ve v ile Av arasındaki α açısının 0'dan (λ &gt; 0) ya da ±180°'den (λ &lt; 0) geçtiği yerleri arar; bunun için v × Av'nin işaret değiştirdiği noktayı iki örnek arasında doğrusal ara değerle bulur. Kuram ise Av = λv'yi (A − λI)v = 0 diye yazar: sıfırdan farklı çözüm için A − λI tekil olmalıdır. Δ &gt; 0 iki gerçel doğrultu, Δ &lt; 0 hiç gerçel doğrultu yok (dönme benzeri), Δ = 0 ise tekrarlı kök demektir; tekrarlı kökte tek doğrultu kalabilir ve matris köşegenleşmez."
+      ],
+      "more": "Yalnızca uzayan oklar: iki yoldan özvektör",
+      "advancedFormula": true
     },
     {
-      "heading": "Kuvvet yinelemesi neden |λ₂/λ₁| hızında yakınsar?",
-      "body": "İki gerçel özvektör varsa her başlangıç oku x₀ = c₁v₁ + c₂v₂ diye yazılır. A'yı k kez uygulamak her bileşeni kendi özdeğerinin kuvvetiyle çarpar: Aᵏx₀ = λ₁ᵏ[c₁v₁ + c₂(λ₂/λ₁)ᵏv₂]. |λ₁| &gt; |λ₂| ise köşeli parantezin içindeki v₂ payı her adımda |λ₂/λ₁| katına iner ve ok v₁'e döner; normalize etmek yalnızca boyu ayarlar. Sayfa bu yüzden ardışık iki ok arasındaki açının sinüsünü (dₖ) izler: oranı dₖ₊₁/dₖ kuramdaki |λ₂/λ₁|'e oturur. Aynı hesap Markov zincirinde de geçerlidir: geçiş matrisinin en büyük özdeğeri 1'dir, durağan dağılım onun özvektörüdür ve hata her adımda ikinci en büyük |λ| kadar küçülür. c₁ = 0 ise, yani başlangıç tam v₂ üzerindeyse, kesin aritmetikte yineleme v₁'i hiç bulamaz. Kayan noktada 10⁻¹⁶ düzeyindeki yuvarlama kalıntısı her adımda |λ₁/λ₂| katına büyüyüp oku sonunda v₁'e çevirebilir; ama bunun için durma ölçütünün beklemesi gerekir.",
+      "heading": "İşlemi art arda uygula",
+      "body": "İki bağımsız özvektörden biri her adımda üç, diğeri iki katına çıksın. İkisini de içeren bir okun ikinci bileşeni ilkine göre her seferinde 2/3 oranında küçülür. Okun doğrultusu ilkine yaklaşır.",
       "formula": "xₖ₊₁ = Axₖ / |Axₖ|,   dₖ₊₁/dₖ → |λ₂/λ₁|,   adım sayısı ≈ log(10⁻¹⁰/d₁) / log|λ₂/λ₁|",
-      "formulaNote": "Hata her adımda sabit bir oranla küçüldüğü için log₁₀ dₖ grafiği düz bir doğrudur (doğrusal yakınsama). |λ₂/λ₁| = 1 ise yakınsama yoktur."
+      "formulaNote": "Hata her adımda sabit bir oranla küçüldüğü için log₁₀ dₖ grafiği düz bir doğrudur (doğrusal yakınsama). |λ₂/λ₁| = 1 ise yakınsama yoktur.",
+      "further": [
+        "İki gerçel özvektör varsa her başlangıç oku x₀ = c₁v₁ + c₂v₂ diye yazılır. A'yı k kez uygulamak her bileşeni kendi özdeğerinin kuvvetiyle çarpar: Aᵏx₀ = λ₁ᵏ[c₁v₁ + c₂(λ₂/λ₁)ᵏv₂]. |λ₁| &gt; |λ₂| ise köşeli parantezin içindeki v₂ payı her adımda |λ₂/λ₁| katına iner ve ok v₁'e döner; normalize etmek yalnızca boyu ayarlar. Sayfa bu yüzden ardışık iki ok arasındaki açının sinüsünü (dₖ) izler: oranı dₖ₊₁/dₖ kuramdaki |λ₂/λ₁|'e oturur. Aynı hesap Markov zincirinde de geçerlidir: geçiş matrisinin en büyük özdeğeri 1'dir, durağan dağılım onun özvektörüdür ve hata her adımda ikinci en büyük |λ| kadar küçülür. c₁ = 0 ise, yani başlangıç tam v₂ üzerindeyse, kesin aritmetikte yineleme v₁'i hiç bulamaz. Kayan noktada 10⁻¹⁶ düzeyindeki yuvarlama kalıntısı her adımda |λ₁/λ₂| katına büyüyüp oku sonunda v₁'e çevirebilir; ama bunun için durma ölçütünün beklemesi gerekir.",
+        "<strong>Bir özdeğer negatifse onuncu adımda ne olur?</strong>",
+        "Satırları (1, 2) ve (1, 0) olan A matrisinin özdeğerlerini bul. Özvektörlerin doğrultularını açıyla ifade et. A = PDP⁻¹ ayrışımından A¹⁰’u hesapla. İlk okun açısı 100° ve ilk yön değişimi d₁ ≈ 0,96 iken dₖ değerinin 10⁻¹⁰’un altına kaç adımda ineceğini kestir. Özvektör deneyinde <strong>Bir negatif özdeğer</strong> örneğiyle karşılaştır.",
+        "İz 1 + 0 = 1, determinant 1·0 − 2·1 = −2. Karakteristik denklem λ² − λ − 2 = (λ − 2)(λ + 1) = 0; Δ = 1 + 8 = 9 &gt; 0, yani iki gerçel kök: λ₁ = 2, λ₂ = −1. Denetim: λ₁ + λ₂ = 1 = iz, λ₁λ₂ = −2 = det.",
+        "λ₁ = 2: A − 2I = [−1 2; 1 −2], iki satır da x = 2y der; v₁ = (2, 1), açısı arctan(1/2) = 26.57°. λ₂ = −1: A + I = [2 2; 1 1], x = −y; v₂ = (1, −1), doğrultusu −45°, yani 135°. λ₂ eksi olduğu için Av₂ = −v₂: ok aynı doğruda kalır ama ters döner, taramada α = ±180° görünür.",
+        "P = [2 1; 1 −1] (sütunlar v₁, v₂), det P = −3, P⁻¹ = (1/3)[1 1; 1 −2], D = diag(2, −1). Aⁿ = PDⁿP⁻¹ = (1/3)[2ⁿ⁺¹ + (−1)ⁿ, 2ⁿ⁺¹ − 2(−1)ⁿ; 2ⁿ − (−1)ⁿ, 2ⁿ + 2(−1)ⁿ]. n = 1 için A'nın kendisi çıkar. n = 10 için A¹⁰ = [683 682; 341 342]; denetim: det = 683·342 − 682·341 = 1024 = (−2)¹⁰. Sayfa P'nin sütunlarını birim uzunluğa ölçekler, [0.894 0.707; 0.447 −0.707]; ölçek PDP⁻¹'i değiştirmez.",
+        "Yineleme: Aᵏx₀ = 2ᵏ[c₁v₁ + c₂(−1/2)ᵏv₂]. v₂ payı ve onunla birlikte yön değişimi dₖ her adımda yarıya iner. 0.96·(1/2)ⁿ &lt; 10⁻¹⁰ için n &gt; log₂(0.96·10¹⁰) ≈ 33.2; ilk adımı da sayınca yaklaşık 35 adım. 10 basamak doğruluk, özdeğer oranı 1/2 iken adım başına log₁₀2 ≈ 0.30 basamak demektir.",
+        "Özdeğerler 2 ve −1, öz doğrultular yaklaşık 26,57° ve 135°’dir. A¹⁰ matrisinin satırları (683; 682) ve (341; 342) olur. −1 özdeğerinin bileşeni her adımda yön değiştirirken 2 özdeğerininki her adımda iki kat büyür. Başlangıçta iki bileşen de varsa küçük bileşenin göreli ağırlığının yarıya indiğini çizimde izleyebilirsin."
+      ],
+      "more": "Kuvvet yinelemesi neden |λ₂/λ₁| hızında yakınsar?",
+      "advancedFormula": true
     }
   ],
   "lab": {
-    "intro": "Önce <strong>Hazır dönüşüm</strong> menüsünde <strong>Yatay kesme</strong> seç. Ara değer t = 1 iken k’yı 1’den −1’e götür. Evin çatısını ve alan oranını birlikte izle. Sütunlardan hangisi hareket ediyor? Aynı deneyi yansımayla tekrarla. Alanın büyüklüğü yine korunuyor. Bu kez köşelerin dolaşım yönünü de izlersen aradaki farkı görebilirsin. Sonraki deneylerde iki işlemin sırasını değiştirip aynı dönüşümü tekrar tekrar uygulayacaksın.",
+    "intro": "Yatay kesmede karenin yüksekliğini sabit tutmuştun. Şimdi <strong>Hazır dönüşüm</strong> menüsünden bir yansıma seç. Karenin köşelerini aynı sırayla dolaş. Alanla yönü aynı anda okuyabildiğin sayıyı bul.",
     "experiments": [
       {
-        "title": "Aynanın imzası ve doğrusal yolun tuzağı",
-        "predict": "Mozaiği sağa ve sola yatırırken determinant 1 kaldı. Evi aynaya yansıtınca işaret ne olur? Başlangıç ile yansıma arasındaki tam orta karede evi nasıl görmeyi beklersin?",
+        "title": "Aynadaki köşelerin sırası",
+        "predict": "Aynadaki kare aynı büyüklükte. Determinant yine +1 mi çıkar?",
         "do": "01'de Hazır dönüşüm menüsünden 'Bir doğruya göre yansıma'yı seç (Ayna doğrusunun açısı φ 30°). Kartları ve durum satırını oku, sonra Ara değer t'yi 0.50'ye çek. Ardından 'Dönme'yi seçip Dönme açısı θ'yı 180°'ye getir, t'yi yeniden 0.50 yap. En son 'Bir doğruya dik izdüşüm'ü seç.",
-        "observe": "Yansımada det ölçülen −1.000, formül −1.000, fark 0; Yönelim 'ters döner (det &lt; 0)'; Aî = (0.500, 0.866), Aĵ = (0.866, −0.500); 'Şeklin alan oranı (işaretli)' −1.000 ve birim kare içindeki yay saat yönünde döner. Durum satırı 'det(M(t)) = 1 − 2.000t, t = 0.500 anında sıfırdan geçer' der; t = 0.50'de ev 30.00° açılı ayna doğrusuna ezilir. 180° dönmede det 1.000, ama yol 1 − 4.000t + 4.000t² olur ve t = 0.50'de M(t) sıfır matrise iner: bütün düzlem tek noktaya çöker. İzdüşümde rank · iz '1 · 1.000', alan oranı 0.000.",
-        "explain": "Alan oranı işaretli bir orandır: büyüklüğü 1 (alan korunur), eksisi aynayı kaydeder. Yansımada M(0.5) = (I + F)/2 tam olarak ayna doğrusuna dik izdüşümdür; det'in +1'den −1'e geçerken 0'a uğraması kaçınılmazdır, çünkü det süreklidir. 180° dönmede ise çöküş yalnızca <em>doğrusal ara değerin</em> sonucudur: M(t) = (1 − 2t)I. Dönme açısını 0'dan 180°'ye artıran bir yol boyunca det hep 1 kalırdı. Ara değer t bir animasyon kolaylığıdır, dönüşümün 'gerçek' yolu değildir."
+        "observe": "Yansımada alan oranının mutlak değeri 1, determinant −1. Ara konumda iki boyut tek doğruya inince determinant sıfırdan geçiyor.",
+        "explain": "Alan oranı işaretli bir orandır: büyüklüğü 1 (alan korunur), eksisi aynayı kaydeder. Yansımada M(0.5) = (I + F)/2 tam olarak ayna doğrusuna dik izdüşümdür; det'in +1'den −1'e geçerken 0'a uğraması kaçınılmazdır, çünkü det süreklidir. 180° dönmede ise çöküş yalnızca <em>doğrusal ara değerin</em> sonucudur: M(t) = (1 − 2t)I. Dönme açısını 0'dan 180°'ye artıran bir yol boyunca det hep 1 kalırdı. Ara değer t bir animasyon kolaylığıdır, dönüşümün 'gerçek' yolu değildir.",
+        "id": "deney-aynanin-imzasi-ve-dogrusal-yolun-tuzagi"
       },
       {
-        "title": "Önce hangisi, geri dönülebilir mi?",
-        "predict": "Varsayılan A (√2 ölçekli 45° dönme) ve B (yatay kesme) için AB ile BA aynı mı? Determinantı 0.020 olan bir matrisle Ax = b'yi çözerken b₂'yi 0.25 oynatmak çözümü ne kadar oynatır?",
+        "title": "İki işlemin sırasını değiştir",
+        "predict": "İki işlem aynı alanı veriyorsa her köşeyi de aynı yere mi götürür?",
         "do": "02'yi sıfırla ve iki çarpım tablosunu karşılaştır. B hazır menüsünden '90° dönme [0 −1; 1 0]'ı seç. Sonra Sıfırla'ya basıp A hazır menüsünden 'Neredeyse tekil [1 1; 1 1.02]'yi seç; b₁ = 1.00, b₂ = 1.00 yap ve b₂'yi bir adım, 1.25'e çıkar. En son A'yı 'Tekil [1 2; 0.5 1]' yapıp b₂'yi 0.50'ye indir.",
-        "observe": "Varsayılanda AB = [1.000 0.000; 1.000 2.000], BA = [2.000 0.000; 1.000 1.000], en büyük |AB − BA| girdisi 1.000; det(AB) · det(BA) yine 2.000 · 2.000. B = 90° dönme olunca 0.000 (değişmeli). Neredeyse tekil A'da A⁻¹ = [51.000 −50.000; −50.000 50.000] ve koşul sayısı σ₁/σ₂ = 202.015 (uyarıyla). b = (1, 1) iken x = (1.000, 0.000); b₂ = 1.25'te x = (−11.500, 12.500). Tekil A'da not 'Gauss–Jordan 2. sütunda pivot bulamadı' der; b₂ = 1.25'te doğrular paralel (çözüm yok), b₂ = 0.50'de 'aynı doğru' (sonsuz çözüm).",
-        "explain": "Kesme ile dönmenin sırası evi farklı yerlere taşır; iki dönme-ölçekleme ise karmaşık sayı çarpımları gibi değişmelidir. Determinantlar sayı olduğu için sıradan bağımsız çarpılır. Neredeyse tekil matrisin iki satırı neredeyse paralel iki doğrudur: sağ taraftaki 0.25'lik oynama, kesişim noktasını yaklaşık 17.7 birim kaydırır. Koşul sayısı bu büyütmenin ölçüsüdür. Tam tekil durumda ise tek bir çözüm hiç yoktur: b ya iki doğruyu paralel bırakır ya da üst üste bindirir."
+        "observe": "Başlangıçta iki çarpımın determinantı da 2. Buna rağmen sol üst girişler 1 ve 2. İkinci işlemi çeyrek tura çevirince matrisler çakışıyor.",
+        "explain": "Kesme ile dönmenin sırası evi farklı yerlere taşır; iki dönme-ölçekleme ise karmaşık sayı çarpımları gibi değişmelidir. Determinantlar sayı olduğu için sıradan bağımsız çarpılır. Neredeyse tekil matrisin iki satırı neredeyse paralel iki doğrudur: sağ taraftaki 0.25'lik oynama, kesişim noktasını yaklaşık 17.7 birim kaydırır. Koşul sayısı bu büyütmenin ölçüsüdür. Tam tekil durumda ise tek bir çözüm hiç yoktur: b ya iki doğruyu paralel bırakır ya da üst üste bindirir.",
+        "id": "deney-once-hangisi-geri-donulebilir-mi"
       },
       {
-        "title": "Yalnızca uzayan oklar",
-        "predict": "[1 2; 1 0] matrisinde kendi doğrultusunda kalan oklar var mı; varsa biri ters dönüyor mu? [1 −1; 1 1] ve [1 1; 0 1] için ne beklersin?",
+        "title": "Yönü ters dönen ok",
+        "predict": "Bir ok geri dönüyorsa yine de özvektör olabilir mi?",
         "do": "03'te Hazır durum 'Bir negatif özdeğer [1 2; 1 0]'ı seç ve Taramayı oynat; α grafiğinde 0 ve ±180° geçişlerini izle, tabloyu oku. Sonra sırayla 'Karmaşık (dönme benzeri) [1 −1; 1 1]' ve 'Tekrarlı, tek doğrultu [1 1; 0 1]' hazırlarını seç; karakteristik denklem kutusunu, tabloyu ve köşegenleştirme notunu oku.",
-        "observe": "Negatif özdeğerde denklem λ² − 1.000λ − 2.000 = 0, Δ = 9.000, λ₁ = 2.000, λ₂ = −1.000. Tablo: v₁ ölçülen 26.56°, kuram 26.57°, fark '−1.4 × 10⁻³° · −2.5 × 10⁻⁴'; v₂ 135.00° / 135.00°, λ −1.000 (orada Av, v'nin tersine bakar). Dönme benzeri matriste Δ = −4.000, λ = 1.000 ± 1.000 i, |λ| = 1.414, arg λ = 45.00°; tarama 'α hiç 0 ya da ±180 olmadı' der, |α| her yerde 45.00°. Tekrarlı kökte tek satır 'v (çift kök, teğet)' 0.00° / 0.00° kalır ve not 'Köşegenleşmez' yazar.",
-        "explain": "Tarama 1° aralıklı örnekler arasında doğrusal ara değer kullandığı için 26.565°'lik gerçek doğrultuyu binde bir derece hatayla bulur; 45° ve 135° gibi ızgaraya denk gelen doğrultularda fark tam 0'dır. [1 −1; 1 1] her oku 45° döndürüp √2 kat büyütür: hiçbir ok yerinde kalmaz, özdeğerler karmaşık eşleniktir ve 1 + i sayısıyla çarpmanın matrisidir. Kesmede v × Av = −sin²θ olur: α eğrisi sıfıra yalnızca dokunur, işaret değiştirmez. Burada dokunma noktası 0° zaten bir örnektir; ızgaraya denk gelmeyen bir teğet noktayı sayfa üç örnekten geçen parabolün tepesiyle bulur."
+        "observe": "135° doğrultusundaki ok −1 ile çarpılıyor. Diğer doğrultuda yaklaşık 26,57°’lik ok aynı yönde iki katına uzuyor.",
+        "explain": "Tarama 1° aralıklı örnekler arasında doğrusal ara değer kullandığı için 26.565°'lik gerçek doğrultuyu binde bir derece hatayla bulur; 45° ve 135° gibi ızgaraya denk gelen doğrultularda fark tam 0'dır. [1 −1; 1 1] her oku 45° döndürüp √2 kat büyütür: hiçbir ok yerinde kalmaz, özdeğerler karmaşık eşleniktir ve 1 + i sayısıyla çarpmanın matrisidir. Kesmede v × Av = −sin²θ olur: α eğrisi sıfıra yalnızca dokunur, işaret değiştirmez. Burada dokunma noktası 0° zaten bir örnektir; ızgaraya denk gelmeyen bir teğet noktayı sayfa üç örnekten geçen parabolün tepesiyle bulur.",
+        "id": "deney-yalnizca-uzayan-oklar"
       },
       {
-        "title": "Aynı oran iki kez: kuvvet yinelemesi ve Markov",
-        "predict": "Özdeğerleri 3 ve 1 olan matriste kuvvet yinelemesi kaç adımda yakınsar; özdeğerler 2.339 ve 1.261 olunca daha mı hızlı, daha mı yavaş? Bir hava zincirinde uzun dönem dağılımı yinelemeyle mi, özvektörle mi bulursun?",
+        "title": "Hangi yön ağır basar?",
+        "predict": "Başlangıç okunu baskın doğrultuya dik seçersen yine aynı yöne yaklaşır mısın?",
         "do": "03'ü sıfırla ve Yakınsayana dek'e bas. Hazır durumu 'Yakın özdeğerler [2 0.5; 0.5 1.6]' yapıp tekrarla. Sonra simetrik hazıra dön ve Başlangıç oku x₀'ın açısı'nı 135°'ye getir. Ardından 04'te Uygulama seç menüsünden 'Markov zinciri ve durağan dağılım'ı seç (Hava, Kesin durum 1); en son Hazır zincir 'Dönemli (2 durum)'.",
-        "observe": "Simetrik [2 1; 1 2]: Adım sayısı '22 · yakınsadı', λ₁ tahmini 3.000, ölçülen oran 0.333, kuram 0.333 (fark −7.9 × 10⁻⁸), bulunan doğrultu 45.00°. Yakın özdeğerler: 39 adım, oran 0.539 / 0.539. x₀ = 135°'de Adım sayısı '1 · durdu, v₂ üzerinde', λ₁ tahmini 1.000, doğrultu '135.00° · 45.00°'; durum satırı c₁ = 0 der. Markov Hava: 37 adım, π = (0.457, 0.283, 0.261), λ = 1 özvektörüyle fark 4.8 × 10⁻¹³; oran 0.473, kuram 0.473 (diğer λ: 0.473, 0.127). Dönemli zincir 'yakınsamadı (500 adım)' der; durağan dağılım yine (0.500, 0.500).",
-        "explain": "Oran 1/3 iken her adım hatayı üçte birine indirir; 10 basamak için yaklaşık 10/log₁₀3 ≈ 21 adım gerekir. Oran 0.539'da adım sayısı neredeyse iki katıdır. 135° ikinci öz doğrultudur (c₁ = 0): ok ilk adımda dönmez, durma ölçütü hemen sağlanır, yineleme λ₂ = 1'de kalır. 10⁻¹⁶'lık yuvarlama kalıntısı, durdurulmasaydı oku yaklaşık 40 adımda 45°'ye çevirirdi. Markov'da π, Pᵀ'nin λ = 1 özvektörüdür (kesin 21/46, 13/46, 12/46); hızı ikinci en büyük |λ| = (0.6 + √0.12)/2 belirler. Dönemli zincirde ikinci özdeğer −1'dir; olasılık iki durum arasında sonsuza dek gidip gelir."
+        "observe": "Simetrik örnekte olağan başlangıç 22 adımda 45°’ye yaklaşıyor. 135°’den başlayan ok zaten öteki özdoğrultuda kalıyor.",
+        "explain": "Oran 1/3 iken her adım hatayı üçte birine indirir; 10 basamak için yaklaşık 10/log₁₀3 ≈ 21 adım gerekir. Oran 0.539'da adım sayısı neredeyse iki katıdır. 135° ikinci öz doğrultudur (c₁ = 0): ok ilk adımda dönmez, durma ölçütü hemen sağlanır, yineleme λ₂ = 1'de kalır. 10⁻¹⁶'lık yuvarlama kalıntısı, durdurulmasaydı oku yaklaşık 40 adımda 45°'ye çevirirdi. Markov'da π, Pᵀ'nin λ = 1 özvektörüdür (kesin 21/46, 13/46, 12/46); hızı ikinci en büyük |λ| = (0.6 + √0.12)/2 belirler. Dönemli zincirde ikinci özdeğer −1'dir; olasılık iki durum arasında sonsuza dek gidip gelir.",
+        "id": "deney-ayni-oran-iki-kez-kuvvet-yinelemesi-ve-markov"
       }
     ]
   },
@@ -98,15 +134,13 @@ window.ACELYA_DIGEST["matris-donusumleri"] = {
     }
   ],
   "worked": {
-    "title": "Bir özdeğer negatifse onuncu adımda ne olur?",
-    "prompt": "Satırları (1, 2) ve (1, 0) olan A matrisinin özdeğerlerini bul. Özvektörlerin doğrultularını açıyla ifade et. A = PDP⁻¹ ayrışımından A¹⁰’u hesapla. İlk okun açısı 100° ve ilk yön değişimi d₁ ≈ 0,96 iken dₖ değerinin 10⁻¹⁰’un altına kaç adımda ineceğini kestir. Özvektör deneyinde <strong>Bir negatif özdeğer</strong> örneğiyle karşılaştır.",
+    "title": "Bir çıkartmanın yeni köşeleri",
+    "prompt": "Sağ ok (1, 0), yukarı ok (2, 1) oluyor. Birim karenin sağ üst köşesi nereye gider? Alanı ne olur?",
+    "result": "Taban 1, yüksekliği veren ikinci koordinat da 1. Köşe iki birim kaydı ama alan hâlâ 1 birimkare.",
     "steps": [
-      "İz 1 + 0 = 1, determinant 1·0 − 2·1 = −2. Karakteristik denklem λ² − λ − 2 = (λ − 2)(λ + 1) = 0; Δ = 1 + 8 = 9 &gt; 0, yani iki gerçel kök: λ₁ = 2, λ₂ = −1. Denetim: λ₁ + λ₂ = 1 = iz, λ₁λ₂ = −2 = det.",
-      "λ₁ = 2: A − 2I = [−1 2; 1 −2], iki satır da x = 2y der; v₁ = (2, 1), açısı arctan(1/2) = 26.57°. λ₂ = −1: A + I = [2 2; 1 1], x = −y; v₂ = (1, −1), doğrultusu −45°, yani 135°. λ₂ eksi olduğu için Av₂ = −v₂: ok aynı doğruda kalır ama ters döner, taramada α = ±180° görünür.",
-      "P = [2 1; 1 −1] (sütunlar v₁, v₂), det P = −3, P⁻¹ = (1/3)[1 1; 1 −2], D = diag(2, −1). Aⁿ = PDⁿP⁻¹ = (1/3)[2ⁿ⁺¹ + (−1)ⁿ, 2ⁿ⁺¹ − 2(−1)ⁿ; 2ⁿ − (−1)ⁿ, 2ⁿ + 2(−1)ⁿ]. n = 1 için A'nın kendisi çıkar. n = 10 için A¹⁰ = [683 682; 341 342]; denetim: det = 683·342 − 682·341 = 1024 = (−2)¹⁰. Sayfa P'nin sütunlarını birim uzunluğa ölçekler, [0.894 0.707; 0.447 −0.707]; ölçek PDP⁻¹'i değiştirmez.",
-      "Yineleme: Aᵏx₀ = 2ᵏ[c₁v₁ + c₂(−1/2)ᵏv₂]. v₂ payı ve onunla birlikte yön değişimi dₖ her adımda yarıya iner. 0.96·(1/2)ⁿ &lt; 10⁻¹⁰ için n &gt; log₂(0.96·10¹⁰) ≈ 33.2; ilk adımı da sayınca yaklaşık 35 adım. 10 basamak doğruluk, özdeğer oranı 1/2 iken adım başına log₁₀2 ≈ 0.30 basamak demektir."
-    ],
-    "result": "Özdeğerler 2 ve −1, öz doğrultular yaklaşık 26,57° ve 135°’dir. A¹⁰ matrisinin satırları (683; 682) ve (341; 342) olur. −1 özdeğerinin bileşeni her adımda yön değiştirirken 2 özdeğerininki her adımda iki kat büyür. Başlangıçta iki bileşen de varsa küçük bileşenin göreli ağırlığının yarıya indiğini çizimde izleyebilirsin."
+      "Sağ üst köşeye ulaşmak için iki oktan da birer tane gerekir.",
+      "Yeni okları topla. (1, 0) + (2, 1) = (3, 1)."
+    ]
   },
   "misconceptions": [
     {
@@ -178,37 +212,37 @@ window.ACELYA_DIGEST["matris-donusumleri"] = {
   },
   "quiz": [
     {
-      "question": "01'de Hazır dönüşüm 'Dönme', θ = 180° seçili. Ara değer t'yi 0'dan 1'e götürürken det(M(t)) nasıl değişir?",
-      "options": [
-        "Hep 1 kalır, çünkü dönme alanı korur",
-        "(1 − 2t)² olur: t = 0.50'de sıfıra iner, ev bir an tek noktaya çöker",
-        "1 − 2t olur: t = 0.50'den sonra ev aynalanır",
-        "t² olur: 0'dan başlayıp 1'e çıkar"
-      ],
+      "question": "Yukarı ok (3, 1) oldu. Sağ ok aynı kaldı. (0, 2) nereye gider?",
       "answer": 1,
-      "explanation": "180° dönme −I'dır, bu yüzden M(t) = (1 − t)I + t(−I) = (1 − 2t)I ve det = (1 − 2t)². Durum satırı bunu '1 − 4.000t + 4.000t²' diye yazar. Bu, girdilerin doğrusal ara değerinden gelir: dönme açısını 0'dan 180°'ye artıran bir yolda det hep 1 kalırdı. Bir yansıma için ise durum farklıdır: +1'den −1'e giden her sürekli yol 0'dan geçer."
+      "options": [
+        "(3, 2)",
+        "(6, 2)",
+        "(3, 1)",
+        "(2, 6)"
+      ],
+      "explanation": "İki kez yeni yukarı oku eklemek gerekir."
     },
     {
-      "question": "Bir matrisin özdeğerleri için |λ₂/λ₁| = 0.9 olsun. Kuvvet yinelemesinin yön hatasını 10⁻¹⁰ kat küçültmesi için yaklaşık kaç adım gerekir?",
-      "options": [
-        "Yaklaşık 22",
-        "Yaklaşık 100",
-        "Yaklaşık 220",
-        "Yaklaşık 2200"
-      ],
+      "question": "Determinant −2 ise alanı 3 olan üçgenin yeni alanı nedir?",
       "answer": 2,
-      "explanation": "Hata her adımda 0.9 ile çarpılır: 0.9ⁿ = 10⁻¹⁰ ⇒ n = 10 / (−log₁₀0.9) ≈ 10 / 0.046 ≈ 218. Oran 1/3 iken aynı hesap 10 / 0.477 ≈ 21 verir; sayfa simetrik [2 1; 1 2] için 22 adım gösterir. Oran 1'e yaklaştıkça adım sayısı 1/(1 − oran) gibi patlar; sayfa en çok 300 adım dener."
+      "options": [
+        "−6 birimkare",
+        "3 birimkare",
+        "6 birimkare",
+        "1,5 birimkare"
+      ],
+      "explanation": "Alan oranı mutlak değerdir. 2 ile 3’ü çarparız."
     },
     {
-      "question": "Kesme matrisi [1 1; 0 1]'in iki özdeğeri de 1'dir. Birim çemberin görüntüsü olan elipsin yarı eksenleri (tekil değerler) kaçtır?",
-      "options": [
-        "1 ve 1, çünkü özdeğerler 1",
-        "Yaklaşık 1.618 ve 0.618",
-        "2 ve 0.5",
-        "√2 ve √2"
-      ],
+      "question": "Yatay oku değiştirmeden düşey oku da yatay yaparsan ne kaybolur?",
       "answer": 1,
-      "explanation": "σ₁σ₂ = |det A| = 1 ve σ₁² + σ₂² = AᵀA'nın izi = a² + b² + c² + d² = 3. O hâlde σ² değerleri x² − 3x + 1 = 0'ın kökleridir: (3 ± √5)/2. Karekök alınca σ₁ = φ ≈ 1.618, σ₂ = 1/φ ≈ 0.618. Elips alanı πσ₁σ₂ = π, çünkü kesme alanı korur. Simetrik olmayan matriste tekil değerler özdeğerlerden ayrılır."
+      "options": [
+        "Tüm yatay uzunluklar",
+        "İkinci bağımsız doğrultu",
+        "Başlangıç noktası",
+        "Doğrusallık"
+      ],
+      "explanation": "İki ok tek doğru üzerinde kalır. Farklı noktalar üst üste gelir."
     }
   ],
   "next": [
@@ -267,5 +301,12 @@ window.ACELYA_DIGEST["matris-donusumleri"] = {
       "question": "Sol uçta taşan üçgeni kareye yerleştirmek için döndürmek gerekir mi?",
       "description": "Üçgeni bir birim sağa taşımak yeterli. Üst sıra bir birim, orta sıra yarım birim sola kaydı. İki şeklin düşey yüksekliği aynı."
     }
+  },
+  "reading": {
+    "question": "Kenar uzadıysa karenin kapladığı yer de büyümüş müdür?",
+    "intro": "Bir deste iskambil kâğıdını masaya koy. En alttaki kartı sabit tutup üsttekileri yana it. Destenin yandan görünüşünde düz bir kenar eğik hâle geldi. Hangi iki ölçüyü alırsan bu görüntünün alanını bulabilirsin?",
+    "lens": "Alt kenarı gözden kaçırma. Üst kenar yana giderken orta sıranın ne kadar ilerlediğini ve tabana uzaklığını izle.",
+    "practice": "Karenin üst kenarını kaydır",
+    "takeaway": "Kesme sırasında her yatay sıra başka bir uzaklık kadar kayar. Sıraların genişliği ve aralarındaki mesafe değişmediği için toplam alan korunur. Yüksekliği sıfıra indirirsen tüm sıralar aynı doğruya düşer."
   }
 };

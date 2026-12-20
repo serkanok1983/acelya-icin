@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Çift Sarkaç: Kaos ve Başlangıç Koşullarına Duyarlılık</title>
-  <meta name="description" content="İki çubuk, iki top, eksiksiz bilinen iki denklem; içinde hiç rastlantı yok. Yine de milyonda bir radyan farkla başlayan kopyalar 11 saniyede birbirinden kopar. Kaosu ölç, öngörünün neden bu kadar kısa kaldığını gör.">
+  <meta name="description" content="Çift sarkacın üst çubuğu başlangıçta dikken alt çubuk onu nasıl harekete geçirir? İki salınımı tek sarkaçta birleştir.">
   <style>
     .lab {
       display: grid;
@@ -91,6 +91,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -99,7 +100,23 @@
 
 <div class="app-content">
   <h1>Çift Sarkaç: Kaos ve Başlangıç Koşullarına Duyarlılık</h1>
-  <p class="hint">Kopyalar aynı denklemlerle sallanır, yalnızca θ₂ açıları Δ kadar farklı başlar. Aradaki uzaklık d üstel büyürse ln d doğru gibi yükselir; eğimi Lyapunov üsteli λ'dır. Topları sürükleyerek ya da kaydırıcılarla başlangıç açılarını seçebilirsin; telefonda topa dokunup sürükle, boş yerde parmak sayfayı kaydırır.</p>
+  <section class="field-study" id="iki-ritim" data-after-concepts aria-labelledby="iki-ritim-baslik">
+  <h3 id="iki-ritim-baslik">Başta dik kalan çubuğu bul</h3>
+  <p>Üst çubuğa yavaş biçimin ilk katkısı hep +3°. Hızlı katkıyı −3°, 0° ve +3° yap. Her denemeyi sıfırdan başlat. İki küçük çizimdeki açıları toplayınca sağda ne görüyorsun?</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Yavaş ve hızlı iki küçük salınımın açılarının toplamıyla hareket eden çift sarkaç" aria-describedby="iki-ritim-sonuc">
+    <defs><linearGradient id="iki-ritim-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#iki-ritim-fon)"/>
+    <g id="iki-ritim-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="iki-ritim-x">Hızlı biçimin ilk katkısı <b id="iki-ritim-x-deger"></b></label>
+    <input type="range" id="iki-ritim-x" min="-3" max="3" value="-3" step="0.5" data-unit="°"></div>
+  <div class="field-row"><label for="iki-ritim-y">Yavaş çevrimin geçen kısmı <b id="iki-ritim-y-deger"></b></label>
+    <input type="range" id="iki-ritim-y" min="0" max="100" value="0" step="1" data-unit="%"></div>
+  <button type="button" id="iki-ritim-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Bir yavaş çevrim izle</button>
+  <output id="iki-ritim-sonuc" for="iki-ritim-x iki-ritim-y"></output>
+  <p>Çubuk boyları ve uç kütleleri eşit. Hızlı biçim bir yavaş çevrimde yaklaşık 2,414 tur yapıyor. Görünürlük için çizimde açıları dört kat büyüttük.</p>
+</section>
+<p>Şimdi tam denklemleri kullanan sarkaçta büyük açılara geç. Birbirine çok yakın iki başlangıcın izlerini karşılaştır.</p>
 
   <div class="lab">
     <div class="lab-stage">
@@ -181,7 +198,7 @@
             <option value="24.79">Jüpiter · 24.79</option>
           </select>
         </div>
-        <label class="check"><input type="checkbox" id="dampingCheck"> Sönüm (hava direnci) açık</label>
+        <label class="check" for="dampingCheck"><input type="checkbox" id="dampingCheck"> Sönüm (hava direnci) açık</label>
         <div class="field" id="dampingField" hidden>
           <label for="dampingRange">Sönüm katsayısı b <output id="bOut" for="dampingRange">0.05 /s</output></label>
           <input type="range" id="dampingRange" min="0.01" max="0.5" step="0.01" value="0.05">
@@ -194,7 +211,7 @@
           <label for="deltaRange">θ₂ farkı Δ <output id="deltaOut" for="deltaRange">1×10⁻⁶ rad</output></label>
           <input type="range" id="deltaRange" min="0" max="24" step="1" value="9">
         </div>
-        <label class="check"><input type="checkbox" id="trailCheck" checked> İzleri göster</label>
+        <label class="check" for="trailCheck"><input type="checkbox" id="trailCheck" checked> İzleri göster</label>
         <div class="row">
           <button type="button" id="toggleBtn" aria-pressed="false">Duraklat</button>
           <button type="button" id="resetBtn">Sıfırla</button>
@@ -1083,12 +1100,82 @@
   stage.addEventListener("pointercancel", release);
 
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   [stage, chart, phase].forEach((c) => ro.observe(c));
   showInit();
   restart(false);
   resize();
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(() => {
+  const stage=document.getElementById("iki-ritim");
+  const get=s=>stage.querySelector("#iki-ritim-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  function draw(f,t){
+    const p=2*Math.PI*t/100,a=3*Math.cos(p),b=f*Math.cos((1+Math.SQRT2)*p),r=Math.SQRT2;
+    for(const [x,name,u,v,c] of [[58,"Yavaş",a,a*r,aqua],[177,"Hızlı",b,-b*r,gold],[296,"Toplam",a+b,(a-b)*r,white]]){
+      txt(x,24,name,c);line(x,42,x,164,dim,1,"4 4");
+      let X=x,Y=43;
+      for(const s of [u,v]){
+        const angle=s*Math.PI/45,U=X+54*Math.sin(angle),V=Y+54*Math.cos(angle);
+        line(X,Y,U,V,c,3);dot(U,V,7,c);X=U;Y=V;
+      }
+      txt(x,192,"Üst "+fmt(u)+"°",c,13);txt(x,217,"Alt "+fmt(v)+"°",c,13);
+    }
+    return "Üst açı "+fmt(a+b)+"°, alt açı "+fmt(r*(a-b))+"°. "+(f===0?"Yalnız yavaş biçim var.":"İki ritmin katkıları farklı hızlarla değişiyor.");
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Bir yavaş çevrim izle";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
 })();
 </script>
 </body>

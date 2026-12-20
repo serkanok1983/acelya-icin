@@ -285,10 +285,10 @@ if (process.argv.includes('--browser')) {
         frozen: Object.isFrozen(window.SicimLab) && !Object.getOwnPropertyDescriptor(window, 'SicimLab').writable,
         emoji: /\p{Extended_Pictographic}/u.test(document.querySelector('.app-content').textContent.replace(/[↔]/g, '')),
         combining: /[̀-ͯ]/.test(document.querySelector('.app-content').textContent),
-        hints: document.querySelectorAll('.app-content p.hint').length
+        hints: document.querySelectorAll('section.reading-lesson .digest-idea').length
       }));
       assert.deepEqual(a11y, { unlabeled: [], canvases: 0, tabs: 4, panels: 4, frozen: true, emoji: false, combining: false, hints: 1 }); checks++;
-      assert((await page.locator('p.hint').textContent()).includes('doğrulanmamış'), 'ipucu kuramın durumunu söylemeli'); checks++;
+      assert((await page.locator('section.reading-lesson .digest-idea').textContent()).includes('doğrulanmamış'), 'ana fikir kuramın durumunu söylemeli'); checks++;
 
       // ── 1 · Titreşen sicim ──
       await set('telSlow', 1);

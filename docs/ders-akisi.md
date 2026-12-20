@@ -1,6 +1,6 @@
 # Bir sorudan kendi açıklamana
 
-**20 Aralık 2026 · 224/500 ders tamamlandı.** İlk sekiz dersin ardından on sekiz turda 216 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada matrisler, analiz ve matematiksel yapılar var. Kalan 276 ders 23 tura ayrıldı.
+**20 Aralık 2026 · 284/500 ders tamamlandı.** İlk sekiz dersin ardından 23 turda 276 dersi yeniledik. [Çalışma listesinde](ders-akisi-turlari.md) sırada akışkanlar, ısı ve malzeme var. Kalan 216 ders 18 tura ayrıldı.
 
 ## Başarıyı nasıl anlayacağız?
 
@@ -430,6 +430,117 @@ Bu turdaki her derste öğrencinin ilk açıklamasını sınayabileceği ikinci 
 390 × 844 piksel Chromium görünümünde `bfc4c2c` sürümüyle karşılaştırdık. Bu 12 derste sayfa başından ana fikir başlığına ortalama uzaklık 7,42 ekrandan 1,71 ekrana, çözümlü örneğe uzaklık 19,64 ekrandan 4,09 ekrana indi. Tamamlama düğmesi artık sınamanın ardından geliyor. Düğmenin sayfa başına uzaklığı 7,48 ekrandan 17,35 ekrana çıktı. Bu ölçümler sayfa düzenini gösteriyor. Öğrenmeyi değerlendirirken öğrencinin yeni durum için hangi gözlemi kullandığına bakacağız.
 
 48 deney ve 12 yorum sorusu için önceki sürümdeki sorulara deneme yanıtları ve gözlemler kaydettik. Güncel soruları yanıtladıktan sonra eski ve yeni kayıtları defterde birlikte açtık. Önceki sürümün önbelleğini güncelleyip bağlantıyı kestiğimizde 12 ders de yeniden açıldı.
+
+## Matrisler, analiz ve matematiksel yapılar turu
+
+Karenin üst kenarını yana kaydırınca eğik kenarlar uzuyor. Öğrenci, kaplanan alanın da büyüyeceğini düşünürse tabanla yüksekliği ölçerek tahminini sınayabiliyor. Sonra yüksekliği sıfıra indirip şekli öbür tarafa geçiriyor. Alan aynı büyüklüğe döndüğünde köşelerin sırası da eski hâline dönüyor mu?
+
+Bu ayrım turun başka sorularına da taşınıyor. Bir depoya girip çıkan suyun tamamını mı sayıyoruz, yoksa depoda ne kadar su kaldığını mı soruyoruz? Bir eğriyi çizen kalemin aynı noktaya gelmesiyle hareketin tekrarlanması arasındaki farkı hangi ok gösteriyor?
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Matris dönüşümleri](https://serkanok1983.github.io/acelya-icin/matris-donusumleri.html#yatan-kare) | Karenin üst kenarını kaydırıyor ve yüksekliğini değiştiriyor. Alanla köşelerin sırasını ayrı ayrı izliyor. | Kenar uzadıysa karenin kapladığı yer de büyümüş müdür? |
+| [Lineer cebir ve özdeğerler](https://serkanok1983.github.io/acelya-icin/lineer-cebir-ve-ozdegerler.html#ayni-dogru) | Yatay bileşeni iki katına çıkan oku, düşey çarpanı değiştirerek ilk doğrusuna geri getiriyor. | Bir ok uzarken hangi koşulda kendi doğrusu üzerinde kalır? |
+| [Lissajous eğrileri](https://serkanok1983.github.io/acelya-icin/lissajous.html#iki-saat) | Yatay ve düşey salınımları adım adım izliyor. Kalem aynı noktaya döndüğünde hızların yönlerini karşılaştırıyor. | Kalem başlangıç noktasından geçtiğinde desen tamamlanmış mıdır? |
+| [Riemann toplamları](https://serkanok1983.github.io/acelya-icin/riemann-toplamlari.html#dilim-araligi) | Dikdörtgenlerin yüksekliğini soldan sağa taşıyor. Alt ve üst sınırın farkını dilim sayısıyla karşılaştırıyor. | Bir eğrinin altındaki alanı tam hesaplamadan ne kadar yanıldığını bilebilir misin? |
+| [İntegral](https://serkanok1983.github.io/acelya-icin/integral.html#ters-akis) | Bir depoya su ekleyip boşaltıyor. Toplam geçen suyla depodaki net değişimi ayırıyor. | Musluktan on litre su geçtiyse depoda on litre daha mı vardır? |
+| [Taylor serisi](https://serkanok1983.github.io/acelya-icin/taylor-serisi.html#yaklasim-payi) | Sinüs yerine kullandığı polinomun binde birlik hata sınırını hangi açıda aştığını ölçüyor. | Küçük açılarda sinüs yerine açının kendisini hangi aralıkta kullanabilirsin? |
+| [Çok değişkenli kalkülüs](https://serkanok1983.github.io/acelya-icin/cok-degiskenli-kalkulus.html#yol-ve-egim) | Eş yükselti çizgisine teğet yürüyor. İlk eğim ile adım sonunda ölçülen yükseklik farkını karşılaştırıyor. | İlk anda yokuş yoksa adım sonunda da aynı yükseklikte mi olursun? |
+| [Diferansiyel denklemler](https://serkanok1983.github.io/acelya-icin/diferansiyel-denklemler.html#soguma-adimi) | Soğuma hesabında adımı büyütüyor. Gerçek çözüm oda sıcaklığına yaklaşırken yaklaşık değerin neden öte yana geçtiğini araştırıyor. | Bir hesapta sıcak çay soğurken odadan daha soğuk görünüyorsa önce neyi kontrol edersin? |
+| [Sayısal analiz](https://serkanok1983.github.io/acelya-icin/sayisal-analiz.html#kok-guvencesi) | Kökü içeren aralığı ikiye bölüyor. Ölçülen hata ile hesabın garanti ettiği en büyük hatayı karşılaştırıyor. | Bir kökün değerini bilmeden tahmininde kaç basamağa güvenebilirsin? |
+| [Optimizasyon ve gradyan inişi](https://serkanok1983.github.io/acelya-icin/optimizasyon-ve-gradyan-inisi.html#vadi-hamlesi) | Hamle çarpanını değiştiriyor. Karşı yamaca geçen noktanın dipten uzaklığını her adımda yeniden ölçüyor. | Her adımda vadinin öbür yamacına geçmek başarısızlık mı? |
+| [Çizge teorisi](https://serkanok1983.github.io/acelya-icin/cizge-teorisi.html#ada-aglari) | Altı adaya köprüler ekliyor. Tek dereceli adaları sayarak gereken en az yürüyüş sayısını buluyor. | Yeni bir köprü, tek seferde geçebildiğin yolu neden bozabilir? |
+| [Grup teorisi](https://serkanok1983.github.io/acelya-icin/grup-teorisi.html#ayna-sirasi) | Üç farklı dönme miktarı ve iki aynayla aynı iki hamlenin sırasını değiştiriyor. Dört köşenin de yerini kontrol ediyor. | Kareyi önce döndürmekle önce aynalamak ne zaman aynı sonucu verir? |
+
+## Kuvvet, hareket ve enerji turu
+
+İki top aynı noktaya düşüyor. Öğrenci önce iniş yerlerini, ardından uçuş sürelerini karşılaştırıyor. Düşey hızın büyümesi havada geçirilen süreyi uzatırken yatay hızın küçülmesi bu süre içinde alınan yolu nasıl etkiliyor?
+
+Vagon örneğinde de konum tek başına yetmiyor. Öğrenci vagonun durduğu anı ve hareket ettiği noktaya geri geldiği anı ayrı ayrı işaretliyor. İlk hız değiştiğinde iki anın nasıl kayacağını tahmin edebiliyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Ölçme ve belirsizlik](https://serkanok1983.github.io/acelya-icin/bilimsel-yontem-olcme-ve-belirsizlik.html#cetvelin-sifiri) | Aynı ölçüm dizisini iki ayrı sıfır ayarıyla okuyor. Ortalamayı ve en büyük açıklığı karşılaştırıyor. | Bir cetvelin sıfırı kaymışsa daha çok okumak neyi düzeltir? |
+| [Hareket ve grafikler](https://serkanok1983.github.io/acelya-icin/hareket-ve-grafikler.html#donen-vagon) | Vagonun ilk hızını değiştiriyor. Yön değiştirme anı ile başlangıç noktasına dönüşü farklı grafiklerden okuyor. | Bir vagon başlangıç çizgisine döndüğünde hızı da sıfır olur mu? |
+| [Newton yasaları](https://serkanok1983.github.io/acelya-icin/newton-hareket-yasalari.html#temas-kuvveti) | İki kasaya bir saniye kuvvet uyguluyor. İtme bitince temas kuvvetinin ve hızın nasıl değiştiğini ayrı ayrı okuyor. | İki kasayı birlikte itersen elindeki kuvvetin ne kadarı öndeki kasaya ulaşır? |
+| [Serbest düşme](https://serkanok1983.github.io/acelya-icin/serbest-dusme.html#dususte-ilk-hiz) | Eşit aralıklarla çekilmiş karelerde ilk hızın her aralığa eklediği yolu ölçüyor. | İki bilyenin izleri farklıysa ivmeleri de farklı mıdır? |
+| [Eğik atış](https://serkanok1983.github.io/acelya-icin/atislar.html#iki-yay) | Bir atışın açısını değiştirip tümleriyle yapılan atışın süresini ve iniş yerini buluyor. | Aynı noktaya düşen iki top neden farklı anlarda iner? |
+| [İş, enerji ve güç](https://serkanok1983.github.io/acelya-icin/is-enerji.html#tepeyi-as) | Başlangıç yüksekliğini ve pürüzlü yolun uzunluğunu değiştirip ikinci tepeyi aşma sınırını buluyor. | Bir boncuk karşı yamaca ne kadar tırmanabilir? |
+| [Momentum ve itme](https://serkanok1983.github.io/acelya-icin/momentum-itme-ve-carpismalar.html#kenetlenen-vagonlar) | Karşıdan gelen vagonun yükünü ve hızını değiştirip birleşik vagonları durduruyor. | İki vagon çarpışıp durduğunda hareket enerjileri nereye gider? |
+| [Dairesel hareket](https://serkanok1983.github.io/acelya-icin/dairesel-hareket.html#donus-olcegi) | İki pistte hız ve yarıçapı ayarlayıp merkeze yönelen ivmeleri eşitliyor. | Sürati iki katına çıkarınca aynı ivme için pistin yarıçapı kaç katına çıkmalı? |
+| [Tork ve denge](https://serkanok1983.github.io/acelya-icin/tork-denge.html#anahtarin-kolu) | Anahtarın tutuş noktasını ve kuvvetin yönünü seçip dik moment kolunu ölçüyor. | Anahtarı ucundan itmek her zaman en büyük torku verir mi? |
+| [Basit makineler](https://serkanok1983.github.io/acelya-icin/basit-makineler.html#uzayan-rampa) | Aynı yüksekliğe çıkan rampanın uzunluğunu seçip kuvvet ve iş karşılaştırması yapıyor. | Bir kutuyu daha az kuvvetle yukarı taşırken aynı işi nasıl yaparsın? |
+| [Yay ve kütle](https://serkanok1983.github.io/acelya-icin/yay-kutle.html#donus-enerjisi) | Dönüş noktalarında genliği ve depolanan enerjiyi ilk değerlerine göre ölçüyor. | Yay ilk uzamasının yarısına kadar açılıyorsa enerjinin ne kadarı kalmıştır? |
+| [Çift sarkaç](https://serkanok1983.github.io/acelya-icin/cift-sarkac.html#iki-ritim) | Başlangıçtaki iki açının oranını değiştirip saf ve karışık salınımları karşılaştırıyor. | Çift sarkacın üst çubuğu başlangıçta dikken alt çubuk onu nasıl harekete geçirir? |
+
+## Kalıtım, vücut sistemleri ve ekoloji turu
+
+Düzgün tohumları ayırdıktan sonra genotipleri yeniden sayıyoruz. Öğrenci, bütün tohumlar içindeki pay ile yalnız düzgün tohumlar içindeki payı karşılaştırıyor. İki hesapta da aynı tohumları sayarken sonuçların neden farklı çıktığını açıklıyor.
+
+Solunum dersinde de toplamı bilmek yetmiyor. Bir dakikada solunan hava miktarını değiştirmeden soluk sayısını artırınca alveollere ulaşan taze hava miktarı ne oluyor? Öğrenci her solukta iletici yollarda kalan payı hesaplayarak yanıtını sınayabiliyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Mitoz ve mayoz](https://serkanok1983.github.io/acelya-icin/mitoz-mayoz.html#kardes-halkalari) | Homolog çift sayısını seçip iki bölünmede hücre başına kromozomları ve DNA kopyalarını sayıyor. | Bir hücrede DNA miktarı yarıya inerken kromozom sayısı aynı kalabilir mi? |
+| [Genetik çaprazlama](https://serkanok1983.github.io/acelya-icin/genetik-caprazlama.html#tohumun-ardi) | Yalnız düzgün tohumları ayırıp bu gruptaki iki farklı genotipin payını buluyor. | Düzgün görünen bir tohumun Aa olma olasılığı neden yarımdan fazla olabilir? |
+| [Enzim kinetiği](https://serkanok1983.github.io/acelya-icin/enzim-kinetigi.html#cep-takvimi) | Soyut cep modelinde iki ürün arasındaki beklemeyi değiştirerek belirli bir sürede tamamlanan ürünleri sayıyor. | Bir enzimin bekleme süresini yarıya indirmek ürün sayısını ikiye katlar mı? |
+| [Anatomi ve fizyoloji](https://serkanok1983.github.io/acelya-icin/anatomi-ve-fizyoloji.html#soluk-paylari) | Toplam hava hacmini sabit tutup soluk sayısının alveollere ulaşan taze hava payını nasıl değiştirdiğini gösteriyor. | Bir dakikada aynı miktarda hava alındığında akciğerlerin uçlarına aynı miktar ulaşır mı? |
+| [Kalp ve dolaşım](https://serkanok1983.github.io/acelya-icin/kalp-dolasim.html#atim-arasi) | Esnek damar modelinde giriş kapandıktan sonra iki basınç farkının ne hızla azaldığını karşılaştırıyor. | Kalp kanı ileri itmeyi bıraktığında damardaki akış neden birden durmaz? |
+| [Sinir hücresi](https://serkanok1983.github.io/acelya-icin/sinir-hucresi-ve-aksiyon-potansiyeli.html#iki-kayit) | Aynı aksonun iki noktasındaki sinyal kayıtlarını okuyup başlangıç gecikmesini iletim süresinden ayırıyor. | İletim hızını ölçmek için tek bir saatin gösterdiği varış zamanı yeterli mi? |
+| [Homeostaz](https://serkanok1983.github.io/acelya-icin/homeostaz-ve-geri-besleme.html#denge-payi) | Sabit yükü kendiliğinden tepki ile ek düzeltme arasında paylaştırıyor. | Kalıcı farkı yarıya indirmek için toplam tepki nasıl değişmeli? |
+| [SIR modeli](https://serkanok1983.github.io/acelya-icin/salgin-modelleri-sir.html#eksik-kayit) | İki kartı sırayla açıp son kutudaki sayının alabileceği değerleri daraltıyor. | Hangi kart açıldığında yalnız üst sınır düşer? |
+| [Doğal seçilim](https://serkanok1983.github.io/acelya-icin/dogal-secilim.html#guve-aileleri) | Sekiz ailede ebeveyn sayısını ve aile başına yavru katkısını değiştiriyor. | Koyu aileler üç kat yavru bıraksa bile hangi başlangıçta azınlıkta kalır? |
+| [Besin ağı](https://serkanok1983.github.io/acelya-icin/besin-agi.html#iki-besin-yolu) | Üretimi iki kola ayırarak kısa ve uzun yolun son katkılarını karşılaştırıyor. | Kısa kola daha az enerji ayırarak iki katkıyı nasıl eşitlersin? |
+| [Av ve avcı](https://serkanok1983.github.io/acelya-icin/av-avci-lotka-volterra.html#golet-esikleri) | İki sayımı eşiklerle karşılaştırarak faz düzlemindeki hareketin yönünü buluyor. | Av azalırken avcı sayısı hangi bölgede artar? |
+| [Nüfus ekolojisi](https://serkanok1983.github.io/acelya-icin/nufus-ekolojisi.html#kiyi-hizi) | Dolu ve boş yerleri bir dikdörtgenin iki kenarına dizerek en yüksek artış hızını buluyor. | Dikdörtgeni çevirince neden artış hızı korunuyor? |
+
+## Elektrik, manyetizma ve elektronik turu
+
+İki eşit pozitif yükün ortasında elektrik alan sıfır. Öğrenci okların yönünü ve potansiyelin işaretini ayrı ayrı okuyunca o noktadaki potansiyelin neden sıfır olmadığını açıklayabiliyor. Bir yükün işaretini değiştirdiğinde bu kez hangi iki katkı birbirini götürüyor?
+
+Aynı karşılaştırma alışkanlığı devrelerde de işe yarıyor. Paralel kollardan geçen yükleri saymakla kaynağın verdiği akım arasındaki ilişkiyi kuruyor. Alternatif akımda ise iki tepe arasındaki süreyi ölçüp bu sürenin bir dönemin ne kadarını kapladığını buluyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Elektrostatik](https://serkanok1983.github.io/acelya-icin/elektrostatik.html#orta-noktada-alan) | İki noktasal yükün ortasındaki alan oklarını ve potansiyel katkılarını karşılaştırıyor. | Alan sıfırken neden potansiyel sıfır olmayabilir? |
+| [Doğru akım](https://serkanok1983.github.io/acelya-icin/elektrik-devresi-simulasyonu.html#dugumde-yuk) | Paralel iki kolda yükleri sayarak kaynağın verdiği akımı buluyor. | Alt koldaki direncin artması üst koldaki akımı neden değiştirmiyor? |
+| [Geçici rejim](https://serkanok1983.github.io/acelya-icin/elektronik-devre.html#kalan-gerilim) | Aynı anda iki direnç için kaynağa kalan gerilim farkını ölçüyor. | İki farklı dirençle aynı doluluğa hangi zamanlarda ulaşırsın? |
+| [Manyetik alan](https://serkanok1983.github.io/acelya-icin/manyetik-alan.html#iki-tel) | İki telin akımlarını karşılaştırıp ortadaki manyetik alanı sıfırlıyor. | Hangi değişiklik, daha güçlü sağ akımın katkısını yukarı çevirir? |
+| [Lorentz kuvveti](https://serkanok1983.github.io/acelya-icin/lorentz-kuvveti.html#ortak-tur) | İki protonun hızını ve manyetik alanı karşılaştırıp bir referans süredeki tur sayısını ölçüyor. | Yarıçapı koruyarak aynı sürede iki tur atmak mümkün mü? |
+| [Alternatif akım](https://serkanok1983.github.io/acelya-icin/alternatif-akim.html#faz-cetveli) | Gerilim ve akım tepelerini iki farklı frekansta ölçerek süreyi faz farkına çeviriyor. | 5 ms ve 2,5 ms gecikme hangi koşullarda aynı açıyı verir? |
+| [Maxwell denklemleri](https://serkanok1983.github.io/acelya-icin/maxwell-denklemleri-ve-alanlar.html#iki-yuzey) | Kapsanan alanı değiştirip aynı akımı iki farklı yüzey üzerinden hesaplıyor. | Levha alanının dörtte biri kapsandığında toplamın hangi kısmı alan değişiminden gelir? |
+| [Elektrik mühendisliği](https://serkanok1983.github.io/acelya-icin/elektrik-muhendisligi.html#faz-gucu) | Faz açısını seçip üç ayrı güç ölçümünün toplamını buluyor. | Üçüncü faz ayrıldığında eksik güç her an aynı mı kalır? |
+| [Sinyal işleme](https://serkanok1983.github.io/acelya-icin/sinyal-isleme-ve-modulasyon.html#ara-ornek) | İki dalganın arasına hareketli bir ölçüm çizgisi koyuyor ve farkı okuyor. | Çeyrek saniyede çakışan iki iz sekizde bir saniyede ayrılır mı? |
+| [Polarizasyon](https://serkanok1983.github.io/acelya-icin/elektromanyetik-dalgalar-ve-polarizasyon.html#uc-suzgec) | İki çapraz süzgecin arasına üçüncü bir süzgeç koyup açısını değiştiriyor. | Süzgeç ekleyince ekran hangi iki açı arasında, hangi nedenle aydınlanıyor? |
+| [Lazer ve uyarılmış salım](https://serkanok1983.github.io/acelya-icin/lazer-ve-uyarilmis-salim.html#isik-bilancosu) | Uyarılmış atomların sayısını ayarlayıp kayıplardan sonra kalan ışığı hesaplıyor. | Salım sayısı soğurmayı geçerken ışık neden yine de zayıflayabilir? |
+| [Yarı iletkenler](https://serkanok1983.github.io/acelya-icin/yari-iletkenler-ve-bant-yapisi.html#isik-ve-aralik) | Dalga boyunu ve kristalin bant aralığını değiştirerek bir elektron ve bir delik oluşmasını izliyor. | Bant aralığı büyüyünce geçişi sağlayan en uzun dalga boyu neden kısalıyor? |
+
+## Kuantum fiziği ve maddenin yapısı turu
+
+İki çapraz kutuplayıcının arasına bir süzgeç daha koyunca ekran aydınlanıyor. Öğrenci ortadaki ekseni döndürüp iki geçişin paylarını ayrı ayrı okuyor. Ara süzgeçten en çok ışık geçiren ayarla son ekranı en çok aydınlatan ayarın neden ayrıldığını açıklıyor.
+
+Kuantum dersinde bir çizginin iki farklı okuması var. Dalga fonksiyonu kutunun ortasında işaret değiştirirken olasılık yoğunluğu nasıl görünüyor? Öğrenci kutu genişliğini ve enerji düzeyini birlikte değiştirerek enerjileri eşit, düğüm sayıları farklı iki durum kurabiliyor.
+
+| Ders | Öğrenci ne yapıyor? | Öğrencinin açıklamasında ne arıyoruz? |
+|---|---|---|
+| [Fotoelektrik olay](https://serkanok1983.github.io/acelya-icin/fotoelektrik.html#ters-gerilim) | Foton enerjisini ve ters gerilimi değiştirerek akımın kesildiği iki durumu ayırıyor. | Gerilim sıfırlandığında hangi durumda elektronlar yeniden toplayıcıya ulaşır? |
+| [Kara cisim ışıması](https://serkanok1983.github.io/acelya-icin/kara-cisim-isimasi.html#iki-isinici) | Sıcak bir yüzeyi küçültüp daha soğuk bir yüzeyle aynı toplam güce getiriyor. | Güçler eşitken spektrum tepeleri nasıl farklı yerlerde kalabilir? |
+| [Kuantum çift yarık](https://serkanok1983.github.io/acelya-icin/kuantum-mekanigi.html#iki-yol-tek-iz) | İkinci yolun fazını çevirip bir yolu kapattığında güçlenen bir şerit arıyor. | Tek bir yolu kapatmak bazı noktalarda sinyali nasıl büyütür? |
+| [Kuantum dalgası](https://serkanok1983.github.io/acelya-icin/kuantum-dalga.html#kutuda-dugum) | Kutu genişliğiyle enerji düzeyini birlikte değiştirip iki eş enerjili dalgayı karşılaştırıyor. | Ortadaki yoğunluğu hangi düğüm belirliyor? |
+| [Radyoaktif bozunma](https://serkanok1983.github.io/acelya-icin/radyoaktif-bozunma.html#iki-sayim) | Aynı sayıda çekirdekle başlayan iki örneği bir yarı ömür sonra sayıyor. | Ölçülen iki sayı ayrılırken beklenen sayının aynı kalmasını nasıl açıklıyor? |
+| [Nükleer fizik](https://serkanok1983.github.io/acelya-icin/nukleer-fizik.html#bagin-payini-bul) | Dört çekirdeğin bağlanma enerjisini önce toplam, sonra nükleon başına okuyor. | Karbonla oksijen arasındaki fark ikinci ölçekte neden küçülüyor? |
+| [Sicim teorisi](https://serkanok1983.github.io/acelya-icin/sicim-teorisi.html#sarili-boyut) | Yarıçapı tersine çevirip momentum ve sarım sayılarını değiştirerek iki katkının toplamını karşılaştırıyor. | Tek bir yarıçapta eşitlik bulmak neden bütün yarıçaplarda geçerli bir simetri göstermeye yetmez? |
+| [Atom orbitalleri](https://serkanok1983.github.io/acelya-icin/atom-orbitalleri.html#kabugun-payi) | Bir noktadaki olasılık yoğunluğunu eşit kalınlıktaki küresel kabukların payıyla karşılaştırıyor. | Yoğunluk çekirdekte en yüksekken en çok ölçüm neden çekirdekten uzaktaki bir kabukta toplanır? |
+| [Periyodik tablo](https://serkanok1983.github.io/acelya-icin/periyodik-tablo.html#on-elektron) | Elektron sayısını sabit tutup proton sayısından elementin adını ve net yükünü buluyor. | Neonla aynı elektron düzenini taşıyan bir iyonu neondan hangi ölçüm ayırır? |
+| [Molekül ve bağ titreşimi](https://serkanok1983.github.io/acelya-icin/molekul.html#bagin-temposu) | İki atomun da kütlesini artırıyor. Aynı sürede tamamlanan salınımları ve çekirdeklerin en yakın olduğu anları sayıyor. | Kütleler dört katına çıkınca bir salınımın süresi neden yalnız iki katına çıkar? |
+| [Molekül şekli](https://serkanok1983.github.io/acelya-icin/molekul-sekli.html#oklarin-toplami) | Bağ açısını büyütüyor. Ardından bir oku yarı boyuna indirip iki okun toplamının ne kadar küçülebildiğini ölçüyor. | İki bağ zıt yönlere bakıyorsa toplamlarının sıfır olması için başka hangi koşul gerekir? |
+| [Kristal yapılar](https://serkanok1983.github.io/acelya-icin/kristal-yapilar.html#kupun-payi) | Küpü döndürerek köşe, gövde ve yüz merkezlerini ayırt ediyor. Her atomu paylaştığı hücre sayısına göre hesaba katıyor. | Altı yüzde işaretlenen altı atom bir hücrenin hesabına neden yalnız üç atom ekler? |
+
+## 19–23. turların ortak ölçümleri
+
+390 × 844 piksellik Chromium görünümünde 60 dersi `3ccdbbd` sürümüyle karşılaştırdık. Sayfa başından ana fikir başlığına ortalama uzaklık 6,36 ekrandan 1,64 ekrana, çözümlü örneğe uzaklık 18,77 ekrandan 3,48 ekrana indi. Tamamlama düğmesi sınamanın arkasına alındı. Düğmeye uzaklık 6,42 ekrandan 15,19 ekrana çıktı. Bu sayılar öğrencinin örneğe ne kadar kaydırarak ulaştığını gösteriyor. Konuyu öğrenip öğrenmediğini anlamak için yeni soruya verdiği gerekçeyi incelemek gerekiyor.
+
+240 deney ve 60 yorum sorusu için önceki sürümde deneme yanıtları ve gözlemler kaydettik. Güncel soruları yanıtladığımızda 300 kaydın her birinde iki yanıt da defterde yer aldı. Önceki sürümün önbelleğini güncelledikten sonra bağlantıyı kestik. 60 ders de eski yanıtlarla birlikte yeniden açıldı.
 
 ## Her ders için çalışma biçimi
 

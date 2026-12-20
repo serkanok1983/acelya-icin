@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Tork ve Denge: Kaldıraç, Ağırlık Merkezi ve Statik</title>
-  <meta name="description" content="Bir kuvvetin döndürme etkisi, büyüklüğü kadar nereye bindiğine de bağlıdır. Kaldıracı dengele, tahtanın nerede devrildiğini bul, merdivenin hangi basamakta kaydığını ölç: hepsi iki denklemle, ΣF = 0 ve Στ = 0.">
+  <meta name="description" content="Anahtarı ucundan itmek her zaman en büyük torku verir mi? Kuvvetin doğrultusunu döndür.">
   <style>
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
     .app-content .tabs .tab {
@@ -128,6 +128,7 @@
   </style>
   <script src="shared/app.js"></script>
 <link rel="stylesheet" href="shared/workshop-response.css">
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-mekanik.js"></script>
@@ -136,7 +137,23 @@
 
 <div class="app-content">
   <h1>Tork ve Denge: Kaldıraç, Ağırlık Merkezi ve Statik</h1>
-  <p class="hint">Bir deney seç; cisimleri tuvalde sürükle ya da kaydırıcılarla ayarla. Telefonda cisme dokunup sürükle (kirişte yana); boş yerde parmak sayfayı kaydırır. İşaret kuralı: saat yönünün tersine dönme pozitif, bu yüzden desteğin x kadar sağındaki m kütlesinin torku τ = −mgx. Sayfa ölçtüğü ve sayısal bulduğu değerleri formüllerle karşılaştırır.</p>
+  <section class="field-study" id="anahtarin-kolu" data-after-concepts aria-labelledby="anahtarin-kolu-baslik">
+  <h3 id="anahtarin-kolu-baslik">Dikmenin ucunu izle</h3>
+  <p>Kuvvet 20 N. Sarı oku döndürürken somundan kesikli doğruya uzanan turkuaz çizgiyi takip et. 4 N·m veren iki farklı ayar bul.</p>
+  <svg viewBox="0 0 360 240" role="img" aria-label="Yatay anahtarın dönme noktasından kuvvetin etki doğrusuna indirilen dikme" aria-describedby="anahtarin-kolu-sonuc">
+    <defs><linearGradient id="anahtarin-kolu-fon" x2="1" y2="1"><stop stop-color="#18364e"/><stop offset="1" stop-color="#0b172b"/></linearGradient></defs>
+    <rect width="360" height="240" fill="url(#anahtarin-kolu-fon)"/>
+    <g id="anahtarin-kolu-sahne"></g>
+  </svg>
+  <div class="field-row"><label for="anahtarin-kolu-x">Tutuş uzaklığı <b id="anahtarin-kolu-x-deger"></b></label>
+    <input type="range" id="anahtarin-kolu-x" min="10" max="50" value="40" step="5" data-unit="cm"></div>
+  <div class="field-row"><label for="anahtarin-kolu-y">Kuvvet açısı <b id="anahtarin-kolu-y-deger"></b></label>
+    <input type="range" id="anahtarin-kolu-y" min="0" max="90" value="30" step="1" data-unit="°"></div>
+  <button type="button" id="anahtarin-kolu-oynat" class="app-btn-ghost" style="min-height:44px;margin:.45rem 0">Kuvveti döndür</button>
+  <output id="anahtarin-kolu-sonuc" for="anahtarin-kolu-x anahtarin-kolu-y"></output>
+  <p>Okun doğrultusu ile anahtar arasındaki açıyı ölçüyoruz. Anahtarı bu çizimde sabit tutarak yalnızca uygulanan torku karşılaştırıyoruz.</p>
+</section>
+<p>Kaldıraç deneyinde aynı büyüklükte iki torkun birbirini nasıl dengelediğine bak.</p>
 
   <div class="tabs" role="tablist" aria-label="Deney">
     <button type="button" class="tab app-btn-ghost" role="tab" id="tab-lever" aria-selected="true" aria-controls="labPanel" tabindex="0">Kaldıraç</button>
@@ -296,7 +313,7 @@
             <input type="range" id="lvS2" min="0" max="2" step="0.01" value="1.8">
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="lvDamp"> Sönüm (yatak sürtünmesi, c/I = 1.5 s⁻¹)</label>
+        <label class="check" for="lvDamp"><input type="checkbox" id="lvDamp"> Sönüm (yatak sürtünmesi, c/I = 1.5 s⁻¹)</label>
         <div class="row">
           <button type="button" id="lvRelease">Serbest bırak</button>
           <button type="button" id="lvHold" class="app-btn-ghost">Yatay tut</button>
@@ -358,7 +375,7 @@
             <input type="range" id="bmXK" min="0" max="4" step="0.01" value="1">
           </div>
         </div>
-        <label class="check"><input type="checkbox" id="bmBolt"> Destekler tahtaya cıvatalı (aşağı da çekebilir)</label>
+        <label class="check" for="bmBolt"><input type="checkbox" id="bmBolt"> Destekler tahtaya cıvatalı (aşağı da çekebilir)</label>
         <div class="row">
           <button type="button" id="bmWalk" aria-pressed="false">Kişiyi yürüt</button>
           <button type="button" id="bmReset" class="app-btn-ghost">Başa al</button>
@@ -2029,7 +2046,7 @@
 
   /* ── Başlangıç ── */
   window.addEventListener("resize", resize);
-  const ro = new ResizeObserver(resize);
+  const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(canvas);
   ro.observe(chart);
   readLever();
@@ -2044,5 +2061,79 @@
 
 <script src="shared/workshop-response.js"></script>
 <script src="shared/workshop-case.js"></script>
+
+<script>
+(() => {
+  const stage=document.getElementById("anahtarin-kolu");
+  const get=s=>stage.querySelector("#anahtarin-kolu-"+s);
+  const scene=get("sahne"), x=get("x"), y=get("y"), play=get("oynat");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const aqua="#77efdc", sky="#8ecaff", gold="#ffcc78", pink="#ff8797", white="#f0f8ff", dim="#577790", ink="#102032";
+  const fmt=(n,d=2)=>(Number(n.toFixed(d)) || 0).toLocaleString("tr-TR",{maximumFractionDigits:d});
+  function add(tag,attrs,content){
+    const node=document.createElementNS(scene.namespaceURI,tag);
+    for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v);
+    if(content!==undefined) node.textContent=content;
+    scene.append(node);
+    return node;
+  }
+  const line=(x,y,X,Y,c=dim,w=2,d="none")=>add("line",{x1:x,y1:y,x2:X,y2:Y,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"});
+  const dot=(cx,cy,r,c=aqua,s="none",w=2)=>add("circle",{cx,cy,r,fill:c,stroke:s,"stroke-width":w});
+  const txt=(x,y,t,fill=white,size=15)=>add("text",{x,y,fill,"font-size":size},t);
+  function arrow(x,y,X,Y,c){
+    const a=Math.atan2(Y-y,X-x), r=Math.min(10,Math.hypot(Y-y,X-x)*.7);
+    line(x,y,X,Y,c,3);
+    for (const b of [a-.46,a+.46]) line(X,Y,X-r*Math.cos(b),Y-r*Math.sin(b),c,3);
+  }
+  function draw(cm,a){
+    const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);
+    const x=42+cm*4,y=161,h=x-4*cm*c*c,k=y-4*cm*s*c;
+    line(42,y,242,y,dim,16);dot(42,y,21,dim);dot(42,y,11,ink,white);
+    line(h-18*c,k-18*s,x+73*c,y+73*s,gold,2,"4 5");
+    line(42,y,h,k,aqua,4);dot(h,k,4,aqua);
+    arrow(x,y,x+66*c,y+66*s,gold);dot(x,y,5,white);
+    txt(97,27,"Dik kol "+fmt(cm*s)+" cm",aqua);
+    txt(263,27,"20 N · "+a+"°",gold);
+    txt(180,216,"Tork "+fmt(cm*s/5)+" N·m",white,19);
+    return "Dik uzaklık "+fmt(cm*s)+" cm. Tork "+fmt(cm*s/5)+" N·m. "+(a===0?"Etki doğrusu somundan geçiyor.":a===90?"Tutuş uzaklığının tamamı etkili.":"Aynı etkiyi dik iterek daha yakından sağlayabilirsin.");
+  }
+  let timer;
+  function stop(){
+    clearInterval(timer);
+    timer=0;
+    play.textContent=reduced.matches ? "Bir adım ilerle" : "Kuvveti döndür";
+  }
+  function update(){
+    for(const el of [x,y]){
+      const value=fmt(+el.value,4)+" "+el.dataset.unit;
+      get(el===x?"x-deger":"y-deger").textContent=value;
+      el.setAttribute("aria-valuetext",value);
+    }
+    scene.replaceChildren();
+    const result=draw(+x.value,+y.value);
+    get("sonuc").setAttribute("aria-live",timer?"off":"polite");
+    get("sonuc").textContent=result;
+  }
+  function step(){
+    if (+y.value >= +y.max) y.value=y.min;
+    else y.stepUp();
+    if (+y.value >= +y.max) stop();
+    update();
+  }
+  play.addEventListener("click",()=>{
+    if(timer){stop();update();return;}
+    if(reduced.matches){step();return;}
+    y.value=y.min;
+    timer=setInterval(step,Math.max(50,Math.min(850,4200*(+y.step)/(y.max-y.min))));
+    play.textContent="Durdur";
+    update();
+  });
+  function reset(){stop();update();}
+  for(const el of [x,y]) el.addEventListener("input",reset);
+  document.addEventListener("visibilitychange",()=>{if (document.hidden && timer) reset();});
+  reduced.addEventListener("change",reset);
+  reset();
+})();
+</script>
 </body>
 </html>

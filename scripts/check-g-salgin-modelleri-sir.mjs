@@ -157,7 +157,7 @@ if (process.argv.includes("--browser")) {
       page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
       page.on("response", (r) => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
       await page.goto(`http://127.0.0.1:${server.address().port}/${SLUG}.html`);
-      await page.waitForSelector("section.digest", { timeout: 15000 }); ok(/Üç Kutu, İki Hız, Bir Eşik/.test(await page.locator("section.digest").textContent()) && await page.locator("section.digest").first().isVisible(), "defter görünür");
+      await page.waitForSelector("section.reading-lesson .digest-idea", { timeout: 15000 }); ok(/Üç Kutu, İki Hız, Bir Eşik/.test(await page.locator("#kesif-defteri-baslik").textContent()) && await page.locator("section.reading-lesson .digest-idea").first().isVisible(), "defter görünür");
       const read = (id) => page.locator("#" + id).textContent();
       const has = async (id, t) => { const v = await read(id); assert(v.includes(t), `${id}: "${v}" içinde "${t}" yok`); checks++; };
       const range = (id, v) => page.locator("#" + id).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }, String(v));

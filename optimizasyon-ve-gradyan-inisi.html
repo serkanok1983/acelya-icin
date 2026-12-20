@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Optimizasyon ve Gradyan İnişi: Dışbükeylik, Öğrenme Oranı ve Momentum</title>
-<meta name="description" content="Bir parabolün dibine altı adımda yaklaş. İlk adımda daha uzun yol alan boncuk neden son adımda hedeften daha uzakta kalabilir?">
+<meta name="description" content="Vadiyi tek adımda geçen noktayı izle. İki uzaklığı bölerek sıçramaların küçülüp küçülmeyeceğini hesapla.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -67,6 +67,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
  .op-table{font-size:.74rem}
 }
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-analiz.js"></script>
@@ -74,7 +75,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="optimizasyon-ve-gradyan-inisi">
 <main class="app-content">
 <h1>Optimizasyon ve Gradyan İnişi</h1>
-<p class="hint">Aynı başlangıçtan iki adım büyüklüğü dene. Her adımda boncuğun hangi yamaçta kaldığıyla dibe ne kadar yaklaştığını ayrı ayrı izle.</p>
+<section class="field-study" data-after-concepts id="vadi-hamlesi" aria-labelledby="vadi-hamlesi-baslik">
+  <h3 id="vadi-hamlesi-baslik">İki çeşit sıçrama</h3>
+  <p>Çarpanı önce 0,75 sonra 1,05 yap. Aynı sayıda hamlenin ardından son noktanın yüksekliğini ilk noktayla karşılaştır.</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Parabol üzerindeki daireler ardışık konumlar. Sarı son konum, açık mavi yatay çizgi başlangıç yüksekliği." aria-describedby="vadi-hamlesi-sonuc">
+    <defs>
+      <linearGradient id="vadi-hamlesi-zemin" x2=".9" y2="1">
+        <stop stop-color="#1d3d57"/><stop offset="1" stop-color="#091628"/>
+      </linearGradient>
+    </defs>
+    <rect width="352" height="258" fill="url(#vadi-hamlesi-zemin)"/>
+    <g id="vadi-hamlesi-sahne"></g>
+  </svg>
+  <div class="field-row">
+    <label for="vadi-hamlesi-a">Adım sayısı <b id="vadi-hamlesi-a-deger"></b></label>
+    <input id="vadi-hamlesi-a" type="range" min="0" max="8" step="1" value="4">
+  </div>
+  <div class="field-row">
+    <label for="vadi-hamlesi-b">Adım çarpanı <b id="vadi-hamlesi-b-deger"></b></label>
+    <input id="vadi-hamlesi-b" type="range" min="0.05" max="1.05" step="0.05" value="0.75">
+  </div>
+  <button id="vadi-hamlesi-oynat" type="button" style="min-height:44px;margin:.55rem 0" class="app-btn-ghost">Sekiz adımı izle</button>
+  <output id="vadi-hamlesi-sonuc" for="vadi-hamlesi-a vadi-hamlesi-b"></output>
+  <p>Alt sırada her dikme dibe uzaklığı gösteriyor. Sonraki dikme tam olarak kaç katı? 1 ayarında dikmelerin yüksekliği neden aynı?</p>
+</section>
 
 <div class="op-tabs" role="tablist" aria-label="Optimizasyon deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-cv" role="tab" aria-controls="panel-cv" aria-selected="true" tabindex="0">01 · Dışbükeylik</button>
@@ -232,7 +256,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <div class="op-bottom"><article><h2>Havzayı ne belirler?</h2><p class="op-note">Gradyan inişi yerel bir kuraldır: yalnız bulunduğu noktadaki eğimi görür. Hangi minimuma varacağını başlangıç noktası belirler; uzayı minimumların çekim havzalarına bölen sınırlar eyer noktalarından ve tepelerden geçer. Himmelblau'nun dört minimumu da f = 0 değerindedir, yani hepsi küreseldir; havzaların payları yalnız yüzeyin biçimini yansıtır. Rastrigin'de ise 121 havzadan yalnız biri küreseldir ve rastgele başlangıçların ancak yaklaşık yüzde biri oraya düşer. Tavlama, yokuş yukarı adımları da sıcaklığa bağlı bir olasılıkla kabul ederek çukurlar arasında gezinir; yavaş soğutulunca derin çukurda kalma olasılığı artar.</p></article><article><h2>Doğrusal programda yerel minimum yoktur</h2><p class="op-note">Uygun bölge dışbükey bir çokgendir, amaç doğrusaldır: problem dışbükeydir, birinci sekmedeki "yerel = küresel" burada da geçerlidir. Doğrusal bir amacın en büyüğü sınırlı bir çokgende her zaman bir köşede bulunur (amaç bir kenara paralelse o kenarın bütün noktalarında). Simpleks yöntemi bu yüzden köşeden köşeye yürür; iç nokta yöntemi ise içeriden, merkezî yol boyunca yaklaşır. Simpleks adımları, gölge fiyatlar ve duyarlılık için <a href="yoneylem-arastirmasi.html">Yöneylem Araştırması</a> sayfasına bak.</p></article></div>
 </section>
 
-<details class="op-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
+<details data-reading-sources class="op-sources"><summary>Model sınırları, sayı biçimi ve kaynaklar</summary>
 <p>Sayılar ondalık virgülle yazılır; on binden büyük tam sayılarda binler dar boşlukla ayrılır; çok büyük ya da küçük sayılar a × 10ᵇ biçimindedir. Rastgele süreçler tohumlu bir üreteçle (mulberry32) çalışır: aynı tohum aynı sonucu verir. R tuşu, bir form denetiminde değilken etkin sekmeyi varsayılana döndürür.</p>
 <p>Bütün hesaplar çift duyarlıklı kayan noktayla yapılır. Ölçülen oranlar sonlu koşulardan gelir; kuramsal oranlarla farkları sayfada gösterilir. Gradyanlar kapalı biçimde hesaplanır; gerçek uygulamalarda gradyan çoğu zaman gürültülüdür (rastlantısal gradyan inişi) ve buradaki kesin yakınsama sonuçları o durumda geçerli değildir.</p>
 <ul>
@@ -1092,6 +1116,81 @@ new ResizeObserver(() => { if (resizeQueued) return; resizeQueued = true; reques
 new MutationObserver(() => { drawActive(); if (active === 'mo') colorSwatches(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 update1(); update2(); update3();
 setTab('cv');
+})();
+</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("vadi-hamlesi-" + key);
+  const first = get("a"), second = get("b"), play = get("oynat");
+  const label = play.textContent, units = ["",""];
+  const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 4 });
+  const f = x => number.format(Math.abs(x) < 0.00005 ? 0 : x);
+  const gold = "#ffdb85", mint = "#74edda", blue = "#94cdff", coral = "#ff9687", grid = "#547492";
+  function render(report = true) {
+    [first,second].forEach((input,i) => {
+      const value = (f(+input.value) + " " + units[i]).trim();
+      get(i ? "b-deger" : "a-deger").textContent = value;
+      input.setAttribute("aria-valuetext",value);
+    });
+    const a = +first.value, b = +second.value;
+    let svg = "";
+    const dot = (x,y,c,r=5) => svg += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+    const line = (x,y,u,v,c,w=2,d="") => svg += '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+    const path = (d,c,w=2,fill="none") => svg += '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round"/>';
+    const rect = (x,y,w,h,c,r=0) => svg += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+    const text = (x,y,t,c="#f1f7ff",s=15) => svg += '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+    const trace = (xy,n=100) => Array.from({length:n+1},(_,i)=>(i?"L":"M")+xy(i/n).join(" ")).join("");
+    const q=1-2*b, X=x=>176+32*x, Y=x=>171-7*x*x;
+    path(trace(t=>[X(9*t-4.5),Y(9*t-4.5)]),blue,2);
+    line(24,Y(2),328,Y(2),blue,1,"5 5");
+    let x=2;
+    for(let j=0;j<=a;j++){
+      const next=2*q**j;
+      line(X(x),Y(x),X(next),Y(next),mint,2);
+      dot(X(next),Y(next),j===a?gold:mint,j===a?6:4);
+      rect(54+j*28,223-10*Math.abs(next),20,10*Math.abs(next),j===a?gold:mint,2);
+      x=next;
+    }
+    text(176,25,"Uzaklık oranı  "+f(Math.abs(q)),mint);
+    text(176,245,"Konum  "+f(x)+"   ·   Yükseklik  "+f(x*x),gold);
+    const result = "Konum "+f(x)+". "+(q===0?"İlk adımda dibe varırsın.":Math.abs(q)>1?"Sıçramalar büyüyor.":q===-1?"Aynı yükseklikte kalırsın.":q<0?"Yamaç değiştirerek yaklaşırsın.":"Aynı yamaçtan yaklaşırsın.");
+    get("sahne").innerHTML = svg;
+    if (report) get("sonuc").textContent = result;
+  }
+  let frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = label;
+    render();
+  }
+  first.addEventListener("input",stop);
+  second.addEventListener("input",stop);
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      first.value = first.max;
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara adımları elle inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Ara değerleri okumak için hareketi durdurabilirsin.";
+    const start = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, Math.max(0, now-start) / 3600);
+      const value = +first.min + Math.round(progress*(first.max-first.min)/first.step)*first.step;
+      if (+first.value !== value) {
+        first.value = value;
+        render(false);
+      }
+      if (progress === 1) stop();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  render();
 })();
 </script>
 </body>

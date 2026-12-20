@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>İntegral: Birikim, Temel Teorem ve Uygulamalar</title>
-<meta name="description" content="Vagonun hızını biliyorsun. Rayda nerede olduğunu nasıl bulursun? Bir hız grafiğini iki renge ayırıp her saniyede alınan yolu ölç.">
+<meta name="description" content="Bir depoya giren ve çıkan suyu ayrı renklerle izle. Aynı grafikten hem net değişimi hem de toplam geçen suyu hesapla.">
 <link rel="stylesheet" href="shared/theme.css">
 <script src="shared/app.js"></script>
 <style>
@@ -48,6 +48,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 [hidden]{display:none!important}
 @media(max-width:760px){.ig-grid,.ig-bottom{grid-template-columns:1fr}.ig-panel{padding:16px}.ig-tabs button{font-size:.76rem;padding:12px 6px}.ig-stats{grid-template-columns:1fr 1fr}.ig-stat strong{font-size:.95rem}body.app-page canvas.ig-canvas{aspect-ratio:1.25}body.app-page canvas.ig-tall{aspect-ratio:.95}}
 </style>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/sayisal-cizim.js"></script>
 <script defer src="shared/visual/sayisal-analiz.js"></script>
@@ -55,7 +56,30 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 <body class="app-page" data-page="integral">
 <main class="app-content">
 <h1>İntegral: Birikim, Temel Teorem ve Uygulamalar</h1>
-<p class="hint">Hız doğrusunun altındaki alanı raydaki mesafeyle karşılaştır. Üst sınırı sürükleyerek birikimin eğiminin sana hangi anda hangi hızı verdiğini gör.</p>
+<section class="field-study" data-after-concepts id="ters-akis" aria-labelledby="ters-akis-baslik">
+  <h3 id="ters-akis-baslik">Giden suyu geri say</h3>
+  <p>12 litreden başla. İlk iki dakika akış +3 L/dk. Ardından çıkış hızını seç. Beşinci dakikada hangi ayar başlangıç seviyesini geri getiriyor?</p>
+  <svg viewBox="0 0 352 258" role="img" aria-label="Solda doluluk ve kesikli ilk seviye, sağda yatay eksenin üstünde giriş, altında çıkış alanı." aria-describedby="ters-akis-sonuc">
+    <defs>
+      <linearGradient id="ters-akis-zemin" x2=".9" y2="1">
+        <stop stop-color="#1d3d57"/><stop offset="1" stop-color="#091628"/>
+      </linearGradient>
+    </defs>
+    <rect width="352" height="258" fill="url(#ters-akis-zemin)"/>
+    <g id="ters-akis-sahne"></g>
+  </svg>
+  <div class="field-row">
+    <label for="ters-akis-a">Süre <b id="ters-akis-a-deger"></b></label>
+    <input id="ters-akis-a" type="range" min="0" max="5" step="0.1" value="4">
+  </div>
+  <div class="field-row">
+    <label for="ters-akis-b">Çıkış hızı <b id="ters-akis-b-deger"></b></label>
+    <input id="ters-akis-b" type="range" min="1" max="5" step="1" value="2">
+  </div>
+  <button id="ters-akis-oynat" type="button" style="min-height:44px;margin:.55rem 0" class="app-btn-ghost">Beş dakikayı izle</button>
+  <output id="ters-akis-sonuc" for="ters-akis-a ters-akis-b"></output>
+  <p>Başlangıç seviyesi geri geldiğinde iki renkli alanı karşılaştır. Borudan geçen toplam suyu bulmak için hangi işareti değiştirdin?</p>
+</section>
 
 <div class="ig-tabs" role="tablist" aria-label="İntegral deneyleri">
 <button type="button" class="app-btn-ghost" id="tab-t1" role="tab" aria-controls="panel-t1" aria-selected="true" tabindex="0">01 · Birikim ve temel teorem</button>
@@ -186,7 +210,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 </div>
 </section>
 
-<details class="ig-sources"><summary>Model sınırları, sayısal yöntem ve kaynaklar</summary>
+<details data-reading-sources class="ig-sources"><summary>Model sınırları, sayısal yöntem ve kaynaklar</summary>
 <p>Bütün integraller uyarlamalı Gauss–Kronrod (7 ve 15 noktalı) kuralıyla hesaplanır: her alt aralıkta iki kuralın farkından bir hata tahmini çıkar, tahmini en büyük olan aralık ikiye bölünür. Sıçrama, köşe ve kök noktaları aralık sınırı yapılır. "Hata tahmini" bir üst sınır garantisi değildir; düzgün fonksiyonlarda genellikle gerçek hatadan büyüktür. Tahmin, integralin ölçeğinin 10⁻¹² katının altına inince bölme durur; çift duyarlıklı sayılarla yaklaşık 15–16 anlamlı basamaktan fazlası zaten taşınamaz. Farklar bu yuvarlama eşiğinin altındaysa "≈ 0 (yuvarlama)" yazılır. Sayılar ondalık noktayla, en çok 8 anlamlı basamakla ve gereksiz sıfırlar atılarak gösterilir; çok büyük ve çok küçük değerler ·10ⁿ biçimindedir.</p>
 <p>Kısayollar: sekme başlıklarında ok tuşları, Home ve End; form denetimi dışında R etkin sekmeyi sıfırlar; Geometri sekmesinde Boşluk döndürmeyi durdurur ya da sürdürür.</p>
 <ul>
@@ -556,7 +580,7 @@ function phWork(){const kind=$('wkKind').value;$('wkYay').hidden=kind!=='yay';$(
  path(s,ax,ks.map(q=>[q,r.g0*Math.pow(10,q)*1e3/MJ]),s.p.warm,1.8);path(s,ax,ks.map(q=>[q,W(q)]),s.p.accent,2.5);vline(s,ax,k,s.p.red,'',[]);dot(s,ax.X(k),ax.Y(r.value/MJ),s.p.red,4.5);}
 
 /* ---------- ortak denetim ---------- */
-function outputs(){document.querySelectorAll('input[type=range]').forEach(e=>{const o=$(e.id+'Out');if(!o)return;const v=val(e.id);let t=fmt(v,6)+(e.dataset.unit||'');
+function outputs(){document.querySelectorAll('[role=tabpanel] input[type=range]').forEach(e=>{const o=$(e.id+'Out');if(!o)return;const v=val(e.id);let t=fmt(v,6)+(e.dataset.unit||'');
   if(e.id==='gbK')t='b = '+fmt(Math.pow(10,v),4);else if(e.id==='ptK')t=($('ptKind').value==='alt'?'ε = ':'T = ')+fmt(Math.pow(10,$('ptKind').value==='alt'?-v:v),4);else if(e.id==='wkH')t='h = '+fmt(Math.pow(10,v),4)+' km';else if(e.id.startsWith('voP'))t=fmt(v,6);
   o.textContent=t;const tb=$(e.id+'T');if(tb&&document.activeElement!==tb){tb.value=fmt(v,8);tb.removeAttribute('aria-invalid');}});}
 function render(){$('f1a2').disabled=!$('f1c').checked;outputs();if(active==='t1')renderT1();else if(active==='geo')renderGeo();else renderPh();}
@@ -571,7 +595,7 @@ tabs.forEach((t,i)=>{$('tab-'+t).onclick=()=>tab(t);$(t+'Reset').onclick=()=>res
 function order(lo,hi,changed,gap){if(val(hi)-val(lo)>=gap-1e-12)return;if(changed===lo)setv(hi,Math.min(+$(hi).max,val(lo)+gap));else setv(lo,Math.max(+$(lo).min,val(hi)-gap));if(val(hi)-val(lo)<gap-1e-12){if(changed===lo)setv(lo,val(hi)-gap);else setv(hi,val(lo)+gap);}}
 function changed(id){if(id==='fn1')t1Fn($('fn1').value);else if(id==='arPair')arSetup(true);else if(id==='voProf')voSetup(true);else if(id==='acCurve')acSetup(true);
  if(id==='arL'||id==='arR')order('arL','arR',id,.05);if(id==='acL'||id==='acR')order('acL','acR',id,.05);render();}
-for(const e of document.querySelectorAll('main input,main select')){if(e.type==='text'){const base=e.id.slice(0,-1),apply=()=>{const v=parseNum(e.value),el=$(base);if(!Number.isFinite(v)||v<+el.min-1e-9||v>+el.max+1e-9){e.setAttribute('aria-invalid','true');e.title='Geçerli aralık: '+fmt(+el.min)+' … '+fmt(+el.max);return;}e.removeAttribute('aria-invalid');e.title='';setv(base,v);e.value=fmt(val(base),8);changed(base);};e.addEventListener('change',apply);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();apply();}});}
+for(const e of document.querySelectorAll('[role=tabpanel] input,[role=tabpanel] select')){if(e.type==='text'){const base=e.id.slice(0,-1),apply=()=>{const v=parseNum(e.value),el=$(base);if(!Number.isFinite(v)||v<+el.min-1e-9||v>+el.max+1e-9){e.setAttribute('aria-invalid','true');e.title='Geçerli aralık: '+fmt(+el.min)+' … '+fmt(+el.max);return;}e.removeAttribute('aria-invalid');e.title='';setv(base,v);e.value=fmt(val(base),8);changed(base);};e.addEventListener('change',apply);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();apply();}});}
  else e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{delete exact[e.id];changed(e.id);});}
 const preset=(id,fn)=>{$(id).onclick=()=>{fn();render();};};
 preset('t1Pi',()=>{t1Fn('sin');setv('f1a',0);setv('f1x',Math.PI);});preset('t1Net',()=>{t1Fn('kub');setv('f1a',-2);setv('f1x',2);});preset('t1Jump',()=>{t1Fn('basamak');setv('f1a',0);setv('f1x',1);});preset('t1E',()=>{t1Fn('ters');setv('f1a',1);setv('f1x',Math.E);});
@@ -587,7 +611,82 @@ const validTime = railTime !== null && /^(?:[01](?:\.\d{1,2})?|2(?:\.0{1,2})?)$/
 t1Fn(validTime?'vagon':'sin');
 if(validTime) setv('f1x',Number(railTime));
 arSetup(true);voSetup(true);acSetup(true);setSpin(spin);
-new ResizeObserver(render).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
+new ResizeObserver(() => requestAnimationFrame(() => render())).observe(document.querySelector('.app-content'));new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});render();
 })();</script>
+
+<script>
+(() => {
+  const get = key => document.getElementById("ters-akis-" + key);
+  const first = get("a"), second = get("b"), play = get("oynat");
+  const label = play.textContent, units = ["dk","L/dk"];
+  const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 4 });
+  const f = x => number.format(Math.abs(x) < 0.00005 ? 0 : x);
+  const gold = "#ffdb85", mint = "#74edda", blue = "#94cdff", coral = "#ff9687", grid = "#547492";
+  function render(report = true) {
+    [first,second].forEach((input,i) => {
+      const value = (f(+input.value) + " " + units[i]).trim();
+      get(i ? "b-deger" : "a-deger").textContent = value;
+      input.setAttribute("aria-valuetext",value);
+    });
+    const a = +first.value, b = +second.value;
+    let svg = "";
+    const line = (x,y,u,v,c,w=2,d="") => svg += '<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+    const path = (d,c,w=2,fill="none") => svg += '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round"/>';
+    const rect = (x,y,w,h,c,r=0) => svg += '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+    const text = (x,y,t,c="#f1f7ff",s=15) => svg += '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+    const plus = 3*Math.min(2,a), minus = b*Math.max(0,a-2), water = 12+plus-minus;
+    rect(24,50,94,160,"#122033",7);
+    rect(24,210-8*water,94,8*water,"#3894bd");
+    path("M24 50V210H118V50",blue,3);
+    line(24,114,118,114,gold,2,"6 4");
+    line(24,210-8*water,118,210-8*water,mint,3);
+    text(71,31,f(water)+" L",mint,18);
+    line(143,104,334,104,blue);
+    rect(150,56,35*Math.min(2,a),48,"#73ead8ad");
+    rect(220,104,35*Math.max(0,a-2),16*b,"#ff9687aa");
+    path("M150 56H220V"+(104+16*b)+"H325",gold,2);
+    line(150+35*a,41,150+35*a,192,"#fff",2);
+    text(189,32,"+"+f(plus)+" L",mint);
+    text(274,210,"−"+f(minus)+" L",coral);
+    text(176,242,"Net değişim  "+f(plus-minus)+" L",gold,17);
+    const result = "Depoda "+f(water)+" L. Toplam geçen su "+f(plus+minus)+" L. "+(a>0&&Math.abs(plus-minus)<1e-7?"Başlangıç düzeyine döndün.":"Depodaki değişim "+f(plus-minus)+" L.");
+    get("sahne").innerHTML = svg;
+    if (report) get("sonuc").textContent = result;
+  }
+  let frame = 0;
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    play.textContent = label;
+    render();
+  }
+  first.addEventListener("input",stop);
+  second.addEventListener("input",stop);
+  play.addEventListener("click",() => {
+    if (frame) return stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      first.value = first.max;
+      stop();
+      get("sonuc").textContent += " Hareket azaltma açık. Ara adımları elle inceleyebilirsin.";
+      return;
+    }
+    play.textContent = "Durdur";
+    get("sonuc").textContent = "Ara değerleri okumak için hareketi durdurabilirsin.";
+    const start = performance.now();
+    function advance(now) {
+      const progress = Math.min(1, Math.max(0, now-start) / 3600);
+      const value = +first.min + Math.round(progress*(first.max-first.min)/first.step)*first.step;
+      if (+first.value !== value) {
+        first.value = value;
+        render(false);
+      }
+      if (progress === 1) stop();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  });
+  render();
+})();
+</script>
 </body>
 </html>

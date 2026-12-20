@@ -107,7 +107,7 @@ if(process.argv.includes('--browser')){
    ok(await page.evaluate(()=>new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size===document.querySelectorAll('[id]').length),'kimlikler tekil');
    ok(await page.evaluate(()=>Object.isFrozen(MomentumLab)&&!Object.getOwnPropertyDescriptor(window,'MomentumLab').writable),'çekirdek salt okunur');
    ok(await page.evaluate(()=>[...document.querySelectorAll('.app-content input[type=range]')].every(e=>{const k=(+e.defaultValue-+e.min)/+e.step;return Math.abs(k-Math.round(k))<1e-6;})),'varsayılanlar adım ızgarasında');
-   ok(!/fonts\.googleapis|atlas\.(css|js)|cdn/i.test(await page.content()),'harici kaynak yok');
+   ok(!/fonts\.googleapis(?!\.com\/css2\?family=Outfit:)|atlas\.(css|js)|cdn/i.test(await page.content()),'harici kaynak yok');
    // Sekme 1
    await has('t1Jth','−2,000 N·s');await has('t1J','“Çarpıştır” ile ölç');await has('t1peak','kuram 62,83 N');await click('t1Go');await adv(1.5);await has('t1J','şimdiye dek');await adv(3);
    await has('t1J','−2,000 N·s');await has('t1dp','−2,000 kg·m/s · J ile fark 0,00 %');await has('t1vEnd','0,000 m/s');await has('t1peak','62,83 N · 62,83 N');await has('t1avg','40,00 N');await has('t1crush','5,00 cm');await has('t1Status','Araba tam durdu');

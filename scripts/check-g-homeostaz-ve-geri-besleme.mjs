@@ -221,7 +221,7 @@ if (process.argv.includes("--browser")) {
       const range = (id, v) => page.locator("#" + id).evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }, String(v));
       const sel = (id, v) => page.locator("#" + id).selectOption(String(v));
       const settle = () => page.waitForTimeout(120);
-      await page.waitForSelector("section.digest", { state: "visible", timeout: 15000 }); ok(await page.locator("section.digest").isVisible(), "defter görünür"); ok(!/normal aralık/i.test(await page.locator("body").textContent()), "klinik okunabilecek \"normal aralık\" ifadesi yok");
+      await page.waitForSelector("section.reading-lesson .digest-idea", { state: "visible", timeout: 15000 }); ok(await page.locator("section.reading-lesson .digest-idea").isVisible(), "defter görünür"); ok(!/normal aralık/i.test(await page.locator("body").textContent()), "klinik okunabilecek \"normal aralık\" ifadesi yok");
       const unlabeled = await page.evaluate(() => [...document.querySelectorAll("input,select")].filter((e) => !e.closest(".digest") && !document.querySelector(`label[for="${e.id}"]`) && !e.closest("label") && !e.getAttribute("aria-label")).map((e) => e.id));
       assert.deepEqual(unlabeled, []); checks++;
       ok(await page.evaluate(() => [...document.querySelectorAll(".app-content canvas")].every((c) => c.getAttribute("role") === "img" && c.getAttribute("aria-label"))), "tuval etiketleri");

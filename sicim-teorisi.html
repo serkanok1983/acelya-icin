@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="shared/theme.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sicim Teorisi: Hesaplanabilen Kısım</title>
-  <meta name="description" content="Bir tüpün çevresindeki yolu hem yandan hem uçtan izle. Tur sayısını iki kayıttan çıkar. Ardından sicim modelinde yarıçapı değiştirip sarımın etkisini hesapla.">
+  <meta name="description" content="İnce bir tüpte saklı turları say. Sonra bir sicim modelinde küçük ve büyük iki çemberin hangi koşulda aynı sonucu verdiğini araştır.">
   <style>
     .si-tabs { display: flex; gap: 8px; margin: 18px 0 16px; flex-wrap: wrap; }
     .si-tabs button { flex: 1 1 140px; padding: 12px 8px; font: inherit; font-size: 0.86rem; min-height: 44px; }
@@ -69,6 +69,7 @@
     }
   </style>
   <script src="shared/app.js"></script>
+<link rel="stylesheet" href="shared/lesson-lab.css">
 <script defer src="shared/visual/player.js"></script>
 <script defer src="shared/visual/doga-cizim.js"></script>
 <script defer src="shared/visual/doga-isik-ses.js"></script>
@@ -77,7 +78,26 @@
 
 <div class="app-content">
   <h1>Sicim Teorisi: Hesaplanabilen Kısım</h1>
-  <p class="hint">Kesitteki noktanın kaç kez başladığı yere döndüğünü say. Sarılı boyut deneyinde yarıçapları değiştir. İki farklı yarıçap aynı kütleleri verebilir mi?</p>
+  <section class="field-study" data-after-concepts id="sarili-boyut" aria-labelledby="sarili-boyut-baslik">
+  <h3 id="sarili-boyut-baslik">Aynı hesabı iki yarıçapta yap</h3>
+  <p>Bir kapalı sicim modelinde momentum sayısı 1, sarım sayısı 2. Soldaki yarıçapı değiştir. Sağda tersini kullanıyoruz. İki toplamın her yarıçapta eşit olması için hangi sayıları değiştirmelisin?</p>
+  <svg viewBox="0 0 352 248" role="img" aria-label="Ters yarıçaplı iki çemberin momentum ve sarım katkıları" aria-describedby="sarili-boyut-sonuc">
+    <defs><linearGradient id="sarili-boyut-fon" x2="0.35" y2="1"><stop stop-color="#183353"/><stop offset="1" stop-color="#0c1729"/></linearGradient></defs>
+    <rect width="352" height="248" fill="url(#sarili-boyut-fon)"/>
+    <g data-drawing></g>
+  </svg>
+  <div class="field-row"><label for="sarili-boyut-a">Göreli yarıçap <b></b></label><input id="sarili-boyut-a" type="range" min="0.5" max="2" step="0.05" value="0.75" data-unit=""></div>
+  <label for="sarili-boyut-b"><input type="checkbox" id="sarili-boyut-b">Sağda momentum ve sarım sayılarını değiş tokuş et</label>
+  <div class="olcum-oynat">
+    <button type="button" class="app-btn-ghost" data-action="Yarıçapı artır">Yarıçapı artır</button>
+    <label for="sarili-boyut-hiz">Hız</label>
+    <select id="sarili-boyut-hiz" aria-label="Oynatma hızı">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+    </select>
+  </div>
+  <output id="sarili-boyut-sonuc" for="sarili-boyut-a sarili-boyut-b"></output>
+  <p>Basitleştirilmiş kapalı sicim hesabında yalnız n²/r² ve w²r² terimlerini izliyoruz. Yarıçapı sicimin doğal uzunluk birimiyle ölçtük. Bu simetri, uzayda böyle bir boyut bulunduğunun deneysel kanıtı sayılmaz.</p>
+</section>
 
   <div class="si-tabs" role="tablist" aria-label="Sicim teorisi deneyleri">
     <button type="button" class="app-btn-ghost" id="tab-tel" role="tab" aria-controls="panel-tel" aria-selected="true" tabindex="0">1 · Titreşen sicim</button>
@@ -403,7 +423,7 @@
     </div>
   </section>
 
-  <details class="si-sources">
+  <details data-reading-sources class="si-sources">
     <summary>Kaynaklar ve sayı biçimi</summary>
     <p>Sabitler: NIST, “Fundamental Physical Constants: Complete Listing, 2022 CODATA adjustment”, <a href="https://physics.nist.gov/cuu/Constants/Table/allascii.txt" rel="noopener">physics.nist.gov/cuu/Constants/Table/allascii.txt</a> (c, h, e ve k<sub>B</sub> tanım gereği kesin; G = 6,67430(15)·10⁻¹¹ m³·kg⁻¹·s⁻²; Planck birimlerinin tablo değerleri aynı listeden). LHC değerleri (13,6 TeV çarpışma enerjisi, demet başına 6,8 TeV, 26 659 m çevre): CERN, “The Large Hadron Collider”, <a href="https://home.cern/science/accelerators/large-hadron-collider" rel="noopener">home.cern/science/accelerators/large-hadron-collider</a>. İki sayfa 11 Kasım 2026'da açıldı.</p>
     <p>Kütle formülleri, düzey eşleme koşulu ve durum sayımı ders kitabı sonuçlarıdır (örneğin B. Zwiebach, <em>A First Course in String Theory</em>). Sayfadaki sayılar ondalık virgülle yazılır; büyük tam sayılarda basamaklar boşlukla üçer üçer ayrılır; çok büyük ve çok küçük değerler 1,616·10⁻³⁵ biçimindedir.</p>
@@ -1258,6 +1278,22 @@
   telRestart();
   requestAnimationFrame(frame);
 })();
+</script>
+<script src="shared/olcum-sahnesi.js"></script>
+<script>
+AcelyaOlcum("sarili-boyut", ({label,dot,line,box,mint,gold,pi,grid,fmt},r,swap)=>{
+  const totals=[r,1/r].map((radius,i)=>{
+    const n=i&&swap?2:1,w=3-n,x=89+i*174;
+    const p=(n/radius)**2,s=(w*radius)**2;
+    label(x,23,"r = "+fmt(radius));dot(x,81,24*radius,"none",mint,3);
+    for(let j=0;j<w;j++)dot(x+(j?1:-1)*24*radius,81,5,gold);
+    label(x,152,"n = "+n+"    w = "+w);
+    box(x-72,165,144,10,grid);box(x-72,165,p*7,10,mint);box(x-72+p*7,165,s*7,10,gold);
+    label(x,196,fmt(p)+" + "+fmt(s));label(x,225,"Toplam "+fmt(p+s),mint);
+    return p+s;
+  });
+  return "Turkuaz momentum, sarı sarım katkısı. "+(swap?"Her terim öteki çemberde yer değiştirdi. İki toplam da "+fmt(totals[0])+".":Math.abs(totals[0]-totals[1])<1e-8?"Yarıçaplar zaten aynı. Bir başka değer dene.":"Yalnız yarıçapı ters çevirmek yetmedi. Fark "+fmt(Math.abs(totals[0]-totals[1]))+".");
+});
 </script>
 </body>
 </html>

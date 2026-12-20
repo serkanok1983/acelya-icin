@@ -320,6 +320,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 19. tur · Matrisler, analiz ve matematiksel yapılar
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#matrisler-analiz-ve-matematiksel-yapılar-turu) ile birlikte 236 ders hazır. Kalan 22 turda 264 ders var.
+
 1. [Matris Dönüşümleri: Dört Sayıyla Düzlemi Yeniden Çizmek](https://serkanok1983.github.io/acelya-icin/matris-donusumleri.html)
 2. [Lineer Cebir: Eleme, Alt Uzaylar ve Spektrum](https://serkanok1983.github.io/acelya-icin/lineer-cebir-ve-ozdegerler.html)
 3. [Lissajous: Oran, Faz ve Dolgu](https://serkanok1983.github.io/acelya-icin/lissajous.html)
@@ -334,6 +336,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Grup Teorisi: Simetrinin Dil Bilgisi](https://serkanok1983.github.io/acelya-icin/grup-teorisi.html)
 
 ## 20. tur · Kuvvet, hareket ve enerji
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#kuvvet-hareket-ve-enerji-turu) ile birlikte 248 ders hazır. Kalan 21 turda 252 ders var.
 
 1. [Ölçme ve Belirsizlik: Bir Sayının Ne Kadarı Bilgi?](https://serkanok1983.github.io/acelya-icin/bilimsel-yontem-olcme-ve-belirsizlik.html)
 2. [Hareket ve Grafikler: Eğim, Alan ve Gürültü](https://serkanok1983.github.io/acelya-icin/hareket-ve-grafikler.html)
@@ -350,6 +354,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 21. tur · Kalıtım, vücut sistemleri ve ekoloji
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#kalıtım-vücut-sistemleri-ve-ekoloji-turu) ile birlikte 260 ders hazır. Kalan 20 turda 240 ders var.
+
 1. [Mitoz ve Mayoz: Kopyalamak ve Karıştırmak](https://serkanok1983.github.io/acelya-icin/mitoz-mayoz.html)
 2. [Genetik Çaprazlama: Bezelyeden Gen Haritasına](https://serkanok1983.github.io/acelya-icin/genetik-caprazlama.html)
 3. [Enzim Kinetiği: Yaşamın Hız Sınırı](https://serkanok1983.github.io/acelya-icin/enzim-kinetigi.html)
@@ -365,6 +371,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 
 ## 22. tur · Elektrik, manyetizma ve elektronik
 
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#elektrik-manyetizma-ve-elektronik-turu) ile birlikte 272 ders hazır. Kalan 19 turda 228 ders var.
+
 1. [Elektrostatik: Alan, Potansiyel ve Akı](https://serkanok1983.github.io/acelya-icin/elektrostatik.html)
 2. [Doğru Akım Devreleri: Akım Tükenmez, Enerji Paylaşılır](https://serkanok1983.github.io/acelya-icin/elektrik-devresi-simulasyonu.html)
 3. [Geçici Rejim: Kondansatör Neden Bir Anda Dolmaz?](https://serkanok1983.github.io/acelya-icin/elektronik-devre.html)
@@ -379,6 +387,8 @@ Sayımlar ilk yüklenen HTML’deki ikinci ve üçüncü düzey başlıklara ve 
 12. [Yarı İletkenler: Bantlar, Katkı ve p–n Eklemi](https://serkanok1983.github.io/acelya-icin/yari-iletkenler-ve-bant-yapisi.html)
 
 ## 23. tur · Kuantum fiziği ve maddenin yapısı
+
+**Tamamlandı · 20 Aralık 2026.** [Alıştırmalar](ders-akisi.md#kuantum-fiziği-ve-maddenin-yapısı-turu) ile birlikte 284 ders hazır. Kalan 18 turda 216 ders var.
 
 1. [Fotoelektrik Olay: Akım ve Durdurma Gerilimi](https://serkanok1983.github.io/acelya-icin/fotoelektrik.html)
 2. [Kara Cisim Işıması: Kuantumun Doğduğu Eğri](https://serkanok1983.github.io/acelya-icin/kara-cisim-isimasi.html)

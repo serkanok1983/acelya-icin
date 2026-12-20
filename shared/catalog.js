@@ -235,7 +235,7 @@ window.ACELYA_CATALOG = {
   },
   "alternatif-akim": {
     "title": "Alternatif Akım: Fazörler, Rezonans ve Güç",
-    "tagline": "Gerilimin tepesiyle akımın tepesi arasındaki süreyi ölç. Bir bobinin geciktirdiği akımı kondansatörle nasıl yeniden aynı faza getirirsin?",
+    "tagline": "Bir gerilim tepesine işaret koy. Direnç, bobin ve kondansatör için akımın tepesini bulup aradaki süreyi ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -283,7 +283,7 @@ window.ACELYA_CATALOG = {
   },
   "anatomi-ve-fizyoloji": {
     "title": "Beden Bir Düzenek: Kaldıraç, Soluk ve Göz",
-    "tagline": "Kolun bir kaldıraç, göğsün bir şırınga, gözün bir mercek düzeneği olduğunu hesapla gör: biseps neden yükün yedi katını çeker, sığ soluk neden boşa gider, yaş neden kitabı uzaklaştırır?",
+    "tagline": "Bir dakikada aynı miktarda hava alındığında akciğerlerin uçlarına aynı miktar ulaşır mı? Altı litreyi soluklara paylaştır.",
     "field": "İnsan Bedeni",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -675,7 +675,7 @@ window.ACELYA_CATALOG = {
   },
   "atislar": {
     "title": "Eğik Atış: Parabol, Hava ve En İyi Açı",
-    "tagline": "Boşlukta top bir parabol çizer ve en uzağa 45° ile gider. Havada yol bozulur, menzil kısalır, en iyi açı düşer. Tartaglia'nın güllelerinden Ay'daki golf vuruşuna atışın matematiği.",
+    "tagline": "Aynı noktaya düşen iki top neden farklı anlarda iner? İki su kemerini üst üste getir.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -733,7 +733,7 @@ window.ACELYA_CATALOG = {
   },
   "atom-orbitalleri": {
     "title": "Atom Orbitalleri: Hidrojenin Kesin Çözümü",
-    "tagline": "Tek elektronlu atom, Schrödinger denkleminin kâğıt üstünde tam çözülebilen nadir problemlerinden biridir. Düğümleri say, olasılık bulutunu örnekle, hidrojenin kırmızı çizgisini NIST ölçümüyle karşılaştır.",
+    "tagline": "Birer birer beliren konum izlerinde düğümü bul. Sonra hidrojenin en yoğun noktasıyla elektronun en sık ölçüldüğü uzaklığı karşılaştır.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -750,7 +750,7 @@ window.ACELYA_CATALOG = {
   },
   "av-avci-lotka-volterra": {
     "title": "Av ve Avcı: Birbirini Sürükleyen Nüfuslar",
-    "tagline": "Balıkçılık azalınca neden köpekbalıkları çoğalır? İki denklem, av ile avcının birbirini nasıl döngüye soktuğunu, hasadın avı neden artırdığını ve bol besinin dengeyi neden bozduğunu anlatır.",
+    "tagline": "Gölette iki balık grubunu say. Avcı sayısının av azalmaya başladıktan sonra da artabildiği bölgeyi bul.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -940,7 +940,7 @@ window.ACELYA_CATALOG = {
   },
   "basit-makineler": {
     "title": "Basit Makineler: Kuvvetin Yol Bedeli",
-    "tagline": "İpi bir metre çekiyorsun, yük yarım metre yükseliyor. İki makaranın çevresindeki boya izlerini takip edip kalan yarım metrenin hesabını çıkar.",
+    "tagline": "Bir kutuyu daha az kuvvetle yukarı taşırken aynı işi nasıl yaparsın? Aynı rafa iki yol kur.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -1092,7 +1092,7 @@ window.ACELYA_CATALOG = {
   },
   "besin-agi": {
     "title": "Besin Ağı: Bir Lokmanın Yolculuğu",
-    "tagline": "Bir baykuşun öğününü üreticilere kadar izle. Enerji bütçesini kur; üç aktarımın nasıl çarpıldığını ve bir yolun var olmasının neden hayatta kalma garantisi olmadığını keşfet.",
+    "tagline": "İki besin yolunu izle. Üç geçişli kolun iki geçişli kolu hangi başlangıç payında yakaladığını bul.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1278,7 +1278,7 @@ window.ACELYA_CATALOG = {
   },
   "bilimsel-yontem-olcme-ve-belirsizlik": {
     "title": "Ölçme ve Belirsizlik: Bir Sayının Ne Kadarı Bilgi?",
-    "tagline": "Cetvelin en küçük bölmesi hangi farkı seçebileceğini gösterir. Aynı uzunluğu birçok kez ölçtüğünde hangi hata küçülür, hangi sapma kalır? Ölçümleri ve kalibrasyon sonuçlarını karşılaştır.",
+    "tagline": "Aynı kenarı defalarca ölç. Ortalamanın bir değerde toplanmasıyla doğru değere yaklaşması arasındaki farkı referans çizgisinden oku.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -1680,7 +1680,7 @@ window.ACELYA_CATALOG = {
   },
   "cift-sarkac": {
     "title": "Çift Sarkaç: Belirlenimci ama Öngörülemez",
-    "tagline": "İki çubuk, iki top, eksiksiz bilinen iki denklem; içinde hiç rastlantı yok. Yine de milyonda bir radyan farkla başlayan kopyalar 11 saniyede birbirinden kopar. Kaosu ölç, öngörünün neden bu kadar kısa kaldığını gör.",
+    "tagline": "Çift sarkacın üst çubuğu başlangıçta dikken alt çubuk onu nasıl harekete geçirir? İki salınımı tek sarkaçta birleştir.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -1697,7 +1697,7 @@ window.ACELYA_CATALOG = {
   },
   "cizge-teorisi": {
     "title": "Çizge Teorisi: Köprülerden Dört Renge",
-    "tagline": "Yedi köprü, beş nokta, dört renk: çizge kuramının teoremleri resme bakarak değil, sayarak kanıtlanır. Dereceleri, ağaçları, renkleri ve yüzleri say; sayfa her sonucu teoremin verdiği değerle yan yana koyar.",
+    "tagline": "Adaları bağlayan köprüleri değiştir. Bir rotayı çizmeye başlamadan kaç ayrı yürüyüş gerekeceğini sayarak bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -1752,7 +1752,7 @@ window.ACELYA_CATALOG = {
   },
   "cok-degiskenli-kalkulus": {
     "title": "Çok Değişkenli Kalkülüs: Dağda Pusula, Kısıtta Fiyat",
-    "tagline": "Bir tepenin doğu yamacından kuzey yamacına geç. Yüksekliğin aynı kaldığı hâlde en dik çıkışın yönü ve eğimi nasıl değişiyor?",
+    "tagline": "Yamaçta pusulanı çevir. İlk anda düz görünen yolun birkaç adım sonra nasıl alçaldığını yükseklik çizgilerinden oku.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -1831,7 +1831,7 @@ window.ACELYA_CATALOG = {
   },
   "dairesel-hareket": {
     "title": "Dairesel Hareket: Hiç Yere Varmayan Düşüş",
-    "tagline": "Pistte bir tur atarken hız okunun ucu da kendi çemberini çiziyor. Sürati yarıya indirip ivmenin neden daha fazla küçüldüğünü iki çemberden oku.",
+    "tagline": "Sürati iki katına çıkarınca aynı ivme için pistin yarıçapı kaç katına çıkmalı? İki pistte aynı ivmeyi bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2081,7 +2081,7 @@ window.ACELYA_CATALOG = {
   },
   "diferansiyel-denklemler": {
     "title": "Diferansiyel Denklemler: Yerel Kuraldan Bütün Öyküye",
-    "tagline": "Bir eğriyi yalnızca bulunduğun noktadaki eğimi kullanarak izle. Euler adımlarını yarıya indirince sapma nasıl değişiyor?",
+    "tagline": "Bir bardağın soğumasını adım adım hesapla. Gerçek sıcaklık tek yönde değişirken sayıların nasıl salınabildiğini araştır.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -2174,7 +2174,7 @@ window.ACELYA_CATALOG = {
   },
   "dogal-secilim": {
     "title": "Doğal Seçilim: Kimin Torunları Çoğalır?",
-    "tagline": "İlk kuşakta açık ve koyu renkli güvelerin sayısı eşit. Her ailenin yavrularını sayarak ikinci kuşakta hangi rengin payının arttığını bul.",
+    "tagline": "Bir güve ailesinin yeni kuşağa kaç yavru kattığını değiştir. Koyu güvelerin sayısı ile payının farklı yönlerde değişebildiği bir örnek bul.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2481,7 +2481,7 @@ window.ACELYA_CATALOG = {
   },
   "elektrik-devresi-simulasyonu": {
     "title": "Doğru Akım Devreleri: Akım Tükenmez, Enerji Paylaşılır",
-    "tagline": "Bir pil, birkaç direnç ve tel: hepsi iki korunum yasasına ve tek bir doğrusal denklem sistemine iner. Ohm'un termoçiftinden Wheatstone köprüsüne, en büyük güç aktarımından SPICE'a uzanan bir yol.",
+    "tagline": "Bir düğümde akımı iki kola ayır. Bir kolun direnci artarken öteki koldaki akımın hangi koşulda sabit kaldığını keşfet.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -2522,7 +2522,7 @@ window.ACELYA_CATALOG = {
   },
   "elektrik-muhendisligi": {
     "title": "Elektrik Mühendisliği: Enerji Yolda Nasıl Kaybolmaz?",
-    "tagline": "Üç faz, yüksek gerilim ve transformatör aynı sorunun üç cevabıdır: enerjiyi en az kayıpla taşımak. Üç fazın gücünü topla, 1/V² yasasını ölç, bir transformatörün verim tepesini ara.",
+    "tagline": "Üç fazın anlık güçlerini tek tek oku. Fazlardan birini ayırdığında toplamın hangi anda en düşük değere indiğini keşfet.",
     "field": "Mühendislik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -2573,7 +2573,7 @@ window.ACELYA_CATALOG = {
   },
   "elektromanyetik-dalgalar-ve-polarizasyon": {
     "title": "Polarizasyon: Işığın Titreştiği Yön",
-    "tagline": "Işık enine bir dalgadır ve elektrik alanının hangi yönde titreştiği ölçülebilir. Alan ucunun elipsinden Malus yasasına, Brewster açısından dalga plakalarına polarizasyonun fiziği.",
+    "tagline": "Çapraz süzgeçlerin arasına bir süzgeç daha koy. Açısını değiştirerek karanlık ekranın en çok ne zaman aydınlandığını bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2637,7 +2637,7 @@ window.ACELYA_CATALOG = {
   },
   "elektronik-devre": {
     "title": "Geçici Rejim: Kondansatör Neden Bir Anda Dolmaz?",
-    "tagline": "Kondansatörü aynı süre boyunca iki farklı dirençle doldur. Gerilimdeki son birkaç volt neden daha uzun sürüyor?",
+    "tagline": "Aynı kaynağa bağlı iki kondansatörün gerilimini karşılaştır. Direnç iki katına çıkınca aynı doluluk için kaç saniye gerektiğini ölç.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2671,7 +2671,7 @@ window.ACELYA_CATALOG = {
   },
   "elektrostatik": {
     "title": "Elektrostatik: Alan, Potansiyel ve Akı",
-    "tagline": "İki yükün alan oklarını uç uca ekle. İşaretlerden birini değiştirdiğinde toplam alan hangi noktada yön değiştiriyor?",
+    "tagline": "İki yükün ortasına bir ölçüm noktası koy. Potansiyeli sıfırlayan düzenle elektrik alanı sıfırlayan düzeni karşılaştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -2792,7 +2792,7 @@ window.ACELYA_CATALOG = {
   },
   "enzim-kinetigi": {
     "title": "Enzim Kinetiği: Yaşamın Hız Sınırı",
-    "tagline": "Dört enzimin bağlanma ceplerini izle. Sarı parçalar daha sık geldiğinde ürün sayısının hangi süre kısaldığı için arttığını bul.",
+    "tagline": "Bir enzimin bekleme süresini yarıya indirmek ürün sayısını ikiye katlar mı? Bir cebin zamanını bölüştür.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3330,7 +3330,7 @@ window.ACELYA_CATALOG = {
   },
   "fotoelektrik": {
     "title": "Fotoelektrik Olay: Akım ve Durdurma Gerilimi",
-    "tagline": "Üç kırmızı fotonun çıkaramadığı elektronu tek bir mor foton nasıl çıkarabilir? Sodyum yüzeyinde enerjiyi ölç, ardından akımı durduran gerilimi bul.",
+    "tagline": "Foton enerjisini ve karşı gerilimi ayrı ayrı ayarla. Elektronun yüzeyden çıkıp çıkmadığını, çıktıysa neden karşıya varamadığını izle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -3568,7 +3568,7 @@ window.ACELYA_CATALOG = {
   },
   "genetik-caprazlama": {
     "title": "Genetik Çaprazlama: Bezelyeden Gen Haritasına",
-    "tagline": "Mendel'in 3 : 1'i bir kota değil, bir olasılıktır. Yavruları tek tek say ve ki-kareyle sına; X'e bağlı genleri soyağacında izle, bağlı genlerin ne sıklıkla ayrıldığından kromozom haritası çıkar.",
+    "tagline": "Düzgün görünen bir tohumun Aa olma olasılığı neden yarımdan fazla olabilir? Düzgün tohumların arasına bak.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -3811,7 +3811,7 @@ window.ACELYA_CATALOG = {
   },
   "grup-teorisi": {
     "title": "Grup Teorisi: Simetrinin Dil Bilgisi",
-    "tagline": "Kareni önce döndür, sonra aynada yansıt. Sırayı tersine çevirince aynı köşeler buluşuyor mu? Bir köşenin izinden grup işleminin yapısına ulaş.",
+    "tagline": "Bir kareyi döndür ve yansıt. Numaralı köşeleri izleyip aynı iki hamlenin hangi durumda sıra değiştirebildiğini bul.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -3904,7 +3904,7 @@ window.ACELYA_CATALOG = {
   },
   "hareket-ve-grafikler": {
     "title": "Hareket ve Grafikler: Eğim, Alan ve Gürültü",
-    "tagline": "İki vagon aynı rayı aynı sürede geçiyor. Biri hızlanırken diğeri sabit hızla gidiyor. Saniye saniye izlerini ve hız grafiklerindeki alanları karşılaştır.",
+    "tagline": "Vagonu önce sağa, sonra sola doğru izle. Hızın sıfır olduğu anla yer değiştirmenin sıfır olduğu anı farklı göstergelerden bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4057,7 +4057,7 @@ window.ACELYA_CATALOG = {
   },
   "homeostaz-ve-geri-besleme": {
     "title": "Homeostaz ve Geri Besleme: Dengeyi Tutan Döngüler",
-    "tagline": "Ayar noktası, algılayıcı, denetleyici ve etkileyici: aynı döngü glukozu, vücut ısısını ve iki durumlu bir anahtarı yönetir. Kazancın hatayı nasıl böldüğünü, gecikmenin neden salınım doğurduğunu ölç.",
+    "tagline": "Sıcaklığın hedefe ne kadar yaklaştığını ölç. Isı kaynağı açıkken kalan farktan düzeltme gücünü bul.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4355,7 +4355,7 @@ window.ACELYA_CATALOG = {
   },
   "integral": {
     "title": "İntegral: Birikimin Hesabı",
-    "tagline": "Vagonun hızını biliyorsun. Rayda nerede olduğunu nasıl bulursun? Bir hız grafiğini iki renge ayırıp her saniyede alınan yolu ölç.",
+    "tagline": "Bir depoya giren ve çıkan suyu ayrı renklerle izle. Aynı grafikten hem net değişimi hem de toplam geçen suyu hesapla.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -4389,7 +4389,7 @@ window.ACELYA_CATALOG = {
   },
   "is-enerji": {
     "title": "İş, Enerji ve Güç: Doğanın Muhasebe Defteri",
-    "tagline": "Bloğu it ve kuvvet–yol grafiğinin altındaki alanı ölç, kaykaycıyı döngüye sok, potansiyel kuyusunda dönüm noktalarını bul, motorla yük kaldır: her joule'ün nereye gittiğini benzetim ve kuram yan yana söyler.",
+    "tagline": "Bir boncuk karşı yamaca ne kadar tırmanabilir? Keçenin uzunluğunu değiştir.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4737,7 +4737,7 @@ window.ACELYA_CATALOG = {
   },
   "kalp-dolasim": {
     "title": "Kalp ve Dolaşım: Pompa, Esnek Depo ve Oksijen",
-    "tagline": "Kasılırken sertleşen bir odacık, her atımın bir kısmını depolayan esnek bir aort ve oksijeni basınca göre bırakan bir molekül. Basınç–hacim döngüsünü, windkessel'i ve Fick ilkesini ölç.",
+    "tagline": "Kalp kanı ileri itmeyi bıraktığında damardaki akış neden birden durmaz? Giriş kapandıktan sonraki akışı izle.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -4824,7 +4824,7 @@ window.ACELYA_CATALOG = {
   },
   "kara-cisim-isimasi": {
     "title": "Kara Cisim Işıması: Kuantumun Doğduğu Eğri",
-    "tagline": "Sıcaklığı iki katına çıkar. Tayfın tepesi yarı dalga boyuna kayarken birim yüzeyden yayılan gücün kaç kutuya sığdığını say.",
+    "tagline": "İki yüzeyin sıcaklığını ve alanını birlikte düşün. Işımaları aynı güce ulaşınca en çok hangi dalga boylarında enerji yaydıklarını karşılaştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -5496,7 +5496,7 @@ window.ACELYA_CATALOG = {
   },
   "kristal-yapilar": {
     "title": "Kristal Yapılar: Küre İstiflerinden X Işını Desenlerine",
-    "tagline": "Bir milimetrelik tuz kristali, aynı küçük kutunun milyarlarca milyar kez tekrarıdır. Küreleri istifle, düzlemleri çiz, X ışınlarının yansıdığı açıları ölç: atomları görmeden dizilişlerini böyle okuruz.",
+    "tagline": "Kristal küpünü döndür. Köşedeki bir atomun kaç komşuya ait olduğunu bulup aynı kuralı yüzlere ve gövde merkezine uygula.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 30,
@@ -5597,7 +5597,7 @@ window.ACELYA_CATALOG = {
   },
   "kuantum-dalga": {
     "title": "Kuantum Kuyuları: Düzeyler, Vurular ve Tünelleme",
-    "tagline": "Bir kutudaki elektron tek bir enerji düzeyindeyken konumunun olasılık dağılımı sabit kalır. İki enerji düzeyi üst üste geldiğinde dağılımın zamanla nasıl değiştiğini izle.",
+    "tagline": "İki kutudaki parçacıkların enerjilerini eşitle. Bir kutunun tam ortasında ölçüm olasılığı en yüksekken ötekinin ortasında neden bir düğüm var?",
     "field": "Fizik",
     "level": "Lisans",
     "minutes": 45,
@@ -5655,7 +5655,7 @@ window.ACELYA_CATALOG = {
   },
   "kuantum-mekanigi": {
     "title": "Kuantum Çift Yarık: Tek Elektron, İki Yol",
-    "tagline": "Elektronlar ekrana tek tek, kestirilemeyen noktalara düşer; binlercesi birikince saçak çizer. Genliklerin toplandığı, yol bilgisinin saçağı sildiği ve tenis topunun saçağının neden hiç görülemeyeceği yer.",
+    "tagline": "İki yolun genliklerini oklarla birleştir. Bir yarığı kapatmanın ekranın bir noktasını neden aydınlatabildiğini ölçüm izleriyle açıkla.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 45,
@@ -5783,7 +5783,7 @@ window.ACELYA_CATALOG = {
   },
   "lazer-ve-uyarilmis-salim": {
     "title": "Lazer ve Uyarılmış Salım: Einstein Katsayılarından Rezonatöre",
-    "tagline": "Einstein 1916–1917'de Planck yasasını tutarlı kılmak için ışığa bir terim ekledi: gelen foton, uyarılmış bir atomdan kendi kopyasını koparabiliyordu. Lazer, o terimin kırk yıl sonra bir aynalı kutuda büyütülmesidir.",
+    "tagline": "Bir ışık paketi bir atomdan geçerken foton sayısı değişebilir. On iki karşılaşmayı izleyip kayıpları karşılayacak uyarılmış atom sayısını bul.",
     "field": "Fizik",
     "level": "Lisans",
     "minutes": 35,
@@ -5885,7 +5885,7 @@ window.ACELYA_CATALOG = {
   },
   "lineer-cebir-ve-ozdegerler": {
     "title": "Lineer Cebir: Eleme, Alt Uzaylar ve Spektrum",
-    "tagline": "Düzlemi önce yatayda, sonra iki yönde birden ger. Hangi oklar kendi doğrularında kalıyor? Bir özdeğerin tekrarlanmasının ne anlama geldiğini araştır.",
+    "tagline": "Fotoğrafın enini iki katına çıkar. Köşegenin eğimi değişirken bazı okların neden aynı doğru üzerinde kaldığını bul.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 45,
@@ -5902,7 +5902,7 @@ window.ACELYA_CATALOG = {
   },
   "lissajous": {
     "title": "Lissajous: Oran, Faz ve Dolgu",
-    "tagline": "İki dönen kolun gölgeleriyle bir eğri çiz. Yarım sürede hangi kolun başa döndüğünü ve çizimin ne zaman yeniden başladığını keşfet.",
+    "tagline": "Kalemi iki salınımla yönet. Ortadan ikinci geçişte kalemin yönünü izle, deseni gerçekten başa döndüren anı bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -5919,7 +5919,7 @@ window.ACELYA_CATALOG = {
   },
   "lorentz-kuvveti": {
     "title": "Lorentz Kuvveti: Hıza Aldırmayan Saat",
-    "tagline": "Manyetik alan yüklü bir parçacığın süratini değiştiremez, yalnızca yolunu büker. Bu tek kural siklotronu, kütle spektrometresini, kutup ışıklarını ve füzyon plazmasını aynı denklemde buluşturur.",
+    "tagline": "İki yörüngeyi ortak bir saatle izle. Hangi değişikliğin çemberi büyüttüğünü, hangisinin bir turun süresini de değiştirdiğini keşfet.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6177,7 +6177,7 @@ window.ACELYA_CATALOG = {
   },
   "manyetik-alan": {
     "title": "Manyetik Alan: Akımdan Alana, Alandan Akıma",
-    "tagline": "Telin çevresinde dört pusula, dört ayrı yön. Akımın sana doğru mu, senden uzağa mı aktığını ibrelerin kırmızı uçlarından bul.",
+    "tagline": "Bir telin iki yanındaki pusulaları izle. İkinci telden geçen akımı çevirerek ortadaki alanın ne zaman sıfırlandığını bul.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6208,7 +6208,7 @@ window.ACELYA_CATALOG = {
   },
   "matris-donusumleri": {
     "title": "Matris Dönüşümleri: Dört Sayıyla Düzlemi Yeniden Çizmek",
-    "tagline": "Bir mozaiğin üst sırasını kaydır. Eğilen şeklin alanını önce parçalarını taşıyarak, sonra dönüşüm matrisinden hesapla.",
+    "tagline": "Bir kareyi yana yatır, yassılaştır ve ters çevir. Alanı belirleyen iki uzaklığı, yönü belirleyen işareti bul.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6225,7 +6225,7 @@ window.ACELYA_CATALOG = {
   },
   "maxwell-denklemleri-ve-alanlar": {
     "title": "Maxwell Denklemleri: Akı, Dolaşım ve Işık",
-    "tagline": "Dört denklem, iki soru: kapalı bir yüzeyden ne kadar alan çıkıyor, kapalı bir yol boyunca alan ne kadar dönüyor? İkisini birlikte sorunca ışığın hızı kendiliğinden ortaya çıkıyor.",
+    "tagline": "Kondansatörün telinden ve levhaların arasından geçen iki yüzeyi karşılaştır. İletim ve yer değiştirme akımlarını ayrı ayrı izle.",
     "field": "Fizik",
     "level": "Lisans",
     "minutes": 40,
@@ -6528,7 +6528,7 @@ window.ACELYA_CATALOG = {
   },
   "mitoz-mayoz": {
     "title": "Mitoz ve Mayoz: Kopyalamak ve Karıştırmak",
-    "tagline": "Bir homolog çiftin kardeşlerini iki kutba kadar izle. Çubuk sayısı aynı kaldığında, işaretler ve bağlantılar hangi bölünmeyi gördüğünü söyleyebilir mi?",
+    "tagline": "Bir hücrede DNA miktarı yarıya inerken kromozom sayısı aynı kalabilir mi? Bir hücreyi üç durakta say.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6577,7 +6577,7 @@ window.ACELYA_CATALOG = {
   },
   "molekul-sekli": {
     "title": "Molekül Şekli: Elektron Çiftlerinin Yer Kavgası",
-    "tagline": "Su ve karbondioksitte ortadaki atomu bul. Bağ açısını ölç, iki çekim okunu uç uca taşı. Hangi molekülde başlangıç noktasına döneceksin?",
+    "tagline": "Karbondioksitle suyun bağ açılarını karşılaştır. İki okun yönünü ve uzunluğunu ayrı ayrı değiştirip molekülün kutupluluğunda şeklin payını gör.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6594,7 +6594,7 @@ window.ACELYA_CATALOG = {
   },
   "molekul": {
     "title": "Moleküller: Atomları Bir Arada Tutan Ne?",
-    "tagline": "Bağ kuvveti sıfırken çekirdekler neden hâlâ hareket ediyor? Denge noktasını enerji eğrisinde bul, iki titreşimin sürelerini karşılaştır.",
+    "tagline": "Bir bağın denge noktasını ve iki dönüş noktasını bul. Ardından atomların kütlesini değiştirip aynı sürede kaç titreşim sayabildiğini ölç.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6611,7 +6611,7 @@ window.ACELYA_CATALOG = {
   },
   "momentum-itme-ve-carpismalar": {
     "title": "Momentum ve İtme: Kuvvetin Zamandaki İzi",
-    "tagline": "Aynı cismi aynı hızdan durdururken süre uzarsa ortalama kuvvet küçülür. Kuvvet–zaman grafiğinin alanından itmeyi bul. Çarpışan arabalarda toplam momentum ile kinetik enerjiyi ayrı ayrı izle.",
+    "tagline": "İki vagon çarpışıp durduğunda hareket enerjileri nereye gider? İki vagonu çarpışma noktasında tut.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6784,7 +6784,7 @@ window.ACELYA_CATALOG = {
   },
   "newton-hareket-yasalari": {
     "title": "Newton Yasaları: Kuvvet, Kütle ve İvme",
-    "tagline": "İki kızağı aynı kuvvetle dört saniye çek. Kütleleri, hızları ve aldıkları yollar farklı. Peki iki kızağın da aynı miktarda kazandığı ne?",
+    "tagline": "İki kasayı tek elle hızlandır. Aralarındaki kuvvetin ne kadar olduğunu hesapla ve elini çekince hızına ne olduğunu izle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -6816,7 +6816,7 @@ window.ACELYA_CATALOG = {
   },
   "nufus-ekolojisi": {
     "title": "Nüfus Ekolojisi: Büyüme, Kaos ve Yaş Yapısı",
-    "tagline": "On bireyle başlayan bir nüfus kaynaklar sınırlıyken taşıma kapasitesine nasıl yaklaşır? Sürekli büyüme eğrisini, birey sayısının her kuşakta bir kez güncellendiği modelle karşılaştır.",
+    "tagline": "Kıyıdaki dolu ve boş halkaları eşleştir. Aynı hızda büyüyen iki farklı nüfus bul, sonra taşıma kapasitesini değiştir.",
     "field": "Biyoloji",
     "level": "Lisans",
     "minutes": 40,
@@ -6851,7 +6851,7 @@ window.ACELYA_CATALOG = {
   },
   "nukleer-fizik": {
     "title": "Bağlanma Enerjisi: Çekirdeğin Eksik Kütlesi",
-    "tagline": "Bir helyum çekirdeği, kendisini oluşturan iki proton ve iki nötrondan binde 7.5 hafiftir. Bu eksik kütle yıldızları yakar, reaktörleri ısıtır; eğrinin tepesi hangi tepkimenin enerji vereceğini söyler.",
+    "tagline": "İki çekirdeği oluşturan proton ve nötronları say. Toplam bağlanma enerjisini parçacık başına hesapladığında fark nasıl değişiyor?",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -6953,7 +6953,7 @@ window.ACELYA_CATALOG = {
   },
   "optimizasyon-ve-gradyan-inisi": {
     "title": "Optimizasyon ve Gradyan İnişi: Vadiden Aşağı Akıllı Adımlar",
-    "tagline": "Bir parabolün dibine altı adımda yaklaş. İlk adımda daha uzun yol alan boncuk neden son adımda hedeften daha uzakta kalabilir?",
+    "tagline": "Vadiyi tek adımda geçen noktayı izle. İki uzaklığı bölerek sıçramaların küçülüp küçülmeyeceğini hesapla.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 35,
@@ -7327,7 +7327,7 @@ window.ACELYA_CATALOG = {
   },
   "periyodik-tablo": {
     "title": "Periyodik Tablo: Boşlukları Öngören Harita",
-    "tagline": "1871'de görülmemiş bir metalin yoğunluğunu önceden yazan tablo. Elektron dizilimini kur, eğilimleri gerçek veriyle çiz, Slater modelinin hatasını ölç, bir elementi gizleyip komşularından tahmin et.",
+    "tagline": "Aynı sütundaki atomların dış katmanlarını karşılaştır. Ardından on elektronlu altı örneğin hangisinin nötr olduğunu bul.",
     "field": "Kimya",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7728,7 +7728,7 @@ window.ACELYA_CATALOG = {
   },
   "radyoaktif-bozunma": {
     "title": "Radyoaktif Bozunma: Zar Atan Çekirdeklerin Saati",
-    "tagline": "112 çekirdeği izle. Tek sayımın basamaklarını beklenen eğriyle karşılaştır. Yarı ömür dolduğunda neden tam 56 çekirdek kalması gerekmediğini araştır.",
+    "tagline": "Bir yarı ömür geçtiğinde 64 çekirdeğin tam 32’si mi kalır? İki ayrı örneği say, rastlantının eğri üzerinde bıraktığı izi gör.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -7909,7 +7909,7 @@ window.ACELYA_CATALOG = {
   },
   "riemann-toplamlari": {
     "title": "Riemann Toplamları: Hatanın Hızı ve Monte Carlo",
-    "tagline": "Dikdörtgen, yamuk, parabol ve rastgele nokta: aynı alanı dört yolla ölç, hatanın n ile hangi hızda eridiğini log–log grafikte gör, tek boyutta kaybeden Monte Carlo'nun çok boyutta neden kazandığını hesapla.",
+    "tagline": "Eğrinin iki yanına basamaklar kur. Gerçek alanı bilmeden hangi hesapların ne kadar yanılabileceğini ölç.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -8075,7 +8075,7 @@ window.ACELYA_CATALOG = {
   },
   "salgin-modelleri-sir": {
     "title": "Salgın Modelleri: Üç Kutu, İki Hız, Bir Eşik",
-    "tagline": "Üç kutu, iki hız ve tek bir eşik: SIR modeli bir salgının ne zaman büyüdüğünü, neden zirveden sonra da sürdüğünü ve şansın onu nasıl söndürebildiğini hesaplatır.",
+    "tagline": "On iki kaydı izle. Anlık sayım ile birikimli toplamı ayır, okunamayan satırlar için alt ve üst sınır bul.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8148,7 +8148,7 @@ window.ACELYA_CATALOG = {
   },
   "sayisal-analiz": {
     "title": "Sayısal Analiz: Yaklaşık Hesabın Kesin Bilimi",
-    "tagline": "Bilgisayar 0,1 + 0,2'yi 0,3 bulmaz; ama hatasının ne kadar olacağını önceden söyleyebilir. Kök bulmadan integrale, yaklaşık hesabın hatasını ölçen ve evcilleştiren matematik.",
+    "tagline": "Karenin kenarını kesmeden önce kökü bir aralığa sıkıştır. Hatanın bir milimetreden küçük olacağı ilk adımı hesapla.",
     "field": "Matematik",
     "level": "Lisans",
     "minutes": 40,
@@ -8236,7 +8236,7 @@ window.ACELYA_CATALOG = {
   },
   "serbest-dusme": {
     "title": "Serbest Düşme: Tüy, Çekiç ve Hava",
-    "tagline": "Bir bilyeyi serbest bırak. Her yarım saniyede aldığı yolu karelerle göster. İvme yarıya indiğinde aynı kareyi aynı sürede doldurabilir misin?",
+    "tagline": "İki bilyenin izleri farklıysa ivmeleri de farklı mıdır? Aynı anda iki bilyeyi izle.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8318,7 +8318,7 @@ window.ACELYA_CATALOG = {
   },
   "sicim-teorisi": {
     "title": "Sicim Teorisi: Hesaplanabilen Kısım",
-    "tagline": "Bir tüpün çevresindeki yolu hem yandan hem uçtan izle. Tur sayısını iki kayıttan çıkar. Ardından sicim modelinde yarıçapı değiştirip sarımın etkisini hesapla.",
+    "tagline": "İnce bir tüpte saklı turları say. Sonra bir sicim modelinde küçük ve büyük iki çemberin hangi koşulda aynı sonucu verdiğini araştır.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -8523,7 +8523,7 @@ window.ACELYA_CATALOG = {
   },
   "sinir-hucresi-ve-aksiyon-potansiyeli": {
     "title": "Sinir Hücresi: Dinlenimden Ateşlemeye ve İletime",
-    "tagline": "Bir sinir hücresinin içi dışına göre yaklaşık 65 mV negatiftir; bir milisaniyelik akım bunu +40 mV'ye fırlatır ve uyarı aksonda saniyede metrelerle ilerler. Üçünün de arkasında birkaç iyon ve bir kondansatör vardır.",
+    "tagline": "İletim hızını ölçmek için tek bir saatin gösterdiği varış zamanı yeterli mi? İki kayıt arasındaki gecikmeyi ölç.",
     "field": "Biyoloji",
     "level": "Lise–Lisans",
     "minutes": 35,
@@ -8540,7 +8540,7 @@ window.ACELYA_CATALOG = {
   },
   "sinyal-isleme-ve-modulasyon": {
     "title": "Sinyal İşleme ve Modülasyon: Örnekleme, FFT, AM–FM ve Süzgeçler",
-    "tagline": "İki farklı dalganın bıraktığı noktaları karşılaştır. Ölçüm sıklığını ikiye katla ve bir kameranın tekerleği neden ters yönde dönerken gösterebildiğini bul.",
+    "tagline": "İki farklı dalgayı aynı anlarda örnekle. Hangi yeni ölçümün aralarındaki farkı en iyi göstereceğini bul.",
     "field": "Mühendislik",
     "level": "Lisans",
     "minutes": 45,
@@ -9061,7 +9061,7 @@ window.ACELYA_CATALOG = {
   },
   "taylor-serisi": {
     "title": "Taylor Serisi: Tek Noktadan Ne Kadar Uzağa?",
-    "tagline": "Sinüs eğrisini sıfırdaki bilgilerden yeniden kur. Aynı Taylor polinomu merkeze yakın ve uzak iki noktada nasıl davranıyor?",
+    "tagline": "Sinüsü bir doğruyla taklit et. Açıyı büyütürken hatanın binde biri nerede aştığını ve yeni bir terimin sana ne kazandırdığını gör.",
     "field": "Matematik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9285,7 +9285,7 @@ window.ACELYA_CATALOG = {
   },
   "tork-denge": {
     "title": "Tork ve Denge: Kaldıraçtan Kayan Merdivene",
-    "tagline": "Bir kuvvetin döndürme etkisi, büyüklüğü kadar nereye bindiğine de bağlıdır. Kaldıracı dengele, tahtanın nerede devrildiğini bul, merdivenin hangi basamakta kaydığını ölç: hepsi iki denklemle, ΣF = 0 ve Στ = 0.",
+    "tagline": "Anahtarı ucundan itmek her zaman en büyük torku verir mi? Kuvvetin doğrultusunu döndür.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 40,
@@ -9760,7 +9760,7 @@ window.ACELYA_CATALOG = {
   },
   "yari-iletkenler-ve-bant-yapisi": {
     "title": "Yarı İletkenler: Bantlar, Katkı ve p–n Eklemi",
-    "tagline": "Silisyumu metalden de camdan da ayıran tek bir sayı var: bant aralığı. Bantların nasıl açıldığını, bir milyonda bir katkının neden her şeyi değiştirdiğini ve diyotun neden 0,6 V civarında açıldığını ölç.",
+    "tagline": "Aynı ışık bir kristalde yük taşıyıcısı oluştururken ötekinden geçebilir. Tek bir fotonun enerjisini iki bant arasındaki aralıkla karşılaştır.",
     "field": "Fizik",
     "level": "Lisans",
     "minutes": 40,
@@ -9794,7 +9794,7 @@ window.ACELYA_CATALOG = {
   },
   "yay-kutle": {
     "title": "Yay ve Kütle: Saati Cebe Sığdıran Salınım",
-    "tagline": "Yaya bağlı bir kütlenin her dönüş noktasını işaretle. Sönüm eklediğinde üçüncü dönüşte geriye ne kadar genlik kalıyor?",
+    "tagline": "Yay ilk uzamasının yarısına kadar açılıyorsa enerjinin ne kadarı kalmıştır? Dönüşlerden enerji oku.",
     "field": "Fizik",
     "level": "Lise–Lisans",
     "minutes": 45,

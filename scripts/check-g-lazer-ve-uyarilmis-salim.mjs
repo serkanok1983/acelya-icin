@@ -269,7 +269,7 @@ if (process.argv.includes("--browser")) {
       await page.keyboard.press("ArrowLeft"); ok((await page.locator("#tab-cav").getAttribute("aria-selected")) === "true", "ArrowLeft");
       await range("cavR2", 0.8); await page.locator("h1").click(); await page.keyboard.press("r"); await page.waitForTimeout(200); await has("cavR2Out", "0,950");
       await page.locator("#cavL").focus(); await page.keyboard.press("r"); await page.waitForTimeout(100); await has("cavLOut", "0,10 m");
-      { const dg = await page.evaluate(async () => { for (let i = 0; i < 50 && !document.querySelector(".digest"); i++) await new Promise((r) => setTimeout(r, 100)); const el = document.querySelector(".digest"); if (!el) return null; el.scrollIntoView(); const r = el.getBoundingClientRect(); return { h: r.height, text: el.textContent }; });
+      { const dg = await page.evaluate(async () => { for (let i = 0; i < 50 && !document.querySelector("section.reading-lesson"); i++) await new Promise((r) => setTimeout(r, 100)); const el = document.querySelector("section.reading-lesson"); if (!el) return null; el.scrollIntoView(); const r = el.getBoundingClientRect(); return { h: r.height, text: el.textContent }; });
         ok(dg && dg.h > 200 && dg.text.includes("Einstein") && dg.text.includes("Maiman"), "Keşif Defteri yüklendi ve görünür"); }
       ok(errors.length === 0, "konsol hatası yok: " + errors.join(" | "));
       await ctx.close();
